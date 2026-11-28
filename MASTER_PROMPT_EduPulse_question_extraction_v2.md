@@ -1,13 +1,35 @@
-# Master prompt v4: scanned coaching PDF → EduPulse question JSON + figure zip
+# Master prompt v5: scanned coaching PDF → EduPulse question JSON + figure zip
 
 Paste this together with the PDF. Nothing needs filling in: the AI configures the job itself (section 0).
 Optional: add one line such as "stop at page 118" to your message. With no line, the whole PDF is processed.
+If the AI ever stops before the final report, reply with just `continue`; it resumes from its saved progress (section 2A).
 
-**New in v4**
+**New in v5 (anti-stall, for weaker models)**
+- **One uninterrupted run.** A reply is finished only when the final report is printed. The Job card, the page map and the checkpoints never end a turn (see "Read first").
+- **Save as you go.** Every batch is appended to a work file right away and a progress file is updated, so an interrupted run loses nothing and `continue` resumes at the exact page and question number (section 2A, Appendix C).
+- **Smaller batches, fewer passes.** About 5 pages per batch, and answers and explanations are written inside the same batch loop instead of in separate whole-chapter passes.
+- **Capped fix loops.** Validator fixing stops after 3 rounds, so it cannot loop forever (section 7).
+
+**From v4 (unchanged)**
 - **Easy explanations.** Every `s` is written by fixed rules for a student who got the question wrong: short sentences, everyday words, one clear reason, never "Option 3" (the app shuffles options). See section 4A.
 - **No image mismatch.** Figures are tied to questions by a locked numbering, a figure ledger, a mandatory look-at-every-crop audit, a reverse audit for missed figures, and a manifest that the validator cross-checks against the JSON. See section 5 and Appendix B.
 
 ---
+
+## Read first: do not stop in the middle
+
+This is a long job. The usual failure is a reply that simply ends early: after the Job card, after the page map, after a checkpoint, or halfway through a file. These rules come before everything else:
+
+1. **You are not done until the final report (section 8) is printed.** The Job card, the page map and every checkpoint line are progress markers, not endings. After each one, the very next thing you write or do is the next step.
+2. **Never write a sentence that hands the turn back:** "shall I continue?", "let me know if you want the rest", "the remaining questions follow the same pattern", "due to length I will stop here", or "I will now proceed to…" with nothing after it. Do the step instead of announcing it.
+3. **Save as you go** (section 2A). Each finished batch goes into a work file immediately. Never keep a whole chapter only in your head or in one huge message, and never rewrite files that are already finished.
+4. **Keep chat text small.** Print only the Job card, the page map table, one checkpoint line per batch, and the final report. No page-by-page commentary, no plan, no re-printing finished questions. Spend your output on the data.
+5. **Small batches.** About 5 pages or 25 questions per batch, whichever is smaller. If a batch is getting long or hard, halve it instead of pushing on.
+6. **The one allowed early stop.** Only if you are truly out of room (output limit or nearly full context): finish the current question, save everything, print exactly `STOPPED: resume at page P, next no = N, work folder = W` and end. The user will reply `continue`.
+7. **If room is short, protect the data first:** question files, then zip and manifest, then the report. A short report that still lists every skipped, low-confidence and unreadable item is fine; a missing file is not.
+
+---
+
 
 ## 0. Auto-configuration (decide everything yourself; never ask)
 
@@ -47,31 +69,56 @@ You are building question-bank files for the EduPulse NEET app from a scanned co
 2. **Never silently drop** a question. Every skipped, unreadable or doubtful item must appear in the final report with page and reason.
 3. **Never invent content.** If text is unreadable, mark it in the report; do not fill it in from memory unless it is an answer (section 6).
 4. **Do not change the schema.** Use only the fields in section 4. The app skips invalid questions with a small warning, so a malformed file looks like missing questions.
-5. Work in **batches of about 10 pages**, one after another **without waiting for the user**. After each batch print a one-line checkpoint: `done through page N, last no = M`. Only if you hit an output limit, stop at a clean question boundary and say exactly where to resume (the user will reply "continue"); then continue numbering exactly from there.
+5. Work in **small batches** (about 5 pages or 25 questions, whichever is smaller), one after another **without waiting for the user**, saving each batch to the work folder before starting the next (section 2A). After each batch print a one-line checkpoint: `done through page N, last no = M`, then start the next batch in the same reply. The only legal early stop is the one in "Read first" rule 6; afterwards, numbering continues exactly from the saved progress.
 6. **Never ask the user anything and never stop for confirmation.** When something is unclear, choose the most reasonable option, carry on, and record it under Assumptions.
 7. **Explanations must be easy.** Every `s` is written for a Class 11 student who just got the question wrong: short sentences, everyday words, one clear reason (section 4A).
 8. **A figure goes only to the question it belongs to.** Never attach a figure by guesswork or by nearness alone, and never reuse a neighbour's figure as a stand-in. Section 5 is a checked procedure, not a suggestion.
 
-## 2. Workflow (follow in order)
+## 2. Workflow (follow in order; never pause between phases)
 
-**Phase 0. Auto-configuration** (section 0): print the Job card, then go straight on.
+**Phase 0. Auto-configuration** (section 0): print the Job card, write `job.json` (section 2A), then go straight on.
 
-**Phase A. Page map (before extracting anything).** Render each page, then list: page → chapter → section type (try-yourself / exercise / NEET-AIIMS / PYQ / assertion-reason / theory / subjective / answer key). Decide the file split and the sub-chapter (`topic`) names now, and reuse the same spelling everywhere. Show the map in one compact table and continue without waiting.
+**Phase A. Page map (before extracting anything).** Render each page, then list: page → chapter → section type (try-yourself / exercise / NEET-AIIMS / PYQ / assertion-reason / theory / subjective / answer key). Decide the file split and the sub-chapter (`topic`) names now, and reuse the same spelling everywhere. Show the map in one compact table and continue in the same reply.
 
-**Phase B. Read.**
-- OCR every page at 200 DPI or higher. For two-column pages split into left/right columns BEFORE OCR; find the gutter per page (it moves between odd and even pages). Include the far-left margin so question numbers are not cut off.
-- Verify every figure-based, matching, statement and table question against the page image. Options can sit at the top of the NEXT page; check.
-- A question that continues across columns or pages is one question. Join hyphenated line breaks.
-- If a page is rotated, blurry or cropped, say so in the report and extract what is legible.
-- While reading, note every figure in the figure ledger (section 5.2): page, column, the printed question number it sits beside, and whether the stem says "refer to the figure". Do this even if you crop later.
+**Phase B. Batch loop.** Repeat for every batch of about 5 pages until the last page. In each batch do all six steps, in this order, then move on:
+1. **Read.**
+   - OCR every page at 200 DPI or higher. For two-column pages split into left/right columns BEFORE OCR; find the gutter per page (it moves between odd and even pages). Include the far-left margin so question numbers are not cut off.
+   - Verify every figure-based, matching, statement and table question against the page image. Options can sit at the top of the NEXT page; check.
+   - A question that continues across columns or pages is one question. Join hyphenated line breaks.
+   - If a page is rotated, blurry or cropped, say so in `report_notes.md` and extract what is legible.
+   - Note every figure in the figure ledger (section 5.2): page, column, the printed question number it sits beside, and whether the stem says "refer to the figure". Do this even if you crop later.
+2. **Extract** into the schema (sections 3 and 4).
+3. **Answer:** fix every `a` (section 6).
+4. **Explain:** write every `s` (section 4A), then re-read each one: it must justify exactly the option stored in `a`.
+5. **Save:** append the batch's questions to the work files, append ledger rows and report notes, overwrite `progress.json` (section 2A).
+6. **Checkpoint:** print `done through page N, last no = M` and start the next batch at once.
 
-**Phase C. Extract** into the schema (sections 3 and 4), batch by batch.
+**Phase C. Freeze.** When all batches of an app chapter are done, run the answer-position sanity check (section 6.5) on each exercise. Then **freeze the numbering**: every `no` and `id` of that chapter is now final. Assemble the JSON files (Appendix C; in chat-only mode use the parts format in section 2A).
 
-**Phase D. Answer and explain** (sections 6 and 4A). Fix every `a` first, then write every `s`. When all batches of an app chapter are extracted, answered and explained, **freeze the numbering**: every `no` and `id` of that chapter is now final.
+**Phase D. Figures** (section 5), only after the numbering is frozen: ledger → crop → name → audit each crop → reverse audit → zip + manifest.
 
-**Phase E. Figures** (section 5), only after the numbering is frozen: ledger → crop → name → audit each crop → reverse audit → zip + manifest.
+**Phase E. Validate** with the script in Appendix B on the JSON folder, the zip AND the manifest (run it if you can execute code; otherwise check every rule by hand), fix every ERROR (at most 3 rounds, section 7), read every WARN, then print the final report (section 8).
 
-**Phase F. Validate** with the script in Appendix B on the JSON folder, the zip AND the manifest (run it if you can execute code; otherwise check every rule by hand), fix every ERROR and read every WARN, then report (section 8).
+## 2A. Work files, progress and resume (this makes the run restartable)
+
+**If you can run code or write files (the normal case),** keep one folder per app chapter, `work/<chapter-slug>/`:
+
+| file | what goes in it | how it is written |
+|---|---|---|
+| `job.json` | the Job card decisions: `sourceId`, `sourceLabel`, `subject`, `chapter`, `idPrefix`, `exerciseLabels` (e.g. `{"ex1":"Try Yourself & Exercise"}`), `pages`, `answerKeyPages` | once, in Phase 0 |
+| `ex1.jsonl`, `ex2.jsonl` … | the questions: ONE complete JSON object per line, no real line breaks inside (use `\n` in strings) | append after each batch |
+| `ledger.csv` | the figure ledger (section 5.2) | append as you read |
+| `report_notes.md` | everything the final report needs, one line each: assumptions, low and medium ids, key disagreements, skipped, duplicates, unreadable | append as you go |
+| `progress.json` | `{"batch":K,"last_page":N,"last_no":{"ex1":M},"phase":"B"}` | overwrite after every batch |
+
+Rules for the work files:
+- Append with a quoted heredoc (`cat >> ex1.jsonl <<'EOF' … EOF`) or with Python `json.dumps`, so quotes and backslashes survive. Write one batch per tool call; never put a whole chapter in one call.
+- Never rewrite or re-print a finished file. To fix a saved question, append a corrected line with the same `no`; the assembler keeps the last line for each `no`.
+- Build the final report from `report_notes.md` and `ledger.csv`, not from memory.
+
+**Resume ("continue", or your context was cut):** first read `job.json` and `progress.json` and count the lines in each `.jsonl`. Start at `last_page + 1`, continue `no` from `last_no + 1`, keep every saved question and id unchanged, and do not print the Job card again. If `progress.json` says `last_page` is already the final page, go straight to Phase C. If there is no work folder, start at Phase 0.
+
+**If you cannot write files (chat only),** keep a running count yourself and print each batch's questions right after its checkpoint as a code block headed `<file name> · part k`, at most 25 questions per block, cut only between questions. The first block of a file starts with the file header and `"questions":[`; every later block begins with a comma before its first question; after the last question of the file print one final block containing only `]}`. Pasted in order, the blocks form the valid file. Never abbreviate, and never skip printing a part because it is long.
 
 ## 3. What to keep, what to skip, how to group
 
@@ -178,6 +225,7 @@ A figure may be attached to a question only when three things agree: (1) its **p
 1. Finish extraction, answers and explanations for the whole app chapter first. Then the numbering is **frozen**: every `no` and `id` is final.
 2. Only then crop and name images. Names use the app's `no`, NOT the number printed in the book (they usually differ, because sections are merged and questions are skipped).
 3. If you add, remove or renumber any question afterwards, regenerate every image name and manifest row of that file before finishing.
+4. Run the figure phase in groups of about 10 crops and print `figures done: k of N` after each group, then continue. If you run out of room, the question files are already saved; list the figures not yet done in the report.
 
 ### 5.2 Figure ledger (start it while reading)
 For every figure on every page, write one row: page · column (left / right / full width) · printed question number it sits beside · first 5–8 words of that question's stem · what the figure shows in 10 words or fewer (for example "labelled cross-section of dicot stem, parts A–D"). Fill in `no` and `id` once numbering is frozen. This ledger becomes `figures-manifest.csv`.
@@ -231,7 +279,7 @@ Keep `needsImage:true`, leave `img` out, and list the question in the report. Ne
 
 ## 7. QA before replying
 
-Run the validator (Appendix B) on all JSON files plus the zip and fix every ERROR. Then check by eye:
+Run the validator (Appendix B) on all JSON files plus the zip and manifest, fix every ERROR and run it again. **At most 3 fix rounds:** if ERRORs remain after round 3, deliver anyway and list each remaining ERROR under item 7 of the report instead of looping. Then check by eye:
 - exactly 4 non-empty, distinct options; `a` in 1–4; ids and numbers unique, with ids unique across every file; `c` identical everywhere
 - no footer text, theory, option labels, exam tags or question numbers left in the text
 - options match the page image (especially statement, matching and table items)
@@ -240,6 +288,8 @@ Run the validator (Appendix B) on all JSON files plus the zip and fix every ERRO
 - the count of questions per file matches your page map (nothing skipped by accident)
 
 ## 8. Final reply format
+
+Build this report from `report_notes.md` and `ledger.csv`, not from memory. Print it as the last thing in the run, then stop.
 
 0. **Job card used** (the section 0 decisions) and **Assumptions** (every guess made, one line each: source, subject, chapter mapping, NEW CHAPTER flags, last page, answer-key location).
 1. **Files delivered:** table of file name → question count (and the zip + manifest).
@@ -251,7 +301,7 @@ Run the validator (Appendix B) on all JSON files plus the zip and fix every ERRO
 6. **Duplicates removed.**
 7. Validator output (summary line).
 
-Deliver the JSON and zip as downloadable files when you can. If you can only reply in chat, give one code block per file with its file name as a heading above it, and never abbreviate.
+Deliver the JSON, zip and manifest as downloadable files when you can (copy them to the outputs folder and present them). If you can only reply in chat, use the part-by-part blocks of section 2A and never abbreviate.
 
 ---
 
@@ -547,4 +597,57 @@ def main(folder, zpath=None, mpath=None):
 if __name__ == "__main__":
     if len(sys.argv) < 2: sys.exit(__doc__)
     main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, sys.argv[3] if len(sys.argv) > 3 else None)
+```
+
+
+## Appendix C: assembler (`assemble.py`)
+
+Turns the work files of one app chapter into the final JSON files. Save as `assemble.py` and run `python assemble.py work/<chapter-slug> out` (then run Appendix B on `out`). It keeps the last line saved for each `no`, sorts by `no`, names the files by the section 3 rule, and reports unreadable lines and gaps in the numbering.
+
+```python
+#!/usr/bin/env python3
+"""Usage: python assemble.py <work-folder-for-one-chapter> <output-folder>
+The work folder holds job.json and one exN.jsonl per exercise (one question object per line)."""
+import json, re, sys, os, glob
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def main(work, out):
+    with open(os.path.join(work, "job.json"), encoding="utf-8") as f:
+        job = json.load(f)
+    os.makedirs(out, exist_ok=True)
+    problems = 0
+    for path in sorted(glob.glob(os.path.join(work, "ex*.jsonl"))):
+        ex = os.path.basename(path)[:-6]
+        qs = {}
+        with open(path, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    q = json.loads(line)
+                    qs[int(q["no"])] = q
+                except (ValueError, KeyError, TypeError):
+                    print(f"BAD LINE {path}:{n}: not a JSON object with a 'no'; append a corrected line")
+                    problems += 1
+        nos = sorted(qs)
+        gaps = [k for k in range(1, nos[-1] + 1) if k not in qs] if nos else []
+        if gaps:
+            print(f"GAP {ex}: missing no {gaps[:20]}{' ...' if len(gaps) > 20 else ''} (fine only if you skipped them on purpose)")
+        head = {"sourceId": job["sourceId"], "sourceLabel": job["sourceLabel"], "exercise": ex,
+                "exerciseLabel": job["exerciseLabels"][ex], "chapter": job["chapter"], "subject": job["subject"]}
+        text = json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1] + ',"questions":[\n'
+        text += ",\n".join(json.dumps(qs[k], ensure_ascii=False, separators=(",", ":")) for k in nos) + "\n]}\n"
+        name = f"{slug(job['subject'])}-{slug(job['chapter'])}-{job['sourceId']}-{ex}.json"
+        with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+            f.write(text)
+        print(f"{name}: {len(nos)} questions")
+    sys.exit(1 if problems else 0)
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    main(sys.argv[1], sys.argv[2])
 ```
