@@ -1,0 +1,564 @@
+{
+ "sourceId": "allen",
+ "sourceLabel": "Allen",
+ "exercise": "ex2",
+ "exerciseLabel": "NEET / AIIMS Objective",
+ "chapter": "Electromagnetic Induction",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "ei-allen-ex2-001",
+   "no": 1,
+   "q": "A coil of copper wire is connected in series with a bulb, a battery and a switch. When the circuit is completed the bulb lights up immediately. The circuit is switched off and a rod of soft iron is placed inside the coil. On completing the circuit again. It is observed that :-",
+   "o": [
+    "Bulb is not so bright",
+    "There is a slight delay before bulb lights to its normal brightness",
+    "The bulb is initially bright but gradually becomes dim",
+    "The bulb is brighter than before"
+   ],
+   "a": 2,
+   "s": "The iron rod makes the coil's inductance much larger, so the current rises more slowly. The bulb reaches its normal brightness after a short delay. The final steady current is unchanged, so it is not dimmer or brighter.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q1 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-002",
+   "no": 2,
+   "q": "In the branch AB of a circuit, as shown in the figure, a current I = (t + 2) A is flowing, where t is time in second. At t = 0, the value of ($V_A - V_B$) will be :-",
+   "o": [
+    "3V",
+    "–3V",
+    "–5V",
+    "5V"
+   ],
+   "a": 2,
+   "s": "At t = 0 the current is 2 A, rising at 1 A/s. Going from A to B against the 10 V battery's push: drop across R = 2 × 3 = 6 V, drop across L = 1 × 1 = 1 V, and the battery adds 10 V. So V_A − V_B = 6 + 1 − 10 = −3 V.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q2 · p.15",
+   "conf": "high",
+   "type": "diagram",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q2"
+  },
+  {
+   "id": "ei-allen-ex2-003",
+   "no": 3,
+   "q": "An e.m.f. of 15 volt is applied in a circuit containing 5 henry inductance and 10 ohm resistance. The ratio of the currents at time t $\\to \\infty$ and at t = 1 second is:-",
+   "o": [
+    "$\\frac{e^{1/2}}{e^{1/2}-1}$",
+    "$\\frac{e^2}{e^2-1}$",
+    "$1-e^{-1}$",
+    "$e^{-1}$"
+   ],
+   "a": 2,
+   "s": "Final current = 15/10 = 1.5 A and τ = L/R = 0.5 s. At t = 1 s, I = 1.5(1 − e^−2). The ratio is 1 / (1 − e^−2) = e² / (e² − 1).",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q3 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-004",
+   "no": 4,
+   "q": "If 2.2 kW power transmitts 22000 volts in a line of $10\\Omega$ resistance, the value of power loss will be:-",
+   "o": [
+    "0.1 watt",
+    "14 watts",
+    "100 watts",
+    "1000 watts"
+   ],
+   "a": 1,
+   "s": "Line current = P / V = 2200 / 22000 = 0.1 A. Power loss = I² R = 0.01 × 10 = 0.1 W.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q4 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-005",
+   "no": 5,
+   "q": "The bob of a simple pendulum is replaced by a magnet. The oscillation are set along the length of the magnet. A copper coil is added so that one pole of the magnet passes in and out of the coil. The coil is shortcircuited. Then which of the following happens ?",
+   "o": [
+    "period does not change",
+    "oscillations are damped",
+    "amplitude increases",
+    "period decreases"
+   ],
+   "a": 2,
+   "s": "The moving magnet induces a current in the shorted coil. By Lenz's law that current opposes the motion, taking energy away as heat. So the oscillations die down (are damped).",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q5 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-006",
+   "no": 6,
+   "q": "As shown is the figure, a magnet is brought towards a fixed coil. Due to this the induced emf, current and the charge are E, I and Q respectively. If the speed of the magnet is double then the following statement is wrong :–",
+   "o": [
+    "E increases",
+    "I increases",
+    "Q does not change",
+    "Q increases"
+   ],
+   "a": 4,
+   "s": "A faster magnet changes the flux faster, so the emf E and current I both go up. The charge Q = (change in flux) / R depends only on the total flux change, so it stays the same. Saying Q increases is wrong.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q6 · p.15",
+   "conf": "high",
+   "lockOrder": true,
+   "type": "diagram",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q6"
+  },
+  {
+   "id": "ei-allen-ex2-007",
+   "no": 7,
+   "q": "The equivalent inductance of two inductances is 2.4 henry when connected in parallel and 10 henry when connected in series. The difference between the two inductances is :-",
+   "o": [
+    "2 henry",
+    "3 henry",
+    "4 henry",
+    "5 henry"
+   ],
+   "a": 1,
+   "s": "Series: L1 + L2 = 10. Parallel: L1 L2 / 10 = 2.4, so L1 L2 = 24. The numbers are 6 H and 4 H, which differ by 2 H.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q7 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-008",
+   "no": 8,
+   "q": "When two co-axial coils having same current in same direction are brought close to each other then the value of current in both coils :-",
+   "o": [
+    "increase",
+    "decrease",
+    "first increases and then decrease",
+    "remain same"
+   ],
+   "a": 2,
+   "s": "Bringing the coils closer increases the flux each one gets from the other. By Lenz's law each coil's induced current opposes this, so the current in both decreases.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q8 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-009",
+   "no": 9,
+   "q": "A magnet is dropped down an infinitely long vertical copper tube. Then",
+   "o": [
+    "The magnet moves with continuously decreasing velocity and ultimately comes to rest",
+    "The magnet moves with continuosly increasing velocity and ultimately acquires a constant terminal velocity",
+    "The magnet moves with continuously increasing velocity and acceleration.",
+    "The magnet moves with continuously increasing velocity but constant acceleration"
+   ],
+   "a": 2,
+   "s": "Eddy currents in the tube make a drag force that grows with speed. The magnet speeds up until this drag equals its weight. After that it falls at a constant terminal velocity.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q9 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-010",
+   "no": 10,
+   "q": "If a copper ring is moved quickly towards south pole of a powerful stationary bar magnet, then:-",
+   "o": [
+    "Current flows through the copper ring",
+    "Voltage in the magnet increases",
+    "Current flows in the magnet",
+    "Copper ring will get magnetised"
+   ],
+   "a": 1,
+   "s": "The flux through the ring changes as it approaches the magnet, so an emf and a current appear in the ring. The magnet itself is not affected in this way.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise III · Q10 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-011",
+   "no": 11,
+   "q": "One conducting U tube can slide inside another as shown in figure, maintaining electrical contacts between the tubes. The magnetic field B is perpendicular to the plane of the figure. If each tube moves towards the other at a constant speed v, then the induced emf in the circuit, where $\\ell$ is the width of each tube:-",
+   "o": [
+    "$2B\\ell v$",
+    "Zero",
+    "$-B\\ell v$",
+    "$B\\ell v$"
+   ],
+   "a": 1,
+   "s": "The loop's width shrinks at a combined rate of v + v = 2v. So the area decreases at ℓ × 2v, and emf = B ℓ (2v) = 2 B ℓ v.",
+   "c": "Electromagnetic Induction",
+   "topic": "Dynamic & Rotational E.M.F. Generator",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q11 · p.16",
+   "conf": "high",
+   "type": "diagram",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q11"
+  },
+  {
+   "id": "ei-allen-ex2-012",
+   "no": 12,
+   "q": "Which of the following units denotes the dimensions $ML^2/Q^2$, where Q denotes the electric charge :-",
+   "o": [
+    "Weber",
+    "Wb/m$^2$",
+    "henry",
+    "H/m$^2$"
+   ],
+   "a": 3,
+   "s": "Henry = volt·second / ampere. Writing current as charge per time gives M L² / Q². Weber has an extra 1/time, so it does not fit.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q12 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-013",
+   "no": 13,
+   "q": "An inductor (L = 100 mH), a resistor (R = $100\\Omega$) and a battery (E = 100 V) are initially connected in series as shown in the figure. After a long time the battery is disconnected after short circuiting the points A and B. The current in the circuit 1 ms after the short circuit is :-",
+   "o": [
+    "1A",
+    "$1/e$ A",
+    "e A",
+    "0.1 A"
+   ],
+   "a": 2,
+   "s": "The steady current before disconnecting is 100/100 = 1 A. The time constant is L/R = 0.1 / 100 = 1 ms. After one time constant the current falls to 1/e A.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q13 · p.16",
+   "conf": "high",
+   "type": "diagram",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q13"
+  },
+  {
+   "id": "ei-allen-ex2-014",
+   "no": 14,
+   "q": "A short bar magnet passes at a steady speed right through a long solenoid. A galvanometer is connected across the solenoid. Which graph best represents the variation of the galvanometer deflection $\\theta$ with time :-",
+   "o": [
+    "Graph A",
+    "Graph B",
+    "Graph C",
+    "Graph D"
+   ],
+   "a": 1,
+   "s": "While the magnet enters, the flux rises and the deflection goes one way. It dies away while the magnet is inside, then reverses as the magnet leaves. So the graph is a positive hump followed by a negative hump.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q14 · p.16",
+   "conf": "high",
+   "type": "graph",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q14",
+   "optionImages": [
+    "electromagnetic-induction-allen-ex2-q14-opt-a",
+    "electromagnetic-induction-allen-ex2-q14-opt-b",
+    "electromagnetic-induction-allen-ex2-q14-opt-c",
+    "electromagnetic-induction-allen-ex2-q14-opt-d"
+   ]
+  },
+  {
+   "id": "ei-allen-ex2-015",
+   "no": 15,
+   "q": "Two coils of self inductances 2 mH and 8 mH are placed so close together that the effective flux in one coil is completely linked with the other. The mutual inductance between these coils is :-",
+   "o": [
+    "10 mH",
+    "6 mH",
+    "4 mH",
+    "16 mH"
+   ],
+   "a": 3,
+   "s": "With complete flux linkage, M = √(L1 L2) = √(2 × 8) = √16 = 4 mH.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise III · Q15 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-016",
+   "no": 16,
+   "q": "The primary and secondary coils of a transformer have 50 and 1500 turns respectively. If the magnetic flux $\\phi$ linked with the primary coil is given by $\\phi = \\phi_0 + 4t$, where $\\phi$ is in webers, t is time in seconds and $\\phi_0$ is a constant, the output voltage across the secondary coil is :",
+   "o": [
+    "30 volts",
+    "90 volts",
+    "120 volts",
+    "220 volts"
+   ],
+   "a": 3,
+   "s": "The primary emf is dφ/dt = 4 V, taking φ as the flux linked with the whole primary. Voltage scales with turns, so the secondary gives 4 × 1500 / 50 = 120 V. If φ were per turn the result would not match any choice, so this is slightly uncertain.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q16 · p.16",
+   "conf": "medium"
+  },
+  {
+   "id": "ei-allen-ex2-017",
+   "no": 17,
+   "q": "A transformer is used to light a 100 W and 110V lamp from a 220 V mains. If the main current is 0.5 amp, the efficiency of the transformer is approximately :-",
+   "o": [
+    "10%",
+    "30%",
+    "50%",
+    "90%"
+   ],
+   "a": 4,
+   "s": "Input power = 220 × 0.5 = 110 W and output power = 100 W. Efficiency = 100 / 110 ≈ 0.91, which is about 90%.",
+   "c": "Electromagnetic Induction",
+   "topic": "Mutual Induction, Transformer and Eddy Currents",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q17 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-018",
+   "no": 18,
+   "q": "A circular disc of radius 0.2 meter is placed in a uniform magnetic field of $\\frac{1}{\\pi}$ wb/m$^2$ in such way that its axis makes an angle of $60^\\circ$ with $\\vec{B}$. The magnetic flux linked with the disc is :-",
+   "o": [
+    "0.08 wb",
+    "0.01 wb",
+    "0.02 wb",
+    "0.06 wb"
+   ],
+   "a": 3,
+   "s": "Flux = B A cos60°, with A = π × 0.2² = 0.04π m². Flux = (1/π) × 0.04π × 0.5 = 0.02 Wb.",
+   "c": "Electromagnetic Induction",
+   "topic": "Magnetic Flux",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q18 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-019",
+   "no": 19,
+   "q": "A long solenoid has 500 turns. When a current of 2 ampere is passed through it, the resulting magneticflux linked with each turn of the solenoid is $4 \\times 10^{-3}$ wb. The self–inductance of the solenoid is :-",
+   "o": [
+    "1.0 henry",
+    "4.0 henry",
+    "2.5 henry",
+    "2.0 henry"
+   ],
+   "a": 1,
+   "s": "L = N φ / I = 500 × 4×10^-3 / 2 = 1 H.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise III · Q19 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-020",
+   "no": 20,
+   "q": "A rectangular, a square, a circular and an elliptical loop, all in the (x – y) plane, are moving out of a uniform magnetic field with a constant velocity, $\\vec{V} = v\\hat{i}$. The magnetic field is directed along the negative z axis direction. The induced emf, during the passage of these loops, out of the field region, will not remain constant for :-",
+   "o": [
+    "any of the four loops",
+    "the rectangular, circular and elliptical loops",
+    "the circular and the elliptical loops",
+    "only the elliptical loop"
+   ],
+   "a": 3,
+   "s": "For the rectangle and the square, the width leaving the field stays fixed, so the flux falls at a steady rate and the emf is constant. For the circle and the ellipse, the width leaving the field keeps changing, so the emf does not stay constant.",
+   "c": "Electromagnetic Induction",
+   "topic": "Dynamic & Rotational E.M.F. Generator",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q20 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-021",
+   "no": 21,
+   "q": "A conducting circular loop is placed in a uniform magnetic field 0.04 T with its plane perpendicular to the magnetic field. The radius of the loop starts shrinking at 2 mm/s. The induced emf in the loop when the radius is 2 cm is :-",
+   "o": [
+    "$1.6\\pi\\ \\mu$V",
+    "$3.2\\pi\\ \\mu$V",
+    "$4.8\\pi\\ \\mu$V",
+    "$0.8\\pi\\ \\mu$V"
+   ],
+   "a": 2,
+   "s": "emf = B × d(π r²)/dt = B × 2π r × (dr/dt) = 0.04 × 2π × 0.02 × 0.002 = 3.2π × 10^-6 V = 3.2π µV.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q21 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-022",
+   "no": 22,
+   "q": "A conducting circular loop is placed in a uniform magnetic field, B = .025 T with its plane perpendicular to the loop. The radius of the loop is made to shrink at a constant rate of 1 mm s$^{-1}$. The induced e.m.f. when the radius is 2 cm, is :-",
+   "o": [
+    "2 $\\mu$V",
+    "$2\\pi\\mu$V",
+    "$\\pi\\mu$V",
+    "$\\frac{\\pi}{2}\\ \\mu$V"
+   ],
+   "a": 3,
+   "s": "emf = B × 2π r × (dr/dt) = 0.025 × 2π × 0.02 × 0.001 = π × 10^-6 V = π µV.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q22 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-023",
+   "no": 23,
+   "q": "A coil of resistance $400\\Omega$ is placed in a magnetic field. If the magnetic flux $\\phi$(Wb) linked with the coil varies with time t (sec) as $\\phi = 50t^2 + 4$. The current in the coil at t = 2 sec is :",
+   "o": [
+    "2A",
+    "1A",
+    "0.5A",
+    "0.1A"
+   ],
+   "a": 3,
+   "s": "emf = dφ/dt = 100 t = 200 V at t = 2 s. Current = emf / R = 200 / 400 = 0.5 A.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q23 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "ei-allen-ex2-024",
+   "no": 24,
+   "q": "The current (I) in the inductance is varying with time according to the plot shown in figure. Which one of the following is the correct variation of voltage with time in the coil ?",
+   "o": [
+    "Graph A",
+    "Graph B",
+    "Graph C",
+    "Graph D"
+   ],
+   "a": 2,
+   "s": "Voltage across the coil = L × slope of the current. The current rises at a steady rate for the first half and falls at a steady rate after. So the voltage is a square wave, one steady level then the opposite level.",
+   "c": "Electromagnetic Induction",
+   "topic": "Self Induction and L–R DC Circuit",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise III · Q24 · p.17",
+   "conf": "high",
+   "type": "graph",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q24",
+   "optionImages": [
+    "electromagnetic-induction-allen-ex2-q24-opt-a",
+    "electromagnetic-induction-allen-ex2-q24-opt-b",
+    "electromagnetic-induction-allen-ex2-q24-opt-c",
+    "electromagnetic-induction-allen-ex2-q24-opt-d"
+   ]
+  },
+  {
+   "id": "ei-allen-ex2-025",
+   "no": 25,
+   "q": "In a coil of resistance 10 $\\Omega$, the induced current developed by changing magnetic flux through it, is shown in figure as a function of time. The magnitude of change in flux through the coil in Weber is :-",
+   "o": [
+    "6",
+    "4",
+    "8",
+    "2"
+   ],
+   "a": 4,
+   "s": "Change in flux = R × area under the current-time graph. The area is ½ × 4 × 0.1 = 0.2 A·s. So the change in flux = 10 × 0.2 = 2 Wb.",
+   "c": "Electromagnetic Induction",
+   "topic": "Faraday Law & Lenz's Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise III · Q25 · p.17",
+   "conf": "high",
+   "type": "graph",
+   "needsImage": true,
+   "img": "electromagnetic-induction-allen-ex2-q25"
+  },
+  {
+   "id": "ei-allen-ex2-026",
+   "no": 26,
+   "q": "A wire loop is rotated in magnetic field. The frequency of change of direction of the induced e.m.f. is :",
+   "o": [
+    "Six times per revolution",
+    "Once per revolution",
+    "twice per revolution",
+    "four times per revolution"
+   ],
+   "a": 3,
+   "s": "The emf follows a sine wave, which changes sign twice in each full turn. So the direction reverses twice per revolution.",
+   "c": "Electromagnetic Induction",
+   "topic": "Dynamic & Rotational E.M.F. Generator",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise III · Q26 · p.18",
+   "conf": "high"
+  }
+ ]
+}
