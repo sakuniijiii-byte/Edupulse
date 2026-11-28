@@ -1,0 +1,728 @@
+{
+ "sourceId": "allen",
+ "sourceLabel": "Allen",
+ "exercise": "ex2",
+ "exerciseLabel": "NEET / AIIMS Objective",
+ "chapter": "Chemical Thermodynamics",
+ "subject": "Chemistry",
+ "questions": [
+  {
+   "id": "ct-allen-ex2-001",
+   "no": 1,
+   "q": "Consider the reaction : N₂ + 3H₂ → 2NH₃ carried out at constant temperature and pressure. If ΔH and ΔU are the enthalpy and internal energy changes for the reaction, which of the following expressions is true ?",
+   "o": [
+    "ΔH < ΔU",
+    "ΔH > ΔU",
+    "ΔH = 0",
+    "ΔH = ΔU"
+   ],
+   "a": 1,
+   "s": "Gas moles fall from 4 to 2, so Δng = –2. ΔH = ΔU + Δng·RT is then smaller than ΔU.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q1 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-002",
+   "no": 2,
+   "q": "For an ideal gas in a reversible process at T = 300K, the volume is increased from V_i = 1L to V_f = 10L. Calculate ΔH if the process is isothermal -",
+   "o": [
+    "11.47 kJ",
+    "4.98 kJ",
+    "0",
+    "–11.47 kJ"
+   ],
+   "a": 3,
+   "s": "For an ideal gas, H depends only on temperature. In an isothermal process T is constant, so ΔH = 0. The value 11.47 kJ is the size of the work, not ΔH.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q2 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-003",
+   "no": 3,
+   "q": "A piston filled with 0.04 mol of an ideal gas expands reversibly from 50.0 mL to 375 mL at a constant temperature of 37.0°C. As it does so, it absorbs 208 J of heat. The values of q and w for the process will be :-\n(R = 8.314 J mol⁻¹ K⁻¹) (ln7.5 = 2.01)",
+   "o": [
+    "q = + 208 J, w = – 208 J",
+    "q = – 208 J, w = – 208 J",
+    "q = – 208 J, w = + 208 J",
+    "q = + 208 J, w = + 208 J"
+   ],
+   "a": 1,
+   "s": "Heat absorbed means q = +208 J. For an isothermal ideal gas ΔU = 0, so w = –q = –208 J. Check: w = –nRT ln7.5 = –0.04 × 8.314 × 310 × 2.01 ≈ –207 J.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q3 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-004",
+   "no": 4,
+   "q": "The entropy change involved in the isothermal reversible expansion of 2 moles of an ideal gas from a volume of 10 dm³ to a volume of 100 dm³ at 27°C is :-",
+   "o": [
+    "32.3 J mol⁻¹ K⁻¹",
+    "42.3 J mol⁻¹ K⁻¹",
+    "38.3 J mol⁻¹ K⁻¹",
+    "35.8 J mol⁻¹ K⁻¹"
+   ],
+   "a": 3,
+   "s": "ΔS = 2.303 nR log(V₂/V₁) = 2.303 × 2 × 8.314 × log 10 = 38.3 J/K. Entropy rises because the gas gets more space.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q4 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-005",
+   "no": 5,
+   "q": "For the process H₂O(ℓ) (1 bar, 373K) → H₂O(g) (1 bar, 373K), the correct set of thermodynamic parameters is :",
+   "o": [
+    "ΔG = 0, ΔS = +ve",
+    "ΔG = 0, ΔS = –ve",
+    "ΔG = +ve, ΔS = 0",
+    "ΔG = –ve, ΔS = +ve"
+   ],
+   "a": 1,
+   "s": "At 373 K and 1 bar, water and steam are at equilibrium, so ΔG = 0. A liquid becomes a gas, so ΔS is positive.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q5 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-006",
+   "no": 6,
+   "q": "Which of the following pairs of a chemical reaction is certain to result in a spontaneous reaction.?",
+   "o": [
+    "endothermic and decreasing disorder",
+    "exothermic and increasing disorder",
+    "endothermic and increasing disorder",
+    "exothermic and decreasing disorder"
+   ],
+   "a": 2,
+   "s": "ΔG = ΔH – TΔS. A reaction that is exothermic (ΔH negative) with increasing disorder (ΔS positive) has a negative ΔG at all temperatures.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q6 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-007",
+   "no": 7,
+   "q": "The conversion A to B is carried out by the following path :\nGiven : ΔS(A → C) = 50 e.u., ΔS(C → D) = 30 e.u., ΔS(B → D) = 20 e.u.\nwhere e.u. is entropy unit then ΔS(A → B) is",
+   "o": [
+    "+ 100 e.u.",
+    "+ 60 e.u.",
+    "– 100 e.u.",
+    "– 60 e.u."
+   ],
+   "a": 2,
+   "s": "Entropy is a state function. Going A → C → D gives 50 + 30 = 80. D → B is the reverse of B → D, so it is –20. ΔS(A → B) = 80 – 20 = +60 e.u.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q7 · p.18",
+   "conf": "high",
+   "type": "diagram",
+   "needsImage": true,
+   "img": "chemical-thermodynamics-allen-ex2-q7"
+  },
+  {
+   "id": "ct-allen-ex2-008",
+   "no": 8,
+   "q": "In a fuel cell methanol is used as fuel and oxygen gas is used as an oxidizer. The reaction is\nCH₃OH(ℓ) + 3/2 O₂(g) → CO₂(g) + 2H₂O(ℓ)\nAt 298 K standard Gibb's energies of formation for CH₃OH(ℓ), H₂O(ℓ) and CO₂(g) are –166.2, –237.2 and –394.4 kJ mol⁻¹ respectively. If standard enthalpy of combustion of methanol is –726 kJ mol⁻¹, efficiency of the fuel cell will be",
+   "o": [
+    "90%",
+    "97%",
+    "80%",
+    "87%"
+   ],
+   "a": 2,
+   "s": "ΔG = [–394.4 + 2(–237.2)] – (–166.2) = –702.6 kJ. Efficiency = ΔG/ΔH = 702.6 / 726 = 0.968, about 97%.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q8 · p.18",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-009",
+   "no": 9,
+   "q": "Identify the correct statement regarding a spontaneous process :-",
+   "o": [
+    "For a spontaneous process in an isolate system, the change in total entropy is positive",
+    "Endothermic processes are never spontaneous",
+    "Exothermic processes are always spontaneous",
+    "Lowering of energy in the reaction process is the only criterion for spontaneity"
+   ],
+   "a": 1,
+   "s": "By the second law, a spontaneous change in an isolated system raises the entropy. Endothermic processes can be spontaneous when ΔS is large and T is high, and exothermic ones need not be. Energy lowering is not the only test.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q9 · p.18",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "ct-allen-ex2-010",
+   "no": 10,
+   "q": "Standard entropy of X₂, Y₂ and XY₃ are 60, 40 and 50 JK⁻¹ mol⁻¹, respectively. For the reaction,\n½X₂ + 3/2 Y₂ → XY₃, ΔH = –50 kJ, to be at equilibrium, the temperature will be",
+   "o": [
+    "1250 K",
+    "500 K",
+    "750 K",
+    "1000 K"
+   ],
+   "a": 1,
+   "s": "ΔS = 50 – (½ × 60 + 3/2 × 40) = 50 – 90 = –40 J/K. At equilibrium T = ΔH/ΔS = –50,000 / –40 = 1250 K.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q10 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-011",
+   "no": 11,
+   "q": "Consider the reaction :\n4NO₂(g) + O₂(g) → 2N₂O₅(g), Δ_rH = –111 kJ.\nIf N₂O₅(s) is formed instead of N₂O₅(g) in the above reaction, the Δ_rH value will be :-\n(given, ΔH° of sublimation for N₂O₅ is 54 kJ mol⁻¹)",
+   "o": [
+    "–165 kJ",
+    "+54 kJ",
+    "+219 kJ",
+    "–219 kJ"
+   ],
+   "a": 4,
+   "s": "Making solid instead of gas also releases the heat of condensation of 2 mol N₂O₅, which is 2 × 54 = 108 kJ more. ΔH = –111 – 108 = –219 kJ.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q11 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-012",
+   "no": 12,
+   "q": "For complete combustion of ethanol,\nC₂H₅OH(ℓ) + 3O₂(g) → 2CO₂(g) + 3H₂O(ℓ), the amount of heat produced as measured in bomb calorimeter, is 1364.47 kJ mol⁻¹ at 25ºC. Assuming ideality the Enthalpy of combustion, Δ_cH, for the reaction will be :-\n(R = 8.314 kJ mol⁻¹)",
+   "o": [
+    "– 1460.50 kJ mol⁻¹",
+    "– 1350.50 kJ mol⁻¹",
+    "– 1366.95 kJ mol⁻¹",
+    "– 1361.95 kJ mol⁻¹"
+   ],
+   "a": 3,
+   "s": "The bomb calorimeter gives ΔU = –1364.47 kJ. Δng = 2 – 3 = –1. ΔH = ΔU + Δng·RT = –1364.47 – 8.314 × 10⁻³ × 298 = –1364.47 – 2.48 = –1366.95 kJ/mol.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q12 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-013",
+   "no": 13,
+   "q": "The standard enthalpy of formation (Δ_fH°) at 298K for methane, CH₄(g), is –74.8 kJ mol⁻¹. The additional information required to determine the average energy for C–H bond formation would be:-",
+   "o": [
+    "Latent heat of vapourization of methane",
+    "The first four ionization energies of carbon and electron gain enthalpy of hydrogen",
+    "The dissociation energy of hydrogen molecule H₂",
+    "The dissociation energy of H₂ and enthalpy of sublimation of carbon"
+   ],
+   "a": 4,
+   "s": "To find the C–H bond energy you need gaseous C and H atoms. So you need the enthalpy of sublimation of carbon (solid to gaseous atoms) and the dissociation energy of H₂ (to make H atoms).",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q13 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-014",
+   "no": 14,
+   "q": "The incorrect expression among the following is :-",
+   "o": [
+    "K = e^(–ΔG°/RT)",
+    "ΔG_system / ΔS_total = – T",
+    "In isothermal process, W_reversible = – nRT ln(V_f/V_i)",
+    "lnK = (ΔH° – TΔS°) / RT"
+   ],
+   "a": 4,
+   "s": "Since ΔG° = ΔH° – TΔS° = –RT ln K, the correct form is ln K = –(ΔH° – TΔS°)/RT. The version without the minus sign is the wrong one.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q14 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-015",
+   "no": 15,
+   "q": "On the basis of the following thermochemical data : [ΔH_f°(H⁺(aq)) = 0]\nH₂O(ℓ) → H⁺(aq) + OH⁻(aq) ; ΔH = 57.32 kJ\nH₂(g) + ½O₂(g) → H₂O(ℓ) ; ΔH = –286.20 kJ\nThe value of enthalpy of formation of OH⁻ ion at 25°C is :-",
+   "o": [
+    "+228.88 kJ",
+    "–343.52 kJ",
+    "–22.88 kJ",
+    "–228.88 kJ"
+   ],
+   "a": 4,
+   "s": "Add the two reactions: H₂ + ½O₂ → H⁺ + OH⁻ with ΔH = 57.32 – 286.20 = –228.88 kJ. Since ΔHf(H⁺) = 0 and H₂, O₂ are elements, this value is ΔHf of OH⁻.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q15 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-016",
+   "no": 16,
+   "q": "Identify the correct statement for change of Gibbs energy for a system (ΔG_system) at constant temperature and pressure.",
+   "o": [
+    "If ΔG_system > 0, the process is spontaneous.",
+    "If ΔG_system = 0, the system has attained equilibrium.",
+    "If ΔG_system = 0, the system is still moving in a particular direction.",
+    "If ΔG_system < 0, the process is not spontaneous."
+   ],
+   "a": 2,
+   "s": "ΔG < 0 means spontaneous and ΔG > 0 means non-spontaneous. ΔG = 0 means no net change, so the system is at equilibrium.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q16 · p.19",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "ct-allen-ex2-017",
+   "no": 17,
+   "q": "Assume each reaction is carried out in an open container. For which reaction will ΔH = ΔE ?",
+   "o": [
+    "H₂(g) + Br₂(g) → 2HBr(g)",
+    "C(s) + 2H₂O(g) → 2H₂(g) + CO₂(g)",
+    "PCl₅(g) → PCl₃(g) + Cl₂(g)",
+    "2CO(g) + O₂(g) → 2CO₂(g)"
+   ],
+   "a": 1,
+   "s": "ΔH = ΔE only if Δng = 0. H₂ + Br₂ → 2HBr has 2 gas moles on each side. The other three change the number of gas moles.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q17 · p.19",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-018",
+   "no": 18,
+   "q": "The enthalpy and entropy change for reaction\nBr₂(ℓ) + Cl₂(g) → 2BrCl(g) are 30 kJ mol⁻¹ and 105 JK⁻¹ mol⁻¹ respectively. The temperature at which the reaction will be in equilibrium is",
+   "o": [
+    "285.7 K",
+    "273 K",
+    "450 K",
+    "300 K"
+   ],
+   "a": 1,
+   "s": "At equilibrium T = ΔH/ΔS = 30,000 / 105 = 285.7 K.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q18 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-019",
+   "no": 19,
+   "q": "Consider the following reactions :\n(a) H⁺(aq) + OH⁻(aq) = H₂O(l), ΔH = –X₁ kJ mol⁻¹\n(b) H₂(g) + ½O₂(g) = H₂O(l), ΔH = –X₂ kJ mol⁻¹\n(c) CO₂(g) + H₂(g) = CO(g) + H₂O(l) – X₃ kJ mol⁻¹\n(d) C₂H₂(g) + 5/2 O₂(g) = 2CO₂(g) + H₂O(l) + X₄ kJ mol⁻¹\nEnthalpy of formation of H₂O(l) is :",
+   "o": [
+    "+X₁ kJ mol⁻¹",
+    "–X₂ kJ mol⁻¹",
+    "+X₃ kJ mol⁻¹",
+    "–X₄ kJ mol⁻¹"
+   ],
+   "a": 2,
+   "s": "Formation of water means making H₂O(l) from its elements, H₂ and O₂. That is reaction (b), so the enthalpy of formation is –X₂ kJ/mol.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q19 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-020",
+   "no": 20,
+   "q": "Given that bond enthalpies of H–H and Cl–Cl are 430 kJ mol⁻¹ and 240 kJ mol⁻¹ respectively and Δ_fH for HCl is –90 kJ mol⁻¹. Bond enthalpy of HCl is :",
+   "o": [
+    "245 kJ mol⁻¹",
+    "290 kJ mol⁻¹",
+    "380 kJ mol⁻¹",
+    "425 kJ mol⁻¹"
+   ],
+   "a": 4,
+   "s": "For ½H₂ + ½Cl₂ → HCl: –90 = ½(430) + ½(240) – x = 335 – x. So x = 425 kJ/mol.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q20 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-021",
+   "no": 21,
+   "q": "For the gas phase reaction,\nPCl₅(g) ⇌ PCl₃(g) + Cl₂(g)\nWhich of the following conditions are correct ?",
+   "o": [
+    "ΔH < 0 and ΔS < 0",
+    "ΔH > 0 and ΔS < 0",
+    "ΔH = 0 and ΔS < 0",
+    "ΔH > 0 and ΔS > 0"
+   ],
+   "a": 4,
+   "s": "Breaking P–Cl bonds takes energy, so ΔH > 0. One gas molecule becomes two, so disorder rises and ΔS > 0.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q21 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-022",
+   "no": 22,
+   "q": "Which of the following does not depends on path?\n(I) q + w\n(II) q\n(III) w\n(IV) H–TS",
+   "o": [
+    "(I),(II) and (III)",
+    "(II) and (III)",
+    "(I) and (IV)",
+    "(II), (III) and (IV)"
+   ],
+   "a": 3,
+   "s": "q + w equals ΔU and H – TS is the Gibbs energy G; both are state functions, so they do not depend on path. Heat (q) and work (w) alone do depend on path. So (I) and (IV) are the answer.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q22 · p.20",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "ct-allen-ex2-023",
+   "no": 23,
+   "q": "The values of ΔH and ΔS for the reaction,\nC(graphite) + CO₂(g) → 2CO(g) are 170 kJ and 170 JK⁻¹, respectively. This reaction will be spontaneous at :-",
+   "o": [
+    "510 K",
+    "710 K",
+    "910 K",
+    "1110 K"
+   ],
+   "a": 4,
+   "s": "A reaction is spontaneous when T > ΔH/ΔS = 170,000 / 170 = 1000 K. Only 1110 K is above that.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q23 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-024",
+   "no": 24,
+   "q": "For vaporization of water at 1 atmospheric pressure, the values of ΔH and ΔS are 40.63 kJ mol⁻¹ and 108.8 JK⁻¹ mol⁻¹, respectively. The temperature when Gibbs energy change (ΔG) for this transformation will be zero, is :-",
+   "o": [
+    "393.4 K",
+    "373.4 K",
+    "293.4 K",
+    "273.4 K"
+   ],
+   "a": 2,
+   "s": "ΔG = 0 at T = ΔH/ΔS = 40,630 / 108.8 = 373.4 K.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q24 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-025",
+   "no": 25,
+   "q": "Three moles of an ideal gas expanded spontaneously into vacuum. The work done will be :-",
+   "o": [
+    "3 Joule",
+    "9 Joule",
+    "Zero",
+    "Infinite"
+   ],
+   "a": 3,
+   "s": "Into a vacuum there is no opposing pressure, so w = –P_ext·ΔV = 0.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q25 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-026",
+   "no": 26,
+   "q": "The following two reactions are known :\nFe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g) ; ΔH = –26.8 kJ\nFeO(s) + CO(g) → Fe(s) + CO₂(g) ; ΔH = –16.5 kJ\nCorrect target equation is\nFe₂O₃(s) + CO(g) → 2FeO(s) + CO₂(g), ΔH = ?",
+   "o": [
+    "–43.3 kJ",
+    "–10.3 kJ",
+    "+ 6.2 kJ",
+    "+ 10.3 kJ"
+   ],
+   "a": 3,
+   "s": "Take the first equation and subtract 2 × the second: ΔH = –26.8 – 2(–16.5) = –26.8 + 33.0 = +6.2 kJ.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q26 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-027",
+   "no": 27,
+   "q": "Which of the following correct option for free expansion of an ideal gas under adiabatic condition ?",
+   "o": [
+    "q = 0, ΔT ≠ 0, w = 0",
+    "q ≠ 0, ΔT = 0, w = 0",
+    "q = 0, ΔT = 0, w = 0",
+    "q = 0, ΔT < 0, w ≠ 0"
+   ],
+   "a": 3,
+   "s": "Free expansion has P_ext = 0, so w = 0. Adiabatic means q = 0. So ΔU = 0, and for an ideal gas that means ΔT = 0.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q27 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-028",
+   "no": 28,
+   "q": "Standard enthalpy of vapourisation Δ_vapH^Θ for water at 100°C is 40.66 kJ mol⁻¹. The internal energy of vaporisation of water at 100°C (in kJ mol⁻¹) is",
+   "o": [
+    "+43.76",
+    "+40.66",
+    "+37.56",
+    "–43.76"
+   ],
+   "a": 3,
+   "s": "ΔU = ΔH – Δng·RT with Δng = +1. ΔU = 40.66 – 8.314 × 373 / 1000 = 40.66 – 3.10 = 37.56 kJ/mol.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q28 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-029",
+   "no": 29,
+   "q": "The enthalpy of fusion of ice is 1.435 kCal mol⁻¹. The molar entropy change for the melting of ice at 0°C is:",
+   "o": [
+    "5.260 Cal mol⁻¹ K⁻¹",
+    "0.526 Cal mol⁻¹ K⁻¹",
+    "10.52 Cal mol⁻¹ K⁻¹",
+    "21.04 Cal mol⁻¹ K⁻¹"
+   ],
+   "a": 1,
+   "s": "At the melting point ΔS = ΔH/T = 1435 cal / 273 K = 5.26 cal/K/mol.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q29 · p.20",
+   "conf": "high"
+  },
+  {
+   "id": "ct-allen-ex2-030",
+   "no": 30,
+   "q": "Match the following :",
+   "o": [
+    "A → P ; B → R ; C → S ; D → Q",
+    "A → P ; B → Q ; C → S ; D → R",
+    "A → R ; B → S ; C → P ; D → Q",
+    "A → S ; B → Q ; C → R ; D → P"
+   ],
+   "a": 1,
+   "s": "Specific heat is intensive (A–P); free expansion has P_ext = 0 (B–R); entropy of fusion is always positive (C–S); combustion is exothermic (D–Q).",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q30 · p.21",
+   "conf": "high",
+   "lockOrder": true,
+   "table": {
+    "headers": [
+     "Column-A",
+     "Column-B"
+    ],
+    "rows": [
+     [
+      "(A) Intensive property",
+      "(P) Specific heat"
+     ],
+     [
+      "(B) Free expansion",
+      "(Q) Is exothermic"
+     ],
+     [
+      "(C) Entropy of fusion",
+      "(R) Pext = 0"
+     ],
+     [
+      "(D) Combustion reaction",
+      "(S) Is always positive"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ct-allen-ex2-031",
+   "no": 31,
+   "q": "Match the following :",
+   "o": [
+    "A → P ; B → S ; C → R ; D → Q",
+    "A → R ; B → S ; C → P ; D → Q",
+    "A → S ; B → P ; C → Q ; D → R",
+    "A → Q ; B → S ; C → P ; D → S"
+   ],
+   "a": 2,
+   "s": "Heat is a path function (A–R); ΔU = w when q = 0, in an adiabatic process (B–S); q = P_ext(V₂ – V₁) in isothermal irreversible expansion (C–P); w = 0 in vacuum (D–Q).",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q31 · p.21",
+   "conf": "high",
+   "lockOrder": true,
+   "table": {
+    "headers": [
+     "Column-A",
+     "Column-B"
+    ],
+    "rows": [
+     [
+      "(A) Heat",
+      "(P) In isothermal irreversible process"
+     ],
+     [
+      "(B) ΔU = w",
+      "(Q) In vacuum"
+     ],
+     [
+      "(C) q = Pext (V₂ – V₁)",
+      "(R) Path function"
+     ],
+     [
+      "(D) w = 0",
+      "(S) In adiabatic process"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ct-allen-ex2-032",
+   "no": 32,
+   "q": "Statement-I : The enthalpy of formation of all elements in standard states are zero.\nStatement-II : Formation reaction is always exothermic.",
+   "o": [
+    "Both statement-I and statement-II are correct",
+    "Both statement-I and Statement-II are incorrect",
+    "Statement-I is incorrect and statement-II is correct",
+    "Statement-I is correct and statement-II is incorrect"
+   ],
+   "a": 4,
+   "s": "Statement-I is true: by definition ΔHf of an element in its standard state is zero. Statement-II is false: some formation reactions are endothermic, such as those of NO and C₂H₂. So I is correct and II is incorrect.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q32 · p.21",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "ct-allen-ex2-033",
+   "no": 33,
+   "q": "Statement-I : For a spontaneous change, total entropy change is positive.\nStatement-II : Entropy of vapourisation is always positive.",
+   "o": [
+    "Both statement-I and statement-II are correct",
+    "Both statement-I and Statement-II are incorrect",
+    "Statement-I is incorrect and statement-II is correct",
+    "Statement-I is correct and statement-II is incorrect"
+   ],
+   "a": 1,
+   "s": "Statement-I is the second law, so it is true. Statement-II is also true, because a liquid turning into a gas always gains disorder. So both are correct.",
+   "c": "Chemical Thermodynamics",
+   "topic": "Analytical Questions",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q33 · p.21",
+   "conf": "high",
+   "lockOrder": true
+  }
+ ]
+}
