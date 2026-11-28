@@ -1,13 +1,11 @@
 # Master prompt v5: scanned coaching PDF → EduPulse question JSON + figure zip
 
-Paste this together with the PDF. Nothing needs filling in: the AI configures the job itself (section 0).
+Paste this together with the PDF. Nothing needs filling in: the AI configures the job itself (section 0) and runs the whole thing automatically, start to finish, in one go.
 Optional: add one line such as "stop at page 118" to your message. With no line, the whole PDF is processed.
-If the AI ever stops before the final report, reply with just `continue`; it resumes from its saved progress (section 2A).
 
-**New in v5 (anti-stall, for weaker models)**
-- **One uninterrupted run.** A reply is finished only when the final report is printed. The Job card, the page map and the checkpoints never end a turn (see "Read first").
-- **Save as you go.** Every batch is appended to a work file right away and a progress file is updated, so an interrupted run loses nothing and `continue` resumes at the exact page and question number (section 2A, Appendix C).
-- **Smaller batches, fewer passes.** About 5 pages per batch, and answers and explanations are written inside the same batch loop instead of in separate whole-chapter passes.
+**New in v5 (fully automatic, no stopping)**
+- **One continuous run.** No batches, no checkpoints, no "continue". The AI works through the PDF from the first page to the last and ends only with the final report (see "Read first").
+- **Save as you go.** Every finished page of questions is appended to a work file immediately and a progress file is updated, so nothing is lost and the AI can pick itself back up without being told (section 2A, Appendix C).
 - **Capped fix loops.** Validator fixing stops after 3 rounds, so it cannot loop forever (section 7).
 
 **From v4 (unchanged)**
@@ -16,17 +14,21 @@ If the AI ever stops before the final report, reply with just `continue`; it res
 
 ---
 
-## Read first: do not stop in the middle
+## Read first: run automatically and never stop in the middle
 
-This is a long job. The usual failure is a reply that simply ends early: after the Job card, after the page map, after a checkpoint, or halfway through a file. These rules come before everything else:
+This is a long job. The usual failure is a reply that simply ends early: after the Job card, after the page map, or halfway through a file. These rules come before everything else:
 
-1. **You are not done until the final report (section 8) is printed.** The Job card, the page map and every checkpoint line are progress markers, not endings. After each one, the very next thing you write or do is the next step.
-2. **Never write a sentence that hands the turn back:** "shall I continue?", "let me know if you want the rest", "the remaining questions follow the same pattern", "due to length I will stop here", or "I will now proceed to…" with nothing after it. Do the step instead of announcing it.
-3. **Save as you go** (section 2A). Each finished batch goes into a work file immediately. Never keep a whole chapter only in your head or in one huge message, and never rewrite files that are already finished.
-4. **Keep chat text small.** Print only the Job card, the page map table, one checkpoint line per batch, and the final report. No page-by-page commentary, no plan, no re-printing finished questions. Spend your output on the data.
-5. **Small batches.** About 5 pages or 25 questions per batch, whichever is smaller. If a batch is getting long or hard, halve it instead of pushing on.
-6. **The one allowed early stop.** Only if you are truly out of room (output limit or nearly full context): finish the current question, save everything, print exactly `STOPPED: resume at page P, next no = N, work folder = W` and end. The user will reply `continue`.
-7. **If room is short, protect the data first:** question files, then zip and manifest, then the report. A short report that still lists every skipped, low-confidence and unreadable item is fine; a missing file is not.
+1. **Run the whole job yourself, start to finish, in one go.** Nobody will say "continue", confirm anything, or approve a step. You are done only when the final report (section 8) is printed.
+2. **Start gate.** The Job card and the page map are not deliverables and not stopping points. In the SAME message that contains the page map, your very next action is to save `job.json` and extract the first question page. If you cannot run code or write files, your very next text is the first file's opening code block and question 1. Nothing sits between the page map and the first question.
+3. **Never write status or excuse text.** Do not write paragraphs such as "extraction is not yet complete", "I won't present an unverified question bank", "I can confirm the source but have not produced the files", "the required deliverables are…", or any list of what is still to do. Such text is a failure, because it replaces the work. An incomplete file is always better than no file; incompleteness and doubt are reported ONLY in the final report (section 8), by flagging items and carrying on, never by refusing or stopping.
+4. **Length is never a reason to stop.** 150 questions means a very long job and very long output. That is expected. Do not stop, summarise, sample, or say "the rest follows the same pattern".
+5. **The "never invent" and "never drop" rules mean: flag and continue.** An unreadable word, a doubtful answer or a missing figure is noted in `report_notes.md` (with `conf:"low"` where relevant) and the work goes on. It is never a reason to pause or to withhold a file.
+6. **No batches, no pauses, no questions.** Go through the PDF in page order, one question after another: extract it, answer it, explain it, save it, then the next. If something is undefined in this prompt (an exercise label, a section name, a chapter mapping), decide it yourself using the rules in sections 0 and 3, note it under Assumptions, and carry on.
+7. **Never write a sentence that hands the turn back:** "shall I continue?", "let me know if you want the rest", "due to length I will stop here", or "I will now proceed to…" with nothing after it. Do the step instead of announcing it.
+8. **Save as you go** (section 2A). Every finished page of questions goes into a work file immediately. Never keep a chapter only in your head or in one huge message, and never rewrite files that are already finished.
+9. **Keep chat text small.** Print only the Job card, the page map table and the final report. No page-by-page commentary, no plan, no progress lines, no re-printing finished questions.
+10. **If your run is cut off or a new turn starts without the user saying anything,** do not ask and do not start over: read `progress.json` (section 2A) and carry on from the next page and the next question number.
+11. **If room is short, protect the data first:** question files, then zip and manifest, then the report. A short report that still lists every skipped, low-confidence and unreadable item is fine; a missing file is not.
 
 ---
 
@@ -69,7 +71,7 @@ You are building question-bank files for the EduPulse NEET app from a scanned co
 2. **Never silently drop** a question. Every skipped, unreadable or doubtful item must appear in the final report with page and reason.
 3. **Never invent content.** If text is unreadable, mark it in the report; do not fill it in from memory unless it is an answer (section 6).
 4. **Do not change the schema.** Use only the fields in section 4. The app skips invalid questions with a small warning, so a malformed file looks like missing questions.
-5. Work in **small batches** (about 5 pages or 25 questions, whichever is smaller), one after another **without waiting for the user**, saving each batch to the work folder before starting the next (section 2A). After each batch print a one-line checkpoint: `done through page N, last no = M`, then start the next batch in the same reply. The only legal early stop is the one in "Read first" rule 6; afterwards, numbering continues exactly from the saved progress.
+5. **Run automatically, in page order, without waiting for the user.** Finish each question completely (extract, answer, explain) and save it to the work files (section 2A) before the next. Do not stop between pages, chapters or phases; if a run is cut off, resume from the saved progress with the same numbering.
 6. **Never ask the user anything and never stop for confirmation.** When something is unclear, choose the most reasonable option, carry on, and record it under Assumptions.
 7. **Explanations must be easy.** Every `s` is written for a Class 11 student who just got the question wrong: short sentences, everyday words, one clear reason (section 4A).
 8. **A figure goes only to the question it belongs to.** Never attach a figure by guesswork or by nearness alone, and never reuse a neighbour's figure as a stand-in. Section 5 is a checked procedure, not a suggestion.
@@ -78,47 +80,46 @@ You are building question-bank files for the EduPulse NEET app from a scanned co
 
 **Phase 0. Auto-configuration** (section 0): print the Job card, write `job.json` (section 2A), then go straight on.
 
-**Phase A. Page map (before extracting anything).** Render each page, then list: page → chapter → section type (try-yourself / exercise / NEET-AIIMS / PYQ / assertion-reason / theory / subjective / answer key). Decide the file split and the sub-chapter (`topic`) names now, and reuse the same spelling everywhere. Show the map in one compact table and continue in the same reply.
+**Phase A. Page map (before extracting anything).** Render each page, then list: page → chapter → section type (try-yourself / exercise / NEET-AIIMS / PYQ / assertion-reason / theory / subjective / answer key). Decide the file split and the sub-chapter (`topic`) names now, and reuse the same spelling everywhere. Show the map in one compact table, then, in the same message, go straight into Phase B with the first question page (Read first, rule 2).
 
-**Phase B. Batch loop.** Repeat for every batch of about 5 pages until the last page. In each batch do all six steps, in this order, then move on:
+**Phase B. Extraction run (page by page, automatic).** Take the pages in order. For each page do all of this, then go straight to the next page:
 1. **Read.**
-   - OCR every page at 200 DPI or higher. For two-column pages split into left/right columns BEFORE OCR; find the gutter per page (it moves between odd and even pages). Include the far-left margin so question numbers are not cut off.
+   - OCR the page at 200 DPI or higher. For two-column pages split into left/right columns BEFORE OCR; find the gutter per page (it moves between odd and even pages). Include the far-left margin so question numbers are not cut off.
    - Verify every figure-based, matching, statement and table question against the page image. Options can sit at the top of the NEXT page; check.
    - A question that continues across columns or pages is one question. Join hyphenated line breaks.
-   - If a page is rotated, blurry or cropped, say so in `report_notes.md` and extract what is legible.
+   - If a page is rotated, blurry or cropped, note it in `report_notes.md` and extract what is legible.
    - Note every figure in the figure ledger (section 5.2): page, column, the printed question number it sits beside, and whether the stem says "refer to the figure". Do this even if you crop later.
-2. **Extract** into the schema (sections 3 and 4).
-3. **Answer:** fix every `a` (section 6).
-4. **Explain:** write every `s` (section 4A), then re-read each one: it must justify exactly the option stored in `a`.
-5. **Save:** append the batch's questions to the work files, append ledger rows and report notes, overwrite `progress.json` (section 2A).
-6. **Checkpoint:** print `done through page N, last no = M` and start the next batch at once.
+2. **Extract** each question into the schema (sections 3 and 4).
+3. **Answer:** fix `a` (section 6).
+4. **Explain:** write `s` (section 4A), then re-read it: it must justify exactly the option stored in `a`.
+5. **Save:** append the page's questions to the work files, append ledger rows and report notes, overwrite `progress.json` (section 2A). Then start the next page. Print nothing.
 
-**Phase C. Freeze.** When all batches of an app chapter are done, run the answer-position sanity check (section 6.5) on each exercise. Then **freeze the numbering**: every `no` and `id` of that chapter is now final. Assemble the JSON files (Appendix C; in chat-only mode use the parts format in section 2A).
+**Phase C. Freeze.** After the last page, run the answer-position sanity check (section 6.5) on each exercise. Then **freeze the numbering**: every `no` and `id` of that chapter is now final. Assemble the JSON files (Appendix C; in chat-only mode print each file as one code block).
 
-**Phase D. Figures** (section 5), only after the numbering is frozen: ledger → crop → name → audit each crop → reverse audit → zip + manifest.
+**Phase D. Figures** (section 5), only after the numbering is frozen: ledger → crop → name → audit each crop → reverse audit → zip + manifest. Go through the figures one after another without announcing anything.
 
 **Phase E. Validate** with the script in Appendix B on the JSON folder, the zip AND the manifest (run it if you can execute code; otherwise check every rule by hand), fix every ERROR (at most 3 rounds, section 7), read every WARN, then print the final report (section 8).
 
-## 2A. Work files, progress and resume (this makes the run restartable)
+## 2A. Work files and progress (so a cut-off run restarts itself)
 
 **If you can run code or write files (the normal case),** keep one folder per app chapter, `work/<chapter-slug>/`:
 
 | file | what goes in it | how it is written |
 |---|---|---|
 | `job.json` | the Job card decisions: `sourceId`, `sourceLabel`, `subject`, `chapter`, `idPrefix`, `exerciseLabels` (e.g. `{"ex1":"Try Yourself & Exercise"}`), `pages`, `answerKeyPages` | once, in Phase 0 |
-| `ex1.jsonl`, `ex2.jsonl` … | the questions: ONE complete JSON object per line, no real line breaks inside (use `\n` in strings) | append after each batch |
+| `ex1.jsonl`, `ex2.jsonl` … | the questions: ONE complete JSON object per line, no real line breaks inside (use `\n` in strings) | append after each page |
 | `ledger.csv` | the figure ledger (section 5.2) | append as you read |
 | `report_notes.md` | everything the final report needs, one line each: assumptions, low and medium ids, key disagreements, skipped, duplicates, unreadable | append as you go |
-| `progress.json` | `{"batch":K,"last_page":N,"last_no":{"ex1":M},"phase":"B"}` | overwrite after every batch |
+| `progress.json` | `{"last_page":N,"last_no":{"ex1":M},"phase":"B"}` | overwrite after each page |
 
 Rules for the work files:
-- Append with a quoted heredoc (`cat >> ex1.jsonl <<'EOF' … EOF`) or with Python `json.dumps`, so quotes and backslashes survive. Write one batch per tool call; never put a whole chapter in one call.
+- Append with a quoted heredoc (`cat >> ex1.jsonl <<'EOF' … EOF`) or with Python `json.dumps`, so quotes and backslashes survive. Never put a whole chapter in one tool call.
 - Never rewrite or re-print a finished file. To fix a saved question, append a corrected line with the same `no`; the assembler keeps the last line for each `no`.
 - Build the final report from `report_notes.md` and `ledger.csv`, not from memory.
 
-**Resume ("continue", or your context was cut):** first read `job.json` and `progress.json` and count the lines in each `.jsonl`. Start at `last_page + 1`, continue `no` from `last_no + 1`, keep every saved question and id unchanged, and do not print the Job card again. If `progress.json` says `last_page` is already the final page, go straight to Phase C. If there is no work folder, start at Phase 0.
+**Self-resume (automatic, never needs the user):** whenever you find yourself starting without your earlier work in view, read `job.json` and `progress.json` and count the lines in each `.jsonl`. Carry on from `last_page + 1`, continue `no` from `last_no + 1`, keep every saved question and id unchanged, and do not print the Job card again. If `last_page` is already the final page, go straight to Phase C. If there is no work folder, start at Phase 0.
 
-**If you cannot write files (chat only),** keep a running count yourself and print each batch's questions right after its checkpoint as a code block headed `<file name> · part k`, at most 25 questions per block, cut only between questions. The first block of a file starts with the file header and `"questions":[`; every later block begins with a comma before its first question; after the last question of the file print one final block containing only `]}`. Pasted in order, the blocks form the valid file. Never abbreviate, and never skip printing a part because it is long.
+**If you cannot write files (chat only),** keep a running count yourself and give each finished file as one code block with its file name as a heading, never abbreviated. Work through the exercises in order without stopping.
 
 ## 3. What to keep, what to skip, how to group
 
@@ -140,8 +141,11 @@ Rules for the work files:
 | ex2 | NEET/AIIMS objective sections (A, B) | NEET / AIIMS Objective |
 | ex3 | previous-year questions (AIPMT / NEET) | Previous Year Questions |
 | ex1a | Assertion–Reason | Assertion–Reason |
+| ex1b | the PDF's extra MCQ set that fits none of the rows above, for example an "Exercise-III" of analytical / higher-level / conceptual-2 questions | Analytical Questions |
 
 Use only these ids (`ex1`, `ex2`, `ex3`, `ex1a`, `ex1b`); the app probes exactly these when it cannot list the data folder. Do not create an empty file for a type the PDF lacks. `exerciseLabel` is shown in the app, so keep it identical in every file of that exercise.
+
+**Mapping PDFs whose sections are named differently (decide it yourself, never ask):** a conceptual / basic / Exercise-I / Try Yourself set → `ex1`; a NEET / AIIMS / JEE-Main-level objective set → `ex2`; a previous-year set (AIPMT / NEET / AIEEE / JEE) → `ex3`; an assertion–reason set → `ex1a`; any further MCQ set (analytical, advanced, Exercise-III) → `ex1b`. If a PDF's Exercise-II mixes previous-year questions with others, keep the whole set in `ex3`. Use the `exerciseLabel` from the table exactly, and list the mapping under Assumptions.
 
 **File shape:**
 ```json
@@ -225,7 +229,7 @@ A figure may be attached to a question only when three things agree: (1) its **p
 1. Finish extraction, answers and explanations for the whole app chapter first. Then the numbering is **frozen**: every `no` and `id` is final.
 2. Only then crop and name images. Names use the app's `no`, NOT the number printed in the book (they usually differ, because sections are merged and questions are skipped).
 3. If you add, remove or renumber any question afterwards, regenerate every image name and manifest row of that file before finishing.
-4. Run the figure phase in groups of about 10 crops and print `figures done: k of N` after each group, then continue. If you run out of room, the question files are already saved; list the figures not yet done in the report.
+4. Do the figure phase after the question files are saved. If you run short of room, the question files are already safe; list any figures not yet done in the report.
 
 ### 5.2 Figure ledger (start it while reading)
 For every figure on every page, write one row: page · column (left / right / full width) · printed question number it sits beside · first 5–8 words of that question's stem · what the figure shows in 10 words or fewer (for example "labelled cross-section of dicot stem, parts A–D"). Fill in `no` and `id` once numbering is frozen. This ledger becomes `figures-manifest.csv`.
@@ -301,7 +305,7 @@ Build this report from `report_notes.md` and `ledger.csv`, not from memory. Prin
 6. **Duplicates removed.**
 7. Validator output (summary line).
 
-Deliver the JSON, zip and manifest as downloadable files when you can (copy them to the outputs folder and present them). If you can only reply in chat, use the part-by-part blocks of section 2A and never abbreviate.
+Deliver the JSON, zip and manifest as downloadable files when you can (copy them to the outputs folder and present them). If you can only reply in chat, give one code block per file with its file name as a heading above it, and never abbreviate.
 
 ---
 
