@@ -1,0 +1,967 @@
+{
+ "sourceId": "allen",
+ "sourceLabel": "Allen",
+ "exercise": "ex2",
+ "exerciseLabel": "NEET / AIIMS Objective",
+ "chapter": "Electrochemistry and Redox Reactions",
+ "subject": "Chemistry",
+ "questions": [
+  {
+   "id": "err-allen-ex2-001",
+   "no": 1,
+   "q": "Given :\n(i) Cu²⁺ + 2e⁻ → Cu, E° = 0.337 V\n(ii) Cu²⁺ + e⁻ → Cu⁺, E° = 0.153 V\nElectrode potential, E° for the reaction, Cu⁺ + e⁻ → Cu, will be :-",
+   "o": [
+    "0.38 V",
+    "0.52 V",
+    "0.90 V",
+    "0.30 V"
+   ],
+   "a": 2,
+   "s": "Add free energies (n × E°), not voltages. Cu²⁺ → Cu gives 2 × 0.337 = 0.674. Cu²⁺ → Cu⁺ gives 0.153. The difference, 0.521, is for one electron, so E° = 0.52 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q1 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-002",
+   "no": 2,
+   "q": "The equivalent conductance of M/32 solution of a weak monobasic acid is 8.0 mho cm² eq⁻¹ and at infinite dilution is 400 mho cm² eq⁻¹. The dissociation constant of this acid is :-",
+   "o": [
+    "1.25 × 10⁻⁴",
+    "1.25 × 10⁻⁵",
+    "1.25 × 10⁻⁶",
+    "6.25 × 10⁻⁴"
+   ],
+   "a": 2,
+   "s": "α = Λ / Λ° = 8 / 400 = 0.02. Ka = Cα² / (1 − α) ≈ (1/32) × (0.02)² = 1.25 × 10⁻⁵.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q2 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-003",
+   "no": 3,
+   "q": "Al₂O₃ is reduced by electrolysis at low potential and high current. If 4.0 × 10⁴ A of current is passed through molten Al₂O₃ for 6 hours, what mass of aluminium is produced ? (Assume 100% current efficiency, At. mass of Al = 27 g mol⁻¹)",
+   "o": [
+    "1.3 × 10⁴ g",
+    "9.0 × 10³ g",
+    "8.1 × 10⁴ g",
+    "2.4 × 10⁵ g"
+   ],
+   "a": 3,
+   "s": "Charge = 4.0 × 10⁴ × 6 × 3600 = 8.64 × 10⁸ C = 8954 F. Al³⁺ needs 3 F per mol, so mass = 8954 × 9 (equivalent weight) ≈ 8.1 × 10⁴ g.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q3 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-004",
+   "no": 4,
+   "q": "An increase in equivalent conductance of a strong electrolyte with dilution is mainly due to:-",
+   "o": [
+    "Increase in number of ions.",
+    "Increase in ionic mobility of ions.",
+    "100% ionisation of electrolyte at normal dilution.",
+    "Increase in both i.e. number of ions and ionic mobility of ions."
+   ],
+   "a": 2,
+   "s": "A strong electrolyte is already fully ionised, so the number of ions per mole does not change. On dilution the ions are farther apart and attract each other less, so they move faster.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q4 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-005",
+   "no": 5,
+   "q": "Consider the following relations for emf of a electrochemical cell :\n(a) emf of cell = (Oxidation potential of anode) – (Reduction potential of cathode)\n(b) emf of cell = (Oxidation potential of anode) + (Reduction potential of cathode)\n(c) emf of cell = (Reduction potential of anode) + (Reduction potential of cathode)\n(d) emf of cell = (Oxidation potential of anode) – (Oxidation potential of cathode)\nWhich of the above relations are correct :",
+   "o": [
+    "(a) and (b)",
+    "(c) and (d)",
+    "(b) and (d)",
+    "(c) and (a)"
+   ],
+   "a": 3,
+   "s": "EMF = oxidation potential of anode + reduction potential of cathode, which is (b). Since oxidation potential is the negative of reduction potential, this also equals oxidation of anode minus oxidation of cathode, which is (d).",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Galvanic Cell",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q5 · p.13",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-006",
+   "no": 6,
+   "q": "Which of the following expressions correctly represents the equivalent conductance of Al₂(SO₄)₃ at infinite dilution. Given that Λ°(Al³⁺) and Λ°(SO₄²⁻) are the equivalent conductances at infinite dilution of the respective ions :-",
+   "o": [
+    "Λ°(Al³⁺) + Λ°(SO₄²⁻)",
+    "(Λ°(Al³⁺) + Λ°(SO₄²⁻)) × 6",
+    "(1/3)Λ°(Al³⁺) + (1/2)Λ°(SO₄²⁻)",
+    "2Λ°(Al³⁺) + 3Λ°(SO₄²⁻)"
+   ],
+   "a": 1,
+   "s": "Equivalent conductance adds one equivalent of cation and one of anion. The values given are already per equivalent, so no extra factors are needed: Λ°eq = Λ°(Al³⁺) + Λ°(SO₄²⁻).",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Kohlrausch Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q6 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-007",
+   "no": 7,
+   "q": "For the reduction of silver ions with copper metals, the standard cell potential was found to be +0.46 V at 25 °C. The value of standard Gibbs energy. ΔG° will be (F = 96500 C mol⁻¹)",
+   "o": [
+    "–98.0 kJ",
+    "–89.0 kJ",
+    "–89.0 J",
+    "–44.5 kJ"
+   ],
+   "a": 2,
+   "s": "The reaction Cu + 2Ag⁺ → Cu²⁺ + 2Ag has n = 2. ΔG° = −nFE° = −2 × 96500 × 0.46 = −88780 J ≈ −89.0 kJ.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q7 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-008",
+   "no": 8,
+   "q": "Standard electrode potential of three metals X, Y and Z are –1.2 V, +0.5 V and –3.0 V respectively. The reducing power of these metals will be :-",
+   "o": [
+    "Y > Z > X",
+    "Y > X > Z",
+    "Z > X > Y",
+    "X > Y > Z"
+   ],
+   "a": 3,
+   "s": "The lower the electrode potential, the stronger the reducing power. Z (−3.0) is lowest, then X (−1.2), then Y (+0.5), so Z > X > Y.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q8 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-009",
+   "no": 9,
+   "q": "The electrode potentials for\nCu²⁺(aq) + e⁻ → Cu⁺(aq)\nand Cu⁺(aq) + e⁻ → Cu(s)\nare +0.15 V and +0.50 V respectively. The value of E°(Cu²⁺/Cu) will be :-",
+   "o": [
+    "0.500 V",
+    "0.325 V",
+    "0.650 V",
+    "0.150 V"
+   ],
+   "a": 2,
+   "s": "Add the free energies: Cu²⁺ → Cu uses 2 electrons, with n × E = 0.15 + 0.50 = 0.65. So E° = 0.65 / 2 = 0.325 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q9 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-010",
+   "no": 10,
+   "q": "Standard electrode potential for Sn⁴⁺/Sn²⁺ couple is +0.15 V and that for the Cr³⁺/Cr couples is –0.74 V. These two couples in their standard state are connected to make a cell. The standard cell potential will be :-",
+   "o": [
+    "+1.19 V",
+    "+0.89 V",
+    "+0.18 V",
+    "+1.83 V"
+   ],
+   "a": 2,
+   "s": "The Sn couple has the higher potential, so it is the cathode. E°cell = 0.15 − (−0.74) = +0.89 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q10 · p.13",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-011",
+   "no": 11,
+   "q": "A solution contains Fe²⁺, Fe³⁺ and I⁻ ions. This solution was treated with iodine at 35 °C. E° for Fe³⁺ | Fe²⁺ is +0.77 V and E° for I₂ | 2I⁻ = 0.536 V. The favourable redox reaction is :-",
+   "o": [
+    "Fe²⁺ will be oxidised to Fe³⁺",
+    "I₂ will be reduced to I⁻",
+    "There will be no redox reaction",
+    "I⁻ will be oxidised to I₂"
+   ],
+   "a": 4,
+   "s": "Fe³⁺/Fe²⁺ (0.77 V) is higher than I₂/I⁻ (0.536 V), so Fe³⁺ is the stronger oxidiser. The favourable reaction is 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂, in which I⁻ is oxidised to I₂.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q12 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-012",
+   "no": 12,
+   "q": "Limiting molar conductivity of NH₄OH (i.e. Λ°m(NH₄OH)) is equal to:-",
+   "o": [
+    "Λ°m(NH₄OH) + Λ°m(NH₄Cl) − Λ°m(HCl)",
+    "Λ°m(NH₄Cl) + Λ°m(NaOH) − Λ°m(NaCl)",
+    "Λ°m(NH₄Cl) + Λ°m(NaCl) − Λ°m(NaOH)",
+    "Λ°m(NaOH) + Λ°m(NaCl) − Λ°m(NH₄Cl)"
+   ],
+   "a": 2,
+   "s": "NH₄OH is made of NH₄⁺ and OH⁻. NH₄Cl gives NH₄⁺ and Cl⁻, NaOH gives Na⁺ and OH⁻, and NaCl cancels Na⁺ and Cl⁻. So Λ° = Λ°(NH₄Cl) + Λ°(NaOH) − Λ°(NaCl).",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Kohlrausch Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q13 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-013",
+   "no": 13,
+   "q": "Molar conductivities (Λ°m) at infinite dilution of NaCl, HCl and CH₃COONa are 126.4, 425.9 and 91.0 S cm² mol⁻¹ respectively. Λ°m for CH₃COOH will be :-",
+   "o": [
+    "290.8 S cm² mol⁻¹",
+    "390.5 S cm² mol⁻¹",
+    "425.5 S cm² mol⁻¹",
+    "180.5 S cm² mol⁻¹"
+   ],
+   "a": 2,
+   "s": "Λ°(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl) = 91.0 + 425.9 − 126.4 = 390.5 S cm² mol⁻¹.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Kohlrausch Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q14 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-014",
+   "no": 14,
+   "q": "At 25 °C molar conductance of 0.1 molar aqueous solution of ammonium hydroxide is 9.54 ohm⁻¹ cm² mol⁻¹ and at infinite dilution its molar conductance is 238 ohm⁻¹ cm² mol⁻¹. The degree of ionisation of ammonium hydroxide at the same concentration and temperature is :-",
+   "o": [
+    "40.800 %",
+    "2.080 %",
+    "20.800 %",
+    "4.008 %"
+   ],
+   "a": 4,
+   "s": "α = Λ / Λ° = 9.54 / 238 = 0.0401. As a percentage that is 4.008 %.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q15 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-015",
+   "no": 15,
+   "q": "A hydrogen gas electrode is made by dipping platinum wire in a solution of HCl of pH = 10 and by passing hydrogen gas around the platinum wire at 1 atm pressure. The oxidation potential of electrode would be ?",
+   "o": [
+    "1.18 V",
+    "0.059 V",
+    "0.59 V",
+    "0.118 V"
+   ],
+   "a": 3,
+   "s": "The reduction potential of a hydrogen electrode is −0.059 × pH = −0.59 V. The oxidation potential is the opposite sign, so it is +0.59 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q16 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-016",
+   "no": 16,
+   "q": "A button cell used in watches function as following\nZn(s) + Ag₂O(s) + H₂O(ℓ) ⇌ 2Ag(s) + Zn²⁺(aq) + 2OH⁻(aq)\nIf half cell potentials are\nZn²⁺(aq) + 2e⁻ → Zn(s); E° = –0.76 V\nAg₂O(s) + H₂O(ℓ) + 2e⁻ → 2Ag(s) + 2OH⁻(aq); E° = 0.34 V\nThe standard cell potential will be :-",
+   "o": [
+    "1.34 V",
+    "1.10 V",
+    "0.42 V",
+    "0.84 V"
+   ],
+   "a": 2,
+   "s": "Ag₂O is reduced at the cathode and Zn is oxidised at the anode. E°cell = 0.34 − (−0.76) = 1.10 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Galvanic Cell",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q17 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-017",
+   "no": 17,
+   "q": "Specific conductance of 0.1 M Nitric acid is 6.3 × 10⁻² ohm⁻¹ cm⁻¹. The molar conductance of the solution is :",
+   "o": [
+    "630 ohm⁻¹ cm² mol⁻¹",
+    "315 ohm⁻¹ cm² mol⁻¹",
+    "6.300 ohm⁻¹ cm² mol⁻¹",
+    "63.0 ohm⁻¹ cm² mol⁻¹"
+   ],
+   "a": 1,
+   "s": "Molar conductance = κ × 1000 / M = 6.3 × 10⁻² × 1000 / 0.1 = 630 ohm⁻¹ cm² mol⁻¹.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q18 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-018",
+   "no": 18,
+   "q": "Resistance of a conductivity cell filled with a solution of an electrolyte of concentration 0.1 M is 100 Ω. The conductivity of this solution is 1.29 S m⁻¹. Resistance of the same cell when filled with 0.02 M solution of the same electrolyte is 520 Ω. The molar conductivity of 0.02 M solution of the electrolyte will be.",
+   "o": [
+    "124 × 10⁻⁴ S m² mol⁻¹",
+    "1240 × 10⁻⁴ S m² mol⁻¹",
+    "1.24 × 10⁻⁴ S m² mol⁻¹",
+    "12.4 × 10⁻⁴ S m² mol⁻¹"
+   ],
+   "a": 1,
+   "s": "Cell constant = κ × R = 1.29 × 100 = 129 m⁻¹. For 0.02 M, κ = 129 / 520 = 0.248 S m⁻¹. Λm = κ / C = 0.248 / 20 mol m⁻³ = 124 × 10⁻⁴ S m² mol⁻¹.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q19 · p.14",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-019",
+   "no": 19,
+   "q": "Resistance of 0.2 M solution of an electrolyte is 50 Ω. The specific conductance of the solution is 1.3 S m⁻¹. If resistance of the 0.4 M solution of the same electrolyte is 260 Ω then its molar conductivity is:-",
+   "o": [
+    "6250 S m² mol⁻¹",
+    "6.25 × 10⁻⁴ S m² mol⁻¹",
+    "625 × 10⁻⁴ S m² mol⁻¹",
+    "62.5 S m² mol⁻¹"
+   ],
+   "a": 2,
+   "s": "Cell constant = 1.3 × 50 = 65 m⁻¹. For 0.4 M, κ = 65 / 260 = 0.25 S m⁻¹. Λm = 0.25 / 400 mol m⁻³ = 6.25 × 10⁻⁴ S m² mol⁻¹.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q20 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-020",
+   "no": 20,
+   "q": "The equivalent conductance of NaCl at concentration c and at infinite dilution are λc and λ°, respectively. The correct relationship between λc and λ° is given by :\n(where the constant A is positive)",
+   "o": [
+    "λc = λ° – A√c",
+    "λc = λ° + A√c",
+    "λc = λ° + Ac",
+    "λc = λ° – Ac"
+   ],
+   "a": 1,
+   "s": "For a strong electrolyte like NaCl, the Debye–Hückel–Onsager law says conductance falls as concentration rises: λc = λ° − A√c, with A positive.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q21 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-021",
+   "no": 21,
+   "q": "Which of the following statements is TRUE for the electrochemical Daniel cell :",
+   "o": [
+    "Electrons flow from copper electrode to zinc electrode.",
+    "Current flows from zinc electrode to copper electrode.",
+    "Cations move toward copper electrode.",
+    "Cations move toward zinc electrode."
+   ],
+   "a": 3,
+   "s": "Cu is the cathode, where Cu²⁺ is reduced, so cations in the cell move toward copper. Electrons flow from Zn to Cu outside, and current flows the other way, from Cu to Zn.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Galvanic Cell",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q22 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-022",
+   "no": 22,
+   "q": "Standard reduction electrode potential of three metal electrodes A, B and C are respectively + 0.5 V, – 3.0 V and –1.2 V. The reducing power of these metals are :",
+   "o": [
+    "C > B > A",
+    "A > C > B",
+    "B > C > A",
+    "A > B > C"
+   ],
+   "a": 3,
+   "s": "The lower the reduction potential, the stronger the reducing power. B (−3.0) is lowest, then C (−1.2), then A (+0.5), so B > C > A.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q23 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-023",
+   "no": 23,
+   "q": "Consider the following E° values\nE°(Fe³⁺/Fe²⁺) = +0.77 V\nE°(Sn²⁺/Sn) = –0.14 V\nUnder standard conditions the potential for the reaction\nSn(s) + 2Fe³⁺(aq) → 2Fe²⁺(aq) + Sn²⁺(aq) is",
+   "o": [
+    "0.91 V",
+    "1.40 V",
+    "1.68 V",
+    "0.63 V"
+   ],
+   "a": 1,
+   "s": "Fe³⁺ is reduced (cathode, +0.77 V) and Sn is oxidised (anode, −0.14 V). E° = 0.77 − (−0.14) = 0.91 V. Do not multiply by the 2 in the equation.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q24 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-024",
+   "no": 24,
+   "q": "For the redox reaction :\nZn(s) + Cu²⁺ (0.1 M) → Zn²⁺ (1 M) + Cu(s) taking place in a cell,\nE°Cell is 1.10 V. ECell for the cell will be (2.303 RT/F = 0.0591)",
+   "o": [
+    "1.07 V",
+    "0.82 V",
+    "2.14 V",
+    "1.80 V"
+   ],
+   "a": 1,
+   "s": "E = E° − (0.0591/2) × log([Zn²⁺]/[Cu²⁺]) = 1.10 − 0.02955 × log(1/0.1) = 1.10 − 0.0296 ≈ 1.07 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q25 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-025",
+   "no": 25,
+   "q": "In a cell that utilises the reaction\nZn(s) + 2H⁺(aq.) ⇌ Zn²⁺(aq) + H₂(g)\naddition of H₂SO₄ to cathode compartment, will",
+   "o": [
+    "increase the Ecell and shift equilibrium to the right",
+    "lower the Ecell and shift equilibrium to the right",
+    "lower the Ecell and shift equilibrium to the left",
+    "increase the Ecell and shift equilibrium to the left"
+   ],
+   "a": 1,
+   "s": "H₂SO₄ adds H⁺, a reactant. That lowers Q, which raises E = E° − (0.059/2) log Q, and the reaction shifts forward, to the right.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q26 · p.15",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-026",
+   "no": 26,
+   "q": "The reduction potential of hydrogen half-cell will be negative if :-",
+   "o": [
+    "p(H₂) = 2 atm and [H⁺] = 1.0 M",
+    "p(H₂) = 2 atm and [H⁺] = 2.0 M",
+    "p(H₂) = 1 atm and [H⁺] = 2.0 M",
+    "p(H₂) = 1 atm and [H⁺] = 1.0 M"
+   ],
+   "a": 1,
+   "s": "For 2H⁺ + 2e⁻ → H₂, E = −(0.059/2) log(p(H₂) / [H⁺]²). E is negative when p(H₂)/[H⁺]² is greater than 1. Only 2 atm with 1.0 M H⁺ gives 2, so E is negative.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q28 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-027",
+   "no": 27,
+   "q": "For a spontaneous reaction; ΔG, equilibrium constant (K) and E°Cell will be respectively",
+   "o": [
+    "–ve, < 1, –ve",
+    "–ve, >1, –ve",
+    "–ve, >1, +ve",
+    "+ve, >1, –ve"
+   ],
+   "a": 3,
+   "s": "A spontaneous reaction has negative ΔG and positive E°, since ΔG° = −nFE°. A negative ΔG° means products are favoured, so K is greater than 1.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q29 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-028",
+   "no": 28,
+   "q": "The metal that cannot be obtained by electrolysis of an aqueous solution of its salts is:",
+   "o": [
+    "Cu",
+    "Cr",
+    "Ag",
+    "Ca"
+   ],
+   "a": 4,
+   "s": "In water, H₂O is reduced at the cathode before Ca²⁺ because Ca has a very negative potential. So H₂ forms instead of Ca. Cu, Ag and Cr can be deposited from aqueous solutions.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q30 · p.15",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-029",
+   "no": 29,
+   "q": "During electrolysis of a solution of AgNO₃, 9650 C of charge is passed through the electroplating bath. The mass of silver deposited on the cathode will be :",
+   "o": [
+    "21.6 g",
+    "108 g",
+    "1.08 g",
+    "10.8 g"
+   ],
+   "a": 4,
+   "s": "9650 C is 0.1 F. Ag⁺ needs 1 electron, so 0.1 mol of Ag is deposited = 0.1 × 108 = 10.8 g.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q31 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-030",
+   "no": 30,
+   "q": "Aluminium oxide may be electrolysed at 1000 °C to furnish aluminium metal . The cathode reaction is\nAl³⁺ + 3e⁻ → Al\nThe amount of charge required to prepare 5.12 kg of aluminium metal by this method would be :-",
+   "o": [
+    "5.49 × 10⁴ C",
+    "5.49 × 10¹ C",
+    "5.49 × 10⁷ C",
+    "1.83 × 10⁷ C"
+   ],
+   "a": 3,
+   "s": "5.12 kg of Al is 5120 / 27 = 189.6 mol. Each needs 3 electrons, so 568.9 F. Charge = 568.9 × 96500 = 5.49 × 10⁷ C.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q32 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-031",
+   "no": 31,
+   "q": "A concentration cell involving a metal M is :\nM(s) | M⁺(aq) (0.05 M) || M⁺(aq) (1 M) | M(s).\nFor this cell ;",
+   "o": [
+    "Ecell > 0 ; ΔG < 0",
+    "Ecell = 0 ; ΔG = 0",
+    "Ecell > 0 ; ΔG > 0",
+    "E°cell > 0 ; ΔG° < 0"
+   ],
+   "a": 1,
+   "s": "The more concentrated side (1 M) is the cathode, so the cell has a driving force: Ecell is positive and ΔG is negative. E°cell is zero here, since both electrodes are the same metal.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q33 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-032",
+   "no": 32,
+   "q": "M⁺ⁿ(aq) + ne⁻ → M(s) ; E°(Mⁿ⁺/M) = x V\nN⁺ⁿ(aq) + ne⁻ → N(s) ; E°(Nⁿ⁺/N) = y V\nif x > y then :\n(I) M⁺ⁿ(aq) is better oxidising agent compared to N⁺ⁿ(aq)\n(II) N(s) is better reducing agent compared to M(s)\n(III) N⁺ⁿ(aq) is better oxidising agent compared to M⁺ⁿ(aq)\n(IV) M(s) is better reducing agent compared to N(s)",
+   "o": [
+    "I and III",
+    "II, III",
+    "I and II",
+    "III, IV"
+   ],
+   "a": 3,
+   "s": "A higher reduction potential means a better oxidising ion. Since x > y, Mⁿ⁺ is the better oxidising agent (I is true). N has the lower potential, so N is the better reducing agent (II is true). III and IV say the opposite.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q34 · p.16",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-033",
+   "no": 33,
+   "q": "Which of the following is incorrect for\nCu(s) | Cu²⁺(aq, 1M) || Ag⁺(aq, 1M) | Ag(s)",
+   "o": [
+    "E°cell = E°(Cu/Cu²⁺) + E°(Ag⁺/Ag)",
+    "E°cell = E°(Ag⁺/Ag) − E°(Cu²⁺/Cu)",
+    "E°cell = E°(Cu/Cu²⁺) − E°(Ag/Ag⁺)",
+    "E°cell = E°(Ag/Ag⁺) − E°(Cu²⁺/Cu)"
+   ],
+   "a": 4,
+   "s": "E°cell is oxidation potential of the anode plus reduction potential of the cathode, or reduction minus reduction, or oxidation minus oxidation. The last choice mixes an oxidation value for Ag with a reduction value for Cu, so it is wrong.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Galvanic Cell",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q35 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-034",
+   "no": 34,
+   "q": "Find the incorrect formula",
+   "o": [
+    "Ecell = E°cell − (2.303 RT/nF) log₁₀ Q",
+    "ΔG = ΔG° + RT ln Q",
+    "Keq = 10^(nE°cell/0.0591)",
+    "At equilibrium (ΔG°)T,P = 0"
+   ],
+   "a": 4,
+   "s": "At equilibrium it is ΔG that is zero, not ΔG°. ΔG° stays fixed and equals −RT ln K. The other three are correct forms of the Nernst relations.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q36 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-035",
+   "no": 35,
+   "q": "Λ°m NaCl = z S cm² mol⁻¹\nΛ°m CH₃COONa = y S cm² mol⁻¹\nΛ°m HCl = x S cm² mol⁻¹\nΛᶜm CH₃COOH = w S cm² mol⁻¹\nWhen its concentration is 0.1 M then pick the correct option :",
+   "o": [
+    "Λ°m CH₃COOH = x + y + z",
+    "α(CH₃COOH) = w/(x + y − z)",
+    "Ka = 0.1 [w/(x + y − z)] if α << 1",
+    "Λ°m CH₃COOH = Λ°eq CH₃COOH / 2"
+   ],
+   "a": 2,
+   "s": "Λ°(CH₃COOH) = x + y − z by Kohlrausch's law, and α = Λc / Λ° = w / (x + y − z). The first choice has the wrong signs. Ka would be about 0.1α², so the third is wrong, and for CH₃COOH molar and equivalent values are equal.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Kohlrausch Law",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q37 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-036",
+   "no": 36,
+   "q": "The emf of the cell : Pt(s) | Br⁻ (0.01 M) Br₂(l) || H⁺ (0.001 M) | H₂(g) | Pt(s) will be\n[Given : E°(Br₂/Br⁻) = 1.09 V and E°(H⁺/H₂) = 0 V]",
+   "o": [
+    "–0.79 V",
+    "–1.39 V",
+    "–1.30 V",
+    "–1.90V"
+   ],
+   "a": 2,
+   "s": "E°cell = 0 − 1.09 = −1.09 V. For 2Br⁻ + 2H⁺ → Br₂ + H₂, Q = 1 / ([Br⁻]²[H⁺]²) = 10¹⁰. E = −1.09 − (0.059/2) × 10 = −1.09 − 0.295 ≈ −1.39 V.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Nernst Equation",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q38 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-037",
+   "no": 37,
+   "q": "Given E°(K⁺/K) = –2.93 V, E°(Ag⁺/Ag) = 0.80 V, E°(Hg²⁺/Hg) = 0.79 V, E°(Mg²⁺/Mg) = –2.37 V, E°(Cr³⁺/Cr) = –0.74 V. Arrange these metals in increasing order of reducing power",
+   "o": [
+    "K, Mg, Cr, Hg, Ag",
+    "Ag, Hg, Cr, Mg, K",
+    "Mg, K, Cr, Ag, Hg",
+    "Ag, Hg, K, Cr, Mg"
+   ],
+   "a": 2,
+   "s": "The lower the electrode potential, the stronger the reducing power. From highest to lowest potential: Ag, Hg, Cr, Mg, K. That is the order of increasing reducing power.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrochemical Series",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q39 · p.16",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-038",
+   "no": 38,
+   "q": "4.5 gm of aluminium metal is deposited at cathode from Al⁺³ ions by a certain quantity of electric charge. Find volume of H₂(g), produced at S.T.P. from H⁺ ions by the same quantity of electric charge?",
+   "o": [
+    "5.6 litre",
+    "11.2 litre",
+    "22.4 litre",
+    "44.8 litre"
+   ],
+   "a": 1,
+   "s": "4.5 g of Al is 4.5 / 27 = 0.1667 mol. Each Al³⁺ needs 3 electrons, so charge = 0.5 F. Two H⁺ need 2 F per mol of H₂, so 0.5 F gives 0.25 mol = 0.25 × 22.4 = 5.6 L.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q40 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-039",
+   "no": 39,
+   "q": "The molar conductivity of 0.02 M HCOOH is 40.4 S cm² mol⁻¹, If Λ°m(H⁺) = 350 S cm² mol⁻¹ and Λ°m(HCOO⁻) = 54 S cm² mol⁻¹ then dissociation constant of HCOOH is –",
+   "o": [
+    "2.22 × 10⁻³",
+    "2.22 × 10⁻⁴",
+    "2.22 × 10⁻⁵",
+    "1.22 × 10⁻²"
+   ],
+   "a": 2,
+   "s": "Λ° = 350 + 54 = 404, so α = 40.4 / 404 = 0.1. Ka = Cα² / (1 − α) = 0.02 × 0.01 / 0.9 = 2.22 × 10⁻⁴.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q41 · p.17",
+   "conf": "high"
+  },
+  {
+   "id": "err-allen-ex2-040",
+   "no": 40,
+   "q": "Match the following process with quantity of charge required",
+   "o": [
+    "A → Q, B → P, C → S, D → R",
+    "A → S, B → R, C → Q, D → P",
+    "A → R, B → P, C → S, D → Q",
+    "A → P, B → S, C → R, D → Q"
+   ],
+   "a": 3,
+   "s": "A: 5.6 L of O₂ is 0.25 mol × 4 = 1 F. B: 0.5 mol Cr₂O₇²⁻ gains 6 e⁻ each = 3 F. C: 18 g Al³⁺ is 2/3 mol × 3 = 2 F. D: 2 mol Cu²⁺ × 2 = 4 F.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Hard",
+   "note": "Exercise-III · Q42 · p.17",
+   "conf": "high",
+   "lockOrder": true,
+   "table": {
+    "headers": [
+     "Column-I",
+     "Column-II"
+    ],
+    "rows": [
+     [
+      "(A) Electrolysis of H₂O to give 5.6 L O₂ at STP",
+      "(P) 3F"
+     ],
+     [
+      "(B) Conversion of 0.5 mole Cr₂O₇²⁻ into Cr³⁺",
+      "(Q) 4F"
+     ],
+     [
+      "(C) Reduction of 18 g Al³⁺ into Al",
+      "(R) 1F"
+     ],
+     [
+      "(D) Electrolysis of 2 L, 1 M CuSO₄ solution to give Cu",
+      "(S) 2F"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "err-allen-ex2-041",
+   "no": 41,
+   "q": "Match the terms given in column-I with their units in column-II.",
+   "o": [
+    "A → Q, B → P, C → S, D → R",
+    "A → Q, B → S, C → P, D → R",
+    "A → S, B → Q, C → R, D → P",
+    "A → P, B → S, C → Q, D → R"
+   ],
+   "a": 2,
+   "s": "Molar conductivity is S m² mol⁻¹, conductance is ohm⁻¹ (S), conductivity is S m⁻¹, and cell constant (length / area) is m⁻¹.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q43 · p.17",
+   "conf": "high",
+   "lockOrder": true,
+   "table": {
+    "headers": [
+     "Column-I",
+     "Column-II"
+    ],
+    "rows": [
+     [
+      "(A) Molar conductivity",
+      "(P) S m⁻¹"
+     ],
+     [
+      "(B) Conductance",
+      "(Q) S m² mol⁻¹"
+     ],
+     [
+      "(C) Conductivity",
+      "(R) m⁻¹"
+     ],
+     [
+      "(D) Cell constant",
+      "(S) ohm⁻¹ (S)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "err-allen-ex2-042",
+   "no": 42,
+   "q": "Statement-I : Value of ΔG is +ve for electrolysis process.\nStatement-II : Direct current (DC) is used for electrolysis.",
+   "o": [
+    "Both statement-I and statement-II are correct",
+    "Both statement-I and Statement-II are incorrect",
+    "Statement-I is incorrect and statement-II is correct",
+    "Statement-I is correct and statement-II is incorrect"
+   ],
+   "a": 1,
+   "s": "Both statements are true. Electrolysis is non-spontaneous, so ΔG is positive and outside energy is needed. Direct current is used so that each electrode keeps one fixed sign.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q44 · p.17",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-043",
+   "no": 43,
+   "q": "Statement-I : Copper electrode acts as negative electrode in Daniel cell.\nStatement-II : Electrons flow from Cu to Zn in external circuit in Daniel cell.",
+   "o": [
+    "Both Statement I and Statement II are correct.",
+    "Statement I is correct and Statement II is incorrect.",
+    "Statement I is incorrect and Statement II is correct.",
+    "Both Statement I and Statement II are incorrect."
+   ],
+   "a": 4,
+   "s": "In a Daniell cell Zn is the negative electrode (anode), not Cu, so Statement I is false. Electrons flow from Zn to Cu, not Cu to Zn, so Statement II is false too.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Galvanic Cell",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Easy",
+   "note": "Exercise-III · Q45 · p.17",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-044",
+   "no": 44,
+   "q": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R :\nAssertion A : NaCl and KNO₃ have same value of constant 'A' in Debye-Huckel-Onsager equation.\nReason R : Both NaCl and KNO₃ are strong electrolytes.\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+    "Both (A) and (R) are true and (R) is NOT the correct explanation of (A).",
+    "(A) is true but (R) is false.",
+    "(A) is false but (R) is true."
+   ],
+   "a": 2,
+   "s": "A is true: NaCl and KNO₃ are both 1 : 1 electrolytes, so they share the same A. R is true: both are strong electrolytes. But R does not explain A, since A depends on the charge types of the ions, not on being strong.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolytic Conductance",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q46 · p.17",
+   "conf": "high",
+   "lockOrder": true
+  },
+  {
+   "id": "err-allen-ex2-045",
+   "no": 45,
+   "q": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R :\nAssertion A : During electrolysis of aqueous NaCl using inert electrodes, H₂ is obtained at cathode.\nReason R : Standard electrode potential of H₂O/H₂ is higher as compared to Na⁺/Na.\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+    "Both (A) and (R) are true and (R) is NOT the correct explanation of (A).",
+    "(A) is true but (R) is false.",
+    "(A) is false but (R) is true."
+   ],
+   "a": 1,
+   "s": "A is true: H₂ forms at the cathode. R is true: H₂O/H₂ (about −0.83 V) is higher than Na⁺/Na (−2.71 V), so water is reduced first. R explains A.",
+   "c": "Electrochemistry and Redox Reactions",
+   "topic": "Electrolysis",
+   "source": "allen",
+   "section": "ex2",
+   "difficulty": "Medium",
+   "note": "Exercise-III · Q47 · p.18",
+   "conf": "high",
+   "lockOrder": true
+  }
+ ]
+}
