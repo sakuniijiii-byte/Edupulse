@@ -90,6 +90,12 @@ body.dark :is(input,select,textarea){color:var(--text-primary);background-color:
 .quiz-session-layout .pq-foot button{min-height:42px}
 .quiz-session-layout button[role="radio"]{line-height:1.45}
 .quiz-session-layout .quiz-stem{overflow-wrap:anywhere}
+.quiz-session-layout :is(.quiz-stem,.quiz-option,.quiz-option span,.ep-explanation),
+.quiz-session-layout .quiz-stem sub,.quiz-session-layout .quiz-stem sup{font-variant-numeric:normal}
+.quiz-session-layout .quiz-stem sub,.quiz-session-layout .quiz-stem sup{font-size:.72em;line-height:0;position:relative;vertical-align:baseline}
+.quiz-session-layout .quiz-stem sub{bottom:-.28em}
+.quiz-session-layout .quiz-stem sup{top:-.45em}
+.quiz-session-layout .ep-reaction-arrow{display:inline-block;padding-inline:.12em;font-weight:600;white-space:nowrap}
 @media(max-width:640px){
   .main{padding-left:14px;padding-right:14px}
   .topbar{padding-inline:14px}
@@ -5588,11 +5594,17 @@ const multiline = v => epRichText(v, t => escapeHtml(t).replace(/\n/g, '<br>'));
 const EP_SUBSCRIPT_DIGITS = Object.freeze({'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₊':'+','₋':'−','₌':'=','₍':'(','₎':')'});
 const EP_SUPERSCRIPT_DIGITS = Object.freeze({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')'});
 function epFormatChemistryText(value) {
-  return String(value ?? '')
+  // Repair legacy PDF-font glyphs at render time as a safety net for every
+  // Chemistry bank (including files that have not yet been re-exported).
+  const normalized = String(value ?? '')
+    .replace(/+/g, '→')
+    .replace(/→\\s*→/g, '→')
+    .replace(//g, '⁻');
+  return normalized
     .replace(/([A-Za-z)])([0-9]+)/g, '$1<sub>$2</sub>')
     .replace(/[₀-₉₊₋₌₍₎]+/g, run => '<sub>' + [...run].map(ch => EP_SUBSCRIPT_DIGITS[ch] || ch).join('') + '</sub>')
     .replace(/[⁰-⁹⁺⁻⁼⁽⁾]+/g, run => '<sup>' + [...run].map(ch => EP_SUPERSCRIPT_DIGITS[ch] || ch).join('') + '</sup>')
-    .replace(/([+−-])\s*→/g, '$1 <span class="ep-reaction-arrow" aria-label="yields">→</span>')
+    .replace(/([+−-])\\s*→/g, '$1 <span class="ep-reaction-arrow" aria-label="yields">→</span>')
     .replace(/→/g, '<span class="ep-reaction-arrow" aria-label="yields">→</span>');
 }
 const formatQuizText = v => epRichText(v, t => epFormatChemistryText(escapeHtml(t)).replace(/\^([0-9+−-]+)/g, '<sup>$1</sup>').replace(/_([0-9]+)/g, '<sub>$1</sub>').replace(/\n/g, '<br>'));
