@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">\n<meta name="google" content="notranslate">
 <style id="ep-splash-critical">
 /* splash must be styled from the first byte: the page is ~1.9 MB and streams in, so later CSS arrives after the first paint */
 #ep-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:14px;background:#f3f6fb}
@@ -5585,7 +5585,17 @@ function epRichText(v, plain) {
   }).join('');
 }
 const multiline = v => epRichText(v, t => escapeHtml(t).replace(/\n/g, '<br>'));
-const formatQuizText = v => epRichText(v, t => escapeHtml(t).replace(/\^([0-9+−-]+)/g, '<sup>$1</sup>').replace(/_([0-9]+)/g, '<sub>$1</sub>').replace(/\n/g, '<br>'));
+const EP_SUBSCRIPT_DIGITS = Object.freeze({'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₊':'+','₋':'−','₌':'=','₍':'(','₎':')'});
+const EP_SUPERSCRIPT_DIGITS = Object.freeze({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')'});
+function epFormatChemistryText(value) {
+  return String(value ?? '')
+    .replace(/([A-Za-z)])([0-9]+)/g, '$1<sub>$2</sub>')
+    .replace(/[₀-₉₊₋₌₍₎]+/g, run => '<sub>' + [...run].map(ch => EP_SUBSCRIPT_DIGITS[ch] || ch).join('') + '</sub>')
+    .replace(/[⁰-⁹⁺⁻⁼⁽⁾]+/g, run => '<sup>' + [...run].map(ch => EP_SUPERSCRIPT_DIGITS[ch] || ch).join('') + '</sup>')
+    .replace(/([+−-])\s*→/g, '$1 <span class="ep-reaction-arrow" aria-label="yields">→</span>')
+    .replace(/→/g, '<span class="ep-reaction-arrow" aria-label="yields">→</span>');
+}
+const formatQuizText = v => epRichText(v, t => epFormatChemistryText(escapeHtml(t)).replace(/\^([0-9+−-]+)/g, '<sup>$1</sup>').replace(/_([0-9]+)/g, '<sub>$1</sub>').replace(/\n/g, '<br>'));
 const jsArg = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '\\n');
 
 function simpleHash(str) {
