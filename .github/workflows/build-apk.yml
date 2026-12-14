@@ -35,6 +35,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Install native daily checklist widget
+        run: npm run android:widget:setup
+
       - name: Sync web assets to Android
         run: npx cap sync android
 

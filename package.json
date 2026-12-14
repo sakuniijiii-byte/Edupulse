@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build-web.mjs",
     "android:sync": "cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "android:widget:setup": "node scripts/setup-android-widget.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.0"
