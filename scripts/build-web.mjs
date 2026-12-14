@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,18 +10,19 @@ const excluded = new Set([
   "capacitor.config.json", "README.md", ".gitignore"
 ]);
 
+// Copy each top-level project entry separately. Copying the project root
+// into its own dist/ child causes Node.js ERR_FS_CP_EINVAL.
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-await cp(root, output, {
-  recursive: true,
-  filter(source) {
-    if (source === root) return true;
-    const relative = path.relative(root, source);
-    const firstSegment = relative.split(path.sep)[0];
-    return !excluded.has(firstSegment);
-  }
-});
+for (const entry of await readdir(root, { withFileTypes: true })) {
+  if (excluded.has(entry.name)) continue;
+  await cp(
+    path.join(root, entry.name),
+    path.join(output, entry.name),
+    { recursive: true, force: true }
+  );
+}
 
 try {
   await stat(path.join(output, "index.html"));
