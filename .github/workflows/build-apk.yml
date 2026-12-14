@@ -35,6 +35,34 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Apply EduPulse launcher icon
+        run: |
+          RES=android/app/src/main/res
+          mkdir -p "$RES/mipmap-mdpi" "$RES/mipmap-hdpi" "$RES/mipmap-xhdpi" "$RES/mipmap-xxhdpi" "$RES/mipmap-xxxhdpi" "$RES/mipmap-anydpi-v26" "$RES/values"
+          convert icons/icon-512.png -resize 48x48 "$RES/mipmap-mdpi/ic_launcher.png"
+          convert icons/icon-512.png -resize 72x72 "$RES/mipmap-hdpi/ic_launcher.png"
+          convert icons/icon-512.png -resize 96x96 "$RES/mipmap-xhdpi/ic_launcher.png"
+          convert icons/icon-512.png -resize 144x144 "$RES/mipmap-xxhdpi/ic_launcher.png"
+          convert icons/icon-512.png -resize 192x192 "$RES/mipmap-xxxhdpi/ic_launcher.png"
+          convert icons/icon-512.png -resize 432x432 "$RES/mipmap-xxxhdpi/ic_launcher_foreground.png"
+          cp "$RES/mipmap-mdpi/ic_launcher.png" "$RES/mipmap-mdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-hdpi/ic_launcher.png" "$RES/mipmap-hdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xhdpi/ic_launcher.png" "$RES/mipmap-xhdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xxhdpi/ic_launcher.png" "$RES/mipmap-xxhdpi/ic_launcher_round.png"
+          cp "$RES/mipmap-xxxhdpi/ic_launcher.png" "$RES/mipmap-xxxhdpi/ic_launcher_round.png"
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/edupulse_icon_background" />
+            <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          cat > "$RES/values/edupulse_icon_colors.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><color name="edupulse_icon_background">#FFFFFF</color></resources>
+          EOF
+
       - name: Install native daily checklist widget
         run: npm run android:widget:setup
 
@@ -47,10 +75,13 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Rename APK to edupulse.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/edupulse.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: edupulse-pro-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: edupulse-apk
+          path: android/app/build/outputs/apk/debug/edupulse.apk
           if-no-files-found: error
           retention-days: 14
