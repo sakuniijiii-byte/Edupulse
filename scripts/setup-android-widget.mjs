@@ -9,7 +9,21 @@ const files = [["src/main/java/cc/edupulse/app/EduPulseDailyWidget.java","packag
 for (const [relative, content] of files) {
   const target = path.join(app, relative);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, content + "\n");
+  if (relative === "src/main/res/values/styles.xml") {
+    let existing = "";
+    try { existing = await readFile(target, "utf8"); } catch {}
+    const styleBlock = content.slice(content.indexOf("<style"), content.lastIndexOf("</resources>")).trim();
+    if (existing.includes("</resources>")) {
+      if (!existing.includes('name="WidgetChip"')) {
+        existing = existing.replace("</resources>", "  " + styleBlock + "\n</resources>");
+      }
+      await writeFile(target, existing);
+    } else {
+      await writeFile(target, content + "\n");
+    }
+  } else {
+    await writeFile(target, content + "\n");
+  }
 }
 
 const manifestPath = path.join(app, "src/main/AndroidManifest.xml");
