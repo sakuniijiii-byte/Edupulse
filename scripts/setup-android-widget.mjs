@@ -30,12 +30,16 @@ const manifestPath = path.join(app, "src/main/AndroidManifest.xml");
 let manifest = await readFile(manifestPath, "utf8");
 if (!manifest.includes("EduPulseDailyWidget")) {
   const receiver = `
-        <receiver android:name="cc.edupulse.app.EduPulseDailyWidget" android:exported="false">
+        <receiver android:name="cc.edupulse.app.EduPulseDailyWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/edupulse_daily_widget_info"/>
         </receiver>
 `;
   manifest = manifest.replace("</application>", receiver + "    </application>");
-  await writeFile(manifestPath, manifest);
 }
+manifest = manifest.replace(
+  /<receiver android:name="cc\.edupulse\.app\.EduPulseDailyWidget" android:exported="false">/,
+  '<receiver android:name="cc.edupulse.app.EduPulseDailyWidget" android:exported="true">'
+);
+await writeFile(manifestPath, manifest);
 console.log("EduPulse daily checklist home-screen widget installed into android/.");
