@@ -35,6 +35,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Install EduPulse launcher icon
+        run: node scripts/setup-android-icon.mjs
+
       - name: Install native daily checklist widget
         run: npm run android:widget:setup
 
@@ -47,10 +50,13 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/edupulse.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: edupulse-pro-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: edupulse-apk
+          path: android/app/build/outputs/apk/debug/edupulse.apk
           if-no-files-found: error
           retention-days: 14
