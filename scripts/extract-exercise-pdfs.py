@@ -268,8 +268,15 @@ def extract(path):
     # One ZIP per exercise because question numbering restarts at 1 in each.
     for sec in (1, 2, 3):
         names = sorted((n for s, n in figures if s == sec), key=lambda n:(int(re.search(r'Q(\d+)',n)[1]), n))
-        with zipfile.ZipFile(IMAGES / f'{slug}-ex{sec}-figures.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-            for name in names: z.writestr(name, figures[(sec, name)])
+        archive = IMAGES / f'{slug}-ex{sec}-figures.zip'
+        if names:
+            with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
+                for name in names:
+                    entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    entry.compress_type = zipfile.ZIP_DEFLATED
+                    z.writestr(entry, figures[(sec, name)])
+        else:
+            archive.unlink(missing_ok=True)  # no empty archive or dummy image
     for sec in (1, 2, 3):
         subset = [q for q in questions if q['section'] == SECTIONS[sec]]
         refs = [name for q in subset for name in q['figures'] or []]
@@ -278,7 +285,7 @@ def extract(path):
             'document_metadata': {'source_file': path.name, 'chapter': chapter, 'subject': subject,
                                   'exercise': SECTIONS[sec], 'total_pages': len(doc),
                                   'total_questions_extracted': len(subset), 'total_figures_cropped': len(available),
-                                  'figure_archive': f'{slug}-ex{sec}-figures.zip'},
+                                  'figure_archive': f'{slug}-ex{sec}-figures.zip' if available else None},
             'questions': subset,
             'qa_audit_report': {**audits[SECTIONS[sec]],
                 'broken_image_links': len(set(refs)-available),
