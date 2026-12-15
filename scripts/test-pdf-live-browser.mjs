@@ -160,6 +160,13 @@ try {
         'Q56 three-row solubility product table must typeset as aligned columns');
       assert.equal(await page.locator('.ep-math-raw, .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q66') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'All four Q66 acid-mixture choices must typeset');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 12,
+        'Each Q66 choice must contain three source-checked molar fractions');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -189,7 +196,7 @@ try {
   for (const id of ['chemistry-ionic-equilibrium-ex1-q25', 'chemistry-ionic-equilibrium-ex1-q30',
                     'chemistry-ionic-equilibrium-ex1-q32', 'chemistry-ionic-equilibrium-ex1-q38',
                     'chemistry-ionic-equilibrium-ex1-q44', 'chemistry-ionic-equilibrium-ex1-q56',
-                    'chemistry-ionic-equilibrium-ex1-q58'])
+                    'chemistry-ionic-equilibrium-ex1-q58', 'chemistry-ionic-equilibrium-ex1-q66'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
