@@ -42,9 +42,44 @@ CHAPTERS = {
     'Redox Reactions - Exercise.pdf': ('chemistry-redox-reactions', 'Redox Reactions', 'Chemistry'),
 }
 SECTIONS = {1: 'Exercise-I (Conceptual Questions)', 2: 'Exercise-II (Previous Year Questions)', 3: 'Exercise-III (Analytical Questions)'}
-OPTION = re.compile(r'(?<!\w)\(([1-4])\)\s*')
+OPTION = re.compile(r'\(([1-4])\s*\)\s*')
 CODE = re.compile(r'\b[A-Z]{2}\d{4,5}\b')
 ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|[\uf8e0-\uf8ff]')
+MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|→|→|×|Ω|θ|Δ)(?![a-z])')
+ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
+# Small vector arrows fall below the automatic drawing-size threshold. This
+# geometry was checked against page 10 of the physics source (zero text outside).
+MANUAL_FIGURES = {('physics-basic-mathematics-and-vectors', 3, 3): [(135, 304, 204, 348)]}
+# OCR raised two true-positive option-number intrusions. These tight page-space
+# bounds were visually checked: retain structure labels, omit the option marker.
+CROP_OVERRIDES = {
+    ('chemistry-haloalkanes-and-haloarenes', 2, 17, 2): (345.3, 151, 426, 187),
+    ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
+}
+
+
+def latexize(text):
+    """Conservative, lossless normalization of unambiguous printed formulae.
+
+    The original PDF transcription remains in source_transcription. Broken
+    fraction layouts are never guessed or silently 'corrected'.
+    """
+    def replace(m):
+        s = m.group()
+        sci = re.fullmatch(r'(\d+(?:\.\d+)?)\s*×\s*10\s*([−–-]?\s*\d+)', s)
+        if sci:
+            exponent = sci[2].replace('−', '-').replace('–', '-').replace(' ', '')
+            return f'${sci[1]} \\times 10^{{{exponent}}}$'
+        if s in ('→', '→'): return '$\\rightarrow$'
+        if s == '×': return '$\\times$'
+        if s in ('Ω', 'θ', 'Δ'): return '$\\' + {'Ω':'Omega','θ':'theta','Δ':'Delta'}[s] + '$'
+        units = re.findall(r'([A-Z][a-z]?)(\d*)', s)
+        if ''.join(a+b for a,b in units) != s or not any(b for a,b in units) or not all(a in ELEMENTS for a,b in units):
+            return s
+        if len(units)==1 and (units[0][0] not in ('H','O','N','F','Cl','Br','I','S','C')
+                               or int(units[0][1] or 0)<2): return s
+        return '$' + ''.join('\\mathrm{'+a+'}' + ('_{'+b+'}' if b else '') for a,b in units) + '$'
+    return MATH_TOKEN.sub(replace, text)
 
 
 def section_pages(doc):
@@ -108,20 +143,65 @@ def clean(text):
     # watermark, not authored LaTeX delimiters.
     text = text.replace('$', '')
     text = CODE.sub('', text)
-    text = re.sub(r"(?m)^\s*(?:Pre Medical|Pre-Medical|EXERCISE-[IVX]+.*|ANSWER(?:'S)? KEY|Build Up Your Understanding)\s*$", '', text, flags=re.I)
+    text = re.sub(r"(?m)^\s*(?:Pre Medical|Pre-Medical|EXERCISE-[IVX]+.*|ANSWER(?:'S)? KEY|Build Up Your Understanding|Master Your Understanding)\s*$", '', text, flags=re.I)
     # trim meaningless layout whitespace while keeping the publisher's wording
     text = '\n'.join(re.sub(r'\s{2,}', ' ', s).strip() for s in text.splitlines())
     text = re.sub(r'\n{3,}', '\n\n', text)
     return text.strip()
 
 
+def repair_option_markers(text):
+    """Repair only broken choice punctuation, retaining raw PDF text separately.
+
+    Publisher clipping drops an opening parenthesis on a few choice labels.
+    A stray closing parenthesis immediately before the next numbered choice is
+    unambiguous; balanced chemistry parentheses are never treated as labels.
+    """
+    labels = {m.group(1) for m in OPTION.finditer(text)}
+    if labels == {'1','2','3','4'}: return text
+    text = re.sub(r'\(3(?=\s+\d)', '(3)', text) if '3' not in labels else text
+    labels = {m.group(1) for m in OPTION.finditer(text)}
+    chars = list(text)
+    stack = []
+    stray = []
+    for i,c in enumerate(chars):
+        if c == '(': stack.append(i)
+        if c == ')':
+            if stack: stack.pop()
+            else: stray.append(i)
+    changes = []
+    for k in range(1,5):
+        if str(k) in labels: continue
+        following = [m.start() for m in OPTION.finditer(text) if int(m.group(1)) > k]
+        if not following: continue
+        limit = min(following)
+        lower = max(0, limit - 210)
+        candidates = [i for i in stray if lower < i < limit]
+        if not candidates: continue
+        at = candidates[-1]
+        before = re.search(r'([1-4])\s*$', text[:at])
+        if before and int(before[1]) == k:
+            changes.append((before.start(), at+1, f'({k})'))
+        elif k == 1:
+            changes.append((at, at+1, '(1)'))
+    for a,b,replacement in sorted(changes, reverse=True):
+        text = text[:a] + replacement + text[b:]
+    return text
+
+
 def split_options(text):
+    text = repair_option_markers(text)
     matches = list(OPTION.finditer(text))
     # Single or repeated (1) in prose does not necessarily introduce choices.
-    first = next((i for i, v in enumerate(matches) if v.group(1) == '1' and any(t.group(1) == '2' for t in matches[i+1:])), None)
-    if first is None:
+    labels = {m.group(1) for m in matches}
+    if not {'2','3','4'} <= labels:
         return text, None
-    matches = matches[first:]
+    # Columns can reorder printed choices (2) before (1). Keep the source order
+    # of their text spans, then index the resulting choices by their label.
+    first = next((i for i, v in enumerate(matches) if v.group(1) == '1'), None)
+    if first is None:
+        return text, None  # missing first label: do not invent option A
+    matches = matches[:]
     stem = text[:matches[0].start()].strip()
     options = {}
     for j, match in enumerate(matches):
@@ -180,6 +260,49 @@ def figure_rects(page, box):
         if len(group) == 1 and r.height < 17 and r.width < 65:
             continue
         rects.append(r)
+    # PDF vector strokes are not exposed as image blocks. Detect the bounded
+    # black paths used for plotted graphs and organic ring/structure drawings.
+    # Filled section bars and the tinted publisher watermark are excluded.
+    vectors = []
+    all_images = [pymupdf.Rect(b['bbox']) for b in page.get_text('dict')['blocks'] if b['type'] == 1]
+    for path in page.get_drawings():
+        r = path['rect']
+        if (path['color'] != (0.0, 0.0, 0.0) or not box.contains(r)
+                or not 17 <= r.width <= 240 or not 14 <= r.height <= 170):
+            continue
+        # Table rules are usually a single path laid over a raster table;
+        # keep the bitmap table instead of emitting a duplicate vector crop.
+        if any((r & img).get_area() > r.get_area() * .40 for img in all_images):
+            continue
+        vectors.append(pymupdf.Rect(r))
+    clusters = [[r] for r in vectors]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(clusters)):
+            if changed: break
+            for j in range(i + 1, len(clusters)):
+                if any((a & b).get_area() > min(a.get_area(), b.get_area()) * .25
+                       for a in clusters[i] for b in clusters[j]):
+                    clusters[i].extend(clusters.pop(j))
+                    changed = True
+                    break
+    for cluster in clusters:
+        v = pymupdf.Rect(min(r.x0 for r in cluster), min(r.y0 for r in cluster),
+                         max(r.x1 for r in cluster), max(r.y1 for r in cluster))
+        # A molecular ring's substituents are often separate equation bitmaps.
+        # Include them only when they share the structure's vertical band.
+        touching = [r for r in all_images if box.contains(r)
+                    and r.x0 < v.x1 + 19 and r.x1 > v.x0 - 19
+                    and r.y0 < v.y1 + 3 and r.y1 > v.y0 - 14
+                    and r.width < 70 and r.height < 30]
+        if touching:
+            v = pymupdf.Rect(min([v.x0] + [r.x0 for r in touching]),
+                             min([v.y0] + [r.y0 for r in touching]),
+                             max([v.x1] + [r.x1 for r in touching]),
+                             max([v.y1] + [r.y1 for r in touching]))
+        rects = [r for r in rects if (r & v).get_area() < r.get_area() * .5]
+        rects.append(v)
     return sorted(rects, key=lambda r: (r.y0, r.x0))
 
 
@@ -215,6 +338,7 @@ def extract(path):
     per_section = collections.defaultdict(list)
     for sec in (1, 2, 3):
         fragments = []
+        continuations = collections.defaultdict(list)
         for pi in range(section_starts[sec], section_starts.get(sec+1, len(doc))):
             page = doc[pi]
             key_top = None
@@ -226,28 +350,85 @@ def extract(path):
                 left, right = ((46, 296) if col == 0 else (301, 552))
                 # Question content above the first number continues the previous
                 # column / page. Do not attach the exercise heading to question 1.
-                if fragments and pi != section_starts[sec] and entries:
-                    lead = clean(page.get_text('text', clip=pymupdf.Rect(left, 72, right, entries[0][0]-1.2), sort=True))
-                    if lead and len(lead) > 12 and 'EXERCISE-' not in lead:
-                        number0, page0, col0, old, box0 = fragments[-1]
-                        fragments[-1] = (number0, page0, col0, old+'\n'+lead, box0)
+                if fragments and entries and (col == 1 or pi != section_starts[sec]):
+                    lead_box = pymupdf.Rect(left, 72, right, entries[0][0]-1.2)
+                    if not lead_box.is_empty:
+                        lead = clean(page.get_text('text', clip=lead_box, sort=True))
+                        if lead and len(lead) > 12 and 'EXERCISE-' not in lead:
+                            number0, page0, col0, old, box0 = fragments[-1]
+                            fragments[-1] = (number0, page0, col0, old+'\n'+lead, box0)
+                            continuations[len(fragments)-1].append((pi, lead_box))
                 for k, (y, number) in enumerate(entries):
-                    end = entries[k+1][0] if k+1 < len(entries) else (key_top if key_top else 757)
+                    end = entries[k+1][0] if k+1 < len(entries) else (key_top if key_top else 773)
                     if end <= y: continue
                     box = pymupdf.Rect(left, y-0.9, right, end-0.9)
                     raw = clean(page.get_text('text', clip=box, sort=True))
                     raw = re.sub(r'^\s*'+str(number)+r'\s*\.?\s*', '', raw, count=1)
                     fragments.append((number, pi, col, raw, box))
         for i, (num, pi, col, raw, box) in enumerate(fragments):
-            stem, opts = split_options(raw)
+            choice_source = raw
+            # Two choices have a superscript / missing parenthesis that reverses
+            # PDF text order. Verified directly against the printed page.
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num == 33:
+                choice_source = raw.replace('respectively4)', 'respectively\n(4)')
+            stem, opts = split_options(choice_source)
+            if slug == 'chemistry-solutions' and sec == 1 and num == 56:
+                stem = raw.split('–1 (2)')[0].strip()
+                opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
+                        'C':'209.6 g mol–1', 'D':'96.01 g mol–1'}
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and num == 3:
+                stem = 'Six vectors, $\\vec a$ through $\\vec f$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?'
+                opts = {'A':'$\\vec b+\\vec e=\\vec f$', 'B':'$\\vec b+\\vec c=\\vec f$',
+                        'C':'$\\vec d+\\vec c=\\vec f$', 'D':'$\\vec d+\\vec e=\\vec f$'}
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and num == 6:
+                # The publisher's custom font drops the length symbol in text
+                # extraction; verified against the printed question and choices.
+                stem = 'A vector of length $\\ell$ is turned through the angle $\\theta$ about its tail. What is the change in the position vector of its head ?'
+                opts = {'A':'$\\ell\\cos(\\theta/2)$', 'B':'$2\\ell\\sin(\\theta/2)$',
+                        'C':'$2\\ell\\cos(\\theta/2)$', 'D':'$\\ell\\sin(\\theta/2)$'}
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and num == 5:
+                stem = 'At what angle must the two forces $(x+y)$ and $(x-y)$ act so that the resultant may be $\\sqrt{x^2+y^2}$ ?'
+                opts = {'A':'$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{2(x^2-y^2)}\\right]$',
+                        'B':'$\\cos^{-1}\\!\\left[-\\frac{2(x^2-y^2)}{x^2+y^2}\\right]$',
+                        'C':'$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{x^2-y^2}\\right]$',
+                        'D':'$\\cos^{-1}\\!\\left[\\frac{x^2-y^2}{x^2+y^2}\\right]$'}
+            if '$' not in stem: stem = latexize(stem)
+            if opts: opts = {label: latexize(value) for label, value in opts.items()}
             figure_names = []
-            for r in figure_rects(doc[pi], box):
-                name = f'Q{num}_fig{len(figure_names)+1}.png'
-                # Multiple exercises reset numbering; the ZIP is per exercise.
-                # Rasterize the tight source-region at 300 DPI, without text padding.
-                padded = pymupdf.Rect(r.x0-1.2, r.y0-1.2, r.x1+1.2, r.y1+1.2) & box
-                figures[(sec, name)] = render_clean_figure(doc[pi], padded)
-                figure_names.append(name)
+            regions = figure_rects(doc[pi], box)
+            regions += [pymupdf.Rect(r) for r in MANUAL_FIGURES.get((slug, sec, num), [])]
+            regions.sort(key=lambda r: (r.y0, r.x0))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num == 17:
+                # The reagent label is a separate bitmap laid over the reaction
+                # arrow; combine them into a single reaction diagram.
+                regions = [regions[0] | regions[1]] + regions[2:]
+            # Visual/OCR review: this bitmap is solely the written reagent list
+            # for a reaction, not an independent diagram or chart.
+            if slug == 'chemistry-amines' and sec == 2 and num == 21:
+                regions = []
+            # The kinetics source stores table headers and cells as separate
+            # bitmaps. Join only wide, adjacent fragments whose union does not
+            # engulf a printed answer-choice marker.
+            if (slug == 'chemistry-chemical-kinetics' and 2 <= len(regions) <= 4
+                    and all(r.width >= 50 for r in regions)):
+                union = pymupdf.Rect(min(r.x0 for r in regions), min(r.y0 for r in regions),
+                                     max(r.x1 for r in regions), max(r.y1 for r in regions))
+                markers = [w for w in doc[pi].get_text('words', clip=union)
+                           if re.fullmatch(r'\([1-4]\)', w[4])]
+                if union.height < 150 and not markers:
+                    regions = [union]
+            parts = [(pi, box, regions)] + [
+                (other_pi, other_box, figure_rects(doc[other_pi], other_box))
+                for other_pi, other_box in continuations[i]
+            ]
+            for figure_pi, figure_box, part_regions in parts:
+                for r in part_regions:
+                    name = f'Q{num}_fig{len(figure_names)+1}.png'
+                    # Exercises reset numbering; their ZIPs are separate.
+                    r = pymupdf.Rect(CROP_OVERRIDES.get((slug, sec, num, len(figure_names)+1), r))
+                    padded = pymupdf.Rect(r.x0-1.2, r.y0-1.2, r.x1+1.2, r.y1+1.2) & figure_box
+                    figures[(sec, name)] = render_clean_figure(doc[figure_pi], padded)
+                    figure_names.append(name)
             q = {'question_number': num, 'section': SECTIONS[sec], 'page': pi+1,
                  'question_text': stem, 'source_transcription': raw,
                  'has_figure': bool(figure_names),

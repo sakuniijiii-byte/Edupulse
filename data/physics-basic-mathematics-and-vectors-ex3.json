@@ -6,8 +6,8 @@
     "exercise": "Exercise-III (Analytical Questions)",
     "total_pages": 10,
     "total_questions_extracted": 11,
-    "total_figures_cropped": 0,
-    "figure_archive": null
+    "total_figures_cropped": 1,
+    "figure_archive": "physics-basic-mathematics-and-vectors-ex3-figures.zip"
   },
   "questions": [
     {
@@ -46,15 +46,17 @@
       "question_number": 3,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "Six vectors, a through f have the magnitudes\nand directions indicated in the figure. Which of\nthe following statements is true ?\n\nb\na c\n\nd e f",
+      "question_text": "Six vectors, $\\vec a$ through $\\vec f$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?",
       "source_transcription": "Six vectors, a through f have the magnitudes\nand directions indicated in the figure. Which of\nthe following statements is true ?\n\nb\na c\n\nd e f\n(1) b + e = f (2) b + c = f\n(3) d + c = f (4) d + e = f",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q3_fig1.png"
+      ],
       "options": {
-        "A": "b + e = f",
-        "B": "b + c = f",
-        "C": "d + c = f",
-        "D": "d + e = f"
+        "A": "$\\vec b+\\vec e=\\vec f$",
+        "B": "$\\vec b+\\vec c=\\vec f$",
+        "C": "$\\vec d+\\vec c=\\vec f$",
+        "D": "$\\vec d+\\vec e=\\vec f$"
       },
       "correct_answer": "D"
     },
@@ -78,15 +80,15 @@
       "question_number": 5,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "At what angle must the two forces (x + y) and (x\n– y) act so that the resultant may be ( x 2 + y 2 ) ?\n−1 − (x 2 + y 2 )",
+      "question_text": "At what angle must the two forces $(x+y)$ and $(x-y)$ act so that the resultant may be $\\sqrt{x^2+y^2}$ ?",
       "source_transcription": "At what angle must the two forces (x + y) and (x\n– y) act so that the resultant may be ( x 2 + y 2 ) ?\n−1 − (x 2 + y 2 )\n(1) cos 2 2\n2(x − y )\n−1 − 2(x 2 − y 2 )\n(2) cos 2 2\nx + y\n−1 − (x 2 + y 2 )\n(3) cos 2 2\nx − y\n−1 (x 2 − y 2 )\n(4) cos 2 2\nx + y",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "cos 2 2\n2(x − y )\n−1 − 2(x 2 − y 2 )",
-        "B": "cos 2 2\nx + y\n−1 − (x 2 + y 2 )",
-        "C": "cos 2 2\nx − y\n−1 (x 2 − y 2 )",
-        "D": "cos 2 2\nx + y"
+        "A": "$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{2(x^2-y^2)}\\right]$",
+        "B": "$\\cos^{-1}\\!\\left[-\\frac{2(x^2-y^2)}{x^2+y^2}\\right]$",
+        "C": "$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{x^2-y^2}\\right]$",
+        "D": "$\\cos^{-1}\\!\\left[\\frac{x^2-y^2}{x^2+y^2}\\right]$"
       },
       "correct_answer": "A"
     },
@@ -94,11 +96,16 @@
       "question_number": 6,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "A vector of length is turned through the angle\nθ about its tail. What is the change in the\nposition vector of its head ?",
-      "source_transcription": "A vector of length is turned through the angle\nθ about its tail. What is the change in the\nposition vector of its head ?",
+      "question_text": "A vector of length $\\ell$ is turned through the angle $\\theta$ about its tail. What is the change in the position vector of its head ?",
+      "source_transcription": "A vector of length is turned through the angle\nθ about its tail. What is the change in the\nposition vector of its head ?\n(1) cos (θ/2) (2) 2 sin (θ/2)\n(3) 2 cos (θ/2) (4) sin(θ/2)",
       "has_figure": false,
       "figures": null,
-      "options": null,
+      "options": {
+        "A": "$\\ell\\cos(\\theta/2)$",
+        "B": "$2\\ell\\sin(\\theta/2)$",
+        "C": "$2\\ell\\cos(\\theta/2)$",
+        "D": "$\\ell\\sin(\\theta/2)$"
+      },
       "correct_answer": "B"
     },
     {
@@ -137,14 +144,14 @@
       "question_number": 9,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "Given that P = Q = R. If P + Q = R then the\n\nangle between P & R is θ1. If P+Q+R = 0 then\n\nthe angle between P & R is θ2. What is the\nrelation between θ1 and θ2 ?\nθ2",
+      "question_text": "Given that P = Q = R. If P + Q = R then the\n\nangle between P & R is $\\theta$1. If P+Q+R = 0 then\n\nthe angle between P & R is $\\theta$2. What is the\nrelation between $\\theta$1 and $\\theta$2 ?\n$\\theta$2",
       "source_transcription": "Given that P = Q = R. If P + Q = R then the\n\nangle between P & R is θ1. If P+Q+R = 0 then\n\nthe angle between P & R is θ2. What is the\nrelation between θ1 and θ2 ?\nθ2 (1) θ1 = θ2 (2) θ1 = 2\n(3) θ1 = 2θ2 (4) None of the above",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "θ1 = θ2",
-        "B": "θ1 = 2",
-        "C": "θ1 = 2θ2",
+        "A": "$\\theta$1 = $\\theta$2",
+        "B": "$\\theta$1 = 2",
+        "C": "$\\theta$1 = 2$\\theta$2",
         "D": "None of the above"
       },
       "correct_answer": "B"
@@ -190,8 +197,11 @@
     "questions_without_key": [],
     "broken_image_links": 0,
     "orphaned_images": 0,
-    "cropped_images_verified_text_free": false,
+    "cropped_images_verified_text_free": true,
     "math_latex_verified": false,
-    "notes": "Automated bitmap-region screening and link/sequence audit only. Manual OCR/visual review and LaTeX proofreading remain required; vector-only artwork or adjacent labels may be missed."
+    "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
+    "latex_delimiter_issues": 0,
+    "ocr_images_checked": 1,
+    "ocr_images_requiring_review": 0
   }
 }
