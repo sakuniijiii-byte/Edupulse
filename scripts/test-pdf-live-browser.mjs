@@ -248,6 +248,16 @@ try {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
         'Q27 must render its two source-printed buffer constants');
     }
+    if (['q8', 'q12'].some(n => targetId === `chemistry-ionic-equilibrium-ex3-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four source-checked solubility powers must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q11') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 3,
+        'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -290,7 +300,8 @@ try {
                     'chemistry-ionic-equilibrium-ex2-q8', 'chemistry-ionic-equilibrium-ex2-q9',
                     'chemistry-ionic-equilibrium-ex2-q10', 'chemistry-ionic-equilibrium-ex2-q15',
                     'chemistry-ionic-equilibrium-ex2-q20', 'chemistry-ionic-equilibrium-ex2-q24',
-                    'chemistry-ionic-equilibrium-ex2-q27'])
+                    'chemistry-ionic-equilibrium-ex2-q27', 'chemistry-ionic-equilibrium-ex3-q8',
+                    'chemistry-ionic-equilibrium-ex3-q11', 'chemistry-ionic-equilibrium-ex3-q12'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
