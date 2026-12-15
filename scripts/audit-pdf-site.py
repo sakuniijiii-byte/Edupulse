@@ -6,6 +6,7 @@ from a running site and compare its exact bytes. The structural checks cannot
 replace human comparison of PDF print pages to mathematical transcriptions.
 """
 import argparse
+import hashlib
 import json
 import re
 import urllib.error
@@ -17,6 +18,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, IMAGES = ROOT / 'data', ROOT / 'images'
+
+
+def verify_served_asset(base_url, path):
+    """Fail with an actionable GitHub annotation even if Actions logs are unavailable."""
+    web_path = '/' + path.relative_to(ROOT).as_posix()
+    try:
+        with urllib.request.urlopen(base_url.rstrip('/') + web_path, timeout=20) as response:
+            status, actual = response.status, response.read()
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+        print(f'::error title=PDF asset request failed::{web_path}: {type(exc).__name__}: {exc}', flush=True)
+        raise
+    expected = path.read_bytes()
+    if status != 200 or actual != expected:
+        digest = lambda data: hashlib.sha256(data).hexdigest()[:16]
+        message = (f'{web_path}: HTTP {status}; expected {len(expected)} bytes '
+                   f'SHA256 {digest(expected)}, got {len(actual)} bytes SHA256 {digest(actual)}')
+        print(f'::error title=PDF served asset mismatch::{message}', flush=True)
+        raise AssertionError(message)
 
 
 def audit(base_url=None):
@@ -106,10 +125,7 @@ def audit(base_url=None):
             chapter['exercise_files'] += 1
             if base_url:
                 for path in [bank_path] + [IMAGES / image for image in seen_images if image.startswith(f'pdf-figures/{source_slug}-ex{exercise}-')]:
-                    web_path = '/' + path.relative_to(ROOT).as_posix()
-                    with urllib.request.urlopen(base_url.rstrip('/') + web_path, timeout=20) as response:
-                        assert response.status == 200, (web_path, response.status)
-                        assert response.read() == path.read_bytes(), f'Served content differs: {web_path}'
+                    verify_served_asset(base_url, path)
                     totals['served_assets_checked'] += 1
         per_chapter[chapter_slug] = dict(chapter)
         totals.update(chapter)
