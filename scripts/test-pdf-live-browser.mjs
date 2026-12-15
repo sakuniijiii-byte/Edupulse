@@ -149,10 +149,9 @@ try {
         'All four Q18 carbocation charges must typeset rather than display raw TeX');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
-    if (targetId === 'chemistry-ionic-equilibrium-ex1-q25' ||
-        targetId === 'chemistry-ionic-equilibrium-ex1-q30') {
-      assert.equal(await page.locator('#epq-ops .katex').count(), targetId.endsWith('q25') ? 4 : 3,
-        'Ionic Equilibrium source-checked radicals and half-coefficient equations must typeset');
+    if (['q25', 'q30', 'q32', 'q38', 'q44'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), targetId.endsWith('q30') ? 3 : 4,
+        'Ionic Equilibrium source-checked formulas and ionic powers must typeset');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
@@ -181,7 +180,9 @@ try {
     'chemistry-alcohols-phenols-and-ethers-ex3-q15');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), false,
     'chemistry-reaction-mechanism-ex2-q18');
-  for (const id of ['chemistry-ionic-equilibrium-ex1-q25', 'chemistry-ionic-equilibrium-ex1-q30'])
+  for (const id of ['chemistry-ionic-equilibrium-ex1-q25', 'chemistry-ionic-equilibrium-ex1-q30',
+                    'chemistry-ionic-equilibrium-ex1-q32', 'chemistry-ionic-equilibrium-ex1-q38',
+                    'chemistry-ionic-equilibrium-ex1-q44'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
