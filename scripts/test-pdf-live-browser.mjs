@@ -237,10 +237,16 @@ try {
         `${targetId}: restored Exercise II ions and scientific notation must typeset`);
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
     }
-    if (['q10', 'q15'].some(n => targetId === `chemistry-ionic-equilibrium-ex2-${n}`)) {
+    if (['q10', 'q15', 'q24'].some(n => targetId === `chemistry-ionic-equilibrium-ex2-${n}`)) {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         `${targetId}: all four solubility choices must retain their powers and units`);
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex2-q27') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 0,
+        'The separately printed pKa/pKb condition belongs with Q27, not option D');
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Q27 must render its two source-printed buffer constants');
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
@@ -283,7 +289,8 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q140', 'chemistry-ionic-equilibrium-ex2-q6',
                     'chemistry-ionic-equilibrium-ex2-q8', 'chemistry-ionic-equilibrium-ex2-q9',
                     'chemistry-ionic-equilibrium-ex2-q10', 'chemistry-ionic-equilibrium-ex2-q15',
-                    'chemistry-ionic-equilibrium-ex2-q20'])
+                    'chemistry-ionic-equilibrium-ex2-q20', 'chemistry-ionic-equilibrium-ex2-q24',
+                    'chemistry-ionic-equilibrium-ex2-q27'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
