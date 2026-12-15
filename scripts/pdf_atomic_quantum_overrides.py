@@ -22,6 +22,13 @@ ATOMIC_QUANTUM_OVERRIDES = {
           [r'$4d_{z^2}$', r'$3d_{z^2}$', r'$4p_z$', r'$4s$']),
     104: ('A neutral atom of an element has 2K, 8L, 11 M and 2N electrons. '
           'The number of s-electron in the atom are', ['2', '8', '10', '6']),
+    111: ('If $n$ & $\ell$ are principal and azimuthal quantum no. '
+          'respectively then the expression for calculating the total no. '
+          'of electron in any energy level is :-',
+          [r'$\sum_{\ell=0}^{\ell=n}2(2\ell+1)$',
+           r'$\sum_{\ell=1}^{\ell=n-1}2(2\ell+1)$',
+           r'$\sum_{\ell=0}^{\ell=n+1}2(2\ell+1)$',
+           r'$\sum_{\ell=0}^{\ell=n-1}2(2\ell+1)$']),
     118: ('The total spin resulting from a $d^9$ configuration is:-',
           [r'$\frac12$', '2', '1', r'$\frac32$']),
     119: ('Which of the following transition neither shows absorption nor '
@@ -35,6 +42,12 @@ ATOMIC_QUANTUM_OVERRIDES = {
            r'$n=3,\ \ell=0,\ m=0,\ s=+\frac12$',
            r'$n=3,\ \ell=0,\ m=1,\ s=+\frac12$',
            r'$n=3,\ \ell=1,\ m=1,\ s=-\frac12$']),
+    122: ('Which of the following set of quantum numbers is correct for the '
+          '19th electron of Chromium :- (n, $\ell$, m, s)',
+          [r'$n=3,\ \ell=0,\ m=0,\ s=\frac12$',
+           r'$n=3,\ \ell=2,\ m=-2,\ s=\frac12$',
+           r'$n=4,\ \ell=0,\ m=0,\ s=\frac12$',
+           r'$n=4,\ \ell=1,\ m=-1,\ s=\frac12$']),
     123: ('Which set of quantum number is correct for an electron in 3p orbital :-',
           [r'$n=3,\ \ell=2,\ m=0,\ s=+\frac12$',
            r'$n=3,\ \ell=0,\ m=+1,\ S=+\frac12$',
@@ -49,4 +62,12 @@ ATOMIC_QUANTUM_OVERRIDES = {
     128: ('Sum of the paired electrons present in the orbital with $\ell=2$ '
           'in all the species $\mathrm{Fe}^{2+}$, $\mathrm{Co}^{2+}$ '
           'and $\mathrm{Ni}^{+2}$ are:–', None),
+    129: ('The quantum number of 20th electron of Fe(Z = 26) would be :–',
+          [r'$n=3,\ \ell=2,\ m=-2,\ s=-\frac12$',
+           r'$n=3,\ \ell=2,\ m=0,\ s=\frac12$',
+           r'$n=4,\ \ell=0,\ m=0,\ s=+\frac12$',
+           r'$n=4,\ \ell=1,\ m=-1,\ s=+\frac12$']),
+    132: ('In an atom having 2K, 8L, 8M and 2N electrons, the number '
+          r'of electrons with $m=0;\ s=+\frac12$ are :-',
+          ['6', '2', '8', '16']),
 }

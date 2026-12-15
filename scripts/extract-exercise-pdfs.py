@@ -28,6 +28,8 @@ from pdf_kinetics_source_overrides import KINETICS_REVIEWED
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
+from pdf_equilibrium_i_page3_overrides import EQUILIBRIUM_I_PAGE3, EQUILIBRIUM_I_PAGE3_PRINTED_KEYS
+from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -458,7 +460,8 @@ VISUAL_CHOICE_ROWS = {
  ('chemistry-amines',2,21): [(593,670),(593,670),(677,749),(677,749)],
  ('chemistry-haloalkanes-and-haloarenes',1,29): [(318,370),(318,370),(379,442),(379,442)],
  ('chemistry-reaction-mechanism',2,27): [(368,406),(368,406),(407,441),(407,441)],
- ('chemistry-atomic-structure',1,131): [(86,129),(136,178),(187,229),(237,280)],
+ # Keep Q131's upper stem-descenders (ending at PDF y=86.1) out of choice A.
+ ('chemistry-atomic-structure',1,131): [(88,129),(136,178),(187,229),(237,280)],
  ('chemistry-atomic-structure',1,44): [(654,702),(654,702),(707,755),(707,755)],
  ('chemistry-atomic-structure',1,112): [(124,143),(124,143),(147,166),(147,166)],
  ('chemistry-periodic-table',3,8): [(460,508),(460,508),(518,564),(518,564)],
@@ -1102,6 +1105,14 @@ def extract(path):
                 if checked_options is not None:
                     opts = {label: (checked_options[index] if checked_options[index] is not None else opts[label])
                             for index, label in enumerate('ABCD')}
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE3:
+                assert pi + 1 == 3 and keys[sec][num] == EQUILIBRIUM_I_PAGE3_PRINTED_KEYS[num-11]
+                stem, source_options = EQUILIBRIUM_I_PAGE3[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE6:
+                assert pi + 1 == 6 and keys[sec][num] == 'ABCD'[int(EQUILIBRIUM_I_PAGE6_PRINTED_KEYS[num-41])-1]
+                stem, source_options = EQUILIBRIUM_I_PAGE6[num]
+                opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
                 assert pi + 1 == source_page and keys[sec][num] == printed_key
