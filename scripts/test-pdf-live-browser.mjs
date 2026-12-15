@@ -232,10 +232,15 @@ try {
       assert.equal(await page.locator('#epq-body .q .mfrac').count(), 8,
         'Ionic II Q9 must retain two printed molarity fractions per mixture');
     }
-    if (['q6', 'q8', 'q9'].some(n => targetId === `chemistry-ionic-equilibrium-ex2-${n}`)) {
+    if (['q6', 'q8', 'q9', 'q20'].some(n => targetId === `chemistry-ionic-equilibrium-ex2-${n}`)) {
       assert(await page.locator('#epq-body .q .katex').count() > 0,
         `${targetId}: restored Exercise II ions and scientific notation must typeset`);
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (['q10', 'q15'].some(n => targetId === `chemistry-ionic-equilibrium-ex2-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four solubility choices must retain their powers and units`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
@@ -276,7 +281,9 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q126', 'chemistry-ionic-equilibrium-ex1-q130',
                     'chemistry-ionic-equilibrium-ex1-q136', 'chemistry-ionic-equilibrium-ex1-q138',
                     'chemistry-ionic-equilibrium-ex1-q140', 'chemistry-ionic-equilibrium-ex2-q6',
-                    'chemistry-ionic-equilibrium-ex2-q8', 'chemistry-ionic-equilibrium-ex2-q9'])
+                    'chemistry-ionic-equilibrium-ex2-q8', 'chemistry-ionic-equilibrium-ex2-q9',
+                    'chemistry-ionic-equilibrium-ex2-q10', 'chemistry-ionic-equilibrium-ex2-q15',
+                    'chemistry-ionic-equilibrium-ex2-q20'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
