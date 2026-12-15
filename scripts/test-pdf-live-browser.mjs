@@ -111,21 +111,18 @@ try {
   // Start practice through the real setup pathway, then render both a stem
   // diagram and a choice diagram to confirm the on-screen image references.
   const renderExample = async ({ subject, chapter }, withOptionImage, targetId = '') => {
-    await page.evaluate(({ subject, chapter }) => openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true), { subject, chapter });
-    // Opening the scope dialog can first draw a loading state; wait for its
-    // length buttons before selecting, then click atomically in the page task.
-    await page.waitForFunction(() => !!document.querySelector('#modalContentSlot [data-value="all"]'),
-      null, { timeout: 30000 });
-    // The scope panel may redraw while its asynchronous chapter preload ends.
-    // Click and inspect the current button in one browser task, without holding
-    // a Playwright element handle that can detach between visibility and click.
-    await page.evaluate(() => {
+    // Open, select and start in one browser task. The scope dialog is drawn
+    // synchronously by openPracticeSetup, while a separate preload may repaint
+    // the modal between Playwright tasks. An intermediate wait can therefore
+    // observe a button that has vanished by the following evaluate call.
+    await page.evaluate(async ({ subject, chapter }) => {
+      openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true);
       const button = document.querySelector('#modalContentSlot [data-value="all"]');
-      if (!button) throw new Error('All-length Practice control missing');
+      if (!button) throw new Error(`All-length Practice control missing for ${chapter}`);
       button.click();
       if (!button.classList.contains('ring-2')) throw new Error('All-length Practice selection did not apply');
-    });
-    await page.evaluate(({ subject, chapter }) => startConfiguredPractice(subject, chapter), { subject, chapter });
+      await startConfiguredPractice(subject, chapter);
+    }, { subject, chapter });
     const sample = await page.evaluate(({ option, targetId }) => {
       const index = quizState.questions.findIndex(q => targetId ? q.id === targetId : option
         ? q.optionImages?.some(group => group.length)

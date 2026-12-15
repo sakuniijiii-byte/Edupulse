@@ -38,7 +38,12 @@ from pdf_kinetics_source_overrides import KINETICS_REVIEWED
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
+from pdf_equilibrium_i_page2_overrides import EQUILIBRIUM_I_PAGE2, EQUILIBRIUM_I_PAGE2_PRINTED_KEYS
 from pdf_equilibrium_i_page3_overrides import EQUILIBRIUM_I_PAGE3, EQUILIBRIUM_I_PAGE3_PRINTED_KEYS
+from pdf_equilibrium_i_page4_overrides import EQUILIBRIUM_I_PAGE4, EQUILIBRIUM_I_PAGE4_PRINTED_KEYS
+from pdf_equilibrium_i_page5_overrides import EQUILIBRIUM_I_PAGE5, EQUILIBRIUM_I_PAGE5_PRINTED_KEYS
+from pdf_equilibrium_i_page7_overrides import EQUILIBRIUM_I_PAGE7, EQUILIBRIUM_I_PAGE7_PRINTED_KEYS
+from pdf_equilibrium_i_page8_overrides import EQUILIBRIUM_I_PAGE8, EQUILIBRIUM_I_PAGE8_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1158,6 +1163,26 @@ def extract(path):
                 if checked_options is not None:
                     opts = {label: (checked_options[index] if checked_options[index] is not None else opts[label])
                             for index, label in enumerate('ABCD')}
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE8:
+                assert pi + 1 == 8 and keys[sec][num] == EQUILIBRIUM_I_PAGE8_PRINTED_KEYS[num-63]
+                stem, source_options = EQUILIBRIUM_I_PAGE8[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE7:
+                assert pi + 1 == 7 and keys[sec][num] == EQUILIBRIUM_I_PAGE7_PRINTED_KEYS[num-53]
+                stem, source_options = EQUILIBRIUM_I_PAGE7[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE2:
+                assert pi + 1 == 2 and keys[sec][num] == EQUILIBRIUM_I_PAGE2_PRINTED_KEYS[num-1]
+                stem, source_options = EQUILIBRIUM_I_PAGE2[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE5:
+                assert pi + 1 == 5 and keys[sec][num] == EQUILIBRIUM_I_PAGE5_PRINTED_KEYS[num-32]
+                stem, source_options = EQUILIBRIUM_I_PAGE5[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE4:
+                assert pi + 1 == 4 and keys[sec][num] == EQUILIBRIUM_I_PAGE4_PRINTED_KEYS[num-22]
+                stem, source_options = EQUILIBRIUM_I_PAGE4[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE3:
                 assert pi + 1 == 3 and keys[sec][num] == EQUILIBRIUM_I_PAGE3_PRINTED_KEYS[num-11]
                 stem, source_options = EQUILIBRIUM_I_PAGE3[num]

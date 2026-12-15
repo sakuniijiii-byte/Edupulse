@@ -1,10 +1,13 @@
 """Printed Chemical Equilibrium Exercise I PDF p.3, Q11–21.
 
-Only the six rows with incorrect charge, fraction or reaction layouts are
-transcribed here; the other five are guarded by the printed-page key test.
+Only the seven rows with incorrect charge, fraction or reaction layouts are
+transcribed here; the other four are guarded by the printed-page key test.
 """
 
 EQUILIBRIUM_I_PAGE3 = {
+    12: (
+        r'At 1000 K, the value of $K_p$ for the reaction: $A(g)+2B(g)\rightleftharpoons3C(g)+D(g)$ is 0.05 atm. The value of $K_c$ in terms of R would be :-',
+        ['20000 R', '0.02 R', r'$5\times10^{-5}$ R', r'$5\times10^{-5}\times R^{-1}$']),
     11: (
         r'In this reaction $\mathrm{Ag^+}+2\mathrm{NH_3}\rightleftharpoons\mathrm{Ag(NH_3)_2^+}$ at 298K molar concentration of $\mathrm{Ag^+}$, $\mathrm{Ag(NH_3)_2^+}$ and $\mathrm{NH_3}$ is $10^{-1}$, $10^{-1}$, and $10^3$. The value of $K_c$ at 298K for this equilibrium :-',
         [r'$10^{-6}$', r'$10^6$', r'$2\times10^{-3}$', r'$2\times10^6$']),
