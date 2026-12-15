@@ -2,6 +2,12 @@ name: Verify live PDF exercise banks and figures
 
 on:
   workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Origin to byte-check (defaults to public production domain)'
+        required: false
+        default: 'https://edupulse.cc.cd'
+        type: string
   schedule:
     - cron: '23 3 * * *'
 
@@ -14,8 +20,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Byte-compare every production PDF bank and figure
-        run: python3 scripts/audit-pdf-site.py --base-url https://edupulse.cc.cd
+      - name: Byte-compare every PDF bank and figure at the requested origin
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/audit-pdf-site.py --base-url "$SITE_ORIGIN"
       - name: Summarize production verification
         if: always()
         run: |

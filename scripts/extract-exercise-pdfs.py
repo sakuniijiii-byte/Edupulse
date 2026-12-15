@@ -43,15 +43,46 @@ CHAPTERS = {
 }
 SECTIONS = {1: 'Exercise-I (Conceptual Questions)', 2: 'Exercise-II (Previous Year Questions)', 3: 'Exercise-III (Analytical Questions)'}
 OPTION = re.compile(r'\(([1-4])\s*\)\s*')
-CODE = re.compile(r'\b[A-Z]{2}\d{4,5}\b')
+# Publisher indexing stamps vary by book: EM0028, NMC0210, PO113, etc.
+# These are not formulae and must never become student-facing choice text.
+CODE = re.compile(r'\b[A-Z]{2,3}\d{3,5}\b')
 ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|[\uf8e0-\uf8ff]')
 # Exam-year stamps, the next section heading, and a dangling next-question
 # marker often follow choice (4) in the source PDF's reading order. Keep those
 # in source_transcription, never in a student-facing answer choice.
 CHOICE_FOOTER = re.compile(
-    r'(?im)(?:^|\n)\s*(?:AIPMT/NEET|(?:Re[- ]?)?NEET\s*'
+    r'(?im)(?:^|\n)\s*(?:AIPMT/NEET|(?:RE[- ]?)?AIPMT[- ]?20\d{2}\b|(?:Re[- ]?)?NEET\s*'
     r'(?:\(\s*UG\s*\)|[- ](?:UG|I|II)\b)|Odisha\s+NEET\s*\(\s*UG\s*\)'
     r'|EXERCISE[- ](?:I|II|III)\b)[\s\S]*$')
+# A new subsection printed immediately after choice (4) is not part of that
+# choice. These exact title lines were inspected in the supplied PDF text; do
+# not generalize to uppercase chemistry formulae or diagram labels.
+SUBSECTION_TITLES = (
+    'ABNORMAL COLLIGATIVE PROPERTIES', 'ACID AND BASE',
+    'ADDITION & SUBTRACTION, MULTIPLICATION', 'ALGEBRA', 'ANILINE',
+    'APPLICATION OF COORDINATION CHEMISTRY', 'BALANCING OF REDOX REACTIONS',
+    "BOHR'S ATOMIC MODEL", 'BORON AND CARBON FAMILY',
+    'CFT, COLOUR OFTHE COMPLEX AND STABILITY', 'COLLIGATIVE PROPERTIES',
+    'COMMON AND DERIVED NAME', 'COORDINATE BOND', 'COVALENT BOND :',
+    'CROSS PRODUCT', 'DE-BROGLIE CONCEPT AND',
+    'DEFINITION & TYPES OF VECTOR', 'DEGREE OF DISSOCIATION AND',
+    'ELECTRON AFFINITY', 'EMPIRICAL AND MOLECULAR FORMULA',
+    'EQUILIBRIUM AND CHEMICAL PROCESS', 'ETHER', 'EXPLANATION OF WATER',
+    'GEOMETRY', 'HALOGEN FAMILY AND INERT GASES', 'HYBRIDISATION',
+    'HYDROLYSIS OF SALTS', 'IONISATION POTENTIAL', 'ISOMERISM',
+    'IUPAC - NOMENCLATURE', 'IUPAC NAME', 'LAW OF MASS ACTION',
+    'LAWS OF CHEMICAL COMBINATION', "LE-CHATLIER'S PRINCIPLE",
+    'NITRO GROUP, CYANIDE & ISOCYANIDE', 'NITROGEN FAMILY',
+    "OSTWALD'S DILUTION LAW", 'OXYGEN FAMILY', 'PERIOD, GROUP AND BLOCK',
+    'PHYSICAL EQUILIBRIUM', 'PSEUDO FIRST ORDER REACTION /',
+    'QUESTIONS BASED ON LIMITING REAGENT', 'R- OR M-EFFECT',
+    'REACTION INTERMEDIATES', 'REDOX REACTIONS', 'RESOLUTION OF VECTOR',
+    'SPECTRUM AND SPECTRAL LINES', 'VALENCE BOND THEORY', 'VAPOUR PRESSURE',
+    'WEAK FORCES', "WERNER'S THEORY & EAN",
+)
+SUBSECTION_FOOTER = re.compile(
+    r'\n\s*\n\s*(?:' + '|'.join(re.escape(title) for title in SUBSECTION_TITLES)
+    + r')\s*(?:\n|$)[\s\S]*$')
 MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|⇌|→|→|×|Ω|θ|Δ|λ)(?![a-z])')
 ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
 # Small vector arrows fall below the automatic drawing-size threshold. This
@@ -789,7 +820,7 @@ def extract(path):
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
             if opts:
-                last = CHOICE_FOOTER.sub('', opts['D'])
+                last = SUBSECTION_FOOTER.sub('', CHOICE_FOOTER.sub('', opts['D']))
                 opts['D'] = re.sub(r'\n\s*\(\s*(?:[1-4])?\s*$', '', last).strip()
             figure_names = []
             figure_locations = []
