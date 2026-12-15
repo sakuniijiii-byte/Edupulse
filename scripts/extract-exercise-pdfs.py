@@ -76,6 +76,8 @@ from pdf_bonding_i_page2_overrides import BONDING_I_PAGE2, BONDING_I_PAGE2_PRINT
 from pdf_bonding_i_page3_overrides import BONDING_I_PAGE3, BONDING_I_PAGE3_PRINTED_KEYS
 from pdf_bonding_i_page4_overrides import BONDING_I_PAGE4, BONDING_I_PAGE4_PRINTED_KEYS
 from pdf_bonding_i_page6_overrides import BONDING_I_PAGE6, BONDING_I_PAGE6_PRINTED_KEYS
+from pdf_bonding_i_page7_overrides import (BONDING_I_PAGE7, BONDING_I_PAGE7_PRINTED_KEYS,
+                                          BONDING_I_Q89_PANELS)
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1349,6 +1351,10 @@ def extract(path):
                 assert pi + 1 == 6 and keys[sec][num] == BONDING_I_PAGE6_PRINTED_KEYS[num-58]
                 stem, source_options = BONDING_I_PAGE6[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE7:
+                assert pi + 1 == 7 and keys[sec][num] == BONDING_I_PAGE7_PRINTED_KEYS[num-77]
+                stem, source_options = BONDING_I_PAGE7[num]
+                opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
                 assert pi + 1 == source_page and keys[sec][num] == printed_key
@@ -1461,6 +1467,11 @@ def extract(path):
                 # fragment which contained only the middle of choice (2).
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in ATOMIC_III_Q35_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-chemical-bonding', 1, 89):
+                # One whole hydrogen-bond structure per answer; auto-vector
+                # detection found only two fragments and misassigned both.
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in BONDING_I_Q89_PANELS]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -1504,6 +1515,9 @@ def extract(path):
                 option_figures = {label: [figure_names[index - 1]]
                                   for label, index in ALCOHOLS_III_OPTION_IMAGES.get(num, {}).items()}
             if (slug, sec, num) == ('chemistry-atomic-structure',3,35):
+                assert len(figure_names) == 4
+                option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-chemical-bonding',1,89):
                 assert len(figure_names) == 4
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-atomic-structure',2,13):
