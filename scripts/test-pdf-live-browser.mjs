@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 
 async function main() {
@@ -40,10 +41,17 @@ const browser = await chromium.launch({ headless: true,
   ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE,
     args: ['--no-sandbox', '--disable-dev-shm-usage'] } : {}) });
 try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 },
+    extraHTTPHeaders: { 'Cache-Control': 'no-cache' } });
   const page = await context.newPage();
-  const navigation = await page.goto(`${origin}/index.html`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  // Chromium can land on a stale HTML edge even when Node's earlier byte check
+  // fetched the current app. Verify the actual document used by Practice too.
+  const navigation = await page.goto(`${origin}/index.html?pdf-audit=${Date.now()}`,
+    { waitUntil: 'domcontentloaded', timeout: 90000 });
   assert.equal(navigation.status(), 200);
+  const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+  assert.equal(sha(await navigation.body()), sha(fs.readFileSync(path.join(root, 'index.html'))),
+    'Chromium navigated to an outdated index.html, despite the Node asset check');
   await page.waitForFunction(() => typeof loadChapterRaw === 'function' && typeof normalizeQuestions === 'function' && typeof openPracticeSetup === 'function', null, { timeout: 60000 });
   assert.equal(await page.evaluate(() => typeof window.katex?.renderToString), 'function',
     'The local KaTeX bundle must load; raw TeX is not an acceptable PDF question rendering');
@@ -167,6 +175,19 @@ try {
         'Each Q66 choice must contain three source-checked molar fractions');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q76') {
+      assert.equal(await page.locator('.katex .mfrac').count(), 2,
+        'Q76 candidates (b) and (c) must retain their distinct printed fractions');
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q78') {
+      assert.equal(await page.locator('.katex .mtable').count(), 1,
+        'Q78 five-solution table must render as aligned rows');
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q87') {
+      assert.equal(await page.locator('#epq-ops .sqrt').count(), 5,
+        'Q87 options A–C must retain all five printed square roots');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -196,7 +217,9 @@ try {
   for (const id of ['chemistry-ionic-equilibrium-ex1-q25', 'chemistry-ionic-equilibrium-ex1-q30',
                     'chemistry-ionic-equilibrium-ex1-q32', 'chemistry-ionic-equilibrium-ex1-q38',
                     'chemistry-ionic-equilibrium-ex1-q44', 'chemistry-ionic-equilibrium-ex1-q56',
-                    'chemistry-ionic-equilibrium-ex1-q58', 'chemistry-ionic-equilibrium-ex1-q66'])
+                    'chemistry-ionic-equilibrium-ex1-q58', 'chemistry-ionic-equilibrium-ex1-q66',
+                    'chemistry-ionic-equilibrium-ex1-q76', 'chemistry-ionic-equilibrium-ex1-q78',
+                    'chemistry-ionic-equilibrium-ex1-q87'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
