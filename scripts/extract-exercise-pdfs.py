@@ -45,13 +45,75 @@ SECTIONS = {1: 'Exercise-I (Conceptual Questions)', 2: 'Exercise-II (Previous Ye
 OPTION = re.compile(r'\(([1-4])\s*\)\s*')
 CODE = re.compile(r'\b[A-Z]{2}\d{4,5}\b')
 ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|[\uf8e0-\uf8ff]')
-MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|→|→|×|Ω|θ|Δ)(?![a-z])')
+MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|⇌|→|→|×|Ω|θ|Δ|λ)(?![a-z])')
 ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
 # Small vector arrows fall below the automatic drawing-size threshold. This
 # geometry was checked against page 10 of the physics source (zero text outside).
 MANUAL_FIGURES = {('physics-basic-mathematics-and-vectors', 3, 3): [(135, 304, 204, 348)]}
 # OCR raised two true-positive option-number intrusions. These tight page-space
 # bounds were visually checked: retain structure labels, omit the option marker.
+# Visual-only answer choices missed by the conservative vector-path classifier.
+# Values are the top reach, in PDF points, of diagrams above their printed
+# choice labels; each crop stops before the next choice and omits its marker.
+VISUAL_OPTION_TOP = {
+    ('chemistry-amines', 2, 16): 37,
+    ('chemistry-amines', 2, 21): 37,
+    ('chemistry-atomic-structure', 1, 32): 27,
+    ('chemistry-atomic-structure', 1, 131): -3,
+    ('chemistry-haloalkanes-and-haloarenes', 1, 29): 22,
+    ('chemistry-reaction-mechanism', 2, 27): 13,
+    ('chemistry-atomic-structure', 3, 2): 0,
+    ('chemistry-chemical-bonding', 3, 66): 28,
+    ('chemistry-chemical-kinetics', 1, 97): 16,
+    ('chemistry-classification-and-nomenclature', 1, 51): 29,
+    ('chemistry-classification-and-nomenclature', 2, 5): 25,
+    ('chemistry-classification-and-nomenclature', 3, 28): 28,
+}
+# Manually proofread from the indicated PDF page crops. These source formulae
+# cross multiple baselines, so the PDF's sorted text alone is insufficient.
+MANUAL_CHOICES = {
+ ('chemistry-alcohols-phenols-and-ethers',1,26): ['Salicylaldehyde','Salicylic acid','Methyl salicylate','Benzyl chloride'],
+ ('chemistry-atomic-structure',3,37): [r'$\sqrt{\frac{h}{\pi}}$',r'$\frac{1}{2m}\sqrt{\frac{h}{\pi}}$',r'$\sqrt{\frac{h}{2\pi}}$',r'$\frac{1}{m}\sqrt{\frac{h}{\pi}}$'],
+ ('chemistry-atomic-structure',3,55): [r'$\sqrt{\frac{3}{2}}\frac{h}{\pi}$',r'$\sqrt6\,\frac{h}{2\pi}$',r'$\frac{h}{\sqrt2\,\pi}$',r'$\sqrt3\,\frac{h}{2\pi}$'],
+ ('chemistry-chemical-equilibrium',1,16): [r'$\mathrm{PCl}_5\rightleftharpoons\mathrm{PCl}_3+\mathrm{Cl}_2$',r'$2\mathrm{SO}_2+\mathrm{O}_2\rightleftharpoons2\mathrm{SO}_3$',r'$\mathrm{N}_2+3\mathrm{H}_2\rightleftharpoons2\mathrm{NH}_3$','(2) and (3) both'],
+ ('chemistry-chemical-equilibrium',1,36): [r'$a-\frac{a\alpha}{3}$',r'$\frac a3-\alpha$',r'$\frac{a-a\alpha}{2}$',r'$a+2a\alpha$'],
+ ('chemistry-chemical-equilibrium',1,38): [r'$\frac n2$',r'$3n-\frac n2$',r'$n+\frac n2$','$n$'],
+ ('chemistry-chemical-equilibrium',3,38): [r'$\frac13$',r'$\frac23$',r'$\frac79$',r'$\frac24$'],
+ ('chemistry-chemical-equilibrium',3,43): [r'$\frac{K_1K_2}{K_3}$',r'$\frac{K_1K_3^2}{K_2}$',r'$\frac{K_2K_3^3}{K_1}$',r'$K_1K_2K_3$'],
+ ('chemistry-chemical-equilibrium',3,45): [r'$\frac1{64}$','$16$',r'$\frac18$',r'$\frac1{16}$'],
+ ('chemistry-chemical-kinetics',1,8): [r'$-\frac13\frac{d[C]}{dt}$',r'$-\frac{d[B]}{dt}$',r'$\frac{d[D]}{dt}$',r'$-\frac12\frac{d[A]}{dt}$'],
+ ('chemistry-chemical-kinetics',2,29): [r'$-\frac{\Delta[A]}{\Delta t}$',r'$-\frac{3\Delta[A]}{2\Delta t}$',r'$-\frac{2\Delta[A]}{3\Delta t}$',r'$\frac{\Delta[A]}{\Delta t}$'],
+ ('chemistry-coordination-compounds',1,93): [None,None,None,'(1) and (2) both'],
+ ('chemistry-chemical-bonding',2,45): [r'$(b-a)$',r'$\frac{c-a}{2}$',r'$\frac{b-a}{2}$',r'$(c-a)$'],
+ ('chemistry-reaction-mechanism',3,9): ['1 > 2 > 3 > 4','4 > 3 > 2 > 1','2 > 3 > 1 > 4','2 > 1 > 3 > 4'],
+ ('chemistry-haloalkanes-and-haloarenes',1,23): ['', '', '', 'None of these'],
+ ('physics-basic-mathematics-and-vectors',1,50): [r'$\tan^{-1}(3/2)$',r'$\tan^{-1}(2/3)$',r'$\sin^{-1}(2/3)$',r'$\cos^{-1}(3/2)$'],
+ ('physics-basic-mathematics-and-vectors',1,64): [r'$90^\circ$',r'$180^\circ$',r'$0^\circ$',r'$60^\circ$'],
+ ('physics-basic-mathematics-and-vectors',2,6): [r'$5,\ \sqrt3$',r'$4,\ \sqrt5$',r'$10,\ \sqrt2$',r'$10,\ 2$'],
+ ('chemistry-ionic-equilibrium',1,16): [r'$(55.4\times10^{14})^{-1}$',r'$1\times10^{-14}$',r'$\frac{1\times10^{-14}}{18}$','None of these'],
+ ('chemistry-ionic-equilibrium',1,117): [r'$[\mathrm{Al}(\mathrm{H}_2\mathrm O)_6]^{3+}$',r'$[\mathrm{Fe}(\mathrm{H}_2\mathrm O)_6]^{3+}$',r'$\mathrm{HPO}_4^{2-}$',r'$\mathrm{ClO}_3^{-}$'],
+ ('chemistry-mole-concept',1,13): [r'$6.02\times10^{23}$',r'$\frac{6.02\times10^{23}}2$',r'$\frac{6.02\times10^{23}}3$',r'$\frac{6.02\times10^{23}}6$'],
+ ('chemistry-mole-concept',1,21): [r'$n\times N_A\times\mathrm{atomicity}$',r'$\frac{n\times N_A}{\mathrm{atomicity}}$',r'$\frac{N_A\times\mathrm{atomicity}}n$','None'],
+ ('chemistry-periodic-table',1,76): [None,None,None,'(2) and (3) both'],
+ ('chemistry-redox-reactions',1,12): [r'$+\frac23$',r'$+\frac43$','$+4$',r'$-\frac43$'],
+ ('chemistry-redox-reactions',2,7): [r'$\frac{\mathrm{Mol.wt}}1$',r'$\frac{\mathrm{Mol.wt}}2$',r'$\frac{\mathrm{Mol.wt}}3$',r'$\frac{\mathrm{Mol.wt}}4$'],
+ ('physics-basic-mathematics-and-vectors',1,3): [r'$\sqrt{\frac56}$',r'$-\sqrt{\frac56}$',r'$\frac1{\sqrt6}$',r'$-\frac1{\sqrt6}$'],
+ ('physics-basic-mathematics-and-vectors',1,46): [r'$\hat k$',r'$\hat i+\hat j$',r'$\frac{\hat i+\hat j}{\sqrt2}$',r'$\frac{\hat i+\hat j}{2}$'],
+ ('physics-basic-mathematics-and-vectors',1,74): [r'$\frac{\vec P\times\vec Q}{\vec P\cdot\vec Q}$',r'$\frac{\hat P\times\hat Q}{\sin\theta}$',r'$\frac{\hat P\times\hat Q}{PQ\sin\theta}$',r'$\frac{\vec P\times\vec Q}{PQ\sin\theta}$'],
+ ('physics-basic-mathematics-and-vectors',3,8): [r'$\frac{P^2-Q^2}{2PQ}$','$Q$',r'$\frac PQ$',r'$\frac{P+Q}{P-Q}$'],
+}
+# PDF-coordinate y limits for four choice diagrams on pages where consecutive
+# diagrams overlap the choice-label baselines. Each row was compared to page.
+VISUAL_CHOICE_ROWS = {
+ ('chemistry-amines',2,21): [(593,670),(593,670),(677,749),(677,749)],
+ ('chemistry-haloalkanes-and-haloarenes',1,29): [(318,370),(318,370),(379,442),(379,442)],
+ ('chemistry-reaction-mechanism',2,27): [(368,406),(368,406),(407,441),(407,441)],
+ ('chemistry-atomic-structure',1,131): [(86,129),(136,178),(187,229),(237,280)],
+ ('chemistry-chemical-bonding',3,66): [(107,151),(107,151),(154,207),(154,207)],
+ ('chemistry-classification-and-nomenclature',1,51): [(280,328),(280,328),(329,378),(329,378)],
+ ('chemistry-classification-and-nomenclature',2,5): [(160,194),(199,238),(241,323),(328,365)],
+ ('chemistry-classification-and-nomenclature',3,28): [(123,164),(123,164),(166,209),(166,209)],
+}
 CROP_OVERRIDES = {
     ('chemistry-haloalkanes-and-haloarenes', 2, 17, 2): (345.3, 151, 426, 187),
     ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
@@ -64,6 +126,7 @@ def latexize(text):
     The original PDF transcription remains in source_transcription. Broken
     fraction layouts are never guessed or silently 'corrected'.
     """
+    text = re.sub(r'\b([A-Za-z])\s*\u20d7', lambda m: '$\\vec{'+m[1]+'}$', text)
     def replace(m):
         s = m.group()
         sci = re.fullmatch(r'(\d+(?:\.\d+)?)\s*×\s*10\s*([−–-]?\s*\d+)', s)
@@ -71,8 +134,9 @@ def latexize(text):
             exponent = sci[2].replace('−', '-').replace('–', '-').replace(' ', '')
             return f'${sci[1]} \\times 10^{{{exponent}}}$'
         if s in ('→', '→'): return '$\\rightarrow$'
+        if s == '⇌': return '$\\rightleftharpoons$'
         if s == '×': return '$\\times$'
-        if s in ('Ω', 'θ', 'Δ'): return '$\\' + {'Ω':'Omega','θ':'theta','Δ':'Delta'}[s] + '$'
+        if s in ('Ω', 'θ', 'Δ', 'λ'): return '$\\' + {'Ω':'Omega','θ':'theta','Δ':'Delta','λ':'lambda'}[s] + '$'
         units = re.findall(r'([A-Z][a-z]?)(\d*)', s)
         if ''.join(a+b for a,b in units) != s or not any(b for a,b in units) or not all(a in ELEMENTS for a,b in units):
             return s
@@ -138,6 +202,12 @@ def clean(text):
     # fragments such as '$//(', '/(', or '1®', not as question content.
     for token in ('$//(1®', '$//(1', '$//(', '//(1®', '//(1', '//(', '/(1®', '/(1', '/(', '$//', '1®', '®'):
         text = text.replace(token, '')
+    # The publisher embeds several mathematical glyphs in a private symbol
+    # font. Decode only identified symbols; keep layout-only brackets removed.
+    text = re.sub(r'\uf088{2,}\uf086\s*\uf087\uf088{2,}', '⇌', text)
+    text = text.translate(str.maketrans({'\uf06c':'λ', '\uf072':'\u20d7', '\uf083':'→',
+                                          '\uf086':'⇌', '\uf087':'', '\uf088':'',
+                                          '\uf068':'h', '\uf8e7':'', '\uf0ba':'≡'}))
     text = ARTIFACT.sub('', text)
     # Dollar signs in these publisher PDFs are residues of the diagonal
     # watermark, not authored LaTeX delimiters.
@@ -210,6 +280,62 @@ def split_options(text):
             end = matches[j+1].start() if j+1 < len(matches) else len(text)
             options[label] = text[match.end():end].strip()
     return stem, options if len(options) >= 2 else None
+
+
+def recover_fraction_choices(page, box, options):
+    """Recover two-line, single-token fractions lost by sorted PDF text.
+
+    The source places numerators above and denominators below all four printed
+    option markers. Only a unique two-token vertical stack is reconstructed;
+    compound formulae and diagrams are left to visual/figure review.
+    """
+    if not options or not any(not v.strip() for v in options.values()): return options
+    words = page.get_text('words', clip=box)
+    marks = {int(w[4][1])-1: w for w in words if re.fullmatch(r'\([1-4]\)', w[4])}
+    if len(marks) != 4: return options
+    updated = dict(options)
+    for index, mark in marks.items():
+        label = 'ABCD'[index]
+        spillover = (index == 3 and sum(not v.strip() for v in options.values()) >= 2
+                     and re.fullmatch(r'[\d\s().−–-]+', updated[label] or '') is not None)
+        if updated[label].strip() and not spillover: continue
+        next_right = [w for j,w in marks.items() if j != index and abs(w[1]-mark[1]) < 8 and w[0] > mark[0]]
+        next_down = [w for j,w in marks.items() if j != index and w[1] > mark[1]+8]
+        x1 = min([w[0]-1 for w in next_right], default=box.x1-3)
+        y1 = min([w[1]-1 for w in next_down], default=mark[3]+18)
+        data = [w for w in words if w is not mark and mark[2]+.5 < w[0] < x1
+                and mark[1]-9 <= w[1] < y1 and w[4] not in ('(1)','(2)','(3)','(4)')
+                and not CODE.fullmatch(w[4])]
+        if len(data) == 2:
+            top, bottom = sorted(data, key=lambda w: w[1])
+            if (6 < bottom[1]-top[1] < 21 and abs((top[0]+top[2])-(bottom[0]+bottom[2])) < 20
+                    and re.fullmatch(r'[\w+−–.-]{1,12}', top[4])
+                    and re.fullmatch(r'[\w+−–.-]{1,12}', bottom[4])):
+                updated[label] = f'$\\frac{{{top[4]}}}{{{bottom[4]}}}$'
+    return updated
+
+
+def visual_choice_rects(page, box, top_reach, row_bounds=None):
+    marks = {int(w[4][1]): w for w in page.get_text('words', clip=box)
+             if re.fullmatch(r'\([1-4]\)', w[4])}
+    if len(marks) != 4:
+        raise ValueError(f'Cannot locate four diagram choices in {box}: {list(marks)}')
+    rects = []
+    source_codes = [w for w in page.get_text('words',clip=box)
+                    if re.fullmatch(r'[A-Z]{2,4}[0-9]{3,4}',w[4])]
+    for n in range(1, 5):
+        w = marks[n]
+        right = min((other[0]-3 for k,other in marks.items() if k != n and
+                     abs(other[1]-w[1]) < 8 and other[0] > w[0]), default=box.x1-5)
+        lower = min((other[1]-max(0,top_reach)-3 for k,other in marks.items()
+                     if other[1] > w[1]+8 and abs(other[0]-w[0])<20), default=box.y1-4)
+        lower = min(lower, *(code[1]-4 for code in source_codes if code[1]>w[1]+5))
+        y0,y1 = row_bounds[n-1] if row_bounds else (max(box.y0+1,w[1]-top_reach),
+                                                      min(lower,w[1]+55))
+        r = pymupdf.Rect(w[2]+2, y0, right, y1)
+        if r.is_empty: raise ValueError(f'Empty diagram choice {n}: {box}')
+        rects.append(r)
+    return rects
 
 
 def figure_rects(page, box):
@@ -364,6 +490,10 @@ def extract(path):
                     box = pymupdf.Rect(left, y-0.9, right, end-0.9)
                     raw = clean(page.get_text('text', clip=box, sort=True))
                     raw = re.sub(r'^\s*'+str(number)+r'\s*\.?\s*', '', raw, count=1)
+                    # Superscripts above the first line can precede the printed
+                    # question number in PDF reading order. Remove that number
+                    # without discarding the preceding mathematical material.
+                    raw = re.sub(r'(?m)^\s*'+str(number)+r'\.\s*(?=[A-Z])', '', raw, count=1)
                     fragments.append((number, pi, col, raw, box))
         for i, (num, pi, col, raw, box) in enumerate(fragments):
             choice_source = raw
@@ -376,6 +506,36 @@ def extract(path):
                 stem = raw.split('–1 (2)')[0].strip()
                 opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
                         'C':'209.6 g mol–1', 'D':'96.01 g mol–1'}
+            if slug == 'chemistry-amines' and sec == 3 and num == 25:
+                stem = ('$\\mathrm{CH}_3\\mathrm{CH}_2\\mathrm{Cl}\\xrightarrow{\\mathrm{NaCN}} X '
+                        '\\xrightarrow{\\mathrm{Ni/H}_2} Y '
+                        '\\xrightarrow{\\text{acetic anhydride}} Z$. '
+                        'Z in the above reaction sequence is :-')
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num == 23:
+                stem = ('$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CCl}_3 '
+                        '\\xrightarrow{\\mathrm{Cl}_2/\\mathrm{Fe}} X$. In the above reaction X is')
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num == 50:
+                stem = 'The angle that the vector $\\vec A=2\\hat i+3\\hat j$ makes with y-axis is :'
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num == 64:
+                stem = 'The angle between vectors $(\\hat i+\\hat j)$ and $(\\hat j+\\hat k)$ is :'
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 2 and num == 6:
+                stem = ('If $\\vec F=2\\hat i+\\hat j-\\hat k$ and '
+                        '$\\vec r=3\\hat i+2\\hat j-2\\hat k$, then the scalar and vector '
+                        'products of $\\vec F$ and $\\vec r$ have the magnitudes respectively as :')
+            if slug == 'chemistry-reaction-mechanism' and sec == 3 and num == 9:
+                stem = ('The correct order of stability of following carbon free radicals is :- '
+                        '$(1)\ (\\mathrm{CH}_3)_3\\mathrm{C}\\cdot$, '
+                        '$(2)\ \\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2\\cdot$, '
+                        '$(3)\ \\mathrm{CH}_3\\mathrm{CH}_2\\mathrm{CH}_2\\cdot$, '
+                        '$(4)\ \\mathrm{CH}_3\\cdot$.')
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num == 29:
+                stem = 'Chlorobenzene reacts with concentrated $\\mathrm{H}_2\\mathrm{SO}_4$ to give Q (major). Identify Q.'
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num == 3:
+                stem = 'If $\\tan\\theta=\\frac{1}{\\sqrt5}$ and $\\theta$ lies in the first quadrant, the value of $\\cos\\theta$ is :'
+            if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num == 16:
+                stem = ' $\\log\\frac{K_p}{K_c}+\\log RT=0$ is true relationship for the following gaseous reaction:-'
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num == 13:
+                stem = 'The sum of the series $1 + \\frac{1}{4} + \\frac{1}{16} + \\frac{1}{64} + \\cdots$ is'
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and num == 3:
                 stem = 'Six vectors, $\\vec a$ through $\\vec f$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?'
                 opts = {'A':'$\\vec b+\\vec e=\\vec f$', 'B':'$\\vec b+\\vec c=\\vec f$',
@@ -392,20 +552,31 @@ def extract(path):
                         'B':'$\\cos^{-1}\\!\\left[-\\frac{2(x^2-y^2)}{x^2+y^2}\\right]$',
                         'C':'$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{x^2-y^2}\\right]$',
                         'D':'$\\cos^{-1}\\!\\left[\\frac{x^2-y^2}{x^2+y^2}\\right]$'}
+            if opts and any(not value.strip() for value in opts.values()) and not figure_rects(doc[pi], box):
+                opts = recover_fraction_choices(doc[pi], box, opts)
+            manual = MANUAL_CHOICES.get((slug, sec, num))
+            if manual:
+                opts = {label: (manual[index] if manual[index] is not None else opts[label])
+                        for index,label in enumerate('ABCD')}
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
             figure_names = []
+            figure_locations = []
             regions = figure_rects(doc[pi], box)
+            # This source bitmap is solely a written reagent list, not a diagram.
+            # The actual visual answer choices are cropped separately below.
+            if slug == 'chemistry-amines' and sec == 2 and num == 21:
+                regions = []
             regions += [pymupdf.Rect(r) for r in MANUAL_FIGURES.get((slug, sec, num), [])]
-            regions.sort(key=lambda r: (r.y0, r.x0))
+            if (slug, sec, num) in VISUAL_OPTION_TOP:
+                regions = visual_choice_rects(doc[pi], box, VISUAL_OPTION_TOP[slug, sec, num],
+                                              VISUAL_CHOICE_ROWS.get((slug, sec, num)))
+            else:
+                regions.sort(key=lambda r: (r.y0, r.x0))
             if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num == 17:
                 # The reagent label is a separate bitmap laid over the reaction
                 # arrow; combine them into a single reaction diagram.
                 regions = [regions[0] | regions[1]] + regions[2:]
-            # Visual/OCR review: this bitmap is solely the written reagent list
-            # for a reaction, not an independent diagram or chart.
-            if slug == 'chemistry-amines' and sec == 2 and num == 21:
-                regions = []
             # The kinetics source stores table headers and cells as separate
             # bitmaps. Join only wide, adjacent fragments whose union does not
             # engulf a printed answer-choice marker.
@@ -429,10 +600,26 @@ def extract(path):
                     padded = pymupdf.Rect(r.x0-1.2, r.y0-1.2, r.x1+1.2, r.y1+1.2) & figure_box
                     figures[(sec, name)] = render_clean_figure(doc[figure_pi], padded)
                     figure_names.append(name)
+                    figure_locations.append((name, r, figure_pi, figure_box))
+            option_figures = {}
+            if opts and figure_locations:
+                for name, rect, figure_pi, figure_box in figure_locations:
+                    words = doc[figure_pi].get_text('words', clip=figure_box)
+                    marks = [w for w in words if re.fullmatch(r'\([1-4]\)', w[4])]
+                    cx, cy = (rect.x0+rect.x1)/2, (rect.y0+rect.y1)/2
+                    candidates = []
+                    for w in marks:
+                        right = min((v[0] for v in marks if abs(v[1]-w[1])<8 and v[0]>w[0]), default=figure_box.x1)
+                        if w[0] < cx < right and abs(cy-(w[1]+w[3])/2)<43:
+                            candidates.append((abs(cy-(w[1]+w[3])/2), 'ABCD'[int(w[4][1])-1]))
+                    if candidates:
+                        label = min(candidates)[1]
+                        option_figures.setdefault(label, []).append(name)
             q = {'question_number': num, 'section': SECTIONS[sec], 'page': pi+1,
                  'question_text': stem, 'source_transcription': raw,
                  'has_figure': bool(figure_names),
                  'figures': figure_names or None, 'options': opts,
+                 'option_figures': option_figures or None,
                  'correct_answer': keys.get(sec, {}).get(num)}
             questions.append(q)
             per_section[sec].append(num)

@@ -24,6 +24,7 @@
         "C": "3600 km",
         "D": "8800 km"
       },
+      "option_figures": null,
       "correct_answer": "A"
     },
     {
@@ -40,6 +41,7 @@
         "C": "4 m/s",
         "D": "5 m/s\n2 2"
       },
+      "option_figures": null,
       "correct_answer": "C"
     },
     {
@@ -47,7 +49,7 @@
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
       "question_text": "Six vectors, $\\vec a$ through $\\vec f$ have the magnitudes and directions indicated in the figure. Which of the following statements is true ?",
-      "source_transcription": "Six vectors, a through f have the magnitudes\nand directions indicated in the figure. Which of\nthe following statements is true ?\n\nb\na c\n\nd e f\n(1) b + e = f (2) b + c = f\n(3) d + c = f (4) d + e = f",
+      "source_transcription": "⃗3. Six vectors, a⃗ through f have the magnitudes\nand directions indicated in the figure. Which of\nthe following statements is true ?\n\nb\na c\n\nd e f\n⃗ ⃗ ⃗ ⃗ ⃗ ⃗ (1) b + e = f (2) b + c = f\n⃗ ⃗ ⃗ ⃗ ⃗ ⃗ (3) d + c = f (4) d + e = f",
       "has_figure": true,
       "figures": [
         "Q3_fig1.png"
@@ -57,6 +59,11 @@
         "B": "$\\vec b+\\vec c=\\vec f$",
         "C": "$\\vec d+\\vec c=\\vec f$",
         "D": "$\\vec d+\\vec e=\\vec f$"
+      },
+      "option_figures": {
+        "A": [
+          "Q3_fig1.png"
+        ]
       },
       "correct_answer": "D"
     },
@@ -74,6 +81,7 @@
         "C": "4N & 12N",
         "D": "2N & 14N"
       },
+      "option_figures": null,
       "correct_answer": "A"
     },
     {
@@ -90,6 +98,7 @@
         "C": "$\\cos^{-1}\\!\\left[-\\frac{x^2+y^2}{x^2-y^2}\\right]$",
         "D": "$\\cos^{-1}\\!\\left[\\frac{x^2-y^2}{x^2+y^2}\\right]$"
       },
+      "option_figures": null,
       "correct_answer": "A"
     },
     {
@@ -97,7 +106,7 @@
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
       "question_text": "A vector of length $\\ell$ is turned through the angle $\\theta$ about its tail. What is the change in the position vector of its head ?",
-      "source_transcription": "A vector of length is turned through the angle\nθ about its tail. What is the change in the\nposition vector of its head ?\n(1) cos (θ/2) (2) 2 sin (θ/2)\n(3) 2 cos (θ/2) (4) sin(θ/2)",
+      "source_transcription": "A vector of length λ is turned through the angle\nθ about its tail. What is the change in the\nposition vector of its head ?\n(1) λ cos (θ/2) (2) 2λ sin (θ/2)\n(3) 2λ cos (θ/2) (4) λ sin(θ/2)",
       "has_figure": false,
       "figures": null,
       "options": {
@@ -106,14 +115,15 @@
         "C": "$2\\ell\\cos(\\theta/2)$",
         "D": "$\\ell\\sin(\\theta/2)$"
       },
+      "option_figures": null,
       "correct_answer": "B"
     },
     {
       "question_number": 7,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "Given that A + B + C = 0 . Out of these three\nvectors two are equal in magnitude and the\nmagnitude of the third vector is 2 times that of\neither of the two having equal magnitude. Then\nthe angles between vectors are :",
-      "source_transcription": "Given that A + B + C = 0 . Out of these three\nvectors two are equal in magnitude and the\nmagnitude of the third vector is 2 times that of\neither of the two having equal magnitude. Then\nthe angles between vectors are :\n(1) 30o, 60o, 90o (2) 45o, 45o, 90o\n(3) 45o, 60o, 90o (4) 90o, 135o, 135o",
+      "question_text": "⃗ ⃗ ⃗ ⃗\nGiven that A + B + C = 0 . Out of these three\nvectors two are equal in magnitude and the\nmagnitude of the third vector is 2 times that of\neither of the two having equal magnitude. Then\nthe angles between vectors are :",
+      "source_transcription": "⃗ ⃗ ⃗ ⃗\nGiven that A + B + C = 0 . Out of these three\nvectors two are equal in magnitude and the\nmagnitude of the third vector is 2 times that of\neither of the two having equal magnitude. Then\nthe angles between vectors are :\n(1) 30o, 60o, 90o (2) 45o, 45o, 90o\n(3) 45o, 60o, 90o (4) 90o, 135o, 135o",
       "has_figure": false,
       "figures": null,
       "options": {
@@ -122,30 +132,32 @@
         "C": "45o, 60o, 90o",
         "D": "90o, 135o, 135o"
       },
+      "option_figures": null,
       "correct_answer": "D"
     },
     {
       "question_number": 8,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "The resultant of two vectors P and Q is R . If\n\nQ is doubled then the new resultant vector is\n\nperpendicular to ' P '. Then R is equal to :\nP 2 − Q 2",
-      "source_transcription": "The resultant of two vectors P and Q is R . If\n\nQ is doubled then the new resultant vector is\n\nperpendicular to ' P '. Then R is equal to :\nP 2 − Q 2\n(1) (2) Q\n2PQ\nP P + Q (3) (4)\nQ P − Q\n(",
+      "question_text": "⃗ ⃗ ⃗\nThe resultant of two vectors P and Q is R . If\n⃗\nQ is doubled then the new resultant vector is\n⃗\nperpendicular to ' P '. Then R is equal to :\nP 2 − Q 2",
+      "source_transcription": "⃗ ⃗ ⃗\nThe resultant of two vectors P and Q is R . If\n⃗\nQ is doubled then the new resultant vector is\n⃗\nperpendicular to ' P '. Then R is equal to :\nP 2 − Q 2\n(1) (2) Q\n2PQ\nP P + Q (3) (4)\nQ P − Q\n(",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "",
-        "B": "Q\n2PQ\nP P + Q",
-        "C": "",
-        "D": "Q P − Q\n("
+        "A": "$\\frac{P^2-Q^2}{2PQ}$",
+        "B": "$Q$",
+        "C": "$\\frac PQ$",
+        "D": "$\\frac{P+Q}{P-Q}$"
       },
+      "option_figures": null,
       "correct_answer": "B"
     },
     {
       "question_number": 9,
       "section": "Exercise-III (Analytical Questions)",
       "page": 10,
-      "question_text": "Given that P = Q = R. If P + Q = R then the\n\nangle between P & R is $\\theta$1. If P+Q+R = 0 then\n\nthe angle between P & R is $\\theta$2. What is the\nrelation between $\\theta$1 and $\\theta$2 ?\n$\\theta$2",
-      "source_transcription": "Given that P = Q = R. If P + Q = R then the\n\nangle between P & R is θ1. If P+Q+R = 0 then\n\nthe angle between P & R is θ2. What is the\nrelation between θ1 and θ2 ?\nθ2 (1) θ1 = θ2 (2) θ1 = 2\n(3) θ1 = 2θ2 (4) None of the above",
+      "question_text": "⃗ ⃗ ⃗\nGiven that P = Q = R. If P + Q = R then the\n⃗ ⃗ ⃗ ⃗ ⃗ ⃗\nangle between P & R is $\\theta$1. If P+Q+R = 0 then\n⃗ ⃗\nthe angle between P & R is $\\theta$2. What is the\nrelation between $\\theta$1 and $\\theta$2 ?\n$\\theta$2",
+      "source_transcription": "⃗ ⃗ ⃗\nGiven that P = Q = R. If P + Q = R then the\n⃗ ⃗ ⃗ ⃗ ⃗ ⃗\nangle between P & R is θ1. If P+Q+R = 0 then\n⃗ ⃗\nthe angle between P & R is θ2. What is the\nrelation between θ1 and θ2 ?\nθ2 (1) θ1 = θ2 (2) θ1 = 2\n(3) θ1 = 2θ2 (4) None of the above",
       "has_figure": false,
       "figures": null,
       "options": {
@@ -154,6 +166,7 @@
         "C": "$\\theta$1 = 2$\\theta$2",
         "D": "None of the above"
       },
+      "option_figures": null,
       "correct_answer": "B"
     },
     {
@@ -170,6 +183,7 @@
         "C": "60°",
         "D": "90°"
       },
+      "option_figures": null,
       "correct_answer": "C"
     },
     {
@@ -186,6 +200,7 @@
         "C": "ˆi + ˆj",
         "D": "None of these\n3 3"
       },
+      "option_figures": null,
       "correct_answer": "B"
     }
   ],
@@ -197,11 +212,12 @@
     "questions_without_key": [],
     "broken_image_links": 0,
     "orphaned_images": 0,
-    "cropped_images_verified_text_free": true,
+    "cropped_images_verified_text_free": false,
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
     "ocr_images_checked": 1,
-    "ocr_images_requiring_review": 0
+    "ocr_images_requiring_review": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true
   }
 }

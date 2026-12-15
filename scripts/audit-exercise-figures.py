@@ -48,6 +48,14 @@ def main():
         if unmatched: raise ValueError(f'Unclosed LaTeX delimiter: {path}')
         doc['qa_audit_report']['latex_delimiter_issues'] = 0
         refs = [n for q in questions for n in q['figures'] or []]
+        for q in questions:
+            mapped = q.get('option_figures') or {}
+            if any(label not in 'ABCD' or any(name not in (q['figures'] or []) for name in names)
+                   for label, names in mapped.items()):
+                raise ValueError(f'Invalid choice/figure mapping: {path} Q{q["question_number"]}')
+            if any(not value.strip() and not mapped.get(label)
+                   for label, value in q['options'].items()):
+                raise ValueError(f'Blank choice without a mapped figure: {path} Q{q["question_number"]}')
         if len(refs) != len(set(refs)):
             raise ValueError(f'Duplicate figure filenames: {path}')
         archive = meta['figure_archive']
@@ -78,7 +86,9 @@ def main():
                 this_doc.append(record)
                 if alert: unresolved.append(record)
             entries.extend(this_doc)
-            doc['qa_audit_report']['cropped_images_verified_text_free'] = not any(r['requires_review'] for r in this_doc)
+            # OCR screening is not a human verification of image text purity.
+            doc['qa_audit_report']['cropped_images_verified_text_free'] = False
+            doc['qa_audit_report']['cropped_images_ocr_screened_without_unresolved_flags'] = not any(r['requires_review'] for r in this_doc)
             doc['qa_audit_report']['ocr_images_checked'] = len(this_doc)
             doc['qa_audit_report']['ocr_images_requiring_review'] = sum(r['requires_review'] for r in this_doc)
             doc['qa_audit_report']['notes'] = ('All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. '
