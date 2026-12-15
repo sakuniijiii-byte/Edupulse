@@ -1,0 +1,22 @@
+name: Verify public PDF Practice in a browser
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install headless Chromium for browser verification
+        run: |
+          npm install --prefix .cache/pdf-browser --no-package-lock --no-save playwright-core@1.66.0
+          .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Verify served app code, Practice loader, and every figure in Chromium
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+        run: node scripts/test-pdf-live-browser.mjs

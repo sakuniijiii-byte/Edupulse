@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// Browser acceptance test of the real, public EduPulse Practice implementation.
+// Run after `npm install --prefix .cache/pdf-browser --no-save playwright-core`
+// and `.cache/pdf-browser/node_modules/.bin/playwright-core install chromium`.
+// Does not prove PDF transcription or diagram crop fidelity; those require human review.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const root = path.resolve(import.meta.dirname, '..');
+const requireBrowser = createRequire(path.join(root, '.cache/pdf-browser/entry.cjs'));
+const { chromium } = requireBrowser('playwright-core');
+const origin = new URL(process.env.SITE_ORIGIN || 'https://edupulse.cc.cd').origin;
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json'), 'utf8'));
+const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
+  const banks = entries.map(({ file }) => JSON.parse(fs.readFileSync(path.join(root, 'data', file), 'utf8')));
+  const { subject, chapter } = banks[0];
+  assert(banks.every(b => b.subject === subject && b.chapter === chapter));
+  return { slug, subject, chapter, questions: banks.flatMap(b => b.questions.map(q => ({
+    id: q.id, text: q.q.trim(), options: q.o.map(x => x.trim()),
+    correct: q.a - 1, acceptedCorrect: q.acceptedCorrect,
+    images: q.img, optionImages: q.optionImages,
+  }))) };
+});
+assert.equal(expected.length, 17);
+
+// The asset audit checks the 840 data files. Check that this host also serves
+// the *same application code* whose loader and practice helpers we are testing.
+for (const file of ['index.html', 'Js/core.js']) {
+  const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
+  assert.equal(response.status, 200, `Live app file ${file} HTTP ${response.status}`);
+  const actual = Buffer.from(await response.arrayBuffer());
+  assert.deepEqual(actual, fs.readFileSync(path.join(root, file)), `Live app file ${file} differs from this commit`);
+}
+console.log(`PASS public application HTML and JS match this checkout at ${origin}`);
+
+const browser = await chromium.launch({ headless: true });
+try {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const navigation = await page.goto(`${origin}/index.html`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  assert.equal(navigation.status(), 200);
+  await page.waitForFunction(() => typeof loadChapterRaw === 'function' && typeof normalizeQuestions === 'function' && typeof openPracticeSetup === 'function', null, { timeout: 60000 });
+
+  // Exercise the site's actual chapter discovery/normalization in a real browser,
+  // rather than merely GETting JSON or repeating its parsing in a separate script.
+  const results = await page.evaluate(async chapters => {
+    const checks = [];
+    for (const { slug, subject, chapter, questions } of chapters) {
+      const raw = await loadChapterRaw(subject, chapter);
+      const normalized = normalizeQuestions(raw, subject, chapter);
+      const found = normalized.filter(q => q.source.startsWith('allen-pdf-'));
+      const byId = new Map(found.map(q => [q.id, q]));
+      const issues = [];
+      if (found.length !== questions.length || byId.size !== questions.length)
+        issues.push(`expected ${questions.length}, got ${found.length} (${byId.size} unique)`);
+      for (const original of questions) {
+        const live = byId.get(original.id);
+        if (!live) { issues.push(`missing ${original.id}`); continue; }
+        if (live.question !== original.text || JSON.stringify(live.options) !== JSON.stringify(original.options)
+            || live.correct !== original.correct
+            || JSON.stringify(live.acceptedCorrect) !== JSON.stringify(original.acceptedCorrect)
+            || JSON.stringify(live.img) !== JSON.stringify(original.images)
+            || JSON.stringify(live.optionImages) !== JSON.stringify(original.optionImages))
+          issues.push(`normalized mismatch ${original.id}`);
+      }
+      checks.push({ slug, expected: questions.length, actual: found.length, issues: issues.slice(0, 10) });
+    }
+    return { checks, bankIssues: EP_BANK_ISSUES.filter(x => x.includes('allen-pdf-')),
+      failedFiles: EP_DIAGNOSTICS.failedQuestionFiles.filter(x => JSON.stringify(x).includes('allen-pdf-')) };
+  }, expected);
+  for (const chapter of results.checks) assert.deepEqual(chapter.issues, [], `${chapter.slug}: ${chapter.issues.join('; ')}`);
+  assert.deepEqual(results.bankIssues, []);
+  assert.deepEqual(results.failedFiles, []);
+  assert.equal(results.checks.reduce((sum, ch) => sum + ch.actual, 0), 2642);
+  console.log(`PASS browser Practice loader: ${results.checks.length} chapters, 2642 PDF questions, no skipped questions or missing files`);
+
+  // The web platform should decode every served PNG (the byte audit alone does
+  // not ensure images are renderable). Avoid flooding the browser/network.
+  const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
+    [...q.images, ...q.optionImages.flat()])))];
+  assert.equal(refs.length, 782);
+  const decoded = await page.evaluate(async names => {
+    const bad = [];
+    for (let start = 0; start < names.length; start += 12) {
+      await Promise.all(names.slice(start, start + 12).map(async ref => {
+        const image = new Image();
+        image.src = '/images/' + ref;
+        try { await image.decode(); if (image.naturalWidth < 10 || image.naturalHeight < 10) bad.push(ref); }
+        catch { bad.push(ref); }
+      }));
+    }
+    return { checked: names.length, bad };
+  }, refs);
+  assert.deepEqual(decoded.bad, [], `Undecodable figures: ${decoded.bad.slice(0, 10).join(', ')}`);
+  console.log(`PASS browser PNG decode: ${decoded.checked} PDF figures`);
+
+  // Start practice through the real setup pathway, then render both a stem
+  // diagram and a choice diagram to confirm the on-screen image references.
+  const renderExample = async ({ subject, chapter }, withOptionImage) => {
+    await page.evaluate(({ subject, chapter }) => openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true), { subject, chapter });
+    await page.locator('#modalContentSlot [data-value="all"]').click();
+    await page.evaluate(({ subject, chapter }) => startConfiguredPractice(subject, chapter), { subject, chapter });
+    const sample = await page.evaluate(option => {
+      const index = quizState.questions.findIndex(q => option
+        ? q.optionImages?.some(group => group.length)
+        : (Array.isArray(q.img) ? q.img.length : !!q.img));
+      if (index < 0) return null;
+      quizState.currentIndex = index;
+      renderPracticeQuiz();
+      return { id: quizState.questions[index].id,
+        images: [...(quizState.questions[index].img || []), ...quizState.questions[index].optionImages.flat()] };
+    }, withOptionImage);
+    assert(sample, `No ${withOptionImage ? 'option' : 'stem'} image in ${chapter}`);
+    const displayed = await page.locator('img[data-ref]').evaluateAll(images => images.map(el => el.getAttribute('data-ref')));
+    for (const ref of sample.images) assert(displayed.includes(ref), `${sample.id} not displaying ${ref}`);
+    await page.waitForFunction(names => names.every(ref => {
+      const image = [...document.querySelectorAll('img[data-ref]')].find(x => x.getAttribute('data-ref') === ref);
+      return image && image.complete && image.naturalWidth > 0;
+    }), sample.images, { timeout: 30000 });
+    console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
+  };
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
+  await context.close();
+} finally {
+  await browser.close();
+}
+console.log('PASS live browser acceptance (PDF text/crop source-proofreading remains separate)');
