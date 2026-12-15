@@ -281,6 +281,26 @@ try {
       assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
         'Q35 choice C must preserve the printed reciprocal of Ka1');
     }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q49') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 12,
+        'Q49 must render all three conjugate-acid species in each printed option');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q42', 'q51'].some(n => targetId === `chemistry-ionic-equilibrium-ex3-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: restored temperature or unusual printed complex must typeset`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q52') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 3,
+        'Q52 Column-II must display all three printed hydrolysis formulas');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q53') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 5,
+        'Q53 must render its salt formulas and Ka/Kb conditions');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-ionic-equilibrium-ex3-q11') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 3,
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
@@ -332,7 +352,10 @@ try {
                     'chemistry-ionic-equilibrium-ex3-q11', 'chemistry-ionic-equilibrium-ex3-q12',
                     'chemistry-ionic-equilibrium-ex3-q14', 'chemistry-ionic-equilibrium-ex3-q17',
                     'chemistry-ionic-equilibrium-ex3-q23', 'chemistry-ionic-equilibrium-ex3-q30',
-                    'chemistry-ionic-equilibrium-ex3-q32', 'chemistry-ionic-equilibrium-ex3-q35'])
+                    'chemistry-ionic-equilibrium-ex3-q32', 'chemistry-ionic-equilibrium-ex3-q35',
+                    'chemistry-ionic-equilibrium-ex3-q42', 'chemistry-ionic-equilibrium-ex3-q49',
+                    'chemistry-ionic-equilibrium-ex3-q51', 'chemistry-ionic-equilibrium-ex3-q52',
+                    'chemistry-ionic-equilibrium-ex3-q53'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
