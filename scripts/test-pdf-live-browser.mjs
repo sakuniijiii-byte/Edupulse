@@ -306,6 +306,16 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q74') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 10,
+        'Bonding Q74 must typeset all four printed orbital configurations');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q76') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Bonding Q76 must preserve both plus and minus one-half answers');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Bonding Q30 must render all four printed orbital lists with x/y/z indices');
@@ -366,7 +376,7 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
-  for (const n of [16, 23, 24, 30, 35, 38])
+  for (const n of [16, 23, 24, 30, 35, 38, 74, 76])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
