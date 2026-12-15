@@ -36,7 +36,9 @@ for (const file of ['index.html', 'Js/core.js']) {
 }
 console.log(`PASS public application HTML and JS match this checkout at ${origin}`);
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true,
+  ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE,
+    args: ['--no-sandbox', '--disable-dev-shm-usage'] } : {}) });
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -110,6 +112,10 @@ try {
   // diagram and a choice diagram to confirm the on-screen image references.
   const renderExample = async ({ subject, chapter }, withOptionImage, targetId = '') => {
     await page.evaluate(({ subject, chapter }) => openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true), { subject, chapter });
+    // Opening the scope dialog can first draw a loading state; wait for its
+    // length buttons before selecting, then click atomically in the page task.
+    await page.waitForFunction(() => !!document.querySelector('#modalContentSlot [data-value="all"]'),
+      null, { timeout: 30000 });
     // The scope panel may redraw while its asynchronous chapter preload ends.
     // Click and inspect the current button in one browser task, without holding
     // a Playwright element handle that can detach between visibility and click.
