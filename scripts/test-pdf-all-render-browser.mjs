@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -31,10 +32,15 @@ const browser = await chromium.launch({ headless: true,
 const report = { origin, corpus: 2642, viewports: [], inspected: 0, errors: [], warnings: [] };
 try {
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
-    const context = await browser.newContext({ viewport });
+    const context = await browser.newContext({ viewport,
+      extraHTTPHeaders: { 'Cache-Control': 'no-cache' } });
     const page = await context.newPage();
-    const response = await page.goto(`${origin}/index.html`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    const response = await page.goto(`${origin}/index.html?pdf-audit=${Date.now()}`,
+      { waitUntil: 'domcontentloaded', timeout: 90000 });
     assert.equal(response.status(), 200);
+    const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+    assert.equal(sha(await response.body()), sha(fs.readFileSync(path.join(root, 'index.html'))),
+      'Chromium navigated to outdated index.html, despite the Node asset check');
     await page.waitForFunction(() => typeof loadChapterRaw === 'function' && typeof renderPracticeQuiz === 'function');
     assert.equal(await page.evaluate(() => typeof window.katex?.renderToString), 'function',
       'Locally hosted KaTeX is required to display PDF equations on Practice');
