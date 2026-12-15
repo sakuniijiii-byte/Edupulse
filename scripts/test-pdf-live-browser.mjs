@@ -43,6 +43,8 @@ try {
   const navigation = await page.goto(`${origin}/index.html`, { waitUntil: 'domcontentloaded', timeout: 90000 });
   assert.equal(navigation.status(), 200);
   await page.waitForFunction(() => typeof loadChapterRaw === 'function' && typeof normalizeQuestions === 'function' && typeof openPracticeSetup === 'function', null, { timeout: 60000 });
+  assert.equal(await page.evaluate(() => typeof window.katex?.renderToString), 'function',
+    'The local KaTeX bundle must load; raw TeX is not an acceptable PDF question rendering');
 
   // Exercise the site's actual chapter discovery/normalization in a real browser,
   // rather than merely GETting JSON or repeating its parsing in a separate script.
@@ -139,6 +141,11 @@ try {
       const counts = await page.locator('.ep-opt-img').count();
       assert.equal(counts, 4, 'All four Alcohols Q15 product pairs must render in their answer cards');
     }
+    if (targetId === 'chemistry-reaction-mechanism-ex2-q18') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'All four Q18 carbocation charges must typeset rather than display raw TeX');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -163,6 +170,8 @@ try {
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
     'chemistry-alcohols-phenols-and-ethers-ex3-q15');
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), false,
+    'chemistry-reaction-mechanism-ex2-q18');
   await context.close();
 } finally {
   await browser.close();
