@@ -21,9 +21,13 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
+from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
+from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22
+from pdf_coordination_source_overrides import COORDINATION_REVIEWED
+from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -55,6 +59,17 @@ OPTION = re.compile(r'\(([1-4])\s*\)\s*')
 # These are not formulae and must never become student-facing choice text.
 CODE = re.compile(r'\b[A-Z]{2,3}\d{3,5}\b')
 ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|[\uf8e0-\uf8ff]')
+# In these six printed rows the diagonal page watermark contributes a slash
+# directly after a word/formula rather than on its own line. Each page/choice
+# was checked against the source PDF (no slash printed in the answer).
+INLINE_WATERMARK_SLASH = {
+    ('chemistry-chemical-bonding', 3, 77, 'D'),
+    ('chemistry-chemical-equilibrium', 3, 50, 'C'),
+    ('chemistry-coordination-compounds', 1, 19, 'D'),
+    ('chemistry-coordination-compounds', 3, 18, 'C'),
+    ('chemistry-coordination-compounds', 3, 39, 'C'),
+    ('chemistry-periodic-table', 1, 75, 'D'),
+}
 # Exam-year stamps, the next section heading, and a dangling next-question
 # marker often follow choice (4) in the source PDF's reading order. Keep those
 # in source_transcription, never in a student-facing answer choice.
@@ -1060,10 +1075,13 @@ def extract(path):
                 stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
-            if slug == 'chemistry-atomic-structure' and sec == 1 and num in ATOMIC_SOURCE_OVERRIDES:
-                stem, source_options = ATOMIC_SOURCE_OVERRIDES[num]
-                if source_options is not None:
-                    opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 1:
+                atomic_override = (ATOMIC_SOURCE_OVERRIDES.get(num)
+                                   or ATOMIC_QUANTUM_OVERRIDES.get(num))
+                if atomic_override:
+                    stem, source_options = atomic_override
+                    if source_options is not None:
+                        opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-kinetics' and (sec, num) in KINETICS_REVIEWED:
                 stem, source_options, printed_key, source_page = KINETICS_REVIEWED[sec, num]
                 assert keys[sec][num] == printed_key and pi + 1 == source_page
@@ -1072,6 +1090,22 @@ def extract(path):
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE_22:
+                assert pi + 1 == 22
+                stem, source_options = BONDING_III_PAGE_22[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-coordination-compounds' and (sec, num) in COORDINATION_REVIEWED:
+                checked_stem, checked_options, source_page = COORDINATION_REVIEWED[sec, num]
+                assert pi + 1 == source_page
+                if checked_stem is not None:
+                    stem = checked_stem
+                if checked_options is not None:
+                    opts = {label: (checked_options[index] if checked_options[index] is not None else opts[label])
+                            for index, label in enumerate('ABCD')}
+            if (slug, sec, num) in CROSS_PAGE_REVIEWED:
+                stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
+                assert pi + 1 == source_page and keys[sec][num] == printed_key
+                opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) == ('chemistry-amines', 1, 36):
                 # PDF p.5: the custom triple-bond glyph becomes a stray vector arrow.
                 opts['A'] = r'$\mathrm{Ph{-}N{\equiv}C}$ (Phenyl isocyanide)'
@@ -1091,6 +1125,10 @@ def extract(path):
                 }
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
+            if opts:
+                for label in 'ABCD':
+                    if (slug, sec, num, label) in INLINE_WATERMARK_SLASH and opts[label].endswith('/'):
+                        opts[label] = opts[label][:-1]
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15) or (slug, sec, num) in REACTION_ROW_PANELS:
                 # Complete source formulae occupy PDF-checked answer row PNGs;
                 # duplicating sorted extraction interleaves their substituents.
@@ -1105,6 +1143,11 @@ def extract(path):
                 # This subsection starts directly after the final choice on the
                 # same PDF page, without the blank line used by other headings.
                 last = re.sub(r'\n\s*HYPERCONJUGATION\s*$', '', last)
+                # The diagonal publisher watermark contributes an isolated '/'
+                # after choice (4) in 62 two-column question boxes. It is not
+                # a printed answer or division sign (checked against source
+                # pages for Chemistry Alcohols I Q15 and Physics I Q5).
+                last = re.sub(r'\n\s*/\s*$', '', last)
                 opts['D'] = re.sub(r'\n\s*\(\s*(?:[1-4])?\s*$', '', last).strip()
             figure_names = []
             figure_locations = []

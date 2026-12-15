@@ -32,8 +32,40 @@ for path in sorted((ROOT / 'data').glob('*-ex[123].json')):
             assert not extractor.CHOICE_FOOTER.search(text), (path.name, question['question_number'], text)
             assert not extractor.SUBSECTION_FOOTER.search(text), (path.name, question['question_number'], text)
             assert not re.search(r'\n\s*HYPERCONJUGATION\s*$', text), (path.name, question['question_number'], text)
+            # The diagonal publisher watermark yields an isolated final '/' in
+            # many choice-(4) boxes; it is not part of the printed answer.
+            assert not re.search(r'\n\s*/\s*$', text), (path.name, question['question_number'], text)
         count += 1
 
+# PDF pp. 3/2 of Alcohols and Physics: choice D has no division mark there;
+# the isolated slash in sorted text comes from the diagonal page watermark.
+for slug, number, value in [
+    ('chemistry-alcohols-phenols-and-ethers', 15, 'Diphenylcarbinol'),
+    ('physics-basic-mathematics-and-vectors', 5, 'm1 = m3 > m2'),
+]:
+    q = json.loads((ROOT / 'data' / f'{slug}-ex1.json').read_text())['questions'][number - 1]
+    assert q['options']['D'] == value
+    assert q['source_transcription'].rstrip().endswith('\n/')
+# Six more source-checked slash overlays are attached directly to the last
+# printed word/formula, including two in choice C before choice D starts.
+inline_watermark_choices = {
+    ('chemistry-chemical-bonding', 3, 77, 'D'): r'$\mathrm{CN^-}$',
+    ('chemistry-chemical-equilibrium', 3, 50, 'C'):
+        r'$\mathrm{S}\mathrm{O}_{2}$(g) + $\mathrm{N}\mathrm{O}_{2}$(g) $\rightleftharpoons$ $\mathrm{S}\mathrm{O}_{3}$(g) + NO(g)',
+    ('chemistry-coordination-compounds', 1, 19, 'D'):
+        'Tetrachloro platinum (II) dichloro tetraamine\nplatinate (IV)',
+    ('chemistry-coordination-compounds', 3, 18, 'C'):
+        'tetracyanonickel (II), tetrachloronickel (II)',
+    ('chemistry-coordination-compounds', 3, 39, 'C'):
+        r'If $\Delta_0>P$ then $e^-$ configuration of metal ion $d^6$ will be represented as $t_{2g}^4e_g^2$.',
+    ('chemistry-periodic-table', 1, 75, 'D'):
+        'Ionisation enthalpies are always positive for a\nneutral atom.',
+}
+assert extractor.INLINE_WATERMARK_SLASH == inline_watermark_choices.keys()
+for (slug, ex, number, label), printed in inline_watermark_choices.items():
+    q = json.loads((ROOT / 'data' / f'{slug}-ex{ex}.json').read_text())['questions'][number - 1]
+    assert q['options'][label] == printed, (slug, ex, number, label)
+    assert '/' in q['source_transcription']
 # Checked against the printed Chemical Bonding subsection boundary and the
 # publisher's index marks in Purification and Analysis.
 bonding = json.loads((ROOT / 'data/chemistry-chemical-bonding-ex1.json').read_text())['questions']
