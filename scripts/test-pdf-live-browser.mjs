@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 811 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 813 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 753);
+  assert.equal(refs.length, 755);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -316,6 +316,17 @@ try {
         'Bonding Q76 must preserve both plus and minus one-half answers');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q80', 'q81', 'q82'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four molecular-orbital/charged-species choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q89') {
+      assert.equal(sample.stemImages.length, 0, 'Q89 has no stem artwork');
+      assert.equal(sample.optionImages.length, 4, 'Q89 has four distinct option structures');
+      assert.equal(await page.locator('.ep-opt-img').count(), 4,
+        'Q89 must display exactly one hydrogen-bond drawing in each answer card');
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Bonding Q30 must render all four printed orbital lists with x/y/z indices');
@@ -376,9 +387,11 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
-  for (const n of [16, 23, 24, 30, 35, 38, 74, 76])
+  for (const n of [16, 23, 24, 30, 35, 38, 74, 76, 80, 81, 82])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex1-q${n}`);
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), true,
+    'chemistry-chemical-bonding-ex1-q89');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
