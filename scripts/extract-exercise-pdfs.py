@@ -17,6 +17,11 @@ from pathlib import Path
 import pymupdf
 from PIL import Image
 
+# Keep PDF-page-reviewed vector transcriptions in a separate readable table.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
+from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 IMAGES = ROOT / 'images'
@@ -99,6 +104,8 @@ ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn
 # geometry was checked against page 10 of the physics source (zero text outside).
 MANUAL_FIGURES = {
  ('physics-basic-mathematics-and-vectors', 3, 3): [(135, 304, 204, 348)],
+ # Exercise II Q3 triangle is vector-only artwork, absent from bitmap detection.
+ ('physics-basic-mathematics-and-vectors', 2, 3): [(126, 406.5, 210, 487)],
  ('chemistry-atomic-structure', 1, 113): [(365,228,420,257),(365,263,420,292),(365,299,420,328),(365,334,420,364)],
  ('chemistry-classification-and-nomenclature', 2, 13): [(375,285,469,337)],
  ('chemistry-atomic-structure', 1, 117): [(438,661,514,679)],
@@ -1046,6 +1053,24 @@ def extract(path):
                 stem, source_options = KINETICS_SOURCE_MATH[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'physics-basic-mathematics-and-vectors' and (sec, num) in VECTOR_SOURCE_OVERRIDES:
+                stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
+                if source_options is not None:
+                    opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 1 and num in ATOMIC_SOURCE_OVERRIDES:
+                stem, source_options = ATOMIC_SOURCE_OVERRIDES[num]
+                if source_options is not None:
+                    opts = dict(zip('ABCD', source_options))
+            if (slug, sec, num) == ('chemistry-amines', 1, 36):
+                # PDF p.5: the custom triple-bond glyph becomes a stray vector arrow.
+                opts['A'] = r'$\mathrm{Ph{-}N{\equiv}C}$ (Phenyl isocyanide)'
+            if (slug, sec, num) == ('chemistry-atomic-structure', 3, 43):
+                # PDF p.18: preserve the printed duplicate Column I heading.
+                stem = ('Match the statements given in Column I and Column II. '
+                        'Column I: (a) Schrodinger equation; (b) Probability density; '
+                        '(c) Atomic orbital; (d) Hamiltonian operation. '
+                        'Column I: (p) $\\hat H$; (q) $\\hat H\\psi=E\\psi$; '
+                        '(r) $\\psi^2$; (s) $\\psi$.')
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',1,9):
                 opts = {
                     'A': '$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2^{+}$',

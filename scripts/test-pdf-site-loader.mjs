@@ -57,7 +57,7 @@ async function run(indexMode) {
     }
   }
   assert.equal(questions, 2642);
-  assert.equal(figures, 764);
+  assert.equal(figures, 765);
   assert.equal(multi, 3);
   const issues = vm.runInContext('EP_BANK_ISSUES', context);
   assert.equal(issues.length, 0, issues.join('\n'));
