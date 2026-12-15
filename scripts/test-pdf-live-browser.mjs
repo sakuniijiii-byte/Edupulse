@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 816 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 818 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 758);
+  assert.equal(refs.length, 760);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -343,7 +343,7 @@ try {
         `${targetId}: source-checked charges and orbital species must typeset`);
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
-    if (['q14', 'q21', 'q34'].some(n => targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
+    if (['q14', 'q21', 'q34', 'q42', 'q43'].some(n => targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
       assert.equal(sample.stemImages.length, 1, `${targetId}: complete two-column matching table belongs in stem`);
       assert.equal(sample.optionImages.length, 0, `${targetId}: code choices are text, not cropped images`);
       assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 0);
@@ -353,6 +353,16 @@ try {
       assert(await page.locator('#epq-ops .katex').count() >= 4,
         `${targetId}: four source-checked species/order choices must typeset`);
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q36', 'q37', 'q39', 'q41', 'q44'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        `${targetId}: all four printed molecular species must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex2-q38') {
+      assert(await page.locator('#epq-body .q .katex').count() >= 1,
+        'Q38 hydrated copper sulphate must typeset with five water molecules');
     }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
@@ -429,7 +439,8 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), true,
     'chemistry-chemical-bonding-ex1-q89');
   for (const n of [2, 3, 4, 5, 7, 8, 9, 11, 14, 15, 16, 19, 21, 22,
-                   23, 24, 25, 26, 27, 31, 32, 34, 35])
+                   23, 24, 25, 26, 27, 31, 32, 34, 35,
+                   36, 37, 38, 39, 41, 42, 43, 44])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
