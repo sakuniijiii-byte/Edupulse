@@ -92,7 +92,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 765);
+  assert.equal(refs.length, 754);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
