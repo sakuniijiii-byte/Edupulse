@@ -306,6 +306,21 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Bonding Q30 must render all four printed orbital lists with x/y/z indices');
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q35') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Bonding Q35 List I must render all four xenon formulae');
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q38') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Bonding Q38 must render all four printed compounds and charges');
+    }
+    if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q16') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Bonding Q16 must typeset all four labelled species and charges');
@@ -351,7 +366,7 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
-  for (const n of [16, 23, 24])
+  for (const n of [16, 23, 24, 30, 35, 38])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
