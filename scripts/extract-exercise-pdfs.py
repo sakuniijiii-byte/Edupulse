@@ -25,6 +25,10 @@ from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
 from pdf_atomic_ii_page12_overrides import ATOMIC_II_PAGE12, ATOMIC_II_PAGE12_PRINTED_KEYS
 from pdf_atomic_ii_page13_overrides import ATOMIC_II_PAGE13, ATOMIC_II_PAGE13_PRINTED_KEYS
 from pdf_atomic_ii_page14_overrides import ATOMIC_II_PAGE14, ATOMIC_II_PAGE14_PRINTED_KEYS
+from pdf_atomic_iii_page15_overrides import ATOMIC_III_PAGE15, ATOMIC_III_PAGE15_PRINTED_KEYS
+from pdf_atomic_iii_page16_overrides import ATOMIC_III_PAGE16, ATOMIC_III_PAGE16_PRINTED_KEYS
+from pdf_atomic_iii_page17_overrides import (ATOMIC_III_PAGE17, ATOMIC_III_PAGE17_PRINTED_KEYS,
+                                             ATOMIC_III_Q35_CHOICE_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -201,6 +205,9 @@ STEM_STRUCTURE_PANELS = {
  # Exercise II p.13 Q13: the five printed orbital boxes belong together in
  # choice C. Automatic vector components each clip a different atom/arrow.
  ('chemistry-atomic-structure',2,13): [(0, (96, 186, 240, 225))],
+ # Exercise III p.17 Q25: keep the three transition arrows and level labels
+ # together in the stem, never on choice A's text card.
+ ('chemistry-atomic-structure',3,25): [(0, (193, 104, 271, 154))],
  ('chemistry-classification-and-nomenclature',1,17): [(0, (62, 494, 270, 594))],
  ('chemistry-classification-and-nomenclature',1,20): [(0, (330, 203, 550, 243))],
  ('chemistry-classification-and-nomenclature',1,49): [(0, (62, 354, 267, 468))],
@@ -271,6 +278,7 @@ REACTION_ROW_STEMS = {
 }
 
 STEM_ONLY_MANUAL_FIGURES = {
+ ('chemistry-atomic-structure', 3, 25),
  ('chemistry-classification-and-nomenclature', 2, 13),
  ('chemistry-alcohols-phenols-and-ethers', 3, 4),
  ('chemistry-atomic-structure', 1, 117),
@@ -1096,6 +1104,18 @@ def extract(path):
                 assert pi + 1 == 14 and keys[sec][num] == ATOMIC_II_PAGE14_PRINTED_KEYS[num-24]
                 stem, source_options = ATOMIC_II_PAGE14[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE17:
+                assert pi + 1 == 17 and keys[sec][num] == ATOMIC_III_PAGE17_PRINTED_KEYS[num-25]
+                stem, source_options = ATOMIC_III_PAGE17[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE16:
+                assert pi + 1 == 16 and keys[sec][num] == ATOMIC_III_PAGE16_PRINTED_KEYS[num-14]
+                stem, source_options = ATOMIC_III_PAGE16[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE15:
+                assert pi + 1 == 15 and keys[sec][num] == ATOMIC_III_PAGE15_PRINTED_KEYS[num-1]
+                stem, source_options = ATOMIC_III_PAGE15[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 1:
                 atomic_override = (ATOMIC_SOURCE_OVERRIDES.get(num)
                                    or ATOMIC_QUANTUM_OVERRIDES.get(num))
@@ -1239,6 +1259,11 @@ def extract(path):
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
+            if (slug, sec, num) == ('chemistry-atomic-structure', 3, 35):
+                # Complete printed choice tables replace the one auto-vector
+                # fragment which contained only the middle of choice (2).
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in ATOMIC_III_Q35_CHOICE_PANELS]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -1281,6 +1306,9 @@ def extract(path):
                 # by proximity to a PDF word block or image component.
                 option_figures = {label: [figure_names[index - 1]]
                                   for label, index in ALCOHOLS_III_OPTION_IMAGES.get(num, {}).items()}
+            if (slug, sec, num) == ('chemistry-atomic-structure',3,35):
+                assert len(figure_names) == 4
+                option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-atomic-structure',2,13):
                 assert len(figure_names) == 1
                 option_figures = {'C': [figure_names[0]]}
