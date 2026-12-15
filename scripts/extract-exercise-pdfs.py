@@ -55,6 +55,7 @@ from pdf_equilibrium_iii_page16_overrides import (EQUILIBRIUM_III_PAGE16, EQUILI
                                                 EQUILIBRIUM_III_Q49_CHART)
 from pdf_equilibrium_iii_page17_overrides import EQUILIBRIUM_III_PAGE17, EQUILIBRIUM_III_PAGE17_PRINTED_KEYS
 from pdf_ionic_i_page2_overrides import IONIC_I_PAGE2, IONIC_I_PAGE2_PRINTED_KEYS
+from pdf_ionic_i_page3_overrides import IONIC_I_PAGE3, IONIC_I_PAGE3_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -394,7 +395,6 @@ MANUAL_CHOICES = {
  ('physics-basic-mathematics-and-vectors',1,50): [r'$\tan^{-1}(3/2)$',r'$\tan^{-1}(2/3)$',r'$\sin^{-1}(2/3)$',r'$\cos^{-1}(3/2)$'],
  ('physics-basic-mathematics-and-vectors',1,64): [r'$90^\circ$',r'$180^\circ$',r'$0^\circ$',r'$60^\circ$'],
  ('physics-basic-mathematics-and-vectors',2,6): [r'$5,\ \sqrt3$',r'$4,\ \sqrt5$',r'$10,\ \sqrt2$',r'$10,\ 2$'],
- ('chemistry-ionic-equilibrium',1,16): [r'$(55.4\times10^{14})^{-1}$',r'$1\times10^{-14}$',r'$\frac{1\times10^{-14}}{18}$','None of these'],
  ('chemistry-ionic-equilibrium',1,117): [r'$[\mathrm{Al}(\mathrm{H}_2\mathrm O)_6]^{3+}$',r'$[\mathrm{Fe}(\mathrm{H}_2\mathrm O)_6]^{3+}$',r'$\mathrm{HPO}_4^{2-}$',r'$\mathrm{ClO}_3^{-}$'],
  ('chemistry-mole-concept',1,13): [r'$6.02\times10^{23}$',r'$\frac{6.02\times10^{23}}2$',r'$\frac{6.02\times10^{23}}3$',r'$\frac{6.02\times10^{23}}6$'],
  ('chemistry-mole-concept',1,21): [r'$n\times N_A\times\mathrm{atomicity}$',r'$\frac{n\times N_A}{\mathrm{atomicity}}$',r'$\frac{N_A\times\mathrm{atomicity}}n$','None'],
@@ -1178,6 +1178,10 @@ def extract(path):
             if slug == 'chemistry-ionic-equilibrium' and sec == 1 and num in IONIC_I_PAGE2:
                 assert pi + 1 == 2 and keys[sec][num] == IONIC_I_PAGE2_PRINTED_KEYS[num-1]
                 stem, source_options = IONIC_I_PAGE2[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-ionic-equilibrium' and sec == 1 and num in IONIC_I_PAGE3:
+                assert pi + 1 == 3 and keys[sec][num] == IONIC_I_PAGE3_PRINTED_KEYS[num-16]
+                stem, source_options = IONIC_I_PAGE3[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE17:
                 assert pi + 1 == 17 and keys[sec][num] == EQUILIBRIUM_III_PAGE17_PRINTED_KEYS[num-55]
