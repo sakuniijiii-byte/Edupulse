@@ -19,8 +19,15 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 
 
 def audit(base_url=None):
-    manifest = json.loads((DATA / 'pdf-site-manifest.json').read_text())
+    manifest_path = DATA / 'pdf-site-manifest.json'
+    manifest = json.loads(manifest_path.read_text())
     totals = Counter()
+    if base_url:
+        url = base_url.rstrip('/') + '/data/pdf-site-manifest.json'
+        with urllib.request.urlopen(url, timeout=20) as response:
+            assert response.status == 200 and response.read() == manifest_path.read_bytes(), (
+                'Published PDF manifest is unavailable or differs from this commit', url)
+        totals['served_assets_checked'] += 1
     per_chapter = {}
     seen_banks = set()
     seen_images = set()

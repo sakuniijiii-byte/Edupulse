@@ -1,0 +1,37 @@
+name: Verify live PDF exercise banks and figures
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Byte-compare every production PDF bank and figure
+        run: python3 scripts/audit-pdf-site.py --base-url https://edupulse.cc.cd
+      - name: Summarize production verification
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path('data/pdf-site-audit.json')
+          audit = json.loads(path.read_text()) if path.exists() else {}
+          lines = [
+              '## Live PDF exercise verification',
+              f"- Public domain byte-verified: {audit.get('public_domain_verified', False)}",
+              f"- Questions: {audit.get('questions', 'unknown')}",
+              f"- Figures: {audit.get('figures', 'unknown')}",
+              f"- Served assets checked: {audit.get('served_assets_checked', 0)}",
+              '- Manual PDF math and every-crop comparison remain separate, incomplete reviews.',
+          ]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\n'.join(lines) + '\n')
+          PY
