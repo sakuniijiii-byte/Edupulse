@@ -188,6 +188,11 @@ try {
         'Q87 options A–C must retain all five printed square roots');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q95', 'q97', 'q99', 'q105'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: source-checked buffer powers and subscripts must typeset`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -219,7 +224,9 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q44', 'chemistry-ionic-equilibrium-ex1-q56',
                     'chemistry-ionic-equilibrium-ex1-q58', 'chemistry-ionic-equilibrium-ex1-q66',
                     'chemistry-ionic-equilibrium-ex1-q76', 'chemistry-ionic-equilibrium-ex1-q78',
-                    'chemistry-ionic-equilibrium-ex1-q87'])
+                    'chemistry-ionic-equilibrium-ex1-q87', 'chemistry-ionic-equilibrium-ex1-q95',
+                    'chemistry-ionic-equilibrium-ex1-q97', 'chemistry-ionic-equilibrium-ex1-q99',
+                    'chemistry-ionic-equilibrium-ex1-q105'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
