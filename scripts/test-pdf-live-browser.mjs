@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 813 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 815 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 755);
+  assert.equal(refs.length, 757);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -337,11 +337,16 @@ try {
         'Q107 must preserve the four distinct oxide subscripts');
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
     }
-    if (['q2', 'q3', 'q4', 'q5', 'q7', 'q8', 'q9', 'q11'].some(n =>
+    if (['q2', 'q3', 'q4', 'q5', 'q7', 'q8', 'q9', 'q11', 'q15', 'q16', 'q19', 'q22'].some(n =>
       targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
       assert(await page.locator('#epq-ops .katex').count() >= 4,
         `${targetId}: source-checked charges and orbital species must typeset`);
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q14', 'q21'].some(n => targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
+      assert.equal(sample.stemImages.length, 1, `${targetId}: complete two-column matching table belongs in stem`);
+      assert.equal(sample.optionImages.length, 0, `${targetId}: code choices are text, not cropped images`);
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 0);
     }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
@@ -389,7 +394,8 @@ try {
     }
     await page.waitForFunction(names => names.every(ref => {
       const image = [...document.querySelectorAll('img[data-ref]')].find(x => x.getAttribute('data-ref') === ref);
-      return image && image.complete && image.naturalWidth > 0;
+      return image && image.complete && image.naturalWidth > 0
+        && !image.closest('.ep-load') && getComputedStyle(image).opacity !== '0';
     }), sample.images, { timeout: 30000 });
     if (targetId) {
       const shot = path.join(root, '.cache/pdf-browser', `${targetId}.png`);
@@ -408,7 +414,7 @@ try {
       `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), true,
     'chemistry-chemical-bonding-ex1-q89');
-  for (const n of [2, 3, 4, 5, 7, 8, 9, 11])
+  for (const n of [2, 3, 4, 5, 7, 8, 9, 11, 14, 15, 16, 19, 21, 22])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
