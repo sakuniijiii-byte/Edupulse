@@ -29,6 +29,9 @@ from pdf_atomic_iii_page15_overrides import ATOMIC_III_PAGE15, ATOMIC_III_PAGE15
 from pdf_atomic_iii_page16_overrides import ATOMIC_III_PAGE16, ATOMIC_III_PAGE16_PRINTED_KEYS
 from pdf_atomic_iii_page17_overrides import (ATOMIC_III_PAGE17, ATOMIC_III_PAGE17_PRINTED_KEYS,
                                              ATOMIC_III_Q35_CHOICE_PANELS)
+from pdf_atomic_iii_page18_overrides import ATOMIC_III_PAGE18, ATOMIC_III_PAGE18_PRINTED_KEYS
+from pdf_atomic_iii_page19_overrides import ATOMIC_III_PAGE19, ATOMIC_III_PAGE19_PRINTED_KEYS
+from pdf_atomic_iii_page20_overrides import ATOMIC_III_PAGE20, ATOMIC_III_PAGE20_PRINTED_KEYS
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1104,6 +1107,18 @@ def extract(path):
                 assert pi + 1 == 14 and keys[sec][num] == ATOMIC_II_PAGE14_PRINTED_KEYS[num-24]
                 stem, source_options = ATOMIC_II_PAGE14[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE20:
+                assert pi + 1 == 20 and keys[sec][num] == ATOMIC_III_PAGE20_PRINTED_KEYS[num-51]
+                stem, source_options = ATOMIC_III_PAGE20[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE19:
+                assert pi + 1 == 19 and keys[sec][num] == ATOMIC_III_PAGE19_PRINTED_KEYS[num-45]
+                stem, source_options = ATOMIC_III_PAGE19[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE18:
+                assert pi + 1 == 18 and keys[sec][num] == ATOMIC_III_PAGE18_PRINTED_KEYS[num-36]
+                stem, source_options = ATOMIC_III_PAGE18[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 3 and num in ATOMIC_III_PAGE17:
                 assert pi + 1 == 17 and keys[sec][num] == ATOMIC_III_PAGE17_PRINTED_KEYS[num-25]
                 stem, source_options = ATOMIC_III_PAGE17[num]
@@ -1158,13 +1173,6 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-amines', 1, 36):
                 # PDF p.5: the custom triple-bond glyph becomes a stray vector arrow.
                 opts['A'] = r'$\mathrm{Ph{-}N{\equiv}C}$ (Phenyl isocyanide)'
-            if (slug, sec, num) == ('chemistry-atomic-structure', 3, 43):
-                # PDF p.18: preserve the printed duplicate Column I heading.
-                stem = ('Match the statements given in Column I and Column II. '
-                        'Column I: (a) Schrodinger equation; (b) Probability density; '
-                        '(c) Atomic orbital; (d) Hamiltonian operation. '
-                        'Column I: (p) $\\hat H$; (q) $\\hat H\\psi=E\\psi$; '
-                        '(r) $\\psi^2$; (s) $\\psi$.')
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',1,9):
                 opts = {
                     'A': '$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2^{+}$',
