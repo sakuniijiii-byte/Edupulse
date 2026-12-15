@@ -55,6 +55,12 @@ def main():
             raise ValueError(f'Question sequence not consecutive: {path}')
         if any(set(q['options'] or {}) != set('ABCD') or not q['correct_answer'] for q in questions):
             raise ValueError(f'Incomplete options / answer key: {path}')
+        for q in questions:
+            if any(re.search(r'(?:^|\n)\s*(?:AIPMT/NEET|(?:Re[- ]?)?NEET\s*'
+                             r'(?:\(\s*UG\s*\)|[- ](?:UG|I|II)\b)|EXERCISE[- ](?:I|II|III)\b)',
+                             value, re.I) or re.search(r'\n\s*\(\s*[1-4]?\s*$', value)
+                   for value in q['options'].values()):
+                raise ValueError(f'Exam-page footer leaked into an option: {path} Q{q["question_number"]}')
         unmatched = sum(t.count('$') % 2 for q in questions
                         for t in [q['question_text']] + list(q['options'].values()))
         if unmatched: raise ValueError(f'Unclosed LaTeX delimiter: {path}')

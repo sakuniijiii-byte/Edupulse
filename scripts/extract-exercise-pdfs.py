@@ -45,6 +45,13 @@ SECTIONS = {1: 'Exercise-I (Conceptual Questions)', 2: 'Exercise-II (Previous Ye
 OPTION = re.compile(r'\(([1-4])\s*\)\s*')
 CODE = re.compile(r'\b[A-Z]{2}\d{4,5}\b')
 ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|[\uf8e0-\uf8ff]')
+# Exam-year stamps, the next section heading, and a dangling next-question
+# marker often follow choice (4) in the source PDF's reading order. Keep those
+# in source_transcription, never in a student-facing answer choice.
+CHOICE_FOOTER = re.compile(
+    r'(?im)(?:^|\n)\s*(?:AIPMT/NEET|(?:Re[- ]?)?NEET\s*'
+    r'(?:\(\s*UG\s*\)|[- ](?:UG|I|II)\b)|Odisha\s+NEET\s*\(\s*UG\s*\)'
+    r'|EXERCISE[- ](?:I|II|III)\b)[\s\S]*$')
 MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|⇌|→|→|×|Ω|θ|Δ|λ)(?![a-z])')
 ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
 # Small vector arrows fall below the automatic drawing-size threshold. This
@@ -172,6 +179,8 @@ MANUAL_CHOICES = {
  ('chemistry-classification-and-nomenclature',3,13): [None,None,None,'1–Keto–2–carbethoxycyclopentanone'],
  ('chemistry-coordination-compounds',3,7): ['','','',''],
  ('chemistry-haloalkanes-and-haloarenes',2,12): [None,'','',''],
+ ('chemistry-reaction-mechanism',2,21): [None,None,None,'only (a)'],
+ ('chemistry-purification-and-analysis',2,6): ['','','',''],
  ('chemistry-alcohols-phenols-and-ethers',1,26): ['Salicylaldehyde','Salicylic acid','Methyl salicylate','Benzyl chloride'],
  ('chemistry-atomic-structure',3,37): [r'$\sqrt{\frac{h}{\pi}}$',r'$\frac{1}{2m}\sqrt{\frac{h}{\pi}}$',r'$\sqrt{\frac{h}{2\pi}}$',r'$\frac{1}{m}\sqrt{\frac{h}{\pi}}$'],
  ('chemistry-atomic-structure',3,55): [r'$\sqrt{\frac{3}{2}}\frac{h}{\pi}$',r'$\sqrt6\,\frac{h}{2\pi}$',r'$\frac{h}{\sqrt2\,\pi}$',r'$\sqrt3\,\frac{h}{2\pi}$'],
@@ -681,7 +690,12 @@ def extract(path):
                 ('chemistry-haloalkanes-and-haloarenes',3,9): 'Order the rates of photobromination for (I) $\\mathrm{CH_3CH_3}$, (II) $\\mathrm{CD_3CD_3}$ and (III) the displayed compound:',
                 ('chemistry-reaction-mechanism',1,10): 'What is the correct order of stability for the carbanions (I), (II) and (III) shown below?',
                 ('chemistry-reaction-mechanism',1,57): 'Urea $\\mathrm{H_2N-C(=O)-NH_2}$ exhibits which type of isomerism?',
+                ('chemistry-reaction-mechanism',2,21): ('Which statements are correct? (a) Singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm F_2$ is more stable than singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm{Cl}_2$. '
+                    '(b) Singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm{Cl}_2$ is more stable than singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm{Br}_2$. '
+                    '(c) Singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm H_2$ is more stable than triplet $\\overset{\\cdot}{\\mathrm C}\\mathrm H_2\\cdot$. '
+                    '(d) Singlet $\\overset{\\cdot\\cdot}{\\mathrm C}\\mathrm H_2$ has planar geometry.'),
                 ('chemistry-reaction-mechanism',3,8): 'Arrange the following compounds in decreasing order of acidic strength: (I) $\\mathrm{CH_3NO_2}$, (II) $\\mathrm{NO_2CH_2NO_2}$, (III) $\\mathrm{CH_3CH_2NO_2}$ and (IV) as shown below.',
+                ('chemistry-purification-and-analysis',2,6): "Kjeldahl's method can be used to estimate nitrogen in which of the following compounds?",
             }
             stem = figure_stems.get((slug, sec, num), stem)
             if slug == 'chemistry-atomic-structure' and sec == 3 and num == 33:
@@ -774,6 +788,9 @@ def extract(path):
                         for index,label in enumerate('ABCD')}
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
+            if opts:
+                last = CHOICE_FOOTER.sub('', opts['D'])
+                opts['D'] = re.sub(r'\n\s*\(\s*(?:[1-4])?\s*$', '', last).strip()
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
