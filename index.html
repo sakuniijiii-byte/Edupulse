@@ -6048,7 +6048,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
   if (fatal.length) { EP_BANK_ISSUES.push(`${chapterName} #${q.id || q.no || i + 1}: ${fatal.join(', ')}`); return null; }
   if (new Set(options.map((o, j) => o.toLowerCase() + '|' + JSON.stringify(q.optionImages?.[j] || ''))).size !== options.length) console.warn(`[EduPulse] duplicate options in ${chapterName} #${q.id || q.no || i + 1}`);
   const t = q.table && Array.isArray(q.table.rows) && q.table.rows.length ? { headers: Array.isArray(q.table.headers) ? q.table.headers.map(String) : [], rows: q.table.rows.map(r => (Array.isArray(r) ? r : [r]).map(String)) } : null;
-  return { qKey: q.qKey || slugify(chapterName) + '#' + (q.id ? String(q.id).toLowerCase() : simpleHash(stem)), id: q.id || '', type: q.type || 'mcq', question: stem, options, correct, explanation: String(q.s ?? q.explanation ?? '').trim(), note: String(q.note || '').trim(), topic: q.topic || q.t || 'NCERT Concepts', difficulty: q.difficulty || q.level || 'Medium', year: q.year || q.pyqYear || '', exam: q.exam || '', sourceChapter: q.c || q.chapter || chapterName, section: q.section || '', source: q.source || '', alsoIn: Array.isArray(q.alsoIn) ? q.alsoIn : [], no: q.no ?? '', img: q.img || q.image || '', imgAuto: '', needsImage: !!q.needsImage, table: t, lockOrder: !!q.lockOrder, acceptedCorrect: Array.isArray(q.acceptedCorrect) ? q.acceptedCorrect.filter(n => Number.isInteger(n) && n >= 0 && n < options.length) : [correct], sourcePdf: q.sourcePdf || '', sourcePage: q.sourcePage || 0, pdfReviewComplete: !!q.pdfReviewComplete, hint: q.h, why: Array.isArray(q.why) ? q.why.map(String) : [], ncert: (q.ncert && typeof q.ncert === 'object') ? q.ncert : null, optionImages: q.optionImages || [] };
+  return { qKey: q.qKey || slugify(chapterName) + '#' + (q.id ? String(q.id).toLowerCase() : simpleHash(stem)), id: q.id || '', type: q.type || 'mcq', question: stem, options, correct, explanation: String(q.s ?? q.explanation ?? '').trim(), note: String(q.note || '').trim(), topic: q.topic || q.t || 'NCERT Concepts', difficulty: q.difficulty || q.level || 'Medium', year: q.year || q.pyqYear || '', exam: q.exam || '', sourceChapter: q.c || q.chapter || chapterName, section: q.section || '', source: q.source || '', alsoIn: Array.isArray(q.alsoIn) ? q.alsoIn : [], no: q.no ?? '', img: q.img || q.image || '', figureLabels: Array.isArray(q.figureLabels) ? q.figureLabels : [], imgAuto: '', needsImage: !!q.needsImage, table: t, lockOrder: !!q.lockOrder, acceptedCorrect: Array.isArray(q.acceptedCorrect) ? q.acceptedCorrect.filter(n => Number.isInteger(n) && n >= 0 && n < options.length) : [correct], sourcePdf: q.sourcePdf || '', sourcePage: q.sourcePage || 0, pdfReviewComplete: !!q.pdfReviewComplete, hint: q.h, why: Array.isArray(q.why) ? q.why.map(String) : [], ncert: (q.ncert && typeof q.ncert === 'object') ? q.ncert : null, optionImages: q.optionImages || [] };
 }
 function normalizeQuestions(raw, subj, chapterName) {
   const before = EP_BANK_ISSUES.length;
@@ -6335,9 +6335,9 @@ function epStemSlots(q) {
   const optOnly = !refs.length && (q.optionImages || []).length > 0; // figures live in the options, not the stem
   const wants = refs.length || (!optOnly && (q.needsImage || q.type === 'diagram' || q.type === 'graph'));
   if (!wants) return [];
-  if (refs.length > 1) return refs.map((r, i) => ({ stems: [r, base && `${base}-${'abcdef'[i]}`, base && `${base}-${i + 1}`].filter(Boolean), want: r, probe: '' }));
+  if (refs.length > 1) return refs.map((r, i) => ({ stems: [r, base && `${base}-${'abcdef'[i]}`, base && `${base}-${i + 1}`].filter(Boolean), want: r, probe: '', label: q.figureLabels?.[i] || '' }));
   if (!base && !refs.length) return [];
-  return [{ stems: [refs[0], base].filter(Boolean), want: refs[0] || base, probe: refs[0] ? '' : base }];
+  return [{ stems: [refs[0], base].filter(Boolean), want: refs[0] || base, probe: refs[0] ? '' : base, label: q.figureLabels?.[0] || '' }];
 }
 /* ---------- Mini game shown inside a figure frame while its image loads ---------- */
 let EP_GAME = { score: 0, best: 0, timer: 0 };
@@ -6371,7 +6371,7 @@ function epGameStart() {
 function epFigHtml(s) {
   if (EP_IMG_MISS[String(s.want || '')]) return `<figure class="ep-fig ep-miss">${epMissInner(s.want)}</figure>`; // already known to be missing: no more requests
   const c = epImgCands(s.stems);
-  return `<figure class="ep-fig ep-load" onclick="epFigZoom(this)"><img ${epImgAttrs(s.stems[0], c)} data-base="${escapeHtml(s.probe)}" data-want="${escapeHtml(s.want)}" alt="Question diagram" decoding="async" onload="epImgOk(this)" onerror="epImgFail(this)">${epGameHtml()}<figcaption><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to enlarge</figcaption></figure>`;
+  return `<figure class="ep-fig ep-load" onclick="epFigZoom(this)"><img ${epImgAttrs(s.stems[0], c)} data-base="${escapeHtml(s.probe)}" data-want="${escapeHtml(s.want)}" alt="Question diagram" decoding="async" onload="epImgOk(this)" onerror="epImgFail(this)">${epGameHtml()}<figcaption>${s.label ? `<b class="mr-1">${escapeHtml(s.label)}</b>` : ''}<i class="fa-solid fa-magnifying-glass-plus"></i> Tap to enlarge</figcaption></figure>`;
 }
 function epFigures(q) {
   const slots = epStemSlots(q);

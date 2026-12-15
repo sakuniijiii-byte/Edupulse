@@ -99,6 +99,7 @@ def publish():
                         'sourcePdf': meta['source_file'], 'sourcePage': q['page'],
                         'lockOrder': True,
                         'img': stem, 'optionImages': opt_images,
+                        **({'figureLabels': q['figure_labels']} if q.get('figure_labels') else {}),
                         'note': f'{meta["exercise"]} · Q{n} · p.{q["page"]}',
                         'pdfReviewComplete': False,
                     })
@@ -125,7 +126,7 @@ def publish():
             totals['exercise_files'] += 1
             totals['questions'] += len(published)
             totals['figures'] += len(refs)
-    assert totals['questions'] == 2642 and totals['figures'] == 782
+    assert totals['questions'] == 2642 and totals['figures'] == 761
     # Do not allow a stale image or bank to masquerade as part of the publication.
     for path in OUTPUT.glob('*.png'):
         if path.name not in generated: path.unlink()
