@@ -26,7 +26,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks the 819 data files. Check that this host also serves
+// The asset audit checks the 816 data files. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -88,7 +88,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 761);
+  assert.equal(refs.length, 758);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
