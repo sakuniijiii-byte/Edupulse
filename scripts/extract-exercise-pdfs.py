@@ -72,6 +72,7 @@ from pdf_ionic_iii_page16_overrides import IONIC_III_PAGE16, IONIC_III_PAGE16_PR
 from pdf_ionic_iii_page17_overrides import IONIC_III_PAGE17, IONIC_III_PAGE17_PRINTED_KEYS
 from pdf_ionic_iii_page18_overrides import IONIC_III_PAGE18, IONIC_III_PAGE18_PRINTED_KEYS
 from pdf_ionic_iii_page19_overrides import IONIC_III_PAGE19, IONIC_III_PAGE19_PRINTED_KEYS
+from pdf_bonding_i_page2_overrides import BONDING_I_PAGE2, BONDING_I_PAGE2_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,6 +220,7 @@ MANUAL_FIGURES = {
 # the stem, with text-only numbered answer choices. Do not assign those figures
 # to answers based on how close they happen to be to an option marker.
 STEM_ONLY_LABELLED_FIGURES = {
+ ('chemistry-chemical-bonding',1,14),  # numbered chain is in the stem, not choice (1)
  ('chemistry-classification-and-nomenclature',1,17),
  ('chemistry-classification-and-nomenclature',1,20),
  ('chemistry-classification-and-nomenclature',1,49),
@@ -520,6 +522,8 @@ VISUAL_CHOICE_ROWS = {
  ('chemistry-classification-and-nomenclature',3,28): [(123,164),(123,164),(166,209),(166,209)],
 }
 CROP_OVERRIDES = {
+    # Keep all six atom labels above the bond chain and the C²—C³ suffix.
+    ('chemistry-chemical-bonding', 1, 14, 1): (332, 685, 543, 708),
     ('chemistry-haloalkanes-and-haloarenes', 2, 17, 2): (345.3, 151, 426, 187),
     ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
     # Haloalkanes I Q16 (d): the narrow auto-bitmap crops off both methyl groups.
@@ -1325,6 +1329,10 @@ def extract(path):
             if slug == 'chemistry-chemical-equilibrium' and sec == 1 and num in EQUILIBRIUM_I_PAGE6:
                 assert pi + 1 == 6 and keys[sec][num] == 'ABCD'[int(EQUILIBRIUM_I_PAGE6_PRINTED_KEYS[num-41])-1]
                 stem, source_options = EQUILIBRIUM_I_PAGE6[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE2:
+                assert pi + 1 == 2 and keys[sec][num] == BONDING_I_PAGE2_PRINTED_KEYS[num-1]
+                stem, source_options = BONDING_I_PAGE2[num]
                 opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]

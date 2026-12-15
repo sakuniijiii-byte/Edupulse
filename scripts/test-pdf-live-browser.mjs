@@ -306,6 +306,14 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q14') {
+      assert.equal(sample.stemImages.length, 1,
+        'Bonding Q14 numbered compound and C2–C3 bond belong in the question stem');
+      assert.equal(sample.optionImages.length, 0,
+        'Q14 answer A is a text hybridisation choice, not the molecular diagram');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Q14 four printed hybridisation choices must typeset');
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -326,6 +334,8 @@ try {
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
+    'chemistry-chemical-bonding-ex1-q14');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
