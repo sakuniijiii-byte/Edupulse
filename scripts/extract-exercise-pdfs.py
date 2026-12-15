@@ -46,6 +46,14 @@ from pdf_equilibrium_i_page7_overrides import EQUILIBRIUM_I_PAGE7, EQUILIBRIUM_I
 from pdf_equilibrium_i_page8_overrides import EQUILIBRIUM_I_PAGE8, EQUILIBRIUM_I_PAGE8_PRINTED_KEYS
 from pdf_equilibrium_ii_page9_overrides import EQUILIBRIUM_II_PAGE9, EQUILIBRIUM_II_PAGE9_PRINTED_KEYS
 from pdf_equilibrium_ii_page10_overrides import EQUILIBRIUM_II_PAGE10, EQUILIBRIUM_II_PAGE10_PRINTED_KEYS
+from pdf_equilibrium_iii_page11_overrides import EQUILIBRIUM_III_PAGE11, EQUILIBRIUM_III_PAGE11_PRINTED_KEYS
+from pdf_equilibrium_iii_page12_overrides import EQUILIBRIUM_III_PAGE12, EQUILIBRIUM_III_PAGE12_PRINTED_KEYS
+from pdf_equilibrium_iii_page13_overrides import EQUILIBRIUM_III_PAGE13, EQUILIBRIUM_III_PAGE13_PRINTED_KEYS
+from pdf_equilibrium_iii_page14_overrides import EQUILIBRIUM_III_PAGE14, EQUILIBRIUM_III_PAGE14_PRINTED_KEYS
+from pdf_equilibrium_iii_page15_overrides import EQUILIBRIUM_III_PAGE15, EQUILIBRIUM_III_PAGE15_PRINTED_KEYS
+from pdf_equilibrium_iii_page16_overrides import (EQUILIBRIUM_III_PAGE16, EQUILIBRIUM_III_PAGE16_PRINTED_KEYS,
+                                                EQUILIBRIUM_III_Q49_CHART)
+from pdf_equilibrium_iii_page17_overrides import EQUILIBRIUM_III_PAGE17, EQUILIBRIUM_III_PAGE17_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -288,6 +296,7 @@ REACTION_ROW_STEMS = {
 }
 
 STEM_ONLY_MANUAL_FIGURES = {
+ ('chemistry-chemical-equilibrium', 3, 49),
  ('chemistry-atomic-structure', 3, 25),
  ('chemistry-classification-and-nomenclature', 2, 13),
  ('chemistry-alcohols-phenols-and-ethers', 3, 4),
@@ -1165,6 +1174,34 @@ def extract(path):
                 if checked_options is not None:
                     opts = {label: (checked_options[index] if checked_options[index] is not None else opts[label])
                             for index, label in enumerate('ABCD')}
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE17:
+                assert pi + 1 == 17 and keys[sec][num] == EQUILIBRIUM_III_PAGE17_PRINTED_KEYS[num-55]
+                stem, source_options = EQUILIBRIUM_III_PAGE17[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE16:
+                assert pi + 1 == 16 and keys[sec][num] == EQUILIBRIUM_III_PAGE16_PRINTED_KEYS[num-48]
+                stem, source_options = EQUILIBRIUM_III_PAGE16[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE15:
+                assert pi + 1 == 15 and keys[sec][num] == EQUILIBRIUM_III_PAGE15_PRINTED_KEYS[num-42]
+                stem, source_options = EQUILIBRIUM_III_PAGE15[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE14:
+                assert pi + 1 == 14 and keys[sec][num] == EQUILIBRIUM_III_PAGE14_PRINTED_KEYS[num-30]
+                stem, source_options = EQUILIBRIUM_III_PAGE14[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE13:
+                assert pi + 1 == 13 and keys[sec][num] == EQUILIBRIUM_III_PAGE13_PRINTED_KEYS[num-17]
+                stem, source_options = EQUILIBRIUM_III_PAGE13[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE12:
+                assert pi + 1 == 12 and keys[sec][num] == EQUILIBRIUM_III_PAGE12_PRINTED_KEYS[num-8]
+                stem, source_options = EQUILIBRIUM_III_PAGE12[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE11:
+                assert pi + 1 == 11 and keys[sec][num] == EQUILIBRIUM_III_PAGE11_PRINTED_KEYS[num-1]
+                stem, source_options = EQUILIBRIUM_III_PAGE11[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-equilibrium' and sec == 2 and num in EQUILIBRIUM_II_PAGE9:
                 assert pi + 1 == 9 and keys[sec][num] == EQUILIBRIUM_II_PAGE9_PRINTED_KEYS[num-1]
                 stem, source_options = EQUILIBRIUM_II_PAGE9[num]
@@ -1302,6 +1339,12 @@ def extract(path):
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
+            if (slug, sec, num) == ('chemistry-chemical-equilibrium', 3, 49):
+                # Keep the entire labelled Kc arrow as one diagram-only stem
+                # crop: four auto-extracted overlapping text/vector fragments
+                # are not independently meaningful images.
+                panel = pymupdf.Rect(EQUILIBRIUM_III_Q49_CHART)
+                parts = [(pi, panel, [panel])]
             if (slug, sec, num) == ('chemistry-atomic-structure', 3, 35):
                 # Complete printed choice tables replace the one auto-vector
                 # fragment which contained only the middle of choice (2).
