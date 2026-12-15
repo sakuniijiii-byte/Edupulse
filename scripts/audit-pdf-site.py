@@ -9,6 +9,7 @@ import argparse
 import json
 import re
 import urllib.request
+from urllib.parse import urlparse
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -106,7 +107,8 @@ def audit(base_url=None):
               'broken_asset_links': 0, 'orphaned_direct_images': 0,
               'questions_with_identical_choice_text_and_images': duplicate_choices,
               'served_assets_checked': totals['served_assets_checked'],
-              'site_verified': bool(base_url), 'site_origin_checked': base_url,
+              'served_origin_verified': bool(base_url), 'site_origin_checked': base_url,
+              'public_domain_verified': bool(base_url and urlparse(base_url).hostname == 'edupulse.cc.cd'),
               'manual_pdf_math_and_figure_review_complete': False,
               'chapters': per_chapter}
     (DATA / 'pdf-site-audit.json').write_text(json.dumps(result, indent=2) + '\n')
