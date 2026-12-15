@@ -1,0 +1,30 @@
+name: Verify every PDF Practice question renders
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install headless Chromium
+        run: |
+          npm install --prefix .cache/pdf-browser --no-package-lock --no-save playwright-core@1.66.0
+          .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Render all PDF questions at desktop and mobile sizes on production
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+        run: node scripts/test-pdf-all-render-browser.mjs
+      - name: Keep the complete render audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-all-render-audit
+          path: .cache/pdf-browser/pdf-all-render-audit.json
+          if-no-files-found: warn
+          retention-days: 14
