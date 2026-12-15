@@ -78,6 +78,8 @@ from pdf_bonding_i_page4_overrides import BONDING_I_PAGE4, BONDING_I_PAGE4_PRINT
 from pdf_bonding_i_page6_overrides import BONDING_I_PAGE6, BONDING_I_PAGE6_PRINTED_KEYS
 from pdf_bonding_i_page7_overrides import (BONDING_I_PAGE7, BONDING_I_PAGE7_PRINTED_KEYS,
                                           BONDING_I_Q89_PANELS)
+from pdf_bonding_i_page8_overrides import BONDING_I_PAGE8, BONDING_I_PAGE8_PRINTED_KEYS
+from pdf_bonding_i_page9_overrides import BONDING_I_PAGE9, BONDING_I_PAGE9_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1354,6 +1356,14 @@ def extract(path):
             if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE7:
                 assert pi + 1 == 7 and keys[sec][num] == BONDING_I_PAGE7_PRINTED_KEYS[num-77]
                 stem, source_options = BONDING_I_PAGE7[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE8:
+                assert pi + 1 == 8 and keys[sec][num] == BONDING_I_PAGE8_PRINTED_KEYS[num-91]
+                stem, source_options = BONDING_I_PAGE8[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE9:
+                assert pi + 1 == 9 and keys[sec][num] == BONDING_I_PAGE9_PRINTED_KEYS[num-107]
+                stem, source_options = BONDING_I_PAGE9[num]
                 opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
