@@ -54,6 +54,7 @@ from pdf_equilibrium_iii_page15_overrides import EQUILIBRIUM_III_PAGE15, EQUILIB
 from pdf_equilibrium_iii_page16_overrides import (EQUILIBRIUM_III_PAGE16, EQUILIBRIUM_III_PAGE16_PRINTED_KEYS,
                                                 EQUILIBRIUM_III_Q49_CHART)
 from pdf_equilibrium_iii_page17_overrides import EQUILIBRIUM_III_PAGE17, EQUILIBRIUM_III_PAGE17_PRINTED_KEYS
+from pdf_ionic_i_page2_overrides import IONIC_I_PAGE2, IONIC_I_PAGE2_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1174,6 +1175,10 @@ def extract(path):
                 if checked_options is not None:
                     opts = {label: (checked_options[index] if checked_options[index] is not None else opts[label])
                             for index, label in enumerate('ABCD')}
+            if slug == 'chemistry-ionic-equilibrium' and sec == 1 and num in IONIC_I_PAGE2:
+                assert pi + 1 == 2 and keys[sec][num] == IONIC_I_PAGE2_PRINTED_KEYS[num-1]
+                stem, source_options = IONIC_I_PAGE2[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE17:
                 assert pi + 1 == 17 and keys[sec][num] == EQUILIBRIUM_III_PAGE17_PRINTED_KEYS[num-55]
                 stem, source_options = EQUILIBRIUM_III_PAGE17[num]
