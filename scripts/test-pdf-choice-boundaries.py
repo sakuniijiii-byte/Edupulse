@@ -2,7 +2,7 @@
 """Source-checked regressions for nested choice references and column headings.
 
 Run after extraction and publication. These targeted cases do not imply that
-all 2,642 questions or 754 diagrams have been visually proofread against PDFs.
+all 2,642 questions or 752 diagrams have been visually proofread against PDFs.
 """
 import importlib.util
 import json

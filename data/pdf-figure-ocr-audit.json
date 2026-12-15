@@ -1,6 +1,6 @@
 {
-  "figures_checked": 754,
-  "ocr_results_reused_for_identical_sha256": 754,
+  "figures_checked": 752,
+  "ocr_results_reused_for_identical_sha256": 752,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -2752,28 +2752,10 @@
     {
       "archive": "chemistry-atomic-structure-ex2-figures.zip",
       "image": "Q13_fig1.png",
-      "sha256": "1b5bcf40dd88ff8945f5d8b788c7194fc9d86f70b2e4ef3b32963279cbaa1b4e",
-      "ocr_text": "1s2 ↓",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-atomic-structure-ex2-figures.zip",
-      "image": "Q13_fig2.png",
-      "sha256": "8394ed955bb9adf84a640a0b5358c73be39c9f6249ad63520e28c42eae2a434f",
-      "ocr_text": "2 2s2 ←",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-atomic-structure-ex2-figures.zip",
-      "image": "Q13_fig3.png",
-      "sha256": "c3ef4734b9662429496101206301152ec50b2a907d11f55c077d9105ad7c97c0",
-      "ocr_text": "2p1 2p1 y Z ↑",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a9471a66f4131ec638b058087334edec2e4f03bb55c32a581b5600ec0def9c49",
+      "ocr_text": "1s2 2s2 2p1 2p1 2p1 X y Z ← ← ↑ ↑ ↑",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.13 Q13 choice C: five orbital-box labels 1s², 2s², 2pₓ¹, 2pᵧ¹, 2p𝓏¹ and arrows are inherent to the complete diagram; no answer marker or adjacent question text.",
       "requires_review": false
     },
     {

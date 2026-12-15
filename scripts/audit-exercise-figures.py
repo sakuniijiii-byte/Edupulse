@@ -50,6 +50,8 @@ REVIEWED = {
            ('chemistry-reaction-mechanism-ex1', 'Q44_fig1.png'),
            ('chemistry-reaction-mechanism-ex1', 'Q52_fig1.png'),
        ]},
+    ('chemistry-atomic-structure-ex2', 'Q13_fig1.png'):
+        'PDF p.13 Q13 choice C: five orbital-box labels 1s², 2s², 2pₓ¹, 2pᵧ¹, 2p𝓏¹ and arrows are inherent to the complete diagram; no answer marker or adjacent question text.',
     ('chemistry-chemical-kinetics-ex3', 'Q6_fig1.png'):
         'Printed concentration labels (A) and (B) belong to the data table.',
     ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q19_fig1.png'):
