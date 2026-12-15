@@ -722,6 +722,13 @@ def extract(path):
                 ('chemistry-haloalkanes-and-haloarenes',3,19): 'Which of the following statements is correct for the $\\mathrm{S_N2}$ mechanism shown below?',
                 # Printed Q16 has three separately drawn structures, (b)–(d).
                 # Their detached substituent text is not sentence text in the stem.
+                # Q9 PDF places positive-charge glyphs above each option;
+                # sorted text otherwise strands them in the stem/next choice.
+                ('chemistry-haloalkanes-and-haloarenes',1,9): ('Most stable carbocation formed from '
+                    '$(\\mathrm{CH}_3)_3\\mathrm{C{-}Br}$, '
+                    '$(\\mathrm{C}_6\\mathrm{H}_5)_3\\mathrm{CBr}$, '
+                    '$(\\mathrm{C}_6\\mathrm{H}_5)_2\\mathrm{CHBr}$ and '
+                    '$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2\\mathrm{Br}$ would be'),
                 ('chemistry-haloalkanes-and-haloarenes',1,16): ('Arrange the following compounds in decreasing '
                     'order of reactivity in $\\mathrm{S_N1}$ reaction :-\n(a) Ph–$\\mathrm{CH}_2$–Cl'),
                 ('chemistry-classification-and-nomenclature',1,17): 'Which of the following are tertiary radicals :–',
@@ -860,6 +867,13 @@ def extract(path):
             if manual:
                 opts = {label: (manual[index] if manual[index] is not None else opts[label])
                         for index,label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',1,9):
+                opts = {
+                    'A': '$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2^{+}$',
+                    'B': '$(\\mathrm{CH}_3)_3\\mathrm{C}^{+}$',
+                    'C': '$(\\mathrm{C}_6\\mathrm{H}_5)_3\\mathrm{C}^{+}$',
+                    'D': '$(\\mathrm{C}_6\\mathrm{H}_5)_2\\mathrm{CH}^{+}$',
+                }
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15):

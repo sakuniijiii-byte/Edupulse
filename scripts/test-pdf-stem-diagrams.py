@@ -34,6 +34,10 @@ for (slug, ex, number), count in EXPECTED.items():
         assert original['figure_labels'] == published['figureLabels'] == ['(b)', '(c)', '(d)']
         assert '(a) Ph' in published['q'] and 'CH}_2' in published['q']
         assert published['o'][0] == 'a > c > b > a'  # retain the source's printed typo
+halo = json.loads((DATA / 'chemistry-haloalkanes-and-haloarenes-ex1.json').read_text())['questions'][8]
+assert halo['question_number'] == 9 and halo['correct_answer'] == 'C'
+assert all(option.endswith('^{+}$') for option in halo['options'].values())
+assert not halo['figures'] and '⊕' not in halo['question_text']
 alcohol = json.loads((DATA / 'chemistry-alcohols-phenols-and-ethers-ex3.json').read_text())['questions'][14]
 assert alcohol['question_number'] == 15 and len(alcohol['figures']) == 5
 assert alcohol['option_figures'] == {key: [f'Q15_fig{i}.png'] for i, key in enumerate('ABCD', 2)}
