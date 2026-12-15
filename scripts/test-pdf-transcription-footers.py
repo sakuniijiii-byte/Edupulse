@@ -51,7 +51,7 @@ for slug, number, value in [
 inline_watermark_choices = {
     ('chemistry-chemical-bonding', 3, 77, 'D'): r'$\mathrm{CN^-}$',
     ('chemistry-chemical-equilibrium', 3, 50, 'C'):
-        r'$\mathrm{S}\mathrm{O}_{2}$(g) + $\mathrm{N}\mathrm{O}_{2}$(g) $\rightleftharpoons$ $\mathrm{S}\mathrm{O}_{3}$(g) + NO(g)',
+        r'$\mathrm{SO_2}(g)+\mathrm{NO_2}(g)\rightleftharpoons\mathrm{SO_3}(g)+\mathrm{NO}(g)$',
     ('chemistry-coordination-compounds', 1, 19, 'D'):
         'Tetrachloro platinum (II) dichloro tetraamine\nplatinate (IV)',
     ('chemistry-coordination-compounds', 3, 18, 'C'):
