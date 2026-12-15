@@ -199,6 +199,18 @@ REACTION_ROW_PANELS = {
      (65, 74, 278, 100), (89, 115, 246, 158),
      (89, 159, 246, 196), (89, 198, 246, 216),
      (89, 217, 246, 254)],
+ ('chemistry-amines',3,12): [
+     (88, 452, 287, 542), (88, 545, 287, 638),
+     (88, 638, 297, 686), (88, 687, 287, 752)],
+ ('chemistry-reaction-mechanism',1,29): [
+     (345, 104, 440, 135), (459, 104, 550, 135),
+     (345, 135, 440, 169), (459, 135, 550, 169)],
+ ('chemistry-reaction-mechanism',1,54): [
+     (88, 177.2, 188, 206), (202, 177.2, 290, 199),
+     (88, 206, 188, 251), (202, 198, 290, 251)],
+ ('chemistry-amines',3,14): [
+     (345, 206, 550, 260), (345, 260, 550, 312),
+     (345, 312, 550, 364), (345, 364, 500, 378)],
 }
 REACTION_ROW_STEMS = {
  ('chemistry-haloalkanes-and-haloarenes',1,20): 'Which reaction gives elimination as a major product?',
@@ -209,6 +221,10 @@ REACTION_ROW_STEMS = {
  ('chemistry-reaction-mechanism',1,21): 'Most stable carbocation is :-',
  ('chemistry-alcohols-phenols-and-ethers',1,32): 'Oxonium ion of ether has the structure :-',
  ('chemistry-amines',3,26): "Product 'B' in the following reaction sequence is :-",
+ ('chemistry-amines',3,12): 'Which of following is not correct match?',
+ ('chemistry-reaction-mechanism',1,29): 'Which of the following is most stable carbocation:-',
+ ('chemistry-reaction-mechanism',1,54): 'Which of the following is least stable :–',
+ ('chemistry-amines',3,14): 'Which of following is insoluble in alkali?',
 }
 
 STEM_ONLY_MANUAL_FIGURES = {

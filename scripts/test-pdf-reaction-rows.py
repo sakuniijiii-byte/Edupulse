@@ -19,6 +19,10 @@ CASES = [
     ('chemistry-reaction-mechanism', 1, 21, 4),
     ('chemistry-alcohols-phenols-and-ethers', 1, 32, 4),
     ('chemistry-amines', 3, 26, 5),
+    ('chemistry-amines', 3, 12, 4),
+    ('chemistry-reaction-mechanism', 1, 29, 4),
+    ('chemistry-reaction-mechanism', 1, 54, 4),
+    ('chemistry-amines', 3, 14, 4),
 ]
 for slug, exercise, number, images in CASES:
     source = json.loads((DATA / f'{slug}-ex{exercise}.json').read_text())
@@ -49,4 +53,4 @@ visual = json.loads((DATA / 'chemistry-reaction-mechanism-ex2.json').read_text()
 assert visual['question_number'] == 27
 assert all(visual['options'][letter] == '' and visual['option_figures'][letter] for letter in 'ABCD')
 assert '⊕' not in visual['question_text']
-print('PASS: ten PDF-checked reaction/charge corrections have complete, correctly assigned live-bank content')
+print('PASS: fourteen PDF-checked reaction/charge corrections have complete, correctly assigned live-bank content')

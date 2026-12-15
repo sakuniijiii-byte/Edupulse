@@ -1,6 +1,6 @@
 {
-  "figures_checked": 758,
-  "ocr_results_reused_for_identical_sha256": 758,
+  "figures_checked": 764,
+  "ocr_results_reused_for_identical_sha256": 757,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -1996,46 +1996,73 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q12_fig1.png",
-      "sha256": "350409ddb89f91d8c8404c59053977bfbf9a3824d106adbc9313fb1618235d9e",
-      "ocr_text": "H5 Ci 2-NH-( -CH3+HCI C-",
+      "sha256": "0a9dfbdb77c9d627a34c4ea2681aeebd09714692774fad858431f353ed438bad",
+      "ocr_text": "O = HC,NH, + CH-C-Cl O H5C2-NH-C-CH+HCI (Acylation)",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q12_fig2.png",
-      "sha256": "737266e4ae3049a7112d9c34568ae9a4ccc52924058688a2daf7e60a611ca74d",
-      "ocr_text": "H5 Ci 2-NH-( -C6H5+HCI C-",
+      "sha256": "e8f024ea1bff8d2b18bcdc72beba6978ce8e6c3bdcead88c696b9b4ff8db01f5",
+      "ocr_text": "O = H,C,NH2 + H5C-C-Cl O H5C2-NH-C-CH5+HCl (Benzoylation)",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q12_fig3.png",
+      "sha256": "b05ddf750f0d256b648b8aa46a7af0139efd2f7a26b259afae73aae014b6d396",
+      "ocr_text": "(H5C2), NH + CHCl + 3KOH H5C, - NC C + 3KCl + 3H,O (Carbyl amine reaction)",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q12_fig4.png",
+      "sha256": "f5f2b831151ff84b89685a3e35eb67623f42fb8cabb1b667bc96ac9d3a0c89b9",
+      "ocr_text": "H5C2- NH, + CH,COOH + H5C, NH3 CH,COO- (Salt formation or Neutralisation)",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q14_fig1.png",
-      "sha256": "699867bd2c356e03b091b979a8cd3e5b17a83860d72777f5e4b2c1fa6ac35f3b",
-      "ocr_text": "HsC6-S-N-C2H5 O C2H5",
+      "sha256": "97412fc74371ecb11be1a3b3cf5839955ee03b0211e936d9bce110e74f1612f6",
+      "ocr_text": "OⅡ H5C6-S-N-C2H5 O C2H5",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q14_fig2.png",
-      "sha256": "0b56312c2f6e75084f8004e1998a5f33bd20edd6793461e11eeaddd5062df647",
-      "ocr_text": "H5 -CH3",
+      "sha256": "55e7639500ad0b8dbe456700d1b4635a6339451b0375fad71ec7306c9952ca04",
+      "ocr_text": "OⅡ H5C6-S-N-CH3 HO",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q14_fig3.png",
-      "sha256": "615688a960873cbe83849ae94cd009edfd35908162a5f8f4f235ede653c3fc61",
-      "ocr_text": "H5 C6 -C2H5",
+      "sha256": "0ae74dc4c9b5d15083fc9c16bfa98961bd03330f67f857ad7f4f43a199293944",
+      "ocr_text": "OⅡ HsC6-S-N-C,H5 OH",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q14_fig4.png",
+      "sha256": "15ecefff00a7392104eaeca1d824a0751ccc9c74fbb654a46811319f83673c38",
+      "ocr_text": "All of these",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
@@ -5344,28 +5371,37 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q29_fig1.png",
-      "sha256": "93d16f7404b5f719c337263058e6ff92982256e8bfa2bdd5c2e14ae1b55e1286",
+      "sha256": "584d85ae60b0e2e3fd9ea1a70eeccad8dd6cf3af325c33aa08412cec9ec4f029",
       "ocr_text": "",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q29_fig2.png",
-      "sha256": "a948cad215924db78b6ca7d7dae11bed529d9f29213fbb784b6a26a5d2e01cbf",
+      "sha256": "e9e28c796355f03f417719debd33dfe96998d6cd91393f61f03c378b089abc23",
       "ocr_text": "",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q29_fig3.png",
-      "sha256": "688ffb127ff643a1ac842dca8766b2ad88fd9065c388906aaaddaa8717c976a5",
-      "ocr_text": "CH2 田",
+      "sha256": "2c99d1352a2c3023211d68e8008e411ba4cb5a5d39668ef2153e50dd4e3be54b",
+      "ocr_text": "/ -CH2 Y 一",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q29_fig4.png",
+      "sha256": "8b16ae0873f24909d7c32480d0474bccde753257bd5bb09313fb63a35b48ada9",
+      "ocr_text": "CH2 CH-CH2 ④ 川",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
@@ -5722,19 +5758,37 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q54_fig1.png",
-      "sha256": "4dfb1f46c10fe2360fd8e194e5c150a620dc4adc5e88c885979bcf62f7925c6b",
-      "ocr_text": "CH-C-CHs CH",
+      "sha256": "84e26bbc6e0cfd37d8d46dc634f935ca5d5f6ee7d5bac7e87d38da42e5ac5399",
+      "ocr_text": "CH-CH3 CH3 -",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q54_fig2.png",
-      "sha256": "dd8caebb62d2e4565013f9c7a4c85baecc9f7e789cc34d8512ed13f5a74c66f1",
-      "ocr_text": "CHs-C-CH-CH5 CH3",
+      "sha256": "559077f00c850d6a84e0d58b712a075e44c5c162604cba46dbc0dc848d2f237a",
+      "ocr_text": "CH3 CH2 CH2 一",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q54_fig3.png",
+      "sha256": "a2438ec61f27acf2fd6d1a3b6912d5b7cc5e93e78c65a18992a74433e10fff3c",
+      "ocr_text": "CH,-C-CH, CH",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q54_fig4.png",
+      "sha256": "2f0357d68d039f84bab37ba028ac20e3219bdef508da6e82e138175311636a7c",
+      "ocr_text": "CH3 CH-C-CH-CH5 CH3",
+      "automated_flag": false,
+      "reviewed_exception": "PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.",
       "requires_review": false
     },
     {
