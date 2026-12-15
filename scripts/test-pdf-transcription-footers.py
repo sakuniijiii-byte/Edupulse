@@ -42,5 +42,24 @@ assert 'COVALENT BOND :' in bonding[1]['source_transcription']
 purification = json.loads((ROOT / 'data/chemistry-purification-and-analysis-ex1.json').read_text())['questions']
 assert purification[1]['options']['D'] == 'Organic compounds used in medicine'
 assert not re.search(r'\bPO\d{3}\b', purification[1]['source_transcription'])
+# Real PDF page boundaries: these are publisher subsection titles / index
+# stamps, not fourth-answer content. Guard single-newline headings too.
+for slug, ex, number, leaked in [
+    ('chemistry-atomic-structure', 1, 86, 'QUANTUM NUMBERS'),
+    ('chemistry-atomic-structure', 1, 111, 'RULES FOR FILLING OF ORBITALS'),
+    ('chemistry-chemical-bonding', 1, 40, 'DIPOLE MOMENT'),
+    ('chemistry-chemical-bonding', 1, 57, 'MOLECULAR ORBITAL THEORY'),
+    ('chemistry-chemical-kinetics', 1, 9, 'RATE LAW / ORDER / MOLECULARITY'),
+    ('chemistry-coordination-compounds', 1, 80, 'ORGANOMETALLIC COMPOUNDS'),
+    ('chemistry-mole-concept', 1, 32, 'QUESTIONS BASED ON STOICHIOMETRY'),
+    ('chemistry-periodic-table', 1, 92, 'ELECTRONEGATIVITY'),
+    ('chemistry-reaction-mechanism', 3, 19, 'GC0062'),
+    ('chemistry-redox-reactions', 1, 36, 'APPLICATIONS OF REDOX REACTIONS'),
+    ('chemistry-solutions', 1, 25, "SOLUBILITY (HENRY'S LAW)"),
+    ('chemistry-solutions', 1, 31, 'IDEAL AND NON-IDEAL SOLUTIONS'),
+    ('chemistry-solutions', 2, 15, '/ NEET (UG) 2020'),
+]:
+    q = json.loads((ROOT / 'data' / f'{slug}-ex{ex}.json').read_text())['questions'][number - 1]
+    assert leaked not in ' '.join(q['options'].values()), (slug, ex, number, leaked)
 assert count == 2642
 print(f'OK: {count} exercise choices free of known publisher footer leaks')

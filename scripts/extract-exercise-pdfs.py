@@ -51,7 +51,7 @@ ARTIFACT = re.compile(r'\$//\s*\(\s*1\s*[®+]?|/\(\s*1\s*[®+]?|[\uf020-\uf0ff]|
 # marker often follow choice (4) in the source PDF's reading order. Keep those
 # in source_transcription, never in a student-facing answer choice.
 CHOICE_FOOTER = re.compile(
-    r'(?im)(?:^|\n)\s*(?:AIPMT/NEET|(?:RE[- ]?)?AIPMT[- ]?20\d{2}\b|(?:Re[- ]?)?NEET\s*'
+    r'(?im)(?:^|\n)\s*(?:AIPMT/NEET|(?:RE[- ]?)?AIPMT[- ]?20\d{2}\b|/?\s*(?:Re[- ]?)?NEET\s*'
     r'(?:\(\s*UG\s*\)|[- ](?:UG|I|II)\b)|Odisha\s+NEET\s*\(\s*UG\s*\)'
     r'|EXERCISE[- ](?:I|II|III)\b)[\s\S]*$')
 # A new subsection printed immediately after choice (4) is not part of that
@@ -60,28 +60,38 @@ CHOICE_FOOTER = re.compile(
 SUBSECTION_TITLES = (
     'ABNORMAL COLLIGATIVE PROPERTIES', 'ACID AND BASE',
     'ADDITION & SUBTRACTION, MULTIPLICATION', 'ALGEBRA', 'ANILINE',
-    'APPLICATION OF COORDINATION CHEMISTRY', 'BALANCING OF REDOX REACTIONS',
+    'APPLICATION OF COORDINATION CHEMISTRY', 'APPLICATIONS OF REDOX REACTIONS',
+    'BALANCING OF REDOX REACTIONS',
     "BOHR'S ATOMIC MODEL", 'BORON AND CARBON FAMILY',
-    'CFT, COLOUR OFTHE COMPLEX AND STABILITY', 'COLLIGATIVE PROPERTIES',
+    'CFT, COLOUR OFTHE COMPLEX AND STABILITY',
+    'COLLISION THEORY AND FACTORS', 'COLLIGATIVE PROPERTIES',
     'COMMON AND DERIVED NAME', 'COORDINATE BOND', 'COVALENT BOND :',
+    'DIPOLE MOMENT',
     'CROSS PRODUCT', 'DE-BROGLIE CONCEPT AND',
     'DEFINITION & TYPES OF VECTOR', 'DEGREE OF DISSOCIATION AND',
     'ELECTRON AFFINITY', 'EMPIRICAL AND MOLECULAR FORMULA',
     'EQUILIBRIUM AND CHEMICAL PROCESS', 'ETHER', 'EXPLANATION OF WATER',
     'GEOMETRY', 'HALOGEN FAMILY AND INERT GASES', 'HYBRIDISATION',
+    'IDEAL AND NON-IDEAL SOLUTIONS', 'ELECTRONEGATIVITY',
     'HYDROLYSIS OF SALTS', 'IONISATION POTENTIAL', 'ISOMERISM',
     'IUPAC - NOMENCLATURE', 'IUPAC NAME', 'LAW OF MASS ACTION',
     'LAWS OF CHEMICAL COMBINATION', "LE-CHATLIER'S PRINCIPLE",
+    'MOLECULAR ORBITAL THEORY',
     'NITRO GROUP, CYANIDE & ISOCYANIDE', 'NITROGEN FAMILY',
+    'ORGANOMETALLIC COMPOUNDS',
     "OSTWALD'S DILUTION LAW", 'OXYGEN FAMILY', 'PERIOD, GROUP AND BLOCK',
     'PHYSICAL EQUILIBRIUM', 'PSEUDO FIRST ORDER REACTION /',
-    'QUESTIONS BASED ON LIMITING REAGENT', 'R- OR M-EFFECT',
+    'QUANTUM NUMBERS', 'QUESTIONS BASED ON LIMITING REAGENT',
+    'QUESTIONS BASED ON STOICHIOMETRY', 'R- OR M-EFFECT',
+    'RATE LAW / ORDER / MOLECULARITY',
     'REACTION INTERMEDIATES', 'REDOX REACTIONS', 'RESOLUTION OF VECTOR',
-    'SPECTRUM AND SPECTRAL LINES', 'HYPERCONJUGATION', 'VALENCE BOND THEORY', 'VAPOUR PRESSURE',
+    'SPECTRUM AND SPECTRAL LINES', 'HYPERCONJUGATION',
+    'RULES FOR FILLING OF ORBITALS', 'SOLUBILITY (HENRY\'S LAW)',
+    'VALENCE BOND THEORY', 'VAPOUR PRESSURE',
     'WEAK FORCES', "WERNER'S THEORY & EAN",
 )
 SUBSECTION_FOOTER = re.compile(
-    r'\n\s*\n\s*(?:' + '|'.join(re.escape(title) for title in SUBSECTION_TITLES)
+    r'\n\s*/?\s*(?:' + '|'.join(re.escape(title) for title in SUBSECTION_TITLES)
     + r')\s*(?:\n|$)[\s\S]*$')
 MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-]?\s*\d+|(?:[A-Z][a-z]?\d*)+|⇌|→|→|×|Ω|θ|Δ|λ)(?![a-z])')
 ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
@@ -229,6 +239,7 @@ REACTION_ROW_STEMS = {
 
 STEM_ONLY_MANUAL_FIGURES = {
  ('chemistry-classification-and-nomenclature', 2, 13),
+ ('chemistry-alcohols-phenols-and-ethers', 3, 4),
  ('chemistry-atomic-structure', 1, 117),
  ('chemistry-haloalkanes-and-haloarenes', 2, 16),
  ('chemistry-classification-and-nomenclature', 1, 37),
@@ -364,6 +375,58 @@ MANUAL_CHOICES = {
  ('physics-basic-mathematics-and-vectors',3,2): [r'$\frac72\,\mathrm{m/s}$',r'$\frac92\,\mathrm{m/s}$','$4 m/s$','$5 m/s$'],
  ('physics-basic-mathematics-and-vectors',3,11): [r'$\frac12\hat i+\frac{\sqrt3}2\hat j$',r'$\frac{\sqrt3}2\hat i+\frac12\hat j$',r'$\frac{\sqrt2}3\hat i+\frac1{\sqrt3}\hat j$','None of these'],
 }
+# Rate-law fractions on Chemical Kinetics I page 2 are laid out vertically.
+# Sorted text strands numerator/denominator glyphs in the stem or a neighbour's
+# choice. These six rows were transcribed against the printed page, including
+# the source's signs and coefficients (do not silently correct the answer key).
+KINETICS_SOURCE_MATH = {
+    1: (
+        'Consider the chemical reaction : $\\mathrm{N_2(g)+3H_2(g)\\rightarrow2NH_3(g)}$. '
+        'The rate of this reaction can be expressed in terms of concentration of '
+        '$\\mathrm{N_2(g)}$, $\\mathrm{H_2(g)}$ or $\\mathrm{NH_3(g)}$. '
+        'Identify the correct relationship amongst the rate expressions.',
+        [r'$\mathrm{Rate}=-\frac{d[\mathrm{N}_2]}{dt}=-\frac13\frac{d[\mathrm{H}_2]}{dt}=\frac12\frac{d[\mathrm{NH}_3]}{dt}$',
+         r'$\mathrm{Rate}=-\frac{d[\mathrm{N}_2]}{dt}=-3\frac{d[\mathrm{H}_2]}{dt}=2\frac{d[\mathrm{NH}_3]}{dt}$',
+         r'$\mathrm{Rate}=\frac{d[\mathrm{N}_2]}{dt}=\frac13\frac{d[\mathrm{H}_2]}{dt}=\frac12\frac{d[\mathrm{NH}_3]}{dt}$',
+         r'$\mathrm{Rate}=-\frac{d[\mathrm{N}_2]}{dt}=-\frac{d[\mathrm{H}_2]}{dt}=\frac{d[\mathrm{NH}_3]}{dt}$'],
+    ),
+    2: (
+        'In the formation of sulphur trioxide by the contact process '
+        '$2\\mathrm{SO_2(g)}+\\mathrm{O_2(g)}\\rightarrow2\\mathrm{SO_3(g)}$; '
+        'the rate of reaction is expressed as '
+        '$-\\frac{d[\\mathrm{O}_2]}{dt}=2.5\\times10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}$. '
+        'The rate of disappearance of $\\mathrm{SO_2}$ will be', None,
+    ),
+    4: (
+        'Which of the following statement is correct for a reaction '
+        '$X+2Y\\rightarrow\\mathrm{Product\,(P)}$',
+        ['The rate of disappearance of X = twice the rate of disappearance of Y.',
+         'The rate of disappearance of X = $\\frac12$ rate of appearance of product (P)',
+         'The rate of appearance of product (P) = $\\frac12$ the rate of disappearance of Y',
+         'The rate of appearance of product (P) = $\\frac12$ the rate of disappearance of X'],
+    ),
+    5: (
+        'For the reaction, $\\mathrm{N_2O_5}\\rightarrow2\\mathrm{NO_2}+\\frac12\\mathrm{O_2}$ '
+        'Given $-\\frac{d[\\mathrm{N_2O_5}]}{dt}=K_1[\\mathrm{N_2O_5}]$, '
+        '$\\frac{d[\\mathrm{NO_2}]}{dt}=K_2[\\mathrm{N_2O_5}]$, '
+        '$\\frac{d[\\mathrm{O_2}]}{dt}=K_3[\\mathrm{N_2O_5}]$. '
+        'The relation between $K_1$, $K_2$ and $K_3$ is –',
+        [r'$2K_1=K_2=4K_3$', r'$K_1=K_2=K_3$', r'$2K_1=4K_2=K_3$', 'None'],
+    ),
+    8: (
+        'For the reaction $2A+B\\rightarrow3C+D$. '
+        'Which of the following does not express the reaction rate ?', None,
+    ),
+    9: (
+        'Consider the reaction $\\mathrm{N_2(g)+3H_2(g)\\rightarrow2NH_3(g)}$. '
+        'The correct equality relationship between '
+        '$\\frac{d[\\mathrm{NH_3}]}{dt}$ and $-\\frac{d[\\mathrm{H_2}]}{dt}$ is :',
+        [r'$\frac{d[\mathrm{NH_3}]}{dt}=-\frac13\frac{d[\mathrm{H_2}]}{dt}$',
+         r'$+\frac{d[\mathrm{NH_3}]}{dt}=-\frac23\frac{d[\mathrm{H_2}]}{dt}$',
+         r'$+\frac{d[\mathrm{NH_3}]}{dt}=-\frac32\frac{d[\mathrm{H_2}]}{dt}$',
+         r'$\frac{d[\mathrm{NH_3}]}{dt}=-\frac{d[\mathrm{H_2}]}{dt}$'],
+    ),
+}
 # PDF-coordinate y limits for four choice diagrams on pages where consecutive
 # diagrams overlap the choice-label baselines. Each row was compared to page.
 VISUAL_CHOICE_ROWS = {
@@ -385,6 +448,7 @@ CROP_OVERRIDES = {
     # Haloalkanes I Q16 (d): the narrow auto-bitmap crops off both methyl groups.
     ('chemistry-haloalkanes-and-haloarenes', 1, 16, 3): (204.8, 310.5, 277.2, 370.2),
 }
+
 
 
 def latexize(text):
@@ -480,6 +544,9 @@ def clean(text):
     # watermark, not authored LaTeX delimiters.
     text = text.replace('$', '')
     text = CODE.sub('', text)
+    # GC0062 is fused to the last formula in Reaction Mechanism III Q19 by the
+    # publisher's PDF text stream, so a word-boundary-only stamp filter misses it.
+    text = text.replace('GC0062', '')
     text = re.sub(r"(?m)^\s*(?:Pre Medical|Pre-Medical|EXERCISE-[IVX]+.*|ANSWER(?:'S)? KEY|Build Up Your Understanding|Master Your Understanding)\s*$", '', text, flags=re.I)
     # trim meaningless layout whitespace while keeping the publisher's wording
     text = '\n'.join(re.sub(r'\s{2,}', ' ', s).strip() for s in text.splitlines())
@@ -528,7 +595,12 @@ def repair_option_markers(text):
 
 def split_options(text):
     text = repair_option_markers(text)
-    matches = list(OPTION.finditer(text))
+    # References to earlier numbered choices inside a choice are not new answer
+    # labels: e.g. "(3) Both (1) and (2)". Mask only the internal pair while
+    # finding offsets; slice the original text so its wording stays verbatim.
+    masked = re.sub(r'\([1-4]\)\s*(?:and|&|or)\s*\([1-4]\)',
+                    lambda m: re.sub(r'\(([1-4])\)', r'{\1}', m.group()), text, flags=re.I)
+    matches = list(OPTION.finditer(masked))
     # Single or repeated (1) in prose does not necessarily introduce choices.
     labels = {m.group(1) for m in matches}
     if not {'2','3','4'} <= labels:
@@ -768,7 +840,29 @@ def extract(path):
             # PDF text order. Verified directly against the printed page.
             if slug == 'chemistry-chemical-bonding' and sec == 1 and num == 33:
                 choice_source = raw.replace('respectively4)', 'respectively\n(4)')
+            # Some numbered items are reaction-step annotations (Haloalkanes II
+            # Q5) or a five-entry matching column (Alcohols III Q4), not the
+            # four answer choices. Locate the actual answer block on its PDF page.
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 2, 5):
+                choice_source = raw[raw.index('X and Y are :'):]
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 3, 4):
+                choice_source = raw[raw.index('(5) Rearrangement reaction') + len('(5) Rearrangement reaction'):]
             stem, opts = split_options(choice_source)
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 2, 5):
+                stem = ('In the reaction '
+                        '$\\mathrm{HC{\\equiv}CH}\\xrightarrow[(2)\\,\\mathrm{CH_3CH_2Br}]{(1)\\,\\mathrm{NaNH_2/liq.NH_3}} X '
+                        '\\xrightarrow[(2)\\,\\mathrm{CH_3CH_2Br}]{(1)\\,\\mathrm{NaNH_2/liq.NH_3}} Y$. '
+                        'X and Y are :')
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 3, 4):
+                stem = ('In following two columns :\nColumn-I\n'
+                        '(a) CH3–CH2–Br + HS– → CH3–CH2–SH + Br–\n'
+                        '(b) Reaction shown in the first figure below.\n'
+                        '(c) CH3–CH2–Br + –OH → CH2=CH2+H2O + Br–\n'
+                        '(d) (CH3)3C–CH2–OH + H–Br → (CH3)2CBrCH2–CH3 + H2O\n'
+                        '(e) Reaction shown in the second figure below.\n'
+                        'Column-II\n(1) Nucleophilic substitution\n(2) Elimination\n'
+                        '(3) Electrophilic substitution\n(4) Electrophilic additon\n'
+                        '(5) Rearrangement reaction')
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()
                 opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
@@ -948,6 +1042,10 @@ def extract(path):
             if manual:
                 opts = {label: (manual[index] if manual[index] is not None else opts[label])
                         for index,label in enumerate('ABCD')}
+            if slug == 'chemistry-chemical-kinetics' and sec == 1 and num in KINETICS_SOURCE_MATH:
+                stem, source_options = KINETICS_SOURCE_MATH[num]
+                if source_options is not None:
+                    opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',1,9):
                 opts = {
                     'A': '$\\mathrm{C}_6\\mathrm{H}_5\\mathrm{CH}_2^{+}$',
@@ -975,6 +1073,13 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 3, 4):
+                # The two existing auto crops show only the products: the first
+                # omits the reactants and the second even omits chlorobenzene.
+                # Keep each entire (b)/(e) reaction inside its stem row; leave
+                # the letter labels in the text, not in the diagram image.
+                regions = [pymupdf.Rect(345, 151, 546, 189),
+                           pymupdf.Rect(345, 243, 459, 294)]
             # This source bitmap is solely a written reagent list, not a diagram.
             # The actual visual answer choices are cropped separately below.
             if slug == 'chemistry-amines' and sec == 2 and num == 21:
