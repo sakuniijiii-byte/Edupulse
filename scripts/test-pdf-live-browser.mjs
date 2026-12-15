@@ -197,9 +197,20 @@ try {
       assert.equal(await page.locator('#epq-body .q .mfrac').count(), 2,
         'Q113 must retain both N/10 titration fractions');
     }
-    if (['q114', 'q117'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
-      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+    if (['q114', 'q117', 'q126'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(),
+        targetId.endsWith('q126') ? 8 : 4,
         `${targetId}: all four printed ionic choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q118', 'q126'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: complete acid-base reaction must typeset`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q130') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Q130 choice C must retain its printed half-mole H2 coefficient');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
@@ -237,7 +248,8 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q97', 'chemistry-ionic-equilibrium-ex1-q99',
                     'chemistry-ionic-equilibrium-ex1-q105', 'chemistry-ionic-equilibrium-ex1-q113',
                     'chemistry-ionic-equilibrium-ex1-q114', 'chemistry-ionic-equilibrium-ex1-q116',
-                    'chemistry-ionic-equilibrium-ex1-q117'])
+                    'chemistry-ionic-equilibrium-ex1-q117', 'chemistry-ionic-equilibrium-ex1-q118',
+                    'chemistry-ionic-equilibrium-ex1-q126', 'chemistry-ionic-equilibrium-ex1-q130'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
