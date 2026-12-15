@@ -682,10 +682,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "α =",
-        "B": "α =\ni − 1 i − 1\ni − 1 i − 1",
-        "C": "α =",
-        "D": "α =\n(x + y − 1) x + y + 1"
+        "A": "$\\alpha=\\frac{x+y-1}{i-1}$",
+        "B": "$\\alpha=\\frac{x+y+1}{i-1}$",
+        "C": "$\\alpha=\\frac{i-1}{x+y-1}$",
+        "D": "$\\alpha=\\frac{i-1}{x+y+1}$"
       },
       "option_figures": null,
       "correct_answer": "C"
@@ -1136,8 +1136,8 @@
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
     "ocr_images_checked": 3,
-    "ocr_images_requiring_review": 0,
-    "cropped_images_ocr_screened_without_unresolved_flags": true
+    "ocr_images_requiring_review": 0
   }
 }

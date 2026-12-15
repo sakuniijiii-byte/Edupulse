@@ -408,15 +408,15 @@
       "question_number": 23,
       "section": "Exercise-III (Analytical Questions)",
       "page": 18,
-      "question_text": "The rate constants k1 and k2 for two different\nreactions are 1016e–2000/T and 1015e–1000/T,\nrespectively.\nThe temperature at which k1 = k2 is\n\n2000",
+      "question_text": "The rate constants $k_1$ and $k_2$ for two different reactions are $10^{16}e^{-2000/T}$ and $10^{15}e^{-1000/T}$, respectively. The temperature at which $k_1=k_2$ is",
       "source_transcription": "The rate constants k1 and k2 for two different\nreactions are 1016e–2000/T and 1015e–1000/T,\nrespectively.\nThe temperature at which k1 = k2 is\n\n2000\n(1) K (2) 2000 K\n2.303\n1000\n(3) K (4) 1000 K\n2.303",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "K",
-        "B": "2000 K\n2.303\n1000",
-        "C": "K",
-        "D": "1000 K\n2.303"
+        "A": "$\\frac{2000}{2.303}\\,\\mathrm K$",
+        "B": "$2000 K$",
+        "C": "$\\frac{1000}{2.303}\\,\\mathrm K$",
+        "D": "$1000 K$"
       },
       "option_figures": null,
       "correct_answer": "C"
@@ -459,15 +459,15 @@
       "question_number": 26,
       "section": "Exercise-III (Analytical Questions)",
       "page": 18,
-      "question_text": "For A(g) $\\rightarrow$ B(g) + C(g) reaction the differential\n–d [ A ] rate law expression is given as r = = k [ A ]\ndt\n. Initially the pressure is 100 mm of Hg & after0 minutes, total pressure is 120 mm of Hg.\nHence rate constant (min –1) is\n\n2.303 120 2.303 100",
+      "question_text": "For $A(g)\\rightarrow B(g)+C(g)$ reaction the differential rate law expression is given as $r=-\\frac{d[A]}{dt}=k[A]$. Initially the pressure is 100 mm of Hg & after 10 minutes, total pressure is 120 mm of Hg. Hence rate constant $(\\mathrm{min}^{-1})$ is",
       "source_transcription": "For A(g) → B(g) + C(g) reaction the differential\n–d [ A ] rate law expression is given as r = = k [ A ]\ndt\n. Initially the pressure is 100 mm of Hg & after0 minutes, total pressure is 120 mm of Hg.\nHence rate constant (min –1) is\n\n2.303 120 2.303 100\n(1) k = log (2) k = log\n10 100 10 20\n\n2.303 100 2.303 100\n(3) k = log (4) k = log\n10 80 10 120",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "k = log",
-        "B": "k = log\n10 100 10 20\n\n2.303 100 2.303 100",
-        "C": "k = log",
-        "D": "k = log\n10 80 10 120"
+        "A": "$k=\\frac{2.303}{10}\\log\\frac{120}{100}$",
+        "B": "$k=\\frac{2.303}{10}\\log\\frac{100}{20}$",
+        "C": "$k=\\frac{2.303}{10}\\log\\frac{100}{80}$",
+        "D": "$k=\\frac{2.303}{10}\\log\\frac{100}{120}$"
       },
       "option_figures": null,
       "correct_answer": "C"
@@ -638,8 +638,8 @@
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
     "ocr_images_checked": 5,
-    "ocr_images_requiring_review": 0,
-    "cropped_images_ocr_screened_without_unresolved_flags": true
+    "ocr_images_requiring_review": 0
   }
 }

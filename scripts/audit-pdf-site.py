@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Exhaustively compare app banks/direct PNGs to the PDF-extraction JSONs/ZIPs.
+
+Pass --base-url http://... to additionally GET every published bank and image
+from a running site and compare its exact bytes. The structural checks cannot
+replace human comparison of PDF print pages to mathematical transcriptions.
+"""
+import argparse
+import json
+import re
+import urllib.request
+import zipfile
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, IMAGES = ROOT / 'data', ROOT / 'images'
+
+
+def audit(base_url=None):
+    manifest = json.loads((DATA / 'pdf-site-manifest.json').read_text())
+    totals = Counter()
+    per_chapter = {}
+    seen_banks = set()
+    seen_images = set()
+    duplicate_choices = []
+    for chapter_slug, entries in sorted(manifest['chapters'].items()):
+        assert re.fullmatch(r'(physics|chemistry)-[a-z0-9-]+', chapter_slug)
+        chapter = Counter()
+        for entry in entries:
+            filename = entry['file']
+            assert filename not in seen_banks and filename.startswith(chapter_slug + '-')
+            seen_banks.add(filename)
+            bank_path = DATA / filename
+            bank = json.loads(bank_path.read_text())
+            source_slug, exercise = re.fullmatch(r'((?:physics|chemistry)-[a-z0-9-]+)-ex([123])', bank['questions'][0]['id'].split('-q')[0]).groups()
+            source_path = DATA / f'{source_slug}-ex{exercise}.json'
+            original = json.loads(source_path.read_text())
+            assert entry['pdf'] == original['document_metadata']['source_file'] == bank['sourcePdf']
+            assert bank['chapter'] == bank['questions'][0]['c']
+            assert bank['sourceId'] == entry['source']
+            assert bank['exercise'] == entry['ex'] == f'ex{exercise}'
+            assert len(bank['questions']) == len(original['questions']) == entry['count']
+            archive_name = original['document_metadata']['figure_archive']
+            archive = zipfile.ZipFile(IMAGES / archive_name) if archive_name else None
+            refs = set()
+            try:
+                for source, question in zip(original['questions'], bank['questions']):
+                    n = source['question_number']
+                    assert question['id'] == question['qKey'] == f'{source_slug}-ex{exercise}-q{n}'
+                    assert question['no'] == n and question['section'] == f'ex{exercise}'
+                    assert question['q'] == source['question_text']
+                    assert question['o'] == [source['options'][letter] for letter in 'ABCD']
+                    key = ['ABCD'.index(letter) for letter in source['correct_answer'].replace(' ', '').split(',')]
+                    assert question['a'] == key[0] + 1 and question['acceptedCorrect'] == key
+                    assert question['sourcePage'] == source['page']
+                    assert question['sourcePdf'] == bank['sourcePdf']
+                    assert question['lockOrder'] is True
+                    assert question['pdfReviewComplete'] is False
+                    mapping = source.get('option_figures') or {}
+                    attached = {name for names in mapping.values() for name in names}
+                    image_name = lambda name: f'pdf-figures/{source_slug}-ex{exercise}-{name}'
+                    assert question['img'] == [image_name(name) for name in source['figures'] or [] if name not in attached]
+                    assert question['optionImages'] == [[image_name(name) for name in mapping.get(letter, [])] for letter in 'ABCD']
+                    for idx, option in enumerate(question['o']):
+                        assert option.strip() or question['optionImages'][idx]
+                    signatures = [(option.strip().casefold(), tuple(question['optionImages'][idx]))
+                                  for idx, option in enumerate(question['o'])]
+                    if len(set(signatures)) != 4:
+                        duplicate_choices.append({'bank': filename, 'question': n,
+                                                  'pdf_page': question['sourcePage']})
+                    for image in question['img'] + [image for group in question['optionImages'] for image in group]:
+                        assert image.startswith('pdf-figures/') and image not in seen_images
+                        seen_images.add(image)
+                        original_name = image.rsplit('-Q', 1)[-1]
+                        original_name = 'Q' + original_name
+                        assert original_name in (source['figures'] or [])
+                        raw = archive.read(original_name)
+                        assert (IMAGES / image).read_bytes() == raw
+                        refs.add(original_name)
+                        chapter['figures'] += 1
+                    chapter['questions'] += 1
+                    if len(key)>1:chapter['multiple_correct_keys'] += 1
+                assert refs == set(archive.namelist() if archive else [])
+                assert len(refs) == entry['figures']
+            finally:
+                if archive: archive.close()
+            chapter['exercise_files'] += 1
+            if base_url:
+                for path in [bank_path] + [IMAGES / image for image in seen_images if image.startswith(f'pdf-figures/{source_slug}-ex{exercise}-')]:
+                    web_path = '/' + path.relative_to(ROOT).as_posix()
+                    with urllib.request.urlopen(base_url.rstrip('/') + web_path, timeout=20) as response:
+                        assert response.status == 200, (web_path, response.status)
+                        assert response.read() == path.read_bytes(), f'Served content differs: {web_path}'
+                    totals['served_assets_checked'] += 1
+        per_chapter[chapter_slug] = dict(chapter)
+        totals.update(chapter)
+    actual_banks = {p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
+    actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
+    assert actual_banks == seen_banks and actual_images == seen_images
+    assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 782)
+    assert len(per_chapter) == 17
+    result = {'scope': '19 PDF source documents / 17 site chapters',
+              'exercise_files': totals['exercise_files'], 'questions': totals['questions'],
+              'figures': totals['figures'], 'questions_with_multiple_correct_keys': totals['multiple_correct_keys'],
+              'broken_asset_links': 0, 'orphaned_direct_images': 0,
+              'questions_with_identical_choice_text_and_images': duplicate_choices,
+              'served_assets_checked': totals['served_assets_checked'],
+              'site_verified': bool(base_url), 'site_origin_checked': base_url,
+              'manual_pdf_math_and_figure_review_complete': False,
+              'chapters': per_chapter}
+    (DATA / 'pdf-site-audit.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(f"OK: {totals['questions']} questions and {totals['figures']} figures across {len(per_chapter)} site chapters; "
+          f"{totals['served_assets_checked']} served assets byte-checked")
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--base-url', help='Site origin, to GET and byte-compare every published JSON/PNG')
+    audit(parser.parse_args().base_url)

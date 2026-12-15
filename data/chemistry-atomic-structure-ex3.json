@@ -6,7 +6,7 @@
     "exercise": "Exercise-III (Analytical Questions)",
     "total_pages": 20,
     "total_questions_extracted": 56,
-    "total_figures_cropped": 5,
+    "total_figures_cropped": 6,
     "figure_archive": "chemistry-atomic-structure-ex3-figures.zip"
   },
   "questions": [
@@ -576,15 +576,15 @@
       "question_number": 33,
       "section": "Exercise-III (Analytical Questions)",
       "page": 17,
-      "question_text": "For the azimuthal quantum number ($\\lambda$), the total\n\nnumber of magnetic quantum number is given by :-\n\n(m + 1) (m − 1)",
+      "question_text": "For the azimuthal quantum number $(\\ell)$, the total number of magnetic quantum number is given by :-",
       "source_transcription": "For the azimuthal quantum number (λ), the total\n\nnumber of magnetic quantum number is given by :-\n\n(m + 1) (m − 1)\n(1) λ = (2) λ =\n2 2\n\n(2m + 1) (2m − 1)\n(3) λ = (4) λ =\n2 2\n\n(",
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "$\\lambda$ =",
-        "B": "$\\lambda$ =\n2 2\n\n(2m + 1) (2m − 1)",
-        "C": "$\\lambda$ =",
-        "D": "$\\lambda$ =\n2 2\n\n("
+        "A": "$\\ell=\\frac{m+1}{2}$",
+        "B": "$\\ell=\\frac{m-1}{2}$",
+        "C": "$\\ell=\\frac{2m+1}{2}$",
+        "D": "$\\ell=\\frac{2m-1}{2}$"
       },
       "option_figures": null,
       "correct_answer": "B"
@@ -633,10 +633,12 @@
       "question_number": 36,
       "section": "Exercise-III (Analytical Questions)",
       "page": 18,
-      "question_text": "For H atom, the energy required for the removal\nof electron from various sub-shells is given as\nunder:-\n3s 3p 3d\nE 1 n= ∞ 0\nE 2 0\nE 3 0\n\nThe order of the energies would be :-",
+      "question_text": "For the H atom, the energy required to remove an electron from various subshells is shown below. What is the order of the energies?",
       "source_transcription": "For H atom, the energy required for the removal\nof electron from various sub-shells is given as\nunder:-\n3s 3p 3d\nE 1 n= ∞ 0\nE 2 0\nE 3 0\n\nThe order of the energies would be :-\n(1) E1 > E2 > E3 (2) E3 > E2 > E1\n(3) E1 = E2 = E3 (4) None of these",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q36_fig1.png"
+      ],
       "options": {
         "A": "E1 > E2 > E3",
         "B": "E3 > E2 > E1",
@@ -999,8 +1001,8 @@
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
-    "ocr_images_checked": 5,
-    "ocr_images_requiring_review": 0,
-    "cropped_images_ocr_screened_without_unresolved_flags": true
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
+    "ocr_images_checked": 6,
+    "ocr_images_requiring_review": 0
   }
 }

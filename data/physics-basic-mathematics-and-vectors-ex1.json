@@ -678,10 +678,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "A",
-        "B": "A",
-        "C": "2 A",
-        "D": "3 A\n2"
+        "A": "$\\frac{\\sqrt3}{2}|\\vec A|$",
+        "B": "$|\\vec A|$",
+        "C": "$\\sqrt2|\\vec A|$",
+        "D": "$\\sqrt3|\\vec A|$"
       },
       "option_figures": null,
       "correct_answer": "D"
@@ -967,10 +967,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "cos",
-        "B": "cos 12 13\n\n−1 12 −1 2",
-        "C": "cos",
-        "D": "cos 13 13"
+        "A": "$\\cos^{-1}(5/12)$",
+        "B": "$\\cos^{-1}(5/13)$",
+        "C": "$\\cos^{-1}(12/13)$",
+        "D": "$\\cos^{-1}(2/13)$"
       },
       "option_figures": null,
       "correct_answer": "C"
@@ -1052,10 +1052,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "ˆj + ˆi",
-        "B": "ˆj + ˆi ( ) ( ) 2 2\n\n5 7",
-        "C": "ˆj + ˆi",
-        "D": "ˆj + ˆi ( ) ( ) 2 2\n\nˆ"
+        "A": "$\\frac12(\\hat j+\\hat i)$",
+        "B": "$\\frac32(\\hat j+\\hat i)$",
+        "C": "$\\frac52(\\hat j+\\hat i)$",
+        "D": "$\\frac72(\\hat j+\\hat i)$"
       },
       "option_figures": null,
       "correct_answer": "D"
@@ -1086,10 +1086,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "A.B",
-        "B": "A.B",
-        "C": "B.A",
-        "D": "A.B\n\n( )"
+        "A": "$\\vec A\\cdot\\vec B$",
+        "B": "$\\hat A\\cdot\\vec B$",
+        "C": "$\\vec B\\cdot\\hat A$",
+        "D": "$\\hat A\\cdot\\hat B$"
       },
       "option_figures": null,
       "correct_answer": "B"
@@ -1532,8 +1532,8 @@
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
     "ocr_images_checked": 5,
-    "ocr_images_requiring_review": 0,
-    "cropped_images_ocr_screened_without_unresolved_flags": true
+    "ocr_images_requiring_review": 0
   }
 }

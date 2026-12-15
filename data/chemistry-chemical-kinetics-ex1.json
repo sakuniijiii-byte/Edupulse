@@ -1195,10 +1195,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "log",
-        "B": "log 3\n2.303 3 K\n2.303 3 2.303 4",
-        "C": "log",
-        "D": "log\nK 4 K 3"
+        "A": "$\\frac K{2.303}\\log\\frac43$",
+        "B": "$\\frac{2.303}K\\log 3$",
+        "C": "$\\frac{2.303}K\\log\\frac34$",
+        "D": "$\\frac{2.303}K\\log\\frac43$"
       },
       "option_figures": null,
       "correct_answer": "D"
@@ -1812,8 +1812,8 @@
     "math_latex_verified": false,
     "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
     "ocr_images_checked": 12,
-    "ocr_images_requiring_review": 0,
-    "cropped_images_ocr_screened_without_unresolved_flags": true
+    "ocr_images_requiring_review": 0
   }
 }

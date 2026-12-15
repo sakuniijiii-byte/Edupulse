@@ -49,7 +49,97 @@ MATH_TOKEN = re.compile(r'(?<![A-Za-z\\])(?:\d+(?:\.\d+)?\s*[×]\s*10\s*[−–-
 ELEMENTS = set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Ag Sn I Xe Pt Au Hg Pb'.split())
 # Small vector arrows fall below the automatic drawing-size threshold. This
 # geometry was checked against page 10 of the physics source (zero text outside).
-MANUAL_FIGURES = {('physics-basic-mathematics-and-vectors', 3, 3): [(135, 304, 204, 348)]}
+MANUAL_FIGURES = {
+ ('physics-basic-mathematics-and-vectors', 3, 3): [(135, 304, 204, 348)],
+ ('chemistry-atomic-structure', 1, 113): [(365,228,420,257),(365,263,420,292),(365,299,420,328),(365,334,420,364)],
+ ('chemistry-classification-and-nomenclature', 2, 13): [(375,285,469,337)],
+ ('chemistry-atomic-structure', 1, 117): [(438,661,514,679)],
+ ('chemistry-haloalkanes-and-haloarenes', 2, 16): [(87,335,163,357),(184,331,261,357),(92,361,144,403)],
+ ('chemistry-classification-and-nomenclature', 1, 37): [(168,412,270,438)],
+ ('chemistry-alcohols-phenols-and-ethers',2,12): [(346,637,497,686)],
+ ('chemistry-amines',3,4): [(330,103,538,143)],
+ ('chemistry-classification-and-nomenclature',1,32): [(331,477,505,532)],
+ ('chemistry-classification-and-nomenclature',2,3): [(75,455,270,501)],
+ ('chemistry-classification-and-nomenclature',2,9): [(110,267,229,311)],
+ ('chemistry-classification-and-nomenclature',3,13): [(76,397,151,443)],
+ ('chemistry-coordination-compounds',3,7): [(345,128,415,175),(345,175,414,223),(345,224,414,271),(345,272,415,318)],
+ ('chemistry-coordination-compounds',3,61): [(83,227,243,278)],
+ ('chemistry-haloalkanes-and-haloarenes',3,19): [(330,548,516,692)],
+ ('chemistry-reaction-mechanism',2,22): [(332,592,538,686)],
+ ('chemistry-amines',3,38): [(140,74,264,157)],
+ ('chemistry-atomic-structure',1,71): [(426,521,547,590)],
+ ('chemistry-atomic-structure',3,36): [(110,116,223,174)],
+ ('chemistry-classification-and-nomenclature',1,10): [(409,468,456,523)],
+ ('chemistry-classification-and-nomenclature',1,33): [(329,625,390,689)],
+ ('chemistry-classification-and-nomenclature',1,34): [(160,75,238,127)],
+ ('chemistry-classification-and-nomenclature',1,38): [(125,533,208,589)],
+ ('chemistry-classification-and-nomenclature',1,41): [(425,210,482,247)],
+ ('chemistry-classification-and-nomenclature',2,6): [(329,441,404,488)],
+ ('chemistry-classification-and-nomenclature',2,14): [(350,490,458,537)],
+ ('chemistry-classification-and-nomenclature',3,3): [(89,298,207,435)],
+ ('chemistry-classification-and-nomenclature',3,7): [(428,227,494,268)],
+ ('chemistry-classification-and-nomenclature',3,12): [(73,231,183,282)],
+ ('chemistry-classification-and-nomenclature',3,14): [(169,564,223,634)],
+ ('chemistry-classification-and-nomenclature',3,15): [(393,88,453,141)],
+ ('chemistry-classification-and-nomenclature',3,17): [(403,389,502,445)],
+ ('chemistry-haloalkanes-and-haloarenes',2,12): [(346,279,390,298),(346,295,415,320),(345,316,400,347)],
+ ('chemistry-haloalkanes-and-haloarenes',3,10): [(66,75,145,112)],
+ ('chemistry-periodic-table',1,71): [(99,120,242,197)],
+ ('chemistry-classification-and-nomenclature',1,18): [(76,655,190,685)],
+ ('chemistry-classification-and-nomenclature',1,26): [(76,386,223,421)],
+ ('chemistry-classification-and-nomenclature',1,31): [(432,314,544,358)],
+ ('chemistry-classification-and-nomenclature',1,45): [(331,659,381,689)],
+ ('chemistry-classification-and-nomenclature',3,9): [(331,509,460,540)],
+ ('chemistry-classification-and-nomenclature',3,10): [(425,653,501,687)],
+ ('chemistry-reaction-mechanism',3,28): [(388,75,450,103)],
+ ('chemistry-haloalkanes-and-haloarenes',1,24): [(68,75,165,137)],
+ ('chemistry-haloalkanes-and-haloarenes',3,9): [(331,665,410,720)],
+ ('chemistry-reaction-mechanism',1,10): [(332,590,473,628)],
+ ('chemistry-reaction-mechanism',3,8): [(331,632,417,671)],
+}
+STEM_ONLY_MANUAL_FIGURES = {
+ ('chemistry-classification-and-nomenclature', 2, 13),
+ ('chemistry-atomic-structure', 1, 117),
+ ('chemistry-haloalkanes-and-haloarenes', 2, 16),
+ ('chemistry-classification-and-nomenclature', 1, 37),
+ ('chemistry-amines',3,4),
+ ('chemistry-classification-and-nomenclature',1,32),
+ ('chemistry-classification-and-nomenclature',2,3),
+ ('chemistry-classification-and-nomenclature',2,9),
+ ('chemistry-classification-and-nomenclature',3,13),
+ ('chemistry-coordination-compounds',3,61),
+ ('chemistry-haloalkanes-and-haloarenes',3,19),
+ ('chemistry-reaction-mechanism',2,22),
+ ('chemistry-amines',3,38),
+ ('chemistry-atomic-structure',1,71),
+ ('chemistry-atomic-structure',3,36),
+ ('chemistry-classification-and-nomenclature',1,10),
+ ('chemistry-classification-and-nomenclature',1,33),
+ ('chemistry-classification-and-nomenclature',1,34),
+ ('chemistry-classification-and-nomenclature',1,38),
+ ('chemistry-classification-and-nomenclature',1,41),
+ ('chemistry-classification-and-nomenclature',2,6),
+ ('chemistry-classification-and-nomenclature',2,14),
+ ('chemistry-classification-and-nomenclature',3,3),
+ ('chemistry-classification-and-nomenclature',3,7),
+ ('chemistry-classification-and-nomenclature',3,12),
+ ('chemistry-classification-and-nomenclature',3,14),
+ ('chemistry-classification-and-nomenclature',3,15),
+ ('chemistry-classification-and-nomenclature',3,17),
+ ('chemistry-haloalkanes-and-haloarenes',3,10),
+ ('chemistry-periodic-table',1,71),
+ ('chemistry-classification-and-nomenclature',1,18),
+ ('chemistry-classification-and-nomenclature',1,26),
+ ('chemistry-classification-and-nomenclature',1,31),
+ ('chemistry-classification-and-nomenclature',1,45),
+ ('chemistry-classification-and-nomenclature',3,9),
+ ('chemistry-classification-and-nomenclature',3,10),
+ ('chemistry-reaction-mechanism',3,28),
+ ('chemistry-haloalkanes-and-haloarenes',1,24),
+ ('chemistry-haloalkanes-and-haloarenes',3,9),
+ ('chemistry-reaction-mechanism',1,10),
+ ('chemistry-reaction-mechanism',3,8),
+}
 # OCR raised two true-positive option-number intrusions. These tight page-space
 # bounds were visually checked: retain structure labels, omit the option marker.
 # Visual-only answer choices missed by the conservative vector-path classifier.
@@ -59,6 +149,9 @@ VISUAL_OPTION_TOP = {
     ('chemistry-amines', 2, 16): 37,
     ('chemistry-amines', 2, 21): 37,
     ('chemistry-atomic-structure', 1, 32): 27,
+    ('chemistry-atomic-structure', 1, 44): 18,
+    ('chemistry-atomic-structure', 1, 112): 5,
+    ('chemistry-periodic-table', 3, 8): 16,
     ('chemistry-atomic-structure', 1, 131): -3,
     ('chemistry-haloalkanes-and-haloarenes', 1, 29): 22,
     ('chemistry-reaction-mechanism', 2, 27): 13,
@@ -72,6 +165,13 @@ VISUAL_OPTION_TOP = {
 # Manually proofread from the indicated PDF page crops. These source formulae
 # cross multiple baselines, so the PDF's sorted text alone is insufficient.
 MANUAL_CHOICES = {
+ ('chemistry-alcohols-phenols-and-ethers',2,12): [None,'',None,'All of these'],
+ ('chemistry-classification-and-nomenclature',1,32): [None,None,None,'3–Ethyl–2,5,5–trimethylhept-2-ene'],
+ ('chemistry-classification-and-nomenclature',2,3): [None,None,None,'18 sigma bonds and 2 pi-bonds'],
+ ('chemistry-classification-and-nomenclature',2,9): [None,None,None,'8, 5'],
+ ('chemistry-classification-and-nomenclature',3,13): [None,None,None,'1–Keto–2–carbethoxycyclopentanone'],
+ ('chemistry-coordination-compounds',3,7): ['','','',''],
+ ('chemistry-haloalkanes-and-haloarenes',2,12): [None,'','',''],
  ('chemistry-alcohols-phenols-and-ethers',1,26): ['Salicylaldehyde','Salicylic acid','Methyl salicylate','Benzyl chloride'],
  ('chemistry-atomic-structure',3,37): [r'$\sqrt{\frac{h}{\pi}}$',r'$\frac{1}{2m}\sqrt{\frac{h}{\pi}}$',r'$\sqrt{\frac{h}{2\pi}}$',r'$\frac{1}{m}\sqrt{\frac{h}{\pi}}$'],
  ('chemistry-atomic-structure',3,55): [r'$\sqrt{\frac{3}{2}}\frac{h}{\pi}$',r'$\sqrt6\,\frac{h}{2\pi}$',r'$\frac{h}{\sqrt2\,\pi}$',r'$\sqrt3\,\frac{h}{2\pi}$'],
@@ -101,6 +201,36 @@ MANUAL_CHOICES = {
  ('physics-basic-mathematics-and-vectors',1,46): [r'$\hat k$',r'$\hat i+\hat j$',r'$\frac{\hat i+\hat j}{\sqrt2}$',r'$\frac{\hat i+\hat j}{2}$'],
  ('physics-basic-mathematics-and-vectors',1,74): [r'$\frac{\vec P\times\vec Q}{\vec P\cdot\vec Q}$',r'$\frac{\hat P\times\hat Q}{\sin\theta}$',r'$\frac{\hat P\times\hat Q}{PQ\sin\theta}$',r'$\frac{\vec P\times\vec Q}{PQ\sin\theta}$'],
  ('physics-basic-mathematics-and-vectors',3,8): [r'$\frac{P^2-Q^2}{2PQ}$','$Q$',r'$\frac PQ$',r'$\frac{P+Q}{P-Q}$'],
+ # Source-page comparisons: sorted PDF text had collapsed neighboring fractions
+ # and diagrams into the same choice. Keep original spelling, math and keys.
+ ('chemistry-chemical-equilibrium',1,27): [r'$\frac K2$','$K$',r'$K^2$',r'$\frac1K$'],
+ ('chemistry-chemical-equilibrium',1,50): ['$4$','$1$',r'$\sqrt2$',r'$\sqrt4$'],
+ ('chemistry-chemical-equilibrium',2,4): ['$K$',r'$K^2$',r'$K^{1/2}$',r'$\frac12K$'],
+ ('chemistry-chemical-equilibrium',3,25): ['$41$',r'$\sqrt{41}$','$20.5$',r'$\sqrt{\frac1{41}}$'],
+ ('chemistry-ionic-equilibrium',1,50): ['$s=S$',r'$s=S^2$',r'$s=S^{1/2}$',r'$s=\frac{S}{2}$'],
+ ('chemistry-chemical-kinetics',1,69): [r'$\frac K{2.303}\log\frac43$',r'$\frac{2.303}K\log 3$',r'$\frac{2.303}K\log\frac34$',r'$\frac{2.303}K\log\frac43$'],
+ ('chemistry-chemical-kinetics',3,23): [r'$\frac{2000}{2.303}\,\mathrm K$','$2000 K$',r'$\frac{1000}{2.303}\,\mathrm K$','$1000 K$'],
+ ('chemistry-chemical-kinetics',3,26): [r'$k=\frac{2.303}{10}\log\frac{120}{100}$',r'$k=\frac{2.303}{10}\log\frac{100}{20}$',r'$k=\frac{2.303}{10}\log\frac{100}{80}$',r'$k=\frac{2.303}{10}\log\frac{100}{120}$'],
+ ('chemistry-periodic-table',3,8): ['', '', '', ''],
+ ('chemistry-amines',1,22): [r'$[\mathrm{C}_6\mathrm{H}_5-\mathrm N=\overset{+}{\mathrm N}]\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5\mathrm N_2]^{+}\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5-\overset{+}{\mathrm N}\equiv\mathrm N]\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5-\mathrm N\equiv\overset{+}{\mathrm N}]\mathrm{Cl}^{-}$'],
+ ('chemistry-solutions',1,80): ['$1$','$2$','$3$',r'$\frac13$'],
+ ('chemistry-solutions',2,8): [r'$\frac{d\ln G}{dT^2}=\frac{\Delta H_v}{RT^2}$',r'$\frac{d\ln P}{dT}=-\frac{\Delta H_v}{RT}$',r'$\frac{d\ln P}{dT^2}=-\frac{\Delta H_v}{T^2}$',r'$\frac{d\ln P}{dT}=\frac{\Delta H_v}{RT^2}$'],
+ ('chemistry-solutions',3,40): [r'$\alpha=\frac{x+y-1}{i-1}$',r'$\alpha=\frac{x+y+1}{i-1}$',r'$\alpha=\frac{i-1}{x+y-1}$',r'$\alpha=\frac{i-1}{x+y+1}$'],
+ ('chemistry-mole-concept',1,62): [r'$\frac n2\,\mathrm g$','$100 g$',r'$\frac{100}n\,\mathrm g$',r'$100n\,\mathrm g$'],
+ ('chemistry-atomic-structure',1,44): ['', '', '', ''],
+ ('chemistry-atomic-structure',1,65): [r'$\frac{5R}{36}\,\mathrm{cm}^{-1}$',r'$\frac{3R}{4}\,\mathrm{cm}^{-1}$',r'$\frac{7R}{144}\,\mathrm{cm}^{-1}$',r'$\frac{9R}{400}\,\mathrm{cm}^{-1}$'],
+ ('chemistry-atomic-structure',1,112): ['', '', '', ''],
+ ('chemistry-atomic-structure',1,113): ['[He]', '[He]', '[He]', '[He]'],
+ ('chemistry-atomic-structure',1,117): [None,None,None,r'$(n+\ell)$ rule'],
+ ('chemistry-classification-and-nomenclature',2,13): [None,None,None,'1-bromo-5-chloro-4-methylhexan-3-ol'],
+ ('chemistry-atomic-structure',3,33): [r'$\ell=\frac{m+1}{2}$',r'$\ell=\frac{m-1}{2}$',r'$\ell=\frac{2m+1}{2}$',r'$\ell=\frac{2m-1}{2}$'],
+ ('physics-basic-mathematics-and-vectors',1,39): [r'$\frac{\sqrt3}{2}|\vec A|$',r'$|\vec A|$',r'$\sqrt2|\vec A|$',r'$\sqrt3|\vec A|$'],
+ ('physics-basic-mathematics-and-vectors',1,56): [r'$\cos^{-1}(5/12)$',r'$\cos^{-1}(5/13)$',r'$\cos^{-1}(12/13)$',r'$\cos^{-1}(2/13)$'],
+ ('physics-basic-mathematics-and-vectors',1,61): [r'$\frac12(\hat j+\hat i)$',r'$\frac32(\hat j+\hat i)$',r'$\frac52(\hat j+\hat i)$',r'$\frac72(\hat j+\hat i)$'],
+ ('physics-basic-mathematics-and-vectors',1,63): [r'$\vec A\cdot\vec B$',r'$\hat A\cdot\vec B$',r'$\vec B\cdot\hat A$',r'$\hat A\cdot\hat B$'],
+ ('physics-basic-mathematics-and-vectors',2,1): [r'$t=0$',r'$t=\frac{\pi}{4\omega}$',r'$t=\frac{\pi}{2\omega}$',r'$t=\frac{\pi}{\omega}$'],
+ ('physics-basic-mathematics-and-vectors',3,2): [r'$\frac72\,\mathrm{m/s}$',r'$\frac92\,\mathrm{m/s}$','$4 m/s$','$5 m/s$'],
+ ('physics-basic-mathematics-and-vectors',3,11): [r'$\frac12\hat i+\frac{\sqrt3}2\hat j$',r'$\frac{\sqrt3}2\hat i+\frac12\hat j$',r'$\frac{\sqrt2}3\hat i+\frac1{\sqrt3}\hat j$','None of these'],
 }
 # PDF-coordinate y limits for four choice diagrams on pages where consecutive
 # diagrams overlap the choice-label baselines. Each row was compared to page.
@@ -109,6 +239,9 @@ VISUAL_CHOICE_ROWS = {
  ('chemistry-haloalkanes-and-haloarenes',1,29): [(318,370),(318,370),(379,442),(379,442)],
  ('chemistry-reaction-mechanism',2,27): [(368,406),(368,406),(407,441),(407,441)],
  ('chemistry-atomic-structure',1,131): [(86,129),(136,178),(187,229),(237,280)],
+ ('chemistry-atomic-structure',1,44): [(654,702),(654,702),(707,755),(707,755)],
+ ('chemistry-atomic-structure',1,112): [(124,143),(124,143),(147,166),(147,166)],
+ ('chemistry-periodic-table',3,8): [(460,508),(460,508),(518,564),(518,564)],
  ('chemistry-chemical-bonding',3,66): [(107,151),(107,151),(154,207),(154,207)],
  ('chemistry-classification-and-nomenclature',1,51): [(280,328),(280,328),(329,378),(329,378)],
  ('chemistry-classification-and-nomenclature',2,5): [(160,194),(199,238),(241,323),(328,365)],
@@ -506,6 +639,87 @@ def extract(path):
                 stem = raw.split('–1 (2)')[0].strip()
                 opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
                         'C':'209.6 g mol–1', 'D':'96.01 g mol–1'}
+            figure_stems = {
+                ('chemistry-amines',3,4): 'In the reaction sequence shown below, B and C are respectively:',
+                ('chemistry-classification-and-nomenclature',1,32): 'The IUPAC name of the structure shown below is:',
+                ('chemistry-classification-and-nomenclature',2,3): 'The enolic form of ethyl acetoacetate shown below has:',
+                ('chemistry-classification-and-nomenclature',2,9): 'How many (i) $sp^2$ hybridised carbon atoms and (ii) $\\pi$ bonds are present in the following compound?',
+                ('chemistry-classification-and-nomenclature',3,13): 'The compound shown below has the IUPAC name:',
+                ('chemistry-coordination-compounds',3,7): 'Which of the following is considered to be an anticancer species?',
+                ('chemistry-coordination-compounds',3,61): 'Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?',
+                ('chemistry-haloalkanes-and-haloarenes',3,19): 'Which of the following statements is correct for the $\\mathrm{S_N2}$ mechanism shown below?',
+                ('chemistry-reaction-mechanism',2,22): 'For the compounds (P) and (Q) shown below, which statement is correct?',
+                ('chemistry-amines',3,38): 'In the reaction shown below, reagent A is:',
+                ('chemistry-atomic-structure',1,71): 'Four lowest energy levels of the H atom are shown in the figure. The number of emission lines could be:',
+                ('chemistry-atomic-structure',3,36): 'For the H atom, the energy required to remove an electron from various subshells is shown below. What is the order of the energies?',
+                ('chemistry-classification-and-nomenclature',1,10): 'How many hetero atoms are present in the following compound?',
+                ('chemistry-classification-and-nomenclature',1,33): 'The displayed compound has the IUPAC name:',
+                ('chemistry-classification-and-nomenclature',1,34): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',1,38): 'The IUPAC name of the given compound is:',
+                ('chemistry-classification-and-nomenclature',1,41): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',2,6): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',2,14): 'The correct IUPAC name of the following compound is:',
+                ('chemistry-classification-and-nomenclature',3,3): 'Which of the following compounds (a)–(d) have only secondary hydrogen atoms? Select the correct code.',
+                ('chemistry-classification-and-nomenclature',3,7): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',3,12): 'The IUPAC name of the displayed structure is:',
+                ('chemistry-classification-and-nomenclature',3,14): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',3,15): 'The IUPAC name of the given compound is:',
+                ('chemistry-classification-and-nomenclature',3,17): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-haloalkanes-and-haloarenes',3,10): 'For the monochlorination reaction shown below, how many monochloro derivatives are possible (excluding stereoisomers)?',
+                ('chemistry-periodic-table',1,71): 'The graph shows the variation of ionisation potential with atomic number in the second period (Li–Ne). The value of the ionisation potential of Na (11) will be:',
+                ('chemistry-classification-and-nomenclature',1,18): 'The common name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',1,26): 'The IUPAC names of the two displayed compounds are respectively:',
+                ('chemistry-classification-and-nomenclature',1,31): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',1,45): 'The IUPAC name of the displayed group is:',
+                ('chemistry-classification-and-nomenclature',3,9): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-classification-and-nomenclature',3,10): 'The IUPAC name of the displayed compound is:',
+                ('chemistry-reaction-mechanism',3,28): 'The displayed radical is aromatic because it has:',
+                ('chemistry-amines',1,22): 'Aniline reacts with $\\mathrm{NaNO_2/HCl}$ at $0$–$5^\\circ\\mathrm{C}$ to form product A. Which is an incorrect structure of A?',
+                ('chemistry-alcohols-phenols-and-ethers',3,6): 'The reaction sequence $\\mathrm{CH_3CH_2OH}\\xrightarrow{\\mathrm{NaBr/H_2SO_4}} A \\xrightarrow{\\mathrm{alc.\ KOH},\\,\\Delta} B \\xrightarrow{\\mathrm{HBr}} C$ is shown. What are A, B and C respectively?',
+                ('chemistry-amines',3,24): 'Which intermediates form when $\\mathrm{RCONH_2}$ reacts with $\\mathrm{Br_2}$ and KOH?',
+                ('chemistry-haloalkanes-and-haloarenes',1,24): 'For the reaction shown below, the rate is greatest when G is:',
+                ('chemistry-haloalkanes-and-haloarenes',3,9): 'Order the rates of photobromination for (I) $\\mathrm{CH_3CH_3}$, (II) $\\mathrm{CD_3CD_3}$ and (III) the displayed compound:',
+                ('chemistry-reaction-mechanism',1,10): 'What is the correct order of stability for the carbanions (I), (II) and (III) shown below?',
+                ('chemistry-reaction-mechanism',1,57): 'Urea $\\mathrm{H_2N-C(=O)-NH_2}$ exhibits which type of isomerism?',
+                ('chemistry-reaction-mechanism',3,8): 'Arrange the following compounds in decreasing order of acidic strength: (I) $\\mathrm{CH_3NO_2}$, (II) $\\mathrm{NO_2CH_2NO_2}$, (III) $\\mathrm{CH_3CH_2NO_2}$ and (IV) as shown below.',
+            }
+            stem = figure_stems.get((slug, sec, num), stem)
+            if slug == 'chemistry-atomic-structure' and sec == 3 and num == 33:
+                stem = ('For the azimuthal quantum number $(\\ell)$, the total number of '
+                        'magnetic quantum number is given by :-')
+            if slug == 'chemistry-atomic-structure' and sec == 1 and num == 113:
+                stem = "Which of the following configuration follows the Hund's rule :–"
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num == 37:
+                stem = 'The IUPAC name of the displayed compound is :-'
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and num == 13:
+                stem = 'The correct IUPAC name of the following compound is :'
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num == 16:
+                stem = 'The correct order for the rate of α, β-dehydrohalogenation for the following compounds is ____.'
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 2 and num == 1:
+                stem = ('If vectors $\\vec A=\\cos(\\omega t)\\hat i+\\sin(\\omega t)\\hat j$ and '
+                        '$\\vec B=\\cos(\\omega t/2)\\hat i+\\sin(\\omega t/2)\\hat j$ '
+                        'are functions of time, then the value of t at which they are orthogonal to each other is :')
+            if slug == 'chemistry-chemical-kinetics' and sec == 3 and num == 23:
+                stem = ('The rate constants $k_1$ and $k_2$ for two different reactions are '
+                        '$10^{16}e^{-2000/T}$ and $10^{15}e^{-1000/T}$, respectively. '
+                        'The temperature at which $k_1=k_2$ is')
+            if slug == 'chemistry-chemical-kinetics' and sec == 3 and num == 26:
+                stem = ('For $A(g)\\rightarrow B(g)+C(g)$ reaction the differential rate law expression '
+                        'is given as $r=-\\frac{d[A]}{dt}=k[A]$. Initially the pressure is 100 mm of Hg '
+                        '& after 10 minutes, total pressure is 120 mm of Hg. '
+                        'Hence rate constant $(\\mathrm{min}^{-1})$ is')
+            if slug == 'chemistry-solutions' and sec == 2 and num == 8:
+                stem = ('Consider the following liquid-vapour equilibrium. '
+                        'Liquid $\\rightleftharpoons$ Vapour. Which of the following relations is correct ?')
+            if slug == 'chemistry-mole-concept' and sec == 1 and num == 62:
+                stem = ('When 100 g of ethylene polymerizes to polythylene according to equation '
+                        '$n\\mathrm{CH}_2=\\mathrm{CH}_2\\rightarrow-('
+                        '\\mathrm{CH}_2-\\mathrm{CH}_2)_n-$. The weight of polyethylene produced will be:-')
+            if slug == 'chemistry-chemical-equilibrium' and sec == 2 and num == 4:
+                stem = ('If the equilibrium constant for $\\mathrm N_2(g)+\\mathrm O_2(g)'
+                        '\\rightleftharpoons 2\\mathrm{NO}(g)$ is $K$, the equilibrium constant for '
+                        '$\\frac12\\mathrm N_2(g)+\\frac12\\mathrm O_2(g)'
+                        '\\rightleftharpoons\\mathrm{NO}(g)$ will be:-')
             if slug == 'chemistry-amines' and sec == 3 and num == 25:
                 stem = ('$\\mathrm{CH}_3\\mathrm{CH}_2\\mathrm{Cl}\\xrightarrow{\\mathrm{NaCN}} X '
                         '\\xrightarrow{\\mathrm{Ni/H}_2} Y '
@@ -588,7 +802,23 @@ def extract(path):
                            if re.fullmatch(r'\([1-4]\)', w[4])]
                 if union.height < 150 and not markers:
                     regions = [union]
-            parts = [(pi, box, regions)] + [
+            # Two printed reaction diagrams begin above their question-number baseline.
+            # Extend the clipping box only for their explicitly reviewed crops.
+            crop_box = box
+            if (slug, sec, num) in {('chemistry-amines',3,4), ('chemistry-reaction-mechanism',2,22),
+                                    ('chemistry-classification-and-nomenclature',3,13),
+                                    ('chemistry-classification-and-nomenclature',1,33),
+                                    ('chemistry-classification-and-nomenclature',1,34),
+                                    ('chemistry-classification-and-nomenclature',1,41),
+                                    ('chemistry-classification-and-nomenclature',3,7),
+                                    ('chemistry-classification-and-nomenclature',3,14),
+                                    ('chemistry-classification-and-nomenclature',3,17),
+                                    ('chemistry-amines',3,38),
+                                    ('chemistry-haloalkanes-and-haloarenes',3,10),
+                                    ('chemistry-reaction-mechanism',3,28),
+                                    ('chemistry-haloalkanes-and-haloarenes',1,24)}:
+                crop_box = pymupdf.Rect(box.x0, box.y0-55, box.x1, box.y1)
+            parts = [(pi, crop_box, regions)] + [
                 (other_pi, other_box, figure_rects(doc[other_pi], other_box))
                 for other_pi, other_box in continuations[i]
             ]
@@ -602,7 +832,7 @@ def extract(path):
                     figure_names.append(name)
                     figure_locations.append((name, r, figure_pi, figure_box))
             option_figures = {}
-            if opts and figure_locations:
+            if opts and figure_locations and (slug, sec, num) not in STEM_ONLY_MANUAL_FIGURES:
                 for name, rect, figure_pi, figure_box in figure_locations:
                     words = doc[figure_pi].get_text('words', clip=figure_box)
                     marks = [w for w in words if re.fullmatch(r'\([1-4]\)', w[4])]
@@ -615,6 +845,12 @@ def extract(path):
                     if candidates:
                         label = min(candidates)[1]
                         option_figures.setdefault(label, []).append(name)
+            if (slug, sec, num) == ('chemistry-coordination-compounds',3,7):
+                option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',2,12):
+                option_figures = {'B': [figure_names[0]]}
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',2,12):
+                option_figures = {label: [figure_names[j]] for j, label in enumerate('BCD')}
             q = {'question_number': num, 'section': SECTIONS[sec], 'page': pi+1,
                  'question_text': stem, 'source_transcription': raw,
                  'has_figure': bool(figure_names),

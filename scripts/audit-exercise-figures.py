@@ -5,6 +5,7 @@ Requires Pillow, RapidOCR (rapidocr-onnxruntime), and opencv-python-headless.
 Run after extract-exercise-pdfs.py. Records every image's OCR and writes audit
 results alongside the data; known chart labels are reviewed explicitly.
 """
+import hashlib
 import io
 import json
 import re
@@ -20,7 +21,13 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
     ('chemistry-chemical-kinetics-ex3', 'Q6_fig1.png'):
-        'Printed concentration labels (A) and (B) belong to the data table.'
+        'Printed concentration labels (A) and (B) belong to the data table.',
+    ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q19_fig1.png'):
+        'The printed (a) through (e) labels identify parts of the SN2 mechanism, not answer choices.',
+    ('chemistry-periodic-table-ex1', 'Q71_fig1.png'):
+        'The printed (I.P.) axis label is misread by OCR as a parenthesised answer marker.',
+    ('chemistry-reaction-mechanism-ex2', 'Q22_fig1.png'):
+        'The long OCR output is the legitimate P and Q molecular diagrams and their substituent labels.',
 }
 
 
@@ -31,6 +38,11 @@ def suspicious(text):
 
 def main():
     ocr = RapidOCR()
+    prior_path = DATA / 'pdf-figure-ocr-audit.json'
+    prior = json.loads(prior_path.read_text()) if prior_path.exists() else {}
+    cached = {(item['archive'], item['image'], item['sha256']): item['ocr_text']
+              for item in prior.get('images', []) if item.get('sha256')}
+    reused = 0
     entries, unresolved = [], []
     docs = sorted(DATA.glob('*.json'))
     for path in docs:
@@ -75,11 +87,17 @@ def main():
                 image = Image.open(io.BytesIO(raw)).convert('RGB')
                 if image.width < 10 or image.height < 10:
                     raise ValueError(f'Empty / tiny figure: {archive}/{name}')
-                output, _ = ocr(image)
-                text = ' '.join(item[1] for item in output) if output else ''
+                digest = hashlib.sha256(raw).hexdigest()
+                cache_key = (archive, name, digest)
+                if cache_key in cached:
+                    text = cached[cache_key]
+                    reused += 1
+                else:
+                    output, _ = ocr(image)
+                    text = ' '.join(item[1] for item in output) if output else ''
                 reason = REVIEWED.get((path.stem, name))
                 alert = suspicious(text) and not reason
-                record = {'archive': archive, 'image': name, 'ocr_text': text,
+                record = {'archive': archive, 'image': name, 'sha256': digest, 'ocr_text': text,
                           'automated_flag': suspicious(text),
                           'reviewed_exception': reason,
                           'requires_review': alert}
@@ -95,7 +113,8 @@ def main():
                 'Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.')
             path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n')
         print(path.name, len(this_doc), 'figures OCR checked', flush=True)
-    audit = {'figures_checked':len(entries),'unresolved_flags':len(unresolved),
+    audit = {'figures_checked':len(entries),'ocr_results_reused_for_identical_sha256':reused,
+             'unresolved_flags':len(unresolved),
              'flagged_images':unresolved,'images':entries,
              'method': 'RapidOCR + sentence/question-number/option-marker screening; structural ZIP/reference audit.',
              'limitations': 'OCR can miss text; all crops have not been manually compared against PDF pages. Complex mathematical notation remains unverified.'}

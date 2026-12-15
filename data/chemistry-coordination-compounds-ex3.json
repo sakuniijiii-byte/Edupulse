@@ -6,8 +6,8 @@
     "exercise": "Exercise-III (Analytical Questions)",
     "total_pages": 18,
     "total_questions_extracted": 64,
-    "total_figures_cropped": 0,
-    "figure_archive": null
+    "total_figures_cropped": 5,
+    "figure_archive": "chemistry-coordination-compounds-ex3-figures.zip"
   },
   "questions": [
     {
@@ -116,17 +116,35 @@
       "question_number": 7,
       "section": "Exercise-III (Analytical Questions)",
       "page": 13,
-      "question_text": "Which of the following is considered to be an\nanticancer species ?\n$\\mathrm{H}_{3}\\mathrm{N}$ Cl",
+      "question_text": "Which of the following is considered to be an anticancer species?",
       "source_transcription": "Which of the following is considered to be an\nanticancer species ?\nH3N Cl\n(1) Pt\nCl NH3\nCl CH2\nPt CH2 (2)\nCl Cl\n\nCl Cl\nPt (3)\nCl Cl\nH3N Cl\nPt (4)\nH3N Cl\n\n(",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q7_fig1.png",
+        "Q7_fig2.png",
+        "Q7_fig3.png",
+        "Q7_fig4.png"
+      ],
       "options": {
-        "A": "Pt\nCl $\\mathrm{N}\\mathrm{H}_{3}$\nCl $\\mathrm{C}\\mathrm{H}_{2}$\nPt $\\mathrm{C}\\mathrm{H}_{2}$",
-        "B": "Cl Cl\n\nCl Cl\nPt",
-        "C": "Cl Cl\n$\\mathrm{H}_{3}\\mathrm{N}$ Cl\nPt",
-        "D": "$\\mathrm{H}_{3}\\mathrm{N}$ Cl\n\n("
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": ""
       },
-      "option_figures": null,
+      "option_figures": {
+        "A": [
+          "Q7_fig1.png"
+        ],
+        "B": [
+          "Q7_fig2.png"
+        ],
+        "C": [
+          "Q7_fig3.png"
+        ],
+        "D": [
+          "Q7_fig4.png"
+        ]
+      },
       "correct_answer": "D"
     },
     {
@@ -1034,10 +1052,12 @@
       "question_number": 61,
       "section": "Exercise-III (Analytical Questions)",
       "page": 18,
-      "question_text": "Red precipitate is obtained when ethanol solution of\ndimethylglyoxime is added to ammoniacal Ni(II).\nWhich of the following statements is not true ?\n\nOH\n$\\mathrm{H}_{3}\\mathrm{C}$ – C = N dimethylglyoxime =\n$\\mathrm{H}_{3}\\mathrm{C}$ – C = N\nOH",
+      "question_text": "Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?",
       "source_transcription": "Red precipitate is obtained when ethanol solution of\ndimethylglyoxime is added to ammoniacal Ni(II).\nWhich of the following statements is not true ?\n\nOH\nH3C – C = N dimethylglyoxime =\nH3C – C = N\nOH\n\n(1) Red complex has a tetrahedral geometry.\n(2) Dimethylglyoxime functions as bidentate ligand.\n(3) Red complex has a square planar geometry.\n(4) Complex has symmetrical H-bonding.",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q61_fig1.png"
+      ],
       "options": {
         "A": "Red complex has a tetrahedral geometry.",
         "B": "Dimethylglyoxime functions as bidentate ligand.",
@@ -1107,11 +1127,12 @@
     "questions_without_key": [],
     "broken_image_links": 0,
     "orphaned_images": 0,
-    "cropped_images_verified_text_free": true,
+    "cropped_images_verified_text_free": false,
     "math_latex_verified": false,
-    "notes": "Automated bitmap-region screening and link/sequence audit only. Manual OCR/visual review and LaTeX proofreading remain required; vector-only artwork or adjacent labels may be missed.",
+    "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
-    "ocr_images_checked": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
+    "ocr_images_checked": 5,
     "ocr_images_requiring_review": 0
   }
 }

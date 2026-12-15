@@ -6,8 +6,8 @@
     "exercise": "Exercise-III (Analytical Questions)",
     "total_pages": 18,
     "total_questions_extracted": 38,
-    "total_figures_cropped": 0,
-    "figure_archive": null
+    "total_figures_cropped": 4,
+    "figure_archive": "chemistry-periodic-table-ex3-figures.zip"
   },
   "questions": [
     {
@@ -135,15 +135,33 @@
       "page": 15,
       "question_text": "Which of the following diagrams is correctly\n\nrelated to electron affinity of halogens :-\nF decrease Cl F decrease Cl",
       "source_transcription": "Which of the following diagrams is correctly\n\nrelated to electron affinity of halogens :-\nF decrease Cl F decrease Cl\n(1) increase decrease (2) decrease decrease\nI Br I Br decrease decrease\nF increase Cl F increase Cl\n(3) increase decrease (4) decrease increase\nI decrease Br I decrease Br",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q8_fig1.png",
+        "Q8_fig2.png",
+        "Q8_fig3.png",
+        "Q8_fig4.png"
+      ],
       "options": {
-        "A": "increase decrease",
-        "B": "decrease decrease\nI Br I Br decrease decrease\nF increase Cl F increase Cl",
-        "C": "increase decrease",
-        "D": "decrease increase\nI decrease Br I decrease Br"
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": ""
       },
-      "option_figures": null,
+      "option_figures": {
+        "A": [
+          "Q8_fig1.png"
+        ],
+        "B": [
+          "Q8_fig2.png"
+        ],
+        "C": [
+          "Q8_fig3.png"
+        ],
+        "D": [
+          "Q8_fig4.png"
+        ]
+      },
       "correct_answer": "C"
     },
     {
@@ -665,11 +683,12 @@
     "questions_without_key": [],
     "broken_image_links": 0,
     "orphaned_images": 0,
-    "cropped_images_verified_text_free": true,
+    "cropped_images_verified_text_free": false,
     "math_latex_verified": false,
-    "notes": "Automated bitmap-region screening and link/sequence audit only. Manual OCR/visual review and LaTeX proofreading remain required; vector-only artwork or adjacent labels may be missed.",
+    "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
-    "ocr_images_checked": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true,
+    "ocr_images_checked": 4,
     "ocr_images_requiring_review": 0
   }
 }
