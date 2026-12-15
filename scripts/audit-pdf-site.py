@@ -8,6 +8,7 @@ replace human comparison of PDF print pages to mathematical transcriptions.
 import argparse
 import json
 import re
+import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 import zipfile
@@ -24,9 +25,16 @@ def audit(base_url=None):
     totals = Counter()
     if base_url:
         url = base_url.rstrip('/') + '/data/pdf-site-manifest.json'
-        with urllib.request.urlopen(url, timeout=20) as response:
-            assert response.status == 200 and response.read() == manifest_path.read_bytes(), (
-                'Published PDF manifest is unavailable or differs from this commit', url)
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                assert response.status == 200 and response.read() == manifest_path.read_bytes(), (
+                    'Published PDF manifest is unavailable or differs from this commit', url)
+        except urllib.error.HTTPError as exc:
+            print(f'::error title=PDF manifest HTTP {exc.code}::The live site does not serve /data/pdf-site-manifest.json', flush=True)
+            raise
+        except (AssertionError, urllib.error.URLError) as exc:
+            print(f'::error title=PDF manifest verification failed::{type(exc).__name__}: {exc}', flush=True)
+            raise
         totals['served_assets_checked'] += 1
     per_chapter = {}
     seen_banks = set()
