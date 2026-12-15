@@ -20,6 +20,20 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
+    # These are complete, PDF-compared stem panels. Their (a)–(f) labels
+    # identify structures referenced by the text-only answer rankings.
+    ('chemistry-alcohols-phenols-and-ethers-ex3', 'Q15_fig1.png'):
+        'Source-PDF stem reaction: (a) and (b) label the reaction steps, not answer choices.',
+    **{(stem, image): 'Source-PDF stem panel: lettered structures are not numbered answer choices.'
+       for stem, image in [
+           ('chemistry-classification-and-nomenclature-ex1', 'Q17_fig1.png'),
+           ('chemistry-classification-and-nomenclature-ex1', 'Q20_fig1.png'),
+           ('chemistry-classification-and-nomenclature-ex1', 'Q49_fig1.png'),
+           ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q5_fig1.png'),
+           ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q5_fig2.png'),
+           ('chemistry-reaction-mechanism-ex1', 'Q44_fig1.png'),
+           ('chemistry-reaction-mechanism-ex1', 'Q52_fig1.png'),
+       ]},
     ('chemistry-chemical-kinetics-ex3', 'Q6_fig1.png'):
         'Printed concentration labels (A) and (B) belong to the data table.',
     ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q19_fig1.png'):

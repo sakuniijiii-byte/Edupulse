@@ -31,6 +31,7 @@ for path in sorted((ROOT / 'data').glob('*-ex[123].json')):
             assert not extractor.CODE.search(text), (path.name, question['question_number'], text)
             assert not extractor.CHOICE_FOOTER.search(text), (path.name, question['question_number'], text)
             assert not extractor.SUBSECTION_FOOTER.search(text), (path.name, question['question_number'], text)
+            assert not re.search(r'\n\s*HYPERCONJUGATION\s*$', text), (path.name, question['question_number'], text)
         count += 1
 
 # Checked against the printed Chemical Bonding subsection boundary and the

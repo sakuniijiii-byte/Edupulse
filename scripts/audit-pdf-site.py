@@ -78,6 +78,8 @@ def audit(base_url=None):
                     image_name = lambda name: f'pdf-figures/{source_slug}-ex{exercise}-{name}'
                     assert question['img'] == [image_name(name) for name in source['figures'] or [] if name not in attached]
                     assert question['optionImages'] == [[image_name(name) for name in mapping.get(letter, [])] for letter in 'ABCD']
+                    assert question.get('figureLabels', []) == (source.get('figure_labels') or [])
+                    assert len(question.get('figureLabels', [])) <= len(question['img'])
                     for idx, option in enumerate(question['o']):
                         assert option.strip() or question['optionImages'][idx]
                     signatures = [(option.strip().casefold(), tuple(question['optionImages'][idx]))
@@ -114,7 +116,7 @@ def audit(base_url=None):
     actual_banks = {p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
     assert actual_banks == seen_banks and actual_images == seen_images
-    assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 782)
+    assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 761)
     assert len(per_chapter) == 17
     result = {'scope': '19 PDF source documents / 17 site chapters',
               'exercise_files': totals['exercise_files'], 'questions': totals['questions'],

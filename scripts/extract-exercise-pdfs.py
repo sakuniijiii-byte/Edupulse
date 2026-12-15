@@ -77,7 +77,7 @@ SUBSECTION_TITLES = (
     'PHYSICAL EQUILIBRIUM', 'PSEUDO FIRST ORDER REACTION /',
     'QUESTIONS BASED ON LIMITING REAGENT', 'R- OR M-EFFECT',
     'REACTION INTERMEDIATES', 'REDOX REACTIONS', 'RESOLUTION OF VECTOR',
-    'SPECTRUM AND SPECTRAL LINES', 'VALENCE BOND THEORY', 'VAPOUR PRESSURE',
+    'SPECTRUM AND SPECTRAL LINES', 'HYPERCONJUGATION', 'VALENCE BOND THEORY', 'VAPOUR PRESSURE',
     'WEAK FORCES', "WERNER'S THEORY & EAN",
 )
 SUBSECTION_FOOTER = re.compile(
@@ -134,6 +134,36 @@ MANUAL_FIGURES = {
  ('chemistry-haloalkanes-and-haloarenes',3,9): [(331,665,410,720)],
  ('chemistry-reaction-mechanism',1,10): [(332,590,473,628)],
  ('chemistry-reaction-mechanism',3,8): [(331,632,417,671)],
+}
+# Source-PDF visual review: these questions print letter-labelled compounds in
+# the stem, with text-only numbered answer choices. Do not assign those figures
+# to answers based on how close they happen to be to an option marker.
+STEM_ONLY_LABELLED_FIGURES = {
+ ('chemistry-classification-and-nomenclature',1,17),
+ ('chemistry-classification-and-nomenclature',1,20),
+ ('chemistry-classification-and-nomenclature',1,49),
+ ('chemistry-haloalkanes-and-haloarenes',1,16),
+ ('chemistry-haloalkanes-and-haloarenes',3,5),
+ ('chemistry-reaction-mechanism',1,44),
+ ('chemistry-reaction-mechanism',1,52),
+}
+# Individual bitmap fragments omit substituents or merge neighbouring molecules
+# for these source-verified diagrams. Crop the entire labelled structure panel
+# (not its question text or the numbered answers). Halo III Q5 continues at the
+# top of the next column on the same PDF page; keep (a,b) before (c,d).
+STEM_STRUCTURE_PANELS = {
+ # Alcohols III Q15: the reaction occupies the stem; four separate product
+ # pairs occupy answer rows. Each crop preserves its complete formula and Br.
+ ('chemistry-alcohols-phenols-and-ethers',3,15): [
+     (0, (63, 169.5, 280, 257)), (0, (90, 271, 285, 325)),
+     (0, (90, 327, 285, 382)), (0, (90, 382, 285, 436)),
+     (0, (90, 438, 285, 495))],
+ ('chemistry-classification-and-nomenclature',1,17): [(0, (62, 494, 270, 594))],
+ ('chemistry-classification-and-nomenclature',1,20): [(0, (330, 203, 550, 243))],
+ ('chemistry-classification-and-nomenclature',1,49): [(0, (62, 354, 267, 468))],
+ ('chemistry-haloalkanes-and-haloarenes',3,5): [(0, (61, 718, 269, 773)), (0, (306, 98, 549, 176))],
+ ('chemistry-reaction-mechanism',1,44): [(0, (326, 641, 548, 697))],
+ ('chemistry-reaction-mechanism',1,52): [(0, (327, 675, 557, 723))],
 }
 STEM_ONLY_MANUAL_FIGURES = {
  ('chemistry-classification-and-nomenclature', 2, 13),
@@ -290,6 +320,8 @@ VISUAL_CHOICE_ROWS = {
 CROP_OVERRIDES = {
     ('chemistry-haloalkanes-and-haloarenes', 2, 17, 2): (345.3, 151, 426, 187),
     ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
+    # Haloalkanes I Q16 (d): the narrow auto-bitmap crops off both methyl groups.
+    ('chemistry-haloalkanes-and-haloarenes', 1, 16, 3): (204.8, 310.5, 277.2, 370.2),
 }
 
 
@@ -688,6 +720,17 @@ def extract(path):
                 ('chemistry-coordination-compounds',3,7): 'Which of the following is considered to be an anticancer species?',
                 ('chemistry-coordination-compounds',3,61): 'Red precipitate is obtained when ethanol solution of dimethylglyoxime is added to ammoniacal Ni(II). Which of the following statements is not true?',
                 ('chemistry-haloalkanes-and-haloarenes',3,19): 'Which of the following statements is correct for the $\\mathrm{S_N2}$ mechanism shown below?',
+                # Printed Q16 has three separately drawn structures, (b)–(d).
+                # Their detached substituent text is not sentence text in the stem.
+                ('chemistry-haloalkanes-and-haloarenes',1,16): ('Arrange the following compounds in decreasing '
+                    'order of reactivity in $\\mathrm{S_N1}$ reaction :-\n(a) Ph–$\\mathrm{CH}_2$–Cl'),
+                ('chemistry-classification-and-nomenclature',1,17): 'Which of the following are tertiary radicals :–',
+                ('chemistry-classification-and-nomenclature',1,20): 'Which of the following are secondary radicals :–',
+                ('chemistry-classification-and-nomenclature',1,49): 'Which is hetero alicyclic ? Correct choice is :',
+                ('chemistry-reaction-mechanism',1,44): 'Four structures are given in (a) to (d). Examine them and select the aromatic structures.',
+                ('chemistry-reaction-mechanism',1,52): 'Arrange the following in their acidic strength order.',
+                ('chemistry-haloalkanes-and-haloarenes',3,5): 'Arrange the following compounds in increasing order of reactivity towards aromatic nucleophilic substitution reaction.',
+                ('chemistry-alcohols-phenols-and-ethers',3,15): 'In the following reactions, the major products (A) and (C) are respectively:',
                 ('chemistry-reaction-mechanism',2,22): 'For the compounds (P) and (Q) shown below, which statement is correct?',
                 ('chemistry-amines',3,38): 'In the reaction shown below, reagent A is:',
                 ('chemistry-atomic-structure',1,71): 'Four lowest energy levels of the H atom are shown in the figure. The number of emission lines could be:',
@@ -819,8 +862,15 @@ def extract(path):
                         for index,label in enumerate('ABCD')}
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15):
+                # The complete source formula for each answer is in its own PNG.
+                # Duplicating sorted-PDF text here would interleave substituents.
+                opts = {label: '' for label in 'ABCD'}
             if opts:
                 last = SUBSECTION_FOOTER.sub('', CHOICE_FOOTER.sub('', opts['D']))
+                # This subsection starts directly after the final choice on the
+                # same PDF page, without the blank line used by other headings.
+                last = re.sub(r'\n\s*HYPERCONJUGATION\s*$', '', last)
                 opts['D'] = re.sub(r'\n\s*\(\s*(?:[1-4])?\s*$', '', last).strip()
             figure_names = []
             figure_locations = []
@@ -870,6 +920,9 @@ def extract(path):
                 (other_pi, other_box, figure_rects(doc[other_pi], other_box))
                 for other_pi, other_box in continuations[i]
             ]
+            if (slug, sec, num) in STEM_STRUCTURE_PANELS:
+                parts = [(pi + page_offset, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for page_offset, bounds in STEM_STRUCTURE_PANELS[slug, sec, num]]
             for figure_pi, figure_box, part_regions in parts:
                 for r in part_regions:
                     name = f'Q{num}_fig{len(figure_names)+1}.png'
@@ -880,7 +933,7 @@ def extract(path):
                     figure_names.append(name)
                     figure_locations.append((name, r, figure_pi, figure_box))
             option_figures = {}
-            if opts and figure_locations and (slug, sec, num) not in STEM_ONLY_MANUAL_FIGURES:
+            if opts and figure_locations and (slug, sec, num) not in (STEM_ONLY_MANUAL_FIGURES | STEM_ONLY_LABELLED_FIGURES):
                 for name, rect, figure_pi, figure_box in figure_locations:
                     words = doc[figure_pi].get_text('words', clip=figure_box)
                     marks = [w for w in words if re.fullmatch(r'\([1-4]\)', w[4])]
@@ -893,6 +946,9 @@ def extract(path):
                     if candidates:
                         label = min(candidates)[1]
                         option_figures.setdefault(label, []).append(name)
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15):
+                assert len(figure_names) == 5
+                option_figures = {label: [figure_names[j+1]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-coordination-compounds',3,7):
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',2,12):
@@ -903,6 +959,8 @@ def extract(path):
                  'question_text': stem, 'source_transcription': raw,
                  'has_figure': bool(figure_names),
                  'figures': figure_names or None, 'options': opts,
+                 **({'figure_labels': ['(b)', '(c)', '(d)']}
+                    if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes',1,16) else {}),
                  'option_figures': option_figures or None,
                  'correct_answer': keys.get(sec, {}).get(num)}
             questions.append(q)

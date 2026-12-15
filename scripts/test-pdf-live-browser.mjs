@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
+async function main() {
 const root = path.resolve(import.meta.dirname, '..');
 const requireBrowser = createRequire(path.join(root, '.cache/pdf-browser/entry.cjs'));
 const { chromium } = requireBrowser('playwright-core');
@@ -20,12 +21,12 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
   return { slug, subject, chapter, questions: banks.flatMap(b => b.questions.map(q => ({
     id: q.id, text: q.q.trim(), options: q.o.map(x => x.trim()),
     correct: q.a - 1, acceptedCorrect: q.acceptedCorrect,
-    images: q.img, optionImages: q.optionImages,
+    images: q.img, optionImages: q.optionImages, figureLabels: q.figureLabels || [],
   }))) };
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks the 840 data files. Check that this host also serves
+// The asset audit checks the 819 data files. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -62,15 +63,22 @@ try {
             || live.correct !== original.correct
             || JSON.stringify(live.acceptedCorrect) !== JSON.stringify(original.acceptedCorrect)
             || JSON.stringify(live.img) !== JSON.stringify(original.images)
-            || JSON.stringify(live.optionImages) !== JSON.stringify(original.optionImages))
+            || JSON.stringify(live.optionImages) !== JSON.stringify(original.optionImages)
+            || JSON.stringify(live.figureLabels) !== JSON.stringify(original.figureLabels))
           issues.push(`normalized mismatch ${original.id}`);
       }
-      checks.push({ slug, expected: questions.length, actual: found.length, issues: issues.slice(0, 10) });
+      checks.push({ slug, expected: questions.length, actual: found.length, issues: issues.slice(0, 10),
+        rawCount: raw.length, normalizedCount: normalized.length,
+        sources: [...new Set(normalized.map(q => q.source))].slice(0, 12),
+        rawSample: raw[0] ? { id: raw[0].id, source: raw[0].source } : null });
     }
     return { checks, bankIssues: EP_BANK_ISSUES.filter(x => x.includes('allen-pdf-')),
+      diagnostics: EP_DIAGNOSTICS,
+      manifestCount: Object.keys(await epPdfManifest()).length,
       failedFiles: EP_DIAGNOSTICS.failedQuestionFiles.filter(x => JSON.stringify(x).includes('allen-pdf-')) };
   }, expected);
-  for (const chapter of results.checks) assert.deepEqual(chapter.issues, [], `${chapter.slug}: ${chapter.issues.join('; ')}`);
+  for (const chapter of results.checks) if (chapter.issues.length) throw new Error(
+    `${chapter.slug}: ${JSON.stringify({ count: chapter.rawCount, normalized: chapter.normalizedCount, sources: chapter.sources, rawSample: chapter.rawSample, manifestCount: results.manifestCount, diagnostics: results.diagnostics, failedFiles: results.failedFiles }).slice(0, 1050)}`);
   assert.deepEqual(results.bankIssues, []);
   assert.deepEqual(results.failedFiles, []);
   assert.equal(results.checks.reduce((sum, ch) => sum + ch.actual, 0), 2642);
@@ -80,7 +88,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 782);
+  assert.equal(refs.length, 761);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -98,23 +106,37 @@ try {
 
   // Start practice through the real setup pathway, then render both a stem
   // diagram and a choice diagram to confirm the on-screen image references.
-  const renderExample = async ({ subject, chapter }, withOptionImage) => {
+  const renderExample = async ({ subject, chapter }, withOptionImage, targetId = '') => {
     await page.evaluate(({ subject, chapter }) => openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true), { subject, chapter });
     await page.locator('#modalContentSlot [data-value="all"]').click();
     await page.evaluate(({ subject, chapter }) => startConfiguredPractice(subject, chapter), { subject, chapter });
-    const sample = await page.evaluate(option => {
-      const index = quizState.questions.findIndex(q => option
+    const sample = await page.evaluate(({ option, targetId }) => {
+      const index = quizState.questions.findIndex(q => targetId ? q.id === targetId : option
         ? q.optionImages?.some(group => group.length)
         : (Array.isArray(q.img) ? q.img.length : !!q.img));
       if (index < 0) return null;
       quizState.currentIndex = index;
       renderPracticeQuiz();
       return { id: quizState.questions[index].id,
+        stemImages: quizState.questions[index].img || [],
+        optionImages: quizState.questions[index].optionImages.flat(),
         images: [...(quizState.questions[index].img || []), ...quizState.questions[index].optionImages.flat()] };
-    }, withOptionImage);
+    }, { option: withOptionImage, targetId });
     assert(sample, `No ${withOptionImage ? 'option' : 'stem'} image in ${chapter}`);
     const displayed = await page.locator('img[data-ref]').evaluateAll(images => images.map(el => el.getAttribute('data-ref')));
     for (const ref of sample.images) assert(displayed.includes(ref), `${sample.id} not displaying ${ref}`);
+    if (targetId === 'chemistry-alcohols-phenols-and-ethers-ex3-q15') {
+      assert.equal(sample.stemImages.length, 1, 'Alcohols Q15 must show its complete reaction in the stem');
+      assert.equal(sample.optionImages.length, 4, 'Alcohols Q15 must show four distinct complete product pairs in answer cards');
+      const counts = await page.locator('.ep-opt-img').count();
+      assert.equal(counts, 4, 'All four Alcohols Q15 product pairs must render in their answer cards');
+    }
+    if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
+      assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
+      assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
+      const labels = await page.locator('.ep-figs figure figcaption b').allTextContents();
+      assert.deepEqual(labels, ['(b)', '(c)', '(d)'], 'Q16 figure captions must match PDF compounds');
+    }
     await page.waitForFunction(names => names.every(ref => {
       const image = [...document.querySelectorAll('img[data-ref]')].find(x => x.getAttribute('data-ref') === ref);
       return image && image.complete && image.naturalWidth > 0;
@@ -123,8 +145,22 @@ try {
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
+    'chemistry-haloalkanes-and-haloarenes-ex1-q16');
+  await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
+    'chemistry-alcohols-phenols-and-ethers-ex3-q15');
   await context.close();
 } finally {
   await browser.close();
 }
 console.log('PASS live browser acceptance (PDF text/crop source-proofreading remains separate)');
+}
+
+main().catch(error => {
+  console.error(error);
+  // GitHub's check-run annotations remain accessible when its archived job logs
+  // are unavailable, so preserve the failing assertion without hiding the exit.
+  const message = String(error?.message || error).replace(/\s+/g, ' ').slice(0, 1200);
+  console.log(`::error title=Live PDF browser audit failed::${message}`);
+  process.exitCode = 1;
+});
