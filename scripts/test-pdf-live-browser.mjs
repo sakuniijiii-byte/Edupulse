@@ -66,12 +66,18 @@ try {
             || JSON.stringify(live.optionImages) !== JSON.stringify(original.optionImages))
           issues.push(`normalized mismatch ${original.id}`);
       }
-      checks.push({ slug, expected: questions.length, actual: found.length, issues: issues.slice(0, 10) });
+      checks.push({ slug, expected: questions.length, actual: found.length, issues: issues.slice(0, 10),
+        rawCount: raw.length, normalizedCount: normalized.length,
+        sources: [...new Set(normalized.map(q => q.source))].slice(0, 12),
+        rawSample: raw[0] ? { id: raw[0].id, source: raw[0].source } : null });
     }
     return { checks, bankIssues: EP_BANK_ISSUES.filter(x => x.includes('allen-pdf-')),
+      diagnostics: EP_DIAGNOSTICS,
+      manifestCount: Object.keys(await epPdfManifest()).length,
       failedFiles: EP_DIAGNOSTICS.failedQuestionFiles.filter(x => JSON.stringify(x).includes('allen-pdf-')) };
   }, expected);
-  for (const chapter of results.checks) assert.deepEqual(chapter.issues, [], `${chapter.slug}: ${chapter.issues.join('; ')}`);
+  for (const chapter of results.checks) if (chapter.issues.length) throw new Error(
+    `${chapter.slug}: ${JSON.stringify({ count: chapter.rawCount, normalized: chapter.normalizedCount, sources: chapter.sources, rawSample: chapter.rawSample, manifestCount: results.manifestCount, diagnostics: results.diagnostics, failedFiles: results.failedFiles }).slice(0, 1050)}`);
   assert.deepEqual(results.bankIssues, []);
   assert.deepEqual(results.failedFiles, []);
   assert.equal(results.checks.reduce((sum, ch) => sum + ch.actual, 0), 2642);
