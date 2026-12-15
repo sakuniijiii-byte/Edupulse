@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
+async function main() {
 const root = path.resolve(import.meta.dirname, '..');
 const requireBrowser = createRequire(path.join(root, '.cache/pdf-browser/entry.cjs'));
 const { chromium } = requireBrowser('playwright-core');
@@ -128,3 +129,13 @@ try {
   await browser.close();
 }
 console.log('PASS live browser acceptance (PDF text/crop source-proofreading remains separate)');
+}
+
+main().catch(error => {
+  console.error(error);
+  // GitHub's check-run annotations remain accessible when its archived job logs
+  // are unavailable, so preserve the failing assertion without hiding the exit.
+  const message = String(error?.message || error).replace(/\s+/g, ' ').slice(0, 1200);
+  console.log(`::error title=Live PDF browser audit failed::${message}`);
+  process.exitCode = 1;
+});
