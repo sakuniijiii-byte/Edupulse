@@ -83,6 +83,8 @@ from pdf_bonding_i_page9_overrides import BONDING_I_PAGE9, BONDING_I_PAGE9_PRINT
 from pdf_bonding_ii_page10_overrides import BONDING_II_PAGE10, BONDING_II_PAGE10_PRINTED_KEYS
 from pdf_bonding_ii_page11_overrides import (BONDING_II_PAGE11, BONDING_II_PAGE11_PRINTED_KEYS,
                                             BONDING_II_PAGE11_TABLES)
+from pdf_bonding_ii_page12_overrides import (BONDING_II_PAGE12, BONDING_II_PAGE12_PRINTED_KEYS,
+                                            BONDING_II_Q34_TABLE)
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1376,6 +1378,10 @@ def extract(path):
                 assert pi + 1 == 11 and keys[sec][num] == BONDING_II_PAGE11_PRINTED_KEYS[num]
                 stem, source_options = BONDING_II_PAGE11[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE12:
+                assert pi + 1 == 12 and keys[sec][num] == BONDING_II_PAGE12_PRINTED_KEYS[num-23]
+                stem, source_options = BONDING_II_PAGE12[num]
+                opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
                 assert pi + 1 == source_page and keys[sec][num] == printed_key
@@ -1498,6 +1504,11 @@ def extract(path):
                 # matching columns; leave the four code choices as text.
                 panel = pymupdf.Rect(BONDING_II_PAGE11_TABLES[num])
                 parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-chemical-bonding', 2, 34):
+                # Preserve both printed columns and their code header in the
+                # stem; the four rankings below remain separate text choices.
+                panel = pymupdf.Rect(BONDING_II_Q34_TABLE)
+                parts = [(pi, panel, [panel])]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -1549,6 +1560,9 @@ def extract(path):
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 assert len(figure_names) == 1
                 option_figures = {}  # labelled matching tables precede the code answers
+            if (slug, sec, num) == ('chemistry-chemical-bonding', 2, 34):
+                assert len(figure_names) == 1
+                option_figures = {}  # both columns belong to the stem, not an answer
             if (slug, sec, num) == ('chemistry-atomic-structure',2,13):
                 assert len(figure_names) == 1
                 option_figures = {'C': [figure_names[0]]}
