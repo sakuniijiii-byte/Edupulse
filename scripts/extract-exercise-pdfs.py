@@ -68,6 +68,8 @@ from pdf_ionic_ii_page12_overrides import IONIC_II_PAGE12, IONIC_II_PAGE12_PRINT
 from pdf_ionic_ii_page13_overrides import IONIC_II_PAGE13, IONIC_II_PAGE13_PRINTED_KEYS
 from pdf_ionic_ii_page14_overrides import IONIC_II_PAGE14, IONIC_II_PAGE14_PRINTED_KEYS
 from pdf_ionic_iii_page15_overrides import IONIC_III_PAGE15, IONIC_III_PAGE15_PRINTED_KEYS
+from pdf_ionic_iii_page16_overrides import IONIC_III_PAGE16, IONIC_III_PAGE16_PRINTED_KEYS
+from pdf_ionic_iii_page17_overrides import IONIC_III_PAGE17, IONIC_III_PAGE17_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1241,6 +1243,14 @@ def extract(path):
             if slug == 'chemistry-ionic-equilibrium' and sec == 3 and num in IONIC_III_PAGE15:
                 assert pi + 1 == 15 and keys[sec][num] == IONIC_III_PAGE15_PRINTED_KEYS[num-1]
                 stem, source_options = IONIC_III_PAGE15[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-ionic-equilibrium' and sec == 3 and num in IONIC_III_PAGE16:
+                assert pi + 1 == 16 and keys[sec][num] == IONIC_III_PAGE16_PRINTED_KEYS[num-14]
+                stem, source_options = IONIC_III_PAGE16[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-ionic-equilibrium' and sec == 3 and num in IONIC_III_PAGE17:
+                assert pi + 1 == 17 and keys[sec][num] == IONIC_III_PAGE17_PRINTED_KEYS[num-28]
+                stem, source_options = IONIC_III_PAGE17[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-equilibrium' and sec == 3 and num in EQUILIBRIUM_III_PAGE17:
                 assert pi + 1 == 17 and keys[sec][num] == EQUILIBRIUM_III_PAGE17_PRINTED_KEYS[num-55]

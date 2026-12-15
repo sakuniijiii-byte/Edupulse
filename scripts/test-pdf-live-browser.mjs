@@ -253,6 +253,34 @@ try {
         `${targetId}: all four source-checked solubility powers must typeset`);
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q14', 'q23'].some(n => targetId === `chemistry-ionic-equilibrium-ex3-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed solubility-product choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q23') {
+      assert.equal(await page.locator('#epq-ops .sqrt').count(), 3,
+        'Q23 must render one square root and two fourth roots');
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q17') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 7,
+        'Q17 must typeset the printed AgIO3 equilibrium, Ksp and concentration');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q30') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Q30 must retain all four printed indicator concentration ratios');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q32') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 8,
+        'Q32 must typeset four acid/base pairs with the printed ionic charges');
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex3-q35') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Q35 choice C must preserve the printed reciprocal of Ka1');
+    }
     if (targetId === 'chemistry-ionic-equilibrium-ex3-q11') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 3,
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
@@ -301,7 +329,10 @@ try {
                     'chemistry-ionic-equilibrium-ex2-q10', 'chemistry-ionic-equilibrium-ex2-q15',
                     'chemistry-ionic-equilibrium-ex2-q20', 'chemistry-ionic-equilibrium-ex2-q24',
                     'chemistry-ionic-equilibrium-ex2-q27', 'chemistry-ionic-equilibrium-ex3-q8',
-                    'chemistry-ionic-equilibrium-ex3-q11', 'chemistry-ionic-equilibrium-ex3-q12'])
+                    'chemistry-ionic-equilibrium-ex3-q11', 'chemistry-ionic-equilibrium-ex3-q12',
+                    'chemistry-ionic-equilibrium-ex3-q14', 'chemistry-ionic-equilibrium-ex3-q17',
+                    'chemistry-ionic-equilibrium-ex3-q23', 'chemistry-ionic-equilibrium-ex3-q30',
+                    'chemistry-ionic-equilibrium-ex3-q32', 'chemistry-ionic-equilibrium-ex3-q35'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
