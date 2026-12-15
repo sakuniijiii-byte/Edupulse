@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
 from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
+from pdf_atomic_ii_page12_overrides import ATOMIC_II_PAGE12, ATOMIC_II_PAGE12_PRINTED_KEYS
+from pdf_atomic_ii_page13_overrides import ATOMIC_II_PAGE13, ATOMIC_II_PAGE13_PRINTED_KEYS
+from pdf_atomic_ii_page14_overrides import ATOMIC_II_PAGE14, ATOMIC_II_PAGE14_PRINTED_KEYS
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -195,6 +198,9 @@ STEM_STRUCTURE_PANELS = {
      (0, (63, 169.5, 280, 257)), (0, (90, 271, 285, 325)),
      (0, (90, 327, 285, 382)), (0, (90, 382, 285, 436)),
      (0, (90, 438, 285, 495))],
+ # Exercise II p.13 Q13: the five printed orbital boxes belong together in
+ # choice C. Automatic vector components each clip a different atom/arrow.
+ ('chemistry-atomic-structure',2,13): [(0, (96, 186, 240, 225))],
  ('chemistry-classification-and-nomenclature',1,17): [(0, (62, 494, 270, 594))],
  ('chemistry-classification-and-nomenclature',1,20): [(0, (330, 203, 550, 243))],
  ('chemistry-classification-and-nomenclature',1,49): [(0, (62, 354, 267, 468))],
@@ -1078,6 +1084,18 @@ def extract(path):
                 stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE12:
+                assert pi + 1 == 12 and keys[sec][num] == ATOMIC_II_PAGE12_PRINTED_KEYS[num-1]
+                stem, source_options = ATOMIC_II_PAGE12[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE13:
+                assert pi + 1 == 13 and keys[sec][num] == ATOMIC_II_PAGE13_PRINTED_KEYS[num-13]
+                stem, source_options = ATOMIC_II_PAGE13[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE14:
+                assert pi + 1 == 14 and keys[sec][num] == ATOMIC_II_PAGE14_PRINTED_KEYS[num-24]
+                stem, source_options = ATOMIC_II_PAGE14[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 1:
                 atomic_override = (ATOMIC_SOURCE_OVERRIDES.get(num)
                                    or ATOMIC_QUANTUM_OVERRIDES.get(num))
@@ -1263,6 +1281,9 @@ def extract(path):
                 # by proximity to a PDF word block or image component.
                 option_figures = {label: [figure_names[index - 1]]
                                   for label, index in ALCOHOLS_III_OPTION_IMAGES.get(num, {}).items()}
+            if (slug, sec, num) == ('chemistry-atomic-structure',2,13):
+                assert len(figure_names) == 1
+                option_figures = {'C': [figure_names[0]]}
             if (slug, sec, num) == ('chemistry-coordination-compounds',3,7):
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',2,12):
