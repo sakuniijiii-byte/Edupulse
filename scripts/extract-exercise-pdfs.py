@@ -23,6 +23,7 @@ from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
+from pdf_kinetics_source_overrides import KINETICS_REVIEWED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -1063,6 +1064,10 @@ def extract(path):
                 stem, source_options = ATOMIC_SOURCE_OVERRIDES[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-kinetics' and (sec, num) in KINETICS_REVIEWED:
+                stem, source_options, printed_key, source_page = KINETICS_REVIEWED[sec, num]
+                assert keys[sec][num] == printed_key and pi + 1 == source_page
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
