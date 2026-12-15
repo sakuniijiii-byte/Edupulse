@@ -31,6 +31,10 @@ REVIEWED = {
            ('chemistry-reaction-mechanism-ex1', 21, 4),
            ('chemistry-alcohols-phenols-and-ethers-ex1', 32, 4),
            ('chemistry-amines-ex3', 26, 5),
+           ('chemistry-amines-ex3', 12, 4),
+           ('chemistry-reaction-mechanism-ex1', 29, 4),
+           ('chemistry-reaction-mechanism-ex1', 54, 4),
+           ('chemistry-amines-ex3', 14, 4),
        ] for i in range(1, count + 1)},
     # These are complete, PDF-compared stem panels. Their (a)–(f) labels
     # identify structures referenced by the text-only answer rankings.
