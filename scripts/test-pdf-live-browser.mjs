@@ -149,10 +149,16 @@ try {
         'All four Q18 carbocation charges must typeset rather than display raw TeX');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
-    if (['q25', 'q30', 'q32', 'q38', 'q44'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
-      assert.equal(await page.locator('#epq-ops .katex').count(), targetId.endsWith('q30') ? 3 : 4,
+    if (['q25', 'q30', 'q32', 'q38', 'q44', 'q58'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(),
+        ['q30', 'q58'].some(n => targetId.endsWith(n)) ? 3 : 4,
         'Ionic Equilibrium source-checked formulas and ionic powers must typeset');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q56') {
+      assert.equal(await page.locator('.katex .mtable').count(), 1,
+        'Q56 three-row solubility product table must typeset as aligned columns');
+      assert.equal(await page.locator('.ep-math-raw, .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
@@ -182,7 +188,8 @@ try {
     'chemistry-reaction-mechanism-ex2-q18');
   for (const id of ['chemistry-ionic-equilibrium-ex1-q25', 'chemistry-ionic-equilibrium-ex1-q30',
                     'chemistry-ionic-equilibrium-ex1-q32', 'chemistry-ionic-equilibrium-ex1-q38',
-                    'chemistry-ionic-equilibrium-ex1-q44'])
+                    'chemistry-ionic-equilibrium-ex1-q44', 'chemistry-ionic-equilibrium-ex1-q56',
+                    'chemistry-ionic-equilibrium-ex1-q58'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
