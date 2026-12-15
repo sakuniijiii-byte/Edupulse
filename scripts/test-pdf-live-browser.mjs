@@ -213,6 +213,21 @@ try {
         'Q130 choice C must retain its printed half-mole H2 coefficient');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q136') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Q136 must display four typeset printed species');
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q138') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
+        'Q138 must typeset its reaction and the two named Bronsted bases');
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q140') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Q140 must retain both charged proton symbols');
+    }
+    if (['q136', 'q138', 'q140'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q16 answer rankings must not contain compound diagrams');
@@ -249,7 +264,9 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q105', 'chemistry-ionic-equilibrium-ex1-q113',
                     'chemistry-ionic-equilibrium-ex1-q114', 'chemistry-ionic-equilibrium-ex1-q116',
                     'chemistry-ionic-equilibrium-ex1-q117', 'chemistry-ionic-equilibrium-ex1-q118',
-                    'chemistry-ionic-equilibrium-ex1-q126', 'chemistry-ionic-equilibrium-ex1-q130'])
+                    'chemistry-ionic-equilibrium-ex1-q126', 'chemistry-ionic-equilibrium-ex1-q130',
+                    'chemistry-ionic-equilibrium-ex1-q136', 'chemistry-ionic-equilibrium-ex1-q138',
+                    'chemistry-ionic-equilibrium-ex1-q140'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
