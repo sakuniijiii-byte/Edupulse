@@ -1,0 +1,41 @@
+"""Chemical Bonding Exercise I PDF p.9 Q107–115 and same-page key grid."""
+BONDING_I_PAGE9 = {
+    107: (r'The electronic configuration of metal M is $1s^2\ 2s^2\ 2p^6\ 3s^1$. '
+          'The formula of its oxide will be :',
+          [r'$\mathrm{MO}$', r'$\mathrm{M_2O}$',
+           r'$\mathrm{M_2O_3}$', r'$\mathrm{MO_2}$']),
+    108: ('Which of the following does not show electrical conduction ?',
+          ['diamond', 'graphite', 'sodium chloride (fused)', 'potassium']),
+    109: ('The most covalent halide is:-',
+          [r'$\mathrm{AlF_3}$', r'$\mathrm{AlCl_3}$',
+           r'$\mathrm{AlBr_3}$', r'$\mathrm{AlI_3}$']),
+    110: ('Ionic potential (φ) of electropositive element will be highest '
+          'in which of the following compound:-',
+          ['CsCl', r'$\mathrm{MgCl_2}$', r'$\mathrm{AlF_3}$', r'$\mathrm{SF_6}$']),
+    111: ('LiCl is soluble in organic solvent while NaCl is not because :-',
+          ['Lattice energy of NaCl is less than that of LiCl',
+           'Ionisation potential of Li is more than that of Na',
+           r'$\mathrm{Li}^{+}$ has more hydration energy than $\mathrm{Na}^{+}$ ion',
+           'LiCl has more covalent character than that NaCl']),
+    112: ('Correct order of covalent character of alkaline earth metal chloride in',
+          [r'$\mathrm{BeCl_2}<\mathrm{MgCl_2}<\mathrm{CaCl_2}<\mathrm{SrCl_2}$',
+           r'$\mathrm{BeCl_2}<\mathrm{CaCl_2}<\mathrm{SrCl_2}<\mathrm{MgCl_2}$',
+           r'$\mathrm{BeCl_2}>\mathrm{MgCl_2}>\mathrm{CaCl_2}>\mathrm{SrCl_2}$',
+           r'$\mathrm{SrCl_2}>\mathrm{BeCl_2}>\mathrm{CaCl_2}>\mathrm{MgCl_2}$']),
+    113: (r'$\mathrm{CCl_4}$ is more covalent than LiCl because :',
+          [r'There is more polarization of Cl in $\mathrm{CCl_4}$',
+           'There is more polarization of Cl in LiCl',
+           r'$\mathrm{CCl_4}$ has more weight', 'None of above']),
+    114: ('The correct order of decreasing polarisable ions is:',
+          [r'$\mathrm{Cl}^{-},\ \mathrm{Br}^{-},\ \mathrm{I}^{-},\ \mathrm{F}^{-}$',
+           r'$\mathrm{F}^{-},\ \mathrm{I}^{-},\ \mathrm{Br}^{-},\ \mathrm{Cl}^{-}$',
+           r'$\mathrm{F}^{-},\ \mathrm{Cl}^{-},\ \mathrm{Br}^{-},\ \mathrm{I}^{-}$',
+           r'$\mathrm{I}^{-},\ \mathrm{Br}^{-},\ \mathrm{Cl}^{-},\ \mathrm{F}^{-}$']),
+    115: (r'Ionic conductances of hydrated $\mathrm{M}^{+}$ ions are in the order –',
+          [r'$\mathrm{Li}^{+}(aq)>\mathrm{Na}^{+}(aq)>\mathrm{K}^{+}(aq)>\mathrm{Rb}^{+}(aq)>\mathrm{Cs}^{+}(aq)$',
+           r'$\mathrm{Li}^{+}(aq)>\mathrm{Na}^{+}(aq)<\mathrm{K}^{+}(aq)<\mathrm{Rb}^{+}(aq)<\mathrm{Cs}^{+}(aq)$',
+           r'$\mathrm{Li}^{+}(aq)>\mathrm{Na}^{+}(aq)>\mathrm{K}^{+}(aq)>\mathrm{Rb}^{+}(aq)<\mathrm{Cs}^{+}(aq)$',
+           r'$\mathrm{Li}^{+}(aq)<\mathrm{Na}^{+}(aq)<\mathrm{K}^{+}(aq)<\mathrm{Rb}^{+}(aq)<\mathrm{Cs}^{+}(aq)$']),
+}
+BONDING_I_PAGE9_PRINTED_KEYS = ''.join('ABCD'[n-1] for n in
+    (2, 1, 4, 4, 4, 3, 1, 4, 4))

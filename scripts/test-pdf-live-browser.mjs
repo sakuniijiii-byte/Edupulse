@@ -327,6 +327,16 @@ try {
       assert.equal(await page.locator('.ep-opt-img').count(), 4,
         'Q89 must display exactly one hydrogen-bond drawing in each answer card');
     }
+    if (['q99', 'q100', 'q114', 'q115'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        `${targetId}: all four printed ionic answer choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q107') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Q107 must preserve the four distinct oxide subscripts');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Bonding Q30 must render all four printed orbital lists with x/y/z indices');
@@ -387,7 +397,7 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
-  for (const n of [16, 23, 24, 30, 35, 38, 74, 76, 80, 81, 82])
+  for (const n of [16, 23, 24, 30, 35, 38, 74, 76, 80, 81, 82, 99, 100, 107, 114, 115])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), true,
