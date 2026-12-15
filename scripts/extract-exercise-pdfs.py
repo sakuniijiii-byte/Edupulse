@@ -21,6 +21,8 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
+from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
+                                                ALCOHOLS_III_OPTION_IMAGES)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -1061,6 +1063,10 @@ def extract(path):
                 stem, source_options = ATOMIC_SOURCE_OVERRIDES[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
+                stem, source_options = ALCOHOLS_III_TEXT[num]
+                if source_options is not None:
+                    opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) == ('chemistry-amines', 1, 36):
                 # PDF p.5: the custom triple-bond glyph becomes a stray vector arrow.
                 opts['A'] = r'$\mathrm{Ph{-}N{\equiv}C}$ (Phenyl isocyanide)'
@@ -1156,6 +1162,16 @@ def extract(path):
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
+                # Printed exercise III pp. 11–13: use complete molecular/reaction
+                # panels instead of bitmap fragments and sorted substituent text.
+                if num in ALCOHOLS_III_PANELS:
+                    parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                             for bounds in ALCOHOLS_III_PANELS[num]]
+                elif num in (11, 13, 16):
+                    # These rows are fully represented in checked LaTeX; the
+                    # detected fragments duplicate or omit important symbols.
+                    parts = []
             for figure_pi, figure_box, part_regions in parts:
                 for r in part_regions:
                     name = f'Q{num}_fig{len(figure_names)+1}.png'
@@ -1183,6 +1199,11 @@ def extract(path):
                 assert len(figure_names) == (len(REACTION_ROW_PANELS[slug, sec, num]) if (slug, sec, num) in REACTION_ROW_PANELS else 5)
                 first_answer = 0 if len(figure_names) == 4 else 1
                 option_figures = {label: [figure_names[j+first_answer]] for j, label in enumerate('ABCD')}
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_PANELS:
+                # The answer panels are ordered by their *printed* row, not
+                # by proximity to a PDF word block or image component.
+                option_figures = {label: [figure_names[index - 1]]
+                                  for label, index in ALCOHOLS_III_OPTION_IMAGES.get(num, {}).items()}
             if (slug, sec, num) == ('chemistry-coordination-compounds',3,7):
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',2,12):
