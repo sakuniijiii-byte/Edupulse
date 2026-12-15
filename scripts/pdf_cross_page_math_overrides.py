@@ -10,11 +10,11 @@ CROSS_PAGE_REVIEWED = {
         16, 'C',
     ),
     ('chemistry-chemical-bonding', 2, 53): (
-        r'In $\mathrm{SiF_6^{2-}}$ and $\mathrm{SiCl_6^{2-}}$ which one is known and why?',
-        [r'$\mathrm{SiF_6^{2-}}$ because of small size of F',
-         r'$\mathrm{SiF_6^{2-}}$ because of large size of F',
-         r'$\mathrm{SiCl_6^{2-}}$ because of small size of Cl',
-         r'$\mathrm{SiCl_6^{2-}}$ because of large size of Cl'],
+        r'In $\mathrm{SiF_6}^{2-}$ and $\mathrm{SiCl_6}^{2-}$ which one is known and why?',
+        [r'$\mathrm{SiF_6}^{2-}$ because of small size of F',
+         r'$\mathrm{SiF_6}^{2-}$ because of large size of F',
+         r'$\mathrm{SiCl_6}^{2-}$ because of small size of Cl',
+         r'$\mathrm{SiCl_6}^{2-}$ because of large size of Cl'],
         14, 'A',
     ),
     ('chemistry-redox-reactions', 1, 33): (
