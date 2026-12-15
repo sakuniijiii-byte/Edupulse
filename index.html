@@ -4787,12 +4787,6 @@ async function loadRawBySlug(base, singleFileName) {
   const tagKeys = base.replace(/^(biology|chemistry|physics)-/, '');
   const names = await epDataIndex();
   let discovered = epDiscoverChapterFiles(base, names);
-  // The deployed manifest works even when GitHub's main-branch listing lags this deployment.
-  const pdfChapters = await epPdfManifest();
-  (pdfChapters[base] || []).forEach(entry => {
-    if (!discovered.some(item => item.file === entry.file))
-      discovered.push({ file: entry.file, source: entry.source, ex: entry.ex });
-  });
   // If GitHub's listing API is unavailable, keep old deployments working by probing
   // the standard legacy exercise names. No manifest is fetched or required.
   if (!names) {
@@ -4800,6 +4794,14 @@ async function loadRawBySlug(base, singleFileName) {
     Object.keys(EP_SOURCE_LABELS).filter(id => id !== LEGACY_SOURCE).forEach(id =>
       EX_IDS.forEach(ex => discovered.push({ file: `${base}-${id}-${ex}.json`, source: id, ex })));
   }
+  // Apply the deployed PDF manifest AFTER the legacy fallback. GitHub's listing
+  // can be rate-limited or unavailable; replacing the discovered array must not
+  // silently discard all 57 PDF banks from the live Practice page.
+  const pdfChapters = await epPdfManifest();
+  (pdfChapters[base] || []).forEach(entry => {
+    if (!discovered.some(item => item.file === entry.file))
+      discovered.push({ file: entry.file, source: entry.source, ex: entry.ex });
+  });
   // Curated sets are always probed directly, so a stale/capped GitHub listing can never hide them.
   ['recommended', 'miniqbank'].forEach(id => { const f = `${base}-${id}.json`; if (!discovered.some(d => d.file === f)) discovered.push({ file: f, source: id, ex: '' }); });
   const epTotal = discovered.length; let epDone = 0; if (window.epLoadProgress) window.epLoadProgress(0, epTotal);

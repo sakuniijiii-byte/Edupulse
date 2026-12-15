@@ -19,6 +19,7 @@ async function run(indexMode) {
   const fetchFromSite = async (input, options) => {
     const value = String(input);
     if (value.startsWith('https://api.github.com/')) {
+      if (indexMode === 'unavailable') return { ok: false, status: 403 };
       const rows = (indexMode === 'complete' ? names : []).map(name => ({ type: 'file', name }));
       return { ok: true, status: 200, json: async () => rows };
     }
@@ -64,3 +65,4 @@ async function run(indexMode) {
 }
 await run('complete');
 await run('stale');
+await run('unavailable');
