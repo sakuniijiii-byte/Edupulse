@@ -188,10 +188,19 @@ try {
         'Q87 options A–C must retain all five printed square roots');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
-    if (['q95', 'q97', 'q99', 'q105'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+    if (['q95', 'q97', 'q99', 'q105', 'q113', 'q114', 'q116'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
       assert(await page.locator('#epq-body .q .katex').count() > 0,
         `${targetId}: source-checked buffer powers and subscripts must typeset`);
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-ionic-equilibrium-ex1-q113') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 2,
+        'Q113 must retain both N/10 titration fractions');
+    }
+    if (['q114', 'q117'].some(n => targetId === `chemistry-ionic-equilibrium-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed ionic choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-haloalkanes-and-haloarenes-ex1-q16') {
       assert.equal(sample.stemImages.length, 3, 'Q16 must show all three compound diagrams in the stem');
@@ -226,7 +235,9 @@ try {
                     'chemistry-ionic-equilibrium-ex1-q76', 'chemistry-ionic-equilibrium-ex1-q78',
                     'chemistry-ionic-equilibrium-ex1-q87', 'chemistry-ionic-equilibrium-ex1-q95',
                     'chemistry-ionic-equilibrium-ex1-q97', 'chemistry-ionic-equilibrium-ex1-q99',
-                    'chemistry-ionic-equilibrium-ex1-q105'])
+                    'chemistry-ionic-equilibrium-ex1-q105', 'chemistry-ionic-equilibrium-ex1-q113',
+                    'chemistry-ionic-equilibrium-ex1-q114', 'chemistry-ionic-equilibrium-ex1-q116',
+                    'chemistry-ionic-equilibrium-ex1-q117'])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-and-ionic-equilibrium'), false, id);
   await context.close();
 } finally {
