@@ -58,12 +58,14 @@ try {
             try {
               quizState.currentIndex = start + n;
               renderPracticeQuiz();
-              const modal = document.getElementById('modalContentSlot');
-              const stem = modal?.querySelector('.quiz-stem');
-              const choices = [...(modal?.querySelectorAll('button[role="radio"]') || [])];
-              const root = modal?.querySelector('.quiz-session-layout');
+              // The current public Practice renderer mounts its #epq canvas
+              // directly in the modal (the legacy implementation used .quiz-session-layout).
+              const root = document.querySelector('#epq[data-m="practice"], .quiz-session-layout');
+              const modal = root || document.getElementById('modalContentSlot');
+              const stem = modal?.querySelector('#epq-body .q, .quiz-stem');
+              const choices = [...(modal?.querySelectorAll('#epq-ops .op, .select-none button[role="radio"]') || [])];
               if (!root || !stem || choices.length !== 4) {
-                problems.push(`${item.id}: stem/session/four answers not rendered`); continue;
+                problems.push(`${item.id}: stem/session/four answers not rendered; epq=${!!document.querySelector('#epq')}, root=${!!root}, stem=${!!stem}, choices=${choices.length}`); continue;
               }
               if (q.id !== item.id || q.question !== item.q.trim()
                   || JSON.stringify(q.options) !== JSON.stringify(item.o.map(x => x.trim())))
@@ -80,7 +82,7 @@ try {
               if (modal.querySelector('.katex-error, .ep-miss, .ep-opt-miss'))
                 problems.push(`${item.id}: visible math or missing-image error`);
               // Scroll vertically is intentional; losing text horizontally is not.
-              const panel = stem.closest('.select-none');
+              const panel = stem.closest('#epq-body, .select-none');
               if (panel && panel.scrollWidth > panel.clientWidth + 8)
                 problems.push(`${item.id}: question panel overflows horizontally by ${panel.scrollWidth - panel.clientWidth}px`);
               for (const el of [stem, ...choices]) if (el.scrollWidth > el.clientWidth + 12)

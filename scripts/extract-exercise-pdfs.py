@@ -165,6 +165,52 @@ STEM_STRUCTURE_PANELS = {
  ('chemistry-reaction-mechanism',1,44): [(0, (326, 641, 548, 697))],
  ('chemistry-reaction-mechanism',1,52): [(0, (327, 675, 557, 723))],
 }
+# PDF-checked whole reaction/answer rows. Automatic sorted text interleaves
+# substituents, charges, arrows and products across these layouts; vector
+# detection emits incomplete fragments. Clip INSIDE the answer-number gutter
+# (left edge 89/345), without neighbouring rows. Each row is one option image.
+# Coordinates are PDF points on the recorded question page.
+REACTION_ROW_PANELS = {
+ ('chemistry-haloalkanes-and-haloarenes',1,20): [
+     (345, 101, 554, 166), (345, 166, 554, 194),
+     (345, 193, 554, 213), (345, 213, 554, 278)],
+ ('chemistry-amines',2,23): [
+     (347, 347, 550, 432), (345, 432, 550, 506),
+     (345, 505, 550, 585), (345, 585, 550, 672),
+     (345, 672, 550, 751)],
+ ('chemistry-amines',3,30): [
+     (328, 113, 551, 190), (345, 193, 551, 245),
+     (345, 245, 551, 287), (345, 290, 551, 340),
+     (345, 340, 551, 402)],
+ ('chemistry-alcohols-phenols-and-ethers',2,15): [
+     (331, 106, 551, 163), (345, 168, 551, 222),
+     (345, 226, 551, 280), (345, 283, 551, 338),
+     (345, 342, 551, 396)],
+ ('chemistry-haloalkanes-and-haloarenes',3,12): [
+     (88, 263, 285, 309), (88, 309, 285, 355),
+     (88, 355, 285, 400), (88, 400, 285, 453)],
+ ('chemistry-reaction-mechanism',1,21): [
+     (345, 202, 429, 273), (459, 202, 550, 273),
+     (345, 273, 429, 345), (459, 273, 550, 345)],
+ ('chemistry-alcohols-phenols-and-ethers',1,32): [
+     (89, 579, 281, 635), (89, 635, 281, 679),
+     (89, 679, 281, 708), (89, 708, 281, 754)],
+ ('chemistry-amines',3,26): [
+     (65, 74, 278, 100), (89, 115, 246, 158),
+     (89, 159, 246, 196), (89, 198, 246, 216),
+     (89, 217, 246, 254)],
+}
+REACTION_ROW_STEMS = {
+ ('chemistry-haloalkanes-and-haloarenes',1,20): 'Which reaction gives elimination as a major product?',
+ ('chemistry-amines',2,23): 'The product formed from the following reaction sequence is',
+ ('chemistry-amines',3,30): 'In a reaction of aniline a coloured product C was obtained.',
+ ('chemistry-alcohols-phenols-and-ethers',2,15): 'The major products formed in the following reaction are',
+ ('chemistry-haloalkanes-and-haloarenes',3,12): 'Which of the following $\\mathrm{S}_\\mathrm{N}2$ reactions is the slowest?',
+ ('chemistry-reaction-mechanism',1,21): 'Most stable carbocation is :-',
+ ('chemistry-alcohols-phenols-and-ethers',1,32): 'Oxonium ion of ether has the structure :-',
+ ('chemistry-amines',3,26): "Product 'B' in the following reaction sequence is :-",
+}
+
 STEM_ONLY_MANUAL_FIGURES = {
  ('chemistry-classification-and-nomenclature', 2, 13),
  ('chemistry-atomic-structure', 1, 117),
@@ -779,6 +825,17 @@ def extract(path):
                 ('chemistry-purification-and-analysis',2,6): "Kjeldahl's method can be used to estimate nitrogen in which of the following compounds?",
             }
             stem = figure_stems.get((slug, sec, num), stem)
+            stem = REACTION_ROW_STEMS.get((slug, sec, num), stem)
+            if (slug, sec, num) == ('chemistry-reaction-mechanism',2,18):
+                # The four positive charges are printed above CH/CH2, not in
+                # the stem or after the previous choice (PDF page 10).
+                stem = 'The most stable carbocation, among the following is :-'
+                opts = {
+                    'A': r'$(\mathrm{CH}_3)_3\mathrm C-\overset{+}{\mathrm{CH}}-\mathrm{CH}_3$',
+                    'B': r'$\mathrm{CH}_3-\mathrm{CH}_2-\overset{+}{\mathrm{CH}}-\mathrm{CH}_2-\mathrm{CH}_3$',
+                    'C': r'$\mathrm{CH}_3-\overset{+}{\mathrm{CH}}-\mathrm{CH}_2-\mathrm{CH}_2-\mathrm{CH}_3$',
+                    'D': r'$\mathrm{CH}_3-\mathrm{CH}_2-\overset{+}{\mathrm{CH}_2}$',
+                }
             if slug == 'chemistry-atomic-structure' and sec == 3 and num == 33:
                 stem = ('For the azimuthal quantum number $(\\ell)$, the total number of '
                         'magnetic quantum number is given by :-')
@@ -876,9 +933,14 @@ def extract(path):
                 }
             if '$' not in stem: stem = latexize(stem)
             if opts: opts = {label: latexize(value) for label, value in opts.items()}
-            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15):
-                # The complete source formula for each answer is in its own PNG.
-                # Duplicating sorted-PDF text here would interleave substituents.
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15) or (slug, sec, num) in REACTION_ROW_PANELS:
+                # Complete source formulae occupy PDF-checked answer row PNGs;
+                # duplicating sorted extraction interleaves their substituents.
+                opts = {label: '' for label in 'ABCD'}
+            if (slug, sec, num) == ('chemistry-reaction-mechanism',2,27):
+                # Four complete charged structures are already mapped to A-D.
+                # Their raised + glyphs must not also be stray stem/choice text.
+                stem = 'Which of the following is the most stable carbocation?'
                 opts = {label: '' for label in 'ABCD'}
             if opts:
                 last = SUBSECTION_FOOTER.sub('', CHOICE_FOOTER.sub('', opts['D']))
@@ -937,6 +999,9 @@ def extract(path):
             if (slug, sec, num) in STEM_STRUCTURE_PANELS:
                 parts = [(pi + page_offset, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for page_offset, bounds in STEM_STRUCTURE_PANELS[slug, sec, num]]
+            if (slug, sec, num) in REACTION_ROW_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in REACTION_ROW_PANELS[slug, sec, num]]
             for figure_pi, figure_box, part_regions in parts:
                 for r in part_regions:
                     name = f'Q{num}_fig{len(figure_names)+1}.png'
@@ -960,9 +1025,10 @@ def extract(path):
                     if candidates:
                         label = min(candidates)[1]
                         option_figures.setdefault(label, []).append(name)
-            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15):
-                assert len(figure_names) == 5
-                option_figures = {label: [figure_names[j+1]] for j, label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15) or (slug, sec, num) in REACTION_ROW_PANELS:
+                assert len(figure_names) == (len(REACTION_ROW_PANELS[slug, sec, num]) if (slug, sec, num) in REACTION_ROW_PANELS else 5)
+                first_answer = 0 if len(figure_names) == 4 else 1
+                option_figures = {label: [figure_names[j+first_answer]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-coordination-compounds',3,7):
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',2,12):

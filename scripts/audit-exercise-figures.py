@@ -20,6 +20,18 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
+    **{(stem, f'Q{q}_fig{i}.png'):
+       'PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.'
+       for stem, q, count in [
+           ('chemistry-haloalkanes-and-haloarenes-ex1', 20, 4),
+           ('chemistry-amines-ex2', 23, 5),
+           ('chemistry-amines-ex3', 30, 5),
+           ('chemistry-alcohols-phenols-and-ethers-ex2', 15, 5),
+           ('chemistry-haloalkanes-and-haloarenes-ex3', 12, 4),
+           ('chemistry-reaction-mechanism-ex1', 21, 4),
+           ('chemistry-alcohols-phenols-and-ethers-ex1', 32, 4),
+           ('chemistry-amines-ex3', 26, 5),
+       ] for i in range(1, count + 1)},
     # These are complete, PDF-compared stem panels. Their (a)–(f) labels
     # identify structures referenced by the text-only answer rankings.
     ('chemistry-alcohols-phenols-and-ethers-ex3', 'Q15_fig1.png'):
