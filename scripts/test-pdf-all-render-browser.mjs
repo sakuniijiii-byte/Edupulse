@@ -25,7 +25,9 @@ for (const file of ['index.html', 'Js/core.js']) {
     `The public ${file} is not the audited checkout`);
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true,
+  ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE,
+    args: ['--no-sandbox', '--disable-dev-shm-usage'] } : {}) });
 const report = { origin, corpus: 2642, viewports: [], inspected: 0, errors: [], warnings: [] };
 try {
   for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
@@ -34,6 +36,8 @@ try {
     const response = await page.goto(`${origin}/index.html`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     assert.equal(response.status(), 200);
     await page.waitForFunction(() => typeof loadChapterRaw === 'function' && typeof renderPracticeQuiz === 'function');
+    assert.equal(await page.evaluate(() => typeof window.katex?.renderToString), 'function',
+      'Locally hosted KaTeX is required to display PDF equations on Practice');
     let checked = 0;
     for (const ch of chapters) {
       const count = await page.evaluate(async ({ subject, chapter, ids }) => {
@@ -79,8 +83,8 @@ try {
               const labels = [...modal.querySelectorAll('.ep-figs figcaption b')].map(el => el.textContent.trim());
               if (JSON.stringify(labels) !== JSON.stringify(item.labels))
                 problems.push(`${item.id}: source diagram label mismatch: ${JSON.stringify(labels)}`);
-              if (modal.querySelector('.katex-error, .ep-miss, .ep-opt-miss'))
-                problems.push(`${item.id}: visible math or missing-image error`);
+              if (modal.querySelector('.katex-error, .ep-math-raw, .ep-miss, .ep-opt-miss'))
+                problems.push(`${item.id}: visible math fallback/error or missing-image error`);
               // Scroll vertically is intentional; losing text horizontally is not.
               const panel = stem.closest('#epq-body, .select-none');
               if (panel && panel.scrollWidth > panel.clientWidth + 8)

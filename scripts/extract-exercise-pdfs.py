@@ -836,6 +836,14 @@ def extract(path):
                     'C': r'$\mathrm{CH}_3-\overset{+}{\mathrm{CH}}-\mathrm{CH}_2-\mathrm{CH}_2-\mathrm{CH}_3$',
                     'D': r'$\mathrm{CH}_3-\mathrm{CH}_2-\overset{+}{\mathrm{CH}_2}$',
                 }
+            if slug == 'chemistry-periodic-table' and sec == 1 and num == 21:
+                # PDF page 3: the publisher's font flattens electron-configuration
+                # exponents, and its unbroken extracted line clips on mobile.
+                stem = ('Which of the following statement is not correct '
+                        'for given electronic configuration\n'
+                        '1s², 2s²2p⁶, 3s²3p⁶3d¹⁰,\n'
+                        '4s²4p⁶4d¹⁰4f¹⁴,\n'
+                        '5s²5p⁶5d¹⁰, 6s²')
             if slug == 'chemistry-atomic-structure' and sec == 3 and num == 33:
                 stem = ('For the azimuthal quantum number $(\\ell)$, the total number of '
                         'magnetic quantum number is given by :-')
