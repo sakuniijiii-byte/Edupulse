@@ -337,6 +337,12 @@ try {
         'Q107 must preserve the four distinct oxide subscripts');
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
     }
+    if (['q2', 'q3', 'q4', 'q5', 'q7', 'q8', 'q9', 'q11'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex2-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        `${targetId}: source-checked charges and orbital species must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q30') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Bonding Q30 must render all four printed orbital lists with x/y/z indices');
@@ -402,6 +408,9 @@ try {
       `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), true,
     'chemistry-chemical-bonding-ex1-q89');
+  for (const n of [2, 3, 4, 5, 7, 8, 9, 11])
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
+      `chemistry-chemical-bonding-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
