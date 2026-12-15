@@ -73,6 +73,7 @@ from pdf_ionic_iii_page17_overrides import IONIC_III_PAGE17, IONIC_III_PAGE17_PR
 from pdf_ionic_iii_page18_overrides import IONIC_III_PAGE18, IONIC_III_PAGE18_PRINTED_KEYS
 from pdf_ionic_iii_page19_overrides import IONIC_III_PAGE19, IONIC_III_PAGE19_PRINTED_KEYS
 from pdf_bonding_i_page2_overrides import BONDING_I_PAGE2, BONDING_I_PAGE2_PRINTED_KEYS
+from pdf_bonding_i_page3_overrides import BONDING_I_PAGE3, BONDING_I_PAGE3_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1333,6 +1334,10 @@ def extract(path):
             if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE2:
                 assert pi + 1 == 2 and keys[sec][num] == BONDING_I_PAGE2_PRINTED_KEYS[num-1]
                 stem, source_options = BONDING_I_PAGE2[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 1 and num in BONDING_I_PAGE3:
+                assert pi + 1 == 3 and keys[sec][num] == BONDING_I_PAGE3_PRINTED_KEYS[num-15]
+                stem, source_options = BONDING_I_PAGE3[num]
                 opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]

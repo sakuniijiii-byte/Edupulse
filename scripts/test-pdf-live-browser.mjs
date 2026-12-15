@@ -306,6 +306,21 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q16') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Bonding Q16 must typeset all four labelled species and charges');
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q23') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 13,
+        'Bonding Q23 options must keep each charged carbonate, chlorate and sulfite');
+    }
+    if (targetId === 'chemistry-chemical-bonding-ex1-q24') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
+        'Bonding Q24 must typeset three distinct chlorine oxyanions');
+    }
+    if (['q16', 'q23', 'q24'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q14') {
       assert.equal(sample.stemImages.length, 1,
         'Bonding Q14 numbered compound and C2–C3 bond belong in the question stem');
@@ -336,6 +351,9 @@ try {
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
+  for (const n of [16, 23, 24])
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
+      `chemistry-chemical-bonding-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
