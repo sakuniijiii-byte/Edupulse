@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""OCR and structural QA for the per-exercise question JSON/figure ZIP outputs.
+
+Requires Pillow, RapidOCR (rapidocr-onnxruntime), and opencv-python-headless.
+Run after extract-exercise-pdfs.py. Records every image's OCR and writes audit
+results alongside the data; known chart labels are reviewed explicitly.
+"""
+import hashlib
+import io
+import json
+import re
+import zipfile
+from pathlib import Path
+
+from PIL import Image
+from rapidocr_onnxruntime import RapidOCR
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, IMAGES = ROOT / 'data', ROOT / 'images'
+# OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
+# the printed table, not answer choices. This specific image was inspected.
+REVIEWED = {
+    ('chemistry-chemical-kinetics-ex3', 'Q6_fig1.png'):
+        'Printed concentration labels (A) and (B) belong to the data table.',
+    ('chemistry-haloalkanes-and-haloarenes-ex3', 'Q19_fig1.png'):
+        'The printed (a) through (e) labels identify parts of the SN2 mechanism, not answer choices.',
+    ('chemistry-periodic-table-ex1', 'Q71_fig1.png'):
+        'The printed (I.P.) axis label is misread by OCR as a parenthesised answer marker.',
+    ('chemistry-reaction-mechanism-ex2', 'Q22_fig1.png'):
+        'The long OCR output is the legitimate P and Q molecular diagrams and their substituent labels.',
+}
+
+
+def suspicious(text):
+    return bool(re.search(r'(?<!\d)\([1-4A-D]\)(?!\d)|\b(?:Q\.?\s*\d+|question\s+\d+)\b', text, re.I)
+                or (len(text.split()) >= 12 and not re.search(r'Exp|Rate|Reaction|Conc|formation', text, re.I)))
+
+
+def main():
+    ocr = RapidOCR()
+    prior_path = DATA / 'pdf-figure-ocr-audit.json'
+    prior = json.loads(prior_path.read_text()) if prior_path.exists() else {}
+    cached = {(item['archive'], item['image'], item['sha256']): item['ocr_text']
+              for item in prior.get('images', []) if item.get('sha256')}
+    reused = 0
+    entries, unresolved = [], []
+    docs = sorted(DATA.glob('*.json'))
+    for path in docs:
+        doc = json.loads(path.read_text())
+        if 'document_metadata' not in doc: continue
+        meta = doc['document_metadata']
+        questions = doc['questions']
+        numbers = [q['question_number'] for q in questions]
+        if numbers != list(range(1, len(questions)+1)):
+            raise ValueError(f'Question sequence not consecutive: {path}')
+        if any(set(q['options'] or {}) != set('ABCD') or not q['correct_answer'] for q in questions):
+            raise ValueError(f'Incomplete options / answer key: {path}')
+        for q in questions:
+            if any(re.search(r'(?:^|\n)\s*(?:AIPMT/NEET|(?:Re[- ]?)?NEET\s*'
+                             r'(?:\(\s*UG\s*\)|[- ](?:UG|I|II)\b)|EXERCISE[- ](?:I|II|III)\b)',
+                             value, re.I) or re.search(r'\n\s*\(\s*[1-4]?\s*$', value)
+                   for value in q['options'].values()):
+                raise ValueError(f'Exam-page footer leaked into an option: {path} Q{q["question_number"]}')
+        unmatched = sum(t.count('$') % 2 for q in questions
+                        for t in [q['question_text']] + list(q['options'].values()))
+        if unmatched: raise ValueError(f'Unclosed LaTeX delimiter: {path}')
+        doc['qa_audit_report']['latex_delimiter_issues'] = 0
+        refs = [n for q in questions for n in q['figures'] or []]
+        for q in questions:
+            mapped = q.get('option_figures') or {}
+            if any(label not in 'ABCD' or any(name not in (q['figures'] or []) for name in names)
+                   for label, names in mapped.items()):
+                raise ValueError(f'Invalid choice/figure mapping: {path} Q{q["question_number"]}')
+            if any(not value.strip() and not mapped.get(label)
+                   for label, value in q['options'].items()):
+                raise ValueError(f'Blank choice without a mapped figure: {path} Q{q["question_number"]}')
+        if len(refs) != len(set(refs)):
+            raise ValueError(f'Duplicate figure filenames: {path}')
+        archive = meta['figure_archive']
+        if not archive:
+            if refs: raise ValueError(f'Missing ZIP for referenced figures: {path}')
+            doc['qa_audit_report']['cropped_images_verified_text_free'] = True
+            doc['qa_audit_report']['ocr_images_checked'] = 0
+            doc['qa_audit_report']['ocr_images_requiring_review'] = 0
+            path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n')
+            continue
+        with zipfile.ZipFile(IMAGES / archive) as z:
+            if set(z.namelist()) != set(refs) or z.testzip():
+                raise ValueError(f'Broken image link / corrupt ZIP: {path}')
+            this_doc = []
+            for name in sorted(z.namelist()):
+                raw = z.read(name)
+                image = Image.open(io.BytesIO(raw)).convert('RGB')
+                if image.width < 10 or image.height < 10:
+                    raise ValueError(f'Empty / tiny figure: {archive}/{name}')
+                digest = hashlib.sha256(raw).hexdigest()
+                cache_key = (archive, name, digest)
+                if cache_key in cached:
+                    text = cached[cache_key]
+                    reused += 1
+                else:
+                    output, _ = ocr(image)
+                    text = ' '.join(item[1] for item in output) if output else ''
+                reason = REVIEWED.get((path.stem, name))
+                alert = suspicious(text) and not reason
+                record = {'archive': archive, 'image': name, 'sha256': digest, 'ocr_text': text,
+                          'automated_flag': suspicious(text),
+                          'reviewed_exception': reason,
+                          'requires_review': alert}
+                this_doc.append(record)
+                if alert: unresolved.append(record)
+            entries.extend(this_doc)
+            # OCR screening is not a human verification of image text purity.
+            doc['qa_audit_report']['cropped_images_verified_text_free'] = False
+            doc['qa_audit_report']['cropped_images_ocr_screened_without_unresolved_flags'] = not any(r['requires_review'] for r in this_doc)
+            doc['qa_audit_report']['ocr_images_checked'] = len(this_doc)
+            doc['qa_audit_report']['ocr_images_requiring_review'] = sum(r['requires_review'] for r in this_doc)
+            doc['qa_audit_report']['notes'] = ('All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. '
+                'Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.')
+            path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n')
+        print(path.name, len(this_doc), 'figures OCR checked', flush=True)
+    audit = {'figures_checked':len(entries),'ocr_results_reused_for_identical_sha256':reused,
+             'unresolved_flags':len(unresolved),
+             'flagged_images':unresolved,'images':entries,
+             'method': 'RapidOCR + sentence/question-number/option-marker screening; structural ZIP/reference audit.',
+             'limitations': 'OCR can miss text; all crops have not been manually compared against PDF pages. Complex mathematical notation remains unverified.'}
+    (DATA / 'pdf-figure-ocr-audit.json').write_text(json.dumps(audit, indent=2, ensure_ascii=False) + '\n')
+    qa_path = DATA / 'pdf-extraction-qa-report.json'
+    qa = json.loads(qa_path.read_text())
+    qa['_summary'] = {
+        'source_pdfs':len([k for k in qa if k.endswith('.pdf')]),
+        'exercise_json_files':len([p for p in DATA.glob('*.json') if 'document_metadata' in json.loads(p.read_text())]),
+        'total_questions':sum(len(json.loads(p.read_text())['questions']) for p in DATA.glob('*.json')
+                              if 'document_metadata' in json.loads(p.read_text())),
+        'figures_ocr_checked':len(entries),
+        'unresolved_image_purity_flags':len(unresolved),
+        'latex_delimiter_issues':0,
+        'complex_math_latex_proofread':False,
+        'visual_comparison_of_every_crop_completed':False,
+    }
+    qa_path.write_text(json.dumps(qa, indent=2, ensure_ascii=False) + '\n')
+    print('TOTAL',len(entries),'OCR-checked figures;',len(unresolved),'unresolved flags')
+    if unresolved: raise SystemExit(1)
+
+if __name__ == '__main__': main()
