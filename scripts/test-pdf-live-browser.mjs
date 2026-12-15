@@ -108,7 +108,15 @@ try {
   // diagram and a choice diagram to confirm the on-screen image references.
   const renderExample = async ({ subject, chapter }, withOptionImage, targetId = '') => {
     await page.evaluate(({ subject, chapter }) => openPracticeSetup(subject, chapter, { length: 'all', source: 'All' }, true), { subject, chapter });
-    await page.locator('#modalContentSlot [data-value="all"]').click();
+    // The scope panel may redraw while its asynchronous chapter preload ends.
+    // Click and inspect the current button in one browser task, without holding
+    // a Playwright element handle that can detach between visibility and click.
+    await page.evaluate(() => {
+      const button = document.querySelector('#modalContentSlot [data-value="all"]');
+      if (!button) throw new Error('All-length Practice control missing');
+      button.click();
+      if (!button.classList.contains('ring-2')) throw new Error('All-length Practice selection did not apply');
+    });
     await page.evaluate(({ subject, chapter }) => startConfiguredPractice(subject, chapter), { subject, chapter });
     const sample = await page.evaluate(({ option, targetId }) => {
       const index = quizState.questions.findIndex(q => targetId ? q.id === targetId : option
@@ -141,6 +149,12 @@ try {
       const image = [...document.querySelectorAll('img[data-ref]')].find(x => x.getAttribute('data-ref') === ref);
       return image && image.complete && image.naturalWidth > 0;
     }), sample.images, { timeout: 30000 });
+    if (targetId) {
+      const shot = path.join(root, '.cache/pdf-browser', `${targetId}.png`);
+      fs.mkdirSync(path.dirname(shot), { recursive: true });
+      await page.screenshot({ path: shot, fullPage: true });
+      console.log(`Saved live Practice screenshot for source comparison: ${shot}`);
+    }
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
