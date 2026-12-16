@@ -579,6 +579,20 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-solutions-ex1-q5') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Solutions I Q5 complete glycerine formula must typeset');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q13') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Solutions I Q13 must show exactly the printed 8/15 fraction');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q14') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Solutions I Q14 must typeset benzene and toluene formulas');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Solutions I Q14 must show four distinct printed fractions');
+    }
     if (targetId === 'chemistry-redox-reactions-ex3-q23') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
         'Redox III Q23 must typeset charged perchlorate in both assertion and reason');
@@ -1155,6 +1169,9 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
+  for (let n = 1; n <= 18; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
+      `chemistry-solutions-ex1-q${n}`);
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);

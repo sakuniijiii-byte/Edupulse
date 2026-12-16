@@ -73,6 +73,7 @@ from pdf_redox_ii_page9_overrides import REDOX_II_PAGE9_REPAIRS, REDOX_II_PRINTE
 from pdf_redox_iii_page10_overrides import REDOX_III_PAGE10_REPAIRS, REDOX_III_PRINTED_KEY
 from pdf_redox_iii_page11_overrides import REDOX_III_PAGE11_REPAIRS
 from pdf_redox_iii_page12_overrides import REDOX_III_PAGE12_REPAIRS
+from pdf_solutions_i_page2_overrides import SOLUTIONS_I_PAGE2_REPAIRS, SOLUTIONS_I_PAGE2_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1040,6 +1041,10 @@ def extract(path):
                         'Column-II\n(1) Nucleophilic substitution\n(2) Elimination\n'
                         '(3) Electrophilic substitution\n(4) Electrophilic additon\n'
                         '(5) Rearrangement reaction')
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE2_REPAIRS:
+                assert pi + 1 == 2 and keys[sec][num] == SOLUTIONS_I_PAGE2_PRINTED_KEYS[num-1]
+                stem, source_options = SOLUTIONS_I_PAGE2_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()
                 opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
