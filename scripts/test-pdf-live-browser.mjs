@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 827 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 767);
+  assert.equal(refs.length, 769);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -579,6 +579,27 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q61') {
+      assert.equal(sample.stemImages.length, 1, 'Q61 labelled half-life graph belongs to the stem');
+      assert.equal(sample.optionImages.length, 0, 'Q61 answer choices are text');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q65') {
+      assert.equal(sample.stemImages.length, 0, 'Q65 graphs belong to answers, not the stem');
+      assert.equal(sample.optionImages.length, 3, 'Q65 has three separate printed graph choices');
+      assert.equal(new Set(sample.optionImages).size, 3, 'Q65 must not repeat the same graph');
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 3);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q66') {
+      assert.equal(await page.locator('#epq-body .q .katex-error, #epq-body .q .ep-math-raw').count(), 0,
+        'Q66 pressure and half-life table must render without raw TeX');
+      assert.equal(await page.locator('#epq-body .q .katex .mtable').count() > 0, true,
+        'Q66 must render the source three-column pressure table');
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q68') {
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0,
+        'Q68 second-order constant units must typeset');
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q16') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Bonding Q16 must typeset all four labelled species and charges');
@@ -630,7 +651,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 57; n++)
+  for (let n = 1; n <= 68; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
