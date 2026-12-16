@@ -53,6 +53,10 @@ from pdf_amines_ii_page9_overrides import (AMINES_II_PAGE9, AMINES_II_Q19_CHOICE
     AMINES_II_Q21_REACTION)
 from pdf_amines_ii_page10_overrides import (AMINES_II_PAGE10, AMINES_II_Q24_CHOICES,
     AMINES_II_Q25_PANELS, AMINES_II_Q26_CHOICES, AMINES_II_Q27_PANELS)
+from pdf_amines_iii_page11_overrides import (AMINES_III_PRINTED_KEY_ROWS,
+    AMINES_III_PAGE11, AMINES_III_Q1_REACTION, AMINES_III_Q2_PANELS,
+    AMINES_III_Q3_REACTION, AMINES_III_Q5_REACTION,
+    AMINES_III_Q8_CHOICE_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1622,6 +1626,10 @@ def extract(path):
                            10:AMINES_II_PAGE10}[pi+1]
                 stem, source_options = repairs[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 3 and pi + 1 == 11 and num in AMINES_III_PAGE11:
+                assert keys[sec][num] == ''.join(AMINES_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = AMINES_III_PAGE11[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -2117,6 +2125,21 @@ def extract(path):
                           26: AMINES_II_Q26_CHOICES, 27: AMINES_II_Q27_PANELS}[num]
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in panels]
+            if (slug, sec, num) == ('chemistry-amines', 3, 1):
+                panel = pymupdf.Rect(AMINES_III_Q1_REACTION)
+                parts = [(pi, panel, [panel])] + parts
+            if (slug, sec, num) == ('chemistry-amines', 3, 2):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q2_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 3, 3):
+                panel = pymupdf.Rect(AMINES_III_Q3_REACTION)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 3, 5):
+                panel = pymupdf.Rect(AMINES_III_Q5_REACTION)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 3, 8):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q8_CHOICE_PANELS]
             if (slug, sec, num) in {('chemistry-amines', 2, 9),
                                     ('chemistry-amines', 2, 10),
                                     ('chemistry-amines', 2, 11)}:
@@ -2239,6 +2262,21 @@ def extract(path):
                 letters = 'CD' if num == 24 else 'ABCD'
                 option_figures = {letter:[figure_names[index+offset]]
                                   for index, letter in enumerate(letters)}
+            if (slug, sec, num) == ('chemistry-amines', 3, 1):
+                assert len(figure_names) == 2
+                option_figures = {'C':[figure_names[1]]}
+            if (slug, sec, num) == ('chemistry-amines', 3, 2):
+                assert len(figure_names) == 5
+                option_figures = {letter:[figure_names[index+1]]
+                                  for index, letter in enumerate('ABCD')}
+            if (slug, sec, num) in {('chemistry-amines', 3, 3),
+                                    ('chemistry-amines', 3, 5)}:
+                assert len(figure_names) == 1
+                option_figures = {}
+            if (slug, sec, num) == ('chemistry-amines', 3, 8):
+                assert len(figure_names) == 4
+                option_figures = {letter:[figure_names[index]]
+                                  for index, letter in enumerate('ABCD')}
             if (slug, sec, num) in {('chemistry-alcohols-phenols-and-ethers', 2, 17),
                                     ('chemistry-alcohols-phenols-and-ethers', 2, 18)}:
                 first = 1 if num == 17 else 0

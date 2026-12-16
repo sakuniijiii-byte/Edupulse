@@ -1,6 +1,6 @@
 {
-  "figures_checked": 721,
-  "ocr_results_reused_for_identical_sha256": 721,
+  "figures_checked": 725,
+  "ocr_results_reused_for_identical_sha256": 725,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -1600,6 +1600,15 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q1_fig1.png",
+      "sha256": "5fd28425952a08821d3025ee103564217bd53d043edf3ba992dd405f1f6ebb3c",
+      "ocr_text": "A- NH3 →B △ →C Br2 +KOH →CH,CH,NH,",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q1_fig2.png",
       "sha256": "5fffa8971d30a95e8b0a91163a1216bcbdcd11f8d5b9606cd64b40dcac663351",
       "ocr_text": "CH-CH-COOH CH3",
       "automated_flag": false,
@@ -1816,8 +1825,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "b1f0f56e109c69b4553cf5461b0a4fcd5ce566cce7b04a7f7b39b15beca1350a",
-      "ocr_text": "NH2 Ac2O",
+      "sha256": "278b99ec19606bd2b7bba63e88d102fba0c90cdd2037af2fd1b2863c420f0dad",
+      "ocr_text": "NH2 Ac2O Br2 H2O A- B C CH,COOH H+ CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1825,8 +1834,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig2.png",
-      "sha256": "22cc435537886895016d0c203929d4e67b3bb3b3a976cf6f8988a83d23359335",
-      "ocr_text": "COCH2 Br",
+      "sha256": "5a3fa2d47d2654551ea9944f3b15a88fb72afe73f41dba73c77e0c0abb1072b0",
+      "ocr_text": "NH2 COCH2 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1834,8 +1843,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig3.png",
-      "sha256": "204a31803229087969baa206f7c528eb7a7fe850d3baf9435f9e192560ea5f0d",
-      "ocr_text": "NH2 COCH,",
+      "sha256": "1b4fc176d7ad60c8d12efc63b021f80a42a3958e63f3627c0233da3655cb783a",
+      "ocr_text": "COCH3 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1843,8 +1852,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig4.png",
-      "sha256": "db54b338a99a6fcca02120456f973fc14c232499ed7e871ea352611ec2211af1",
-      "ocr_text": "NH2 Br",
+      "sha256": "4e4b916f034caa129c0ae5a77be09a212aac2ecbf12d05583bbce24259fd26fd",
+      "ocr_text": "NH2 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1852,8 +1861,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig5.png",
-      "sha256": "1b7bf29168b779a3a28f38e154663270f4364a22010c1c6cae5b38a5bd4a6a28",
-      "ocr_text": "NHCOCH Br",
+      "sha256": "a58276ae978fefd93e676dca527f6da5d569a04980f330875e653a01a2bf0544",
+      "ocr_text": "NHCOCH2 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2112,6 +2121,15 @@
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q3_fig1.png",
+      "sha256": "906d7e483f1d4335ffff63782715dbec3ea10fddb52f686a36a75d8f37d8328b",
+      "ocr_text": "AgCN H,O+ C,H,Br A- HCOOH + B; CHCl3 B A Reduction C → KOH",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.11 Q3: source-checked two-row reaction; A, B and C label chemical intermediates identified by the question, not answer options.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q4_fig1.png",
       "sha256": "d6037955ca902c2fde60f2f31a80e7ac291e1013346ceea9148b9c391e604740",
       "ocr_text": "CO (i) KOH HO NH →A- B+C (i C2H5Br CO",
@@ -2121,9 +2139,18 @@
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q5_fig1.png",
+      "sha256": "b91556cdb821933af578bc3e761c73ff2c4351dba8339636c93a9e5012cee847",
+      "ocr_text": "HNO2 PCl5 NH3 Ethyl amine A B L →C",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "20462aa2ce342063b69f9357776e0babd7561c402697645a5da73b02d1e44d69",
-      "ocr_text": "CH3 HN C",
+      "sha256": "24c41667d120c9667725667e968048dd6478d4b8f271a89273a682e6dcd99322",
+      "ocr_text": "C,HsX- NH3 (Alc) ←",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2131,8 +2158,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig2.png",
-      "sha256": "1ff8ae798d16269bb39781441860b705145ebb37ea129e084ffcdf9af659b475",
-      "ocr_text": "O NK",
+      "sha256": "54089cc9ab3471852bc86f5c2bc5742c0f389f5f67e3206ee8554c89300028ed",
+      "ocr_text": "CH3 CN- Na(Hg) 一 ← C2H5OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2140,8 +2167,17 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig3.png",
-      "sha256": "33351bb43bfcdb4b13d4b18bd3135284087423bad753ba1e8325f336f920878a",
-      "ocr_text": "(i) R-X NK (i) NaOH (aq)",
+      "sha256": "361748414be33e43b94b7b0ba416fef27627082c0fa8e055f740ef9dd7d208ca",
+      "ocr_text": "O (i) LiAIH4 ← (i) H20",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q8_fig4.png",
+      "sha256": "ba1598898161a155ddedcd6a33e532e135219a3f47ba4620fc15dffd613b8493",
+      "ocr_text": "O (i) R-X NK (i) NaOH (aq) O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false

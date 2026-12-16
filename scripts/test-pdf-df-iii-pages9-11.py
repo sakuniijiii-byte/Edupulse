@@ -33,5 +33,5 @@ assert r'\longrightarrow' in src[18]['options']['D']
 assert '(At. nos. Cr = 24' in src[29]['question_text'] and 'At. nos.' not in src[29]['options']['D']
 assert r'\mathrm{Ti^{3+}<V^{3+}<Cr^{3+}<Mn^{3+}}' in src[31]['options']['D']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,721,541)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,725,542)
 print('PASS D/F Block III PDF pp.9–11 Q1–33, ion orders, equations and printed keys')
