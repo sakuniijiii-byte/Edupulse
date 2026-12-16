@@ -49,7 +49,7 @@ for slug, number, value in [
 # Six more source-checked slash overlays are attached directly to the last
 # printed word/formula, including two in choice C before choice D starts.
 inline_watermark_choices = {
-    ('chemistry-chemical-bonding', 3, 77, 'D'): r'$\mathrm{CN^-}$',
+    ('chemistry-chemical-bonding', 3, 77, 'D'): r'$\mathrm{CN}^{-}$',
     ('chemistry-chemical-equilibrium', 3, 50, 'C'):
         r'$\mathrm{SO_2}(g)+\mathrm{NO_2}(g)\rightleftharpoons\mathrm{SO_3}(g)+\mathrm{NO}(g)$',
     ('chemistry-coordination-compounds', 1, 19, 'D'):
