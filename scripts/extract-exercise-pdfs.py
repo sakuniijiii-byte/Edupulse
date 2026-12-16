@@ -481,8 +481,9 @@ MANUAL_CHOICES = {
 }
 # Rate-law fractions on Chemical Kinetics I page 2 are laid out vertically.
 # Sorted text strands numerator/denominator glyphs in the stem or a neighbour's
-# choice. These six rows were transcribed against the printed page, including
-# the source's signs and coefficients (do not silently correct the answer key).
+# choice. All nine rows are compared against the printed page and p.11 key,
+# including the source's signs and coefficients (do not silently correct them).
+KINETICS_PAGE2_PRINTED_KEYS = 'AACCADAAB'
 KINETICS_SOURCE_MATH = {
     1: (
         'Consider the chemical reaction : $\\mathrm{N_2(g)+3H_2(g)\\rightarrow2NH_3(g)}$. '
@@ -499,7 +500,22 @@ KINETICS_SOURCE_MATH = {
         '$2\\mathrm{SO_2(g)}+\\mathrm{O_2(g)}\\rightarrow2\\mathrm{SO_3(g)}$; '
         'the rate of reaction is expressed as '
         '$-\\frac{d[\\mathrm{O}_2]}{dt}=2.5\\times10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}$. '
-        'The rate of disappearance of $\\mathrm{SO_2}$ will be', None,
+        'The rate of disappearance of $\\mathrm{SO_2}$ will be',
+        [r'$5\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$-2.25\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$3.75\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$50.0\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$'],
+    ),
+    3: (
+        "In a catalytic reaction involving the formation of ammonia by Haber's process "
+        r'$\mathrm{N_2+3H_2\rightarrow2NH_3}$, the rate of appearance of '
+        r'$\mathrm{NH_3}$ was measured as '
+        r'$2.5\times10^{-4}\,\mathrm{mole\,L^{-1}\,s^{-1}}$. '
+        'The rate of disappearance of $\mathrm{H_2}$ will be –',
+        [r'$2.5\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$1.25\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$3.75\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$',
+         r'$5\times10^{-4}\,\mathrm{mol\,L^{-1}\,s^{-1}}$'],
     ),
     4: (
         'Which of the following statement is correct for a reaction '
@@ -516,6 +532,22 @@ KINETICS_SOURCE_MATH = {
         '$\\frac{d[\\mathrm{O_2}]}{dt}=K_3[\\mathrm{N_2O_5}]$. '
         'The relation between $K_1$, $K_2$ and $K_3$ is –',
         [r'$2K_1=K_2=4K_3$', r'$K_1=K_2=K_3$', r'$2K_1=4K_2=K_3$', 'None'],
+    ),
+    6: (
+        r'Rate of formation of $\mathrm{SO_3}$ according to the reaction '
+        r'$2\mathrm{SO_2}+\mathrm{O_2}\rightarrow2\mathrm{SO_3}$ is '
+        r'$1.6\times10^{-3}\,\mathrm{kg\,L^{-1}\,min^{-1}}$. '
+        r'Hence rate of decomposition of $\mathrm{SO_2}$ is :–',
+        [r'$1.6\times10^{-3}\,\mathrm{kg\,L^{-1}\,min^{-1}}$',
+         r'$8.0\times10^{-4}\,\mathrm{kg\,L^{-1}\,min^{-1}}$',
+         r'$3.2\times10^{-3}\,\mathrm{kg\,L^{-1}\,min^{-1}}$',
+         r'$1.28\times10^{-3}\,\mathrm{kg\,L^{-1}\,min^{-1}}$'],
+    ),
+    7: (
+        r'For a general chemical change $2A+3B\rightarrow$ products, '
+        r'the rate of disappearance of A is $r_1$ and of B is $r_2$. '
+        r'The rates $r_1$ and $r_2$ are related as :–',
+        [r'$3r_1=2r_2$', r'$r_1=r_2$', r'$2r_1=3r_2$', r'$r_1^2=2r_2^2$'],
     ),
     8: (
         'For the reaction $2A+B\\rightarrow3C+D$. '
@@ -1150,6 +1182,7 @@ def extract(path):
                 opts = {label: (manual[index] if manual[index] is not None else opts[label])
                         for index,label in enumerate('ABCD')}
             if slug == 'chemistry-chemical-kinetics' and sec == 1 and num in KINETICS_SOURCE_MATH:
+                assert pi + 1 == 2 and keys[sec][num] == KINETICS_PAGE2_PRINTED_KEYS[num-1]
                 stem, source_options = KINETICS_SOURCE_MATH[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
