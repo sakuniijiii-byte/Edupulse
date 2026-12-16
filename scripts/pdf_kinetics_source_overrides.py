@@ -3,8 +3,11 @@
 Printed Exercise I p.5 Q36, II p.13 Q12 and III pp.16/18 Q1–4/Q20.
 The PDF's fraction numerators/denominators are scattered by text extraction.
 Preserve its signs, units, reactions and printed answer keys (including wrong
-choices); split long equations at an equality so they fit mobile Practice.
+choices); Exercise II Q12 has a complete single-math-span transcription
+in the page-13 source overrides, shared below to avoid competing copies.
 """
+
+from pdf_kinetics_ii_page13_overrides import KINETICS_II_PAGE13
 
 KINETICS_REVIEWED = {
     (1, 36): (
@@ -12,17 +15,6 @@ KINETICS_REVIEWED = {
         '$\\dfrac{d[P]}{dt}=K[A]^2[B]$. If A is taken in large excess, '
         'the order of the reaction will be –',
         ['Zero', '1', '2', '3'], 'B', 5),
-    (2, 12): (
-        'For the chemical reaction $\\mathrm{N_2(g)+3H_2(g)\\rightarrow2NH_3(g)}$, '
-        'the correct option is :',
-        [r'$-\dfrac{1}{3}\dfrac{d[\mathrm{H_2}]}{dt}$ = '
-         r'$-\dfrac{1}{2}\dfrac{d[\mathrm{NH_3}]}{dt}$',
-         r'$-\dfrac{d[\mathrm{N_2}]}{dt}$ = '
-         r'$2\dfrac{d[\mathrm{NH_3}]}{dt}$',
-         r'$-\dfrac{d[\mathrm{N_2}]}{dt}$ = '
-         r'$\dfrac{1}{2}\dfrac{d[\mathrm{NH_3}]}{dt}$',
-         r'$3\dfrac{d[\mathrm{H_2}]}{dt}$ = '
-         r'$2\dfrac{d[\mathrm{NH_3}]}{dt}$'], 'C', 13),
     (3, 1): (
         'For the reaction $\\mathrm{N_2+3H_2\\rightarrow2NH_3}$, if '
         '$\\dfrac{d[\\mathrm{NH_3}]}{dt}=2\\times10^{-4}\\,\\mathrm{mol\\,L^{-1}\\,s^{-1}}$, '
@@ -73,3 +65,4 @@ KINETICS_REVIEWED = {
          r'$\dfrac{d}{dT}(\ln k)$ = $+\dfrac{E_a}{RT^2}$',
          r'$\dfrac{d}{dT}(\ln k)$ = $\dfrac{E_a}{RT}$'], 'C', 18),
 }
+KINETICS_REVIEWED[(2, 12)] = (*KINETICS_II_PAGE13[12], 'C', 13)

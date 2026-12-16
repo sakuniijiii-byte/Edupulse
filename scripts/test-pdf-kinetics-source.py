@@ -24,7 +24,7 @@ for (exercise, number), (stem, options, printed_key, source_page) in pages.KINET
     for value in [stem] + options:
         assert value.count('$') % 2 == 0
         assert '\\\\' not in value, (exercise, number, value)
-assert pages.KINETICS_REVIEWED[2, 12][1][2].startswith(r'$-\dfrac{d[\mathrm{N_2}]}{dt}$ = $\dfrac{1}{2}')
+assert pages.KINETICS_REVIEWED[2, 12][1][2] == r'$-\dfrac{d[\mathrm{N_2}]}{dt}=\dfrac12\dfrac{d[\mathrm{NH_3}]}{dt}$'
 assert pages.KINETICS_REVIEWED[3, 2][1][1].endswith(r'$-\dfrac{3}{5}\dfrac{d[\mathrm{Br}^-]}{dt}$')
 assert pages.KINETICS_REVIEWED[3, 20][1][2].endswith(r'$+\dfrac{E_a}{RT^2}$')
 print('PASS: seven PDF-page rate-law rows, fractions, printed keys and published banks match')

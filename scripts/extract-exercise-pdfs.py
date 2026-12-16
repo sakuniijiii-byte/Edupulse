@@ -44,6 +44,7 @@ from pdf_kinetics_i_page8_overrides import KINETICS_I_PAGE8, KINETICS_I_PAGE8_PR
 from pdf_kinetics_i_page9_overrides import KINETICS_I_PAGE9, KINETICS_I_PAGE9_PRINTED_KEYS
 from pdf_kinetics_i_page10_overrides import KINETICS_I_PAGE10, KINETICS_I_PAGE10_PRINTED_KEYS
 from pdf_kinetics_ii_page12_overrides import KINETICS_II_PAGE12, KINETICS_II_PAGE12_PRINTED_KEYS
+from pdf_kinetics_ii_page13_overrides import KINETICS_II_PAGE13, KINETICS_II_PAGE13_PRINTED_KEYS, KINETICS_II_Q19_CHOICE_PANELS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1284,6 +1285,10 @@ def extract(path):
                 assert pi + 1 == 12 and keys[sec][num] == KINETICS_II_PAGE12_PRINTED_KEYS[num-1]
                 stem, source_options = KINETICS_II_PAGE12[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-kinetics' and sec == 2 and num in KINETICS_II_PAGE13:
+                assert pi + 1 == 13 and keys[sec][num] == KINETICS_II_PAGE13_PRINTED_KEYS[num-12]
+                stem, source_options = KINETICS_II_PAGE13[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -1646,6 +1651,11 @@ def extract(path):
                 # Crop all three complete printed graphs in numbered choice order.
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in KINETICS_I_Q65_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-chemical-kinetics', 2, 19):
+                # Seven incomplete auto-components include duplicated axis text;
+                # keep one entire labelled energy profile per printed option.
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in KINETICS_II_Q19_CHOICE_PANELS]
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 # These are *stem* tables: PDF text sorting loses their two
                 # matching columns; leave the four code choices as text.
@@ -1706,6 +1716,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
                 option_figures = {label: [figure_names[index]] for index, label in enumerate('ABC')}
+            if (slug, sec, num) == ('chemistry-chemical-kinetics', 2, 19):
+                assert len(figure_names) == 4
+                option_figures = {label: [figure_names[index]] for index, label in enumerate('ABCD')}
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers',3,15) or (slug, sec, num) in REACTION_ROW_PANELS:
                 assert len(figure_names) == (len(REACTION_ROW_PANELS[slug, sec, num]) if (slug, sec, num) in REACTION_ROW_PANELS else 5)
                 first_answer = 0 if len(figure_names) == 4 else 1
