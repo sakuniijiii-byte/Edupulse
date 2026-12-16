@@ -100,6 +100,7 @@ from pdf_haloalkanes_i_page3b_overrides import (HALOALKANES_I_PAGE3_Q20_23_KEYS,
     HALOALKANES_I_Q21_CHOICE_PANELS, HALOALKANES_I_Q22_CHOICE_PANELS,
     HALOALKANES_I_PAGE3_STEMS as HALOALKANES_I_PAGE3B_STEMS,
     HALOALKANES_I_Q21_VISUAL_CHOICES, HALOALKANES_I_Q22_CHOICES)
+from pdf_haloalkanes_i_page4a_overrides import HALOALKANES_I_PAGE4_Q24_27_KEYS, HALOALKANES_I_Q25_CHOICES
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1490,6 +1491,10 @@ def extract(path):
                 elif num == 22:
                     opts.update({letter: text for letter, text in zip('ABCD', HALOALKANES_I_Q22_CHOICES)
                                  if text is not None})
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 4 and 24 <= num <= 27:
+                assert keys[sec][num] == HALOALKANES_I_PAGE4_Q24_27_KEYS[num-24]
+                if num == 25:
+                    opts = dict(zip('ABCD', HALOALKANES_I_Q25_CHOICES))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
