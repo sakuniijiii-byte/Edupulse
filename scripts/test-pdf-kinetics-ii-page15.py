@@ -30,5 +30,5 @@ assert r'$-\dfrac{2\Delta[A]}{3\Delta t}$' == source[28]['options']['C']
 assert source[29]['options']['D'] == r'$\mathrm{Rate}=k[A]^{-1/2}[B]^{3/2}$'
 all_keys = ''.join(q['correct_answer'] for q in source)
 assert len(source) == 30 and all_keys == 'BABADCCABBC' + 'CDBDAABB' + 'ABABCBA' + 'BCCD'
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 767
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 768
 print('PASS all 30 Kinetics II printed keys and p.15 Q27–30 source/Practice rate laws')

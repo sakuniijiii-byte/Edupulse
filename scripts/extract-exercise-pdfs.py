@@ -57,6 +57,7 @@ from pdf_mole_i_page4_overrides import MOLE_I_PAGE4_REPAIRS, MOLE_I_PAGE4_PRINTE
 from pdf_mole_i_page5_overrides import MOLE_I_PAGE5_REPAIRS, MOLE_I_PAGE5_PRINTED_KEYS
 from pdf_mole_i_page6_overrides import MOLE_I_PAGE6_REPAIRS, MOLE_I_PAGE6_PRINTED_KEYS
 from pdf_mole_ii_page7_overrides import MOLE_II_PAGE7_REPAIRS, MOLE_II_PAGE7_PRINTED_KEYS
+from pdf_mole_ii_page8_overrides import MOLE_II_PAGE8_REPAIRS, MOLE_II_PAGE8_PRINTED_KEYS, MOLE_II_Q22_MATCHING_TABLE
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1355,6 +1356,11 @@ def extract(path):
                 if num in MOLE_II_PAGE7_REPAIRS:
                     stem, source_options = MOLE_II_PAGE7_REPAIRS[num]
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-mole-concept' and sec == 2 and 13 <= num <= 22:
+                assert pi + 1 == 8 and keys[sec][num] == MOLE_II_PAGE8_PRINTED_KEYS[num-13]
+                if num in MOLE_II_PAGE8_REPAIRS:
+                    stem, source_options = MOLE_II_PAGE8_REPAIRS[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -1736,6 +1742,11 @@ def extract(path):
                 # their complete aligned rows and exponent from the PDF.
                 box = pymupdf.Rect(KINETICS_III_Q31_TABLE)
                 parts = [(pi, box, [box])]
+            if (slug, sec, num) == ('chemistry-mole-concept', 2, 22):
+                # Both numbered lists and the printed instructions; the four
+                # (a)–(d) answer codes follow separately as text options.
+                box = pymupdf.Rect(MOLE_II_Q22_MATCHING_TABLE)
+                parts = [(pi, box, [box])]
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 # These are *stem* tables: PDF text sorting loses their two
                 # matching columns; leave the four code choices as text.
@@ -1827,6 +1838,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 3, 31):
                 assert len(figure_names) == 1
                 option_figures = {}  # two matching columns precede the text answers
+            if (slug, sec, num) == ('chemistry-mole-concept', 2, 22):
+                assert len(figure_names) == 1
+                option_figures = {}  # matching columns belong to the stem, not answer codes
             if (slug, sec, num) in (('chemistry-chemical-bonding', 2, 34),
                                     ('chemistry-chemical-bonding', 2, 59)) or (
                     slug == 'chemistry-chemical-bonding' and sec == 2 and
