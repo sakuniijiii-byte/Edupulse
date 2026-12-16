@@ -579,6 +579,28 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q53') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Redox I Q53 must render both printed negative charges and the electron');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Redox I Q53 must render the four n1/n2 choices');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q54') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Redox I Q54 must render the complete printed charged ferricyanide reaction');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q61') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Redox I Q61 must render four printed fractions, including 3/5 in D');
+    }
+    if ([62, 63, 65, 66].some(n => targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed reactions must typeset`);
+    }
+    if (Array.from({length: 14}, (_, i) => i+53).some(n =>
+      targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q43') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Redox I Q43 must show four complete printed peroxide reactions');
@@ -1047,7 +1069,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 52; n++)
+  for (let n = 1; n <= 66; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
