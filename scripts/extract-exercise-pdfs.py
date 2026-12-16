@@ -65,6 +65,7 @@ from pdf_physics_i_page4_overrides import PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY
 from pdf_physics_i_page5_overrides import PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY
 from pdf_physics_i_page7_overrides import PHYSICS_I_PAGE7_KEY, PHYSICS_I_Q74_D
 from pdf_physics_i_page8_overrides import PHYSICS_I_PAGE8_KEY, PHYSICS_I_Q87_STEM
+from pdf_physics_iii_page10_overrides import PHYSICS_III_PRINTED_KEY, PHYSICS_III_Q2_STEM, PHYSICS_III_Q10_STEM
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1383,6 +1384,12 @@ def extract(path):
                 assert keys[sec][num] == PHYSICS_I_PAGE8_KEY[num-80]
                 if num == 87:
                     stem = PHYSICS_I_Q87_STEM
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
+                assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
+                if num == 2:
+                    stem = PHYSICS_III_Q2_STEM
+                if num == 10:
+                    stem = PHYSICS_III_Q10_STEM
             if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE12:
                 assert pi + 1 == 12 and keys[sec][num] == ATOMIC_II_PAGE12_PRINTED_KEYS[num-1]
                 stem, source_options = ATOMIC_II_PAGE12[num]
@@ -2302,9 +2309,9 @@ def extract(path):
                 letters = 'CD' if num == 24 else 'ABCD'
                 option_figures = {letter:[figure_names[index+offset]]
                                   for index, letter in enumerate(letters)}
-            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num in (5,14):
+            if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
                 assert figure_names == [f'Q{num}_fig1.png']
-                option_figures = {}  # complete graph/function machine belongs in stem
+                option_figures = {}  # complete graph/function machine/vector set belongs in stem
             if (slug, sec, num) == ('chemistry-amines', 3, 1):
                 assert len(figure_names) == 2
                 option_figures = {'C':[figure_names[1]]}

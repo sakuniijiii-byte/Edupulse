@@ -33,5 +33,5 @@ assert r'\mathrm{H_2SO_5}' in source[20]['question_text']
 assert r'\mathrm{ClO_4^-}' in source[22]['question_text']
 assert source[22]['options']['A'] == 'Both (A) and (R) are true and (R) is the correct explanation of (A).'
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 533
+assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 532
 print('PASS Redox III PDF p.12 Q21–23 and complete 23-answer grid')

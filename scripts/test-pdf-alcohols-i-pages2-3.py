@@ -53,5 +53,5 @@ with zipfile.ZipFile(ROOT/'images'/src['document_metadata']['figure_archive']) a
                 assert hashlib.sha256(figures.read(name)).hexdigest() == digest, name
 assert 'O Na' not in src['questions'][18]['options']['D']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,533)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,532)
 print('PASS Alcohols I PDF pp.2–3 Q1–20, p.6 key cells and eight source image choices')

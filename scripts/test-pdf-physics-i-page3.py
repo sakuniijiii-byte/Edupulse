@@ -27,5 +27,5 @@ with zipfile.ZipFile(R/'images/physics-basic-mathematics-and-vectors-ex1-figures
         raw=z.read(name);assert hashlib.sha256(raw).hexdigest()==digest,name
         assert (R/'images/pdf-figures'/('physics-basic-mathematics-and-vectors-ex1-'+name)).read_bytes()==raw,name
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,533)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,532)
 print('PASS Physics Exercise I p.3 Q12–22, printed answers, function machine and vector image bytes')
