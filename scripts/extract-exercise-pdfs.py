@@ -57,6 +57,10 @@ from pdf_amines_iii_page11_overrides import (AMINES_III_PRINTED_KEY_ROWS,
     AMINES_III_PAGE11, AMINES_III_Q1_REACTION, AMINES_III_Q2_PANELS,
     AMINES_III_Q3_REACTION, AMINES_III_Q5_REACTION,
     AMINES_III_Q8_CHOICE_PANELS)
+from pdf_amines_iii_page12_overrides import AMINES_III_PAGE12, AMINES_III_Q15_PANELS
+from pdf_amines_iii_pages13_16_overrides import AMINES_III_REPAIRS, AMINES_III_PANELS
+from pdf_physics_i_page2_overrides import PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, PHYSICS_I_Q5_GRAPH
+from pdf_physics_i_page3_overrides import PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, PHYSICS_I_Q14_MACHINE
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1359,6 +1363,12 @@ def extract(path):
                 stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 in (2,3):
+                source = PHYSICS_I_PAGE2 if pi + 1 == 2 else PHYSICS_I_PAGE3
+                printed = PHYSICS_I_PAGE2_KEY if pi + 1 == 2 else PHYSICS_I_PAGE3_KEY
+                assert keys[sec][num] == printed[num - (1 if pi + 1 == 2 else 12)]
+                stem, source_options = source[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE12:
                 assert pi + 1 == 12 and keys[sec][num] == ATOMIC_II_PAGE12_PRINTED_KEYS[num-1]
                 stem, source_options = ATOMIC_II_PAGE12[num]
@@ -1626,9 +1636,14 @@ def extract(path):
                            10:AMINES_II_PAGE10}[pi+1]
                 stem, source_options = repairs[num]
                 opts = dict(zip('ABCD', source_options))
-            if slug == 'chemistry-amines' and sec == 3 and pi + 1 == 11 and num in AMINES_III_PAGE11:
+            if slug == 'chemistry-amines' and sec == 3 and pi + 1 in (11, 12):
                 assert keys[sec][num] == ''.join(AMINES_III_PRINTED_KEY_ROWS)[num-1]
-                stem, source_options = AMINES_III_PAGE11[num]
+                stem, source_options = {11: AMINES_III_PAGE11,
+                                        12: AMINES_III_PAGE12}[pi+1][num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 3 and 13 <= pi + 1 <= 16:
+                assert keys[sec][num] == ''.join(AMINES_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = AMINES_III_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
@@ -2125,6 +2140,9 @@ def extract(path):
                           26: AMINES_II_Q26_CHOICES, 27: AMINES_II_Q27_PANELS}[num]
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in panels]
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num in (5, 14):
+                panel = pymupdf.Rect(PHYSICS_I_Q5_GRAPH if num == 5 else PHYSICS_I_Q14_MACHINE)
+                parts = [(pi, panel, [panel])]
             if (slug, sec, num) == ('chemistry-amines', 3, 1):
                 panel = pymupdf.Rect(AMINES_III_Q1_REACTION)
                 parts = [(pi, panel, [panel])] + parts
@@ -2140,6 +2158,14 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-amines', 3, 8):
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in AMINES_III_Q8_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 3, 15):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q15_PANELS]
+            if slug == 'chemistry-amines' and sec == 3 and num in AMINES_III_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_PANELS[num]]
+            if slug == 'chemistry-amines' and sec == 3 and num in (36,37):
+                parts = []  # Complete source structure is typeset in each option.
             if (slug, sec, num) in {('chemistry-amines', 2, 9),
                                     ('chemistry-amines', 2, 10),
                                     ('chemistry-amines', 2, 11)}:
@@ -2262,6 +2288,9 @@ def extract(path):
                 letters = 'CD' if num == 24 else 'ABCD'
                 option_figures = {letter:[figure_names[index+offset]]
                                   for index, letter in enumerate(letters)}
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num in (5,14):
+                assert figure_names == [f'Q{num}_fig1.png']
+                option_figures = {}  # complete graph/function machine belongs in stem
             if (slug, sec, num) == ('chemistry-amines', 3, 1):
                 assert len(figure_names) == 2
                 option_figures = {'C':[figure_names[1]]}
@@ -2273,7 +2302,15 @@ def extract(path):
                                     ('chemistry-amines', 3, 5)}:
                 assert len(figure_names) == 1
                 option_figures = {}
-            if (slug, sec, num) == ('chemistry-amines', 3, 8):
+            if slug == 'chemistry-amines' and sec == 3 and num in AMINES_III_PANELS:
+                if num in (23,38):
+                    assert len(figure_names) == 1
+                    option_figures = {'D':[figure_names[0]]} if num == 23 else {}
+                else:
+                    first_answer = 1 if len(figure_names) == 5 else 0
+                    assert len(figure_names) == first_answer + 4
+                    option_figures = {label:[figure_names[i+first_answer]] for i,label in enumerate('ABCD')}
+            if slug == 'chemistry-amines' and sec == 3 and num in (8, 12, 14, 15):
                 assert len(figure_names) == 4
                 option_figures = {letter:[figure_names[index]]
                                   for index, letter in enumerate('ABCD')}

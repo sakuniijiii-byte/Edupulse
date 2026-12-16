@@ -41,7 +41,7 @@ for path in sorted((ROOT / 'data').glob('*-ex[123].json')):
 # the isolated slash in sorted text comes from the diagonal page watermark.
 for slug, number, value in [
     ('chemistry-alcohols-phenols-and-ethers', 15, 'Diphenylcarbinol'),
-    ('physics-basic-mathematics-and-vectors', 5, 'm1 = m3 > m2'),
+    ('physics-basic-mathematics-and-vectors', 5, r'$m_1=m_3>m_2$'),
 ]:
     q = json.loads((ROOT / 'data' / f'{slug}-ex1.json').read_text())['questions'][number - 1]
     assert q['options']['D'] == value

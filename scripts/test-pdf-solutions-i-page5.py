@@ -31,5 +31,5 @@ assert source[51]['options']['C'] == r'$\frac{0.512}{1.86}$'
 assert 'dissolved is 1000 gm of solution' in source[21]['question_text']  # prior-page source typo retained
 assert source[55]['options']['D'] == '96.01 g mol–1'
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 725 and manifest['figures_assigned_to_answer_choices'] == 542
+assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 533
 print('PASS Solutions I PDF p.5 Q45–58, freezing-point rows and printed keys')

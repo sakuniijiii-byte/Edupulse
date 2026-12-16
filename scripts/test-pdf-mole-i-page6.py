@@ -46,5 +46,5 @@ assert r'$\mathrm{X_2}$' in source[60]['question_text']
 assert 'same temperature' in source[60]['question_text']
 assert r'\mathrm{CH_2=CH_2}\rightarrow' in source[61]['question_text']
 assert r'\mathrm{BaCl_2}' in source[62]['question_text']
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 725
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 717
 print('PASS Mole Concept I p.6 Q60–65, restored formulae and complete 65-key printed grid')
