@@ -579,6 +579,20 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q80') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Redox I Q80 must show the full dichromate equation with five coefficient symbols');
+      assert.equal(await page.locator('#epq-ops .op').count(), 4,
+        'Redox I Q80 must show all four printed five-coefficient rows');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q88') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Redox I Q88 must render all four charged-electron choices');
+    }
+    if (Array.from({length: 10}, (_, i) => i+80).some(n =>
+      targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q68') {
       assert.equal(await page.locator('#epq-ops .x-arrow').count(), 1,
         'Redox I Q68 choice C must retain dilution above and Water below its arrow');
@@ -1085,7 +1099,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 79; n++)
+  for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
