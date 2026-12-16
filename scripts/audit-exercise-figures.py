@@ -28,6 +28,8 @@ REVIEWED = {
         'PDF p.10 Q3: (a)–(d) are printed labels for naphthalene, biphenyl, toluene and diphenylmethane in the stem. The answer options are text-only codes below the diagram.',
     ('chemistry-classification-and-nomenclature-ex3', 'Q20_fig1.png'):
         'PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.',
+    ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q13_fig1.png'):
+        'PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.',
     ('chemistry-amines-ex3', 'Q20_fig1.png'):
         'PDF p.13 Q20: complete printed reaction sequence; A through E are intermediate/product labels inside the stem, not answer-choice markers. Room temperature, NaNO2/Cu/heat and Fe/HCl were visually checked.',
     ('chemistry-amines-ex2', 'Q21_fig1.png'):

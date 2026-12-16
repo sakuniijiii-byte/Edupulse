@@ -91,6 +91,8 @@ from pdf_classification_iii_page12_overrides import (CLASSIFICATION_III_PAGE12_K
 from pdf_classification_iii_page13_overrides import (CLASSIFICATION_III_PRINTED_KEY,
     CLASSIFICATION_III_PAGE13_PANELS, CLASSIFICATION_III_PAGE13_STEMS,
     CLASSIFICATION_III_PAGE13_OPTIONS)
+from pdf_haloalkanes_i_page2_overrides import (HALOALKANES_I_PAGE2_KEYS,
+    HALOALKANES_I_PAGE2_STEMS, HALOALKANES_I_Q12_D, HALOALKANES_I_Q13_PANEL)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1463,6 +1465,11 @@ def extract(path):
                 assert num in (27, 28) and keys[sec][num] == CLASSIFICATION_III_PRINTED_KEY[num-1]
                 stem = CLASSIFICATION_III_PAGE13_STEMS[num]
                 opts = dict(zip('ABCD', CLASSIFICATION_III_PAGE13_OPTIONS[num]))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 13 and keys[sec][num] == HALOALKANES_I_PAGE2_KEYS[num-1]
+                stem = HALOALKANES_I_PAGE2_STEMS.get(num, stem)
+                if num == 12:
+                    opts['D'] = HALOALKANES_I_Q12_D
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2128,6 +2135,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 27):
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in CLASSIFICATION_III_PAGE13_PANELS[27]]
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 13):
+                panel = pymupdf.Rect(HALOALKANES_I_Q13_PANEL)
+                parts = [(pi, panel, [panel])]  # labelled tertiary/secondary/primary/methyl halides
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2363,6 +2373,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 27):
                 assert len(figure_names) == 4
                 option_figures = {letter: [figure_names[i]] for i, letter in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 13):
+                assert len(figure_names) == 1
+                option_figures = {}  # (a)–(d) are in the stem, codes are the four choices
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
                 option_figures = {label: [figure_names[index]] for index, label in enumerate('ABC')}
