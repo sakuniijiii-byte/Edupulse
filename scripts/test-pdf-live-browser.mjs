@@ -579,6 +579,30 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex1-q17') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Mole I Q17 must typeset all four printed exponent choices');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q21') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 0,
+        'Mole I Q21 must not repeat a displaced numerator in its stem');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2);
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q22') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole I Q22 must typeset the carbon-12 isotope stack');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q23') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 3,
+        'Mole I Q23 must render the displaced 10^26 exponent in choice A');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q29') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Mole I Q29 fraction must belong to choice D, not B');
+    }
+    if ([17, 21, 22, 23, 25, 26, 27, 29, 32].some(n => targetId === `chemistry-mole-concept-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex1-q8') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Mole I Q8 must typeset the printed (CO) subscript x');
@@ -809,7 +833,7 @@ try {
     }
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
-  for (let n = 1; n <= 16; n++)
+  for (let n = 1; n <= 32; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
