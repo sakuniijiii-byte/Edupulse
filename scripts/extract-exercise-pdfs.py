@@ -69,6 +69,7 @@ from pdf_redox_i_page5_overrides import REDOX_I_PAGE5_REPAIRS, REDOX_I_PAGE5_PRI
 from pdf_redox_i_page6_overrides import REDOX_I_PAGE6_REPAIRS, REDOX_I_PAGE6_PRINTED_KEYS
 from pdf_redox_i_page7_overrides import REDOX_I_PAGE7_REPAIRS, REDOX_I_PRINTED_KEY_ROWS
 from pdf_redox_ii_page8_overrides import REDOX_II_PAGE8_REPAIRS, REDOX_II_PAGE8_PRINTED_KEYS
+from pdf_redox_ii_page9_overrides import REDOX_II_PAGE9_REPAIRS, REDOX_II_PRINTED_KEY
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1423,6 +1424,10 @@ def extract(path):
             if slug == 'chemistry-redox-reactions' and sec == 2 and 1 <= num <= 10:
                 assert pi + 1 == 8 and keys[sec][num] == REDOX_II_PAGE8_PRINTED_KEYS[num-1]
                 stem, source_options = REDOX_II_PAGE8_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-redox-reactions' and sec == 2 and 11 <= num <= 12:
+                assert pi + 1 == 9 and keys[sec][num] == REDOX_II_PRINTED_KEY[num-1]
+                stem, source_options = REDOX_II_PAGE9_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
