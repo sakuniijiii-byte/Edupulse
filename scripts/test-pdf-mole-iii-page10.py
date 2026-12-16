@@ -42,5 +42,5 @@ assert source[1]['question_text'].count(r'\mathrm{B_2A_3}') == 2
 assert source[5]['options']['D'] == r'$\mathrm{CH_2(NH)_2}$'
 assert r'2\mathrm{CHI_3}+6\mathrm{Ag}\rightarrow' in source[9]['question_text']
 assert source[11]['question_text'].count(r'\mathrm{Mg_3(PO_4)_2}') == 1
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 710
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 711
 print('PASS Mole Concept III PDF p.10 Q1–12, p.12 keys and restored reactions/formulae')

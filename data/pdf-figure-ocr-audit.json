@@ -1,6 +1,6 @@
 {
-  "figures_checked": 710,
-  "ocr_results_reused_for_identical_sha256": 709,
+  "figures_checked": 711,
+  "ocr_results_reused_for_identical_sha256": 710,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -4583,6 +4583,15 @@
       "ocr_text": "List-I List-II (Oxoacids of (Bonds) Sulphur) A. Peroxodisul- 1. Two S-OH, Four S=O, phuric acid One S-O-S B. Sulphuric acid II. Two S-OH, One S=O C. Pyrosulphuric III.Two S-OH, Four S=O, acid One S-O-O-S D. Sulphurous acid IV. Two S-OH, Two S=O",
       "automated_flag": true,
       "reviewed_exception": "PDF p.10 Q31: source-compared complete sulphur oxoacid/bond-count matching columns; A–D and I–IV are printed table labels, not answer markers.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex3-figures.zip",
+      "image": "Q15_fig1.png",
+      "sha256": "417046c0d17ae9dc583cbb5cf39589585185353f46087fb2d9cad23f25a4160e",
+      "ocr_text": "803K RedP -X sealed tube 573K White P Y Inert atmosphere (for many days)",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.12 Q15: source-compared phosphorus transformations at 803 K and 573 K. Red P, white P, X/Y and arrow conditions are diagram labels, not answers.",
       "requires_review": false
     },
     {

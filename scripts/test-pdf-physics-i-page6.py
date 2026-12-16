@@ -41,5 +41,5 @@ assert src[62]['options']['B']==r'$\hat A\cdot\vec B$'
 assert src[59]['options']['B']==r'$\cos^{-1}(-A/B)$'
 assert src[65]['options']['C']==r'$\hat i B\sin\theta-\hat j B\cos\theta$'
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,710,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,711,511)
 print('PASS Physics Exercise I p.6 Q53–66, PDF grid, 56 choices and Practice rows')

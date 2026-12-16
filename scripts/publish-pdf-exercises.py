@@ -126,7 +126,7 @@ def publish():
             totals['exercise_files'] += 1
             totals['questions'] += len(published)
             totals['figures'] += len(refs)
-    assert totals['questions'] == 2642 and totals['figures'] == 710
+    assert totals['questions'] == 2642 and totals['figures'] == 711
     # Do not allow a stale image or bank to masquerade as part of the publication.
     for path in OUTPUT.glob('*.png'):
         if path.name not in generated: path.unlink()

@@ -38,5 +38,5 @@ for n,digest in rows.items():
  assert [b['q'],*b['o']]==text and not q['figures'] and not q['option_figures'] and b['img']==[]
  assert b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,710,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,711,511)
 print('PASS p-Block II pp.7–8: twenty printed rows, full answer grid and ionic formulas')
