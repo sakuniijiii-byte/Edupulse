@@ -386,6 +386,11 @@ try {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Q56 must display carbonate with its printed 2- charge');
     }
+    if (targetId === 'chemistry-chemical-bonding-ex2-q64') {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        'Q64 must typeset antibonding pi, bonding pi and both 2p orbital subscripts');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex2-q61') {
       assert(await page.locator('#epq-ops .katex').count() >= 12,
         'All four complete orbital rankings must typeset across readable lines');
@@ -469,7 +474,7 @@ try {
                    23, 24, 25, 26, 27, 31, 32, 34, 35,
                    36, 37, 38, 39, 41, 42, 43, 44,
                    45, 46, 47, 48, 49, 50, 53, 54,
-                   55, 56, 57, 58, 59, 60, 61, 63])
+                   55, 56, 57, 58, 59, 60, 61, 63, 64])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
