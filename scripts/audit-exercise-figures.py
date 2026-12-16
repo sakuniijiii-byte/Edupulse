@@ -64,6 +64,8 @@ REVIEWED = {
         'PDF p.3: both complete aligned compound/oxidation-state lists, fifth state and A–D code heading are stem content; the four printed answer rows are separate text choices.',
     ('chemistry-solutions-ex3', 'Q54_fig1.png'):
         'PDF p.17: the 14 OCR words are solely the two graph-axis labels (partial pressure of HCl and mole fraction of HCl in cyclohexane); no question or answer text is cropped.',
+    ('chemistry-alcohols-phenols-and-ethers-ex1', 'Q34_fig1.png'):
+        'PDF p.5 Q34: both complete, labelled (I)/(II) ether-preparation reactions are a single checked stem panel, not answer prose.',
     # Earlier page-by-page reviews and crop-byte regressions confirm these
     # matching-list/numbered-atom stem panels. OCR's long-text/letter-label
     # heuristic flags their integral labels, not leaked answer cards.
