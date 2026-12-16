@@ -579,6 +579,11 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex3-q23') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Redox III Q23 must typeset charged perchlorate in both assertion and reason');
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex3-q18') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Redox III Q18 must render all four source matching-list processes');
@@ -1156,7 +1161,7 @@ try {
   for (let n = 1; n <= 12; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex2-q${n}`);
-  for (let n = 1; n <= 20; n++)
+  for (let n = 1; n <= 23; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
