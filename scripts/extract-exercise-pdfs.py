@@ -86,6 +86,8 @@ from pdf_classification_iii_page10_overrides import (CLASSIFICATION_III_PAGE10_K
     CLASSIFICATION_III_PAGE10_STEMS, CLASSIFICATION_III_PAGE10_PANELS, CLASSIFICATION_III_Q6_D)
 from pdf_classification_iii_page11_overrides import (CLASSIFICATION_III_PAGE11_KEYS,
     CLASSIFICATION_III_PAGE11_STEMS, CLASSIFICATION_III_PAGE11_OPTIONS, CLASSIFICATION_III_PAGE11_PANELS)
+from pdf_classification_iii_page12_overrides import (CLASSIFICATION_III_PAGE12_KEYS,
+    CLASSIFICATION_III_PAGE12_STEMS, CLASSIFICATION_III_PAGE12_OPTIONS, CLASSIFICATION_III_PAGE12_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1449,6 +1451,11 @@ def extract(path):
                 assert 11 <= num <= 18 and keys[sec][num] == CLASSIFICATION_III_PAGE11_KEYS[num-11]
                 stem = CLASSIFICATION_III_PAGE11_STEMS.get(num, stem)
                 opts.update(CLASSIFICATION_III_PAGE11_OPTIONS.get(num, {}))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and pi + 1 == 12:
+                assert 19 <= num <= 26 and keys[sec][num] == CLASSIFICATION_III_PAGE12_KEYS[num-19]
+                stem = CLASSIFICATION_III_PAGE12_STEMS.get(num, stem)
+                if num in CLASSIFICATION_III_PAGE12_OPTIONS:
+                    opts = dict(zip('ABCD', CLASSIFICATION_III_PAGE12_OPTIONS[num]))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2108,6 +2115,9 @@ def extract(path):
                 assert len(parts) == 1 and len(parts[0][2]) == 3
                 d_panel = pymupdf.Rect(CLASSIFICATION_III_PAGE11_PANELS[18])
                 parts = [(pi, parts[0][1], parts[0][2][:2]), (pi, d_panel, [d_panel])]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE12_PANELS:
+                panel = pymupdf.Rect(CLASSIFICATION_III_PAGE12_PANELS[num])
+                parts = [(pi, panel, [panel])]  # full matching table or whole molecule
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2337,6 +2347,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 18):
                 assert len(figure_names) == 3
                 option_figures = {letter: [figure_names[i]] for i, letter in enumerate('BCD')}
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE12_PANELS:
+                assert len(figure_names) == 1
+                option_figures = {}  # table/molecule appears before four text-only codes/names
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
                 option_figures = {label: [figure_names[index]] for index, label in enumerate('ABC')}

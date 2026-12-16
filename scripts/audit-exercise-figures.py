@@ -26,6 +26,8 @@ REVIEWED = {
         'PDF p.11 Q3: source-checked two-row reaction; A, B and C label chemical intermediates identified by the question, not answer options.',
     ('chemistry-classification-and-nomenclature-ex3', 'Q3_fig1.png'):
         'PDF p.10 Q3: (a)–(d) are printed labels for naphthalene, biphenyl, toluene and diphenylmethane in the stem. The answer options are text-only codes below the diagram.',
+    ('chemistry-classification-and-nomenclature-ex3', 'Q20_fig1.png'):
+        'PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.',
     ('chemistry-amines-ex3', 'Q20_fig1.png'):
         'PDF p.13 Q20: complete printed reaction sequence; A through E are intermediate/product labels inside the stem, not answer-choice markers. Room temperature, NaNO2/Cu/heat and Fe/HCl were visually checked.',
     ('chemistry-amines-ex2', 'Q21_fig1.png'):
