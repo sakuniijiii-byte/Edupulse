@@ -84,6 +84,12 @@ from pdf_solutions_i_page9_overrides import SOLUTIONS_I_PAGE9_REPAIRS, SOLUTIONS
 from pdf_solutions_ii_page10_overrides import SOLUTIONS_II_PAGE10_REPAIRS, SOLUTIONS_II_PRINTED_KEY_ROWS
 from pdf_solutions_ii_page11_overrides import SOLUTIONS_II_PAGE11_REPAIRS
 from pdf_solutions_ii_page12_overrides import SOLUTIONS_II_PAGE12_REPAIRS
+from pdf_solutions_iii_page13_overrides import SOLUTIONS_III_PAGE13_REPAIRS, SOLUTIONS_III_PRINTED_KEY_ROWS
+from pdf_solutions_iii_page14_overrides import SOLUTIONS_III_PAGE14_REPAIRS
+from pdf_solutions_iii_page15_overrides import SOLUTIONS_III_PAGE15_REPAIRS
+from pdf_solutions_iii_page16_overrides import SOLUTIONS_III_PAGE16_REPAIRS
+from pdf_solutions_iii_page17_overrides import SOLUTIONS_III_PAGE17_REPAIRS, SOLUTIONS_III_Q54_GRAPH
+from pdf_solutions_iii_page18_overrides import SOLUTIONS_III_PAGE18_REPAIRS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -391,6 +397,7 @@ REACTION_ROW_STEMS = {
 }
 
 STEM_ONLY_MANUAL_FIGURES = {
+ ('chemistry-solutions', 3, 54),
  ('chemistry-chemical-equilibrium', 3, 49),
  ('chemistry-atomic-structure', 3, 25),
  ('chemistry-classification-and-nomenclature', 2, 13),
@@ -1095,6 +1102,22 @@ def extract(path):
                 assert pi + 1 == 12 and keys[sec][num] == ''.join(SOLUTIONS_II_PRINTED_KEY_ROWS)[num-1]
                 stem, source_options = SOLUTIONS_II_PAGE12_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 3 and num in SOLUTIONS_III_PAGE13_REPAIRS:
+                assert pi + 1 == 13 and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = SOLUTIONS_III_PAGE13_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 3 and num in SOLUTIONS_III_PAGE14_REPAIRS:
+                assert pi + 1 == 14 and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = SOLUTIONS_III_PAGE14_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            for reviewed_page, repairs in ((15, SOLUTIONS_III_PAGE15_REPAIRS),
+                                           (16, SOLUTIONS_III_PAGE16_REPAIRS),
+                                           (17, SOLUTIONS_III_PAGE17_REPAIRS),
+                                           (18, SOLUTIONS_III_PAGE18_REPAIRS)):
+                if slug == 'chemistry-solutions' and sec == 3 and num in repairs:
+                    assert pi + 1 == reviewed_page and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
+                    stem, source_options = repairs[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()
                 opts = {'A':'207.8 g mol–1', 'B':'179.79 g mol–1',
@@ -1772,6 +1795,11 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
+            if (slug, sec, num) == ('chemistry-solutions', 3, 54):
+                # PDF p.17: the three automatic crops divide one labelled graph
+                # into a vertical axis, bare line and horizontal axis. Keep one
+                # complete source figure in the stem, never on answer choice A.
+                regions = [pymupdf.Rect(SOLUTIONS_III_Q54_GRAPH)]
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 3, 4):
                 # The two existing auto crops show only the products: the first
                 # omits the reactants and the second even omits chlorobenzene.

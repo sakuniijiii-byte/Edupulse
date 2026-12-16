@@ -32,5 +32,5 @@ assert r'\mathrm{ClO_4^-}' in source[63]['question_text']
 assert source[64]['options']['A'] == r'$2\mathrm{CuI_2}\rightarrow\mathrm{CuI}+\mathrm{I_2}$'
 assert all(r'\n' not in source[n-1]['question_text'] for n in range(53, 67))
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 769 and manifest['figures_assigned_to_answer_choices'] == 568
+assert manifest['figures'] == 767 and manifest['figures_assigned_to_answer_choices'] == 567
 print('PASS Redox I PDF p.5 Q53–66, p.7 keys, all reactions and four fractions')

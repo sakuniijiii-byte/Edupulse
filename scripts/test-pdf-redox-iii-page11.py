@@ -35,5 +35,5 @@ assert 'A $\\rightarrow$ R; B $\\rightarrow$ S; C $\\rightarrow$ Q; D $\\rightar
 assert 'A $\\rightarrow$ R; B $\\rightarrow$ P; C $\\rightarrow$ S; D $\\rightarrow$ Q' == source[18]['options']['C']
 assert r'\mathrm{MnO_4^-}' in source[16]['options']['D']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 769 and manifest['figures_assigned_to_answer_choices'] == 568
+assert manifest['figures'] == 767 and manifest['figures_assigned_to_answer_choices'] == 567
 print('PASS Redox III PDF p.11 Q12–20, matching lists and 23-answer grid')

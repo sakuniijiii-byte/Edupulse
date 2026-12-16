@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 827 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 769);
+  assert.equal(refs.length, 767);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -640,6 +640,31 @@ try {
         'Solutions I Q31 must render all four vapour-pressure relations');
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Solutions I Q31 must retain Y_A, both X_A and P_A^0');
+    }
+    if (targetId === 'chemistry-solutions-ex3-q7') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Solutions III Q7 must display four distinct vapour-pressure formulas');
+    }
+    if (targetId === 'chemistry-solutions-ex3-q33') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 2,
+        'Solutions III Q33 must show both stacked printed fractions');
+    }
+    if (targetId === 'chemistry-solutions-ex3-q40') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Solutions III Q40 must show all four distinct alpha expressions');
+    }
+    if (targetId === 'chemistry-solutions-ex3-q54') {
+      assert.equal(sample.stemImages.length, 1,
+        'Solutions III Q54 must show one complete graph with both axis labels');
+      assert.equal(sample.optionImages.length, 0,
+        'Solutions III Q54 graph must not appear inside choice A');
+    }
+    if (targetId === 'chemistry-solutions-ex3-q60') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 2,
+        'Solutions III Q60 must render both differentiated and enthalpy fractions');
+    }
+    if ([7,33,40,54,60].some(n => targetId === `chemistry-solutions-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
     if (targetId === 'chemistry-solutions-ex1-q30') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
@@ -1241,6 +1266,9 @@ try {
   for (let n = 1; n <= 25; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
       `chemistry-solutions-ex2-q${n}`);
+  for (let n = 1; n <= 65; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
+      `chemistry-solutions-ex3-q${n}`);
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
