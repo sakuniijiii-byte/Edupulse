@@ -306,6 +306,24 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q43') {
+      assert.equal(sample.stemImages.length, 1, 'Q43 complete X/Y concentration graph belongs in stem');
+      assert.equal(sample.optionImages.length, 0, 'Q43 time fractions remain text choices');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 3,
+        'Q43 must typeset all three printed time-fraction choices');
+    }
+    if (['q32', 'q39', 'q40'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 3,
+        `${targetId}: distinct printed rate-law powers must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q32', 'q33', 'q39', 'q41', 'q42'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() >= 2,
+        `${targetId}: mechanism reactions or zero-order units must typeset`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex1-q20') {
       assert.equal(sample.stemImages.length, 1, 'Q20 complete rate table belongs in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q20 choices are numeric text, not images');
@@ -595,7 +613,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 31; n++)
+  for (let n = 1; n <= 43; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
