@@ -398,6 +398,20 @@ try {
         `${targetId}: printed ions or hybridisation must typeset in the stem`);
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-bonding-ex3-q66') {
+      assert.equal(sample.stemImages.length, 0, 'Q66 Lewis structures are not stem artwork');
+      assert.equal(sample.optionImages.length, 4, 'Q66 must assign four printed SO3 drawings');
+      assert.equal(new Set(sample.optionImages).size, 4,
+        'Q66 must assign one different printed SO3 drawing to each answer');
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 4,
+        'Q66 must display all four separately cropped Lewis structures');
+    }
+    if (['q67', 'q68', 'q69', 'q70', 'q71', 'q72', 'q73', 'q74', 'q75', 'q76', 'q77'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        `${targetId}: all four printed molecular/ion choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex3-q63') {
       assert(await page.locator('#epq-ops .katex').count() >= 4,
         'Q63 all four linearity candidates must retain their formula subscripts');
@@ -554,7 +568,7 @@ try {
                    55, 56, 57, 58, 59, 60, 61, 63, 64])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
-  for (let n = 1; n <= 65; n++)
+  for (let n = 1; n <= 77; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), n === 19,
       `chemistry-chemical-bonding-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
