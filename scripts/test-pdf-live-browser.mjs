@@ -579,6 +579,20 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex3-q10') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Redox III Q10 printed z/2 must typeset as a fraction');
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Redox III Q10 charged equation must typeset');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex3-q11') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 5,
+        'Redox III Q11 must typeset H2O2 in the stem and all four half reactions');
+    }
+    if (Array.from({length: 11}, (_, i) => i+1).some(n =>
+      targetId === `chemistry-redox-reactions-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex2-q11') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
         'Redox II Q11 must display both printed reaction lines and all ionic charges');
@@ -1130,6 +1144,9 @@ try {
   for (let n = 1; n <= 12; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex2-q${n}`);
+  for (let n = 1; n <= 11; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
+      `chemistry-redox-reactions-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
