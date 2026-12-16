@@ -579,6 +579,18 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex3-q18') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Redox III Q18 must render all four source matching-list processes');
+      assert.equal(await page.locator('#epq-ops .katex .mrel').count(), 16,
+        'Redox III Q18 must display four real math arrows in each option');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex3-q19') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Redox III Q19 must render all four reaction lines');
+      assert.equal(await page.locator('#epq-ops .katex .mrel').count(), 16,
+        'Redox III Q19 must display four real math arrows in each option');
+    }
     if (targetId === 'chemistry-redox-reactions-ex3-q10') {
       assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
         'Redox III Q10 printed z/2 must typeset as a fraction');
@@ -1144,7 +1156,7 @@ try {
   for (let n = 1; n <= 12; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex2-q${n}`);
-  for (let n = 1; n <= 11; n++)
+  for (let n = 1; n <= 20; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
