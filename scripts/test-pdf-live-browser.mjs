@@ -579,6 +579,19 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex2-q29') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Q29 stem must show the printed average formation-rate fraction');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Q29 must show the four distinct printed disappearance-rate fractions');
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex2-q30') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Q30 must typeset all four distinct rate-law exponents');
+    }
+    if (['q27', 'q29', 'q30'].some(n => targetId === `chemistry-chemical-kinetics-ex2-${n}`)) {
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex2-q21') {
       assert.equal(sample.stemImages.length, 1, 'Q21 needs the complete printed horizontal-line graph in the stem');
       assert.equal(sample.optionImages.length, 0, 'Q21 choices describe graph axes in text');
@@ -729,7 +742,7 @@ try {
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
-  for (let n = 1; n <= 26; n++)
+  for (let n = 1; n <= 30; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
