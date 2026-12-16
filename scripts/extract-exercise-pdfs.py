@@ -37,6 +37,7 @@ from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_P
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
 from pdf_kinetics_i_page3_overrides import KINETICS_I_PAGE3, KINETICS_I_PAGE3_PRINTED_KEYS
 from pdf_kinetics_i_page4_overrides import KINETICS_I_PAGE4, KINETICS_I_PAGE4_PRINTED_KEYS
+from pdf_kinetics_i_page5_overrides import KINETICS_I_PAGE5, KINETICS_I_PAGE5_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1246,6 +1247,12 @@ def extract(path):
             if slug == 'chemistry-chemical-kinetics' and (sec, num) in KINETICS_REVIEWED:
                 stem, source_options, printed_key, source_page = KINETICS_REVIEWED[sec, num]
                 assert keys[sec][num] == printed_key and pi + 1 == source_page
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-kinetics' and sec == 1 and num in KINETICS_I_PAGE5:
+                assert pi + 1 == 5 and keys[sec][num] == KINETICS_I_PAGE5_PRINTED_KEYS[num-32]
+                if num == 36:
+                    assert KINETICS_REVIEWED[1, 36][:2] == KINETICS_I_PAGE5[36]
+                stem, source_options = KINETICS_I_PAGE5[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
