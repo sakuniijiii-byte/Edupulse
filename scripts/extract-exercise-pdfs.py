@@ -98,6 +98,7 @@ from pdf_bonding_iii_page18_overrides import (BONDING_III_PAGE18, BONDING_III_PA
 from pdf_bonding_iii_page19_overrides import (BONDING_III_PAGE19, BONDING_III_PAGE19_PRINTED_KEYS,
                                              BONDING_III_Q35_TABLE)
 from pdf_bonding_iii_page20_overrides import BONDING_III_PAGE20, BONDING_III_PAGE20_PRINTED_KEYS
+from pdf_bonding_iii_page21_overrides import BONDING_III_PAGE21, BONDING_III_PAGE21_PRINTED_KEYS
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1428,6 +1429,10 @@ def extract(path):
             if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE20:
                 assert pi + 1 == 20 and keys[sec][num] == BONDING_III_PAGE20_PRINTED_KEYS[num-43]
                 stem, source_options = BONDING_III_PAGE20[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE21:
+                assert pi + 1 == 21 and keys[sec][num] == BONDING_III_PAGE21_PRINTED_KEYS[num-54]
+                stem, source_options = BONDING_III_PAGE21[num]
                 opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
