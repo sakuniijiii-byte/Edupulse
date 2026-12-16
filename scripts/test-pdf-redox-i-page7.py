@@ -35,5 +35,5 @@ assert r'\mathrm{C_2O_4^{2-}}' in source[86]['question_text']
 assert source[87]['options']['C'] == r'$2\mathrm{e^-}$'
 assert all(r'\n' not in source[n-1]['question_text'] for n in range(80, 90))
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 532
+assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 530
 print('PASS Redox I PDF p.7 Q80–89, complete printed 89-answer grid and charged half-reactions')

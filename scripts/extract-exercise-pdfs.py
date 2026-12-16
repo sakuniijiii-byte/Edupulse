@@ -66,6 +66,8 @@ from pdf_physics_i_page5_overrides import PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY
 from pdf_physics_i_page7_overrides import PHYSICS_I_PAGE7_KEY, PHYSICS_I_Q74_D
 from pdf_physics_i_page8_overrides import PHYSICS_I_PAGE8_KEY, PHYSICS_I_Q87_STEM
 from pdf_physics_iii_page10_overrides import PHYSICS_III_PRINTED_KEY, PHYSICS_III_Q2_STEM, PHYSICS_III_Q10_STEM
+from pdf_classification_i_page2_overrides import (CLASSIFICATION_I_PAGE2_KEYS,
+    CLASSIFICATION_I_PAGE2_TEXT, CLASSIFICATION_I_PAGE2_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1384,6 +1386,11 @@ def extract(path):
                 assert keys[sec][num] == PHYSICS_I_PAGE8_KEY[num-80]
                 if num == 87:
                     stem = PHYSICS_I_Q87_STEM
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 12 and keys[sec][num] == CLASSIFICATION_I_PAGE2_KEYS[num-1]
+                if num in CLASSIFICATION_I_PAGE2_TEXT:
+                    stem, source_options = CLASSIFICATION_I_PAGE2_TEXT[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -1943,6 +1950,11 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE2_PANELS:
+                assert pi + 1 == 2
+                # Automatic bounding boxes omit the carbonyl oxygen on both
+                # stem structures and clip Q9's symmetric ether/ketone options.
+                regions = [pymupdf.Rect(r) for r in CLASSIFICATION_I_PAGE2_PANELS[num]]
             if (slug, sec, num) == ('chemistry-solutions', 3, 54):
                 # PDF p.17: the three automatic crops divide one labelled graph
                 # into a vertical axis, bare line and horizontal axis. Keep one
@@ -2313,6 +2325,10 @@ def extract(path):
                 letters = 'CD' if num == 24 else 'ABCD'
                 option_figures = {letter:[figure_names[index+offset]]
                                   for index, letter in enumerate(letters)}
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (6,7,9):
+                assert len(figure_names) == (2 if num == 9 else 1)
+                option_figures = ({'A': [figure_names[0]], 'D': [figure_names[1]]}
+                                  if num == 9 else {})  # Q6/7 molecule belongs to stem
             if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
                 assert figure_names == [f'Q{num}_fig1.png']
                 option_figures = {}  # complete graph/function machine/vector set belongs in stem

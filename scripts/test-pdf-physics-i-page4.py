@@ -19,5 +19,5 @@ for n in range(23,39):
     assert not q['figures'] and not q['option_figures'] and not b['img'],n
     assert b['optionImages']==[[],[],[],[]],n
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,532)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,717,530)
 print('PASS Physics Exercise I p.4 Q23–38, printed key, 64 answers and source-to-Practice text')
