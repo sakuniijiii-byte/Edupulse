@@ -1670,6 +1670,10 @@ def extract(path):
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num == 4:
+                # Printed Column-II (4) is "Electrophilic addition", not OCR's "additon".
+                assert 'Electrophilic additon' in stem
+                stem = stem.replace('Electrophilic additon', 'Electrophilic addition')
             if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE_22:
                 assert pi + 1 == 22 and keys[sec][num] == BONDING_III_PRINTED_KEYS[num-66]
                 stem, source_options = BONDING_III_PAGE_22[num]
