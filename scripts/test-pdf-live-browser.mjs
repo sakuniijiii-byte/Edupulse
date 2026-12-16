@@ -655,6 +655,30 @@ try {
       assert.equal(await page.locator('#epq-ops .op').count(), 4,
         'Purification II matching lists must retain four distinct choice rows');
     }
+    if (targetId === 'chemistry-d-and-f-block-ex2-q11') {
+      assert.equal(await page.locator('#epq-body .q .sqrt').count(), 5,
+        'D/F II Q11 must render all five printed magnetic-moment radicals');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex2-q12') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'D/F II Q12 must render all four full printed reaction lines');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex2-q19') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F II Q19 must show the four complete underlined-atom species');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex3-q1') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F III Q1 must render all four distinct four-ion radius orders');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex3-q19') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F III Q19 must render four complete source equations');
+    }
+    if ([11,12,19].some(n => targetId === `chemistry-d-and-f-block-ex2-q${n}`)
+        || [1,12,19].some(n => targetId === `chemistry-d-and-f-block-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-d-and-f-block-ex1-q6') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'D/F I Q6 must show the complete reversible dichromate/chromate reaction');
@@ -1303,6 +1327,12 @@ try {
   for (let n = 1; n <= 40; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-d-and-f-block-elements'), false,
       `chemistry-d-and-f-block-ex1-q${n}`);
+  for (let n = 1; n <= 27; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-d-and-f-block-elements'), false,
+      `chemistry-d-and-f-block-ex2-q${n}`);
+  for (let n = 1; n <= 33; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-d-and-f-block-elements'), false,
+      `chemistry-d-and-f-block-ex3-q${n}`);
   for (let n = 1; n <= 22; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-purification-and-characterisation'), false,
       `chemistry-purification-and-analysis-ex1-q${n}`);
