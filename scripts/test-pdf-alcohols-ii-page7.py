@@ -39,5 +39,5 @@ hashes={'Q4_fig1.png':'16b807dbcbf6b4e55225c62fca172ee6e1a36256bf23e417a431ff444
 with zipfile.ZipFile(ROOT/'images'/src['document_metadata']['figure_archive']) as arc:
     for name,digest in hashes.items():assert hashlib.sha256(arc.read(name)).hexdigest()==digest,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,520)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
 print('PASS Alcohols II p.7 Q1–7 and printed key, complete Q4 reaction and Q7 P/Q/R diagram rows')

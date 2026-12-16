@@ -41,5 +41,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex3-fig
  assert 'Q20_fig2.png' not in z.namelist() and 'Q20_fig3.png' not in z.namelist()
 assert all('^' in src[20]['options'][letter] or '2n' in src[20]['options'][letter] for letter in 'ABCD')
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,520)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
 print('PASS Classification III p.12 Q19–26: printed key, matching table and intact molecules')

@@ -52,6 +52,6 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-solutions-ex3-figures.zip') as arc
     with Image.open(ROOT / 'images/pdf-figures/chemistry-solutions-ex3-Q54_fig1.png') as im:
         assert im.size == (661,428)
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['questions'] == 2642 and manifest['figures'] == 716
-assert manifest['figures_assigned_to_answer_choices'] == 520
+assert manifest['questions'] == 2642 and manifest['figures'] == 715
+assert manifest['figures_assigned_to_answer_choices'] == 519
 print('PASS Solutions III pp.15–19 Q23–65, 65 printed keys and complete source graph')

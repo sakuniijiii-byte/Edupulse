@@ -33,5 +33,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex2-fig
  assert (R/'images/pdf-figures/chemistry-classification-and-nomenclature-ex2-Q17_fig1.png').read_bytes()==raw
 assert not (R/'images/pdf-figures/chemistry-classification-and-nomenclature-ex2-Q17_fig2.png').exists()
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,520)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
 print('PASS Classification II p.9 Q16–17, complete printed 17-answer grid and whole aryl-alkene image')

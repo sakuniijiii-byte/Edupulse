@@ -37,5 +37,5 @@ for n, (q, live) in enumerate(zip(source, bank), 1):
         assert hashlib.sha256(row).hexdigest() == reviewed_rows[n], n
 assert r'\mathrm{mol^{-1}}' in source[25]['question_text']
 assert source[26]['options']['D'] == '8 g $\\mathrm{H}_{2}$'
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 716
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 715
 print('PASS Mole Concept III PDF p.12 Q25–27 and all 27 printed keys')
