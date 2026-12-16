@@ -40,6 +40,9 @@ from pdf_alcohols_ii_page7_overrides import ALCOHOLS_II_PRINTED_KEY_ROWS, ALCOHO
 from pdf_alcohols_ii_page8_overrides import ALCOHOLS_II_PAGE8, ALCOHOLS_II_Q8_PANELS
 from pdf_alcohols_ii_pages9_10_overrides import (ALCOHOLS_II_PAGE9, ALCOHOLS_II_PAGE10,
                                                  ALCOHOLS_II_PAGE10_PANELS)
+from pdf_amines_i_page2_overrides import AMINES_I_PRINTED_KEY_ROWS, AMINES_I_PAGE2
+from pdf_amines_i_page3_overrides import AMINES_I_PAGE3, AMINES_I_Q17_CHOICE_PANELS
+from pdf_amines_i_page4_overrides import AMINES_I_PAGE4, AMINES_I_Q26_REACTION_PANEL, AMINES_I_Q29_PANELS
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1591,6 +1594,17 @@ def extract(path):
                 if num in repairs:
                     stem, source_options = repairs[num]
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 1 and pi + 1 == 2:
+                assert keys[sec][num] == ''.join(AMINES_I_PRINTED_KEY_ROWS)[num-1]
+                if num in AMINES_I_PAGE2:
+                    stem, source_options = AMINES_I_PAGE2[num]
+                    opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 1 and pi + 1 in (3, 4):
+                assert keys[sec][num] == ''.join(AMINES_I_PRINTED_KEY_ROWS)[num-1]
+                repairs = AMINES_I_PAGE3 if pi + 1 == 3 else AMINES_I_PAGE4
+                if num in repairs:
+                    stem, source_options = repairs[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -2043,6 +2057,17 @@ def extract(path):
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 2 and num in ALCOHOLS_II_PAGE10_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in ALCOHOLS_II_PAGE10_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-amines', 1, 15):
+                parts = []  # complete ionic salt is now in the checked stem
+            if (slug, sec, num) == ('chemistry-amines', 1, 17):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_I_Q17_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 1, 26):
+                panel = pymupdf.Rect(AMINES_I_Q26_REACTION_PANEL)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 1, 29):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_I_Q29_PANELS]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -2109,6 +2134,18 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 2, 16):
                 assert not figure_names
                 option_figures = {}
+            if (slug, sec, num) == ('chemistry-amines', 1, 15):
+                assert not figure_names
+                option_figures = {}
+            if (slug, sec, num) == ('chemistry-amines', 1, 17):
+                assert len(figure_names) == 4
+                option_figures = {label:[figure_names[j]] for j,label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-amines', 1, 26):
+                assert len(figure_names) == 1
+                option_figures = {}  # complete two-row reaction belongs to stem
+            if (slug, sec, num) == ('chemistry-amines', 1, 29):
+                assert len(figure_names) == 3
+                option_figures = {label:[figure_names[j]] for j,label in enumerate('ABC')}
             if (slug, sec, num) in {('chemistry-alcohols-phenols-and-ethers', 2, 17),
                                     ('chemistry-alcohols-phenols-and-ethers', 2, 18)}:
                 first = 1 if num == 17 else 0
