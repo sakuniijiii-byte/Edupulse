@@ -63,6 +63,7 @@ from pdf_mole_iii_page10_overrides import MOLE_III_PAGE10_REPAIRS, MOLE_III_PAGE
 from pdf_mole_iii_page11_overrides import MOLE_III_PAGE11_REPAIRS, MOLE_III_PAGE11_PRINTED_KEYS
 from pdf_mole_iii_page12_overrides import MOLE_III_PAGE12_REPAIRS, MOLE_III_PRINTED_KEY_ROWS
 from pdf_redox_i_page2_overrides import REDOX_I_PAGE2_REPAIRS, REDOX_I_PAGE2_PRINTED_KEYS
+from pdf_redox_i_page3_overrides import REDOX_I_PAGE3_REPAIRS, REDOX_I_PAGE3_PRINTED_KEYS, REDOX_I_Q22_MATCHING_LIST
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1390,6 +1391,11 @@ def extract(path):
                 if num in REDOX_I_PAGE2_REPAIRS:
                     stem, source_options = REDOX_I_PAGE2_REPAIRS[num]
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-redox-reactions' and sec == 1 and 19 <= num <= 36:
+                assert pi + 1 == 3 and keys[sec][num] == REDOX_I_PAGE3_PRINTED_KEYS[num-19]
+                if num in REDOX_I_PAGE3_REPAIRS:
+                    stem, source_options = REDOX_I_PAGE3_REPAIRS[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -1776,6 +1782,11 @@ def extract(path):
                 # (a)–(d) answer codes follow separately as text options.
                 box = pymupdf.Rect(MOLE_II_Q22_MATCHING_TABLE)
                 parts = [(pi, box, [box])]
+            if (slug, sec, num) == ('chemistry-redox-reactions', 1, 22):
+                # Keep List I and List II horizontally aligned, including the
+                # fifth state and A–D code header; answer rows stay as text.
+                panel = pymupdf.Rect(REDOX_I_Q22_MATCHING_LIST)
+                parts = [(pi, panel, [panel])]
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 # These are *stem* tables: PDF text sorting loses their two
                 # matching columns; leave the four code choices as text.
@@ -1870,6 +1881,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-mole-concept', 2, 22):
                 assert len(figure_names) == 1
                 option_figures = {}  # matching columns belong to the stem, not answer codes
+            if (slug, sec, num) == ('chemistry-redox-reactions', 1, 22):
+                assert len(figure_names) == 1
+                option_figures = {}  # source-aligned lists and code header precede answer rows
             if (slug, sec, num) in (('chemistry-chemical-bonding', 2, 34),
                                     ('chemistry-chemical-bonding', 2, 59)) or (
                     slug == 'chemistry-chemical-bonding' and sec == 2 and
