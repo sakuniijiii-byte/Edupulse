@@ -689,7 +689,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 101; n++)
+  for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
