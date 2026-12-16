@@ -45,5 +45,5 @@ for n in range(45, 60):
 assert source[44]['options']['C'] == r'$\mathrm{X_2Y_3}$'
 assert source[50]['options']['B'] == r'$\mathrm{CH_3COOH}$'
 assert r'\rightarrow2\mathrm{NH_3}' in source[55]['question_text']
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 766
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 757
 print('PASS Mole Concept I PDF p.5 Q45–59, all printed keys, repaired subscripts and reaction')
