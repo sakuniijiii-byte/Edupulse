@@ -29,5 +29,5 @@ assert r'\frac{c}{2}\mathrm{H_2O}_{(\ell)}' in source[10]['question_text']
 assert source[10]['options']['D'] == '1, 3, 8'
 assert r'\n' not in source[10]['question_text']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 766 and manifest['figures_assigned_to_answer_choices'] == 566
+assert manifest['figures'] == 757 and manifest['figures_assigned_to_answer_choices'] == 561
 print('PASS Redox II PDF p.9 Q11–12 and complete 12-answer grid')

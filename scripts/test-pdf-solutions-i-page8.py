@@ -33,5 +33,5 @@ assert [source[98]['options'][c] for c in 'ABCD'] == [
     r'$M_{\mathrm{normal}}(1+4\alpha)^{-1}$']
 assert [source[101]['options'][c] for c in 'ABCD'] == ['0°C','Above 0°C','1°C','Below 0°C']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 766 and manifest['figures_assigned_to_answer_choices'] == 566
+assert manifest['figures'] == 757 and manifest['figures_assigned_to_answer_choices'] == 561
 print('PASS Solutions I PDF p.8 Q88–102, electrolytes, Q99 factors and printed keys')

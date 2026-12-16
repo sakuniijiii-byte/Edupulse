@@ -32,6 +32,8 @@ from pdf_atomic_iii_page17_overrides import (ATOMIC_III_PAGE17, ATOMIC_III_PAGE1
 from pdf_atomic_iii_page18_overrides import ATOMIC_III_PAGE18, ATOMIC_III_PAGE18_PRINTED_KEYS
 from pdf_atomic_iii_page19_overrides import ATOMIC_III_PAGE19, ATOMIC_III_PAGE19_PRINTED_KEYS
 from pdf_atomic_iii_page20_overrides import ATOMIC_III_PAGE20, ATOMIC_III_PAGE20_PRINTED_KEYS
+from pdf_alcohols_i_pages2_3_overrides import (ALCOHOLS_I_PAGE2, ALCOHOLS_I_PAGE3,
+    ALCOHOLS_I_PRINTED_KEY_ROWS, ALCOHOLS_I_CHOICE_PANELS, ALCOHOLS_I_TEXT_ONLY)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1550,6 +1552,12 @@ def extract(path):
                 assert pi + 1 == 12 and keys[sec][num] == REDOX_III_PRINTED_KEY[num-1]
                 stem, source_options = REDOX_III_PAGE12_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 1 and pi + 1 in (2, 3):
+                assert keys[sec][num] == ''.join(ALCOHOLS_I_PRINTED_KEY_ROWS)[num-1]
+                repairs = ALCOHOLS_I_PAGE2 if pi + 1 == 2 else ALCOHOLS_I_PAGE3
+                if num in repairs:
+                    stem, source_options = repairs[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -1978,6 +1986,14 @@ def extract(path):
                 # Keep both columns, the two-line shape, and selection prompt.
                 panel = pymupdf.Rect(BONDING_II_Q59_TABLE)
                 parts = [(pi, panel, [panel])]
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 1:
+                if num in ALCOHOLS_I_TEXT_ONLY:
+                    # Misassigned bitmap fragments (including reagents on answer
+                    # cards) are fully represented by the printed text above.
+                    parts = []
+                elif num in ALCOHOLS_I_CHOICE_PANELS:
+                    parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                             for bounds in ALCOHOLS_I_CHOICE_PANELS[num]]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -2022,6 +2038,12 @@ def extract(path):
                 assert len(figure_names) == (len(REACTION_ROW_PANELS[slug, sec, num]) if (slug, sec, num) in REACTION_ROW_PANELS else 5)
                 first_answer = 0 if len(figure_names) == 4 else 1
                 option_figures = {label: [figure_names[j+first_answer]] for j, label in enumerate('ABCD')}
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 1 and num in ALCOHOLS_I_CHOICE_PANELS:
+                assert len(figure_names) == 4
+                option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 1 and num in ALCOHOLS_I_TEXT_ONLY:
+                assert not figure_names
+                option_figures = {}
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_PANELS:
                 # The answer panels are ordered by their *printed* row, not
                 # by proximity to a PDF word block or image component.
