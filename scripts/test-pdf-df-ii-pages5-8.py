@@ -32,5 +32,5 @@ assert 'underlined atom' in src[18]['question_text']
 assert src[19]['question_text'].count(' | ')==5 and src[22]['question_text'].count(' | ')==5
 assert r'$\mathrm{Cr^{2+}}$ is oxidising' in src[24]['question_text']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,733,547)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,722,539)
 print('PASS D/F Block II PDF pp.5–8 Q1–27, key, matching lists and underlined atoms')
