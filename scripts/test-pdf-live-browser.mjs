@@ -306,6 +306,19 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q1', 'q2', 'q3', 'q5', 'q6', 'q7', 'q8', 'q9'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >=
+        (targetId.endsWith('q5') ? 3 : 4),
+        `${targetId}: source-checked rate formulae, signs or units must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q2', 'q3', 'q5', 'q6', 'q7', 'q9'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() >= 2,
+        `${targetId}: source rate-law notation must typeset in the stem`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex1-q74') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 10,
         'Bonding Q74 must typeset all four printed orbital configurations');
@@ -553,6 +566,9 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
+  for (let n = 1; n <= 9; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
+      `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
