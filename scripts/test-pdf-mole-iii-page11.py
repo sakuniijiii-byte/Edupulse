@@ -43,5 +43,5 @@ assert r'2\mathrm{Na}+2\mathrm{H_2O}\rightarrow' in source[14]['question_text']
 assert source[16]['options']['C'] == r'$2\times10^{-2}N_A$'
 assert source[21]['options']['A'] == r'$3.0\times10^{-23}\,\mathrm{cm^3}$'
 assert r'\mathrm{PbCl_2}+\mathrm{H_2O}' in source[22]['question_text']
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 767
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 766
 print('PASS Mole Concept III p.11 Q13–24, p.12 keys and restored equations/units')

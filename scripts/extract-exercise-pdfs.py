@@ -90,6 +90,8 @@ from pdf_solutions_iii_page15_overrides import SOLUTIONS_III_PAGE15_REPAIRS
 from pdf_solutions_iii_page16_overrides import SOLUTIONS_III_PAGE16_REPAIRS
 from pdf_solutions_iii_page17_overrides import SOLUTIONS_III_PAGE17_REPAIRS, SOLUTIONS_III_Q54_GRAPH
 from pdf_solutions_iii_page18_overrides import SOLUTIONS_III_PAGE18_REPAIRS
+from pdf_purification_source_overrides import (PURIFICATION_PRINTED_KEYS,
+    PURIFICATION_REPAIRS, PURIFICATION_EX2_Q6_AZO_PANEL)
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1110,6 +1112,11 @@ def extract(path):
                 assert pi + 1 == 14 and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
                 stem, source_options = SOLUTIONS_III_PAGE14_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-purification-and-analysis':
+                assert keys[sec][num] == PURIFICATION_PRINTED_KEYS[sec][num-1]
+                if num in PURIFICATION_REPAIRS.get(sec, {}).get(pi+1, {}):
+                    stem, source_options = PURIFICATION_REPAIRS[sec][pi+1][num]
+                    opts = dict(zip('ABCD', source_options))
             for reviewed_page, repairs in ((15, SOLUTIONS_III_PAGE15_REPAIRS),
                                            (16, SOLUTIONS_III_PAGE16_REPAIRS),
                                            (17, SOLUTIONS_III_PAGE17_REPAIRS),
@@ -1852,6 +1859,14 @@ def extract(path):
                 (other_pi, other_box, figure_rects(doc[other_pi], other_box))
                 for other_pi, other_box in continuations[i]
             ]
+            if (slug, sec, num) == ('chemistry-purification-and-analysis', 2, 6):
+                # PDF p.4: complete azobenzene option (3) spans two vector
+                # fragments on the continuing right column. Crop its whole
+                # molecule once, without the neighbouring (3)/(4) markers.
+                assert len(parts) == 2 and len(parts[0][2]) == 2 and len(parts[1][2]) == 3
+                continued_pi, continued_box, right = parts[1]
+                parts[1] = (continued_pi, continued_box,
+                            [right[0], pymupdf.Rect(PURIFICATION_EX2_Q6_AZO_PANEL)])
             if (slug, sec, num) in STEM_STRUCTURE_PANELS:
                 parts = [(pi + page_offset, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for page_offset, bounds in STEM_STRUCTURE_PANELS[slug, sec, num]]
@@ -2021,6 +2036,10 @@ def extract(path):
                     num in (BONDING_II_PAGE13_TABLES | BONDING_II_PAGE14_PANELS)):
                 assert len(figure_names) == 1
                 option_figures = {}  # source panels belong to stem, not answers
+            if (slug, sec, num) == ('chemistry-purification-and-analysis',2,6):
+                assert len(figure_names) == 4
+                option_figures = {label: [figure_names[index]]
+                                  for label, index in {'A':1,'B':0,'C':3,'D':2}.items()}
             if (slug, sec, num) == ('chemistry-atomic-structure',2,13):
                 assert len(figure_names) == 1
                 option_figures = {'C': [figure_names[0]]}
