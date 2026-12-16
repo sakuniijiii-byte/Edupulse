@@ -31,5 +31,5 @@ assert r'\mathrm{XeF_5^-}' in source[7]['question_text']
 assert r'\frac{z}{2}+\mathrm{H_2O}' in source[9]['question_text']  # unusual printed + sign kept
 assert source[10]['question_text'].count(r'\rightarrow') == 4
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 715 and manifest['figures_assigned_to_answer_choices'] == 519
+assert manifest['figures'] == 707 and manifest['figures_assigned_to_answer_choices'] == 511
 print('PASS Redox III PDF p.10 Q1–11 and complete 23-answer grid')

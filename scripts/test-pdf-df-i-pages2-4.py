@@ -36,5 +36,5 @@ assert r'$\mathrm{VO_2^+<Cr_2O_7^{2-}}$'==src[20]['options']['C']
 assert src[25]['options']['D']=='Cr'
 assert r'4f^7\,5d^1\,6s^2' in src[32]['options']['A']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,707,511)
 print('PASS D/F Block Exercise I PDF pp.2–4 Q1–40 and 40-cell printed key')

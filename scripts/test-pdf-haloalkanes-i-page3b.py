@@ -55,5 +55,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex1-figures.
 assert tuple(src[20]['options'][letter] for letter in 'ABCD')==r.HALOALKANES_I_Q21_VISUAL_CHOICES
 assert tuple(src[21]['options'][letter] for letter in 'BCD')==('','','')
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,707,511)
 print('PASS Haloalkanes I p.3 Q20–23: all printed keys and complete separately assigned reactions/halides')

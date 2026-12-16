@@ -45,5 +45,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex3-figures.
    raw=z.read(name);assert hashlib.sha256(raw).hexdigest()==figures[name],name
    assert (R/'images'/ref(name)).read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,519)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,707,511)
 print('PASS Haloalkanes III p.9: nine printed questions, complete key and source reaction diagrams')
