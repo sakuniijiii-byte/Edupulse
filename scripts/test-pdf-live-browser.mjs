@@ -579,6 +579,23 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex1-q61') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Mole I Q61 must retain both X2 subscripts');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q62') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole I Q62 must show its complete ethylene-polymerization equation');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Mole I Q62 must show the two printed fraction choices');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q63') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
+        'Mole I Q63 must retain all three printed compound formulae');
+    }
+    if ([61, 62, 63].some(n => targetId === `chemistry-mole-concept-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if ([45, 50, 51].some(n => targetId === `chemistry-mole-concept-ex1-q${n}`)) {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         `${targetId}: all four printed empirical/molecular formulae must typeset`);
@@ -866,7 +883,7 @@ try {
     }
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
-  for (let n = 1; n <= 59; n++)
+  for (let n = 1; n <= 65; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
