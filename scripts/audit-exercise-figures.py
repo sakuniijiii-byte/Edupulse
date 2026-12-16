@@ -20,6 +20,8 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
+    ('chemistry-amines-ex1', 'Q26_fig1.png'):
+        'PDF p.4 Q26: complete two-row aniline → A → B → C → D reaction. OCR recognizes A/B/C/D as internal intermediate labels, not answer-choice markers; inspected against the printed source.',
     **{(stem, f'Q{q}_fig{i}.png'):
        'PDF-checked whole reaction/option row; chemical text belongs in this choice image, not leaked from another question.'
        for stem, q, count in [

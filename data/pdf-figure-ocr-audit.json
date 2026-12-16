@@ -1,6 +1,6 @@
 {
   "figures_checked": 733,
-  "ocr_results_reused_for_identical_sha256": 724,
+  "ocr_results_reused_for_identical_sha256": 733,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -735,18 +735,9 @@
     },
     {
       "archive": "chemistry-amines-ex1-figures.zip",
-      "image": "Q15_fig1.png",
-      "sha256": "0d1f74f422b2608087c22a3ae51b00eb1ce2ac55ac5b1f50bff7048d3e824a4a",
-      "ocr_text": "[CHsNH]AuCl4",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "5c91bb1e22eb91db0dd04b9d605d03b590b8998ed2cab852059a6a8060a61bdc",
-      "ocr_text": "-NH2 HC -NH2",
+      "sha256": "e22b2e76f40eaedd88d505f09a8461387426088ec04dc0e87c8006be28ae67f2",
+      "ocr_text": "-NH2 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -754,8 +745,8 @@
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q17_fig2.png",
-      "sha256": "e4537165de7be6b93b0038c9698784eabb70d82376c9efed7455fcfd6660408a",
-      "ocr_text": "HC- -NH2 （ O O2N- -NH2",
+      "sha256": "fd62087dab559df9b15422861661a4d2a7afb1c18d84c00891ae91003728a3b9",
+      "ocr_text": "HC- -NH2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -763,7 +754,16 @@
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q17_fig3.png",
-      "sha256": "ab3f4e17836b73adcf22d3aa9953a2d64f5001bf1d81e497b21822f4d7be641d",
+      "sha256": "de9695070d00025cff74b6cbf2a5fd053c5a49f440d01920c5adbc726bd65159",
+      "ocr_text": "-NH2 O2N-",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex1-figures.zip",
+      "image": "Q17_fig4.png",
+      "sha256": "6bed53c60375d6205d20f0ce029a27e7d9cc32237e8b0bad140ec199ee6d2b84",
       "ocr_text": "-CH2-NH2",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -799,17 +799,17 @@
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q26_fig1.png",
-      "sha256": "3554fb49e33fcfa32ad6c24b9ec7636efc13ced64f74e8703bc7f5bb80e0eaaa",
-      "ocr_text": "NH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "502f3de747148afa82d9064288bb3c85768f4efc392ff6b9c3b62bf0ab34c66a",
+      "ocr_text": "NH2 NaNO2 +HCI CuCN →A →B 0-5°C H2 HNO2 →C ← D Ni",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.4 Q26: complete two-row aniline → A → B → C → D reaction. OCR recognizes A/B/C/D as internal intermediate labels, not answer-choice markers; inspected against the printed source.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q29_fig1.png",
-      "sha256": "90676d4e2ef20054fd10aeddc79d9a0a30361fa3f6456d108d0a86747bd93755",
-      "ocr_text": "CH3 1 CH3-C-NH2 CH3",
+      "sha256": "bd1053cab45a9298947f544c46345f435c63711d83f35ca8a3fa2f5eeb75df4c",
+      "ocr_text": "CH3 CH3-C-NH2 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -817,7 +817,7 @@
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q29_fig2.png",
-      "sha256": "d6bce40731439ce7d158699e700222cc6ab400e818e94ac3abb0003514dd3c0a",
+      "sha256": "c7adaec9d409c8d95e7fc3bc7526ece1d448323cde0c9215ae8391dc3b3773b7",
       "ocr_text": "CH3 CH3-C-NH-CH3 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -826,8 +826,8 @@
     {
       "archive": "chemistry-amines-ex1-figures.zip",
       "image": "Q29_fig3.png",
-      "sha256": "a2ad94accdfa28fa06d016b65f32e82407fd628a7e72d3fa9c90d7267550f59f",
-      "ocr_text": "CH3 CH-C-NH-CH,CH3",
+      "sha256": "f7a4b2d32437c4ec02b017af3bafd1b08cab27e7299f7c9c386ddf3c3d5510dc",
+      "ocr_text": "CH3 CH-C-NH-CH,CH3 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
