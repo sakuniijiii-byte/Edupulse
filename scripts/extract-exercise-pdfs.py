@@ -41,6 +41,7 @@ from pdf_kinetics_i_page5_overrides import KINETICS_I_PAGE5, KINETICS_I_PAGE5_PR
 from pdf_kinetics_i_page6_overrides import KINETICS_I_PAGE6, KINETICS_I_PAGE6_PRINTED_KEYS
 from pdf_kinetics_i_page7_overrides import KINETICS_I_PAGE7, KINETICS_I_PAGE7_PRINTED_KEYS, KINETICS_I_Q65_CHOICE_PANELS
 from pdf_kinetics_i_page8_overrides import KINETICS_I_PAGE8, KINETICS_I_PAGE8_PRINTED_KEYS
+from pdf_kinetics_i_page9_overrides import KINETICS_I_PAGE9, KINETICS_I_PAGE9_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1268,6 +1269,10 @@ def extract(path):
             if slug == 'chemistry-chemical-kinetics' and sec == 1 and num in KINETICS_I_PAGE8:
                 assert pi + 1 == 8 and keys[sec][num] == KINETICS_I_PAGE8_PRINTED_KEYS[num-69]
                 stem, source_options = KINETICS_I_PAGE8[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-kinetics' and sec == 1 and num in KINETICS_I_PAGE9:
+                assert pi + 1 == 9 and keys[sec][num] == KINETICS_I_PAGE9_PRINTED_KEYS[num-80]
+                stem, source_options = KINETICS_I_PAGE9[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
