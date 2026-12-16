@@ -75,6 +75,12 @@ from pdf_redox_iii_page11_overrides import REDOX_III_PAGE11_REPAIRS
 from pdf_redox_iii_page12_overrides import REDOX_III_PAGE12_REPAIRS
 from pdf_solutions_i_page2_overrides import SOLUTIONS_I_PAGE2_REPAIRS, SOLUTIONS_I_PAGE2_PRINTED_KEYS
 from pdf_solutions_i_page3_overrides import SOLUTIONS_I_PAGE3_REPAIRS, SOLUTIONS_I_PAGE3_PRINTED_KEYS
+from pdf_solutions_i_page4_overrides import SOLUTIONS_I_PAGE4_REPAIRS, SOLUTIONS_I_PAGE4_PRINTED_KEYS
+from pdf_solutions_i_page5_overrides import SOLUTIONS_I_PAGE5_REPAIRS, SOLUTIONS_I_PAGE5_PRINTED_KEYS
+from pdf_solutions_i_page6_overrides import SOLUTIONS_I_PAGE6_REPAIRS, SOLUTIONS_I_PAGE6_PRINTED_KEYS
+from pdf_solutions_i_page7_overrides import SOLUTIONS_I_PAGE7_REPAIRS, SOLUTIONS_I_PAGE7_PRINTED_KEYS
+from pdf_solutions_i_page8_overrides import SOLUTIONS_I_PAGE8_REPAIRS, SOLUTIONS_I_PAGE8_PRINTED_KEYS
+from pdf_solutions_i_page9_overrides import SOLUTIONS_I_PAGE9_REPAIRS, SOLUTIONS_I_PAGE9_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -500,7 +506,7 @@ MANUAL_CHOICES = {
  ('chemistry-chemical-kinetics',3,26): [r'$k=\frac{2.303}{10}\log\frac{120}{100}$',r'$k=\frac{2.303}{10}\log\frac{100}{20}$',r'$k=\frac{2.303}{10}\log\frac{100}{80}$',r'$k=\frac{2.303}{10}\log\frac{100}{120}$'],
  ('chemistry-periodic-table',3,8): ['', '', '', ''],
  ('chemistry-amines',1,22): [r'$[\mathrm{C}_6\mathrm{H}_5-\mathrm N=\overset{+}{\mathrm N}]\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5\mathrm N_2]^{+}\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5-\overset{+}{\mathrm N}\equiv\mathrm N]\mathrm{Cl}^{-}$',r'$[\mathrm{C}_6\mathrm{H}_5-\mathrm N\equiv\overset{+}{\mathrm N}]\mathrm{Cl}^{-}$'],
- ('chemistry-solutions',1,80): ['$1$','$2$','$3$',r'$\frac13$'],
+ ('chemistry-solutions',1,80): ['1','2','3',r'$\frac{1}{3}$'],  # p.7 reviewed stem/choices
  ('chemistry-solutions',2,8): [r'$\frac{d\ln G}{dT^2}=\frac{\Delta H_v}{RT^2}$',r'$\frac{d\ln P}{dT}=-\frac{\Delta H_v}{RT}$',r'$\frac{d\ln P}{dT^2}=-\frac{\Delta H_v}{T^2}$',r'$\frac{d\ln P}{dT}=\frac{\Delta H_v}{RT^2}$'],
  ('chemistry-solutions',3,40): [r'$\alpha=\frac{x+y-1}{i-1}$',r'$\alpha=\frac{x+y+1}{i-1}$',r'$\alpha=\frac{i-1}{x+y-1}$',r'$\alpha=\frac{i-1}{x+y+1}$'],
  ('chemistry-mole-concept',1,62): [r'$\frac n2\,\mathrm g$','$100 g$',r'$\frac{100}n\,\mathrm g$',r'$100n\,\mathrm g$'],
@@ -1049,6 +1055,30 @@ def extract(path):
             if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE3_REPAIRS:
                 assert pi + 1 == 3 and keys[sec][num] == SOLUTIONS_I_PAGE3_PRINTED_KEYS[num-19]
                 stem, source_options = SOLUTIONS_I_PAGE3_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE4_REPAIRS:
+                assert pi + 1 == 4 and keys[sec][num] == SOLUTIONS_I_PAGE4_PRINTED_KEYS[num-32]
+                stem, source_options = SOLUTIONS_I_PAGE4_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE5_REPAIRS:
+                assert pi + 1 == 5 and keys[sec][num] == SOLUTIONS_I_PAGE5_PRINTED_KEYS[num-45]
+                stem, source_options = SOLUTIONS_I_PAGE5_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE6_REPAIRS:
+                assert pi + 1 == 6 and keys[sec][num] == SOLUTIONS_I_PAGE6_PRINTED_KEYS[num-59]
+                stem, source_options = SOLUTIONS_I_PAGE6_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE7_REPAIRS:
+                assert pi + 1 == 7 and keys[sec][num] == SOLUTIONS_I_PAGE7_PRINTED_KEYS[num-73]
+                stem, source_options = SOLUTIONS_I_PAGE7_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE8_REPAIRS:
+                assert pi + 1 == 8 and keys[sec][num] == SOLUTIONS_I_PAGE8_PRINTED_KEYS[num-88]
+                stem, source_options = SOLUTIONS_I_PAGE8_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE9_REPAIRS:
+                assert pi + 1 == 9 and keys[sec][num] == SOLUTIONS_I_PAGE9_PRINTED_KEYS[num-103]
+                stem, source_options = SOLUTIONS_I_PAGE9_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()
