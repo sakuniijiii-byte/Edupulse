@@ -579,6 +579,18 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q6') {
+      assert.equal(sample.stemImages.length, 1, 'Kinetics III Q6 has a complete printed data table in its stem');
+      assert.equal(sample.optionImages.length, 0, 'Q6 rate-law answers are text');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Q6 must typeset all four printed reaction rate-law choices');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q7') {
+      assert(await page.locator('#epq-body .q .katex').count() >= 3,
+        'Q7 must typeset the printed reversible and rate-determining mechanism steps');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex2-q29') {
       assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
         'Q29 stem must show the printed average formation-rate fraction');
@@ -745,6 +757,9 @@ try {
   for (let n = 1; n <= 30; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex2-q${n}`);
+  for (let n = 1; n <= 7; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
+      `chemistry-chemical-kinetics-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
