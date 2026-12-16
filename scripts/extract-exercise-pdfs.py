@@ -121,6 +121,8 @@ from pdf_pblock_i_page3_overrides import (PBLOCK_I_PAGE3_KEYS, PBLOCK_I_PAGE3_ST
     PBLOCK_I_PAGE3_OPTIONS)
 from pdf_pblock_i_page4_overrides import (PBLOCK_I_PAGE4_KEYS, PBLOCK_I_PAGE4_STEMS,
     PBLOCK_I_PAGE4_OPTIONS)
+from pdf_pblock_i_pages5_6_overrides import (PBLOCK_I_PAGE5_KEYS, PBLOCK_I_PAGE6_KEYS,
+    PBLOCK_I_PAGES5_6_STEMS, PBLOCK_I_PAGES5_6_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1559,6 +1561,11 @@ def extract(path):
                 assert 31 <= num <= 45 and keys[sec][num] == PBLOCK_I_PAGE4_KEYS[num-31]
                 stem = PBLOCK_I_PAGE4_STEMS.get(num, stem)
                 opts.update(PBLOCK_I_PAGE4_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 in (5, 6):
+                start, printed = (46, PBLOCK_I_PAGE5_KEYS) if pi + 1 == 5 else (58, PBLOCK_I_PAGE6_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = PBLOCK_I_PAGES5_6_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGES5_6_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
