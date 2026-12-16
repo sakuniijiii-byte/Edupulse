@@ -45,6 +45,7 @@ from pdf_kinetics_i_page9_overrides import KINETICS_I_PAGE9, KINETICS_I_PAGE9_PR
 from pdf_kinetics_i_page10_overrides import KINETICS_I_PAGE10, KINETICS_I_PAGE10_PRINTED_KEYS
 from pdf_kinetics_ii_page12_overrides import KINETICS_II_PAGE12, KINETICS_II_PAGE12_PRINTED_KEYS
 from pdf_kinetics_ii_page13_overrides import KINETICS_II_PAGE13, KINETICS_II_PAGE13_PRINTED_KEYS, KINETICS_II_Q19_CHOICE_PANELS
+from pdf_kinetics_ii_page14_overrides import KINETICS_II_PAGE14, KINETICS_II_PAGE14_PRINTED_KEYS, KINETICS_II_Q21_GRAPH_PANEL
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1289,6 +1290,10 @@ def extract(path):
                 assert pi + 1 == 13 and keys[sec][num] == KINETICS_II_PAGE13_PRINTED_KEYS[num-12]
                 stem, source_options = KINETICS_II_PAGE13[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-kinetics' and sec == 2 and num in KINETICS_II_PAGE14:
+                assert pi + 1 == 14 and keys[sec][num] == KINETICS_II_PAGE14_PRINTED_KEYS[num-20]
+                stem, source_options = KINETICS_II_PAGE14[num]
+                opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -1656,6 +1661,10 @@ def extract(path):
                 # keep one entire labelled energy profile per printed option.
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in KINETICS_II_Q19_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-chemical-kinetics', 2, 21):
+                # The auto-component saw the heading but omitted the actual graph.
+                box = pymupdf.Rect(KINETICS_II_Q21_GRAPH_PANEL)
+                parts = [(pi, box, [box])]
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 # These are *stem* tables: PDF text sorting loses their two
                 # matching columns; leave the four code choices as text.
