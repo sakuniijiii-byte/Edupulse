@@ -579,6 +579,27 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex2-q6') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
+        'Mole II Q6 must render Avogadro number and both powers with units');
+    }
+    if (targetId === 'chemistry-mole-concept-ex2-q9') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Mole II Q9 must retain four printed X/Y subscript occurrences');
+    }
+    if (targetId === 'chemistry-mole-concept-ex2-q10') {
+      assert(await page.locator('#epq-body .q .katex').count() >= 8,
+        'Mole II Q10 must show both complete acid dehydration reactions');
+      assert(!((await page.locator('#epq-body .q').innerText()).includes(String.raw`\n`)),
+        'Mole II Q10 must display line breaks, not literal escaped newline text');
+    }
+    if (targetId === 'chemistry-mole-concept-ex2-q11') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 1,
+        'Mole II Q11 option D must render its printed negative-three exponent');
+    }
+    if ([1, 6, 9, 10, 11, 12].some(n => targetId === `chemistry-mole-concept-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex1-q61') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
         'Mole I Q61 must retain both X2 subscripts');
@@ -886,6 +907,9 @@ try {
   for (let n = 1; n <= 65; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex1-q${n}`);
+  for (let n = 1; n <= 12; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
+      `chemistry-mole-concept-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
