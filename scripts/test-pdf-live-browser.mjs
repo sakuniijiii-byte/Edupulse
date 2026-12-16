@@ -579,6 +579,25 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex3-q2') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Mole III Q2 must display four printed B/A compound formulae');
+    }
+    if ([5, 6].some(n => targetId === `chemistry-mole-concept-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed oxide/organic formula choices must typeset`);
+    }
+    if (targetId === 'chemistry-mole-concept-ex3-q10') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Mole III Q10 must show both iodoform and its complete reaction');
+    }
+    if (targetId === 'chemistry-mole-concept-ex3-q12') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole III Q12 magnesium-phosphate formula must typeset');
+    }
+    if ([2, 5, 6, 10, 12].some(n => targetId === `chemistry-mole-concept-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex2-q23') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Mole II Q23 must typeset density units with negative-one exponent');
@@ -943,6 +962,9 @@ try {
   for (let n = 1; n <= 24; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex2-q${n}`);
+  for (let n = 1; n <= 12; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
+      `chemistry-mole-concept-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
