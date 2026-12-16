@@ -579,6 +579,21 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q5') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 5,
+        'Redox I Q5 must show all five printed carbon compounds');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q8') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 5,
+        'Redox I Q8 must show four formulae and the printed minus-one-half fraction');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q18') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Redox I Q18 must show four fully charged printed species');
+    }
+    if ([5, 8, 18].some(n => targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex3-q26') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Mole III Q26 must render Avogadro constant with inverse-mole unit');
@@ -991,6 +1006,9 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
+  for (let n = 1; n <= 18; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
+      `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
