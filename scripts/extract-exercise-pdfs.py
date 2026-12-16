@@ -63,6 +63,7 @@ from pdf_physics_i_page2_overrides import PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, 
 from pdf_physics_i_page3_overrides import PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, PHYSICS_I_Q14_MACHINE
 from pdf_physics_i_page4_overrides import PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY
 from pdf_physics_i_page5_overrides import PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY
+from pdf_physics_i_page7_overrides import PHYSICS_I_PAGE7_KEY, PHYSICS_I_Q74_D
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1373,6 +1374,10 @@ def extract(path):
                 assert keys[sec][num] == printed[num-start]
                 stem, source_options = source[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 == 7:
+                assert keys[sec][num] == PHYSICS_I_PAGE7_KEY[num-67]
+                if num == 74:
+                    opts['D'] = PHYSICS_I_Q74_D
             if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE12:
                 assert pi + 1 == 12 and keys[sec][num] == ATOMIC_II_PAGE12_PRINTED_KEYS[num-1]
                 stem, source_options = ATOMIC_II_PAGE12[num]
