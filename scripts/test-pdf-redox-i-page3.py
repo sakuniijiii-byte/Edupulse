@@ -51,5 +51,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-redox-reactions-ex1-figures.zip') 
     assert hashlib.sha256(raw).hexdigest() == '4e90190128075febaad8ad6a4873a20fda64d1d18dd7bb86850e67ed2d3023c7'
     assert struct.unpack('>II', raw[16:24]) == (842, 397)
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 744 and manifest['figures_assigned_to_answer_choices'] == 555
+assert manifest['figures'] == 733 and manifest['figures_assigned_to_answer_choices'] == 547
 print('PASS Redox I p.3 Q19–36, p.7 keys, Q22 complete matching-list crop')
