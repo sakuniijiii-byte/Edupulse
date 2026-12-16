@@ -53,5 +53,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-chemical-kinetics-ex2-figures.zip'
         assert raw == (ROOT / 'images/pdf-figures' / f'chemistry-chemical-kinetics-ex2-{name}').read_bytes()
         assert hashlib.sha256(raw).hexdigest() == digest
         assert struct.unpack('>II', raw[16:24]) == dimensions
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 767
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 768
 print('PASS Kinetics II PDF p.13 Q12–19, p.15 keys and four complete Q19 energy curves')

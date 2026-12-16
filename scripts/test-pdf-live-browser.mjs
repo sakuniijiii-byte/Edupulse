@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 826 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 767);
+  assert.equal(refs.length, 768);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -579,6 +579,26 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex2-q13') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole II Q13 must typeset the printed gas-constant units');
+    }
+    if (targetId === 'chemistry-mole-concept-ex2-q21') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Mole II Q21 must render the calcium carbonate formula and full neutralisation reaction');
+    }
+    if (targetId === 'chemistry-mole-concept-ex2-q22') {
+      assert.equal(sample.stemImages.length, 1,
+        'Mole II Q22 matching columns and instructions must be one stem figure');
+      assert.equal(sample.optionImages.length, 0, 'Q22 printed matching codes are text choices');
+      const image = page.locator('#epq-body img[data-ref*="mole-concept-ex2-Q22_fig1.png"]');
+      assert.equal(await image.count(), 1);
+      assert(await image.evaluate(img => img.naturalWidth >= 950 && img.naturalHeight >= 750),
+        'Q22 must display the complete source-PDF matching stem crop');
+    }
+    if ([13, 18, 19, 21, 22].some(n => targetId === `chemistry-mole-concept-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex2-q6') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
         'Mole II Q6 must render Avogadro number and both powers with units');
@@ -907,7 +927,7 @@ try {
   for (let n = 1; n <= 65; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex1-q${n}`);
-  for (let n = 1; n <= 12; n++)
+  for (let n = 1; n <= 22; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
