@@ -579,6 +579,21 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q21') {
+      assert.equal(sample.stemImages.length, 0, 'Q21 energy profiles belong to answer choices');
+      assert.equal(sample.optionImages.length, 4, 'Q21 has four complete printed energy profiles');
+      assert.equal(new Set(sample.optionImages).size, 4);
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 4);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q24') {
+      assert(await page.locator('#epq-body .q .katex .mtable').count() > 0,
+        'Q24 four-row kinetic data table must render as a table');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q27') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Q27 must display the printed 1/16 concentration fraction');
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex3-q8') {
       assert(await page.locator('#epq-ops .mfrac').count() >= 8,
         'Q8 four distinct pressure fractions and four time denominators must render');
@@ -767,7 +782,7 @@ try {
   for (let n = 1; n <= 30; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex2-q${n}`);
-  for (let n = 1; n <= 18; n++)
+  for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
