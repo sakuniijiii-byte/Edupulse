@@ -579,6 +579,26 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q43') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Redox I Q43 must show four complete printed peroxide reactions');
+    }
+    if ([48, 49].some(n => targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 3,
+        `${targetId}: all three printed equivalent-weight fractions must typeset`);
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q50') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Redox I Q50 must show ionic thiosulphate reaction and sodium thiosulphate');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q52') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Redox I Q52 must show potassium bromate and charged bromate-to-bromide equation');
+    }
+    if ([38, 40, 41, 42, 43, 46, 47, 48, 49, 50, 51, 52].some(n =>
+      targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q22') {
       assert.equal(sample.stemImages.length, 1,
         'Redox I Q22 must display both source-aligned matching lists as one stem crop');
@@ -1027,7 +1047,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 36; n++)
+  for (let n = 1; n <= 52; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
