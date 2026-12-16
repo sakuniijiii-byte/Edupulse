@@ -579,6 +579,20 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q69') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 7,
+        'Q69 must display its four leading fractions and three log arguments');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q74') {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        'Q74 must typeset completion and half-life relations');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q78') {
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0,
+        'Q78 must typeset both printed oxidation reactions');
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex1-q61') {
       assert.equal(sample.stemImages.length, 1, 'Q61 labelled half-life graph belongs to the stem');
       assert.equal(sample.optionImages.length, 0, 'Q61 answer choices are text');
@@ -651,7 +665,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 68; n++)
+  for (let n = 1; n <= 79; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
