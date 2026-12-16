@@ -42,5 +42,5 @@ with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']
         assert (ROOT/'images/pdf-figures'/('chemistry-amines-ex1-'+name)).read_bytes()==content,name
 assert 'Phenyl isocyanide' in source['questions'][35]['options']['A']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,520)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,520)
 print('PASS Amines I PDF pp.4–5 Q24–36 and all 36 printed grid cells')

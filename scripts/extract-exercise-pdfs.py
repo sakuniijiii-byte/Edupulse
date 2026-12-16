@@ -80,6 +80,8 @@ from pdf_classification_ii_page7_overrides import (CLASSIFICATION_II_PAGE7_KEYS,
     CLASSIFICATION_II_PAGE7_TEXT, CLASSIFICATION_II_Q2_POLYENE)
 from pdf_classification_ii_page8_overrides import (CLASSIFICATION_II_PAGE8_KEYS,
     CLASSIFICATION_II_PAGE8_TEXT, CLASSIFICATION_II_PAGE8_PANELS)
+from pdf_classification_ii_page9_overrides import (CLASSIFICATION_II_PRINTED_KEY,
+    CLASSIFICATION_II_Q17_COMPOUND, CLASSIFICATION_II_Q17_STEM)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1422,14 +1424,18 @@ def extract(path):
                 stem = CLASSIFICATION_I_PAGE6_STEMS.get(num, stem)
                 if num in CLASSIFICATION_I_PAGE6_OPTIONS:
                     opts = dict(zip('ABCD', CLASSIFICATION_I_PAGE6_OPTIONS[num]))
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and pi + 1 in (7, 8):
-                start, printed, reviewed = ((1, CLASSIFICATION_II_PAGE7_KEYS, CLASSIFICATION_II_PAGE7_TEXT)
-                                           if pi + 1 == 7 else
-                                           (8, CLASSIFICATION_II_PAGE8_KEYS, CLASSIFICATION_II_PAGE8_TEXT))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and pi + 1 in (7, 8, 9):
+                start, printed, reviewed = {
+                    7: (1, CLASSIFICATION_II_PAGE7_KEYS, CLASSIFICATION_II_PAGE7_TEXT),
+                    8: (8, CLASSIFICATION_II_PAGE8_KEYS, CLASSIFICATION_II_PAGE8_TEXT),
+                    9: (16, CLASSIFICATION_II_PRINTED_KEY[15:], {}),
+                }[pi + 1]
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 if num in reviewed:
                     stem, source_options = reviewed[num]
                     opts = dict(zip('ABCD', source_options))
+                if pi + 1 == 9 and num == 17:
+                    stem = CLASSIFICATION_II_Q17_STEM
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2075,6 +2081,9 @@ def extract(path):
             if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and num in CLASSIFICATION_II_PAGE8_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in CLASSIFICATION_II_PAGE8_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 17):
+                panel = pymupdf.Rect(CLASSIFICATION_II_Q17_COMPOUND)
+                parts = [(pi, panel, [panel])]  # aryl substituent, alkene and X in one stem
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2393,6 +2402,9 @@ def extract(path):
                 assert figure_names == [f'Q{num}_fig{i}.png' for i in range(1, len(CLASSIFICATION_II_PAGE8_PANELS[num])+1)]
                 option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
                                   if num == 10 else {})
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 17):
+                assert figure_names == ['Q17_fig1.png']
+                option_figures = {}
             if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
                 assert figure_names == [f'Q{num}_fig1.png']
                 option_figures = {}  # complete graph/function machine/vector set belongs in stem
