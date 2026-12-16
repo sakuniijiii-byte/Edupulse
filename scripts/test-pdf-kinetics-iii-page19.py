@@ -40,5 +40,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-chemical-kinetics-ex3-figures.zip'
     assert hashlib.sha256(raw).hexdigest() == '80f2cf3d25a986503fd35e4273d07daac2430d48fd74b42542b8a694c4cff464'
     assert struct.unpack('>II', raw[16:24]) == (917, 750)
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 720 and manifest['figures_assigned_to_answer_choices'] == 539
+assert manifest['figures'] == 721 and manifest['figures_assigned_to_answer_choices'] == 541
 print('PASS Kinetics III p.19 Q28–33, p.20 keys and source-cropped two-column Q31 matching table')

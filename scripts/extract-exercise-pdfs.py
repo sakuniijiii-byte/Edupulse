@@ -51,6 +51,8 @@ from pdf_amines_ii_page8_overrides import (AMINES_II_PAGE8, AMINES_II_Q14_CHOICE
     AMINES_II_Q15_REACTION, AMINES_II_Q18_PANELS)
 from pdf_amines_ii_page9_overrides import (AMINES_II_PAGE9, AMINES_II_Q19_CHOICE_PANELS,
     AMINES_II_Q21_REACTION)
+from pdf_amines_ii_page10_overrides import (AMINES_II_PAGE10, AMINES_II_Q24_CHOICES,
+    AMINES_II_Q25_PANELS, AMINES_II_Q26_CHOICES, AMINES_II_Q27_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1613,10 +1615,11 @@ def extract(path):
                 if num in repairs:
                     stem, source_options = repairs[num]
                     opts = dict(zip('ABCD', source_options))
-            if slug == 'chemistry-amines' and sec == 2 and pi + 1 in (6, 7, 8, 9):
+            if slug == 'chemistry-amines' and sec == 2 and pi + 1 in (6, 7, 8, 9, 10):
                 assert keys[sec][num] == ''.join(AMINES_II_PRINTED_KEY_ROWS)[num-1]
                 repairs = {6:AMINES_II_PAGE6, 7:AMINES_II_PAGE7,
-                           8:AMINES_II_PAGE8, 9:AMINES_II_PAGE9}[pi+1]
+                           8:AMINES_II_PAGE8, 9:AMINES_II_PAGE9,
+                           10:AMINES_II_PAGE10}[pi+1]
                 stem, source_options = repairs[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
@@ -2109,6 +2112,11 @@ def extract(path):
                 # add the missing nitrobenzene reaction as their stem image.
                 panel = pymupdf.Rect(AMINES_II_Q21_REACTION)
                 parts = [(pi, panel, [panel])] + parts
+            if slug == 'chemistry-amines' and sec == 2 and num in (24, 25, 26, 27):
+                panels = {24: AMINES_II_Q24_CHOICES, 25: AMINES_II_Q25_PANELS,
+                          26: AMINES_II_Q26_CHOICES, 27: AMINES_II_Q27_PANELS}[num]
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in panels]
             if (slug, sec, num) in {('chemistry-amines', 2, 9),
                                     ('chemistry-amines', 2, 10),
                                     ('chemistry-amines', 2, 11)}:
@@ -2224,6 +2232,13 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-amines', 2, 21):
                 assert len(figure_names) == 5
                 option_figures = {label:[figure_names[j+1]] for j,label in enumerate('ABCD')}
+            if slug == 'chemistry-amines' and sec == 2 and num in (24, 25, 26, 27):
+                size = {24:2,25:5,26:4,27:5}[num]
+                assert len(figure_names) == size
+                offset = 1 if num in (25,27) else 0
+                letters = 'CD' if num == 24 else 'ABCD'
+                option_figures = {letter:[figure_names[index+offset]]
+                                  for index, letter in enumerate(letters)}
             if (slug, sec, num) in {('chemistry-alcohols-phenols-and-ethers', 2, 17),
                                     ('chemistry-alcohols-phenols-and-ethers', 2, 18)}:
                 first = 1 if num == 17 else 0

@@ -40,5 +40,5 @@ for n in range(1, 19):
 assert source[7]['options']['D'].endswith(r'$-\frac12$')
 assert '−4' not in source[11]['question_text']
 assert source[17]['options']['C'] == r'$\mathrm{NiF_6^{2-}}$'
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 720
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 721
 print('PASS Redox I PDF p.2 Q1–18, printed keys and repaired chemistry notation')
