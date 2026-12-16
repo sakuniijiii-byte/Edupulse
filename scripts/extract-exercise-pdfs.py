@@ -62,6 +62,7 @@ from pdf_amines_iii_pages13_16_overrides import AMINES_III_REPAIRS, AMINES_III_P
 from pdf_physics_i_page2_overrides import PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, PHYSICS_I_Q5_GRAPH
 from pdf_physics_i_page3_overrides import PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, PHYSICS_I_Q14_MACHINE
 from pdf_physics_i_page4_overrides import PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY
+from pdf_physics_i_page5_overrides import PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1364,10 +1365,11 @@ def extract(path):
                 stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
-            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 in (2,3,4):
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 in (2,3,4,5):
                 source, printed, start = {2:(PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, 1),
                                           3:(PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, 12),
-                                          4:(PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY, 23)}[pi+1]
+                                          4:(PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY, 23),
+                                          5:(PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY, 39)}[pi+1]
                 assert keys[sec][num] == printed[num-start]
                 stem, source_options = source[num]
                 opts = dict(zip('ABCD', source_options))
