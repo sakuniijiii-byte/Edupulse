@@ -38,5 +38,5 @@ with zipfile.ZipFile(R/'images/physics-basic-mathematics-and-vectors-ex3-figures
  raw=z.read('Q3_fig1.png');assert hashlib.sha256(raw).hexdigest()=='a6c3b7f6d222d322325b5a021ff3f401c7ae97242d86c31d0cde560aba1f2def'
  assert (R/'images/pdf-figures/physics-basic-mathematics-and-vectors-ex3-Q3_fig1.png').read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,522)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,521)
 print('PASS Physics Exercise III p.10 Q1–11, printed key, 44 choices and six-vector stem image')

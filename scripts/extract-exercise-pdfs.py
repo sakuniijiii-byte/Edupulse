@@ -74,6 +74,8 @@ from pdf_classification_i_page4_overrides import (CLASSIFICATION_I_PAGE4_KEYS,
     CLASSIFICATION_I_PAGE4_STEMS, CLASSIFICATION_I_PAGE4_PANELS)
 from pdf_classification_i_page5_overrides import (CLASSIFICATION_I_PAGE5_KEYS,
     CLASSIFICATION_I_PAGE5_TEXT, CLASSIFICATION_I_PAGE5_PANELS)
+from pdf_classification_i_page6_overrides import (CLASSIFICATION_I_PAGE6_KEYS,
+    CLASSIFICATION_I_PAGE6_STEMS, CLASSIFICATION_I_PAGE6_OPTIONS, CLASSIFICATION_I_PAGE6_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1411,6 +1413,11 @@ def extract(path):
                     opts['D'] = opts['D'][:-1]
                 if pi + 1 == 4 and num in CLASSIFICATION_I_PAGE4_STEMS:
                     stem = CLASSIFICATION_I_PAGE4_STEMS[num]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 == 6:
+                assert 46 <= num <= 51 and keys[sec][num] == CLASSIFICATION_I_PAGE6_KEYS[num-46]
+                stem = CLASSIFICATION_I_PAGE6_STEMS.get(num, stem)
+                if num in CLASSIFICATION_I_PAGE6_OPTIONS:
+                    opts = dict(zip('ABCD', CLASSIFICATION_I_PAGE6_OPTIONS[num]))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2047,6 +2054,9 @@ def extract(path):
             if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS):
                 panel = pymupdf.Rect((CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS)[num])
                 parts = [(pi, panel, [panel])]  # one complete source compound, not fragments
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE6_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in CLASSIFICATION_I_PAGE6_PANELS[num]]
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2357,6 +2367,10 @@ def extract(path):
                 assert figure_names == [f'Q{num}_fig1.png']
                 option_figures = ({'C': figure_names} if num == 40 else {})
                 # Except Q40's named choice C, all printed structures are stems.
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE6_PANELS:
+                assert figure_names == [f'Q{num}_fig{i}.png' for i in range(1, len(CLASSIFICATION_I_PAGE6_PANELS[num])+1)]
+                option_figures = ({'A': [figure_names[0]], 'C': [figure_names[1]]}
+                                  if num == 50 else {})
             if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
                 assert figure_names == [f'Q{num}_fig1.png']
                 option_figures = {}  # complete graph/function machine/vector set belongs in stem

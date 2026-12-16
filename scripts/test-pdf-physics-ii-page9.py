@@ -30,5 +30,5 @@ with zipfile.ZipFile(R/'images/physics-basic-mathematics-and-vectors-ex2-figures
  raw=z.read('Q3_fig1.png');assert hashlib.sha256(raw).hexdigest()=='69129ed4bd38f7714f341c2985f01034e03619b6d47eb7ea47fa17ee114d0c41'
  assert (R/'images/pdf-figures/physics-basic-mathematics-and-vectors-ex2-Q3_fig1.png').read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,522)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,521)
 print('PASS Physics Exercise II p.9 all six reviewed questions, keys and triangle diagram')
