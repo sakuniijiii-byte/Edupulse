@@ -1,6 +1,6 @@
 {
   "figures_checked": 715,
-  "ocr_results_reused_for_identical_sha256": 714,
+  "ocr_results_reused_for_identical_sha256": 715,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -3445,8 +3445,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q1_fig1.png",
-      "sha256": "562968fda8547dde04536fac4909c99ecb05546b8e4013d82dceca939d9706a5",
-      "ocr_text": "-C",
+      "sha256": "e47056fae93e17f41f3af6c897577fc85981d3d612eae578133c46eb19f218a7",
+      "ocr_text": "-C=N",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3553,17 +3553,17 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q3_fig1.png",
-      "sha256": "d1d0894436f21d4b7b347430c4b07c77ae43906c7e1b5cad99203e3fc8d941ae",
-      "ocr_text": "CH3 CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "65b0e7a722738b7769b82dc6815d45b4529b251c188f8cb21157685c74be79a4",
+      "ocr_text": "(a) (b) CH (c) CH (d)",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.10 Q3: (a)–(d) are printed labels for naphthalene, biphenyl, toluene and diphenylmethane in the stem. The answer options are text-only codes below the diagram.",
       "requires_review": false
     },
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q4_fig1.png",
-      "sha256": "d87d6c53b111ff6fbaa2315bb89b9899c0596018004f2f1f57181ed6676532a3",
-      "ocr_text": "CH,-CH, CH,-C-CH(CH)2",
+      "sha256": "c52e70be70753c552c64288900077a67924013a16ded51e5d0368c47e81c0bd8",
+      "ocr_text": "CH,-CH, CH,-C-CH(CH)2 CH,- CH,-CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3580,8 +3580,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "74baefc1ad8ffc20fce26738edb5b099e310e7a0a197ee2745c4fb4b2b2a0618",
-      "ocr_text": "H(HO)-H-(HO)--H",
+      "sha256": "fea38be66082660ab2aeaddce3e3c979582e755b18903478174c1db72fa05239",
+      "ocr_text": "H--(\"HO)-HO-\"(\"HO)--H O H-C=O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false

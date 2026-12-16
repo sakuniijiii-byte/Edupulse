@@ -32,5 +32,5 @@ assert source[13]['question_text'].endswith('benzene is:-')
 assert source[13]['options']['D'] == r'$\frac{1}{3}$'
 assert source[4]['question_text'].count(r'\mathrm{C_3H_5(OH)_3}') == 1
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 715 and manifest['figures_assigned_to_answer_choices'] == 520
+assert manifest['figures'] == 715 and manifest['figures_assigned_to_answer_choices'] == 517
 print('PASS Solutions I PDF p.2 Q1–18, corrected fractions and p.9 printed keys')

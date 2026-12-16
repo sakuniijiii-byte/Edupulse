@@ -24,6 +24,8 @@ REVIEWED = {
         'Physics PDF p.3 Q14: inspected complete input→double/add three→square-root→output function-machine diagram. The OCR words are the printed box labels, not leaked choice text.',
     ('chemistry-amines-ex3', 'Q3_fig1.png'):
         'PDF p.11 Q3: source-checked two-row reaction; A, B and C label chemical intermediates identified by the question, not answer options.',
+    ('chemistry-classification-and-nomenclature-ex3', 'Q3_fig1.png'):
+        'PDF p.10 Q3: (a)–(d) are printed labels for naphthalene, biphenyl, toluene and diphenylmethane in the stem. The answer options are text-only codes below the diagram.',
     ('chemistry-amines-ex3', 'Q20_fig1.png'):
         'PDF p.13 Q20: complete printed reaction sequence; A through E are intermediate/product labels inside the stem, not answer-choice markers. Room temperature, NaNO2/Cu/heat and Fe/HCl were visually checked.',
     ('chemistry-amines-ex2', 'Q21_fig1.png'):
