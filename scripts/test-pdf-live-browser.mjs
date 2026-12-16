@@ -579,6 +579,24 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex2-q5') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Redox II Q5 must show all four printed disproportionation reactions');
+      assert.equal(await page.locator('#epq-body .q .x-arrow').count(), 1,
+        'Redox II Q5 heating arrow must keep the delta above it');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex2-q7') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Redox II Q7 must show four printed equivalent-weight fractions');
+    }
+    if ([3, 9, 10].some(n => targetId === `chemistry-redox-reactions-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed chemical choices must typeset`);
+    }
+    if (Array.from({length: 10}, (_, i) => i+1).some(n =>
+      targetId === `chemistry-redox-reactions-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q80') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Redox I Q80 must show the full dichromate equation with five coefficient symbols');
@@ -1102,6 +1120,9 @@ try {
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
+  for (let n = 1; n <= 10; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
+      `chemistry-redox-reactions-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
