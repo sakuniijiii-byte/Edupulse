@@ -42,5 +42,5 @@ assert source[34]['options']['A'].count(r'\frac') == 2
 assert source[34]['options']['D'].count(r'\frac') == 1
 assert r'\mathrm{Ba_3(PO_4)_2}' in source[38]['question_text']
 assert source[41]['options']['C'] == r"'$\mathrm{SO_2}$' will remain in excess"
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 717
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 716
 print('PASS Mole Concept I PDF p.4 Q33–44, p.6 key and reconstructed reactions/fractions')

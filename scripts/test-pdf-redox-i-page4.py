@@ -42,5 +42,5 @@ assert r'\mathrm{S_2O_3^{2-}}' in source[49]['question_text']
 assert r'\mathrm{BrO_3^-}\rightarrow\mathrm{Br^-}' in source[51]['question_text']
 assert r'\n' not in source[51]['question_text']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 717 and manifest['figures_assigned_to_answer_choices'] == 517
+assert manifest['figures'] == 716 and manifest['figures_assigned_to_answer_choices'] == 516
 print('PASS Redox I PDF p.4 Q37–52, p.7 keys, reactions and fractional choices')
