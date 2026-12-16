@@ -132,7 +132,7 @@ def audit(base_url=None):
     actual_banks = {p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
     assert actual_banks == seen_banks and actual_images == seen_images
-    assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 767)
+    assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 766)
     assert len(per_chapter) == 17
     result = {'scope': '19 PDF source documents / 17 site chapters',
               'exercise_files': totals['exercise_files'], 'questions': totals['questions'],

@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 824 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 767);
+  assert.equal(refs.length, 766);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -640,6 +640,20 @@ try {
         'Solutions I Q31 must render all four vapour-pressure relations');
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Solutions I Q31 must retain Y_A, both X_A and P_A^0');
+    }
+    if (targetId === 'chemistry-purification-and-analysis-ex1-q17') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Purification I Q17 must show four complete distinct compounds');
+    }
+    if (targetId === 'chemistry-purification-and-analysis-ex2-q6') {
+      assert.equal(sample.stemImages.length, 0,
+        'Purification II Q6 has only answer structures, not stem figures');
+      assert.equal(sample.optionImages.length, 4,
+        'Purification II Q6 must show one complete structure per answer card');
+    }
+    if ([7,8].some(n => targetId === `chemistry-purification-and-analysis-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .op').count(), 4,
+        'Purification II matching lists must retain four distinct choice rows');
     }
     if (targetId === 'chemistry-solutions-ex3-q7') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
@@ -1269,6 +1283,15 @@ try {
   for (let n = 1; n <= 65; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
       `chemistry-solutions-ex3-q${n}`);
+  for (let n = 1; n <= 22; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-purification-and-characterisation'), false,
+      `chemistry-purification-and-analysis-ex1-q${n}`);
+  for (let n = 1; n <= 8; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-purification-and-characterisation'), n === 6,
+      `chemistry-purification-and-analysis-ex2-q${n}`);
+  for (let n = 1; n <= 3; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-purification-and-characterisation'), false,
+      `chemistry-purification-and-analysis-ex3-q${n}`);
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
