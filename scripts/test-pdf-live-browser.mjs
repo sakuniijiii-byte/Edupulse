@@ -579,6 +579,37 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-solutions-ex1-q39') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 3,
+        'Solutions I Q39 must display both printed equalities and three fractions');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q52') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Solutions I Q52 must display only the printed choice C fraction');
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Solutions I Q52 must show both printed Kf and Kb constants');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q80') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 1,
+        'Solutions I Q80 fourth choice must show 1/3');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q85') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Solutions I Q85 must show its complete phenol association reaction');
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Solutions I Q85 must show the one-half coefficient');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q95') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Solutions I Q95 printed choice D must show both separate ratios');
+    }
+    if (targetId === 'chemistry-solutions-ex1-q99') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Solutions I Q99 must show four distinct alpha-dependent masses');
+    }
+    if ([39, 52, 80, 85, 95, 99, 109].some(n => targetId === `chemistry-solutions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-solutions-ex1-q31') {
       assert.equal(await page.locator('#epq-ops .mfrac').count(), 3,
         'Solutions I Q31 must render three distinct source fractions');
@@ -1181,7 +1212,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 31; n++)
+  for (let n = 1; n <= 109; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
       `chemistry-solutions-ex1-q${n}`);
   for (let n = 1; n <= 89; n++)
