@@ -76,6 +76,8 @@ from pdf_classification_i_page5_overrides import (CLASSIFICATION_I_PAGE5_KEYS,
     CLASSIFICATION_I_PAGE5_TEXT, CLASSIFICATION_I_PAGE5_PANELS)
 from pdf_classification_i_page6_overrides import (CLASSIFICATION_I_PAGE6_KEYS,
     CLASSIFICATION_I_PAGE6_STEMS, CLASSIFICATION_I_PAGE6_OPTIONS, CLASSIFICATION_I_PAGE6_PANELS)
+from pdf_classification_ii_page7_overrides import (CLASSIFICATION_II_PAGE7_KEYS,
+    CLASSIFICATION_II_PAGE7_TEXT, CLASSIFICATION_II_Q2_POLYENE)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1418,6 +1420,11 @@ def extract(path):
                 stem = CLASSIFICATION_I_PAGE6_STEMS.get(num, stem)
                 if num in CLASSIFICATION_I_PAGE6_OPTIONS:
                     opts = dict(zip('ABCD', CLASSIFICATION_I_PAGE6_OPTIONS[num]))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and pi + 1 == 7:
+                assert 1 <= num <= 7 and keys[sec][num] == CLASSIFICATION_II_PAGE7_KEYS[num-1]
+                if num in CLASSIFICATION_II_PAGE7_TEXT:
+                    stem, source_options = CLASSIFICATION_II_PAGE7_TEXT[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2057,6 +2064,9 @@ def extract(path):
             if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE6_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in CLASSIFICATION_I_PAGE6_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 2):
+                panel = pymupdf.Rect(CLASSIFICATION_II_Q2_POLYENE)
+                parts = [(pi, panel, [panel])]  # full methyl/hydrogen/polyene skeleton
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
