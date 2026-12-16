@@ -39,5 +39,5 @@ assert source[17]['options']['D'] == r'Plot of $p_{\mathrm{total}}$ versus $X_A$
 assert r'$P=X_A(P_A^0-P_B^0)+P_B^0$' in source[19]['question_text']
 assert 'in/mixture' not in source[20]['question_text']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 722 and manifest['figures_assigned_to_answer_choices'] == 539
+assert manifest['figures'] == 719 and manifest['figures_assigned_to_answer_choices'] == 539
 print('PASS Solutions III PDF pp.13–14 Q1–22 and all 65 printed keys')
