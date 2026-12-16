@@ -115,6 +115,8 @@ from pdf_haloalkanes_iii_page10_overrides import (HALOALKANES_III_PAGE10_KEYS,
     HALOALKANES_III_Q14_PANELS, HALOALKANES_III_PAGE10_STEMS, HALOALKANES_III_PAGE10_CHOICES)
 from pdf_haloalkanes_iii_pages11_12_overrides import (HALOALKANES_III_LAST_KEYS,
     HALOALKANES_III_LAST_PANELS, HALOALKANES_III_LAST_STEMS, HALOALKANES_III_LAST_OPTIONS)
+from pdf_pblock_i_page2_overrides import (PBLOCK_I_PAGE2_KEYS, PBLOCK_I_PAGE2_STEMS,
+    PBLOCK_I_PAGE2_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1541,6 +1543,10 @@ def extract(path):
                 assert keys[sec][num] == HALOALKANES_III_LAST_KEYS[num-20]
                 stem = HALOALKANES_III_LAST_STEMS.get(num, stem)
                 opts.update(HALOALKANES_III_LAST_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 15 and keys[sec][num] == PBLOCK_I_PAGE2_KEYS[num-1]
+                stem = PBLOCK_I_PAGE2_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGE2_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
