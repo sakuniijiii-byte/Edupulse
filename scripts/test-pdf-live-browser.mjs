@@ -579,6 +579,16 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q8') {
+      assert(await page.locator('#epq-ops .mfrac').count() >= 8,
+        'Q8 four distinct pressure fractions and four time denominators must render');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q10') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Q10 must show both printed first-order logarithm ratios');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex3-q6') {
       assert.equal(sample.stemImages.length, 1, 'Kinetics III Q6 has a complete printed data table in its stem');
       assert.equal(sample.optionImages.length, 0, 'Q6 rate-law answers are text');
@@ -757,7 +767,7 @@ try {
   for (let n = 1; n <= 30; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex2-q${n}`);
-  for (let n = 1; n <= 7; n++)
+  for (let n = 1; n <= 18; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
