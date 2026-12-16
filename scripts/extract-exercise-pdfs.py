@@ -72,6 +72,8 @@ from pdf_classification_i_page3_overrides import (CLASSIFICATION_I_PAGE3_KEYS,
     CLASSIFICATION_I_PAGE3_TEXT, CLASSIFICATION_I_PAGE3_PANELS)
 from pdf_classification_i_page4_overrides import (CLASSIFICATION_I_PAGE4_KEYS,
     CLASSIFICATION_I_PAGE4_STEMS, CLASSIFICATION_I_PAGE4_PANELS)
+from pdf_classification_i_page5_overrides import (CLASSIFICATION_I_PAGE5_KEYS,
+    CLASSIFICATION_I_PAGE5_TEXT, CLASSIFICATION_I_PAGE5_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1390,16 +1392,23 @@ def extract(path):
                 assert keys[sec][num] == PHYSICS_I_PAGE8_KEY[num-80]
                 if num == 87:
                     stem = PHYSICS_I_Q87_STEM
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3, 4):
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3, 4, 5):
                 start, printed, reviewed = {
                     2: (1, CLASSIFICATION_I_PAGE2_KEYS, CLASSIFICATION_I_PAGE2_TEXT),
                     3: (13, CLASSIFICATION_I_PAGE3_KEYS, CLASSIFICATION_I_PAGE3_TEXT),
                     4: (24, CLASSIFICATION_I_PAGE4_KEYS, {}),
+                    5: (34, CLASSIFICATION_I_PAGE5_KEYS, CLASSIFICATION_I_PAGE5_TEXT),
                 }[pi + 1]
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 if num in reviewed:
-                    stem, source_options = reviewed[num]
-                    opts = dict(zip('ABCD', source_options))
+                    source_stem, source_options = reviewed[num]
+                    if source_stem is not None:
+                        stem = source_stem
+                    if source_options is not None:
+                        opts = dict(zip('ABCD', source_options))
+                if pi + 1 == 5 and num in (38,43):
+                    assert opts['D'].endswith('/')
+                    opts['D'] = opts['D'][:-1]
                 if pi + 1 == 4 and num in CLASSIFICATION_I_PAGE4_STEMS:
                     stem = CLASSIFICATION_I_PAGE4_STEMS[num]
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
@@ -2035,9 +2044,9 @@ def extract(path):
             if (slug, sec, num) in STEM_STRUCTURE_PANELS:
                 parts = [(pi + page_offset, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for page_offset, bounds in STEM_STRUCTURE_PANELS[slug, sec, num]]
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE4_PANELS:
-                panel = pymupdf.Rect(CLASSIFICATION_I_PAGE4_PANELS[num])
-                parts = [(pi, panel, [panel])]  # one intact labelled compound, never split
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS):
+                panel = pymupdf.Rect((CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS)[num])
+                parts = [(pi, panel, [panel])]  # one complete source compound, not fragments
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2344,9 +2353,10 @@ def extract(path):
                 assert len(figure_names) == (2 if num == 9 else 1)
                 option_figures = ({'A': [figure_names[0]], 'D': [figure_names[1]]}
                                   if num == 9 else {})  # Q6/7 molecule belongs to stem
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE4_PANELS:
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS):
                 assert figure_names == [f'Q{num}_fig1.png']
-                option_figures = {}  # displayed structure belongs to question, not any name choice
+                option_figures = ({'C': figure_names} if num == 40 else {})
+                # Except Q40's named choice C, all printed structures are stems.
             if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
                 assert figure_names == [f'Q{num}_fig1.png']
                 option_figures = {}  # complete graph/function machine/vector set belongs in stem

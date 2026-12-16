@@ -33,5 +33,5 @@ assert source[78]['options']['A'].count(r'\mathrm{CrO_2^-}') == 1
 assert r'\mathrm{CrO_2^{-1}}' in source[78]['options']['D']
 assert all(r'\n' not in source[n-1]['question_text'] for n in range(67, 80))
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 715 and manifest['figures_assigned_to_answer_choices'] == 524
+assert manifest['figures'] == 716 and manifest['figures_assigned_to_answer_choices'] == 522
 print('PASS Redox I PDF p.6 Q67–79, p.7 keys, charged redox equations and printed fractions')
