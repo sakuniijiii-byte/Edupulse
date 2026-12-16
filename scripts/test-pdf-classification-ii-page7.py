@@ -51,5 +51,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex2-fig
   assert hashlib.sha256(raw).hexdigest()==digest,name
   assert (R/'images/pdf-figures'/('chemistry-classification-and-nomenclature-ex2-'+name)).read_bytes()==raw,name
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,707,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,710,511)
 print('PASS Classification II p.7 Q1–7, printed keys, 28 choices and seven source diagrams')

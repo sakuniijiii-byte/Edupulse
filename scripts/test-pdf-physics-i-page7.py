@@ -39,5 +39,5 @@ assert src[73]['options']['D']==r.PHYSICS_I_Q74_D
 assert src[73]['options']['B']==r'$\frac{\hat P\times\hat Q}{\sin\theta}$'
 assert src[73]['options']['A']==r'$\frac{\vec P\times\vec Q}{\vec P\cdot\vec Q}$'
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,707,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,710,511)
 print('PASS Physics Exercise I p.7 Q67–79, all 52 choices, keys and Q74 mixed-vector fraction')

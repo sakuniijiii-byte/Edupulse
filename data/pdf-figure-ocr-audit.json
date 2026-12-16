@@ -1,6 +1,6 @@
 {
-  "figures_checked": 707,
-  "ocr_results_reused_for_identical_sha256": 707,
+  "figures_checked": 710,
+  "ocr_results_reused_for_identical_sha256": 709,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -4556,6 +4556,33 @@
       "ocr_text": "List-I List-II (a) 4.48 litres of (i) 0.2 moles O, at STP (b) 12.022 x1022 (ii 12.044 x1023 molecules molecules of H,O (c) 96 g of O, (ii) 6.4 g (d) 88 g of CO, (iv) 67.2 litres at STP (Given : Molar volume of a gas at STP=22.4 L) Choose the correct answer from the options given below :",
       "automated_flag": true,
       "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q24_fig1.png",
+      "sha256": "a4069fa372695c95fb21132e9fafaf748ece9d22e21db979765df45f9f59abdd",
+      "ocr_text": "List-I List-II (Compounds) (Molecular formula) (a) Borax NaBO (b) Kernite (i) Na,B4O7.4H,O (c) Orthoboric (iii) H,BO acid (d) Borax bead (iv) Na,B4O,.10H,O",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.9 Q24: source-compared full matching table. (a)–(d) are compound labels, (i)–(iv) are formula labels; four separate code answers are below the crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q28_fig1.png",
+      "sha256": "38c3667b0c0e56629e1be4d2e1a6d7bc43d0bcccfd8020de8ef78cebe8a27796",
+      "ocr_text": "List-I List-II A. Coke 1. Carbon atoms are sp? hybridised B.Diamond I1. Used as a dry lubricant C. F Fullerene ll. Used as a reducing agent D.Graphite IV. Cage like molecules",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.9 Q28: source-compared carbon allotrope/properties table. A–D and I–IV are matching labels inside the stem, not answer-card markers.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "1b72352ed26298d27208048edfca186c7ef6aed73cea76bd8364e1580da71704",
+      "ocr_text": "List-I List-II (Oxoacids of (Bonds) Sulphur) A. Peroxodisul- 1. Two S-OH, Four S=O, phuric acid One S-O-S B. Sulphuric acid II. Two S-OH, One S=O C. Pyrosulphuric III.Two S-OH, Four S=O, acid One S-O-O-S D. Sulphurous acid IV. Two S-OH, Two S=O",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.10 Q31: source-compared complete sulphur oxoacid/bond-count matching columns; A–D and I–IV are printed table labels, not answer markers.",
       "requires_review": false
     },
     {

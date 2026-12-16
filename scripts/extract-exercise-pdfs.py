@@ -125,6 +125,8 @@ from pdf_pblock_i_pages5_6_overrides import (PBLOCK_I_PAGE5_KEYS, PBLOCK_I_PAGE6
     PBLOCK_I_PAGES5_6_STEMS, PBLOCK_I_PAGES5_6_OPTIONS)
 from pdf_pblock_ii_pages7_8_overrides import (PBLOCK_II_PAGE7_KEYS, PBLOCK_II_PAGE8_KEYS,
     PBLOCK_II_PAGES7_8_STEMS, PBLOCK_II_PAGES7_8_OPTIONS)
+from pdf_pblock_ii_pages9_10_overrides import (PBLOCK_II_PAGE9_KEYS, PBLOCK_II_PAGE10_KEYS,
+    PBLOCK_II_TABLES, PBLOCK_II_PAGES9_10_STEMS, PBLOCK_II_PAGES9_10_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1573,6 +1575,11 @@ def extract(path):
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = PBLOCK_II_PAGES7_8_STEMS.get(num, stem)
                 opts.update(PBLOCK_II_PAGES7_8_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 2 and pi + 1 in (9, 10):
+                start, printed = (21, PBLOCK_II_PAGE9_KEYS) if pi + 1 == 9 else (29, PBLOCK_II_PAGE10_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = PBLOCK_II_PAGES9_10_STEMS.get(num, stem)
+                opts.update(PBLOCK_II_PAGES9_10_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2274,6 +2281,9 @@ def extract(path):
                          for bounds in HALOALKANES_III_LAST_PANELS[num]]
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 24):
                 parts = []  # fully typeset CH3 branches on each answer, no stray structure fragments
+            if slug == 'chemistry-p-block' and sec == 2 and num in PBLOCK_II_TABLES:
+                panel = pymupdf.Rect(PBLOCK_II_TABLES[num])
+                parts = [(pi, panel, [panel])]  # source matching table, not a numbered answer
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2546,6 +2556,9 @@ def extract(path):
                 assert len(figure_names) == {20:1,21:1,24:0,25:4,29:1,30:4,31:1}[num]
                 option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
                                   if num in (25, 30) else {})
+            if slug == 'chemistry-p-block' and sec == 2 and num in PBLOCK_II_TABLES:
+                assert len(figure_names) == 1
+                option_figures = {}
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
                 option_figures = {label: [figure_names[index]] for index, label in enumerate('ABC')}

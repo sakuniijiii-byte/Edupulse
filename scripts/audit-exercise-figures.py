@@ -30,6 +30,12 @@ REVIEWED = {
         'PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.',
     ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q13_fig1.png'):
         'PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.',
+    ('chemistry-p-block-ex2', 'Q24_fig1.png'):
+        'PDF p.9 Q24: source-compared full matching table. (a)–(d) are compound labels, (i)–(iv) are formula labels; four separate code answers are below the crop.',
+    ('chemistry-p-block-ex2', 'Q28_fig1.png'):
+        'PDF p.9 Q28: source-compared carbon allotrope/properties table. A–D and I–IV are matching labels inside the stem, not answer-card markers.',
+    ('chemistry-p-block-ex2', 'Q31_fig1.png'):
+        'PDF p.10 Q31: source-compared complete sulphur oxoacid/bond-count matching columns; A–D and I–IV are printed table labels, not answer markers.',
     ('chemistry-haloalkanes-and-haloarenes-ex2', 'Q15_fig1.png'):
         'Printed p.8 Q15: (A)–(D) are the four reactant/reagent cases named in the question stem; their answer choices are separate numbered combinations below the crop.',
     ('chemistry-haloalkanes-and-haloarenes-ex2', 'Q6_fig1.png'):

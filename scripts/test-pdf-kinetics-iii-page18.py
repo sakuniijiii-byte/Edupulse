@@ -58,5 +58,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-chemical-kinetics-ex3-figures.zip'
         assert raw == (ROOT / 'images/pdf-figures' / f'chemistry-chemical-kinetics-ex3-{name}').read_bytes()
         assert hashlib.sha256(raw).hexdigest() == digest
         assert struct.unpack('>II', raw[16:24]) == size
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 707
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 710
 print('PASS Kinetics III PDF p.18 Q19–27, p.20 keys, complete Q21 graphs and four-row Q24 kinetics table')
