@@ -35,7 +35,7 @@ from pdf_atomic_iii_page20_overrides import ATOMIC_III_PAGE20, ATOMIC_III_PAGE20
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
-from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22
+from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
 from pdf_equilibrium_i_page2_overrides import EQUILIBRIUM_I_PAGE2, EQUILIBRIUM_I_PAGE2_PRINTED_KEYS
@@ -1209,7 +1209,7 @@ def extract(path):
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE_22:
-                assert pi + 1 == 22
+                assert pi + 1 == 22 and keys[sec][num] == BONDING_III_PRINTED_KEYS[num-66]
                 stem, source_options = BONDING_III_PAGE_22[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-coordination-compounds' and (sec, num) in COORDINATION_REVIEWED:
