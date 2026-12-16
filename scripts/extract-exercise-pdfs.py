@@ -36,6 +36,7 @@ from pdf_alcohols_i_pages2_3_overrides import (ALCOHOLS_I_PAGE2, ALCOHOLS_I_PAGE
     ALCOHOLS_I_PRINTED_KEY_ROWS, ALCOHOLS_I_CHOICE_PANELS, ALCOHOLS_I_TEXT_ONLY)
 from pdf_alcohols_i_page4_overrides import ALCOHOLS_I_PAGE4, ALCOHOLS_I_PAGE4_PANELS
 from pdf_alcohols_i_pages5_6_overrides import ALCOHOLS_I_PAGE5, ALCOHOLS_I_PAGE6, ALCOHOLS_I_Q34_STEM
+from pdf_alcohols_ii_page7_overrides import ALCOHOLS_II_PRINTED_KEY_ROWS, ALCOHOLS_II_PAGE7, ALCOHOLS_II_PAGE7_PANELS
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1571,6 +1572,11 @@ def extract(path):
                 if num in repairs:
                     stem, source_options = repairs[num]
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 2 and pi + 1 == 7:
+                assert keys[sec][num] == ''.join(ALCOHOLS_II_PRINTED_KEY_ROWS)[num-1]
+                if num in ALCOHOLS_II_PAGE7:
+                    stem, source_options = ALCOHOLS_II_PAGE7[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
@@ -2012,6 +2018,9 @@ def extract(path):
                 elif num == 34:
                     panel = pymupdf.Rect(ALCOHOLS_I_Q34_STEM)
                     parts = [(pi, panel, [panel])]
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 2 and num in ALCOHOLS_II_PAGE7_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in ALCOHOLS_II_PAGE7_PANELS[num]]
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3:
                 # Printed exercise III pp. 11–13: use complete molecular/reaction
                 # panels instead of bitmap fragments and sorted substituent text.
@@ -2066,6 +2075,12 @@ def extract(path):
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 1 and num in ALCOHOLS_I_TEXT_ONLY:
                 assert not figure_names
                 option_figures = {}
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 2, 4):
+                assert len(figure_names) == 1
+                option_figures = {}  # complete Williamson reaction in stem
+            if (slug, sec, num) == ('chemistry-alcohols-phenols-and-ethers', 2, 7):
+                assert len(figure_names) == 4
+                option_figures = {label:[figure_names[j]] for j,label in enumerate('ABCD')}
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_PANELS:
                 # The answer panels are ordered by their *printed* row, not
                 # by proximity to a PDF word block or image component.
