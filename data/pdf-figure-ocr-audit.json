@@ -1,6 +1,6 @@
 {
-  "figures_checked": 716,
-  "ocr_results_reused_for_identical_sha256": 716,
+  "figures_checked": 717,
+  "ocr_results_reused_for_identical_sha256": 717,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -3656,6 +3656,15 @@
       "ocr_text": "CH3 CH-C-X, CH3-CH-X, CH3-CH2-X, CH-X CH3 CH3 (a) (b) (c) (d)",
       "automated_flag": true,
       "reviewed_exception": "PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q14_fig1.png",
+      "sha256": "24d316f6ca168ce1be8e0e1ba94dc980c576e97fc29723d7e2fb58794addf2cd",
+      "ocr_text": "CH,MgBr CH=CH A (gas) B, + B ← CH3-I C. Cis : ←",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.3 Q14: full printed two-arrow CH≡CH/CH3MgBr and CH3–I reaction, with A (gas), B and C labels. These are question intermediates, not answer-choice text.",
       "requires_review": false
     },
     {
