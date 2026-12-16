@@ -579,6 +579,28 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex1-q34') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Mole I Q34 must show the printed 3/2 oxygen coefficient');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q35') {
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Mole I Q35 must retain its reaction coefficient');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 5,
+        'Mole I Q35 must retain each printed 3/2 and 7/2 answer coefficient');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q39') {
+      assert(await page.locator('#epq-body .q .katex').count() >= 4,
+        'Mole I Q39 must typeset both reagents, product and reaction');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q42') {
+      assert(await page.locator('#epq-body .q .katex').count() >= 4,
+        'Mole I Q42 must typeset the amount, reagents and reaction');
+    }
+    if ([34, 35, 36, 37, 39, 42, 43].some(n => targetId === `chemistry-mole-concept-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0,
+        `${targetId}: source-checked math must render in Practice`);
+    }
     if (targetId === 'chemistry-mole-concept-ex1-q17') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Mole I Q17 must typeset all four printed exponent choices');
@@ -833,7 +855,7 @@ try {
     }
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
-  for (let n = 1; n <= 32; n++)
+  for (let n = 1; n <= 44; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
