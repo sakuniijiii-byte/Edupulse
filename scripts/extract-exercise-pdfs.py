@@ -95,6 +95,13 @@ from pdf_purification_source_overrides import (PURIFICATION_PRINTED_KEYS,
 from pdf_df_i_page2_overrides import DF_I_PAGE2, DF_I_PRINTED_KEY_ROWS
 from pdf_df_i_page3_overrides import DF_I_PAGE3
 from pdf_df_i_page4_overrides import DF_I_PAGE4
+from pdf_df_ii_page5_overrides import DF_II_PAGE5, DF_II_PRINTED_KEY_ROWS
+from pdf_df_ii_page6_overrides import DF_II_PAGE6
+from pdf_df_ii_page7_overrides import DF_II_PAGE7
+from pdf_df_ii_page8_overrides import DF_II_PAGE8
+from pdf_df_iii_page9_overrides import DF_III_PAGE9, DF_III_PRINTED_KEY_ROWS
+from pdf_df_iii_page10_overrides import DF_III_PAGE10
+from pdf_df_iii_page11_overrides import DF_III_PAGE11
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1115,9 +1122,14 @@ def extract(path):
                 assert pi + 1 == 14 and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
                 stem, source_options = SOLUTIONS_III_PAGE14_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
-            if slug == 'chemistry-d-and-f-block' and sec == 1:
-                assert keys[sec][num] == ''.join(DF_I_PRINTED_KEY_ROWS)[num-1]
-                reviewed = {2: DF_I_PAGE2, 3: DF_I_PAGE3, 4: DF_I_PAGE4}.get(pi+1, {})
+            if slug == 'chemistry-d-and-f-block':
+                printed = {1: DF_I_PRINTED_KEY_ROWS, 2: DF_II_PRINTED_KEY_ROWS,
+                           3: DF_III_PRINTED_KEY_ROWS}[sec]
+                assert keys[sec][num] == ''.join(printed)[num-1]
+                reviewed = ({1: {2: DF_I_PAGE2, 3: DF_I_PAGE3, 4: DF_I_PAGE4},
+                             2: {5: DF_II_PAGE5, 6: DF_II_PAGE6, 7: DF_II_PAGE7, 8: DF_II_PAGE8},
+                             3: {9: DF_III_PAGE9, 10: DF_III_PAGE10, 11: DF_III_PAGE11}}[sec]
+                            .get(pi+1, {}))
                 if num in reviewed:
                     stem, source_options = reviewed[num]
                     opts = dict(zip('ABCD', source_options))
