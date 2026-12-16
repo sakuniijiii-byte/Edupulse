@@ -104,6 +104,8 @@ from pdf_haloalkanes_i_page4a_overrides import HALOALKANES_I_PAGE4_Q24_27_KEYS, 
 from pdf_haloalkanes_i_page4b_overrides import (HALOALKANES_I_LAST_KEYS, HALOALKANES_I_Q28_PANELS,
     HALOALKANES_I_Q30_PANELS, HALOALKANES_I_Q31_PANELS, HALOALKANES_I_LAST_STEMS,
     HALOALKANES_I_LAST_CHOICES)
+from pdf_haloalkanes_ii_page6_overrides import (HALOALKANES_II_PAGE6_KEYS, HALOALKANES_II_PAGE6_STEMS,
+    HALOALKANES_II_PAGE6_CHOICES, HALOALKANES_II_PAGE6_PANELS, HALOALKANES_II_PAGE6_IMAGE_CHOICES)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1504,6 +1506,11 @@ def extract(path):
                 stem = HALOALKANES_I_LAST_STEMS.get(num, stem)
                 if num in HALOALKANES_I_LAST_CHOICES:
                     opts = dict(zip('ABCD', HALOALKANES_I_LAST_CHOICES[num]))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and pi + 1 == 6:
+                assert 1 <= num <= 7 and keys[sec][num] == HALOALKANES_II_PAGE6_KEYS[num-1]
+                stem = HALOALKANES_II_PAGE6_STEMS.get(num, stem)
+                if num in HALOALKANES_II_PAGE6_CHOICES:
+                    opts = dict(zip('ABCD', HALOALKANES_II_PAGE6_CHOICES[num]))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2185,6 +2192,10 @@ def extract(path):
                           31: HALOALKANES_I_Q31_PANELS}[num]
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in panels]
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num in HALOALKANES_II_PAGE6_PANELS:
+                panels = HALOALKANES_II_PAGE6_PANELS[num]
+                crop_parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)]) for bounds in panels]
+                parts = parts + crop_parts if num == 1 else crop_parts
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2435,6 +2446,10 @@ def extract(path):
             if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num in (28, 29, 30, 31):
                 assert len(figure_names) == {28: 4, 29: 4, 30: 3, 31: 2}[num]
                 labels = {28: 'ABCD', 29: 'ABCD', 30: 'ABC', 31: 'BC'}[num]
+                option_figures = {label: [figure_names[i]] for i, label in enumerate(labels)}
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and pi + 1 == 6 and num in (1, 2, 3, 6):
+                assert len(figure_names) == {1: 3, 2: 1, 3: 4, 6: 1}[num]
+                labels = HALOALKANES_II_PAGE6_IMAGE_CHOICES.get(num, '')
                 option_figures = {label: [figure_names[i]] for i, label in enumerate(labels)}
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
