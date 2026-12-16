@@ -579,6 +579,13 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex2-q11') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Redox II Q11 must display both printed reaction lines and all ionic charges');
+      assert.equal(await page.locator('#epq-body .q .mfrac').count(), 1,
+        'Redox II Q11 product coefficient c/2 must be a rendered fraction');
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex2-q5') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Redox II Q5 must show all four printed disproportionation reactions');
@@ -1120,7 +1127,7 @@ try {
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
-  for (let n = 1; n <= 10; n++)
+  for (let n = 1; n <= 12; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
