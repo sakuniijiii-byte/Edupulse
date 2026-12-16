@@ -30,6 +30,8 @@ REVIEWED = {
         'PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.',
     ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q13_fig1.png'):
         'PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.',
+    ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q28_fig3.png'):
+        'Printed p.4 Q28 choice (3) complete 2,4-dinitrochlorobenzene to dinitrophenol reaction with (i) NaOH 358 K and (ii) H+; OCR confuses the second Roman numeral, not an answer marker.',
     ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q14_fig1.png'):
         'PDF p.3 Q14: full printed two-arrow CH≡CH/CH3MgBr and CH3–I reaction, with A (gas), B and C labels. These are question intermediates, not answer-choice text.',
     ('chemistry-amines-ex3', 'Q20_fig1.png'):

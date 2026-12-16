@@ -1,6 +1,6 @@
 {
-  "figures_checked": 716,
-  "ocr_results_reused_for_identical_sha256": 716,
+  "figures_checked": 720,
+  "ocr_results_reused_for_identical_sha256": 720,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -3868,8 +3868,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "c9e4c0d10c12057e0ee61fe46900401397e62225b037576363a1b5dbb827770e",
-      "ocr_text": "NO2 2 NO2 2",
+      "sha256": "9323981305b96ed3ad1c61d03fe9108c868970d5ac68d0ec91474bffd1faad92",
+      "ocr_text": "Cl OH (i) NaOH, 280 K (i) H+",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3877,8 +3877,26 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q28_fig2.png",
-      "sha256": "c50c50345286bdae72b5f3bd7fd0e23a2fffb32051bef225c95105d05642b507",
-      "ocr_text": "O2N NO2 Warm H2O NO2",
+      "sha256": "ff36192c6c87f65b8b5a58b09a4ed28f336942d9531f180d84d760e8f00ddaed",
+      "ocr_text": "Cl OH (i) NaOH,443 K (i) H+ NO2 NO2",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q28_fig3.png",
+      "sha256": "c694b1d952ed5df7ae0f248b05d4a0aa40d8efbb50d351a997590b1b87fedc01",
+      "ocr_text": "Cl OH NO2 NO2 (i) NaOH, 358 K (i H+ NO2 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q28 choice (3) complete 2,4-dinitrochlorobenzene to dinitrophenol reaction with (i) NaOH 358 K and (ii) H+; OCR confuses the second Roman numeral, not an answer marker.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q28_fig4.png",
+      "sha256": "27c45e67939148f5f8c8551d18e2e10f501e9f6ad33179283075231cdae9eb9a",
+      "ocr_text": "Cl HO NO2 O2N- O2N NO2 Warm H2O NO2 NO2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3922,8 +3940,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q30_fig1.png",
-      "sha256": "6b3983ab129193c4134d5d5979bbbd68495af45005a4acc5d162a34c53119aec",
-      "ocr_text": "conc. HNO 3 conc. H,SO",
+      "sha256": "c5a2c11e2f12692bc45a6b8cadcdae813b1b46d1e1a0fb3df51c14fa63bf717e",
+      "ocr_text": "Cl Cl conc. HNO 3 conc. H2SO NO 2 (major)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3931,8 +3949,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q30_fig2.png",
-      "sha256": "bf0918c41f140d2fd01a168d1324c914689006b732af0192631782f51502631a",
-      "ocr_text": "Anhyd.  . AICl, CH;CI- +",
+      "sha256": "010665e54a0db0f6ef7819a6e21f9205e26f35bb724d6e8627a5fb492d03c33e",
+      "ocr_text": "Cl Cl Anhyd. AlCl3 CH,C1 + CH3 (maior)",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q30_fig3.png",
+      "sha256": "558e6fb2f0069f44da9260602c92ed4f1a0842e81879cae2d1068560730695ce",
+      "ocr_text": "Cl Cl Anhyd. AICl3 CH,COCI + COCH (major)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3940,8 +3967,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q31_fig1.png",
-      "sha256": "0f6c95dce30d2b12ac7cd9f18b73907c898a81cae88ce0a2ada9e67626410c06",
-      "ocr_text": "Fittig reaction",
+      "sha256": "7aae3a8b9804a0a89361983238653face80c1367a63f880e305971ac1c53f239",
+      "ocr_text": "X R wurtz-fittig Na + R-X + + NaX reaction",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q31_fig2.png",
+      "sha256": "0593d18e88976cfc18ab95d81331ead5745d7ee80e5718554bfc80e2297dd1bc",
+      "ocr_text": "X Fittig reaction 2 +2Na- 2NaX +",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false

@@ -30,5 +30,5 @@ assert r'\rightleftharpoons\frac{1}{2}' in source[84]['question_text']
 assert ':-/' not in source[84]['question_text']
 assert r'\mathrm{Na_2SO_4}' in source[86]['question_text']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 716 and manifest['figures_assigned_to_answer_choices'] == 516
+assert manifest['figures'] == 720 and manifest['figures_assigned_to_answer_choices'] == 520
 print('PASS Solutions I PDF p.7 Q73–87, phenol association and printed keys')
