@@ -36,5 +36,5 @@ for n, (stem, choices) in expected.items():
 assert ''.join(q['correct_answer'] for q in source[:15]) == 'BBCCBBAADBCCDAD'
 assert ''.join(q['correct_answer'] for q in source[15:30]) == 'BCACCCACDBCADDA'
 assert ''.join(q['correct_answer'] for q in source[30:]) == 'BABAA'
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 718
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 716
 print('PASS Kinetics III p.20 Q34–35 and complete 35-key printed grid')

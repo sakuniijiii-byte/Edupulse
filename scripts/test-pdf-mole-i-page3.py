@@ -42,5 +42,5 @@ for n in range(17, 33):
 assert r'${}^{12}_{6}\mathrm C$' in source[21]['question_text']
 assert source[22]['options']['A'] == r'$1.43\times10^{26}$'
 assert source[28]['options']['B'] == '23600' and source[28]['options']['D'] == r'$\frac{100\times59}{0.4}$'
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 718
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 716
 print('PASS Mole Concept I PDF p.3 Q17–32, all keys and restored isotopes, powers and ratios')

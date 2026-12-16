@@ -30,6 +30,8 @@ REVIEWED = {
         'PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.',
     ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q13_fig1.png'):
         'PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.',
+    ('chemistry-haloalkanes-and-haloarenes-ex2', 'Q15_fig1.png'):
+        'Printed p.8 Q15: (A)–(D) are the four reactant/reagent cases named in the question stem; their answer choices are separate numbered combinations below the crop.',
     ('chemistry-haloalkanes-and-haloarenes-ex2', 'Q6_fig1.png'):
         'Printed p.6 Q6: (a) elimination, (b) substitution and (c) addition are three labelled reaction schemes in the question stem, not printed answer markers; all reactants and products were inspected.',
     ('chemistry-haloalkanes-and-haloarenes-ex1', 'Q28_fig3.png'):
