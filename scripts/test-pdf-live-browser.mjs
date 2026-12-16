@@ -306,6 +306,23 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q44', 'q46', 'q47', 'q48', 'q50'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >=
+        (targetId.endsWith('q44') ? 2 : 4),
+        `${targetId}: printed rate units and fractions must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q48') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Q48 must display two complete numerator/denominator answers');
+    }
+    if (['q46', 'q48', 'q50', 'q51', 'q57'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: source units, rate law or half-life must typeset`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex1-q43') {
       assert.equal(sample.stemImages.length, 1, 'Q43 complete X/Y concentration graph belongs in stem');
       assert.equal(sample.optionImages.length, 0, 'Q43 time fractions remain text choices');
@@ -613,7 +630,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 43; n++)
+  for (let n = 1; n <= 57; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
