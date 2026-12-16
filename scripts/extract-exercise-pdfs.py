@@ -68,6 +68,8 @@ from pdf_physics_i_page8_overrides import PHYSICS_I_PAGE8_KEY, PHYSICS_I_Q87_STE
 from pdf_physics_iii_page10_overrides import PHYSICS_III_PRINTED_KEY, PHYSICS_III_Q2_STEM, PHYSICS_III_Q10_STEM
 from pdf_classification_i_page2_overrides import (CLASSIFICATION_I_PAGE2_KEYS,
     CLASSIFICATION_I_PAGE2_TEXT, CLASSIFICATION_I_PAGE2_PANELS)
+from pdf_classification_i_page3_overrides import (CLASSIFICATION_I_PAGE3_KEYS,
+    CLASSIFICATION_I_PAGE3_TEXT, CLASSIFICATION_I_PAGE3_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -375,8 +377,8 @@ STEM_STRUCTURE_PANELS = {
  # Exercise III p.17 Q25: keep the three transition arrows and level labels
  # together in the stem, never on choice A's text card.
  ('chemistry-atomic-structure',3,25): [(0, (193, 104, 271, 154))],
- ('chemistry-classification-and-nomenclature',1,17): [(0, (62, 494, 270, 594))],
- ('chemistry-classification-and-nomenclature',1,20): [(0, (330, 203, 550, 243))],
+ ('chemistry-classification-and-nomenclature',1,17): [(0, CLASSIFICATION_I_PAGE3_PANELS[17][0])],
+ ('chemistry-classification-and-nomenclature',1,20): [(0, CLASSIFICATION_I_PAGE3_PANELS[20][0])],
  ('chemistry-classification-and-nomenclature',1,49): [(0, (62, 354, 267, 468))],
  ('chemistry-haloalkanes-and-haloarenes',3,5): [(0, (61, 718, 269, 773)), (0, (306, 98, 549, 176))],
  ('chemistry-reaction-mechanism',1,44): [(0, (326, 641, 548, 697))],
@@ -1386,10 +1388,13 @@ def extract(path):
                 assert keys[sec][num] == PHYSICS_I_PAGE8_KEY[num-80]
                 if num == 87:
                     stem = PHYSICS_I_Q87_STEM
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 == 2:
-                assert 1 <= num <= 12 and keys[sec][num] == CLASSIFICATION_I_PAGE2_KEYS[num-1]
-                if num in CLASSIFICATION_I_PAGE2_TEXT:
-                    stem, source_options = CLASSIFICATION_I_PAGE2_TEXT[num]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3):
+                start, printed, reviewed = ((1, CLASSIFICATION_I_PAGE2_KEYS, CLASSIFICATION_I_PAGE2_TEXT)
+                                           if pi + 1 == 2 else
+                                           (13, CLASSIFICATION_I_PAGE3_KEYS, CLASSIFICATION_I_PAGE3_TEXT))
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                if num in reviewed:
+                    stem, source_options = reviewed[num]
                     opts = dict(zip('ABCD', source_options))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
@@ -1950,11 +1955,12 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
-            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE2_PANELS:
-                assert pi + 1 == 2
-                # Automatic bounding boxes omit the carbonyl oxygen on both
-                # stem structures and clip Q9's symmetric ether/ketone options.
-                regions = [pymupdf.Rect(r) for r in CLASSIFICATION_I_PAGE2_PANELS[num]]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3):
+                panels = CLASSIFICATION_I_PAGE2_PANELS if pi + 1 == 2 else CLASSIFICATION_I_PAGE3_PANELS
+                if num in panels and (pi + 1 == 2 or num == 22):
+                    # Source-checked complete molecules. Q17/Q20 grids below
+                    # use STEM_STRUCTURE_PANELS to avoid an earlier crop override.
+                    regions = [pymupdf.Rect(r) for r in panels[num]]
             if (slug, sec, num) == ('chemistry-solutions', 3, 54):
                 # PDF p.17: the three automatic crops divide one labelled graph
                 # into a vertical axis, bare line and horizontal axis. Keep one
