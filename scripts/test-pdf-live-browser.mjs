@@ -579,6 +579,17 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q97') {
+      assert.equal(sample.stemImages.length, 0, 'Q97 graphs are answer choices, not stem diagrams');
+      assert.equal(sample.optionImages.length, 4, 'Q97 must show all four printed Arrhenius plots');
+      assert.equal(new Set(sample.optionImages).size, 4);
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 4);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex1-q99') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Q99 must show four separate complete activation-energy fractions');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (['q84', 'q85', 'q86', 'q87', 'q93'].some(n =>
       targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0,
@@ -678,7 +689,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 93; n++)
+  for (let n = 1; n <= 101; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
