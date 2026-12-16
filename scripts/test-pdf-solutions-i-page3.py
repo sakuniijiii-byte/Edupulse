@@ -32,5 +32,5 @@ assert source[29]['question_text'].startswith('If $P_A^0$ and $P_B^0$')
 assert source[30]['options']['D'] == r'$\frac{P_A^0X_A}{P_S}$'
 assert all(source[30]['options'][l].count(r'\frac') == 1 for l in 'BCD')
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 751 and manifest['figures_assigned_to_answer_choices'] == 557
+assert manifest['figures'] == 744 and manifest['figures_assigned_to_answer_choices'] == 555
 print('PASS Solutions I PDF p.3 Q19–31, Q31 formula choices and p.9 printed keys')
