@@ -579,6 +579,22 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q68') {
+      assert.equal(await page.locator('#epq-ops .x-arrow').count(), 1,
+        'Redox I Q68 choice C must retain dilution above and Water below its arrow');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q70') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Redox I Q70 choices C/D each require a one-half molecule');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q79') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Redox I Q79 must show all four complete charged half-reactions');
+    }
+    if (Array.from({length: 13}, (_, i) => i+67).some(n =>
+      targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q53') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Redox I Q53 must render both printed negative charges and the electron');
@@ -1069,7 +1085,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 66; n++)
+  for (let n = 1; n <= 79; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
