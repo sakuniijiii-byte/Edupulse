@@ -579,6 +579,25 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex3-q13') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 3,
+        'Mole III Q13 must render the three printed organic formulae');
+    }
+    if (targetId === 'chemistry-mole-concept-ex3-q15') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
+        'Mole III Q15 must render three H2 references and full Na/water reaction');
+    }
+    if ([17, 22].some(n => targetId === `chemistry-mole-concept-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four printed scientific choices must typeset`);
+    }
+    if (targetId === 'chemistry-mole-concept-ex3-q23') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole III Q23 must render complete lead-chloride reaction');
+    }
+    if ([13, 15, 17, 22, 23].some(n => targetId === `chemistry-mole-concept-ex3-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-mole-concept-ex3-q2') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 4,
         'Mole III Q2 must display four printed B/A compound formulae');
@@ -962,7 +981,7 @@ try {
   for (let n = 1; n <= 24; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex2-q${n}`);
-  for (let n = 1; n <= 12; n++)
+  for (let n = 1; n <= 24; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);

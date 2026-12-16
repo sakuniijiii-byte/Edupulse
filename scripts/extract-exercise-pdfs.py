@@ -60,6 +60,7 @@ from pdf_mole_ii_page7_overrides import MOLE_II_PAGE7_REPAIRS, MOLE_II_PAGE7_PRI
 from pdf_mole_ii_page8_overrides import MOLE_II_PAGE8_REPAIRS, MOLE_II_PAGE8_PRINTED_KEYS, MOLE_II_Q22_MATCHING_TABLE
 from pdf_mole_ii_page9_overrides import MOLE_II_PAGE9, MOLE_II_PRINTED_KEY_ROWS
 from pdf_mole_iii_page10_overrides import MOLE_III_PAGE10_REPAIRS, MOLE_III_PAGE10_PRINTED_KEYS
+from pdf_mole_iii_page11_overrides import MOLE_III_PAGE11_REPAIRS, MOLE_III_PAGE11_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1371,6 +1372,11 @@ def extract(path):
                 assert pi + 1 == 10 and keys[sec][num] == MOLE_III_PAGE10_PRINTED_KEYS[num-1]
                 if num in MOLE_III_PAGE10_REPAIRS:
                     stem, source_options = MOLE_III_PAGE10_REPAIRS[num]
+                    opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-mole-concept' and sec == 3 and 13 <= num <= 24:
+                assert pi + 1 == 11 and keys[sec][num] == MOLE_III_PAGE11_PRINTED_KEYS[num-13]
+                if num in MOLE_III_PAGE11_REPAIRS:
+                    stem, source_options = MOLE_III_PAGE11_REPAIRS[num]
                     opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
