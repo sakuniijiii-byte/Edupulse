@@ -43,5 +43,5 @@ assert source[9]['question_text'].count('\n') == 5
 assert r'\n' not in source[9]['question_text'], 'no literal escaped newline in Practice'
 assert source[10]['options']['D'] == r'$10^{-3}$ mol of water'
 assert not source[11]['question_text'].startswith('( )')
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 769
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 767
 print('PASS Mole Concept II p.7 Q1–12, p.9 printed keys and complete two-step reaction')

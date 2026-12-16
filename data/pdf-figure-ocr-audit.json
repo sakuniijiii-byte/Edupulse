@@ -1,6 +1,6 @@
 {
-  "figures_checked": 769,
-  "ocr_results_reused_for_identical_sha256": 769,
+  "figures_checked": 767,
+  "ocr_results_reused_for_identical_sha256": 767,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -6838,28 +6838,10 @@
     {
       "archive": "chemistry-solutions-ex3-figures.zip",
       "image": "Q54_fig1.png",
-      "sha256": "3586e09e169b94aef8d86936e722aac465126140d33d34b7bb58ba8e10f289f8",
-      "ocr_text": "Partial pressure of HCI (Torr)",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-solutions-ex3-figures.zip",
-      "image": "Q54_fig2.png",
-      "sha256": "1786b06dd4e5945f653fd4c3735eb21fa545f208c21cc512d74904a320e56299",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-solutions-ex3-figures.zip",
-      "image": "Q54_fig3.png",
-      "sha256": "a72ab26ee1c3d31ca53cbeabaebe796835b363252b905919dfd0e2c446732268",
-      "ocr_text": "Mole : fraction of HCl : in its solution cyclohexane in",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "6e87f28b498ff067480cce8fe435651675a8797913f56893dc93f6d32d4bebdc",
+      "ocr_text": "Partial pressure of HCl (Torr) Mole fraction of HCl in its solution in cyclohexane",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.17: the 14 OCR words are solely the two graph-axis labels (partial pressure of HCl and mole fraction of HCl in cyclohexane); no question or answer text is cropped.",
       "requires_review": false
     },
     {
