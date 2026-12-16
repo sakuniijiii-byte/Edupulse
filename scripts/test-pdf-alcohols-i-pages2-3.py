@@ -15,7 +15,7 @@ assert key == 'CACCCADCDDDCBDCCDDCCBCDBDBABDCDBDBACCAA' and len(key) == 39
 src = json.loads((ROOT/'data/chemistry-alcohols-phenols-and-ethers-ex1.json').read_text())
 bank = json.loads((ROOT/'data/chemistry-oxygen-containing-compounds-allen-pdf-alcohols-phenols-and-ethers-ex1.json').read_text())
 assert len(src['questions']) == len(bank['questions']) == 39
-assert src['document_metadata']['total_figures_cropped'] == 26
+assert src['document_metadata']['total_figures_cropped'] == 20
 hashes = {
  17: ('e6ab148ab5218cb6f732ddf4d47fb17a5c068c3ca5690f17fc94e8a38f63d1b3',
       'c16dbb5ab791fdbd1b2ccaf02bc350729b595ca2736272f3ddb6aefb1570620e',
@@ -53,5 +53,5 @@ with zipfile.ZipFile(ROOT/'images'/src['document_metadata']['figure_archive']) a
                 assert hashlib.sha256(figures.read(name)).hexdigest() == digest, name
 assert 'O Na' not in src['questions'][18]['options']['D']
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,757,561)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,751,557)
 print('PASS Alcohols I PDF pp.2–3 Q1–20, p.6 key cells and eight source image choices')

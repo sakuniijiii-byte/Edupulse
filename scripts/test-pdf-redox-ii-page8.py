@@ -33,5 +33,5 @@ assert source[8]['options']['A'] == r'$\mathrm{Cl_2},\ \mathrm{ClO_2^-},\ \mathr
 assert r'+4\mathrm{H_2O}_{(\ell)}' in source[9]['options']['C']  # printed, not chemically rebalanced
 assert all(r'\n' not in source[n-1]['question_text'] for n in range(1, 11))
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 757 and manifest['figures_assigned_to_answer_choices'] == 561
+assert manifest['figures'] == 751 and manifest['figures_assigned_to_answer_choices'] == 557
 print('PASS Redox II PDF p.8 Q1–10, p.9 keys and source-printed reactions/charges')
