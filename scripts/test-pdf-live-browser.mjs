@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 821 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 763);
+  assert.equal(refs.length, 767);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -386,6 +386,25 @@ try {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Q56 must display carbonate with its printed 2- charge');
     }
+    if (targetId === 'chemistry-chemical-bonding-ex3-q19') {
+      assert.equal(sample.stemImages.length, 0, 'Q19 has no stem diagrams');
+      assert.equal(sample.optionImages.length, 4, 'Q19 has four distinct answer structure pairs');
+      assert.equal(await page.locator('.ep-opt-img').count(), 4,
+        'Each Q19 answer card must display its own full CO2/H2O shape pair');
+    }
+    if (['q21', 'q25', 'q26', 'q27'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >=
+        (targetId.endsWith('q25') ? 2 : 3),
+        `${targetId}: molecular ions or formulae must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q22', 'q23'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        `${targetId}: all four monoion charges must typeset`);
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error').count(), 0);
+    }
     if (['q1', 'q4', 'q6', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14'].some(n =>
       targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
       assert(await page.locator('#epq-ops .katex').count() >= 4,
@@ -489,8 +508,8 @@ try {
                    55, 56, 57, 58, 59, 60, 61, 63, 64])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
-  for (let n = 1; n <= 14; n++)
-    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
+  for (let n = 1; n <= 28; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), n === 19,
       `chemistry-chemical-bonding-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
