@@ -40,5 +40,5 @@ with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']
     for name,digest in digests.items():
         assert hashlib.sha256(z.read(name)).hexdigest()==digest,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,715,517)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,716,517)
 print('PASS Alcohols I PDF p.4 Q21–28, p.6 printed key, intact Kolbe reaction and four phenol pairs')
