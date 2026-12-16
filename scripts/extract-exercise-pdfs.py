@@ -92,6 +92,9 @@ from pdf_solutions_iii_page17_overrides import SOLUTIONS_III_PAGE17_REPAIRS, SOL
 from pdf_solutions_iii_page18_overrides import SOLUTIONS_III_PAGE18_REPAIRS
 from pdf_purification_source_overrides import (PURIFICATION_PRINTED_KEYS,
     PURIFICATION_REPAIRS, PURIFICATION_EX2_Q6_AZO_PANEL)
+from pdf_df_i_page2_overrides import DF_I_PAGE2, DF_I_PRINTED_KEY_ROWS
+from pdf_df_i_page3_overrides import DF_I_PAGE3
+from pdf_df_i_page4_overrides import DF_I_PAGE4
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1112,6 +1115,12 @@ def extract(path):
                 assert pi + 1 == 14 and keys[sec][num] == ''.join(SOLUTIONS_III_PRINTED_KEY_ROWS)[num-1]
                 stem, source_options = SOLUTIONS_III_PAGE14_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-d-and-f-block' and sec == 1:
+                assert keys[sec][num] == ''.join(DF_I_PRINTED_KEY_ROWS)[num-1]
+                reviewed = {2: DF_I_PAGE2, 3: DF_I_PAGE3, 4: DF_I_PAGE4}.get(pi+1, {})
+                if num in reviewed:
+                    stem, source_options = reviewed[num]
+                    opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-purification-and-analysis':
                 assert keys[sec][num] == PURIFICATION_PRINTED_KEYS[sec][num-1]
                 if num in PURIFICATION_REPAIRS.get(sec, {}).get(pi+1, {}):

@@ -655,6 +655,23 @@ try {
       assert.equal(await page.locator('#epq-ops .op').count(), 4,
         'Purification II matching lists must retain four distinct choice rows');
     }
+    if (targetId === 'chemistry-d-and-f-block-ex1-q6') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'D/F I Q6 must show the complete reversible dichromate/chromate reaction');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F I Q6 must show all four distinct X/Y reagent choices');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex1-q21') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F I Q21 must typeset all four printed oxidation-power orders');
+    }
+    if (targetId === 'chemistry-d-and-f-block-ex1-q33') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'D/F I Q33 must typeset four distinct gadolinium configurations');
+    }
+    if ([6,21,33].some(n => targetId === `chemistry-d-and-f-block-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-solutions-ex3-q7') {
       assert.equal(await page.locator('#epq-ops .katex').count(), 4,
         'Solutions III Q7 must display four distinct vapour-pressure formulas');
@@ -1283,6 +1300,9 @@ try {
   for (let n = 1; n <= 65; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
       `chemistry-solutions-ex3-q${n}`);
+  for (let n = 1; n <= 40; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-d-and-f-block-elements'), false,
+      `chemistry-d-and-f-block-ex1-q${n}`);
   for (let n = 1; n <= 22; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-purification-and-characterisation'), false,
       `chemistry-purification-and-analysis-ex1-q${n}`);
