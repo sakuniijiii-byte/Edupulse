@@ -74,6 +74,7 @@ from pdf_redox_iii_page10_overrides import REDOX_III_PAGE10_REPAIRS, REDOX_III_P
 from pdf_redox_iii_page11_overrides import REDOX_III_PAGE11_REPAIRS
 from pdf_redox_iii_page12_overrides import REDOX_III_PAGE12_REPAIRS
 from pdf_solutions_i_page2_overrides import SOLUTIONS_I_PAGE2_REPAIRS, SOLUTIONS_I_PAGE2_PRINTED_KEYS
+from pdf_solutions_i_page3_overrides import SOLUTIONS_I_PAGE3_REPAIRS, SOLUTIONS_I_PAGE3_PRINTED_KEYS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1044,6 +1045,10 @@ def extract(path):
             if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE2_REPAIRS:
                 assert pi + 1 == 2 and keys[sec][num] == SOLUTIONS_I_PAGE2_PRINTED_KEYS[num-1]
                 stem, source_options = SOLUTIONS_I_PAGE2_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE3_REPAIRS:
+                assert pi + 1 == 3 and keys[sec][num] == SOLUTIONS_I_PAGE3_PRINTED_KEYS[num-19]
+                stem, source_options = SOLUTIONS_I_PAGE3_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()
