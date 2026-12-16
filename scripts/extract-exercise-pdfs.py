@@ -81,6 +81,9 @@ from pdf_solutions_i_page6_overrides import SOLUTIONS_I_PAGE6_REPAIRS, SOLUTIONS
 from pdf_solutions_i_page7_overrides import SOLUTIONS_I_PAGE7_REPAIRS, SOLUTIONS_I_PAGE7_PRINTED_KEYS
 from pdf_solutions_i_page8_overrides import SOLUTIONS_I_PAGE8_REPAIRS, SOLUTIONS_I_PAGE8_PRINTED_KEYS
 from pdf_solutions_i_page9_overrides import SOLUTIONS_I_PAGE9_REPAIRS, SOLUTIONS_I_PAGE9_PRINTED_KEYS
+from pdf_solutions_ii_page10_overrides import SOLUTIONS_II_PAGE10_REPAIRS, SOLUTIONS_II_PRINTED_KEY_ROWS
+from pdf_solutions_ii_page11_overrides import SOLUTIONS_II_PAGE11_REPAIRS
+from pdf_solutions_ii_page12_overrides import SOLUTIONS_II_PAGE12_REPAIRS
 from pdf_bonding_iii_source_overrides import BONDING_III_PAGE_22, BONDING_III_PRINTED_KEYS
 from pdf_coordination_source_overrides import COORDINATION_REVIEWED
 from pdf_cross_page_math_overrides import CROSS_PAGE_REVIEWED
@@ -1079,6 +1082,18 @@ def extract(path):
             if slug == 'chemistry-solutions' and sec == 1 and num in SOLUTIONS_I_PAGE9_REPAIRS:
                 assert pi + 1 == 9 and keys[sec][num] == SOLUTIONS_I_PAGE9_PRINTED_KEYS[num-103]
                 stem, source_options = SOLUTIONS_I_PAGE9_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 2 and num in SOLUTIONS_II_PAGE10_REPAIRS:
+                assert pi + 1 == 10 and keys[sec][num] == ''.join(SOLUTIONS_II_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = SOLUTIONS_II_PAGE10_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 2 and num in SOLUTIONS_II_PAGE11_REPAIRS:
+                assert pi + 1 == 11 and keys[sec][num] == ''.join(SOLUTIONS_II_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = SOLUTIONS_II_PAGE11_REPAIRS[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-solutions' and sec == 2 and num in SOLUTIONS_II_PAGE12_REPAIRS:
+                assert pi + 1 == 12 and keys[sec][num] == ''.join(SOLUTIONS_II_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = SOLUTIONS_II_PAGE12_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-solutions' and sec == 1 and num == 56:
                 stem = raw.split('–1 (2)')[0].strip()

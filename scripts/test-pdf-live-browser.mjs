@@ -579,6 +579,29 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-solutions-ex2-q8') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 8,
+        'Solutions II Q8 must retain two distinct fractions in each printed choice');
+    }
+    if (targetId === 'chemistry-solutions-ex2-q13') {
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Solutions II Q13 must typeset four mixing-quantity alternatives');
+    }
+    if (targetId === 'chemistry-solutions-ex2-q20') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 6,
+        'Solutions II Q20 must show all three molecules and P1–P3 labels');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4,
+        'Solutions II Q20 must show four distinct ordered choices');
+    }
+    if (targetId === 'chemistry-solutions-ex2-q24') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 6,
+        'Solutions II Q24 must show both KH headers, CO2, HCHO power, CH4 and KH definition');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 8,
+        'Solutions II Q24 must render both species in each choice');
+    }
+    if ([8,10,13,20,24].some(n => targetId === `chemistry-solutions-ex2-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-solutions-ex1-q39') {
       assert.equal(await page.locator('#epq-ops .mfrac').count(), 3,
         'Solutions I Q39 must display both printed equalities and three fractions');
@@ -1215,6 +1238,9 @@ try {
   for (let n = 1; n <= 109; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
       `chemistry-solutions-ex1-q${n}`);
+  for (let n = 1; n <= 25; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-solutions'), false,
+      `chemistry-solutions-ex2-q${n}`);
   for (let n = 1; n <= 89; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
