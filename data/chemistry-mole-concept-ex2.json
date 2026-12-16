@@ -429,11 +429,12 @@
     "questions_without_key": [],
     "broken_image_links": 0,
     "orphaned_images": 0,
-    "cropped_images_verified_text_free": true,
+    "cropped_images_verified_text_free": false,
     "math_latex_verified": false,
-    "notes": "Automated bitmap-region screening and link/sequence audit only. Manual OCR/visual review and LaTeX proofreading remain required; vector-only artwork or adjacent labels may be missed.",
+    "notes": "All cropped figures OCR-screened for question prose/answer markers; flagged chart labels reviewed. Sequence, answer-key and archive links checked. Manual visual comparison of every crop and complex LaTeX transcription remain outstanding.",
     "latex_delimiter_issues": 0,
-    "ocr_images_checked": 0,
-    "ocr_images_requiring_review": 0
+    "ocr_images_checked": 1,
+    "ocr_images_requiring_review": 0,
+    "cropped_images_ocr_screened_without_unresolved_flags": true
   }
 }

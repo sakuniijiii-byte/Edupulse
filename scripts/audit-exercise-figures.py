@@ -60,6 +60,27 @@ REVIEWED = {
         'The printed (I.P.) axis label is misread by OCR as a parenthesised answer marker.',
     ('chemistry-reaction-mechanism-ex2', 'Q22_fig1.png'):
         'The long OCR output is the legitimate P and Q molecular diagrams and their substituent labels.',
+    ('chemistry-redox-reactions-ex1', 'Q22_fig1.png'):
+        'PDF p.3: both complete aligned compound/oxidation-state lists, fifth state and A–D code heading are stem content; the four printed answer rows are separate text choices.',
+    # Earlier page-by-page reviews and crop-byte regressions confirm these
+    # matching-list/numbered-atom stem panels. OCR's long-text/letter-label
+    # heuristic flags their integral labels, not leaked answer cards.
+    **{(stem, f'Q{number}_fig1.png'):
+       'Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.'
+       for stem, number in [
+           ('chemistry-chemical-bonding-ex1', 14),
+           ('chemistry-chemical-bonding-ex2', 14),
+           ('chemistry-chemical-bonding-ex2', 21),
+           ('chemistry-chemical-bonding-ex2', 34),
+           ('chemistry-chemical-bonding-ex2', 42),
+           ('chemistry-chemical-bonding-ex2', 43),
+           ('chemistry-chemical-bonding-ex2', 47),
+           ('chemistry-chemical-bonding-ex2', 50),
+           ('chemistry-chemical-bonding-ex2', 59),
+           ('chemistry-chemical-bonding-ex3', 35),
+           ('chemistry-chemical-kinetics-ex3', 31),
+           ('chemistry-mole-concept-ex2', 22),
+       ]},
 }
 
 

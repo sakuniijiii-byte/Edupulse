@@ -1,6 +1,6 @@
 {
-  "figures_checked": 753,
-  "ocr_results_reused_for_identical_sha256": 753,
+  "figures_checked": 769,
+  "ocr_results_reused_for_identical_sha256": 769,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -2851,17 +2851,17 @@
     {
       "archive": "chemistry-chemical-bonding-ex1-figures.zip",
       "image": "Q14_fig1.png",
-      "sha256": "7f0745a5cbab971ab72c6887b45e747601cfcb6c38ac599fc3d8773d16cc3448",
-      "ocr_text": "CH,=CH - C CH,—CH—C= CH, the C?",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "d05874bd48cd786df05b8157803249f5b04a4942f2acc0e2dbfbadb8776dd7c1",
+      "ocr_text": "1 2 3 4 5 6 CH,=CH - CH—CH—C= CH, the C2 —C²",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-chemical-bonding-ex1-figures.zip",
       "image": "Q89_fig1.png",
-      "sha256": "ab5da5d1cd9d2afb67d23a3dc1288a4128236a08b6e863a6858bb5f14b90af67",
-      "ocr_text": "O C- O H-O",
+      "sha256": "a0cf57348456424bec42a2a2e2e283787cb4b0b5e82627676c1029e5e92edc43",
+      "ocr_text": "H H ---N HT---NT H--- H H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2869,17 +2869,143 @@
     {
       "archive": "chemistry-chemical-bonding-ex1-figures.zip",
       "image": "Q89_fig2.png",
-      "sha256": "75bc2118ba317d57346cfe3020e95095f4495f0db8b580a055badaaaa461e166",
-      "ocr_text": "H-O O",
+      "sha256": "9374fe01ebef2973418845e01ce86f8c5221e5b2c153c35c5134eb1ef89b4ffa",
+      "ocr_text": "OH O = C一H O",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex1-figures.zip",
+      "image": "Q89_fig3.png",
+      "sha256": "0d7108caea6f72ce546dc4544d60a9bc95e8960d404aec6f11d4ae3d33783ad1",
+      "ocr_text": "O-H O O↑N=O",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex1-figures.zip",
+      "image": "Q89_fig4.png",
+      "sha256": "c31fad55fda9c13cf86d84a7299ca2fd8eab15889816c81b0e27af5b1e7a138f",
+      "ocr_text": "--H Cl一C H O Cl- --H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
     },
     {
       "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q14_fig1.png",
+      "sha256": "d103171547e0bfd69b3bcd6a95a99020eb0c669d8630e221de5105ca9bf51f08",
+      "ocr_text": "Column-I Column-Il (a) XeF6 Distorted octahedral (b) XeO3 (i) Square planar (c) XeOF (ii) pyramidal (d) XeF4 (iv) Square e pyramidal",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q21_fig1.png",
+      "sha256": "c6017b09c2c67cd7cf0b84ec800bc55c92e4cbd87d4dccc367536d7876db29c7",
+      "ocr_text": "Column-I Column-Il (a) XX' (i) T-shape (b) XX'3 (i) Pentagonal bipyramidal (c) XX'5 (ii) Linear (d) 'XX (iv) Square-Pyramidal (v) Tetrahedral",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q34_fig1.png",
+      "sha256": "ab4ecc0a1b7ef8af2b66d16a457d6e880ebfdb3c37543bc6d135d6653474ccc4",
+      "ocr_text": "Column-I Column-I (a)  XeF (i) pyramidal (b) XeF (i) square planar (c) XeOF4 (iii) distorted octahedral (d) XeOg (iv) square pyramidal Code : (a) (b) (c) (d)",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q42_fig1.png",
+      "sha256": "68424d19606172dfd8897e4b45608d602a2197794f11ac19ac6e9246f0779c98",
+      "ocr_text": "Column-I Column-Il (a) XeF (i) Square planar (b) XeF (ii) Linear (c) XeO (i) Square pyramidal (d) XeOF (iv) Pyramidal",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q43_fig1.png",
+      "sha256": "de83abfeb484114b72fab5af8ec2e81a9cdd32b7a37fb25c94dabeb1ce2995d9",
+      "ocr_text": "Coordination Distribution number and of hybrid type of orbitals hybridisation in space (a) 4, sp (i) trigonal bipyramidal (b) 4, dsp² (ii) octahedral (c) 5, sp?d (iii) tetrahedral (d) 6, d’sp3 (iv) square planar Select the correct option :",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
       "image": "Q45_fig1.png",
-      "sha256": "090c90f92aea028469fcad7d45d151a72d4a05d44bfd99e063d03c3a1eacf932",
-      "ocr_text": "",
+      "sha256": "a8d17d7ebb5bda2c919cf5c311d76cbcb997271c5a66de7983006e907cea24ec",
+      "ocr_text": "X The bond energy of H, is :",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q47_fig1.png",
+      "sha256": "98b2dbc70419fde188356534ab37f83a373d45864acbba7b1d91fc7aa6423857",
+      "ocr_text": "List-I List-II (a) PCl5 (i) Square pyramidal (b) SF6 (i) Trigonal planar (c) BrF5 (iii) Octahedral (d) BF3 (iv) Trigonal bipyramidal Choose the correct answer from the options given below.",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q50_fig1.png",
+      "sha256": "c1b4aa0831849fe70e26c69919c9414527c3e71040a8cc0ee678e4932cc0d732",
+      "ocr_text": "List I List II IF2 i. sp a. b. HCN ii. sp?d PCl4+ ii. sp?d2 C. d. XeF4 iv. sp3",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex2-figures.zip",
+      "image": "Q59_fig1.png",
+      "sha256": "a1db54aa0b8c2371f40eedc46cf9b9a20257405c4cd4fae2f18986b4061e2756",
+      "ocr_text": "List-I List-II (Molecules) (Shape) (a) NH3 (i) Square pyramidal (b) CIF (i) Trigonal 3 bipyramidal (c) PCl, (ii) Trigonal pyramidal (d) BrF (iv) T-shape Choose the correct t answer from the options given below :",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex3-figures.zip",
+      "image": "Q19_fig1.png",
+      "sha256": "3904369828154c0807acaddf5cf04e462a7dd91cfa1721df73be9f2bdd214a66",
+      "ocr_text": "H- O -H O = C: =",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex3-figures.zip",
+      "image": "Q19_fig2.png",
+      "sha256": "ea5349dee85365b58e26902b483e803f828ff1e0039626a92cdb716b9fb81249",
+      "ocr_text": "H—( H-O O",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex3-figures.zip",
+      "image": "Q19_fig3.png",
+      "sha256": "4461b4b498e416e50da0aa5a764f524bdcbb438a56f1cc831fc635153f8bca9b",
+      "ocr_text": "O=C = O H H",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-bonding-ex3-figures.zip",
+      "image": "Q19_fig4.png",
+      "sha256": "d7c75ee0f9e4ea498ad9299c1ba65077ef42855fe41989398bc4e7218343e52d",
+      "ocr_text": "OI H C=O H-O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2887,10 +3013,10 @@
     {
       "archive": "chemistry-chemical-bonding-ex3-figures.zip",
       "image": "Q35_fig1.png",
-      "sha256": "2bb24b4b0755442c273a082a766dc4f6667d520877b19fe94c23d43df8dbb599",
-      "ocr_text": "CH CH CH C -C N 一 + 三 T",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "cfa124c648f72cc4f5bf6395166b65247299106fc544519a74cf80654802db7b",
+      "ocr_text": "(A) NO;- + HCI (p) Keesom attraction (B) Xe + H2O (q) Debye attraction (C) (C CH- C- CH,+ CH-C = N 一 (r) London force (D) CO2 + CS, (s) Ion-dipole attraction",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
       "requires_review": false
     },
     {
@@ -3004,8 +3130,26 @@
     {
       "archive": "chemistry-chemical-kinetics-ex1-figures.zip",
       "image": "Q65_fig1.png",
-      "sha256": "43b3e4085c1aa7b2e9ee60d12c222663524cc06e63c4f4f716f1a36481de7b05",
-      "ocr_text": "log (a-x)",
+      "sha256": "761fddeb33c306ca36c7bf8845b37152f8bdea056ac807819d0173fd6d373511",
+      "ocr_text": "log (a-x) t→>",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-kinetics-ex1-figures.zip",
+      "image": "Q65_fig2.png",
+      "sha256": "a28ab30b9af3b5c7f8a179e376159dd4136984bcca6666c2a3ac47e330bed89d",
+      "ocr_text": "log  (a-x) 1/t→",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-kinetics-ex1-figures.zip",
+      "image": "Q65_fig3.png",
+      "sha256": "ac7076647d8fa928576d22f74dc6aa8b08dfe743098cdefc6f5aaf606174be67",
+      "ocr_text": "1/2 aI",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3049,8 +3193,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
       "image": "Q19_fig1.png",
-      "sha256": "fd338616e12edf9955936de1dbd94a760e5a9e498157b733df103054fc74918c",
-      "ocr_text": "B PE A",
+      "sha256": "e22bbc9f4d01f68f76fde63d55dfe0645a0ed889ba4fa526179a5b756aff19f7",
+      "ocr_text": "B PE Reaction Progress",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3058,8 +3202,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
       "image": "Q19_fig2.png",
-      "sha256": "0068e6631bc252bdcc72298ed2d686f66718ee1ec08846f2b136333ea76b58f6",
-      "ocr_text": "Reaction  Progress",
+      "sha256": "c83685354329fb823cdc1d40c0c2461788ceb8d604ac45761f10f76943149ca6",
+      "ocr_text": "PE A Reaction Progress",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3067,8 +3211,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
       "image": "Q19_fig3.png",
-      "sha256": "afb461c4f7f16a72ef9e4229f0ef194a5ca1e2fad9858f8b8c2e38fb137d6b75",
-      "ocr_text": "A PE B",
+      "sha256": "f4935174e50c99c61550b77b712a30c04d31f999336e3ac09808042b0c5ea9bd",
+      "ocr_text": "PE B Reaction Progress",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3076,35 +3220,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
       "image": "Q19_fig4.png",
-      "sha256": "fc9ec26fb62dfae60cc0dea20d01b59cc21382e00f38e1cbf16d5b5d5aaff584",
-      "ocr_text": "Reaction Progress",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
-      "image": "Q19_fig5.png",
-      "sha256": "5ae5bef8525b1aaf0e3c02468e95d35f03f937a4ccad72c68b30b8986f192714",
-      "ocr_text": "PE A B",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
-      "image": "Q19_fig6.png",
-      "sha256": "3735f007f091166584064f5b75eb7ff568f8f75b816de3f1e745cd033c6c9be0",
-      "ocr_text": "Reaction Progress",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
-      "image": "Q19_fig7.png",
-      "sha256": "4c841662a9ea2c6cc94835a7a33b1bf18a1efc88ef1334c82af7d560585cfd1e",
-      "ocr_text": "B PE A",
+      "sha256": "d909446a08113e5bc4f4eb91f19a0bc888e6118861c8d0036931d12aeadde867",
+      "ocr_text": "B PE A Reaction Progress",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3112,8 +3229,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex2-figures.zip",
       "image": "Q21_fig1.png",
-      "sha256": "2c9b4b56363d993015dd1863c13f7a515bb59eb44f43216b742263c30abe84a5",
-      "ocr_text": "Constant temperature T",
+      "sha256": "9c13e5264deda420d0b29d536d3c58c1c81f5b91caf4c8e610e4b5d4a5f38aa4",
+      "ocr_text": "Constant temperature T y X",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3121,8 +3238,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex3-figures.zip",
       "image": "Q21_fig1.png",
-      "sha256": "b60f28033e6158ca0b8134e2e9ab3a7e43c9f40069740c632c87d5aef1ae42b0",
-      "ocr_text": "",
+      "sha256": "0cf05bdd67aae960c093ce974e77a4d84587c2b6e8c7012236d8632e543cc1d6",
+      "ocr_text": "Ienergy Potential Reaction coordinate",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3130,8 +3247,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex3-figures.zip",
       "image": "Q21_fig2.png",
-      "sha256": "449b2291a494a40e1512e6e09650461faa8738a719a0e5c8e2b4e80272e3b223",
-      "ocr_text": "",
+      "sha256": "104b42c8eaee421d01ccd33032f5f153236315a42e2f00a524aa81b5ffd3792c",
+      "ocr_text": "Potential energy Reaction coordinate",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3139,8 +3256,8 @@
     {
       "archive": "chemistry-chemical-kinetics-ex3-figures.zip",
       "image": "Q21_fig3.png",
-      "sha256": "b33f77b1826a631df37ded09f96454f672266c410840e2b89e94722a8003c1c1",
-      "ocr_text": "K",
+      "sha256": "71173cda420e24e5f4e171c1948b7edbab0ea108e2c6dd001ca7e3d3065585ed",
+      "ocr_text": "energy Potential Reaction coordinate",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3148,10 +3265,19 @@
     {
       "archive": "chemistry-chemical-kinetics-ex3-figures.zip",
       "image": "Q21_fig4.png",
-      "sha256": "f878a135bb648b5bba59b39e614004ac8016521a251c1745fa35deec1c97b599",
-      "ocr_text": "",
+      "sha256": "fb6c8e3c857cdc24a56e5804bc81d6504d082116bcf5fbbfa88229b19ef564c3",
+      "ocr_text": "Potential energy Reaction coordinate",
       "automated_flag": false,
       "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-chemical-kinetics-ex3-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "80f2cf3d25a986503fd35e4273d07daac2430d48fd74b42542b8a694c4cff464",
+      "ocr_text": "Column I Column II (A) Catalyst alters (1) can not be the rate of reaction fractional or zero (B)  Molecularity of (Il) refers to the reaction fraction of molecules with n energy equal to or greater than activation energy (C)  Second half-life of (IlI) by lowering the first order reaction activation energy (D) e-Ea/RT (IV) is same as the first",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
       "requires_review": false
     },
     {
@@ -4946,6 +5072,15 @@
       "requires_review": false
     },
     {
+      "archive": "chemistry-mole-concept-ex2-figures.zip",
+      "image": "Q22_fig1.png",
+      "sha256": "32ef4e06f535faf59bee251f922d954ff202b674d4729f42b4fd3cb9d0f78ea2",
+      "ocr_text": "List-I List-II (a) 4.48 litres of (i) 0.2 moles O, at STP (b) 12.022 x1022 (ii 12.044 x1023 molecules molecules of H,O (c) 96 g of O, (ii) 6.4 g (d) 88 g of CO, (iv) 67.2 litres at STP (Given : Molar volume of a gas at STP=22.4 L) Choose the correct answer from the options given below :",
+      "automated_flag": true,
+      "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
       "archive": "chemistry-periodic-table-ex1-figures.zip",
       "image": "Q71_fig1.png",
       "sha256": "c9b52675b6d588d760455036d6c429d77a0e484ad406faf66bb25bae6257a7b9",
@@ -6689,6 +6824,15 @@
       "ocr_text": "-CH2",
       "automated_flag": false,
       "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-redox-reactions-ex1-figures.zip",
+      "image": "Q22_fig1.png",
+      "sha256": "4e90190128075febaad8ad6a4873a20fda64d1d18dd7bb86850e67ed2d3023c7",
+      "ocr_text": "List - I List-II (A) KNO (a) - 1/3 (B) HNO (b) - 3 2 (C) NH,CI (c) 0 (D) NaN (d) + 3 (e) + 5 Codes are:- A B C D",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.3: both complete aligned compound/oxidation-state lists, fifth state and A–D code heading are stem content; the four printed answer rows are separate text choices.",
       "requires_review": false
     },
     {

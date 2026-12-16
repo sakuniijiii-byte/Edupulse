@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 826 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 827 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 768);
+  assert.equal(refs.length, 769);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -579,6 +579,27 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-redox-reactions-ex1-q22') {
+      assert.equal(sample.stemImages.length, 1,
+        'Redox I Q22 must display both source-aligned matching lists as one stem crop');
+      assert.equal(sample.optionImages.length, 0, 'Q22 printed code rows remain text choices');
+      const image = page.locator('#epq-body img[data-ref*="redox-reactions-ex1-Q22_fig1.png"]');
+      assert.equal(await image.count(), 1);
+      assert(await image.evaluate(img => img.naturalWidth >= 840 && img.naturalHeight >= 395),
+        'Q22 complete source-PDF matching lists and A–D code header must display');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q24') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 2,
+        'Redox I Q24 must show both printed bromine and bromate species');
+    }
+    if (targetId === 'chemistry-redox-reactions-ex1-q29') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Redox I Q29 must show the distinct minus-one-third and plus-two-thirds fractions');
+    }
+    if ([19, 20, 21, 23, 24, 27, 29, 30, 32, 33, 34, 35, 36].some(n =>
+      targetId === `chemistry-redox-reactions-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-redox-reactions-ex1-q5') {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 5,
         'Redox I Q5 must show all five printed carbon compounds');
@@ -1006,7 +1027,7 @@ try {
   for (let n = 1; n <= 27; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
       `chemistry-mole-concept-ex3-q${n}`);
-  for (let n = 1; n <= 18; n++)
+  for (let n = 1; n <= 36; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-electrochemistry-and-redox-reactions'), false,
       `chemistry-redox-reactions-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
