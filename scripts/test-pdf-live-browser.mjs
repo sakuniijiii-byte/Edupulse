@@ -27,7 +27,7 @@ const expected = Object.entries(manifest.chapters).map(([slug, entries]) => {
 });
 assert.equal(expected.length, 17);
 
-// The asset audit checks all 824 published banks, figures and the manifest. Check that this host also serves
+// The asset audit checks all 825 published banks, figures and the manifest. Check that this host also serves
 // the *same application code* whose loader and practice helpers we are testing.
 for (const file of ['index.html', 'Js/core.js']) {
   const response = await fetch(`${origin}/${file}`, { signal: AbortSignal.timeout(60000) });
@@ -100,7 +100,7 @@ try {
   // not ensure images are renderable). Avoid flooding the browser/network.
   const refs = [...new Set(expected.flatMap(ch => ch.questions.flatMap(q =>
     [...q.images, ...q.optionImages.flat()])))];
-  assert.equal(refs.length, 766);
+  assert.equal(refs.length, 767);
   const decoded = await page.evaluate(async names => {
     const bad = [];
     for (let start = 0; start < names.length; start += 12) {
@@ -579,6 +579,19 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q31') {
+      assert.equal(sample.stemImages.length, 1, 'Q31 two-column matching table belongs to the stem');
+      assert.equal(sample.optionImages.length, 0, 'Q31 printed matching codes are text answers');
+      const tableImage = page.locator('#epq-body img[data-ref*="Q31_fig1.png"]');
+      assert.equal(await tableImage.count(), 1);
+      assert(await tableImage.evaluate(image => image.naturalWidth >= 900 && image.naturalHeight >= 700),
+        'Q31 stem figure must be the complete two-column source crop');
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex3-q33') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 3,
+        'Q33 must typeset both KMnO4 mentions and the oxalic-acid formula');
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex3-q21') {
       assert.equal(sample.stemImages.length, 0, 'Q21 energy profiles belong to answer choices');
       assert.equal(sample.optionImages.length, 4, 'Q21 has four complete printed energy profiles');
@@ -782,7 +795,7 @@ try {
   for (let n = 1; n <= 30; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex2-q${n}`);
-  for (let n = 1; n <= 27; n++)
+  for (let n = 1; n <= 33; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
