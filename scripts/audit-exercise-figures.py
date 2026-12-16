@@ -20,6 +20,8 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
+    ('chemistry-amines-ex2', 'Q21_fig1.png'):
+        'PDF p.9 Q21: source-checked nitrobenzene reaction, printed steps (i)–(iv) and product label (P); none are answer-choice markers.',
     ('chemistry-amines-ex2', 'Q15_fig1.png'):
         'PDF p.8 Q15: source-checked continuous tribromoaniline -> diazonium chloride -> tribromobenzene reaction. OCR reads reagent R and chemical Br labels; they are integral to the question, not choices.',
     ('chemistry-amines-ex2', 'Q1_fig1.png'):

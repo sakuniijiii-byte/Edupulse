@@ -54,5 +54,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-mole-concept-ex2-figures.zip') as 
     assert hashlib.sha256(raw).hexdigest() == '32ef4e06f535faf59bee251f922d954ff202b674d4729f42b4fd3cb9d0f78ea2'
     assert struct.unpack('>II', raw[16:24]) == (951, 759)
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 719 and manifest['figures_assigned_to_answer_choices'] == 539
+assert manifest['figures'] == 720 and manifest['figures_assigned_to_answer_choices'] == 539
 print('PASS Mole Concept II p.8 Q13–22, p.9 keys and complete source-cropped Q22 stem table')
