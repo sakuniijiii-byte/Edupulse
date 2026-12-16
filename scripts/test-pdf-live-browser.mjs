@@ -579,6 +579,27 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-mole-concept-ex1-q8') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
+        'Mole I Q8 must typeset the printed (CO) subscript x');
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q12') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 3,
+        'Mole I Q12 must retain the three printed ratio answer choices');
+      assert.equal(await page.locator('#epq-ops .katex').count(), 4);
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q13') {
+      assert.equal(await page.locator('#epq-body .q .katex').count(), 0,
+        'Mole I Q13 must not leak extracted numerator debris into the stem');
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 3);
+    }
+    if (targetId === 'chemistry-mole-concept-ex1-q15') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 2,
+        'Mole I Q15 must render both Avogadro-constant fractions');
+    }
+    if ([8, 12, 13, 15].some(n => targetId === `chemistry-mole-concept-ex1-q${n}`)) {
+      assert.equal(await page.locator('#epq-body .ep-math-raw, #epq-body .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex3-q31') {
       assert.equal(sample.stemImages.length, 1, 'Q31 two-column matching table belongs to the stem');
       assert.equal(sample.optionImages.length, 0, 'Q31 printed matching codes are text answers');
@@ -788,6 +809,9 @@ try {
     }
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
+  for (let n = 1; n <= 16; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-some-basic-concepts-of-chemistry'), false,
+      `chemistry-mole-concept-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
