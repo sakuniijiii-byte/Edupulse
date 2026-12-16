@@ -579,6 +579,19 @@ try {
     if (['q30', 'q35', 'q38'].some(n => targetId === `chemistry-chemical-bonding-ex1-${n}`)) {
       assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error, #epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (targetId === 'chemistry-chemical-kinetics-ex2-q1') {
+      assert.equal(await page.locator('#epq-ops .mfrac').count(), 4,
+        'Kinetics II Q1 must display the printed ratio and reciprocal plotting choices');
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex2-q7') {
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0,
+        'Q7 must typeset all three printed mechanism steps');
+    }
+    if (targetId === 'chemistry-chemical-kinetics-ex2-q9') {
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0,
+        'Q9 printed half-life comparison must retain [A] initial subscripts');
+    }
     if (targetId === 'chemistry-chemical-kinetics-ex1-q97') {
       assert.equal(sample.stemImages.length, 0, 'Q97 graphs are answer choices, not stem diagrams');
       assert.equal(sample.optionImages.length, 4, 'Q97 must show all four printed Arrhenius plots');
@@ -692,6 +705,9 @@ try {
   for (let n = 1; n <= 103; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
+  for (let n = 1; n <= 11; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
+      `chemistry-chemical-kinetics-ex2-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
     'chemistry-chemical-bonding-ex1-q14');
