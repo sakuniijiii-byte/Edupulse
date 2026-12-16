@@ -386,6 +386,18 @@ try {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Q56 must display carbonate with its printed 2- charge');
     }
+    if (['q1', 'q4', 'q6', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >= 4,
+        `${targetId}: source-checked orbital and charged-species choices must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q1', 'q2', 'q3', 'q9'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: source-checked ions and sulphate must typeset in the stem`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex2-q64') {
       assert(await page.locator('#epq-ops .katex').count() >= 4,
         'Q64 must typeset antibonding pi, bonding pi and both 2p orbital subscripts');
@@ -477,6 +489,9 @@ try {
                    55, 56, 57, 58, 59, 60, 61, 63, 64])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
+  for (let n = 1; n <= 14; n++)
+    await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
+      `chemistry-chemical-bonding-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,
     'chemistry-haloalkanes-and-haloarenes-ex1-q16');
   await renderExample(expected.find(ch => ch.slug === 'chemistry-oxygen-containing-compounds'), true,
