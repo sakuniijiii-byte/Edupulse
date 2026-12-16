@@ -306,6 +306,19 @@ try {
         'Q11 must typeset three acetate/acetic acid concentrations without PDF debris');
       assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
     }
+    if (['q16', 'q17', 'q18', 'q19'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert.equal(sample.stemImages.length, 1, `${targetId}: complete data table belongs in the stem`);
+      assert.equal(sample.optionImages.length, 0, `${targetId}: rate-law answers are text, not crops`);
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 0);
+    }
+    if (['q10', 'q11', 'q12', 'q13', 'q15', 'q16', 'q17', 'q18'].some(n =>
+      targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() >=
+        (['q10', 'q11', 'q12', 'q15', 'q18'].some(n => targetId.endsWith(n)) ? 2 : 4),
+        `${targetId}: printed fractions or rate-law powers must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
     if (['q1', 'q2', 'q3', 'q5', 'q6', 'q7', 'q8', 'q9'].some(n =>
       targetId === `chemistry-chemical-kinetics-ex1-${n}`)) {
       assert(await page.locator('#epq-ops .katex').count() >=
@@ -566,7 +579,7 @@ try {
     console.log(`PASS Practice UI: ${sample.id} displays ${sample.images.length} ${withOptionImage ? 'answer-choice' : 'stem'} figure(s)`);
   };
   await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false);
-  for (let n = 1; n <= 9; n++)
+  for (let n = 1; n <= 19; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-kinetics'), false,
       `chemistry-chemical-kinetics-ex1-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-general-organic-chemistry'), true);
