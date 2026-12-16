@@ -386,6 +386,23 @@ try {
       assert.equal(await page.locator('#epq-body .q .katex').count(), 1,
         'Q56 must display carbonate with its printed 2- charge');
     }
+    if (targetId === 'chemistry-chemical-bonding-ex3-q35') {
+      assert.equal(sample.stemImages.length, 1, 'Q35 full matching columns belong in the stem');
+      assert.equal(sample.optionImages.length, 0, 'Q35 code choices remain text-only');
+      assert.equal(await page.locator('#epq-ops .ep-opt-img').count(), 0);
+    }
+    if (['q29', 'q30', 'q31', 'q34', 'q36', 'q38', 'q39', 'q42'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-ops .katex').count() > 0,
+        `${targetId}: restored PDF orbital or molecular notation must typeset`);
+      assert.equal(await page.locator('#epq-ops .ep-math-raw, #epq-ops .katex-error').count(), 0);
+    }
+    if (['q32', 'q37', 'q39', 'q40', 'q41', 'q42'].some(n =>
+      targetId === `chemistry-chemical-bonding-ex3-${n}`)) {
+      assert(await page.locator('#epq-body .q .katex').count() > 0,
+        `${targetId}: printed molecular symbols must typeset in the stem`);
+      assert.equal(await page.locator('#epq-body .q .ep-math-raw, #epq-body .q .katex-error').count(), 0);
+    }
     if (targetId === 'chemistry-chemical-bonding-ex3-q19') {
       assert.equal(sample.stemImages.length, 0, 'Q19 has no stem diagrams');
       assert.equal(sample.optionImages.length, 4, 'Q19 has four distinct answer structure pairs');
@@ -508,7 +525,7 @@ try {
                    55, 56, 57, 58, 59, 60, 61, 63, 64])
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), false,
       `chemistry-chemical-bonding-ex2-q${n}`);
-  for (let n = 1; n <= 28; n++)
+  for (let n = 1; n <= 42; n++)
     await renderExample(expected.find(ch => ch.slug === 'chemistry-chemical-bonding'), n === 19,
       `chemistry-chemical-bonding-ex3-q${n}`);
   await renderExample(expected.find(ch => ch.slug === 'chemistry-haloalkanes-and-haloarenes'), false,

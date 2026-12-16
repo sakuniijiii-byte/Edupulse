@@ -95,6 +95,8 @@ from pdf_bonding_ii_page16_overrides import BONDING_II_PAGE16, BONDING_II_PAGE16
 from pdf_bonding_iii_page17_overrides import BONDING_III_PAGE17, BONDING_III_PAGE17_PRINTED_KEYS
 from pdf_bonding_iii_page18_overrides import (BONDING_III_PAGE18, BONDING_III_PAGE18_PRINTED_KEYS,
                                              BONDING_III_Q19_PANELS)
+from pdf_bonding_iii_page19_overrides import (BONDING_III_PAGE19, BONDING_III_PAGE19_PRINTED_KEYS,
+                                             BONDING_III_Q35_TABLE)
 from pdf_equilibrium_i_page6_overrides import EQUILIBRIUM_I_PAGE6, EQUILIBRIUM_I_PAGE6_PRINTED_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1418,6 +1420,10 @@ def extract(path):
                 assert pi + 1 == 18 and keys[sec][num] == BONDING_III_PAGE18_PRINTED_KEYS[num-15]
                 stem, source_options = BONDING_III_PAGE18[num]
                 opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE19:
+                assert pi + 1 == 19 and keys[sec][num] == BONDING_III_PAGE19_PRINTED_KEYS[num-29]
+                stem, source_options = BONDING_III_PAGE19[num]
+                opts = dict(zip('ABCD', source_options))
             if (slug, sec, num) in CROSS_PAGE_REVIEWED:
                 stem, source_options, source_page, printed_key = CROSS_PAGE_REVIEWED[slug, sec, num]
                 assert pi + 1 == source_page and keys[sec][num] == printed_key
@@ -1540,6 +1546,11 @@ def extract(path):
                 # choice. Text extraction loses their bond and angle geometry.
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in BONDING_III_Q19_PANELS]
+            if (slug, sec, num) == ('chemistry-chemical-bonding', 3, 35):
+                # Restore BOTH source matching columns including the full
+                # ketone/carbonyl bonds, not just their extracted fragment.
+                panel = pymupdf.Rect(BONDING_III_Q35_TABLE)
+                parts = [(pi, panel, [panel])]
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 # These are *stem* tables: PDF text sorting loses their two
                 # matching columns; leave the four code choices as text.
@@ -1615,6 +1626,9 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-chemical-bonding',3,19):
                 assert len(figure_names) == 4
                 option_figures = {label: [figure_names[j]] for j, label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-chemical-bonding',3,35):
+                assert len(figure_names) == 1
+                option_figures = {}  # matching columns belong to the stem
             if slug == 'chemistry-chemical-bonding' and sec == 2 and num in BONDING_II_PAGE11_TABLES:
                 assert len(figure_names) == 1
                 option_figures = {}  # labelled matching tables precede the code answers
