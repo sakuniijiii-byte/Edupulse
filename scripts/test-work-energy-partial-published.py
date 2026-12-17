@@ -19,9 +19,10 @@ def main(origin):
     next_exists=(data/'pdf-work-energy-ex1-next-page-chapter-manifest.json').exists()
     kinetic_exists=(data/'pdf-work-energy-ex1-kinetic-chapter-manifest.json').exists()
     graphs_exists=(data/'pdf-work-energy-ex1-graphs-chapter-manifest.json').exists()
+    dashed_exists=(data/'pdf-work-energy-ex1-dashed-interval-chapter-manifest.json').exists()
     power_exists=(data/'pdf-work-energy-ex1-power-chapter-manifest.json').exists()
     conservative_exists=(data/'pdf-work-energy-ex1-conservative-chapter-manifest.json').exists()
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==(102 if power_exists else 76 if conservative_exists else 62 if graphs_exists else 52 if kinetic_exists else 45 if next_exists else 36 if ex1_exists else 29)
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(103 if dashed_exists else 102 if power_exists else 76 if conservative_exists else 62 if graphs_exists else 52 if kinetic_exists else 45 if next_exists else 36 if ex1_exists else 29)
     assert manifest['source_sha256']==audit['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']
