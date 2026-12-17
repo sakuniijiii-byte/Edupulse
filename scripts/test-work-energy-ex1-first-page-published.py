@@ -14,7 +14,10 @@ def main(origin):
     manifest=json.loads((data/'pdf-work-energy-ex1-first-page-chapter-manifest.json').read_text())
     audit=json.loads((data/'pdf-work-energy-ex1-first-page-source-review.json').read_text())
     prior=json.loads((data/'pdf-work-energy-partial-chapter-manifest.json').read_text())
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==manifest['chapter_counts']['Physics|Work, Energy and Power']==36
+    assert manifest['chapter_counts']['Physics|Work, Energy and Power']==36
+    later=(data/'pdf-work-energy-ex1-next-page-chapter-manifest.json').exists()
+    kinetic=(data/'pdf-work-energy-ex1-kinetic-chapter-manifest.json').exists()
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(52 if kinetic else 45 if later else 36)
     assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']
@@ -44,7 +47,7 @@ def main(origin):
     raw=(ROOT/'images'/REF).read_bytes()
     assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==figure['sha256']
     if origin:served(origin,'images/'+REF,raw)
-    print('PASS: Work/Energy Exercise I Q1–7; 28 ordered choices, seven printed keys, one crop; Q8–76 held; chapter 36'+
+    print('PASS: historical Work/Energy Exercise I Q1–7; 28 ordered choices, seven printed keys, one crop; Q8–76 held at that release'+
           ('; bank and crop served bytes matched at '+origin if origin else ''))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--base-url')

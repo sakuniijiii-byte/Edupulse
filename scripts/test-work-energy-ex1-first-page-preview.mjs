@@ -12,6 +12,9 @@ const filename='physics-work-energy-and-power-allen-pdf-work-energy-ex1.json';
 const bank=JSON.parse(fs.readFileSync(path.join(published?path.join(root,'data'):path.join(preview,'data'),filename)));
 const items=bank.questions;assert.deepEqual(items.map(q=>q.no),[1,2,3,4,5,6,7]);
 const old=[2,3].flatMap(ex=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-work-energy-and-power-allen-pdf-work-energy-ex${ex}.json`))).questions);
+const later=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z01.json'))).questions:[];
+const kinetic=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z02.json'))).questions:[];
+const expectedCount=published?52:36;
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8811':'http://127.0.0.1:8810');
 const report={origin,status:published?'Published local origin; production not verified':'UNPUBLISHED overlay; production not verified',viewports:[],errors:[]};
@@ -32,13 +35,13 @@ try{
    return {raw:raw.length,normalized:qs.length,ids:qs.map(q=>q.id),count:idx.chapterCounts['Physics|Work, Energy and Power'],
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Work, Energy and Power')),decoded,size:[img.naturalWidth,img.naturalHeight]};
   });
-  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[36,36,36]);assert.deepEqual(loaded.issues,[]);
+  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[expectedCount,expectedCount,expectedCount]);assert.deepEqual(loaded.issues,[]);
   assert.equal(loaded.decoded,true);assert(loaded.size.every(x=>x>25));
-  assert.deepEqual(new Set(loaded.ids),new Set([...items,...old].map(q=>q.id)));
+  assert.deepEqual(new Set(loaded.ids),new Set([...items,...later,...kinetic,...old].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Work, Energy and Power',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Work, Energy and Power');});
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,36);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,expectedCount);
   let rendered=0;
   for(const item of items){
    const issue=await page.evaluate(item=>{
