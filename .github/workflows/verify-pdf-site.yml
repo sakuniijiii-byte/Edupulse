@@ -74,6 +74,10 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-work-energy-ex1-graph-match-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Gravitation Exercise III source-locked bank and diagram
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-gravitation-ex3-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
