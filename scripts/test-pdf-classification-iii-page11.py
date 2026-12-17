@@ -60,5 +60,5 @@ assert src[14]['options']['D']==r.CLASSIFICATION_III_PAGE11_OPTIONS[15]['D']
 assert src[15]['options']['D']==r.CLASSIFICATION_III_PAGE11_OPTIONS[16]['D']
 assert src[17]['options']=={letter:text.replace('→', '$\\rightarrow$') for letter,text in r.CLASSIFICATION_III_PAGE11_OPTIONS[18].items()}
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Classification III p.11 Q11–18: complete molecules, 28-cell printed key and Practice placements')

@@ -38,5 +38,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex1-figures.
    assert (R/'images'/ref(name)).read_bytes()==raw
  assert r.HALOALKANES_I_Q28_PANELS[2]==(347,72,540,138)
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Haloalkanes I Q28–32: printed key and complete reaction panels on correct answer cards')

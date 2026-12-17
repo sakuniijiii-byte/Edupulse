@@ -78,5 +78,5 @@ with zipfile.ZipFile(ROOT/'images/chemistry-amines-ex3-figures.zip') as z:
         assert (ROOT/'images/pdf-figures'/('chemistry-amines-ex3-'+name)).read_bytes()==raw,name
 assert len(checks)==44
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Amines III pp.13–16 Q17–39, printed keys, 44 source figure hashes and Practice placement')

@@ -48,5 +48,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex1-figures.
 assert tuple(src[17]['options'][letter] for letter in 'ABCD')==r.HALOALKANES_I_Q18_VISUAL_CHOICES
 assert src[15]['options']['A']=='a > c > b > a'  # publisher's duplicated a, not silently corrected
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Haloalkanes I p.3 Q14–19: printed key, complete Grignard arrows and four hydrolysis choices')

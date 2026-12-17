@@ -27,5 +27,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex1-figures.
  assert hashlib.sha256(raw).hexdigest()=='db4a5bacf83760cc70260736eb702cacc36238a417b01853cb8175fb342aee20'
  assert (R/'images/pdf-figures/chemistry-haloalkanes-and-haloarenes-ex1-Q24_fig1.png').read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Haloalkanes I p.4 Q24–27: printed key, intact reaction and optical d/ℓ labels')

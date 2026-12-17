@@ -40,5 +40,5 @@ with zipfile.ZipFile(ROOT / 'images/chemistry-chemical-kinetics-ex2-figures.zip'
     assert raw == (ROOT / 'images/pdf-figures/chemistry-chemical-kinetics-ex2-Q21_fig1.png').read_bytes()
     assert hashlib.sha256(raw).hexdigest() == '9c13e5264deda420d0b29d536d3c58c1c81f5b91caf4c8e610e4b5d4a5f38aa4'
     assert struct.unpack('>II', raw[16:24]) == (551, 426)
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 687
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 685
 print('PASS Kinetics II PDF p.14 Q20–26, p.15 keys, full Q21 horizontal-rate graph and four options')

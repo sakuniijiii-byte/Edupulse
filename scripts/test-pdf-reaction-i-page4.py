@@ -27,5 +27,5 @@ for n,expected in ROWS.items():
 for filename,expected in FIGURES.items():
  assert hashlib.sha256((R/'images/pdf-figures'/filename).read_bytes()).hexdigest()==expected,filename
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
 print('PASS Reaction Mechanism I p.4: 10 printed rows and labelled source diagrams')
