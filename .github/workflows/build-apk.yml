@@ -38,6 +38,9 @@ jobs:
       - name: Install EduPulse launcher icon
         run: node scripts/setup-android-icon.mjs
 
+      - name: Validate native widget resources and installer
+        run: python3 scripts/test-android-widget.py
+
       - name: Install native daily checklist widget
         run: npm run android:widget:setup
 
