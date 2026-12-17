@@ -1,6 +1,6 @@
 # Hydrocarbons PDF — intake and release hold
 
-**Status: intake only; NOT published, NOT source-proofread, NOT chapter-complete.** The automated draft is deliberately kept under ignored `.cache/hydrocarbon-draft/`; it is not a Practice bank. No chapter preview has been performed because the source-to-bank comparison and figures are not ready. Do not publish the draft or count its questions as live.
+**Status: partial source review; NOT published, NOT chapter-complete.** The automated draft is deliberately kept under ignored `.cache/pdf-drafts/chemistry-hydrocarbons/`; it is not a Practice bank. PDF pages 2–3 (Exercise I Q1–23) now have local source-reviewed records; the remaining **128 questions** still need question-by-question source comparison. No chapter preview has been performed because the whole chapter and figures are not ready. Do not publish the draft or count its questions as live.
 
 ## Source inventory
 
@@ -16,7 +16,7 @@
 | III, Analytical | 17–21 | 151–155 | 1–33 | 21 (155) | 81 |
 | **Total** | | | **151** | **151 machine-read key cells** | **227 candidate crops** |
 
-The three 1-based question sequences, counts and key-cell counts were checked automatically against page regions. This is **not** a visual comparison of every key cell or a certification of crop completeness/placement. The crop count is a raw *candidate* count, not the count of correct or distinct published figures.
+The three 1-based question sequences and draft counts were checked automatically against page regions. **All 151 printed answer-key cells were then read independently from rendered PDF pages 9/16/21 and compared with the PDF text layer and unpublished draft** using `.venv/bin/python scripts/test-hydrocarbons-source-keys.py` (pass). This is a key-grid check, **not** a question-by-question source proofread or a certification of crop completeness/placement. The 227 crops are raw *candidates*, not the count of correct or distinct published figures. PDF pp.2–3 / Exercise I Q1–23 have separate local review records at `.cache/pdf-reviews/chemistry-hydrocarbons/ex1-page{2,3}/reviewed-questions.json`, regenerable with the two `scripts/pdf_hydrocarbons_page*_review.py` scripts. Ten corrected stem/option panels on those pages were compared against print; all other candidate crops remain unreviewed.
 
 Per-page extracted question ranges (PDF page → printed page → exercise and IDs):
 
