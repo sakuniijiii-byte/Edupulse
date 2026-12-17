@@ -10,6 +10,7 @@ on:
       - scripts/build-web.mjs
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
+      - scripts/audit-pdf-site.py
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -31,6 +32,7 @@ on:
       - scripts/build-web.mjs
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
+      - scripts/audit-pdf-site.py
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -58,6 +60,8 @@ jobs:
           node-version: '22'
       - name: Verify catalog matches the published banks
         run: node scripts/generate-practice-bank-index.mjs --check
+      - name: Assert every PDF bank and image is accounted for in the site audit
+        run: python3 scripts/audit-pdf-site.py
       - name: Assert every PDF bank loads with and without the local catalog
         run: node scripts/test-pdf-practice-counts.mjs
       - name: Verify instant chapter counts without downloading all banks
