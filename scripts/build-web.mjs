@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
 const excluded = new Set([
   ".git", ".github", ".cache", ".venv", "node_modules", "dist", "android", ".vercel",
-  "coverage", "scripts", "package.json", "package-lock.json",
+  "coverage", "scripts", "source-pdfs", "package.json", "package-lock.json",
   "capacitor.config.json", "README.md", ".gitignore"
 ]);
 
