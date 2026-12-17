@@ -52,7 +52,8 @@ def main(base=None):
             assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
             assert q['sourcePage']==row['pdf_page'] and q['sourcePdf']==row['source_pdf']
             assert q['section']==section and q['pdfReviewComplete'] is False
-            assert len(q['optionImages'])==4 and all(q['o'][i].strip() for i in range(4))
+            assert len(q['optionImages'])==4 and all(
+                q['o'][i].strip() or q['optionImages'][i] for i in range(4))
             assert q['img']==[f'pdf-figures/chemistry-practical-{section}-{p["file"]}' for p in row['stem_panels']]
             for i,label in enumerate('ABCD'):
                 assert q['optionImages'][i]==[f'pdf-figures/chemistry-practical-{section}-{p["file"]}'

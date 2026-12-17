@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate the UNPUBLISHED Organic exercise source-review ledger.
+"""Regenerate the Organic exercise source-review ledger and crop evidence.
 
-All 55 CRO rows were compared with rendered Class 12 PDF pp.48–52. Optical
-structure and matching-table crops remain tied to their exact stem/option.
-This does not publish a Practice bank or certify a production deployment.
+All 55 CRO rows have source-review records for Class 12 PDF pp.48–52.
+A separate comparison of every final published row against print remains open.
+This script does not publish a Practice bank or certify production deployment.
 """
 import hashlib
 import io
@@ -140,12 +140,13 @@ def parse(row):
              for i,(m,key) in enumerate(zip(found,'ABCD'))}
     stem=STEMS.get(n,stem)
     options.update(OPTIONS.get(n,{}))
-    if n==49:pass # printed phenol/carbonyl structures are option crops
-    if n==50:pass
-    if n==51:pass
-    if n==55:pass
+    # These panels contain the *entire* printed answer choice, including its
+    # label, text and/or structure. Never duplicate it with placeholder prose
+    # above the image in the student-facing answer card.
+    for label in OPTION_CROPS.get(n,{}):options[label]=''
     stem=fix(stem);options={key:fix(value) for key,value in options.items()}
-    assert stem and list(options)==list('ABCD') and all(options.values()),(n,stem,options)
+    assert stem and list(options)==list('ABCD') and all(
+        options[k] or k in OPTION_CROPS.get(n,{}) for k in 'ABCD'),(n,stem,options)
     return stem,options
 
 def main():
@@ -174,9 +175,9 @@ def main():
             'stem_panels':stem_panels,'option_panels':option_panels,
             'reviewed_fields':['printed_key','stem','four_ordered_choices','figures'],
             'unresolved_fields':[],'review_status':'compared_with_rendered_print'})
-    DEST.write_text(json.dumps({'status':'ORGANIC SOURCE REVIEW — 55/55; UNPUBLISHED; BROWSER REVIEW PENDING',
+    DEST.write_text(json.dumps({'status':'ORGANIC SOURCE LEDGER — 55/55; FINAL INDEPENDENT ROW-TO-PRINT AUDIT OPEN',
         'source_sha256':SHA,'question_count':55,'printed_key_cells_independently_checked':55,
         'source_reviewed_stems_and_options':55,'unique_reviewed_panels':len(unique),
         'questions':records},ensure_ascii=False,indent=2)+'\n')
-    print(f'Organic source ledger: {len(records)} stems / {len(records)*4} ordered choices / {len(unique)} panels; 0 public')
+    print(f'Organic source ledger: {len(records)} stems / {len(records)*4} ordered choices / {len(unique)} panels; final published-row print audit open')
 if __name__=='__main__':main()

@@ -29,7 +29,8 @@ def main():
         assert row['id']==f'chemistry-practical-chemistry-cro-q{n}'
         assert row['review_status']=='compared_with_rendered_print'
         assert row['printed_key'] in 'ABCD' and row['source_sha256']==SHA
-        assert len(row['options'])==4 and all(row['options'][k].strip() for k in 'ABCD')
+        assert len(row['options'])==4 and all(
+            row['options'][k].strip() or row['option_panels'].get(k) for k in 'ABCD')
         images=[]
         for p in row['stem_panels']:
             assert p['visual_review_status']=='compared_with_rendered_pdf_page'

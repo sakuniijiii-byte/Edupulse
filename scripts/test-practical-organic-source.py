@@ -38,7 +38,8 @@ def main():
         assert q['review_status']=='compared_with_rendered_print'
         assert q['reviewed_fields']==['printed_key','stem','four_ordered_choices','figures']
         assert q['unresolved_fields']==[] and q['question_text'].strip()
-        assert list(q['options'])==list('ABCD') and all(q['options'][c].strip() for c in 'ABCD')
+        assert list(q['options'])==list('ABCD')
+        assert all(bool(q['options'][c].strip()) != bool(q['option_panels'].get(c)) for c in 'ABCD')
         assert len(q['stem_panels'])==(1 if n in STEMS else 0)
         assert ''.join(q['option_panels'])==OPTIONS.get(n,'')
         for p in q['stem_panels']+[p for ps in q['option_panels'].values() for p in ps]:
