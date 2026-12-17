@@ -131,17 +131,21 @@ def audit(base_url=None):
         totals.update(chapter)
     actual_banks = {p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
-    # The independently reviewed Hydrocarbons chapter is audited against its
-    # own source ledger by test-hydrocarbons-published.py, not these 19 raw ZIPs.
-    reviewed_manifest = DATA / 'pdf-hydrocarbons-chapter-manifest.json'
+    # Reviewed chapters have separate source ledgers and served-byte tests;
+    # this legacy 19-source audit must account for, but not recertify, them.
     reviewed_banks, reviewed_images = set(), set()
-    if reviewed_manifest.exists():
-        reviewed_banks = set(json.loads(reviewed_manifest.read_text())['bank_files'])
-        for filename in reviewed_banks:
-            for q in json.loads((DATA / filename).read_text())['questions']:
-                reviewed_images.update(q['img'])
-                reviewed_images.update(ref for group in q['optionImages'] for ref in group)
-        assert len(reviewed_banks) == 3 and len(reviewed_images) == 236
+    for chapter, expected in (('hydrocarbons', 236), ('biomolecules', 10)):
+        path = DATA / f'pdf-{chapter}-chapter-manifest.json'
+        if path.exists():
+            banks = set(json.loads(path.read_text())['bank_files'])
+            images = set()
+            for filename in banks:
+                for q in json.loads((DATA / filename).read_text())['questions']:
+                    images.update(q['img'])
+                    images.update(ref for group in q['optionImages'] for ref in group)
+            assert len(banks) == 3 and len(images) == expected
+            reviewed_banks.update(banks)
+            reviewed_images.update(images)
     assert actual_banks == seen_banks | reviewed_banks and actual_images == seen_images | reviewed_images
     assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 686)
     assert len(per_chapter) == 17
