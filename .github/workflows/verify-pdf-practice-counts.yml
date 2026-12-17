@@ -14,6 +14,7 @@ on:
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-modern3-physics-published.py
       - scripts/test-modern2-physics-published.py
+      - scripts/test-circular-physics-partial-published.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -50,6 +51,7 @@ on:
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-modern3-physics-published.py
       - scripts/test-modern2-physics-published.py
+      - scripts/test-circular-physics-partial-published.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -98,6 +100,8 @@ jobs:
         run: python3 scripts/test-modern3-physics-published.py
       - name: Verify Physics Nuclei printed keys, source-locked banks and diagrams
         run: python3 scripts/test-modern2-physics-published.py
+      - name: Verify partial Circular Motion release and 64-question hold
+        run: python3 scripts/test-circular-physics-partial-published.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
         run: python3 scripts/test-hydrocarbons-published.py
       - name: Render all Hydrocarbons TeX expressions using bundled KaTeX
