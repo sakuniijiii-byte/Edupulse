@@ -163,6 +163,11 @@ from pdf_coordination_ii_page9_overrides import (COORDINATION_II_PAGE9_KEYS, COO
 from pdf_coordination_ii_page10_overrides import (COORDINATION_II_PAGE10_KEYS, COORDINATION_II_PAGE10_STEMS, COORDINATION_II_PAGE10_OPTIONS)
 from pdf_coordination_ii_page11_overrides import (COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS)
 from pdf_coordination_ii_page12_overrides import (COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS)
+from pdf_coordination_iii_page13_overrides import (COORDINATION_III_PAGE13_KEYS, COORDINATION_III_PAGE13_STEMS, COORDINATION_III_PAGE13_OPTIONS)
+from pdf_coordination_iii_page14_overrides import (COORDINATION_III_PAGE14_KEYS, COORDINATION_III_PAGE14_STEMS, COORDINATION_III_PAGE14_OPTIONS)
+from pdf_coordination_iii_page15_overrides import (COORDINATION_III_PAGE15_KEYS, COORDINATION_III_PAGE15_STEMS, COORDINATION_III_PAGE15_OPTIONS)
+from pdf_coordination_iii_page16_17_overrides import (COORDINATION_III_PAGE16_KEYS, COORDINATION_III_PAGE16_STEMS, COORDINATION_III_PAGE16_OPTIONS, COORDINATION_III_PAGE17_KEYS, COORDINATION_III_PAGE17_STEMS, COORDINATION_III_PAGE17_OPTIONS)
+from pdf_coordination_iii_page18_overrides import (COORDINATION_III_PRINTED_KEY, COORDINATION_III_PAGE18_KEYS, COORDINATION_III_PAGE18_STEMS, COORDINATION_III_PAGE18_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1719,6 +1724,20 @@ def extract(path):
                     start, printed, stems, options = 24, COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS
                 else:
                     start, printed, stems, options = 31, COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS, {}
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 3 and 13 <= pi + 1 <= 18:
+                assert keys[sec][num] == COORDINATION_III_PRINTED_KEY[num-1]
+                page_overrides = {
+                    13: (1, COORDINATION_III_PAGE13_KEYS, COORDINATION_III_PAGE13_STEMS, COORDINATION_III_PAGE13_OPTIONS),
+                    14: (13, COORDINATION_III_PAGE14_KEYS, COORDINATION_III_PAGE14_STEMS, COORDINATION_III_PAGE14_OPTIONS),
+                    15: (27, COORDINATION_III_PAGE15_KEYS, COORDINATION_III_PAGE15_STEMS, COORDINATION_III_PAGE15_OPTIONS),
+                    16: (36, COORDINATION_III_PAGE16_KEYS, COORDINATION_III_PAGE16_STEMS, COORDINATION_III_PAGE16_OPTIONS),
+                    17: (46, COORDINATION_III_PAGE17_KEYS, COORDINATION_III_PAGE17_STEMS, COORDINATION_III_PAGE17_OPTIONS),
+                    18: (60, COORDINATION_III_PAGE18_KEYS, COORDINATION_III_PAGE18_STEMS, COORDINATION_III_PAGE18_OPTIONS),
+                }
+                start, printed, stems, options = page_overrides[pi+1]
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
