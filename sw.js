@@ -75,6 +75,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(pageNetworkFirst(req));
     return;
   }
+  // Bank catalogs must reflect the current deployment; stale-while-revalidate
+  // can otherwise hide a newly published exercise until the next page load.
+  if (url.origin === self.location.origin &&
+      (url.pathname === '/data/practice-bank-index.json' || url.pathname === '/data/pdf-site-manifest.json')) {
+    event.respondWith(networkFirst(req, RUNTIME));
+    return;
+  }
   if (url.hostname === 'raw.githubusercontent.com') {
     event.respondWith(networkFirst(req, RUNTIME));
     return;
