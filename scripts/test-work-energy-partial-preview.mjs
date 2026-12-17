@@ -38,21 +38,25 @@ try{
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|'+chapter],ids:qs.map(q=>q.id),
            invalid:EP_BANK_ISSUES.filter(x=>x.includes(chapter))};
   },chapter);
-  assert.equal(loaded.raw,29);assert.equal(loaded.normalized,29);assert.equal(loaded.count,29);
-  assert.deepEqual(loaded.invalid,[]);assert.deepEqual(new Set(loaded.ids),new Set(items.map(q=>q.id)));
+  const expectedCount=published?36:29;
+  assert.equal(loaded.raw,expectedCount);assert.equal(loaded.normalized,expectedCount);assert.equal(loaded.count,expectedCount);
+  const ex1=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1.json'))).questions:[];
+  assert.deepEqual(loaded.invalid,[]);assert.deepEqual(new Set(loaded.ids),new Set([...ex1,...items].map(q=>q.id)));
   await page.evaluate(async chapter=>{
    openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics',chapter);
   },chapter);
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,29);
-  const byId=new Map(items.map(q=>[q.id,q]));let rendered=0;
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,expectedCount);
+  let rendered=0;
   for(let start=0;start<29;start+=15){
-   const problems=await page.evaluate(({start,expected})=>{
+   const problems=await page.evaluate(expected=>{
     const errors=[];
     for(let i=0;i<expected.length;i++){
      const item=expected[i];try{
-      quizState.currentIndex=start+i;renderPracticeQuiz();const q=quizState.questions[start+i];
+      const index=quizState.questions.findIndex(q=>q.id===item.id);
+      if(index<0){errors.push(`${item.id}: not in practice session`);continue}
+      quizState.currentIndex=index;renderPracticeQuiz();const q=quizState.questions[index];
       const modal=document.querySelector('#epq[data-m="practice"]')||document.getElementById('modalContentSlot');
       const stem=modal?.querySelector('#epq-body .q');const choices=[...(modal?.querySelectorAll('#epq-ops .op')||[])];
       if(!stem||choices.length!==4){errors.push(`${item.id}: missing stem/options`);continue}
@@ -65,7 +69,7 @@ try{
        errors.push(`${item.id}: overflow ${el.scrollWidth-el.clientWidth}px`);
      }catch(e){errors.push(`${item.id}: ${String(e).slice(0,180)}`)}
     }return errors;
-   },{start,expected:session.slice(start,start+15).map(id=>byId.get(id))});
+   },items.slice(start,start+15));
    report.errors.push(...problems.map(s=>`${viewport.width}px ${s}`));rendered+=Math.min(15,29-start);
   }
   // Keep a viewport screenshot for every question for source-vs-UI manual review.
@@ -79,8 +83,8 @@ try{
   }
   const interactions=await page.evaluate(()=>{
    const out=[];
-   for(const [i,selected,correct] of [[0,0,3],[28,3,3]]){
-    quizState.currentIndex=i;quizState.userAnswers={};renderPracticeQuiz();
+   for(const [id,selected,correct] of [["physics-work-energy-pdf-ex2-q001",0,3],["physics-work-energy-pdf-ex3-q013",3,3]]){
+    quizState.currentIndex=quizState.questions.findIndex(q=>q.id===id);quizState.userAnswers={};renderPracticeQuiz();
     document.querySelector(`#epq-ops .op[data-o="${selected}"]`).click();
     const options=[...document.querySelectorAll('#epq-ops .op')];
     out.push({chosen:options[selected].getAttribute('aria-checked'),

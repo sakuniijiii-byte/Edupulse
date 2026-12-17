@@ -17,6 +17,8 @@ on:
       - scripts/test-circular-physics-partial-published.py
       - scripts/test-circular-ex1-published.py
       - scripts/test-work-energy-partial-published.py
+      - scripts/test-work-energy-ex1-first-page-published.py
+      - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -57,6 +59,8 @@ on:
       - scripts/test-circular-physics-partial-published.py
       - scripts/test-circular-ex1-published.py
       - scripts/test-work-energy-partial-published.py
+      - scripts/test-work-energy-ex1-first-page-published.py
+      - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -112,6 +116,8 @@ jobs:
           python3 scripts/test-circular-ex1-published.py
       - name: Verify Work/Energy Exercises II and III source-locked banks and diagrams
         run: python3 scripts/test-work-energy-partial-published.py
+      - name: Verify first seven Work/Energy Exercise I cards, printed keys and figure
+        run: python3 scripts/test-work-energy-ex1-first-page-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
