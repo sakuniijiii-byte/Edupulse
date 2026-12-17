@@ -30,11 +30,11 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           NUCLEI_PUBLISHED: '1'
         run: node scripts/test-modern2-physics-preview.mjs
-      - name: Render all 25 published Circular Motion cards on production at both sizes
+      - name: Render the 64 newly released Circular Motion Exercise I cards in the 89-card chapter
         env:
           SITE_ORIGIN: https://edupulse.cc.cd
-          CIRCULAR_PUBLISHED: '1'
-        run: node scripts/test-circular-physics-partial-preview.mjs
+          CIRCULAR_EX1_PUBLISHED: '1'
+        run: node scripts/test-circular-ex1-preview.mjs
       - name: Render every Hydrocarbons card on production at desktop and mobile sizes
         env:
           SITE_ORIGIN: https://edupulse.cc.cd

@@ -32,10 +32,12 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-modern2-physics-published.py --base-url "$SITE_ORIGIN"
-      - name: Byte-compare partial Circular Motion banks and reviewed diagrams
+      - name: Byte-compare all Circular Motion banks and reviewed diagrams
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
-        run: python3 scripts/test-circular-physics-partial-published.py --base-url "$SITE_ORIGIN"
+        run: |
+          python3 scripts/test-circular-physics-partial-published.py --base-url "$SITE_ORIGIN"
+          python3 scripts/test-circular-ex1-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}

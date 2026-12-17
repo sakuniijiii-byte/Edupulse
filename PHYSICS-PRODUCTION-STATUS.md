@@ -9,8 +9,12 @@ GitHub Actions on that exact SHA passed:
 
 The underlying details are recorded in `data/pdf-new-physics-production-checkpoint.json`. These checks verify deployed bytes and rendering, **not** the scientific correctness of every publisher answer or a second independent transcription of every stem and choice. This evidence applies to the deployed SHA, not to the later documentation/test-only EMI duplicate guard on `main`.
 
+## New local release after the verified deployment
+
+Circular Motion Exercise I's **64 cards and five diagram crops** have since been transcribed from PDF pp.2–9, checked against the printed key grid, and published **locally** into Motion in a Plane (chapter total 89). Desktop/mobile browser sweeps and local served-byte checks passed. See `PHYSICS-CIRCULAR-EX1-REVIEW.md` and `data/pdf-circular-ex1-chapter-manifest.json`. **This new release is not yet verified on public production**; the earlier SHA-specific deployment and live runs above cover only its original 25 Circular cards.
+
 ## Still not finished
 
-**2,708 candidate question cells across 16 incomplete new Physics source PDFs are not published.** This includes 64 held questions from Circular Motion Exercise I. Mixed-chapter sources, formulas, ordered alternatives, printed-key exceptions, diagrams and duplicate checks still require page-by-page review. The standalone EMI attachment's 143 keys match existing EMI banks under an Exercise II/III permutation and must **not** be republished. The attached Reproductive Health PDF is byte-identical to its already-published source. `PHYSICS-PDF-INTAKE.md` lists the remaining sources and exact holds.
+**2,644 candidate question cells across 15 incomplete new Physics source PDFs are not published.** Mixed-chapter sources, formulas, ordered alternatives, printed-key exceptions, diagrams and duplicate checks still require page-by-page review. The standalone EMI attachment's 143 keys match existing EMI banks under an Exercise II/III permutation and must **not** be republished. The attached Reproductive Health PDF is byte-identical to its already-published source. `PHYSICS-PDF-INTAKE.md` lists the remaining sources and exact holds.
 
 Do not describe those 2,708 text-layer candidate cells as reviewed or live. A complete release requires source-page review, corrected choices and figures, both viewport sweeps, and production served-byte verification per approved chapter.

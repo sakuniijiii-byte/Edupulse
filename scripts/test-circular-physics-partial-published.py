@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify released Circular Motion Exercises II/III; keep Exercise I held.
+"""Verify historical Circular Motion Exercises II/III release (25 cards).
 
-CI cannot re-read the ignored source PDF; ledger hashes preserve local review,
-not independent scientific correctness or production verification.
+Its original manifest records the 64-question hold *at that release*. The
+subsequent Exercise I release is guarded separately and brings the total to 89.
 """
 import argparse,hashlib,json,urllib.request
 from pathlib import Path
@@ -17,7 +17,7 @@ def main(origin):
     audit=json.loads((DATA/'pdf-circular-physics-partial-source-review.json').read_text())
     index=json.loads((DATA/'practice-bank-index.json').read_text())
     assert manifest['source_sha256']==audit['source_sha256']
-    assert manifest['chapter_counts']=={'Physics|Motion in a Plane':25} and index['chapterCounts']['Physics|Motion in a Plane']==25
+    assert manifest['chapter_counts']=={'Physics|Motion in a Plane':25} and index['chapterCounts']['Physics|Motion in a Plane']==89
     assert manifest['total_questions']==25 and manifest['ordered_choices']==100
     assert manifest['printed_key_cells_for_published_questions']==25
     assert manifest['printed_key_cells_independently_read_in_pdf']==audit['independently_read_printed_key_cells']==89
@@ -52,8 +52,8 @@ def main(origin):
             assert q['optionImages']==[[],[],[],[]] and q['lockOrder'] and not q['pdfReviewComplete']
             placements+=len(q['img'])
     assert len(seen)==25 and placements==4
-    assert not (DATA/'physics-motion-in-a-plane-allen-pdf-circular-ex1.json').exists()
-    print('PASS: 25 Circular Motion cards, 100 choices, 25 printed keys, 4 source crops; Exercise I 64 held'+
+    assert (DATA/'physics-motion-in-a-plane-allen-pdf-circular-ex1.json').exists()
+    print('PASS: historical Exercises II/III release: 25 cards, 100 choices, 25 printed keys, 4 source crops'+
           ('; 6 served assets byte-matched at '+origin if origin else ''))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--base-url')
