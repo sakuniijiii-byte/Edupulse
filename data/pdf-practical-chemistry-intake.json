@@ -1,5 +1,5 @@
 {
-  "status": "INTAKE ONLY — NO QUESTIONS REVIEWED OR PUBLISHED",
+  "status": "INTAKE / PARTIAL SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED",
   "chapter": "Chemistry|Principles Related to Practical Chemistry",
   "class_12_source": "206_Inorganic_Chemistry_Principles_Related_To_Practical_Chemistr.pdf",
   "class_12_sha256": "408dd9866425fdd8f7c9950471b27e1aadce96edc1f9e315f4c1bde1e77d03ae",
@@ -11,8 +11,8 @@
   "class_11_pdf_pages": 18,
   "class_11_mcq_exercises": 0,
   "class_12_exercise_questions": 192,
-  "independently_source_reviewed": 0,
-  "unreviewed": 192,
+  "independently_source_reviewed": 47,
+  "unreviewed": 145,
   "published": 0,
   "independently_checked_printed_key_cells": 192,
   "printed_key_fixture": "scripts/test-practical-chemistry-source-keys.py",
@@ -34,8 +34,10 @@
       ],
       "answer_grid_pdf_page": 13,
       "question_count": 47,
-      "unreviewed": 47,
-      "key_text_layer_candidate": "22313122421111311123432432411123121243123124144"
+      "unreviewed": 0,
+      "key_text_layer_candidate": "22313122421111311123432432411123121243123124144",
+      "source_reviewed_question_count": 47,
+      "source_review_ledger": "data/pdf-practical-physical-source-review.json"
     },
     {
       "name": "inorganic",

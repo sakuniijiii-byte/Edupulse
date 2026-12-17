@@ -28,5 +28,6 @@ def main():
             assert (r['code'],r['question_number'],r['key_candidate'])==(
                 f'{prefix}{n:03}',n,'ABCD'[int(d)-1]),(prefix,n)
     assert report['independently_checked_printed_key_cells']==192
-    print('PASS 192 independent printed key cells (47 physical, 90 inorganic, 55 organic); question text/figures not yet reviewed')
+    print(f"PASS 192 independent printed key cells (47 physical, 90 inorganic, 55 organic); "
+          f"source-reviewed {report['independently_source_reviewed']}, unpublished {report['class_12_exercise_questions']}")
 if __name__=='__main__':main()

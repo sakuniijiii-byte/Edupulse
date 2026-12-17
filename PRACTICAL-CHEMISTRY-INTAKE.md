@@ -1,6 +1,6 @@
 # Chemistry — Principles Related to Practical Chemistry: MCQ intake
 
-**Scope chosen by user: all printed MCQs. Status: source inventory and independent printed answer-grid audit complete; 192 stems/four-choice sets and all figures still need source comparison. No questions or images have been published.** The public `Chemistry|Principles Related to Practical Chemistry` count remains **0**. Do not convert Class 11 prose or open-ended self-checks into invented MCQs.
+**Scope chosen by user: all printed MCQs. Status: 192 answer-grid cells checked independently; Physical Chemistry 47 stems/188 ordered choices and five figures source-reviewed and separately browser-previewed, Inorganic 90 and Organic 55 still unreviewed. No questions or images have been published.** The public `Chemistry|Principles Related to Practical Chemistry` count remains **0**. Do not convert Class 11 prose or open-ended self-checks into invented MCQs.
 
 ## Source identity and exercise map
 
@@ -15,20 +15,28 @@
 | Organic | CRO001–CRO055 | 48–52 | 86–90 | 52 | 55 |
 | **Total distinct** | | | | | **192** |
 
-Each MCQ has exactly one unique printed `CRP` / `CPI` / `CRO` code, and 192 key cells were independently read from the three rendered printed grids (not merely accepted from the PDF text layer). `scripts/test-practical-chemistry-source-keys.py` independently compares those digits to the parser candidates; **192/192 matched**. This does **not** check text, figures, key validity in scientific terms, or UI availability.
+Each MCQ has exactly one unique printed `CRP` / `CPI` / `CRO` code, and 192 key cells were independently read from the three rendered printed grids (not merely accepted from the PDF text layer). `scripts/test-practical-chemistry-source-keys.py` independently compares those digits to the parser candidates; **192/192 matched**. This grid audit alone does **not** check text, figures, key validity in scientific terms, or UI availability.
+
+## Physical Chemistry section checkpoint — completed locally, still unpublished
+
+All **47 CRP questions** on PDF pp.10–13 were compared one by one with the rendered original: 47 printed stems, **188 ordered choices**, 47 independently transcribed printed keys and all five non-text stem panels. `data/pdf-practical-physical-source-review.json` records their source hash, page, printed key, final text, source text-layer candidate and crop SHA-256. `scripts/review-practical-physical.py` regenerates it using the ignored original and parser candidates. `scripts/test-practical-physical-source.py` guards 47 IDs, 188 choice slots, all 47 keys, all five figure hashes/slots and the public chapter count still being **0**.
+
+The source-specific repairs include a text-layer option-marker boundary at CRP009; the left-to-right-column split for CRP035; complete matching-table panels (CRP035–038); the whole four-vessel labelled diagram *plus* assertion/reason text at CRP047; and raised/lowered chemical indices and charge notation in relevant physical MCQs. Publisher spelling, including “neutratization” and “litums”, and the printed keys were retained. Five individual 300-DPI source crops were visually inspected against their pages and are persisted under `review-assets/practical-physical/`, **not public images**.
+
+A separate noindex Practice overlay at `.cache/practical-physical-preview/` (port 8772 when running) loaded and normalized all 47, displayed every stem/four choices/key/assigned panel at **1280×900 and 390×844**, decoded all five figures at both sizes and found **zero** content/figure/math/overflow errors. Actual screenshot cards CRP017, CRP035, CRP038 and CRP047 were inspected at desktop/mobile sizes. This checkpoint fulfills the section-level local preview gate; the app's public catalog and legacy manifest were unchanged. Remaining unresolved source-review IDs: **CPI001–CPI090 and CRO001–CRO055**; do not call the combined chapter complete.
 
 ## Known review blockers (source visual vs text-layer)
 
-- Physical Q35–38 on PDF p.12 have complete matching-column **tables**, with Q35's numbered response codes continuing at the **top of the opposite column**. Raw clipped text is not a faithful row/column representation. Physical Q47 on p.13 has a four-vessel stem graphic with labels (I)–(IV), which must be compared, cropped and assigned to the stem.
+- Physical Q35–38 on PDF p.12 have complete matching-column **tables**, with Q35's numbered response codes continuing at the **top of the opposite column**. Raw clipped text is not a faithful row/column representation. Physical Q47 on p.13 has a four-vessel stem graphic with labels (I)–(IV). **Resolved in the separate physical source ledger/preview** with five stem panels; do not reuse the raw candidate spans.
 - Inorganic p.31 contains charged ions with upper/lower glyphs and formulae (`CPI002`, `CPI012`–`CPI015`) that the text layer flattens or disorders. Later inorganic pages require the same raised/lowered-symbol and image inspection; the full figure inventory has **not** been established.
 - Organic p.48 has custom-font dropped letters in extracted text, e.g. `CRO005` “sed for al ohol” instead of printed “used for alcohol”, `CRO009` “sol tion” instead of “solution”, and `CRO014` “t rn” instead of “turn”. Organic p.49 `CRO018` has an extracted `(  )` where the third printed choice marker must be checked visually. On p.52 `CRO049`–`CRO051` and `CRO055` contain structures/answer-choice artwork that cannot be reconstructed from OCR fragments.
-- These are **identified review needs, not completed repairs**. Preserve the original publisher wording and answer cells even when unusual; no guessed diagram or incomplete answer choice may enter Practice.
+- The Inorganic and Organic items above are **identified review needs, not completed repairs**. Preserve the original publisher wording and answer cells even when unusual; no guessed diagram or incomplete answer choice may enter Practice.
 
 ## Required next gates
 
-1. Review all **192 stems and 768 ordered choice slots**, each formula, table, reaction and graphic against the rendered PDF. Record per-ID repairs/uncertainties and source page rectangles; distinguish candidate extraction from independent print review. Any printed key discrepancy must be investigated rather than silently fixed.
+1. Finish the **remaining 145 stems and 580 ordered choice slots** (90 inorganic + 55 organic), each formula, table, reaction and graphic against the rendered PDF. Record per-ID repairs/uncertainties and source page rectangles; distinguish candidate extraction from independent print review. Any printed key discrepancy must be investigated rather than silently fixed.
 2. Produce complete figures as lossless, individually inspected source crops mapped to stem or exact choice A–D; include pixel/byte hashes and check every final image visually against print. Keep the original Class 11 theory separate from the MCQ source.
-3. Only after each exercise section is source-reviewed, build an **isolated unpublished** real-Practice preview at desktop and mobile sizes; verify all 47/90/55 rendered IDs, four ordered choices, decoded graphics, maths, keys and no dropped questions. Record this checkpoint before starting the next section or marking it complete.
+3. The isolated physical-section preview (47/47 at desktop/mobile) has passed. After each remaining section is source-reviewed, repeat the **isolated unpublished** real-Practice browser preview at desktop and mobile sizes; verify all 90/55 rendered IDs, four ordered choices, decoded graphics, maths, keys and no dropped questions. Record each checkpoint before starting the next section or marking it complete.
 4. Publish the chapter with guarded source-to-bank/asset/index tests; preserve existing reviewed Biomolecules/Hydrocarbons and legacy banks. Following merge and an actual Vercel production deployment, independently byte-check the public domain and browser-render the published chapter. Local preview and published production are separate evidence states.
 
 Do not report this chapter as live based on the intake or the successful key audit. The publisher's supplied filenames are misleading; the source hashes and printed exercise headings determine the scope.
