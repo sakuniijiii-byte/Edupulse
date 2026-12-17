@@ -25,6 +25,9 @@ on:
       - scripts/test-evolution-biology-*.py
       - scripts/test-evolution-biology-*.mjs
       - images/pdf-figures/biology-evolution-*.png
+      - scripts/test-biology-biomolecules-*.py
+      - scripts/test-biology-biomolecules-*.mjs
+      - images/pdf-figures/biology-biomolecules-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -53,6 +56,9 @@ on:
       - scripts/test-evolution-biology-*.py
       - scripts/test-evolution-biology-*.mjs
       - images/pdf-figures/biology-evolution-*.png
+      - scripts/test-biology-biomolecules-*.py
+      - scripts/test-biology-biomolecules-*.mjs
+      - images/pdf-figures/biology-biomolecules-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -102,3 +108,5 @@ jobs:
         run: python3 scripts/test-reproductive-biology-published.py
       - name: Verify Biology Evolution source ledger, printed keys, banks and tables
         run: python3 scripts/test-evolution-biology-published.py
+      - name: Verify distinct Biology Biomolecules printed keys, banks and structures
+        run: python3 scripts/test-biology-biomolecules-published.py
