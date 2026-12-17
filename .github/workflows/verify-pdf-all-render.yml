@@ -34,6 +34,19 @@ jobs:
         env:
           SITE_ORIGIN: https://edupulse.cc.cd
         run: node scripts/test-practical-chemistry-published-browser.mjs
+      - name: Render all 344 Biology cell-chapter cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          CELL_BIOLOGY_PUBLISHED: '1'
+        run: node scripts/test-cell-biology-preview.mjs
+      - name: Keep the Biology desktop/mobile card audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cell-biology-practice-audit
+          path: .cache/cell-biology-published/*
+          if-no-files-found: warn
+          retention-days: 14
       - name: Keep the complete render audit
         if: always()
         uses: actions/upload-artifact@v4
