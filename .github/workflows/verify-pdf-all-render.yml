@@ -59,6 +59,19 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           BIOLOGY_BIOMOLECULES_PUBLISHED: '1'
         run: node scripts/test-biology-biomolecules-preview.mjs
+      - name: Render all 293 Ecology split cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          ECOLOGY_PUBLISHED: '1'
+        run: node scripts/test-ecology-biology-preview.mjs
+      - name: Keep the Ecology split desktop/mobile card audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecology-split-practice-audit
+          path: .cache/five-biology-review/ecology-published/*
+          if-no-files-found: warn
+          retention-days: 14
       - name: Keep the Biology Biomolecules desktop/mobile card audit
         if: always()
         uses: actions/upload-artifact@v4
