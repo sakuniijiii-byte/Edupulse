@@ -135,7 +135,8 @@ def audit(base_url=None):
     # this legacy 19-source audit must account for, but not recertify, them.
     reviewed_banks, reviewed_images = set(), set()
     for chapter, bank_count, expected in (('hydrocarbons', 3, 236), ('biomolecules', 3, 10),
-                                          ('practical-chemistry', 3, 35), ('cell-biology', 6, 13)):
+                                          ('practical-chemistry', 3, 35), ('cell-biology', 6, 13),
+                                          ('microbes-biology', 3, 10)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])
