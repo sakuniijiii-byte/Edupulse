@@ -21,8 +21,9 @@ def main():
     physical=next(s for s in intake['sections'] if s['code_prefix']=='CRP')
     assert report['question_count']==report['fully_text_reviewed']==physical['source_reviewed_question_count']==47
     assert report['stem_panels_visually_reviewed']==5 and len(report['questions'])==len(keys)==47
-    assert catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']==0
-    assert not any((ROOT/'data').glob('chemistry-practical-chemistry-allen-pdf-*.json'))
+    published=catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']
+    assert published==intake['published'] and published in (0,192)
+    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if published else 0)
     seen=set();panels=set();pages={10:0,11:0,12:0,13:0}
     for n,(q,digit) in enumerate(zip(report['questions'],keys),1):
         assert q['id']==PREFIX+str(n) and q['code']==f'CRP{n:03}'
@@ -42,5 +43,5 @@ def main():
             raw=(ROOT/'review-assets/practical-physical'/p['file']).read_bytes()
             assert raw.startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(raw).hexdigest()==p['sha256']
     assert pages=={10:14,11:14,12:11,13:8} and len(panels)==5
-    print('PASS physical Practical Chemistry source ledger: 47 IDs, 188 options, 47 printed keys, 5 reviewed stem diagrams; 0 public')
+    print(f'PASS Physical source ledger: 47 IDs, 188 options, 47 keys, 5 stem diagrams; {published} chapter MCQs indexed locally')
 if __name__=='__main__':main()

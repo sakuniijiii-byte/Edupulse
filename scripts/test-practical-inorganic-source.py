@@ -25,9 +25,11 @@ def main():
     assert ledger['question_count']==ledger['source_reviewed_stems_and_options']==90
     assert ledger['unreviewed_question_count']==0 and ledger['printed_key_cells_independently_checked']==90
     assert len(ledger['questions'])==90 and ledger['unique_reviewed_stem_panels']==5
-    assert intake['independently_source_reviewed']==137 and intake['unreviewed']==55
-    assert catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']==0
-    assert not any((ROOT/'data').glob('chemistry-practical-chemistry-allen-pdf-*.json'))
+    inorganic=next(s for s in intake['sections'] if s['code_prefix']=='CPI')
+    assert inorganic['source_reviewed_question_count']==90 and inorganic['unreviewed']==0
+    published=catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']
+    assert published==intake['published'] and published in (0,192)
+    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if published else 0)
     pages={p:0 for p in PAGES};figures=set();ids=set()
     for n,(q,digit) in enumerate(zip(ledger['questions'],keys),1):
         assert q['id']==f'chemistry-practical-chemistry-cpi-q{n}' and q['code']==f'CPI{n:03}'
@@ -54,5 +56,5 @@ def main():
     assert ledger['questions'][35]['question_text'].startswith('Statement-1 : On passing CO₂')
     assert ledger['questions'][47]['options']['B']=='HgI₄²⁻'
     assert ledger['questions'][88]['options']['A']==ledger['questions'][88]['options']['C']=='NO₂⁻'
-    print('PASS inorganic source ledger: 90 IDs, 360 ordered choices, 90 printed keys, 5 unique reviewed panels (8 assignments); 0 public')
+    print(f'PASS Inorganic source ledger: 90 IDs, 360 choices, 90 keys, 5 unique panels (8 assignments); {published} chapter MCQs indexed locally')
 if __name__=='__main__':main()

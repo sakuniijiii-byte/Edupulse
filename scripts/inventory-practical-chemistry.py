@@ -73,8 +73,12 @@ def main():
     doc=pymupdf.open(INPUT);theory=pymupdf.open(THEORY)
     assert len(doc)==52 and len(theory)==18
     catalog=json.loads((ROOT/'data/practice-bank-index.json').read_text())
-    assert catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']==0, \
-        'This intake-only report must not be regenerated after publication without updating its status.'
+    published=catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']
+    assert published in (0,192), 'Partial Practical Chemistry publication is prohibited.'
+    if published:
+        manifest=json.loads((ROOT/'data/pdf-practical-chemistry-chapter-manifest.json').read_text())
+        assert manifest['total_questions']==192 and manifest['source_sha256']==SHA
+        assert set(manifest['bank_files'])<=set(catalog['files'])
     # Fixture digits were manually read from rendered printed grids; do not
     # derive them from the text layer parsed above.
     printed=runpy.run_path(str(ROOT/'scripts/test-practical-chemistry-source-keys.py'))['PRINTED']
@@ -112,26 +116,40 @@ def main():
         sections[1]['unreviewed']=90-reviewed_inorganic
         sections[1]['source_reviewed_question_count']=reviewed_inorganic
         sections[1]['source_review_ledger']='data/pdf-practical-inorganic-source-review.json'
+    organic_review=ROOT/'data/pdf-practical-organic-source-review.json'
+    reviewed_organic=0
+    if organic_review.exists():
+        review=json.loads(organic_review.read_text())
+        assert review['source_sha256']==SHA and review['question_count']==55
+        assert [q['code'] for q in review['questions']]==[f'CRO{n:03}' for n in range(1,56)]
+        reviewed_organic=review['source_reviewed_stems_and_options']
+        assert reviewed_organic==sum(q['review_status']=='compared_with_rendered_print' for q in review['questions'])
+        sections[2]['unreviewed']=55-reviewed_organic
+        sections[2]['source_reviewed_question_count']=reviewed_organic
+        sections[2]['source_review_ledger']='data/pdf-practical-organic-source-review.json'
     SCRATCH.mkdir(parents=True,exist_ok=True)
     (SCRATCH/'candidate-questions.json').write_text(json.dumps(all_rows,ensure_ascii=False,indent=2)+'\n')
-    reviewed_total=reviewed_physical+reviewed_inorganic
-    report={'status':'INTAKE / PARTIAL SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED',
+    reviewed_total=reviewed_physical+reviewed_inorganic+reviewed_organic
+    if published:assert reviewed_total==192
+    report={'status':('LOCAL CHAPTER PUBLISHED — PRODUCTION VERIFICATION SEPARATE' if published
+                      else 'INTAKE / SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED'),
         'chapter':'Chemistry|Principles Related to Practical Chemistry',
         'class_12_source':INPUT.name,'class_12_sha256':SHA,'class_12_pdf_pages':52,
         'duplicate_upload':'207_Physical_Chemistry_Principles_Related_To_Practical_Chemistry.pdf',
         'duplicate_sha256':SHA,'class_11_theory_source':THEORY.name,
         'class_11_theory_sha256':THEORY_SHA,'class_11_pdf_pages':18,
         'class_11_mcq_exercises':0,'class_12_exercise_questions':192,
-        'independently_source_reviewed':reviewed_total,'unreviewed':192-reviewed_total,'published':0,
+        'independently_source_reviewed':reviewed_total,'unreviewed':192-reviewed_total,'published':published,
         'independently_checked_printed_key_cells':192,
         'printed_key_fixture':'scripts/test-practical-chemistry-source-keys.py',
-        'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; this does not certify the unreviewed stems or choices',
-        'figures_status':'five Physical and five unique Inorganic stem panels inspected; no additional Inorganic figures on pp.35–37; Organic figures not certified',
+        'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; section ledgers separately record stem/choice source comparison',
+        'figures_status':('five Physical, five unique Inorganic and 25 Organic panels source-compared and indexed locally' if published
+                          else 'five Physical, five unique Inorganic and 25 Organic panels source-compared; not public'),
         'sections':sections,
         'caution':'Matching question codes and printed keys do not certify four choices, formulas, diagrams or Practice UI.'}
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print('INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_total,'source-reviewed,',
-          192-reviewed_total,'unreviewed; printed keys 192 checked; 0 published')
+          192-reviewed_total,'unreviewed; printed keys 192 checked;',published,'indexed locally')
     for s in sections:print(s['code_prefix'],s['question_count'],'key digits candidate:',s['key_text_layer_candidate'])
     print('Candidates:',SCRATCH/'candidate-questions.json')
 

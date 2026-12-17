@@ -50,3 +50,10 @@ jobs:
         run: |
           python3 scripts/test-biomolecules-published.py
           node scripts/test-biomolecules-math.mjs
+      - name: Verify Practical Chemistry print keys, source ledgers, banks and figures
+        run: |
+          python3 scripts/test-practical-chemistry-source-keys.py
+          python3 scripts/test-practical-physical-source.py
+          python3 scripts/test-practical-inorganic-source.py
+          python3 scripts/test-practical-organic-source.py
+          python3 scripts/test-practical-chemistry-published.py

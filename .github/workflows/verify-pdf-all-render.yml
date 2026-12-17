@@ -30,6 +30,10 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           BIOMOL_PUBLISHED: '1'
         run: node scripts/test-biomolecules-preview.mjs
+      - name: Render all 192 Practical Chemistry cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+        run: node scripts/test-practical-chemistry-published-browser.mjs
       - name: Keep the complete render audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,5 +56,13 @@ jobs:
         with:
           name: biomolecules-practice-audit
           path: .cache/biomolecules-preview/published-*
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep Practical Chemistry desktop/mobile card audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practical-chemistry-practice-audit
+          path: .cache/practical-published-preview/published-*
           if-no-files-found: warn
           retention-days: 14
