@@ -38,6 +38,10 @@ jobs:
         run: |
           python3 scripts/test-circular-physics-partial-published.py --base-url "$SITE_ORIGIN"
           python3 scripts/test-circular-ex1-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Work/Energy Exercises II and III banks and diagrams
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-work-energy-partial-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
