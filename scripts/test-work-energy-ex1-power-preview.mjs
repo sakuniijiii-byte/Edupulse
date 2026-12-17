@@ -13,6 +13,7 @@ const bank=JSON.parse(fs.readFileSync(path.join(published?path.join(root,'data')
 const items=bank.questions;assert.deepEqual(items.map(q=>q.no),[50,51,...Array.from({length:24},(_,i)=>i+53)]);
 const old=['ex1','ex1z01','ex1z02','ex1z03','ex1z04','ex2','ex3'].flatMap(x=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-work-energy-and-power-allen-pdf-work-energy-${x}.json`))).questions);
 const dashed=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z06.json'))).questions:[];
+const graphMatch=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z07.json'))).questions:[];
 const refs=[...new Set(items.flatMap(q=>[...q.img,...q.optionImages.flat()]))];assert.equal(refs.length,4);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8821':'http://127.0.0.1:8820');
@@ -36,12 +37,12 @@ try{
    return {raw:raw.length,normalized:qs.length,ids:qs.map(q=>q.id),count:idx.chapterCounts['Physics|Work, Energy and Power'],
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Work, Energy and Power'))};
   });
-  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[published?103:102,published?103:102,published?103:102]);assert.deepEqual(loaded.issues,[]);
-  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items,...dashed].map(q=>q.id)));
+  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[published?104:102,published?104:102,published?104:102]);assert.deepEqual(loaded.issues,[]);
+  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items,...dashed,...graphMatch].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Work, Energy and Power',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Work, Energy and Power');});
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,published?103:102);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,published?104:102);
   let rendered=0;
   for(const item of items){
    const issue=await page.evaluate(item=>{
