@@ -10,6 +10,7 @@ on:
       - scripts/build-web.mjs
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
+      - scripts/test-practice-chapter-catalog.mjs
       - .github/workflows/verify-pdf-practice-counts.yml
   push:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - scripts/build-web.mjs
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
+      - scripts/test-practice-chapter-catalog.mjs
       - .github/workflows/verify-pdf-practice-counts.yml
 
 permissions:
@@ -38,3 +40,5 @@ jobs:
         run: node scripts/generate-practice-bank-index.mjs --check
       - name: Assert every PDF bank loads with and without the local catalog
         run: node scripts/test-pdf-practice-counts.mjs
+      - name: Verify instant chapter counts without downloading all banks
+        run: node scripts/test-practice-chapter-catalog.mjs

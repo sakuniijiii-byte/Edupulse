@@ -4672,6 +4672,7 @@ const epSrcLabel = id => { id = String(id || ''); if (EP_SOURCE_LABELS[id]) retu
 const EP_GITHUB_REPO = 'sakuniijiii-byte/Edupulse';
 const EP_GITHUB_BRANCH = 'main';
 let EP_DATA_INDEX_P = null;
+let EP_SITE_CHAPTER_COUNTS = null; // normalized counts from this deployment
 const EP_DIAGNOSTICS = window.EP_DIAGNOSTICS = { contentIndex: 'not checked', contentFileCount: 0, failedQuestionFiles: [], loadedChapters: 0, loadedQuestions: 0, cachedQuestionFiles: 0, aiTest: null, serviceWorker: 'unknown' };
 function epRecordQuestionIssue(file, reason) {
   const key = String(file || 'Unknown question data');
@@ -4696,6 +4697,7 @@ function epDataIndex() {
       if (catalog.version !== 1 || !Array.isArray(catalog.files) || !catalog.files.length ||
           catalog.files.some(name => typeof name !== 'string' || !/^(biology|chemistry|physics)-[a-z0-9-]+\.json$/.test(name)))
         throw Error('Invalid local bank index');
+      EP_SITE_CHAPTER_COUNTS = catalog.chapterCounts && typeof catalog.chapterCounts === 'object' ? catalog.chapterCounts : null;
       EP_DIAGNOSTICS.contentIndex = 'site'; EP_DIAGNOSTICS.contentFileCount = catalog.files.length;
       EP_DIAGNOSTICS.contentIndexCheckedAt = Date.now();
       return new Set(catalog.files);
@@ -4816,7 +4818,10 @@ async function loadRawBySlug(base, singleFileName) {
       discovered.push({ file: entry.file, source: entry.source, ex: entry.ex });
   });
   // Curated sets are always probed directly, so a stale/capped GitHub listing can never hide them.
-  ['recommended', 'miniqbank'].forEach(id => { const f = `${base}-${id}.json`; if (!discovered.some(d => d.file === f)) discovered.push({ file: f, source: id, ex: '' }); });
+  ['recommended', 'miniqbank'].forEach(id => { const f = `${base}-${id}.json`;
+    // Only the deployment-local catalog can rule out an optional bank.
+    if (names && EP_DIAGNOSTICS.contentIndex === 'site' && !names.has(f)) return;
+    if (!discovered.some(d => d.file === f)) discovered.push({ file: f, source: id, ex: '' }); });
   const epTotal = discovered.length; let epDone = 0; if (window.epLoadProgress) window.epLoadProgress(0, epTotal);
   const loaded = await Promise.all(discovered.map(e => Promise.resolve(loadSourceFile(e.file, e.source, e.ex, e.source === LEGACY_SOURCE ? '' : tagKeys)).finally(() => { epDone++; if (window.epLoadProgress) window.epLoadProgress(epDone, epTotal); })));
   let merged = loaded.flat();
@@ -5827,6 +5832,16 @@ async function refreshQuestionCounts(subj, force = false) {
   if (questionCountScans.has(subj)) return questionCountScans.get(subj);
   const task = (async () => {
     const chapters = data[subj] || [];
+    if (!force) {
+      await epDataIndex();
+      const counts = EP_SITE_CHAPTER_COUNTS;
+      if (counts && chapters.every(ch => Number.isSafeInteger(counts[`${subj}|${ch}`]) && counts[`${subj}|${ch}`] >= 0)) {
+        chapters.forEach(ch => questionCounts.set(`${subj}|${ch}`, counts[`${subj}|${ch}`]));
+        scannedSubjects.add(subj);
+        if (currentTab === 'learn' && subject === subj) renderView();
+        return; // don't download every bank merely to label the chapter list
+      }
+    }
     let cursor = 0;
     const worker = async () => {
       while (cursor < chapters.length) {
@@ -6533,6 +6548,7 @@ async function preloadChapter(subj, chapterName) {
 
   questionCache.set(key, promise);
   const questions = await promise;
+  if (questions.length) questionCounts.set(`${subj}|${chapterName}`, questions.length);
   if (!questions.length && questionCache.get(key) === promise) {
     questionCache.delete(key);
   }
@@ -8090,7 +8106,7 @@ function buildPracticeHome() {
       ? `<div class="pc-bar" title="${m.answered}/${m.total} answered"><i style="width:${Math.min(100, Math.round(m.answered / m.total * 100))}%"></i></div>` : '';
     const name = escapeHtml(m.ch);
     return `
-    <article class="pc-card pcx-card${m.done ? ' is-done' : ''}${m.weak ? ' is-weak' : ''}${m.inProgress ? ' is-prog' : ''}${hasBank || checking ? '' : ' is-nobank'}" style="--p:${m.total ? Math.min(100, Math.round(m.answered / m.total * 100)) : (m.done ? 100 : 0)}" onpointerenter="preloadChapter('${sArg}','${jsArg(m.ch)}')" ontouchstart="preloadChapter('${sArg}','${jsArg(m.ch)}')">
+    <article class="pc-card pcx-card${m.done ? ' is-done' : ''}${m.weak ? ' is-weak' : ''}${m.inProgress ? ' is-prog' : ''}${hasBank || checking ? '' : ' is-nobank'}" style="--p:${m.total ? Math.min(100, Math.round(m.answered / m.total * 100)) : (m.done ? 100 : 0)}" onpointerenter="if(event.pointerType==='mouse')preloadChapter('${sArg}','${jsArg(m.ch)}')">
       <div class="pcx-ring" aria-hidden="true"><span>${m.done ? '<i class="fa-solid fa-check"></i>' : m.num}</span></div>
       <div class="pcx-body">
         <h4 class="pc-title"><button type="button" class="pc-main" aria-label="${verb} ${name}" onclick="${open}">${name}</button></h4>

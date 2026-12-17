@@ -19,8 +19,9 @@ const localCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-b
 for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const cache = new Map();
   const toasts = [];
-  let githubRequests = 0;
+  let githubRequests = 0, missingOptionalProbes = 0;
   const fetchFile = async name => {
+    if (/-(recommended|miniqbank)\.json$/.test(name) && !localCatalog.files.includes(name)) missingOptionalProbes++;
     const file = path.join(root, 'data', name);
     return fs.existsSync(file) ? { json: async () => JSON.parse(fs.readFileSync(file)) } : null;
   };
@@ -66,8 +67,10 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
     total += found.length;
   }
   assert.equal(total, 2642);
-  if (mode === 'site') assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');
-  else assert(githubRequests > 0, `${mode}: GitHub fallback was not exercised`);
+  if (mode === 'site') {
+    assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');
+    assert.equal(missingOptionalProbes, 0, 'local catalog must not probe nonexistent optional banks');
+  } else assert(githubRequests > 0, `${mode}: GitHub fallback was not exercised`);
   assert.deepEqual(toasts, [], `${mode}: invalid-format pop-ups`);
   console.log(`PASS ${mode} listing: ${total} PDF questions, Oxygen 74, General Organic 213, no invalid-format pop-ups`);
 }
