@@ -80,6 +80,21 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           WORK_ENERGY_EX1_GRAPH_MATCH_PUBLISHED: '1'
         run: node scripts/test-work-energy-ex1-graph-match-preview.mjs
+      - name: Render source-reviewed Gravitation Exercise III at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          GRAVITATION_EX3_PUBLISHED: '1'
+        run: node scripts/test-gravitation-ex3-preview.mjs
+      - name: Render Gravitation Exercise II Q14–24/Q26–30 with source-number badges
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          GRAVITATION_EX2_LATE_PUBLISHED: '1'
+        run: node scripts/test-gravitation-ex2-late-preview.mjs
+      - name: Render Gravitation Exercise II Q1–10/Q12–13 with all nine source plots
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          GRAVITATION_EX2_EARLY_PUBLISHED: '1'
+        run: node scripts/test-gravitation-ex2-early-preview.mjs
       - name: Render every Hydrocarbons card on production at desktop and mobile sizes
         env:
           SITE_ORIGIN: https://edupulse.cc.cd

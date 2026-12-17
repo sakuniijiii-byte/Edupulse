@@ -130,7 +130,7 @@ def audit(base_url=None):
         per_chapter[chapter_slug] = dict(chapter)
         totals.update(chapter)
     actual_banks = ({p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
-                    | {p.name for p in DATA.glob('*-allen-pdf-*-ex1z[0-9][0-9].json')})
+                    | {p.name for ex in (1, 2, 3) for p in DATA.glob(f'*-allen-pdf-*-ex{ex}z[0-9][0-9].json')})
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
     # Reviewed chapters have separate source ledgers and served-byte tests;
     # this legacy 19-source audit must account for, but not recertify, them.
@@ -150,7 +150,10 @@ def audit(base_url=None):
                                           ('work-energy-ex1-conservative', 1, 7),
                                           ('work-energy-ex1-power', 1, 4),
                                           ('work-energy-ex1-dashed-interval', 1, 1),
-                                          ('work-energy-ex1-graph-match', 1, 4)):
+                                          ('work-energy-ex1-graph-match', 1, 4),
+                                          ('gravitation-ex3', 1, 1),
+                                          ('gravitation-ex2-late', 1, 0),
+                                          ('gravitation-ex2-early', 1, 9)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])

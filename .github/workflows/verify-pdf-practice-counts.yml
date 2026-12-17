@@ -25,6 +25,10 @@ on:
       - scripts/test-work-energy-ex1-power-published.py
       - scripts/test-work-energy-ex1-dashed-interval-published.py
       - scripts/test-work-energy-ex1-graph-match-published.py
+      - scripts/test-gravitation-ex3-published.py
+      - scripts/test-gravitation-ex2-late-published.py
+      - scripts/test-gravitation-ex2-early-published.py
+      - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
@@ -74,6 +78,10 @@ on:
       - scripts/test-work-energy-ex1-power-published.py
       - scripts/test-work-energy-ex1-dashed-interval-published.py
       - scripts/test-work-energy-ex1-graph-match-published.py
+      - scripts/test-gravitation-ex3-published.py
+      - scripts/test-gravitation-ex2-late-published.py
+      - scripts/test-gravitation-ex2-early-published.py
+      - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
@@ -146,6 +154,12 @@ jobs:
         run: python3 scripts/test-work-energy-ex1-dashed-interval-published.py
       - name: Verify Work/Energy Exercise I Q8 graph matching, ordered choices and held Q52
         run: python3 scripts/test-work-energy-ex1-graph-match-published.py
+      - name: Verify Gravitation Exercise III keys, figure and held Exercises I/II
+        run: python3 scripts/test-gravitation-ex3-published.py
+      - name: Guard Gravitation Exercise II Q14–24/Q26–30 and Q25 hold
+        run: python3 scripts/test-gravitation-ex2-late-published.py
+      - name: Guard Gravitation Exercise II early page graphs and Q11/Q25 holds
+        run: python3 scripts/test-gravitation-ex2-early-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
