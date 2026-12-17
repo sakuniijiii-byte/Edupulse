@@ -13,7 +13,10 @@ on:
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
+      - scripts/test-cell-biology-*.py
+      - scripts/test-cell-biology-*.mjs
       - images/pdf-figures/chemistry-practical-*.png
+      - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
   push:
@@ -28,7 +31,10 @@ on:
       - scripts/test-practice-chapter-catalog.mjs
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
+      - scripts/test-cell-biology-*.py
+      - scripts/test-cell-biology-*.mjs
       - images/pdf-figures/chemistry-practical-*.png
+      - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
 
@@ -66,3 +72,5 @@ jobs:
           python3 scripts/test-practical-organic-source.py
           python3 scripts/test-practical-chemistry-final-print-review.py
           python3 scripts/test-practical-chemistry-published.py
+      - name: Verify Biology cell chapters against printed-key and glyph audit
+        run: python3 scripts/test-cell-biology-published.py
