@@ -129,6 +129,10 @@ from pdf_pblock_ii_pages9_10_overrides import (PBLOCK_II_PAGE9_KEYS, PBLOCK_II_P
     PBLOCK_II_TABLES, PBLOCK_II_PAGES9_10_STEMS, PBLOCK_II_PAGES9_10_OPTIONS)
 from pdf_pblock_iii_pages11_12_overrides import (PBLOCK_III_PAGE11_KEYS, PBLOCK_III_PAGE12_KEYS,
     PBLOCK_III_PAGE12_DIAGRAM, PBLOCK_III_STEMS, PBLOCK_III_OPTIONS)
+from pdf_periodic_i_page2_overrides import (PERIODIC_I_PAGE2_KEYS, PERIODIC_I_PAGE2_STEMS,
+    PERIODIC_I_PAGE2_OPTIONS)
+from pdf_periodic_i_page3_overrides import (PERIODIC_I_PAGE3_KEYS, PERIODIC_I_PAGE3_STEMS,
+    PERIODIC_I_PAGE3_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1587,6 +1591,14 @@ def extract(path):
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start], (pi+1, num, keys[sec].get(num), printed)
                 stem = PBLOCK_III_STEMS.get(num, stem)
                 opts.update(PBLOCK_III_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 14 and keys[sec][num] == PERIODIC_I_PAGE2_KEYS[num-1]
+                stem = PERIODIC_I_PAGE2_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE2_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 3:
+                assert 15 <= num <= 25 and keys[sec][num] == PERIODIC_I_PAGE3_KEYS[num-15]
+                stem = PERIODIC_I_PAGE3_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE3_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
