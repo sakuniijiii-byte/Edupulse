@@ -50,6 +50,10 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-reproductive-biology-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Biology Evolution banks and source tables
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-evolution-biology-published.py --base-url "$SITE_ORIGIN"
       - name: Summarize production verification
         if: always()
         run: |
