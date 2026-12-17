@@ -15,9 +15,10 @@ def main(origin):
     audit=json.loads((data/'pdf-work-energy-ex1-conservative-source-review.json').read_text())
     prior=json.loads((data/'pdf-work-energy-ex1-graphs-chapter-manifest.json').read_text())
     assert manifest['chapter_counts']['Physics|Work, Energy and Power']==76
+    graph_match=(data/'pdf-work-energy-ex1-graph-match-chapter-manifest.json').exists()
     dashed=(data/'pdf-work-energy-ex1-dashed-interval-chapter-manifest.json').exists()
     power=(data/'pdf-work-energy-ex1-power-chapter-manifest.json').exists()
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==(103 if dashed else 102 if power else 76)
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(104 if graph_match else 103 if dashed else 102 if power else 76)
     assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']

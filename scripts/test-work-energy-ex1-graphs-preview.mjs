@@ -15,7 +15,8 @@ const old=['ex1','ex1z01','ex1z02','ex2','ex3'].flatMap(x=>JSON.parse(fs.readFil
 const conservative=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z04.json'))).questions:[];
 const power=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z05.json'))).questions:[];
 const dashed=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z06.json'))).questions:[];
-const expectedCount=published?103:62;
+const graphMatch=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z07.json'))).questions:[];
+const expectedCount=published?104:62;
 const refs=[...new Set(items.flatMap(q=>[...q.img,...q.optionImages.flat()]))];assert.equal(refs.length,9);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8817':'http://127.0.0.1:8816');
@@ -40,7 +41,7 @@ try{
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Work, Energy and Power'))};
   });
   assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[expectedCount,expectedCount,expectedCount]);assert.deepEqual(loaded.issues,[]);
-  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items,...conservative,...power,...dashed].map(q=>q.id)));
+  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items,...conservative,...power,...dashed,...graphMatch].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Work, Energy and Power',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Work, Energy and Power');});
