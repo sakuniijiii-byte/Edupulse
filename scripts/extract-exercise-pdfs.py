@@ -150,6 +150,9 @@ from pdf_periodic_ii_page11_overrides import (PERIODIC_II_PAGE11_KEYS, PERIODIC_
 from pdf_periodic_ii_page12_overrides import (PERIODIC_II_PAGE12_KEYS, PERIODIC_II_PAGE12_STEMS, PERIODIC_II_PAGE12_OPTIONS)
 from pdf_periodic_ii_page13_overrides import (PERIODIC_II_PAGE13_KEYS, PERIODIC_II_PAGE13_STEMS, PERIODIC_II_PAGE13_OPTIONS)
 from pdf_periodic_ii_page14_overrides import (PERIODIC_II_PAGE14_KEYS, PERIODIC_II_PAGE14_STEMS, PERIODIC_II_PAGE14_OPTIONS)
+from pdf_periodic_iii_page15_overrides import (PERIODIC_III_PAGE15_KEYS, PERIODIC_III_PAGE15_STEMS, PERIODIC_III_PAGE15_OPTIONS)
+from pdf_periodic_iii_page16_overrides import (PERIODIC_III_PAGE16_KEYS, PERIODIC_III_PAGE16_STEMS, PERIODIC_III_PAGE16_OPTIONS)
+from pdf_periodic_iii_page17_overrides import (PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1661,6 +1664,18 @@ def extract(path):
                     assert 28 <= num <= 33 and keys[sec][num] == PERIODIC_II_PAGE14_KEYS[num-28]
                     stem = PERIODIC_II_PAGE14_STEMS.get(num, stem)
                     opts.update(PERIODIC_II_PAGE14_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 3 and pi + 1 in (15, 16, 17, 18):
+                if pi + 1 == 15:
+                    start, printed, stems, options = 1, PERIODIC_III_PAGE15_KEYS, PERIODIC_III_PAGE15_STEMS, PERIODIC_III_PAGE15_OPTIONS
+                elif pi + 1 == 16:
+                    start, printed, stems, options = 11, PERIODIC_III_PAGE16_KEYS, PERIODIC_III_PAGE16_STEMS, PERIODIC_III_PAGE16_OPTIONS
+                elif pi + 1 == 17:
+                    start, printed, stems, options = 24, PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS
+                else:
+                    start, printed, stems, options = 38, 'C', {}, {}
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
