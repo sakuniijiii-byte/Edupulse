@@ -49,5 +49,5 @@ assert r'$\frac{V}{W}\times 22.4$' == source[11]['options']['B']
 assert r'$\frac{W\times 1}{V\times 22400}$' == source[11]['options']['D']
 assert '23 23' not in source[12]['question_text']
 assert source[7]['question_text'].startswith(r'A gas is found to have the formula $(\mathrm{CO})_x$')
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 711
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 712
 print('PASS Mole Concept I PDF p.2 Q1–16, all printed keys, four restored math rows')

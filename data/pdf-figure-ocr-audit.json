@@ -1,5 +1,5 @@
 {
-  "figures_checked": 711,
+  "figures_checked": 712,
   "ocr_results_reused_for_identical_sha256": 711,
   "unresolved_flags": 0,
   "flagged_images": [],
@@ -3602,6 +3602,15 @@
       "ocr_text": "CH—O-C-CH,—COOH O",
       "automated_flag": false,
       "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-coordination-compounds-ex1-figures.zip",
+      "image": "Q69_fig1.png",
+      "sha256": "4f6841bb5b87325ebc2e71201f989c4628507b86aad0d4360e2cc315c57ae590",
+      "ocr_text": "A A B M B A A",
+      "automated_flag": false,
+      "reviewed_exception": "PDF p.6 Q69: complete source-cropped octahedral A/B/M ligand-placement diagram. A and B are ligand labels within the stem, not answer choices.",
       "requires_review": false
     },
     {

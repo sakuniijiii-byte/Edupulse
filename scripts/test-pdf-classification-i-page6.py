@@ -56,5 +56,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex1-fig
   assert hashlib.sha256(raw).hexdigest()==digest,name
   assert (R/'images/pdf-figures'/('chemistry-classification-and-nomenclature-ex1-'+name)).read_bytes()==raw,name
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,711,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,511)
 print('PASS Classification I p.6 Q46–51, complete 51-cell printed grid and eight source panels')

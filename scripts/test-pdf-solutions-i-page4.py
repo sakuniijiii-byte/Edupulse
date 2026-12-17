@@ -30,5 +30,5 @@ assert source[38]['options']['D'] == r'$\frac{P_0-P_S}{P_S}=\frac{N_1}{N_1+N_2}$
 assert [source[39]['options'][c] for c in 'ABCD'] == [r'$\frac{2}{3}$',r'$\frac{1}{3}$',r'$\frac{1}{2}$',r'$\frac{3}{2}$']
 assert '212°C' in source[43]['question_text'] and '2120C' not in source[43]['question_text']
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 711 and manifest['figures_assigned_to_answer_choices'] == 511
+assert manifest['figures'] == 712 and manifest['figures_assigned_to_answer_choices'] == 511
 print('PASS Solutions I PDF p.4 Q32–44, vapour-pressure expressions and printed keys')

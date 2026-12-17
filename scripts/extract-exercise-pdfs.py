@@ -155,6 +155,8 @@ from pdf_periodic_iii_page16_overrides import (PERIODIC_III_PAGE16_KEYS, PERIODI
 from pdf_periodic_iii_page17_overrides import (PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS)
 from pdf_coordination_i_page2_overrides import (COORDINATION_I_PAGE2_KEYS, COORDINATION_I_PAGE2_STEMS, COORDINATION_I_PAGE2_OPTIONS)
 from pdf_coordination_i_page4_overrides import (COORDINATION_I_PAGE4_KEYS, COORDINATION_I_PAGE4_STEMS, COORDINATION_I_PAGE4_OPTIONS)
+from pdf_coordination_i_page5_overrides import (COORDINATION_I_PAGE5_KEYS, COORDINATION_I_PAGE5_STEMS, COORDINATION_I_PAGE5_OPTIONS)
+from pdf_coordination_i_page6_overrides import (COORDINATION_I_PAGE6_KEYS, COORDINATION_I_Q69_DIAGRAM, COORDINATION_I_PAGE6_STEMS, COORDINATION_I_PAGE6_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1686,6 +1688,14 @@ def extract(path):
                 assert 29 <= num <= 45 and keys[sec][num] == COORDINATION_I_PAGE4_KEYS[num-29]
                 stem = COORDINATION_I_PAGE4_STEMS.get(num, stem)
                 opts.update(COORDINATION_I_PAGE4_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 5:
+                assert 46 <= num <= 59 and keys[sec][num] == COORDINATION_I_PAGE5_KEYS[num-46]
+                stem = COORDINATION_I_PAGE5_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE5_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 6:
+                assert 60 <= num <= 73 and keys[sec][num] == COORDINATION_I_PAGE6_KEYS[num-60]
+                stem = COORDINATION_I_PAGE6_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE6_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
@@ -2387,6 +2397,9 @@ def extract(path):
                          for bounds in HALOALKANES_III_LAST_PANELS[num]]
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 24):
                 parts = []  # fully typeset CH3 branches on each answer, no stray structure fragments
+            if (slug, sec, num) == ('chemistry-coordination-compounds', 1, 69):
+                panel = pymupdf.Rect(COORDINATION_I_Q69_DIAGRAM)
+                parts = [(pi, panel, [panel])]
             if slug == 'chemistry-p-block' and sec == 3 and num in PBLOCK_III_PAGE12_DIAGRAM:
                 panel = pymupdf.Rect(PBLOCK_III_PAGE12_DIAGRAM[num])
                 parts = [(pi, panel, [panel])]
@@ -2665,6 +2678,9 @@ def extract(path):
                 assert len(figure_names) == {20:1,21:1,24:0,25:4,29:1,30:4,31:1}[num]
                 option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
                                   if num in (25, 30) else {})
+            if (slug, sec, num) == ('chemistry-coordination-compounds', 1, 69):
+                assert len(figure_names) == 1
+                option_figures = {}
             if slug == 'chemistry-p-block' and sec == 3 and num in PBLOCK_III_PAGE12_DIAGRAM:
                 assert len(figure_names) == 1
                 option_figures = {}

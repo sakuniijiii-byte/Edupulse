@@ -56,5 +56,5 @@ for n,digest in rows.items():
  assert [b['q'],*b['o']]==text and not q['figures'] and not q['option_figures']
  assert b['img']==[] and b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,711,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,511)
 print('PASS Periodic Table II p.14: 6 printed rows and dual-key Q10')
