@@ -21,6 +21,8 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
+from pdf_atomic_i_spectra_overrides import ATOMIC_I_SPECTRA, ATOMIC_I_LEVEL_DIAGRAMS, ATOMIC_I_SPECTRA_KEYS
+from pdf_atomic_i_quantum_symbols import ATOMIC_I_QUANTUM_SYMBOLS, ATOMIC_I_QUANTUM_KEYS
 from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
 from pdf_atomic_ii_page12_overrides import ATOMIC_II_PAGE12, ATOMIC_II_PAGE12_PRINTED_KEYS
 from pdf_atomic_ii_page13_overrides import ATOMIC_II_PAGE13, ATOMIC_II_PAGE13_PRINTED_KEYS
@@ -424,7 +426,7 @@ MANUAL_FIGURES = {
  ('chemistry-haloalkanes-and-haloarenes',3,19): [(330,548,516,692)],
  ('chemistry-reaction-mechanism',2,22): [(332,592,538,686)],
  ('chemistry-amines',3,38): [(140,74,264,157)],
- ('chemistry-atomic-structure',1,71): [(426,521,547,590)],
+ ('chemistry-atomic-structure',1,71): [ATOMIC_I_LEVEL_DIAGRAMS[71]],
  ('chemistry-atomic-structure',3,36): [(110,116,223,174)],
  ('chemistry-classification-and-nomenclature',1,10): [(409,468,456,523)],
  ('chemistry-classification-and-nomenclature',1,33): [(329,625,390,689)],
@@ -1830,8 +1832,16 @@ def extract(path):
                 stem, source_options = ATOMIC_III_PAGE15[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 1:
-                atomic_override = (ATOMIC_SOURCE_OVERRIDES.get(num)
+                atomic_override = (ATOMIC_I_SPECTRA.get(num)
+                                   or ATOMIC_I_QUANTUM_SYMBOLS.get(num)
+                                   or ATOMIC_SOURCE_OVERRIDES.get(num)
                                    or ATOMIC_QUANTUM_OVERRIDES.get(num))
+                if num in ATOMIC_I_QUANTUM_KEYS:
+                    assert pi + 1 == (7 if num == 90 else 8 if num < 107 else 9)
+                    assert keys[sec][num] == ATOMIC_I_QUANTUM_KEYS[num]
+                if num in ATOMIC_I_SPECTRA_KEYS:
+                    assert pi + 1 == (5 if num == 57 else 6 if num <= 71 else 7)
+                    assert keys[sec][num] == ATOMIC_I_SPECTRA_KEYS[num]
                 if atomic_override:
                     stem, source_options = atomic_override
                     if source_options is not None:
@@ -2507,6 +2517,11 @@ def extract(path):
                          for bounds in HALOALKANES_III_LAST_PANELS[num]]
             if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 24):
                 parts = []  # fully typeset CH3 branches on each answer, no stray structure fragments
+            if slug == 'chemistry-atomic-structure' and sec == 1 and num in ATOMIC_I_LEVEL_DIAGRAMS:
+                # Q69's arrow chart was entirely missed by automatic vector detection.
+                # Q71's earlier crop included wording above its top energy level.
+                panel = pymupdf.Rect(ATOMIC_I_LEVEL_DIAGRAMS[num])
+                parts = [(pi, panel, [panel])]
             if (slug, sec, num) == ('chemistry-coordination-compounds', 1, 69):
                 panel = pymupdf.Rect(COORDINATION_I_Q69_DIAGRAM)
                 parts = [(pi, panel, [panel])]

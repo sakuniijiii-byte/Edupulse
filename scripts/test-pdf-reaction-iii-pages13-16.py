@@ -28,5 +28,5 @@ for n,digest in ROWS.items():
 for filename,digest in FIGURES.items():
  assert hashlib.sha256((R/'images/pdf-figures'/filename).read_bytes()).hexdigest()==digest,filename
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,686,500)
 print('PASS Reaction Mechanism III: all 29 rows, dual Q7 key, figures and Practice positions')

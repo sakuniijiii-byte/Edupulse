@@ -34,5 +34,5 @@ for n, (q, live) in enumerate(zip(source, bank), 1):
 assert source[102]['options']['C'].startswith('0.1M $\\mathrm{Na_2SO_4}$')
 assert source[108]['options']['D'] == r'$\mathrm{Al_2(SO_4)_3}$'
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 685 and manifest['figures_assigned_to_answer_choices'] == 500
+assert manifest['figures'] == 686 and manifest['figures_assigned_to_answer_choices'] == 500
 print('PASS Solutions I PDF p.9 Q103–109 and complete 109-answer grid')

@@ -61,5 +61,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex2-figures.
    raw=z.read(name);assert hashlib.sha256(raw).hexdigest()==figures[name],name
    assert (R/'images'/ref(name)).read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,685,500)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,686,500)
 print('PASS Haloalkanes II pp.7–8: all ten printed rows, answer grid and complete diagrams')

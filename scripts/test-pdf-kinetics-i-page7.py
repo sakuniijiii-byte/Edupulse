@@ -60,5 +60,5 @@ assert q65['option_figures'] == {label: [f'Q65_fig{index}.png'] for index, label
 assert not bank[64]['img']
 assert bank[64]['optionImages'] == [[f'pdf-figures/chemistry-chemical-kinetics-ex1-Q65_fig{index}.png']
                                     for index in (1, 2, 3)] + [[]]
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 685
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 686
 print('PASS Kinetics I PDF p.7 Q58–68, p.11 keys, Q61 stem graph and printed Q65 option graphs')
