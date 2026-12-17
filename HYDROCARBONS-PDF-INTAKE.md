@@ -37,11 +37,11 @@ Per-page extracted question ranges (PDF page → printed page → exercise and I
 
 Comparison of rendered printed pages with the **unpublished draft** immediately found source-fidelity problems. These are problems with the preliminary extraction, **not** evidence that the printed PDF is wrong:
 
-- Exercise I Q7 (PDF p.2 / printed p.136): printed cyclopentanone → cyclopentane structures disappear from the draft stem; no corresponding stem image is assigned.
+- Exercise I Q7 (PDF p.2 / printed p.136): printed cyclopentanone → cyclopentane structures disappear from the **raw** draft stem; the local p.2 review now retains the complete printed conversion as a checked stem panel. This correction is **not yet published**.
 - Exercise I Q70–71 (PDF p.9 / printed p.143): Q70's draft repeats the question number inside the stem and lacks a faithful whole reaction; Q71 has misplaced structure labels and partial option text, despite candidate crops.
 - Exercise II Q1 (PDF p.10 / printed p.144): the printed stem and four *pairs* of distinct brominated aromatic structures are not faithfully represented by the extracted text; the draft splits each paired option across multiple unverified image fragments.
 - Exercise III Q2 and Q4–5 (PDF p.17 / printed p.151): draft text carries stray reagent/structure fragments into neighbouring fields; Q4's four complete aromatic-order options and Q5's ester/NO₂ structures require source-aligned, separately checked full panels.
-- Additional image-only-option candidates occur in all three exercises; merely obtaining four option slots and a parsed key does not show that the correct images are attached to them. Every stem, choice, source-page coordinate, crop and printed key still needs checking.
+- Additional image-only-option candidates occur in all three exercises; merely obtaining four option slots and a parsed key does not show that the correct images are attached to them. Exercise I Q23 now has four separately source-compared option panels in the local review; the **remaining unreviewed questions and candidate crops** still need stem/choice/placement checking.
 
 ## Required before publication
 
