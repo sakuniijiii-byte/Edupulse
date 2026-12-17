@@ -133,8 +133,12 @@ def main():
     if published:assert reviewed_total==192
     final_print_review=bool(published and manifest.get('final_published_rows_independently_compared_to_print'))
     if final_print_review:assert (ROOT/manifest['final_print_review_fixture']).is_file()
-    report={'status':(('LOCAL CHAPTER SOURCE-REVIEWED AND PUBLISHED — PRODUCTION VERIFICATION SEPARATE' if final_print_review
-                       else 'LOCAL CHAPTER PUBLISHED — FINAL PRINT REVIEW AND PRODUCTION VERIFICATION SEPARATE') if published
+    production_verified=bool(published and manifest.get('production_verified'))
+    if production_verified:
+        assert final_print_review and (ROOT/manifest['production_verification_fixture']).is_file()
+    report={'status':(('PUBLIC DOMAIN VERIFIED FOR RECORDED RELEASE' if production_verified else
+                       'LOCAL CHAPTER SOURCE-REVIEWED AND PUBLISHED — PRODUCTION VERIFICATION SEPARATE' if final_print_review else
+                       'LOCAL CHAPTER PUBLISHED — FINAL PRINT REVIEW AND PRODUCTION VERIFICATION SEPARATE') if published
                       else 'INTAKE / SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED'),
         'chapter':'Chemistry|Principles Related to Practical Chemistry',
         'class_12_source':INPUT.name,'class_12_sha256':SHA,'class_12_pdf_pages':52,
@@ -145,6 +149,8 @@ def main():
         'independently_source_reviewed':reviewed_total,'unreviewed':192-reviewed_total,'published':published,
         'final_published_rows_independently_compared_to_print':final_print_review,
         'final_print_review_fixture':manifest['final_print_review_fixture'] if final_print_review else None,
+        'production_verified':production_verified,
+        'production_verification_fixture':manifest['production_verification_fixture'] if production_verified else None,
         'independently_checked_printed_key_cells':192,
         'printed_key_fixture':'scripts/test-practical-chemistry-source-keys.py',
         'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; section ledgers separately record stem/choice source comparison',
@@ -155,7 +161,8 @@ def main():
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print('LOCAL INDEX' if published else 'INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_total,'source-reviewed,',
           192-reviewed_total,'unreviewed; printed keys 192 checked;',published,'indexed locally;',
-          'final printed-row review', 'complete' if final_print_review else 'open')
+          'final printed-row review', 'complete' if final_print_review else 'open',
+          '; public-domain verified for recorded release' if production_verified else '; production not verified')
     for s in sections:print(s['code_prefix'],s['question_count'],'key digits candidate:',s['key_text_layer_candidate'])
     print('Candidates:',SCRATCH/'candidate-questions.json')
 

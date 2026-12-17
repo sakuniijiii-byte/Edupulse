@@ -1,0 +1,27 @@
+{
+  "chapter": "Chemistry|Principles Related to Practical Chemistry",
+  "public_origin": "https://edupulse.cc.cd",
+  "release_pull_request": 145,
+  "first_production_deployment": {
+    "deployment_id": "dpl_CRoHZC2HgyixuXRVb8EYXguLkbPP",
+    "merge_commit": "ad08f9e49acaa56be7c31114a0265db3ac817573",
+    "target": "production",
+    "ready_state": "READY",
+    "alias_assigned": true
+  },
+  "public_domain_byte_comparison": {
+    "github_actions_run": 50043769581,
+    "conclusion": "success",
+    "practical_chapter_files_checked": 40,
+    "scope": "Three banks, 35 PNGs, chapter manifest and Practice index; each served byte sequence compared with the merged source"
+  },
+  "public_domain_browser_comparison": {
+    "github_actions_run": 50043770493,
+    "conclusion": "success",
+    "chapter_questions_rendered_per_viewport": 192,
+    "chapter_figures_decoded_per_viewport": 35,
+    "viewports": ["desktop", "mobile"],
+    "scope": "Real Practice UI on the public origin; all chapter cards and figures at desktop and mobile sizes"
+  },
+  "caution": "This attests the named deployment and checks. It is not a promise that future deployments or domain routing cannot drift; rerun byte and browser verification after later releases."
+}

@@ -34,7 +34,25 @@ def main(base=None):
     assert report['option_panel_assignments']==21 and report['desktop_mobile_section_and_combined_preview_passed']
     assert report['final_published_rows_independently_compared_to_print'] is True
     assert report['final_print_review_fixture']=='data/pdf-practical-chemistry-final-print-review.json'
-    assert report['production_verified'] is False
+    verified=report['production_verified'] is True
+    if verified:
+        assert report['production_verification_fixture']=='data/pdf-practical-chemistry-production-verification.json'
+        evidence=json.loads((ROOT/report['production_verification_fixture']).read_text())
+        assert evidence['chapter']==report['chapter'] and evidence['public_origin']=='https://edupulse.cc.cd'
+        assert evidence['release_pull_request']==145
+        assert evidence['first_production_deployment']['deployment_id']=='dpl_CRoHZC2HgyixuXRVb8EYXguLkbPP'
+        assert evidence['first_production_deployment']['merge_commit']=='ad08f9e49acaa56be7c31114a0265db3ac817573'
+        assert evidence['first_production_deployment']['target']=='production'
+        assert evidence['first_production_deployment']['ready_state']=='READY'
+        assert evidence['first_production_deployment']['alias_assigned'] is True
+        assert evidence['public_domain_byte_comparison']['github_actions_run']==50043769581
+        assert evidence['public_domain_byte_comparison']['conclusion']=='success'
+        assert evidence['public_domain_byte_comparison']['practical_chapter_files_checked']==40
+        assert evidence['public_domain_browser_comparison']['github_actions_run']==50043770493
+        assert evidence['public_domain_browser_comparison']['conclusion']=='success'
+        assert evidence['public_domain_browser_comparison']['chapter_questions_rendered_per_viewport']==192
+        assert evidence['public_domain_browser_comparison']['chapter_figures_decoded_per_viewport']==35
+        assert evidence['public_domain_browser_comparison']['viewports']==['desktop','mobile']
     refs={};ids=set();stems=0;choices=0
     for section,prefix,id_prefix,count,panels in SECTIONS:
         filename=f'chemistry-principles-related-to-practical-chemistry-allen-pdf-practical-{section}-ex1.json'
@@ -74,8 +92,9 @@ def main(base=None):
         for ref in sorted(refs):served(base,'images/'+ref)
         served(base,'data/practice-bank-index.json')
         served(base,'data/pdf-practical-chemistry-chapter-manifest.json')
+        if verified:served(base,report['production_verification_fixture'])
     print('PASS Practical Chemistry: 192 IDs / 768 ordered choices / 192 keys, 3 banks, 35 PNGs; '+
-          ('40 served files byte-checked' if base else 'local files checked'))
+          (f'{40+int(verified)} served files byte-checked' if base else 'local files checked'))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--base-url');args=parser.parse_args()
     main(args.base_url)
