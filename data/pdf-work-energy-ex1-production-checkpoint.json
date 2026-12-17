@@ -1,0 +1,41 @@
+{
+  "scope": "Production checkpoint for reviewed Work/Energy Exercises II/III and Exercise I Q1–7, Q9–17, Q19–25; Q8, Q18, Q26–76 held",
+  "deployment": {
+    "provider": "Vercel",
+    "project_id": "prj_LGsRPQe8NHPiTdhI8e13WVQ3VMTQ",
+    "deployment_id": "dpl_DigqfSAiMFHkVs8N8xWg4obph71w",
+    "git_sha": "1f215d4af0656fbe1113edc1ad9ad4f559f5fcb3",
+    "git_ref": "main",
+    "target": "production",
+    "ready_state": "READY",
+    "ready_substate": "PROMOTED",
+    "assigned_domain": "edupulse.cc.cd"
+  },
+  "verified_chapter": {
+    "subject": "Physics",
+    "chapter": "Work, Energy and Power",
+    "question_count": 52,
+    "exercise_i_reviewed_printed_numbers": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25],
+    "exercise_i_held_printed_numbers": [8, 18, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76],
+    "bank_files": 5,
+    "figure_files": 8
+  },
+  "live_byte_check": {
+    "workflow": "verify-pdf-site.yml",
+    "run_id": 50133561566,
+    "head_sha": "1f215d4af0656fbe1113edc1ad9ad4f559f5fcb3",
+    "origin": "https://edupulse.cc.cd",
+    "conclusion": "success",
+    "verified_steps": ["Byte-compare every PDF bank and figure at the requested origin", "Byte-compare Work/Energy Exercises II and III banks and diagrams", "Byte-compare first seven Work/Energy Exercise I cards and figure", "Byte-compare Work/Energy Exercise I Q9–17 bank and two diagrams", "Byte-compare Work/Energy Exercise I Q19–25 bank"]
+  },
+  "live_browser_render_check": {
+    "workflow": "verify-pdf-all-render.yml",
+    "run_id": 50133939317,
+    "head_sha": "1f215d4af0656fbe1113edc1ad9ad4f559f5fcb3",
+    "origin": "https://edupulse.cc.cd",
+    "conclusion": "success",
+    "viewport_checks": ["desktop", "mobile"],
+    "verified_steps": ["Render all PDF questions at desktop and mobile sizes on production", "Render all 29 Work/Energy cards on production at desktop and mobile sizes", "Render first seven Work/Energy Exercise I cards on production at both viewports", "Render Work/Energy Exercise I Q9–17 on production at both viewports", "Render Work/Energy Exercise I Q19–25 on production at both viewports"]
+  },
+  "limitations": ["This checkpoint verifies served bytes and browser rendering at the specified deployment SHA; it is not a second independent scientific proof of all publisher keys.", "The 53 held Exercise I source questions were not published.", "An unrelated Vercel GitHub status check for a different project failed on PR #165; the assigned-domain production deployment and the two public-domain GitHub Actions runs above are the positive verification evidence."]
+}
