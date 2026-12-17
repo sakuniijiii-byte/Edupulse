@@ -23,6 +23,7 @@ from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
 from pdf_atomic_i_spectra_overrides import ATOMIC_I_SPECTRA, ATOMIC_I_LEVEL_DIAGRAMS, ATOMIC_I_SPECTRA_KEYS
 from pdf_atomic_i_quantum_symbols import ATOMIC_I_QUANTUM_SYMBOLS, ATOMIC_I_QUANTUM_KEYS
+from pdf_atomic_i_remaining import ATOMIC_I_REMAINING, ATOMIC_I_REMAINING_KEYS, ATOMIC_I_PRINTED_KEY_ROWS
 from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
 from pdf_atomic_ii_page12_overrides import ATOMIC_II_PAGE12, ATOMIC_II_PAGE12_PRINTED_KEYS
 from pdf_atomic_ii_page13_overrides import ATOMIC_II_PAGE13, ATOMIC_II_PAGE13_PRINTED_KEYS
@@ -1832,10 +1833,15 @@ def extract(path):
                 stem, source_options = ATOMIC_III_PAGE15[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 1:
-                atomic_override = (ATOMIC_I_SPECTRA.get(num)
+                assert keys[sec][num] == 'ABCD'[int(''.join(ATOMIC_I_PRINTED_KEY_ROWS)[num-1])-1]
+                atomic_override = (ATOMIC_I_REMAINING.get(num)
+                                   or ATOMIC_I_SPECTRA.get(num)
                                    or ATOMIC_I_QUANTUM_SYMBOLS.get(num)
                                    or ATOMIC_SOURCE_OVERRIDES.get(num)
                                    or ATOMIC_QUANTUM_OVERRIDES.get(num))
+                if num in ATOMIC_I_REMAINING_KEYS:
+                    assert pi + 1 == {6:2, 14:2, 15:3, 31:4, 51:5, 66:6, 108:9}[num]
+                    assert keys[sec][num] == ATOMIC_I_REMAINING_KEYS[num]
                 if num in ATOMIC_I_QUANTUM_KEYS:
                     assert pi + 1 == (7 if num == 90 else 8 if num < 107 else 9)
                     assert keys[sec][num] == ATOMIC_I_QUANTUM_KEYS[num]
