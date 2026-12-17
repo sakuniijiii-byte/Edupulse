@@ -11,6 +11,10 @@ on:
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-practical-*.py
+      - scripts/test-practical-*.mjs
+      - images/pdf-figures/chemistry-practical-*.png
+      - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
   push:
     branches: [main]
@@ -22,6 +26,10 @@ on:
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-practical-*.py
+      - scripts/test-practical-*.mjs
+      - images/pdf-figures/chemistry-practical-*.png
+      - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
 
 permissions:
