@@ -33,12 +33,19 @@ class WidgetTest(unittest.TestCase):
                                cwd=tmp, check=True, capture_output=True)
 
             manifest = ET.parse(app / "AndroidManifest.xml").getroot()
-            receivers = [r for r in manifest.iter("receiver")
-                         if r.get(ANDROID + "name") == "cc.edupulse.app.EduPulseDailyWidget"]
-            self.assertEqual(len(receivers), 1)
-            self.assertEqual(receivers[0].get(ANDROID + "exported"), "true")
-            self.assertEqual(receivers[0].find("meta-data").get(ANDROID + "resource"),
-                             "@xml/edupulse_daily_widget_info")
+            for name, info in [
+                ("EduPulseDailyWidget", "edupulse_daily_widget_info"),
+                ("EduPulseRoadmapWidget", "edupulse_roadmap_widget_info"),
+                ("EduPulseQuestionsWidget", "edupulse_questions_widget_info"),
+            ]:
+                receivers = [r for r in manifest.iter("receiver")
+                             if r.get(ANDROID + "name") == "cc.edupulse.app." + name]
+                self.assertEqual(len(receivers), 1)
+                self.assertEqual(receivers[0].get(ANDROID + "exported"), "true")
+                self.assertEqual(receivers[0].find("meta-data").get(ANDROID + "resource"),
+                                 "@xml/" + info)
+            activity = (app / "java/cc/edupulse/app/MainActivity.java").read_text()
+            self.assertIn("registerPlugin(WidgetBridge.class)", activity)
             self.assertEqual(len(list(manifest.iter("style"))), 0)
 
             merged = ET.parse(styles).getroot()
@@ -56,29 +63,37 @@ class WidgetTest(unittest.TestCase):
             self.check_layout(app)
 
     def check_layout(self, app):
-        layout = ET.parse(app / "res/layout/edupulse_daily_widget.xml").getroot()
-        self.assertEqual(layout.tag, "LinearLayout")
-        self.assertTrue(all(view.tag in ALLOWED_VIEWS for view in layout.iter()))
-        ids = {view.get(ANDROID + "id").removeprefix("@+id/")
-               for view in layout.iter() if view.get(ANDROID + "id")}
-        self.assertEqual(len(ids), sum(bool(view.get(ANDROID + "id")) for view in layout.iter()))
-        java = (app / "java/cc/edupulse/app/EduPulseDailyWidget.java").read_text()
-        for identifier in re.findall(r"R\.id\.(\w+)", java):
-            self.assertIn(identifier, ids)
-        for prefix in ["lecture", "day"]:
-            for i in range(1, 7) if prefix == "lecture" else range(7):
-                self.assertIn(f"{prefix}_{i}", ids)
         drawables = {f.stem for f in (app / "res/drawable").glob("*.xml")}
-        for drawable in re.findall(r"R\.drawable\.(\w+)", java):
-            self.assertIn(drawable, drawables)
-        for view in layout.iter():
-            for attr in [ANDROID + "background"]:
-                if view.get(attr, "").startswith("@drawable/"):
-                    self.assertIn(view.get(attr).split("/")[1], drawables)
-        info = ET.parse(app / "res/xml/edupulse_daily_widget_info.xml").getroot()
-        self.assertEqual(info.get(ANDROID + "initialLayout"), "@layout/edupulse_daily_widget")
-        self.assertEqual(info.get(ANDROID + "widgetCategory"), "home_screen")
-        self.assertLessEqual(int(info.get(ANDROID + "minHeight").removesuffix("dp")), 300)
+        ids = set()
+        for name in ["daily", "roadmap", "questions"]:
+            layout = ET.parse(app / f"res/layout/edupulse_{name}_widget.xml").getroot()
+            self.assertEqual(layout.tag, "LinearLayout")
+            self.assertTrue(all(view.tag in ALLOWED_VIEWS for view in layout.iter()))
+            local_ids = [view.get(ANDROID + "id").removeprefix("@+id/")
+                         for view in layout.iter() if view.get(ANDROID + "id")]
+            self.assertEqual(len(local_ids), len(set(local_ids)))
+            ids.update(local_ids)
+            for view in layout.iter():
+                if view.get(ANDROID + "background", "").startswith("@drawable/"):
+                    self.assertIn(view.get(ANDROID + "background").split("/")[1], drawables)
+            info = ET.parse(app / f"res/xml/edupulse_{name}_widget_info.xml").getroot()
+            self.assertEqual(info.get(ANDROID + "initialLayout"), f"@layout/edupulse_{name}_widget")
+            self.assertEqual(info.get(ANDROID + "widgetCategory"), "home_screen")
+            self.assertLessEqual(int(info.get(ANDROID + "minHeight").removesuffix("dp")), 300)
+        for i in range(1, 7):
+            self.assertIn(f"lecture_{i}", ids)
+        for java in (app / "java/cc/edupulse/app").glob("EduPulse*Widget.java"):
+            source = java.read_text()
+            for identifier in re.findall(r"R\.id\.(\w+)", source):
+                self.assertIn(identifier, ids)
+            for drawable in re.findall(r"R\.drawable\.(\w+)", source):
+                self.assertIn(drawable, drawables)
+        bridge = (app / "java/cc/edupulse/app/WidgetBridge.java").read_text()
+        self.assertIn('@CapacitorPlugin(name = "WidgetBridge")', bridge)
+        self.assertIn('completed > 25', bridge)
+        html = (ROOT / "index.html").read_text()
+        self.assertIn("syncRoadmapWidget();", html)
+        self.assertIn("cap.registerPlugin('WidgetBridge').setRoadmap", html)
 
 
 if __name__ == "__main__":

@@ -25427,6 +25427,20 @@ html body #bottom-nav{grid-template-columns:repeat(7,1fr)!important}
 
         const STORAGE_KEY = 'the_650_project_state_v1';
 
+        // Only the Android wrapper has this plugin. A read-only snapshot keeps
+        // the launcher in step with the in-app roadmap without duplicating it.
+        function syncRoadmapWidget() {
+            let cap;
+            try { cap = window.parent.Capacitor || window.Capacitor; } catch (_) { cap = window.Capacitor; }
+            if (!cap?.isNativePlatform?.() || !cap.isPluginAvailable?.('WidgetBridge')) return;
+            const next = TEST_SCHEDULE.find(t => !appState.testScores[t.id]?.completed);
+            const completed = TEST_SCHEDULE.length - TEST_SCHEDULE.filter(t => !appState.testScores[t.id]?.completed).length;
+            cap.registerPlugin('WidgetBridge').setRoadmap({
+                title: next?.title || '', completed,
+                readiness: next ? rmTotals([next]).pct : 100
+            }).catch(err => console.warn('Roadmap widget update failed:', err));
+        }
+
         function saveState() {
             try {
                 const payload = {
@@ -25442,6 +25456,7 @@ html body #bottom-nav{grid-template-columns:repeat(7,1fr)!important}
                     darkMode: document.documentElement.classList.contains('dark')
                 };
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                syncRoadmapWidget();
             } catch (err) {
                 console.warn('Unable to persist state to localStorage:', err);
             }
@@ -26417,6 +26432,7 @@ html body #bottom-nav{grid-template-columns:repeat(7,1fr)!important}
         // ==========================================
         window.onload = () => {
             loadState();
+            syncRoadmapWidget();
             updatePomoDisplay();
             renderStreakGrid();
             updateMetrics();
