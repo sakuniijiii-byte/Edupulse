@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Exercise I Q36–49 in the full 76-card overlay or locally published chapter.
+// Exercise I Q36–49 in the full 76-card overlay or locally published 102-card chapter.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +12,7 @@ const file='physics-work-energy-and-power-allen-pdf-work-energy-ex1z04.json';
 const bank=JSON.parse(fs.readFileSync(path.join(published?path.join(root,'data'):path.join(preview,'data'),file)));
 const items=bank.questions;assert.deepEqual(items.map(q=>q.no),[36,37,38,39,40,41,42,43,44,45,46,47,48,49]);
 const old=['ex1','ex1z01','ex1z02','ex1z03','ex2','ex3'].flatMap(x=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-work-energy-and-power-allen-pdf-work-energy-${x}.json`))).questions);
+const power=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z05.json'))).questions:[];
 const refs=[...new Set(items.flatMap(q=>[...q.img,...q.optionImages.flat()]))];assert.equal(refs.length,7);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8819':'http://127.0.0.1:8818');
@@ -35,12 +36,12 @@ try{
    return {raw:raw.length,normalized:qs.length,ids:qs.map(q=>q.id),count:idx.chapterCounts['Physics|Work, Energy and Power'],
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Work, Energy and Power'))};
   });
-  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[76,76,76]);assert.deepEqual(loaded.issues,[]);
-  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items].map(q=>q.id)));
+  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[published?102:76,published?102:76,published?102:76]);assert.deepEqual(loaded.issues,[]);
+  assert.deepEqual(new Set(loaded.ids),new Set([...old,...items,...power].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Work, Energy and Power',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Work, Energy and Power');});
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,76);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,published?102:76);
   let rendered=0;
   for(const item of items){
    const issue=await page.evaluate(item=>{
