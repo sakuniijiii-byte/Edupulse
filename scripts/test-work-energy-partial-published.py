@@ -12,7 +12,11 @@ def main(origin):
     data=ROOT/'data';index=json.loads((data/'practice-bank-index.json').read_text())
     manifest=json.loads((data/'pdf-work-energy-partial-chapter-manifest.json').read_text())
     audit=json.loads((data/'pdf-work-energy-partial-source-review.json').read_text())
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==manifest['chapter_counts']['Physics|Work, Energy and Power']==29
+    # This historical II/III manifest records its 29-card release; later Exercise I
+    # Q1–7 is counted by a separate manifest and guard.
+    assert manifest['chapter_counts']['Physics|Work, Energy and Power']==29
+    ex1_exists=(data/'pdf-work-energy-ex1-first-page-chapter-manifest.json').exists()
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(36 if ex1_exists else 29)
     assert manifest['source_sha256']==audit['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']
@@ -49,7 +53,7 @@ def main(origin):
         raw=(ROOT/'images'/ref).read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==digest
         if origin:served(origin,'images/'+ref,raw)
-    print('PASS: Work/Energy Exercises II/III 29 cards, 116 choices, 29 printed keys, 5 crops; 76 Exercise I held'+
+    print('PASS: historical Work/Energy Exercises II/III 29 cards, 116 choices, 29 printed keys, 5 crops; 76 Exercise I held at that release'+
           ('; seven served assets byte-matched at '+origin if origin else ''))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--base-url')
