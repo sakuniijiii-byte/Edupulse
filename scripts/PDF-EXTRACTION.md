@@ -1,5 +1,13 @@
 # Exercise PDF extraction
 
+## Reconciled question-level source-review coverage
+
+**2,642/2,642 distinct question IDs have documented printed-page source reviews across 19 PDFs / 57 exercises; zero question IDs remain without a documented exercise review.** Rebuild the auditable exercise registry in `data/pdf-source-review-coverage.json` with `python3 scripts/reconcile-pdf-source-review.py --write`; verify it is current with `--check`. Each entry identifies its source PDF, exercise, inclusive reviewed range, review-record locations, published bank and source-backed regression scripts. The checker constructs distinct `(source PDF, exercise, question number)` identities, checks source/bank row alignment and rejects missing or duplicated exercise identities. Earlier chronological milestones below are **historical running tallies, not the reconciled count**.
+
+The former 2,602/2,642 reviewed and “40 remaining” claim cannot be used as a distinct-ID count: the other 56 exercises contribute 2,510 IDs, and the earlier targeted Atomic I fixtures pin only 68 distinct IDs, for **2,578** documented IDs before the whole Atomic I review. That review contributes 64 new IDs, not 64 more than 2,602. The historical figure exceeds the supported prior ID count by **24**; the precise origin of those 24 tally entries is unknown, so they must not be labelled as individually identified duplicate questions. Re-reviewing the previously pinned 68 Atomic I IDs does not increase the numerator. In particular, the older Alcohols III 16-question re-check and Coordination I p.3 re-check are not extra exercises.
+
+**Scope:** This is documented *question-level* source comparison, not an independent proof of every chemical/mathematical answer, every glyph or every figure crop. The existing extraction QA flags for complete mathematical proofing and crop certification remain `false`; OCR, loader, build, and browser checks do not replace source review. Preview deployment and production publication are separate from this coverage accounting.
+
 Inputs: the 19 attached Allen exercise PDFs (not committed). Place them in one directory with their original filenames. The output is 57 exercise JSON files in `data/` and non-empty, flat figure ZIPs in `images/`. Question numbering restarts per exercise, so each exercise gets a separate ZIP. The full per-image OCR record is `data/pdf-figure-ocr-audit.json` and the summary is `data/pdf-extraction-qa-report.json`.
 
 ```sh
