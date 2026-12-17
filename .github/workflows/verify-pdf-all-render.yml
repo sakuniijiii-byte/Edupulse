@@ -35,6 +35,11 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           CIRCULAR_EX1_PUBLISHED: '1'
         run: node scripts/test-circular-ex1-preview.mjs
+      - name: Render all 29 Work/Energy cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          WORK_ENERGY_PUBLISHED: '1'
+        run: node scripts/test-work-energy-partial-preview.mjs
       - name: Render every Hydrocarbons card on production at desktop and mobile sizes
         env:
           SITE_ORIGIN: https://edupulse.cc.cd
