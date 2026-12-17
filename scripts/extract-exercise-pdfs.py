@@ -157,6 +157,8 @@ from pdf_coordination_i_page2_overrides import (COORDINATION_I_PAGE2_KEYS, COORD
 from pdf_coordination_i_page4_overrides import (COORDINATION_I_PAGE4_KEYS, COORDINATION_I_PAGE4_STEMS, COORDINATION_I_PAGE4_OPTIONS)
 from pdf_coordination_i_page5_overrides import (COORDINATION_I_PAGE5_KEYS, COORDINATION_I_PAGE5_STEMS, COORDINATION_I_PAGE5_OPTIONS)
 from pdf_coordination_i_page6_overrides import (COORDINATION_I_PAGE6_KEYS, COORDINATION_I_Q69_DIAGRAM, COORDINATION_I_PAGE6_STEMS, COORDINATION_I_PAGE6_OPTIONS)
+from pdf_coordination_i_page7_overrides import (COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS)
+from pdf_coordination_i_page8_overrides import (COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1696,6 +1698,14 @@ def extract(path):
                 assert 60 <= num <= 73 and keys[sec][num] == COORDINATION_I_PAGE6_KEYS[num-60]
                 stem = COORDINATION_I_PAGE6_STEMS.get(num, stem)
                 opts.update(COORDINATION_I_PAGE6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 in (7, 8):
+                if pi + 1 == 7:
+                    start, printed, stems, options = 74, COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS
+                else:
+                    start, printed, stems, options = 87, COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
