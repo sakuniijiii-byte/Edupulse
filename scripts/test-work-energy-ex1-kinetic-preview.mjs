@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check seven Exercise I cards within the full 52-card Work/Energy chapter.
+// Check seven Exercise I cards within the full published Work/Energy chapter.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +14,8 @@ const items=bank.questions;assert.deepEqual(items.map(q=>q.no),[19,20,21,22,23,2
 const first=JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1.json'))).questions;
 const middle=JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z01.json'))).questions;
 const old=[2,3].flatMap(ex=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-work-energy-and-power-allen-pdf-work-energy-ex${ex}.json`))).questions);
+const graphs=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z03.json'))).questions:[];
+const expectedCount=published?62:52;
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8815':'http://127.0.0.1:8814');
 const report={origin,status:published?'Published local origin; production not verified':'UNPUBLISHED overlay; production not verified',viewports:[],errors:[]};
@@ -32,13 +34,13 @@ try{
    return {raw:raw.length,normalized:qs.length,ids:qs.map(q=>q.id),count:idx.chapterCounts['Physics|Work, Energy and Power'],
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Work, Energy and Power'))};
   });
-  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[52,52,52]);assert.deepEqual(loaded.issues,[]);
+  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],[expectedCount,expectedCount,expectedCount]);assert.deepEqual(loaded.issues,[]);
   assert(items.every(q=>q.img.length===0&&q.optionImages.every(refs=>refs.length===0)));
-  assert.deepEqual(new Set(loaded.ids),new Set([...first,...middle,...items,...old].map(q=>q.id)));
+  assert.deepEqual(new Set(loaded.ids),new Set([...first,...middle,...items,...graphs,...old].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Work, Energy and Power',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Work, Energy and Power');});
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,52);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,expectedCount);
   let rendered=0;
   for(const item of items){
    const issue=await page.evaluate(item=>{
