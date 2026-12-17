@@ -25,6 +25,11 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           HYDRO_PUBLISHED: '1'
         run: node scripts/test-hydrocarbons-preview.mjs
+      - name: Render every Biomolecules card on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          BIOMOL_PUBLISHED: '1'
+        run: node scripts/test-biomolecules-preview.mjs
       - name: Keep the complete render audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -39,5 +44,13 @@ jobs:
         with:
           name: hydrocarbons-practice-audit
           path: .cache/hydrocarbons-preview/published-*
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Keep Biomolecules desktop/mobile card audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biomolecules-practice-audit
+          path: .cache/biomolecules-preview/published-*
           if-no-files-found: warn
           retention-days: 14

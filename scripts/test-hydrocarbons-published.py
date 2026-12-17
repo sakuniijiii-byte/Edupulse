@@ -34,7 +34,7 @@ def main(base):
     assert m['total_questions']==151 and m['total_figures']==236
     assert m['desktop_mobile_preview_passed'] is True
     assert catalog['chapterCounts']['Chemistry|Hydrocarbons']==151
-    assert set(m['bank_files'])<=set(catalog['files']) and len(catalog['files'])==160
+    assert set(m['bank_files'])<=set(catalog['files']) and len(catalog['files'])==163
     seen=set();refs=set();panels=0;stem_panels=0;option_panels=0
     for ex,count in enumerate((71,47,33),1):
         file=f'chemistry-hydrocarbons-allen-pdf-hydrocarbons-ex{ex}.json'

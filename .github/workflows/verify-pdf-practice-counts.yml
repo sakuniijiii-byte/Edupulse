@@ -46,3 +46,7 @@ jobs:
         run: python3 scripts/test-hydrocarbons-published.py
       - name: Render all Hydrocarbons TeX expressions using bundled KaTeX
         run: node scripts/test-hydrocarbons-math.mjs
+      - name: Verify Biomolecules source-locked banks, figures and TeX
+        run: |
+          python3 scripts/test-biomolecules-published.py
+          node scripts/test-biomolecules-math.mjs
