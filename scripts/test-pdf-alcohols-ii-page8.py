@@ -39,5 +39,5 @@ with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']
         'Q8_fig5.png':'5958536dd3e417d66b85d05d33b9d67cc0527b960cdd0358303b2e3ae02f7221',
     }.items():assert hashlib.sha256(arc.read(name)).hexdigest()==digest,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
 print('PASS Alcohols II p.8 Q8–12, printed key and five complete peroxide/reaction crops')

@@ -33,5 +33,5 @@ for n,digest in rows.items():
  assert [b['q'],*b['o']]==text and not q['figures'] and not q['option_figures'] and b['img']==[]
  assert b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
 print('PASS p-Block I p.2: fifteen printed rows, full answer grid and chemical subscripts')

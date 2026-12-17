@@ -175,6 +175,7 @@ from pdf_reaction_i_page5_overrides import (REACTION_I_PAGE5_KEYS, REACTION_I_PA
 from pdf_reaction_i_page6_overrides import (REACTION_I_PAGE6_KEYS, REACTION_I_PAGE6_STEMS, REACTION_I_PAGE6_OPTIONS, REACTION_I_PAGE6_PANELS)
 from pdf_reaction_i_page7_overrides import (REACTION_I_PRINTED_KEY, REACTION_I_PAGE7_KEYS, REACTION_I_PAGE7_STEMS, REACTION_I_PAGE7_OPTIONS, REACTION_I_PAGE7_PANELS)
 from pdf_reaction_ii_pages8_9_overrides import (REACTION_II_PAGE8_9_KEYS, REACTION_II_PAGE8_9_STEMS, REACTION_II_PAGE8_9_OPTIONS, REACTION_II_PAGE8_9_PANELS)
+from pdf_reaction_ii_pages10_12_overrides import (REACTION_II_PAGE10_12_KEYS, REACTION_II_PAGE10_12_STEMS, REACTION_II_PAGE10_12_OPTIONS, REACTION_II_PAGE10_12_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1763,6 +1764,10 @@ def extract(path):
                 assert 1 <= num <= 14 and keys[sec][num] == REACTION_II_PAGE8_9_KEYS[num-1]
                 stem = REACTION_II_PAGE8_9_STEMS.get(num, stem)
                 opts.update(REACTION_II_PAGE8_9_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and 10 <= pi + 1 <= 12:
+                assert 15 <= num <= 30 and keys[sec][num] == REACTION_II_PAGE10_12_KEYS[num-15]
+                stem = REACTION_II_PAGE10_12_STEMS.get(num, stem)
+                opts.update(REACTION_II_PAGE10_12_OPTIONS.get(num, {}))
             if slug == 'chemistry-coordination-compounds' and sec == 3 and 13 <= pi + 1 <= 18:
                 assert keys[sec][num] == COORDINATION_III_PRINTED_KEY[num-1]
                 page_overrides = {
@@ -2346,6 +2351,8 @@ def extract(path):
                 regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE7_PANELS[num]]
             if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE8_9_PANELS:
                 regions = [pymupdf.Rect(bounds) for bounds in REACTION_II_PAGE8_9_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE10_12_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_II_PAGE10_12_PANELS[num]]
             if (slug, sec, num) == ('chemistry-reaction-mechanism', 1, 18):
                 # The sole vertical Cl bond is now faithfully typeset in choice A.
                 regions = []
@@ -2741,6 +2748,10 @@ def extract(path):
                 assert len(figure_names) == len(REACTION_II_PAGE8_9_PANELS[num])
                 option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
                                   if num in (1,12) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE10_12_PANELS:
+                assert len(figure_names) == len(REACTION_II_PAGE10_12_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (20,23,24,26) else {})
             if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE10_PANELS:
                 assert len(figure_names) == 1
                 option_figures = {}  # source drawing precedes the text-only choices

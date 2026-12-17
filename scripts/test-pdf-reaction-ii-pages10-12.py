@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Printed Reaction Mechanism Exercise II pp.10–12, complete key and Practice."""
+import hashlib,json,sys
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'scripts'))
+from pdf_reaction_ii_pages8_9_overrides import REACTION_II_PAGE8_9_KEYS
+from pdf_reaction_ii_pages10_12_overrides import REACTION_II_PAGE10_12_KEYS,REACTION_II_PAGE10_12_PANELS
+ROWS={15: '083cb12d72a820a4b80332b651bdf77dc668b47b6e0f28c4c318cb63ae7b137b', 16: '607c6d276956e3c541ffe974dd69f70fb33a1d65420db22d3053ae963442a5df', 17: '0223d6748afdd92fd7abb9bc489c54a30a68879e30c4b40de8a4343c1e1e5e8f', 18: 'e9da8c9367640d7175bbe2cf9b066da6e8aef3327d439f556d99da6c2041c07c', 19: 'c8d80f6ea556642f2d7abe3ee6266ffb94abaa4937315f89f4195c894e305cf1', 20: 'bb37883244a29e2355f36fad2bbc9e401eb4fd9f86a4f0c86671a2287cac6bfc', 21: '54aacf7817584feb37324ac79c49c04f0a66cc59ac6ab43b8123a35792874ba2', 22: 'b1d4128fccb689ed1b3cb4920d93861c743636acf30591d2c176557bdc874652', 23: 'ffed5c559d6b2abf7dd87f04a5063789e447786f334f76668db934bd92f38c5b', 24: 'bc61016e7c327fc74e960a369df1e540819222baef1fd270b92e58f8c61850fe', 25: 'ece25fbef1d0bdc8038bb11e156dd10c2c3ae59ef9f74560f6fae5f2a8dd9d0b', 26: '3380e744bfb5307accc6a9f44a1812aa90a9762e8c2d199b786f2794f51cca14', 27: 'ac7aae514caa74470baaf8cbf8995ee3a92758b9a1664c47e452e2e336064725', 28: 'be3d1d9d6ffb33f778dd73187e497fde5cdfba8e4f84f338f753d89b2766d442', 29: 'd034bd198b3419868c3a0ce1823c3aad7e088933cdd8707471aecac1655d79de', 30: '105b0f33795154ab1e91b52bb82fbcce39a6196dbf2ea0d800cb74ac4e66b03f'}
+FIGURES={'chemistry-reaction-mechanism-ex2-Q20_fig1.png': '27b1366db1b15acd192752bffeda0e64fdbccc92bef0b67dafeadda3325f8877', 'chemistry-reaction-mechanism-ex2-Q20_fig2.png': '259d5bcbe8a40b00a5eebca04b2047854a7e34f15f2c869d49f04d82468162ca', 'chemistry-reaction-mechanism-ex2-Q20_fig3.png': 'a451869d60764e5436e808b50c11a0cbf7b26ddc32d5e6de43b3a6213d21369d', 'chemistry-reaction-mechanism-ex2-Q20_fig4.png': '408f057bc8e3a4be3a5ca0b26a2297436366a40eceb41d73ac3a267059bb535c', 'chemistry-reaction-mechanism-ex2-Q22_fig1.png': '25cf204ac5de357d736a7a51a089249a7f74657b2c9a52adf818fae03578925d', 'chemistry-reaction-mechanism-ex2-Q23_fig1.png': 'a7f4dc749fbb695dae5d7d075d6ade4665950852b4535189d7919b763355698a', 'chemistry-reaction-mechanism-ex2-Q23_fig2.png': 'b78299ab379fef413621053aa77a02401866f941542485810e2528688d2e5c80', 'chemistry-reaction-mechanism-ex2-Q23_fig3.png': 'dbe8815ab9b6bd4089059f9a58b8422df5fc182b0aadc890b876b05258601318', 'chemistry-reaction-mechanism-ex2-Q23_fig4.png': 'a46da40c1cc03f25fdd854e57b4085afe92ba65eb8327b1902b0ae61fa570ac9', 'chemistry-reaction-mechanism-ex2-Q24_fig4.png': '651b62905132053176968829dcbc8f6801aad1dfa38c7ddd3348619b94a75925', 'chemistry-reaction-mechanism-ex2-Q24_fig1.png': '706ea201ac4ebd0f1cea8180870ec81e8504a05a15b11adbd813812f97e9cf87', 'chemistry-reaction-mechanism-ex2-Q24_fig2.png': 'f414047003dfd644d487e923b001386157226f10d7a6b4e31d96e2ab71bac3e4', 'chemistry-reaction-mechanism-ex2-Q24_fig3.png': '8dd8ed508c308d747eca0e178eb777fa3b10d62815ff4b5cf6f1ae90cdd1c915', 'chemistry-reaction-mechanism-ex2-Q26_fig1.png': 'b26c1d2baa741b135a6b3fdd9018e1d5a689c52018fe110e9d43c2433c1452fc', 'chemistry-reaction-mechanism-ex2-Q26_fig2.png': '44d2477c9b5a22199df48b13844ec7266a84ee85652d976d506e884d9eed1980', 'chemistry-reaction-mechanism-ex2-Q26_fig3.png': '0747099a8f4de40053600bc61f9ea84bedea095122d288cd9d709e2f634bb9fd', 'chemistry-reaction-mechanism-ex2-Q26_fig4.png': '21f3e87cb358e10f4efe77a97544bc39216cdca089483cba2cf3f0fe639a2f96', 'chemistry-reaction-mechanism-ex2-Q27_fig1.png': 'dfd5da86b9f8e199e46754832468a9563d58bf5b76b08e14d57def1d36896e68', 'chemistry-reaction-mechanism-ex2-Q27_fig2.png': '012ddc8080c12c0cfc97f760f0c1af73775f3fb6ad65d2344c1590e25899ee4b', 'chemistry-reaction-mechanism-ex2-Q27_fig3.png': '18173ed480a5e7e58abb08dc2668d34ba6fa726bc5ff14aaee99d2e2255660fe', 'chemistry-reaction-mechanism-ex2-Q27_fig4.png': '1af18842ba5cee6e69c047dbd2fd6abf1f387c52d6e089c99308dcf707a8f637', 'chemistry-reaction-mechanism-ex2-Q28_fig1.png': 'a529b354a45d56bf1c2d8c981a8e158ea059ae1c2bdc96f51207eb1456c98156', 'chemistry-reaction-mechanism-ex2-Q29_fig1.png': '2416056f2f0dec3cc816bb5d5b470d43a86600930372c47e1d155e0e5abd6091', 'chemistry-reaction-mechanism-ex2-Q29_fig2.png': '3a31ad03bb3a0f1d5cb178b1825d3661ab63451170c61eeb4dc61b2f8391336e', 'chemistry-reaction-mechanism-ex2-Q29_fig3.png': '3c9bb2e6a2aed41e2e5412645342b5628159bce17ab05b7a05f6f05ac4b506f6', 'chemistry-reaction-mechanism-ex2-Q29_fig4.png': 'cabbed962586f96064d3eba2c8d4b6d3ea77facfb744a7bc0397773a45b84c36'}
+q=json.loads((R/'data/chemistry-reaction-mechanism-ex2.json').read_text())['questions']
+b=json.loads((R/'data/chemistry-general-organic-chemistry-allen-pdf-reaction-mechanism-ex2.json').read_text())['questions']
+assert len(q)==len(b)==30 and ''.join(x['correct_answer'] for x in q)==REACTION_II_PAGE8_9_KEYS+REACTION_II_PAGE10_12_KEYS
+for n,digest in ROWS.items():
+ x,y=q[n-1],b[n-1];page=10 if n<=22 else 11 if n<=28 else 12
+ text=[x['question_text'],*[x['options'][c] for c in 'ABCD']]
+ assert hashlib.sha256(json.dumps(text,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==digest,n
+ assert (x['question_number'],x['page'],x['correct_answer'])==(n,page,REACTION_II_PAGE10_12_KEYS[n-15])
+ assert (y['no'],y['sourcePage'],y['a'],y['acceptedCorrect'])==(n,page,'ABCD'.index(x['correct_answer'])+1,['ABCD'.index(x['correct_answer'])])
+ assert [y['q'],*y['o']]==text
+ if n in REACTION_II_PAGE10_12_PANELS:assert len(x['figures'] or [])==len(REACTION_II_PAGE10_12_PANELS[n])
+ if n in (17,28):assert not x['option_figures'] and len(y['img'])==(1 if n==28 else 0)
+ if n in (20,23,24,26,27):assert x['option_figures']=={c:[f'Q{n}_fig{i}.png'] for i,c in enumerate('ABCD',1)}
+ if n==29:assert x['option_figures']=={c:[f'Q29_fig{i}.png'] for c,i in zip('ABCD',(2,1,3,4))}
+ for i,c in enumerate('ABCD'):
+  refs=(x['option_figures'] or {}).get(c,[])
+  assert len(y['optionImages'][i])==len(refs)
+  assert all(Path(f).name.endswith('-'+ref) for f,ref in zip(y['optionImages'][i],refs))
+for filename,digest in FIGURES.items():
+ assert hashlib.sha256((R/'images/pdf-figures'/filename).read_bytes()).hexdigest()==digest,filename
+m=json.loads((R/'data/pdf-site-manifest.json').read_text())
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
+print('PASS Reaction Mechanism II pp.10–12: 16 print-reviewed rows, complete 30-key grid')

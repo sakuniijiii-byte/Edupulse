@@ -44,5 +44,5 @@ with zipfile.ZipFile(ROOT/'images/chemistry-purification-and-analysis-ex2-figure
     assert hashlib.sha256(data).hexdigest()=='95af3445167b36ced85957d43028336d092fc7b70afe64e0385b0af7970dc5ee'
     with Image.open(ROOT/'images/pdf-figures/chemistry-purification-and-analysis-ex2-Q6_fig4.png') as image:assert image.size==(407,170)
 manifest=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (manifest['questions'],manifest['figures'],manifest['figures_assigned_to_answer_choices'])==(2642,695,503)
+assert (manifest['questions'],manifest['figures'],manifest['figures_assigned_to_answer_choices'])==(2642,687,503)
 print('PASS Purification I–III PDF pp.2–5 all 33 keys/choices and complete azobenzene crop')

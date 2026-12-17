@@ -38,5 +38,5 @@ for n,digest in rows.items():
  else:assert not q['figures'] and b['img']==[]
  assert b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,687,503)
 print('PASS Coordination Compounds I p.6: fourteen printed rows and octahedral diagram and complete key grid')

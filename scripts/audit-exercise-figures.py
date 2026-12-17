@@ -50,6 +50,11 @@ REVIEWED = {
     **{('chemistry-reaction-mechanism-ex2', f'Q{q}_fig1.png'):
        'Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.'
        for q in (2,3,4,6,9,10,13)},
+    **{('chemistry-reaction-mechanism-ex2', f'Q{q}_fig{i}.png'):
+       'Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.'
+       for q in (20,23,24,26) for i in range(1,5)},
+    ('chemistry-reaction-mechanism-ex2','Q28_fig1.png'):
+       'Printed p.11 Q28: all seven (i)–(vii) aromaticity structures and charges form one stem panel, not individual answer choices.',
     ('physics-basic-mathematics-and-vectors-ex1', 'Q14_fig1.png'):
         'Physics PDF p.3 Q14: inspected complete input→double/add three→square-root→output function-machine diagram. The OCR words are the printed box labels, not leaked choice text.',
     ('chemistry-amines-ex3', 'Q3_fig1.png'):
