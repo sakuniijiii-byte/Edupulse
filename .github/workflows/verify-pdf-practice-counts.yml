@@ -23,6 +23,7 @@ on:
       - scripts/test-work-energy-ex1-graphs-published.py
       - scripts/test-work-energy-ex1-conservative-published.py
       - scripts/test-work-energy-ex1-power-published.py
+      - scripts/test-work-energy-ex1-dashed-interval-published.py
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
@@ -70,6 +71,7 @@ on:
       - scripts/test-work-energy-ex1-graphs-published.py
       - scripts/test-work-energy-ex1-conservative-published.py
       - scripts/test-work-energy-ex1-power-published.py
+      - scripts/test-work-energy-ex1-dashed-interval-published.py
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
@@ -138,6 +140,8 @@ jobs:
         run: python3 scripts/test-work-energy-ex1-conservative-published.py
       - name: Verify Work/Energy Exercise I Q50–51/Q53–76 keys, diagrams and Q52 hold
         run: python3 scripts/test-work-energy-ex1-power-published.py
+      - name: Verify Work/Energy Exercise I Q18 key, dashed-force graph and held cells
+        run: python3 scripts/test-work-energy-ex1-dashed-interval-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
