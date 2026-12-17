@@ -36,7 +36,10 @@ def main():
     if SOURCE.exists():assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==source_hash
     assert review['scope']=={'rows':192,'ordered_choice_slots':768,'printed_keys':192,'distinct_figures':35}
     assert chapter['final_published_rows_independently_compared_to_print'] is True
-    assert chapter['production_verified'] is False  # independent deployment gate
+    # A later, separately recorded production check does not replace print QA.
+    if chapter['production_verified']:
+        assert chapter['production_verification_fixture']=='data/pdf-practical-chemistry-production-verification.json'
+        assert (ROOT/chapter['production_verification_fixture']).is_file()
     keys=runpy.run_path(str(ROOT/'scripts/test-practical-chemistry-source-keys.py'))['PRINTED']
     rows={};figures={};choices=0
     for section,prefix,count,pages in SECTIONS:
@@ -62,6 +65,6 @@ def main():
     assert len(rows)==192 and choices==768 and len(figures)==35
     assert review['published_row_sha256']==rows, 'Final bank changed: re-compare changed rows to printed pages before updating fixture.'
     assert review['published_figure_sha256']==figures, 'Panel changed: re-compare its exact printed slot before updating fixture.'
-    print('PASS second print-review fixture: 192 rows, 768 ordered choices, 192 printed keys, 35 panel bytes locked; production not verified')
+    print('PASS second print-review fixture: 192 rows, 768 ordered choices, 192 printed keys, 35 panel bytes locked; production evidence separate')
 
 if __name__=='__main__':main()
