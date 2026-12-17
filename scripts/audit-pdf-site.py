@@ -131,7 +131,18 @@ def audit(base_url=None):
         totals.update(chapter)
     actual_banks = {p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
-    assert actual_banks == seen_banks and actual_images == seen_images
+    # The independently reviewed Hydrocarbons chapter is audited against its
+    # own source ledger by test-hydrocarbons-published.py, not these 19 raw ZIPs.
+    reviewed_manifest = DATA / 'pdf-hydrocarbons-chapter-manifest.json'
+    reviewed_banks, reviewed_images = set(), set()
+    if reviewed_manifest.exists():
+        reviewed_banks = set(json.loads(reviewed_manifest.read_text())['bank_files'])
+        for filename in reviewed_banks:
+            for q in json.loads((DATA / filename).read_text())['questions']:
+                reviewed_images.update(q['img'])
+                reviewed_images.update(ref for group in q['optionImages'] for ref in group)
+        assert len(reviewed_banks) == 3 and len(reviewed_images) == 236
+    assert actual_banks == seen_banks | reviewed_banks and actual_images == seen_images | reviewed_images
     assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 686)
     assert len(per_chapter) == 17
     result = {'scope': '19 PDF source documents / 17 site chapters',

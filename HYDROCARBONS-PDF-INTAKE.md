@@ -1,24 +1,14 @@
-# Hydrocarbons PDF — intake and release hold
+# Hydrocarbons PDF — intake, review and publication
 
-**Status: partial source review; NOT published, NOT chapter-complete.** The automated draft is deliberately kept under ignored `.cache/pdf-drafts/chemistry-hydrocarbons/`; it is not a Practice bank. PDF pages 2–3 (Exercise I Q1–23) now have local source-reviewed records; the remaining **128 questions** still need question-by-question source comparison. No chapter preview has been performed because the whole chapter and figures are not ready. Do not publish the draft or count its questions as live.
+**Status (local branch): source reviewed 151/151; locally published as three Practice banks; production NOT verified.** See `data/pdf-hydrocarbons-chapter-manifest.json` for the independently reviewed chapter and `data/pdf-hydrocarbons-source-review.json` for the question-by-question source ledger. The prior 19-PDF `data/pdf-site-manifest.json` and `data/pdf-site-audit.json` retain their **legacy-only** scope; they are not an aggregate including this chapter. The raw automated draft under ignored `.cache/pdf-drafts/chemistry-hydrocarbons/` is not a publication source.
 
 ## Source inventory
 
-- Original attachment: `EXERCISE - HYDROCARBON.pdf`; working copy: ignored `source-pdfs/EXERCISE - HYDROCARBON.pdf` (retained locally outside Git).
+- Original attachment: `EXERCISE - HYDROCARBON.pdf`; retained locally at Git-ignored `source-pdfs/EXERCISE - HYDROCARBON.pdf` (not committed).
 - SHA-256: `d58bbc266964e7a4c129173446c421cd5f972c56178c994870e5be052f88a9d6`.
-- 21 PDF pages, cover at PDF page 1; question pages 2–21 correspond to printed pages 136–155. Text layer plus bitmap and vector chemical structures; two-column layout. The printed key grids are on PDF pages 9, 16 and 21, respectively.
-- Chemistry → Hydrocarbons (the Practice chapter currently exists but the PDF is not yet published there).
-
-| Exercise | PDF question pages | Printed pages | Printed numbered questions | Key-grid page | Automated candidate crops (unreviewed) |
-| --- | --- | --- | ---: | ---: | ---: |
-| I, Conceptual | 2–9 | 136–143 | 1–71 | 9 (143) | 65 |
-| II, Previous Year | 10–16 | 144–150 | 1–47 | 16 (150) | 81 |
-| III, Analytical | 17–21 | 151–155 | 1–33 | 21 (155) | 81 |
-| **Total** | | | **151** | **151 machine-read key cells** | **227 candidate crops** |
-
-The three 1-based question sequences and draft counts were checked automatically against page regions. **All 151 printed answer-key cells were then read independently from rendered PDF pages 9/16/21 and compared with the PDF text layer and unpublished draft** using `.venv/bin/python scripts/test-hydrocarbons-source-keys.py` (pass). This is a key-grid check, **not** a question-by-question source proofread or a certification of crop completeness/placement. The 227 crops are raw *candidates*, not the count of correct or distinct published figures. PDF pp.2–3 / Exercise I Q1–23 have separate local review records at `.cache/pdf-reviews/chemistry-hydrocarbons/ex1-page{2,3}/reviewed-questions.json`, regenerable with the two `scripts/pdf_hydrocarbons_page*_review.py` scripts. Ten corrected stem/option panels on those pages were compared against print; all other candidate crops remain unreviewed.
-
-Per-page extracted question ranges (PDF page → printed page → exercise and IDs):
+- 21 PDF pages: cover p.1; Exercise I Q1–71 on pp.2–9; Exercise II Q1–47 on pp.10–16; Exercise III Q1–33 on pp.17–21. Printed page = PDF page + 134. Printed key grids: PDF pp.9, 16, 21.
+- Draft: 151 numbered candidates, 151 extracted key cells, **227 unverified candidate crops** (65/81/81). Independent transcription of all 151 printed key cells agrees with the draft and review ledger (`scripts/test-hydrocarbons-source-keys.py`). This alone does not establish fidelity of question text or structures.
+- Reviewed: all 151 source question IDs, choices and keys in twenty `scripts/pdf_hydrocarbons_page*_review.py` files, aggregated by `scripts/generate-hydrocarbons-source-review.py`. **236** final source-aligned PNG panels (61 stem, 175 option) were prepared at 300 DPI; all are SHA-256 pinned in the ledger and bound to their precise Practice slot.
 
 | PDF/print | Exercise | IDs | PDF/print | Exercise | IDs |
 | --- | --- | --- | --- | --- | --- |
@@ -33,21 +23,24 @@ Per-page extracted question ranges (PDF page → printed page → exercise and I
 | 18/152 | III | 6–14 | 19/153 | III | 15–22 |
 | 20/154 | III | 23–30 | 21/155 | III | 31–33 |
 
-## Confirmed draft blockers (examples, not an exhaustive question audit)
+## Confirmed draft mistakes and prevention
 
-Comparison of rendered printed pages with the **unpublished draft** immediately found source-fidelity problems. These are problems with the preliminary extraction, **not** evidence that the printed PDF is wrong:
+These are defects in the **unpublished automated extraction**, not errors in the printed PDF. This list documents confirmed examples, not a claim that every other draft question was flawless.
 
-- Exercise I Q7 (PDF p.2 / printed p.136): printed cyclopentanone → cyclopentane structures disappear from the **raw** draft stem; the local p.2 review now retains the complete printed conversion as a checked stem panel. This correction is **not yet published**.
-- Exercise I Q70–71 (PDF p.9 / printed p.143): Q70's draft repeats the question number inside the stem and lacks a faithful whole reaction; Q71 has misplaced structure labels and partial option text, despite candidate crops.
-- Exercise II Q1 (PDF p.10 / printed p.144): the printed stem and four *pairs* of distinct brominated aromatic structures are not faithfully represented by the extracted text; the draft splits each paired option across multiple unverified image fragments.
-- Exercise III Q2 and Q4–5 (PDF p.17 / printed p.151): draft text carries stray reagent/structure fragments into neighbouring fields; Q4's four complete aromatic-order options and Q5's ester/NO₂ structures require source-aligned, separately checked full panels.
-- Additional image-only-option candidates occur in all three exercises; merely obtaining four option slots and a parsed key does not show that the correct images are attached to them. Exercise I Q23 now has four separately source-compared option panels in the local review; the **remaining unreviewed questions and candidate crops** still need stem/choice/placement checking.
+| Draft issue | Source-backed correction | Prevention gate for later PDFs |
+| --- | --- | --- |
+| I Q7 omitted the cyclopentanone → cyclopentane graphic | Reviewed full stem panel, PDF p.2 | Compare every graphic-containing stem with rendered print, including vector paths; zero missing-panel tolerance. |
+| I Q70 repeated its number and lost part of the reaction; Q71 displaced structure labels and option text | Complete print-aligned p.9 stem and choice records | Check each ID boundary, page transition and text/graphic adjacency; inspect final card. |
+| II Q1 split each brominated-aromatic structure pair into fragments | Complete stem and four separately assigned compound-pair choices from p.10 | Verify each image-only answer is *one whole, correctly lettered* answer; check rendered choice A–D individually. |
+| III Q2 and Q4–5 mixed neighbouring reagents/structures into text fields | Source-aligned p.17 transcriptions and whole diagrams, including four separate Q4 choices | Audit two-column reading order and next-question boundaries, then visually compare each final crop and its card. |
+| Overlapping/clipped candidate crops and potentially ambiguous option assignment on pp.7, 14, 15 and 17 | Refined bounds, reviewed named p.7 Q52/Q59 stems; p.14 Q36 A–D; p.15 Q40 C/D; p.17 Q3 C/D individually | Inspect individually named PNGs, not only montages or parallel-image displays; record crop SHA and exact stem/choice slot. |
 
-## Required before publication
+The general mistake ledger and updated reusable master prompt live in `PDF-Mistakes-and-Prevention.md` and `Enhanced PDF Extraction & Figure Cropping Master Prompt.md`; `AGENTS.md` requires a desktop/mobile local Practice review for every subsequent chapter.
 
-1. Correct the draft question by question against rendered PDF pages and all three printed key grids; keep stable `(EXERCISE - HYDROCARBON.pdf, exercise, question number)` IDs. Explicitly inspect superscripts, reaction conditions, molecular structures and every answer option; record uncertain fields rather than guessing.
-2. Recrop or reassign all needed bitmap **and** vector panels at 300 DPI. Inventory, OCR and visually compare each final crop to print, and ensure each image-only option has its *own* decodable image. A candidate ZIP does not satisfy this gate.
-3. Produce reviewed source JSON/ZIP per exercise, QA record and regression fixtures; then publish in the app's schema, regenerate the PDF manifest and local Practice catalog, and reconcile existing non-PDF Hydrocarbons questions.
-4. Run extractor/figure/loader/count/browser/build regressions. After this chapter is completed, review the actual Hydrocarbons Practice UI at desktop and mobile widths, traversing **every question and option**, checking all images and recording the chapter-specific local-preview checkpoint. Only then assess public release and deployment separately.
+## Verification evidence and release boundary
 
-`all_math_proofread: false`; `all_crops_visually_reviewed: false`; `local_chapter_preview_complete: false`; `public_domain_verified: false`. The preliminary draft must not be used as a publication source without the reviews above.
+- `.venv/bin/python scripts/generate-hydrocarbons-source-review.py --check`: 151 contiguous IDs, zero missing, source hash-pinned. `.venv/bin/python scripts/test-hydrocarbons-source-keys.py`: all 151 independently read printed key cells pass.
+- KaTeX: **149** dollar-delimited expressions render with `throwOnError`; 0 parse failures (local test). The *actual app* chapter preview additionally detected no `.katex-error` or `.ep-math-raw` on any of the 151 cards.
+- The separate unpublished overlay, followed by the **locally published** build, was tested in the actual Practice app at 1280×900 and 390×844. Each viewport loaded and rendered **151/151** cards, decoded **236/236** figures, and reported no content/key/figure-placement/math/visible horizontal-overflow errors. Results and representative screenshots are local cache evidence in `.cache/hydrocarbons-preview/`; the Tailwind CDN is unavailable in this sandbox and its unrelated `tailwind is not defined` warning was recorded, not counted as a chapter rendering failure.
+- `.venv/bin/python scripts/test-hydrocarbons-published.py --base-url http://127.0.0.1:8770`: every published bank/figure matched the source-review slot and hash; 241 locally served assets byte-matched. Existing legacy `scripts/audit-pdf-site.py` passed 2,642 questions/686 figures and 744 locally served legacy assets; the 218 Python PDF fixtures passed. The Practice catalog has 160 banks, 78 chapter counts, and **Hydrocarbons 151**. Web build copied all three banks and figure assets.
+- This is **local publication and preview evidence only**. Production must separately pass an exact-byte origin check using `scripts/test-hydrocarbons-published.py --base-url <public-origin>` *after* deployment. The production manifest remains `production_verified: false` until then; do not infer production completion from a local preview or a successful old-corpus audit.

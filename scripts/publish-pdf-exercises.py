@@ -127,9 +127,25 @@ def publish():
             totals['questions'] += len(published)
             totals['figures'] += len(refs)
     assert totals['questions'] == 2642 and totals['figures'] == 686
+    # Hydrocarbons was independently source-reviewed and has its own manifest,
+    # three Practice banks and publisher. Preserve only the figures those banks
+    # actually reference; do not silently delete them during a legacy rebuild.
+    hydro_banks = [DATA/f'chemistry-hydrocarbons-allen-pdf-hydrocarbons-ex{ex}.json'
+                   for ex in (1, 2, 3)]
+    hydro_refs = set()
+    if any(path.exists() for path in hydro_banks):
+        assert all(path.exists() for path in hydro_banks), 'incomplete Hydrocarbons publication'
+        hydro_refs = {
+            ref.rsplit('/', 1)[-1]
+            for bank in hydro_banks
+            for question in json.loads(bank.read_text())['questions']
+            for ref in question['img'] + [image for group in question['optionImages'] for image in group]
+        }
+        assert len(hydro_refs) == 236 and all(name.startswith('chemistry-hydrocarbons-ex') for name in hydro_refs)
+        assert all((OUTPUT/name).is_file() for name in hydro_refs)
     # Do not allow a stale image or bank to masquerade as part of the publication.
     for path in OUTPUT.glob('*.png'):
-        if path.name not in generated: path.unlink()
+        if path.name not in generated and path.name not in hydro_refs: path.unlink()
     report = {'sources': len(totals['pdfs']), 'exercise_files': totals['exercise_files'],
               'questions': totals['questions'], 'figures': totals['figures'],
               'direct_pngs': len(generated),

@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 157);
+assert.equal(catalog.files.length, 160);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
@@ -18,6 +18,7 @@ for (const [slug, entries] of Object.entries(manifest.chapters)) {
 }
 assert.equal(catalog.chapterCounts['Chemistry|Oxygen-Containing Compounds'], 74);
 assert.equal(catalog.chapterCounts['Chemistry|General Organic Chemistry'], 213);
+assert.equal(catalog.chapterCounts['Chemistry|Hydrocarbons'], 151);
 
 for (const name of ['index.html', 'Js/core.js']) {
   const source = fs.readFileSync(path.join(root, name), 'utf8');
@@ -43,10 +44,11 @@ for (const name of ['index.html', 'Js/core.js']) {
     await vm.runInContext('refreshQuestionCounts("Chemistry")', context);
     assert.equal(vm.runInContext('qBank("Chemistry", "Oxygen-Containing Compounds")', context), 74);
     assert.equal(vm.runInContext('qBank("Chemistry", "General Organic Chemistry")', context), 213);
+    assert.equal(vm.runInContext('qBank("Chemistry", "Hydrocarbons")', context), 151);
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: ${useCatalog ? 'catalog must avoid bank downloads' : 'old catalog fallback must load real banks'}`);
     assert.equal(renders, 1, `${name}: render once, after all counts are available`);
     await vm.runInContext('refreshQuestionCounts("Chemistry")', context);
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 78 published chapter counts; instant chapter list without bank downloads, legacy fallback preserved in both app copies');
+console.log('PASS 78 chapter counts including Hydrocarbons 151; instant list without bank downloads, fallback preserved in both app copies');
