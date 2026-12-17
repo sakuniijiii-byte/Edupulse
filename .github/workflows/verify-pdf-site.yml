@@ -58,6 +58,10 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-work-energy-ex1-graphs-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Work/Energy Exercise I Q36–49 bank and seven diagrams
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-work-energy-ex1-conservative-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}

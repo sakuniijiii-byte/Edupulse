@@ -14,7 +14,9 @@ def main(origin):
     manifest=json.loads((data/'pdf-work-energy-ex1-graphs-chapter-manifest.json').read_text())
     audit=json.loads((data/'pdf-work-energy-ex1-graphs-source-review.json').read_text())
     prior=json.loads((data/'pdf-work-energy-ex1-kinetic-chapter-manifest.json').read_text())
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==manifest['chapter_counts']['Physics|Work, Energy and Power']==62
+    assert manifest['chapter_counts']['Physics|Work, Energy and Power']==62
+    conservative=(data/'pdf-work-energy-ex1-conservative-chapter-manifest.json').exists()
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(76 if conservative else 62)
     assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']

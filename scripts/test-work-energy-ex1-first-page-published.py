@@ -18,7 +18,8 @@ def main(origin):
     later=(data/'pdf-work-energy-ex1-next-page-chapter-manifest.json').exists()
     kinetic=(data/'pdf-work-energy-ex1-kinetic-chapter-manifest.json').exists()
     graphs=(data/'pdf-work-energy-ex1-graphs-chapter-manifest.json').exists()
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==(62 if graphs else 52 if kinetic else 45 if later else 36)
+    conservative=(data/'pdf-work-energy-ex1-conservative-chapter-manifest.json').exists()
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(76 if conservative else 62 if graphs else 52 if kinetic else 45 if later else 36)
     assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']
