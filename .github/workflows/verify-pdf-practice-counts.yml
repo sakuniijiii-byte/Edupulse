@@ -15,6 +15,7 @@ on:
       - scripts/test-modern3-physics-published.py
       - scripts/test-modern2-physics-published.py
       - scripts/test-circular-physics-partial-published.py
+      - scripts/test-circular-ex1-published.py
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -53,6 +54,7 @@ on:
       - scripts/test-modern3-physics-published.py
       - scripts/test-modern2-physics-published.py
       - scripts/test-circular-physics-partial-published.py
+      - scripts/test-circular-ex1-published.py
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -102,8 +104,10 @@ jobs:
         run: python3 scripts/test-modern3-physics-published.py
       - name: Verify Physics Nuclei printed keys, source-locked banks and diagrams
         run: python3 scripts/test-modern2-physics-published.py
-      - name: Verify partial Circular Motion release and 64-question hold
-        run: python3 scripts/test-circular-physics-partial-published.py
+      - name: Verify all Circular Motion exercises and source-locked banks
+        run: |
+          python3 scripts/test-circular-physics-partial-published.py
+          python3 scripts/test-circular-ex1-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
