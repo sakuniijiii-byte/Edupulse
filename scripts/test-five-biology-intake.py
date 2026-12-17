@@ -20,8 +20,11 @@ def main():
     assert catalog['chapterCounts']['Biology|Evolution'] in (0,255)
     assert catalog['chapterCounts']['Biology|Biomolecules'] in (0,179)
     assert catalog['chapterCounts']['Chemistry|Biomolecules'] == 98
+    assert catalog['chapterCounts']['Biology|Organisms and Populations'] in (0,81)
+    assert catalog['chapterCounts']['Biology|Ecosystem'] in (0,123)
+    assert catalog['chapterCounts']['Biology|Biodiversity and Conservation'] in (0,89)
     assert all(catalog['chapterCounts'][c] == 0 for c in intake['biology_chapter_counts_before_publication']
-               if c not in ('Biology|Microbes in Human Welfare', 'Biology|Reproductive Health', 'Biology|Evolution', 'Biology|Biomolecules'))
+               if c not in ('Biology|Microbes in Human Welfare', 'Biology|Reproductive Health', 'Biology|Evolution', 'Biology|Biomolecules', 'Biology|Organisms and Populations', 'Biology|Ecosystem', 'Biology|Biodiversity and Conservation'))
     assert len(set(r['id'] for r in candidates)) == 945
     assert all(r['status'] == 'needs_source_review' and r['rendered_page_compared'] is False for r in candidates)
     assert all(r['printed_key_cell_independently_read'] is False for r in candidates)
