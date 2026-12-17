@@ -54,6 +54,8 @@ def main():
     assert pages==PAGES and figures==set(FIGURES.values()) and len(ids)==90
     assert ledger['questions'][1]['options']['B']=='C₂O₄²⁻'
     assert ledger['questions'][35]['question_text'].startswith('Statement-1 : On passing CO₂')
+    assert ledger['questions'][39]['options']['A']=='Br₂'
+    assert ledger['questions'][39]['options']['B']=='Br₂ + NO₂'
     assert ledger['questions'][47]['options']['B']=='HgI₄²⁻'
     assert ledger['questions'][88]['options']['A']==ledger['questions'][88]['options']['C']=='NO₂⁻'
     print(f'PASS Inorganic source ledger: 90 IDs, 360 choices, 90 keys, 5 unique panels (8 assignments); {published} chapter MCQs indexed locally')

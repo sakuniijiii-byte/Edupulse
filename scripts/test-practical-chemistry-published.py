@@ -32,7 +32,8 @@ def main(base=None):
     assert report['section_counts']=={'physical':47,'inorganic':90,'organic':55}
     assert report['unique_figures']==35 and report['stem_panel_assignments']==17
     assert report['option_panel_assignments']==21 and report['desktop_mobile_section_and_combined_preview_passed']
-    assert report['final_published_rows_independently_compared_to_print'] is False
+    assert report['final_published_rows_independently_compared_to_print'] is True
+    assert report['final_print_review_fixture']=='data/pdf-practical-chemistry-final-print-review.json'
     assert report['production_verified'] is False
     refs={};ids=set();stems=0;choices=0
     for section,prefix,id_prefix,count,panels in SECTIONS:

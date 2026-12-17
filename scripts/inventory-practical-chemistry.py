@@ -131,7 +131,10 @@ def main():
     (SCRATCH/'candidate-questions.json').write_text(json.dumps(all_rows,ensure_ascii=False,indent=2)+'\n')
     reviewed_total=reviewed_physical+reviewed_inorganic+reviewed_organic
     if published:assert reviewed_total==192
-    report={'status':('LOCAL CHAPTER PUBLISHED — PRODUCTION VERIFICATION SEPARATE' if published
+    final_print_review=bool(published and manifest.get('final_published_rows_independently_compared_to_print'))
+    if final_print_review:assert (ROOT/manifest['final_print_review_fixture']).is_file()
+    report={'status':(('LOCAL CHAPTER SOURCE-REVIEWED AND PUBLISHED — PRODUCTION VERIFICATION SEPARATE' if final_print_review
+                       else 'LOCAL CHAPTER PUBLISHED — FINAL PRINT REVIEW AND PRODUCTION VERIFICATION SEPARATE') if published
                       else 'INTAKE / SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED'),
         'chapter':'Chemistry|Principles Related to Practical Chemistry',
         'class_12_source':INPUT.name,'class_12_sha256':SHA,'class_12_pdf_pages':52,
@@ -140,16 +143,19 @@ def main():
         'class_11_theory_sha256':THEORY_SHA,'class_11_pdf_pages':18,
         'class_11_mcq_exercises':0,'class_12_exercise_questions':192,
         'independently_source_reviewed':reviewed_total,'unreviewed':192-reviewed_total,'published':published,
+        'final_published_rows_independently_compared_to_print':final_print_review,
+        'final_print_review_fixture':manifest['final_print_review_fixture'] if final_print_review else None,
         'independently_checked_printed_key_cells':192,
         'printed_key_fixture':'scripts/test-practical-chemistry-source-keys.py',
         'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; section ledgers separately record stem/choice source comparison',
         'figures_status':('five Physical, five unique Inorganic and 25 Organic panels source-compared and indexed locally' if published
                           else 'five Physical, five unique Inorganic and 25 Organic panels source-compared; not public'),
         'sections':sections,
-        'caution':'Matching question codes and printed keys do not certify four choices, formulas, diagrams or Practice UI.'}
+        'caution':'The code/key intake alone does not certify choices or figures; the separately recorded final print, browser and production checks have distinct scopes.'}
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print('INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_total,'source-reviewed,',
-          192-reviewed_total,'unreviewed; printed keys 192 checked;',published,'indexed locally')
+    print('LOCAL INDEX' if published else 'INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_total,'source-reviewed,',
+          192-reviewed_total,'unreviewed; printed keys 192 checked;',published,'indexed locally;',
+          'final printed-row review', 'complete' if final_print_review else 'open')
     for s in sections:print(s['code_prefix'],s['question_count'],'key digits candidate:',s['key_text_layer_candidate'])
     print('Candidates:',SCRATCH/'candidate-questions.json')
 

@@ -30,11 +30,11 @@ STEM_CROPS={
 }
 OPTION_CROPS={
  29:{'A':(50,(76,274,296,300)),'B':(50,(76,300,296,390)),
-     'C':(50,(76,390,296,455)),'D':(50,(76,454,296,553))},
+     'C':(50,(76,388,296,455)),'D':(50,(76,454,296,553))},
  34:{'A':(51,(76,83,159,149)),'B':(51,(179,89,284,151)),
      'C':(51,(76,150,169,219)),'D':(51,(179,154,284,219))},
- 35:{'A':(51,(77,289,291,319)),'B':(51,(77,324,291,351)),
-     'C':(51,(77,357,291,384)),'D':(51,(77,390,291,419))},
+ 35:{'A':(51,(77,289,291,319)),'B':(51,(77,318,291,351)),
+     'C':(51,(77,350,291,384)),'D':(51,(77,383,291,419))},
  48:{'C':(52,(77,214,294,244))},
  49:{'C':(52,(77,304,172,355)),'D':(52,(180,300,281,355))},
  50:{'B':(52,(180,382,282,439)),'C':(52,(76,423,171,491)),
@@ -63,7 +63,8 @@ STEMS={
      "Reason (R) : Primary amine can react with hinsberg reagent while secondary amine does not react."),
  28:"Correct match is-",
  29:"Which is incorrect match ?",
- 30:("Assertion (A) : [The two printed alcohol structures] can be different by K₂Cr₂O₇.\n"
+ 21:"Pentane–2–one and pentane–3–one are differentiated by",
+ 30:("Assertion (A) : The two alcohol structures shown below can be different by K₂Cr₂O₇.\n"
      "Reason (R) : 3° Alcohol gives elimination with K₂Cr₂O₇."),
  31:"Match the following Column I with Column II and choose the correct option from the codes given below.",
  34:("An aromatic compound 'X' with molecular formula C₉H₁₀O gives the following chemical tests\n"
@@ -175,9 +176,9 @@ def main():
             'stem_panels':stem_panels,'option_panels':option_panels,
             'reviewed_fields':['printed_key','stem','four_ordered_choices','figures'],
             'unresolved_fields':[],'review_status':'compared_with_rendered_print'})
-    DEST.write_text(json.dumps({'status':'ORGANIC SOURCE LEDGER — 55/55; FINAL INDEPENDENT ROW-TO-PRINT AUDIT OPEN',
+    DEST.write_text(json.dumps({'status':'ORGANIC SOURCE LEDGER — 55/55; FINAL PUBLISHED-ROW REVIEW IN SEPARATE FIXTURE',
         'source_sha256':SHA,'question_count':55,'printed_key_cells_independently_checked':55,
         'source_reviewed_stems_and_options':55,'unique_reviewed_panels':len(unique),
         'questions':records},ensure_ascii=False,indent=2)+'\n')
-    print(f'Organic source ledger: {len(records)} stems / {len(records)*4} ordered choices / {len(unique)} panels; final published-row print audit open')
+    print(f'Organic source ledger: {len(records)} stems / {len(records)*4} ordered choices / {len(unique)} panels; verify final fixture separately')
 if __name__=='__main__':main()

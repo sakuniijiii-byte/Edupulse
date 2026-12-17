@@ -51,6 +51,10 @@ def main():
             assert raw.startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(raw).hexdigest()==p['sha256']
     assert pages==PAGES and len(figures)==25 and len(ids)==55
     assert review['questions'][17]['options']['C']=='Tollen’s test'
+    assert review['questions'][20]['question_text']=='Pentane–2–one and pentane–3–one are differentiated by'
+    assert 'shown below' in review['questions'][29]['question_text']
+    assert review['questions'][28]['option_panels']['C'][0]['pdf_rect']==[76,388,296,455]
+    assert [review['questions'][34]['option_panels'][k][0]['pdf_rect'][1] for k in 'BCD']==[318,350,383]
     assert review['questions'][33]['question_text'].startswith("An aromatic compound 'X'")
     assert review['questions'][49]['question_text']=='Which compound burn non sooty flame ?'
     print(f'PASS Organic source ledger: 55 IDs, 220 choices, 55 keys, 25 panels; {published} chapter MCQs indexed locally')

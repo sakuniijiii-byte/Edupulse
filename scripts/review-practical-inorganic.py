@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate the source-reviewed, UNPUBLISHED inorganic MCQ ledger.
+"""Regenerate the source-reviewed inorganic MCQ ledger and panel crops.
 
-All 90 rows were compared with rendered Class 12 print. This script records
-those comparisons; only the separate local overlay renders Practice cards.
+All 90 rows have source-review records for rendered Class 12 print. A separate
+final published-row print fixture and browser test guard subsequent publication.
 """
 import hashlib
 import io
@@ -121,6 +121,9 @@ def parse(row):
             digits=options[label].split()
             assert len(digits)==4 and all(d in '1234' for d in digits),(n,label,digits)
             options[label]=', '.join(f'{p}–{digit}' for p,digit in zip('PQRS',digits))
+    if n==40:
+        # The source text layer drops bromine's subscript in two answer slots.
+        options['A']='Br₂';options['B']='Br₂ + NO₂'
     if n==36:
         stem=('Statement-1 : On passing CO₂ gas through lime water, the solution turns milky.\n'
               'because\nStatement-2 : Acid-Base (neutralisation) reaction takes place.')
@@ -161,9 +164,9 @@ def main():
           'unresolved_fields':[] if reviewed else ['stem','options','figures','notation'],
           'review_status':'compared_with_rendered_print' if reviewed else 'needs_source_review'})
     assert len(figs)==5 and sum(r['review_status']=='compared_with_rendered_print' for r in records)==90
-    DEST.write_text(json.dumps({'status':'INORGANIC SOURCE REVIEW — 90/90; UNPUBLISHED; BROWSER REVIEW PENDING',
+    DEST.write_text(json.dumps({'status':'INORGANIC SOURCE LEDGER — 90/90; FINAL PUBLISHED-ROW REVIEW IN SEPARATE FIXTURE',
       'source_sha256':SHA,'question_count':90,'printed_key_cells_independently_checked':90,
       'source_reviewed_stems_and_options':90,'unreviewed_question_count':0,
       'unique_reviewed_stem_panels':5,'questions':records},ensure_ascii=False,indent=2)+'\n')
-    print('Inorganic: 90 reviewed stems / 360 choices / 5 inspected stem panels; 90 checked keys; 0 public')
+    print('Inorganic source ledger: 90 stems / 360 ordered choices / 5 panels / 90 keys; verify publication separately')
 if __name__=='__main__':main()
