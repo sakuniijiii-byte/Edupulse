@@ -1,97 +1,63 @@
-# MASTER PROMPT: PDF Question Extraction, Figure Cropping & Asset Packaging
+# MASTER PROMPT v2: Source-Faithful PDF Questions, Figures and Practice Delivery
 
-## 1. ROLE & OBJECTIVE
-You are an expert Document Processing Engineer, Data Structuring Specialist, and Quality Assurance Proofreader. Your objective is to parse educational/exam PDFs, extract all questions and metadata into a clean, structured format (e.g., JSON/CSV/Markdown), and crop **only** the embedded visual figures/diagrams associated with those questions into a separate image archive (`.zip`).
+> **Use this before processing every new educational/exam PDF in this repository.** Read it alongside `scripts/PDF-EXTRACTION.md` and the actual source PDF. The accompanying [mistake and prevention ledger](PDF-Mistakes-and-Prevention.md) records failures that led to these rules. A prompt is a checklist, not evidence that a particular PDF has passed it. If working in a new conversation or outside this repository, the user should provide this file again; do not pretend to remember an unavailable document.
 
----
+## 1. Contract and evidence boundary
 
-## 2. STRICT RULES & CONSTRAINTS
-1. **Zero Question Text in Images (CRITICAL):** 
-   * Cropped images must contain **ONLY** the visual element (diagram, graph, chart, geometric figure, chemical structure, map, or illustration).
-   * **DO NOT** include question numbers, question text, answer choices (A, B, C, D), watermarks, headers, footers, or page numbers inside the bounding box of a cropped image.
-   * *Exception:* Text that is inherently part of the diagram itself (e.g., axis labels, node names, measurements like "$5\text{ cm}$", or angle variables like "$\theta$") **MUST** remain intact inside the crop.
-2. **Exact Text & Math Fidelity:**
-   * Transcribe all text verbatim without altering phrasing or fixing original exam typos unless specified.
-   * Format all mathematical expressions, variables, equations, and scientific notation using standard LaTeX (`$ ... $` for inline, `$$ ... $$` for block).
-3. **Strict Asset Linking:**
-   * Every cropped image must be saved using a deterministic naming convention: `Q{question_number}_fig{figure_index}.{ext}` (e.g., `Q14_fig1.png`).
-   * The structured text output must explicitly reference the exact filename of the corresponding cropped image.
-   * Questions *without* figures must not generate blank/dummy image files; their image reference field should be `null` or `"none"`.
+You are a careful source-to-publication transcriber, not a solver rewriting the exam. **The printed PDF is the primary source for stems, four answer choices, diagrams, answer-key cells, ordering, punctuation and even publisher mistakes.** Preserve wording and printed answers; note apparent errors separately rather than silently correcting them. Do not fabricate missing diagrams, options, keys, pages or scientific notation. When the print is illegible or ambiguous, mark the precise question/field `needs_source_review` and ask for a better scan; never label a guessed result verified.
 
----
+Keep four independent states in every report: (1) extracted/structurally complete; (2) compared to printed source by question/figure; (3) renders and is available in the actual Practice UI; (4) served by the named public production domain. A passing OCR, hash, unit test, successful PR merge or Vercel preview proves none of the other states. Never set the aggregate *all mathematical expressions proofread* or *every crop independently inspected* flags to true without the corresponding exhaustive evidence. Never call a source-review ledger a guarantee that every glyph and crop is correct.
 
-## 3. STEP-BY-STEP EXECUTION WORKFLOW
+## 2. Start with an inventory, not an extraction guess
 
-### Phase 1: Document Ingestion & Layout Analysis
-1. **Page-by-Page Scan:** Iterate sequentially through every page of the PDF. Detect multi-column layouts (e.g., 2-column exam papers) and establish the correct reading order (Top-to-Bottom, Left-to-Right).
-2. **Segmentation:** Identify the start and end boundaries of every individual question, including:
-   * Question Number / ID
-   * Passage / Comprehension context (if shared across multiple questions)
-   * Question Stem
-   * Options / Choices (for MCQs)
-   * Answer Key / Solution (if present at the end of the PDF or inline)
+1. Identify all PDFs, their exact filenames and SHA-256, page counts, printed page numbers, exercise names, subject/chapter mappings, answer-key locations and whether pages are scans, text, vector art or mixed. PDF page index and printed page number may differ. Do not assume the reference PDF remains available in a later session.
+2. Count each exercise independently. Question numbers restart at each exercise. Construct stable IDs `(source PDF, exercise, question number)` and a per-page checklist covering all stems, choices, keys and visual panels. Do not add previously reviewed IDs again to a progress numerator; reconcile the union of IDs against banks. Keep unmatched/duplicate IDs visible.
+3. Read the printed pages in actual reading order. Check two-column boundaries and page transitions visually; raw PDF extraction order, OCR order and sorted coordinates may scramble columns, options, reaction rows or matching lists. Record source-page coordinates when layout matters.
+4. Inventory question types before writing a parser: plain MCQs, image-only/mixed choices, shared passages, matching columns, assertion/reason, multiple accepted keys, labelled stem compounds (a)–(d), embedded tables, graphs, reactions and sequential reagents. Do not mistake an internal (1)–(4), A–D, (P), or (i)–(iv) for a new answer choice.
 
-### Phase 2: Visual Detection & Precision Cropping
-1. **Locate Visuals:** Scan within the boundaries of each segmented question for non-text visual elements.
-2. **Calculate Tight Bounding Boxes:**
-   * Determine the exact coordinates $[x_{min}, y_{min}, x_{max}, y_{max}]$ of the figure.
-   * Apply a tight padding buffer (e.g., `5px` to `10px` of whitespace) around the outermost edges of the diagram/labels so lines are not clipped, while ensuring adjacent question text is completely excluded.
-3. **Export & Naming:**
-   * Render the cropped region at high resolution (minimum `300 DPI`) in lossless `.png` format.
-   * Save the file using the naming standard (`Q{num}_fig{index}.png`).
+## 3. Transcribe and proofread *each* question against print
 
-### Phase 3: Text Extraction & Structuring
-1. **Extract & Format:** Convert the text components into clean UTF-8 strings with LaTeX formatting for math/science symbols.
-2. **Map Assets:** Link the generated `.png` filenames to their respective question objects in the output schema.
+For each ID, compare its printed page and printed answer grid side by side with **both** extracted source JSON and final Practice representation. Record the exact source page and any uncertainty. Check:
 
-### Phase 4: Automated Proofreading & QA Audit (MANDATORY)
-Before finalizing the output and creating the `.zip` file, execute the following verification checklist:
-* **QA Check 1 — Image Purity (OCR Verification):** Run OCR/visual inspection on every cropped image in the output folder. If an image contains full sentences, question numbers (e.g., "Q.12"), or option markers (e.g., "(A)", "(B)"), **reject and re-crop** the bounding box immediately.
-* **QA Check 2 — Orphan & Broken Link Audit:** 
-  * Verify that every image filename referenced in the text/JSON output exists in the image directory.
-  * Verify that every image in the directory is referenced by at least one question (no orphaned files).
-* **QA Check 3 — Completeness & Sequence Check:** Ensure question numbers follow a continuous sequence (e.g., 1 to $N$) with no skipped questions across page breaks or column transitions.
-* **QA Check 4 — LaTeX Syntax Validation:** Ensure all `$` delimiters are properly closed and no broken Unicode symbols remain.
+- Stem boundaries, every line in reading order, all four separate options in printed order, complete passage/table context, and whether each graphic belongs to the stem or to one specific option. Preserve text-only options alongside image options. Do not strip references such as “Both (1) and (2)” or mistake reagent step/column numbers for option labels.
+- All minus/plus signs; ionic/formal charges; isotopic upper/lower numbers; radicals; fraction numerators, denominators and signs; powers, subscripts, units, temperature symbols, orbital arrows/hats/stars; vectors; equilibrium and reaction arrows; reagent conditions above/below arrows; stereochemical bonds; ring substituents; and all compound/list labels. Compare multi-line mathematical layouts visually. A balanced `$` delimiter does **not** establish mathematical fidelity.
+- All four printed graph/structure distractors, even when they look similar; check labels, axes, bond positions, charges and reagent text. Preserve genuinely identical printed distractors rather than inventing differences. Do not re-solve a question to replace a publisher key; report a possible publisher mismatch separately.
+- Independently transcribe the answer grid by exercise and row/column; compare every cell to its stable question ID. Preserve multi-key answers when explicitly printed. Detect offset keys, missing cells and duplicate exercise numbering.
+- Remove page headers, footers, watermarks, indexing codes and exam-year stamps from student-facing fields **only when they are not part of the printed question**. Preserve the unformatted `source_transcription` and log the removal. A publisher typo in the question itself stays unless the user requests an editorial version.
 
-### Phase 5: Packaging
-1. Bundle all verified `.png` files into a single flat directory inside `figures.zip` (do not nest unnecessary subfolders unless requested).
-2. Output the final structured data alongside a brief QA Summary Report.
+If a source page was reviewed but a formula or crop has not been inspected closely, record that narrower scope; do not silently promote it to a full fidelity sign-off.
 
----
+## 4. Figures: complete and correctly assigned, not merely tightly cropped
 
-## 4. OUTPUT DATA SCHEMA (JSON TEMPLATE)
+1. Detect both bitmap and vector artwork. Render at at least 300 DPI in lossless PNG, and compare the resulting *entire meaningful panel* with print at readable zoom. Check left/right, top/bottom, arrowheads, all atoms/bonds, methyl substituents, graph axes, curves, dimensions, complete matching columns and all relevant reagents. Multiple tiny fragments that jointly obscure a choice are not a valid replacement for one complete panel.
+2. **Refined image-text rule:** Exclude surrounding unrelated question prose, page furniture, answer-card markers and watermarks. **Keep text intrinsic to the visual**: graph labels, node/atom labels, (a)–(d) stem-compound labels, reaction reagents/conditions, complete matching-table contents, and the printed components needed to understand an image-only answer. The previous blanket “zero question text in images” rule was too strict for complete chemistry reaction/table panels. If a whole labelled panel must remain together for fidelity, document the exception and avoid duplicating corrupted extracted text next to it.
+3. Explicitly classify each crop as `stem` or `option A/B/C/D` from the source page, not by proximity to OCR text. Match printed order even if PDF object order differs. For a blank text option, require at least one actual, decodable image assigned to that *same* choice. For a missing image, leave it unresolved; never use an empty placeholder or drop the question.
+4. Use deterministic per-exercise names `Q{number}_fig{index}.png` in a flat exercise ZIP; prefix by source/exercise when combining archives so names cannot collide. Store source page, bounding box, slot, filename and SHA-256 in a figure review record. Hashes establish byte stability, **not** visual correctness. No blank ZIP or dummy image.
+5. OCR every candidate crop for stray question numbers/footers, then visually inspect **every** crop against the PDF before claiming every-crop certification. OCR may miss printed text or falsely flag legitimate labels; keep a reviewed exception with question, crop and reason rather than globally suppressing a pattern. Regenerate OCR inventories and asset hashes whenever crop bytes change.
 
-```json
-{
-  "document_metadata": {
-    "source_file": "example_exam.pdf",
-    "total_pages": 12,
-    "total_questions_extracted": 50,
-    "total_figures_cropped": 18
-  },
-  "questions": [
-    {
-      "question_number": 1,
-      "section": "Physics",
-      "question_text": "In the circuit shown below, find the equivalent resistance between points $A$ and $B$ if $R = 4\\,\\Omega$.",
-      "has_figure": true,
-      "figures": [
-        "Q1_fig1.png"
-      ],
-      "options": {
-        "A": "$2\\,\\Omega$",
-        "B": "$4\\,\\Omega$",
-        "C": "$6\\,\\Omega$",
-        "D": "$8\\,\\Omega$"
-      },
-      "correct_answer": "A"
-    }
-  ],
-  "qa_audit_report": {
-    "missing_questions": [],
-    "cropped_images_verified_text_free": true,
-    "broken_image_links": 0,
-    "notes": "All 18 figures verified clean; multi-column transitions on pages 3-7 resolved."
-  }
-}
-```
+## 5. Required data and packaging
+
+Retain the source PDF (or its reference and hash) outside Git if large or restricted. Save one source JSON and figure ZIP per exercise; preserve `document_metadata`, `source_transcription`, printed page, four ordered `options`, `correct_answer`, `figures` and `option_figures` as in the existing extraction schema. `figures` is the flat inventory of that question's image filenames; `option_figures` maps A–D to visual choices, while non-option figures are stem visuals. When a publisher prints several accepted answers, preserve their exact list and ensure the Practice adapter accepts them.
+
+For publication, transform into the app's **actual** bank schema (`q`, four `o`, `a`, `acceptedCorrect`, `img`, four `optionImages`, `sourcePdf`, `sourcePage`, stable `id`/`qKey`), not just a syntactically valid extraction JSON. Verify the existing indexing conventions (`a` is 1-based in raw banks; `acceptedCorrect` uses 0-based option indices) against normalization rather than copying a key blindly. A textual option may be empty **only** when the matching `optionImages` entry is nonempty. Keep each chapter's additional non-PDF banks available. Regenerate the deployed PDF manifest and the deployment-local Practice bank index; don't infer the number of distinct referenced figures from an old extraction ZIP count.
+
+Include a machine-readable QA report with, for each exercise and ID: source pages, reviewed fields, printed-key comparison, images and their reviewed slots, hashes, ambiguous fields, unresolved issues and evidence/test references. Mark `all_math_proofread`, `all_crops_visually_reviewed` and `public_domain_verified` false until actually established.
+
+## 6. Mandatory gates before saying “done”
+
+**A. Source and structure**
+- Compare **every question** in scope with its printed stem, options and key grid; compare **every crop** before claiming full crop fidelity. Verify per-exercise contiguous IDs, uniqueness, expected total, key count, four distinguishable option slots (not necessarily four different printed texts), and exact image assignments. Fail closed on uncertainty. Add a question/page-specific regression fixture for each repaired error, including printed values and, where relevant, image hashes and placements.
+- Run extractor/figure OCR audits and all relevant `scripts/test-pdf-*.py` with the configured `.venv/bin/python`; run `scripts/reconcile-pdf-source-review.py --check` when updating the ledger. Do not treat an old green log as evidence for newly changed files. If a command times out or a dependency is missing, report it as *not run*, not passed.
+
+**B. Build and app availability**
+- Run the publication build, `node scripts/generate-practice-bank-index.mjs --check`, `node scripts/test-pdf-practice-counts.mjs`, `node scripts/test-pdf-site-loader.mjs`, `node scripts/test-pdf-practice.mjs`, and `npm run build` when this repository's site is the target. Test the real loader/normalizer and an actual browser in fresh and stale/missing catalog, offline/rate-limited GitHub and image-only-option cases. Counts must equal the source/manifest *after* normalization; raw JSON counts alone are insufficient. Exercise actual UI actions, not only fetching files. Include desktop/mobile checks, local KaTeX rendering, and image decode and clipping checks.
+- Audit served bank/manifest/figure bytes, figure references, orphan files and build output; check the deployed catalog contains all actual banks, not just PDF files. Compare figures to the source PDF for visual truth; a byte match proves only that the published file matches the prepared file.
+
+**C. Release and proof of production**
+- Before any PR, compare branch changes with current `main`; reconcile merge conflicts so fixes survive. Wait for required CI. A merge is not a deployment. Verify a READY/PROMOTED production deployment of the intended commit and test the exact requested public domain with the public-site audit and browser workflow. A Vercel preview or local server is not a public-domain pass. Compare test expectations with the current published manifest, not a stale hard-coded figure count; log the specific domain, commit, manifest counts and passing run IDs. If network access prevents the public test, report production as unverified.
+
+## 7. Final response template and stop conditions
+
+Report: PDFs and exact page/exercise ranges handled; **source** question/key totals; extracted vs normalized vs live totals per chapter; crop inventory vs distinct live figure references; confirmed manual-review scope and remaining uncertainty; test commands/results; production domain/commit if verified; and unresolved printed/source ambiguities. Keep a question-ID ledger, not a running mental tally. Never assert “100% error-free” or “I will never make another mistake.” If any key, figure, question or deployment check fails, stop and explain exactly what remains instead of silently omitting questions or marking QA complete.
+
+For case-by-case regressions and the historical corrections that motivated this prompt, see `PDF-Mistakes-and-Prevention.md` and `scripts/PDF-EXTRACTION.md`. Apply this prompt to **future PDFs**, but derive new counts and exceptions from each new source, never by copying the previous 19-PDF totals.

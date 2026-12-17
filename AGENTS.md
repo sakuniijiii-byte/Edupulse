@@ -1,0 +1,3 @@
+# Repository instructions for PDF tasks
+
+Before extracting, reviewing, publishing or auditing any PDF, read `Enhanced PDF Extraction & Figure Cropping Master Prompt.md`, `PDF-Mistakes-and-Prevention.md` and `scripts/PDF-EXTRACTION.md`. Follow their source-page, figure-placement, key-grid and live-availability gates; derive counts from the current PDFs/manifests, not earlier reports. If the source PDF is unavailable, request it or explicitly limit the claim. Never mark all-math/all-crop QA or production verification complete without its specific evidence. Treat a green test as evidence only for what it actually checks.
