@@ -72,6 +72,9 @@ def main():
     assert hashlib.sha256(THEORY.read_bytes()).hexdigest()==THEORY_SHA
     doc=pymupdf.open(INPUT);theory=pymupdf.open(THEORY)
     assert len(doc)==52 and len(theory)==18
+    catalog=json.loads((ROOT/'data/practice-bank-index.json').read_text())
+    assert catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']==0, \
+        'This intake-only report must not be regenerated after publication without updating its status.'
     # Fixture digits were manually read from rendered printed grids; do not
     # derive them from the text layer parsed above.
     printed=runpy.run_path(str(ROOT/'scripts/test-practical-chemistry-source-keys.py'))['PRINTED']
