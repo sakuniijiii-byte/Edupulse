@@ -153,6 +153,8 @@ from pdf_periodic_ii_page14_overrides import (PERIODIC_II_PAGE14_KEYS, PERIODIC_
 from pdf_periodic_iii_page15_overrides import (PERIODIC_III_PAGE15_KEYS, PERIODIC_III_PAGE15_STEMS, PERIODIC_III_PAGE15_OPTIONS)
 from pdf_periodic_iii_page16_overrides import (PERIODIC_III_PAGE16_KEYS, PERIODIC_III_PAGE16_STEMS, PERIODIC_III_PAGE16_OPTIONS)
 from pdf_periodic_iii_page17_overrides import (PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS)
+from pdf_coordination_i_page2_overrides import (COORDINATION_I_PAGE2_KEYS, COORDINATION_I_PAGE2_STEMS, COORDINATION_I_PAGE2_OPTIONS)
+from pdf_coordination_i_page4_overrides import (COORDINATION_I_PAGE4_KEYS, COORDINATION_I_PAGE4_STEMS, COORDINATION_I_PAGE4_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1676,6 +1678,14 @@ def extract(path):
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 13 and keys[sec][num] == COORDINATION_I_PAGE2_KEYS[num-1]
+                stem = COORDINATION_I_PAGE2_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE2_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 4:
+                assert 29 <= num <= 45 and keys[sec][num] == COORDINATION_I_PAGE4_KEYS[num-29]
+                stem = COORDINATION_I_PAGE4_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE4_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
