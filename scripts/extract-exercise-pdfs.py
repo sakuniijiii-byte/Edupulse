@@ -159,6 +159,10 @@ from pdf_coordination_i_page5_overrides import (COORDINATION_I_PAGE5_KEYS, COORD
 from pdf_coordination_i_page6_overrides import (COORDINATION_I_PAGE6_KEYS, COORDINATION_I_Q69_DIAGRAM, COORDINATION_I_PAGE6_STEMS, COORDINATION_I_PAGE6_OPTIONS)
 from pdf_coordination_i_page7_overrides import (COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS)
 from pdf_coordination_i_page8_overrides import (COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS)
+from pdf_coordination_ii_page9_overrides import (COORDINATION_II_PAGE9_KEYS, COORDINATION_II_PAGE9_STEMS, COORDINATION_II_PAGE9_OPTIONS)
+from pdf_coordination_ii_page10_overrides import (COORDINATION_II_PAGE10_KEYS, COORDINATION_II_PAGE10_STEMS, COORDINATION_II_PAGE10_OPTIONS)
+from pdf_coordination_ii_page11_overrides import (COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS)
+from pdf_coordination_ii_page12_overrides import (COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1703,6 +1707,18 @@ def extract(path):
                     start, printed, stems, options = 74, COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS
                 else:
                     start, printed, stems, options = 87, COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 2 and pi + 1 in (9, 10, 11, 12):
+                if pi + 1 == 9:
+                    start, printed, stems, options = 1, COORDINATION_II_PAGE9_KEYS, COORDINATION_II_PAGE9_STEMS, COORDINATION_II_PAGE9_OPTIONS
+                elif pi + 1 == 10:
+                    start, printed, stems, options = 13, COORDINATION_II_PAGE10_KEYS, COORDINATION_II_PAGE10_STEMS, COORDINATION_II_PAGE10_OPTIONS
+                elif pi + 1 == 11:
+                    start, printed, stems, options = 24, COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS
+                else:
+                    start, printed, stems, options = 31, COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS, {}
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
