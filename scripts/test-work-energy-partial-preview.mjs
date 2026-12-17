@@ -38,10 +38,12 @@ try{
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|'+chapter],ids:qs.map(q=>q.id),
            invalid:EP_BANK_ISSUES.filter(x=>x.includes(chapter))};
   },chapter);
-  const expectedCount=published?36:29;
+  const expectedCount=published?52:29;
   assert.equal(loaded.raw,expectedCount);assert.equal(loaded.normalized,expectedCount);assert.equal(loaded.count,expectedCount);
   const ex1=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1.json'))).questions:[];
-  assert.deepEqual(loaded.invalid,[]);assert.deepEqual(new Set(loaded.ids),new Set([...ex1,...items].map(q=>q.id)));
+  const later=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z01.json'))).questions:[];
+  const kinetic=published?JSON.parse(fs.readFileSync(path.join(root,'data','physics-work-energy-and-power-allen-pdf-work-energy-ex1z02.json'))).questions:[];
+  assert.deepEqual(loaded.invalid,[]);assert.deepEqual(new Set(loaded.ids),new Set([...ex1,...later,...kinetic,...items].map(q=>q.id)));
   await page.evaluate(async chapter=>{
    openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');

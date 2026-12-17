@@ -46,6 +46,14 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-work-energy-ex1-first-page-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Work/Energy Exercise I Q9–17 bank and two diagrams
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-work-energy-ex1-next-page-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Work/Energy Exercise I Q19–25 bank
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-work-energy-ex1-kinetic-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}

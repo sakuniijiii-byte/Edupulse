@@ -16,7 +16,9 @@ def main(origin):
     # Q1–7 is counted by a separate manifest and guard.
     assert manifest['chapter_counts']['Physics|Work, Energy and Power']==29
     ex1_exists=(data/'pdf-work-energy-ex1-first-page-chapter-manifest.json').exists()
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==(36 if ex1_exists else 29)
+    next_exists=(data/'pdf-work-energy-ex1-next-page-chapter-manifest.json').exists()
+    kinetic_exists=(data/'pdf-work-energy-ex1-kinetic-chapter-manifest.json').exists()
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==(52 if kinetic_exists else 45 if next_exists else 36 if ex1_exists else 29)
     assert manifest['source_sha256']==audit['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']

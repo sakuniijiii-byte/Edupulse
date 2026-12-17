@@ -63,7 +63,7 @@ def main():
             'stem_sha256':sha(stem.encode()),'ordered_choice_sha256':[sha(x.encode()) for x in choices],
             'figure':fig,'transcribed_from_print':True})
     bank={'sourceId':'allen-pdf-work-energy','sourceLabel':'ALLEN PDF · Work, Energy and Power (Exercise I Q1–7; Q8–76 held)',
-          'exercise':'ex1','exerciseLabel':'Exercise 1 · Q1–7',
+          'exercise':'ex1','exerciseLabel':'Exercise 1 (partial)',
           'chapter':'Work, Energy and Power','subject':'Physics','sourcePdf':NAME,'questions':entries}
     (OUT/'data'/BANK).write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n')
     record={'status':'UNPUBLISHED FIRST-PAGE PREVIEW','source_pdf':NAME,'source_sha256':src['sha256'],
