@@ -146,6 +146,10 @@ from pdf_periodic_i_page8_overrides import (PERIODIC_I_PAGE8_KEYS, PERIODIC_I_PA
 from pdf_periodic_i_page9_overrides import (PERIODIC_I_PAGE9_KEYS, PERIODIC_I_PAGE9_STEMS,
     PERIODIC_I_PAGE9_OPTIONS)
 from pdf_periodic_i_page10_overrides import (PERIODIC_I_PAGE10_KEYS, PERIODIC_I_PAGE10_OPTIONS)
+from pdf_periodic_ii_page11_overrides import (PERIODIC_II_PAGE11_KEYS, PERIODIC_II_PAGE11_STEMS, PERIODIC_II_PAGE11_OPTIONS)
+from pdf_periodic_ii_page12_overrides import (PERIODIC_II_PAGE12_KEYS, PERIODIC_II_PAGE12_STEMS, PERIODIC_II_PAGE12_OPTIONS)
+from pdf_periodic_ii_page13_overrides import (PERIODIC_II_PAGE13_KEYS, PERIODIC_II_PAGE13_STEMS, PERIODIC_II_PAGE13_OPTIONS)
+from pdf_periodic_ii_page14_overrides import (PERIODIC_II_PAGE14_KEYS, PERIODIC_II_PAGE14_STEMS, PERIODIC_II_PAGE14_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1639,6 +1643,24 @@ def extract(path):
             if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 10:
                 assert 107 <= num <= 110 and keys[sec][num] == PERIODIC_I_PAGE10_KEYS[num-107]
                 opts.update(PERIODIC_I_PAGE10_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 2 and pi + 1 in (11, 12):
+                if pi + 1 == 11:
+                    assert 1 <= num <= 10 and keys[sec][num] == PERIODIC_II_PAGE11_KEYS[num-1]
+                    stem = PERIODIC_II_PAGE11_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE11_OPTIONS.get(num, {}))
+                else:
+                    assert 11 <= num <= 19 and keys[sec][num] == PERIODIC_II_PAGE12_KEYS[num-11]
+                    stem = PERIODIC_II_PAGE12_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE12_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 2 and pi + 1 in (13, 14):
+                if pi + 1 == 13:
+                    assert 20 <= num <= 27 and keys[sec][num] == PERIODIC_II_PAGE13_KEYS[num-20]
+                    stem = PERIODIC_II_PAGE13_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE13_OPTIONS.get(num, {}))
+                else:
+                    assert 28 <= num <= 33 and keys[sec][num] == PERIODIC_II_PAGE14_KEYS[num-28]
+                    stem = PERIODIC_II_PAGE14_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE14_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
