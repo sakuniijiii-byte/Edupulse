@@ -22,12 +22,16 @@ def main():
         assert hashlib.sha256(pdf.read_bytes()).hexdigest()==EXPECTED
         bundled=ROOT/'source-pdfs/EXERCISE- MAGNETIC EFFECT OF CURRENT AND MAGNETISM (1).pdf'
         if bundled.exists():
-            import pymupdf  # Local source-page check; ignored PDFs/PyMuPDF are absent in CI.
-            with pymupdf.open(pdf) as standalone, pymupdf.open(bundled) as bundle:
-                assert (len(standalone),len(bundle))==(18,128)
-                # Bundled PDF pp.68–84 repeat standalone EMI pp.2–18, page for page.
-                for i in range(17):
-                    assert ''.join(bundle[67+i].get_text().split())==''.join(standalone[i+1].get_text().split()),i
+            try:
+                import pymupdf  # Local source-page check; ignored PDFs/PyMuPDF are absent in CI.
+            except ModuleNotFoundError:
+                print('NOTE: PyMuPDF absent; bundled-PDF page-text check skipped (bank/key guard still runs)')
+            else:
+                with pymupdf.open(pdf) as standalone, pymupdf.open(bundled) as bundle:
+                    assert (len(standalone),len(bundle))==(18,128)
+                    # Bundled PDF pp.68–84 repeat standalone EMI pp.2–18, page for page.
+                    for i in range(17):
+                        assert ''.join(bundle[67+i].get_text().split())==''.join(standalone[i+1].get_text().split()),i
     counts=[];matched=0
     for source_ex,published_ex in MAPPING.items():
         section=source['sections'][source_ex-1];keys=section['text_layer_key_candidate']

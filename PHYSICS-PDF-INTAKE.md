@@ -1,4 +1,6 @@
-# Physics exercise PDFs — intake, not a publication
+# Physics exercise PDFs — intake, releases and review holds
+
+Public deployment evidence for the 149 approved cards is in `PHYSICS-PRODUCTION-STATUS.md`; the remaining 2,708 candidate cells below are **not published**.
 
 The user chose **review and publish the new Physics exercises** and to skip the already-published Biology Reproductive Health source. This initial checkpoint inventories 19 newly attached Physics PDFs. Their immutable source copies are under ignored `source-pdfs/`; the hashes, page spans, publisher-code counts, marker anomalies and *text-layer* answer-grid candidates are in `data/pdf-new-physics-intake.json`. That intake file is an **initial snapshot**, not a live tally. Later releases of **42 Physics / Atoms**, **82 Physics / Nuclei** and a **25-card partial Circular Motion → Motion in a Plane** chapter are recorded below; all other new chapter sources remain unpublished. The numbers in this table are answer-grid *candidates*, not automatically reviewed keys or question text.
 
