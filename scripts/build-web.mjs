@@ -1,6 +1,7 @@
-import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { practiceBankIndex } from "./generate-practice-bank-index.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
@@ -29,5 +30,10 @@ try {
 } catch {
   throw new Error("Build failed: root index.html was not copied into dist/.");
 }
+
+// Always reflect the banks in this exact deployment, including a bank added by
+// direct upload without regenerating the checked-in development index first.
+await writeFile(path.join(output, "data/practice-bank-index.json"),
+  JSON.stringify(await practiceBankIndex(path.join(output, "data")), null, 2) + "\n");
 
 console.log("EduPulse PRO web assets copied to dist/.");

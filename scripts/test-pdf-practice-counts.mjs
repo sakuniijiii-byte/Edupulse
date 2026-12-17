@@ -14,17 +14,24 @@ const normalizer = html.slice(start, html.indexOf('// ---- Figure images', start
 assert(loader.includes('async function loadRawBySlug(') && normalizer.includes('function normalizeQuestions('));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
 const names = fs.readdirSync(path.join(root, 'data')).filter(n => n.endsWith('.json'));
+const localCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 
-for (const mode of ['complete', 'stale', 'unavailable']) {
+for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const cache = new Map();
   const toasts = [];
+  let githubRequests = 0;
   const fetchFile = async name => {
     const file = path.join(root, 'data', name);
     return fs.existsSync(file) ? { json: async () => JSON.parse(fs.readFileSync(file)) } : null;
   };
   const fetchMock = async input => {
     const url = String(input);
+    if (url === '/data/practice-bank-index.json') {
+      return mode === 'site' ? { ok: true, headers: { get: () => 'application/json' }, json: async () => localCatalog } :
+        { ok: false, status: 404 };
+    }
     if (url.startsWith('https://api.github.com/')) {
+      githubRequests++;
       return mode === 'unavailable' ? { ok: false, status: 403 } :
         { ok: true, status: 200, json: async () => (mode === 'complete' ? names : []).map(name => ({ name, type: 'file' })) };
     }
@@ -59,6 +66,8 @@ for (const mode of ['complete', 'stale', 'unavailable']) {
     total += found.length;
   }
   assert.equal(total, 2642);
+  if (mode === 'site') assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');
+  else assert(githubRequests > 0, `${mode}: GitHub fallback was not exercised`);
   assert.deepEqual(toasts, [], `${mode}: invalid-format pop-ups`);
   console.log(`PASS ${mode} listing: ${total} PDF questions, Oxygen 74, General Organic 213, no invalid-format pop-ups`);
 }

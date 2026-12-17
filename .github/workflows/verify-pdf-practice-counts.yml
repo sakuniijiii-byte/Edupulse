@@ -5,14 +5,20 @@ on:
     branches: [main]
     paths:
       - index.html
+      - Js/core.js
       - data/**
+      - scripts/build-web.mjs
+      - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - .github/workflows/verify-pdf-practice-counts.yml
   push:
     branches: [main]
     paths:
       - index.html
+      - Js/core.js
       - data/**
+      - scripts/build-web.mjs
+      - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - .github/workflows/verify-pdf-practice-counts.yml
 
@@ -28,5 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Assert every PDF bank is accepted in complete, stale and unavailable listing modes
+      - name: Verify catalog matches the published banks
+        run: node scripts/generate-practice-bank-index.mjs --check
+      - name: Assert every PDF bank loads with and without the local catalog
         run: node scripts/test-pdf-practice-counts.mjs

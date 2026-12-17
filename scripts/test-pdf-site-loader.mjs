@@ -18,6 +18,7 @@ async function run(indexMode) {
   const saved = new Map();
   const fetchFromSite = async (input, options) => {
     const value = String(input);
+    if (value === '/data/practice-bank-index.json' && indexMode !== 'site') return { ok: false, status: 404 };
     if (value.startsWith('https://api.github.com/')) {
       if (indexMode === 'unavailable') return { ok: false, status: 403 };
       const rows = (indexMode === 'complete' ? names : []).map(name => ({ type: 'file', name }));
@@ -61,8 +62,9 @@ async function run(indexMode) {
   assert.equal(multi, 3);
   const issues = vm.runInContext('EP_BANK_ISSUES', context);
   assert.equal(issues.length, 0, issues.join('\n'));
-  console.log(`PASS ${indexMode} GitHub listing: ${questions} normalized questions, ${figures} figure placements, ${multi} multi-key questions`);
+  console.log(`PASS ${indexMode} catalog: ${questions} normalized questions, ${figures} figure placements, ${multi} multi-key questions`);
 }
+await run('site');
 await run('complete');
 await run('stale');
 await run('unavailable');

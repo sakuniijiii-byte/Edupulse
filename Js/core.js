@@ -2070,9 +2070,22 @@ function epClearQuestionIssue(file) {
 function epDataIndex() {
   if (EP_DATA_INDEX_P) return EP_DATA_INDEX_P;
   const p = (async () => {
+    // This small same-origin catalog is built from the actual banks shipped in
+    // this deployment. It avoids waiting for GitHub (or probing hundreds of
+    // nonexistent filenames) each time a student opens a chapter.
+    try {
+      const r = await fetch('/data/practice-bank-index.json', { cache: 'no-cache' });
+      if (!r.ok || !/json/i.test(r.headers.get('content-type') || '')) throw Error('Local bank index unavailable');
+      const catalog = await r.json();
+      if (catalog.version !== 1 || !Array.isArray(catalog.files) || !catalog.files.length ||
+          catalog.files.some(name => typeof name !== 'string' || !/^(biology|chemistry|physics)-[a-z0-9-]+\.json$/.test(name)))
+        throw Error('Invalid local bank index');
+      EP_DIAGNOSTICS.contentIndex = 'site'; EP_DIAGNOSTICS.contentFileCount = catalog.files.length;
+      EP_DIAGNOSTICS.contentIndexCheckedAt = Date.now();
+      return new Set(catalog.files);
+    } catch (e) { console.warn('[EduPulse] Local bank index unavailable; trying GitHub listing.', e); }
     try {
       const CK = 'ep_data_idx_v2';
-      // Always ask GitHub first so newly pushed files show up immediately; the cached copy is only a fallback if this fails.
       const url = `https://api.github.com/repos/${EP_GITHUB_REPO}/contents/data?ref=${encodeURIComponent(EP_GITHUB_BRANCH)}`;
       const r = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/vnd.github+json' } });
       if (!r.ok) throw new Error(`GitHub directory API returned ${r.status}`);
@@ -2168,7 +2181,8 @@ function epPdfManifest() {
 }
 async function loadRawBySlug(base, singleFileName) {
   const tagKeys = base.replace(/^(biology|chemistry|physics)-/, '');
-  const names = await epDataIndex();
+  // Fetch the tiny catalog and PDF manifest together instead of serially.
+  const [names, pdfChapters] = await Promise.all([epDataIndex(), epPdfManifest()]);
   let discovered = epDiscoverChapterFiles(base, names);
   // If GitHub's listing API is unavailable, keep old deployments working by probing
   // the standard legacy exercise names. No manifest is fetched or required.
@@ -2180,7 +2194,6 @@ async function loadRawBySlug(base, singleFileName) {
   // Apply the deployed PDF manifest AFTER the legacy fallback. GitHub's listing
   // can be rate-limited or unavailable; replacing the discovered array must not
   // silently discard all 57 PDF banks from the live Practice page.
-  const pdfChapters = await epPdfManifest();
   (pdfChapters[base] || []).forEach(entry => {
     if (!discovered.some(item => item.file === entry.file))
       discovered.push({ file: entry.file, source: entry.source, ex: entry.ex });
