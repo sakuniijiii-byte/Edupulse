@@ -1,0 +1,59 @@
+{
+  "scope": "New Physics releases only: Atoms, Nuclei and partial Circular Motion; other new Physics source questions remain held",
+  "deployment": {
+    "provider": "Vercel",
+    "deployment_id": "dpl_91AX4SpgPgPMcju3SVur64LEBym5",
+    "git_sha": "d06c34155c15e6c44f4f601e8a4b7ab6f057373a",
+    "git_ref": "main",
+    "target": "production",
+    "state": "READY",
+    "ready_substate": "PROMOTED",
+    "assigned_domain": "edupulse.cc.cd"
+  },
+  "published_new_physics": {
+    "atoms": 42,
+    "nuclei": 82,
+    "motion_in_a_plane_circular_exercises_ii_iii_only": 25,
+    "total_cards": 149,
+    "bank_files": 8,
+    "figure_files": 6
+  },
+  "live_byte_check": {
+    "workflow": "verify-pdf-site.yml",
+    "run_id": 50104179074,
+    "head_sha": "d06c34155c15e6c44f4f601e8a4b7ab6f057373a",
+    "origin": "https://edupulse.cc.cd",
+    "conclusion": "success",
+    "verified_steps": [
+      "Byte-compare every PDF bank and figure at the requested origin",
+      "Byte-compare Physics Atoms banks and reviewed printed keys",
+      "Byte-compare Physics Nuclei banks and reviewed source crops",
+      "Byte-compare partial Circular Motion banks and reviewed diagrams"
+    ]
+  },
+  "live_browser_render_check": {
+    "workflow": "verify-pdf-all-render.yml",
+    "run_id": 50104179542,
+    "head_sha": "d06c34155c15e6c44f4f601e8a4b7ab6f057373a",
+    "origin": "https://edupulse.cc.cd",
+    "conclusion": "success",
+    "viewport_checks": ["desktop", "mobile"],
+    "verified_steps": [
+      "Render all PDF questions at desktop and mobile sizes on production",
+      "Render all 42 Physics Atoms cards on production at desktop and mobile sizes",
+      "Render all 82 Physics Nuclei cards on production at desktop and mobile sizes",
+      "Render all 25 published Circular Motion cards on production at both sizes"
+    ]
+  },
+  "held": {
+    "circular_motion_exercise_i": 64,
+    "other_new_physics_candidate_cells_including_circular_exercise_i": 2708,
+    "duplicate_standalone_emi_excluded": 143,
+    "duplicate_reproductive_health_attachment_excluded": true
+  },
+  "limitations": [
+    "The workflow results verify served bytes and browser rendering for published cards, not independent scientific proof of all publisher answers.",
+    "2,708 remaining candidate cells have not passed source-page and ordered-choice review; they are not published.",
+    "This checkpoint is evidence for the deployment SHA shown above, not a claim that later main commits deployed."
+  ]
+}
