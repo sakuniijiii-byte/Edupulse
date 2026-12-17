@@ -171,6 +171,9 @@ from pdf_coordination_iii_page18_overrides import (COORDINATION_III_PRINTED_KEY,
 from pdf_reaction_i_page2_overrides import (REACTION_I_PAGE2_KEYS, REACTION_I_PAGE2_STEMS, REACTION_I_PAGE2_OPTIONS)
 from pdf_reaction_i_page3_overrides import (REACTION_I_PAGE3_KEYS, REACTION_I_PAGE3_STEMS, REACTION_I_PAGE3_OPTIONS, REACTION_I_Q22_PANELS)
 from pdf_reaction_i_page4_overrides import (REACTION_I_PAGE4_KEYS, REACTION_I_PAGE4_STEMS, REACTION_I_PAGE4_OPTIONS, REACTION_I_PAGE4_PANELS)
+from pdf_reaction_i_page5_overrides import (REACTION_I_PAGE5_KEYS, REACTION_I_PAGE5_STEMS, REACTION_I_PAGE5_OPTIONS, REACTION_I_PAGE5_PANELS, REACTION_I_Q35_B)
+from pdf_reaction_i_page6_overrides import (REACTION_I_PAGE6_KEYS, REACTION_I_PAGE6_STEMS, REACTION_I_PAGE6_OPTIONS, REACTION_I_PAGE6_PANELS)
+from pdf_reaction_i_page7_overrides import (REACTION_I_PRINTED_KEY, REACTION_I_PAGE7_KEYS, REACTION_I_PAGE7_STEMS, REACTION_I_PAGE7_OPTIONS, REACTION_I_PAGE7_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -793,6 +796,7 @@ CROP_OVERRIDES = {
     ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
     # p.2 Q9 answer D: include the raised carbanion charge and lower methyl.
     ('chemistry-reaction-mechanism', 1, 9, 2): (461.5, 487.5, 536, 529),
+    ('chemistry-reaction-mechanism', 1, 35, 2): REACTION_I_Q35_B,
     # Haloalkanes I Q16 (d): the narrow auto-bitmap crops off both methyl groups.
     ('chemistry-haloalkanes-and-haloarenes', 1, 16, 3): (204.8, 310.5, 277.2, 370.2),
 }
@@ -1742,6 +1746,18 @@ def extract(path):
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 5:
+                assert 35 <= num <= 44 and keys[sec][num] == REACTION_I_PAGE5_KEYS[num-35]
+                stem = REACTION_I_PAGE5_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE5_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 6:
+                assert 45 <= num <= 52 and keys[sec][num] == REACTION_I_PAGE6_KEYS[num-45]
+                stem = REACTION_I_PAGE6_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 7:
+                assert 53 <= num <= 58 and keys[sec][num] == REACTION_I_PAGE7_KEYS[num-53]
+                stem = REACTION_I_PAGE7_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE7_OPTIONS.get(num, {}))
             if slug == 'chemistry-coordination-compounds' and sec == 3 and 13 <= pi + 1 <= 18:
                 assert keys[sec][num] == COORDINATION_III_PRINTED_KEY[num-1]
                 page_overrides = {
@@ -2317,6 +2333,12 @@ def extract(path):
             regions = figure_rects(doc[pi], box)
             if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE4_PANELS:
                 regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE4_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE5_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE5_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE6_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE6_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE7_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE7_PANELS[num]]
             if (slug, sec, num) == ('chemistry-reaction-mechanism', 1, 18):
                 # The sole vertical Cl bond is now faithfully typeset in choice A.
                 regions = []
@@ -2697,6 +2719,17 @@ def extract(path):
                 assert len(figure_names) == len(REACTION_I_PAGE4_PANELS[num])
                 option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
                                   if num in (28,34) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE5_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE5_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD' if num == 37 else 'ABC')}
+                                  if num != 36 else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE6_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE6_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (49,51) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE7_PANELS:
+                assert len(figure_names) == 3
+                option_figures = {label:[figure_names[i]] for i,label in enumerate('BCD')}
             if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE10_PANELS:
                 assert len(figure_names) == 1
                 option_figures = {}  # source drawing precedes the text-only choices

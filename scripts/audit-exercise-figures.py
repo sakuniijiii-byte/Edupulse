@@ -25,6 +25,25 @@ REVIEWED = {
        for i in range(1,5)},
     ('chemistry-reaction-mechanism-ex1', 'Q31_fig1.png'):
         'Printed p.4 Q31: four complete numbered stability comparisons are the question material; the choices refer to their row numbers. Source-compared.',
+    ('chemistry-reaction-mechanism-ex1', 'Q36_fig1.png'):
+        'Printed p.5 Q36: (I)–(III) label the three complete carbanions in the question stem, not answer options; visually source-compared.',
+    **{('chemistry-reaction-mechanism-ex1', f'Q41_fig{i}.png'):
+       'Printed p.5 Q41: complete aniline choice including its original printed option number; ring and all NH/methyl bonds were visually checked. No adjacent question text.'
+       for i in range(1,4)},
+    ('chemistry-reaction-mechanism-ex1', 'Q37_fig4.png'):
+        'Printed p.5 Q37: complete cyclopentadienyl anion with original (4) choice label; intact negative charge and both double bonds were source-compared.',
+    **{('chemistry-reaction-mechanism-ex1', f'Q45_fig{i}.png'):
+       'Printed p.6 Q45: source-compared complete phenol with its (A)–(D) compound label; the separate acidity-order answers are text-only.'
+       for i in range(1,5)},
+    **{('chemistry-reaction-mechanism-ex1', f'Q49_fig{i}.png'):
+       'Printed p.6 Q49: complete source-compared basicity ranking is this choice, including its internal printed answer number and three distinct amino-aromatic structures.'
+       for i in range(1,5)},
+    **{('chemistry-reaction-mechanism-ex1', f'Q51_fig{i}.png'):
+       'Printed p.6 Q51: source-compared intact aromatic/antiaromatic cyclic choice, including printed answer number and the charge where present.'
+       for i in range(1,5)},
+    **{('chemistry-reaction-mechanism-ex1', f'Q{q}_fig{i}.png'):
+       'Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.'
+       for q in (55,56) for i in range(1,4)},
     ('physics-basic-mathematics-and-vectors-ex1', 'Q14_fig1.png'):
         'Physics PDF p.3 Q14: inspected complete input→double/add three→square-root→output function-machine diagram. The OCR words are the printed box labels, not leaked choice text.',
     ('chemistry-amines-ex3', 'Q3_fig1.png'):

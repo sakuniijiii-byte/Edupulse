@@ -42,5 +42,5 @@ with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']
       'Q34_fig1.png':'d4b16e27f4e1dc2e6bd43fa6f6a1ec95546ebebcfc9e84644603d08757c351df'}.items():
         assert hashlib.sha256(z.read(name)).hexdigest()==digest,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,509)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
 print('PASS Alcohols I PDF pp.5–6 Q29–39 and complete 39-cell printed key')

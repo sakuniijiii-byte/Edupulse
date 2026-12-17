@@ -39,5 +39,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex3-fig
    assert hashlib.sha256(raw).hexdigest()==figures[f],f
    assert (R/'images/pdf-figures'/f'chemistry-classification-and-nomenclature-ex3-{f}').read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,509)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
 print('PASS Classification III p.13 Q27–28: complete printed key and eight separately assigned compounds')
