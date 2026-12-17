@@ -36,7 +36,27 @@ def main(base=None):
     assert intake['public_chapter_counts']==manifest['chapter_counts']
     assert {c:index['chapterCounts'][c] for c in manifest['chapter_counts']}==manifest['chapter_counts']
     assert source['production_verified'] is False or manifest['production_verified'] is True
-    assert manifest['production_verified'] is False or 'production_verification_fixture' in manifest
+    if manifest['production_verified']:
+        assert source['production_verified'] is True
+        assert manifest['production_verification_fixture']=='data/pdf-cell-biology-production-verification.json'
+        evidence=json.loads((ROOT/manifest['production_verification_fixture']).read_text())
+        assert evidence['chapters']==manifest['chapter_counts'] and evidence['total_questions']==344
+        assert evidence['unique_diagram_crops']==13 and evidence['public_origin']=='https://edupulse.cc.cd'
+        assert evidence['release_pull_request']==147
+        first=evidence['first_production_deployment']
+        assert first['deployment_id']=='dpl_GSY5toRQHsGB6EjKdRwYVL63fkUH'
+        assert first['merge_commit']=='e41f3b17d07599da919ef138de36255a8150fc70'
+        assert first['target']=='production' and first['ready_state']=='READY'
+        assert first['ready_substate']=='PROMOTED' and first['alias_assigned'] is True
+        byte=evidence['public_domain_byte_comparison']
+        assert byte['github_actions_run']==50057976183 and byte['passing_attempt']==2
+        assert byte['conclusion']=='success' and byte['biology_files_checked']==24
+        render=evidence['public_domain_browser_comparison']
+        assert render['github_actions_run']==50057981633 and render['conclusion']=='success'
+        assert render['chapter_questions_rendered_per_viewport']==344
+        assert render['chapter_figures_decoded_per_viewport']==13
+        assert render['legacy_pdf_cards_rendered_per_viewport']==2642
+        assert render['viewports']==['desktop','mobile']
     ids=set();codes=set();figures=set();assignments=0;choices=0
     review={r['code']:r for r in source['questions']};assert len(review)==344
     for name in manifest['bank_files']:

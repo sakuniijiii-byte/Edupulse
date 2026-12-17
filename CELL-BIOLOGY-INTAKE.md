@@ -1,6 +1,6 @@
 # Biology exercise PDFs — two Practice chapters
 
-**State: published in the repository; production verification pending.** The Practice catalog indexes **152** questions in `Biology|Cell Cycle and Cell Division` and **192** in `Biology|Cell: The Unit of Life`. No other Biology chapters were changed.
+**State: production-verified at `https://edupulse.cc.cd`.** The Practice catalog indexes **152** questions in `Biology|Cell Cycle and Cell Division` and **192** in `Biology|Cell: The Unit of Life`. No other Biology chapters were changed.
 
 | Source (in ignored `source-pdfs/`) | PDF pages | Ex I | Ex II | Ex III | Total |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -28,4 +28,6 @@ CELL_BIOLOGY_PUBLISHED=1 SITE_ORIGIN=http://127.0.0.1:4173 \
  node scripts/test-cell-biology-preview.mjs
 ```
 
-The unpublished overlay was separately checked at 1280×900 and 390×844 before the one-shot `scripts/publish-reviewed-cell-biology.py` was run. Do **not** rerun that fail-closed publisher on the published tree. The same browser guard passed all **344 published local cards** at both viewport sizes, decoded all 13 PNGs, and found zero card/figure/overflow errors. The public-domain byte and browser workflows now include the new chapters, but **no production check is claimed until those workflows pass against a READY, promoted deployment**. Repository-local publication does not establish a live production release.
+The unpublished overlay was separately checked at 1280×900 and 390×844 before the one-shot `scripts/publish-reviewed-cell-biology.py` was run. Do **not** rerun that fail-closed publisher on the published tree. The same browser guard passed all **344 published local cards** at both viewport sizes, decoded all 13 PNGs, and found zero card/figure/overflow errors.
+
+PR **#147** merged at `e41f3b17d07599da919ef138de36255a8150fc70`. The intended Vercel production deployment `dpl_GSY5toRQHsGB6EjKdRwYVL63fkUH` reached READY/PROMOTED and was assigned to `edupulse.cc.cd`. Public-domain GitHub Actions byte run **50057976183**, passing attempt 2, checked all 24 Biology files; its first attempt had an unrelated transient Hydrocarbons TLS handshake timeout. Browser run **50057981633** passed all 344 Biology cards and 13 diagrams at both desktop and mobile sizes, alongside the original 2,642 PDF cards. See `data/pdf-cell-biology-production-verification.json` for the release attestation. The attestation is specific to this deployment; later deployments require fresh checks.
