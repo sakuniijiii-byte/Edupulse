@@ -16,7 +16,8 @@ def main(origin):
  audit=json.loads((DATA/'pdf-gravitation-ex3-source-review.json').read_text())
  source=ROOT/'source-pdfs'/audit['source_pdf']
  if source.exists(): assert sha(source.read_bytes())==manifest['source_sha256']==audit['source_sha256']
- assert manifest['bank_files']==[BANK] and idx['chapterCounts']['Physics|Gravitation']==manifest['chapter_counts']['Physics|Gravitation']==9
+ assert manifest['bank_files']==[BANK] and manifest['chapter_counts']['Physics|Gravitation']==9
+ assert idx['chapterCounts']['Physics|Gravitation']>=9
  assert BANK in idx['files'] and manifest['new_questions']==manifest['printed_key_cells']==9 and manifest['new_ordered_choices']==36
  assert manifest['held_source_questions']=={'ex1':{'numbers':list(range(1,101)),'count':100},'ex2':{'numbers':list(range(1,31)),'count':30}}
  assert audit['held_source_questions']=={'ex1':list(range(1,101)),'ex2':list(range(1,31))}
@@ -45,7 +46,7 @@ def main(origin):
   assert q['img']==r['stem_figures']==([REF] if n==7 else []) and q['optionImages']==r['ordered_option_figures']==[[],[],[],[]]
   assert q['lockOrder'] and not q['pdfReviewComplete'] and r['transcribed_from_print']
  assert audit['questions'][8]['nonsequential_code_retained'] and audit['nonsequential_code_note'].startswith('Q9 prints GR0099')
- print('PASS: Gravitation Exercise III Q1–9, printed keys/36 choices, complete ellipse, Exercises I/II held'+
+ print('PASS: Gravitation Exercise III Q1–9, printed keys/36 choices, complete ellipse, historical Exercise I/II hold ledger'+
        ('; bank and crop byte-matched at '+origin if origin else ''))
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--base-url');main(parser.parse_args().base_url)
