@@ -75,4 +75,11 @@ def main(base):
           ('241 served files byte-checked' if base else 'local files checked'))
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--base-url');args=parser.parse_args();main(args.base_url)
+    parser=argparse.ArgumentParser();parser.add_argument('--base-url');args=parser.parse_args()
+    try:
+        main(args.base_url)
+    except Exception as exc:
+        # GitHub's artifact/log CDN may be unavailable to the caller; surface
+        # the precise failing asset or assertion directly as a check annotation.
+        print(f'::error title=Hydrocarbons bank/asset verification failed::{type(exc).__name__}: {exc}',flush=True)
+        raise
