@@ -141,6 +141,11 @@ from pdf_periodic_i_page6_overrides import (PERIODIC_I_PAGE6_KEYS, PERIODIC_I_PA
     PERIODIC_I_PAGE6_OPTIONS)
 from pdf_periodic_i_page7_overrides import (PERIODIC_I_PAGE7_KEYS, PERIODIC_I_PAGE7_STEMS,
     PERIODIC_I_PAGE7_OPTIONS)
+from pdf_periodic_i_page8_overrides import (PERIODIC_I_PAGE8_KEYS, PERIODIC_I_PAGE8_STEMS,
+    PERIODIC_I_PAGE8_OPTIONS)
+from pdf_periodic_i_page9_overrides import (PERIODIC_I_PAGE9_KEYS, PERIODIC_I_PAGE9_STEMS,
+    PERIODIC_I_PAGE9_OPTIONS)
+from pdf_periodic_i_page10_overrides import (PERIODIC_I_PAGE10_KEYS, PERIODIC_I_PAGE10_OPTIONS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1623,6 +1628,17 @@ def extract(path):
                 assert 71 <= num <= 81 and keys[sec][num] == PERIODIC_I_PAGE7_KEYS[num-71]
                 stem = PERIODIC_I_PAGE7_STEMS.get(num, stem)
                 opts.update(PERIODIC_I_PAGE7_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 8:
+                assert 82 <= num <= 92 and keys[sec][num] == PERIODIC_I_PAGE8_KEYS[num-82]
+                stem = PERIODIC_I_PAGE8_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE8_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 9:
+                assert 93 <= num <= 106 and keys[sec][num] == PERIODIC_I_PAGE9_KEYS[num-93]
+                stem = PERIODIC_I_PAGE9_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE9_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 10:
+                assert 107 <= num <= 110 and keys[sec][num] == PERIODIC_I_PAGE10_KEYS[num-107]
+                opts.update(PERIODIC_I_PAGE10_OPTIONS.get(num, {}))
             if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
                 assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
                 if num == 2:
