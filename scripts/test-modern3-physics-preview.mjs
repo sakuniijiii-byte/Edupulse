@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Desktop/mobile card sweep for the UNPUBLISHED Physics Atoms overlay.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const root=path.resolve(import.meta.dirname,'..');
+const published=process.env.ATOMS_PUBLISHED==='1';
+const preview=path.join(root,'.cache/new-physics-review',published?'atoms-published':'atoms-preview');
+fs.mkdirSync(preview,{recursive:true});
+const data=published?path.join(root,'data'):path.join(preview,'data');
+const banks=[1,2,3].map(n=>JSON.parse(fs.readFileSync(path.join(data,`physics-atoms-allen-pdf-modern3-ex${n}.json`))));
+const questions=banks.flatMap(b=>b.questions);
+assert.deepEqual(banks.map(b=>b.questions.length),[17,20,5]);
+const requireBrowser=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'));
+const {chromium}=requireBrowser('playwright-core');
+const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8790':'http://127.0.0.1:8792');
+const report={origin,status:published?'Published local origin':'UNPUBLISHED chapter-only overlay, NOT a production check',viewports:[],errors:[],knownWarnings:[]};
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),
+ args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+try{
+ for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
+  const context=await browser.newContext({viewport});const page=await context.newPage();
+  await page.addInitScript(()=>{try{localStorage.setItem('ep_login_prompt_until',String(Date.now()+86400000))}catch{}});
+  const pageErrors=[];page.on('pageerror',e=>pageErrors.push('pageerror '+e.message));
+  const response=await page.goto(`${origin}/index.html?atoms-preview=${Date.now()}`,{waitUntil:'domcontentloaded',timeout:60000});
+  assert.equal(response.status(),200);
+  await page.waitForFunction(()=>typeof loadChapterRaw==='function' && typeof renderPracticeQuiz==='function' && typeof openPracticeSetup==='function',{timeout:30000});
+  const chapter='Atoms';const loaded=await page.evaluate(async chapter=>{
+   const raw=await loadChapterRaw('Physics',chapter);const qs=normalizeQuestions(raw,'Physics',chapter);
+   const idx=await(await fetch('/data/practice-bank-index.json')).json();
+   return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|'+chapter],ids:qs.map(q=>q.id),
+           invalid:EP_BANK_ISSUES.filter(x=>x.includes(chapter))};
+  },chapter);
+  assert.equal(loaded.raw,42);assert.equal(loaded.normalized,42);assert.equal(loaded.count,42);
+  assert.deepEqual(loaded.invalid,[]);assert.deepEqual(new Set(loaded.ids),new Set(questions.map(q=>q.id)));
+  await page.evaluate(async chapter=>{
+   openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);
+   const button=document.querySelector('#modalContentSlot [data-value="all"]');
+   if(!button)throw Error('Missing all-length setup');button.click();await startConfiguredPractice('Physics',chapter);
+  },chapter);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,42);
+  const byId=new Map(questions.map(q=>[q.id,q]));let rendered=0;
+  for(let start=0;start<42;start+=15){
+   const errors=await page.evaluate(({start,expected})=>{
+    const errs=[];
+    for(let i=0;i<expected.length;i++){
+     const item=expected[i];try{
+      quizState.currentIndex=start+i;renderPracticeQuiz();const q=quizState.questions[start+i];
+      const modal=document.querySelector('#epq[data-m="practice"]')||document.getElementById('modalContentSlot');
+      const stem=modal?.querySelector('#epq-body .q');const choices=[...(modal?.querySelectorAll('#epq-ops .op')||[])];
+      if(!stem||choices.length!==4){errs.push(`${item.id}: missing stem/options`);continue}
+      if(q.id!==item.id||q.question!==item.q||JSON.stringify(q.options)!==JSON.stringify(item.o)||q.correct!==item.a-1)
+       errs.push(`${item.id}: text/key mismatch`);
+      if(modal.querySelector('.katex-error,.ep-math-raw,.ep-miss,.ep-opt-miss'))errs.push(`${item.id}: math/render error`);
+      for(const el of [stem,...choices])if(el.scrollWidth>el.clientWidth+12)
+       errs.push(`${item.id}: overflow ${el.scrollWidth-el.clientWidth}px`);
+     }catch(e){errs.push(`${item.id}: ${String(e).slice(0,160)}`)}
+    }return errs;
+   },{start,expected:session.slice(start,start+15).map(id=>byId.get(id))});
+   report.errors.push(...errors.map(e=>`${viewport.width}px ${e}`));rendered+=Math.min(15,42-start);
+  }
+  for(const suffix of ['ex1-q004','ex1-q008','ex2-q012','ex3-q005']){
+   const item=questions.find(q=>q.id.endsWith(suffix));assert.ok(item,suffix);
+   await page.evaluate(id=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.id===id);renderPracticeQuiz()},item.id);
+   await page.waitForTimeout(180);
+   await page.screenshot({path:path.join(preview,`${suffix}-${viewport.width}.png`)});
+  }
+  for(const err of pageErrors){if(err==='pageerror tailwind is not defined')report.knownWarnings.push(`${viewport.width}px ${err}`);
+   else report.errors.push(`${viewport.width}px ${err}`)}
+  report.viewports.push({...viewport,loaded:loaded.normalized,rendered});
+  console.log(`${viewport.width}px: ${rendered} Atoms cards; ${report.errors.length} errors`);
+  await context.close();
+ }
+}finally{await browser.close()}
+fs.writeFileSync(path.join(preview,'browser-audit.json'),JSON.stringify(report,null,2)+'\n');
+assert.deepEqual(report.errors,[]);
+console.log(`PASS ${published?'published-origin':'unpublished-preview'} Physics Atoms: 42 cards at both viewports`);

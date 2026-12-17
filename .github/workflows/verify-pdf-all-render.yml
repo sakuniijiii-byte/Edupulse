@@ -20,6 +20,11 @@ jobs:
         env:
           SITE_ORIGIN: https://edupulse.cc.cd
         run: node scripts/test-pdf-all-render-browser.mjs
+      - name: Render all 42 Physics Atoms cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          ATOMS_PUBLISHED: '1'
+        run: node scripts/test-modern3-physics-preview.mjs
       - name: Render every Hydrocarbons card on production at desktop and mobile sizes
         env:
           SITE_ORIGIN: https://edupulse.cc.cd
