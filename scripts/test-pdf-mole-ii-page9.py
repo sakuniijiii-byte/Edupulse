@@ -28,5 +28,5 @@ for start, expected in zip((0, 15), printed.MOLE_II_PRINTED_KEY_ROWS):
     assert ''.join('ABCD'[q['a']-1] for q in bank[start:start+len(expected)]) == expected
 assert r'\mathrm{g\,mL^{-1}}' in source[22]['question_text']
 assert r'\xrightarrow{1200\,\mathrm K}' in source[23]['question_text']
-assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 719
+assert json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())['figures'] == 686
 print('PASS Mole Concept II p.9 Q23–24 and complete 24-key printed grid')

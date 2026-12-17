@@ -56,5 +56,5 @@ with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']
         assert hashlib.sha256(content).hexdigest()==digest,name
         assert (ROOT/'images/pdf-figures'/('chemistry-amines-ex2-'+name)).read_bytes()==content,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,719,539)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,686,500)
 print('PASS Amines II PDF p.7 Q8–13, p.10 printed key and Q9–12 complete figures')

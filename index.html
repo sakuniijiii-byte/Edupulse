@@ -477,8 +477,8 @@ window.__epCloudStore={
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config = { darkMode: 'class' }</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon.ico" sizes="any">
@@ -3360,7 +3360,7 @@ async function showAiQuestionExplanation(qIndex) {
 Question: ${q.question}
 Options:
 ${q.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join('\n')}
-Official key: ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}
+Official key: ${epCorrectLetters(q)}. ${q.options[q.correct]}
 Student selected: ${selectedAnswer}
 Mistake category: ${mistakeCategory}
 
@@ -3398,7 +3398,7 @@ Treat the official key as correct unless it clearly contradicts NCERT; if so, sa
             <span class="text-[11px] font-black uppercase text-teal-600">Question ${qIndex + 1} Review</span>
             <p class="font-bold text-sm text-slate-900 dark:text-slate-100 mt-1">${multiline(q.question)}</p>
             <div class="mt-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <i class="fa-solid fa-circle-check mr-1"></i> Correct Answer: ${String.fromCharCode(65 + q.correct)}. ${escapeHtml(q.options[q.correct])}
+              <i class="fa-solid fa-circle-check mr-1"></i> Correct Answer: ${epCorrectLetters(q)}. ${escapeHtml(q.options[q.correct])}
             </div>
           </div>
 
@@ -3950,7 +3950,7 @@ function epRenderCard(q, info, o, A, px) {
 
 /* ---------- Caption that travels with the image (WhatsApp / Telegram use it as the message) ---------- */
 function epShareCaption(q, info, o) {
-  const subj = info.subject || 'NEET', L = Number.isInteger(q.correct) && q.correct >= 0 ? String.fromCharCode(65 + q.correct) : '';
+  const subj = info.subject || 'NEET', L = Number.isInteger(q.correct) && q.correct >= 0 ? epCorrectLetters(q) : '';
   const tags = ['#NEET', '#NEETPrep', '#NEETUG', info.subject ? '#' + info.subject : '', '#EduPulse'].filter(Boolean).join(' ');
   const ch = info.chapter ? `\n${info.chapter}` : '';
   return o.mode === 'answer'
@@ -4251,7 +4251,7 @@ function epcCurrentQuestion() {
 function epcContextText(q) {
   return `[Question the learner is viewing in the app]\n${q.question}\n` +
     (q.options || []).map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join('\n') +
-    (q.options?.[q.correct] != null ? `\nCorrect answer: ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}` : '') +
+    (q.options?.[q.correct] != null ? `\nCorrect answer: ${epCorrectLetters(q)}. ${q.options[q.correct]}` : '') +
     (q.explanation ? `\nExisting explanation: ${q.explanation}` : '') + '\n[End of question]';
 }
 
@@ -4716,6 +4716,7 @@ function epDiscoverChapterFiles(base, names) {
   for (const file of names) {
     if (!file.startsWith(prefix)) continue;
     const rest = file.slice(prefix.length).replace(/\.json$/i, '');
+    if (/^ex\d+[a-z]?$/i.test(rest)) { found.push({ file, source: LEGACY_SOURCE, ex: rest.toLowerCase() }); continue; }
     const m = /^(.*?)(?:-(ex\d+[a-z]?))?$/i.exec(rest);
     if (!m) continue;
     const tail = m[1] || '';
@@ -4735,6 +4736,8 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const raw = await res.json();
     const list = Array.isArray(raw) ? raw : (raw?.qs || raw?.questions || []);
     if (!Array.isArray(list)) { epRecordQuestionIssue(file, 'Unexpected JSON shape (expected an array or an object with a questions list).'); return []; }
+    // The archival PDF extraction has a different schema; its published bank is loaded separately.
+    if (raw?.document_metadata && list[0]?.question_number !== undefined) return [];
     const meta = raw?.meta || {};
     const src = slugify(raw?.sourceId || raw?.sourceKey || source || '');
     const exId = String(raw?.exercise || raw?.meta?.exercise || ex || '').toLowerCase();
@@ -4761,8 +4764,9 @@ function epDedupeAcrossSources(list) {
   const seen = new Map(), out = [];
   const EP_CURATED = new Set(['recommended', 'miniqbank']); // curated picks re-use questions on purpose: never dedupe them
   list.forEach(q => {
-    if (!q || typeof q !== 'object' || q.needsImage || q.img || q.image || EP_CURATED.has(q.source)) { out.push(q); return; }
-    const stem = norm(q.q ?? q.question), opts = (q.o || q.options || q.opts || []).map(norm).sort().join('|');
+    if (!q || typeof q !== 'object' || q.needsImage || q.img || q.image || String(q.source || '').startsWith('allen-pdf-') || EP_CURATED.has(q.source)) { out.push(q); return; }
+    const optionValues = q.o || q.options || q.opts || [];
+    const stem = norm(q.q ?? q.question), opts = (Array.isArray(optionValues) ? optionValues : Object.values(optionValues)).map(norm).sort().join('|');
     if (stem.length < 10 || !opts) { out.push(q); return; }
     const k = stem + '#' + opts, first = seen.get(k);
     if (first && first.source !== q.source) { if (q.source) { first.alsoIn = first.alsoIn || []; if (!first.alsoIn.includes(q.source)) first.alsoIn.push(q.source); } return; }
@@ -4770,6 +4774,14 @@ function epDedupeAcrossSources(list) {
     out.push(q);
   });
   return out;
+}
+let EP_PDF_MANIFEST_P = null;
+function epPdfManifest() {
+  if (!EP_PDF_MANIFEST_P) EP_PDF_MANIFEST_P = fetch('/data/pdf-site-manifest.json', { cache: 'no-cache' })
+    .then(r => r.ok && /json/i.test(r.headers.get('content-type') || '') ? r.json() : null)
+    .then(r => r && r.chapters && typeof r.chapters === 'object' ? r.chapters : {})
+    .catch(() => ({}));
+  return EP_PDF_MANIFEST_P;
 }
 async function loadRawBySlug(base, singleFileName) {
   const tagKeys = base.replace(/^(biology|chemistry|physics)-/, '');
@@ -4782,6 +4794,14 @@ async function loadRawBySlug(base, singleFileName) {
     Object.keys(EP_SOURCE_LABELS).filter(id => id !== LEGACY_SOURCE).forEach(id =>
       EX_IDS.forEach(ex => discovered.push({ file: `${base}-${id}-${ex}.json`, source: id, ex })));
   }
+  // Apply the deployed PDF manifest AFTER the legacy fallback. GitHub's listing
+  // can be rate-limited or unavailable; replacing the discovered array must not
+  // silently discard all 57 PDF banks from the live Practice page.
+  const pdfChapters = await epPdfManifest();
+  (pdfChapters[base] || []).forEach(entry => {
+    if (!discovered.some(item => item.file === entry.file))
+      discovered.push({ file: entry.file, source: entry.source, ex: entry.ex });
+  });
   // Curated sets are always probed directly, so a stale/capped GitHub listing can never hide them.
   ['recommended', 'miniqbank'].forEach(id => { const f = `${base}-${id}.json`; if (!discovered.some(d => d.file === f)) discovered.push({ file: f, source: id, ex: '' }); });
   const epTotal = discovered.length; let epDone = 0; if (window.epLoadProgress) window.epLoadProgress(0, epTotal);
@@ -4845,7 +4865,7 @@ async function fetchDataFile(fileName, opts = {}) {
 const data = {
 Biology: ['Diversity in the Living World','Animal Kingdom','Morphology and Anatomy of Flowering Plants','Structural Organisation in Animals','Cell: The Unit of Life','Biomolecules','Cell Cycle and Cell Division','Photosynthesis in Plants','Respiration in Plants','Plant Growth and Development','Breathing and Exchange of Gases','Body Fluids and Circulation','Excretory Products and their Elimination','Locomotion and Movement','Neural Control and Coordination','Chemical Coordination and Integration','Sexual Reproduction in Flowering Plants','Human Reproduction','Reproductive Health','Principles of Inheritance and Variation','Molecular Basis of Inheritance','Evolution','Human Health and Disease','Microbes in Human Welfare','Biotechnology: Principles and Processes','Biotechnology and its Applications','Organisms and Populations','Ecosystem','Biodiversity and Conservation'],
 Chemistry: ['Some Basic Concepts of Chemistry','Structure of Atom','Chemical Thermodynamics','Chemical and Ionic Equilibrium','Solutions','Electrochemistry and Redox Reactions','Chemical Kinetics','Classification of Elements and Periodicity','Chemical Bonding','p-Block Elements','d- and f-Block Elements','Coordination Compounds','Purification and Characterisation','General Organic Chemistry','Hydrocarbons','Haloalkanes and Haloarenes','Oxygen-Containing Compounds','Nitrogen-Containing Compounds','Biomolecules','Principles Related to Practical Chemistry'],
-Physics: ['Units and Measurements','Motion in a Straight Line','Motion in a Plane','Laws of Motion','Work, Energy and Power','Rotational Motion','Gravitation','Mechanical Properties of Solids','Mechanical Properties of Fluids','Thermal Properties of Matter','Thermodynamics','Kinetic Theory of Gases','Oscillations','Waves','Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics and Optical Instruments','Wave Optics','Dual Nature of Radiation and Matter','Atoms','Nuclei','Semiconductor Electronics']
+Physics: ['Basic Mathematics and Vectors','Units and Measurements','Motion in a Straight Line','Motion in a Plane','Laws of Motion','Work, Energy and Power','Rotational Motion','Gravitation','Mechanical Properties of Solids','Mechanical Properties of Fluids','Thermal Properties of Matter','Thermodynamics','Kinetic Theory of Gases','Oscillations','Waves','Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics and Optical Instruments','Wave Optics','Dual Nature of Radiation and Matter','Atoms','Nuclei','Semiconductor Electronics']
 };
 const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 
@@ -5529,7 +5549,7 @@ function saveErrorNotebookEntry(q, selected, reason = 'Not tagged') {
 function tagWrongReason(reason) {
   const index = quizState.currentIndex;
   const q = quizState.questions[index];
-  if (!q || quizState.userAnswers[index] === q.correct) return;
+  if (!q || epIsCorrect(q, quizState.userAnswers[index])) return;
   quizState.wrongReasons[index] = reason;
   saveErrorNotebookEntry(q, quizState.userAnswers[index], reason);
   persistQuizSession();
@@ -6005,6 +6025,14 @@ function fisherYates(list) {
 }
 const EP_BANK_ISSUES = [];
 const EP_REF_OPTION = /\b(both|neither|all of the above|none of (these|the above))\b|^\s*(all|any|none)\s*\.?\s*$|\b[1-4]\s*(&|and)\s*[1-4]\b|\boptions?\s*[1-4]/i;
+function epIsCorrect(q, chosen) {
+  return Number.isInteger(chosen) && (Array.isArray(q?.acceptedCorrect) && q.acceptedCorrect.length
+    ? q.acceptedCorrect.includes(chosen) : chosen === q?.correct);
+}
+function epCorrectLetters(q) {
+  return [...new Set(Array.isArray(q?.acceptedCorrect) && q.acceptedCorrect.length ? q.acceptedCorrect : [q?.correct])]
+    .filter(i => Number.isInteger(i) && i >= 0 && i < 26).map(i => String.fromCharCode(65 + i)).join(', ');
+}
 function hasLockedOption(options, q) { return !!(q && q.lockOrder) || options.some(o => EP_REF_OPTION.test(String(o))); }
 function normalizeQuestion(q, i, chapterName, subj) {
   if (!q || typeof q !== 'object') { EP_BANK_ISSUES.push(`${chapterName} #${i + 1}: not an object`); return null; }
@@ -6015,14 +6043,14 @@ function normalizeQuestion(q, i, chapterName, subj) {
   if (correct < 0 && /^\d+$/.test(String(a).trim())) correct = Number(a) - 1;
   const fatal = [];
   if (!stem) fatal.push('empty question');
-  if (options.length < 2 || options.some(o => !o)) fatal.push('missing/empty options');
+  if (options.length < 2 || options.some((o, j) => !o && !(Array.isArray(q.optionImages?.[j]) ? q.optionImages[j].length : q.optionImages?.[j]))) fatal.push('missing/empty options');
   if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) fatal.push('answer out of range');
   if (options.length > 8) fatal.push('too many options');
   if (stem.length > 4000) fatal.push('question text too long');
   if (fatal.length) { EP_BANK_ISSUES.push(`${chapterName} #${q.id || q.no || i + 1}: ${fatal.join(', ')}`); return null; }
-  if (new Set(options.map(o => o.toLowerCase())).size !== options.length) console.warn(`[EduPulse] duplicate options in ${chapterName} #${q.id || q.no || i + 1}`);
+  if (new Set(options.map((o, j) => o.toLowerCase() + '|' + JSON.stringify(q.optionImages?.[j] || ''))).size !== options.length) console.warn(`[EduPulse] duplicate options in ${chapterName} #${q.id || q.no || i + 1}`);
   const t = q.table && Array.isArray(q.table.rows) && q.table.rows.length ? { headers: Array.isArray(q.table.headers) ? q.table.headers.map(String) : [], rows: q.table.rows.map(r => (Array.isArray(r) ? r : [r]).map(String)) } : null;
-  return { qKey: q.qKey || slugify(chapterName) + '#' + (q.id ? String(q.id).toLowerCase() : simpleHash(stem)), id: q.id || '', type: q.type || 'mcq', question: stem, options, correct, explanation: String(q.s ?? q.explanation ?? '').trim(), note: String(q.note || '').trim(), topic: q.topic || q.t || 'NCERT Concepts', difficulty: q.difficulty || q.level || 'Medium', year: q.year || q.pyqYear || '', exam: q.exam || '', sourceChapter: q.c || q.chapter || chapterName, section: q.section || '', source: q.source || '', alsoIn: Array.isArray(q.alsoIn) ? q.alsoIn : [], no: q.no ?? '', img: q.img || q.image || '', imgAuto: '', needsImage: !!q.needsImage, table: t, lockOrder: !!q.lockOrder, hint: q.h, why: Array.isArray(q.why) ? q.why.map(String) : [], ncert: (q.ncert && typeof q.ncert === 'object') ? q.ncert : null, optionImages: q.optionImages || [] };
+  return { qKey: q.qKey || slugify(chapterName) + '#' + (q.id ? String(q.id).toLowerCase() : simpleHash(stem)), id: q.id || '', type: q.type || 'mcq', question: stem, options, correct, explanation: String(q.s ?? q.explanation ?? '').trim(), note: String(q.note || '').trim(), topic: q.topic || q.t || 'NCERT Concepts', difficulty: q.difficulty || q.level || 'Medium', year: q.year || q.pyqYear || '', exam: q.exam || '', sourceChapter: q.c || q.chapter || chapterName, section: q.section || '', source: q.source || '', alsoIn: Array.isArray(q.alsoIn) ? q.alsoIn : [], no: q.no ?? '', img: q.img || q.image || '', figureLabels: Array.isArray(q.figureLabels) ? q.figureLabels : [], imgAuto: '', needsImage: !!q.needsImage, table: t, lockOrder: !!q.lockOrder, acceptedCorrect: Array.isArray(q.acceptedCorrect) ? q.acceptedCorrect.filter(n => Number.isInteger(n) && n >= 0 && n < options.length) : [correct], sourcePdf: q.sourcePdf || '', sourcePage: q.sourcePage || 0, pdfReviewComplete: !!q.pdfReviewComplete, hint: q.h, why: Array.isArray(q.why) ? q.why.map(String) : [], ncert: (q.ncert && typeof q.ncert === 'object') ? q.ncert : null, optionImages: q.optionImages || [] };
 }
 function normalizeQuestions(raw, subj, chapterName) {
   const before = EP_BANK_ISSUES.length;
@@ -6309,9 +6337,9 @@ function epStemSlots(q) {
   const optOnly = !refs.length && (q.optionImages || []).length > 0; // figures live in the options, not the stem
   const wants = refs.length || (!optOnly && (q.needsImage || q.type === 'diagram' || q.type === 'graph'));
   if (!wants) return [];
-  if (refs.length > 1) return refs.map((r, i) => ({ stems: [r, base && `${base}-${'abcdef'[i]}`, base && `${base}-${i + 1}`].filter(Boolean), want: r, probe: '' }));
+  if (refs.length > 1) return refs.map((r, i) => ({ stems: [r, base && `${base}-${'abcdef'[i]}`, base && `${base}-${i + 1}`].filter(Boolean), want: r, probe: '', label: q.figureLabels?.[i] || '' }));
   if (!base && !refs.length) return [];
-  return [{ stems: [base, refs[0]].filter(Boolean), want: base || refs[0], probe: base }];
+  return [{ stems: [refs[0], base].filter(Boolean), want: refs[0] || base, probe: refs[0] ? '' : base, label: q.figureLabels?.[0] || '' }];
 }
 /* ---------- Mini game shown inside a figure frame while its image loads ---------- */
 let EP_GAME = { score: 0, best: 0, timer: 0 };
@@ -6345,7 +6373,7 @@ function epGameStart() {
 function epFigHtml(s) {
   if (EP_IMG_MISS[String(s.want || '')]) return `<figure class="ep-fig ep-miss">${epMissInner(s.want)}</figure>`; // already known to be missing: no more requests
   const c = epImgCands(s.stems);
-  return `<figure class="ep-fig ep-load" onclick="epFigZoom(this)"><img ${epImgAttrs(s.stems[0], c)} data-base="${escapeHtml(s.probe)}" data-want="${escapeHtml(s.want)}" alt="Question diagram" decoding="async" onload="epImgOk(this)" onerror="epImgFail(this)">${epGameHtml()}<figcaption><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to enlarge</figcaption></figure>`;
+  return `<figure class="ep-fig ep-load" onclick="epFigZoom(this)"><img ${epImgAttrs(s.stems[0], c)} data-base="${escapeHtml(s.probe)}" data-want="${escapeHtml(s.want)}" alt="Question diagram" decoding="async" onload="epImgOk(this)" onerror="epImgFail(this)">${epGameHtml()}<figcaption>${s.label ? `<b class="mr-1">${escapeHtml(s.label)}</b>` : ''}<i class="fa-solid fa-magnifying-glass-plus"></i> Tap to enlarge</figcaption></figure>`;
 }
 function epFigures(q) {
   const slots = epStemSlots(q);
@@ -6365,10 +6393,15 @@ function epDeriveOptName(q, i) {
   const ch = slugify(q.c || q.chapter || q.sourceChapter || ''); return ch ? `${ch}-${q.source}-${q.section}-q${q.no}-opt-${'abcd'[i]}` : '';
 }
 function epOptImg(q, i) {
-  const r = (q.optionImages || [])[i] || epDeriveOptName(q, i); if (!r) return '';
+  const raw = (q.optionImages || [])[i];
+  const refs = Array.isArray(raw) ? [...raw] : raw ? [raw] : [];
+  if (!refs.length && !q.sourcePdf) { const derived = epDeriveOptName(q, i); if (derived) refs.push(derived); }
+  if (!refs.length) return '';
   const base = epCanonBase(q), L = 'abcd'[i];
-  const stems = [base && `${base}-${L}`, r, base && `${base}-opt-${L}`].filter(Boolean);
-  return `<img ${epImgAttrs(stems[0], epImgCands(stems))} data-qbase="${escapeHtml(base || '')}" data-want="${escapeHtml(r)}" alt="Option ${String.fromCharCode(65 + i)} diagram" class="ep-opt-img" onload="try{epFigLog('ok',{ref:this.dataset.want,kind:epFigKind(this.currentSrc||this.src)})}catch(e){}" onerror="epImgFail(this)">`;
+  return refs.map((r, j) => {
+    const stems = [r, j === 0 && base && `${base}-${L}`, j === 0 && base && `${base}-opt-${L}`].filter(Boolean);
+    return `<img ${epImgAttrs(stems[0], epImgCands(stems))} data-qbase="${escapeHtml(base || '')}" data-want="${escapeHtml(r)}" alt="Option ${String.fromCharCode(65 + i)} diagram ${j + 1}" class="ep-opt-img" onload="try{epFigLog('ok',{ref:this.dataset.want,kind:epFigKind(this.currentSrc||this.src)})}catch(e){}" onerror="epImgFail(this)">`;
+  }).join('');
 }
 function epImgOk(el) { try { epFigLog('ok', { ref: el.dataset.ref || el.dataset.want || '', kind: epFigKind(el.currentSrc || el.src) }); } catch (_) {} const f = el.parentElement; if (f) f.classList.remove('ep-load'); EP_IMG_OK[el.dataset.ref] = el.currentSrc || el.src; epLearnBase(el.getAttribute('src')); }
 const epTryLoad = async stem => {
@@ -6647,7 +6680,7 @@ function saveChapterSession(snap) {
   const ok = writeChapterSessions(map);
   const meta = readChapterMeta();
   const answered = Object.keys(snap.userAnswers || {}).length;
-  const correct = snap.questions.reduce((n, q, i) => n + (snap.userAnswers?.[i] === q.correct ? 1 : 0), 0);
+  const correct = snap.questions.reduce((n, q, i) => n + (epIsCorrect(q, snap.userAnswers?.[i]) ? 1 : 0), 0);
   meta[k] = { answered, correct, total: snap.questions.length, bookmarked: Object.values(snap.bookmarked || {}).filter(Boolean).length, savedAt: snap.savedAt };
   // Keep the summary only for snapshots that actually still exist.
   Object.keys(meta).forEach(m => { if (m !== k && !map[m]) delete meta[m]; });
@@ -6795,7 +6828,7 @@ function launchPracticeSession(subj, chapterName, rawQuestions, infiniteState = 
     if (hasLockedOption(q.options, q)) return q;
     const indexed = q.options.map((option, index) => ({ option, index }));
     const shuffled = fisherYates(indexed);
-    return { ...q, options: shuffled.map(x => x.option), correct: shuffled.findIndex(x => x.index === q.correct) };
+    return { ...q, options: shuffled.map(x => x.option), correct: shuffled.findIndex(x => x.index === q.correct), acceptedCorrect: (q.acceptedCorrect || [q.correct]).map(k => shuffled.findIndex(x => x.index === k)), optionImages: shuffled.map(x => q.optionImages?.[x.index] || '') };
   });
   const length = Number(settings.practiceLength || 'all');
   if (Number.isFinite(length) && length > 0) questions = questions.slice(0, length);
@@ -6873,7 +6906,7 @@ function buildTopInteractiveQuestionPalette(isPractice = false) {
   const BIG = total > 120, STRIP_R = 30, PAL_PAGE = 100;
   const stateOf = (i) => {
     const ans = quizState.userAnswers[i], m = quizState.marked[i];
-    if (isPractice) return ans === undefined ? ((quizState.skippedQuestions||{})[i] ? 'pal-unseen pal-skipped' : 'pal-unseen') : (ans === quizState.questions[i].correct ? 'pal-correct' : 'pal-wrong');
+    if (isPractice) return ans === undefined ? ((quizState.skippedQuestions||{})[i] ? 'pal-unseen pal-skipped' : 'pal-unseen') : (epIsCorrect(quizState.questions[i], ans) ? 'pal-correct' : 'pal-wrong');
     if (ans !== undefined && m) return 'pal-both';
     return ans !== undefined ? 'pal-answered' : (m ? 'pal-marked' : 'pal-unseen');
   };
@@ -6989,10 +7022,10 @@ function renderPracticeQuiz() {
   const inf = quizState.infinite;
   const idx = quizState.currentIndex, total = quizState.questions.length;
   const selected = quizState.userAnswers[idx], answered = selected !== undefined;
-  const isRight = selected === q.correct;
+  const isRight = epIsCorrect(q, selected);
   const last = idx === total - 1;
   const pqAns = Object.keys(quizState.userAnswers).length;
-  const pqRight = Object.keys(quizState.userAnswers).filter(k => quizState.questions[k] && quizState.userAnswers[k] === quizState.questions[k].correct).length;
+  const pqRight = Object.keys(quizState.userAnswers).filter(k => quizState.questions[k] && epIsCorrect(quizState.questions[k], quizState.userAnswers[k])).length;
   const pqWrong = pqAns - pqRight;
   const pqAuto = (() => { try { return localStorage.getItem('edupulse_autonext') === '1'; } catch (e) { return false; } })();
   const pqPct = total ? Math.round(pqAns / total * 100) : 0;
@@ -7004,20 +7037,20 @@ function renderPracticeQuiz() {
     let c = 'flex items-center gap-3 w-full rounded-2xl border px-4 py-3.5 text-left text-sm font-medium transition cursor-pointer active:scale-98 touch-manipulation ';
     if (eliminated[i] && !answered) c += 'opacity-45 line-through border-amber-300 bg-amber-50 dark:bg-amber-950/20 ';
     if (answered) {
-      if (i === q.correct) c += 'border-emerald-500 bg-emerald-100 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-200 font-bold';
+      if (epIsCorrect(q, i)) c += 'border-emerald-500 bg-emerald-100 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-200 font-bold';
       else if (i === selected) c += 'border-rose-500 bg-rose-100 text-rose-900 dark:bg-rose-950/30 dark:text-rose-200 font-bold';
       else c += 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 opacity-60';
     } else {
       c += 'border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
     }
-    return `<button type="button" role="radio" aria-checked="${selected === i}" aria-label="Option ${String.fromCharCode(65 + i)}${eliminated[i] ? ', eliminated' : ''}" class="${c}" ${answered ? 'disabled' : `onclick="selectPracticeOption(${i})" oncontextmenu="event.preventDefault(); toggleEliminatedOption(${i})"`}> ${answered && i === q.correct ? '<span class="opt-badge opt-ok"><i class="fa-solid fa-check"></i></span>' : answered && i === selected ? '<span class="opt-badge opt-bad"><i class="fa-solid fa-xmark"></i></span>' : `<span class="opt-badge">${String.fromCharCode(65 + i)}</span>`} <span class="flex-1">${formatQuizText(opt)}${epOptImg(q, i)}</span>${eliminated[i] ? '<i class="fa-solid fa-xmark text-amber-600"></i>' : ''}</button>`;
+    return `<button type="button" role="radio" aria-checked="${selected === i}" aria-label="Option ${String.fromCharCode(65 + i)}${eliminated[i] ? ', eliminated' : ''}" class="${c}" ${answered ? 'disabled' : `onclick="selectPracticeOption(${i})" oncontextmenu="event.preventDefault(); toggleEliminatedOption(${i})"`}> ${answered && epIsCorrect(q, i) ? '<span class="opt-badge opt-ok"><i class="fa-solid fa-check"></i></span>' : answered && i === selected ? '<span class="opt-badge opt-bad"><i class="fa-solid fa-xmark"></i></span>' : `<span class="opt-badge">${String.fromCharCode(65 + i)}</span>`} <span class="flex-1">${formatQuizText(opt)}${epOptImg(q, i)}</span>${eliminated[i] ? '<i class="fa-solid fa-xmark text-amber-600"></i>' : ''}</button>`;
   }).join('');
 
   const qStats = StorageModule.get(STORAGE_KEYS.qstats, {})[q.qKey] || {};
   const historyBadge = qStats.seen ? (qStats.streak >= 3 ? '3 correct in a row' : `Missed ${qStats.wrong || 0}×`) : 'First time';
   const result = answered ? `<div id="quiz-result" tabindex="-1" class="mt-4 rounded-2xl border ${isRight ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300' : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300'} p-4 text-sm font-semibold space-y-3">
 <div class="flex items-center justify-between">
-<span>${isRight ? '<i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>Correct!' : '<i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>Incorrect.'} Correct option: <span class="font-black">${String.fromCharCode(65 + q.correct)}. ${escapeHtml(q.options[q.correct])}</span></span>
+<span>${isRight ? '<i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>Correct!' : '<i class="fa-solid fa-circle-xmark text-rose-500 mr-2"></i>Incorrect.'} Correct option: <span class="font-black">${epCorrectLetters(q)}. ${escapeHtml(q.options[q.correct])}</span></span>
 </div>
 ${q.explanation && q.explanation !== 'NCERT Concept.' ? `<div class="text-xs font-medium opacity-80 leading-relaxed">${formatQuizText(q.explanation)}</div>` : `<button onclick="showAiQuestionExplanation(${idx})" class="text-xs font-black text-purple-600 hover:underline">Generate explanation</button>`}
 ${q.ncert ? `<button type="button" onclick="epOpenNcert('${q.ncert.b}',${q.ncert.pg},${q.ncert.i})" class="ep-ncert-btn"><i class="fa-solid fa-book-open"></i> View in NCERT <small>p. ${q.ncert.pg}</small></button>` : ''}
@@ -7093,7 +7126,7 @@ function selectPracticeOption(i) {
   const q = quizState.questions[quizState.currentIndex];
   quizState.questionTimes[quizState.currentIndex] = Math.max(0, Math.round((Date.now() - quizState.questionStartTimer) / 1000));
   quizState.questionStartTimer = Date.now();
-  const correct = !!q && i === q.correct;
+  const correct = !!q && epIsCorrect(q, i);
   const stats = StorageModule.get(STORAGE_KEYS.qstats, {});
   const key = q?.qKey || `${quizState.chapter}:${quizState.currentIndex}`;
   stats[key] = stats[key] || { seen: 0, correct: 0, wrong: 0, streak: 0, lastSeen: 0 };
@@ -7163,7 +7196,7 @@ function finishInfiniteSession() {
   Object.keys(quizState.userAnswers).forEach(k => {
     const q = quizState.questions[k];
     if (!q) return;
-    if (quizState.userAnswers[k] === q.correct) correct++; else wrong++;
+    if (epIsCorrect(q, quizState.userAnswers[k])) correct++; else wrong++;
   });
   const attempted = correct + wrong;
 
@@ -7461,7 +7494,7 @@ let correct = 0, wrong = 0, skipped = 0;
 quizState.questions.forEach((q, i) => {
 const ans = quizState.userAnswers[i];
 if (ans === undefined) skipped++;
-else if (ans === q.correct) correct++;
+else if (epIsCorrect(q, ans)) correct++;
 else wrong++;
 });
 
@@ -7495,7 +7528,7 @@ showResultScreen(attemptRecord);
 }
 
 function retryMistakesFromResult() {
-  const missed = quizState.questions.filter((q, i) => quizState.userAnswers[i] !== undefined && quizState.userAnswers[i] !== q.correct);
+  const missed = quizState.questions.filter((q, i) => quizState.userAnswers[i] !== undefined && !epIsCorrect(q, quizState.userAnswers[i]));
   if (!missed.length) { showToast('No mistakes to retry.', 'info'); return; }
   closeModal();
   launchPracticeSession(quizState.subject, quizState.title || quizState.chapter, missed.map(q => ({ ...q })), null);
@@ -8597,7 +8630,7 @@ main.innerHTML = `
     }
     if (action === 'reveal') {
       if (quizState.userAnswers[quizState.currentIndex] === undefined) {
-        showToast(`Correct answer: ${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}`, 'info');
+        showToast(`Correct answer: ${epCorrectLetters(q)}. ${q.options[q.correct]}`, 'info');
       } else {
         document.getElementById('quiz-result')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }
@@ -8814,7 +8847,7 @@ main.innerHTML = `
       const questions = parseAiQuestions(text);
       if (!document.getElementById('modalTitle')) return;
       setModal('Your AI practice set is ready', `${questions.length} validated questions · ${difficulty}`, `
-        <div class="space-y-3">${questions.map((q, i) => `<article class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p class="text-[11px] font-black uppercase text-teal-600">Question ${i + 1}</p><p class="mt-1 text-xs font-bold">${escapeHtml(q.question)}</p><p class="mt-2 text-[11px] text-slate-500">${q.options.map((o, oi) => `${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}`).join('<br>')}</p><p class="mt-2 text-[11px] font-bold text-emerald-600">Answer: ${String.fromCharCode(65 + q.correct)} · ${escapeHtml(q.explanation)}</p></article>`).join('')}</div>
+        <div class="space-y-3">${questions.map((q, i) => `<article class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p class="text-[11px] font-black uppercase text-teal-600">Question ${i + 1}</p><p class="mt-1 text-xs font-bold">${escapeHtml(q.question)}</p><p class="mt-2 text-[11px] text-slate-500">${q.options.map((o, oi) => `${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}`).join('<br>')}</p><p class="mt-2 text-[11px] font-bold text-emerald-600">Answer: ${epCorrectLetters(q)} · ${escapeHtml(q.explanation)}</p></article>`).join('')}</div>
       `, `<button onclick="closeModal()" class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold dark:bg-slate-800">Keep studying</button><button onclick="startGeneratedAiPractice()" class="rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-extrabold text-white">Start this practice set</button>`);
       window.__edupulseGeneratedQuestions = questions;
       window.__edupulseGeneratedTitle = title;
@@ -9359,7 +9392,7 @@ body .quiz-session-layout > #normal-practice-toolkit{border-radius:18px!importan
       var r=orig.apply(this,arguments);
       var auto=false; try{auto=localStorage.getItem('edupulse_autonext')==='1';}catch(e){}
       var q=quizState.questions[idx];
-      if(fresh&&auto&&!quizState.infinite&&q&&i===q.correct&&idx<quizState.questions.length-1){
+      if(fresh&&auto&&!quizState.infinite&&q&&epIsCorrect(q, i)&&idx<quizState.questions.length-1){
         setTimeout(function(){ if(quizState.currentIndex===idx&&document.getElementById('appModal')?.classList.contains('open')) goToNextPracticeQuestion(); },1200);
       }
       return r;
@@ -10735,7 +10768,7 @@ if(typeof origSel==='function'){
     var conf=pendingConf[idx];
     var r=origSel.apply(this,arguments);
     if(fresh&&q){
-      var ok=i===q.correct;
+      var ok=epIsCorrect(q, i);
       if(settings().sound)beep(ok);
       if(conf){var m=rd(CK,{});m[q.qKey||(quizState.chapter+':'+idx)]={c:conf,ok:ok,t:Date.now()};wr(CK,m);}
     }
@@ -10764,7 +10797,7 @@ function post(){
   /* result tag + collapsible explanation */
   var res=document.getElementById('quiz-result');
   if(res&&!res.querySelector('.bz-tag')){
-    var m=rd(CK,{})[q.qKey||(quizState.chapter+':'+idx)], ok=quizState.userAnswers[idx]===q.correct, tag='';
+    var m=rd(CK,{})[q.qKey||(quizState.chapter+':'+idx)], ok=epIsCorrect(q, quizState.userAnswers[idx]), tag='';
     if(m&&m.c==='sure'&&!ok)tag='<span class="bz-tag bad"><i class="fa-solid fa-triangle-exclamation"></i> You were sure but wrong: a high-value mistake. Revisit the concept.</span>';
     else if(m&&m.c==='guess'&&ok)tag='<span class="bz-tag lucky"><i class="fa-solid fa-dice"></i> Lucky guess. Count this as not yet learned.</span>';
     else if(m&&m.c==='sure'&&ok)tag='<span class="bz-tag good"><i class="fa-solid fa-circle-check"></i> Confident and correct.</span>';
@@ -12619,7 +12652,7 @@ body.dark{--ep-sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -10px rgba(0,0,0,.6);--ep
   apply();
   const streak = () => {                       // consecutive correct answers ending at the current question
     try { let n = 0; for (let i = quizState.currentIndex; i >= 0; i--) { const a = quizState.userAnswers[i], q = quizState.questions[i];
-      if (a === undefined || !q) { if (i === quizState.currentIndex) continue; break; } if (a === q.correct) n++; else break; } return n; } catch (e) { return 0; }
+      if (a === undefined || !q) { if (i === quizState.currentIndex) continue; break; } if (epIsCorrect(q, a)) n++; else break; } return n; } catch (e) { return 0; }
   };
   let lastResult = null;
   function enhance() {
@@ -15600,13 +15633,13 @@ function startPlay(kind,seedStr,subject,extra){if(!me())return;overlay('<div cla
   buildSet(seedStr,subject).then(function(set){P=Object.assign({kind:kind,set:set,i:0,ans:[],picked:-1,t0:Date.now(),locked:false},extra||{});renderQ();},function(){closePlay();toast('Could not load questions. Check your connection and try again.','warning');});}
 function renderQ(){var q=P.set.questions[P.i],L='ABCDE';
   overlay('<div style="display:flex;align-items:center;gap:.6rem"><button class="cm-ib" data-cm="quitPlay" aria-label="Quit">'+'<i class="fa-solid fa-xmark"></i></button><div style="flex:1"><b>'+(P.kind==='duel'?'Duel':P.kind==='daily'?'Daily 10':'Practice')+' · '+esc(P.set.subject)+'</b><small class="cm-muted" style="display:block">'+esc(P.set.chapter)+'</small></div><b id="cm-clock">'+fmtD((Date.now()-P.t0)/1000)+'</b></div><div class="cm-bar" style="margin:.8rem 0"><span style="width:'+(P.i/10*100)+'%"></span></div><small class="cm-muted">Question '+(P.i+1)+' of 10 · +4 / −1</small><div class="cm-pq">'+formatQuizText(q.question)+'</div>'+
-    q.options.map(function(o,i){var cls='';if(P.locked){if(i===q.correct)cls=' ok';else if(i===P.picked)cls=' no';}return '<button class="cm-po'+cls+'" data-cm="pick" data-v="'+i+'" '+(P.locked?'disabled':'')+'><b>'+L[i]+'</b><span>'+formatQuizText(o)+'</span></button>';}).join('')+
+    q.options.map(function(o,i){var cls='';if(P.locked){if(epIsCorrect(q, i))cls=' ok';else if(i===P.picked)cls=' no';}return '<button class="cm-po'+cls+'" data-cm="pick" data-v="'+i+'" '+(P.locked?'disabled':'')+'><b>'+L[i]+'</b><span>'+formatQuizText(o)+'</span></button>';}).join('')+
     (P.locked?(q.explanation?'<div class="cm-exp">'+formatQuizText(q.explanation)+'</div>':'')+'<button class="cm-btn pri" style="width:100%" data-cm="nextQ">'+(P.i===9?'Finish':'Next question')+'</button>':'<button class="cm-btn" style="width:100%;margin-top:.3rem" data-cm="skipQ">Skip</button>'));
   clearInterval(P.iv);P.iv=setInterval(function(){var e=$('#cm-clock');if(e&&P)e.textContent=fmtD((Date.now()-P.t0)/1000);},1000);}
 function pick(i){if(!P||P.locked)return;var q=P.set.questions[P.i];P.picked=i;P.locked=true;P.ans[P.i]=i;renderQ();}
 function skipQ(){if(!P||P.locked)return;P.ans[P.i]=-1;nextQ(true);}
 function nextQ(force){if(!P)return;if(!P.locked&&!force)return;if(P.i>=9){finishPlay();return;}P.i++;P.picked=-1;P.locked=false;renderQ();}
-function finishPlay(){clearInterval(P.iv);var qs=P.set.questions,c=0,w=0;qs.forEach(function(q,i){var a=P.ans[i];if(a==null||a<0)return;if(a===q.correct)c++;else w++;});
+function finishPlay(){clearInterval(P.iv);var qs=P.set.questions,c=0,w=0;qs.forEach(function(q,i){var a=P.ans[i];if(a==null||a<0)return;if(epIsCorrect(q, a))c++;else w++;});
   var secs=Math.max(c+w,Math.round((Date.now()-P.t0)/1000)),score=c*4-w;P.res={c:c,w:w,score:score,secs:secs};
   try{var at={chapter:'Daily 10: '+P.set.chapter,subject:P.set.subject,mode:'campus',finishedAt:Date.now(),total:10,attempted:c+w,correct:c,wrong:w,skipped:10-c-w,score:score,maxScore:40,accuracy:c+w?Math.round(c/(c+w)*100):0};
     if(P.kind!=='practice'&&c+w>0){var arr=StorageModule.get(STORAGE_KEYS.attempts,[]);arr.unshift(at);StorageModule.set(STORAGE_KEYS.attempts,arr);StorageModule.recordActivity(c+w);syncStudy();}}catch(e){}
@@ -15617,7 +15650,7 @@ function finishPlay(){clearInterval(P.iv);var qs=P.set.questions,c=0,w=0;qs.forE
   else renderResult('Unranked practice run.');}
 function renderResult(note){if(!P||!P.res)return;var r=P.res,qs=P.set.questions,L='ABCDE';
   overlay('<div style="text-align:center;padding:1rem 0"><span class="cm-tag">'+(P.kind==='daily'?'Daily 10':P.kind==='duel'?'Duel':'Practice')+' complete</span><div class="cm-big" style="margin-top:.6rem">'+r.score+'<small class="cm-muted" style="font-size:1rem"> / 40</small></div></div><div class="cm-stats"><div><b>'+r.c+'</b>Correct</div><div><b>'+r.w+'</b>Wrong</div><div><b>'+fmtD(r.secs)+'</b>Time</div></div><p class="cm-muted" style="text-align:center;font-size:.85rem;min-height:1.2rem">'+esc(note)+'</p><div class="cm-sec">Review</div>'+
-   qs.map(function(q,i){var a=P.ans[i];return '<div class="cm-card" style="margin-bottom:.6rem"><b style="font-size:.78rem" class="cm-muted">Question '+(i+1)+' · '+(a==null||a<0?'Skipped':a===q.correct?'Correct':'Wrong')+'</b><div style="margin:.3rem 0;line-height:1.6">'+formatQuizText(q.question)+'</div><small>Answer: <b>'+L[q.correct]+'</b>. '+formatQuizText(q.options[q.correct])+(a>=0&&a!==q.correct?'<br>You chose '+L[a]+'.':'')+'</small>'+(q.explanation?'<div class="cm-exp" style="margin-bottom:0">'+formatQuizText(q.explanation)+'</div>':'')+'</div>';}).join('')+'<button class="cm-btn pri" style="width:100%;margin:1rem 0" data-cm="closePlay">Done</button>');}
+   qs.map(function(q,i){var a=P.ans[i];return '<div class="cm-card" style="margin-bottom:.6rem"><b style="font-size:.78rem" class="cm-muted">Question '+(i+1)+' · '+(a==null||a<0?'Skipped':epIsCorrect(q, a)?'Correct':'Wrong')+'</b><div style="margin:.3rem 0;line-height:1.6">'+formatQuizText(q.question)+'</div><small>Answer: <b>'+L[q.correct]+'</b>. '+formatQuizText(q.options[q.correct])+(a>=0&&!epIsCorrect(q, a)?'<br>You chose '+L[a]+'.':'')+'</small>'+(q.explanation?'<div class="cm-exp" style="margin-bottom:0">'+formatQuizText(q.explanation)+'</div>':'')+'</div>';}).join('')+'<button class="cm-btn pri" style="width:100%;margin:1rem 0" data-cm="closePlay">Done</button>');}
 function quitPlay(){epAsk.confirm('Your answers will not be saved.',{title:'Quit this run?',ok:'Quit',danger:true}).then(function(ok){if(ok)closePlay()})}
 
 /* ---------- Circle ---------- */
@@ -17493,7 +17526,7 @@ EP.register('pulse',{toggle:function(){return typeof toggleAiChatbotWindow==='fu
     var w=function(i){
       var idx=quizState.currentIndex,q=quizState.questions&&quizState.questions[idx],was=quizState.userAnswers&&quizState.userAnswers[idx]!==undefined;
       var r=oSel.apply(this,arguments);
-      try{if(!was&&q&&quizState.userAnswers[idx]!==undefined)EP.emit('answered',{q:q,selected:i,correct:i===q.correct,mode:'practice',subject:quizState.subject,chapter:quizState.chapter})}catch(e){}
+      try{if(!was&&q&&quizState.userAnswers[idx]!==undefined)EP.emit('answered',{q:q,selected:i,correct:epIsCorrect(q, i),mode:'practice',subject:quizState.subject,chapter:quizState.chapter})}catch(e){}
       return r;
     };w.__ep1=1;window.selectPracticeOption=w;
   }
@@ -17660,7 +17693,7 @@ var M=EP.mistake={
   cardFor:function(q,selected,item){
     var L=function(i){return String.fromCharCode(65+i)+'. '+plain((q.options||[])[i])};
     var back='Correct: '+L(q.correct);
-    if(selected!==undefined&&selected!==null&&selected!==q.correct&&(q.options||[])[selected]!==undefined)back+='\nYou chose: '+L(selected);
+    if(selected!==undefined&&selected!==null&&!epIsCorrect(q, selected)&&(q.options||[])[selected]!==undefined)back+='\nYou chose: '+L(selected);
     var why=plain(q.explanation);if(why&&why!=='NCERT Concept.')back+='\n\n'+why.slice(0,700);
     var ck=EP.chapterOf(keyOf(q),{sj:q.subject,ch:q.sourceChapter}),parts=ck?ck.split('|'):[];
     return{id:'mq_'+hash(keyOf(q)),front:plain(q.question).slice(0,600),back:back.slice(0,1100),s:parts[0]||'',c:parts.slice(1).join('|')||'',qKey:keyOf(q),type:'mistake',miss:item?item.miss:1,tag:item&&item.type||''};
@@ -17696,7 +17729,7 @@ if(typeof oSel==='function'&&!oSel.__ep2){
     try{
       var idx=quizState.currentIndex,q=quizState.questions&&quizState.questions[idx];
       if(q&&quizState.userAnswers[idx]===undefined){
-        var wrong=i!==q.correct;
+        var wrong=!epIsCorrect(q, i);
         if(wrong){if(EP.flag('mistakeLoop'))window.saveErrorNotebookEntry(q,i,'Not tagged')}
         else{
           var conf=0;try{conf=(JSON.parse(localStorage.getItem(CONF)||'{}')||{})[keyOf(q)]||0}catch(e){}
@@ -17711,7 +17744,7 @@ if(typeof oSel==='function'&&!oSel.__ep2){
 /* confidence set after answering: a correct answer rated "Guessing" still goes to review */
 document.addEventListener('change',function(e){
   var el=e.target&&e.target.closest&&e.target.closest('[data-confidence]');if(!el||String(el.value)!=='1'||!EP.flag('guessReview'))return;
-  try{var idx=quizState.currentIndex,q=quizState.questions[idx];if(q&&quizState.userAnswers[idx]===q.correct){R.upsert(q,{src:'guess'});R.touch();toast('Added to revision')}}catch(err){}
+  try{var idx=quizState.currentIndex,q=quizState.questions[idx];if(q&&epIsCorrect(q, quizState.userAnswers[idx])){R.upsert(q,{src:'guess'});R.touch();toast('Added to revision')}}catch(err){}
 },true);
 /* timed tests: log at submit time, never during the test */
 var oTest=window.recordTestQuestionStats;
@@ -17772,13 +17805,13 @@ function draw(){
       var q=c.it.q,tone=UI.tone(c.it.s);
       h+='<div class="epr-tags"><span class="epr-tag epu-t-'+tone+'">'+esc(c.it.c||c.it.s||'Question')+'</span>'+(c.it.src==='guess'?'<span class="epr-tag">Guessed last time</span>':'<span class="epr-tag">Missed '+(c.it.miss||1)+'×</span>')+(c.it.type?'<span class="epr-tag">'+esc(c.it.type)+'</span>':'')+'</div><div class="epr-card"><p class="epr-q">'+esc(q.question)+'</p><div class="epr-opts" role="radiogroup" aria-label="Options">';
       q.options.forEach(function(o,i){
-        var st='';if(S.sel!=null){st=i===q.correct?' ok':i===S.sel?' no':''}
+        var st='';if(S.sel!=null){st=epIsCorrect(q, i)?' ok':i===S.sel?' no':''}
         h+='<button type="button" role="radio" aria-checked="'+(S.sel===i)+'" class="epr-opt'+st+'" data-a="pick" data-v="'+i+'"'+(S.sel!=null?' disabled':'')+'><b>'+letter(i)+'</b><span>'+esc(o)+'</span></button>';
       });
       h+='</div>';
-      if(S.sel!=null)h+='<div class="epr-why" role="status"><b>'+(S.sel===q.correct?'Correct':'Not quite')+'. Answer: '+letter(q.correct)+'.</b>'+(q.explanation?'<p>'+esc(q.explanation)+'</p>':'')+'</div>';
+      if(S.sel!=null)h+='<div class="epr-why" role="status"><b>'+(epIsCorrect(q, S.sel)?'Correct':'Not quite')+'. Answer: '+letter(q.correct)+'.</b>'+(q.explanation?'<p>'+esc(q.explanation)+'</p>':'')+'</div>';
       h+='</div>';
-      if(S.sel!=null)h+=S.sel===q.correct?'<div class="epr-rate"><button type="button" class="epr-b" data-a="rate" data-v="hard">Hard</button><button type="button" class="epr-b pri" data-a="rate" data-v="good">Good</button><button type="button" class="epr-b" data-a="rate" data-v="easy">Easy</button></div>':'<div class="epr-rate"><button type="button" class="epr-b pri" data-a="rate" data-v="again">Continue</button></div>';
+      if(S.sel!=null)h+=epIsCorrect(q, S.sel)?'<div class="epr-rate"><button type="button" class="epr-b" data-a="rate" data-v="hard">Hard</button><button type="button" class="epr-b pri" data-a="rate" data-v="good">Good</button><button type="button" class="epr-b" data-a="rate" data-v="easy">Easy</button></div>':'<div class="epr-rate"><button type="button" class="epr-b pri" data-a="rate" data-v="again">Continue</button></div>';
     }else{
       h+='<div class="epr-tags"><span class="epr-tag">'+esc(c.deck||'Flashcard')+'</span></div><button type="button" class="epr-card epr-flip" data-a="flip" aria-label="'+(S.flip?'Showing answer':'Show answer')+'"><small>'+(S.flip?'Answer':'Question')+'</small><p class="epr-q">'+esc(S.flip?c.back:c.front).replace(/\n/g,'<br>')+'</p></button>';
       h+=S.flip?'<div class="epr-rate"><button type="button" class="epr-b" data-a="rate" data-v="again">Again</button><button type="button" class="epr-b" data-a="rate" data-v="hard">Hard</button><button type="button" class="epr-b pri" data-a="rate" data-v="good">Good</button><button type="button" class="epr-b" data-a="rate" data-v="easy">Easy</button></div>':'<div class="epr-rate"><button type="button" class="epr-b pri" data-a="flip">Show answer</button></div>';
@@ -22707,6 +22740,9 @@ body.ep-practicing .bottom-nav,body.ep-practicing #bottom-nav{display:none!impor
 #epq .op{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh1);font-size:15px;line-height:1.5;transition:transform .15s var(--ease),border-color .18s,background-color .18s,opacity .18s,box-shadow .18s}
 #epq .op b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--mut);transition:background-color .18s,color .18s,border-color .18s}
 #epq .op>span{flex:1;min-width:0;padding-top:3px;overflow-wrap:anywhere}
+/* Long, unbreakable chemical orderings must scroll within their own choice on phones,
+   not widen the whole question pane or cut off the final compound. */
+#epq .op>span .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 #epq .op:not([disabled]):active{transform:scale(.985)}
 @media (hover:hover){#epq .op:not([disabled]):hover{border-color:var(--acc);box-shadow:0 8px 20px -12px var(--acc)}#epq .op:not([disabled]):hover b{background:var(--accs);color:var(--acc);border-color:var(--acc)}}
 #epq .op.x{opacity:.45;text-decoration:line-through}
@@ -22829,10 +22865,10 @@ var I={back:s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),arr:s('<path d="M5 12h14M13 
  target:s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',12),
  prev:s('<path d="M15 6l-6 6 6 6"/>',16),nextp:s('<path d="M9 6l6 6-6 6"/>',16)};
 function fmt(x){x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
-function counts(){var a=quizState.userAnswers,Q=quizState.questions,r=0,n=0;for(var k in a){n++;var q=Q[k];if(q&&a[k]===q.correct)r++}return{n:n,r:r,w:n-r}}
+function counts(){var a=quizState.userAnswers,Q=quizState.questions,r=0,n=0;for(var k in a){n++;var q=Q[k];if(q&&epIsCorrect(q, a[k]))r++}return{n:n,r:r,w:n-r}}
 function streak(){var a=quizState.userAnswers,Q=quizState.questions,i=quizState.currentIndex,run=0;if(a[i]===undefined)i--;while(i>=0&&a[i]!==undefined&&Q[i]&&a[i]===Q[i].correct){run++;i--}return run}
 function tcls(i){var a=quizState.userAnswers[i],q=quizState.questions[i],c='t';
- if(a!==undefined)c+=a===q.correct?' ok':' no';else if(quizState.skippedQuestions&&quizState.skippedQuestions[i])c+=' sk';
+ if(a!==undefined)c+=epIsCorrect(q, a)?' ok':' no';else if(quizState.skippedQuestions&&quizState.skippedQuestions[i])c+=' sk';
  if(quizState.bookmarked&&quizState.bookmarked[i])c+=' bm';if(i===quizState.currentIndex)c+=' cur';return c}
 function tile(i){return'<button type="button" class="'+tcls(i)+'" data-j="'+i+'" aria-label="Question '+(i+1)+'"'+(i===quizState.currentIndex?' aria-current="true"':'')+'>'+(i+1)+'</button>'}
 /* windowed square palette: ~120 tiles exist at once, so 10k questions cost the same as 20. Updates touch only the tiles that changed. */
@@ -22855,7 +22891,7 @@ function head(){var c=counts(),t=quizState.questions.length,inf=quizState.infini
  var ac=$('epq-ac');if(ac){var pc=c.n?Math.round(c.r/c.n*100):-1;ac.className='ac'+(pc<0?'':pc>=75?' hi':pc>=50?' mid':' lo');ac.innerHTML=I.target+(pc<0?'\u2013':pc+'%');ac.title=c.n?('Accuracy: '+c.r+' of '+c.n+' correct'):'Accuracy (answer a question to start)'}
  var sx=$('epq-sx'),run=streak();if(sx){sx.classList.toggle('on',run>=1);sx.innerHTML=I.flame+run;sx.title=run+' correct in a row'}
  if(inf)infRow();palette()}
-function resultHtml(i,fx){var q=quizState.questions[i],a=quizState.userAnswers[i],right=a===q.correct,ex=q.explanation&&q.explanation!=='NCERT Concept.',rs=quizState.wrongReasons&&quizState.wrongReasons[i],rv='';
+function resultHtml(i,fx){var q=quizState.questions[i],a=quizState.userAnswers[i],right=epIsCorrect(q, a),ex=q.explanation&&q.explanation!=='NCERT Concept.',rs=quizState.wrongReasons&&quizState.wrongReasons[i],rv='';
  if(!right){try{rv=window.EP&&EP.review?EP.review.statusHtml(q):''}catch(e){}}
  return'<div class="res '+(right?'ok':'no')+(fx?' fx':'')+'" id="quiz-result" tabindex="-1"><div class="rh"><span class="ri">'+(right?I.check:I.x)+'</span><div><h4>'+(right?'Correct':'Incorrect')+'</h4><small>Answer '+String.fromCharCode(65+q.correct)+' \u00b7 '+F(q.options[q.correct])+'</small></div></div>'+
  (ex?'<div class="ex">'+F(q.explanation)+'</div>':'')+(q.note?'<div class="nt">'+F(q.note)+'</div>':'')+
@@ -22871,8 +22907,8 @@ function startTimer(i){clearInterval(tmr);var tt=$('epq-tm');if(!tt)return;
 function body(dir){var i=quizState.currentIndex,q=quizState.questions[i],a=quizState.userAnswers[i],done=a!==undefined,inf=quizState.infinite;
  var el=quizState.eliminatedOptions&&quizState.eliminatedOptions[i]||{},same=shown===i;
  if(!same&&!done)quizState.questionStartTimer=Date.now();
- var ops=q.options.map(function(o,k){var c='op';if(done){if(k===q.correct)c+=' ok';else if(k===a)c+=' no'}else if(el[k])c+=' x';
-  var lt=done&&k===q.correct?I.check:done&&k===a?I.x:String.fromCharCode(65+k);
+ var ops=q.options.map(function(o,k){var c='op';if(done){if(epIsCorrect(q, k))c+=' ok';else if(k===a)c+=' no'}else if(el[k])c+=' x';
+  var lt=done&&epIsCorrect(q, k)?I.check:done&&k===a?I.x:String.fromCharCode(65+k);
   return'<button type="button" class="'+c+'" data-o="'+k+'" role="radio" aria-checked="'+(a===k)+'" '+(done?'disabled':'')+'><b>'+lt+'</b><span>'+F(o)+(function(){try{return typeof epOptImg==='function'?epOptImg(q,k):''}catch(e){return''}})()+'</span></button>'}).join('');
  var bm=quizState.bookmarked&&quizState.bookmarked[i],ex='';try{ex=typeof epExtras==='function'?epExtras(q):''}catch(e){}
  var dif=q.difficulty?String(q.difficulty):'',dc='d-'+dif.toLowerCase().replace(/[^a-z]/g,''),lvl='';
@@ -22886,9 +22922,9 @@ function body(dir){var i=quizState.currentIndex,q=quizState.questions[i],a=quizS
 function answered(){ /* in-place update: no re-render, no layout thrash */
  var i=quizState.currentIndex,q=quizState.questions[i],a=quizState.userAnswers[i],o=$('epq-ops');if(!o)return body();
  var b=o.children;for(var k=0;k<b.length;k++){var e=b[k];e.disabled=true;e.classList.remove('x');e.setAttribute('aria-checked',k===a);
-  if(k===q.correct){e.classList.add('ok','fx');e.firstChild.innerHTML=I.check}else if(k===a){e.classList.add('no','fx');e.firstChild.innerHTML=I.x}}
+  if(epIsCorrect(q, k)){e.classList.add('ok','fx');e.firstChild.innerHTML=I.check}else if(k===a){e.classList.add('no','fx');e.firstChild.innerHTML=I.x}}
  startTimer(i);o.insertAdjacentHTML('afterend',resultHtml(i,true));pop=i;footer(i);
- var lv=$('epq-live');if(lv)lv.textContent=(a===q.correct?'Correct.':'Incorrect.')+' Answer '+String.fromCharCode(65+q.correct);
+ var lv=$('epq-live');if(lv)lv.textContent=(epIsCorrect(q, a)?'Correct.':'Incorrect.')+' Answer '+String.fromCharCode(65+q.correct);
  var bd=$('epq-body');requestAnimationFrame(function(){var r=$('quiz-result');if(r&&bd&&r.offsetTop+r.offsetHeight>bd.scrollTop+bd.clientHeight)bd.scrollTo({top:r.offsetTop+r.offsetHeight-bd.clientHeight+16,behavior:'smooth'})})}
 /* palette sheet: full square grid, filters, go-to; built only when opened */
 function sIdx(){var Q=quizState.questions,A=quizState.userAnswers,B=quizState.bookmarked||{},o=[],f=sf;
@@ -23059,7 +23095,7 @@ var I={back:s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),arr:s('<path d="M5 12h14M13 
  prev:s('<path d="M15 6l-6 6 6 6"/>',16),nextp:s('<path d="M9 6l6 6-6 6"/>',16)};
 function Qs(){return quizState.questions||[]}
 function clock(sec){sec=Math.max(0,sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')}
-function counts(){var a=quizState.userAnswers,Q=Qs(),r=0,n=0;for(var k in a){n++;var q=Q[k];if(q&&a[k]===q.correct)r++}return{n:n,r:r,w:n-r}}
+function counts(){var a=quizState.userAnswers,Q=Qs(),r=0,n=0;for(var k in a){n++;var q=Q[k];if(q&&epIsCorrect(q, a[k]))r++}return{n:n,r:r,w:n-r}}
 function markedN(){var m=quizState.marked||{},n=0;for(var k in m)if(m[k])n++;return n}
 function streak(){var a=quizState.userAnswers,Q=Qs(),i=quizState.currentIndex,run=0;if(a[i]===undefined)i--;while(i>=0&&a[i]!==undefined&&Q[i]&&a[i]===Q[i].correct){run++;i--}return run}
 function tcls(i){var c='t';if(quizState.userAnswers[i]!==undefined)c+=' an';if(quizState.marked&&quizState.marked[i])c+=' mk';if(i===quizState.currentIndex)c+=' cur';return c}

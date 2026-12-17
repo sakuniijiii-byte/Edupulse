@@ -52,5 +52,5 @@ hashes={
 with zipfile.ZipFile(ROOT/'images'/source['document_metadata']['figure_archive']) as archive:
     for name,digest in hashes.items():assert hashlib.sha256(archive.read(name)).hexdigest()==digest,name
 m=json.loads((ROOT/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,719,539)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,686,500)
 print('PASS Alcohols II pp.9–10 Q13–19 and complete 19-cell printed key, Q17/Q18 source crops')

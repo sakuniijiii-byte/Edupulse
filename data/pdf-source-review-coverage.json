@@ -1,0 +1,1267 @@
+{
+  "method": "Union of documented full-exercise printed-page reviews, keyed by (source PDF, exercise, question number); each range is checked against extracted and published bank IDs.",
+  "sources": 19,
+  "exercise_banks": 57,
+  "distinct_reviewed_questions": 2642,
+  "total_questions": 2642,
+  "unreviewed_questions": 0,
+  "unreviewed_identities": [],
+  "duplicate_review_identities_in_registry": 0,
+  "reviewed_identity_digest_sha256": "a3b47b98c001a1be134bad482d9d923c5a7907a5cd3f0962852c497b303b013f",
+  "documented_re_review_overlaps_not_additional_ids": {
+    "atomic_i_previously_pinned_rows": 68,
+    "alcohols_iii_entire_exercise": 16,
+    "coordination_i_previous_page3_q14_28": 15,
+    "note": "These are documented examples of repeated reviews, not an exhaustive attribution of the 24-entry historical discrepancy."
+  },
+  "historical_tally_reconciliation": {
+    "prior_claimed_reviewed": 2602,
+    "prior_distinct_from_documented_exercise_reviews_and_pinned_atomic_i": 2578,
+    "unsubstantiated_difference": 24,
+    "previously_pinned_atomic_i": 68,
+    "overlap_of_atomic_i_re_review": 68,
+    "new_atomic_i_distinct": 64,
+    "note": "The earlier running count is 24 higher than the IDs supported by its recorded full-exercise reviews and the 68 previously pinned Atomic I questions. The exact historical origin of the discrepancy is not established; it must not be treated as 24 identified duplicates. Its 40-remaining claim was not a question-ID ledger."
+  },
+  "verification_boundary": {
+    "documented_question_level_source_comparison": true,
+    "every_figure_crop_independently_visually_certified": false,
+    "every_complex_latex_expression_independently_proofread": false,
+    "production_domain_verified_by_this_audit": false
+  },
+  "exercise_evidence": {
+    "chemistry-alcohols-phenols-and-ethers-ex1": {
+      "source_pdf": "EXERCISE- ALCOHOL, PHENOL , ETHERS.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        39
+      ],
+      "distinct_reviewed_questions": 39,
+      "first_review_record": "Alcohols, Phenols and Ethers Exercise I PDF pp.2–3",
+      "last_review_record": "Alcohols, Phenols and Ethers Exercise I PDF pp.5–6",
+      "review_record_lines": [
+        207,
+        211
+      ],
+      "regressions": [
+        "scripts/test-pdf-alcohols-i-page4.py",
+        "scripts/test-pdf-alcohols-i-pages2-3.py",
+        "scripts/test-pdf-alcohols-i-pages5-6.py"
+      ],
+      "published_bank": "chemistry-oxygen-containing-compounds-allen-pdf-alcohols-phenols-and-ethers-ex1.json"
+    },
+    "chemistry-alcohols-phenols-and-ethers-ex2": {
+      "source_pdf": "EXERCISE- ALCOHOL, PHENOL , ETHERS.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        19
+      ],
+      "distinct_reviewed_questions": 19,
+      "first_review_record": "Alcohols, Phenols and Ethers Exercise II PDF p.7",
+      "last_review_record": "Alcohols, Phenols and Ethers Exercise II PDF pp.9–10",
+      "review_record_lines": [
+        213,
+        217
+      ],
+      "regressions": [
+        "scripts/test-pdf-alcohols-ii-page7.py",
+        "scripts/test-pdf-alcohols-ii-page8.py",
+        "scripts/test-pdf-alcohols-ii-pages9-10.py"
+      ],
+      "published_bank": "chemistry-oxygen-containing-compounds-allen-pdf-alcohols-phenols-and-ethers-ex2.json"
+    },
+    "chemistry-alcohols-phenols-and-ethers-ex3": {
+      "source_pdf": "EXERCISE- ALCOHOL, PHENOL , ETHERS.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        16
+      ],
+      "distinct_reviewed_questions": 16,
+      "first_review_record": "complete 16-question Alcohols, Phenols and Ethers Exercise III",
+      "last_review_record": "Alcohols, Phenols and Ethers Exercise III pp.11–13",
+      "review_record_lines": [
+        27,
+        253
+      ],
+      "regressions": [
+        "scripts/test-pdf-alcohols-iii-source.py"
+      ],
+      "published_bank": "chemistry-oxygen-containing-compounds-allen-pdf-alcohols-phenols-and-ethers-ex3.json"
+    },
+    "chemistry-amines-ex1": {
+      "source_pdf": "EXERCISE- AMINES .pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        36
+      ],
+      "distinct_reviewed_questions": 36,
+      "first_review_record": "Amines Exercise I PDF pp.2–5",
+      "last_review_record": "Amines Exercise I PDF pp.2–5",
+      "review_record_lines": [
+        219,
+        219
+      ],
+      "regressions": [
+        "scripts/test-pdf-amines-i-page2.py",
+        "scripts/test-pdf-amines-i-page3.py",
+        "scripts/test-pdf-amines-i-pages4-5.py"
+      ],
+      "published_bank": "chemistry-nitrogen-containing-compounds-allen-pdf-amines-ex1.json"
+    },
+    "chemistry-amines-ex2": {
+      "source_pdf": "EXERCISE- AMINES .pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        28
+      ],
+      "distinct_reviewed_questions": 28,
+      "first_review_record": "Amines Exercise II PDF pp.6–7",
+      "last_review_record": "Amines Exercise II PDF p.10",
+      "review_record_lines": [
+        221,
+        227
+      ],
+      "regressions": [
+        "scripts/test-pdf-amines-ii-page10.py",
+        "scripts/test-pdf-amines-ii-page6.py",
+        "scripts/test-pdf-amines-ii-page7.py",
+        "scripts/test-pdf-amines-ii-page8.py",
+        "scripts/test-pdf-amines-ii-page9.py"
+      ],
+      "published_bank": "chemistry-nitrogen-containing-compounds-allen-pdf-amines-ex2.json"
+    },
+    "chemistry-amines-ex3": {
+      "source_pdf": "EXERCISE- AMINES .pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        39
+      ],
+      "distinct_reviewed_questions": 39,
+      "first_review_record": "Amines Exercise III PDF p.11",
+      "last_review_record": "Amines Exercise III PDF pp.13–16",
+      "review_record_lines": [
+        229,
+        233
+      ],
+      "regressions": [
+        "scripts/test-pdf-amines-iii-page11.py",
+        "scripts/test-pdf-amines-iii-page12.py",
+        "scripts/test-pdf-amines-iii-pages13-16.py"
+      ],
+      "published_bank": "chemistry-nitrogen-containing-compounds-allen-pdf-amines-ex3.json"
+    },
+    "chemistry-atomic-structure-ex1": {
+      "source_pdf": "EXERCISE - ATOMIC STRUCTURE.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        132
+      ],
+      "distinct_reviewed_questions": 132,
+      "first_review_record": "Atomic Structure Exercise I **PDF pp.2–11 Q1–132",
+      "last_review_record": "Atomic Structure Exercise I **PDF pp.2–11 Q1–132",
+      "review_record_lines": [
+        347,
+        347
+      ],
+      "regressions": [
+        "scripts/test-pdf-atomic-i-complete.py",
+        "scripts/test-pdf-atomic-i-spectra.py"
+      ],
+      "published_bank": "chemistry-structure-of-atom-allen-pdf-atomic-structure-ex1.json"
+    },
+    "chemistry-atomic-structure-ex2": {
+      "source_pdf": "EXERCISE - ATOMIC STRUCTURE.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        28
+      ],
+      "distinct_reviewed_questions": 28,
+      "first_review_record": "Atomic Structure Exercise II p.14 matched its answer-key grid",
+      "last_review_record": "Atomic Structure II p.13 Q13–23",
+      "review_record_lines": [
+        27,
+        27
+      ],
+      "regressions": [
+        "scripts/test-pdf-atomic-ii-page12.py",
+        "scripts/test-pdf-atomic-ii-page13.py",
+        "scripts/test-pdf-atomic-ii-page14.py"
+      ],
+      "published_bank": "chemistry-structure-of-atom-allen-pdf-atomic-structure-ex2.json"
+    },
+    "chemistry-atomic-structure-ex3": {
+      "source_pdf": "EXERCISE - ATOMIC STRUCTURE.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        56
+      ],
+      "distinct_reviewed_questions": 56,
+      "first_review_record": "Atomic Structure III pp.15–17 Q1–35",
+      "last_review_record": "All 56 Atomic Structure Exercise III questions",
+      "review_record_lines": [
+        27,
+        27
+      ],
+      "regressions": [
+        "scripts/test-pdf-atomic-iii-page15.py",
+        "scripts/test-pdf-atomic-iii-page16.py",
+        "scripts/test-pdf-atomic-iii-page17.py",
+        "scripts/test-pdf-atomic-iii-page18.py",
+        "scripts/test-pdf-atomic-iii-page19-20.py"
+      ],
+      "published_bank": "chemistry-structure-of-atom-allen-pdf-atomic-structure-ex3.json"
+    },
+    "chemistry-chemical-bonding-ex1": {
+      "source_pdf": "EXERCISE- CHEMICAL BONDING.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        115
+      ],
+      "distinct_reviewed_questions": 115,
+      "first_review_record": "Chemical Bonding Exercise I PDF p.2 Q1–14",
+      "last_review_record": "Chemical Bonding Exercise I PDF pp.8–9 Q91–115",
+      "review_record_lines": [
+        63,
+        81
+      ],
+      "regressions": [
+        "scripts/test-pdf-bonding-i-page2.py",
+        "scripts/test-pdf-bonding-i-page3.py",
+        "scripts/test-pdf-bonding-i-page4.py",
+        "scripts/test-pdf-bonding-i-page5.py",
+        "scripts/test-pdf-bonding-i-page6.py",
+        "scripts/test-pdf-bonding-i-page7.py",
+        "scripts/test-pdf-bonding-i-pages8-9.py"
+      ],
+      "published_bank": "chemistry-chemical-bonding-allen-pdf-chemical-bonding-ex1.json"
+    },
+    "chemistry-chemical-bonding-ex2": {
+      "source_pdf": "EXERCISE- CHEMICAL BONDING.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        64
+      ],
+      "distinct_reviewed_questions": 64,
+      "first_review_record": "Chemical Bonding Exercise II PDF p.10 Q1–12",
+      "last_review_record": "Chemical Bonding Exercise II PDF p.16 Q64",
+      "review_record_lines": [
+        83,
+        95
+      ],
+      "regressions": [
+        "scripts/test-pdf-bonding-ii-page10.py",
+        "scripts/test-pdf-bonding-ii-page11.py",
+        "scripts/test-pdf-bonding-ii-page12.py",
+        "scripts/test-pdf-bonding-ii-page13.py",
+        "scripts/test-pdf-bonding-ii-page14.py",
+        "scripts/test-pdf-bonding-ii-page15.py",
+        "scripts/test-pdf-bonding-ii-page16.py"
+      ],
+      "published_bank": "chemistry-chemical-bonding-allen-pdf-chemical-bonding-ex2.json"
+    },
+    "chemistry-chemical-bonding-ex3": {
+      "source_pdf": "EXERCISE- CHEMICAL BONDING.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        77
+      ],
+      "distinct_reviewed_questions": 77,
+      "first_review_record": "Chemical Bonding Exercise III PDF p.17 Q1–14",
+      "last_review_record": "Chemical Bonding Exercise III PDF p.22 Q66–77",
+      "review_record_lines": [
+        97,
+        107
+      ],
+      "regressions": [
+        "scripts/test-pdf-bonding-iii-page17.py",
+        "scripts/test-pdf-bonding-iii-page18.py",
+        "scripts/test-pdf-bonding-iii-page19.py",
+        "scripts/test-pdf-bonding-iii-page20.py",
+        "scripts/test-pdf-bonding-iii-page21.py",
+        "scripts/test-pdf-bonding-iii-page22.py",
+        "scripts/test-pdf-bonding-iii-source.py"
+      ],
+      "published_bank": "chemistry-chemical-bonding-allen-pdf-chemical-bonding-ex3.json"
+    },
+    "chemistry-chemical-equilibrium-ex1": {
+      "source_pdf": "Chemical Equilibrium - Exercise.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        65
+      ],
+      "distinct_reviewed_questions": 65,
+      "first_review_record": "Chemical Equilibrium Exercise I pp.2–8 Q1–65",
+      "last_review_record": "Chemical Equilibrium Exercise I pp.2–8 Q1–65",
+      "review_record_lines": [
+        27,
+        27
+      ],
+      "regressions": [
+        "scripts/test-pdf-equilibrium-i-page2.py",
+        "scripts/test-pdf-equilibrium-i-page3.py",
+        "scripts/test-pdf-equilibrium-i-page4.py",
+        "scripts/test-pdf-equilibrium-i-page5.py",
+        "scripts/test-pdf-equilibrium-i-page6.py",
+        "scripts/test-pdf-equilibrium-i-page7-8.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-chemical-equilibrium-ex1.json"
+    },
+    "chemistry-chemical-equilibrium-ex2": {
+      "source_pdf": "Chemical Equilibrium - Exercise.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        13
+      ],
+      "distinct_reviewed_questions": 13,
+      "first_review_record": "Chemical Equilibrium Exercise II pp.9–10 Q1–13",
+      "last_review_record": "Chemical Equilibrium Exercise II pp.9–10 Q1–13",
+      "review_record_lines": [
+        27,
+        27
+      ],
+      "regressions": [
+        "scripts/test-pdf-equilibrium-ii-source.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-chemical-equilibrium-ex2.json"
+    },
+    "chemistry-chemical-equilibrium-ex3": {
+      "source_pdf": "Chemical Equilibrium - Exercise.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        56
+      ],
+      "distinct_reviewed_questions": 56,
+      "first_review_record": "Chemical Equilibrium Exercise III pp.11–17 Q1–56",
+      "last_review_record": "Chemical Equilibrium Exercise III pp.11–17 Q1–56",
+      "review_record_lines": [
+        27,
+        27
+      ],
+      "regressions": [
+        "scripts/test-pdf-equilibrium-iii-page11.py",
+        "scripts/test-pdf-equilibrium-iii-page12.py",
+        "scripts/test-pdf-equilibrium-iii-page13.py",
+        "scripts/test-pdf-equilibrium-iii-page14.py",
+        "scripts/test-pdf-equilibrium-iii-page15.py",
+        "scripts/test-pdf-equilibrium-iii-page16-17.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-chemical-equilibrium-ex3.json"
+    },
+    "chemistry-chemical-kinetics-ex1": {
+      "source_pdf": "CHEMICAL KINETICS EX (1).pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        103
+      ],
+      "distinct_reviewed_questions": 103,
+      "first_review_record": "Chemical Kinetics Exercise I PDF p.2 Q1–9",
+      "last_review_record": "Chemical Kinetics Exercise I PDF p.11 Q102–103",
+      "review_record_lines": [
+        109,
+        127
+      ],
+      "regressions": [
+        "scripts/test-pdf-kinetics-i-page10.py",
+        "scripts/test-pdf-kinetics-i-page11.py",
+        "scripts/test-pdf-kinetics-i-page2.py",
+        "scripts/test-pdf-kinetics-i-page3.py",
+        "scripts/test-pdf-kinetics-i-page4.py",
+        "scripts/test-pdf-kinetics-i-page5.py",
+        "scripts/test-pdf-kinetics-i-page6.py",
+        "scripts/test-pdf-kinetics-i-page7.py",
+        "scripts/test-pdf-kinetics-i-page8.py",
+        "scripts/test-pdf-kinetics-i-page9.py"
+      ],
+      "published_bank": "chemistry-chemical-kinetics-allen-pdf-chemical-kinetics-ex1.json"
+    },
+    "chemistry-chemical-kinetics-ex2": {
+      "source_pdf": "CHEMICAL KINETICS EX (1).pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        30
+      ],
+      "distinct_reviewed_questions": 30,
+      "first_review_record": "Chemical Kinetics Exercise II PDF p.12 Q1–11",
+      "last_review_record": "Chemical Kinetics Exercise II PDF p.15 Q27–30",
+      "review_record_lines": [
+        129,
+        135
+      ],
+      "regressions": [
+        "scripts/test-pdf-kinetics-ii-page12.py",
+        "scripts/test-pdf-kinetics-ii-page13.py",
+        "scripts/test-pdf-kinetics-ii-page14.py",
+        "scripts/test-pdf-kinetics-ii-page15.py"
+      ],
+      "published_bank": "chemistry-chemical-kinetics-allen-pdf-chemical-kinetics-ex2.json"
+    },
+    "chemistry-chemical-kinetics-ex3": {
+      "source_pdf": "CHEMICAL KINETICS EX (1).pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        35
+      ],
+      "distinct_reviewed_questions": 35,
+      "first_review_record": "Chemical Kinetics Exercise III PDF p.16 Q1–7",
+      "last_review_record": "Chemical Kinetics Exercise III PDF p.20 Q34–35",
+      "review_record_lines": [
+        137,
+        145
+      ],
+      "regressions": [
+        "scripts/test-pdf-kinetics-iii-page16.py",
+        "scripts/test-pdf-kinetics-iii-page17.py",
+        "scripts/test-pdf-kinetics-iii-page18.py",
+        "scripts/test-pdf-kinetics-iii-page19.py",
+        "scripts/test-pdf-kinetics-iii-page20.py"
+      ],
+      "published_bank": "chemistry-chemical-kinetics-allen-pdf-chemical-kinetics-ex3.json"
+    },
+    "chemistry-classification-and-nomenclature-ex1": {
+      "source_pdf": "EXERCISE- CLASSIFICATION AND NOMENCLATURE.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        51
+      ],
+      "distinct_reviewed_questions": 51,
+      "first_review_record": "Classification & Nomenclature Exercise I PDF p.2",
+      "last_review_record": "Classification & Nomenclature Exercise I PDF p.6",
+      "review_record_lines": [
+        255,
+        263
+      ],
+      "regressions": [
+        "scripts/test-pdf-classification-i-page2.py",
+        "scripts/test-pdf-classification-i-page3.py",
+        "scripts/test-pdf-classification-i-page4.py",
+        "scripts/test-pdf-classification-i-page5.py",
+        "scripts/test-pdf-classification-i-page6.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-classification-and-nomenclature-ex1.json"
+    },
+    "chemistry-classification-and-nomenclature-ex2": {
+      "source_pdf": "EXERCISE- CLASSIFICATION AND NOMENCLATURE.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        17
+      ],
+      "distinct_reviewed_questions": 17,
+      "first_review_record": "Classification & Nomenclature Exercise II PDF p.7",
+      "last_review_record": "Classification & Nomenclature Exercise II PDF p.9",
+      "review_record_lines": [
+        265,
+        269
+      ],
+      "regressions": [
+        "scripts/test-pdf-classification-ii-page7.py",
+        "scripts/test-pdf-classification-ii-page8.py",
+        "scripts/test-pdf-classification-ii-page9.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-classification-and-nomenclature-ex2.json"
+    },
+    "chemistry-classification-and-nomenclature-ex3": {
+      "source_pdf": "EXERCISE- CLASSIFICATION AND NOMENCLATURE.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        28
+      ],
+      "distinct_reviewed_questions": 28,
+      "first_review_record": "Classification & Nomenclature Exercise III PDF p.10",
+      "last_review_record": "Classification & Nomenclature Exercise III PDF p.13",
+      "review_record_lines": [
+        271,
+        277
+      ],
+      "regressions": [
+        "scripts/test-pdf-classification-iii-page10.py",
+        "scripts/test-pdf-classification-iii-page11.py",
+        "scripts/test-pdf-classification-iii-page12.py",
+        "scripts/test-pdf-classification-iii-page13.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-classification-and-nomenclature-ex3.json"
+    },
+    "chemistry-coordination-compounds-ex1": {
+      "source_pdf": "EXERCISE - COORDINATION COMPOUNDS.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        93
+      ],
+      "distinct_reviewed_questions": 93,
+      "first_review_record": "Coordination Compounds Exercise I **PDF pp.2 and 4 Q1–13/Q29–45",
+      "last_review_record": "Coordination Compounds Exercise I **PDF pp.7–8 Q74–93",
+      "review_record_lines": [
+        325,
+        329
+      ],
+      "regressions": [
+        "scripts/test-pdf-coordination-i-page2.py",
+        "scripts/test-pdf-coordination-i-page4.py",
+        "scripts/test-pdf-coordination-i-page5.py",
+        "scripts/test-pdf-coordination-i-page6.py",
+        "scripts/test-pdf-coordination-i-page7.py",
+        "scripts/test-pdf-coordination-i-page8.py"
+      ],
+      "published_bank": "chemistry-coordination-compounds-allen-pdf-coordination-compounds-ex1.json"
+    },
+    "chemistry-coordination-compounds-ex2": {
+      "source_pdf": "EXERCISE - COORDINATION COMPOUNDS.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        31
+      ],
+      "distinct_reviewed_questions": 31,
+      "first_review_record": "Coordination Compounds Exercise II **PDF pp.9–12 Q1–31",
+      "last_review_record": "Coordination Compounds Exercise II **PDF pp.9–12 Q1–31",
+      "review_record_lines": [
+        331,
+        331
+      ],
+      "regressions": [
+        "scripts/test-pdf-coordination-ii-page10.py",
+        "scripts/test-pdf-coordination-ii-page11.py",
+        "scripts/test-pdf-coordination-ii-page12.py",
+        "scripts/test-pdf-coordination-ii-page9.py"
+      ],
+      "published_bank": "chemistry-coordination-compounds-allen-pdf-coordination-compounds-ex2.json"
+    },
+    "chemistry-coordination-compounds-ex3": {
+      "source_pdf": "EXERCISE - COORDINATION COMPOUNDS.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        64
+      ],
+      "distinct_reviewed_questions": 64,
+      "first_review_record": "Coordination Compounds Exercise III **PDF pp.13–18 Q1–64",
+      "last_review_record": "Coordination Compounds Exercise III **PDF pp.13–18 Q1–64",
+      "review_record_lines": [
+        333,
+        333
+      ],
+      "regressions": [
+        "scripts/test-pdf-coordination-iii-source.py"
+      ],
+      "published_bank": "chemistry-coordination-compounds-allen-pdf-coordination-compounds-ex3.json"
+    },
+    "chemistry-d-and-f-block-ex1": {
+      "source_pdf": "EXERCISE - D AND F BLOCK.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        40
+      ],
+      "distinct_reviewed_questions": 40,
+      "first_review_record": "D- and F-Block Exercise I PDF pp.2–4 **Q1–40",
+      "last_review_record": "D- and F-Block Exercise I PDF pp.2–4 **Q1–40",
+      "review_record_lines": [
+        203,
+        203
+      ],
+      "regressions": [
+        "scripts/test-pdf-df-i-pages2-4.py"
+      ],
+      "published_bank": "chemistry-d-and-f-block-elements-allen-pdf-d-and-f-block-ex1.json"
+    },
+    "chemistry-d-and-f-block-ex2": {
+      "source_pdf": "EXERCISE - D AND F BLOCK.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        27
+      ],
+      "distinct_reviewed_questions": 27,
+      "first_review_record": "D- and F-Block Exercises II–III PDF pp.5–11",
+      "last_review_record": "D- and F-Block Exercises II–III PDF pp.5–11",
+      "review_record_lines": [
+        205,
+        205
+      ],
+      "regressions": [
+        "scripts/test-pdf-df-ii-pages5-8.py"
+      ],
+      "published_bank": "chemistry-d-and-f-block-elements-allen-pdf-d-and-f-block-ex2.json"
+    },
+    "chemistry-d-and-f-block-ex3": {
+      "source_pdf": "EXERCISE - D AND F BLOCK.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        33
+      ],
+      "distinct_reviewed_questions": 33,
+      "first_review_record": "D- and F-Block Exercises II–III PDF pp.5–11",
+      "last_review_record": "D- and F-Block Exercises II–III PDF pp.5–11",
+      "review_record_lines": [
+        205,
+        205
+      ],
+      "regressions": [
+        "scripts/test-pdf-df-iii-pages9-11.py"
+      ],
+      "published_bank": "chemistry-d-and-f-block-elements-allen-pdf-d-and-f-block-ex3.json"
+    },
+    "chemistry-haloalkanes-and-haloarenes-ex1": {
+      "source_pdf": "EXERCISE- HALOALKANES AND HALOARENES .pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        32
+      ],
+      "distinct_reviewed_questions": 32,
+      "first_review_record": "Haloalkanes & Haloarenes Exercise I PDF p.2",
+      "last_review_record": "Haloalkanes & Haloarenes Exercise I **Q28–32",
+      "review_record_lines": [
+        279,
+        287
+      ],
+      "regressions": [
+        "scripts/test-pdf-haloalkanes-i-page2.py",
+        "scripts/test-pdf-haloalkanes-i-page3a.py",
+        "scripts/test-pdf-haloalkanes-i-page3b.py",
+        "scripts/test-pdf-haloalkanes-i-page4a.py",
+        "scripts/test-pdf-haloalkanes-i-page4b.py"
+      ],
+      "published_bank": "chemistry-haloalkanes-and-haloarenes-allen-pdf-haloalkanes-and-haloarenes-ex1.json"
+    },
+    "chemistry-haloalkanes-and-haloarenes-ex2": {
+      "source_pdf": "EXERCISE- HALOALKANES AND HALOARENES .pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        17
+      ],
+      "distinct_reviewed_questions": 17,
+      "first_review_record": "Haloalkanes & Haloarenes Exercise II PDF **p.6",
+      "last_review_record": "Haloalkanes & Haloarenes Exercise II **PDF pp.7–8",
+      "review_record_lines": [
+        289,
+        291
+      ],
+      "regressions": [
+        "scripts/test-pdf-haloalkanes-ii-page6.py",
+        "scripts/test-pdf-haloalkanes-ii-pages7-8.py"
+      ],
+      "published_bank": "chemistry-haloalkanes-and-haloarenes-allen-pdf-haloalkanes-and-haloarenes-ex2.json"
+    },
+    "chemistry-haloalkanes-and-haloarenes-ex3": {
+      "source_pdf": "EXERCISE- HALOALKANES AND HALOARENES .pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        31
+      ],
+      "distinct_reviewed_questions": 31,
+      "first_review_record": "Haloalkanes & Haloarenes Exercise III **PDF p.9",
+      "last_review_record": "Haloalkanes & Haloarenes Exercise III **PDF pp.11–12",
+      "review_record_lines": [
+        293,
+        297
+      ],
+      "regressions": [
+        "scripts/test-pdf-haloalkanes-iii-page10.py",
+        "scripts/test-pdf-haloalkanes-iii-page9.py",
+        "scripts/test-pdf-haloalkanes-iii-pages11-12.py"
+      ],
+      "published_bank": "chemistry-haloalkanes-and-haloarenes-allen-pdf-haloalkanes-and-haloarenes-ex3.json"
+    },
+    "chemistry-ionic-equilibrium-ex1": {
+      "source_pdf": "Ionic Equilibrium - Exercise.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        140
+      ],
+      "distinct_reviewed_questions": 140,
+      "first_review_record": "Ionic Equilibrium Exercise I PDF p.2 Q1–15",
+      "last_review_record": "Ionic Equilibrium Exercise I PDF p.11 Q136–140",
+      "review_record_lines": [
+        29,
+        47
+      ],
+      "regressions": [
+        "scripts/test-pdf-ionic-i-page10.py",
+        "scripts/test-pdf-ionic-i-page11.py",
+        "scripts/test-pdf-ionic-i-page2.py",
+        "scripts/test-pdf-ionic-i-page3.py",
+        "scripts/test-pdf-ionic-i-page4.py",
+        "scripts/test-pdf-ionic-i-page5.py",
+        "scripts/test-pdf-ionic-i-page6.py",
+        "scripts/test-pdf-ionic-i-page7.py",
+        "scripts/test-pdf-ionic-i-page8.py",
+        "scripts/test-pdf-ionic-i-page9.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-ionic-equilibrium-ex1.json"
+    },
+    "chemistry-ionic-equilibrium-ex2": {
+      "source_pdf": "Ionic Equilibrium - Exercise.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        27
+      ],
+      "distinct_reviewed_questions": 27,
+      "first_review_record": "Ionic Equilibrium Exercise II PDF p.12 Q1–9",
+      "last_review_record": "Ionic Equilibrium Exercise II PDF p.14 Q22–27",
+      "review_record_lines": [
+        49,
+        53
+      ],
+      "regressions": [
+        "scripts/test-pdf-ionic-ii-page12.py",
+        "scripts/test-pdf-ionic-ii-page13.py",
+        "scripts/test-pdf-ionic-ii-page14.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-ionic-equilibrium-ex2.json"
+    },
+    "chemistry-ionic-equilibrium-ex3": {
+      "source_pdf": "Ionic Equilibrium - Exercise.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        55
+      ],
+      "distinct_reviewed_questions": 55,
+      "first_review_record": "Ionic Equilibrium Exercise III PDF p.15 Q1–13",
+      "last_review_record": "Ionic Equilibrium Exercise III PDF p.19 Q52–55",
+      "review_record_lines": [
+        73,
+        65
+      ],
+      "regressions": [
+        "scripts/test-pdf-ionic-iii-page15.py",
+        "scripts/test-pdf-ionic-iii-page16.py",
+        "scripts/test-pdf-ionic-iii-page17.py",
+        "scripts/test-pdf-ionic-iii-page18.py",
+        "scripts/test-pdf-ionic-iii-page19.py"
+      ],
+      "published_bank": "chemistry-chemical-and-ionic-equilibrium-allen-pdf-ionic-equilibrium-ex3.json"
+    },
+    "chemistry-mole-concept-ex1": {
+      "source_pdf": "EXERCISE- MOLE CONCEPT (1).pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        65
+      ],
+      "distinct_reviewed_questions": 65,
+      "first_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise I PDF p.2 Q1–16",
+      "last_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise I PDF p.6 Q60–65",
+      "review_record_lines": [
+        147,
+        155
+      ],
+      "regressions": [
+        "scripts/test-pdf-mole-i-page2.py",
+        "scripts/test-pdf-mole-i-page3.py",
+        "scripts/test-pdf-mole-i-page4.py",
+        "scripts/test-pdf-mole-i-page5.py",
+        "scripts/test-pdf-mole-i-page6.py"
+      ],
+      "published_bank": "chemistry-some-basic-concepts-of-chemistry-allen-pdf-mole-concept-ex1.json"
+    },
+    "chemistry-mole-concept-ex2": {
+      "source_pdf": "EXERCISE- MOLE CONCEPT (1).pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        24
+      ],
+      "distinct_reviewed_questions": 24,
+      "first_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise II PDF p.7 Q1–12",
+      "last_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise II PDF p.9 Q23–24",
+      "review_record_lines": [
+        157,
+        161
+      ],
+      "regressions": [
+        "scripts/test-pdf-mole-ii-page7.py",
+        "scripts/test-pdf-mole-ii-page8.py",
+        "scripts/test-pdf-mole-ii-page9.py"
+      ],
+      "published_bank": "chemistry-some-basic-concepts-of-chemistry-allen-pdf-mole-concept-ex2.json"
+    },
+    "chemistry-mole-concept-ex3": {
+      "source_pdf": "EXERCISE- MOLE CONCEPT (1).pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        27
+      ],
+      "distinct_reviewed_questions": 27,
+      "first_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise III PDF p.10 Q1–12",
+      "last_review_record": "Some Basic Concept of Chemistry (Mole Concept) Exercise III PDF p.12 Q25–27",
+      "review_record_lines": [
+        163,
+        167
+      ],
+      "regressions": [
+        "scripts/test-pdf-mole-iii-page10.py",
+        "scripts/test-pdf-mole-iii-page11.py",
+        "scripts/test-pdf-mole-iii-page12.py"
+      ],
+      "published_bank": "chemistry-some-basic-concepts-of-chemistry-allen-pdf-mole-concept-ex3.json"
+    },
+    "chemistry-p-block-ex1": {
+      "source_pdf": "EXERCISE - P BLOCK.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        72
+      ],
+      "distinct_reviewed_questions": 72,
+      "first_review_record": "p-Block Exercise I **PDF p.2 Q1–15",
+      "last_review_record": "p-Block Exercise I **PDF pp.5–6 Q46–72",
+      "review_record_lines": [
+        299,
+        305
+      ],
+      "regressions": [
+        "scripts/test-pdf-pblock-i-page2.py",
+        "scripts/test-pdf-pblock-i-page3.py",
+        "scripts/test-pdf-pblock-i-page4.py",
+        "scripts/test-pdf-pblock-i-pages5-6.py"
+      ],
+      "published_bank": "chemistry-p-block-elements-allen-pdf-p-block-ex1.json"
+    },
+    "chemistry-p-block-ex2": {
+      "source_pdf": "EXERCISE - P BLOCK.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        33
+      ],
+      "distinct_reviewed_questions": 33,
+      "first_review_record": "p-Block Exercise II **PDF pp.7–8 Q1–20",
+      "last_review_record": "p-Block Exercise II **PDF pp.9–10 Q21–33",
+      "review_record_lines": [
+        307,
+        309
+      ],
+      "regressions": [
+        "scripts/test-pdf-pblock-ii-pages7-8.py",
+        "scripts/test-pdf-pblock-ii-pages9-10.py"
+      ],
+      "published_bank": "chemistry-p-block-elements-allen-pdf-p-block-ex2.json"
+    },
+    "chemistry-p-block-ex3": {
+      "source_pdf": "EXERCISE - P BLOCK.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        25
+      ],
+      "distinct_reviewed_questions": 25,
+      "first_review_record": "p-Block Exercise III **PDF pp.11–12 Q1–25",
+      "last_review_record": "p-Block Exercise III **PDF pp.11–12 Q1–25",
+      "review_record_lines": [
+        311,
+        311
+      ],
+      "regressions": [
+        "scripts/test-pdf-pblock-iii-pages11-12.py"
+      ],
+      "published_bank": "chemistry-p-block-elements-allen-pdf-p-block-ex3.json"
+    },
+    "chemistry-periodic-table-ex1": {
+      "source_pdf": "PERIODIC TABLE  EX.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        110
+      ],
+      "distinct_reviewed_questions": 110,
+      "first_review_record": "Periodic Table Exercise I **PDF pp.2–3 Q1–25",
+      "last_review_record": "Periodic Table Exercise I **PDF pp.8–10 Q82–110",
+      "review_record_lines": [
+        313,
+        319
+      ],
+      "regressions": [
+        "scripts/test-pdf-periodic-i-page10.py",
+        "scripts/test-pdf-periodic-i-page2.py",
+        "scripts/test-pdf-periodic-i-page3.py",
+        "scripts/test-pdf-periodic-i-page4.py",
+        "scripts/test-pdf-periodic-i-page5.py",
+        "scripts/test-pdf-periodic-i-page6.py",
+        "scripts/test-pdf-periodic-i-page7.py",
+        "scripts/test-pdf-periodic-i-page8.py",
+        "scripts/test-pdf-periodic-i-page9.py"
+      ],
+      "published_bank": "chemistry-classification-of-elements-and-periodicity-allen-pdf-periodic-table-ex1.json"
+    },
+    "chemistry-periodic-table-ex2": {
+      "source_pdf": "PERIODIC TABLE  EX.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        33
+      ],
+      "distinct_reviewed_questions": 33,
+      "first_review_record": "Periodic Table Exercise II **PDF pp.11–14 Q1–33",
+      "last_review_record": "Periodic Table Exercise II **PDF pp.11–14 Q1–33",
+      "review_record_lines": [
+        321,
+        321
+      ],
+      "regressions": [
+        "scripts/test-pdf-periodic-ii-page11.py",
+        "scripts/test-pdf-periodic-ii-page12.py",
+        "scripts/test-pdf-periodic-ii-page13.py",
+        "scripts/test-pdf-periodic-ii-page14.py"
+      ],
+      "published_bank": "chemistry-classification-of-elements-and-periodicity-allen-pdf-periodic-table-ex2.json"
+    },
+    "chemistry-periodic-table-ex3": {
+      "source_pdf": "PERIODIC TABLE  EX.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        38
+      ],
+      "distinct_reviewed_questions": 38,
+      "first_review_record": "Periodic Table Exercise III **PDF pp.15–18 Q1–38",
+      "last_review_record": "Periodic Table Exercise III **PDF pp.15–18 Q1–38",
+      "review_record_lines": [
+        323,
+        323
+      ],
+      "regressions": [
+        "scripts/test-pdf-periodic-iii-pages15-18.py"
+      ],
+      "published_bank": "chemistry-classification-of-elements-and-periodicity-allen-pdf-periodic-table-ex3.json"
+    },
+    "chemistry-purification-and-analysis-ex1": {
+      "source_pdf": "PURIFICATION_METHOD_AND_QUALITATIVE_AND_QUALITATIVE_ANALYSIS_OF.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        22
+      ],
+      "distinct_reviewed_questions": 22,
+      "first_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "last_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "review_record_lines": [
+        201,
+        201
+      ],
+      "regressions": [
+        "scripts/test-pdf-purification-source.py"
+      ],
+      "published_bank": "chemistry-purification-and-characterisation-allen-pdf-purification-and-analysis-ex1.json"
+    },
+    "chemistry-purification-and-analysis-ex2": {
+      "source_pdf": "PURIFICATION_METHOD_AND_QUALITATIVE_AND_QUALITATIVE_ANALYSIS_OF.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        8
+      ],
+      "distinct_reviewed_questions": 8,
+      "first_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "last_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "review_record_lines": [
+        201,
+        201
+      ],
+      "regressions": [
+        "scripts/test-pdf-purification-source.py"
+      ],
+      "published_bank": "chemistry-purification-and-characterisation-allen-pdf-purification-and-analysis-ex2.json"
+    },
+    "chemistry-purification-and-analysis-ex3": {
+      "source_pdf": "PURIFICATION_METHOD_AND_QUALITATIVE_AND_QUALITATIVE_ANALYSIS_OF.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        3
+      ],
+      "distinct_reviewed_questions": 3,
+      "first_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "last_review_record": "Purification Methods and Qualitative/Quantitative Analysis PDF pp.2–5 **all 33 questions",
+      "review_record_lines": [
+        201,
+        201
+      ],
+      "regressions": [
+        "scripts/test-pdf-purification-source.py"
+      ],
+      "published_bank": "chemistry-purification-and-characterisation-allen-pdf-purification-and-analysis-ex3.json"
+    },
+    "chemistry-reaction-mechanism-ex1": {
+      "source_pdf": "EXERCISE- REACTION MECHANISM.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        58
+      ],
+      "distinct_reviewed_questions": 58,
+      "first_review_record": "Reaction Mechanism Exercise I **PDF pp.2–3 Q1–24",
+      "last_review_record": "Reaction Mechanism Exercise I **PDF pp.5–7 Q35–58",
+      "review_record_lines": [
+        335,
+        339
+      ],
+      "regressions": [
+        "scripts/test-pdf-reaction-i-page4.py",
+        "scripts/test-pdf-reaction-i-pages2-3.py",
+        "scripts/test-pdf-reaction-i-pages5-7.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-reaction-mechanism-ex1.json"
+    },
+    "chemistry-reaction-mechanism-ex2": {
+      "source_pdf": "EXERCISE- REACTION MECHANISM.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        30
+      ],
+      "distinct_reviewed_questions": 30,
+      "first_review_record": "Reaction Mechanism Exercise II **PDF pp.8–9 Q1–14",
+      "last_review_record": "Reaction Mechanism Exercise II **PDF pp.10–12 Q15–30",
+      "review_record_lines": [
+        341,
+        343
+      ],
+      "regressions": [
+        "scripts/test-pdf-reaction-ii-pages10-12.py",
+        "scripts/test-pdf-reaction-ii-pages8-9.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-reaction-mechanism-ex2.json"
+    },
+    "chemistry-reaction-mechanism-ex3": {
+      "source_pdf": "EXERCISE- REACTION MECHANISM.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        29
+      ],
+      "distinct_reviewed_questions": 29,
+      "first_review_record": "Reaction Mechanism Exercise III **PDF pp.13–16 Q1–29",
+      "last_review_record": "Reaction Mechanism Exercise III **PDF pp.13–16 Q1–29",
+      "review_record_lines": [
+        345,
+        345
+      ],
+      "regressions": [
+        "scripts/test-pdf-reaction-iii-pages13-16.py"
+      ],
+      "published_bank": "chemistry-general-organic-chemistry-allen-pdf-reaction-mechanism-ex3.json"
+    },
+    "chemistry-redox-reactions-ex1": {
+      "source_pdf": "Redox Reactions - Exercise.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        89
+      ],
+      "distinct_reviewed_questions": 89,
+      "first_review_record": "Redox Reactions Exercise I PDF p.2 Q1–18",
+      "last_review_record": "Redox Reactions Exercise I PDF p.7 Q80–89",
+      "review_record_lines": [
+        169,
+        179
+      ],
+      "regressions": [
+        "scripts/test-pdf-redox-i-page2.py",
+        "scripts/test-pdf-redox-i-page3.py",
+        "scripts/test-pdf-redox-i-page4.py",
+        "scripts/test-pdf-redox-i-page5.py",
+        "scripts/test-pdf-redox-i-page6.py",
+        "scripts/test-pdf-redox-i-page7.py"
+      ],
+      "published_bank": "chemistry-electrochemistry-and-redox-reactions-allen-pdf-redox-reactions-ex1.json"
+    },
+    "chemistry-redox-reactions-ex2": {
+      "source_pdf": "Redox Reactions - Exercise.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        12
+      ],
+      "distinct_reviewed_questions": 12,
+      "first_review_record": "Redox Reactions Exercise II PDF p.8 Q1–10",
+      "last_review_record": "Redox Reactions Exercise II PDF p.9 Q11–12",
+      "review_record_lines": [
+        181,
+        183
+      ],
+      "regressions": [
+        "scripts/test-pdf-redox-ii-page8.py",
+        "scripts/test-pdf-redox-ii-page9.py"
+      ],
+      "published_bank": "chemistry-electrochemistry-and-redox-reactions-allen-pdf-redox-reactions-ex2.json"
+    },
+    "chemistry-redox-reactions-ex3": {
+      "source_pdf": "Redox Reactions - Exercise.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        23
+      ],
+      "distinct_reviewed_questions": 23,
+      "first_review_record": "Redox Reactions Exercise III PDF p.10 Q1–11",
+      "last_review_record": "Redox Reactions Exercise III PDF p.12 Q21–23",
+      "review_record_lines": [
+        185,
+        189
+      ],
+      "regressions": [
+        "scripts/test-pdf-redox-iii-page10.py",
+        "scripts/test-pdf-redox-iii-page11.py",
+        "scripts/test-pdf-redox-iii-page12.py"
+      ],
+      "published_bank": "chemistry-electrochemistry-and-redox-reactions-allen-pdf-redox-reactions-ex3.json"
+    },
+    "chemistry-solutions-ex1": {
+      "source_pdf": "EXERCISE- SOLUTION (1).pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        109
+      ],
+      "distinct_reviewed_questions": 109,
+      "first_review_record": "Solutions Exercise I PDF p.2 Q1–18",
+      "last_review_record": "Solutions Exercise I PDF pp.4–9 Q32–109",
+      "review_record_lines": [
+        191,
+        195
+      ],
+      "regressions": [
+        "scripts/test-pdf-solutions-i-page2.py",
+        "scripts/test-pdf-solutions-i-page3.py",
+        "scripts/test-pdf-solutions-i-page4.py",
+        "scripts/test-pdf-solutions-i-page5.py",
+        "scripts/test-pdf-solutions-i-page6.py",
+        "scripts/test-pdf-solutions-i-page7.py",
+        "scripts/test-pdf-solutions-i-page8.py",
+        "scripts/test-pdf-solutions-i-page9.py"
+      ],
+      "published_bank": "chemistry-solutions-allen-pdf-solutions-ex1.json"
+    },
+    "chemistry-solutions-ex2": {
+      "source_pdf": "EXERCISE- SOLUTION (1).pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        25
+      ],
+      "distinct_reviewed_questions": 25,
+      "first_review_record": "Solutions Exercise II PDF pp.10–12 **Q1–25",
+      "last_review_record": "Solutions Exercise II PDF pp.10–12 **Q1–25",
+      "review_record_lines": [
+        197,
+        197
+      ],
+      "regressions": [
+        "scripts/test-pdf-solutions-ii.py"
+      ],
+      "published_bank": "chemistry-solutions-allen-pdf-solutions-ex2.json"
+    },
+    "chemistry-solutions-ex3": {
+      "source_pdf": "EXERCISE- SOLUTION (1).pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        65
+      ],
+      "distinct_reviewed_questions": 65,
+      "first_review_record": "Solutions Exercise III PDF pp.13–19 **Q1–65",
+      "last_review_record": "Solutions Exercise III PDF pp.13–19 **Q1–65",
+      "review_record_lines": [
+        199,
+        199
+      ],
+      "regressions": [
+        "scripts/test-pdf-solutions-iii-pages13-14.py",
+        "scripts/test-pdf-solutions-iii-pages15-19.py"
+      ],
+      "published_bank": "chemistry-solutions-allen-pdf-solutions-ex3.json"
+    },
+    "physics-basic-mathematics-and-vectors-ex1": {
+      "source_pdf": "Basic Mathematics used in Physics - Exercise.pdf",
+      "exercise": 1,
+      "reviewed_range": [
+        1,
+        88
+      ],
+      "distinct_reviewed_questions": 88,
+      "first_review_record": "Basic Mathematics used in Physics & Vectors Exercise I PDF p.2",
+      "last_review_record": "Basic Mathematics used in Physics & Vectors Exercise I PDF p.8",
+      "review_record_lines": [
+        235,
+        247
+      ],
+      "regressions": [
+        "scripts/test-pdf-physics-i-page2.py",
+        "scripts/test-pdf-physics-i-page3.py",
+        "scripts/test-pdf-physics-i-page4.py",
+        "scripts/test-pdf-physics-i-page5.py",
+        "scripts/test-pdf-physics-i-page6.py",
+        "scripts/test-pdf-physics-i-page7.py",
+        "scripts/test-pdf-physics-i-page8.py"
+      ],
+      "published_bank": "physics-basic-mathematics-and-vectors-allen-pdf-basic-mathematics-and-vectors-ex1.json"
+    },
+    "physics-basic-mathematics-and-vectors-ex2": {
+      "source_pdf": "Basic Mathematics used in Physics - Exercise.pdf",
+      "exercise": 2,
+      "reviewed_range": [
+        1,
+        6
+      ],
+      "distinct_reviewed_questions": 6,
+      "first_review_record": "Basic Mathematics used in Physics & Vectors Exercise II PDF p.9",
+      "last_review_record": "Basic Mathematics used in Physics & Vectors Exercise II PDF p.9",
+      "review_record_lines": [
+        249,
+        249
+      ],
+      "regressions": [
+        "scripts/test-pdf-physics-ii-page9.py"
+      ],
+      "published_bank": "physics-basic-mathematics-and-vectors-allen-pdf-basic-mathematics-and-vectors-ex2.json"
+    },
+    "physics-basic-mathematics-and-vectors-ex3": {
+      "source_pdf": "Basic Mathematics used in Physics - Exercise.pdf",
+      "exercise": 3,
+      "reviewed_range": [
+        1,
+        11
+      ],
+      "distinct_reviewed_questions": 11,
+      "first_review_record": "Basic Mathematics used in Physics & Vectors Exercise III PDF p.10",
+      "last_review_record": "Basic Mathematics used in Physics & Vectors Exercise III PDF p.10",
+      "review_record_lines": [
+        251,
+        251
+      ],
+      "regressions": [
+        "scripts/test-pdf-physics-iii-page10.py"
+      ],
+      "published_bank": "physics-basic-mathematics-and-vectors-allen-pdf-basic-mathematics-and-vectors-ex3.json"
+    }
+  }
+}

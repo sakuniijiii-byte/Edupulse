@@ -21,6 +21,9 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pdf_vector_source_overrides import VECTOR_SOURCE_OVERRIDES
 from pdf_atomic_source_overrides import ATOMIC_SOURCE_OVERRIDES
+from pdf_atomic_i_spectra_overrides import ATOMIC_I_SPECTRA, ATOMIC_I_LEVEL_DIAGRAMS, ATOMIC_I_SPECTRA_KEYS
+from pdf_atomic_i_quantum_symbols import ATOMIC_I_QUANTUM_SYMBOLS, ATOMIC_I_QUANTUM_KEYS
+from pdf_atomic_i_remaining import ATOMIC_I_REMAINING, ATOMIC_I_REMAINING_KEYS, ATOMIC_I_PRINTED_KEY_ROWS
 from pdf_atomic_quantum_overrides import ATOMIC_QUANTUM_OVERRIDES
 from pdf_atomic_ii_page12_overrides import ATOMIC_II_PAGE12, ATOMIC_II_PAGE12_PRINTED_KEYS
 from pdf_atomic_ii_page13_overrides import ATOMIC_II_PAGE13, ATOMIC_II_PAGE13_PRINTED_KEYS
@@ -49,6 +52,134 @@ from pdf_amines_ii_page7_overrides import (AMINES_II_PAGE7, AMINES_II_Q9_PANELS,
     AMINES_II_Q10_CHOICE_PANELS, AMINES_II_Q11_CHOICE_PANELS)
 from pdf_amines_ii_page8_overrides import (AMINES_II_PAGE8, AMINES_II_Q14_CHOICE_PANELS,
     AMINES_II_Q15_REACTION, AMINES_II_Q18_PANELS)
+from pdf_amines_ii_page9_overrides import (AMINES_II_PAGE9, AMINES_II_Q19_CHOICE_PANELS,
+    AMINES_II_Q21_REACTION)
+from pdf_amines_ii_page10_overrides import (AMINES_II_PAGE10, AMINES_II_Q24_CHOICES,
+    AMINES_II_Q25_PANELS, AMINES_II_Q26_CHOICES, AMINES_II_Q27_PANELS)
+from pdf_amines_iii_page11_overrides import (AMINES_III_PRINTED_KEY_ROWS,
+    AMINES_III_PAGE11, AMINES_III_Q1_REACTION, AMINES_III_Q2_PANELS,
+    AMINES_III_Q3_REACTION, AMINES_III_Q5_REACTION,
+    AMINES_III_Q8_CHOICE_PANELS)
+from pdf_amines_iii_page12_overrides import AMINES_III_PAGE12, AMINES_III_Q15_PANELS
+from pdf_amines_iii_pages13_16_overrides import AMINES_III_REPAIRS, AMINES_III_PANELS
+from pdf_physics_i_page2_overrides import PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, PHYSICS_I_Q5_GRAPH
+from pdf_physics_i_page3_overrides import PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, PHYSICS_I_Q14_MACHINE
+from pdf_physics_i_page4_overrides import PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY
+from pdf_physics_i_page5_overrides import PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY
+from pdf_physics_i_page7_overrides import PHYSICS_I_PAGE7_KEY, PHYSICS_I_Q74_D
+from pdf_physics_i_page8_overrides import PHYSICS_I_PAGE8_KEY, PHYSICS_I_Q87_STEM
+from pdf_physics_iii_page10_overrides import PHYSICS_III_PRINTED_KEY, PHYSICS_III_Q2_STEM, PHYSICS_III_Q10_STEM
+from pdf_classification_i_page2_overrides import (CLASSIFICATION_I_PAGE2_KEYS,
+    CLASSIFICATION_I_PAGE2_TEXT, CLASSIFICATION_I_PAGE2_PANELS)
+from pdf_classification_i_page3_overrides import (CLASSIFICATION_I_PAGE3_KEYS,
+    CLASSIFICATION_I_PAGE3_TEXT, CLASSIFICATION_I_PAGE3_PANELS)
+from pdf_classification_i_page4_overrides import (CLASSIFICATION_I_PAGE4_KEYS,
+    CLASSIFICATION_I_PAGE4_STEMS, CLASSIFICATION_I_PAGE4_PANELS)
+from pdf_classification_i_page5_overrides import (CLASSIFICATION_I_PAGE5_KEYS,
+    CLASSIFICATION_I_PAGE5_TEXT, CLASSIFICATION_I_PAGE5_PANELS)
+from pdf_classification_i_page6_overrides import (CLASSIFICATION_I_PAGE6_KEYS,
+    CLASSIFICATION_I_PAGE6_STEMS, CLASSIFICATION_I_PAGE6_OPTIONS, CLASSIFICATION_I_PAGE6_PANELS)
+from pdf_classification_ii_page7_overrides import (CLASSIFICATION_II_PAGE7_KEYS,
+    CLASSIFICATION_II_PAGE7_TEXT, CLASSIFICATION_II_Q2_POLYENE)
+from pdf_classification_ii_page8_overrides import (CLASSIFICATION_II_PAGE8_KEYS,
+    CLASSIFICATION_II_PAGE8_TEXT, CLASSIFICATION_II_PAGE8_PANELS)
+from pdf_classification_ii_page9_overrides import (CLASSIFICATION_II_PRINTED_KEY,
+    CLASSIFICATION_II_Q17_COMPOUND, CLASSIFICATION_II_Q17_STEM)
+from pdf_classification_iii_page10_overrides import (CLASSIFICATION_III_PAGE10_KEYS,
+    CLASSIFICATION_III_PAGE10_STEMS, CLASSIFICATION_III_PAGE10_PANELS, CLASSIFICATION_III_Q6_D)
+from pdf_classification_iii_page11_overrides import (CLASSIFICATION_III_PAGE11_KEYS,
+    CLASSIFICATION_III_PAGE11_STEMS, CLASSIFICATION_III_PAGE11_OPTIONS, CLASSIFICATION_III_PAGE11_PANELS)
+from pdf_classification_iii_page12_overrides import (CLASSIFICATION_III_PAGE12_KEYS,
+    CLASSIFICATION_III_PAGE12_STEMS, CLASSIFICATION_III_PAGE12_OPTIONS, CLASSIFICATION_III_PAGE12_PANELS)
+from pdf_classification_iii_page13_overrides import (CLASSIFICATION_III_PRINTED_KEY,
+    CLASSIFICATION_III_PAGE13_PANELS, CLASSIFICATION_III_PAGE13_STEMS,
+    CLASSIFICATION_III_PAGE13_OPTIONS)
+from pdf_haloalkanes_i_page2_overrides import (HALOALKANES_I_PAGE2_KEYS,
+    HALOALKANES_I_PAGE2_STEMS, HALOALKANES_I_Q12_D, HALOALKANES_I_Q13_PANEL)
+from pdf_haloalkanes_i_page3_overrides import (HALOALKANES_I_PAGE3_Q14_19_KEYS,
+    HALOALKANES_I_PAGE3_STEMS, HALOALKANES_I_Q14_REACTION,
+    HALOALKANES_I_Q18_VISUAL_CHOICES)
+from pdf_haloalkanes_i_page3b_overrides import (HALOALKANES_I_PAGE3_Q20_23_KEYS,
+    HALOALKANES_I_Q21_CHOICE_PANELS, HALOALKANES_I_Q22_CHOICE_PANELS,
+    HALOALKANES_I_PAGE3_STEMS as HALOALKANES_I_PAGE3B_STEMS,
+    HALOALKANES_I_Q21_VISUAL_CHOICES, HALOALKANES_I_Q22_CHOICES)
+from pdf_haloalkanes_i_page4a_overrides import HALOALKANES_I_PAGE4_Q24_27_KEYS, HALOALKANES_I_Q25_CHOICES
+from pdf_haloalkanes_i_page4b_overrides import (HALOALKANES_I_LAST_KEYS, HALOALKANES_I_Q28_PANELS,
+    HALOALKANES_I_Q30_PANELS, HALOALKANES_I_Q31_PANELS, HALOALKANES_I_LAST_STEMS,
+    HALOALKANES_I_LAST_CHOICES)
+from pdf_haloalkanes_ii_page6_overrides import (HALOALKANES_II_PAGE6_KEYS, HALOALKANES_II_PAGE6_STEMS,
+    HALOALKANES_II_PAGE6_CHOICES, HALOALKANES_II_PAGE6_PANELS, HALOALKANES_II_PAGE6_IMAGE_CHOICES)
+from pdf_haloalkanes_ii_pages7_8_overrides import (HALOALKANES_II_LAST_KEYS, HALOALKANES_II_LAST_STEMS,
+    HALOALKANES_II_LAST_OPTIONS, HALOALKANES_II_LAST_PANELS)
+from pdf_haloalkanes_iii_page9_overrides import (HALOALKANES_III_PAGE9_KEYS,
+    HALOALKANES_III_Q2_PANEL, HALOALKANES_III_Q4_PANELS, HALOALKANES_III_PAGE9_STEMS,
+    HALOALKANES_III_Q4_CHOICES)
+from pdf_haloalkanes_iii_page10_overrides import (HALOALKANES_III_PAGE10_KEYS,
+    HALOALKANES_III_Q14_PANELS, HALOALKANES_III_PAGE10_STEMS, HALOALKANES_III_PAGE10_CHOICES)
+from pdf_haloalkanes_iii_pages11_12_overrides import (HALOALKANES_III_LAST_KEYS,
+    HALOALKANES_III_LAST_PANELS, HALOALKANES_III_LAST_STEMS, HALOALKANES_III_LAST_OPTIONS)
+from pdf_pblock_i_page2_overrides import (PBLOCK_I_PAGE2_KEYS, PBLOCK_I_PAGE2_STEMS,
+    PBLOCK_I_PAGE2_OPTIONS)
+from pdf_pblock_i_page3_overrides import (PBLOCK_I_PAGE3_KEYS, PBLOCK_I_PAGE3_STEMS,
+    PBLOCK_I_PAGE3_OPTIONS)
+from pdf_pblock_i_page4_overrides import (PBLOCK_I_PAGE4_KEYS, PBLOCK_I_PAGE4_STEMS,
+    PBLOCK_I_PAGE4_OPTIONS)
+from pdf_pblock_i_pages5_6_overrides import (PBLOCK_I_PAGE5_KEYS, PBLOCK_I_PAGE6_KEYS,
+    PBLOCK_I_PAGES5_6_STEMS, PBLOCK_I_PAGES5_6_OPTIONS)
+from pdf_pblock_ii_pages7_8_overrides import (PBLOCK_II_PAGE7_KEYS, PBLOCK_II_PAGE8_KEYS,
+    PBLOCK_II_PAGES7_8_STEMS, PBLOCK_II_PAGES7_8_OPTIONS)
+from pdf_pblock_ii_pages9_10_overrides import (PBLOCK_II_PAGE9_KEYS, PBLOCK_II_PAGE10_KEYS,
+    PBLOCK_II_TABLES, PBLOCK_II_PAGES9_10_STEMS, PBLOCK_II_PAGES9_10_OPTIONS)
+from pdf_pblock_iii_pages11_12_overrides import (PBLOCK_III_PAGE11_KEYS, PBLOCK_III_PAGE12_KEYS,
+    PBLOCK_III_PAGE12_DIAGRAM, PBLOCK_III_STEMS, PBLOCK_III_OPTIONS)
+from pdf_periodic_i_page2_overrides import (PERIODIC_I_PAGE2_KEYS, PERIODIC_I_PAGE2_STEMS,
+    PERIODIC_I_PAGE2_OPTIONS)
+from pdf_periodic_i_page3_overrides import (PERIODIC_I_PAGE3_KEYS, PERIODIC_I_PAGE3_STEMS,
+    PERIODIC_I_PAGE3_OPTIONS)
+from pdf_periodic_i_page4_overrides import (PERIODIC_I_PAGE4_KEYS, PERIODIC_I_PAGE4_STEMS,
+    PERIODIC_I_PAGE4_OPTIONS)
+from pdf_periodic_i_page5_overrides import (PERIODIC_I_PAGE5_KEYS, PERIODIC_I_PAGE5_STEMS,
+    PERIODIC_I_PAGE5_OPTIONS)
+from pdf_periodic_i_page6_overrides import (PERIODIC_I_PAGE6_KEYS, PERIODIC_I_PAGE6_STEMS,
+    PERIODIC_I_PAGE6_OPTIONS)
+from pdf_periodic_i_page7_overrides import (PERIODIC_I_PAGE7_KEYS, PERIODIC_I_PAGE7_STEMS,
+    PERIODIC_I_PAGE7_OPTIONS)
+from pdf_periodic_i_page8_overrides import (PERIODIC_I_PAGE8_KEYS, PERIODIC_I_PAGE8_STEMS,
+    PERIODIC_I_PAGE8_OPTIONS)
+from pdf_periodic_i_page9_overrides import (PERIODIC_I_PAGE9_KEYS, PERIODIC_I_PAGE9_STEMS,
+    PERIODIC_I_PAGE9_OPTIONS)
+from pdf_periodic_i_page10_overrides import (PERIODIC_I_PAGE10_KEYS, PERIODIC_I_PAGE10_OPTIONS)
+from pdf_periodic_ii_page11_overrides import (PERIODIC_II_PAGE11_KEYS, PERIODIC_II_PAGE11_STEMS, PERIODIC_II_PAGE11_OPTIONS)
+from pdf_periodic_ii_page12_overrides import (PERIODIC_II_PAGE12_KEYS, PERIODIC_II_PAGE12_STEMS, PERIODIC_II_PAGE12_OPTIONS)
+from pdf_periodic_ii_page13_overrides import (PERIODIC_II_PAGE13_KEYS, PERIODIC_II_PAGE13_STEMS, PERIODIC_II_PAGE13_OPTIONS)
+from pdf_periodic_ii_page14_overrides import (PERIODIC_II_PAGE14_KEYS, PERIODIC_II_PAGE14_STEMS, PERIODIC_II_PAGE14_OPTIONS)
+from pdf_periodic_iii_page15_overrides import (PERIODIC_III_PAGE15_KEYS, PERIODIC_III_PAGE15_STEMS, PERIODIC_III_PAGE15_OPTIONS)
+from pdf_periodic_iii_page16_overrides import (PERIODIC_III_PAGE16_KEYS, PERIODIC_III_PAGE16_STEMS, PERIODIC_III_PAGE16_OPTIONS)
+from pdf_periodic_iii_page17_overrides import (PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS)
+from pdf_coordination_i_page2_overrides import (COORDINATION_I_PAGE2_KEYS, COORDINATION_I_PAGE2_STEMS, COORDINATION_I_PAGE2_OPTIONS)
+from pdf_coordination_i_page4_overrides import (COORDINATION_I_PAGE4_KEYS, COORDINATION_I_PAGE4_STEMS, COORDINATION_I_PAGE4_OPTIONS)
+from pdf_coordination_i_page5_overrides import (COORDINATION_I_PAGE5_KEYS, COORDINATION_I_PAGE5_STEMS, COORDINATION_I_PAGE5_OPTIONS)
+from pdf_coordination_i_page6_overrides import (COORDINATION_I_PAGE6_KEYS, COORDINATION_I_Q69_DIAGRAM, COORDINATION_I_PAGE6_STEMS, COORDINATION_I_PAGE6_OPTIONS)
+from pdf_coordination_i_page7_overrides import (COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS)
+from pdf_coordination_i_page8_overrides import (COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS)
+from pdf_coordination_ii_page9_overrides import (COORDINATION_II_PAGE9_KEYS, COORDINATION_II_PAGE9_STEMS, COORDINATION_II_PAGE9_OPTIONS)
+from pdf_coordination_ii_page10_overrides import (COORDINATION_II_PAGE10_KEYS, COORDINATION_II_PAGE10_STEMS, COORDINATION_II_PAGE10_OPTIONS)
+from pdf_coordination_ii_page11_overrides import (COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS)
+from pdf_coordination_ii_page12_overrides import (COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS)
+from pdf_coordination_iii_page13_overrides import (COORDINATION_III_PAGE13_KEYS, COORDINATION_III_PAGE13_STEMS, COORDINATION_III_PAGE13_OPTIONS)
+from pdf_coordination_iii_page14_overrides import (COORDINATION_III_PAGE14_KEYS, COORDINATION_III_PAGE14_STEMS, COORDINATION_III_PAGE14_OPTIONS)
+from pdf_coordination_iii_page15_overrides import (COORDINATION_III_PAGE15_KEYS, COORDINATION_III_PAGE15_STEMS, COORDINATION_III_PAGE15_OPTIONS)
+from pdf_coordination_iii_page16_17_overrides import (COORDINATION_III_PAGE16_KEYS, COORDINATION_III_PAGE16_STEMS, COORDINATION_III_PAGE16_OPTIONS, COORDINATION_III_PAGE17_KEYS, COORDINATION_III_PAGE17_STEMS, COORDINATION_III_PAGE17_OPTIONS)
+from pdf_coordination_iii_page18_overrides import (COORDINATION_III_PRINTED_KEY, COORDINATION_III_PAGE18_KEYS, COORDINATION_III_PAGE18_STEMS, COORDINATION_III_PAGE18_OPTIONS)
+from pdf_reaction_i_page2_overrides import (REACTION_I_PAGE2_KEYS, REACTION_I_PAGE2_STEMS, REACTION_I_PAGE2_OPTIONS)
+from pdf_reaction_i_page3_overrides import (REACTION_I_PAGE3_KEYS, REACTION_I_PAGE3_STEMS, REACTION_I_PAGE3_OPTIONS, REACTION_I_Q22_PANELS)
+from pdf_reaction_i_page4_overrides import (REACTION_I_PAGE4_KEYS, REACTION_I_PAGE4_STEMS, REACTION_I_PAGE4_OPTIONS, REACTION_I_PAGE4_PANELS)
+from pdf_reaction_i_page5_overrides import (REACTION_I_PAGE5_KEYS, REACTION_I_PAGE5_STEMS, REACTION_I_PAGE5_OPTIONS, REACTION_I_PAGE5_PANELS, REACTION_I_Q35_B)
+from pdf_reaction_i_page6_overrides import (REACTION_I_PAGE6_KEYS, REACTION_I_PAGE6_STEMS, REACTION_I_PAGE6_OPTIONS, REACTION_I_PAGE6_PANELS)
+from pdf_reaction_i_page7_overrides import (REACTION_I_PRINTED_KEY, REACTION_I_PAGE7_KEYS, REACTION_I_PAGE7_STEMS, REACTION_I_PAGE7_OPTIONS, REACTION_I_PAGE7_PANELS)
+from pdf_reaction_ii_pages8_9_overrides import (REACTION_II_PAGE8_9_KEYS, REACTION_II_PAGE8_9_STEMS, REACTION_II_PAGE8_9_OPTIONS, REACTION_II_PAGE8_9_PANELS)
+from pdf_reaction_ii_pages10_12_overrides import (REACTION_II_PAGE10_12_KEYS, REACTION_II_PAGE10_12_STEMS, REACTION_II_PAGE10_12_OPTIONS, REACTION_II_PAGE10_12_PANELS)
+from pdf_reaction_iii_pages13_16_overrides import (REACTION_III_KEY_CELLS, REACTION_III_STEMS, REACTION_III_OPTIONS, REACTION_III_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -296,7 +427,7 @@ MANUAL_FIGURES = {
  ('chemistry-haloalkanes-and-haloarenes',3,19): [(330,548,516,692)],
  ('chemistry-reaction-mechanism',2,22): [(332,592,538,686)],
  ('chemistry-amines',3,38): [(140,74,264,157)],
- ('chemistry-atomic-structure',1,71): [(426,521,547,590)],
+ ('chemistry-atomic-structure',1,71): [ATOMIC_I_LEVEL_DIAGRAMS[71]],
  ('chemistry-atomic-structure',3,36): [(110,116,223,174)],
  ('chemistry-classification-and-nomenclature',1,10): [(409,468,456,523)],
  ('chemistry-classification-and-nomenclature',1,33): [(329,625,390,689)],
@@ -356,8 +487,8 @@ STEM_STRUCTURE_PANELS = {
  # Exercise III p.17 Q25: keep the three transition arrows and level labels
  # together in the stem, never on choice A's text card.
  ('chemistry-atomic-structure',3,25): [(0, (193, 104, 271, 154))],
- ('chemistry-classification-and-nomenclature',1,17): [(0, (62, 494, 270, 594))],
- ('chemistry-classification-and-nomenclature',1,20): [(0, (330, 203, 550, 243))],
+ ('chemistry-classification-and-nomenclature',1,17): [(0, CLASSIFICATION_I_PAGE3_PANELS[17][0])],
+ ('chemistry-classification-and-nomenclature',1,20): [(0, CLASSIFICATION_I_PAGE3_PANELS[20][0])],
  ('chemistry-classification-and-nomenclature',1,49): [(0, (62, 354, 267, 468))],
  ('chemistry-haloalkanes-and-haloarenes',3,5): [(0, (61, 718, 269, 773)), (0, (306, 98, 549, 176))],
  ('chemistry-reaction-mechanism',1,44): [(0, (326, 641, 548, 697))],
@@ -669,6 +800,9 @@ CROP_OVERRIDES = {
     ('chemistry-chemical-bonding', 1, 14, 1): (332, 685, 543, 708),
     ('chemistry-haloalkanes-and-haloarenes', 2, 17, 2): (345.3, 151, 426, 187),
     ('chemistry-reaction-mechanism', 3, 9, 1): (191, 113.5, 245, 136.5),
+    # p.2 Q9 answer D: include the raised carbanion charge and lower methyl.
+    ('chemistry-reaction-mechanism', 1, 9, 2): (461.5, 487.5, 536, 529),
+    ('chemistry-reaction-mechanism', 1, 35, 2): REACTION_I_Q35_B,
     # Haloalkanes I Q16 (d): the narrow auto-bitmap crops off both methyl groups.
     ('chemistry-haloalkanes-and-haloarenes', 1, 16, 3): (204.8, 310.5, 277.2, 370.2),
 }
@@ -1351,6 +1485,317 @@ def extract(path):
                 stem, source_options = VECTOR_SOURCE_OVERRIDES[sec, num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 in (2,3,4,5):
+                source, printed, start = {2:(PHYSICS_I_PAGE2, PHYSICS_I_PAGE2_KEY, 1),
+                                          3:(PHYSICS_I_PAGE3, PHYSICS_I_PAGE3_KEY, 12),
+                                          4:(PHYSICS_I_PAGE4, PHYSICS_I_PAGE4_KEY, 23),
+                                          5:(PHYSICS_I_PAGE5, PHYSICS_I_PAGE5_KEY, 39)}[pi+1]
+                assert keys[sec][num] == printed[num-start]
+                stem, source_options = source[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 == 7:
+                assert keys[sec][num] == PHYSICS_I_PAGE7_KEY[num-67]
+                if num == 74:
+                    opts['D'] = PHYSICS_I_Q74_D
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and pi + 1 == 8:
+                assert keys[sec][num] == PHYSICS_I_PAGE8_KEY[num-80]
+                if num == 87:
+                    stem = PHYSICS_I_Q87_STEM
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3, 4, 5):
+                start, printed, reviewed = {
+                    2: (1, CLASSIFICATION_I_PAGE2_KEYS, CLASSIFICATION_I_PAGE2_TEXT),
+                    3: (13, CLASSIFICATION_I_PAGE3_KEYS, CLASSIFICATION_I_PAGE3_TEXT),
+                    4: (24, CLASSIFICATION_I_PAGE4_KEYS, {}),
+                    5: (34, CLASSIFICATION_I_PAGE5_KEYS, CLASSIFICATION_I_PAGE5_TEXT),
+                }[pi + 1]
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                if num in reviewed:
+                    source_stem, source_options = reviewed[num]
+                    if source_stem is not None:
+                        stem = source_stem
+                    if source_options is not None:
+                        opts = dict(zip('ABCD', source_options))
+                if pi + 1 == 5 and num in (38,43):
+                    assert opts['D'].endswith('/')
+                    opts['D'] = opts['D'][:-1]
+                if pi + 1 == 4 and num in CLASSIFICATION_I_PAGE4_STEMS:
+                    stem = CLASSIFICATION_I_PAGE4_STEMS[num]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 == 6:
+                assert 46 <= num <= 51 and keys[sec][num] == CLASSIFICATION_I_PAGE6_KEYS[num-46]
+                stem = CLASSIFICATION_I_PAGE6_STEMS.get(num, stem)
+                if num in CLASSIFICATION_I_PAGE6_OPTIONS:
+                    opts = dict(zip('ABCD', CLASSIFICATION_I_PAGE6_OPTIONS[num]))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and pi + 1 in (7, 8, 9):
+                start, printed, reviewed = {
+                    7: (1, CLASSIFICATION_II_PAGE7_KEYS, CLASSIFICATION_II_PAGE7_TEXT),
+                    8: (8, CLASSIFICATION_II_PAGE8_KEYS, CLASSIFICATION_II_PAGE8_TEXT),
+                    9: (16, CLASSIFICATION_II_PRINTED_KEY[15:], {}),
+                }[pi + 1]
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                if num in reviewed:
+                    stem, source_options = reviewed[num]
+                    opts = dict(zip('ABCD', source_options))
+                if pi + 1 == 9 and num == 17:
+                    stem = CLASSIFICATION_II_Q17_STEM
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and pi + 1 == 10:
+                assert 1 <= num <= 10 and keys[sec][num] == CLASSIFICATION_III_PAGE10_KEYS[num-1]
+                stem = CLASSIFICATION_III_PAGE10_STEMS.get(num, stem)
+                if num == 6:
+                    opts['D'] = CLASSIFICATION_III_Q6_D
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and pi + 1 == 11:
+                assert 11 <= num <= 18 and keys[sec][num] == CLASSIFICATION_III_PAGE11_KEYS[num-11]
+                stem = CLASSIFICATION_III_PAGE11_STEMS.get(num, stem)
+                opts.update(CLASSIFICATION_III_PAGE11_OPTIONS.get(num, {}))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and pi + 1 == 12:
+                assert 19 <= num <= 26 and keys[sec][num] == CLASSIFICATION_III_PAGE12_KEYS[num-19]
+                stem = CLASSIFICATION_III_PAGE12_STEMS.get(num, stem)
+                if num in CLASSIFICATION_III_PAGE12_OPTIONS:
+                    opts = dict(zip('ABCD', CLASSIFICATION_III_PAGE12_OPTIONS[num]))
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and pi + 1 == 13:
+                assert num in (27, 28) and keys[sec][num] == CLASSIFICATION_III_PRINTED_KEY[num-1]
+                stem = CLASSIFICATION_III_PAGE13_STEMS[num]
+                opts = dict(zip('ABCD', CLASSIFICATION_III_PAGE13_OPTIONS[num]))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 13 and keys[sec][num] == HALOALKANES_I_PAGE2_KEYS[num-1]
+                stem = HALOALKANES_I_PAGE2_STEMS.get(num, stem)
+                if num == 12:
+                    opts['D'] = HALOALKANES_I_Q12_D
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 3 and num <= 19:
+                assert 14 <= num <= 19 and keys[sec][num] == HALOALKANES_I_PAGE3_Q14_19_KEYS[num-14]
+                stem = HALOALKANES_I_PAGE3_STEMS.get(num, stem)
+                if num == 18:
+                    opts = dict(zip('ABCD', HALOALKANES_I_Q18_VISUAL_CHOICES))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 3 and 20 <= num <= 23:
+                assert keys[sec][num] == HALOALKANES_I_PAGE3_Q20_23_KEYS[num-20]
+                stem = HALOALKANES_I_PAGE3B_STEMS.get(num, stem)
+                if num == 21:
+                    opts = dict(zip('ABCD', HALOALKANES_I_Q21_VISUAL_CHOICES))
+                elif num == 22:
+                    opts.update({letter: text for letter, text in zip('ABCD', HALOALKANES_I_Q22_CHOICES)
+                                 if text is not None})
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and pi + 1 == 4 and 24 <= num <= 27:
+                assert keys[sec][num] == HALOALKANES_I_PAGE4_Q24_27_KEYS[num-24]
+                if num == 25:
+                    opts = dict(zip('ABCD', HALOALKANES_I_Q25_CHOICES))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and 28 <= num <= 32:
+                assert pi + 1 == (4 if num <= 30 else 5)
+                assert keys[sec][num] == HALOALKANES_I_LAST_KEYS[num-28]
+                stem = HALOALKANES_I_LAST_STEMS.get(num, stem)
+                if num in HALOALKANES_I_LAST_CHOICES:
+                    opts = dict(zip('ABCD', HALOALKANES_I_LAST_CHOICES[num]))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and pi + 1 == 6:
+                assert 1 <= num <= 7 and keys[sec][num] == HALOALKANES_II_PAGE6_KEYS[num-1]
+                stem = HALOALKANES_II_PAGE6_STEMS.get(num, stem)
+                if num in HALOALKANES_II_PAGE6_CHOICES:
+                    opts = dict(zip('ABCD', HALOALKANES_II_PAGE6_CHOICES[num]))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and 8 <= num <= 17:
+                assert pi + 1 == (7 if num <= 14 else 8)
+                assert keys[sec][num] == HALOALKANES_II_LAST_KEYS[num-8]
+                stem = HALOALKANES_II_LAST_STEMS.get(num, stem)
+                if num in HALOALKANES_II_LAST_OPTIONS:
+                    opts.update({letter: text for letter, text in zip('ABCD', HALOALKANES_II_LAST_OPTIONS[num])
+                                 if text is not None})
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and pi + 1 == 9:
+                assert 1 <= num <= 9 and keys[sec][num] == HALOALKANES_III_PAGE9_KEYS[num-1]
+                stem = HALOALKANES_III_PAGE9_STEMS.get(num, stem)
+                if num == 4:
+                    opts = dict(zip('ABCD', HALOALKANES_III_Q4_CHOICES))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and pi + 1 == 10:
+                assert 10 <= num <= 19 and keys[sec][num] == HALOALKANES_III_PAGE10_KEYS[num-10]
+                stem = HALOALKANES_III_PAGE10_STEMS.get(num, stem)
+                opts.update(HALOALKANES_III_PAGE10_CHOICES.get(num, {}))
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and 20 <= num <= 31:
+                assert pi + 1 == (11 if num <= 28 else 12)
+                assert keys[sec][num] == HALOALKANES_III_LAST_KEYS[num-20]
+                stem = HALOALKANES_III_LAST_STEMS.get(num, stem)
+                opts.update(HALOALKANES_III_LAST_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 15 and keys[sec][num] == PBLOCK_I_PAGE2_KEYS[num-1]
+                stem = PBLOCK_I_PAGE2_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGE2_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 == 3:
+                assert 16 <= num <= 30 and keys[sec][num] == PBLOCK_I_PAGE3_KEYS[num-16]
+                stem = PBLOCK_I_PAGE3_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGE3_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 == 4:
+                assert 31 <= num <= 45 and keys[sec][num] == PBLOCK_I_PAGE4_KEYS[num-31]
+                stem = PBLOCK_I_PAGE4_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGE4_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 1 and pi + 1 in (5, 6):
+                start, printed = (46, PBLOCK_I_PAGE5_KEYS) if pi + 1 == 5 else (58, PBLOCK_I_PAGE6_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = PBLOCK_I_PAGES5_6_STEMS.get(num, stem)
+                opts.update(PBLOCK_I_PAGES5_6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 2 and pi + 1 in (7, 8):
+                start, printed = (1, PBLOCK_II_PAGE7_KEYS) if pi + 1 == 7 else (13, PBLOCK_II_PAGE8_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = PBLOCK_II_PAGES7_8_STEMS.get(num, stem)
+                opts.update(PBLOCK_II_PAGES7_8_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 2 and pi + 1 in (9, 10):
+                start, printed = (21, PBLOCK_II_PAGE9_KEYS) if pi + 1 == 9 else (29, PBLOCK_II_PAGE10_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = PBLOCK_II_PAGES9_10_STEMS.get(num, stem)
+                opts.update(PBLOCK_II_PAGES9_10_OPTIONS.get(num, {}))
+            if slug == 'chemistry-p-block' and sec == 3 and pi + 1 in (11, 12):
+                start, printed = (1, PBLOCK_III_PAGE11_KEYS) if pi + 1 == 11 else (15, PBLOCK_III_PAGE12_KEYS)
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start], (pi+1, num, keys[sec].get(num), printed)
+                stem = PBLOCK_III_STEMS.get(num, stem)
+                opts.update(PBLOCK_III_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 14 and keys[sec][num] == PERIODIC_I_PAGE2_KEYS[num-1]
+                stem = PERIODIC_I_PAGE2_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE2_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 3:
+                assert 15 <= num <= 25 and keys[sec][num] == PERIODIC_I_PAGE3_KEYS[num-15]
+                stem = PERIODIC_I_PAGE3_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE3_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 4:
+                assert 26 <= num <= 40 and keys[sec][num] == PERIODIC_I_PAGE4_KEYS[num-26]
+                stem = PERIODIC_I_PAGE4_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE4_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 5:
+                assert 41 <= num <= 54 and keys[sec][num] == PERIODIC_I_PAGE5_KEYS[num-41]
+                stem = PERIODIC_I_PAGE5_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE5_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 6:
+                assert 55 <= num <= 70 and keys[sec][num] == PERIODIC_I_PAGE6_KEYS[num-55]
+                stem = PERIODIC_I_PAGE6_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 7:
+                assert 71 <= num <= 81 and keys[sec][num] == PERIODIC_I_PAGE7_KEYS[num-71]
+                stem = PERIODIC_I_PAGE7_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE7_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 8:
+                assert 82 <= num <= 92 and keys[sec][num] == PERIODIC_I_PAGE8_KEYS[num-82]
+                stem = PERIODIC_I_PAGE8_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE8_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 9:
+                assert 93 <= num <= 106 and keys[sec][num] == PERIODIC_I_PAGE9_KEYS[num-93]
+                stem = PERIODIC_I_PAGE9_STEMS.get(num, stem)
+                opts.update(PERIODIC_I_PAGE9_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 1 and pi + 1 == 10:
+                assert 107 <= num <= 110 and keys[sec][num] == PERIODIC_I_PAGE10_KEYS[num-107]
+                opts.update(PERIODIC_I_PAGE10_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 2 and pi + 1 in (11, 12):
+                if pi + 1 == 11:
+                    assert 1 <= num <= 10 and keys[sec][num] == PERIODIC_II_PAGE11_KEYS[num-1]
+                    stem = PERIODIC_II_PAGE11_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE11_OPTIONS.get(num, {}))
+                else:
+                    assert 11 <= num <= 19 and keys[sec][num] == PERIODIC_II_PAGE12_KEYS[num-11]
+                    stem = PERIODIC_II_PAGE12_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE12_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 2 and pi + 1 in (13, 14):
+                if pi + 1 == 13:
+                    assert 20 <= num <= 27 and keys[sec][num] == PERIODIC_II_PAGE13_KEYS[num-20]
+                    stem = PERIODIC_II_PAGE13_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE13_OPTIONS.get(num, {}))
+                else:
+                    assert 28 <= num <= 33 and keys[sec][num] == PERIODIC_II_PAGE14_KEYS[num-28]
+                    stem = PERIODIC_II_PAGE14_STEMS.get(num, stem)
+                    opts.update(PERIODIC_II_PAGE14_OPTIONS.get(num, {}))
+            if slug == 'chemistry-periodic-table' and sec == 3 and pi + 1 in (15, 16, 17, 18):
+                if pi + 1 == 15:
+                    start, printed, stems, options = 1, PERIODIC_III_PAGE15_KEYS, PERIODIC_III_PAGE15_STEMS, PERIODIC_III_PAGE15_OPTIONS
+                elif pi + 1 == 16:
+                    start, printed, stems, options = 11, PERIODIC_III_PAGE16_KEYS, PERIODIC_III_PAGE16_STEMS, PERIODIC_III_PAGE16_OPTIONS
+                elif pi + 1 == 17:
+                    start, printed, stems, options = 24, PERIODIC_III_PAGE17_KEYS, PERIODIC_III_PAGE17_STEMS, PERIODIC_III_PAGE17_OPTIONS
+                else:
+                    start, printed, stems, options = 38, 'C', {}, {}
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 2:
+                assert 1 <= num <= 13 and keys[sec][num] == COORDINATION_I_PAGE2_KEYS[num-1]
+                stem = COORDINATION_I_PAGE2_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE2_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 4:
+                assert 29 <= num <= 45 and keys[sec][num] == COORDINATION_I_PAGE4_KEYS[num-29]
+                stem = COORDINATION_I_PAGE4_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE4_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 5:
+                assert 46 <= num <= 59 and keys[sec][num] == COORDINATION_I_PAGE5_KEYS[num-46]
+                stem = COORDINATION_I_PAGE5_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE5_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 == 6:
+                assert 60 <= num <= 73 and keys[sec][num] == COORDINATION_I_PAGE6_KEYS[num-60]
+                stem = COORDINATION_I_PAGE6_STEMS.get(num, stem)
+                opts.update(COORDINATION_I_PAGE6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 1 and pi + 1 in (7, 8):
+                if pi + 1 == 7:
+                    start, printed, stems, options = 74, COORDINATION_I_PAGE7_KEYS, COORDINATION_I_PAGE7_STEMS, COORDINATION_I_PAGE7_OPTIONS
+                else:
+                    start, printed, stems, options = 87, COORDINATION_I_PAGE8_KEYS, COORDINATION_I_PAGE8_STEMS, COORDINATION_I_PAGE8_OPTIONS
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 2 and pi + 1 in (9, 10, 11, 12):
+                if pi + 1 == 9:
+                    start, printed, stems, options = 1, COORDINATION_II_PAGE9_KEYS, COORDINATION_II_PAGE9_STEMS, COORDINATION_II_PAGE9_OPTIONS
+                elif pi + 1 == 10:
+                    start, printed, stems, options = 13, COORDINATION_II_PAGE10_KEYS, COORDINATION_II_PAGE10_STEMS, COORDINATION_II_PAGE10_OPTIONS
+                elif pi + 1 == 11:
+                    start, printed, stems, options = 24, COORDINATION_II_PAGE11_KEYS, COORDINATION_II_PAGE11_STEMS, COORDINATION_II_PAGE11_OPTIONS
+                else:
+                    start, printed, stems, options = 31, COORDINATION_II_PAGE12_KEYS, COORDINATION_II_PAGE12_STEMS, {}
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 in (2, 3, 4):
+                if pi + 1 == 2:
+                    start, printed, stems, options = 1, REACTION_I_PAGE2_KEYS, REACTION_I_PAGE2_STEMS, REACTION_I_PAGE2_OPTIONS
+                elif pi + 1 == 3:
+                    start, printed, stems, options = 12, REACTION_I_PAGE3_KEYS, REACTION_I_PAGE3_STEMS, REACTION_I_PAGE3_OPTIONS
+                else:
+                    start, printed, stems, options = 25, REACTION_I_PAGE4_KEYS, REACTION_I_PAGE4_STEMS, REACTION_I_PAGE4_OPTIONS
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 5:
+                assert 35 <= num <= 44 and keys[sec][num] == REACTION_I_PAGE5_KEYS[num-35]
+                stem = REACTION_I_PAGE5_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE5_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 6:
+                assert 45 <= num <= 52 and keys[sec][num] == REACTION_I_PAGE6_KEYS[num-45]
+                stem = REACTION_I_PAGE6_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE6_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 == 7:
+                assert 53 <= num <= 58 and keys[sec][num] == REACTION_I_PAGE7_KEYS[num-53]
+                stem = REACTION_I_PAGE7_STEMS.get(num, stem)
+                opts.update(REACTION_I_PAGE7_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and 8 <= pi + 1 <= 9:
+                assert 1 <= num <= 14 and keys[sec][num] == REACTION_II_PAGE8_9_KEYS[num-1]
+                stem = REACTION_II_PAGE8_9_STEMS.get(num, stem)
+                opts.update(REACTION_II_PAGE8_9_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and 10 <= pi + 1 <= 12:
+                assert 15 <= num <= 30 and keys[sec][num] == REACTION_II_PAGE10_12_KEYS[num-15]
+                stem = REACTION_II_PAGE10_12_STEMS.get(num, stem)
+                opts.update(REACTION_II_PAGE10_12_OPTIONS.get(num, {}))
+            if slug == 'chemistry-reaction-mechanism' and sec == 3 and 13 <= pi + 1 <= 16:
+                assert 1 <= num <= 29 and keys[sec][num] == REACTION_III_KEY_CELLS[num-1]
+                stem = REACTION_III_STEMS.get(num, stem)
+                opts.update(REACTION_III_OPTIONS.get(num, {}))
+            if slug == 'chemistry-coordination-compounds' and sec == 3 and 13 <= pi + 1 <= 18:
+                assert keys[sec][num] == COORDINATION_III_PRINTED_KEY[num-1]
+                page_overrides = {
+                    13: (1, COORDINATION_III_PAGE13_KEYS, COORDINATION_III_PAGE13_STEMS, COORDINATION_III_PAGE13_OPTIONS),
+                    14: (13, COORDINATION_III_PAGE14_KEYS, COORDINATION_III_PAGE14_STEMS, COORDINATION_III_PAGE14_OPTIONS),
+                    15: (27, COORDINATION_III_PAGE15_KEYS, COORDINATION_III_PAGE15_STEMS, COORDINATION_III_PAGE15_OPTIONS),
+                    16: (36, COORDINATION_III_PAGE16_KEYS, COORDINATION_III_PAGE16_STEMS, COORDINATION_III_PAGE16_OPTIONS),
+                    17: (46, COORDINATION_III_PAGE17_KEYS, COORDINATION_III_PAGE17_STEMS, COORDINATION_III_PAGE17_OPTIONS),
+                    18: (60, COORDINATION_III_PAGE18_KEYS, COORDINATION_III_PAGE18_STEMS, COORDINATION_III_PAGE18_OPTIONS),
+                }
+                start, printed, stems, options = page_overrides[pi+1]
+                assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
+                stem = stems.get(num, stem)
+                opts.update(options.get(num, {}))
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 3 and pi + 1 == 10:
+                assert keys[sec][num] == PHYSICS_III_PRINTED_KEY[num-1]
+                if num == 2:
+                    stem = PHYSICS_III_Q2_STEM
+                if num == 10:
+                    stem = PHYSICS_III_Q10_STEM
             if slug == 'chemistry-atomic-structure' and sec == 2 and num in ATOMIC_II_PAGE12:
                 assert pi + 1 == 12 and keys[sec][num] == ATOMIC_II_PAGE12_PRINTED_KEYS[num-1]
                 stem, source_options = ATOMIC_II_PAGE12[num]
@@ -1388,8 +1833,21 @@ def extract(path):
                 stem, source_options = ATOMIC_III_PAGE15[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-atomic-structure' and sec == 1:
-                atomic_override = (ATOMIC_SOURCE_OVERRIDES.get(num)
+                assert keys[sec][num] == 'ABCD'[int(''.join(ATOMIC_I_PRINTED_KEY_ROWS)[num-1])-1]
+                atomic_override = (ATOMIC_I_REMAINING.get(num)
+                                   or ATOMIC_I_SPECTRA.get(num)
+                                   or ATOMIC_I_QUANTUM_SYMBOLS.get(num)
+                                   or ATOMIC_SOURCE_OVERRIDES.get(num)
                                    or ATOMIC_QUANTUM_OVERRIDES.get(num))
+                if num in ATOMIC_I_REMAINING_KEYS:
+                    assert pi + 1 == {6:2, 14:2, 15:3, 31:4, 51:5, 66:6, 108:9}[num]
+                    assert keys[sec][num] == ATOMIC_I_REMAINING_KEYS[num]
+                if num in ATOMIC_I_QUANTUM_KEYS:
+                    assert pi + 1 == (7 if num == 90 else 8 if num < 107 else 9)
+                    assert keys[sec][num] == ATOMIC_I_QUANTUM_KEYS[num]
+                if num in ATOMIC_I_SPECTRA_KEYS:
+                    assert pi + 1 == (5 if num == 57 else 6 if num <= 71 else 7)
+                    assert keys[sec][num] == ATOMIC_I_SPECTRA_KEYS[num]
                 if atomic_override:
                     stem, source_options = atomic_override
                     if source_options is not None:
@@ -1611,16 +2069,30 @@ def extract(path):
                 if num in repairs:
                     stem, source_options = repairs[num]
                     opts = dict(zip('ABCD', source_options))
-            if slug == 'chemistry-amines' and sec == 2 and pi + 1 in (6, 7, 8):
+            if slug == 'chemistry-amines' and sec == 2 and pi + 1 in (6, 7, 8, 9, 10):
                 assert keys[sec][num] == ''.join(AMINES_II_PRINTED_KEY_ROWS)[num-1]
                 repairs = {6:AMINES_II_PAGE6, 7:AMINES_II_PAGE7,
-                           8:AMINES_II_PAGE8}[pi+1]
+                           8:AMINES_II_PAGE8, 9:AMINES_II_PAGE9,
+                           10:AMINES_II_PAGE10}[pi+1]
                 stem, source_options = repairs[num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 3 and pi + 1 in (11, 12):
+                assert keys[sec][num] == ''.join(AMINES_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = {11: AMINES_III_PAGE11,
+                                        12: AMINES_III_PAGE12}[pi+1][num]
+                opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-amines' and sec == 3 and 13 <= pi + 1 <= 16:
+                assert keys[sec][num] == ''.join(AMINES_III_PRINTED_KEY_ROWS)[num-1]
+                stem, source_options = AMINES_III_REPAIRS[num]
                 opts = dict(zip('ABCD', source_options))
             if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num in ALCOHOLS_III_TEXT:
                 stem, source_options = ALCOHOLS_III_TEXT[num]
                 if source_options is not None:
                     opts = dict(zip('ABCD', source_options))
+            if slug == 'chemistry-alcohols-phenols-and-ethers' and sec == 3 and num == 4:
+                # Printed Column-II (4) is "Electrophilic addition", not OCR's "additon".
+                assert 'Electrophilic additon' in stem
+                stem = stem.replace('Electrophilic additon', 'Electrophilic addition')
             if slug == 'chemistry-chemical-bonding' and sec == 3 and num in BONDING_III_PAGE_22:
                 assert pi + 1 == 22 and keys[sec][num] == BONDING_III_PRINTED_KEYS[num-66]
                 stem, source_options = BONDING_III_PAGE_22[num]
@@ -1890,6 +2362,31 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE4_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE4_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE5_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE5_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE6_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE6_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE7_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE7_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE8_9_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_II_PAGE8_9_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE10_12_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_II_PAGE10_12_PANELS[num]]
+            if slug == 'chemistry-reaction-mechanism' and sec == 3 and num in REACTION_III_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_III_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-reaction-mechanism', 1, 18):
+                # The sole vertical Cl bond is now faithfully typeset in choice A.
+                regions = []
+            if (slug, sec, num) == ('chemistry-reaction-mechanism', 1, 22):
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_Q22_PANELS]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and pi + 1 in (2, 3):
+                panels = CLASSIFICATION_I_PAGE2_PANELS if pi + 1 == 2 else CLASSIFICATION_I_PAGE3_PANELS
+                if num in panels and (pi + 1 == 2 or num == 22):
+                    # Q17/Q20 grids and p.4 structures instead use source-panel
+                    # bounds below, after automatic fragment collection.
+                    regions = [pymupdf.Rect(r) for r in panels[num]]
             if (slug, sec, num) == ('chemistry-solutions', 3, 54):
                 # PDF p.17: the three automatic crops divide one labelled graph
                 # into a vertical axis, bare line and horizontal axis. Keep one
@@ -1958,6 +2455,88 @@ def extract(path):
             if (slug, sec, num) in STEM_STRUCTURE_PANELS:
                 parts = [(pi + page_offset, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for page_offset, bounds in STEM_STRUCTURE_PANELS[slug, sec, num]]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS):
+                panel = pymupdf.Rect((CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS)[num])
+                parts = [(pi, panel, [panel])]  # one complete source compound, not fragments
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE6_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in CLASSIFICATION_I_PAGE6_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 2):
+                panel = pymupdf.Rect(CLASSIFICATION_II_Q2_POLYENE)
+                parts = [(pi, panel, [panel])]  # full methyl/hydrogen/polyene skeleton
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and num in CLASSIFICATION_II_PAGE8_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in CLASSIFICATION_II_PAGE8_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 17):
+                panel = pymupdf.Rect(CLASSIFICATION_II_Q17_COMPOUND)
+                parts = [(pi, panel, [panel])]  # aryl substituent, alkene and X in one stem
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE10_PANELS:
+                panel = pymupdf.Rect(CLASSIFICATION_III_PAGE10_PANELS[num])
+                parts = [(pi, panel, [panel])]  # all substituents and labels in one stem
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in (16, 17):
+                panel = pymupdf.Rect(CLASSIFICATION_III_PAGE11_PANELS[num])
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 18):
+                # Keep B and C, replacing only D's clip that omitted the carbonyl O.
+                assert len(parts) == 1 and len(parts[0][2]) == 3
+                d_panel = pymupdf.Rect(CLASSIFICATION_III_PAGE11_PANELS[18])
+                parts = [(pi, parts[0][1], parts[0][2][:2]), (pi, d_panel, [d_panel])]
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE12_PANELS:
+                panel = pymupdf.Rect(CLASSIFICATION_III_PAGE12_PANELS[num])
+                parts = [(pi, panel, [panel])]  # full matching table or whole molecule
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 27):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in CLASSIFICATION_III_PAGE13_PANELS[27]]
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 13):
+                panel = pymupdf.Rect(HALOALKANES_I_Q13_PANEL)
+                parts = [(pi, panel, [panel])]  # labelled tertiary/secondary/primary/methyl halides
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 14):
+                panel = pymupdf.Rect(HALOALKANES_I_Q14_REACTION)
+                parts = [(pi, panel, [panel])]  # both reagent arrows, A(gas), B and C
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num in (21, 22):
+                panels = (HALOALKANES_I_Q21_CHOICE_PANELS if num == 21
+                          else HALOALKANES_I_Q22_CHOICE_PANELS)
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in panels]  # complete choice molecules/reactions
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num in (28, 30, 31):
+                panels = {28: HALOALKANES_I_Q28_PANELS, 30: HALOALKANES_I_Q30_PANELS,
+                          31: HALOALKANES_I_Q31_PANELS}[num]
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in panels]
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num in HALOALKANES_II_PAGE6_PANELS:
+                panels = HALOALKANES_II_PAGE6_PANELS[num]
+                crop_parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)]) for bounds in panels]
+                parts = parts + crop_parts if num == 1 else crop_parts
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num in HALOALKANES_II_LAST_PANELS:
+                crop_parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                              for bounds in HALOALKANES_II_LAST_PANELS[num]]
+                parts = (crop_parts + [(pi, rect, [rect]) for rect in parts[0][2][1:]]
+                         if num in (8, 17) else crop_parts)
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and num in (2, 4):
+                panels = ([HALOALKANES_III_Q2_PANEL] if num == 2 else HALOALKANES_III_Q4_PANELS)
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)]) for bounds in panels]
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 14):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in HALOALKANES_III_Q14_PANELS]
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and num in HALOALKANES_III_LAST_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in HALOALKANES_III_LAST_PANELS[num]]
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 24):
+                parts = []  # fully typeset CH3 branches on each answer, no stray structure fragments
+            if slug == 'chemistry-atomic-structure' and sec == 1 and num in ATOMIC_I_LEVEL_DIAGRAMS:
+                # Q69's arrow chart was entirely missed by automatic vector detection.
+                # Q71's earlier crop included wording above its top energy level.
+                panel = pymupdf.Rect(ATOMIC_I_LEVEL_DIAGRAMS[num])
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-coordination-compounds', 1, 69):
+                panel = pymupdf.Rect(COORDINATION_I_Q69_DIAGRAM)
+                parts = [(pi, panel, [panel])]
+            if slug == 'chemistry-p-block' and sec == 3 and num in PBLOCK_III_PAGE12_DIAGRAM:
+                panel = pymupdf.Rect(PBLOCK_III_PAGE12_DIAGRAM[num])
+                parts = [(pi, panel, [panel])]
+            if slug == 'chemistry-p-block' and sec == 2 and num in PBLOCK_II_TABLES:
+                panel = pymupdf.Rect(PBLOCK_II_TABLES[num])
+                parts = [(pi, panel, [panel])]  # source matching table, not a numbered answer
             if (slug, sec, num) in REACTION_ROW_PANELS:
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in REACTION_ROW_PANELS[slug, sec, num]]
@@ -2099,6 +2678,45 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-amines', 2, 18):
                 parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
                          for bounds in AMINES_II_Q18_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 2, 19):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_II_Q19_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 2, 21):
+                # Preserve the four existing, source-complete product crops;
+                # add the missing nitrobenzene reaction as their stem image.
+                panel = pymupdf.Rect(AMINES_II_Q21_REACTION)
+                parts = [(pi, panel, [panel])] + parts
+            if slug == 'chemistry-amines' and sec == 2 and num in (24, 25, 26, 27):
+                panels = {24: AMINES_II_Q24_CHOICES, 25: AMINES_II_Q25_PANELS,
+                          26: AMINES_II_Q26_CHOICES, 27: AMINES_II_Q27_PANELS}[num]
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in panels]
+            if slug == 'physics-basic-mathematics-and-vectors' and sec == 1 and num in (5, 14):
+                panel = pymupdf.Rect(PHYSICS_I_Q5_GRAPH if num == 5 else PHYSICS_I_Q14_MACHINE)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 3, 1):
+                panel = pymupdf.Rect(AMINES_III_Q1_REACTION)
+                parts = [(pi, panel, [panel])] + parts
+            if (slug, sec, num) == ('chemistry-amines', 3, 2):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q2_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 3, 3):
+                panel = pymupdf.Rect(AMINES_III_Q3_REACTION)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 3, 5):
+                panel = pymupdf.Rect(AMINES_III_Q5_REACTION)
+                parts = [(pi, panel, [panel])]
+            if (slug, sec, num) == ('chemistry-amines', 3, 8):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q8_CHOICE_PANELS]
+            if (slug, sec, num) == ('chemistry-amines', 3, 15):
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_Q15_PANELS]
+            if slug == 'chemistry-amines' and sec == 3 and num in AMINES_III_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in AMINES_III_PANELS[num]]
+            if slug == 'chemistry-amines' and sec == 3 and num in (36,37):
+                parts = []  # Complete source structure is typeset in each option.
             if (slug, sec, num) in {('chemistry-amines', 2, 9),
                                     ('chemistry-amines', 2, 10),
                                     ('chemistry-amines', 2, 11)}:
@@ -2116,6 +2734,9 @@ def extract(path):
                     # These rows are fully represented in checked LaTeX; the
                     # detected fragments duplicate or omit important symbols.
                     parts = []
+            if slug == 'chemistry-reaction-mechanism' and sec == 3 and num in REACTION_III_PANELS:
+                parts = [(pi, pymupdf.Rect(bounds), [pymupdf.Rect(bounds)])
+                         for bounds in REACTION_III_PANELS[num]]
             for figure_pi, figure_box, part_regions in parts:
                 for r in part_regions:
                     name = f'Q{num}_fig{len(figure_names)+1}.png'
@@ -2139,6 +2760,94 @@ def extract(path):
                     if candidates:
                         label = min(candidates)[1]
                         option_figures.setdefault(label, []).append(name)
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE4_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE4_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (28,34) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE5_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE5_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD' if num == 37 else 'ABC')}
+                                  if num != 36 else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE6_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE6_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (49,51) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE7_PANELS:
+                assert len(figure_names) == 3
+                option_figures = {label:[figure_names[i]] for i,label in enumerate('BCD')}
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE8_9_PANELS:
+                assert len(figure_names) == len(REACTION_II_PAGE8_9_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (1,12) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 2 and num in REACTION_II_PAGE10_12_PANELS:
+                assert len(figure_names) == len(REACTION_II_PAGE10_12_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (20,23,24,26) else {})
+            if slug == 'chemistry-reaction-mechanism' and sec == 3 and num in REACTION_III_PANELS:
+                assert len(figure_names) == len(REACTION_III_PANELS[num]), (num, len(figure_names), len(REACTION_III_PANELS[num]))
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (4,5,6,13,17,22) else {})
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE10_PANELS:
+                assert len(figure_names) == 1
+                option_figures = {}  # source drawing precedes the text-only choices
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in (16, 17):
+                assert len(figure_names) == 1
+                option_figures = {}  # printed branched molecule is part of the question
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 18):
+                assert len(figure_names) == 3
+                option_figures = {letter: [figure_names[i]] for i, letter in enumerate('BCD')}
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE12_PANELS:
+                assert len(figure_names) == 1
+                option_figures = {}  # table/molecule appears before four text-only codes/names
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 3, 27):
+                assert len(figure_names) == 4
+                option_figures = {letter: [figure_names[i]] for i, letter in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 13):
+                assert len(figure_names) == 1
+                option_figures = {}  # (a)–(d) are in the stem, codes are the four choices
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 14):
+                assert len(figure_names) == 1
+                option_figures = {}  # two-step reaction precedes four text-only products
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 21):
+                assert len(figure_names) == 4
+                option_figures = {letter: [figure_names[i]] for i, letter in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 1, 22):
+                assert len(figure_names) == 3
+                option_figures = {letter: [figure_names[i]] for i, letter in enumerate('BCD')}
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 1 and num in (28, 29, 30, 31):
+                assert len(figure_names) == {28: 4, 29: 4, 30: 3, 31: 2}[num]
+                labels = {28: 'ABCD', 29: 'ABCD', 30: 'ABC', 31: 'BC'}[num]
+                option_figures = {label: [figure_names[i]] for i, label in enumerate(labels)}
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and pi + 1 == 6 and num in (1, 2, 3, 6):
+                assert len(figure_names) == {1: 3, 2: 1, 3: 4, 6: 1}[num]
+                labels = HALOALKANES_II_PAGE6_IMAGE_CHOICES.get(num, '')
+                option_figures = {label: [figure_names[i]] for i, label in enumerate(labels)}
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 2 and num in (8, 9, 15, 16, 17):
+                assert len(figure_names) == {8: 5, 9: 4, 15: 1, 16: 1, 17: 5}[num], (num, len(figure_names))
+                option_figures = ({label: [figure_names[i]] for i, label in enumerate('ABCD')}
+                                  if num == 9 else
+                                  {label: [figure_names[i+1]] for i, label in enumerate('ABCD')}
+                                  if num in (8, 17) else {})
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and num in (2, 4):
+                assert len(figure_names) == (1 if num == 2 else 4)
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num == 4 else {})
+            if (slug, sec, num) == ('chemistry-haloalkanes-and-haloarenes', 3, 14):
+                assert len(figure_names) == 4
+                option_figures = {label:[figure_names[i]] for i,label in enumerate('ABCD')}
+            if slug == 'chemistry-haloalkanes-and-haloarenes' and sec == 3 and num in (20, 21, 24, 25, 29, 30, 31):
+                assert len(figure_names) == {20:1,21:1,24:0,25:4,29:1,30:4,31:1}[num]
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (25, 30) else {})
+            if (slug, sec, num) == ('chemistry-coordination-compounds', 1, 69):
+                assert len(figure_names) == 1
+                option_figures = {}
+            if slug == 'chemistry-p-block' and sec == 3 and num in PBLOCK_III_PAGE12_DIAGRAM:
+                assert len(figure_names) == 1
+                option_figures = {}
+            if slug == 'chemistry-p-block' and sec == 2 and num in PBLOCK_II_TABLES:
+                assert len(figure_names) == 1
+                option_figures = {}
             if (slug, sec, num) == ('chemistry-chemical-kinetics', 1, 65):
                 assert len(figure_names) == 3
                 option_figures = {label: [figure_names[index]] for index, label in enumerate('ABC')}
@@ -2208,6 +2917,64 @@ def extract(path):
             if (slug, sec, num) == ('chemistry-amines', 2, 18):
                 assert len(figure_names) == 5
                 option_figures = {label:[figure_names[j+1]] for j,label in enumerate('ABCD')}
+            if (slug, sec, num) == ('chemistry-amines', 2, 19):
+                assert len(figure_names) == 2
+                option_figures = {'B':[figure_names[0]], 'C':[figure_names[1]]}
+            if (slug, sec, num) == ('chemistry-amines', 2, 21):
+                assert len(figure_names) == 5
+                option_figures = {label:[figure_names[j+1]] for j,label in enumerate('ABCD')}
+            if slug == 'chemistry-amines' and sec == 2 and num in (24, 25, 26, 27):
+                size = {24:2,25:5,26:4,27:5}[num]
+                assert len(figure_names) == size
+                offset = 1 if num in (25,27) else 0
+                letters = 'CD' if num == 24 else 'ABCD'
+                option_figures = {letter:[figure_names[index+offset]]
+                                  for index, letter in enumerate(letters)}
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (6,7,9):
+                assert len(figure_names) == (2 if num == 9 else 1)
+                option_figures = ({'A': [figure_names[0]], 'D': [figure_names[1]]}
+                                  if num == 9 else {})  # Q6/7 molecule belongs to stem
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in (CLASSIFICATION_I_PAGE4_PANELS | CLASSIFICATION_I_PAGE5_PANELS):
+                assert figure_names == [f'Q{num}_fig1.png']
+                option_figures = ({'C': figure_names} if num == 40 else {})
+                # Except Q40's named choice C, all printed structures are stems.
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 1 and num in CLASSIFICATION_I_PAGE6_PANELS:
+                assert figure_names == [f'Q{num}_fig{i}.png' for i in range(1, len(CLASSIFICATION_I_PAGE6_PANELS[num])+1)]
+                option_figures = ({'A': [figure_names[0]], 'C': [figure_names[1]]}
+                                  if num == 50 else {})
+            if slug == 'chemistry-classification-and-nomenclature' and sec == 2 and num in CLASSIFICATION_II_PAGE8_PANELS:
+                assert figure_names == [f'Q{num}_fig{i}.png' for i in range(1, len(CLASSIFICATION_II_PAGE8_PANELS[num])+1)]
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num == 10 else {})
+            if (slug, sec, num) == ('chemistry-classification-and-nomenclature', 2, 17):
+                assert figure_names == ['Q17_fig1.png']
+                option_figures = {}
+            if slug == 'physics-basic-mathematics-and-vectors' and (sec,num) in ((1,5),(1,14),(3,3)):
+                assert figure_names == [f'Q{num}_fig1.png']
+                option_figures = {}  # complete graph/function machine/vector set belongs in stem
+            if (slug, sec, num) == ('chemistry-amines', 3, 1):
+                assert len(figure_names) == 2
+                option_figures = {'C':[figure_names[1]]}
+            if (slug, sec, num) == ('chemistry-amines', 3, 2):
+                assert len(figure_names) == 5
+                option_figures = {letter:[figure_names[index+1]]
+                                  for index, letter in enumerate('ABCD')}
+            if (slug, sec, num) in {('chemistry-amines', 3, 3),
+                                    ('chemistry-amines', 3, 5)}:
+                assert len(figure_names) == 1
+                option_figures = {}
+            if slug == 'chemistry-amines' and sec == 3 and num in AMINES_III_PANELS:
+                if num in (23,38):
+                    assert len(figure_names) == 1
+                    option_figures = {'D':[figure_names[0]]} if num == 23 else {}
+                else:
+                    first_answer = 1 if len(figure_names) == 5 else 0
+                    assert len(figure_names) == first_answer + 4
+                    option_figures = {label:[figure_names[i+first_answer]] for i,label in enumerate('ABCD')}
+            if slug == 'chemistry-amines' and sec == 3 and num in (8, 12, 14, 15):
+                assert len(figure_names) == 4
+                option_figures = {letter:[figure_names[index]]
+                                  for index, letter in enumerate('ABCD')}
             if (slug, sec, num) in {('chemistry-alcohols-phenols-and-ethers', 2, 17),
                                     ('chemistry-alcohols-phenols-and-ethers', 2, 18)}:
                 first = 1 if num == 17 else 0

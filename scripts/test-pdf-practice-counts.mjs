@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// Browser-loader contract without a live server: the HTML must load all PDF
+// questions, including image-only answer choices, even with stale GitHub data.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const loader = html.slice(html.indexOf('const FILE_OVERRIDES = {};'), html.indexOf('async function fetchDataFile('));
+const start = html.indexOf('const EP_BANK_ISSUES = [];');
+const normalizer = html.slice(start, html.indexOf('// ---- Figure images', start));
+assert(loader.includes('async function loadRawBySlug(') && normalizer.includes('function normalizeQuestions('));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
+const names = fs.readdirSync(path.join(root, 'data')).filter(n => n.endsWith('.json'));
+
+for (const mode of ['complete', 'stale', 'unavailable']) {
+  const cache = new Map();
+  const toasts = [];
+  const fetchFile = async name => {
+    const file = path.join(root, 'data', name);
+    return fs.existsSync(file) ? { json: async () => JSON.parse(fs.readFileSync(file)) } : null;
+  };
+  const fetchMock = async input => {
+    const url = String(input);
+    if (url.startsWith('https://api.github.com/')) {
+      return mode === 'unavailable' ? { ok: false, status: 403 } :
+        { ok: true, status: 200, json: async () => (mode === 'complete' ? names : []).map(name => ({ name, type: 'file' })) };
+    }
+    if (url === '/data/pdf-site-manifest.json') {
+      return { ok: true, headers: { get: () => 'application/json' }, json: async () => manifest };
+    }
+    throw Error(`unexpected request ${url}`);
+  };
+  const context = vm.createContext({
+    window: {}, localStorage: { getItem: k => cache.get(k) || null, setItem: (k, v) => cache.set(k, v) },
+    location: { href: 'https://example.test/index.html' }, URL, AbortController,
+    setTimeout, clearTimeout, fetch: fetchMock, fetchExerciseFile: fetchFile,
+    console: { warn() {}, log() {} }, showToast: (...args) => toasts.push(args), simpleHash: () => 'fake',
+  });
+  // The app defines fetchExerciseFile in the extracted loader. Override it
+  // after evaluating so probes read local banks, not nonexistent HTTP assets.
+  vm.runInContext(loader + '\n' + normalizer, context);
+  context.window.__readFile = fetchFile;
+  vm.runInContext('fetchExerciseFile = window.__readFile', context);
+  let total = 0;
+  for (const [slug, entries] of Object.entries(manifest.chapters)) {
+    const raw = await vm.runInContext(`loadRawBySlug(${JSON.stringify(slug)})`, context);
+    const expected = entries.flatMap(e => JSON.parse(fs.readFileSync(path.join(root, 'data', e.file))).questions);
+    const chapter = expected[0].c;
+    const normalized = vm.runInContext('normalizeQuestions', context)(raw, slug.split('-')[0], chapter);
+    const found = normalized.filter(q => q.source.startsWith('allen-pdf-'));
+    assert.deepEqual(Array.from(found, q => q.id).sort(), expected.map(q => q.id).sort(), `${mode}: ${slug} PDF IDs`);
+    assert.equal(found.length, expected.length, `${mode}: ${slug} question count`);
+    assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0, `${mode}: ${slug} invalid-format questions`);
+    if (slug === 'chemistry-oxygen-containing-compounds') assert.equal(found.length, 74);
+    if (slug === 'chemistry-general-organic-chemistry') assert.equal(found.length, 213);
+    total += found.length;
+  }
+  assert.equal(total, 2642);
+  assert.deepEqual(toasts, [], `${mode}: invalid-format pop-ups`);
+  console.log(`PASS ${mode} listing: ${total} PDF questions, Oxygen 74, General Organic 213, no invalid-format pop-ups`);
+}

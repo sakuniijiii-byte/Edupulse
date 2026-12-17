@@ -42,7 +42,7 @@ ALCOHOLS_III_TEXT = {
          r'\xrightarrow[\Delta]{\mathrm{Zn\ dust}}X'
          r'\xrightarrow[\mathrm{anhydrous\ AlCl_3}]{\mathrm{CH_3Cl}}Y'
          r'\xrightarrow[\Delta]{\mathrm{KMnO_4}}Z$. The product Z is :-', None),
-    16: ('Among the following ethers, which one will produce methyl alcohol on treatement with hot concentrated HI ?',
+    16: ('Among the following ethers, which one will produce methyl alcohol on treatment with hot concentrated HI ?',
          [r'$\mathrm{CH_3{-}CH(CH_3){-}CH_2{-}O{-}CH_3}$',
           r'$\mathrm{CH_3{-}CH_2{-}CH_2{-}CH_2{-}O{-}CH_3}$',
           r'$\mathrm{CH_3{-}CH_2{-}CH(CH_3){-}O{-}CH_3}$',

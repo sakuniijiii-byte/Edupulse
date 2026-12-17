@@ -1,6 +1,6 @@
 {
-  "figures_checked": 719,
-  "ocr_results_reused_for_identical_sha256": 719,
+  "figures_checked": 686,
+  "ocr_results_reused_for_identical_sha256": 686,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -1069,8 +1069,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q19_fig1.png",
-      "sha256": "3605b326057a5a8ea295eec6112e67b4e592fd695cca82f8f0bc63453a3f4aab",
-      "ocr_text": "一",
+      "sha256": "8c7dce8ec8539061f20a000bcacd6929e434803f52469ec352f08f7e51945a75",
+      "ocr_text": "HCI",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1078,8 +1078,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q19_fig2.png",
-      "sha256": "b8bd593386ebba163413af6420d6cccafd49ab237f87aa9f167c95e09b845066",
-      "ocr_text": "NH 2",
+      "sha256": "90aee06edc1f397126dd2d889f23a466a35dfdaa9d9edbca6432b73a9f75e0d4",
+      "ocr_text": "NH, HCl, Heating",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1132,6 +1132,15 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q21_fig1.png",
+      "sha256": "07b65668e909cda8868367f552d050b600fa0afb12d2b7860c54d4d301de191d",
+      "ocr_text": "NO 2 (i) Sn, HCI,  (ii) (CH,CO),O, Pyridine (P) (ii) Br2, CH,COOH Major Product (iv) OH",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.9 Q21: source-checked nitrobenzene reaction, printed steps (i)–(iv) and product label (P); none are answer-choice markers.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q21_fig2.png",
       "sha256": "b53f7da659cc4bd8a36dd433fe24a8bfa58505225b3e515345ab557ebaf3e86d",
       "ocr_text": "NH, Br",
       "automated_flag": false,
@@ -1140,7 +1149,7 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q21_fig2.png",
+      "image": "Q21_fig3.png",
       "sha256": "0abbb0da1c2dd6367c4260976a66546d2a202d489b0a0664b0adc92c65d199d2",
       "ocr_text": "NH, Br Br Br",
       "automated_flag": false,
@@ -1149,7 +1158,7 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q21_fig3.png",
+      "image": "Q21_fig4.png",
       "sha256": "0cefa5f1d82cf8d52be7a1f21ffab12c6cb92c8c29954c550d04c924571ce126",
       "ocr_text": "NH, Br",
       "automated_flag": false,
@@ -1158,7 +1167,7 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q21_fig4.png",
+      "image": "Q21_fig5.png",
       "sha256": "78798acc398e8658e4758ae72570f09bca14807d661c6879cafadeeabbec1d95",
       "ocr_text": "HNCOCH Br",
       "automated_flag": false,
@@ -1213,8 +1222,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q24_fig1.png",
-      "sha256": "1cd9c1b4695f965ad10b3904011a0da225c303b40ed1ce5d11812d074197fe8e",
-      "ocr_text": "C1 =",
+      "sha256": "4ec6c15c32526839495f087a411c44739ddb45d01115f68210a29139e858fd7f",
+      "ocr_text": "Cl NaOH, STP condition",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1222,26 +1231,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q24_fig2.png",
-      "sha256": "c52c8668955394abd8f81cde4056c95f52d5b7c1f5b267e8c2095a1288c36106",
-      "ocr_text": "NaOH,  STP condition",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q24_fig3.png",
-      "sha256": "cd3080691198b5241153ab21e6aae6f1060a4305d71b3d8b3b7187564c0230c1",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q24_fig4.png",
-      "sha256": "23331948454dbd888d375a0ed0b074b044ae379912e1cb0f2d6044f310058514",
-      "ocr_text": "oleum, NaOH, H O +",
+      "sha256": "5fde495791dadff94af51ae54d6a7b0ea925c53515359f9cd0a87f4f37715d7f",
+      "ocr_text": "oleum, N NaOH, H,O 十",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1249,8 +1240,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q25_fig1.png",
-      "sha256": "83f7339a445242ab2e44c8e981e446bcef411858af030bcf35e799ed6bf2ae31",
-      "ocr_text": "+ C1 N 2",
+      "sha256": "681ab83cfb41553c8590e42a3e5de2e73169969ba638f20d5adae309aa961a8b",
+      "ocr_text": "N (i)Cu2Br2 /HBr (ii)Mg/dryether Product (ii)H2O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1258,16 +1249,7 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q25_fig2.png",
-      "sha256": "8aa1912b718aa0f0ac56bc69fcb2766a1e033d6c52967b94554b384b302cf667",
-      "ocr_text": "MgBr",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q25_fig3.png",
-      "sha256": "448f0db48076e8ed3dd15edb10089ac17c909f65b1f0813c8661b0bc0fa9b5c9",
+      "sha256": "0ecf4f8f6fa5c0fcafddaa4871d1a08902860711860b5a21e12f1a7f462c5bd1",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1275,8 +1257,17 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q25_fig3.png",
+      "sha256": "9644b9fe5b85f460324df33c49251a0d30810e3de3a37b9209f33c1ec6c2067e",
+      "ocr_text": "MgBr",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q25_fig4.png",
-      "sha256": "8a6f34680331391eae1385e2824c9b49cfce9c4f64e78ccbf8e34efae3137a99",
+      "sha256": "465ba4af687a204671564a2514aee828541ad07e9c95bb51b5d11aa2f64ebe04",
       "ocr_text": "OH Br",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1285,7 +1276,7 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q25_fig5.png",
-      "sha256": "2a80aa5760c46958aa985407f6156470ff6e110a2d3fea5bc6c356cb30c55d16",
+      "sha256": "403905e27619e96703dfd238a606ba86943c4d05ac9309688185c4fd3cc5dd74",
       "ocr_text": "OH",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1293,9 +1284,45 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q26_fig1.png",
+      "sha256": "c84ce9facbd972ad2a31e94c3f3a48d68e84b8e65a21702e58c10af2439a23ee",
+      "ocr_text": "CH,CN (i) LiAIH4 Product ← (i)H30",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q26_fig2.png",
+      "sha256": "7da5df1f55ea51a4bf1a6ec729068e76ee3487a4a661e23da04fed8df1532029",
+      "ocr_text": "CH,NC (i) LiAIH4 Product ← (i)H30Φ",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q26_fig3.png",
+      "sha256": "85e85ff4d5ed8a7dd3eec646c7dbf6d1353c650edb64a297451661a1fce4e446",
+      "ocr_text": "CH,CONH2 (i) LiAIH4 Product (i)H3O ④",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
+      "image": "Q26_fig4.png",
+      "sha256": "15aa19fce732e41b34d4b2e24e205025cfb911c16a4d2bf374f72fc314387944",
+      "ocr_text": "CH,CONH2 Br2 /KOH Product ←",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "5f65aab784e1b40cd0e371ca2a9e1a8d361e18c9405a7fdc6cdb9b4949c9136c",
-      "ocr_text": "=0 [A]",
+      "sha256": "4cb202ee92eae3d3db92374975d64c87c9a395bcb01d6089d63423b8cb6f7546",
+      "ocr_text": "OH conc.H,SO HCN =O- [C] △ CN [A] [B]",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1303,8 +1330,8 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q27_fig2.png",
-      "sha256": "d70551704f1259e0828c66ac7cd8175e335cd74bca4a151b87d5fe57b9999d99",
-      "ocr_text": "OH HCN CN [B]",
+      "sha256": "aad5783d05194f28c594c3117ff81365f15fb4ff9a16d48e970f2e9bfcc222d5",
+      "ocr_text": "-COOH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1312,16 +1339,7 @@
     {
       "archive": "chemistry-amines-ex2-figures.zip",
       "image": "Q27_fig3.png",
-      "sha256": "371c34f397a56f548d5d543df8c4d09f97b770314e075f7cdc3990bdd48d3347",
-      "ocr_text": "-COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q27_fig4.png",
-      "sha256": "b89326231c3b06c1b6c533f7c2f9f43aaef7bc708f1610b0ae04f2383f7a1622",
+      "sha256": "d2615fff8ac3cd08eef7a95f1809c8297d72353c247b06f0ed32fc41a72d7676",
       "ocr_text": "-CHO",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1329,8 +1347,8 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q27_fig5.png",
-      "sha256": "43f75d47f94fb8980ba823c33c91dc5d34add81e4b6ddafff0038e017375dafd",
+      "image": "Q27_fig4.png",
+      "sha256": "fe0530c9bfa12f8a65bcfa9d1f7f59bc642478aac14ea8f8816b9b8c12d4b5ac",
       "ocr_text": "-COOH",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1338,8 +1356,8 @@
     },
     {
       "archive": "chemistry-amines-ex2-figures.zip",
-      "image": "Q27_fig6.png",
-      "sha256": "7460533f548aa9bea7ce71c742f80ced1be7dd3ffd733ac87aa5b3080590618c",
+      "image": "Q27_fig5.png",
+      "sha256": "686e0ec7961a034350a08288da764aa534bb2b51ffe298d38293f9b0de733304",
       "ocr_text": "-OH",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1546,8 +1564,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q15_fig1.png",
-      "sha256": "d99300315cf92c7c3f9e7eafb6d52011d71c40a78e1c21f222d9fe3092953d94",
-      "ocr_text": "-CH,-S-CI",
+      "sha256": "117f8a5417715c4099956d7d398610d91f1425067c4561c7991a4b8dca0cab84",
+      "ocr_text": "OⅡ -CH2-S-C1 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1555,7 +1573,7 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q15_fig2.png",
-      "sha256": "bdb911a7faa665e8b3333c7529ae201821ac1bc986815cc93904471a6bf1997a",
+      "sha256": "781672069e3f9077f643e33d9afdf4582b415103718c444fc2d12f3806595804",
       "ocr_text": "SO2C1 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1564,8 +1582,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q15_fig3.png",
-      "sha256": "a1ab727981fd69093e425c490e4fab6ae286098130cf4606f9b652ff343c16d2",
-      "ocr_text": "SO2CI",
+      "sha256": "211434cd64a1b62304dce4512a1d7827ec0f1fad486c250b7d0b5c7dc95e07ff",
+      "ocr_text": "SO2Cl O CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1573,8 +1591,44 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q15_fig4.png",
-      "sha256": "8069db24ca6dcd593f027f59f4b81b742968d922350af1c9b73c243022e32d71",
-      "ocr_text": "CH3 -SOH",
+      "sha256": "ce5f63d27a0baba3f6361a602172cad8a20f72d503bd8f9be2f591f11b235260",
+      "ocr_text": "-SOgH",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q17_fig1.png",
+      "sha256": "54f2b4adaa806d68655ee2263fed50a3e8e4936be0102b8fb13c7b591a9b8a51",
+      "ocr_text": "ArN Cl- Cu2Cl2 /HCI ← 2",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q17_fig2.png",
+      "sha256": "d2a9c2827e7009faa2c7221d58698fb5d63e5055de192139914e2f8fc494b8bd",
+      "ocr_text": "ArN( Cl- Cu/HCl ← 2",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q17_fig3.png",
+      "sha256": "bae3417edb84ac3461109a280167c4d521780d5668c52dc4e45c2b20e9b52a94",
+      "ocr_text": "ArNCI + KI- ←",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q17_fig4.png",
+      "sha256": "ba3340e06cdf4831723bc03df5e2836dcc00b3454d5174743f28108ac3c9e061",
+      "ocr_text": "ArN Cl- - + HBF Room ← 2 4 temperature",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1582,6 +1636,15 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q1_fig1.png",
+      "sha256": "5fd28425952a08821d3025ee103564217bd53d043edf3ba992dd405f1f6ebb3c",
+      "ocr_text": "A- NH3 →B △ →C Br2 +KOH →CH,CH,NH,",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q1_fig2.png",
       "sha256": "5fffa8971d30a95e8b0a91163a1216bcbdcd11f8d5b9606cd64b40dcac663351",
       "ocr_text": "CH-CH-COOH CH3",
       "automated_flag": false,
@@ -1591,17 +1654,17 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "81e0969af2f6efd0d46940519a703deda2d5f717c5f0a868559a474e799006b6",
-      "ocr_text": "IN N 一 Ph",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "9a4e2e226d3b3ba4f44ecb19474662c8b5a838520e43157f32a33eaf3b27c3e5",
+      "ocr_text": "Room NaNO A+H HBF B C Temprature Cu,△ Fe/HCl A E -D H",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.13 Q20: complete printed reaction sequence; A through E are intermediate/product labels inside the stem, not answer-choice markers. Room temperature, NaNO2/Cu/heat and Fe/HCl were visually checked.",
       "requires_review": false
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q20_fig2.png",
-      "sha256": "9dbfa413664650c88b6dfa06bf6bd60a586f3d7ba6f13004f98a8b5bf1649315",
-      "ocr_text": "",
+      "sha256": "59a72edca2694726f03e107357fb3b61328a8613e2d9010f9f6777fa9d58b284",
+      "ocr_text": "-N=N-F Ph",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1609,8 +1672,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q20_fig3.png",
-      "sha256": "48cb3909f2a64c89c9dcd3e73190660764e3016790106221b20d63abb277cae5",
-      "ocr_text": "NH N N Ph",
+      "sha256": "8569d2930d1cecdc9fa916ccf37c2ef9a8c7c6360e76b4d59b76521d2512d398",
+      "ocr_text": "O -NH - N = N - Ph",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1618,7 +1681,7 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q20_fig4.png",
-      "sha256": "2f7a651778d51ca8af49a3891bbfebb69726c96def8e748d00c2b0e2251b3b74",
+      "sha256": "e1cdc384320c405ce6d5ddde27f63a15173287b41dc94e23c8265acff5b4a810",
       "ocr_text": "-NH2 Ph-N=N-",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -1627,8 +1690,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q20_fig5.png",
-      "sha256": "3588c69a0b3093d5e0cffcc8adf2ba6e486c403b54720162d374efbde914c59e",
-      "ocr_text": "NH2",
+      "sha256": "0222f78cefb6ce19a2b6c81f350f882dd3d8b988bffb573fa990ac82053202d1",
+      "ocr_text": "NH2 O Ph",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1636,8 +1699,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q22_fig1.png",
-      "sha256": "79ff9a6c536ccd65fc247c49eaaff5e76cff8bb06af3a10899673f517cbb18a2",
-      "ocr_text": "N,X",
+      "sha256": "802ae3ec8b41f9a3b98b98ecb9a12e2629c6eef16e97646deec30c7502bd32c2",
+      "ocr_text": "Cu2X2  N2X ESR O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1645,8 +1708,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q22_fig2.png",
-      "sha256": "3b93b84dc9930fe2707f55cee5005c4cb52e2767df5c220e004590eceeb204a6",
-      "ocr_text": "N2X Cu2X2",
+      "sha256": "7fead800850999664db62a5ab8711f5078e856031bcf038f1536617e842a8981",
+      "ocr_text": "CH X,/Fe ESR C dark",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1654,8 +1717,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q22_fig3.png",
-      "sha256": "30c2c9599ab84e3953b1774b3f02c772e850c8ffe7d27f21b9fbc87422152ac1",
-      "ocr_text": "CH 3",
+      "sha256": "cd3955cf6769f3647df627b492e19039bede6e306dd15e33e2163a204eee0ade",
+      "ocr_text": "CH,CH, Br,/hv FRSR or  heat O,N1",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1663,35 +1726,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q22_fig4.png",
-      "sha256": "3770e0e6bcc139c9d1b7e48ab7c51b41ccad951e4bf044c429e6b39fd37d97d8",
-      "ocr_text": "CH X,/Fe dark",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q22_fig5.png",
-      "sha256": "24a5b223659caaaec808ab81b67d3ed4438d127a4decac0efb51469ed662f488",
-      "ocr_text": "dark CH,CH, O,N",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q22_fig6.png",
-      "sha256": "381ada1518c432579cabf89ee901cca50db0a4d84405fdae31bc2bc51e39e7c0",
-      "ocr_text": "Br,/hv or heat",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q22_fig7.png",
-      "sha256": "5136f8a2ecf7c08c882ac8d8599e6e1418ed8beb4f61543f70c2255a9460294d",
-      "ocr_text": "CH,OH",
+      "sha256": "9d781f0f136a4774dde95f4290381b871fd5073f902934d9071020c6b44f4703",
+      "ocr_text": "CH,OH HCI O NSR heat",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1699,8 +1735,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q23_fig1.png",
-      "sha256": "d3741959f831e1c8432de50b43cb7ff74426368efa94b1e59a70765745909f7f",
-      "ocr_text": "OH COONa",
+      "sha256": "df10c2550935675a929deebcfb4e646909bdd2cad9b5c89196fd248a3432e27d",
+      "ocr_text": "OH + NaOH(CaO) Heat K COONa",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1753,8 +1789,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "d9a30bdf5c320fc34cb2e06300b783b00f82a050a74f0f945eaca8760a10ffc3",
-      "ocr_text": "C1",
+      "sha256": "290b55fde8bfb9984bece3d7c4d670ff4863bec5fc513eb3fea01ff6081687ca",
+      "ocr_text": "Cl NaOH, 6 623K HCl 300 atm",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1762,8 +1798,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q27_fig2.png",
-      "sha256": "8482481687bfdf0fe4adf2dd4bdb38428e1538c3ca48aa0168a6ac8f5c0f844e",
-      "ocr_text": "NaOH, 623K 300 atm",
+      "sha256": "cbfc5b60e02552dda37c3c630ee59af479ccab01fb5796040b4714a958cf596d",
+      "ocr_text": "oleum 1.NaOH, △ 2.H+",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1771,8 +1807,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q27_fig3.png",
-      "sha256": "836f9bd69057913a60483b20eb8dd80f2c7380e4655a880c0b9125c5b7c4f273",
-      "ocr_text": "oleum",
+      "sha256": "11dbf14b03ce0a37a4ff18c01a9a2c56f101aa65b73e24c6dfd259f7a60c92cc",
+      "ocr_text": "NH 2 NaNO H,PO 2 2 HCI H,O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1780,17 +1816,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q27_fig4.png",
-      "sha256": "04b9ef60f76b275bc5aaaf54dbb34038244d8e70f00aed2284601a0f97d4c403",
-      "ocr_text": "NH 2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q27_fig5.png",
-      "sha256": "185f83f980eedbe8c7b7292a200f79d9a893782a11793917a4cbf8841dd2c8e6",
-      "ocr_text": "",
+      "sha256": "4cffbbc70b39eeb020119ddddfdb0050f44c6534fe237fd8fef29eba194e4599",
+      "ocr_text": "O2 H+ C H2O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1798,8 +1825,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "b1f0f56e109c69b4553cf5461b0a4fcd5ce566cce7b04a7f7b39b15beca1350a",
-      "ocr_text": "NH2 Ac2O",
+      "sha256": "278b99ec19606bd2b7bba63e88d102fba0c90cdd2037af2fd1b2863c420f0dad",
+      "ocr_text": "NH2 Ac2O Br2 H2O A- B C CH,COOH H+ CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1807,8 +1834,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig2.png",
-      "sha256": "22cc435537886895016d0c203929d4e67b3bb3b3a976cf6f8988a83d23359335",
-      "ocr_text": "COCH2 Br",
+      "sha256": "5a3fa2d47d2654551ea9944f3b15a88fb72afe73f41dba73c77e0c0abb1072b0",
+      "ocr_text": "NH2 COCH2 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1816,8 +1843,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig3.png",
-      "sha256": "204a31803229087969baa206f7c528eb7a7fe850d3baf9435f9e192560ea5f0d",
-      "ocr_text": "NH2 COCH,",
+      "sha256": "1b4fc176d7ad60c8d12efc63b021f80a42a3958e63f3627c0233da3655cb783a",
+      "ocr_text": "COCH3 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1825,8 +1852,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig4.png",
-      "sha256": "db54b338a99a6fcca02120456f973fc14c232499ed7e871ea352611ec2211af1",
-      "ocr_text": "NH2 Br",
+      "sha256": "4e4b916f034caa129c0ae5a77be09a212aac2ecbf12d05583bbce24259fd26fd",
+      "ocr_text": "NH2 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1834,8 +1861,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q2_fig5.png",
-      "sha256": "1b7bf29168b779a3a28f38e154663270f4364a22010c1c6cae5b38a5bd4a6a28",
-      "ocr_text": "NHCOCH Br",
+      "sha256": "a58276ae978fefd93e676dca527f6da5d569a04980f330875e653a01a2bf0544",
+      "ocr_text": "NHCOCH2 Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1888,8 +1915,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q31_fig1.png",
-      "sha256": "d2492d99eadb5652861313bf565d27f60785ca3f67cf004e9c54402fec47d02c",
-      "ocr_text": "NHCH3",
+      "sha256": "dc52daf4b4c9742e0f3dd73cce06728986fa6c1476e6924bcb9c647d43bf2999",
+      "ocr_text": "NHCH3 + NaNO2 + HCl Product",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1897,8 +1924,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q31_fig2.png",
-      "sha256": "5aa09c66c07642571bcd5aabb7b00991df3146d0186ecee1d80f1b1d3cb523dc",
-      "ocr_text": "OH N-CH3",
+      "sha256": "9eec8dcfcaddc9e0908956a7e14f427fe3279514c65db0dffb48d0c5c2dc0903",
+      "ocr_text": "OH N-CH3 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1906,8 +1933,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q31_fig3.png",
-      "sha256": "283460e4372f5a9176006423938550370a1eb99990400ab26d8027f908300241",
-      "ocr_text": "CH, N-N=O",
+      "sha256": "e8034b0f27c88cc4e67b5a3ee47517894a170990412a10d6c37488d75adefa88",
+      "ocr_text": "CH, N-N=O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1915,8 +1942,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q31_fig4.png",
-      "sha256": "c94ba74c03116c4d66f09e5f71f03f8e8f96c5f2b79217df2a480716d7e4b8de",
-      "ocr_text": "CH3 N-NO2",
+      "sha256": "0566c382ab609ee615254e7994f065a99a914caf951446318be05abac9f4a315",
+      "ocr_text": "CH3 N-NO2 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1924,26 +1951,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q31_fig5.png",
-      "sha256": "a5d076566fae708fd79dedd35ef594599052143f41bdac72bfa76c8c8f42c21b",
-      "ocr_text": "NHCH3 NO",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q31_fig6.png",
-      "sha256": "5d88d756efc230f9a6a6020025e28dabe77bd2d0d82fabd5e28dda53330d18bf",
-      "ocr_text": "NHCH3 +",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q31_fig7.png",
-      "sha256": "f39c270fb8c0fb7d0c94d46c299e6e69ec777930d07ffe626fe70c6e3fac6f50",
-      "ocr_text": "NO + NO",
+      "sha256": "fdca532653a43babcb8b508bf11d783cf007ff20945319c86dd1d5f7d0f1d688",
+      "ocr_text": "NHCH3 NHCH3 NO + NO",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1951,8 +1960,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q34_fig1.png",
-      "sha256": "b518ca907ddcf9960917d8fc5c5480ccfe93f956533d25b2d6e434ccc004910c",
-      "ocr_text": "NO2",
+      "sha256": "2d8d3590d296806bf80987426c32c44e8f03a2a8a834d750aab56824f67f9d63",
+      "ocr_text": "NO2 Zn ← NH4CI",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1960,8 +1969,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q34_fig2.png",
-      "sha256": "1e39e138df9061044eda9f8edfc13fb1e05145a454cf7ca26c34ba9ddfbe39cc",
-      "ocr_text": "NHOH",
+      "sha256": "ff3fa8c18dc9afa3ef406ff614e9e3e3361b0e2e14776d215a917ac0626543b8",
+      "ocr_text": "NHOH O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1969,8 +1978,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q34_fig3.png",
-      "sha256": "fe1484f1632db62216646b8b68753760c7ca5a793d850d53b1491fb8f7dc322d",
-      "ocr_text": "N.",
+      "sha256": "79642b04dc99f64a4fc199b9887558560bda2cc4377b6933818d377516daa164",
+      "ocr_text": "O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1978,8 +1987,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q34_fig4.png",
-      "sha256": "d918541a891c5d9b06b7d7e544341740b3a475881d079947ebad7637db12bc1d",
-      "ocr_text": "N",
+      "sha256": "6b9c62b61684553d82dd046981ec74a0cf6dea3b08676dc6da819e1fa43eab72",
+      "ocr_text": "10 N=N + O C",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -1987,26 +1996,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q34_fig5.png",
-      "sha256": "ec6f8fe98c9e7ee031dd505f526cc69f32097311baa6e5f4e520b7e095c77220",
-      "ocr_text": "O N=N +",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q34_fig6.png",
-      "sha256": "5e30ac881b7909ba280bf6aeb9a64d1f54ec74421afd11015cb5ca609c9a9a25",
-      "ocr_text": "N=N +",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q34_fig7.png",
-      "sha256": "b96f17deca5559cb0fd68ba398897fc336f72f2fec1d30444c6384d3dae7a938",
-      "ocr_text": "NH2",
+      "sha256": "ce1515d60c25bb708000412c7c9eaa481f6eafc573016ba8e0a2c445b040efcd",
+      "ocr_text": "NH2 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2014,8 +2005,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q35_fig1.png",
-      "sha256": "0cd1f862042b64e3e297f99920703bce37ca1ffb606013be04e4c342da6381d5",
-      "ocr_text": "COOH Br A",
+      "sha256": "3e53b86366139da839e46a41db6fc68bc1671f7f2fb93aa0239452cf03fdc23e",
+      "ocr_text": "COOH SOCl2 B NH3 3C NaOH D Br2 Br A",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2023,8 +2014,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q35_fig2.png",
-      "sha256": "6d953ecd599594aadd555e325e798d6814b7b191cb74e7585954d5ed15a4f9aa",
-      "ocr_text": "SO2NH2",
+      "sha256": "d53c8b3269b821f81b9bc65f2ed992c43899cab48e67c8a918cb36cfc96f04ef",
+      "ocr_text": "SO2NH2 Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2032,8 +2023,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q35_fig3.png",
-      "sha256": "90290c0883b20c135c20f1503003aac970d915e0a6f7fca6a56e72f03e530d0d",
-      "ocr_text": "COOH",
+      "sha256": "6a23bd961fc020e5bd157de9aa5642debfd2b07ecaace5c22845be2005071d01",
+      "ocr_text": "COOH Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2041,8 +2032,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q35_fig4.png",
-      "sha256": "5a7d1a89f7c6503fe22919d0cd8605bd3c9c29510866e2ce1cf4d4a9862ef2a0",
-      "ocr_text": "NH2",
+      "sha256": "fd78c4c2db29c711e4421180e27e0923af31dd3659ec498645caa04c788a7fe7",
+      "ocr_text": "NH2 Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2050,35 +2041,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q35_fig5.png",
-      "sha256": "61de2eed57df97766b6bce4b8d3fa482a69a3e30e9e482c523a62c3ac0fe962c",
-      "ocr_text": "CONH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q36_fig1.png",
-      "sha256": "a6e563dbe650c10d69efe84cba544065b8c8ffc96f7db4077a68f64474b0f679",
-      "ocr_text": "CH-CHCOOH CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q37_fig1.png",
-      "sha256": "aad0caf57e3dea7c719985ac8da7540fdf2b7cba178c4f8e25febecd7d91e660",
-      "ocr_text": "CH-N-CH3 CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-amines-ex3-figures.zip",
-      "image": "Q37_fig2.png",
-      "sha256": "87144e4506f2cc41e96143d42b6ae4b1481dbd1b9c9746b6b9d584ad550fd328",
-      "ocr_text": "CH3 CH-NH2 CH3",
+      "sha256": "eef7f2d1828f95e5868e76aa9b16be37a903eaab0d130fef571aef057e301076",
+      "ocr_text": "CONH2 O Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2086,10 +2050,19 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q38_fig1.png",
-      "sha256": "4b4d47874048000adda9c5d00014e6ed4f866396954744cae6dfe4691cd7e45c",
-      "ocr_text": "NO2 NO2 A Br Br N2C19",
+      "sha256": "853dca549f28465e4e0961e523c354f4b697a64941da7f7b5c5d30c946465d5f",
+      "ocr_text": "NO2 NO2 A Br Br N2C10",
       "automated_flag": false,
       "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q3_fig1.png",
+      "sha256": "906d7e483f1d4335ffff63782715dbec3ea10fddb52f686a36a75d8f37d8328b",
+      "ocr_text": "AgCN H,O+ C,H,Br A- HCOOH + B; CHCl3 B A Reduction C → KOH",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.11 Q3: source-checked two-row reaction; A, B and C label chemical intermediates identified by the question, not answer options.",
       "requires_review": false
     },
     {
@@ -2103,9 +2076,18 @@
     },
     {
       "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q5_fig1.png",
+      "sha256": "b91556cdb821933af578bc3e761c73ff2c4351dba8339636c93a9e5012cee847",
+      "ocr_text": "HNO2 PCl5 NH3 Ethyl amine A B L →C",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "20462aa2ce342063b69f9357776e0babd7561c402697645a5da73b02d1e44d69",
-      "ocr_text": "CH3 HN C",
+      "sha256": "24c41667d120c9667725667e968048dd6478d4b8f271a89273a682e6dcd99322",
+      "ocr_text": "C,HsX- NH3 (Alc) ←",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2113,8 +2095,8 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig2.png",
-      "sha256": "1ff8ae798d16269bb39781441860b705145ebb37ea129e084ffcdf9af659b475",
-      "ocr_text": "O NK",
+      "sha256": "54089cc9ab3471852bc86f5c2bc5742c0f389f5f67e3206ee8554c89300028ed",
+      "ocr_text": "CH3 CN- Na(Hg) 一 ← C2H5OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2122,8 +2104,17 @@
     {
       "archive": "chemistry-amines-ex3-figures.zip",
       "image": "Q8_fig3.png",
-      "sha256": "33351bb43bfcdb4b13d4b18bd3135284087423bad753ba1e8325f336f920878a",
-      "ocr_text": "(i) R-X NK (i) NaOH (aq)",
+      "sha256": "361748414be33e43b94b7b0ba416fef27627082c0fa8e055f740ef9dd7d208ca",
+      "ocr_text": "O (i) LiAIH4 ← (i) H20",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-amines-ex3-figures.zip",
+      "image": "Q8_fig4.png",
+      "sha256": "ba1598898161a155ddedcd6a33e532e135219a3f47ba4620fc15dffd613b8493",
+      "ocr_text": "O (i) R-X NK (i) NaOH (aq) O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2319,9 +2310,18 @@
     },
     {
       "archive": "chemistry-atomic-structure-ex1-figures.zip",
+      "image": "Q69_fig1.png",
+      "sha256": "1c6219591e87b5fa815a201aa63b72fbb74c8f7522600c3f29e124c8efc3f89a",
+      "ocr_text": "B X A 1 2 3 4 5 6",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-atomic-structure-ex1-figures.zip",
       "image": "Q71_fig1.png",
-      "sha256": "5b7ce49abeeedb697c94dd6879f01b41bbd74df3cc2093e1d7707f062f9fdbdc",
-      "ocr_text": "mber ofemission lines could n=4 n=3 n=2 n=1-",
+      "sha256": "adb9b03b031cc2f5ff067ea63a6723b029f009fe2d26e2535e0381b29dba0089",
+      "ocr_text": "n=4- n=3 n=2- n=1-",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2878,8 +2878,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "ccaf738b641e62a6740a6155273005d747d7190e9f08bb93393c2ff1a1746c8e",
-      "ocr_text": "CH (a) CH-C- (b) CH-CH- CH3 CH3 CH CH (c) CH-C-C,H5 (d) CH-C-CH2- CH",
+      "sha256": "eb2af6b2594eecae2d2df95b40a06349ed8e401660559732a2b696f27e5ed3f9",
+      "ocr_text": "CH (a) CH;-C- (b) CH-CH- CH CH3 CH CH (c) CH-C-C,Hs (d) CH,-C-CH2- CH",
       "automated_flag": true,
       "reviewed_exception": "Source-PDF stem panel: lettered structures are not numbered answer choices.",
       "requires_review": false
@@ -2896,8 +2896,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "0bb935dc0c885aaf8233969fd442ef622e9bf93e11822617250c15d636f1054f",
-      "ocr_text": "(a) CH—CH-C,H5 (b) CH,=C—CH, (c) CH,=CH- (d) (CH),CH-",
+      "sha256": "5b7047414843367859ebbc20bd106b698a5e43a4a1151818fbb922d9b501ca16",
+      "ocr_text": "(a) CH—CH-C,H5 (b) CH=C—CH, (c) CH,=CH- (d) (CH),CH—",
       "automated_flag": true,
       "reviewed_exception": "Source-PDF stem panel: lettered structures are not numbered answer choices.",
       "requires_review": false
@@ -2923,8 +2923,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q22_fig1.png",
-      "sha256": "9f8adca73d62f76017a2d603d55dfa941da36ea8a473464cd6eb28471df81ba9",
-      "ocr_text": "CH H,C-C-CH2- CH3",
+      "sha256": "e3a3469a12d3af6e4f6766d4e52a0a4326550a194efa0bcf24972d5f1244f027",
+      "ocr_text": "CH 一 H,C-C-CH2- CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2932,8 +2932,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q22_fig2.png",
-      "sha256": "a0d2f35e2d38995045510115a79535fd11aee052d2bf1b8d2c18a1de586cd7c5",
-      "ocr_text": "CH H,C-C-",
+      "sha256": "85fb644b490ae7879d0fbb2be7562fe289a5e5c8611bd5c1fd66c5ea241b7035",
+      "ocr_text": "CH3 H,C-C- CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2941,8 +2941,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q24_fig1.png",
-      "sha256": "3307514b4fdee4e26faa53a0ccecab06affe0e55d54b4630522db8db0dc517bb",
-      "ocr_text": "CH CH=( CH,C C",
+      "sha256": "c2516af31d9805675002dadc70fca35cb6efe324e074517cc7ba9525b9d4b7ac",
+      "ocr_text": "CH,CH=C-CH,CH HOOO",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2950,17 +2950,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q25_fig1.png",
-      "sha256": "5e328ed8bb88718b5a067ce3c71cadf96610fd6439c6df71d1878a0034318409",
-      "ocr_text": "CH—( CH—CH—( CH-CH—( CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
-      "image": "Q25_fig2.png",
-      "sha256": "6a2e1730b45e9960452e21177f31a05039566dc15bc1fed20f15591b8fd2dfed",
-      "ocr_text": "H CH- CH; C",
+      "sha256": "aab81fb274afc984dd5dfdc772ac38eb3554a9dd04e45d710b609fbe5d55c491",
+      "ocr_text": "CH3 CH—CH—CH,—( CH—CH,—CH H,C—CH—CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2977,17 +2968,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "4acc88e59400126c20db03e8b31e250cd6f4ae094a1b62feff015cb85a97bde1",
-      "ocr_text": "CH; CH2 CH2 C- -COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
-      "image": "Q27_fig2.png",
-      "sha256": "468e57eefbcdc14f120ef7c16059fcab2a42f5f1cfe5406ed0c5eb02c6424691",
-      "ocr_text": "-OHO -C- CH CH",
+      "sha256": "f6de6b135fc81e0edcf82d1bb7a2ab87cec60189492e0efe974049242f2b0682",
+      "ocr_text": "CH,-CH,-CH,-C-COOH OHC-C-CH,-CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -2995,8 +2977,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "e8129a77cf1baa23d6d9b6effd8d82efb17bbb55e3d1a378590c2567705c7132",
-      "ocr_text": "CH CH,-C=C-C-CH,",
+      "sha256": "2fb843bf6ff3b718b588edf59e5d2e0bf15b29b8e07aea116fa856ddcb69a6a7",
+      "ocr_text": "CH CH,-C=C-C-CH, CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3004,8 +2986,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q30_fig1.png",
-      "sha256": "f039e1c83df19f59de998d6dd403bc715a6ff1beb8e39d19f8a9ae1247f93df7",
-      "ocr_text": "-C",
+      "sha256": "5f1f67fc38574cff27cd197472cb7b08b6b115f977a2401d1223bbe77958be6d",
+      "ocr_text": "/cl",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3048,9 +3030,18 @@
     },
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
+      "image": "Q35_fig1.png",
+      "sha256": "ebad361436791b343701f6121b1b8e381cd865cfd23c1687d9e9d4bd8a7812f5",
+      "ocr_text": "二 O",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q37_fig1.png",
-      "sha256": "be7944bf2adda92b5a43b083eb786fe2d2ef80f06feff024c23ec95ee492a2ca",
-      "ocr_text": "H,N- OCH,",
+      "sha256": "9cc9e0357c4bfbe68d27bf072ce9cc839c413c9b5a1a5eb7f0d0faa9e3fad820",
+      "ocr_text": "H,N- -OCH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3067,8 +3058,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q39_fig1.png",
-      "sha256": "7ffc28e84f543315166bf2ecbc111f7a1b22cd03bdacfeab0412ec0cbe2345b5",
-      "ocr_text": "CH CH2 -COOH",
+      "sha256": "10da785ace58d4254fd8cbc7ce2e82adb8081e36cd385e3ae5545a51be13d651",
+      "ocr_text": "CH,-CH-C-COOH CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3076,8 +3067,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q40_fig1.png",
-      "sha256": "c4b8af4e148e8a20a57878965eaf327484c10c705d25d674184e3fab6358eb18",
-      "ocr_text": "CH CH-( CH=( CH-( CH,",
+      "sha256": "fa6644fba24d6823394a6b83264b44b3c3c4daaf30bd963294110ef5b15c1fe5",
+      "ocr_text": "CH. CH,-CH-CH=CH-CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3094,8 +3085,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q42_fig1.png",
-      "sha256": "bea3eb773bd9258a473bdbbb346e2cff301dc95198df6623705f2202f69bab58",
-      "ocr_text": "CH?",
+      "sha256": "7808ba7ec16eb8ea0e1573258372491d215bdffb81711068838cde17c2b05dd9",
+      "ocr_text": "OH CH CH.",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3103,8 +3094,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q45_fig1.png",
-      "sha256": "61113c40b144038bec9eafa7b0414308e33bd556b151d462e549e97772f62335",
-      "ocr_text": "-=^HO CH",
+      "sha256": "4335d65836538404b93f71f918434c05d038b6c4666a4983e685bc41a5a6dab0",
+      "ocr_text": "-=H CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3112,17 +3103,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q47_fig1.png",
-      "sha256": "12a87357e78b2b275442bc88fc1035603acbde03d16e9ddc68290f3c5ffdbe49",
-      "ocr_text": "CH CH-( CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
-      "image": "Q47_fig2.png",
-      "sha256": "cb35a7fd22fc6cfedb850eee1ce4d4806370c8449703f4ceee96ec64b5650ff3",
-      "ocr_text": "CH .CH2 CH-( CH2 CH,",
+      "sha256": "d2a9302b7d85be5a02e479374d0ca52153bf641bcbbd30e0752e1b3523a73377",
+      "ocr_text": "CH,CH,-CH-CH,-CH, CH,CH,-CH-CH,-CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3157,8 +3139,17 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q50_fig1.png",
-      "sha256": "54987ebbe1315d1cd5ffdc6a4321e46652a26d9a4c3e29b8c3a651b6d4021a07",
-      "ocr_text": "一",
+      "sha256": "9fc6e3df5b4119be65d8f1678d9dd9091a8e9983768245361e80eb3fc60ab3b6",
+      "ocr_text": "H IC Br",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
+      "image": "Q50_fig2.png",
+      "sha256": "01e172bca6cc26c6fd21bfa7e98827e9414c32ac96475f056b641ed909053a1d",
+      "ocr_text": "O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3202,8 +3193,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q6_fig1.png",
-      "sha256": "d52ab3f3cc18b71376c9f6308219fd17e9dcbf7c44bc1f72c7092730be4b87be",
-      "ocr_text": "CH,=CH-C-CH=CH-C=N",
+      "sha256": "427a52fc4006bdac9ed740221ad7b89c18448649091265db2fe120f0b86a00a8",
+      "ocr_text": "CH,=CH-C-CH=CH-C=N O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3211,8 +3202,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q7_fig1.png",
-      "sha256": "f98056ea499a1a919cf5bfbca9bb340a16dddbdd6f677b809833647e5fbbd953",
-      "ocr_text": "HC=( C C CH= CH-( C C=N =",
+      "sha256": "718eb79b9ea1a81b17c216c8f9bd5777136b61fb6c423bf505fe86888cc95df7",
+      "ocr_text": "HC=C-C-CH=CH-C=N O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3220,8 +3211,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q9_fig1.png",
-      "sha256": "ebbdac7a237b207ff17b5e1c31fd481fd249ac1fa2b4beb44b3f7eb84e0ef107",
-      "ocr_text": "CH; CH; C",
+      "sha256": "1a044c6d814f014a9904f924b6cbd59ba3edf32c69ded2f05a6f6c7855b97f19",
+      "ocr_text": "CH-C-CH O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3229,8 +3220,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex1-figures.zip",
       "image": "Q9_fig2.png",
-      "sha256": "2890c764ce56df66df093496cd939ea0ffeff9d206055daa513c728d1420b89b",
-      "ocr_text": "CH—CH-O-C CH- CH CH",
+      "sha256": "6a6ddca53442f96c98112987da4a0ca32fad36ef89a47cbbe3d4b43321794824",
+      "ocr_text": "HO-HO-O-HO-H CH CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3238,7 +3229,7 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q10_fig1.png",
-      "sha256": "24d09d72d3bcfa77f156025f61a6ca5d3d0b46a74ac3350693396418b08b880d",
+      "sha256": "419383641dac6db4611204ab5c3fe330b888145cb0e5ba469ae9e4d91c7702ba",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -3247,7 +3238,7 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q10_fig2.png",
-      "sha256": "afba1d7fb746efa73911bce1f9fb171db9b153be8c7726b5b9bee715d7633ea3",
+      "sha256": "b7fbbdbbff71de162842dedd9b7f7c0ae297247fdd08dc19e823521dbab2f6b9",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -3256,8 +3247,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q10_fig3.png",
-      "sha256": "a728fc364d388af06d142d88554040b5b4d1af5fa9797e93c422c4d42f97ce17",
-      "ocr_text": "",
+      "sha256": "12d3b8efbf49eda67b9cc9adb9d4f267f47b573b1450888b7e354bfaa40b98e8",
+      "ocr_text": "/",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3265,8 +3256,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q10_fig4.png",
-      "sha256": "42781dd548cbd731aafeeee0b880abab80fa151639d238c688b69fec0852c09a",
-      "ocr_text": "一",
+      "sha256": "cb1e64e2855d59ab1203ac33941ddae74dc3f1bc876f97d1dae794f80accfc68",
+      "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3274,8 +3265,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q12_fig1.png",
-      "sha256": "9017f526f7e28bf8d70a636fdd631f0f35023f9227de0cc3065b5e6cbda2ca8d",
-      "ocr_text": "CH3",
+      "sha256": "af4adb36e5fe83d864ad66e2c05893186a6adbe7cef93d030ea0c27e0bc0c840",
+      "ocr_text": "O CN CH,-C-CH2-C-CH CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3301,17 +3292,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "8de6a7a57c2f2aa3c3fd0bb1e776771e04798e4c36d73b24173ab3263ce3b837",
-      "ocr_text": "CH CH CH CH, =",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
-      "image": "Q17_fig2.png",
-      "sha256": "2ac9e22ed16904ef227fca25371dd2dff5b7c08fe56ea73eca3d096266f4d038",
-      "ocr_text": "",
+      "sha256": "343cd2f745d1fde75eb4241db0b4545c2e36fead8605e6eb611a3291e326c24e",
+      "ocr_text": "CH = CH - CH - CH,CH X O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3319,8 +3301,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex2-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "043060f4e74b722ab277d4ea37fd59b7a18ba9f39d89700693dce68b1dc035b9",
-      "ocr_text": "H H",
+      "sha256": "4a39338749678d518a1562b08395652686c6dcba3111b09384a2146b55f8bab6",
+      "ocr_text": "H H H H,C CH, H,C H,C H CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3435,8 +3417,17 @@
     },
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
+      "image": "Q16_fig1.png",
+      "sha256": "030e02ab4ee092a8c141938d6b4b2b22d3ea6ba0f2c00986fd31f316d395c642",
+      "ocr_text": "Et Me",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "a5569c2bc88bc4d68c1499e9587f08ad887bd8b723f86d4dc043d2c06a8268a6",
+      "sha256": "e83108103b00b52bbb1ea826a7e6dec781e867eaf203eb35947e285235ea9e31",
       "ocr_text": "O COOH OHC",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -3463,8 +3454,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q18_fig3.png",
-      "sha256": "ece63f3507fe4eea0f1e8ae2003cd126500becc0f4c7b98b4da4e1015820f3c5",
-      "ocr_text": "CH,-CH-C-CH,-CH, CH",
+      "sha256": "d84f2c2ce602ebd1e81cc6f9dae7172a2a6f513703d43ea5a47c47c40c42fde7",
+      "ocr_text": "O CH,-CH-C-CH,-CH CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3472,8 +3463,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q1_fig1.png",
-      "sha256": "562968fda8547dde04536fac4909c99ecb05546b8e4013d82dceca939d9706a5",
-      "ocr_text": "-C",
+      "sha256": "e47056fae93e17f41f3af6c897577fc85981d3d612eae578133c46eb19f218a7",
+      "ocr_text": "-C=N",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3481,26 +3472,26 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "3a7697d39467f8ba21deed320edb35fce6dbd41ca7306dd2bc791ff1e622c4ec",
-      "ocr_text": "CH; -CH-( CH2 -C-H",
+      "sha256": "21ad39da29202d828b2f06b407f1b27970ea4d61f5a8446d07203b40a0d19bca",
+      "ocr_text": "Column-I Column-II A CH,-CH-CH,-C-H X Isobutyraldehyde Br O B (CH),CHCHO α-Methoxy propionaldehyde CHO Z β-Bromobutyraldehyde CH3 D CH,CH(OCH)CHO W -Methyl cyclohexane-carbaldehyde",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.12 Q20: source-checked complete Column-I A–D structures and Column-II X–W names. The labels and names belong to the matching question, not answer-choice cards; printed A–D code rows are outside this crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
+      "image": "Q22_fig1.png",
+      "sha256": "0fa294405fad7d325ef5dcf0b1fc421430dd07949a1c33a937bd917dd061fa9f",
+      "ocr_text": "Cl O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
     },
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
-      "image": "Q20_fig2.png",
-      "sha256": "3d48db121ea6e3f870bef647e7dfd81b6c639d11b2ce00515450b3edcacb42d1",
-      "ocr_text": "C CHO",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
-      "image": "Q20_fig3.png",
-      "sha256": "bb1821bdff00a24d63a01a9337377d429cb649b1a454202d973018077f493a69",
-      "ocr_text": "CH 1,CH(OCH)CHO",
+      "image": "Q26_fig1.png",
+      "sha256": "7b841a5f0a9a175026e3459d95c3b69bcb3c97b7206b9d2113add0f5e706e9a2",
+      "ocr_text": "=",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3508,8 +3499,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "cd1046d0760bf5096ae227105efd01769e4dd012ed3584915a4211531cac3c7c",
-      "ocr_text": "CH. CH - CH - CH,CH 一 CH",
+      "sha256": "9e0ac80d82760f1c98824895d13e66e3fec454da0d851734fb185a9e977f3bd0",
+      "ocr_text": "CH - CH - CH - CH,CH CH O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3517,8 +3508,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q27_fig2.png",
-      "sha256": "89a7525fd096c97938ba6425839b32e37fe9d75f4c4c23e06323a54ba63679d9",
-      "ocr_text": "CH, 3",
+      "sha256": "34ace5d97c18363f96e15b06df081dbc2e7f9f8d5961579cbd5bea0b284ffada",
+      "ocr_text": "CH,-C-CH-CH,-CH,COOH O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3526,8 +3517,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q27_fig3.png",
-      "sha256": "fe7498324100ebcc07ef8864a83249ed25f6623b5041f457418a966b114815eb",
-      "ocr_text": "CH,-C-CH,-CH,-CH,COOH",
+      "sha256": "17d44ffde6e4094a8bbd40e2ce517d797304900cc7cebd2ba992da0b0c8344bd",
+      "ocr_text": "CH2 CH2 Br CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3535,8 +3526,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q27_fig4.png",
-      "sha256": "f480362e2e66a00e0503f71a8a8c12c23c12100fdfbf524f5cfbc4d70c5fda31",
-      "ocr_text": "CH CH,-CH,-C-CH,-CHCH Br CH",
+      "sha256": "972fb4f24276817ced722ec8e5f95303685bcbae242b065c5241e54172232fe9",
+      "ocr_text": "CH CH,-CH,-C-CH,-CHCH, Br CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3580,17 +3571,17 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q3_fig1.png",
-      "sha256": "d1d0894436f21d4b7b347430c4b07c77ae43906c7e1b5cad99203e3fc8d941ae",
-      "ocr_text": "CH3 CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "65b0e7a722738b7769b82dc6815d45b4529b251c188f8cb21157685c74be79a4",
+      "ocr_text": "(a) (b) CH (c) CH (d)",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.10 Q3: (a)–(d) are printed labels for naphthalene, biphenyl, toluene and diphenylmethane in the stem. The answer options are text-only codes below the diagram.",
       "requires_review": false
     },
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q4_fig1.png",
-      "sha256": "d87d6c53b111ff6fbaa2315bb89b9899c0596018004f2f1f57181ed6676532a3",
-      "ocr_text": "CH,-CH, CH,-C-CH(CH)2",
+      "sha256": "c52e70be70753c552c64288900077a67924013a16ded51e5d0368c47e81c0bd8",
+      "ocr_text": "CH,-CH, CH,-C-CH(CH)2 CH,- CH,-CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3607,8 +3598,8 @@
     {
       "archive": "chemistry-classification-and-nomenclature-ex3-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "74baefc1ad8ffc20fce26738edb5b099e310e7a0a197ee2745c4fb4b2b2a0618",
-      "ocr_text": "H(HO)-H-(HO)--H",
+      "sha256": "fea38be66082660ab2aeaddce3e3c979582e755b18903478174c1db72fa05239",
+      "ocr_text": "H--(\"HO)-HO-\"(\"HO)--H O H-C=O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3620,6 +3611,15 @@
       "ocr_text": "CH—O-C-CH,—COOH O",
       "automated_flag": false,
       "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-coordination-compounds-ex1-figures.zip",
+      "image": "Q69_fig1.png",
+      "sha256": "4f6841bb5b87325ebc2e71201f989c4628507b86aad0d4360e2cc315c57ae590",
+      "ocr_text": "A A B M B A A",
+      "automated_flag": false,
+      "reviewed_exception": "PDF p.6 Q69: complete source-cropped octahedral A/B/M ligand-placement diagram. A and B are ligand labels within the stem, not answer choices.",
       "requires_review": false
     },
     {
@@ -3670,10 +3670,19 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q13_fig1.png",
-      "sha256": "709ff6573c4b583d8e808e667f06d4fb9d49372b3212a9aa824b3f005086e7ad",
-      "ocr_text": "CH3-C-X, CH3-CH-X, CH-CH2-X, CH-X",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "dba94f282c98a400ae5e2df962e44882bd2e721793e66803b7b7595e96ddcd38",
+      "ocr_text": "CH3 CH-C-X, CH3-CH-X, CH3-CH2-X, CH-X CH3 CH3 (a) (b) (c) (d)",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.2 Q13: (a)–(d) label four complete tertiary, secondary, primary and methyl halide stem compounds; the separate (1)–(4) ordering answers are outside the crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q14_fig1.png",
+      "sha256": "24d316f6ca168ce1be8e0e1ba94dc980c576e97fc29723d7e2fb58794addf2cd",
+      "ocr_text": "CH,MgBr CH=CH A (gas) B, + B ← CH3-I C. Cis : ←",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.3 Q14: full printed two-arrow CH≡CH/CH3MgBr and CH3–I reaction, with A (gas), B and C labels. These are question intermediates, not answer-choice text.",
       "requires_review": false
     },
     {
@@ -3778,8 +3787,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q21_fig1.png",
-      "sha256": "494829341aac8f2c52a5677dd6be75905a734162e28e2d4b526e191f38ec2a30",
-      "ocr_text": "Br Br",
+      "sha256": "e1102d185e0fb2ba57ba51169db155defd00a5a093dbe90f6a33fe3ba471b39a",
+      "ocr_text": "Br Zn(dust) △ Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3787,8 +3796,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q21_fig2.png",
-      "sha256": "04715b9469164015cc53e431b3147c11ce3c470ad67e6870e563fbdabc03fbb1",
-      "ocr_text": " Zn(dust) △",
+      "sha256": "0bc1b27e8f8a6c9ecb5b56ebc9b0b5145e5a55cd69c89cd2a2820f12211d7bec",
+      "ocr_text": "Nal CH,CH,CH,Br CH,CH,CH,I dry Acetone",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3796,8 +3805,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q21_fig3.png",
-      "sha256": "078df0c5cd0b3478768b6b4df56aa776c0cea80a8186072cca8605b6bfbb1074",
-      "ocr_text": "Zn (dust) CH,CHCHCH3",
+      "sha256": "172b0eddc014ae8fd2a4500851449926f06f46b66d1df0085bea581bd34ff0b3",
+      "ocr_text": "Zn (dust) CH,CHCHCH3 CH;CH=CHCH3 △ Br Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3805,17 +3814,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q21_fig4.png",
-      "sha256": "51fe5eb130e0c887ef1fb2e4593a1912580e4bde33f7996036249acf6f636af9",
-      "ocr_text": "CH;( CH= CHCH =",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
-      "image": "Q21_fig5.png",
-      "sha256": "e92216ca8eacb0ed317642941fa7774b58d0f3fa2e4dbc49b313abc2b0733b99",
-      "ocr_text": "(i) NaNH,(excess) CH,CH,CHCl2 (i) H+",
+      "sha256": "ca983da29346e0f6d5697d5d57049505765fdf111bc0e42462019e83cbb28b3d",
+      "ocr_text": "(i) NaNH,(excess) CH,CH,CHCI, CH,C=CH (i) H+",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3823,8 +3823,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q22_fig1.png",
-      "sha256": "daf30a944ce11cf9d6bbff33785d8fc65beb80fa869fcf2c3bcc8bb58c57d1f7",
-      "ocr_text": "CH;CH-CI CH3",
+      "sha256": "452a22153835a5bfab14f269fd72f8c7b53997dc6e085a6571c022db8fac5c25",
+      "ocr_text": "CH,CH-Cl CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3832,8 +3832,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q22_fig2.png",
-      "sha256": "893cf19d2f7c19a05d50b1ec8f6efadc0f87c1457cc5a5a643d3045943966be5",
-      "ocr_text": "CH3 O -Cl",
+      "sha256": "ad542b235827a979b7ba97d7bce2c13124ef35a74d66379e46b05be125df7786",
+      "ocr_text": "-CH2-C1",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3841,8 +3841,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q22_fig3.png",
-      "sha256": "1062f8aa0c8a14a43bf0d9b00acd0a911a266a656bd5066c55e8d24ab3d661a1",
-      "ocr_text": "-CH2-C1",
+      "sha256": "ac5e0c99428e2da08e8918322f664499e4fb7efda0be67f37e13ec442d468bff",
+      "ocr_text": "O C1",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3886,8 +3886,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "c9e4c0d10c12057e0ee61fe46900401397e62225b037576363a1b5dbb827770e",
-      "ocr_text": "NO2 2 NO2 2",
+      "sha256": "9323981305b96ed3ad1c61d03fe9108c868970d5ac68d0ec91474bffd1faad92",
+      "ocr_text": "Cl OH (i) NaOH, 280 K (i) H+",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3895,8 +3895,26 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q28_fig2.png",
-      "sha256": "c50c50345286bdae72b5f3bd7fd0e23a2fffb32051bef225c95105d05642b507",
-      "ocr_text": "O2N NO2 Warm H2O NO2",
+      "sha256": "ff36192c6c87f65b8b5a58b09a4ed28f336942d9531f180d84d760e8f00ddaed",
+      "ocr_text": "Cl OH (i) NaOH,443 K (i) H+ NO2 NO2",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q28_fig3.png",
+      "sha256": "c694b1d952ed5df7ae0f248b05d4a0aa40d8efbb50d351a997590b1b87fedc01",
+      "ocr_text": "Cl OH NO2 NO2 (i) NaOH, 358 K (i H+ NO2 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q28 choice (3) complete 2,4-dinitrochlorobenzene to dinitrophenol reaction with (i) NaOH 358 K and (ii) H+; OCR confuses the second Roman numeral, not an answer marker.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q28_fig4.png",
+      "sha256": "27c45e67939148f5f8c8551d18e2e10f501e9f6ad33179283075231cdae9eb9a",
+      "ocr_text": "Cl HO NO2 O2N- O2N NO2 Warm H2O NO2 NO2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3940,8 +3958,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q30_fig1.png",
-      "sha256": "6b3983ab129193c4134d5d5979bbbd68495af45005a4acc5d162a34c53119aec",
-      "ocr_text": "conc. HNO 3 conc. H,SO",
+      "sha256": "c5a2c11e2f12692bc45a6b8cadcdae813b1b46d1e1a0fb3df51c14fa63bf717e",
+      "ocr_text": "Cl Cl conc. HNO 3 conc. H2SO NO 2 (major)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3949,8 +3967,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q30_fig2.png",
-      "sha256": "bf0918c41f140d2fd01a168d1324c914689006b732af0192631782f51502631a",
-      "ocr_text": "Anhyd.  . AICl, CH;CI- +",
+      "sha256": "010665e54a0db0f6ef7819a6e21f9205e26f35bb724d6e8627a5fb492d03c33e",
+      "ocr_text": "Cl Cl Anhyd. AlCl3 CH,C1 + CH3 (maior)",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q30_fig3.png",
+      "sha256": "558e6fb2f0069f44da9260602c92ed4f1a0842e81879cae2d1068560730695ce",
+      "ocr_text": "Cl Cl Anhyd. AICl3 CH,COCI + COCH (major)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -3958,8 +3985,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
       "image": "Q31_fig1.png",
-      "sha256": "0f6c95dce30d2b12ac7cd9f18b73907c898a81cae88ce0a2ada9e67626410c06",
-      "ocr_text": "Fittig reaction",
+      "sha256": "7aae3a8b9804a0a89361983238653face80c1367a63f880e305971ac1c53f239",
+      "ocr_text": "X R wurtz-fittig Na + R-X + + NaX reaction",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex1-figures.zip",
+      "image": "Q31_fig2.png",
+      "sha256": "0593d18e88976cfc18ab95d81331ead5745d7ee80e5718554bfc80e2297dd1bc",
+      "ocr_text": "X Fittig reaction 2 +2Na- 2NaX +",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4011,27 +4047,18 @@
     },
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
+      "image": "Q15_fig1.png",
+      "sha256": "76bcc80e70db5265191154ade44154a156cd99fb92430bba54a739a9c709b7e2",
+      "ocr_text": "(A) R -X + HCN → (B) R -X + AgCN → (C) R -X + KCN → H2O (D) R -X + NaCN C2H5OH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.8 Q15: (A)–(D) are the four reactant/reagent cases named in the question stem; their answer choices are separate numbered combinations below the crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q16_fig1.png",
-      "sha256": "39012d69b1887e32d8459cab0f5edf749ac6e7d9b3b7183d69037448062f7cdd",
-      "ocr_text": "I",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q16_fig2.png",
-      "sha256": "c0386d5a4d27e8539c5062b375fab39b5793e688c2633a80d705f9112d06f73f",
-      "ocr_text": "一 I",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q16_fig3.png",
-      "sha256": "9269b80581ab0c6ca8e1e8b5abc480098d29c485a22e329293896eb73e1ad283",
-      "ocr_text": "I",
+      "sha256": "7471c1d47040c4dec2288dd8b64599e22fe5be7ac66985dde5ad553251885b50",
+      "ocr_text": "(i) (i) I (i) I",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4039,8 +4066,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "fbd50ed5c5134971c6208f7974eb2a36e748b4751a13812f14b548e8557abc7f",
-      "ocr_text": "dry Br- - Cl +Mg ether [1.0 moll [1.0 moll",
+      "sha256": "fa253ba78fcea0d0af1f85c0bb533da9b4527836642635f349a0965f3da1792c",
+      "ocr_text": "D2O>X dry Br- -Cl +Mg Intermediate ether [1.0 moll [1.0 moll",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4048,8 +4075,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q17_fig2.png",
-      "sha256": "1044abdbbccfb213b2bd6942305ddbbea6e5938f9786cd57a2b3eb1d787cd352",
-      "ocr_text": "Cl— ID",
+      "sha256": "f8c88262572713bdbd7a1ef79790d96ad74f7d11530ae76c07bddbe48cec54a9",
+      "ocr_text": "C1— ID",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4057,8 +4084,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q17_fig3.png",
-      "sha256": "3eb6e4006925afe78d577b0c3b133484e2dc598575785005db821957f4380f1e",
-      "ocr_text": "DO- IOD",
+      "sha256": "96e8125b6a88ee5891d1bee82ffb9166e91402abb2a985eccd27b3acb1c30727",
+      "ocr_text": "DO- 1OD",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4066,7 +4093,7 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q17_fig4.png",
-      "sha256": "2e0eaf8ff33075be45a7638b5bb96cf5b153c12ba281ecec68f87cfce8abefc9",
+      "sha256": "53c48dd1b855f20e8da296b9ba25749912a9971b3874c8e44ce5c09c385e5f8b",
       "ocr_text": "D- ID",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -4075,7 +4102,7 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q17_fig5.png",
-      "sha256": "a7aab403b341ebdbc0f8ee0e310bd12f297a8791f328956df3bb1597ba117a06",
+      "sha256": "9949f4dcf60ce71b54d6a3c7cdfd4a7e45be131a7e2ffa23d9fcf95b396d452e",
       "ocr_text": "D- -Br",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -4101,9 +4128,27 @@
     },
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
+      "image": "Q1_fig3.png",
+      "sha256": "2e5a9cdc598d45bc293eb7c5b49440c56b9713fcdfc3002b2771856f23c548b5",
+      "ocr_text": "CH3 C -Cl H C2H5",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
+      "image": "Q2_fig1.png",
+      "sha256": "134eefd10deca2f0ac8e7e1deb9df53d1adf8e1bf2e1f47248ed628ea8c9e228",
+      "ocr_text": "CH,CH,CH=CH, HBr/H2O2 → Y _C2HsONa Z",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q3_fig1.png",
-      "sha256": "b6f4693e525abe9230ae60c50c98c17a356a9e3a1ee9ab26c0d77c977e2f4d25",
-      "ocr_text": "H( C C- C- C1 ↑ C T",
+      "sha256": "4ee0cbe84747824b870348a88ac4fbce6715765e0c24e0ede2f49e0895b46168",
+      "ocr_text": "H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4111,8 +4156,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q3_fig2.png",
-      "sha256": "5dc4213200f2964b2190c25a525cd5a3091fe5373d797be30978408a839ae245",
-      "ocr_text": "H C W C- C1 C: C =",
+      "sha256": "9cade6c4189bcd91831c2769c23bd1777b3303d01b629eb1e5edd592e47a0bdc",
+      "ocr_text": "H H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4120,8 +4165,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q3_fig3.png",
-      "sha256": "f2e656e0c259dbbf5d8f313d8978621d052a961e494c11460d803310ee3aecd7",
-      "ocr_text": "H( ,C W C 2 C: C C1 ↑1 二",
+      "sha256": "e6b3d9ff54e79074a24151b731aec99c58beaab47b14d85b552c213a0cb6f49b",
+      "ocr_text": "H H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4129,8 +4174,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q3_fig4.png",
-      "sha256": "368deffbf0fe2287e7303250a01f911243eb3a8855683c41606cef76d58be6b7",
-      "ocr_text": "H C C: C- -C- Ci √1 =",
+      "sha256": "5b9c150152fb2477a53466978daa1b8ddb3d6d454d5e952dfc785cfe21f18710",
+      "ocr_text": "H H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4138,53 +4183,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q6_fig1.png",
-      "sha256": "c82a45cbfce354adb2d9f02cd6c4f93112676c4cfaf7bec7dbd6bd3d9226fb67",
-      "ocr_text": "HC CH3 +KOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q6_fig2.png",
-      "sha256": "f6c85e09b4aa112614192bf61f3b75431144e68a72f5bbd1b5631b5e015212a2",
-      "ocr_text": "CH3 + KBr",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q6_fig3.png",
-      "sha256": "d4d7e093b8c7fc10ee36e2c432355059c5f23d3c77d54d102bf3eb309c78431f",
-      "ocr_text": "Br ← Br",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q6_fig4.png",
-      "sha256": "d381dbf071963284016d299b0c17743539348b10e72cde5c846a71fd5396b2d1",
-      "ocr_text": "Br2 +",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q6_fig5.png",
-      "sha256": "46741569b6d2658b04b38bbdb5df4149dcee5366e617e3b2cd85fb9fdf37392d",
-      "ocr_text": "Br 2 + ←",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "962e967664a2d0d243af10e860d04e2e4bb3791c99b22a1dab00bfc327921b14",
+      "ocr_text": "(a) CH,CH,CH,Br + KOH → CH,CH=CH,+KBr + H,O HC CH3 HC CH3 (b) +KOH + KBr Br OH B1 (c) + Br2 Br",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q6: (a) elimination, (b) substitution and (c) addition are three labelled reaction schemes in the question stem, not printed answer markers; all reactants and products were inspected.",
       "requires_review": false
     },
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "a1a753ad13a54d8b1af3bcd772fd5bdd76e5b6e242aff07eda3c7f79f8f23017",
-      "ocr_text": "OCH3 Br",
+      "sha256": "9b9cb420e0238e738912b2c08e69f00db17cd34ed848a6b2acc8bcfa68512d8e",
+      "ocr_text": "OCH3 NaNH2 →A Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4192,7 +4201,7 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q8_fig2.png",
-      "sha256": "b9de173adb5d831aafdbcf6c8b7229f70899892c92b93f4c747a6ff689ed9293",
+      "sha256": "d327e87302699aaf8b3eb94f78a153969ec17dfafc441582cadf811ff8218192",
       "ocr_text": "OCH3 NH2",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -4201,7 +4210,7 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q8_fig3.png",
-      "sha256": "deffe765caa27e5b5c621156388dd5313aa6982d7b73110b88b7888326815af4",
+      "sha256": "975ced52c6e65c8f696527e215b778bfed9e76233359872b1b331430fc109b72",
       "ocr_text": "OCH3 Br",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -4210,7 +4219,7 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q8_fig4.png",
-      "sha256": "3888f40e41bc8eb057f6e662426f67d7b9eb5a401132ed030cab3843b18fd6c9",
+      "sha256": "191e81177ca308fc86a4bfc30edfa6f346ecdc5b5a5d1eeb0fba211047b9ba19",
       "ocr_text": "OCH3",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -4219,8 +4228,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q8_fig5.png",
-      "sha256": "652813d297d40c8a0506a9e5c4544439af6da1abf3005d54f16e022130393c36",
-      "ocr_text": "OCH3 NH2",
+      "sha256": "90772a658ed392859f544c3ec9a4e4d96c041acc384364b918d5e1054a069255",
+      "ocr_text": "OCH3 NH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4228,8 +4237,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q9_fig1.png",
-      "sha256": "0ce71e9d3a27a689bce72599fb6c96c617003e72908eb89c9f51ca269b042eaa",
-      "ocr_text": "aq. NaOH -Cl CH3",
+      "sha256": "8252f7e6eef15a0dad79a70aeffb6a65c56d43902f61625d6906ff30a68533a4",
+      "ocr_text": "aq. NaOH 一 -Cl ONa CH3 CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4237,8 +4246,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q9_fig2.png",
-      "sha256": "dc7cbe150e532b1bc168a9aec83ee80383c761971596bd0e1d8937b42bda7ea2",
-      "ocr_text": "aq. NaOH ONa",
+      "sha256": "584d3991e586ba8806645d3a3036b55b7fd3a10c8aa85a013c90b2cef5cc8c99",
+      "ocr_text": "aq. NaOH H,C-CH,-Cl >H,C-CH,-OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4246,8 +4255,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q9_fig3.png",
-      "sha256": "647755c66d89954d2f2bc3f6f4682ad016ee2b1fcd79cd8f129a4220ce298d8a",
-      "ocr_text": "C1",
+      "sha256": "e98b9975ff8d0170f4449d8b9f1cf15eca99447bf3330299954335785714ec9b",
+      "ocr_text": "HC=CH-CH,CI aq. NaOH  H,C=CH-CH,OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4255,17 +4264,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
       "image": "Q9_fig4.png",
-      "sha256": "4edd5c2c5fdf5d5de380bd3b5a16d2b6a5df2756791a8f968c9ff12dbf245b78",
-      "ocr_text": "aq. NaOH 1 CH2OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex2-figures.zip",
-      "image": "Q9_fig5.png",
-      "sha256": "110e7978904769001fd96b3efe68c3cd64cdd13f70c5950e2cb8ebdd9af4d872",
-      "ocr_text": "= -CH2CI-",
+      "sha256": "b29d882f84c6cd0a6c0d896c5e5ee78e6610f1069bb523e9f7facadae3cf05b7",
+      "ocr_text": "aq. NaOH -CH2CI- 1 CH,OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4327,8 +4327,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q14_fig1.png",
-      "sha256": "5a7c5a6565016b7661a85611794e2c3ccc7e62d7cf71895d3f00e390d5933fa9",
-      "ocr_text": "CH2-Br Br >",
+      "sha256": "86ea72025554789ddc2334f1340b462811579d08c3a1c7dd5c39ea60957cb12c",
+      "ocr_text": " CH2-Br>  V 人 Br Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4336,8 +4336,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q14_fig2.png",
-      "sha256": "f900ed4cac91bbaa90302da370f0593dd81be689b43c1f7b01e29a8e7e114a1e",
-      "ocr_text": "Br Br CH2-Br Br",
+      "sha256": "8dea54871094ce3705036e7b51dbad8daf444ccba52ff190d7fc8ca89f878ed4",
+      "ocr_text": "大 Br ^\\ CH2-Br 一 Br Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4345,8 +4345,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q14_fig3.png",
-      "sha256": "d556b10acc5e0f2182766c303b76dfefb12309b9ab1e3e71d0fd38d2179eee73",
-      "ocr_text": "Br Br Br",
+      "sha256": "13a35c9662a9a699e44b8c45b9590a515354851ca0d773f0333a043f0ea2e235",
+      "ocr_text": "- CH2-Br Br Br Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4354,8 +4354,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q14_fig4.png",
-      "sha256": "94fcf234292ef76f0381943da6a5df894f9532bde54ec03a7e026920efaa4b3b",
-      "ocr_text": "Br CH2-Br Br",
+      "sha256": "48b1a58162833910ebbd8a347238bf66dc3d711675512b41527b4a15f5d03391",
+      "ocr_text": "V CH2-Br > Br Br",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4390,8 +4390,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "88681138466adf4aa028aa0d5e88877de342f8ca9a7c80b7e9939d056c60f1b3",
-      "ocr_text": "C C-Br HO HO- → C",
+      "sha256": "78b4a412817fc093ac5f8186cacd30e9db4d28933a81afa78c564c1719dbc270",
+      "ocr_text": "CH;(CH)5  H H (CH,)CH, >C-Br _OH> HO-C H,C CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4399,35 +4399,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q21_fig1.png",
-      "sha256": "82b9c000e7f0418a0a7c2e156124d2880cb80562f961fa4cdc089c8bab60e557",
-      "ocr_text": "CH-CH-CH,CI CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q21_fig2.png",
-      "sha256": "59fc9d89db4dfdfe47bfaa70b559becd9ea3b1e08f92ef9fc1a04ebb337b358e",
-      "ocr_text": "CH-CH-CH,-OH CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q24_fig1.png",
-      "sha256": "ae9f2677b105a0b4a1b87bf7ef4f66063eef584973acb1114de63ecd6b7dd987",
-      "ocr_text": "CH3 CH-C-CH,Br CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q24_fig2.png",
-      "sha256": "0a9ef6c2bfb5a5f6b286e392a32d6d85984398b4683808fa67c4a5ed17a78d05",
-      "ocr_text": "CH3 CH-CH-CH,Br",
+      "sha256": "1435639375bced6b4fc938099ea76ef4de167f351b21844fc0fe94c76a89c967",
+      "ocr_text": "3 2 L CH,-CH-CH,CI aq. KOH CH,-CH-CH,-OH CH CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4435,8 +4408,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q25_fig1.png",
-      "sha256": "649a5cea0a0f4f5b57575325d2099f18b623ad70ca06c378c11aba7213fd0584",
-      "ocr_text": "CI- -CH- CCl3",
+      "sha256": "7445f71f8c113c530d9f13a110a5b53da4026f24e5d9beb49daf3a263c9d6c6e",
+      "ocr_text": "Di@IHi@ID CCl3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4444,8 +4417,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q25_fig2.png",
-      "sha256": "c8405896034b1c889cbcfe8be6d244fe25b15b13fd2618e11f376bc16a8cb744",
-      "ocr_text": "-C1 CCl3",
+      "sha256": "18135499823318d065d0c873e96b7f85ba3572ce01c089e63ff28a37c89902fb",
+      "ocr_text": "al α0--0-α CH2CI",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4453,8 +4426,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q25_fig3.png",
-      "sha256": "f61aef5d4a1b69afc9b0094064ac5f86637f6c442986877c73fd83507ecbc3ab",
-      "ocr_text": "iD ci①Y C",
+      "sha256": "4f27a1733c068e7e1bc46cc56980c7d3a10449de46d5d5b253783148ec1a243d",
+      "ocr_text": "Cl αi@@α H",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4462,53 +4435,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q25_fig4.png",
-      "sha256": "b13d189be14520663113b3d97e6404073bcd32ddae1e6cbd2b698717dda02e95",
-      "ocr_text": "al",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q25_fig5.png",
-      "sha256": "5450f0c91ffbb7859473b2a41d8b324738c9a72efd6870740c248a348b0cdfd8",
-      "ocr_text": "C1",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q25_fig6.png",
-      "sha256": "72d94bb44a158cbb0dbc6c234cc0f608366cbc15018bedc147d48d1e2117bfb7",
-      "ocr_text": "C c-c C",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q25_fig7.png",
-      "sha256": "b7b36d02c54b6f5c3ba10d9eb20bb39c2e40c5daaf32fa42b777cd589c0dc320",
-      "ocr_text": "c@c",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q25_fig8.png",
-      "sha256": "94e9e11daf2524b57b06e7a5fb188b89a28370e6e1d4809a9cff6373ed72ab92",
-      "ocr_text": "OH α-@-c Cl",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q25_fig9.png",
-      "sha256": "9a3aa740c60480bfe6c094789b79ebc6e44ffe99f107f751ad68f40f2b3d0c8c",
-      "ocr_text": "OH -@-c Cl",
+      "sha256": "d06c1c192c75c3533f2afa80add44bdafea0160c0e041911b16ed13c905b7212",
+      "ocr_text": "OH α-@-@-a Cl",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4516,17 +4444,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q29_fig1.png",
-      "sha256": "3bb28f3298ee8ec9f67663f0e28e2511dba173fb759831fb574585a2b9b12486",
-      "ocr_text": "X NO2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q29_fig2.png",
-      "sha256": "5ee8aed9e13fee9f44a3d5d737fa77023aa8aca1415e5bbf001efc1c027b1013",
-      "ocr_text": "X",
+      "sha256": "9f53a1ac284e2d5fedfca6a8e604b08d5af2c922fe58191807b56c53780d4cce",
+      "ocr_text": "X NO2 X O NO2 (I) (II) (CH);C-X (CH),CH-X (III) (IV)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4534,26 +4453,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "04180e4a6e1af577bcdf0f332f129ffed329d6cd8d467af0853bf47d1bac5484",
-      "ocr_text": "Br",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q2_fig2.png",
-      "sha256": "91829acc6755c5328b842a659ab5e8107d7e93d1cd13af1c909dfc3467f604b0",
-      "ocr_text": "Br",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
-      "image": "Q2_fig3.png",
-      "sha256": "04441b71fe70239082756a61015ee0aecf9da3dbb706f201e33eb22ed58a7db0",
-      "ocr_text": "Br",
+      "sha256": "3a2f814fe29adeab00f1d54309eaebd3ed305ac6fff6be4ca71f980c5f997029",
+      "ocr_text": "Br Br (i) (i) Br Br (iii) (iv)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4561,8 +4462,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q30_fig1.png",
-      "sha256": "f790a47dcd51a1c9cce12581101a9fce444591293bc646dd052742fe2c39cdbb",
-      "ocr_text": "C1 =",
+      "sha256": "462493081d81d0051923692f6c74ba087c5e2bcdbc4590f3d586766f89d0d168",
+      "ocr_text": "Cl =",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4570,8 +4471,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q30_fig2.png",
-      "sha256": "f67b1a764e3d18e491d071defd4aac354b01a762aac5add445b00ccfeef000dc",
-      "ocr_text": "Cl- NO2",
+      "sha256": "49c4d0391000dd81e3152fa7f1bb5db30eb61f189129b2a30bb61828c623ef4c",
+      "ocr_text": "Cl- / NO2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4579,8 +4480,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q30_fig3.png",
-      "sha256": "8f6d9e0b742d00a383ff73a7e0ad469a2e66a99572d16e2e1e73c810a09afd66",
-      "ocr_text": "Cl",
+      "sha256": "6ff1ec897d7f8d80c4d914804fb2220540ca48cbbc4b0ae050b944789339eb21",
+      "ocr_text": "Cl CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4588,8 +4489,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q30_fig4.png",
-      "sha256": "704fcf1884deab0a177d844fbd3ac10d42e414044a9719daf5b1643320dd560f",
-      "ocr_text": "C1",
+      "sha256": "87c92247fd38428b17f87d03124fadbf2d000b562b89149b5c2aef6506357bd4",
+      "ocr_text": "Cl OCH3",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "7465d5096fc3c0f070ba7d59bd97aedf2d4eb3f833487fd4064341d069141288",
+      "ocr_text": "(i) (CH),CH-CH,Br C2H5OH (CH)CH-CH,OC,H, + HBr (i(CH)CH-CH,Br C2H5O- (CH),CH-CH,OC,H, + Br-",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4597,8 +4507,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q4_fig1.png",
-      "sha256": "cec56673d45f121248d4c5a6b4ccf58753932222d2fc4ee82ab58fdbcc89ffd3",
-      "ocr_text": "CH CH-( CH,C ,OH",
+      "sha256": "77939d1df0d4e3a95e47090a1bdca290cff8f1a47c2b9fadb194eb1278094612",
+      "ocr_text": "CH,-CH-CH,OH and CH,CH,MgBr CH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4606,8 +4516,8 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q4_fig2.png",
-      "sha256": "a8508ed151e57a2a1a10e6fef6337a1475fd8c60bebff6ae72852505c12b89dc",
-      "ocr_text": "CH3 CH-CH-CH2-CH2-CH3 CH3",
+      "sha256": "1c036e07ecb1a03f61d70c41e748cff3010ea9c6d5c0141db2ffc25f03268811",
+      "ocr_text": "CH-CH-CH2--( CH2-CH3 and Mg (OH) Br - CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4615,8 +4525,17 @@
     {
       "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
       "image": "Q4_fig3.png",
-      "sha256": "cc776e4a4b0e789fdbc4fb59f74294da9fafd866245c01879df6e86390e91031",
-      "ocr_text": "CH3 CH-CH-CH3 CH3",
+      "sha256": "9c27f3dce5b25011e14af0b41986640abc456df96f36c621aa3c3cba4a60f8d4",
+      "ocr_text": "CH-CH-CH,( CH,=CH, and Mg(OH)Br CH3",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-haloalkanes-and-haloarenes-ex3-figures.zip",
+      "image": "Q4_fig4.png",
+      "sha256": "f1d26acbbd4fb1cca87f8e54e646f5ba828fa883a16e60646107143629ce2168",
+      "ocr_text": "CH-CH-CH3 and CH,CH,OMgBr CH3",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4655,6 +4574,42 @@
       "ocr_text": "List-I List-II (a) 4.48 litres of (i) 0.2 moles O, at STP (b) 12.022 x1022 (ii 12.044 x1023 molecules molecules of H,O (c) 96 g of O, (ii) 6.4 g (d) 88 g of CO, (iv) 67.2 litres at STP (Given : Molar volume of a gas at STP=22.4 L) Choose the correct answer from the options given below :",
       "automated_flag": true,
       "reviewed_exception": "Previously PDF-checked stem diagram or matching columns: the OCR labels and codes are integral to the printed panel, not adjacent answer text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q24_fig1.png",
+      "sha256": "a4069fa372695c95fb21132e9fafaf748ece9d22e21db979765df45f9f59abdd",
+      "ocr_text": "List-I List-II (Compounds) (Molecular formula) (a) Borax NaBO (b) Kernite (i) Na,B4O7.4H,O (c) Orthoboric (iii) H,BO acid (d) Borax bead (iv) Na,B4O,.10H,O",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.9 Q24: source-compared full matching table. (a)–(d) are compound labels, (i)–(iv) are formula labels; four separate code answers are below the crop.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q28_fig1.png",
+      "sha256": "38c3667b0c0e56629e1be4d2e1a6d7bc43d0bcccfd8020de8ef78cebe8a27796",
+      "ocr_text": "List-I List-II A. Coke 1. Carbon atoms are sp? hybridised B.Diamond I1. Used as a dry lubricant C. F Fullerene ll. Used as a reducing agent D.Graphite IV. Cage like molecules",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.9 Q28: source-compared carbon allotrope/properties table. A–D and I–IV are matching labels inside the stem, not answer-card markers.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex2-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "1b72352ed26298d27208048edfca186c7ef6aed73cea76bd8364e1580da71704",
+      "ocr_text": "List-I List-II (Oxoacids of (Bonds) Sulphur) A. Peroxodisul- 1. Two S-OH, Four S=O, phuric acid One S-O-S B. Sulphuric acid II. Two S-OH, One S=O C. Pyrosulphuric III.Two S-OH, Four S=O, acid One S-O-O-S D. Sulphurous acid IV. Two S-OH, Two S=O",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.10 Q31: source-compared complete sulphur oxoacid/bond-count matching columns; A–D and I–IV are printed table labels, not answer markers.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-p-block-ex3-figures.zip",
+      "image": "Q15_fig1.png",
+      "sha256": "417046c0d17ae9dc583cbb5cf39589585185353f46087fb2d9cad23f25a4160e",
+      "ocr_text": "803K RedP -X sealed tube 573K White P Y Inert atmosphere (for many days)",
+      "automated_flag": true,
+      "reviewed_exception": "PDF p.12 Q15: source-compared phosphorus transformations at 803 K and 573 K. Red P, white P, X/Y and arrow conditions are diagram labels, not answers.",
       "requires_review": false
     },
     {
@@ -4749,15 +4704,6 @@
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q18_fig1.png",
-      "sha256": "78da5d820e9fabd057891923db53ad7ad9a5e3bbe4d4c37151b66e22ee86074e",
-      "ocr_text": "CH; CH-C -COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q21_fig1.png",
       "sha256": "6e68bbeaddfca2b1c79c41a738286dbc65405924594cb91be95e4c9935729da2",
       "ocr_text": "CH2 O Cl",
@@ -4795,8 +4741,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q22_fig1.png",
-      "sha256": "0c5b020f57904392e58fab3854eb33201e615f9b594da4be65301b237ea4b773",
-      "ocr_text": "-OH -CO,H",
+      "sha256": "dab0e75a992bca4184d70f7b81b0415b3577eb1623a664fca9d5603d52a33553",
+      "ocr_text": "-OH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4804,8 +4750,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q22_fig2.png",
-      "sha256": "2afde9999022b65dc449f20f319739f2ac20042d1650576e4535acfa773250ee",
-      "ocr_text": "ICO,H O H,C- ICO,H",
+      "sha256": "4404f66a8fd10ddb5f4efb69622988e81ae0c56449333719ed19bcedcf5135a9",
+      "ocr_text": "-COH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4813,8 +4759,17 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q22_fig3.png",
-      "sha256": "bbaf99a2335e7e033025e19766c3fbd41a7ec13563059cbcf9d79bf32b839627",
-      "ocr_text": "H,C- C -CO,H O O,N- YCO,H",
+      "sha256": "a547b929758732582d337a33b0f8eed242caacee22250d6c111b7e90534fed4f",
+      "ocr_text": "H,C- -COH",
+      "automated_flag": false,
+      "reviewed_exception": null,
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q22_fig4.png",
+      "sha256": "97365ea53aa2e5e54488e2c18c795858540dbc165a949af2a1dbeeddf8e0bda2",
+      "ocr_text": "ON1 -COH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4858,35 +4813,44 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig1.png",
-      "sha256": "41262a3f6b63b9b77deaf177a022590af97f08026da2a5d9ac5232532cd9808b",
-      "ocr_text": "CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b29b39317475fcebb41f2713c7078b3a232d39f4e76123d3fae37afe3a7feab4",
+      "ocr_text": "-CH, (a) CHO→ O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig2.png",
-      "sha256": "da187f855784cd3e024772a7b2d9cdd2f717106ee824fd678eb09888faaf29ee",
-      "ocr_text": "CH2 CH,O-",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "50c451ce0017220890b239c50aea238b2626ecd84f007fd7338d3c872376f362",
+      "ocr_text": "O -CH, (b)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig3.png",
-      "sha256": "0437e8137d1754dcc7e534429c13ece857aad221539b4f590efb5533fc7d2738",
-      "ocr_text": "CH; CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "bf1d11f742b46f2aebf0c9089ca067fb583a032af85ff974af0ee65542927ec3",
+      "ocr_text": "CH— CH2 (c)  一",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q26_fig4.png",
+      "sha256": "733743c2b19d81dbfc7ff645b042848fc0923b197715db6d7a6ea2e609de5621",
+      "ocr_text": "CH3 CH2 (d)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "43ae784e53e54fc37b73ff291a3739cf0d80f84d66675f820fed56150e86f073",
-      "ocr_text": "NH. 2",
+      "sha256": "6acdf5926f43830a7d61caf99d797bc34f7609a45dfebb066046b65321882ec4",
+      "ocr_text": "NH, O (I)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4894,8 +4858,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig2.png",
-      "sha256": "d7078070d1b5ea5972f643d91edece78b500940f573aa7a71f1d0cf549ef7561",
-      "ocr_text": "NH 2",
+      "sha256": "e095a9193c653df7acaf4b57e11a7a7f54cbd1430c4a4b71fcb99161730612c5",
+      "ocr_text": "NH2 (II) NO 2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4903,8 +4867,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig3.png",
-      "sha256": "d7b3ab7395bb658cfca47fd218c710197992d8f6130bf66db34bc9637da6aa24",
-      "ocr_text": "NH. 2",
+      "sha256": "44c8e2fb305a2c13cccff954deeb8eed9c7deadc930ade0770b96fb50219e050",
+      "ocr_text": "NH, O (III) CHO",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4912,8 +4876,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig4.png",
-      "sha256": "f86f287cb76276cd71d3b473beb832e73d9e0acbbb5929d98260125d0eda21fe",
-      "ocr_text": "NH. 2",
+      "sha256": "696ae49622bb79419c578e49af3d79d5075733896261594444e5ae9b4d64614f",
+      "ocr_text": "NH2 (IV) CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4921,8 +4885,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "f0696b6d36813b24678976ca1a2e26cad0c9b0966981e8baa7f3c5e5ba315ae4",
-      "ocr_text": "CH,-CH, 2 2",
+      "sha256": "c93ff6b268b5786ac77c358cdfcffa920eb5ff81a80617ea8a6b6e378ba4f13e",
+      "ocr_text": "CH,-CH, O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4930,8 +4894,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig2.png",
-      "sha256": "6a703019ef06d040cc6a5cb7e596e70add0c9ff619e69674965e2b3da35c8212",
-      "ocr_text": "CH. 2",
+      "sha256": "63498a845c3fc13adfb4f7879d32d3eaf017a2b8348915cbb922e72113bc3a0b",
+      "ocr_text": "CH2 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4939,8 +4903,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig3.png",
-      "sha256": "70fe57d6bda477e9f0bd1704322d2ae84f60c21f8dc72c2029d2b5a841f30b04",
-      "ocr_text": "CH. 2",
+      "sha256": "5f986633ce99603a34630d836c5b64adbc01d0286d94bfa89bed9f7bb4c39bc1",
+      "ocr_text": "CH, 3) OCH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4948,17 +4912,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig4.png",
-      "sha256": "7e002121488dd33533569c43649f4d35227fabf49fe3866631d901749454b094",
-      "ocr_text": "CH 2 OCH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q28_fig5.png",
-      "sha256": "48b052e3fc549b6b9dd4d5dacb829cb0f457b7a009d34626dba3776393e5ad14",
-      "ocr_text": "CH. 2",
+      "sha256": "696f2e58678c53e0d86ef25429c0e5ac4d37b09981756e857790a7807791decf",
+      "ocr_text": "CH2 4) NO 2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5001,9 +4956,18 @@
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "b49df49bbb97483cc2ea3dc3f5f0552acca6810d0db53a3d15c40584056fa695",
+      "ocr_text": "十 (1) CH,=CH-CH2 > CH,-CH-CH ④ (2) CH,= CH I< CH-CH2 (3) CH, -CH, -CH2 > CH -CH-CH (4) CH-CH2 > CH,O-CH,",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q31: four complete numbered stability comparisons are the question material; the choices refer to their row numbers. Source-compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig1.png",
-      "sha256": "b4a7adb242fbaaf924740e50cc51d8d533bf78671eed3fca03e0fc240943b034",
-      "ocr_text": "",
+      "sha256": "8821b11877ea4802a4fd2b0e1d2cb984195ce4ab84b267ea1935fdf16b1936cf",
+      "ocr_text": "一",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5011,8 +4975,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig2.png",
-      "sha256": "1205dc9203255905024947ecdd59c819bf73e33cadb4e16485651062f5094bf1",
-      "ocr_text": "",
+      "sha256": "f34a7a6148eba619c41b7796b6d30454d0a5fc67c8018a3052b8d2c910466fdd",
+      "ocr_text": "一",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5020,8 +4984,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig3.png",
-      "sha256": "10b23fcafeb0dc8143ea045ccd16461122b8176836f00a8a7a716ed3c08a02af",
-      "ocr_text": "",
+      "sha256": "f267923e638e1e8d457132d3f14a943c3872fb0e71448827a6819a8e33d86d12",
+      "ocr_text": "O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5029,16 +4993,7 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig4.png",
-      "sha256": "aa085fa5e6a9e7d58eb0eb0aa3f079e073a0d1e6cd7b7b436cc8af887241daff",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q34_fig5.png",
-      "sha256": "88b738f274e303b7649b91ef89baa81e8bab6eccff6b25503e9d38b4d8a43d92",
+      "sha256": "a9f5993618d4cc0578f19109eda86e5f0ac3b1ff98ac2b63be2429f9839f8b6a",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -5056,8 +5011,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q35_fig2.png",
-      "sha256": "36e7594a49413edf39c78e46fb047987621a2c516e21f1bede89757eec6d9c61",
-      "ocr_text": "",
+      "sha256": "8ce6a438b15b55658ee7c9e287be45ebd64f850e1ffb92f658bba51a1e468729",
+      "ocr_text": "I I",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5074,16 +5029,16 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q36_fig1.png",
-      "sha256": "07efa0368dd21f93878c935296485290562d73af0e640f8511d144cb0cf03dc0",
-      "ocr_text": "CH-C CH",
+      "sha256": "33d26b569dfb4d260757c3cd4191016bc9a1eb4418fa2023d0fca1cafd859f74",
+      "ocr_text": "CH !o O CH; CH, CH,; CH,-C (I) (II) CH3 (III)",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed p.5 Q36: (I)–(III) label the three complete carbanions in the question stem, not answer options; visually source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q37_fig1.png",
-      "sha256": "e67768042161570ea26a568450e7a8e0523e54489092a460b0fa53817d04f571",
+      "sha256": "c0d144d26c7457c34c7205ced72d8cba8e87c5c60114e19c92adfca0365bc6a9",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -5092,8 +5047,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q37_fig2.png",
-      "sha256": "f613f42021fc0ca2797e7a8321bf7379d61d9dbf76748bef417100cfd7b986d2",
-      "ocr_text": "S",
+      "sha256": "db8266270138890a4aee6f1c6b3fd27626a9536c20db1e14a95fca06ba16d111",
+      "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5101,8 +5056,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q37_fig3.png",
-      "sha256": "65cb179e07d7b15976c716b3e2591954bf76c61228099c97eef33a7de51e6715",
-      "ocr_text": "S",
+      "sha256": "53abd6a04196264b873eef45ba434471a14aa63ba3abef6279009493dfbd905e",
+      "ocr_text": "=",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -5110,19 +5065,10 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q37_fig4.png",
-      "sha256": "f3ff19a08ac930e7678172b377a7de16e9dc4fb39c23b810e0c959ef75a00664",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q37_fig5.png",
-      "sha256": "dcf596e41133905e49580e250f100ffa15476d410ca933425b777f80cd1724fb",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "5baa6e186d20cb8fb861c548af65a40f28af9e995a6f1d3269ddc2164b2e1a87",
+      "ocr_text": "(4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.5 Q37: complete cyclopentadienyl anion with original (4) choice label; intact negative charge and both double bonds were source-compared.",
       "requires_review": false
     },
     {
@@ -5155,19 +5101,28 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q41_fig1.png",
-      "sha256": "6e91049c3b1f64b58398c5c50e86cdcbd88e1d4fcd33f53f6bb208dc76f4331a",
-      "ocr_text": "-NH-CH -CH,-NH,",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "660329e6667993b295731d816983326ae3ca3800f5d4b1891c0dad405405f520",
+      "ocr_text": "-NH2 (1)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.5 Q41: complete aniline choice including its original printed option number; ring and all NH/methyl bonds were visually checked. No adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q41_fig2.png",
-      "sha256": "7ba7c6c510d2a4c5bcf47b003a3b230d39b1c8be426c249e8adbf2dd0118dc87",
-      "ocr_text": "-NH, -NH.",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b71b4bf3e13b1f706ccabb46f38e31de7f605ef0ed2e66d311fac1f523c5a35c",
+      "ocr_text": "-NH-CH, (2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.5 Q41: complete aniline choice including its original printed option number; ring and all NH/methyl bonds were visually checked. No adjacent question text.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q41_fig3.png",
+      "sha256": "2a007132a1169ce0386f03ca691220fa2ca3049598c2dd49fab03acf1fb71460",
+      "ocr_text": "O (3) -NH2 CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.5 Q41: complete aniline choice including its original printed option number; ring and all NH/methyl bonds were visually checked. No adjacent question text.",
       "requires_review": false
     },
     {
@@ -5182,163 +5137,109 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q45_fig1.png",
-      "sha256": "629d99e1907fb722dd88aafeeb9e4342232e5345112439e686fac3a4a63851c9",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "d6d6b7cef68e8c4f78b6925ea95af444ff192660857c9c6da2248a578465d46a",
+      "ocr_text": "OH (A) CH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q45: source-compared complete phenol with its (A)–(D) compound label; the separate acidity-order answers are text-only.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q45_fig2.png",
-      "sha256": "61094c360dd85d5db0cdbfe5a6aca4bf8aa2bd448086756e575b744e6c64cb2f",
-      "ocr_text": "OH Cl",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "1ee59657d562d02eb10f8c6caf551b007dbf54cb683da8ae00d99413021817c3",
+      "ocr_text": "OH (B) O Cl",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q45: source-compared complete phenol with its (A)–(D) compound label; the separate acidity-order answers are text-only.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q45_fig3.png",
-      "sha256": "814e7db4169256162ca42b37d62a58473d3ded813a32db9d3039af58519757b7",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "52590dbe7c475e48a44e809b09fdeac2512f08d04df7a15eedbe12c1b88c3d13",
+      "ocr_text": "OH (C) SO,H",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q45: source-compared complete phenol with its (A)–(D) compound label; the separate acidity-order answers are text-only.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q45_fig4.png",
-      "sha256": "8bf7cf68eac3a27b5d5a97efb905de248e160fb294d922333b8a49010e7e16ac",
-      "ocr_text": "OH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "32fafcfd12271682be5a15d3dd80226f884b3571036e5ecfe110dac1521f1365",
+      "ocr_text": "HO (D) COOH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q45: source-compared complete phenol with its (A)–(D) compound label; the separate acidity-order answers are text-only.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q49_fig1.png",
-      "sha256": "2dd5d50923217e189bc69293753a042f4558a88b50ead4fe63395bc47e38313e",
-      "ocr_text": "NH, Ph-NH, V >",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig10.png",
-      "sha256": "3a24b4a77fb756b05e125ea5f96d8ca175f107bd419f231025156723a86e1f08",
-      "ocr_text": "NH. NH. 2 2 >",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "44685b9c13dc524fee714ce1303dbfc2879ffe2f3ea58062a67de1cf3a63d490",
+      "ocr_text": "NH, NH, (1) Ph-NH2 > CH, NO 2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q49: complete source-compared basicity ranking is this choice, including its internal printed answer number and three distinct amino-aromatic structures.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q49_fig2.png",
-      "sha256": "7c40d4fc83e0bec070c829a75fe23b13fa799f0bc9571f88611c573c7dc8ce3c",
-      "ocr_text": "NH, NH, 2 2 V",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a57b48847da2d290e40b53dc888ff12d2404413fdc8330135012b9b464d281f6",
+      "ocr_text": "NH, NH, NH, (2) O > > CH NO 2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q49: complete source-compared basicity ranking is this choice, including its internal printed answer number and three distinct amino-aromatic structures.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q49_fig3.png",
-      "sha256": "5761983a43e771c6d549793d317cdbfe6add9c1601809c6978aa5aaaf0952bf1",
-      "ocr_text": "NO 2 NH, 2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "8bbdb7b0749d542ca1f1cd6bea9de21f16fbf7315eec61ed2bd3232101a9e2dd",
+      "ocr_text": "NH, NH, NH, (3) O > NO CH3 2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q49: complete source-compared basicity ranking is this choice, including its internal printed answer number and three distinct amino-aromatic structures.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q49_fig4.png",
-      "sha256": "558489ce24bea85c661b0909af303181a26c6e3c89fe0ff46b360321079da4fe",
-      "ocr_text": "NH, NH, 2 2 V V",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig5.png",
-      "sha256": "513b403b024d98ea46938e6ec2cd9bf1e2e73b33f84bd1398d04f3a46185bef2",
-      "ocr_text": "NH. NH 2 2 V",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig6.png",
-      "sha256": "08cb6221e086991272f25377da69ef14b6957accc11784fc312e755915b4a2a4",
-      "ocr_text": "NO 2 NH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig7.png",
-      "sha256": "2283484f0c7fa45b1c28cba605ee6f4333f67faa101e6f173c316e5d68f223c8",
-      "ocr_text": "NH, NH, 2 2 V V",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig8.png",
-      "sha256": "8f8e4764d686382a8d6c8b4ea8b820dc6962466a58999e7c3e78fd1753e3e718",
-      "ocr_text": "NH. NH 2 2 V",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q49_fig9.png",
-      "sha256": "a8b605ff5d327fbb820b1710446f2279175e20d5cf6b31c90b045c8eff326cdb",
-      "ocr_text": "NH. NH 2 2 V",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "4c3c02de4368ba8eac7ffb6d0fc930b77833f1d3199ab1b05f6b846f31340349",
+      "ocr_text": "NH, NH, NH, O (4) CH, NO 2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q49: complete source-compared basicity ranking is this choice, including its internal printed answer number and three distinct amino-aromatic structures.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q51_fig1.png",
-      "sha256": "44ad18fe802402a529de3f488d58ccf0bb7a38341fc6031328f2dec8998f172a",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "0e1fd31aac380f642b01cc3bdae22a80bac9de8f65fa070f38d53fcf2c45d2d4",
+      "ocr_text": "(1)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q51: source-compared intact aromatic/antiaromatic cyclic choice, including printed answer number and the charge where present.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q51_fig2.png",
-      "sha256": "92b0578d3a673db6e3672e9f2ce49c5d8460f3e8085730db00387d2e0f18cf20",
-      "ocr_text": "1",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "1937d712f91e5a0e2c5ed1429d10b6067ac033a6c1695e8c455f125b6345b9d9",
+      "ocr_text": "(2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q51: source-compared intact aromatic/antiaromatic cyclic choice, including printed answer number and the charge where present.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q51_fig3.png",
-      "sha256": "315b31e5ac0b6284a7568b507ea9dd4381e62dbb858df48b2272098837bf7e7d",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "f11e222cc617818ad034ff108bce1a2afc467d317db5a8ce02c276650954a7cb",
+      "ocr_text": "(3)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q51: source-compared intact aromatic/antiaromatic cyclic choice, including printed answer number and the charge where present.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q51_fig4.png",
-      "sha256": "40f66b0dc0ca0d514cd89d92d23948a7fdd2845ecb7a80b07693cc5c310b3bf5",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "380d62e4ab18f2cbb19adc924aa6196aa0c6412dbdaf1d8cd8fab94c5a0aeddb",
+      "ocr_text": "(4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.6 Q51: source-compared intact aromatic/antiaromatic cyclic choice, including printed answer number and the charge where present.",
       "requires_review": false
     },
     {
@@ -5389,55 +5290,55 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q55_fig1.png",
-      "sha256": "39bea9c483a8de57b19e156fde06cf847de911d556dbc66eaac35618ac54e8b4",
-      "ocr_text": "CH3- C=C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "efd33e4e839a33a2604a0c75826df3ba41a4fd9e816917d036f3584151949d3a",
+      "ocr_text": "CH3- H (2) C=C H H",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q55_fig2.png",
-      "sha256": "b44bbde703237c32cb2628d182bbde03f044066c4dfc75bf72cd85f7a3106c0c",
-      "ocr_text": "H5C2~ C=C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "2bcd539e0560af9d24fec0b7463a256e488048ddcf3f3149f854edb79e0cdc5c",
+      "ocr_text": "HsC2- H (3) C=C H H",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q55_fig3.png",
-      "sha256": "d71ba7fd0ca555b373b30d17d04d7b00966dc523c2fa16f27d047fe0d75c4f59",
-      "ocr_text": "CH3- CH. CH3 C=C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "dade1df79624d6fff00b884dec24a69ec07a84b1c7d6c24baabcf725cf96f339",
+      "ocr_text": "CH3~ CH. H (4) CH3 H H",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q56_fig1.png",
-      "sha256": "368716769e177f6a88d36ed704e95eb87e0be2c70ec97decc16c47c159062a56",
-      "ocr_text": "CH3 CH2 -H C C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "0da72c1f681e9e6277e79eace3a44e8978366fbc5a5c6cdc2a53434ec9682b39",
+      "ocr_text": "(2) CHs-C-CH2-C-H O O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q56_fig2.png",
-      "sha256": "6205635487e18c20dd3cc441a4dabd82b19d8d1d43253ced610daf313600c290",
-      "ocr_text": "CH CH-( CH3 C C 一 一",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "c57232b301e2efb5f7f08d81c9fff58dc4aff3c2ca42bdafd812a85706bfab6f",
+      "ocr_text": "(3) CHs-C-CH-C- CH3 = O Br O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q56_fig3.png",
-      "sha256": "66a4240038e2ef32a99fd19d8ed37d7a1914dd566efe64b718968e8872ecb027",
-      "ocr_text": "O Br O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "92224d6ad3e77041db440e5d88b6ba040f8cb123fa80956170a28d37b766477c",
+      "ocr_text": "=o (4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.7: one complete source-reviewed alkene or carbonyl answer with its internal printed answer number; not adjacent question text.",
       "requires_review": false
     },
     {
@@ -5470,7 +5371,7 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q9_fig2.png",
-      "sha256": "a66dc5c015e11301f5d64d57779520446cfe4d230bfd8e05a9f41c88091a757f",
+      "sha256": "ef20c8878ac8ff189bd8ba3406dca68ca75aecba7136959a800c726324287c64",
       "ocr_text": "CH,-C=CH CH",
       "automated_flag": false,
       "reviewed_exception": null,
@@ -5479,163 +5380,127 @@
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q10_fig1.png",
-      "sha256": "9fbd097a6b51e31f499acbabdfe85ffd67d4b04f61b18c0ae14a272f0d8d9475",
-      "ocr_text": "COOH COOH O1",
+      "sha256": "23eb8ef8fef4e635abda927406c8613bfca8ca2b6fa22a211d05abe6c9ad751d",
+      "ocr_text": "COOH COOH COOH I II III",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q10_fig2.png",
-      "sha256": "252b8d63f01ef84ae46c3fc69a6e21dab967cd327993082ef618e492738f4c15",
-      "ocr_text": "COOH COOH O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q12_fig1.png",
-      "sha256": "0e013d4b65bb18936718b79fe5f958edd878b5c36812c47d90e380503d0f68dd",
-      "ocr_text": "HO 一",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "3fcafc1b1e7836802d0852296ead5bda4b7896d86d977babe523e698f6f1f2f5",
+      "ocr_text": "OH (1)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q12_fig2.png",
-      "sha256": "4cfc518ce6502c47bf25c8a92b76a15fa0f49b9e6cbab668aae570d92d1d3f3b",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "1b955966136fac0798e83ba00bfd4fe097a1aa127ff96365231a42b2239567e0",
+      "ocr_text": "OH (2) NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q12_fig3.png",
-      "sha256": "e96b2105bf6f2a3a0e82d373fe1a32ba5c53efb653f4d7acfbda31239dffcb66",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "7b2d4163edd6dd1ec7fb422b74603a5fc8250ff2d0508f73d7fff5bc155da980",
+      "ocr_text": "OH (4) CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q12_fig4.png",
-      "sha256": "9c3090623a110a9fceeb4d1c70f5edfaed559ef566add8ffccf643db24a89b99",
-      "ocr_text": "OH O2N NO2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "3e083874eb0e04c0fe82b0ee8150f1c439ffec408aeb80be9dfff93dfc475376",
+      "ocr_text": "OH O2N NO2 (3) NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q13_fig1.png",
-      "sha256": "fa45af6f4a8e4ead0f25f5c9738cdb9c1acdc41cbd727b6c2c8bc097617e1383",
-      "ocr_text": "NH2",
+      "sha256": "79cc9d6341fff099be76658502023b16837aa60a052ba8d283e52c9694a52abd",
+      "ocr_text": "NH2 NH2 NH2 (I) (II) (III) NO2 CH3",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q13_fig2.png",
-      "sha256": "70aa2e5494c2f621b974bc8af1a47b2a90ac7830df1b0c62586df3acfa5991ac",
-      "ocr_text": "NH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q13_fig3.png",
-      "sha256": "106566cb4ce45aa48185a1c1dc2731ca7f5cf19dc83aac87ab1122d3e7fe0283",
-      "ocr_text": "NH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q17_fig1.png",
-      "sha256": "674fea10c714c2078532ca40ce55c4503128929859ab670932ba54ac935392cf",
-      "ocr_text": "H( CH3 C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q1_fig1.png",
-      "sha256": "8569b14c83b13c00d813b75ee75047d49c3539e035ea14f83506a79a04c1e8ab",
-      "ocr_text": "H CH-Cl",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "d2a99d2a1a52802075ff3508510aefc8bb5b8f553aa75b5087a4b4c742d5e732",
+      "ocr_text": "H_ CH-Cl (2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q1_fig2.png",
-      "sha256": "fff70e78895781c50a6e7e8be149816c041f884bbfe47935dc084ada1beee098",
-      "ocr_text": "HC C-C1 HC CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "13c65d4d13e01826ba4293b9500af6aa9f0854fefd95c4f73baa545c33574001",
+      "ocr_text": "HC C-Cl (1) H;C CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q1_fig3.png",
-      "sha256": "8afe886b4163e89184d480a12800e160fb4983e1f1e28b722a522be26b9acf6a",
-      "ocr_text": "HC_ H C-Cl HC",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "5b756fbc3e722159a29107850fe224b6fe6211dd61f58823ead74fa4345aae93",
+      "ocr_text": "H (3) C-Cl O,NH,C H",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q1_fig4.png",
-      "sha256": "bf2cc64edb05d422a1107598ca372cce4db68950d38f8875e4ebe161453578bc",
-      "ocr_text": "C-C1 O,NH,C H",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "740a3dedb75a4ab7711bd1bd86aabe131ee3fb6fa91b24415d61f64fa55cc739",
+      "ocr_text": "H;C_H (4) C-Cl HC",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete molecular answer with original (1)–(4) label; compared against printed order.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "9302d6d8cdb65244a4af01fd371c5a50ddc521f5885c4aca00bd4f21b850c58d",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "27b1366db1b15acd192752bffeda0e64fdbccc92bef0b67dafeadda3325f8877",
+      "ocr_text": "OH (1) NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q20_fig2.png",
-      "sha256": "b98c5baee8154cf3f8f83a31ed398bce70b63c9f493cf5ddb79dbf05a2bbc85e",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "259d5bcbe8a40b00a5eebca04b2047854a7e34f15f2c869d49f04d82468162ca",
+      "ocr_text": "OH (2) OCH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q20_fig3.png",
-      "sha256": "9f27dd458f5162cdf023c1aaab151f4263d5f540a34b5bf46ee29b6a1e78f6be",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a451869d60764e5436e808b50c11a0cbf7b26ddc32d5e6de43b3a6213d21369d",
+      "ocr_text": "OH (3) C2H5",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q20_fig4.png",
-      "sha256": "9833879bef4e2d74550d61c35acf051bff0139d029d4689f1d32b3ee66e6d7b1",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "408f057bc8e3a4be3a5ca0b26a2297436366a40eceb41d73ac3a267059bb535c",
+      "ocr_text": "OH (4) CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
@@ -5650,100 +5515,109 @@
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q23_fig1.png",
-      "sha256": "b517472068ae6bbb44447c6d8a307d000782857cbd01d0bf9f5ec9739da8ba33",
-      "ocr_text": "OH Ⅱ○ CH,=C-CH,-C-CH,",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a7f4dc749fbb695dae5d7d075d6ade4665950852b4535189d7919b763355698a",
+      "ocr_text": "OH O (1) CH,=C-CH,-C-CH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q23_fig2.png",
-      "sha256": "d5869fea7ca43da6b510d0ce27f2a9c5a3e21c88f6b74849ac5b14fd818d82ba",
-      "ocr_text": "CH3 CH-C",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b78299ab379fef413621053aa77a02401866f941542485810e2528688d2e5c80",
+      "ocr_text": "OH OⅡ (2) CH-C=CH-C-CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q23_fig3.png",
-      "sha256": "65aa5fca7a75e71c9d5fc9c11361b75a2ec7bb55150de1226f5fd2d62f9bb8f3",
-      "ocr_text": "C=CH-CH3 H,C=C OH OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "dbe8815ab9b6bd4089059f9a58b8422df5fc182b0aadc890b876b05258601318",
+      "ocr_text": "(3) H,C=C C- C=CH-CH, OH OH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q23_fig4.png",
-      "sha256": "c949ca310f078d9e48531c2623c77b5389b3a3433d0928807778b051566da1b9",
-      "ocr_text": "CH3 C C=",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a46da40c1cc03f25fdd854e57b4085afe92ba65eb8327b1902b0ae61fa570ac9",
+      "ocr_text": "CH-C = C= ( C-CH3 (4) OH OH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q24_fig1.png",
-      "sha256": "8e90e332da46af692baedf4060557a4527274440e7eae82e2e11437454253dfd",
-      "ocr_text": "L",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "706ea201ac4ebd0f1cea8180870ec81e8504a05a15b11adbd813812f97e9cf87",
+      "ocr_text": "(1) L",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q24_fig2.png",
-      "sha256": "70ebd8094ee1d7fdad65ff238373b4ffc1553f95a7d11bad007d3267b1120b6b",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "f414047003dfd644d487e923b001386157226f10d7a6b4e31d96e2ab71bac3e4",
+      "ocr_text": "(2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q24_fig3.png",
-      "sha256": "37693a5e1628abd252b7cc5b6bbafad05bb25fe65e18409c99119234684320c4",
-      "ocr_text": "田 O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "8dd8ed508c308d747eca0e178eb777fa3b10d62815ff4b5cf6f1ae90cdd1c915",
+      "ocr_text": "(3)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
+      "image": "Q24_fig4.png",
+      "sha256": "651b62905132053176968829dcbc8f6801aad1dfa38c7ddd3348619b94a75925",
+      "ocr_text": "(4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q26_fig1.png",
-      "sha256": "532eba9750c53c9f35fb89af2bac81c87168a65d6f9399d841c2d73179b0cc34",
-      "ocr_text": "OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b26c1d2baa741b135a6b3fdd9018e1d5a689c52018fe110e9d43c2433c1452fc",
+      "ocr_text": "OH (1) C,H,OH < H,O 0 < CH,COOH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q26_fig2.png",
-      "sha256": "bce1e5c450ed5512eca1cf2d93752c98879967114eafb360f40f7dec659d9588",
-      "ocr_text": "OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "44d2477c9b5a22199df48b13844ec7266a84ee85652d976d506e884d9eed1980",
+      "ocr_text": "OH (2) C,H5OH < H,O CH,COOH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q26_fig3.png",
-      "sha256": "e9c16a1d97fcd56a35a57c45c4778d62204e669d38905cf5d2366f4c7e71dfd9",
-      "ocr_text": "OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "0747099a8f4de40053600bc61f9ea84bedea095122d288cd9d709e2f634bb9fd",
+      "ocr_text": "OH (3) H,O < C,H,OH < CH,COOH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q26_fig4.png",
-      "sha256": "96adb72d0adec92c64f01cf5d73f45cf3f650598a7e8cc605d53e6878fe1163e",
-      "ocr_text": "OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "21f3e87cb358e10f4efe77a97544bc39216cdca089483cba2cf3f0fe639a2f96",
+      "ocr_text": "OH (4) H,O C,H,OH < CH,COOH >",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.10–11: a complete, separately assigned source choice, including its original (1)–(4) label.",
       "requires_review": false
     },
     {
@@ -5785,82 +5659,10 @@
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "3ad7d92730b893e67870183230721bc78c2b73312b93ed747c6a77bbb415a7e4",
-      "ocr_text": "",
+      "sha256": "a529b354a45d56bf1c2d8c981a8e158ea059ae1c2bdc96f51207eb1456c98156",
+      "ocr_text": "(i) (ii) (iii) (iv) (v) (vi) (vi)",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig2.png",
-      "sha256": "8df199ec6801a6fc23b0f0215d8181d36c5144445052f6e9c60eeb536e877797",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig3.png",
-      "sha256": "e5c78dfcbb3671b8068bb759acbe331699f21d549271187a815aadf6afca7f8d",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig4.png",
-      "sha256": "6ddc047d09f0318c776f051104611328f3140ba2007dedd872515ca3853c85d9",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig5.png",
-      "sha256": "05ef1da9eb0834d40be57a54d6afa4dadfd0c5b32c88c401395c264a3bfb116a",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig6.png",
-      "sha256": "e2553b1d7d1f1c3c2170a8dd6880304bdc36a300effa2e3d0758870dba6fba2a",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig7.png",
-      "sha256": "f3aa676f4cc3bf52ac9c7c29de3de41156abd101ac6996ccf22aa11d81a769ef",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig8.png",
-      "sha256": "56d849ff7c10d5fcf437a756682083e24adad3505ead14534b116e37d05a0dbe",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q28_fig9.png",
-      "sha256": "2a7b06a35df3a556adb7df86825c1235725c2ddd0e096b1028eb89aa0210ccec",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed p.11 Q28: all seven (i)–(vii) aromaticity structures and charges form one stem panel, not individual answer choices.",
       "requires_review": false
     },
     {
@@ -5902,172 +5704,91 @@
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "6addc443fa3187ff2544ab63570ff7d414a4befd1c1f157cfcd0e595815de79c",
-      "ocr_text": "CH Ph CH,-C-CH- Ph-C-Ph CH,",
+      "sha256": "c2e905ec3364dd4e99ed98d35740c70b42599e23d9f2b9c98dea49ccbd734f54",
+      "ocr_text": "CH. Ph CH,-C-CH Ph-C-Ph CH CH3 (I) (II) (III)",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q2_fig2.png",
-      "sha256": "0d543197981fc769de6e0b0310e7862d66a9df78c96ad864df72fcb4b61a0c46",
-      "ocr_text": "Ph-C-Ph CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q3_fig1.png",
-      "sha256": "9064844f437c4195abc52129a89f79362955ef22319c747887e322efc9af05f4",
-      "ocr_text": "H,C CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q3_fig2.png",
-      "sha256": "75e7271cc01c091fcc33170d2f18f24bad58c72c1a978e0a738cbb44b5aee969",
-      "ocr_text": "H,C. CH,",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q3_fig3.png",
-      "sha256": "37e4dc695b2968d0dec8bb277f3895766e2a4794f6a8c237288ea148ccdf03ce",
-      "ocr_text": "H,C CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "3cc7312dbf18827e7f28e9cd92a230bc20afbda779f73ac94eb609080f051d7c",
+      "ocr_text": "H,C CH, H,C CH, H,C CH, CH. CH CH, 3 (I) (II) (III)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q4_fig1.png",
-      "sha256": "9b11f0a5b3ab2c004c32eada1dbaddbca665578fe35b74d2ff9667da6dec50df",
-      "ocr_text": "CH CH 3 3",
+      "sha256": "02d14782ff7d14988727777950f5d2fbbfd85d32c6f28c8f254d417a58ea6f7d",
+      "ocr_text": "CH CH CH CH CH CH O (I) (II) (III)",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q4_fig2.png",
-      "sha256": "08331748bfce6fdd918d7c6b845846746edd06c6f88e75bddd080ce1b157a741",
-      "ocr_text": "CH 3 CH 3",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q4_fig3.png",
-      "sha256": "ccecd1e043923794442ba432c19fd4ce272c2b356304df028d178d3dfa44a2c4",
-      "ocr_text": "CH CH CH Y CH.",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q6_fig1.png",
-      "sha256": "1142987d2d8211124072c0813552f8003ce679feb5f962af409ed80826999360",
-      "ocr_text": "CH,NH2",
+      "sha256": "74d38163937ee5c38eb2d031c35710e64a2afd1774a8e54ca4e506c0b5b32d67",
+      "ocr_text": "CH,NH2 NH2 (i) (ii) (ii) CH,CH,-NH. (iv) HC-C-NH2 O",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q6_fig2.png",
-      "sha256": "d423373ccc655dae55bfe4d02c3868650f5058802d0f8225233c411ca508fef8",
-      "ocr_text": "NH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
       "image": "Q9_fig1.png",
-      "sha256": "02fabdde9654115bbb59547573376f6afc0d7bf3f043093ebbc14372c312dd46",
-      "ocr_text": "O Ph Ph",
+      "sha256": "4d2655c63175026a99c7ab27043df0b81689c63cc780b5beb41e8fe482402866",
+      "ocr_text": "Ph Ph I III",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q9_fig2.png",
-      "sha256": "28f014aacc0b56f5806cb7d1d8cdb71516725215ae4e4bad90dd02e0d12df77c",
-      "ocr_text": "O O Ph Ph",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex2-figures.zip",
-      "image": "Q9_fig3.png",
-      "sha256": "821a0410e7c2e208f774bb428b9e10c1d366e41c26d956e187437268220237f9",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise II pp.8–9: complete labelled (I)–(III)/(i)–(iv) source diagram belongs to stem, not choices.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q12_fig1.png",
-      "sha256": "fe22934f02af3af09050980b2a85c7a8c30b99f6dbadf40e4f8e9779fa56a6e8",
-      "ocr_text": "CH2-CH=OH →( CH2-CH-OH",
+      "sha256": "b3db600a32496ad8b58bad85371f67bde4ded7aff4302db8a07f1eeb0ff12b6d",
+      "ocr_text": "CH-CH=OH > CH2-CH-OH I Ⅱ",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q13_fig1.png",
-      "sha256": "d95021565fa2913d885b7bf75b43d729e83061feb3242575cd4a368679f715db",
-      "ocr_text": "C: H = C C ← C",
+      "sha256": "97a66933f6c1fc5707774f8bbaa97209d472f2976ebad2ddc497f91391f19066",
+      "ocr_text": "(三VC=C< V H",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q13_fig2.png",
-      "sha256": "6b5ab285e9e306d69e2af5f54eca2e5a78ed82119ee56bef25ee2aee69ad326c",
-      "ocr_text": "CN C O C- O = ←",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "8df477d65e160b09147ee78c839e83559d7f4264c73ced165ffb1c4c97772d62",
+      "ocr_text": "2)>C=O N VC-0° (2) CN",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q13_fig3.png",
-      "sha256": "7e33ccafd13b9058414961fa7a729ed028c6aaeda94fa8c9918072d34d9cbb3b",
-      "ocr_text": "CCl-CH=CH2 > CCl-CH-CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "ccf9cbd552086724c4ac496896e7a12f8802f0791a5619555e92f83f7f62c149",
+      "ocr_text": "(3) CCl-CH=CH2 CCl-CH-CH2 OH OH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q13_fig4.png",
-      "sha256": "d70d219c6cfa19a61f7c5fee90fac2f1ce9f53e984c7204243d01c8e508a381b",
-      "ocr_text": "Cl OH →",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q13_fig5.png",
-      "sha256": "67ab154fb5d22f814ef4aee8114aa91dbbaf2725670d279e68bd31f5abfce001",
-      "ocr_text": "Cl HO OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b6ef6b823c98acd3b1e38219677fec48953350a0f1f58d049fb55de3fe1ec34c",
+      "ocr_text": "Cl C1 HO OH (4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
@@ -6109,127 +5830,91 @@
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q17_fig1.png",
-      "sha256": "46bd731946b15beddbf91b58bbf34aa03605bc0cd4db00158636655128775f10",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "a1bddbfd1e02cda102f199851c1f3fb30124d90267532dda3af5c2622633f2eb",
+      "ocr_text": "COOH COOH COOH (1) OCH3 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q17_fig2.png",
-      "sha256": "7678fd8b8f8bf7946d5625bd315718ad479163e251a9790415609d51cca1db04",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "9f518e9bcbcc470ea57219a6ecc009e7ec7863dd422afc547eb929d7899752c8",
+      "ocr_text": "COOH COOH COOH (2) OCH3 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q17_fig3.png",
-      "sha256": "354c041952e9fdb7a6b2d6585973523ad4ee396afc19d4dc0c6d4b4b4f2ec7a7",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "408df91b7661ebd5ce0f34d0c4448df94e3119e40231a3ec7507b8b8356cdea3",
+      "ocr_text": "COOH COOH COOH (3) OCH3 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q17_fig4.png",
-      "sha256": "4650fb6dc468d2bf129c6fd6cdf1ccf6d6451530a98590719d69717ed3a96d38",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "faec0c27b90b67f60d41f2f5a8aacc8595fcf29df7c51f6ee45ae5540b571fdd",
+      "ocr_text": "COOH COOH COOH (4) OCH3 NO2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q17_fig5.png",
-      "sha256": "35f33bcc50fd1c58d7dfcac8061e45f2b933e52b99e346f90f19afdf7841fb92",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q17_fig6.png",
-      "sha256": "cefe05beea6c4eaf8f764f798e91cc43f40f4dab430644ac19d7b8d523131749",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q17_fig7.png",
-      "sha256": "eebd573259204d476f17286f79161ee14d3643a3669d7ef3f91e332e75c8df13",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q17_fig8.png",
-      "sha256": "7678fd8b8f8bf7946d5625bd315718ad479163e251a9790415609d51cca1db04",
-      "ocr_text": "COOH COOH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "image": "Q1_fig1.png",
+      "sha256": "95cdbc467cd0b1cdc15db2f01664248fc43c66bfc08a26c3066c59c79f1b8b21",
+      "ocr_text": "田 (a) CH,OCH, is more stable than   CH, CH, (b)  Me, CH is more stable than CHCH, CH2 (c) CH,=CH-CH, is more stable than CH,CH, CH, (d) CH,= CH  is more stable than CH, CH,",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q20_fig1.png",
-      "sha256": "ee246ca4911087c95d822413a35cb538ad8e0267636c33750590e68a6c4bb855",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "2d3fea498c704f2041ee05c4dc7356bf0790d93ae7b1543147ac6594108fb9e8",
+      "ocr_text": "(a) RC = C (b) (c) R2C = CH (d) RC -CH2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q22_fig1.png",
-      "sha256": "ae971b056a6d5d5e837f781c36f7c6813f13170748ed74b3aa74747590ef312c",
-      "ocr_text": "OH -CH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "86595c6ae4bd4c1dfbed38784be7cb66712610bce42ea2405e9312bdc62ea5fb",
+      "ocr_text": "OH -CH- (1)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q22_fig2.png",
-      "sha256": "f221ad97e8219b131ac8e876403f2046b7f6cdd3ee68d1b4f0901a38b4f216d2",
-      "ocr_text": "OH CH-",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "9cbb9064f7ab6ee81630fbba5673700119c8decbd2b16d5d3a6681e9db45322f",
+      "ocr_text": "-CH2OH (2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q22_fig3.png",
-      "sha256": "7e42acb2190aba87cd908aa96bdcc0e624d8ec199b872e72ca3291134d1410e1",
-      "ocr_text": "CH2OH",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "7414f7777d8589ae2418fa5eb6ae6ac4d638516a0edadf1b41a92b7193c6f486",
+      "ocr_text": "-OH (3) O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q22_fig4.png",
-      "sha256": "da611d282d3f58ed8b6ea274e0f3f90066402030ec29d9a575fe299c02b33b75",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q22_fig5.png",
-      "sha256": "d06d6e5a81fd2e4ed725cb929a9f6ab508eb90747ba137c0c6aabd2a3917d983",
-      "ocr_text": "HO",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "41b2994c6ea8d73d507426499cb8b37f6a85f1dc087b6689e3452fecc787c6cb",
+      "ocr_text": "-OH (4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
@@ -6280,109 +5965,136 @@
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q29_fig1.png",
-      "sha256": "8d68b4c5dd23923179b8ad7eb4da6f727fca02dc0d9656c59d6f902a09dc645b",
-      "ocr_text": "CH2 CH, CH, C 一 C",
+      "sha256": "a4ab91a2c23d69bfe0ea655250546fad3ef05f9ebd2c445345efdaba0d5382b8",
+      "ocr_text": "OH OⅡ CH,=C-CH,-C-CH (I) H CH,-C-CH,-C-CH, (II) OH CH,-C=CH-C-CH, (III)",
       "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q29_fig2.png",
-      "sha256": "0d90e69a5ae5da869a7dff2d6ecb3bbb82bbc61bc9c9c095dffc61c1248e2819",
-      "ocr_text": "CH; CH2 C C",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
-      "image": "Q29_fig3.png",
-      "sha256": "0e75b43fe20842c95050dd00f0502c757d631f91b148fc75b5645caa34f89f52",
-      "ocr_text": "OH O CH,-C=CH-C-CH,",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q2_fig1.png",
-      "sha256": "0cd8eacd769ec31fa35d371c03483d1a29d6db06bd86c838d6e8f6ed759d6afd",
-      "ocr_text": "CH3 CH2 CH2 C -H",
+      "sha256": "6857e70d79948faa1fb912da1c0b381217dfdb9262a548cd3aaa8dd7e8e5b589",
+      "ocr_text": "OⅡ CH3-CH2-CH2-C-H 4 3 ②",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q4_fig1.png",
-      "sha256": "0474ba87f3c616f9b7daeaf43428f984973960a11c68ab5dca4af5e1ce5590ad",
-      "ocr_text": "Me",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "dafd425a14b99dc618d780199c6b172e0b650534e2a1022e3cc98e712b59ec33",
+      "ocr_text": "Me (1)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q4_fig2.png",
-      "sha256": "2e8a5c18916b5754d52dc69afbfb616d9d8f2d6b1b390e3454837563ac5839a3",
-      "ocr_text": "CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b19107fa2f55877ddb8dfd74b5a72e7b36ecb4adff9de65b3220fc96d77f9aec",
+      "ocr_text": "CH2 (2)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q4_fig3.png",
-      "sha256": "7f375d6982e11b1870f7b1871e20fe23a0f1665f4773e10790827cdb0268aed8",
-      "ocr_text": "CHs-C-CH3 CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "ef86d6467c52d356717cf5739293db22d47e8877b0952d25250e7dacf7f8b0b3",
+      "ocr_text": "(3) CH, = CH-CH2",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
+      "image": "Q4_fig4.png",
+      "sha256": "f337816784de2a96088241efbdabb0e8d557bd2d810c03f8d7208509a42d224c",
+      "ocr_text": "(4) CHs-C-CH CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q5_fig1.png",
-      "sha256": "5fd9a34c07723514837a1c063fdd2c11d45e006dc5f07256f178d83cdb83580a",
-      "ocr_text": "C O C = O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "8389df06b0eae13b27bb5ac4477d8ea77ac8231c6fc0fd142d103a03b4503597",
+      "ocr_text": "(1) C=O ←",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
+      "image": "Q5_fig2.png",
+      "sha256": "eba82254fb7259c8e5853b6693c75c3ba4034bd0809d840caa208df51d115193",
+      "ocr_text": " -CH-CH2 (2) CH-CH=CH2 CH3 个",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
+      "image": "Q5_fig3.png",
+      "sha256": "310b6b67f4f1eef12396a3ad847c76b938c3db7051fc19e371479089c6b3e8ad",
+      "ocr_text": "(3) -C=N —→-C=N",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
+      "image": "Q5_fig4.png",
+      "sha256": "82be6828db89c98b8f8544c1c2ce468c6e5633d9a053b4e4184e7a516c2f364c",
+      "ocr_text": "一 (4) CH=CH → CH = CH",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q6_fig1.png",
-      "sha256": "6bd38457d287bb0a6e428c03faa4c4663411dec4301b702353e8fafdb4c4deba",
-      "ocr_text": "O CH3 CH3 CH3 CH3",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "e2183284dd661080042c20a51c0ba2a81f1923d499a39eb4bc0b3da50e6d34bc",
+      "ocr_text": "O CH3. CH3 (1) CH3 CH3",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q6_fig2.png",
-      "sha256": "e326e8fa91896e885ac7c1af6db1416943c790019edb6db2c739b4f7f63c17d2",
-      "ocr_text": "O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "4bde27bde90acaf227e12bf8666a7f0b3a13b77ae4e77537708b9a5c04edf988",
+      "ocr_text": "(2) CH-CH2-N. O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q6_fig3.png",
-      "sha256": "4a67d98c914b3a2412730d98c4ea2359d9be70fc5119378108fa3123f83fdd0a",
-      "ocr_text": "CH=O",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "f3fafb72aab19cc1d26ab5f9083e05ca39574987ac095f21d8a19895cad59248",
+      "ocr_text": "IO (3)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
+      "image": "Q6_fig4.png",
+      "sha256": "cda8406230b7b1a502bbf0d0812bf3be5b8acd5a7fdc1036eccad2cf658e0882",
+      "ocr_text": "CH=O (4)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed Exercise III pp.13–15: intact source numbered chemical answer choice (1)–(4); bonds, charges and original label were visually compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex3-figures.zip",
       "image": "Q8_fig1.png",
-      "sha256": "8df21b3ab0eed2a5dcfa76d59f74723aa25b600f29d63c3c2f2c6ac91106d645",
-      "ocr_text": "(IV) NO2-CH-NO2 NO2",
+      "sha256": "eef0245de11642fa557b49a25e4f364ebac5fa473e445c78a2c6ceb73532f4ac",
+      "ocr_text": "(I) CH,-NO (II) NO2-CH,-NO, (III) CH-CH,-NO (IV) NO2-CH-NO2 NO2",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
@@ -6391,7 +6103,7 @@
       "sha256": "f599f8cd43918880e954de67a920cd098d9def435581d3869914132e6c28bd5f",
       "ocr_text": "-CH2",
       "automated_flag": false,
-      "reviewed_exception": null,
+      "reviewed_exception": "Printed Exercise III pp.13–16: one complete source-labelled (a)–(d)/(I)–(IV) stem diagram, not separate answer alternatives.",
       "requires_review": false
     },
     {
@@ -6415,19 +6127,10 @@
     {
       "archive": "physics-basic-mathematics-and-vectors-ex1-figures.zip",
       "image": "Q14_fig1.png",
-      "sha256": "76f29dd486f32175b0ea9e5a998af202ae9c27be126fccd2a411b91d81598786",
-      "ocr_text": "Square root of the input",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "physics-basic-mathematics-and-vectors-ex1-figures.zip",
-      "image": "Q14_fig2.png",
-      "sha256": "0cbf60efedb928ada71bd727c77f2a80af5ef0ef55d6b127b1b456e9ca589e55",
-      "ocr_text": "Double the input a and add three",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "31db169bb835526db096046658d0a518bba0eb6fb1fcb1327159e688432318bb",
+      "ocr_text": "Double 2 the Square root Input (x) Output (z) input and of add three the i input",
+      "automated_flag": true,
+      "reviewed_exception": "Physics PDF p.3 Q14: inspected complete input→double/add three→square-root→output function-machine diagram. The OCR words are the printed box labels, not leaked choice text.",
       "requires_review": false
     },
     {
@@ -6442,8 +6145,8 @@
     {
       "archive": "physics-basic-mathematics-and-vectors-ex1-figures.zip",
       "image": "Q5_fig1.png",
-      "sha256": "134b54eb281b4d01269cd9f2b43f29f0dee312e840c0d4f3db9e1ec1d213ca9a",
-      "ocr_text": "y 3 2 L",
+      "sha256": "557058d8e8d4ddedf88a97e96ae35ab5b35209241cb27f07045a7d9506bd61e3",
+      "ocr_text": "3 2 L X",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
