@@ -43,5 +43,5 @@ assert len(bank[60]['img'])==1
 for filename,digest in FIGURES.items():
  assert hashlib.sha256((R/'images/pdf-figures'/filename).read_bytes()).hexdigest()==digest,filename
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,509)
 print('PASS Coordination Compounds III: all 64 printed rows, complete key and 5 figure placements')

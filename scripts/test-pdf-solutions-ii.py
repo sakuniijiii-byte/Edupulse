@@ -40,5 +40,5 @@ assert 'HCHO | $1.83\\times10^{-5}$' in source[23]['question_text']
 assert source[23]['options']['A'] == r'Ar < $\mathrm{CO_2}$ < $\mathrm{CH_4}$ < HCHO'
 assert source[24]['options']['D'] == '0.858 m'
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 712 and manifest['figures_assigned_to_answer_choices'] == 511
+assert manifest['figures'] == 712 and manifest['figures_assigned_to_answer_choices'] == 509
 print('PASS Solutions II PDF pp.10–12 Q1–25, gas table, fractions and printed answer grid')

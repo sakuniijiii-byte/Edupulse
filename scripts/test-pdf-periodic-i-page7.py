@@ -35,5 +35,5 @@ for n,digest in rows.items():
  else:assert not q['figures'] and b['img']==[]
  assert b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,509)
 print('PASS Periodic Table I p.7: eleven printed rows and complete key grid')

@@ -1,6 +1,6 @@
 {
   "figures_checked": 712,
-  "ocr_results_reused_for_identical_sha256": 712,
+  "ocr_results_reused_for_identical_sha256": 702,
   "unresolved_flags": 0,
   "flagged_images": [],
   "images": [
@@ -4804,35 +4804,44 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig1.png",
-      "sha256": "41262a3f6b63b9b77deaf177a022590af97f08026da2a5d9ac5232532cd9808b",
-      "ocr_text": "CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "b29b39317475fcebb41f2713c7078b3a232d39f4e76123d3fae37afe3a7feab4",
+      "ocr_text": "-CH, (a) CHO→ O",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig2.png",
-      "sha256": "da187f855784cd3e024772a7b2d9cdd2f717106ee824fd678eb09888faaf29ee",
-      "ocr_text": "CH2 CH,O-",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "50c451ce0017220890b239c50aea238b2626ecd84f007fd7338d3c872376f362",
+      "ocr_text": "O -CH, (b)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q26_fig3.png",
-      "sha256": "0437e8137d1754dcc7e534429c13ece857aad221539b4f590efb5533fc7d2738",
-      "ocr_text": "CH; CH2",
-      "automated_flag": false,
-      "reviewed_exception": null,
+      "sha256": "bf1d11f742b46f2aebf0c9089ca067fb583a032af85ff974af0ee65542927ec3",
+      "ocr_text": "CH— CH2 (c)  一",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q26_fig4.png",
+      "sha256": "733743c2b19d81dbfc7ff645b042848fc0923b197715db6d7a6ea2e609de5621",
+      "ocr_text": "CH3 CH2 (d)",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.",
       "requires_review": false
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig1.png",
-      "sha256": "43ae784e53e54fc37b73ff291a3739cf0d80f84d66675f820fed56150e86f073",
-      "ocr_text": "NH. 2",
+      "sha256": "6acdf5926f43830a7d61caf99d797bc34f7609a45dfebb066046b65321882ec4",
+      "ocr_text": "NH, O (I)",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4840,8 +4849,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig2.png",
-      "sha256": "d7078070d1b5ea5972f643d91edece78b500940f573aa7a71f1d0cf549ef7561",
-      "ocr_text": "NH 2",
+      "sha256": "e095a9193c653df7acaf4b57e11a7a7f54cbd1430c4a4b71fcb99161730612c5",
+      "ocr_text": "NH2 (II) NO 2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4849,8 +4858,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig3.png",
-      "sha256": "d7b3ab7395bb658cfca47fd218c710197992d8f6130bf66db34bc9637da6aa24",
-      "ocr_text": "NH. 2",
+      "sha256": "44c8e2fb305a2c13cccff954deeb8eed9c7deadc930ade0770b96fb50219e050",
+      "ocr_text": "NH, O (III) CHO",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4858,8 +4867,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q27_fig4.png",
-      "sha256": "f86f287cb76276cd71d3b473beb832e73d9e0acbbb5929d98260125d0eda21fe",
-      "ocr_text": "NH. 2",
+      "sha256": "696ae49622bb79419c578e49af3d79d5075733896261594444e5ae9b4d64614f",
+      "ocr_text": "NH2 (IV) CH",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4867,8 +4876,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig1.png",
-      "sha256": "f0696b6d36813b24678976ca1a2e26cad0c9b0966981e8baa7f3c5e5ba315ae4",
-      "ocr_text": "CH,-CH, 2 2",
+      "sha256": "c93ff6b268b5786ac77c358cdfcffa920eb5ff81a80617ea8a6b6e378ba4f13e",
+      "ocr_text": "CH,-CH, O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4876,8 +4885,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig2.png",
-      "sha256": "6a703019ef06d040cc6a5cb7e596e70add0c9ff619e69674965e2b3da35c8212",
-      "ocr_text": "CH. 2",
+      "sha256": "63498a845c3fc13adfb4f7879d32d3eaf017a2b8348915cbb922e72113bc3a0b",
+      "ocr_text": "CH2 O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4885,8 +4894,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig3.png",
-      "sha256": "70fe57d6bda477e9f0bd1704322d2ae84f60c21f8dc72c2029d2b5a841f30b04",
-      "ocr_text": "CH. 2",
+      "sha256": "5f986633ce99603a34630d836c5b64adbc01d0286d94bfa89bed9f7bb4c39bc1",
+      "ocr_text": "CH, 3) OCH,",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4894,17 +4903,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q28_fig4.png",
-      "sha256": "7e002121488dd33533569c43649f4d35227fabf49fe3866631d901749454b094",
-      "ocr_text": "CH 2 OCH",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q28_fig5.png",
-      "sha256": "48b052e3fc549b6b9dd4d5dacb829cb0f457b7a009d34626dba3776393e5ad14",
-      "ocr_text": "CH. 2",
+      "sha256": "696f2e58678c53e0d86ef25429c0e5ac4d37b09981756e857790a7807791decf",
+      "ocr_text": "CH2 4) NO 2",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4947,9 +4947,18 @@
     },
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
+      "image": "Q31_fig1.png",
+      "sha256": "b49df49bbb97483cc2ea3dc3f5f0552acca6810d0db53a3d15c40584056fa695",
+      "ocr_text": "十 (1) CH,=CH-CH2 > CH,-CH-CH ④ (2) CH,= CH I< CH-CH2 (3) CH, -CH, -CH2 > CH -CH-CH (4) CH-CH2 > CH,O-CH,",
+      "automated_flag": true,
+      "reviewed_exception": "Printed p.4 Q31: four complete numbered stability comparisons are the question material; the choices refer to their row numbers. Source-compared.",
+      "requires_review": false
+    },
+    {
+      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig1.png",
-      "sha256": "b4a7adb242fbaaf924740e50cc51d8d533bf78671eed3fca03e0fc240943b034",
-      "ocr_text": "",
+      "sha256": "8821b11877ea4802a4fd2b0e1d2cb984195ce4ab84b267ea1935fdf16b1936cf",
+      "ocr_text": "一",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4957,8 +4966,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig2.png",
-      "sha256": "1205dc9203255905024947ecdd59c819bf73e33cadb4e16485651062f5094bf1",
-      "ocr_text": "",
+      "sha256": "f34a7a6148eba619c41b7796b6d30454d0a5fc67c8018a3052b8d2c910466fdd",
+      "ocr_text": "一",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4966,8 +4975,8 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig3.png",
-      "sha256": "10b23fcafeb0dc8143ea045ccd16461122b8176836f00a8a7a716ed3c08a02af",
-      "ocr_text": "",
+      "sha256": "f267923e638e1e8d457132d3f14a943c3872fb0e71448827a6819a8e33d86d12",
+      "ocr_text": "O O",
       "automated_flag": false,
       "reviewed_exception": null,
       "requires_review": false
@@ -4975,16 +4984,7 @@
     {
       "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
       "image": "Q34_fig4.png",
-      "sha256": "aa085fa5e6a9e7d58eb0eb0aa3f079e073a0d1e6cd7b7b436cc8af887241daff",
-      "ocr_text": "",
-      "automated_flag": false,
-      "reviewed_exception": null,
-      "requires_review": false
-    },
-    {
-      "archive": "chemistry-reaction-mechanism-ex1-figures.zip",
-      "image": "Q34_fig5.png",
-      "sha256": "88b738f274e303b7649b91ef89baa81e8bab6eccff6b25503e9d38b4d8a43d92",
+      "sha256": "a9f5993618d4cc0578f19109eda86e5f0ac3b1ff98ac2b63be2429f9839f8b6a",
       "ocr_text": "",
       "automated_flag": false,
       "reviewed_exception": null,

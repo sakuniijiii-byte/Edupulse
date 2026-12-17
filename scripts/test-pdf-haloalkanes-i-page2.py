@@ -41,5 +41,5 @@ with zipfile.ZipFile(R/'images/chemistry-haloalkanes-and-haloarenes-ex1-figures.
  assert hashlib.sha256(raw).hexdigest()=='dba94f282c98a400ae5e2df962e44882bd2e721793e66803b7b7595e96ddcd38'
  assert (R/'images/pdf-figures/chemistry-haloalkanes-and-haloarenes-ex1-Q13_fig1.png').read_bytes()==raw
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,511)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,712,509)
 print('PASS Haloalkanes I p.2 Q1–13: source text/keys and complete labelled SN2 structure')

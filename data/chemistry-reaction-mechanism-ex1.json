@@ -499,10 +499,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "$\\mathrm{C}\\mathrm{H}_{3}$–Cl",
-        "B": "$\\mathrm{C}_{6}\\mathrm{H}_{5}$–$\\mathrm{C}\\mathrm{H}_{2}$–Cl",
-        "C": "$\\mathrm{C}\\mathrm{H}_{2}$=CH–Cl",
-        "D": "$\\mathrm{C}\\mathrm{H}_{2}$=CH–$\\mathrm{C}\\mathrm{H}_{2}$–Cl"
+        "A": "CH₃–Cl",
+        "B": "C₆H₅–CH₂–Cl",
+        "C": "CH₂=CH–Cl",
+        "D": "CH₂=CH–CH₂–Cl"
       },
       "option_figures": null,
       "correct_answer": "C"
@@ -511,13 +511,14 @@
       "question_number": 26,
       "section": "Exercise-I (Conceptual Questions)",
       "page": 4,
-      "question_text": "Consider the following carbocations\n\n⊕ ⊕\n(a) $\\mathrm{C}\\mathrm{H}_{3}\\mathrm{O}$ $\\mathrm{C}\\mathrm{H}_{2}$ (b) $\\mathrm{C}\\mathrm{H}_{2}$\n\n⊕ ⊕\n(c) $\\mathrm{C}\\mathrm{H}_{3}$ $\\mathrm{C}\\mathrm{H}_{2}$ (d) CH 3 − CH 2\n\nThe relative stabilities of these carbocations are\nsuch that :-",
+      "question_text": "Compare the carbocations (a)–(d) shown below. Which relative-stability order is correct?",
       "source_transcription": "Consider the following carbocations\n\n⊕ ⊕\n(a) CH3O CH2 (b) CH2\n\n⊕ ⊕\n(c) CH3 CH2 (d) CH 3 − CH 2\n\nThe relative stabilities of these carbocations are\nsuch that :-\n(1) d < b < c < a (2) b < d < c < a\n(3) d < b < a < c (4) b < d < a < c\n\n(",
       "has_figure": true,
       "figures": [
         "Q26_fig1.png",
         "Q26_fig2.png",
-        "Q26_fig3.png"
+        "Q26_fig3.png",
+        "Q26_fig4.png"
       ],
       "options": {
         "A": "d < b < c < a",
@@ -532,7 +533,7 @@
       "question_number": 27,
       "section": "Exercise-I (Conceptual Questions)",
       "page": 4,
-      "question_text": "Arrange in decreasing order of basic strength :\n\n$\\mathrm{N}\\mathrm{H}_{2}$\n$\\mathrm{N}\\mathrm{H}_{2}$\n(I) (II)\n\n$\\mathrm{N}\\mathrm{O}_{2}$\n$\\mathrm{N}\\mathrm{H}_{2}$ $\\mathrm{N}\\mathrm{H}_{2}$\n\n(III) (IV)\n\nCHO $\\mathrm{C}\\mathrm{H}_{3}$",
+      "question_text": "Arrange the four labelled aromatic amines (I)–(IV) in decreasing basic strength.",
       "source_transcription": "Arrange in decreasing order of basic strength :\n\nNH2\nNH2\n(I) (II)\n\nNO2\nNH2 NH2\n\n(III) (IV)\n\nCHO CH3\n\n(1) I > II > III > IV (2) II > III > I > IV\n(3) IV > I > III > II (4) IV > I > II > III",
       "has_figure": true,
       "figures": [
@@ -554,21 +555,20 @@
       "question_number": 28,
       "section": "Exercise-I (Conceptual Questions)",
       "page": 4,
-      "question_text": "The most stable carbanion among the following\nis\n\n$\\mathrm{C}\\mathrm{H}_{2}$–$\\mathrm{C}\\mathrm{H}_{2}$ $\\mathrm{C}\\mathrm{H}_{2}$",
+      "question_text": "Which of the following carbanions is the most stable?",
       "source_transcription": "The most stable carbanion among the following\nis\n\nCH2–CH2 CH2\n(1) (2)\n\nCH2 CH2\n\n(3) (4)\n\nOCH3 NO2",
       "has_figure": true,
       "figures": [
         "Q28_fig1.png",
         "Q28_fig2.png",
         "Q28_fig3.png",
-        "Q28_fig4.png",
-        "Q28_fig5.png"
+        "Q28_fig4.png"
       ],
       "options": {
         "A": "",
-        "B": "$\\mathrm{C}\\mathrm{H}_{2}$ $\\mathrm{C}\\mathrm{H}_{2}$",
+        "B": "",
         "C": "",
-        "D": "$\\mathrm{O}\\mathrm{C}\\mathrm{H}_{3}$ $\\mathrm{N}\\mathrm{O}_{2}$"
+        "D": ""
       },
       "option_figures": {
         "A": [
@@ -578,11 +578,10 @@
           "Q28_fig2.png"
         ],
         "C": [
-          "Q28_fig3.png",
-          "Q28_fig4.png"
+          "Q28_fig3.png"
         ],
         "D": [
-          "Q28_fig5.png"
+          "Q28_fig4.png"
         ]
       },
       "correct_answer": "D"
@@ -643,15 +642,17 @@
       "question_number": 31,
       "section": "Exercise-I (Conceptual Questions)",
       "page": 4,
-      "question_text": "Which is incorrect stability order :-\n\n⊕ ⊕",
+      "question_text": "Which of the four numbered stability comparisons shown below is incorrect?",
       "source_transcription": "Which is incorrect stability order :-\n\n⊕ ⊕\n(1) CH2=CH– CH 2 > CH3– CH –CH3\n\n⊕ ⊕\n(2) CH2= CH < CH3– CH 2\n\nΘ Θ\n(3) CH 3 − CH 2 − CH 2 > CH 3 − CH − CH 3\n\n⊕ ⊕\n(4) CH3– CH 2 > CH3O– CH 2",
-      "has_figure": false,
-      "figures": null,
+      "has_figure": true,
+      "figures": [
+        "Q31_fig1.png"
+      ],
       "options": {
-        "A": "$\\mathrm{C}\\mathrm{H}_{2}$=CH– CH 2 > $\\mathrm{C}\\mathrm{H}_{3}$– CH –$\\mathrm{C}\\mathrm{H}_{3}$\n\n⊕ ⊕",
-        "B": "$\\mathrm{C}\\mathrm{H}_{2}$= CH < $\\mathrm{C}\\mathrm{H}_{3}$– CH 2\n\nΘ Θ",
-        "C": "CH 3 − CH 2 − CH 2 > CH 3 − CH − CH 3\n\n⊕ ⊕",
-        "D": "$\\mathrm{C}\\mathrm{H}_{3}$– CH 2 > $\\mathrm{C}\\mathrm{H}_{3}\\mathrm{O}$– CH 2"
+        "A": "Comparison (1)",
+        "B": "Comparison (2)",
+        "C": "Comparison (3)",
+        "D": "Comparison (4)"
       },
       "option_figures": null,
       "correct_answer": "D"
@@ -665,10 +666,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "Delocalization of σ es",
-        "B": "Delocalization of π es/",
-        "C": "Migration of H – atom",
-        "D": "Migration of proton"
+        "A": "Delocalisation of σ electrons",
+        "B": "Delocalisation of π electrons",
+        "C": "Migration of a hydrogen atom",
+        "D": "Migration of a proton"
       },
       "option_figures": null,
       "correct_answer": "B"
@@ -682,10 +683,10 @@
       "has_figure": false,
       "figures": null,
       "options": {
-        "A": "$\\mathrm{C}_{6}\\mathrm{H}_{5}\\mathrm{O}\\mathrm{H}$",
+        "A": "C₆H₅OH",
         "B": "HCOOH",
-        "C": "$\\mathrm{C}_{2}\\mathrm{H}_{5}\\mathrm{O}\\mathrm{H}$",
-        "D": "$\\mathrm{C}\\mathrm{H}_{3}\\mathrm{C}$≡CH"
+        "C": "C₂H₅OH",
+        "D": "CH₃C≡CH"
       },
       "option_figures": null,
       "correct_answer": "B"
@@ -701,12 +702,11 @@
         "Q34_fig1.png",
         "Q34_fig2.png",
         "Q34_fig3.png",
-        "Q34_fig4.png",
-        "Q34_fig5.png"
+        "Q34_fig4.png"
       ],
       "options": {
         "A": "",
-        "B": "⊕",
+        "B": "",
         "C": "",
         "D": ""
       },
@@ -717,12 +717,11 @@
         "B": [
           "Q34_fig2.png"
         ],
-        "D": [
+        "C": [
           "Q34_fig3.png"
         ],
-        "C": [
-          "Q34_fig4.png",
-          "Q34_fig5.png"
+        "D": [
+          "Q34_fig4.png"
         ]
       },
       "correct_answer": "C"

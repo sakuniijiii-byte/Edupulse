@@ -20,6 +20,11 @@ DATA, IMAGES = ROOT / 'data', ROOT / 'images'
 # OCR sees '(A)' / '(B)' here. They are concentration column labels *inside*
 # the printed table, not answer choices. This specific image was inspected.
 REVIEWED = {
+    **{('chemistry-reaction-mechanism-ex1', f'Q26_fig{i}.png'):
+       'Printed p.4 Q26: (a)–(d) label the four separately cropped carbocations in the question stem, not answer choices; source-compared.'
+       for i in range(1,5)},
+    ('chemistry-reaction-mechanism-ex1', 'Q31_fig1.png'):
+        'Printed p.4 Q31: four complete numbered stability comparisons are the question material; the choices refer to their row numbers. Source-compared.',
     ('physics-basic-mathematics-and-vectors-ex1', 'Q14_fig1.png'):
         'Physics PDF p.3 Q14: inspected complete input→double/add three→square-root→output function-machine diagram. The OCR words are the printed box labels, not leaked choice text.',
     ('chemistry-amines-ex3', 'Q3_fig1.png'):

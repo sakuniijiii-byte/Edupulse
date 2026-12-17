@@ -170,6 +170,7 @@ from pdf_coordination_iii_page16_17_overrides import (COORDINATION_III_PAGE16_KE
 from pdf_coordination_iii_page18_overrides import (COORDINATION_III_PRINTED_KEY, COORDINATION_III_PAGE18_KEYS, COORDINATION_III_PAGE18_STEMS, COORDINATION_III_PAGE18_OPTIONS)
 from pdf_reaction_i_page2_overrides import (REACTION_I_PAGE2_KEYS, REACTION_I_PAGE2_STEMS, REACTION_I_PAGE2_OPTIONS)
 from pdf_reaction_i_page3_overrides import (REACTION_I_PAGE3_KEYS, REACTION_I_PAGE3_STEMS, REACTION_I_PAGE3_OPTIONS, REACTION_I_Q22_PANELS)
+from pdf_reaction_i_page4_overrides import (REACTION_I_PAGE4_KEYS, REACTION_I_PAGE4_STEMS, REACTION_I_PAGE4_OPTIONS, REACTION_I_PAGE4_PANELS)
 from pdf_alcohols_iii_source_overrides import (ALCOHOLS_III_TEXT, ALCOHOLS_III_PANELS,
                                                 ALCOHOLS_III_OPTION_IMAGES)
 from pdf_kinetics_source_overrides import KINETICS_REVIEWED
@@ -1731,11 +1732,13 @@ def extract(path):
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
-            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 in (2, 3):
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and pi + 1 in (2, 3, 4):
                 if pi + 1 == 2:
                     start, printed, stems, options = 1, REACTION_I_PAGE2_KEYS, REACTION_I_PAGE2_STEMS, REACTION_I_PAGE2_OPTIONS
-                else:
+                elif pi + 1 == 3:
                     start, printed, stems, options = 12, REACTION_I_PAGE3_KEYS, REACTION_I_PAGE3_STEMS, REACTION_I_PAGE3_OPTIONS
+                else:
+                    start, printed, stems, options = 25, REACTION_I_PAGE4_KEYS, REACTION_I_PAGE4_STEMS, REACTION_I_PAGE4_OPTIONS
                 assert start <= num < start + len(printed) and keys[sec][num] == printed[num-start]
                 stem = stems.get(num, stem)
                 opts.update(options.get(num, {}))
@@ -2312,6 +2315,8 @@ def extract(path):
             figure_names = []
             figure_locations = []
             regions = figure_rects(doc[pi], box)
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE4_PANELS:
+                regions = [pymupdf.Rect(bounds) for bounds in REACTION_I_PAGE4_PANELS[num]]
             if (slug, sec, num) == ('chemistry-reaction-mechanism', 1, 18):
                 # The sole vertical Cl bond is now faithfully typeset in choice A.
                 regions = []
@@ -2688,6 +2693,10 @@ def extract(path):
                     if candidates:
                         label = min(candidates)[1]
                         option_figures.setdefault(label, []).append(name)
+            if slug == 'chemistry-reaction-mechanism' and sec == 1 and num in REACTION_I_PAGE4_PANELS:
+                assert len(figure_names) == len(REACTION_I_PAGE4_PANELS[num])
+                option_figures = ({label:[figure_names[i]] for i,label in enumerate('ABCD')}
+                                  if num in (28,34) else {})
             if slug == 'chemistry-classification-and-nomenclature' and sec == 3 and num in CLASSIFICATION_III_PAGE10_PANELS:
                 assert len(figure_names) == 1
                 option_figures = {}  # source drawing precedes the text-only choices
