@@ -44,6 +44,19 @@ jobs:
           SITE_ORIGIN: https://edupulse.cc.cd
           MICROBES_PUBLISHED: '1'
         run: node scripts/test-microbes-biology-preview.mjs
+      - name: Render all 91 Biology Reproductive Health cards on production at desktop and mobile sizes
+        env:
+          SITE_ORIGIN: https://edupulse.cc.cd
+          REPRODUCTIVE_PUBLISHED: '1'
+        run: node scripts/test-reproductive-biology-preview.mjs
+      - name: Keep the Reproductive Health desktop/mobile card audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reproductive-biology-practice-audit
+          path: .cache/five-biology-review/reproductive-published/*
+          if-no-files-found: warn
+          retention-days: 14
       - name: Keep the Microbes desktop/mobile card audit
         if: always()
         uses: actions/upload-artifact@v4

@@ -19,6 +19,9 @@ on:
       - scripts/test-microbes-biology-*.py
       - scripts/test-microbes-biology-*.mjs
       - images/pdf-figures/biology-microbes-*.png
+      - scripts/test-reproductive-biology-*.py
+      - scripts/test-reproductive-biology-*.mjs
+      - images/pdf-figures/biology-reproductive-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -41,6 +44,9 @@ on:
       - scripts/test-microbes-biology-*.py
       - scripts/test-microbes-biology-*.mjs
       - images/pdf-figures/biology-microbes-*.png
+      - scripts/test-reproductive-biology-*.py
+      - scripts/test-reproductive-biology-*.mjs
+      - images/pdf-figures/biology-reproductive-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -86,3 +92,5 @@ jobs:
         run: python3 scripts/test-cell-biology-published.py
       - name: Verify Biology Microbes source ledger, keys, banks and tables
         run: python3 scripts/test-microbes-biology-published.py
+      - name: Verify Biology Reproductive Health source ledger, printed keys, banks and figures
+        run: python3 scripts/test-reproductive-biology-published.py
