@@ -18,7 +18,8 @@ def main():
     catalog=json.loads((ROOT/'data/practice-bank-index.json').read_text())
     keys=''.join(runpy.run_path(str(ROOT/'scripts/test-practical-chemistry-source-keys.py'))['PRINTED']['CRP'])
     assert report['source_sha256']==intake['class_12_sha256']==SHA
-    assert report['question_count']==report['fully_text_reviewed']==intake['independently_source_reviewed']==47
+    physical=next(s for s in intake['sections'] if s['code_prefix']=='CRP')
+    assert report['question_count']==report['fully_text_reviewed']==physical['source_reviewed_question_count']==47
     assert report['stem_panels_visually_reviewed']==5 and len(report['questions'])==len(keys)==47
     assert catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']==0
     assert not any((ROOT/'data').glob('chemistry-practical-chemistry-allen-pdf-*.json'))

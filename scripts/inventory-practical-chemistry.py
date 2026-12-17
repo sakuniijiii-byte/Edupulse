@@ -100,8 +100,21 @@ def main():
         sections[0]['unreviewed']=0
         sections[0]['source_reviewed_question_count']=47
         sections[0]['source_review_ledger']='data/pdf-practical-physical-source-review.json'
+    inorganic_review=ROOT/'data/pdf-practical-inorganic-source-review.json'
+    reviewed_inorganic=0
+    if inorganic_review.exists():
+        review=json.loads(inorganic_review.read_text())
+        assert review['source_sha256']==SHA and review['question_count']==90
+        assert [q['code'] for q in review['questions']]==[f'CPI{n:03}' for n in range(1,91)]
+        reviewed_inorganic=review['source_reviewed_stems_and_options']
+        assert reviewed_inorganic==sum(q['review_status']=='compared_with_rendered_print' for q in review['questions'])
+        assert reviewed_inorganic+review['unreviewed_question_count']==90
+        sections[1]['unreviewed']=90-reviewed_inorganic
+        sections[1]['source_reviewed_question_count']=reviewed_inorganic
+        sections[1]['source_review_ledger']='data/pdf-practical-inorganic-source-review.json'
     SCRATCH.mkdir(parents=True,exist_ok=True)
     (SCRATCH/'candidate-questions.json').write_text(json.dumps(all_rows,ensure_ascii=False,indent=2)+'\n')
+    reviewed_total=reviewed_physical+reviewed_inorganic
     report={'status':'INTAKE / PARTIAL SOURCE REVIEW ONLY — NO QUESTIONS PUBLISHED',
         'chapter':'Chemistry|Principles Related to Practical Chemistry',
         'class_12_source':INPUT.name,'class_12_sha256':SHA,'class_12_pdf_pages':52,
@@ -109,16 +122,16 @@ def main():
         'duplicate_sha256':SHA,'class_11_theory_source':THEORY.name,
         'class_11_theory_sha256':THEORY_SHA,'class_11_pdf_pages':18,
         'class_11_mcq_exercises':0,'class_12_exercise_questions':192,
-        'independently_source_reviewed':reviewed_physical,'unreviewed':192-reviewed_physical,'published':0,
+        'independently_source_reviewed':reviewed_total,'unreviewed':192-reviewed_total,'published':0,
         'independently_checked_printed_key_cells':192,
         'printed_key_fixture':'scripts/test-practical-chemistry-source-keys.py',
-        'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; stems and choices remain unreviewed',
-        'figures_status':'not inventoried or visually verified',
+        'answer_key_status':'192 printed grid cells read separately and matched to text-layer candidates; this does not certify the unreviewed stems or choices',
+        'figures_status':'five Physical and five unique Inorganic stem panels inspected; no additional Inorganic figures on pp.35–37; Organic figures not certified',
         'sections':sections,
         'caution':'Matching question codes and printed keys do not certify four choices, formulas, diagrams or Practice UI.'}
     DEST.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print('INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_physical,'source-reviewed,',
-          192-reviewed_physical,'unreviewed; printed keys 192 checked; 0 published')
+    print('INTAKE ONLY:',len(all_rows),'Class 12 MCQ code spans,',reviewed_total,'source-reviewed,',
+          192-reviewed_total,'unreviewed; printed keys 192 checked; 0 published')
     for s in sections:print(s['code_prefix'],s['question_count'],'key digits candidate:',s['key_text_layer_candidate'])
     print('Candidates:',SCRATCH/'candidate-questions.json')
 
