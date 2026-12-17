@@ -9,7 +9,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.widget.RemoteViews;
-import java.util.Calendar;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.Date;
 
 public class EduPulseDailyWidget extends AppWidgetProvider {
   private static final String PREFS = "edupulse_daily_widget";
@@ -20,7 +22,7 @@ public class EduPulseDailyWidget extends AppWidgetProvider {
     super.onReceive(context, intent);
     if (ACTION.equals(intent.getAction())) {
       String action = intent.getStringExtra(EXTRA);
-      SharedPreferences p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+      SharedPreferences p = todayPrefs(context);
       if (action != null) {
         if (action.matches("LECTURE_[1-6]")) {
           int n = action.charAt(8) - '0';
@@ -35,12 +37,13 @@ public class EduPulseDailyWidget extends AppWidgetProvider {
         } else if ("TEST".equals(action)) {
           p.edit().putBoolean("test", !p.getBoolean("test", false)).apply();
         } else if ("RESET".equals(action)) {
-          p.edit().clear().apply();
+          p.edit().clear().putString("date", localDate()).apply();
         }
       }
       AppWidgetManager manager = AppWidgetManager.getInstance(context);
       int[] ids = manager.getAppWidgetIds(new ComponentName(context, EduPulseDailyWidget.class));
       for (int id : ids) update(context, manager, id);
+      EduPulseQuestionsWidget.refresh(context);
     }
   }
 
@@ -57,8 +60,27 @@ public class EduPulseDailyWidget extends AppWidgetProvider {
     v.setOnClickPendingIntent(view, actionIntent(c, id, action));
   }
 
-  static void update(Context c, AppWidgetManager manager, int id) {
+  private static String localDate() {
+    return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+  }
+
+  static SharedPreferences todayPrefs(Context c) {
     SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    String today = localDate();
+    if (!today.equals(p.getString("date", ""))) {
+      p.edit().clear().putString("date", today).commit();
+    }
+    return p;
+  }
+
+  static void refresh(Context c) {
+    AppWidgetManager manager = AppWidgetManager.getInstance(c);
+    int[] ids = manager.getAppWidgetIds(new ComponentName(c, EduPulseDailyWidget.class));
+    for (int id : ids) update(c, manager, id);
+  }
+
+  static void update(Context c, AppWidgetManager manager, int id) {
+    SharedPreferences p = todayPrefs(c);
     RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.edupulse_daily_widget);
     int lectures = 0;
     for (int n = 1; n <= 6; n++) {
@@ -66,7 +88,7 @@ public class EduPulseDailyWidget extends AppWidgetProvider {
       if (done) lectures++;
       int view = c.getResources().getIdentifier("lecture_" + n, "id", c.getPackageName());
       v.setTextViewText(view, done ? "✓ " + n : String.valueOf(n));
-      v.setTextColor(view, Color.parseColor(done ? "#FFFFFF" : "#176B83"));
+      v.setTextColor(view, Color.parseColor(done ? "#101725" : "#BFC9D8"));
       v.setInt(view, "setBackgroundResource", done ? R.drawable.widget_chip_done : R.drawable.widget_chip);
       bind(v, c, id, view, "LECTURE_" + n);
     }
@@ -81,30 +103,19 @@ public class EduPulseDailyWidget extends AppWidgetProvider {
     v.setTextViewText(R.id.widget_mcq_input, String.valueOf(mcqs));
     v.setProgressBar(R.id.widget_mcq_bar, 500, mcqs, false);
     v.setTextViewText(R.id.widget_revision, revision ? "✓  Revision completed" : "○  Revision");
-    v.setTextViewText(R.id.widget_ncert_done, ncert ? "✓" : "○");
-    v.setTextViewText(R.id.widget_test_done, test ? "✓" : "○");
-    v.setTextColor(R.id.widget_revision, Color.parseColor(revision ? "#168477" : "#172033"));
+    v.setTextViewText(R.id.widget_ncert_done, ncert ? "✓  NCERT" : "○  NCERT");
+    v.setTextViewText(R.id.widget_test_done, test ? "✓  Test" : "○  Test");
+    v.setTextColor(R.id.widget_revision, Color.parseColor(revision ? "#B6F269" : "#FFFFFF"));
+    v.setTextColor(R.id.widget_ncert_done, Color.parseColor(ncert ? "#B6F269" : "#FFFFFF"));
+    v.setTextColor(R.id.widget_test_done, Color.parseColor(test ? "#B6F269" : "#FFFFFF"));
     bind(v, c, id, R.id.widget_reset, "RESET");
     bind(v, c, id, R.id.widget_revision, "REVISION");
     bind(v, c, id, R.id.widget_ncert_done, "NCERT");
     bind(v, c, id, R.id.widget_test_done, "TEST");
     bind(v, c, id, R.id.widget_plus50, "MCQ_50");
     bind(v, c, id, R.id.widget_plus100, "MCQ_100");
-    Intent launch = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
-    if (launch != null) {
-      PendingIntent open = PendingIntent.getActivity(c, id, launch,
-        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-      v.setOnClickPendingIntent(R.id.widget_ncert_field, open);
-      v.setOnClickPendingIntent(R.id.widget_test_field, open);
-    }
-    String[] days = {"M","T","W","T","F","S","S"};
-    int today = (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) + 5) % 7;
-    for (int i=0;i<7;i++) {
-      int view = c.getResources().getIdentifier("day_" + i, "id", c.getPackageName());
-      v.setTextViewText(view, days[i]);
-      v.setTextColor(view, Color.parseColor(i == today ? "#FFFFFF" : "#667085"));
-      v.setInt(view, "setBackgroundResource", i == today ? R.drawable.widget_day_today : R.drawable.widget_day);
-    }
+    v.setTextViewText(R.id.widget_date, new SimpleDateFormat("EEE, d MMM", Locale.ENGLISH).format(new Date()).toUpperCase(Locale.ENGLISH));
+    v.setProgressBar(R.id.widget_total_bar, 5, completed, false);
     manager.updateAppWidget(id, v);
   }
 

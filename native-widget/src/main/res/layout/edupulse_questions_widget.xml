@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp" android:background="@drawable/widget_questions_card">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="◉  QUESTION DASH" android:textColor="#15473E" android:textStyle="bold"
+            android:textSize="11sp" android:letterSpacing="0.08"/>
+        <TextView android:id="@+id/questions_open" android:layout_width="32dp" android:layout_height="32dp"
+            android:gravity="center" android:text="↗" android:textSize="18sp" android:textColor="#15473E"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="bottom">
+        <TextView android:id="@+id/questions_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="0" android:textColor="#143D37" android:textSize="44sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+            android:layout_marginBottom="8dp" android:text="/ 500" android:textColor="#527A72" android:textSize="16sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/questions_remaining" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="500 to daily target" android:textColor="#527A72"
+        android:textSize="11sp"/>
+    <ProgressBar android:id="@+id/questions_bar" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="7dp" android:layout_marginTop="10dp"
+        android:max="500" android:progress="0" android:progressTint="#187A69" android:progressBackgroundTint="#C9E8DB"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="38dp"
+        android:layout_marginTop="12dp" android:orientation="horizontal">
+        <TextView android:id="@+id/questions_plus10" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="6dp" android:gravity="center"
+            android:text="+10" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"
+            android:background="@drawable/widget_questions_button"/>
+        <TextView android:id="@+id/questions_plus25" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center" android:text="+25"
+            android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"
+            android:background="@drawable/widget_questions_button"/>
+    </LinearLayout>
+</LinearLayout>

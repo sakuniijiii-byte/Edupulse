@@ -41,11 +41,16 @@ await install();
 
 const manifestPath = path.join(app, "AndroidManifest.xml");
 let manifest = await readFile(manifestPath, "utf8");
-if (!manifest.includes("EduPulseDailyWidget")) {
+for (const [name, info] of [
+  ["EduPulseDailyWidget", "edupulse_daily_widget_info"],
+  ["EduPulseRoadmapWidget", "edupulse_roadmap_widget_info"],
+  ["EduPulseQuestionsWidget", "edupulse_questions_widget_info"]
+]) {
+  if (manifest.includes(`android:name="cc.edupulse.app.${name}"`)) continue;
   const receiver = `
-        <receiver android:name="cc.edupulse.app.EduPulseDailyWidget" android:exported="true">
+        <receiver android:name="cc.edupulse.app.${name}" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/edupulse_daily_widget_info"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/${info}"/>
         </receiver>
 `;
   if (!manifest.includes("</application>")) throw new Error("AndroidManifest.xml has no application element");
@@ -56,4 +61,18 @@ manifest = manifest.replace(
   '<receiver android:name="cc.edupulse.app.EduPulseDailyWidget" android:exported="true">'
 );
 await writeFile(manifestPath, manifest);
-console.log("EduPulse daily checklist home-screen widget installed into android/.");
+// Register the plugin before BridgeActivity creates the WebView.
+const activity = path.join(app, "java/cc/edupulse/app/MainActivity.java");
+await writeFile(activity, `package cc.edupulse.app;
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+  @Override public void onCreate(Bundle savedInstanceState) {
+    registerPlugin(WidgetBridge.class);
+    super.onCreate(savedInstanceState);
+  }
+}
+`);
+console.log("EduPulse home-screen widgets and roadmap bridge installed into android/.");
