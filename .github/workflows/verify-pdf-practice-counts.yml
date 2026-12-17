@@ -11,6 +11,10 @@ on:
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-practical-*.py
+      - scripts/test-practical-*.mjs
+      - images/pdf-figures/chemistry-practical-*.png
+      - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
   push:
     branches: [main]
@@ -22,6 +26,10 @@ on:
       - scripts/generate-practice-bank-index.mjs
       - scripts/test-pdf-practice-counts.mjs
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-practical-*.py
+      - scripts/test-practical-*.mjs
+      - images/pdf-figures/chemistry-practical-*.png
+      - review-assets/practical-*/**
       - .github/workflows/verify-pdf-practice-counts.yml
 
 permissions:
@@ -50,3 +58,11 @@ jobs:
         run: |
           python3 scripts/test-biomolecules-published.py
           node scripts/test-biomolecules-math.mjs
+      - name: Verify Practical Chemistry print keys, source ledgers, banks and figures
+        run: |
+          python3 scripts/test-practical-chemistry-source-keys.py
+          python3 scripts/test-practical-physical-source.py
+          python3 scripts/test-practical-inorganic-source.py
+          python3 scripts/test-practical-organic-source.py
+          python3 scripts/test-practical-chemistry-final-print-review.py
+          python3 scripts/test-practical-chemistry-published.py

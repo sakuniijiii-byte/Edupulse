@@ -1,0 +1,90 @@
+{
+  "status": "LOCAL CHAPTER SOURCE-REVIEWED AND PUBLISHED — PRODUCTION VERIFICATION SEPARATE",
+  "chapter": "Chemistry|Principles Related to Practical Chemistry",
+  "class_12_source": "206_Inorganic_Chemistry_Principles_Related_To_Practical_Chemistr.pdf",
+  "class_12_sha256": "408dd9866425fdd8f7c9950471b27e1aadce96edc1f9e315f4c1bde1e77d03ae",
+  "class_12_pdf_pages": 52,
+  "duplicate_upload": "207_Physical_Chemistry_Principles_Related_To_Practical_Chemistry.pdf",
+  "duplicate_sha256": "408dd9866425fdd8f7c9950471b27e1aadce96edc1f9e315f4c1bde1e77d03ae",
+  "class_11_theory_source": "208_Organic_Chemistry_Principles_Related_To_Practical_Chemistry.pdf",
+  "class_11_theory_sha256": "2914085d3f92f4a5332936c59bd9d9a196eb79e581b3a23648287b7caf30a90f",
+  "class_11_pdf_pages": 18,
+  "class_11_mcq_exercises": 0,
+  "class_12_exercise_questions": 192,
+  "independently_source_reviewed": 192,
+  "unreviewed": 0,
+  "published": 192,
+  "final_published_rows_independently_compared_to_print": true,
+  "final_print_review_fixture": "data/pdf-practical-chemistry-final-print-review.json",
+  "independently_checked_printed_key_cells": 192,
+  "printed_key_fixture": "scripts/test-practical-chemistry-source-keys.py",
+  "answer_key_status": "192 printed grid cells read separately and matched to text-layer candidates; section ledgers separately record stem/choice source comparison",
+  "figures_status": "five Physical, five unique Inorganic and 25 Organic panels source-compared and indexed locally",
+  "sections": [
+    {
+      "name": "physical",
+      "code_prefix": "CRP",
+      "pdf_pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "printed_pages": [
+        48,
+        51
+      ],
+      "answer_grid_pdf_page": 13,
+      "question_count": 47,
+      "unreviewed": 0,
+      "key_text_layer_candidate": "22313122421111311123432432411123121243123124144",
+      "source_reviewed_question_count": 47,
+      "source_review_ledger": "data/pdf-practical-physical-source-review.json"
+    },
+    {
+      "name": "inorganic",
+      "code_prefix": "CPI",
+      "pdf_pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "printed_pages": [
+        69,
+        75
+      ],
+      "answer_grid_pdf_page": 37,
+      "question_count": 90,
+      "unreviewed": 0,
+      "key_text_layer_candidate": "213122111111141411233241341312443442233324341442222111132213243321141421321343122233212312",
+      "source_reviewed_question_count": 90,
+      "source_review_ledger": "data/pdf-practical-inorganic-source-review.json"
+    },
+    {
+      "name": "organic",
+      "code_prefix": "CRO",
+      "pdf_pages": [
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "printed_pages": [
+        86,
+        90
+      ],
+      "answer_grid_pdf_page": 52,
+      "question_count": 55,
+      "unreviewed": 0,
+      "key_text_layer_candidate": "2214141231212214214142131222122121112321323342244141334",
+      "source_reviewed_question_count": 55,
+      "source_review_ledger": "data/pdf-practical-organic-source-review.json"
+    }
+  ],
+  "caution": "The code/key intake alone does not certify choices or figures; the separately recorded final print, browser and production checks have distinct scopes."
+}

@@ -32,6 +32,12 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-biomolecules-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare independently reviewed Practical Chemistry banks and figures
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: |
+          python3 scripts/test-practical-chemistry-final-print-review.py
+          python3 scripts/test-practical-chemistry-published.py --base-url "$SITE_ORIGIN"
       - name: Summarize production verification
         if: always()
         run: |

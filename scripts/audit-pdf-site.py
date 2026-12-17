@@ -134,7 +134,7 @@ def audit(base_url=None):
     # Reviewed chapters have separate source ledgers and served-byte tests;
     # this legacy 19-source audit must account for, but not recertify, them.
     reviewed_banks, reviewed_images = set(), set()
-    for chapter, expected in (('hydrocarbons', 236), ('biomolecules', 10)):
+    for chapter, expected in (('hydrocarbons', 236), ('biomolecules', 10), ('practical-chemistry', 35)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])
