@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 193);
+assert.equal(catalog.files.length, 196);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
@@ -30,6 +30,7 @@ assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);
 assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 81);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 123);
 assert.equal(catalog.chapterCounts['Biology|Biodiversity and Conservation'], 89);
+assert.equal(catalog.chapterCounts['Physics|Atoms'], 42);
 
 for (const name of ['index.html', 'Js/core.js']) {
   const source = fs.readFileSync(path.join(root, name), 'utf8');
@@ -64,4 +65,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 78 chapter counts including Biology Cell Cycle 152, Cell Unit 192, Microbes 102, Reproductive Health 91, Evolution 255, Biology Biomolecules 179, Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 78 chapter counts including Physics Atoms 42 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

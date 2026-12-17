@@ -12,6 +12,7 @@ on:
       - scripts/test-pdf-practice-counts.mjs
       - scripts/audit-pdf-site.py
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-modern3-physics-published.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -46,6 +47,7 @@ on:
       - scripts/test-pdf-practice-counts.mjs
       - scripts/audit-pdf-site.py
       - scripts/test-practice-chapter-catalog.mjs
+      - scripts/test-modern3-physics-published.py
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -90,6 +92,8 @@ jobs:
         run: node scripts/test-pdf-practice-counts.mjs
       - name: Verify instant chapter counts without downloading all banks
         run: node scripts/test-practice-chapter-catalog.mjs
+      - name: Verify Physics Atoms printed keys and source-locked banks
+        run: python3 scripts/test-modern3-physics-published.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
         run: python3 scripts/test-hydrocarbons-published.py
       - name: Render all Hydrocarbons TeX expressions using bundled KaTeX

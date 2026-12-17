@@ -138,7 +138,7 @@ def audit(base_url=None):
                                           ('practical-chemistry', 3, 35), ('cell-biology', 6, 13),
                                           ('microbes-biology', 3, 10), ('reproductive-biology', 3, 12),
                                           ('evolution-biology', 3, 4), ('biology-biomolecules', 3, 20),
-                                          ('ecology-biology', 9, 18)):
+                                          ('ecology-biology', 9, 18), ('modern3-physics', 3, 0)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])
