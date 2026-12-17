@@ -1,0 +1,37 @@
+# Five Biology exercise PDFs — source intake (not publication)
+
+The request is to review and publish the five newly attached PDFs, splitting Ecology by topic. The user chose **hold** for Ecology's Environmental Issues questions rather than forcing pollution/climate/energy material into an unrelated existing Practice chapter. The inventory below is an **initial snapshot**, not a declaration that all new MCQs are ready or live. The separate Microbes chapter release progress is recorded at the end.
+
+| PDF in ignored `source-pdfs/` | Pages | Exercise I | II | III | Total | Target |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `Botany  Zoology  Reproductive Health  Exercises  S.pdf` | 12 | 31 | 33 | 27 | 91 | Biology / Reproductive Health |
+| `EXERCISE - ECOLOGY  (2).pdf` | 38 | 78 | 125 | 115 | 318 | Split by **question content**; hold Environmental Issues |
+| `EXERCISE - MICROBES IN HUMAN WELFARE (1).pdf` | 13 | 46 | 34 | 22 | 102 | Biology / Microbes in Human Welfare |
+| `EXERCISE - ORIGIN AND EVOLUTION OF LIFE  (1).pdf` | 28 | 100 | 42 | 113 | 255 | Biology / Evolution |
+| `BIOMOLECULES.pdf` | 18 | 62 | 50 | 67 | 179 | **Biology** / Biomolecules, not the existing Chemistry chapter |
+| **Total** | **109** | **317** | **284** | **344** | **945** | 15 exercises |
+
+The exact SHA-256 of each ignored source, PDF-page and per-exercise numbered-question inventory, code-prefix frequencies and parsed answer-grid *candidates* are recorded in `data/pdf-five-biology-intake.json`. All 945 printed exercise numbers are contiguous within their own exercises. Four PDFs use 766 distinct printed publisher codes (91 + 318 + 102 + 255); the Biology Biomolecules PDF has no corresponding publisher codes, so its stable IDs must use `(source hash, exercise, printed number)`.
+
+`python` scripts in this checkpoint:
+
+```sh
+.venv/bin/python scripts/inventory-new-biology-pdfs.py
+.venv/bin/python scripts/draft-five-biology-candidates.py
+.venv/bin/python scripts/test-five-biology-intake.py
+node scripts/generate-practice-bank-index.mjs --check
+```
+
+The draft review queue is `.cache/five-biology-review/candidates.json` (ignored, **not** Practice banks). It has 945 source-page-linked rows and all 15 *text-layer* answer-grid candidates. Only 934 have a provisional four-choice text split. Eleven need manual layout handling (Biology Biomolecules includes an image-only Ribose option). Three Reproductive Health questions (II 18, 24 and 29) continue onto the next PDF page; the draft explicitly appends those continuation choices instead of dropping them. The Biology Biomolecules III answer grid has non-monotone PDF text extraction order and must be checked from the rendered print. No key cell has yet been independently read from print, and no question or crop has been signed off against the rendered source. A parsed grid, a text-layer split, or a source hash is **not** publication evidence.
+
+**Ecology routing triage only, not final chapter counts:** publisher prefixes suggest 77 Organisms/Populations (OP/DG), 125 Ecosystem (ES), 87 Biodiversity/Conservation (BC/EC), and 29 possible Environmental Issues (EI). Some questions can cross these boundaries; the final chapter must be selected by reading **each question**, not by blindly following its code. Mark actual Environmental Issues questions `hold` and do not silently omit them from the source total. The approved Ecology publication total may be less than 318, with held IDs recorded separately.
+
+**Remaining gates beyond the Microbes chapter:** compare the other four PDFs' printed stems, ordered A–D alternatives, diagrams and 12 full answer grids; resolve their layout exceptions and route every Ecology question by subject; create question/figure-level review records and separate desktop/mobile Practice previews per completed chapter. Test any released chapter's exact count and assets on the deployed public domain after a READY/PROMOTED deployment. The original inventory snapshot recorded **0/945 source-reviewed and no new banks**; it is not automatically rewritten by later publication scripts.
+
+## Microbes in Human Welfare — chapter checkpoint
+
+PDF pp.2–13 were inspected as rendered pages. All 102 numbered rows and 102 publisher codes are aligned, with 408 ordered choice slots. The three printed grids (46 + 34 + 22 cells) were separately transcribed from rendered pages and match text-layer candidates. Two inline-option questions and one nested-reference question were repaired against print. Ten matching/choice tables were cropped from the source, visually compared and assigned to their printed question IDs. Every PDF page's raw glyph stream was compared against its text layer; this is **not** a separate human re-transcription of all 102 stems or a proof of all scientific answers. The source-audit record is `data/pdf-microbes-biology-source-review.json`, and the three local banks are recorded in `data/pdf-microbes-biology-chapter-manifest.json`.
+
+**Local Practice preview:** at 1280×900 and 390×844, all 102 IDs, keys, four choice slots and 10 source table crops rendered/decoded with zero test errors. Selected screenshots of matching tables were inspected at both sizes. The browser audit is ignored scratch at `.cache/five-biology-review/microbes-preview/browser-audit.json`. The chapter is locally published as three banks with 102 questions; **its public production domain is not verified by this local checkpoint**. The other four PDFs and Environmental Issues questions remain unpublished.
+
+The ignored source files are not shipped to GitHub CI. Do not mistake a CI check of the JSON inventory for a fresh source-PDF or visual review. If the ignored files are unavailable in another workspace, request the sources or limit verification to recorded hashes and metadata.

@@ -15,6 +15,9 @@ on:
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
       - scripts/test-cell-biology-*.mjs
+      - scripts/test-microbes-biology-*.py
+      - scripts/test-microbes-biology-*.mjs
+      - images/pdf-figures/biology-microbes-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -33,6 +36,9 @@ on:
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
       - scripts/test-cell-biology-*.mjs
+      - scripts/test-microbes-biology-*.py
+      - scripts/test-microbes-biology-*.mjs
+      - images/pdf-figures/biology-microbes-*.png
       - images/pdf-figures/chemistry-practical-*.png
       - images/pdf-figures/biology-cell-*.png
       - review-assets/practical-*/**
@@ -74,3 +80,5 @@ jobs:
           python3 scripts/test-practical-chemistry-published.py
       - name: Verify Biology cell chapters against printed-key and glyph audit
         run: python3 scripts/test-cell-biology-published.py
+      - name: Verify Biology Microbes source ledger, keys, banks and tables
+        run: python3 scripts/test-microbes-biology-published.py
