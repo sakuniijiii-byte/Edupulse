@@ -42,3 +42,7 @@ jobs:
         run: node scripts/test-pdf-practice-counts.mjs
       - name: Verify instant chapter counts without downloading all banks
         run: node scripts/test-practice-chapter-catalog.mjs
+      - name: Verify Hydrocarbons source-locked bank and figure mappings
+        run: python3 scripts/test-hydrocarbons-published.py
+      - name: Render all Hydrocarbons TeX expressions using bundled KaTeX
+        run: node scripts/test-hydrocarbons-math.mjs
