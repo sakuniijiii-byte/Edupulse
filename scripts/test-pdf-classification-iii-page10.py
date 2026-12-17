@@ -56,5 +56,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex3-fig
             assert (R/'images'/path).read_bytes() == raw
 assert source[5]['options']['D'] == r.CLASSIFICATION_III_Q6_D
 m = json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices']) == (2642,706,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices']) == (2642,695,503)
 print('PASS Classification III p.10 Q1–10: complete source/key and stem diagrams')

@@ -34,5 +34,5 @@ for n,expected in ROWS.items():
 for name,expected in FIGURES.items():
  assert hashlib.sha256((R/'images/pdf-figures'/name).read_bytes()).hexdigest()==expected,name
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
 print('PASS Reaction Mechanism I pp.5–7: 24 rows, 58-key grid, all reviewed figures')

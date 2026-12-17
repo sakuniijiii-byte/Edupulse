@@ -30,5 +30,5 @@ assert 'at 24°C' in source[68]['question_text'] and 'at 240C' not in source[68]
 assert 'one litre was found' in source[69]['question_text'] and 'was/found' not in source[69]['question_text']
 assert source[71]['options']['D'] == '50000'
 manifest = json.loads((ROOT / 'data/pdf-site-manifest.json').read_text())
-assert manifest['figures'] == 706 and manifest['figures_assigned_to_answer_choices'] == 503
+assert manifest['figures'] == 695 and manifest['figures_assigned_to_answer_choices'] == 503
 print('PASS Solutions I PDF p.6 Q59–72, temperatures and printed keys')

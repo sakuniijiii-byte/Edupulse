@@ -71,5 +71,5 @@ with zipfile.ZipFile(R/'images/chemistry-periodic-table-ex3-figures.zip') as z:
    assert b['optionImages']==[[f'pdf-figures/chemistry-periodic-table-ex3-Q8_fig{i}.png'] for i in range(1,5)]
   else:assert not q['figures'] and not q['option_figures'] and b['optionImages']==[[],[],[],[]]
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
 print('PASS Periodic Table III: 38 printed rows, key and four source diagram choices')

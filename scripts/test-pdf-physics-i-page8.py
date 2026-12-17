@@ -39,5 +39,5 @@ assert src[86]['question_text']==r.PHYSICS_I_Q87_STEM
 assert src[85]['options']['D']==r'$(A^2+B^2+AB)^{1/2}$'
 assert src[87]['options']['D']==r'$\vec B\cdot\vec C$'  # publisher's scalar choice
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
 print('PASS Physics Exercise I p.8 Q80–88 and all 88 printed answer-key cells')

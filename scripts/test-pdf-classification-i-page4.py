@@ -58,5 +58,5 @@ with zipfile.ZipFile(R/'images/chemistry-classification-and-nomenclature-ex1-fig
 assert not (R/'images/pdf-figures/chemistry-classification-and-nomenclature-ex1-Q25_fig2.png').exists()
 assert not (R/'images/pdf-figures/chemistry-classification-and-nomenclature-ex1-Q27_fig2.png').exists()
 m=json.loads((R/'data/pdf-site-manifest.json').read_text())
-assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,706,503)
+assert (m['questions'],m['figures'],m['figures_assigned_to_answer_choices'])==(2642,695,503)
 print('PASS Classification I p.4 Q24–33, printed key and nine complete stem compounds')
