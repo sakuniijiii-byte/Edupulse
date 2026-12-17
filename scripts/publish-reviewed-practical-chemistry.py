@@ -82,6 +82,7 @@ def main():
         'total_questions':192,'stem_panel_assignments':stems,'option_panel_assignments':choices,
         'unique_figures':35,'desktop_mobile_section_and_combined_preview_passed':True,
         'legacy_manifest_scope':'pdf-site-manifest.json tracks only its original 19-source corpus; this chapter is indexed separately.',
+        'final_published_rows_independently_compared_to_print':False,
         'production_verified':False}
     (ROOT/'data/pdf-practical-chemistry-chapter-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     print('Published local Practical Chemistry: 192 questions, 3 banks, 35 unique images; regenerate index and verify deployment separately')

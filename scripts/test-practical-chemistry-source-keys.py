@@ -16,17 +16,27 @@ PRINTED={
 }
 def main():
     report=json.loads((ROOT/'data/pdf-practical-chemistry-intake.json').read_text())
-    rows=json.loads((ROOT/'.cache/pdf-drafts/chemistry-practical-chemistry/candidate-questions.json').read_text())
-    assert report['class_12_exercise_questions']==len(rows)==192
+    candidate=ROOT/'.cache/pdf-drafts/chemistry-practical-chemistry/candidate-questions.json'
+    # Parser candidates live in ignored scratch and are not available in CI.
+    # Independently compare the print fixture to tracked review ledgers below;
+    # additionally cross-check candidate text-layer keys when scratch exists.
+    rows=json.loads(candidate.read_text()) if candidate.exists() else None
+    assert report['class_12_exercise_questions']==192
+    if rows is not None:assert len(rows)==192
     for section in report['sections']:
         prefix=section['code_prefix'];digits=''.join(PRINTED[prefix]);expected=section['question_count']
         assert len(digits)==expected,(prefix,len(digits),expected)
         assert section['key_text_layer_candidate']==digits,(prefix,'parsed key differs from independent print')
-        candidates=[r for r in rows if r['section']==prefix]
-        assert len(candidates)==expected
-        for n,(r,d) in enumerate(zip(candidates,digits),1):
-            assert (r['code'],r['question_number'],r['key_candidate'])==(
-                f'{prefix}{n:03}',n,'ABCD'[int(d)-1]),(prefix,n)
+        ledger=json.loads((ROOT/f'data/pdf-practical-{section["name"]}-source-review.json').read_text())
+        assert len(ledger['questions'])==expected
+        for n,(r,d) in enumerate(zip(ledger['questions'],digits),1):
+            assert (r['code'],r['printed_key'])==(f'{prefix}{n:03}','ABCD'[int(d)-1]),(prefix,n)
+        if rows is not None:
+            candidates=[r for r in rows if r['section']==prefix]
+            assert len(candidates)==expected
+            for n,(r,d) in enumerate(zip(candidates,digits),1):
+                assert (r['code'],r['question_number'],r['key_candidate'])==(
+                    f'{prefix}{n:03}',n,'ABCD'[int(d)-1]),(prefix,n)
     assert report['independently_checked_printed_key_cells']==192
     print(f"PASS 192 independent printed key cells (47 physical, 90 inorganic, 55 organic); "
           f"source-reviewed {report['independently_source_reviewed']}, locally indexed {report['published']}")

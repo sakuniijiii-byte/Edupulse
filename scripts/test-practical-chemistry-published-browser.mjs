@@ -12,8 +12,7 @@ const {chromium}=requireBrowser('playwright-core');
 const origin=process.env.SITE_ORIGIN || 'http://127.0.0.1:8776';
 const dir=path.join(root,'.cache/practical-published-preview');
 fs.mkdirSync(dir,{recursive:true});
-const published=true; // Local published files; this does not assert production availability
-const data=published ? path.join(root,'data') : path.join(dir,'data');
+const data=path.join(root,'data');
 const names=['physical','inorganic','organic'].map(name=>
   `chemistry-principles-related-to-practical-chemistry-allen-pdf-practical-${name}-ex1.json`);
 const banks=names.map(name=>JSON.parse(fs.readFileSync(path.join(data,name))));
@@ -22,7 +21,7 @@ const expectedById=new Map(expected.map(q=>[q.id,q]));
 assert.equal(expected.length,192);
 assert.deepEqual(banks.map(b=>b.questions.length),[47,90,55]);
 assert.equal(expectedById.size,192);
-const report={origin,source:published ? 'published files at tested origin' : 'local unpublished overlay',
+const report={origin,source:'published files at tested origin',
   viewports:[],errors:[],knownPreviewWarnings:[]};
 const browser=await chromium.launch({headless:true,
   ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),
@@ -107,7 +106,7 @@ try{
       // Capture representative actual Practice cards, not a mock or raw PDF.
       for(const item of ordered.slice(offset,offset+15))if(shots.has(item.id)){
         await page.evaluate(id=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.id===id);renderPracticeQuiz()},item.id);
-        const image=path.join(dir,`${published ? 'published-' : ''}${item.id}-${viewport.width}.png`);
+        const image=path.join(dir,`published-${item.id}-${viewport.width}.png`);
         await page.waitForTimeout(400); // finish the Practice card transition before visual inspection
         await page.screenshot({path:image,fullPage:false});
       }
@@ -125,6 +124,6 @@ try{
     await context.close();
   }
 }finally{await browser.close()}
-fs.writeFileSync(path.join(dir,published ? 'published-browser-audit.json' : 'browser-audit.json'),JSON.stringify(report,null,2)+'\n');
+fs.writeFileSync(path.join(dir,'published-browser-audit.json'),JSON.stringify(report,null,2)+'\n');
 assert.deepEqual(report.errors,[]);
-console.log(`PASS ${published ? 'published' : 'separate preview'} local desktop/mobile Practical published Practice: 192 visible questions, 35 figures each viewport`);
+console.log(`PASS Practical Chemistry Practice at tested origin: 192 visible questions and 35 figures at desktop/mobile sizes`);

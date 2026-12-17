@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fail-closed identity/ordering and hashed-panel guard for reviewed CRO rows.
 
-Records the prior visual source comparison; it cannot perform visual QA or
-establish Practice availability. No public bank is permitted at this stage.
+Records the prior visual source comparison; it cannot independently perform
+final-row visual QA or establish production availability.
 """
 import hashlib
 import json
