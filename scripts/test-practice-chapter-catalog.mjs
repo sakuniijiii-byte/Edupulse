@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Chapter cards must not fetch entire banks just to show their question counts.
+// The published counts are derived from the same loader/normalizer as Practice.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const root = path.resolve(import.meta.dirname, '..');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
+assert.equal(catalog.files.length, 157);
+assert.equal(Object.keys(catalog.chapterCounts).length, 78);
+for (const [slug, entries] of Object.entries(manifest.chapters)) {
+  const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
+  const key = `${first.subject}|${first.chapter}`;
+  assert(catalog.chapterCounts[key] >= entries.reduce((sum, x) => sum + x.count, 0), `${key}: PDF questions omitted`);
+}
+assert.equal(catalog.chapterCounts['Chemistry|Oxygen-Containing Compounds'], 74);
+assert.equal(catalog.chapterCounts['Chemistry|General Organic Chemistry'], 213);
+
+for (const name of ['index.html', 'Js/core.js']) {
+  const source = fs.readFileSync(path.join(root, name), 'utf8');
+  const begin = source.indexOf('const questionCache = new Map();');
+  const end = source.indexOf('function getSavedResume()', begin);
+  assert(begin >= 0 && end > begin, `${name}: chapter scanner not found`);
+  assert(source.includes('let EP_SITE_CHAPTER_COUNTS = null;'), `${name}: missing count catalog`);
+  assert(!source.includes('ontouchstart="preloadChapter('), `${name}: touch scrolling must not prefetch banks`);
+  const subjectsBegin = source.indexOf('const data = {\nBiology:');
+  const subjectsEnd = source.indexOf('const TOTAL_CHAPTERS = ', subjectsBegin);
+  assert(subjectsBegin >= 0 && subjectsEnd > subjectsBegin);
+  const countsSource = source.slice(begin, end);
+  const subjectsSource = source.slice(subjectsBegin, subjectsEnd);
+  for (const useCatalog of [true, false]) {
+    let downloads = 0, renders = 0;
+    const context = vm.createContext({
+      console, renderView: () => { renders++; }, currentTab: 'learn', subject: 'Chemistry',
+      EP_SITE_CHAPTER_COUNTS: useCatalog ? catalog.chapterCounts : null,
+      epDataIndex: async () => new Set(catalog.files),
+      preloadChapter: async (subj, ch) => { downloads++; return Array(catalog.chapterCounts[`${subj}|${ch}`] || 0); }
+    });
+    vm.runInContext(subjectsSource + '\n' + countsSource, context);
+    await vm.runInContext('refreshQuestionCounts("Chemistry")', context);
+    assert.equal(vm.runInContext('qBank("Chemistry", "Oxygen-Containing Compounds")', context), 74);
+    assert.equal(vm.runInContext('qBank("Chemistry", "General Organic Chemistry")', context), 213);
+    assert.equal(downloads, useCatalog ? 0 : 20, `${name}: ${useCatalog ? 'catalog must avoid bank downloads' : 'old catalog fallback must load real banks'}`);
+    assert.equal(renders, 1, `${name}: render once, after all counts are available`);
+    await vm.runInContext('refreshQuestionCounts("Chemistry")', context);
+    assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
+  }
+}
+console.log('PASS 78 published chapter counts; instant chapter list without bank downloads, legacy fallback preserved in both app copies');
