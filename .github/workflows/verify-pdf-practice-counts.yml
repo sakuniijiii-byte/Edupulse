@@ -54,6 +54,8 @@ on:
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-wave-optics-ex1-pages2-3-published.py
+      - scripts/test-wave-optics-ex1-page4-published.py
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -131,6 +133,8 @@ on:
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-wave-optics-ex1-pages2-3-published.py
+      - scripts/test-wave-optics-ex1-page4-published.py
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -238,7 +242,11 @@ jobs:
         run: python3 scripts/test-kinematics-ex1-page7-published.py
       - name: Guard Kinematics Exercise I p.8 split banks, radicals and held rows
         run: python3 scripts/test-kinematics-ex1-page8-published.py
-      - name: Keep rapid 200-cell Physics draft separate from live Practice
+      - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
+        run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
+      - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
+        run: python3 scripts/test-wave-optics-ex1-page4-published.py
+      - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py

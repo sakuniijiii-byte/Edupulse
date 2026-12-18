@@ -28,7 +28,7 @@ def candidate_stem(row):
 def main():
     intake=json.loads((ROOT/'data/pdf-new-physics-intake.json').read_text())
     idx_raw=(ROOT/'data/practice-bank-index.json').read_bytes()
-    assert len(json.loads(idx_raw)['files'])==235
+    assert len(json.loads(idx_raw)['files'])>=235
     spec=spec_from_file_location('physics_candidate_draft',ROOT/'scripts/draft-new-physics-candidates.py')
     parser=module_from_spec(spec);spec.loader.exec_module(parser)
     spec_keys=spec_from_file_location('physics_200_print_keys',ROOT/'scripts/new-physics-200-print-keys.py')
@@ -86,15 +86,65 @@ def main():
               'topic_assigned':False,'duplicate_reviewed':False,'published':False,
               'raw_fragment_sha256':sha(r['raw_text_layer_candidate'].encode())})
     assert len(records)==200 and len({x['review_id'] for x in records})==200
-    result={'status':'UNPUBLISHED / QUESTION CONTENT UNREVIEWED / NOT A PRACTICE BANK — 200-cell rapid triage batch',
-            'purpose':'Source-page reviewer queue; the 200 printed grid cells were visually cross-checked, but draft stems, ordered choices, math, figures and scientific answers are not approved.',
+    # A separately transcribed, source-reviewed canonical bank may be published
+    # after this draft snapshot was first created. Never promote the parser's
+    # lossy stem/options: cross-reference the canonical release, keeping draft
+    # accuracy flags false, and mark disputed printed cells as held.
+    wave_release=ROOT/'data/pdf-wave-optics-ex1-pages2-3-source-review.json'
+    canonical_published=0;held_in_queue=0;external_published=0
+    if wave_release.exists():
+        audit=json.loads(wave_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z01.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==24
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']}
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published=len(set(released)-listed)
+        assert set(released)==set(range(1,28))-{5,11,23} and external_published==1
+        assert set(map(int,audit['held_source_questions']))=={5,11,23}
+        for r in records:
+            if r['source_pdf']!=PDFS[0]:continue
+            n=r['printed_number_candidate']
+            if n in released:
+                q=released[n]
+                assert q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+                r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-pages2-3-source-review.json',
+                                        'question_id':q['id'],'local_published':True,'public_production_verified':False}
+                canonical_published+=1
+            elif str(n) in audit['held_source_questions']:
+                r['held_source_dispute']=audit['held_source_questions'][str(n)]
+                held_in_queue+=1
+    page4_release=ROOT/'data/pdf-wave-optics-ex1-page4-source-review.json'
+    if page4_release.exists():
+        audit=json.loads(page4_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z02.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==15
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']}
+        assert set(released)==set(range(28,43))
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[0] or r['printed_number_candidate'] not in released:continue
+            q=released[r['printed_number_candidate']]
+            assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+            r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-page4-source-review.json',
+                                    'question_id':q['id'],'local_published':True,'public_production_verified':False}
+            canonical_published+=1
+    result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
+            'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
-                                        'printed_keys_reviewed':200,'source_reviewed':0,'scientifically_verified':0,'published':0},
-            'practice_bank_index_sha256_before_and_after':sha(idx_raw),'rows':records}
+                                        'printed_keys_reviewed':200,'canonical_source_reviewed':canonical_published,
+                                        'canonical_locally_published_in_queue':canonical_published,
+                                        'canonical_locally_published_outside_queue':external_published,
+                                        'held_in_queue':held_in_queue,'drafts_not_approved':200},
+            'practice_bank_index_sha256_at_regeneration':sha(idx_raw),'rows':records}
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/'queue.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     assert (ROOT/'data/practice-bank-index.json').read_bytes()==idx_raw
-    print('STAGED 200 UNREVIEWED candidate cells in one batch, 100 per PDF; zero live banks added')
-    print('200 printed-grid cells checked against rendered key images; zero stem/option/math/science approvals, no production claim')
+    print(f'REGENERATED 200 draft snapshots; {canonical_published} selected cells linked to separately published canonical cards; {external_published} additional published card not in queue; {held_in_queue} selected cells held')
+    print('Draft stems/options remain UNAPPROVED; 200 printed-grid cells checked; public production unverified')
 
 if __name__=='__main__':main()

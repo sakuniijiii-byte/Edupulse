@@ -1,6 +1,6 @@
 {
-  "status": "UNPUBLISHED / QUESTION CONTENT UNREVIEWED / NOT A PRACTICE BANK — 200-cell rapid triage batch",
-  "purpose": "Source-page reviewer queue; the 200 printed grid cells were visually cross-checked, but draft stems, ordered choices, math, figures and scientific answers are not approved.",
+  "status": "MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK",
+  "purpose": "The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.",
   "sources": [
     {
       "pdf": "EXERCISE- WAVE OPTICS (1).pdf",
@@ -50,11 +50,13 @@
     "source_pdfs": 2,
     "per_pdf": 100,
     "printed_keys_reviewed": 200,
-    "source_reviewed": 0,
-    "scientifically_verified": 0,
-    "published": 0
+    "canonical_source_reviewed": 37,
+    "canonical_locally_published_in_queue": 37,
+    "canonical_locally_published_outside_queue": 2,
+    "held_in_queue": 2,
+    "drafts_not_approved": 200
   },
-  "practice_bank_index_sha256_before_and_after": "2cce6c005fd60a9b1a201503fe2e4a5c357f628ac6018b0796e3b080e044ac23",
+  "practice_bank_index_sha256_at_regeneration": "1fa0311777dd769615c9f561eedb50be146d3d26d4129162b200cc6009e2c968",
   "rows": [
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:001",
@@ -84,7 +86,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "5065e1899eb51500afdea056de31a9bcf78a15ac96284fbae5b7148293e600a2"
+      "raw_fragment_sha256": "5065e1899eb51500afdea056de31a9bcf78a15ac96284fbae5b7148293e600a2",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q001",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:002",
@@ -114,7 +123,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "fe3b3e810c24f14bc8fe8ab88402eba4f8e367b2cb084b55f09098b048cf26ed"
+      "raw_fragment_sha256": "fe3b3e810c24f14bc8fe8ab88402eba4f8e367b2cb084b55f09098b048cf26ed",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q002",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:003",
@@ -144,7 +160,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "84408e0e8c81f16ac6ae1b73e65400ee7fcf8c4af4d4d557dc2becd30fc55a77"
+      "raw_fragment_sha256": "84408e0e8c81f16ac6ae1b73e65400ee7fcf8c4af4d4d557dc2becd30fc55a77",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q003",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:004",
@@ -172,7 +195,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "c8bee55425e5649b19bc0f2d5c3037a0e45b36babf8e99366ad686b5b50c31cb"
+      "raw_fragment_sha256": "c8bee55425e5649b19bc0f2d5c3037a0e45b36babf8e99366ad686b5b50c31cb",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q004",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:005",
@@ -200,7 +230,8 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "fface6c76f3f8d1b0260d5f667f5de5ba6cc6eb7c0af8df05b8f9165f20ea37c"
+      "raw_fragment_sha256": "fface6c76f3f8d1b0260d5f667f5de5ba6cc6eb7c0af8df05b8f9165f20ea37c",
+      "held_source_dispute": "The publisher marks ether verification (4) as the main drawback, but the original construction also faced the rectilinear-propagation objection (1). Hold this historical/wording ambiguity rather than choosing a uniquely defensible drawback."
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:006",
@@ -228,7 +259,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "64360337a2b69c5fb2c1a89825acf4ab67045118fbe047b415f93f2c9e73505d"
+      "raw_fragment_sha256": "64360337a2b69c5fb2c1a89825acf4ab67045118fbe047b415f93f2c9e73505d",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q006",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:007",
@@ -256,7 +294,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "5eef2a787f3348c8a65e42405ae10ca7fab379a97e0b7aa390f2772bb28fcf5f"
+      "raw_fragment_sha256": "5eef2a787f3348c8a65e42405ae10ca7fab379a97e0b7aa390f2772bb28fcf5f",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q007",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:008",
@@ -284,7 +329,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "95559867c82e7eaa796797abd524cf3d70ea821f96b06d2849e4d0f2625633b3"
+      "raw_fragment_sha256": "95559867c82e7eaa796797abd524cf3d70ea821f96b06d2849e4d0f2625633b3",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q008",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:009",
@@ -314,7 +366,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "277a3bc211f6445d087a348e4f46bf00c28f235e6a3ffb040f3cd0725fbfb92c"
+      "raw_fragment_sha256": "277a3bc211f6445d087a348e4f46bf00c28f235e6a3ffb040f3cd0725fbfb92c",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q009",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:010",
@@ -344,7 +403,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "81be45d139e0509468908f55c85f56f726a23c5ef6663a52fe214b1972177761"
+      "raw_fragment_sha256": "81be45d139e0509468908f55c85f56f726a23c5ef6663a52fe214b1972177761",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q010",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:011",
@@ -372,7 +438,8 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "24dc45f4dc172e1bcf40f8a76a826e9f1a1f70e315f3acbaaa2ed32958f3780e"
+      "raw_fragment_sha256": "24dc45f4dc172e1bcf40f8a76a826e9f1a1f70e315f3acbaaa2ed32958f3780e",
+      "held_source_dispute": "Printed key (3) requires equal intensities for distinct interference; unequal sources (e.g. 2:1, option 1) also produce high-visibility distinct fringes. Equality optimizes contrast but is not necessary. Hold the misleading necessary-condition wording."
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:012",
@@ -402,7 +469,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "d26902292743249cbd639a64009f292ea1d950f12c3e9cac02314f9fe30d4ae6"
+      "raw_fragment_sha256": "d26902292743249cbd639a64009f292ea1d950f12c3e9cac02314f9fe30d4ae6",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q012",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:013",
@@ -432,7 +506,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "fb62ac474cb219a70a45312eddf99de89c116a23ae4f43ae9d4297da63757340"
+      "raw_fragment_sha256": "fb62ac474cb219a70a45312eddf99de89c116a23ae4f43ae9d4297da63757340",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q013",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:014",
@@ -460,7 +541,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "4ce90cc477ca1598068c8b4b79490a3c6582c7c3ad352ff4ac606b83cc39897a"
+      "raw_fragment_sha256": "4ce90cc477ca1598068c8b4b79490a3c6582c7c3ad352ff4ac606b83cc39897a",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q014",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:015",
@@ -490,7 +578,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "eac57510e4147883f8287691265a50a715b375b6247482a24558470f3a7db585"
+      "raw_fragment_sha256": "eac57510e4147883f8287691265a50a715b375b6247482a24558470f3a7db585",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q015",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:016",
@@ -520,7 +615,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "bbda8792fe9a9f48c8608110d16dd0e7a6eaa1756e8289dfc6e66986f3f3b1ea"
+      "raw_fragment_sha256": "bbda8792fe9a9f48c8608110d16dd0e7a6eaa1756e8289dfc6e66986f3f3b1ea",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q016",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:017",
@@ -550,7 +652,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "cbb96c041db71a96f68d577b1946383a37b17f2d46d3af652e75b5373789344e"
+      "raw_fragment_sha256": "cbb96c041db71a96f68d577b1946383a37b17f2d46d3af652e75b5373789344e",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q017",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:018",
@@ -580,7 +689,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "fae5ef6f6ca9a573a8b7b49b76db5a75b47a824d60c51f0f8c28cba8d0224f16"
+      "raw_fragment_sha256": "fae5ef6f6ca9a573a8b7b49b76db5a75b47a824d60c51f0f8c28cba8d0224f16",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q018",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:019",
@@ -610,7 +726,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "ffd4ac86ed6cc8675cb2a978373a6cf45fd4726cce487eb6717d042790f37177"
+      "raw_fragment_sha256": "ffd4ac86ed6cc8675cb2a978373a6cf45fd4726cce487eb6717d042790f37177",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q019",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:020",
@@ -640,7 +763,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "dc7d06e4c800f0daeadf4be6eb2ecf375dc27ad48dde2870a50ff201a5adb4b5"
+      "raw_fragment_sha256": "dc7d06e4c800f0daeadf4be6eb2ecf375dc27ad48dde2870a50ff201a5adb4b5",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q020",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:021",
@@ -668,7 +798,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "77485a414681236be8429283e57a1e9ac4402590558c8e8e779001a30b16bda1"
+      "raw_fragment_sha256": "77485a414681236be8429283e57a1e9ac4402590558c8e8e779001a30b16bda1",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q021",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:022",
@@ -696,7 +833,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "d61ef2de3960105209d6251e4b34868d742d57b22457581eaeb1b03a9cc3332d"
+      "raw_fragment_sha256": "d61ef2de3960105209d6251e4b34868d742d57b22457581eaeb1b03a9cc3332d",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q022",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:025",
@@ -724,7 +868,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "05d699bce8f39ce2b49ebaed46c21bf87c0751569e611285147ebfac47bdd48e"
+      "raw_fragment_sha256": "05d699bce8f39ce2b49ebaed46c21bf87c0751569e611285147ebfac47bdd48e",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q025",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:026",
@@ -752,7 +903,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "63f45ec4c2d8f8dd0f908163fa3e0c1c23dfae3a1b1c2dd4b52bf8951747df2a"
+      "raw_fragment_sha256": "63f45ec4c2d8f8dd0f908163fa3e0c1c23dfae3a1b1c2dd4b52bf8951747df2a",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q026",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:027",
@@ -780,7 +938,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "d669f5d2f26fbf80e2cdb98ceecd789077996656542ca7d1d6a78a740f9d1f26"
+      "raw_fragment_sha256": "d669f5d2f26fbf80e2cdb98ceecd789077996656542ca7d1d6a78a740f9d1f26",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z01.json",
+        "source_review_file": "pdf-wave-optics-ex1-pages2-3-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q027",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:028",
@@ -808,7 +973,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "d32078a854973c35196af8eb778eedcbf6afca87fc93e4ece49886624151fc0b"
+      "raw_fragment_sha256": "d32078a854973c35196af8eb778eedcbf6afca87fc93e4ece49886624151fc0b",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q028",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:029",
@@ -838,7 +1010,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "b33a2db386a0583595d927efd8f42bfca36ef000ce099bd8337dcb4f260f70f0"
+      "raw_fragment_sha256": "b33a2db386a0583595d927efd8f42bfca36ef000ce099bd8337dcb4f260f70f0",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q029",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:031",
@@ -866,7 +1045,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "d6f1b99a68298f18535e6e4269a95aac41fc9d31e4f776920eec12af31a4d689"
+      "raw_fragment_sha256": "d6f1b99a68298f18535e6e4269a95aac41fc9d31e4f776920eec12af31a4d689",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q031",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:032",
@@ -896,7 +1082,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "b215b936e2f1fd53ae98bb12a03c225af200aa0162c565db79a4e226053e5956"
+      "raw_fragment_sha256": "b215b936e2f1fd53ae98bb12a03c225af200aa0162c565db79a4e226053e5956",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q032",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:033",
@@ -924,7 +1117,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "aeb929718c447b6b1e51bdf5efc9a85298e268469ea6b8afa5205909c6e62faf"
+      "raw_fragment_sha256": "aeb929718c447b6b1e51bdf5efc9a85298e268469ea6b8afa5205909c6e62faf",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q033",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:034",
@@ -952,7 +1152,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "752f76b805b2bbc9fef0263450af840a215e914c7c47d86f347d2535d5afb682"
+      "raw_fragment_sha256": "752f76b805b2bbc9fef0263450af840a215e914c7c47d86f347d2535d5afb682",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q034",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:035",
@@ -980,7 +1187,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "def15990a963d2ead4283f59f4630809e7fe429373ab7574d599e7b39b2ba459"
+      "raw_fragment_sha256": "def15990a963d2ead4283f59f4630809e7fe429373ab7574d599e7b39b2ba459",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q035",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:036",
@@ -1008,7 +1222,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "93ee88297595fe7b3d69d09643a9ca362526c9cbd6b460fb91197439057ae0c7"
+      "raw_fragment_sha256": "93ee88297595fe7b3d69d09643a9ca362526c9cbd6b460fb91197439057ae0c7",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q036",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:037",
@@ -1036,7 +1257,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "8d6ee03570b04d593cf365316dbd54c0b4990ed4e02346e49d54172b21ab76e1"
+      "raw_fragment_sha256": "8d6ee03570b04d593cf365316dbd54c0b4990ed4e02346e49d54172b21ab76e1",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q037",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:038",
@@ -1064,7 +1292,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "e440de0634d50b690734b11e580e52782405e498adb7c36e7a194e9f6887aa1c"
+      "raw_fragment_sha256": "e440de0634d50b690734b11e580e52782405e498adb7c36e7a194e9f6887aa1c",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q038",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:039",
@@ -1094,7 +1329,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "7b18e04cab54f113d0a12e114941f5673d314312d1aacc55adb5da8514cb76c6"
+      "raw_fragment_sha256": "7b18e04cab54f113d0a12e114941f5673d314312d1aacc55adb5da8514cb76c6",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q039",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:040",
@@ -1122,7 +1364,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "5a4561eb3703d70540e7603780acd51190216c1e49c1ead6198c66ceb23c62ae"
+      "raw_fragment_sha256": "5a4561eb3703d70540e7603780acd51190216c1e49c1ead6198c66ceb23c62ae",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q040",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:041",
@@ -1150,7 +1399,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "53350b1b78742ccb9b059453fb4f48d3323c523921a8b8388b57fc8bc08c4fd4"
+      "raw_fragment_sha256": "53350b1b78742ccb9b059453fb4f48d3323c523921a8b8388b57fc8bc08c4fd4",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q041",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:042",
@@ -1178,7 +1434,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "1cdda8aa31cab462203af17f86cbc7b436e8e1df9f529b742a05f58b438f58ef"
+      "raw_fragment_sha256": "1cdda8aa31cab462203af17f86cbc7b436e8e1df9f529b742a05f58b438f58ef",
+      "canonical_release": {
+        "bank_file": "physics-wave-optics-allen-pdf-wave-optics-ex1z02.json",
+        "source_review_file": "pdf-wave-optics-ex1-page4-source-review.json",
+        "question_id": "physics-wave-optics-pdf-ex1-q042",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:043",
