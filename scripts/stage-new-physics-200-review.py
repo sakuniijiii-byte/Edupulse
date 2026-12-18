@@ -225,6 +225,47 @@ def main():
                 assert 'held_source_dispute' not in r
                 r['held_source_dispute']=audit['held_source_questions'][str(n)]
                 held_in_queue+=1
+    thermal_page2=ROOT/'data/pdf-thermal-physics-ex1-page2-source-review.json'
+    if thermal_page2.exists():
+        audit=json.loads(thermal_page2.read_text());assert audit['production_verified'] is False
+        bankfile='physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==8
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']};assert set(released)==set(range(1,9))
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[1]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[1] or r['printed_number_candidate'] not in released:continue
+            q=released[r['printed_number_candidate']]
+            assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+            r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-thermal-physics-ex1-page2-source-review.json',
+                                    'question_id':q['id'],'local_published':True,'public_production_verified':False}
+            canonical_published+=1
+    thermal_page3=ROOT/'data/pdf-thermal-physics-ex1-page3-source-review.json'
+    if thermal_page3.exists():
+        audit=json.loads(thermal_page3.read_text());assert audit['production_verified'] is False
+        bankfile='physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z02.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==9
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']};assert set(released)==set(range(9,19))-{14}
+        assert set(map(int,audit['held_source_questions']))=={14}
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[1]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[1]:continue
+            n=r['printed_number_candidate']
+            if n in released:
+                q=released[n]
+                assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+                r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-thermal-physics-ex1-page3-source-review.json',
+                                        'question_id':q['id'],'local_published':True,'public_production_verified':False}
+                canonical_published+=1
+            elif str(n) in audit['held_source_questions']:
+                assert 'held_source_dispute' not in r
+                r['held_source_dispute']=audit['held_source_questions'][str(n)]
+                held_in_queue+=1
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
