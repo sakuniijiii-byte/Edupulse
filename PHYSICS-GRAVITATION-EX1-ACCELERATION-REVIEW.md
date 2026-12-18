@@ -1,0 +1,7 @@
+# Gravitation Exercise I Q26–35 — acceleration/gravity partial release
+
+The immutable `source-pdfs/Gravitation - Exercise (1).pdf` (SHA-256 `e7e96dc19e27fce9955a190f94683bdbd3239ff368a44c981eb8e3d9a6cbceb1`) prints all ten questions on PDF p.5 and the Exercise I answer grid on p.13. Keys in printed Q26–35 order are **1,1,1,2,1,1,2,2,3,1**. The ten stems, 40 alternatives and printed source markers GR0026–GR0035 are in `data/physics-gravitation-allen-pdf-gravitation-ex1z02.json`; source locks and held cells are in `data/pdf-gravitation-ex1-acceleration-{source-review,chapter-manifest}.json`. No figures accompany these questions.
+
+The unpublished overlay passed all 10 cards in the proposed 69-card Practice chapter at 1280×900 and 390×844; Q28/Q29/Q35 phone screenshots were visually inspected. After the one-shot local publisher, the source-locked bank byte-matched the built local site. The built-site Practice sweep covered all **69** Gravitation cards and ten prior assigned II/III figure crops at both widths with zero errors; the 744-asset legacy audit also passed. These checks are not a public-production deployment checkpoint or independent scientific verification of every printed answer.
+
+Q1 and the graph-dependent Q11–12 remain held, as do Q36–100 and Exercise II Q11/Q25. **70** source cells are held in Gravitation; across the new-Physics intake, **2,471** candidate cells remain unpublished. Do not rerun the one-shot publisher; next review PDF p.6 Q36 onward in printed order.
