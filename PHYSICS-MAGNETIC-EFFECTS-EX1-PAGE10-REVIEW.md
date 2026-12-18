@@ -1,0 +1,11 @@
+# Magnetic Effects Exercise I — PDF p.10 source review and chapter split
+
+The independently read printed Exercise I key cells Q82–94 are **[2, 4, 1, 4, 1, 4, 4, 2, 2, 2, 2, 2, 1]** and agree with the intake candidates. Rendered PDF p.10 (printed p.61) starts the **bar magnet and magnetic properties** material: the released cards here route to Physics → **Magnetism and Matter**, not the preceding Moving Charges and Magnetism chapter. Printed options and codes MG0086–MG0087/MG0093–MG0103 were checked. **Eleven cards are locally published; Q92/Q93 held.** No source diagrams occur on this page.
+
+- **Q82–83:** `W(θ)=MB(1−cosθ)` from initial alignment gives W90/W60=2 (choice 2). Bar-magnet field lines never intersect (choice 4).
+- **Q84–91:** A high-permeability iron enclosure shields a magnetic needle (Q84 choice 1). Copper is diamagnetic (Q85 choice 4), and a diamagnetic sample has slightly reduced flux density (Q86 choice 1). Ferromagnetic shielding protects a sensitive instrument (Q87 choice 4). Both paramagnetic and ferromagnetic atoms can have nonzero permanent moments (Q88 choice 4). Marked field/temperature-dependent susceptibility identifies a ferromagnet (Q89 choice 2); hysteresis (Q90 choice 2) and a broad loop in a hard ferromagnet (Q91 choice 2) follow.
+- **Q92 hold:** The question does not say whether “magnetic moment” means an individual paramagnetic atom (nonzero, as Q88 explicitly recognizes) or an unmagnetized bulk sample (possibly zero), nor whether an external field is present. Printed choice 2, “zero,” cannot cover these cases uniquely.
+- **Q93 hold:** Printed choice 2 invokes electron excess and spin, while choice 1, unpaired electrons, also names the permanent-moment mechanism responsible for paramagnetism. The alternatives overlap.
+- **Q94:** The induced orbital response of electrons causes diamagnetism (choice 1). Electron pairing removes a permanent spin moment but is not itself the induced opposing-current mechanism.
+
+Magnetic Effects Exercise I pp.2–10: **86/94 locally published**, with Q25/Q56/Q58/Q64/Q68/Q77/Q92/Q93 held. The release spans **75 Moving Charges and Magnetism cards and 11 Magnetism and Matter cards**, with **13 attached source figures**. New-Physics intake: **1,389/2,540 locally published; 1,151 unpublished**. Public production remains unverified.
