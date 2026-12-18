@@ -81,10 +81,16 @@ on:
       - scripts/test-thermal-physics-ex1-page21-published.py
       - scripts/test-thermal-physics-ex1-page22-published.py
       - scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - scripts/test-thermal-physics-ex2-page26-published.py
+      - scripts/test-thermal-physics-ex2-page27-published.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page27.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page26.py
+      - scripts/thermal-physics-ex2-print-keys.py
       - scripts/publish-reviewed-thermal-physics-ex1-pages23-24.py
       - images/pdf-figures/physics-kinetic-theory-*.png
       - images/pdf-figures/physics-thermal-properties-*.png
       - images/pdf-figures/physics-thermodynamics-*.png
+      - images/pdf-figures/physics-thermal-ex2-*.png
       - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
@@ -190,10 +196,16 @@ on:
       - scripts/test-thermal-physics-ex1-page21-published.py
       - scripts/test-thermal-physics-ex1-page22-published.py
       - scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - scripts/test-thermal-physics-ex2-page26-published.py
+      - scripts/test-thermal-physics-ex2-page27-published.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page27.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page26.py
+      - scripts/thermal-physics-ex2-print-keys.py
       - scripts/publish-reviewed-thermal-physics-ex1-pages23-24.py
       - images/pdf-figures/physics-kinetic-theory-*.png
       - images/pdf-figures/physics-thermal-properties-*.png
       - images/pdf-figures/physics-thermodynamics-*.png
+      - images/pdf-figures/physics-thermal-ex2-*.png
       - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
@@ -356,6 +368,10 @@ jobs:
         run: python3 scripts/test-thermal-physics-ex1-page22-published.py
       - name: Guard Thermodynamics I pp.23–24 final Exercise I cards and Q232 hold
         run: python3 scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - name: Guard Thermal Exercise II p.26 three chapter banks and source figures
+        run: python3 scripts/test-thermal-physics-ex2-page26-published.py
+      - name: Guard Thermal Exercise II p.27 source figure and held model disputes
+        run: python3 scripts/test-thermal-physics-ex2-page27-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
-const cards=['physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z02.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z03.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z04.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z06.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z07.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z08.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z09.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z10.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
+const cards=['physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z02.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z03.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z04.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z06.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z07.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z08.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z09.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z10.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex2z01.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex2z02.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -20,7 +20,7 @@ try{
    const raw=await loadChapterRaw('Physics','Thermal Properties of Matter');const qs=normalizeQuestions(raw,'Physics','Thermal Properties of Matter');
    const idx=await(await fetch('/data/practice-bank-index.json')).json();
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|Thermal Properties of Matter'],issues:EP_BANK_ISSUES.filter(s=>s.includes('Thermal Properties of Matter'))};
-  });assert.deepEqual(loaded,{raw:98,normalized:98,count:98,issues:[]});
+  });assert.deepEqual(loaded,{raw:105,normalized:105,count:105,issues:[]});
   await page.evaluate(async()=>{openPracticeSetup('Physics','Thermal Properties of Matter',{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics','Thermal Properties of Matter')});
   for(const item of cards){
    const issues=await page.evaluate(async item=>{
@@ -46,7 +46,7 @@ try{
   }
   const feedback=await page.evaluate(()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===8);quizState.userAnswers={};renderPracticeQuiz();const op=document.querySelector('#epq-ops .op[data-o="0"]');op.click();return {ok:op.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent,math:document.querySelectorAll('.katex').length}});
   assert(feedback.ok&&/Answer A/.test(feedback.text)&&feedback.math>0,JSON.stringify(feedback));
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 98 rendered Thermal Properties of Matter cards, TeX and correct-answer feedback, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 105 rendered Thermal Properties of Matter cards, TeX and correct-answer feedback, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}

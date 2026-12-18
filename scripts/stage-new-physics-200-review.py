@@ -684,6 +684,20 @@ def main():
                 assert 'held_source_dispute' not in r
                 r['held_source_dispute']=audit['held_source_questions'][str(n)]
                 held_in_queue+=1
+    ex2_page26=ROOT/'data/pdf-thermal-physics-ex2-page26-source-review.json'
+    if ex2_page26.exists():
+        audit=json.loads(ex2_page26.read_text());assert audit['production_verified'] is False
+        manifest=json.loads((ROOT/'data/pdf-thermal-physics-ex2-page26-chapter-manifest.json').read_text())
+        assert len(audit['questions'])==manifest['new_questions']==9
+        assert all(r['exercise']=='ex1' for r in records if r['source_pdf']==PDFS[1])
+        external_published+=9  # Exercise II is outside the Exercise I-only rapid queue.
+    ex2_page27=ROOT/'data/pdf-thermal-physics-ex2-page27-source-review.json'
+    if ex2_page27.exists():
+        audit=json.loads(ex2_page27.read_text());assert audit['production_verified'] is False
+        manifest=json.loads((ROOT/'data/pdf-thermal-physics-ex2-page27-chapter-manifest.json').read_text())
+        assert len(audit['questions'])==manifest['new_questions']==8
+        assert set(audit['held_source_questions'])=={'13','14'}
+        external_published+=8  # All Exercise II cells are outside the Exercise I-only rapid queue.
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
