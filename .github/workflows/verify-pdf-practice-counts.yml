@@ -48,6 +48,10 @@ on:
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
       - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/test-kinematics-ex3-page29-published.py
+      - scripts/test-kinematics-ex3-page30-published.py
+      - scripts/publish-reviewed-kinematics-ex3-page29.py
+      - scripts/publish-reviewed-kinematics-ex3-page30.py
       - scripts/kinematics-ex3-print-keys.py
       - scripts/publish-reviewed-kinematics-ex3-page28.py
       - scripts/test-kinematics-ex1-page8-staged.py
@@ -195,6 +199,10 @@ on:
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
       - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/test-kinematics-ex3-page29-published.py
+      - scripts/test-kinematics-ex3-page30-published.py
+      - scripts/publish-reviewed-kinematics-ex3-page29.py
+      - scripts/publish-reviewed-kinematics-ex3-page30.py
       - scripts/kinematics-ex3-print-keys.py
       - scripts/publish-reviewed-kinematics-ex3-page28.py
       - scripts/test-kinematics-ex1-page8-staged.py
@@ -380,6 +388,10 @@ jobs:
         run: python3 scripts/test-kinematics-ex1-page8-published.py
       - name: Guard Kinematics III p.28 keys, two launch diagrams and disputed return time
         run: python3 scripts/test-kinematics-ex3-page28-published.py
+      - name: Guard Kinematics III p.29 Q9–18 and self-referential holds
+        run: python3 scripts/test-kinematics-ex3-page29-published.py
+      - name: Guard Kinematics III p.30 unit and signed-power holds
+        run: python3 scripts/test-kinematics-ex3-page30-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes

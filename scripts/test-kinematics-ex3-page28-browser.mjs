@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
-const banks={'Motion in a Straight Line':'physics-motion-in-a-straight-line-allen-pdf-kinematics-ex3z01.json','Motion in a Plane':'physics-motion-in-a-plane-allen-pdf-kinematics-ex3z01.json'};
+const banks={'Motion in a Straight Line':['physics-motion-in-a-straight-line-allen-pdf-kinematics-ex3z01.json','physics-motion-in-a-straight-line-allen-pdf-kinematics-ex3z02.json','physics-motion-in-a-straight-line-allen-pdf-kinematics-ex3z03.json'],'Motion in a Plane':['physics-motion-in-a-plane-allen-pdf-kinematics-ex3z01.json','physics-motion-in-a-plane-allen-pdf-kinematics-ex3z02.json','physics-motion-in-a-plane-allen-pdf-kinematics-ex3z03.json']};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -16,10 +16,10 @@ try{
   await page.addInitScript(()=>{try{localStorage.setItem('ep_login_prompt_until',String(Date.now()+86400000))}catch{}});
   const response=await page.goto(`${origin}/index.html?kin-ex3=${Date.now()}`,{waitUntil:'domcontentloaded',timeout:60000});assert.equal(response.status(),200);
   await page.waitForFunction(()=>typeof loadChapterRaw==='function'&&typeof openPracticeSetup==='function');
-  for(const [chapter,filename] of Object.entries(banks)){
-   const cards=JSON.parse(fs.readFileSync(path.join(root,'data',filename))).questions;
+  for(const [chapter,filenames] of Object.entries(banks)){
+   const cards=filenames.flatMap(filename=>JSON.parse(fs.readFileSync(path.join(root,'data',filename))).questions);
    const loaded=await page.evaluate(async chapter=>{const raw=await loadChapterRaw('Physics',chapter);const idx=await(await fetch('/data/practice-bank-index.json')).json();return {count:raw.length,expected:idx.chapterCounts[`Physics|${chapter}`],issues:EP_BANK_ISSUES.filter(x=>x.includes(chapter))}},chapter);
-   assert.deepEqual(loaded,{count:chapter==='Motion in a Plane'?103:70,expected:chapter==='Motion in a Plane'?103:70,issues:[]});
+   assert.deepEqual(loaded,{count:chapter==='Motion in a Plane'?106:80,expected:chapter==='Motion in a Plane'?106:80,issues:[]});
    await page.evaluate(async chapter=>{openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics',chapter)},chapter);
    for(const item of cards){
     const issues=await page.evaluate(async item=>{
@@ -36,7 +36,7 @@ try{
     },item);errors.push(...issues.map(x=>`Q${item.no}: ${x}`));
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: seven routed Kinematics III cards and two source diagrams, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: twenty routed Kinematics III cards and two source diagrams, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}
