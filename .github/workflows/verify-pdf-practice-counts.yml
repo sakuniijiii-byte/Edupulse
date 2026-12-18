@@ -132,6 +132,10 @@ on:
       - scripts/publish-reviewed-magnetic-effects-ex2-page17.py
       - scripts/test-magnetic-effects-ex2-page18-published.py
       - scripts/publish-reviewed-magnetic-effects-ex2-page18.py
+      - scripts/test-magnetic-effects-ex2-page19-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page19.py
+      - scripts/test-magnetic-effects-ex2-page20-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page20.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -477,6 +481,10 @@ on:
       - scripts/publish-reviewed-magnetic-effects-ex2-page17.py
       - scripts/test-magnetic-effects-ex2-page18-published.py
       - scripts/publish-reviewed-magnetic-effects-ex2-page18.py
+      - scripts/test-magnetic-effects-ex2-page19-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page19.py
+      - scripts/test-magnetic-effects-ex2-page20-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page20.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -852,9 +860,9 @@ jobs:
       - name: Guard Magnetic Effects Exercise I pp.2–13 full grid, split chapters and eleven holds
         run: |
           for p in 2 3 4 5 6 7 8 9 10 11 12 13; do python3 scripts/test-magnetic-effects-ex1-page${p}-published.py; done
-      - name: Guard Magnetic Effects Exercise II pp.14–18 cards, diagrams and disputed Q24/Q26/Q31
+      - name: Guard Magnetic Effects Exercise II pp.14–20 full grid, diagrams and four scientific holds
         run: |
-          for p in 14 15 16 17 18; do python3 scripts/test-magnetic-effects-ex2-page${p}-published.py; done
+          for p in 14 15 16 17 18 19 20; do python3 scripts/test-magnetic-effects-ex2-page${p}-published.py; done
       - name: Guard Electrostatics I pp.2–10 cards, figures and two disputed holds
         run: |
           for p in 2 3 4 5 6 7 8 9 10; do python3 scripts/test-electrostatics-ex1-page${p}-published.py; done
