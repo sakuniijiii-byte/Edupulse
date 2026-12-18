@@ -64,8 +64,19 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
     assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0, `${mode}: ${slug} invalid-format questions`);
     if (slug === 'chemistry-oxygen-containing-compounds') assert.equal(found.length, 74);
     if (slug === 'chemistry-general-organic-chemistry') assert.equal(found.length, 213);
+    if (slug === 'physics-ray-optics-and-optical-instruments') {
+      assert.equal(found.length, 11);
+      assert.deepEqual(found.map(q => q.no).sort((a,b) => a-b), [1,3,4,5,6,7,8,9,10,11,12]);
+    }
     total += found.length;
   }
+  const rayRaw = await vm.runInContext('loadRawBySlug("physics-ray-optics-and-optical-instruments")', context);
+  const rayCards = vm.runInContext('normalizeQuestions', context)(rayRaw, 'Physics', 'Ray Optics and Optical Instruments');
+  const rayPublished = rayCards.filter(q => q.source === 'allen-pdf-ray-optics');
+  assert.equal(rayPublished.length, mode === 'site' || mode === 'complete' ? 11 : 0);
+  if (rayPublished.length) assert.deepEqual(Array.from(rayPublished, q => q.id).sort(),
+    JSON.parse(fs.readFileSync(path.join(root, 'data/physics-ray-optics-and-optical-instruments-allen-pdf-ray-optics-ex1z01.json'))).questions.map(q => q.id).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
     assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');

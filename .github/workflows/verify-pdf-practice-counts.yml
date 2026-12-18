@@ -152,6 +152,8 @@ on:
       - scripts/publish-reviewed-magnetic-effects-ex3-page27.py
       - scripts/test-magnetic-effects-ex3-page28-published.py
       - scripts/publish-reviewed-magnetic-effects-ex3-page28.py
+      - scripts/test-ray-optics-ex1-page2-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page2.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -517,6 +519,8 @@ on:
       - scripts/publish-reviewed-magnetic-effects-ex3-page27.py
       - scripts/test-magnetic-effects-ex3-page28-published.py
       - scripts/publish-reviewed-magnetic-effects-ex3-page28.py
+      - scripts/test-ray-optics-ex1-page2-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page2.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -895,6 +899,8 @@ jobs:
       - name: Guard Magnetic Effects Exercise II pp.14–20 full grid, diagrams and four scientific holds
         run: |
           for p in 14 15 16 17 18 19 20; do python3 scripts/test-magnetic-effects-ex2-page${p}-published.py; done
+      - name: Guard Ray Optics Exercise I p.2 cards and Q2 angle hold
+        run: python3 scripts/test-ray-optics-ex1-page2-published.py
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
