@@ -153,7 +153,8 @@ def audit(base_url=None):
                                           ('work-energy-ex1-graph-match', 1, 4),
                                           ('gravitation-ex3', 1, 1),
                                           ('gravitation-ex2-late', 1, 0),
-                                          ('gravitation-ex2-early', 1, 9)):
+                                          ('gravitation-ex2-early', 1, 9),
+                                          ('gravitation-ex1-first', 1, 0)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])
