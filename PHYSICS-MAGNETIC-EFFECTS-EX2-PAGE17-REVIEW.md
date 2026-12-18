@@ -10,4 +10,4 @@ Q23–29 appear with codes **MG0342–MG0348**. The complete printed key on PDF 
 - **Q28 (choice 3):** Each right-angle semi-infinite arm contributes `μ₀I/(4πd)` at the point above the bend; perpendicular vectors yield `μ₀I/(2√2πd)`.
 - **Q29 (choice 1):** `μ₀nI=4π×10⁻⁷×10⁵=12.56×10⁻² T`.
 
-Exercise II now has **27/29 reviewed cells locally published and two held** (Q24/Q26), with **Q30–44 on PDF pp.18–20 not reviewed**. Exercise I remains **113/124 published**, eleven held. Across both exercises: **140 locally published cards and 28 attached source figures**. New-Physics intake: **1,443/2,540 locally published; 1,097 unpublished**. Public production remains unverified.
+At the p.17 release, Exercise II had **27/29 reviewed cells locally published and two held** (Q24/Q26), with **Q30–44 on PDF pp.18–20 not reviewed at that point** (p.18 has since been reviewed). Exercise I remains **113/124 published**, eleven held. At that release, across both exercises: **140 locally published cards and 28 attached source figures**. At that release, New-Physics intake was **1,443/2,540 locally published; 1,097 unpublished**. Public production remains unverified.
