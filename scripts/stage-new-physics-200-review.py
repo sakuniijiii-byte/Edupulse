@@ -175,6 +175,56 @@ def main():
             r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-page7-source-review.json',
                                     'question_id':q['id'],'local_published':True,'public_production_verified':False}
             canonical_published+=1
+    pages8_9_release=ROOT/'data/pdf-wave-optics-ex1-pages8-9-source-review.json'
+    if pages8_9_release.exists():
+        audit=json.loads(pages8_9_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z05.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==23
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']}
+        assert set(released)==set(range(75,101))-{81,82,85}
+        assert set(map(int,audit['held_source_questions']))=={81,82,85}
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[0]:continue
+            n=r['printed_number_candidate']
+            if n in released:
+                q=released[n]
+                assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+                r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-pages8-9-source-review.json',
+                                        'question_id':q['id'],'local_published':True,'public_production_verified':False}
+                canonical_published+=1
+            elif str(n) in audit['held_source_questions']:
+                assert 'held_source_dispute' not in r
+                r['held_source_dispute']=audit['held_source_questions'][str(n)]
+                held_in_queue+=1
+    pages10_11_release=ROOT/'data/pdf-wave-optics-ex1-pages10-11-source-review.json'
+    if pages10_11_release.exists():
+        audit=json.loads(pages10_11_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z06.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==17
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']}
+        assert set(released)==set(range(101,121))-{105,116,119}
+        assert set(map(int,audit['held_source_questions']))=={105,116,119}
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[0]:continue
+            n=r['printed_number_candidate']
+            if n in released:
+                q=released[n]
+                assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+                r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-pages10-11-source-review.json',
+                                        'question_id':q['id'],'local_published':True,'public_production_verified':False}
+                canonical_published+=1
+            elif str(n) in audit['held_source_questions']:
+                assert 'held_source_dispute' not in r
+                r['held_source_dispute']=audit['held_source_questions'][str(n)]
+                held_in_queue+=1
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,

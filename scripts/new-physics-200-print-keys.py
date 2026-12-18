@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent reading of the two *rendered* Exercise I answer-grid images.
 
-Wave Optics: PDF p.11 / printed p.97, grid rows Q1–105.
+Wave Optics: PDF p.11 / printed p.97, grid rows Q1–120.
 Thermal Physics: PDF p.25 / printed p.97, grid rows Q1–135.
 These keys are only one part of review: stems, ordered choices, math, figures,
 science and chapter assignment are still NOT approved for live Practice.
@@ -14,7 +14,8 @@ GRID_ROWS={
   '4 3 4 4 3 4 2 3 2 2 4 2 1 2 4',       # Q46–60
   '1 1 1 2 3 1 3 3 2 3 4 3 4 3 1',       # Q61–75
   '2 1 3 2 4 2 3 2 4 4 2 1 1 4 3',       # Q76–90
-  '1 3 2 2 1 3 3 2 4 1 2 1 4 2 2'],      # Q91–105
+  '1 3 2 2 1 3 3 2 4 1 2 1 4 2 2',       # Q91–105
+  '1 3 4 3 4 4 3 1 1 3 2 4 1 4 3'],      # Q106–120
  'EXERCISE- THERMAL PHYSICS (1).pdf':[
   '1 1 1 2 4 4 3 1 2 2 1 4 1 3 1',       # Q1–15
   '1 1 1 4 2 4 1 3 3 4 3 1 4 4 3',       # Q16–30
