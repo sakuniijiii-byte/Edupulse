@@ -50,13 +50,13 @@
     "source_pdfs": 2,
     "per_pdf": 100,
     "printed_keys_reviewed": 200,
-    "canonical_source_reviewed": 113,
-    "canonical_locally_published_in_queue": 113,
-    "canonical_locally_published_outside_queue": 27,
-    "held_in_queue": 13,
+    "canonical_source_reviewed": 126,
+    "canonical_locally_published_in_queue": 126,
+    "canonical_locally_published_outside_queue": 31,
+    "held_in_queue": 17,
     "drafts_not_approved": 200
   },
-  "practice_bank_index_sha256_at_regeneration": "81d9cd45d6d8a196be3e9ae5c01d20cf8a4556bd85ae87731e610527634736b1",
+  "practice_bank_index_sha256_at_regeneration": "2b1fa79b4b60889688865c9c51d9ceccb0960fa46a37abdc63cdddd683a6edfe",
   "rows": [
     {
       "review_id": "EXERCISE- WAVE OPTICS (1):ex1:001",
@@ -4547,7 +4547,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "c625c49a4202ef1aab572cb41270fcab9e004fecccabb6a23e1db8f8567931e4"
+      "raw_fragment_sha256": "c625c49a4202ef1aab572cb41270fcab9e004fecccabb6a23e1db8f8567931e4",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q040",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:041",
@@ -4577,7 +4584,13 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "556b0b122102966951c822c8a407d0e7e21f527e017556c1a3eee90535323a2a"
+      "raw_fragment_sha256": "556b0b122102966951c822c8a407d0e7e21f527e017556c1a3eee90535323a2a",
+      "held_source_dispute": {
+        "pdf_page": 6,
+        "publisher_code": "HT0047",
+        "printed_key": 4,
+        "reason": "The printed key chooses the rod with largest r²/L, but the question does not say the rods have the same material (thermal conductivity). With different k, geometry alone does not determine the greatest heat rate."
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:042",
@@ -4605,7 +4618,13 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "ef44e7f7ffd14662dc80f20b491eb5098ec5dfb9a94d1710f65687c27de40e90"
+      "raw_fragment_sha256": "ef44e7f7ffd14662dc80f20b491eb5098ec5dfb9a94d1710f65687c27de40e90",
+      "held_source_dispute": {
+        "pdf_page": 6,
+        "publisher_code": "HT0048",
+        "printed_key": 2,
+        "reason": "The printed key chooses convection as requiring gravity, which applies to buoyancy-driven natural convection. Forced convection also exists without gravity; the question does not specify natural convection."
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:043",
@@ -4633,7 +4652,13 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "525c4599c88233d91f9054506e3c9e9941ee6260c17eea8824f7c471300bd817"
+      "raw_fragment_sha256": "525c4599c88233d91f9054506e3c9e9941ee6260c17eea8824f7c471300bd817",
+      "held_source_dispute": {
+        "pdf_page": 6,
+        "publisher_code": "HT0049",
+        "printed_key": 1,
+        "reason": "The printed key chooses convection, but the question refers to the layers of atmosphere without specifying which layer or heating mechanism. Radiation heats the stratosphere through UV absorption; a single mechanism is not universal."
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:044",
@@ -4661,7 +4686,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "cde21b0b556258c9ff90436ef00a34a0d9b053924dec07ef9ecefa9b4b511e79"
+      "raw_fragment_sha256": "cde21b0b556258c9ff90436ef00a34a0d9b053924dec07ef9ecefa9b4b511e79",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q044",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:045",
@@ -4691,7 +4723,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "c50d5e3f9b31351778ee3d6c9ba615c2174a544b705400b5476b527f1ca0190f"
+      "raw_fragment_sha256": "c50d5e3f9b31351778ee3d6c9ba615c2174a544b705400b5476b527f1ca0190f",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q045",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:046",
@@ -4721,7 +4760,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "fba0ef657be4c843fed7867f0b20a3b0d3bc1d8a959450c88d73762068f86bf9"
+      "raw_fragment_sha256": "fba0ef657be4c843fed7867f0b20a3b0d3bc1d8a959450c88d73762068f86bf9",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q046",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:047",
@@ -4749,7 +4795,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "1dd8a1e06eabd302f129209761a84b0b709361a895e81ccf1e94606a4df0de43"
+      "raw_fragment_sha256": "1dd8a1e06eabd302f129209761a84b0b709361a895e81ccf1e94606a4df0de43",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q047",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:048",
@@ -4777,7 +4830,13 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "95efe4dbdee2384246224b42bafc38ffcb436a89cec9722ef824599bb3189a4f"
+      "raw_fragment_sha256": "95efe4dbdee2384246224b42bafc38ffcb436a89cec9722ef824599bb3189a4f",
+      "held_source_dispute": {
+        "pdf_page": 7,
+        "publisher_code": "HT0054",
+        "printed_key": 4,
+        "reason": "Steady state only requires temperature at each point to be constant in time. Temperatures may be spatially uniform (equilibrium) or nonuniform (steady flow); printed choice 4 asserts they must differ."
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:049",
@@ -4807,7 +4866,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "41d7145e20b36d69a67c1d2e02381256ad80be60bf11d43207787f49b46f9a31"
+      "raw_fragment_sha256": "41d7145e20b36d69a67c1d2e02381256ad80be60bf11d43207787f49b46f9a31",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q049",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:050",
@@ -4837,7 +4903,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "a3032cdeaee905a60435e8e81c72bbe3870fdcc50d523e9ca4c8503d3fe893eb"
+      "raw_fragment_sha256": "a3032cdeaee905a60435e8e81c72bbe3870fdcc50d523e9ca4c8503d3fe893eb",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q050",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:051",
@@ -4865,7 +4938,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "09450fe2df3ee6f49cec1faa3690bbd902d8aff5ac52eb8e21f235e4418432a6"
+      "raw_fragment_sha256": "09450fe2df3ee6f49cec1faa3690bbd902d8aff5ac52eb8e21f235e4418432a6",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q051",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:052",
@@ -4893,7 +4973,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "a86fdd9feb560dee1a62ee79b0467e6603220cd39bcb1fc31edd92835aab9dff"
+      "raw_fragment_sha256": "a86fdd9feb560dee1a62ee79b0467e6603220cd39bcb1fc31edd92835aab9dff",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q052",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:053",
@@ -4921,7 +5008,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "92d641092a64e431ee0bcdd9540afefef6bce884d5f62a7483bf3c39a39093bd"
+      "raw_fragment_sha256": "92d641092a64e431ee0bcdd9540afefef6bce884d5f62a7483bf3c39a39093bd",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q053",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:054",
@@ -4949,7 +5043,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "a16e4c7d598203186d6175466e0385df4d0ab525b681c8b4364e7e10dfa6573c"
+      "raw_fragment_sha256": "a16e4c7d598203186d6175466e0385df4d0ab525b681c8b4364e7e10dfa6573c",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q054",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:055",
@@ -4977,7 +5078,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "e43828bfef6a9252f38d416d3a2549ed4138c2e76bec7753ca95b32c32e45170"
+      "raw_fragment_sha256": "e43828bfef6a9252f38d416d3a2549ed4138c2e76bec7753ca95b32c32e45170",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q055",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:056",
@@ -5005,7 +5113,14 @@
       "topic_assigned": false,
       "duplicate_reviewed": false,
       "published": false,
-      "raw_fragment_sha256": "bf518306c844f612d9c2f8c3907bbc3703c36dc34c496d29cc5c605d9ef8e821"
+      "raw_fragment_sha256": "bf518306c844f612d9c2f8c3907bbc3703c36dc34c496d29cc5c605d9ef8e821",
+      "canonical_release": {
+        "bank_file": "physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z05.json",
+        "source_review_file": "pdf-thermal-physics-ex1-pages6-7-source-review.json",
+        "question_id": "physics-thermal-physics-pdf-ex1-q056",
+        "local_published": true,
+        "public_production_verified": false
+      }
     },
     {
       "review_id": "EXERCISE- THERMAL PHYSICS (1):ex1:058",
