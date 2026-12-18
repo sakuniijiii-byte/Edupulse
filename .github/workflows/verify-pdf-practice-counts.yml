@@ -63,6 +63,8 @@ on:
       - scripts/test-wave-optics-ex3-published.py
       - scripts/test-wave-optics-ex2-page12-published.py
       - scripts/test-wave-optics-ex2-page13-published.py
+      - scripts/test-wave-optics-ex2-pages14-15-published.py
+      - scripts/publish-reviewed-wave-optics-ex2-pages14-15.py
       - scripts/publish-reviewed-wave-optics-ex2-page13.py
       - scripts/wave-optics-ex2-print-keys.py
       - scripts/publish-reviewed-wave-optics-ex2-page12.py
@@ -205,6 +207,8 @@ on:
       - scripts/test-wave-optics-ex3-published.py
       - scripts/test-wave-optics-ex2-page12-published.py
       - scripts/test-wave-optics-ex2-page13-published.py
+      - scripts/test-wave-optics-ex2-pages14-15-published.py
+      - scripts/publish-reviewed-wave-optics-ex2-pages14-15.py
       - scripts/publish-reviewed-wave-optics-ex2-page13.py
       - scripts/wave-optics-ex2-print-keys.py
       - scripts/publish-reviewed-wave-optics-ex2-page12.py
@@ -386,6 +390,8 @@ jobs:
         run: python3 scripts/test-wave-optics-ex2-page12-published.py
       - name: Guard Wave Optics II p.13 source-locked Q10–18
         run: python3 scripts/test-wave-optics-ex2-page13-published.py
+      - name: Guard Wave Optics II final Q19–31 and disputed Brewster cell
+        run: python3 scripts/test-wave-optics-ex2-pages14-15-published.py
       - name: Guard Thermal Physics I p.2 keys, three diagrams and chapter route
         run: python3 scripts/test-thermal-physics-ex1-page2-published.py
       - name: Guard Thermal Physics I p.3, diagrams and held Q14
