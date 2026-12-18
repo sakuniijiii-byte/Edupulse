@@ -61,7 +61,7 @@ def main():
   'printed_key_pdf_page':11,'questions':reviews,
   'transcription_digest':sha(json.dumps(questions,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()),
   'publisher_code_exceptions':{str(n):CODES[n] for n in (35,38,40)},'production_verified':False}
- manifest={'source_pdf':PDF,'source_sha256':digest,'chapter':'Physics|Wave Optics','bank_file':BANK,
+ manifest={'source_pdf':PDF,'source_sha256':digest,'chapter':'Physics|Wave Optics','bank_file':BANK,'bank_files':[BANK],
   'new_questions':15,'new_ordered_choices':60,'printed_key_cells':15,
   'source_review_file':'data/'+REVIEW,'production_verified':False}
  idx['files']=sorted(idx['files']+[BANK]);idx['chapterCounts']['Physics|Wave Optics']=39

@@ -89,7 +89,7 @@ def main():
   'held_scope':'Q28 onward and Exercises II/III unreviewed',
   'transcription_digest':sha(json.dumps(questions,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()),
   'production_verified':False}
- manifest={'source_pdf':PDF,'source_sha256':digest,'chapter':'Physics|Wave Optics','bank_file':BANK,
+ manifest={'source_pdf':PDF,'source_sha256':digest,'chapter':'Physics|Wave Optics','bank_file':BANK,'bank_files':[BANK],
   'new_questions':len(questions),'new_ordered_choices':len(questions)*4,'printed_key_cells':len(questions),
   'held_source_questions':HELD,'source_review_file':'data/'+REVIEW,'production_verified':False}
  idx['files']=sorted(idx['files']+[BANK]);idx['chapterCounts']['Physics|Wave Optics']=len(questions)
