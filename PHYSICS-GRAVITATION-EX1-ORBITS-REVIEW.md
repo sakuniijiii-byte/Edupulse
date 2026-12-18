@@ -1,0 +1,7 @@
+# Gravitation Exercise I Q53–62 — orbital and escape-speed partial release
+
+The immutable `source-pdfs/Gravitation - Exercise (1).pdf` (SHA-256 `e7e96dc19e27fce9955a190f94683bdbd3239ff368a44c981eb8e3d9a6cbceb1`) prints Q53–62 on PDF p.8 and the answer grid on p.13. The ten keys in printed order are **1,1,2,2,1,1,2,3,3,2**; the bank preserves 40 ordered alternatives and source markers GR0052–GR0061. No figures accompany these rows. The bank and printed/hold ledger are `data/physics-gravitation-allen-pdf-gravitation-ex1z04.json` and `data/pdf-gravitation-ex1-orbits-{source-review,chapter-manifest}.json`.
+
+The unpublished desktop/phone Practice sweep passed all ten cards in the proposed 96-card chapter at 1280×900 and 390×844 without errors. Q55/Q56/Q57/Q62 mobile math options, including scrolled fourth options, were visually checked. After one-shot local publication, the new bank byte-matched the built local site. The built-site sweep covered **all 96** Gravitation cards at both widths, including 15 earlier figures, without errors. The 744-asset legacy audit and 5,284-render legacy browser sweep passed separately. None of these local checks is a public production checkpoint or independent proof of every printed scientific key. Do not rerun the publisher.
+
+Q1, graph-dependent Q11–12, Q63–100 and Exercise II Q11/Q25 remain held: **43** source cells in Gravitation. Across the incomplete new Physics intake, **2,444** candidate cells remain unpublished. Continue with printed p.9 Q63 onward, preserving its ellipse and graph figures.
