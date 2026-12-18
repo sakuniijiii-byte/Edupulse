@@ -178,6 +178,7 @@ def audit(base_url=None):
                                           ('wave-optics-ex1-pages10-11', 1, 0),
                                           ('wave-optics-ex3', 1, 0),
                                           ('wave-optics-ex2-page12', 1, 0),
+                                          ('wave-optics-ex2-page13', 1, 0),
                                           ('thermal-physics-ex1-page2', 1, 3),
                                           ('thermal-physics-ex1-page3', 1, 2),
                                           ('thermal-physics-ex1-page4', 1, 2),

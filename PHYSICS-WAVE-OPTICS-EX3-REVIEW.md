@@ -6,4 +6,4 @@ Source: `source-pdfs/EXERCISE- WAVE OPTICS (1).pdf`, PDF pp.16–17 (printed pp.
 - **Held Q9 (WO0167; printed key 4):** Input amplitude A is not described as incident unpolarized amplitude or amplitude after the polarizer. The keyed A/(2√2) requires the former; the latter yields A/2. Preserve the key without publishing an ambiguous card.
 - **Held Q12 (WO0170; printed key 3):** Duplicate of this same exercise's Q4, which already tests the ratio of one-slit central intensity to the two-identical-slit central maximum (I₀/4).
 
-Exercise II PDF p.12 Q1–9 have since been separately reviewed and published; Q10–31 remain pending. Public production remains **unverified**. New-Physics intake is **638/2,540 locally published; 1,902 unpublished**.
+Exercise II PDF pp.12–13 Q1–18 have since been separately reviewed and published; Q19–31 remain pending. Public production remains **unverified**. New-Physics intake is **647/2,540 locally published; 1,893 unpublished**.

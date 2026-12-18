@@ -11,7 +11,7 @@ def main():
  assert src['sha256']==audit['source_sha256']==manifest['source_sha256']
  if (R/'source-pdfs'/PDF).exists():assert sha((R/'source-pdfs'/PDF).read_bytes())==src['sha256']
  assert len(bank['questions'])==len(audit['questions'])==manifest['new_questions']==17
- assert len(idx['files'])>=241 and idx['files'].count(BANK)==1 and idx['chapterCounts']['Physics|Wave Optics']==105+14*int((D/'physics-wave-optics-allen-pdf-wave-optics-ex3.json').exists())+9*int((D/'physics-wave-optics-allen-pdf-wave-optics-ex2z01.json').exists())
+ assert len(idx['files'])>=241 and idx['files'].count(BANK)==1 and idx['chapterCounts']['Physics|Wave Optics']==105+14*int((D/'physics-wave-optics-allen-pdf-wave-optics-ex3.json').exists())+9*int((D/'physics-wave-optics-allen-pdf-wave-optics-ex2z01.json').exists())+9*int((D/'physics-wave-optics-allen-pdf-wave-optics-ex2z02.json').exists())
  assert audit['transcription_digest']=='9bd4e5c644c0069ed24e86c34016d679ec5b980b5c9bd382f0046326ec277e04'
  assert audit['production_verified'] is False and manifest['production_verified'] is False
  assert set(map(int,audit['held_source_questions']))=={105,116,119}
