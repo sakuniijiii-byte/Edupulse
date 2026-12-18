@@ -182,7 +182,9 @@ def audit(base_url=None):
                                           ('thermal-physics-ex1-page5', 1, 5),
                                           ('thermal-physics-ex1-pages6-7', 1, 3),
                                           ('thermal-physics-ex1-page8', 1, 0),
-                                          ('thermal-physics-ex1-page9', 1, 0)):
+                                          ('thermal-physics-ex1-page9', 1, 0),
+                                          ('thermal-physics-ex1-page10', 1, 4),
+                                          ('thermal-physics-ex1-page11', 1, 5)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])

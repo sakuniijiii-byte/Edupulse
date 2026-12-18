@@ -67,6 +67,8 @@ on:
       - scripts/test-thermal-physics-ex1-pages6-7-published.py
       - scripts/test-thermal-physics-ex1-page8-published.py
       - scripts/test-thermal-physics-ex1-page9-published.py
+      - scripts/test-thermal-physics-ex1-page10-published.py
+      - scripts/test-thermal-physics-ex1-page11-published.py
       - images/pdf-figures/physics-thermal-properties-*.png
       - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
@@ -159,6 +161,8 @@ on:
       - scripts/test-thermal-physics-ex1-pages6-7-published.py
       - scripts/test-thermal-physics-ex1-page8-published.py
       - scripts/test-thermal-physics-ex1-page9-published.py
+      - scripts/test-thermal-physics-ex1-page10-published.py
+      - scripts/test-thermal-physics-ex1-page11-published.py
       - images/pdf-figures/physics-thermal-properties-*.png
       - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
@@ -294,6 +298,10 @@ jobs:
         run: python3 scripts/test-thermal-physics-ex1-page8-published.py
       - name: Guard Thermal Physics I p.9 Stefan math and held Q70
         run: python3 scripts/test-thermal-physics-ex1-page9-published.py
+      - name: Guard Thermal Physics I p.10 cooling graphs and keys
+        run: python3 scripts/test-thermal-physics-ex1-page10-published.py
+      - name: Guard Thermal Physics I p.11 Wien figures and Q94 hold
+        run: python3 scripts/test-thermal-physics-ex1-page11-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication
