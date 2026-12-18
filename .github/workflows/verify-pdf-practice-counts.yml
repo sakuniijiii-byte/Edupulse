@@ -71,6 +71,21 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/current-electricity-ex2-print-keys.py
+      - scripts/test-current-electricity-ex2-page15-published.py
+      - scripts/test-current-electricity-ex2-page16-published.py
+      - scripts/test-current-electricity-ex2-page17-published.py
+      - scripts/test-current-electricity-ex2-page18-published.py
+      - scripts/test-current-electricity-ex2-page19-published.py
+      - scripts/test-current-electricity-ex2-page20-published.py
+      - scripts/test-current-electricity-ex2-page21-published.py
+      - scripts/publish-reviewed-current-electricity-ex2-page15.py
+      - scripts/publish-reviewed-current-electricity-ex2-page16.py
+      - scripts/publish-reviewed-current-electricity-ex2-page17.py
+      - scripts/publish-reviewed-current-electricity-ex2-page18.py
+      - scripts/publish-reviewed-current-electricity-ex2-page19.py
+      - scripts/publish-reviewed-current-electricity-ex2-page20.py
+      - scripts/publish-reviewed-current-electricity-ex2-page21.py
       - scripts/current-electricity-ex3-print-keys.py
       - scripts/test-current-electricity-ex3-page22-published.py
       - scripts/test-current-electricity-ex3-page23-published.py
@@ -339,6 +354,21 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/current-electricity-ex2-print-keys.py
+      - scripts/test-current-electricity-ex2-page15-published.py
+      - scripts/test-current-electricity-ex2-page16-published.py
+      - scripts/test-current-electricity-ex2-page17-published.py
+      - scripts/test-current-electricity-ex2-page18-published.py
+      - scripts/test-current-electricity-ex2-page19-published.py
+      - scripts/test-current-electricity-ex2-page20-published.py
+      - scripts/test-current-electricity-ex2-page21-published.py
+      - scripts/publish-reviewed-current-electricity-ex2-page15.py
+      - scripts/publish-reviewed-current-electricity-ex2-page16.py
+      - scripts/publish-reviewed-current-electricity-ex2-page17.py
+      - scripts/publish-reviewed-current-electricity-ex2-page18.py
+      - scripts/publish-reviewed-current-electricity-ex2-page19.py
+      - scripts/publish-reviewed-current-electricity-ex2-page20.py
+      - scripts/publish-reviewed-current-electricity-ex2-page21.py
       - scripts/current-electricity-ex3-print-keys.py
       - scripts/test-current-electricity-ex3-page22-published.py
       - scripts/test-current-electricity-ex3-page23-published.py
@@ -686,6 +716,9 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page9-published.py
       - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
         run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
+      - name: Guard Current Electricity II pp.15–21 and Q20 hold
+        run: |
+          for p in 15 16 17 18 19 20 21; do python3 scripts/test-current-electricity-ex2-page${p}-published.py; done
       - name: Guard Current Electricity III pp.22–26 and two disputed cells
         run: |
           for p in 22 23 24 25 26; do python3 scripts/test-current-electricity-ex3-page${p}-published.py; done

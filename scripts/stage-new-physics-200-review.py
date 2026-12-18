@@ -891,6 +891,15 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
+    for label,expected,holds in [('page15',8,[]),('page16',8,[]),('page17',6,[20]),
+                                 ('page18',6,[]),('page19',7,[]),('page20',7,[]),('page21',5,[])]:
+        path=ROOT/f'data/pdf-current-electricity-ex2-{label}-source-review.json'
+        if path.exists():
+            audit=json.loads(path.read_text());assert audit['production_verified'] is False
+            manifest=json.loads((ROOT/f'data/pdf-current-electricity-ex2-{label}-chapter-manifest.json').read_text())
+            assert len(audit['questions'])==manifest['new_questions']==expected
+            assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
+            external_published+=expected
     for label,expected,holds in [('page22',9,[]),('page23',8,[]),('page24',6,[]),('page25',6,[26,31]),('page26',1,[])]:
         path=ROOT/f'data/pdf-current-electricity-ex3-{label}-source-review.json'
         if path.exists():
