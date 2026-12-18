@@ -94,6 +94,10 @@ on:
       - scripts/publish-reviewed-current-electricity-ex1-page11.py
       - scripts/test-current-electricity-ex1-page12-published.py
       - scripts/publish-reviewed-current-electricity-ex1-page12.py
+      - scripts/test-current-electricity-ex1-page13-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page13.py
+      - scripts/test-current-electricity-ex1-page14-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page14.py
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
       - scripts/test-current-electricity-ex2-page16-published.py
@@ -400,6 +404,10 @@ on:
       - scripts/publish-reviewed-current-electricity-ex1-page11.py
       - scripts/test-current-electricity-ex1-page12-published.py
       - scripts/publish-reviewed-current-electricity-ex1-page12.py
+      - scripts/test-current-electricity-ex1-page13-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page13.py
+      - scripts/test-current-electricity-ex1-page14-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page14.py
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
       - scripts/test-current-electricity-ex2-page16-published.py
@@ -762,9 +770,9 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page9-published.py
       - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
         run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
-      - name: Guard Current Electricity I pp.2–12 and Q3/Q78/Q81/Q83 holds
+      - name: Guard Current Electricity I pp.2–14 and Q3/Q78/Q81/Q83 holds
         run: |
-          for p in 2 3 4 5 6 7 8 9 10 11 12; do python3 scripts/test-current-electricity-ex1-page${p}-published.py; done
+          for p in 2 3 4 5 6 7 8 9 10 11 12 13 14; do python3 scripts/test-current-electricity-ex1-page${p}-published.py; done
       - name: Guard Current Electricity II pp.15–21 and Q20 hold
         run: |
           for p in 15 16 17 18 19 20 21; do python3 scripts/test-current-electricity-ex2-page${p}-published.py; done

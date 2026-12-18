@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
-const banks={'Current Electricity':['physics-current-electricity-allen-pdf-current-electricity-ex1z01.json','physics-current-electricity-allen-pdf-current-electricity-ex1z02.json','physics-current-electricity-allen-pdf-current-electricity-ex1z03.json','physics-current-electricity-allen-pdf-current-electricity-ex1z04.json','physics-current-electricity-allen-pdf-current-electricity-ex1z05.json','physics-current-electricity-allen-pdf-current-electricity-ex1z06.json','physics-current-electricity-allen-pdf-current-electricity-ex1z07.json','physics-current-electricity-allen-pdf-current-electricity-ex1z08.json','physics-current-electricity-allen-pdf-current-electricity-ex1z09.json','physics-current-electricity-allen-pdf-current-electricity-ex1z10.json','physics-current-electricity-allen-pdf-current-electricity-ex1z11.json','physics-current-electricity-allen-pdf-current-electricity-ex2z01.json','physics-current-electricity-allen-pdf-current-electricity-ex2z02.json','physics-current-electricity-allen-pdf-current-electricity-ex2z03.json','physics-current-electricity-allen-pdf-current-electricity-ex2z04.json','physics-current-electricity-allen-pdf-current-electricity-ex2z05.json','physics-current-electricity-allen-pdf-current-electricity-ex2z06.json','physics-current-electricity-allen-pdf-current-electricity-ex2z07.json','physics-current-electricity-allen-pdf-current-electricity-ex3z01.json','physics-current-electricity-allen-pdf-current-electricity-ex3z02.json','physics-current-electricity-allen-pdf-current-electricity-ex3z03.json','physics-current-electricity-allen-pdf-current-electricity-ex3z04.json','physics-current-electricity-allen-pdf-current-electricity-ex3z05.json']};
+const banks={'Current Electricity':['physics-current-electricity-allen-pdf-current-electricity-ex1z01.json','physics-current-electricity-allen-pdf-current-electricity-ex1z02.json','physics-current-electricity-allen-pdf-current-electricity-ex1z03.json','physics-current-electricity-allen-pdf-current-electricity-ex1z04.json','physics-current-electricity-allen-pdf-current-electricity-ex1z05.json','physics-current-electricity-allen-pdf-current-electricity-ex1z06.json','physics-current-electricity-allen-pdf-current-electricity-ex1z07.json','physics-current-electricity-allen-pdf-current-electricity-ex1z08.json','physics-current-electricity-allen-pdf-current-electricity-ex1z09.json','physics-current-electricity-allen-pdf-current-electricity-ex1z10.json','physics-current-electricity-allen-pdf-current-electricity-ex1z11.json','physics-current-electricity-allen-pdf-current-electricity-ex1z12.json','physics-current-electricity-allen-pdf-current-electricity-ex1z13.json','physics-current-electricity-allen-pdf-current-electricity-ex2z01.json','physics-current-electricity-allen-pdf-current-electricity-ex2z02.json','physics-current-electricity-allen-pdf-current-electricity-ex2z03.json','physics-current-electricity-allen-pdf-current-electricity-ex2z04.json','physics-current-electricity-allen-pdf-current-electricity-ex2z05.json','physics-current-electricity-allen-pdf-current-electricity-ex2z06.json','physics-current-electricity-allen-pdf-current-electricity-ex2z07.json','physics-current-electricity-allen-pdf-current-electricity-ex3z01.json','physics-current-electricity-allen-pdf-current-electricity-ex3z02.json','physics-current-electricity-allen-pdf-current-electricity-ex3z03.json','physics-current-electricity-allen-pdf-current-electricity-ex3z04.json','physics-current-electricity-allen-pdf-current-electricity-ex3z05.json']};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -18,8 +18,8 @@ try{
   await page.waitForFunction(()=>typeof loadChapterRaw==='function'&&typeof openPracticeSetup==='function');
   for(const [chapter,filenames] of Object.entries(banks)){
    const cards=filenames.flatMap(filename=>JSON.parse(fs.readFileSync(path.join(root,'data',filename))).questions);
-   assert.equal(cards.length,167);
-   assert.equal(cards.reduce((sum,q)=>sum+q.img.length+q.optionImages.flat().length,0),83);
+   assert.equal(cards.length,177);
+   assert.equal(cards.reduce((sum,q)=>sum+q.img.length+q.optionImages.flat().length,0),85);
    const loaded=await page.evaluate(async chapter=>{const raw=await loadChapterRaw('Physics',chapter);const idx=await(await fetch('/data/practice-bank-index.json')).json();return {count:raw.length,expected:idx.chapterCounts[`Physics|${chapter}`],issues:EP_BANK_ISSUES.filter(x=>x.includes(chapter))}},chapter);
    assert.deepEqual(loaded,{count:cards.length,expected:cards.length,issues:[]});
    await page.evaluate(async chapter=>{openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics',chapter)},chapter);
@@ -40,7 +40,7 @@ try{
     },item);errors.push(...issues.map(x=>`Q${item.no}: ${x}`));
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 167 Current Electricity Exercises I–III cards and 83 original source figures, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 177 Current Electricity Exercises I–III cards and 85 original source figures, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}
