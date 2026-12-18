@@ -49,7 +49,7 @@ def main():
  idx['files']=sorted(idx['files']+[BANK]);idx['chapterCounts']['Physics|Gravitation']=69
  (out/'practice-bank-index.json').write_text(json.dumps(idx,indent=2)+'\n')
  audit={'status':'UNPUBLISHED GRAVITATION EXERCISE I Q26–35 PREVIEW','source_pdf':PDF,'source_sha256':src['sha256'],
-  'pdf_pages_question':[3,4],'pdf_page_printed_key':13,'printed_key_transcription':KEYS,
+  'pdf_pages_question':[5],'pdf_page_printed_key':13,'printed_key_transcription':KEYS,
   'printed_codes_in_question_order':CODES,'held_source_questions':{'ex1':[1,11,12]+list(range(36,101)),'ex2':[11,25]},
   'first_page_cards':22,'prior_ex2_cards':28,'prior_ex3_cards':9,'bank_file':BANK,'questions':reviews,'figures':[],
   'all_scientific_answers_independently_verified':False,'production_verified':False}

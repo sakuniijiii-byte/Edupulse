@@ -10,12 +10,13 @@ def main(origin):
  assert audit['source_sha256']==manifest['source_sha256']==prior['source_sha256']
  src=ROOT/'source-pdfs'/audit['source_pdf']
  if src.exists():assert sha(src.read_bytes())==audit['source_sha256']
- assert idx['chapterCounts']['Physics|Gravitation']==manifest['chapter_counts']['Physics|Gravitation']==69
+ assert manifest['chapter_counts']['Physics|Gravitation']==69 and idx['chapterCounts']['Physics|Gravitation']>=69 # Historical release, later banks may extend the chapter.
  assert manifest['bank_files']==[BANK] and BANK in idx['files']
  assert set(manifest['previously_published_exercises'])==set(prior['previously_published_exercises']+prior['bank_files'])
  assert manifest['new_questions']==manifest['printed_key_cells']==10 and manifest['new_ordered_choices']==40
  assert manifest['held_source_questions']=={'ex1':{'numbers':[1,11,12]+list(range(36,101)),'count':68},'ex2':{'numbers':[11,25],'count':2}}
  assert audit['held_source_questions']=={'ex1':[1,11,12]+list(range(36,101)),'ex2':[11,25]}
+ assert audit['pdf_pages_question']==[5] and audit['pdf_page_printed_key']==13
  assert audit['printed_key_transcription']==KEYS and audit['printed_codes_in_question_order']==CODES
  assert audit['local_published'] and manifest['local_preview_passed']
  assert audit['browser_rendered_per_viewport']==10 and not audit['all_scientific_answers_independently_verified']
