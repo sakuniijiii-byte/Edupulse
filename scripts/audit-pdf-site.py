@@ -185,7 +185,8 @@ def audit(base_url=None):
                                           ('thermal-physics-ex1-page9', 1, 0),
                                           ('thermal-physics-ex1-page10', 1, 4),
                                           ('thermal-physics-ex1-page11', 1, 5),
-                                          ('thermal-physics-ex1-page12', 2, 9)):
+                                          ('thermal-physics-ex1-page12', 2, 9),
+                                          ('thermal-physics-ex1-page13', 1, 4)):
         path = DATA / f'pdf-{chapter}-chapter-manifest.json'
         if path.exists():
             banks = set(json.loads(path.read_text())['bank_files'])
@@ -195,6 +196,13 @@ def audit(base_url=None):
                     images.update(q['img'])
                     images.update(ref for group in q['optionImages'] for ref in group)
             assert len(banks) == bank_count and len(images) == expected
+            if base_url:
+                for filename in sorted(banks):
+                    verify_served_asset(base_url, DATA / filename)
+                    totals['served_assets_checked'] += 1
+                for ref in sorted(images):
+                    verify_served_asset(base_url, IMAGES / ref)
+                    totals['served_assets_checked'] += 1
             reviewed_banks.update(banks)
             reviewed_images.update(images)
     assert actual_banks == seen_banks | reviewed_banks and actual_images == seen_images | reviewed_images
