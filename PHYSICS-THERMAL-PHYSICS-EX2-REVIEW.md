@@ -8,6 +8,7 @@ Source: `source-pdfs/EXERCISE- THERMAL PHYSICS (1).pdf` (SHA-256 `74b4838bd859d1
 | 27 | Q10–19 | 8 | Q13/Q14 | 4 Thermal Properties, 2 Kinetic Theory, 2 Thermodynamics | Q10 A→C P–V paths |
 | 28 | Q20–27 | 8 | — | 4 Thermal Properties, 1 Kinetic Theory, 3 Thermodynamics | Q27 equal-area parallel rod composite |
 | 29 | Q28–37 | 8 | Q30/Q36 | 2 Thermal Properties, 1 Kinetic Theory, 5 Thermodynamics | Q28 matching P–V processes; Q34 V–T path |
+| 30 | Q38–49 | 9 | Q39/Q40/Q48 | 2 Thermal Properties, 5 Kinetic Theory, 2 Thermodynamics | Text and formulas |
 
 Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work is +2P₀V₀ each, and along BC and DA, compression work is −3P₀V₀ and −P₀V₀. Net work is zero, matching the printed key (4); it is **not** held merely because the diagram intersects itself. Q1's answer is the final mass of water including condensed steam, not the mass of steam alone. Each released card retains the printed code, question number, four ordered alternatives, source page and chapter, with source figures hashed and pinned in the publisher and ledger.
 
@@ -19,4 +20,10 @@ Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work i
 
 **Hold Q36:** The numeric 8.360×10⁴ K answer requires Earth’s 11.2 km/s escape speed, but the question provides neither that speed nor Earth mass/radius. It also uses an rms threshold while a thermal gas has a high-speed tail. Printed key and code are retained without a live card.
 
-**33 cards are locally published** across pp.26–29, not verified on public production. PDF p.30 onward remains under review. Current new-Physics intake: **566/2,540 locally published; 1,974 unpublished**.
+**Hold Q39:** The source states the rods “have their increase in length independent of increase in temperature” despite positive expansion coefficients; it never says that the rods have **equal** elongations, the unstated condition needed for 68 cm.
+
+**Hold Q40:** Its printed stem exactly duplicates the canonical Units and Measurements Exercise III card `um-allen-ex3-008`. The printed choice and code are retained without creating a second live card.
+
+**Hold Q48:** The insulated ideal gas expands freely into an evacuated cylinder: Q=0 (adiabatic, keyed choice 3) and external work=0, so ΔU=0 and ΔT=0 (isothermal in the temperature-constant sense, choice 2). The stem does not restrict “isothermal” to reversible paths.
+
+**42 cards are locally published** across pp.26–30, not verified on public production. PDF p.31 onward remains under review. Current new-Physics intake: **575/2,540 locally published; 1,965 unpublished**.

@@ -6,9 +6,9 @@ Wave Optics Exercise I Q1–120 was reviewed from rendered PDF pp.2–11. **105 
 
 Thermal Physics Exercise I **PDF pp.2–24 Q1–245** has been separately source-reviewed against rendered print. **221 canonical cards** (98 Thermal Properties of Matter + 68 Kinetic Theory of Gases + 55 Thermodynamics) are locally published, retaining 884 ordered choices and 62 source graphics. Q33/Q90/Q91/Q104/Q113/Q123/Q203/Q213/Q239 preserve ordered graph choices; Q113/Q132, five Q193–199 P–V paths, Q200's four labeled cycles, Q201's P–V triangle, Q222's curves, Q231/Q234 process graphs, Q238's free-expansion vessel and Q240–241's shared Carnot graph retain source stem diagrams. Q180–181 retain their shared printed helium/hydrogen context. **Twenty-four source questions held**: Q14/Q41/Q42/Q43/Q48/Q68/Q70/Q94/Q111/Q125/Q141/Q154/Q155/Q158/Q160/Q166/Q174/Q175/Q216/Q217/Q218/Q221/Q224/Q232; keys, codes and reasons remain in per-page ledgers. The entire Exercise I printed key grid Q1–245 was independently read from rendered PDF p.25 and matches the text layer; printed-grid agreement alone does not approve question strings. Selected Thermal queue cells: 91 links and nine holds, **no selected rows unreviewed**; 130 releases and fifteen holds lie outside selection. Exercises II/III remain unreviewed. Ledgers: `data/pdf-thermal-physics-ex1-page{2,3,4,5,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22}-source-review.json`, `data/pdf-thermal-physics-ex1-pages6-7-source-review.json` and `data/pdf-thermal-physics-ex1-pages23-24-source-review.json`. Printed KTG starts at Q107 and Thermodynamics at Q185.
 
-Thermal Physics Exercise II PDF pp.26–29 Q1–37 has 33 additional locally published cards in three chapters, including six source diagrams; Q13/Q14/Q30/Q36 are held with reasons; its independent 71-answer grid and per-page ledger are described in `PHYSICS-THERMAL-PHYSICS-EX2-REVIEW.md`. The rapid 200-row queue selects Exercise I only, so all 33 releases are outside its selection.
+Thermal Physics Exercise II PDF pp.26–30 Q1–49 has 42 additional locally published cards in three chapters, including six source diagrams; Q13/Q14/Q30/Q36/Q39/Q40/Q48 are held with reasons; its independent 71-answer grid and per-page ledger are described in `PHYSICS-THERMAL-PHYSICS-EX2-REVIEW.md`. The rapid 200-row queue selects Exercise I only, so all 42 releases are outside its selection.
 
-**Local new-Physics intake: 566/2,540 published; 1,974 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 575/2,540 published; 1,965 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -29,6 +29,7 @@ python3 scripts/test-thermal-physics-ex2-page26-published.py
 python3 scripts/test-thermal-physics-ex2-page27-published.py
 python3 scripts/test-thermal-physics-ex2-page28-published.py
 python3 scripts/test-thermal-physics-ex2-page29-published.py
+python3 scripts/test-thermal-physics-ex2-page30-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
