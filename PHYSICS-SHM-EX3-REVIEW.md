@@ -4,4 +4,4 @@ Source: `source-pdfs/EXERCISE - SHM  (1).pdf`, PDF pp.15–17 Q1–19 (printed p
 
 **Locally published:** Q1–5 and Q7–19 (18 cards), all in Physics → Oscillations. **Held Q6 (SH0148; printed key 4):** at the mean position U=3 J and K=4 J, so total energy is 7 J, option 1. The printed grid instead keys option 4 (11 J). Its key and reason remain in the ledger, not a teaching card.
 
-Publisher checks, bank guards, and desktop/mobile browser checks cover the full release. Public production remains unverified. New-Physics intake: **728/2,540 locally published; 1,812 unpublished**. SHM Exercises I–II remain to be source-reviewed.
+Publisher checks, bank guards, and desktop/mobile browser checks cover the full release. Public production remains unverified. New-Physics intake: **752/2,540 locally published; 1,788 unpublished**. SHM Exercise II has since been fully source-reviewed; Exercise I remains unreviewed.
