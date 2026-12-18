@@ -556,6 +556,27 @@ def main():
                 assert 'held_source_dispute' not in r
                 r['held_source_dispute']=audit['held_source_questions'][str(n)]
                 held_in_queue+=1
+    thermal_page18=ROOT/'data/pdf-thermal-physics-ex1-page18-source-review.json'
+    if thermal_page18.exists():
+        audit=json.loads(thermal_page18.read_text());assert audit['production_verified'] is False and not audit['held_source_questions']
+        bankfiles=['physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z07.json','physics-thermodynamics-allen-pdf-thermal-ex1z01.json']
+        groups={}
+        released={}
+        for bankfile in bankfiles:
+            canonical=json.loads((ROOT/'data'/bankfile).read_text())
+            groups[canonical['chapter']]=canonical['questions']
+            for q in canonical['questions']:assert q['no'] not in released;released[q['no']]=(bankfile,q)
+        assert len(audit['questions'])==len(released)==13 and set(released)==set(range(178,191))
+        assert sha(json.dumps(groups,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[1]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[1] or r['printed_number_candidate'] not in released:continue
+            bankfile,q=released[r['printed_number_candidate']]
+            assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+            r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-thermal-physics-ex1-page18-source-review.json',
+                                    'question_id':q['id'],'local_published':True,'public_production_verified':False}
+            canonical_published+=1
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
