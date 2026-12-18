@@ -24,9 +24,9 @@ SHM Exercise II pp.11–14 is fully reviewed: 24 source-locked cards, four order
 
 SHM Exercise I pp.2–10 is fully source-reviewed: 95 released, six held (Q6/Q10/Q13/Q15 unspecified phase or initial conditions; Q96/Q97 unspecified Earth-scale geometry). All source graph choices, spring figures and the shared energy graph legend are preserved.
 
-Wave Motion Exercises II–III are fully source-reviewed: II 21/21 released; III 27/28 released with Q12 held for a double-key containing a false frequency. Exercise I pp.2–6 adds 51 cards and holds Q17 for an unspecified dispersion relation; III Q2 retains its source snapshot.
+Wave Motion Exercises II–III are fully source-reviewed: II 21/21 released; III 27/28 released with Q12 held for a double-key containing a false frequency. Exercise I pp.2–11 fully reviewed: 98 released, Q17 held for unspecified dispersion and Q80 for nonunique plucked-string modes; III Q2 retains its source snapshot.
 
-**Local new-Physics intake: 946/2,540 published; 1,594 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 993/2,540 published; 1,547 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -87,6 +87,10 @@ python3 scripts/test-wave-motion-ex1-page3-published.py
 python3 scripts/test-wave-motion-ex1-page4-published.py
 python3 scripts/test-wave-motion-ex1-page5-published.py
 python3 scripts/test-wave-motion-ex1-page6-published.py
+python3 scripts/test-wave-motion-ex1-page7-published.py
+python3 scripts/test-wave-motion-ex1-page8-published.py
+python3 scripts/test-wave-motion-ex1-page9-published.py
+python3 scripts/test-wave-motion-ex1-pages10-11-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 

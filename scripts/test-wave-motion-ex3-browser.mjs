@@ -7,7 +7,7 @@ import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
-const banks={'Waves':['physics-waves-allen-pdf-wave-motion-ex3z01.json','physics-waves-allen-pdf-wave-motion-ex3z02.json','physics-waves-allen-pdf-wave-motion-ex2z01.json','physics-waves-allen-pdf-wave-motion-ex2z02.json','physics-waves-allen-pdf-wave-motion-ex1z01.json','physics-waves-allen-pdf-wave-motion-ex1z02.json','physics-waves-allen-pdf-wave-motion-ex1z03.json','physics-waves-allen-pdf-wave-motion-ex1z04.json','physics-waves-allen-pdf-wave-motion-ex1z05.json']};
+const banks={'Waves':['physics-waves-allen-pdf-wave-motion-ex3z01.json','physics-waves-allen-pdf-wave-motion-ex3z02.json','physics-waves-allen-pdf-wave-motion-ex2z01.json','physics-waves-allen-pdf-wave-motion-ex2z02.json','physics-waves-allen-pdf-wave-motion-ex1z01.json','physics-waves-allen-pdf-wave-motion-ex1z02.json','physics-waves-allen-pdf-wave-motion-ex1z03.json','physics-waves-allen-pdf-wave-motion-ex1z04.json','physics-waves-allen-pdf-wave-motion-ex1z05.json','physics-waves-allen-pdf-wave-motion-ex1z06.json','physics-waves-allen-pdf-wave-motion-ex1z07.json','physics-waves-allen-pdf-wave-motion-ex1z08.json','physics-waves-allen-pdf-wave-motion-ex1z09.json']};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -19,7 +19,7 @@ try{
   for(const [chapter,filenames] of Object.entries(banks)){
    const cards=filenames.flatMap(filename=>JSON.parse(fs.readFileSync(path.join(root,'data',filename))).questions);
    const loaded=await page.evaluate(async chapter=>{const raw=await loadChapterRaw('Physics',chapter);const idx=await(await fetch('/data/practice-bank-index.json')).json();return {count:raw.length,expected:idx.chapterCounts[`Physics|${chapter}`],issues:EP_BANK_ISSUES.filter(x=>x.includes(chapter))}},chapter);
-   assert.deepEqual(loaded,{count:99,expected:99,issues:[]});
+   assert.deepEqual(loaded,{count:146,expected:146,issues:[]});
    await page.evaluate(async chapter=>{openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics',chapter)},chapter);
    for(const item of cards){
     const issues=await page.evaluate(async item=>{
@@ -38,7 +38,7 @@ try{
     },item);errors.push(...issues.map(x=>`Q${item.no}: ${x}`));
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 99 Wave Motion Exercise I/II/III cards and source wave snapshot, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 146 Wave Motion Exercise I/II/III cards and source wave snapshot, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}

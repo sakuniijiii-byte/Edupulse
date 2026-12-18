@@ -76,6 +76,14 @@ on:
       - scripts/test-wave-motion-ex1-page4-published.py
       - scripts/test-wave-motion-ex1-page5-published.py
       - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/test-wave-motion-ex1-page7-published.py
+      - scripts/test-wave-motion-ex1-page8-published.py
+      - scripts/test-wave-motion-ex1-page9-published.py
+      - scripts/test-wave-motion-ex1-pages10-11-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page7.py
+      - scripts/publish-reviewed-wave-motion-ex1-page8.py
+      - scripts/publish-reviewed-wave-motion-ex1-page9.py
+      - scripts/publish-reviewed-wave-motion-ex1-pages10-11.py
       - scripts/publish-reviewed-wave-motion-ex1-page6.py
       - scripts/publish-reviewed-wave-motion-ex1-page4.py
       - scripts/publish-reviewed-wave-motion-ex1-page5.py
@@ -286,6 +294,14 @@ on:
       - scripts/test-wave-motion-ex1-page4-published.py
       - scripts/test-wave-motion-ex1-page5-published.py
       - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/test-wave-motion-ex1-page7-published.py
+      - scripts/test-wave-motion-ex1-page8-published.py
+      - scripts/test-wave-motion-ex1-page9-published.py
+      - scripts/test-wave-motion-ex1-pages10-11-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page7.py
+      - scripts/publish-reviewed-wave-motion-ex1-page8.py
+      - scripts/publish-reviewed-wave-motion-ex1-page9.py
+      - scripts/publish-reviewed-wave-motion-ex1-pages10-11.py
       - scripts/publish-reviewed-wave-motion-ex1-page6.py
       - scripts/publish-reviewed-wave-motion-ex1-page4.py
       - scripts/publish-reviewed-wave-motion-ex1-page5.py
@@ -562,6 +578,14 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page5-published.py
       - name: Guard Wave Motion I p.6 interference and matching table
         run: python3 scripts/test-wave-motion-ex1-page6-published.py
+      - name: Guard Wave Motion I p.7 beats and stationary strings
+        run: python3 scripts/test-wave-motion-ex1-page7-published.py
+      - name: Guard Wave Motion I p.8 fundamental harmonics and tension
+        run: python3 scripts/test-wave-motion-ex1-page8-published.py
+      - name: Guard Wave Motion I p.9 organ pipes and plucked-string hold
+        run: python3 scripts/test-wave-motion-ex1-page9-published.py
+      - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
+        run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
