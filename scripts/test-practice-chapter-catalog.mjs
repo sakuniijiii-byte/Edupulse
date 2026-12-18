@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 395);
+assert.equal(catalog.files.length, 396);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
@@ -38,7 +38,7 @@ assert.equal(catalog.chapterCounts['Physics|Oscillations'], 137);
 assert.equal(catalog.chapterCounts['Physics|Waves'], 146);
 assert.equal(catalog.chapterCounts['Physics|Electric Charges and Fields'], 80);
 assert.equal(catalog.chapterCounts['Physics|Current Electricity'], 177);
-assert.equal(catalog.chapterCounts['Physics|Moving Charges and Magnetism'], 9);
+assert.equal(catalog.chapterCounts['Physics|Moving Charges and Magnetism'], 18);
 assert.equal(catalog.chapterCounts['Physics|Electrostatic Potential and Capacitance'], 53);
 assert.equal(catalog.chapterCounts['Physics|Work, Energy and Power'], 105);
 assert.equal(catalog.chapterCounts['Physics|Gravitation'], 130);

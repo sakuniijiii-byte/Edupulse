@@ -899,12 +899,13 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
-    magnetic_p2=ROOT/'data/pdf-magnetic-effects-ex1-page2-source-review.json'
-    if magnetic_p2.exists():
-        audit=json.loads(magnetic_p2.read_text());assert audit['production_verified'] is False
-        manifest=json.loads((ROOT/'data/pdf-magnetic-effects-ex1-page2-chapter-manifest.json').read_text())
-        assert len(audit['questions'])==manifest['new_questions']==9 and not audit['held_source_questions']
-        external_published+=9
+    for label in ('page2','page3'):
+        magnetic_page=ROOT/f'data/pdf-magnetic-effects-ex1-{label}-source-review.json'
+        if magnetic_page.exists():
+            audit=json.loads(magnetic_page.read_text());assert audit['production_verified'] is False
+            manifest=json.loads((ROOT/f'data/pdf-magnetic-effects-ex1-{label}-chapter-manifest.json').read_text())
+            assert len(audit['questions'])==manifest['new_questions']==9 and not audit['held_source_questions']
+            external_published+=9
     for label,expected,holds in [('page15',8,[]),('page16',8,[]),('page17',6,[20]),
                                  ('page18',6,[]),('page19',7,[]),('page20',7,[]),('page21',5,[])]:
         path=ROOT/f'data/pdf-current-electricity-ex2-{label}-source-review.json'
