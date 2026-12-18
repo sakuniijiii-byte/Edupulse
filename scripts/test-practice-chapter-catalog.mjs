@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 259);
+assert.equal(catalog.files.length, 260);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
@@ -39,7 +39,7 @@ assert.equal(catalog.chapterCounts['Physics|Gravitation'], 130);
 assert.equal(catalog.chapterCounts['Physics|Wave Optics'], 105);
 assert.equal(catalog.chapterCounts['Physics|Thermal Properties of Matter'], 98);
 assert.equal(catalog.chapterCounts['Physics|Kinetic Theory of Gases'], 68);
-assert.equal(catalog.chapterCounts['Physics|Thermodynamics'], 6);
+assert.equal(catalog.chapterCounts['Physics|Thermodynamics'], 15);
 
 for (const name of ['index.html', 'Js/core.js']) {
   const source = fs.readFileSync(path.join(root, name), 'utf8');

@@ -4,9 +4,9 @@ The original batch contains **100 Wave Optics + 100 Thermal Physics** Exercise I
 
 Wave Optics Exercise I Q1–120 was reviewed from rendered PDF pp.2–11. **105 separately transcribed canonical questions** are locally published in six source-locked banks; **15 disputed printed questions are held**: Q5/Q11/Q23/Q44/Q47/Q50/Q53/Q59/Q64/Q81/Q82/Q85/Q105/Q116/Q119. All **100 selected Wave queue rows** have a `canonical_release` link (88) or `held_source_dispute` (12). Another 17 published and 3 held Wave cells were outside the rapid selection. Queue draft strings remain unapproved, including linked rows. Q60/Q62 retain source diagrams. Wave review ledgers: `data/pdf-wave-optics-ex1-{pages2-3,page4,pages5-6,page7,pages8-9,pages10-11}-source-review.json`.
 
-Thermal Physics Exercise I **PDF pp.2–18 Q1–190** has been separately source-reviewed against rendered print. **172 canonical cards** (98 Thermal Properties of Matter + 68 Kinetic Theory of Gases + 6 Thermodynamics) are locally published, retaining 688 ordered choices and 38 source graphics. Q33/Q90/Q91/Q104/Q113/Q123 preserve ordered graph choices; Q113 and Q132 retain source stem diagrams. Q180–181 include their shared printed helium/hydrogen context in each card. **Eighteen source questions held**: Q14/Q41/Q42/Q43/Q48/Q68/Q70/Q94/Q111/Q125/Q141/Q154/Q155/Q158/Q160/Q166/Q174/Q175; keys, codes and reasons remain in per-page ledgers. The entire Exercise I printed key grid Q1–245 was independently read from rendered PDF p.25 and matches the text layer; this does not approve unreleased question strings. Selected Thermal queue cells: 91 links and nine holds, **no selected rows unreviewed**; 81 releases and nine holds lie outside selection. Q191 onward and Exercises II/III remain unreviewed. Ledgers: `data/pdf-thermal-physics-ex1-page{2,3,4,5,8,9,10,11,12,13,14,15,16,17,18}-source-review.json` and `data/pdf-thermal-physics-ex1-pages6-7-source-review.json`. Printed KTG starts at Q107 and Thermodynamics at Q185.
+Thermal Physics Exercise I **PDF pp.2–19 Q1–199** has been separately source-reviewed against rendered print. **181 canonical cards** (98 Thermal Properties of Matter + 68 Kinetic Theory of Gases + 15 Thermodynamics) are locally published, retaining 724 ordered choices and 43 source graphics. Q33/Q90/Q91/Q104/Q113/Q123 preserve ordered graph choices; Q113/Q132 and five Q193–199 P–V paths retain source stem diagrams. Q180–181 include their shared printed helium/hydrogen context in each card. **Eighteen source questions held**: Q14/Q41/Q42/Q43/Q48/Q68/Q70/Q94/Q111/Q125/Q141/Q154/Q155/Q158/Q160/Q166/Q174/Q175; keys, codes and reasons remain in per-page ledgers. The entire Exercise I printed key grid Q1–245 was independently read from rendered PDF p.25 and matches the text layer; this does not approve unreleased question strings. Selected Thermal queue cells: 91 links and nine holds, **no selected rows unreviewed**; 90 releases and nine holds lie outside selection. Q200 onward and Exercises II/III remain unreviewed. Ledgers: `data/pdf-thermal-physics-ex1-page{2,3,4,5,8,9,10,11,12,13,14,15,16,17,18,19}-source-review.json` and `data/pdf-thermal-physics-ex1-pages6-7-source-review.json`. Printed KTG starts at Q107 and Thermodynamics at Q185.
 
-**Local new-Physics intake: 484/2,540 published; 2,056 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 493/2,540 published; 2,047 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -18,6 +18,7 @@ python3 scripts/test-thermal-physics-ex1-page15-published.py
 python3 scripts/test-thermal-physics-ex1-page16-published.py
 python3 scripts/test-thermal-physics-ex1-page17-published.py
 python3 scripts/test-thermal-physics-ex1-page18-published.py
+python3 scripts/test-thermal-physics-ex1-page19-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
