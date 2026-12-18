@@ -144,6 +144,10 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-kinematics-ex1-page5-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.6 cards and held source cells
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page6-published.py --base-url "$SITE_ORIGIN"
       - name: Summarize production verification
         if: always()
         run: |
