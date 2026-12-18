@@ -24,9 +24,9 @@ SHM Exercise II pp.11–14 is fully reviewed: 24 source-locked cards, four order
 
 SHM Exercise I pp.2–10 is fully source-reviewed: 95 released, six held (Q6/Q10/Q13/Q15 unspecified phase or initial conditions; Q96/Q97 unspecified Earth-scale geometry). All source graph choices, spring figures and the shared energy graph legend are preserved.
 
-Wave Motion Exercise III pp.15–17 is fully source-reviewed: 27 released and Q12 held for a printed double-key containing a scientifically false frequency. Q2 retains its source snapshot; Exercises I/II remain unreviewed.
+Wave Motion Exercises II–III are fully source-reviewed: II 21/21 released; III 27/28 released with Q12 held for a double-key containing a false frequency. III Q2 retains its source snapshot; Exercise I remains unreviewed.
 
-**Local new-Physics intake: 874/2,540 published; 1,666 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 895/2,540 published; 1,645 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -80,6 +80,8 @@ python3 scripts/test-shm-ex1-page8-published.py
 python3 scripts/test-shm-ex1-pages9-10-published.py
 python3 scripts/test-wave-motion-ex3-page15-published.py
 python3 scripts/test-wave-motion-ex3-pages16-17-published.py
+python3 scripts/test-wave-motion-ex2-page12-published.py
+python3 scripts/test-wave-motion-ex2-pages13-14-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 

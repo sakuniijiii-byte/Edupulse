@@ -6,4 +6,4 @@ Source: `source-pdfs/EXERCISE - WAVE MOTION (1).pdf`, PDF pp.15–17 Q1–28 (pr
 
 Every published stem, four ordered choices, publisher code and independent calculation is locked to the page source ledgers and guards `scripts/test-wave-motion-ex3-{page15,pages16-17}-published.py`. Q2 retains its cropped source snapshot, establishing that a +x-travelling wave's particle velocity at the depicted descending slope is upward. Q4's printed “both 252 and 260 Hz” is defensible: waxing can lower either fork to 250 Hz, giving six beats with 256 Hz. Q18 states **4.0 minutes**, not seconds: the P/S-wave delay gives ≈2469 km, consistent with printed 2500 km.
 
-Wave Motion Exercises I and II remain unreviewed. Public production is unverified. New-Physics intake: **874/2,540 locally published; 1,666 unpublished**.
+Wave Motion Exercise II has since been fully source-reviewed (21/21 released); Exercise I remains unreviewed. Public production is unverified. New-Physics intake: **895/2,540 locally published; 1,645 unpublished**.

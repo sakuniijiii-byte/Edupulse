@@ -69,6 +69,11 @@ on:
       - scripts/test-shm-ex1-pages9-10-published.py
       - scripts/test-wave-motion-ex3-page15-published.py
       - scripts/test-wave-motion-ex3-pages16-17-published.py
+      - scripts/test-wave-motion-ex2-page12-published.py
+      - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/wave-motion-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex2-page12.py
+      - scripts/publish-reviewed-wave-motion-ex2-pages13-14.py
       - scripts/publish-reviewed-wave-motion-ex3-pages16-17.py
       - scripts/wave-motion-ex3-print-keys.py
       - scripts/publish-reviewed-wave-motion-ex3-page15.py
@@ -263,6 +268,11 @@ on:
       - scripts/test-shm-ex1-pages9-10-published.py
       - scripts/test-wave-motion-ex3-page15-published.py
       - scripts/test-wave-motion-ex3-pages16-17-published.py
+      - scripts/test-wave-motion-ex2-page12-published.py
+      - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/wave-motion-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex2-page12.py
+      - scripts/publish-reviewed-wave-motion-ex2-pages13-14.py
       - scripts/publish-reviewed-wave-motion-ex3-pages16-17.py
       - scripts/wave-motion-ex3-print-keys.py
       - scripts/publish-reviewed-wave-motion-ex3-page15.py
@@ -516,6 +526,10 @@ jobs:
         run: python3 scripts/test-wave-motion-ex3-page15-published.py
       - name: Guard Wave Motion III pp.16–17 and erroneous double-key hold
         run: python3 scripts/test-wave-motion-ex3-pages16-17-published.py
+      - name: Guard Wave Motion II p.12 closed pipes and strings
+        run: python3 scripts/test-wave-motion-ex2-page12-published.py
+      - name: Guard Wave Motion II pp.13–14 full printed grid
+        run: python3 scripts/test-wave-motion-ex2-pages13-14-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes

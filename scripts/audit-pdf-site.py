@@ -192,6 +192,8 @@ def audit(base_url=None):
                                           ('shm-ex1-pages9-10', 1, 0),
                                           ('wave-motion-ex3-page15', 1, 1),
                                           ('wave-motion-ex3-pages16-17', 1, 0),
+                                          ('wave-motion-ex2-page12', 1, 0),
+                                          ('wave-motion-ex2-pages13-14', 1, 0),
                                           ('wave-optics-ex1-pages2-3', 1, 0),
                                           ('wave-optics-ex1-page4', 1, 0),
                                           ('wave-optics-ex1-pages5-6', 1, 2),
