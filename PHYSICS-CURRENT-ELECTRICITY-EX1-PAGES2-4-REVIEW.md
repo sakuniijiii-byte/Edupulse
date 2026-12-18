@@ -1,0 +1,7 @@
+# Current Electricity Exercise I — rendered-print review, PDF pp.2–4
+
+Source: `source-pdfs/EXERCISE- CURRENT ELECTRICITY (1).pdf`. The 104-cell Exercise I grid on PDF p.14 was independently transcribed into `scripts/current-electricity-ex1-print-keys.py`; it agrees with the intake text-layer candidates, but key agreement alone is not approval. PDF pp.2–4, printed Q1–30, were compared question by question, including equation typography and four ordered choices. Original tapered-wire diagram, three-interval current/time graph, labelled rectangular conductor and I–V slopes are attached to the correct canonical cards. The three source ledgers and page guards lock source/figure digests and ordered choices.
+
+**29/30 locally published; Q3 held.** Q3 says 10,000 electrons pass per minute; with elementary charge 1.6×10⁻¹⁹ C the exact current is 2.667×10⁻¹⁷ A. Printed key (2) is 0.25×10⁻¹⁶ A = 2.5×10⁻¹⁷ A, which requires an unstated charge approximation (about 1.5×10⁻¹⁹ C) or unstated rounding. It is withheld rather than silently equating distinct numbers.
+
+The three page publishers are one-shot and have already run. `scripts/test-current-electricity-ex1-page{2,3,4}-published.py` verify the released records. Local Practice has **106 Current Electricity cards** across Exercises I–III, including four attached Exercise I figures. New-Physics local progress is **1,232/2,540 published; 1,308 unpublished**. PDF pp.5–14 Q31–104 of Exercise I and other intake sources still need rendered-print review. Public production is unverified.

@@ -194,6 +194,9 @@ def audit(base_url=None):
                                           ('wave-motion-ex3-pages16-17', 1, 0),
                                           ('wave-motion-ex2-page12', 1, 0),
                                           ('wave-motion-ex2-pages13-14', 1, 0),
+                                          ('current-electricity-ex1-page2', 1, 1),
+                                          ('current-electricity-ex1-page3', 1, 1),
+                                          ('current-electricity-ex1-page4', 1, 2),
                                           ('current-electricity-ex2-page15', 1, 3),
                                           ('current-electricity-ex2-page16', 1, 3),
                                           ('current-electricity-ex2-page17', 1, 4),
@@ -287,7 +290,7 @@ def audit(base_url=None):
             # A source-reviewed held question can retain a provenance crop without
             # attaching the disputed question to a published Practice card.
             manifest = json.loads(path.read_text())
-            if chapter.startswith('current-electricity-ex2-page'):
+            if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page')):
                 ledger = json.loads((DATA / manifest['source_review_file'].removeprefix('data/')).read_text())
                 for name, ref in manifest.get('figure_files', {}).items():
                     assert hashlib.sha256((IMAGES / ref).read_bytes()).hexdigest() == ledger['figure_sha256'][name]
@@ -296,7 +299,7 @@ def audit(base_url=None):
                 for filename in sorted(banks):
                     verify_served_asset(base_url, DATA / filename)
                     totals['served_assets_checked'] += 1
-                for ref in sorted(images | (set(manifest['figure_files'].values()) if chapter.startswith('current-electricity-ex2-page') else set())):
+                for ref in sorted(images | (set(manifest['figure_files'].values()) if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page')) else set())):
                     verify_served_asset(base_url, IMAGES / ref)
                     totals['served_assets_checked'] += 1
             reviewed_banks.update(banks)
