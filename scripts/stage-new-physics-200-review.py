@@ -915,7 +915,7 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
-    for label,expected,holds in [('page21',6,[]),('page22',6,[12]),('page23',8,[]),('page24',9,[31]),('page25',5,[32,36,39])]:
+    for label,expected,holds in [('page21',6,[]),('page22',6,[12]),('page23',8,[]),('page24',9,[31]),('page25',5,[32,36,39]),('page26',9,[42])]:
         path=ROOT/f'data/pdf-magnetic-effects-ex3-{label}-source-review.json'
         if path.exists():
             audit=json.loads(path.read_text());assert audit['production_verified'] is False

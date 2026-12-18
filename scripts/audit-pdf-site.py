@@ -233,6 +233,7 @@ def audit(base_url=None):
                                           ('magnetic-effects-ex3-page23', 1, 8),
                                           ('magnetic-effects-ex3-page24', 2, 5),
                                           ('magnetic-effects-ex3-page25', 1, 0),
+                                          ('magnetic-effects-ex3-page26', 2, 1),
                                           ('current-electricity-ex2-page15', 1, 3),
                                           ('current-electricity-ex2-page16', 1, 3),
                                           ('current-electricity-ex2-page17', 1, 4),
