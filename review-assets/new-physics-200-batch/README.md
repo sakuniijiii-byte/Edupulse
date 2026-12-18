@@ -4,22 +4,14 @@ The original batch contains **100 Wave Optics + 100 Thermal Physics** Exercise I
 
 Wave Optics Exercise I Q1–120 was reviewed from rendered PDF pp.2–11. **105 separately transcribed canonical questions** are locally published in six source-locked banks; **15 disputed printed questions are held**: Q5/Q11/Q23/Q44/Q47/Q50/Q53/Q59/Q64/Q81/Q82/Q85/Q105/Q116/Q119. All **100 selected Wave queue rows** have a `canonical_release` link (88) or `held_source_dispute` (12). Another 17 published and 3 held Wave cells were outside the rapid selection. Queue draft strings remain unapproved, including linked rows. Q60/Q62 retain source diagrams. Wave review ledgers: `data/pdf-wave-optics-ex1-{pages2-3,page4,pages5-6,page7,pages8-9,pages10-11}-source-review.json`.
 
-Thermal Physics Exercise I **PDF pp.2–11 Q1–102** is separately source-reviewed. **94 canonical questions** are locally published in **Thermal Properties of Matter**, preserving 376 ordered alternatives and twenty-four rendered source graphics. Q33, Q90 and Q91 have **four separately cropped ordered graph choices** each, while Q29/Q95 retain graph-and-table stem figures. **Eight source questions are held**: Q14 (thermal vs mechanical strain), Q41 (unspecified material), Q42 (forced convection), Q43 (atmospheric layers), Q48 (uniform steady state), Q68 (white carving emits radiation too), Q70 (unsupported skin-color-based thermal-comfort claim), Q94 (midpoint approximation 9 min vs exact Newton law 10 min). Their printed keys and reasons are in the page ledgers. Q6 retains exceptional printed HT0293 and Q33 HT0311; other code gaps are preserved. Seventy-four selected Thermal queue rows are linked, seven held, twenty published cards outside the rapid selection, plus one outside hold (Q94). The other **19 selected Thermal rows remain unreviewed**; Q103 onward and Exercises II/III are not published by this release. Canonical banks: `data/physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z0{1,2,3,4,5,6,7,8,9}.json`; ledgers: `data/pdf-thermal-physics-ex1-page{2,3,4,5,8,9,10,11}-source-review.json` and `data/pdf-thermal-physics-ex1-pages6-7-source-review.json`.
+Thermal Physics Exercise I **PDF pp.2–12 Q1–113** is separately source-reviewed. **104 canonical cards** (98 Thermal Properties of Matter + 6 Kinetic Theory of Gases) are locally published, preserving 416 ordered alternatives and 33 rendered source graphics. Q33, Q90, Q91, Q104 and Q113 have **four separately cropped ordered graph choices** each, with Q113's P–T stem diagram retained. **Nine source questions are held**: Q14 (thermal vs mechanical strain), Q41 (unspecified material), Q42 (forced convection), Q43 (atmospheric layers), Q48 (uniform steady state), Q68 (white carving emits radiation too), Q70 (unsupported skin-color-based thermal-comfort claim), Q94 (midpoint approximation vs exact Newton law), Q111 (pressure depends on unspecified temperature). Printed keys and reasons are in the page ledgers. Q6 retains exceptional printed HT0293 and Q33 HT0311; other code gaps remain. Eighty-two selected Thermal queue rows are linked, eight held, twenty-two released cards outside the rapid selection plus one outside hold (Q94). The other **10 selected Thermal rows remain unreviewed**; Q114 onward and Exercises II/III are not published by this release. Source ledgers: `data/pdf-thermal-physics-ex1-page{2,3,4,5,8,9,10,11,12}-source-review.json` and `data/pdf-thermal-physics-ex1-pages6-7-source-review.json`. Q103–106 are in a Thermal Properties bank; Q107 starts the printed KTG/gas-laws section and Q107–113 are assigned to Kinetic Theory of Gases.
 
-**Local new-Physics intake: 406/2,540 published; 2,134 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 416/2,540 published; 2,124 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
 python3 scripts/test-new-physics-200-review-queue.py
-python3 scripts/test-thermal-physics-ex1-page2-published.py
-python3 scripts/test-thermal-physics-ex1-page3-published.py
-python3 scripts/test-thermal-physics-ex1-page4-published.py
-python3 scripts/test-thermal-physics-ex1-page5-published.py
-python3 scripts/test-thermal-physics-ex1-pages6-7-published.py
-python3 scripts/test-thermal-physics-ex1-page8-published.py
-python3 scripts/test-thermal-physics-ex1-page9-published.py
-python3 scripts/test-thermal-physics-ex1-page10-published.py
-python3 scripts/test-thermal-physics-ex1-page11-published.py
+python3 scripts/test-thermal-physics-ex1-page12-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
