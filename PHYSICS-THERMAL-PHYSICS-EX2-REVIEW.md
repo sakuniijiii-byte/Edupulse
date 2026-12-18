@@ -10,6 +10,8 @@ Source: `source-pdfs/EXERCISE- THERMAL PHYSICS (1).pdf` (SHA-256 `74b4838bd859d1
 | 29 | Q28–37 | 8 | Q30/Q36 | 2 Thermal Properties, 1 Kinetic Theory, 5 Thermodynamics | Q28 matching P–V processes; Q34 V–T path |
 | 30 | Q38–49 | 9 | Q39/Q40/Q48 | 2 Thermal Properties, 5 Kinetic Theory, 2 Thermodynamics | Text and formulas |
 | 31 | Q50–58 | 8 | Q56 | 3 Thermal Properties, 3 Kinetic Theory, 2 Thermodynamics | Q52 isobaric P–V path; Q55 matching table |
+| 32 | Q59–68 | 10 | — | 2 Thermal Properties, 4 Kinetic Theory, 3 Thermodynamics, **1 Work/Energy** | Q60 adiabatic curve among four processes |
+| 33 | Q69–71 | 3 | — | 1 Kinetic Theory, 2 Thermodynamics | Q70 cycle with isobaric A→B |
 
 Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work is +2P₀V₀ each, and along BC and DA, compression work is −3P₀V₀ and −P₀V₀. Net work is zero, matching the printed key (4); it is **not** held merely because the diagram intersects itself. Q1's answer is the final mass of water including condensed steam, not the mass of steam alone. Each released card retains the printed code, question number, four ordered alternatives, source page and chapter, with source figures hashed and pinned in the publisher and ledger.
 
@@ -29,4 +31,6 @@ Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work i
 
 **Hold Q56:** The printed ordering of CO₂, He and N₂ constant-pressure heat fractions requires a particular assignment of CO₂ vibrational modes that the source does not state; without an active vibrational mode CO₂ and N₂ may have equal fractions. Key 4 and code HT0516 remain in the ledger.
 
-**50 cards are locally published** across pp.26–31, not verified on public production. PDF p.32 onward remains under review. Current new-Physics intake: **583/2,540 locally published; 1,957 unpublished**.
+Q61 is a transmitter-energy calculation, not thermal physics; its canonical card is routed to **Work, Energy and Power**, retaining its Thermal Physics source PDF and Exercise II reference. Q68’s phrase “increased by 3 times” means a gain of three initial speeds (final speed four times initial), consistent with the only matching printed option; that reading is explicit in the scientific check.
+
+**Exercise II is completely source-reviewed:** 63 cards locally published (20 Thermal Properties, 19 Kinetic Theory, 23 Thermodynamics and 1 Work/Energy) and eight held (Q13/Q14/Q30/Q36/Q39/Q40/Q48/Q56). All 71 printed Exercise II keys were read independently from the rendered answer grid; the eight held keys and codes remain in their page ledgers. Public production is unverified. Exercise III remains. Current new-Physics intake: **596/2,540 locally published; 1,944 unpublished**.

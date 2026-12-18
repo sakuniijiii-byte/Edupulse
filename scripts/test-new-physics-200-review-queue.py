@@ -12,7 +12,7 @@ def main():
  assert q['status'].startswith('MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK')
  assert q['counts']=={'candidate_questions':200,'source_pdfs':2,'per_pdf':100,
                      'printed_keys_reviewed':200,'canonical_source_reviewed':179,
-                     'canonical_locally_published_in_queue':179,'canonical_locally_published_outside_queue':197,
+                     'canonical_locally_published_in_queue':179,'canonical_locally_published_outside_queue':210,
                      'held_in_queue':21,'drafts_not_approved':200}
  assert len(rows)==len({r['review_id'] for r in rows})==200
  assert sum('math_or_units_to_compare' in r['risk_hints_not_exhaustive'] for r in rows)==75
@@ -42,15 +42,15 @@ def main():
                 'figures_and_math_reviewed','scientific_answer_verified','topic_assigned','duplicate_reviewed','published'):
     assert r[flag] is False,(n,flag)
  index=R/'data/practice-bank-index.json';live=json.loads(index.read_text())
- assert len(live['files'])==282 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
+ assert len(live['files'])==288 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
  assert live['chapterCounts']['Physics|Wave Optics']==105
  thermname='physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json'
  assert live['files'].count(thermname)==1
- assert live['chapterCounts']['Physics|Thermal Properties of Matter']==116
- assert live['chapterCounts']['Physics|Kinetic Theory of Gases']==82
- assert live['chapterCounts']['Physics|Thermodynamics']==73
+ assert live['chapterCounts']['Physics|Thermal Properties of Matter']==118
+ assert live['chapterCounts']['Physics|Kinetic Theory of Gases']==87
+ assert live['chapterCounts']['Physics|Thermodynamics']==78
  released={x['no']:(name,x) for name in names for x in json.loads((R/'data'/name).read_text())['questions']}
  wave=[r for r in rows if r['source_pdf']=='EXERCISE- WAVE OPTICS (1).pdf']
  assert len(wave)==100 and sum('canonical_release' in r for r in wave)==88
@@ -85,5 +85,5 @@ def main():
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n in (14,41,42,43,48,68,70,111,125):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 197 nonqueued releases, 21 selected cells held, 376 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 210 nonqueued releases, 21 selected cells held, 389 locally published total; public production unverified')
 if __name__=='__main__':main()

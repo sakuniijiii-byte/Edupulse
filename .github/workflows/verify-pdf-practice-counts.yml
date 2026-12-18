@@ -87,6 +87,10 @@ on:
       - scripts/test-thermal-physics-ex2-page29-published.py
       - scripts/test-thermal-physics-ex2-page30-published.py
       - scripts/test-thermal-physics-ex2-page31-published.py
+      - scripts/test-thermal-physics-ex2-page32-published.py
+      - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page33.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page32.py
       - scripts/publish-reviewed-thermal-physics-ex2-page31.py
       - scripts/publish-reviewed-thermal-physics-ex2-page30.py
       - scripts/publish-reviewed-thermal-physics-ex2-page29.py
@@ -210,6 +214,10 @@ on:
       - scripts/test-thermal-physics-ex2-page29-published.py
       - scripts/test-thermal-physics-ex2-page30-published.py
       - scripts/test-thermal-physics-ex2-page31-published.py
+      - scripts/test-thermal-physics-ex2-page32-published.py
+      - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page33.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page32.py
       - scripts/publish-reviewed-thermal-physics-ex2-page31.py
       - scripts/publish-reviewed-thermal-physics-ex2-page30.py
       - scripts/publish-reviewed-thermal-physics-ex2-page29.py
@@ -396,6 +404,10 @@ jobs:
         run: python3 scripts/test-thermal-physics-ex2-page30-published.py
       - name: Guard Thermal Exercise II p.31 table, path and vibrational hold
         run: python3 scripts/test-thermal-physics-ex2-page31-published.py
+      - name: Guard Thermal Exercise II p.32 graph and Work/Energy routing
+        run: python3 scripts/test-thermal-physics-ex2-page32-published.py
+      - name: Guard final Thermal Exercise II Q69–71 source cycle and printed keys
+        run: python3 scripts/test-thermal-physics-ex2-page33-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication
