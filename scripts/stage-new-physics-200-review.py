@@ -780,6 +780,12 @@ def main():
         manifest=json.loads((ROOT/'data/pdf-wave-optics-ex2-pages14-15-chapter-manifest.json').read_text())
         assert len(audit['questions'])==manifest['new_questions']==12 and sorted(map(int,audit['held_source_questions']))==[19]
         external_published+=12
+    kin_ex3_p28=ROOT/'data/pdf-kinematics-ex3-page28-source-review.json'
+    if kin_ex3_p28.exists():
+        audit=json.loads(kin_ex3_p28.read_text());assert audit['production_verified'] is False
+        manifest=json.loads((ROOT/'data/pdf-kinematics-ex3-page28-chapter-manifest.json').read_text())
+        assert len(audit['questions'])==manifest['new_questions']==7 and sorted(map(int,audit['held_source_questions']))==[3]
+        external_published+=7
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,

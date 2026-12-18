@@ -47,6 +47,9 @@ on:
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/kinematics-ex3-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex3-page28.py
       - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
@@ -191,6 +194,9 @@ on:
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/kinematics-ex3-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex3-page28.py
       - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
@@ -372,6 +378,8 @@ jobs:
         run: python3 scripts/test-kinematics-ex1-page7-published.py
       - name: Guard Kinematics Exercise I p.8 split banks, radicals and held rows
         run: python3 scripts/test-kinematics-ex1-page8-published.py
+      - name: Guard Kinematics III p.28 keys, two launch diagrams and disputed return time
+        run: python3 scripts/test-kinematics-ex3-page28-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
