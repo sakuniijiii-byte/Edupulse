@@ -18,7 +18,7 @@ CARDS={
 123:('Above its Curie temperature, what class does an ordinary ferromagnet become?',
  ['paramagnetic','diamagnetic','ferromagnetic','nonmagnetic'],1,'Heating beyond the Curie point destroys long-range ferromagnetic order while individual moments remain, giving paramagnetic behavior.'),
 124:('How are relative magnetic permeability μᵣ and magnetic susceptibility χ related in a linear isotropic material?',
- ['μᵣ=1+χ','χ=μᵣ+1','χ=μ₀/μ','χ=μ₀μᵣ'],1,'Using B=μ₀(H+M) and M=χH gives B=μ₀(1+χ)H, hence μᵣ=1+χ.')
+ ['μᵣ=1+χ','χ=μᵣ+1','μ₀/μ','μ₀χ'],1,'Using B=μ₀(H+M) and M=χH gives B=μ₀(1+χ)H, hence μᵣ=1+χ.')
 }
 def sha(b):return hashlib.sha256(b).hexdigest()
 def norm(s):return re.sub(r'\W+','',s.lower())

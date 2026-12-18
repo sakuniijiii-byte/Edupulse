@@ -17,7 +17,7 @@ def main():
  assert manifest['bank_files']==list(BANKS.values()) and manifest['chapter_bank_files']==BANKS
  assert len(idx['files'])>=406 and all(idx['files'].count(f)==1 for f in BANKS.values())
  assert all(idx['chapterCounts']['Physics|'+c]>=v for c,v in [('Magnetism and Matter',38)])
- assert review['transcription_digest']=='aa2c92bfbe504a54dc0014b8a6d31c4cafe00b8df4a8d1f5a12f63fab50f243e'
+ assert review['transcription_digest']=='b121c1104846e0f77ba6c6c1c0865a2c608ceca22cbbf9ff147255cd6826424b'
  assert review['source_question_pdf_pages']==[13] and manifest['source_review_file']=='data/'+REVIEW
  assert review['production_verified'] is manifest['production_verified'] is False and manifest['held_questions']==[] and review['held_source_questions']=={}
  assert len(review['questions'])==manifest['new_questions']==3 and manifest['new_ordered_choices']==12
