@@ -20,7 +20,9 @@ Kinematics Exercise II pp.23–27 is reviewed: 31 published cards and four holds
 
 SHM Exercise III pp.15–17 is reviewed: eighteen source-locked cards, Q6 held for conflicting printed energy key, two source figures retained.
 
-**Local new-Physics intake: 728/2,540 published; 1,812 unpublished.** Public production remains unverified.
+SHM Exercise II p.11 adds seven source-reviewed cards and four ordered Q1 acceleration graphs.
+
+**Local new-Physics intake: 735/2,540 published; 1,805 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -61,6 +63,7 @@ python3 scripts/test-kinematics-ex2-page25-published.py
 python3 scripts/test-kinematics-ex2-pages26-27-published.py
 python3 scripts/test-shm-ex3-page15-published.py
 python3 scripts/test-shm-ex3-pages16-17-published.py
+python3 scripts/test-shm-ex2-page11-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
