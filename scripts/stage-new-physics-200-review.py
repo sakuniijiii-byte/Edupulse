@@ -891,6 +891,14 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
+    for label,expected,holds in [('page22',9,[]),('page23',8,[]),('page24',6,[]),('page25',6,[26,31]),('page26',1,[])]:
+        path=ROOT/f'data/pdf-current-electricity-ex3-{label}-source-review.json'
+        if path.exists():
+            audit=json.loads(path.read_text());assert audit['production_verified'] is False
+            manifest=json.loads((ROOT/f'data/pdf-current-electricity-ex3-{label}-chapter-manifest.json').read_text())
+            assert len(audit['questions'])==manifest['new_questions']==expected
+            assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
+            external_published+=expected
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
