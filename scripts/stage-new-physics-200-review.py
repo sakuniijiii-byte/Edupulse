@@ -805,6 +805,13 @@ def main():
         manifest=json.loads((ROOT/'data/pdf-kinematics-ex2-page24-chapter-manifest.json').read_text())
         assert len(audit['questions'])==manifest['new_questions']==9 and sorted(map(int,audit['held_source_questions']))==[11]
         external_published+=9
+    for label,expected,holds in [('page25',7,[20]),('pages26-27',8,[33])]:
+        audit_path=ROOT/f'data/pdf-kinematics-ex2-{label}-source-review.json'
+        if audit_path.exists():
+            audit=json.loads(audit_path.read_text());assert audit['production_verified'] is False
+            manifest=json.loads((ROOT/f'data/pdf-kinematics-ex2-{label}-chapter-manifest.json').read_text())
+            assert len(audit['questions'])==manifest['new_questions']==expected and sorted(map(int,audit['held_source_questions']))==holds
+            external_published+=expected
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,

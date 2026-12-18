@@ -52,6 +52,10 @@ on:
       - scripts/test-kinematics-ex3-page30-published.py
       - scripts/test-kinematics-ex2-page23-published.py
       - scripts/test-kinematics-ex2-page24-published.py
+      - scripts/test-kinematics-ex2-page25-published.py
+      - scripts/test-kinematics-ex2-pages26-27-published.py
+      - scripts/publish-reviewed-kinematics-ex2-page25.py
+      - scripts/publish-reviewed-kinematics-ex2-pages26-27.py
       - scripts/publish-reviewed-kinematics-ex2-page24.py
       - scripts/kinematics-ex2-print-keys.py
       - scripts/publish-reviewed-kinematics-ex2-page23.py
@@ -208,6 +212,10 @@ on:
       - scripts/test-kinematics-ex3-page30-published.py
       - scripts/test-kinematics-ex2-page23-published.py
       - scripts/test-kinematics-ex2-page24-published.py
+      - scripts/test-kinematics-ex2-page25-published.py
+      - scripts/test-kinematics-ex2-pages26-27-published.py
+      - scripts/publish-reviewed-kinematics-ex2-page25.py
+      - scripts/publish-reviewed-kinematics-ex2-pages26-27.py
       - scripts/publish-reviewed-kinematics-ex2-page24.py
       - scripts/kinematics-ex2-print-keys.py
       - scripts/publish-reviewed-kinematics-ex2-page23.py
@@ -406,6 +414,10 @@ jobs:
         run: python3 scripts/test-kinematics-ex2-page23-published.py
       - name: Guard Kinematics II p.24 nine cards and unspecified inclined launch
         run: python3 scripts/test-kinematics-ex2-page24-published.py
+      - name: Guard Kinematics II p.25 displacement slopes and singular-speed hold
+        run: python3 scripts/test-kinematics-ex2-page25-published.py
+      - name: Guard Kinematics II pp.26–27 ordered x-t choices and resistance hold
+        run: python3 scripts/test-kinematics-ex2-pages26-27-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
