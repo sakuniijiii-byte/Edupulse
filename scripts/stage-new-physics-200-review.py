@@ -899,7 +899,7 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
-    for label,expected,holds in [('page2',9,[]),('page3',9,[]),('page4',8,[25]),('page5',11,[]),('page6',10,[]),('page7',9,[56,58])]:
+    for label,expected,holds in [('page2',9,[]),('page3',9,[]),('page4',8,[25]),('page5',11,[]),('page6',10,[]),('page7',9,[56,58]),('page8',8,[64,68])]:
         magnetic_page=ROOT/f'data/pdf-magnetic-effects-ex1-{label}-source-review.json'
         if magnetic_page.exists():
             audit=json.loads(magnetic_page.read_text());assert audit['production_verified'] is False
