@@ -13,4 +13,4 @@ Q40–49 have codes **MG0277–MG0283, MG0285–MG0287** and printed keys **[2, 
 - **Q48 (3):** Ordinary diamagnetic susceptibility is weak and **negative**, not positive.
 - **Q49 (1):** The SI identity is `B=μ₀(H+M)`.
 
-Exercise III has **43/49 reviewed cells published**, six held (Q12/Q31/Q32/Q36/Q39/Q42); Q50–61 on PDF pp.27–28 pending. Exercises I/II remain **113/124** and **40/44**. Overall Magnetic Effects: **196 locally published cards, 59 source figures**, 21 documented holds. New-Physics intake: **1,499/2,540 locally published; 1,041 unpublished**. Public production remains unverified.
+At the p.26 release, Exercise III had **43/49 reviewed cells published**, six held (Q12/Q31/Q32/Q36/Q39/Q42); pp.27–28 have since been reviewed separately. Exercises I/II remain **113/124** and **40/44**. At that release, overall Magnetic Effects: **196 locally published cards, 59 source figures**, 21 documented holds. At that release, New-Physics intake was **1,499/2,540 locally published; 1,041 unpublished**. Public production remains unverified.
