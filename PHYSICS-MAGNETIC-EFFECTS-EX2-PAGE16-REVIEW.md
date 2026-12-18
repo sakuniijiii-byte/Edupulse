@@ -10,4 +10,4 @@ Rendered Q16–22, codes **MG0335–MG0341**, were checked against the complete 
 - **Q21:** A length-L single circular loop has area `L²/(4π)`, and moment `IL²/(4π)` (choice 4).
 - **Q22:** Uniform cross-sectional current gives `B∝r` inside and `B∝1/r` outside, the third source graph (choice 3). All four printed choices are attached in their original order.
 
-Exercise II has **22/44 locally published** and Q23–44 on PDF pp.17–20 still pending. Exercise I remains **113/124** with eleven documented holds. Together Magnetic Effects has **135 published cards and 26 attached source figures**. New-Physics intake: **1,438/2,540 locally published; 1,102 unpublished**. Production is unverified.
+At the p.16 release, Exercise II had **22/44 locally published** and Q23–44 pending; p.17 has since been reviewed separately. Exercise I remains **113/124** with eleven documented holds. At that release, Magnetic Effects had **135 published cards and 26 attached source figures**. At that release, New-Physics intake was **1,438/2,540 locally published; 1,102 unpublished**. Production is unverified.

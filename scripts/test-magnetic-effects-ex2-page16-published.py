@@ -19,7 +19,7 @@ def main():
  sec=next(s for s in src['sections'] if s['exercise']=='ex2');assert sec['text_layer_key_candidate'][15:22]==KEY and sec['candidate_key_cells']==44
  assert manifest['bank_files']==list(BANKS.values()) and manifest['chapter_bank_files']==BANKS
  assert len(idx['files'])>=412 and all(idx['files'].count(f)==1 for f in BANKS.values())
- assert idx['chapterCounts']['Physics|Moving Charges and Magnetism']>=81 and idx['chapterCounts']['Physics|Magnetism and Matter']>=39
+ assert idx['chapterCounts']['Physics|Moving Charges and Magnetism']>=94 and idx['chapterCounts']['Physics|Magnetism and Matter']>=41
  assert review['transcription_digest']==DIGEST and review['source_question_pdf_pages']==[16] and review['printed_key_pdf_page']==20
  assert manifest['source_review_file']=='data/'+REVIEW and review['production_verified'] is manifest['production_verified'] is False
  assert manifest['held_questions']==[] and review['held_source_questions']=={} and len(review['questions'])==manifest['new_questions']==7 and manifest['new_ordered_choices']==28
