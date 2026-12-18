@@ -11,4 +11,4 @@ The rendered Q14–21 have codes **MG0238–MG0240, MG0242–MG0243, MG0245–MG
 - **Q20 (1):** Torque `IAB` with equilateral area `√3(0.02)²/4` is `≈8.66×10⁻⁷ N m`.
 - **Q21 (1):** Solenoid field `≈4.71×10⁻³ T` and perpendicular coil moment `≈1.257×10⁻³ A m²` give `≈5.92×10⁻⁶ N m`.
 
-Exercise III has **20/21 reviewed cells locally published** and Q12 held; Q22–61 on PDF pp.24–28 await review. Exercises I/II remain **113/124** and **40/44**. Overall Magnetic Effects: **173 locally published cards, 53 source figures**, 16 documented holds. New-Physics intake: **1,476/2,540 locally published; 1,064 unpublished**. Production remains unverified.
+At the p.23 release, Exercise III had **20/21 reviewed cells published** and Q12 held; p.24 has since been reviewed separately, with pp.25–28 still pending. Exercises I/II remain **113/124** and **40/44**. At that release, overall Magnetic Effects: **173 locally published cards, 53 source figures**, 16 documented holds. At that release, New-Physics intake was **1,476/2,540 locally published; 1,064 unpublished**. Production remains unverified.
