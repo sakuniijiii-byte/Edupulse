@@ -16,7 +16,9 @@ Wave Optics Exercise II pp.12–15 is reviewed: thirty source-locked cards, Q19 
 
 Kinematics Exercise III pp.28–30 is reviewed: twenty cards released, five disputed cells held (Q3/Q12/Q13/Q19/Q23); two launch diagrams retained.
 
-**Local new-Physics intake: 679/2,540 published; 1,861 unpublished.** Public production remains unverified.
+Kinematics Exercise II p.23 adds seven reviewed previous-year cards and holds Q6, whose distance requires an unstated velocity sign condition.
+
+**Local new-Physics intake: 686/2,540 published; 1,854 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -51,6 +53,7 @@ python3 scripts/test-wave-optics-ex2-pages14-15-published.py
 python3 scripts/test-kinematics-ex3-page28-published.py
 python3 scripts/test-kinematics-ex3-page29-published.py
 python3 scripts/test-kinematics-ex3-page30-published.py
+python3 scripts/test-kinematics-ex2-page23-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
