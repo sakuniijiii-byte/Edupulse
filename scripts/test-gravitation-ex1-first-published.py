@@ -10,7 +10,7 @@ def main(origin):
  assert audit['source_sha256']==manifest['source_sha256']==prior['source_sha256']
  src=ROOT/'source-pdfs'/audit['source_pdf']
  if src.exists():assert sha(src.read_bytes())==audit['source_sha256']
- assert idx['chapterCounts']['Physics|Gravitation']==manifest['chapter_counts']['Physics|Gravitation']==46
+ assert manifest['chapter_counts']['Physics|Gravitation']==46 and idx['chapterCounts']['Physics|Gravitation']>=46 # Historical release, later banks may extend the chapter.
  assert manifest['bank_files']==[BANK] and BANK in idx['files']
  assert set(manifest['previously_published_exercises'])==set(prior['previously_published_exercises']+prior['bank_files'])
  assert manifest['new_questions']==manifest['printed_key_cells']==9 and manifest['new_ordered_choices']==36
