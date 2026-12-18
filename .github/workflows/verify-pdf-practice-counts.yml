@@ -71,6 +71,15 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/test-electrostatics-ex3-page16-published.py
+      - scripts/test-electrostatics-ex3-page17-published.py
+      - scripts/test-electrostatics-ex3-page18-published.py
+      - scripts/test-electrostatics-ex3-page19-published.py
+      - scripts/electrostatics-ex3-print-keys.py
+      - scripts/publish-reviewed-electrostatics-ex3-page16.py
+      - scripts/publish-reviewed-electrostatics-ex3-page17.py
+      - scripts/publish-reviewed-electrostatics-ex3-page18.py
+      - scripts/publish-reviewed-electrostatics-ex3-page19.py
       - scripts/test-wave-motion-ex1-page2-published.py
       - scripts/test-wave-motion-ex1-page3-published.py
       - scripts/test-wave-motion-ex1-page4-published.py
@@ -289,6 +298,15 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/test-electrostatics-ex3-page16-published.py
+      - scripts/test-electrostatics-ex3-page17-published.py
+      - scripts/test-electrostatics-ex3-page18-published.py
+      - scripts/test-electrostatics-ex3-page19-published.py
+      - scripts/electrostatics-ex3-print-keys.py
+      - scripts/publish-reviewed-electrostatics-ex3-page16.py
+      - scripts/publish-reviewed-electrostatics-ex3-page17.py
+      - scripts/publish-reviewed-electrostatics-ex3-page18.py
+      - scripts/publish-reviewed-electrostatics-ex3-page19.py
       - scripts/test-wave-motion-ex1-page2-published.py
       - scripts/test-wave-motion-ex1-page3-published.py
       - scripts/test-wave-motion-ex1-page4-published.py
@@ -586,6 +604,9 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page9-published.py
       - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
         run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
+      - name: Guard Electrostatics III pp.16–19 cards, diagrams and disputed holds
+        run: |
+          for p in 16 17 18 19; do python3 scripts/test-electrostatics-ex3-page${p}-published.py; done
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
