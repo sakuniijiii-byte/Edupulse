@@ -467,6 +467,23 @@ def main():
                 assert 'held_source_dispute' not in r
                 r['held_source_dispute']=audit['held_source_questions'][str(n)]
                 held_in_queue+=1
+    thermal_page14=ROOT/'data/pdf-thermal-physics-ex1-page14-source-review.json'
+    if thermal_page14.exists():
+        audit=json.loads(thermal_page14.read_text());assert audit['production_verified'] is False and not audit['held_source_questions']
+        bankfile='physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z03.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==12
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']};assert set(released)==set(range(126,138))
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[1]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[1] or r['printed_number_candidate'] not in released:continue
+            q=released[r['printed_number_candidate']]
+            assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+            r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-thermal-physics-ex1-page14-source-review.json',
+                                    'question_id':q['id'],'local_published':True,'public_production_verified':False}
+            canonical_published+=1
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,

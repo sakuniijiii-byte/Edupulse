@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
-const cards=['physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z01.json','physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z02.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
+const cards=['physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z01.json','physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z02.json','physics-kinetic-theory-of-gases-allen-pdf-thermal-ex1z03.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -20,7 +20,7 @@ try{
    const raw=await loadChapterRaw('Physics','Kinetic Theory of Gases');const qs=normalizeQuestions(raw,'Physics','Kinetic Theory of Gases');
    const idx=await(await fetch('/data/practice-bank-index.json')).json();
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|Kinetic Theory of Gases'],issues:EP_BANK_ISSUES.filter(s=>s.includes('Kinetic Theory of Gases'))};
-  });assert.deepEqual(loaded,{raw:17,normalized:17,count:17,issues:[]});
+  });assert.deepEqual(loaded,{raw:29,normalized:29,count:29,issues:[]});
   await page.evaluate(async()=>{openPracticeSetup('Physics','Kinetic Theory of Gases',{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics','Kinetic Theory of Gases')});
   for(const item of cards){
    const issues=await page.evaluate(async item=>{
@@ -46,10 +46,10 @@ try{
   }
   const feedback=await page.evaluate(()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===107);quizState.userAnswers={};renderPracticeQuiz();const op=document.querySelector('#epq-ops .op[data-o="0"]');op.click();return {ok:op.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent,math:document.querySelectorAll('.katex').length}});
   assert(feedback.ok&&/Answer A/.test(feedback.text)&&feedback.math>0,JSON.stringify(feedback));
-  const graphFeedback=await page.evaluate(()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===123);quizState.userAnswers={};renderPracticeQuiz();const imgs=[...document.querySelectorAll('#epq-ops .op img.ep-opt-img')];const correct=document.querySelector('#epq-ops .op[data-o="3"]');correct.click();return {count:imgs.length,refs:imgs.map(x=>x.dataset.ref),decoded:imgs.every(x=>x.complete&&x.naturalWidth>100),ok:correct.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent}});
+  const graphFeedback=await page.evaluate(async()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===123);quizState.userAnswers={};renderPracticeQuiz();const imgs=[...document.querySelectorAll('#epq-ops .op img.ep-opt-img')];await Promise.all(imgs.map(img=>img.decode()));const correct=document.querySelector('#epq-ops .op[data-o="3"]');correct.click();return {count:imgs.length,refs:imgs.map(x=>x.dataset.ref),decoded:imgs.every(x=>x.complete&&x.naturalWidth>100),ok:correct.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent}});
   assert.equal(graphFeedback.count,4);assert(graphFeedback.decoded&&graphFeedback.ok&&/Answer D/.test(graphFeedback.text),JSON.stringify(graphFeedback));
   assert.deepEqual(graphFeedback.refs,[1,2,3,4].map(i=>`pdf-figures/physics-kinetic-theory-ex1-q123-opt${i}.png`));
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 17 rendered Kinetic Theory of Gases cards, TeX, four ordered Q123 graphs and answer feedback, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 29 rendered Kinetic Theory of Gases cards, TeX, four ordered Q123 graphs and answer feedback, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}
