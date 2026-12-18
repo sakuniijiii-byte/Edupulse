@@ -6,6 +6,7 @@ Source: `source-pdfs/EXERCISE- THERMAL PHYSICS (1).pdf` (SHA-256 `74b4838bd859d1
 |---|---|---:|---|---|---|
 | 26 | Q1–9 | 9 | — | 3 Thermal Properties, 2 Kinetic Theory, 4 Thermodynamics | Q5 crossing P–V cycle and Q6 A→B diagram |
 | 27 | Q10–19 | 8 | Q13/Q14 | 4 Thermal Properties, 2 Kinetic Theory, 2 Thermodynamics | Q10 A→C P–V paths |
+| 28 | Q20–27 | 8 | — | 4 Thermal Properties, 1 Kinetic Theory, 3 Thermodynamics | Q27 equal-area parallel rod composite |
 
 Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work is +2P₀V₀ each, and along BC and DA, compression work is −3P₀V₀ and −P₀V₀. Net work is zero, matching the printed key (4); it is **not** held merely because the diagram intersects itself. Q1's answer is the final mass of water including condensed steam, not the mass of steam alone. Each released card retains the printed code, question number, four ordered alternatives, source page and chapter, with source figures hashed and pinned in the publisher and ledger.
 
@@ -13,4 +14,4 @@ Q5's crossing P–V path is not a simple loop: along AB and CD, expansion work i
 
 **Hold Q14:** COP 5 and freezer $-20$°C imply a 31°C surrounding temperature **only** if the refrigerator is reversible/Carnot. The source does not state that condition, so actual COP alone does not fix ambient temperature. Both printed keys and codes remain in the p.27 hold ledger.
 
-**17 cards are locally published** across pp.26–27, not verified on public production. PDF p.28 onward remains under review. Current new-Physics intake: **550/2,540 locally published; 1,990 unpublished**.
+**25 cards are locally published** across pp.26–28, not verified on public production. PDF p.29 onward remains under review. Current new-Physics intake: **558/2,540 locally published; 1,982 unpublished**.
