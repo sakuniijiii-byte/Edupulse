@@ -5,14 +5,14 @@ import hashlib,json,importlib.util
 R=Path(__file__).resolve().parents[1];P=R/'review-assets/new-physics-200-batch/queue.json'
 spec=importlib.util.spec_from_file_location('physics_200_print_keys',R/'scripts/new-physics-200-print-keys.py')
 grid=importlib.util.module_from_spec(spec);spec.loader.exec_module(grid)
-EXPECTED='0d2427c2e77fd8742c8a051458ec2c96531b6f87f248f2b4839a38190b62ac42'
+EXPECTED='11102c913cb1e866b91563332f9c89dda31fee962214d8c9d39babb193b68b39'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def main():
  q=json.loads(P.read_text());rows=q['rows']
  assert q['status'].startswith('MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK')
  assert q['counts']=={'candidate_questions':200,'source_pdfs':2,'per_pdf':100,
-                     'printed_keys_reviewed':200,'canonical_source_reviewed':100,
-                     'canonical_locally_published_in_queue':100,'canonical_locally_published_outside_queue':22,
+                     'printed_keys_reviewed':200,'canonical_source_reviewed':107,
+                     'canonical_locally_published_in_queue':107,'canonical_locally_published_outside_queue':25,
                      'held_in_queue':13,'drafts_not_approved':200}
  assert len(rows)==len({r['review_id'] for r in rows})==200
  assert sum('math_or_units_to_compare' in r['risk_hints_not_exhaustive'] for r in rows)==75
@@ -42,13 +42,13 @@ def main():
                 'figures_and_math_reviewed','scientific_answer_verified','topic_assigned','duplicate_reviewed','published'):
     assert r[flag] is False,(n,flag)
  index=R/'data/practice-bank-index.json';live=json.loads(index.read_text())
- assert len(live['files'])==243 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
+ assert len(live['files'])==244 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
  assert live['chapterCounts']['Physics|Wave Optics']==105
  thermname='physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json'
  assert live['files'].count(thermname)==1
- assert live['chapterCounts']['Physics|Thermal Properties of Matter']==17
+ assert live['chapterCounts']['Physics|Thermal Properties of Matter']==27
  assert live['chapterCounts']['Physics|Thermodynamics']==0
  assert live['chapterCounts']['Physics|Kinetic Theory of Gases']==0
  released={x['no']:(name,x) for name in names for x in json.loads((R/'data'/name).read_text())['questions']}
@@ -70,19 +70,19 @@ def main():
     'question_id':qcard['id'],'local_published':True,'public_production_verified':False}
   elif n in (5,11,44,47,50,53,59,64,81,82,85,105):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- thermnames=[thermname,'physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z02.json']
+ thermnames=[thermname,'physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z02.json','physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z03.json']
  thermal_released={x['no']:(name,x) for name in thermnames for x in json.loads((R/'data'/name).read_text())['questions']}
  thermal=[r for r in rows if r['source_pdf']=='EXERCISE- THERMAL PHYSICS (1).pdf']
- assert len(thermal)==100 and sum('canonical_release' in r for r in thermal)==12
+ assert len(thermal)==100 and sum('canonical_release' in r for r in thermal)==19
  assert sum('held_source_dispute' in r for r in thermal)==1
  for r in thermal:
   n=r['printed_number_candidate']
   if n in thermal_released:
    name,card=thermal_released[n]
    assert r['canonical_release']=={'bank_file':name,
-    'source_review_file':f'pdf-thermal-physics-ex1-page{2 if n<=8 else 3}-source-review.json',
+    'source_review_file':f'pdf-thermal-physics-ex1-page{2 if n<=8 else 3 if n<=18 else 4}-source-review.json',
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n==14:assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 100 linked canonical releases, 22 nonqueued releases, 13 selected cells held, 122 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 107 linked canonical releases, 25 nonqueued releases, 13 selected cells held, 132 locally published total; public production unverified')
 if __name__=='__main__':main()
