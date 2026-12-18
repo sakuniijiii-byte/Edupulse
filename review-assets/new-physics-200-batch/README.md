@@ -8,9 +8,9 @@ Thermal Physics Exercise I **PDF pp.2–24 Q1–245** has been separately source
 
 Thermal Physics Exercise II PDF pp.26–33 Q1–71 has 63 additional locally published cards in three chapters, including ten source diagrams/tables; Q13/Q14/Q30/Q36/Q39/Q40/Q48/Q56 are held with reasons; its independent 71-answer grid and per-page ledger are described in `PHYSICS-THERMAL-PHYSICS-EX2-REVIEW.md`. The rapid 200-row queue selects Exercise I only, so all 63 releases are outside its selection.
 
-Thermal Physics Exercise III PDF p.34 Q1–10 has six further source-reviewed releases and four held cells (Q5/Q7/Q9/Q10), in `data/pdf-thermal-physics-ex3-page34-source-review.json`. Its 23-key answer grid was independently read from rendered PDF p.36.
+Thermal Physics Exercise III PDF pp.34–36 Q1–23 has nineteen further source-reviewed releases and four held cells (Q5/Q7/Q9/Q10), in `data/pdf-thermal-physics-ex3-page34-source-review.json`. Its 23-key answer grid was independently read from rendered PDF p.36.
 
-**Local new-Physics intake: 602/2,540 published; 1,938 unpublished.** Public production remains unverified.
+**Local new-Physics intake: 615/2,540 published; 1,925 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -36,6 +36,8 @@ python3 scripts/test-thermal-physics-ex2-page31-published.py
 python3 scripts/test-thermal-physics-ex2-page32-published.py
 python3 scripts/test-thermal-physics-ex2-page33-published.py
 python3 scripts/test-thermal-physics-ex3-page34-published.py
+python3 scripts/test-thermal-physics-ex3-page35-published.py
+python3 scripts/test-thermal-physics-ex3-page36-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
