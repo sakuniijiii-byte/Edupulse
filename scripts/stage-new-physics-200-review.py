@@ -704,6 +704,13 @@ def main():
         manifest=json.loads((ROOT/'data/pdf-thermal-physics-ex2-page28-chapter-manifest.json').read_text())
         assert len(audit['questions'])==manifest['new_questions']==8 and not audit['held_source_questions']
         external_published+=8
+    ex2_page29=ROOT/'data/pdf-thermal-physics-ex2-page29-source-review.json'
+    if ex2_page29.exists():
+        audit=json.loads(ex2_page29.read_text());assert audit['production_verified'] is False
+        manifest=json.loads((ROOT/'data/pdf-thermal-physics-ex2-page29-chapter-manifest.json').read_text())
+        assert len(audit['questions'])==manifest['new_questions']==8
+        assert set(audit['held_source_questions'])=={'30','36'}
+        external_published+=8
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
