@@ -29,7 +29,9 @@ def verify(staged=False,origin=None):
  assert a['scientific_hold_pending']==[21] and '0/0' in a['hold_reason']
  assert a['all_scientific_answers_independently_verified'] and sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS]
  assert not a['production_verified'] and a['figures']==[]
- assert [idx['chapterCounts']['Physics|'+ch] for ch in FILES]==[97,12]
+ totals=[idx['chapterCounts']['Physics|'+ch] for ch in FILES]
+ if staged:assert totals==[97,12]
+ else:assert totals[0]>=97 and totals[1]>=12  # Later reviewed pages can add cards.
  assert all(name in idx['files'] for name in FILES.values())
  rows=a['questions'];banks={}
  for ch,name in FILES.items():
@@ -72,7 +74,7 @@ def verify(staged=False,origin=None):
   assert m['new_questions']==m['printed_key_cells']==9 and m['new_ordered_choices']==36
   assert m['held_source_questions']==HELD and m['source_review_file']=='data/'+a_path.name
   assert m['local_preview_passed'] and not m['production_verified'] and m['figure_assignments']==0
-  assert len(idx['files'])==228
+  assert len(idx['files'])>=228
  if origin:
   served(origin,'data/practice-bank-index.json',idx_raw)
   if not staged:served(origin,'data/'+a_path.name,a_path.read_bytes())
