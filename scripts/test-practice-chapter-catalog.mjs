@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 279);
+assert.equal(catalog.files.length, 282);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
@@ -37,9 +37,9 @@ assert.equal(catalog.chapterCounts['Physics|Motion in a Straight Line'], 66);
 assert.equal(catalog.chapterCounts['Physics|Work, Energy and Power'], 104);
 assert.equal(catalog.chapterCounts['Physics|Gravitation'], 130);
 assert.equal(catalog.chapterCounts['Physics|Wave Optics'], 105);
-assert.equal(catalog.chapterCounts['Physics|Thermal Properties of Matter'], 113);
-assert.equal(catalog.chapterCounts['Physics|Kinetic Theory of Gases'], 79);
-assert.equal(catalog.chapterCounts['Physics|Thermodynamics'], 71);
+assert.equal(catalog.chapterCounts['Physics|Thermal Properties of Matter'], 116);
+assert.equal(catalog.chapterCounts['Physics|Kinetic Theory of Gases'], 82);
+assert.equal(catalog.chapterCounts['Physics|Thermodynamics'], 73);
 
 for (const name of ['index.html', 'Js/core.js']) {
   const source = fs.readFileSync(path.join(root, name), 'utf8');
