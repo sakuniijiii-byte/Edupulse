@@ -13,7 +13,8 @@ def main():
  assert len(bank['questions'])==len(audit['questions'])==manifest['new_questions']==8
  assert len(idx['files'])>=242 and idx['files'].count(BANK)==1
  assert idx['chapterCounts']['Physics|Thermal Properties of Matter']>=8
- assert idx['chapterCounts']['Physics|Thermodynamics']==idx['chapterCounts']['Physics|Kinetic Theory of Gases']==0
+ assert idx['chapterCounts']['Physics|Thermodynamics']==0
+ assert idx['chapterCounts']['Physics|Kinetic Theory of Gases']>=6  # Q107 onward is a separate gas-laws chapter
  assert audit['transcription_digest']=='f6dc1e76ab33d21ff193261130c8563cb11d151fe1b52c558956c28105e2e43d'
  assert audit['production_verified'] is False and manifest['production_verified'] is False and manifest['bank_files']==[BANK]
  spec=importlib.util.spec_from_file_location('grid',R/'scripts/new-physics-200-print-keys.py');g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
