@@ -28,6 +28,7 @@ on:
       - scripts/test-gravitation-ex3-published.py
       - scripts/test-gravitation-ex2-late-published.py
       - scripts/test-gravitation-ex2-early-published.py
+      - scripts/test-gravitation-ex1-first-published.py
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
@@ -81,6 +82,7 @@ on:
       - scripts/test-gravitation-ex3-published.py
       - scripts/test-gravitation-ex2-late-published.py
       - scripts/test-gravitation-ex2-early-published.py
+      - scripts/test-gravitation-ex1-first-published.py
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
@@ -160,6 +162,8 @@ jobs:
         run: python3 scripts/test-gravitation-ex2-late-published.py
       - name: Guard Gravitation Exercise II early page graphs and Q11/Q25 holds
         run: python3 scripts/test-gravitation-ex2-early-published.py
+      - name: Guard Gravitation Exercise I Q2–10 and source-number hold
+        run: python3 scripts/test-gravitation-ex1-first-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings

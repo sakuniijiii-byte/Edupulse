@@ -86,6 +86,10 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-gravitation-ex2-early-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Gravitation Exercise I first-page bank and keys
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-gravitation-ex1-first-published.py --base-url "$SITE_ORIGIN"
       - name: Byte-compare independently reviewed Hydrocarbons banks and figures
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}

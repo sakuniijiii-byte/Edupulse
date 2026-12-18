@@ -22945,7 +22945,7 @@ function body(dir){var i=quizState.currentIndex,q=quizState.questions[i],a=quizS
  var ch=q.sourceChapter||quizState.chapter||'',yr=q.exam?q.exam:q.year?'NEET '+q.year:'';
  // Session tiles count the available cards; a held PDF row can leave a gap in
  // the printed exercise numbering. Show that original number separately.
- var pdfNo=((q.source==='allen-pdf-work-energy'&&q.section==='ex1')||(q.source==='allen-pdf-gravitation'&&q.section==='ex2'))&&Number.isInteger(Number(q.no))&&Number(q.no)>0&&Number(q.no)!==i+1?Number(q.no):0;
+ var pdfNo=((q.source==='allen-pdf-work-energy'&&q.section==='ex1')||(q.source==='allen-pdf-gravitation'&&(q.section==='ex1'||q.section==='ex2')))&&Number.isInteger(Number(q.no))&&Number(q.no)>0&&Number(q.no)!==i+1?Number(q.no):0;
  var bd=$('epq-body'),keep=same?bd.scrollTop:0;
  bd.innerHTML='<div class="wrap'+(dir&&!same?(dir>0?' a-r':' a-l'):'')+'"><div class="mh"><span class="eb">Question '+(i+1)+lvl+'</span><span class="sp"></span><button class="ib" data-a="sh" aria-label="Share question">'+I.sh+'</button><button class="ib" data-a="bm" aria-pressed="'+!!bm+'" aria-label="Bookmark question">'+I.bm+'</button><button class="ib" data-a="mr" aria-haspopup="menu" aria-expanded="false" aria-label="More study tools" title="More study tools">'+I.mr+'</button></div>'+
   '<div class="chips">'+(ch?'<span class="cp">'+E(ch)+'</span>':'')+(pdfNo?'<span class="cp" title="Original printed exercise number">PDF Q'+pdfNo+'</span>':'')+(dif?'<span class="cp d '+dc+'">'+E(dif)+'</span>':'')+(yr?'<span class="cp">'+E(yr)+'</span>':'')+'</div>'+

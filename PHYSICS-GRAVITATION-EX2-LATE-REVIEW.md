@@ -9,3 +9,5 @@ The 16 cards were staged without publishing by `scripts/prepare-gravitation-ex2-
 **At this batch’s release:** 25 Gravitation cards in the repository (16 from this batch, nine from Exercise III), **114 Gravitation candidates held at that time** (Exercise I 100, Exercise II Q1–13 and Q25), and **2,515 unpublished candidate cells at that time** across the incomplete new Physics PDFs, including Work/Energy Q52. Do not rerun either one-shot Gravitation publisher.
 
 The later first-page release brings Gravitation to **37 repository cards**, with only Exercise I Q1–100 and Exercise II Q11/Q25 held (**102 Gravitation cells; 2,503 incomplete-source candidate cells across Physics**). See `PHYSICS-GRAVITATION-EX2-EARLY-REVIEW.md`.
+
+After the Exercise I Q2–10 release, the chapter has **46 repository cards** and **93 Gravitation source holds**; see `PHYSICS-GRAVITATION-EX1-FIRST-REVIEW.md`.

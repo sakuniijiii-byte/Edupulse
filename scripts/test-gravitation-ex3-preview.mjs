@@ -11,7 +11,7 @@ fs.mkdirSync(preview,{recursive:true});
 const file='physics-gravitation-allen-pdf-gravitation-ex3.json';
 const bank=JSON.parse(fs.readFileSync(path.join(published?path.join(root,'data'):path.join(preview,'data'),file)));
 const items=bank.questions;assert.deepEqual(items.map(q=>q.no),[1,2,3,4,5,6,7,8,9]);
-const old=published?['ex2z00','ex2z01'].flatMap(x=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-gravitation-allen-pdf-gravitation-${x}.json`))).questions):[];
+const old=published?['ex1z00','ex2z00','ex2z01'].flatMap(x=>JSON.parse(fs.readFileSync(path.join(root,'data',`physics-gravitation-allen-pdf-gravitation-${x}.json`))).questions):[];
 const refs=[...new Set(items.flatMap(q=>[...q.img,...q.optionImages.flat()]))];assert.equal(refs.length,1);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||(published?'http://127.0.0.1:8827':'http://127.0.0.1:8826');
@@ -35,12 +35,12 @@ try{
    return {raw:raw.length,normalized:qs.length,ids:qs.map(q=>q.id),count:idx.chapterCounts['Physics|Gravitation'],
     issues:EP_BANK_ISSUES.filter(x=>x.includes('Gravitation'))};
   });
-  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],published?[37,37,37]:[9,9,9]);assert.deepEqual(loaded.issues,[]);
+  assert.deepEqual([loaded.raw,loaded.normalized,loaded.count],published?[46,46,46]:[9,9,9]);assert.deepEqual(loaded.issues,[]);
   assert.deepEqual(new Set(loaded.ids),new Set([...old,...items].map(q=>q.id)));
   await page.evaluate(async()=>{openPracticeSetup('Physics','Gravitation',{length:'all',source:'All'},true);
    const button=document.querySelector('#modalContentSlot [data-value="all"]');
    if(!button)throw Error('Missing All-length setup');button.click();await startConfiguredPractice('Physics','Gravitation');});
-  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,published?37:9);
+  const session=await page.evaluate(()=>quizState.questions.map(q=>q.id));assert.equal(session.length,published?46:9);
   let rendered=0;
   for(const item of items){
    const issue=await page.evaluate(item=>{

@@ -12,7 +12,7 @@ def main(origin):
  idx=json.loads((DATA/'practice-bank-index.json').read_text());audit=json.loads((DATA/'pdf-gravitation-ex2-early-source-review.json').read_text());manifest=json.loads((DATA/'pdf-gravitation-ex2-early-chapter-manifest.json').read_text());prior=json.loads((DATA/'pdf-gravitation-ex2-late-chapter-manifest.json').read_text())
  src=ROOT/'source-pdfs'/audit['source_pdf']
  if src.exists():assert sha(src.read_bytes())==audit['source_sha256']==manifest['source_sha256']==prior['source_sha256']
- assert idx['chapterCounts']['Physics|Gravitation']==manifest['chapter_counts']['Physics|Gravitation']==37
+ assert idx['chapterCounts']['Physics|Gravitation']>=37 and manifest['chapter_counts']['Physics|Gravitation']==37
  assert manifest['bank_files']==[BANK] and BANK in idx['files'] and set(manifest['previously_published_exercises'])==set(prior['previously_published_exercises']+prior['bank_files'])
  assert manifest['new_questions']==manifest['printed_key_cells']==12 and manifest['new_ordered_choices']==48
  assert manifest['held_source_questions']=={'ex1':{'numbers':list(range(1,101)),'count':100},'ex2':{'numbers':[11,25],'count':2}}
