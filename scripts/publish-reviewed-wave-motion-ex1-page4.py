@@ -67,7 +67,7 @@ def main():
  audit={'status':'LOCALLY PUBLISHED WAVE MOTION EXERCISE I PDF P.4 Q22–29; PRODUCTION UNVERIFIED',
   'source_pdf':PDF,'source_sha256':digest,'source_question_pdf_pages':[4],
   'printed_key_pdf_page':11,'questions':review,'held_source_questions':{str(n):{'pdf_page':4,'publisher_code':CODES[n],
-   'printed_key':k.PRINTED_KEYS[n-1],'chapter':'Oscillations','reason':reason} for n,reason in HELD.items()},
+   'printed_key':k.PRINTED_KEYS[n-1],'chapter':'Waves','reason':reason} for n,reason in HELD.items()},
   'transcription_digest':sha(json.dumps(banks,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()),
   'figure_sha256':{name:digest_img for name,(_,digest_img) in FIGURES.items()},'production_verified':False}
  manifest={'source_pdf':PDF,'source_sha256':digest,'bank_files':list(CHAPTERS.values()),

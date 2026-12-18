@@ -26,6 +26,7 @@ def main():
  byno={q['no']:q for questions in banks.values() for q in questions}
  assert set(byno)==set(range(11,29))-{12} and len({q['id'] for q in byno.values()})==17
  assert manifest['figure_files']==review['figure_sha256']=={}
+ assert review['held_source_questions']['12']['chapter']=='Waves'
  assert review['held_source_questions']['12']['printed_key']==k.PRINTED_KEYS[11]==[2,3] and review['held_source_questions']['12']['reason']
  codes=dict(zip(range(11,29),'WM0190 WM0192 WM0193 WM0194 WM0204 WM0206 WM0208 WM0210 WM0133 WM0138 WM0140 WM0141 WM0142 WM0143 WM0145 WM0148 WM0149 WM0150'.split()))
  for r in review['questions']:

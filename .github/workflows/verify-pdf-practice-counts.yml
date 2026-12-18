@@ -75,6 +75,8 @@ on:
       - scripts/test-wave-motion-ex1-page3-published.py
       - scripts/test-wave-motion-ex1-page4-published.py
       - scripts/test-wave-motion-ex1-page5-published.py
+      - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page6.py
       - scripts/publish-reviewed-wave-motion-ex1-page4.py
       - scripts/publish-reviewed-wave-motion-ex1-page5.py
       - scripts/wave-motion-ex1-print-keys.py
@@ -283,6 +285,8 @@ on:
       - scripts/test-wave-motion-ex1-page3-published.py
       - scripts/test-wave-motion-ex1-page4-published.py
       - scripts/test-wave-motion-ex1-page5-published.py
+      - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page6.py
       - scripts/publish-reviewed-wave-motion-ex1-page4.py
       - scripts/publish-reviewed-wave-motion-ex1-page5.py
       - scripts/wave-motion-ex1-print-keys.py
@@ -556,6 +560,8 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page4-published.py
       - name: Guard Wave Motion I p.5 sound, echo, phase and superposition
         run: python3 scripts/test-wave-motion-ex1-page5-published.py
+      - name: Guard Wave Motion I p.6 interference and matching table
+        run: python3 scripts/test-wave-motion-ex1-page6-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
