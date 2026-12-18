@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built-site desktop/mobile browser guard for Electrostatics Exercise III.
+// Built-site desktop/mobile browser guard for Electrostatics Exercises II and III.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,8 +8,8 @@ const root=path.resolve(import.meta.dirname,'..');
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const banks={
- 'Electric Charges and Fields':['physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z04.json'],
- 'Electrostatic Potential and Capacitance':['physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z04.json']};
+ 'Electric Charges and Fields':['physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z02.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z04.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z05.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z04.json'],
+ 'Electrostatic Potential and Capacitance':['physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z04.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z05.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z04.json']};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -21,7 +21,7 @@ try{
   for(const [chapter,filenames] of Object.entries(banks)){
    const cards=filenames.flatMap(filename=>JSON.parse(fs.readFileSync(path.join(root,'data',filename))).questions);
    const loaded=await page.evaluate(async chapter=>{const raw=await loadChapterRaw('Physics',chapter);const idx=await(await fetch('/data/practice-bank-index.json')).json();return {count:raw.length,expected:idx.chapterCounts[`Physics|${chapter}`],issues:EP_BANK_ISSUES.filter(x=>x.includes(chapter))}},chapter);
-   assert.deepEqual(loaded,{count:11,expected:11,issues:[]});
+   assert.deepEqual(loaded,{count:cards.length,expected:cards.length,issues:[]});
    await page.evaluate(async chapter=>{openPracticeSetup('Physics',chapter,{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics',chapter)},chapter);
    for(const item of cards){
     const issues=await page.evaluate(async item=>{
@@ -40,7 +40,7 @@ try{
     },item);errors.push(...issues.map(x=>`Q${item.no}: ${x}`));
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 22 Electrostatics Exercise III cards and eight source diagrams, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 57 Electrostatics Exercise II/III cards and thirteen source diagrams, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}

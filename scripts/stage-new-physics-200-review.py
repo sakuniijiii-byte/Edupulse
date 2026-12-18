@@ -874,6 +874,14 @@ def main():
             assert len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
             external_published+=expected
+    for label,expected,holds in [('page11',8,[]),('page12',7,[]),('page13',6,[19]),('page14',8,[]),('page15',6,[])]:
+        path=ROOT/f'data/pdf-electrostatics-ex2-{label}-source-review.json'
+        if path.exists():
+            audit=json.loads(path.read_text());assert audit['production_verified'] is False
+            manifest=json.loads((ROOT/f'data/pdf-electrostatics-ex2-{label}-chapter-manifest.json').read_text())
+            assert len(audit['questions'])==manifest['new_questions']==expected
+            assert sorted(map(int,audit['held_source_questions']))==holds==manifest['held_questions']
+            external_published+=expected
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,
