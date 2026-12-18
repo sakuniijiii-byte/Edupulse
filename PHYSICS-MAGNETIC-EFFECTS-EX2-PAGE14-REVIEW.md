@@ -10,4 +10,4 @@ The first previous-year page contains Q1–7, codes **MG0176, MG0180–MG0183, M
 - **Q6:** Horizontal forces cancel. The two long-wire interactions at distances `L/2` and `3L/2` differ by `2μ₀Ii/(3π)` (choice 1); the original layout and current arrows remain attached.
 - **Q7:** Ordinary diamagnetic susceptibility alone is negative (choice 1).
 
-Exercise II still has **Q8–44 on PDF pp.15–20** to review; Exercise III remains unreviewed. Exercise I's eleven documented holds remain unchanged. After this page, Magnetic Effects has **120 locally published cards, 16 attached source figures**, across both exercises. New-Physics intake is **1,423/2,540 locally published; 1,117 unpublished**. Production is unverified.
+At the p.14 release, Exercise II Q8–44 remained to review; PDF p.15 has since been released separately. Exercise III remains unreviewed. Exercise I's eleven documented holds remain unchanged. This p.14 batch added seven cards and two figures. Production is unverified.
