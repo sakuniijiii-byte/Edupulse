@@ -198,6 +198,7 @@ def audit(base_url=None):
                                           ('current-electricity-ex1-page3', 1, 1),
                                           ('current-electricity-ex1-page4', 1, 2),
                                           ('current-electricity-ex1-page5', 1, 7),
+                                          ('current-electricity-ex1-page6', 1, 9),
                                           ('current-electricity-ex2-page15', 1, 3),
                                           ('current-electricity-ex2-page16', 1, 3),
                                           ('current-electricity-ex2-page17', 1, 4),
