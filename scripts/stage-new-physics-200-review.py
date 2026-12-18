@@ -857,7 +857,7 @@ def main():
             manifest=json.loads((ROOT/f'data/pdf-wave-motion-ex2-{label}-chapter-manifest.json').read_text())
             assert len(audit['questions'])==manifest['new_questions']==expected and not audit['held_source_questions']
             external_published+=expected
-    for label,expected,holds in [('page2',11,[]),('page3',9,[17])]:
+    for label,expected,holds in [('page2',11,[]),('page3',9,[17]),('page4',8,[]),('page5',11,[])]:
         path=ROOT/f'data/pdf-wave-motion-ex1-{label}-source-review.json'
         if path.exists():
             audit=json.loads(path.read_text());assert audit['production_verified'] is False
