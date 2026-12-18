@@ -89,6 +89,9 @@ on:
       - scripts/test-thermal-physics-ex2-page31-published.py
       - scripts/test-thermal-physics-ex2-page32-published.py
       - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/test-thermal-physics-ex3-page34-published.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page34.py
+      - scripts/thermal-physics-ex3-print-keys.py
       - scripts/publish-reviewed-thermal-physics-ex2-page33.py
       - scripts/publish-reviewed-thermal-physics-ex2-page32.py
       - scripts/publish-reviewed-thermal-physics-ex2-page31.py
@@ -216,6 +219,9 @@ on:
       - scripts/test-thermal-physics-ex2-page31-published.py
       - scripts/test-thermal-physics-ex2-page32-published.py
       - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/test-thermal-physics-ex3-page34-published.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page34.py
+      - scripts/thermal-physics-ex3-print-keys.py
       - scripts/publish-reviewed-thermal-physics-ex2-page33.py
       - scripts/publish-reviewed-thermal-physics-ex2-page32.py
       - scripts/publish-reviewed-thermal-physics-ex2-page31.py
@@ -408,6 +414,8 @@ jobs:
         run: python3 scripts/test-thermal-physics-ex2-page32-published.py
       - name: Guard final Thermal Exercise II Q69–71 source cycle and printed keys
         run: python3 scripts/test-thermal-physics-ex2-page33-published.py
+      - name: Guard Thermal Exercise III p.34 printed keys and four holds
+        run: python3 scripts/test-thermal-physics-ex3-page34-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication
