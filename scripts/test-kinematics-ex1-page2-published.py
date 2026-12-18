@@ -63,7 +63,11 @@ def verify(staged=False, origin=None):
                                            'ex2': list(range(1, 36)), 'ex3': list(range(1, 26))}
     assert a['all_scientific_answers_independently_verified'] and len(a['scientific_answer_checks']) == 11
     assert not a['production_verified']
-    assert [idx['chapterCounts']['Physics|' + ch] for ch in FILES] == [96, 4]
+    totals = [idx['chapterCounts']['Physics|' + ch] for ch in FILES]
+    if staged:
+        assert totals == [96, 4]
+    else:
+        assert totals[0] >= 96 and totals[1] >= 4  # Later reviewed pages share chapters.
     assert all(name in idx['files'] for name in FILES.values())
     rows = a['questions']
     banks = {}
@@ -134,7 +138,7 @@ def verify(staged=False, origin=None):
         assert manifest['chapter_counts'] == {'Physics|' + ch: count for ch, count in zip(FILES, (96, 4))}
         assert manifest['held_source_questions'] == a['held_source_questions']
         assert manifest['local_preview_passed'] and not manifest['production_verified']
-        assert len(idx['files']) == 226
+        assert len(idx['files']) >= 226
     if origin:
         served(origin, 'data/practice-bank-index.json', idx_raw)
         served(origin, 'data/' + audit_path.name, audit_path.read_bytes()) if not staged else None

@@ -38,6 +38,7 @@ on:
       - scripts/test-gravitation-ex1-page11-published.py
       - scripts/test-gravitation-ex1-last-page-published.py
       - scripts/test-kinematics-ex1-page2-published.py
+      - scripts/test-kinematics-ex1-page3-published.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-kinematics-ex1-*.png
@@ -103,6 +104,7 @@ on:
       - scripts/test-gravitation-ex1-page11-published.py
       - scripts/test-gravitation-ex1-last-page-published.py
       - scripts/test-kinematics-ex1-page2-published.py
+      - scripts/test-kinematics-ex1-page3-published.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-kinematics-ex1-*.png
@@ -202,6 +204,8 @@ jobs:
           python3 scripts/test-gravitation-ex1-last-page-published.py
       - name: Guard split-chapter Kinematics Exercise I p.2 printed keys, figures and holds
         run: python3 scripts/test-kinematics-ex1-page2-published.py
+      - name: Guard Kinematics Exercise I p.3 keys, math and Q21 scientific hold
+        run: python3 scripts/test-kinematics-ex1-page3-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
