@@ -12,7 +12,9 @@ Thermal Physics Exercise III PDF pp.34–36 Q1–23 has nineteen further source-
 
 Wave Optics Exercise III pp.16–17 adds 14 source-reviewed cards; Q9 (ambiguous polarizer input) and Q12 (duplicate central fringe) are held.
 
-**Local new-Physics intake: 629/2,540 published; 1,911 unpublished.** Public production remains unverified.
+Wave Optics Exercise II p.12 adds nine source-reviewed cards; Q10–31 remain for review.
+
+**Local new-Physics intake: 638/2,540 published; 1,902 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -41,6 +43,7 @@ python3 scripts/test-thermal-physics-ex3-page34-published.py
 python3 scripts/test-thermal-physics-ex3-page35-published.py
 python3 scripts/test-thermal-physics-ex3-page36-published.py
 python3 scripts/test-wave-optics-ex3-published.py
+python3 scripts/test-wave-optics-ex2-page12-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
