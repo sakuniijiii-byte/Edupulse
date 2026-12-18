@@ -24,7 +24,10 @@ def verify(staged=False,origin=None):
  assert a['chapter_assignments']=={'Motion in a Straight Line':NUMBERS} and a['held_source_questions']==HELD
  assert a['figures']==[] and a['all_scientific_answers_independently_verified']
  assert sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS] and not a['production_verified']
- assert idx['chapterCounts']['Physics|Motion in a Plane']==97 and idx['chapterCounts']['Physics|Motion in a Straight Line']==24
+ if staged:
+  assert idx['chapterCounts']['Physics|Motion in a Plane']==97 and idx['chapterCounts']['Physics|Motion in a Straight Line']==24
+ else:
+  assert idx['chapterCounts']['Physics|Motion in a Plane']>=97 and idx['chapterCounts']['Physics|Motion in a Straight Line']>=24
  assert FILE in idx['files']
  raw=(directory/FILE).read_bytes();bank=json.loads(raw);qs=bank['questions'];rows=a['questions']
  assert (bank['sourceId'],bank['chapter'],bank['subject'],bank['exercise'],bank['sourcePdf'])==(
@@ -61,7 +64,7 @@ def verify(staged=False,origin=None):
   assert m['new_questions']==m['printed_key_cells']==12 and m['new_ordered_choices']==48
   assert m['figure_assignments']==0 and m['figure_files']=={} and m['held_source_questions']==HELD
   assert m['local_preview_passed'] and m['source_review_file']=='data/'+a_path.name and not m['production_verified']
-  assert len(idx['files'])==229
+  assert len(idx['files'])>=229
  if origin:
   served(origin,'data/'+FILE,raw);served(origin,'data/practice-bank-index.json',idx_raw)
   if not staged:served(origin,'data/'+a_path.name,a_path.read_bytes())
