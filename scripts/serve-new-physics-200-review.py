@@ -24,7 +24,9 @@ class Handler(SimpleHTTPRequestHandler):
    finally:doc.close()
    self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Content-Length',str(len(png)))
    self.send_header('Cache-Control','public, max-age=600');self.send_header('X-Robots-Tag','noindex');self.end_headers()
-   self.wfile.write(png);return
+   try:self.wfile.write(png)
+   except BrokenPipeError:pass  # Rapid navigation may cancel an in-flight page image.
+   return
   super().do_GET()
 if __name__=='__main__':
  port=int(os.environ.get('PORT','8875'))
