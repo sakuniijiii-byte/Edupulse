@@ -46,6 +46,8 @@ on:
       - scripts/test-kinematics-ex1-page6-staged.py
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
+      - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-kinematics-ex1-*.png
@@ -119,6 +121,8 @@ on:
       - scripts/test-kinematics-ex1-page6-staged.py
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
+      - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-kinematics-ex1-*.png
@@ -228,6 +232,8 @@ jobs:
         run: python3 scripts/test-kinematics-ex1-page6-published.py
       - name: Guard Kinematics Exercise I p.7 twelve cards and disputed holds
         run: python3 scripts/test-kinematics-ex1-page7-published.py
+      - name: Guard Kinematics Exercise I p.8 split banks, radicals and held rows
+        run: python3 scripts/test-kinematics-ex1-page8-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
