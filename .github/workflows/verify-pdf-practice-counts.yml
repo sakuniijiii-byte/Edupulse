@@ -56,6 +56,9 @@ on:
       - scripts/test-new-physics-200-review-queue.py
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
+      - scripts/test-wave-optics-ex1-pages5-6-published.py
+      - scripts/test-wave-optics-ex1-page7-published.py
+      - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -135,6 +138,9 @@ on:
       - scripts/test-new-physics-200-review-queue.py
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
+      - scripts/test-wave-optics-ex1-pages5-6-published.py
+      - scripts/test-wave-optics-ex1-page7-published.py
+      - images/pdf-figures/physics-wave-optics-*.png
       - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
@@ -246,6 +252,10 @@ jobs:
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
         run: python3 scripts/test-wave-optics-ex1-page4-published.py
+      - name: Guard Wave Optics I pp.5–6 math, diagrams and six held cells
+        run: python3 scripts/test-wave-optics-ex1-pages5-6-published.py
+      - name: Guard Wave Optics I p.7 colors, phase and shifted fringes
+        run: python3 scripts/test-wave-optics-ex1-page7-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Guard standalone EMI attachment against duplicate publication

@@ -133,6 +133,48 @@ def main():
             r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-page4-source-review.json',
                                     'question_id':q['id'],'local_published':True,'public_production_verified':False}
             canonical_published+=1
+    pages5_6_release=ROOT/'data/pdf-wave-optics-ex1-pages5-6-source-review.json'
+    if pages5_6_release.exists():
+        audit=json.loads(pages5_6_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z03.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==16
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']}
+        assert set(released)==set(range(43,65))-set(map(int,audit['held_source_questions']))
+        assert set(map(int,audit['held_source_questions']))=={44,47,50,53,59,64}
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[0]:continue
+            n=r['printed_number_candidate']
+            if n in released:
+                q=released[n]
+                assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+                r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-pages5-6-source-review.json',
+                                        'question_id':q['id'],'local_published':True,'public_production_verified':False}
+                canonical_published+=1
+            elif str(n) in audit['held_source_questions']:
+                assert 'held_source_dispute' not in r
+                r['held_source_dispute']=audit['held_source_questions'][str(n)]
+                held_in_queue+=1
+    page7_release=ROOT/'data/pdf-wave-optics-ex1-page7-source-review.json'
+    if page7_release.exists():
+        audit=json.loads(page7_release.read_text());assert audit['production_verified'] is False
+        bankfile='physics-wave-optics-allen-pdf-wave-optics-ex1z04.json'
+        canonical=json.loads((ROOT/'data'/bankfile).read_text())
+        assert len(audit['questions'])==len(canonical['questions'])==10
+        assert sha(json.dumps(canonical['questions'],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())==audit['transcription_digest']
+        released={q['no']:q for q in canonical['questions']};assert set(released)==set(range(65,75))
+        listed={r['printed_number_candidate'] for r in records if r['source_pdf']==PDFS[0]}
+        external_published+=len(set(released)-listed)
+        for r in records:
+            if r['source_pdf']!=PDFS[0] or r['printed_number_candidate'] not in released:continue
+            q=released[r['printed_number_candidate']]
+            assert 'canonical_release' not in r and q['a']==r['key_text_layer_candidate'] and q['sourcePdf']==r['source_pdf']
+            r['canonical_release']={'bank_file':bankfile,'source_review_file':'pdf-wave-optics-ex1-page7-source-review.json',
+                                    'question_id':q['id'],'local_published':True,'public_production_verified':False}
+            canonical_published+=1
     result={'status':'MIXED DRAFT SNAPSHOT / CANONICAL RELEASES LINKED SEPARATELY / NOT A PRACTICE BANK',
             'purpose':'The 200 printed-grid cells were checked. The rows below remain lossy text-layer drafts: linked canonical cards were independently transcribed and locally published separately, while unlinked rows are not source reviewed.',
             'sources':sources,'counts':{'candidate_questions':200,'source_pdfs':2,'per_pdf':PER_PDF,

@@ -12,7 +12,7 @@ def main():
  assert src['sha256']==audit['source_sha256']==manifest['source_sha256']
  if (R/'source-pdfs'/PDF).exists():assert sha((R/'source-pdfs'/PDF).read_bytes())==src['sha256']
  assert len(bank['questions'])==len(audit['questions'])==manifest['new_questions']==15
- assert len(idx['files'])==237 and idx['files'].count(BANK)==1 and idx['chapterCounts']['Physics|Wave Optics']==39
+ assert len(idx['files'])>=237 and idx['files'].count(BANK)==1 and idx['chapterCounts']['Physics|Wave Optics']>=39
  assert audit['transcription_digest']=='30eecf564ff8d2de3925ab7dc59ee1253a848b08d8dcfb7e974999c87760968c'
  assert audit['production_verified'] is False and manifest['production_verified'] is False
  assert audit['publisher_code_exceptions']=={'35':'WO0206','38':'WO0207','40':'WO0208'}

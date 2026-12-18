@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
-const cards=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
+const cards=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -20,10 +20,10 @@ try{
    const raw=await loadChapterRaw('Physics','Wave Optics');const qs=normalizeQuestions(raw,'Physics','Wave Optics');
    const idx=await(await fetch('/data/practice-bank-index.json')).json();
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|Wave Optics'],issues:EP_BANK_ISSUES.filter(s=>s.includes('Wave Optics'))};
-  });assert.deepEqual(loaded,{raw:39,normalized:39,count:39,issues:[]});
+  });assert.deepEqual(loaded,{raw:65,normalized:65,count:65,issues:[]});
   await page.evaluate(async()=>{openPracticeSetup('Physics','Wave Optics',{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics','Wave Optics')});
   for(const item of cards){
-   const issues=await page.evaluate(item=>{
+   const issues=await page.evaluate(async item=>{
     const problems=[];const n=quizState.questions.findIndex(q=>q.id===item.id);if(n<0)return ['missing ID'];
     quizState.currentIndex=n;renderPracticeQuiz();const q=quizState.questions[n];
     const modal=document.querySelector('#epq[data-m="practice"]')||document.getElementById('modalContentSlot');
@@ -32,6 +32,8 @@ try{
     if(q.question!==item.q||JSON.stringify(q.options)!==JSON.stringify(item.o)||q.correct!==item.a-1||q.no!==item.no)problems.push('canonical question mismatch');
     if(!q.note.includes(`Q${item.no} · PDF p.${item.sourcePage}`))problems.push('source badge missing');
     if(modal.querySelector('.katex-error,.ep-math-raw,.ep-miss,.ep-opt-miss'))problems.push('unrendered math/image');
+    const figs=[...modal.querySelectorAll('.ep-figs img[data-ref]')];if(JSON.stringify(figs.map(img=>img.dataset.ref))!==JSON.stringify(item.img))problems.push('figure assignment mismatch');
+    for(const img of figs){try{await img.decode();if(img.naturalWidth<100)problems.push('figure too small')}catch{problems.push('figure did not decode')}}
     for(const el of [stem,...opts])if(el.scrollWidth>el.clientWidth+12)problems.push('horizontal overflow');
     return problems;
    },item);
@@ -39,7 +41,7 @@ try{
   }
   const feedback=await page.evaluate(()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===12);quizState.userAnswers={};renderPracticeQuiz();const op=document.querySelector('#epq-ops .op[data-o="0"]');op.click();return {ok:op.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent,math:document.querySelectorAll('.katex').length}});
   assert(feedback.ok&&/Answer A/.test(feedback.text)&&feedback.math>0,JSON.stringify(feedback));
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 39 rendered Wave Optics cards, TeX and correct-answer feedback, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 65 rendered Wave Optics cards, TeX and correct-answer feedback, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}
