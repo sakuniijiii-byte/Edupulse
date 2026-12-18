@@ -1,0 +1,75 @@
+{
+  "status": "LOCALLY PUBLISHED ELECTROSTATICS EXERCISE I PDF P.10 EXCEPT Q76 HELD; PRODUCTION UNVERIFIED",
+  "source_pdf": "EXERCISE- ELECTROSTATICS  (1).pdf",
+  "source_sha256": "7e411d7c97f868725454f14ff2abb209d3dabdcb4c9560daebdaaa6f10e885a1",
+  "source_question_pdf_pages": [
+    10
+  ],
+  "printed_key_pdf_page": 10,
+  "questions": [
+    {
+      "id": "physics-electrostatics-pdf-ex1-q077",
+      "printed_number": 77,
+      "pdf_page": 10,
+      "publisher_code": "ES0093",
+      "printed_key": 3,
+      "chapter": "Electric Charges and Fields",
+      "stem_sha256": "b41225db9da9d5272f76a174e88eb4fda492eda3bbdfa9960f92945a48e6efd8",
+      "ordered_choice_sha256": [
+        "0c4135d798b42e80beadd78c68705e34a34b6e2d3b64fb2015ea248e4ec2aa77",
+        "d501e1cddc97452eb0b3b778d4155d5c92591c57000a657a32fd7a1921751a17",
+        "8e3673991770357b70fdd39f7ae9f1ca05d5681ddc849befff0cd3f8d0681fb2",
+        "bd1011225070e330edd34e11d9c0172251fa967799b8424d876527420e038586"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "For ideal conductors at electrostatic equilibrium, shape and external field determine the induced surface-charge distribution. Conductivity affects relaxation time, not final static induced charge."
+    },
+    {
+      "id": "physics-electrostatics-pdf-ex1-q078",
+      "printed_number": 78,
+      "pdf_page": 10,
+      "publisher_code": "ES0098",
+      "printed_key": 4,
+      "chapter": "Electrostatic Potential and Capacitance",
+      "stem_sha256": "fe776336645e596c9b3856422af5dd4af9ea4d4ee9b6e5f8c48dc1120d32330d",
+      "ordered_choice_sha256": [
+        "67251b9e371a35bcc108e39233df9bb4581baf3dc8d34279f9bef00eb9ae5f85",
+        "348fe1c9bf03322af902bcda4b88cb831c4d1b2c47fbd50e0974e9692801594b",
+        "6df0b829b416e2a21e87a7b286017a8a34acfd7e235f10bd0f677d9c3a43f083",
+        "61959166b6bca2b1aa3bbb5df2c918863c6c62ef1f9594e7b7f748857cf20bc5"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-electrostatics-ex1-q78-shell-graphs.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Inside the conducting shell E=0 and V is constant; outside E=kQ/r² and V=kQ/r. E jumps at the surface, while V is continuous: graph (4)."
+    }
+  ],
+  "held_source_questions": {
+    "76": {
+      "pdf_page": 10,
+      "publisher_code": "ES0090",
+      "printed_key": 4,
+      "chapter": "Electric Charges and Fields",
+      "reason": "The force on an axial test charge is only exactly proportional to 1/r³ for an ideal point dipole or in the far-field approximation. The stem specifies neither a short dipole nor r much greater than charge separation. For a finite dipole, Eaxis=kq[(r−d/2)⁻²−(r+d/2)⁻²], whose value at 2r is not generally F/8. The printed key (4) presumes an unstated approximation."
+    }
+  },
+  "transcription_digest": "4bc7cebd8cd7b94b44e964c31f0bfd7ceb7506ac8b54f4f3f2065f9b3da2d01f",
+  "figure_sha256": {
+    "q78-shell-graphs": "5025a9ae87c807a6e6a3b8e7143a7245e67ec8b71ffb22ab3223f76961980b6b"
+  },
+  "production_verified": false
+}

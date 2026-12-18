@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Built-site desktop/mobile browser guard for Electrostatics Exercises II and III.
+// Built-site desktop/mobile browser guard for Electrostatics Exercises I, II and III.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,8 +8,8 @@ const root=path.resolve(import.meta.dirname,'..');
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const banks={
- 'Electric Charges and Fields':['physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z02.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z04.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z05.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z04.json'],
- 'Electrostatic Potential and Capacitance':['physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z04.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z05.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z04.json']};
+ 'Electric Charges and Fields':['physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z02.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z04.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z05.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z06.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z08.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex1z09.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z02.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z04.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex2z05.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z01.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z03.json','physics-electric-charges-and-fields-allen-pdf-electrostatics-ex3z04.json'],
+ 'Electrostatic Potential and Capacitance':['physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex1z05.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex1z06.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex1z07.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex1z08.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex1z09.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z04.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex2z05.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z01.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z02.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z03.json','physics-electrostatic-potential-and-capacitance-allen-pdf-electrostatics-ex3z04.json']};
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -40,7 +40,7 @@ try{
     },item);errors.push(...issues.map(x=>`Q${item.no}: ${x}`));
    }
   }
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 57 Electrostatics Exercise II/III cards and thirteen source diagrams, 0 errors`);
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 133 Electrostatics Exercise I/II/III cards and thirty source diagrams, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}

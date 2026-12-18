@@ -71,6 +71,25 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/electrostatics-ex1-print-keys.py
+      - scripts/test-electrostatics-ex1-page2-published.py
+      - scripts/test-electrostatics-ex1-page3-published.py
+      - scripts/test-electrostatics-ex1-page4-published.py
+      - scripts/test-electrostatics-ex1-page5-published.py
+      - scripts/test-electrostatics-ex1-page6-published.py
+      - scripts/test-electrostatics-ex1-page7-published.py
+      - scripts/test-electrostatics-ex1-page8-published.py
+      - scripts/test-electrostatics-ex1-page9-published.py
+      - scripts/test-electrostatics-ex1-page10-published.py
+      - scripts/publish-reviewed-electrostatics-ex1-page2.py
+      - scripts/publish-reviewed-electrostatics-ex1-page3.py
+      - scripts/publish-reviewed-electrostatics-ex1-page4.py
+      - scripts/publish-reviewed-electrostatics-ex1-page5.py
+      - scripts/publish-reviewed-electrostatics-ex1-page6.py
+      - scripts/publish-reviewed-electrostatics-ex1-page7.py
+      - scripts/publish-reviewed-electrostatics-ex1-page8.py
+      - scripts/publish-reviewed-electrostatics-ex1-page9.py
+      - scripts/publish-reviewed-electrostatics-ex1-page10.py
       - scripts/test-electrostatics-ex2-page11-published.py
       - scripts/test-electrostatics-ex2-page12-published.py
       - scripts/test-electrostatics-ex2-page13-published.py
@@ -309,6 +328,25 @@ on:
       - scripts/test-wave-motion-ex3-pages16-17-published.py
       - scripts/test-wave-motion-ex2-page12-published.py
       - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/electrostatics-ex1-print-keys.py
+      - scripts/test-electrostatics-ex1-page2-published.py
+      - scripts/test-electrostatics-ex1-page3-published.py
+      - scripts/test-electrostatics-ex1-page4-published.py
+      - scripts/test-electrostatics-ex1-page5-published.py
+      - scripts/test-electrostatics-ex1-page6-published.py
+      - scripts/test-electrostatics-ex1-page7-published.py
+      - scripts/test-electrostatics-ex1-page8-published.py
+      - scripts/test-electrostatics-ex1-page9-published.py
+      - scripts/test-electrostatics-ex1-page10-published.py
+      - scripts/publish-reviewed-electrostatics-ex1-page2.py
+      - scripts/publish-reviewed-electrostatics-ex1-page3.py
+      - scripts/publish-reviewed-electrostatics-ex1-page4.py
+      - scripts/publish-reviewed-electrostatics-ex1-page5.py
+      - scripts/publish-reviewed-electrostatics-ex1-page6.py
+      - scripts/publish-reviewed-electrostatics-ex1-page7.py
+      - scripts/publish-reviewed-electrostatics-ex1-page8.py
+      - scripts/publish-reviewed-electrostatics-ex1-page9.py
+      - scripts/publish-reviewed-electrostatics-ex1-page10.py
       - scripts/test-electrostatics-ex2-page11-published.py
       - scripts/test-electrostatics-ex2-page12-published.py
       - scripts/test-electrostatics-ex2-page13-published.py
@@ -626,6 +664,9 @@ jobs:
         run: python3 scripts/test-wave-motion-ex1-page9-published.py
       - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
         run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
+      - name: Guard Electrostatics I pp.2–10 cards, figures and two disputed holds
+        run: |
+          for p in 2 3 4 5 6 7 8 9 10; do python3 scripts/test-electrostatics-ex1-page${p}-published.py; done
       - name: Guard Electrostatics II pp.11–15 cards, diagrams and disputed Q19
         run: |
           for p in 11 12 13 14 15; do python3 scripts/test-electrostatics-ex2-page${p}-published.py; done
