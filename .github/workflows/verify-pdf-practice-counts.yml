@@ -36,6 +36,7 @@ on:
       - scripts/test-gravitation-ex1-planetary-published.py
       - scripts/test-gravitation-ex1-page10-published.py
       - scripts/test-gravitation-ex1-page11-published.py
+      - scripts/test-gravitation-ex1-last-page-published.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
@@ -98,6 +99,7 @@ on:
       - scripts/test-gravitation-ex1-planetary-published.py
       - scripts/test-gravitation-ex1-page10-published.py
       - scripts/test-gravitation-ex1-page11-published.py
+      - scripts/test-gravitation-ex1-last-page-published.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
       - images/pdf-figures/physics-work-energy-*.png
@@ -188,11 +190,12 @@ jobs:
         run: python3 scripts/test-gravitation-ex1-potential-published.py
       - name: Guard Gravitation Exercise I Q53–62 orbits and printed keys
         run: python3 scripts/test-gravitation-ex1-orbits-published.py
-      - name: Guard Gravitation Exercise I Q63–91 keys, diagrams and held rows
+      - name: Guard Gravitation Exercise I Q63–100 partial keys, diagrams and held rows
         run: |
           python3 scripts/test-gravitation-ex1-planetary-published.py
           python3 scripts/test-gravitation-ex1-page10-published.py
           python3 scripts/test-gravitation-ex1-page11-published.py
+          python3 scripts/test-gravitation-ex1-last-page-published.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
