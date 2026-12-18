@@ -60,6 +60,9 @@ on:
       - scripts/test-wave-optics-ex1-page7-published.py
       - scripts/test-wave-optics-ex1-pages8-9-published.py
       - scripts/test-wave-optics-ex1-pages10-11-published.py
+      - scripts/test-wave-optics-ex3-published.py
+      - scripts/wave-optics-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex3.py
       - scripts/test-thermal-physics-ex1-page2-published.py
       - scripts/test-thermal-physics-ex1-page3-published.py
       - scripts/test-thermal-physics-ex1-page4-published.py
@@ -194,6 +197,9 @@ on:
       - scripts/test-wave-optics-ex1-page7-published.py
       - scripts/test-wave-optics-ex1-pages8-9-published.py
       - scripts/test-wave-optics-ex1-pages10-11-published.py
+      - scripts/test-wave-optics-ex3-published.py
+      - scripts/wave-optics-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex3.py
       - scripts/test-thermal-physics-ex1-page2-published.py
       - scripts/test-thermal-physics-ex1-page3-published.py
       - scripts/test-thermal-physics-ex1-page4-published.py
@@ -364,6 +370,8 @@ jobs:
         run: python3 scripts/test-wave-optics-ex1-pages8-9-published.py
       - name: Guard Wave Optics I pp.10–11 full printed grid and three held cells
         run: python3 scripts/test-wave-optics-ex1-pages10-11-published.py
+      - name: Guard Wave Optics III printed grid, 14 reviewed cards and two holds
+        run: python3 scripts/test-wave-optics-ex3-published.py
       - name: Guard Thermal Physics I p.2 keys, three diagrams and chapter route
         run: python3 scripts/test-thermal-physics-ex1-page2-published.py
       - name: Guard Thermal Physics I p.3, diagrams and held Q14

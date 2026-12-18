@@ -10,7 +10,9 @@ Thermal Physics Exercise II PDF pp.26–33 Q1–71 has 63 additional locally pub
 
 Thermal Physics Exercise III PDF pp.34–36 Q1–23 has nineteen further source-reviewed releases and four held cells (Q5/Q7/Q9/Q10), in `data/pdf-thermal-physics-ex3-page34-source-review.json`. Its 23-key answer grid was independently read from rendered PDF p.36.
 
-**Local new-Physics intake: 615/2,540 published; 1,925 unpublished.** Public production remains unverified.
+Wave Optics Exercise III pp.16–17 adds 14 source-reviewed cards; Q9 (ambiguous polarizer input) and Q12 (duplicate central fringe) are held.
+
+**Local new-Physics intake: 629/2,540 published; 1,911 unpublished.** Public production remains unverified.
 
 ```sh
 .venv/bin/python scripts/stage-new-physics-200-review.py
@@ -38,6 +40,7 @@ python3 scripts/test-thermal-physics-ex2-page33-published.py
 python3 scripts/test-thermal-physics-ex3-page34-published.py
 python3 scripts/test-thermal-physics-ex3-page35-published.py
 python3 scripts/test-thermal-physics-ex3-page36-published.py
+python3 scripts/test-wave-optics-ex3-published.py
 PORT=8875 .venv/bin/python scripts/serve-new-physics-200-review.py
 ```
 
