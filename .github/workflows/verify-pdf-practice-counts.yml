@@ -59,6 +59,23 @@ on:
       - scripts/test-shm-ex2-page11-published.py
       - scripts/test-shm-ex2-page12-published.py
       - scripts/test-shm-ex2-pages13-14-published.py
+      - scripts/test-shm-ex1-page2-published.py
+      - scripts/test-shm-ex1-page3-published.py
+      - scripts/test-shm-ex1-page4-published.py
+      - scripts/test-shm-ex1-page5-published.py
+      - scripts/test-shm-ex1-page6-published.py
+      - scripts/test-shm-ex1-page7-published.py
+      - scripts/test-shm-ex1-page8-published.py
+      - scripts/test-shm-ex1-pages9-10-published.py
+      - scripts/shm-ex1-print-keys.py
+      - scripts/publish-reviewed-shm-ex1-page2.py
+      - scripts/publish-reviewed-shm-ex1-page3.py
+      - scripts/publish-reviewed-shm-ex1-page4.py
+      - scripts/publish-reviewed-shm-ex1-page5.py
+      - scripts/publish-reviewed-shm-ex1-page6.py
+      - scripts/publish-reviewed-shm-ex1-page7.py
+      - scripts/publish-reviewed-shm-ex1-page8.py
+      - scripts/publish-reviewed-shm-ex1-pages9-10.py
       - scripts/publish-reviewed-shm-ex2-page12.py
       - scripts/publish-reviewed-shm-ex2-pages13-14.py
       - scripts/shm-ex2-print-keys.py
@@ -231,6 +248,23 @@ on:
       - scripts/test-shm-ex2-page11-published.py
       - scripts/test-shm-ex2-page12-published.py
       - scripts/test-shm-ex2-pages13-14-published.py
+      - scripts/test-shm-ex1-page2-published.py
+      - scripts/test-shm-ex1-page3-published.py
+      - scripts/test-shm-ex1-page4-published.py
+      - scripts/test-shm-ex1-page5-published.py
+      - scripts/test-shm-ex1-page6-published.py
+      - scripts/test-shm-ex1-page7-published.py
+      - scripts/test-shm-ex1-page8-published.py
+      - scripts/test-shm-ex1-pages9-10-published.py
+      - scripts/shm-ex1-print-keys.py
+      - scripts/publish-reviewed-shm-ex1-page2.py
+      - scripts/publish-reviewed-shm-ex1-page3.py
+      - scripts/publish-reviewed-shm-ex1-page4.py
+      - scripts/publish-reviewed-shm-ex1-page5.py
+      - scripts/publish-reviewed-shm-ex1-page6.py
+      - scripts/publish-reviewed-shm-ex1-page7.py
+      - scripts/publish-reviewed-shm-ex1-page8.py
+      - scripts/publish-reviewed-shm-ex1-pages9-10.py
       - scripts/publish-reviewed-shm-ex2-page12.py
       - scripts/publish-reviewed-shm-ex2-pages13-14.py
       - scripts/shm-ex2-print-keys.py
@@ -452,6 +486,22 @@ jobs:
         run: python3 scripts/test-shm-ex2-page12-published.py
       - name: Guard SHM Exercise II pp.13–14 match table and full printed grid
         run: python3 scripts/test-shm-ex2-pages13-14-published.py
+      - name: Guard SHM Exercise I p.2 print keys and ambiguous phase holds
+        run: python3 scripts/test-shm-ex1-page2-published.py
+      - name: Guard SHM Exercise I p.3 with held unspecified phases
+        run: python3 scripts/test-shm-ex1-page3-published.py
+      - name: Guard SHM Exercise I p.4 ordered acceleration graphs and period
+        run: python3 scripts/test-shm-ex1-page4-published.py
+      - name: Guard SHM Exercise I p.5 six-graph energy matching
+        run: python3 scripts/test-shm-ex1-page5-published.py
+      - name: Guard SHM Exercise I p.6 energy and cross-page graph legend
+        run: python3 scripts/test-shm-ex1-page6-published.py
+      - name: Guard SHM Exercise I p.7 four spring schematics
+        run: python3 scripts/test-shm-ex1-page7-published.py
+      - name: Guard SHM Exercise I p.8 mixed spring system
+        run: python3 scripts/test-shm-ex1-page8-published.py
+      - name: Guard SHM Exercise I pp.9–10 and Earth-scale pendulum holds
+        run: python3 scripts/test-shm-ex1-pages9-10-published.py
       - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
         run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
       - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
