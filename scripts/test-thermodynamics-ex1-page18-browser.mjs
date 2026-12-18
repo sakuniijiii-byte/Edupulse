@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 const root=path.resolve(import.meta.dirname,'..');
-const cards=['physics-thermodynamics-allen-pdf-thermal-ex1z01.json','physics-thermodynamics-allen-pdf-thermal-ex1z02.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
+const cards=['physics-thermodynamics-allen-pdf-thermal-ex1z01.json','physics-thermodynamics-allen-pdf-thermal-ex1z02.json','physics-thermodynamics-allen-pdf-thermal-ex1z03.json'].flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'data',file))).questions);
 const {chromium}=createRequire(path.join(root,'.cache/pdf-browser/entry.cjs'))('playwright-core');
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8876';
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -20,7 +20,7 @@ try{
    const raw=await loadChapterRaw('Physics','Thermodynamics');const qs=normalizeQuestions(raw,'Physics','Thermodynamics');
    const idx=await(await fetch('/data/practice-bank-index.json')).json();
    return {raw:raw.length,normalized:qs.length,count:idx.chapterCounts['Physics|Thermodynamics'],issues:EP_BANK_ISSUES.filter(s=>s.includes('Thermodynamics'))};
-  });assert.deepEqual(loaded,{raw:15,normalized:15,count:15,issues:[]});
+  });assert.deepEqual(loaded,{raw:23,normalized:23,count:23,issues:[]});
   await page.evaluate(async()=>{openPracticeSetup('Physics','Thermodynamics',{length:'all',source:'All'},true);document.querySelector('#modalContentSlot [data-value="all"]').click();await startConfiguredPractice('Physics','Thermodynamics')});
   for(const item of cards){
    const issues=await page.evaluate(async item=>{
@@ -46,7 +46,10 @@ try{
   }
   const feedback=await page.evaluate(()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===190);quizState.userAnswers={};renderPracticeQuiz();const op=document.querySelector('#epq-ops .op[data-o="1"]');op.click();return {ok:op.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent,math:document.querySelectorAll('.katex').length}});
   assert(feedback.ok&&/Answer B/.test(feedback.text)&&feedback.math>0,JSON.stringify(feedback));
-  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 15 rendered Thermodynamics cards, TeX, shared context and answer feedback, 0 errors`);
+  const graphFeedback=await page.evaluate(async()=>{quizState.currentIndex=quizState.questions.findIndex(q=>q.no===203);quizState.userAnswers={};renderPracticeQuiz();const imgs=[...document.querySelectorAll('#epq-ops .op img.ep-opt-img')];await Promise.all(imgs.map(img=>img.decode()));const correct=document.querySelector('#epq-ops .op[data-o="2"]');correct.click();return {refs:imgs.map(x=>x.dataset.ref),decoded:imgs.every(x=>x.complete&&x.naturalWidth>100),ok:correct.classList.contains('ok'),text:document.getElementById('epq-live')?.textContent}});
+  assert(graphFeedback.decoded&&graphFeedback.ok&&/Answer C/.test(graphFeedback.text),JSON.stringify(graphFeedback));
+  assert.deepEqual(graphFeedback.refs,[1,2,3,4].map(i=>`pdf-figures/physics-thermodynamics-ex1-q203-opt${i}.png`));
+  assert.deepEqual(errors,[]);console.log(`PASS ${viewport.width}px: 23 rendered Thermodynamics cards, TeX, six p.20 graphics and answer feedback, 0 errors`);
   await context.close();
  }
 }finally{await browser.close()}
