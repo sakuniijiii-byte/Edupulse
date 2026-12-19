@@ -49,7 +49,7 @@ def main():
  later='biology-animal-kingdom-dr-ali-ex1.json'
  if later in historical['files']:
   historical['files'].remove(later)
-  historical['chapterCounts']['Biology|Animal Kingdom']-=165
+  historical['chapterCounts']['Biology|Animal Kingdom']-=175
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
@@ -94,5 +94,5 @@ def main():
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n in (14,41,42,43,48,68,70,111,125):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2201 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2211 locally published total; public production unverified')
 if __name__=='__main__':main()
