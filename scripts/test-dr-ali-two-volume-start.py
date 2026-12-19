@@ -22,14 +22,15 @@ SOURCE = {
         'manifest': 'f9babb402c19113f32352ae2d86fdf4b6992fc37',
         'page': 98, 'keypage': 120, 'keys': 'cbdacdaabdd',
         'published': [1, 2, 3, 4, 5, 7, 9, 10, 11], 'held': [6, 8],
-        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 264,
-        'total_published': 42, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
+        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 275,
+        'total_published': 53, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
         'second_keys': 'baccccddbadba', 'second_published': list(range(12,25)), 'second_held': [],
         'third_audit': 'biology-morphology-dr-ali-v1-q25-37.json',
         'third_keys': 'ccbdcbddaacdb', 'third_published': [n for n in range(25,38) if n!=30], 'third_held': [30],
         'fourth_audit': 'biology-morphology-dr-ali-v1-q38-45.json',
         'fourth_keys': 'ccaccbaa', 'fourth_published': list(range(38,46)), 'fourth_held': [],
-        'fifth_audit': None, 'fifth_published': [],
+        'fifth_audit': 'biology-morphology-dr-ali-v1-q46-57.json',
+        'fifth_keys': 'cbdcbdadcbab', 'fifth_published': [n for n in range(46,58) if n!=47], 'fifth_held': [47],
     },
     'reproduction': {
         'bank': 'biology-reproduction-in-organisms-dr-ali-ex1.json',
@@ -204,7 +205,7 @@ def main():
             if item['fifth_audit']:
                 fifth = json.loads((ROOT/'review-data'/item['fifth_audit']).read_text())
                 lo5,hi5=fifth['source_question_span']
-                assert lo5==hi4+1 and hi5==40
+                assert lo5==hi4+1 and len(item['fifth_keys'])==hi5-lo5+1
                 assert fifth['source_pdf']==item['source'] and fifth['source_sha256']==item['source_sha']
                 assert fifth['chapter']==item['chapter'] and fifth['bank_file']==item['bank']
                 assert fifth['source_render_manifest_git_blob_sha']==item['manifest']
@@ -222,14 +223,18 @@ def main():
                     assert q['id']==q['qKey']==row['id']==f'{item["id_prefix"]}-q{n:03}'
                     assert q['a']==row['printed_key']==ord(item['fifth_keys'][n-lo5])-96
                     assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
-                    assert q['sourcePdf']==item['source'] and q['sourcePage']==row['pdf_page']==5
-                    assert q['sourcePages']==[5] and q['optionImages']==[[],[],[],[]]
-                    assert q['img']==([fifth['figures'][str(n)]['ref']] if str(n) in fifth['figures'] else [])
+                    assert q['sourcePdf']==item['source'] and q['sourcePage']==row['pdf_page']==fifth['source_pdf_page']
+                    assert q['sourcePages']==[fifth['source_pdf_page']] and q['optionImages']==[[],[],[],[]]
+                    assert q['img']==([fifth['figures'][str(n)]['ref']] if str(n) in fifth.get('figures',{}) else
+                                      [fifth['figure']['ref']] if 'figure' in fifth and n==fifth['figure']['printed_question'] else [])
                     assert sha(q['q'].encode())==row['stem_sha256']
                     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
-                for n,box in ((37,[290,1190,1480,1580]),(39,[328,2330,2000,2870])):
-                    fig=fifth['figures'][str(n)]
+                checks = ([(37,[290,1190,1480,1580]),(39,[328,2330,2000,2870])]
+                          if 'figures' in fifth else [(50,[248,496,1008,726])])
+                for n,box in checks:
+                    fig=fifth['figures'][str(n)] if 'figures' in fifth else fifth['figure']
                     assert fig['source_crop_xyxy']==box
+                    assert 'figures' in fifth or fig['source_page']==fifth['source_pdf_page']
                     raw=(ROOT/'images'/fig['ref']).read_bytes()
                     assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
             all_holds=item['held']+item['second_held']+item['third_held']+list(map(int,fourth['numbered_holds']))
@@ -256,10 +261,10 @@ def main():
             if render.exists():
                 assert sha(render.read_bytes()) == expected
     report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-    assert '42 additional source/key/figure-reviewed cards and 3 numbered holds' in report
+    assert '53 additional source/key/figure-reviewed cards and 4 numbered holds' in report
     assert '23 source/key-reviewed cards and 17 numbered holds' in report
     assert 'not a declaration that either whole PDF is published' in report
-    print('PASS Dr. Ali two-volume starts: V1 Morphology 42+3 holds; V2 Reproduction 23+17 holds; source/key/figure SHA pinned; PDFs incomplete')
+    print('PASS Dr. Ali two-volume starts: V1 Morphology 53+4 holds; V2 Reproduction 23+17 holds; source/key/figure SHA pinned; PDFs incomplete')
 
 
 if __name__ == '__main__':
