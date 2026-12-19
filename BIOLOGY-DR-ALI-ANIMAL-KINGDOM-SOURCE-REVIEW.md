@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–71 partial releases cover Q1–Q28 only.** Twenty-two source-checked Practice cards, **58 numbered holds**, and 195 screening candidates still pending deep review (`22 + 58 + 195 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–72 partial releases cover Q1–Q38 (except holds).** Thirty source-checked Practice cards, **59 numbered holds**, and 186 screening candidates still pending deep review (`30 + 59 + 186 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved twenty-two of those candidates into the published bank and Q2, Q12, Q18 and Q23 into new numbered holds: **22 locally published + 58 held + 195 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the twenty-two published cards have completed the subsequent card-level review.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved thirty of those candidates into the published bank and Q2, Q12, Q18, Q23 and Q33 into new numbered holds: **30 locally published + 59 held + 186 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the thirty published cards have completed the subsequent card-level review.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -38,7 +38,11 @@ The rendered PDF p.70 (printed p.69, SHA-256 `18b99ea91834ea75985389032deb1ecdfb
 
 ## Incremental page-71 publication — Q19–Q28 only
 
-The rendered PDF p.71 (printed p.70, SHA-256 `dcf927560bbaa3eabab7ae2374e8f5320596baf84624696f1b36869803413429`) and its printed key cells on PDF p.97 were checked question-by-question. The image-free **Q19–Q22 and Q24–Q28** were appended to the same Dr. Ali bank with their exact ordered alternatives. The text, choices, source render and key render are pinned in `review-data/biology-animal-kingdom-dr-ali-q19-28.json`. **Q23 is newly held**: the printed key `d` selects Obelia alone for metagenesis, although Aurelia also alternates polyp and medusa stages. The ten cells are **9 published + 1 held**. Q29's cross-page figure remains held; Q30–Q275 remain unpublished and unapproved. Production deployment of this third batch is unverified.
+The rendered PDF p.71 (printed p.70, SHA-256 `dcf927560bbaa3eabab7ae2374e8f5320596baf84624696f1b36869803413429`) and its printed key cells on PDF p.97 were checked question-by-question. The image-free **Q19–Q22 and Q24–Q28** were appended to the same Dr. Ali bank with their exact ordered alternatives. The text, choices, source render and key render are pinned in `review-data/biology-animal-kingdom-dr-ali-q19-28.json`. **Q23 is newly held**: the printed key `d` selects Obelia alone for metagenesis, although Aurelia also alternates polyp and medusa stages. The ten cells are **9 published + 1 held**. Q29's cross-page figure remains held. Production deployment of this third batch is unverified.
+
+## Incremental page-72 publication — Q30–Q38 only
+
+The rendered PDF p.72 (printed p.71, SHA-256 `2cc4d7fb41d01e2af7ead44ffdc1e7a12868283d9a1f9db44aa7d4279776ecdb`) and the printed Q30–Q38 key cells on PDF p.97 were checked individually. **Q30–Q32 and Q34–Q38** are eight image-free, source-ordered cards added to the same Dr. Ali bank; their exact text and options are pinned by `review-data/biology-animal-kingdom-dr-ali-q30-38.json`. **Q33 is newly held**: the printed “all” key treats the multiple larval stages of parasitic flatworms as though they applied without qualification to all flatworms, including free-living planarians. The nine cells are **8 published + 1 held**. Q29 and Q39 remain image-dependent holds; the other Q39–Q275 cells are unpublished. Production deployment of this fourth batch is unverified.
 
 ### Numbered holds in the screened range
 
@@ -51,6 +55,7 @@ The rendered PDF p.71 (printed p.70, SHA-256 `dcf927560bbaa3eabab7ae2374e8f53205
 | Q18 (PDF 70–71; key c; **new deep-review hold**) | Hypostome (a) is not a universal cnidarian structure; “cellular level” (c) is also wrong. A single-answer “not characteristic” stem is ambiguous. |
 | Q23 (PDF 71; key d; **new deep-review hold**) | Obelia and Aurelia both have polyp/medusa alternation; a single-answer metagenesis key selecting only Obelia is questionable. |
 | Q29 (PDF 71–72; key b) | Four labeled figures and their matching options occupy different pages; preserve both. |
+| Q33 (PDF 72; key d; **new deep-review hold**) | The “all” key includes many larval stages as a general flatworm trait, although free-living planarians do not typically have parasitic larval stages. |
 | Q39 (PDF 72–73; key d) | Six figure labels A–F and the four matching options are split across pages. |
 | Q43 (PDF 73; key d) | Choice (a) actually prints “closed circular system,” not *circulatory* system; do not silently correct a choice in an “all” answer. |
 | Q46 (PDF 73; key a) | In the figure-matching choices, (a) calls D “Pila” and (c) calls the same animal “Snail”; both are substantively correct. |
@@ -105,4 +110,4 @@ The rendered PDF p.71 (printed p.70, SHA-256 `dcf927560bbaa3eabab7ae2374e8f53205
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review remains open for 253 cells** (the six held Q2, Q5, Q12, Q16, Q18, Q23 and all Q29–Q275). The rendered key was independently checked for Q1–Q28 only; the remaining saved 275-cell transcription is a draft. For Q29–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 245 cells** (the eight held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33 and all Q39–Q275). The rendered key was independently checked for Q1–Q28 and Q30–Q38 only; the remaining saved 275-cell transcription is a draft. For Q39–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
