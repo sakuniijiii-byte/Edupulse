@@ -445,6 +445,29 @@ def audit(base_url=None):
                     totals['served_assets_checked'] += 1
             reviewed_banks.update(banks)
             reviewed_images.update(images)
+    # Dr. Ali has separate source-render/key/hold guards. Here account for its
+    # direct figure assets (including served bytes), without certifying OCR.
+    ali_banks = ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',
+                 'biology-reproduction-in-organisms-dr-ali-ex1.json',
+                 'biology-animal-kingdom-dr-ali-ex1.json')
+    ali_refs = set()
+    for filename in ali_banks:
+        path = DATA / filename
+        assert path.is_file()
+        for q in json.loads(path.read_text())['questions']:
+            ali_refs.update(q['img'])
+            ali_refs.update(ref for group in q['optionImages'] for ref in group)
+        if base_url:
+            verify_served_asset(base_url, path)
+            totals['served_assets_checked'] += 1
+    assert all((IMAGES / ref).is_file() for ref in ali_refs)
+    ali_direct_refs = {ref for ref in ali_refs if ref.startswith('pdf-figures/')}
+    assert ali_direct_refs == {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*dr-ali*.png')}
+    if base_url:
+        for ref in sorted(ali_refs):
+            verify_served_asset(base_url, IMAGES / ref)
+            totals['served_assets_checked'] += 1
+    reviewed_images.update(ali_direct_refs)
     assert actual_banks == seen_banks | reviewed_banks and actual_images == seen_images | reviewed_images
     assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 686)
     assert len(per_chapter) == 17
