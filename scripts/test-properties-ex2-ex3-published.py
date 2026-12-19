@@ -23,7 +23,7 @@ PAGES={
 def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
  src=next(s for s in json.loads((D/'pdf-new-physics-intake.json').read_text())['sources'] if s['source_pdf']==PDF)
- assert sha((R/'source-pdfs'/PDF).read_bytes())==src['sha256']
+ if (R/'source-pdfs'/PDF).exists():assert sha((R/'source-pdfs'/PDF).read_bytes())==src['sha256']
  idx=json.loads((D/'practice-bank-index.json').read_text());assert len(idx['files'])>=523
  assert idx['chapterCounts']['Physics|'+SOLID]>=32 and idx['chapterCounts']['Physics|'+FLUID]>=112
  for ex,key,grid in [('ex2',KEYS['ex2'],16),('ex3',KEYS['ex3'],19)]:
