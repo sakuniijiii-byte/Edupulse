@@ -5,6 +5,7 @@ import { practiceBankIndex } from "./generate-practice-bank-index.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
+const pdfLib = path.join(root, "node_modules/pdf-lib/dist/pdf-lib.min.js");
 const excluded = new Set([
   ".git", ".github", ".cache", ".venv", "node_modules", "dist", "android", ".vercel",
   "coverage", "scripts", "source-pdfs", "package.json", "package-lock.json",
@@ -24,6 +25,9 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     { recursive: true, force: true }
   );
 }
+
+// Keep the private-PDF splitter self-hosted: no external CDN or PDF upload endpoint.
+await cp(pdfLib, path.join(output, "pdf-lib.min.js"));
 
 try {
   await stat(path.join(output, "index.html"));

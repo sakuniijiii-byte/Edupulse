@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private PDF splitter · EduPulse</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#ecf3ff;background:#101a2b}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(circle at 20% 5%,#233b5b,#101a2b 65%)}
+main{max-width:640px;margin:0 auto;border:1px solid #3b526f;border-radius:20px;background:#192840;padding:clamp(20px,5vw,36px);box-shadow:0 20px 55px #060e1c80}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a5d1ff;font-weight:750}h1{font-size:clamp(28px,6vw,38px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 15px}p,li{color:#c3d2e7;line-height:1.55}li{margin:6px 0}
+.drop{display:block;border:2px dashed #7896ba;border-radius:14px;padding:25px 18px;text-align:center;cursor:pointer;background:#203550;margin-top:22px}.drop:hover,.drop:focus-within{border-color:#aed5ff;background:#2a4467}.drop input{display:block;width:100%;margin:12px auto 0;max-width:285px;color:#fff}.drop strong{font-size:17px}
+button{width:100%;border:0;border-radius:11px;background:#96ccff;color:#0b213d;font-size:16px;font-weight:800;padding:14px;cursor:pointer;margin:18px 0 8px}button:disabled{opacity:.55;cursor:wait}
+progress{width:100%;height:18px;accent-color:#96ccff}#status{min-height:2em;overflow-wrap:anywhere}#status.error{color:#ffb8b8}#results{margin-top:20px;padding:20px;border:1px solid #498b74;background:#183c37;border-radius:13px}#results[hidden],progress[hidden]{display:none}#results a{color:#b7e4ff;display:block;padding:9px 0;overflow-wrap:anywhere}small{color:#afc1d8;line-height:1.6;display:block;margin-top:20px}code{color:white}a{color:#b7e4ff}
+</style>
+</head>
+<body><main>
+<div class="tag">EduPulse · private browser tool</div>
+<h1>Split a large PDF into chat-sized parts</h1>
+<p>Select a PDF larger than the chat's 10 MB limit. This page splits it at whole-page boundaries into PDFs of <strong>at most 9,000,000 bytes each</strong>. Download the parts, then attach them here in page order so I can extract text or OCR the scanned pages.</p>
+<label class="drop"><strong>Choose a PDF from your device</strong><input id="file" type="file" accept=".pdf,application/pdf"></label>
+<button type="button" id="split" disabled>Split PDF on this device</button>
+<progress id="progress" max="100" value="0" hidden></progress>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="results" hidden aria-live="polite"></section>
+<small>Your PDF never leaves this page: splitting runs in your browser, with no PDF upload to EduPulse or the temporary sandbox. Each downloaded part has its original page range in its filename. Attach all parts (and the manifest if convenient); I will check equations, diagrams and answer keys against rendered pages. A single page larger than 9 MB cannot be split without recompression; if you see that error, tell me its page number. On a phone, very large PDFs may exhaust memory; try a desktop for PDFs above 80 MiB.</small>
+</main>
+<script src="./pdf-lib.min.js"></script>
+<script>
+(() => {
+'use strict';
+const MAX_PART=9_000_000, MAX_INPUT=500*1024*1024;
+const file=document.getElementById('file'), split=document.getElementById('split');
+const progress=document.getElementById('progress'), status=document.getElementById('status'), results=document.getElementById('results');
+let urls=[];
+function clear(){for(const url of urls)URL.revokeObjectURL(url);urls=[];results.replaceChildren();results.hidden=true;}
+function say(message,error=false){status.textContent=message;status.classList.toggle('error',error);}
+function link(name,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type}));urls.push(url);const a=document.createElement('a');a.href=url;a.download=name;a.textContent=`Download ${name}`;results.append(a);}
+function hex(buffer){return [...new Uint8Array(buffer)].map(n=>n.toString(16).padStart(2,'0')).join('');}
+file.addEventListener('change',()=>{clear();split.disabled=!file.files.length;say('');progress.hidden=true;});
+split.addEventListener('click',async()=>{
+ const selected=file.files[0];if(!selected)return;
+ clear();progress.value=0;progress.hidden=false;
+ if(!selected.name.toLowerCase().endsWith('.pdf')||selected.size===0||selected.size>MAX_INPUT){say('Choose a non-empty PDF of at most 500 MiB.',true);return;}
+ if(selected.size>80*1024*1024&&!confirm('Large PDFs can exhaust browser memory, especially on phones. Continue splitting on this device?'))return;
+ split.disabled=true;file.disabled=true;
+ try{
+  if(!window.PDFLib)throw Error('PDF library did not load. Check your connection and reload this page.');
+  say('Reading PDF on this device…');
+  const original=await selected.arrayBuffer();
+  const originalHash=hex(await crypto.subtle.digest('SHA-256',original));
+  const source=await PDFLib.PDFDocument.load(original);
+  const total=source.getPageCount();if(!total)throw Error('This PDF has no pages.');
+  const basename=selected.name.replace(/\.pdf$/i,'').replace(/[^a-z0-9._-]+/gi,'_').slice(0,70)||'document';
+  const manifest={source_filename:selected.name,source_bytes:selected.size,source_sha256:originalHash,source_pages:total,max_part_bytes:MAX_PART,parts:[]};
+  let current=await PDFLib.PDFDocument.create(), first=1, previous=null;
+  async function addPage(doc,index){const [copied]=await doc.copyPages(source,[index]);doc.addPage(copied);return doc.save({useObjectStreams:true});}
+  async function emit(bytes,start,end){
+   const name=`${basename}-part-${String(manifest.parts.length+1).padStart(3,'0')}-pages-${String(start).padStart(4,'0')}-${String(end).padStart(4,'0')}.pdf`;
+   manifest.parts.push({file:name,first_page:start,last_page:end,bytes:bytes.length,sha256:hex(await crypto.subtle.digest('SHA-256',bytes))});
+   link(name,bytes,'application/pdf');
+  }
+  for(let index=0;index<total;index++){
+   say(`Checking page ${index+1} of ${total}…`);
+   let candidate=await addPage(current,index);
+   if(candidate.length>MAX_PART){
+    if(previous===null)throw Error(`Page ${index+1} alone exceeds 9 MB. No parts were made.`);
+    await emit(previous,first,index);current=await PDFLib.PDFDocument.create();first=index+1;
+    candidate=await addPage(current,index);
+    if(candidate.length>MAX_PART)throw Error(`Page ${index+1} alone exceeds 9 MB. No parts were made.`);
+   }
+   previous=candidate;progress.value=Math.round((index+1)/total*100);
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  await emit(previous,first,total);
+  link(`${basename}-parts-manifest.json`,JSON.stringify(manifest,null,2)+'\n','application/json');
+  results.prepend(document.createTextNode(`Ready: ${manifest.parts.length} part(s), ${total} pages. Download each PDF and attach them in order here in chat.`));
+  results.hidden=false;say('Complete. All parts were made on your device; no PDF was sent to a server.');
+ }catch(error){clear();say(`Could not split this PDF: ${error.message}`,true);}
+ finally{split.disabled=false;file.disabled=false;}
+});
+})();
+</script>
+</body></html>
