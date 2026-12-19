@@ -21,10 +21,10 @@ assert audit['source_pdf_page'] == 9 and audit['printed_key_pdf_page'] == 31
 assert audit['verified_printed_keys'] == dict(zip(map(str, range(1,7)), 'aacddc'))
 assert audit['numbered_holds'] == {} and len(audit['published']) == 6
 qs = bank['questions']
-assert [q['no'] for q in qs] == list(range(1,7))
-assert sha(canon(qs)) == audit['batch_questions_sha256']
+assert [q['no'] for q in qs] == list(range(1,13))
+assert sha(canon(qs[:6])) == audit['batch_questions_sha256']
 assert bank['sourceId'] == 'dr-ali' and bank['subject'] == 'Biology' and bank['exercise'] == 'ex1'
-for q, row in zip(qs, audit['published']):
+for q, row in zip(qs[:6], audit['published']):
     n = q['no']
     assert q['id'] == q['qKey'] == row['id'] == f'srfp-dr-ali-v2-q{n:03}'
     assert row['printed_question'] == n and q['a'] == row['printed_key'] == ord('aacddc'[n-1])-96
@@ -36,19 +36,47 @@ for q, row in zip(qs, audit['published']):
     assert q['img'] == ([audit['figure']['ref']] if n == 4 else [])
     assert sha(q['q'].encode()) == row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+second = json.loads((ROOT/'review-data/biology-sexual-reproduction-dr-ali-v2-q7-12.json').read_text())
+assert second['source_pdf'] == source and second['source_sha256'] == audit['source_sha256']
+assert second['source_render_manifest_git_blob_sha'] == audit['source_render_manifest_git_blob_sha']
+assert second['key_render_manifest_git_blob_sha'] == audit['key_render_manifest_git_blob_sha']
+assert second['printed_key_render_sha256'] == audit['printed_key_render_sha256']
+assert second['chapter'] == bank['chapter'] and second['bank_file'] == bank_name
+assert second['source_question_span'] == [7,12] and second['source_pdf_page'] == 10
+assert second['verified_printed_keys'] == dict(zip(map(str,range(7,13)),'cabbdc'))
+assert second['numbered_holds'] == {} and len(second['published']) == 6
+assert sha(canon(qs[6:])) == second['batch_questions_sha256']
+for q,row in zip(qs[6:],second['published']):
+    n=q['no']
+    assert q['id']==q['qKey']==row['id']==f'srfp-dr-ali-v2-q{n:03}'
+    assert row['printed_question']==n and q['a']==row['printed_key']==ord('cabbdc'[n-7])-96
+    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+    assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1'
+    assert q['sourcePdf']==source and q['sourcePage']==row['pdf_page']==10
+    assert q['sourcePages']==[10] and len(q['o'])==4 and all(q['o'])
+    assert q['optionImages']==[[],[],[],[]]
+    assert q['img']==([second['figures'][str(n)]['ref']] if n in (7,8) else [])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for n,box in ((7,[850,270,1590,830]),(8,[980,1005,1940,1430])):
+    f=second['figures'][str(n)]
+    assert f['source_page']==10 and f['source_crop_xyxy']==box
+    raw=(ROOT/'images'/f['ref']).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==f['sha256']
 fig = audit['figure']
 assert fig['printed_question'] == 4 and fig['source_page'] == 9
 assert fig['source_crop_xyxy'] == [700,1310,1800,2220]
 raw = (ROOT / 'images' / fig['ref']).read_bytes()
 assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
-for directory, number, digest in [('volume-2-review-9-20', 9, audit['source_page_render_sha256']),
+for directory, number, digest in [('volume-2-review-9-20', 10, second['source_page_render_sha256']),
+                                  ('volume-2-review-9-20', 9, audit['source_page_render_sha256']),
                                   ('volume-2-review-21-31', 31, audit['printed_key_render_sha256'])]:
     path = ROOT / 'source-pdfs/dr-ali-review' / directory / f'pdf-page-{number:04}.jpg'
     if path.exists():
         assert sha(path.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 203
+assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 209
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 2 Sexual Reproduction Q1–Q6: 6' in report
-print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q6: 6 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
+assert 'Chapter 2 Sexual Reproduction Q1–Q12: 12' in report
+print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q12: 12 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
