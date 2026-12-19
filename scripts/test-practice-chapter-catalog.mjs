@@ -9,9 +9,9 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 451);
+assert.equal(catalog.files.length, 452);
 assert.equal(catalog.chapterCounts['Physics|Ray Optics and Optical Instruments'], 139);
-assert.equal(catalog.chapterCounts['Physics|Semiconductor Electronics'], 46);
+assert.equal(catalog.chapterCounts['Physics|Semiconductor Electronics'], 57);
 assert.equal(Object.keys(catalog.chapterCounts).length, 78);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
