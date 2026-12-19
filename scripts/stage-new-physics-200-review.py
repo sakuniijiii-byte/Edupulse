@@ -1113,7 +1113,7 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==5
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[19,21,23,24]
         external_published+=5
-    for page,expected,holds in [(2,11,[]),(3,10,[13]),(4,5,[26,27,28])]:
+    for page,expected,holds in [(2,11,[]),(3,10,[13]),(4,5,[26,27,28]),(5,6,[33,36])]:
         path=ROOT/f'data/pdf-modern1-ex1-page{page}-source-review.json'
         if path.exists():
             audit=json.loads(path.read_text());manifest=json.loads((ROOT/f'data/pdf-modern1-ex1-page{page}-chapter-manifest.json').read_text())
