@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q101 (except holds).** Sixty-six source-checked Practice cards, **70 numbered holds**, and 139 screening candidates still pending deep review (`66 + 70 + 139 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q117 (except holds).** Seventy-four source-checked Practice cards, **75 numbered holds**, and 126 screening candidates still pending deep review (`74 + 75 + 126 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved sixty-six of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97 and Q101 into new numbered holds: **66 locally published + 70 held + 139 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the sixty-six published cards have completed the subsequent card-level review.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved seventy-four of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115 and Q116 into new numbered holds: **74 locally published + 75 held + 126 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the seventy-four published cards have completed the subsequent card-level review.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -63,6 +63,10 @@ Q75 begins on rendered PDF p.75 and finishes on p.76; Q86 options continue from 
 ## Incremental page-78 publication — Q89–Q101 only
 
 Q89–Q90 figures begin on PDF p.77; Q91–Q101 occupy rendered PDF p.78 (printed p.77, SHA-256 `60e63a6efce400400eea9e9cb5638f1b4968f65d1ca372f3d078797c331b044c`). The Q89–Q101 printed-key cells on PDF p.97 were compared individually. **Q93–Q95 and Q98–Q100** are six source-ordered, text-only cards added to the same bank. The stem/ordered-choice digests and source/key page hashes are in `review-data/biology-animal-kingdom-dr-ali-q89-101.json`. Three new holds: Q91 generalizes cyclostome habitat as exclusively marine, Q97 assigns direct development to all bony fish, and Q101 presumes a swim bladder for all bony fish. Q89–Q90 (figures), Q92 (universal ectoparasitism) and Q96 (hagfish migration) remain held. The thirteen cells are **6 published + 7 held**; Q102–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental pages-79–81 publication — Q102–Q117 only
+
+The rendered PDF pp.79–81 (printed pp.78–80) and the Q102–Q117 printed-key cells on PDF p.97 were checked individually. **Q105–Q107, Q111–Q114 and Q117** are eight source-ordered, image-free cards added to the same bank. Q117's four matching choices continue from PDF p.80 to p.81; both pages and the ordered-option digests are pinned in `review-data/biology-animal-kingdom-dr-ali-q102-117.json`. Five new holds arose: Q102 (dioecy exceptions in bony fish), Q108 (non-universal tympanum), Q109 (non-universal amphibian eyelids/respiratory routes), Q115 (crocodilian heart exception), and Q116 (“poisonous” for venomous snakes). Q103, Q104 and Q110 remain held. The sixteen cells are **8 published + 8 held**; Q118–Q275 remain unapproved. Production deployment is unverified.
 
 ### Numbered holds in the screened range
 
@@ -103,9 +107,14 @@ Q89–Q90 figures begin on PDF p.77; Q91–Q101 occupy rendered PDF p.78 (printe
 | Q97 (PDF 78; key b; **new deep-review hold**) | The matching key groups direct development with all bony fish, despite larval phases in many teleosts. |
 | Q96 (PDF 78; key c) | The stem says both Petromyzon and Myxine migrate from marine to freshwater for spawning; that is not true for hagfish. |
 | Q101 (PDF 78; key d; **new deep-review hold**) | Buoyancy via swim bladder is not universal to all bony fish; the unqualified wording needs review. |
+| Q102 (PDF 79; key d; **new deep-review hold**) | “Both cartilaginous and bony fishes are dioecious” has hermaphroditic bony-fish exceptions, so more than one choice can be false. |
 | Q103 (PDF 79; key a) | Three labeled salamander/turtle/chameleon figures must be preserved for identification. |
 | Q104 (PDF 79; key d) | Choice (a) calls amphibian skin “without scales,” but caecilians can have dermal scales; the single-answer “not characteristic” question needs adjudication. |
+| Q108 (PDF 79; key b; **new deep-review hold**) | A tympanum is not shared by all amphibians and reptiles; snakes lack a typical external tympanum. |
+| Q109 (PDF 79; key c; **new deep-review hold**) | “Only III is wrong” assumes all amphibians have eyelids and the listed respiratory modes; caecilian anatomy and life histories complicate that generalization. |
 | Q110 (PDF 80; key a) | Three labeled vulture/ostrich/platypus figures must be preserved for identification. |
+| Q115 (PDF 80; key a; **new deep-review hold**) | The reptile characteristic list says three-chambered heart without the four-chambered crocodilian exception. |
+| Q116 (PDF 80; key d; **new deep-review hold**) | Cobra, krait and viper are venomous, not “poisonous” in the stem’s biological terminology. |
 | Q118 (PDF 81; key a) | Psittacula/Pavo identification requires the two labeled bird drawings. |
 | Q123 (PDF 81; key a) | “In which group are animals more alike?” compares broad classes without defining a similarity criterion; key selects birds. |
 | Q129 (PDF 81–82; key a) | The A–C bat/whale/kangaroo figures and ordered choices are split across pages. |
@@ -141,4 +150,4 @@ Q89–Q90 figures begin on PDF p.77; Q91–Q101 occupy rendered PDF p.78 (printe
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review remains open for 209 cells** (the thirty-five held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q92, Q96–Q97, Q101 and all Q102–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q101 only; the remaining saved 275-cell transcription is a draft. For Q102–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 201 cells** (the forty-three held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q92, Q96–Q97, Q101–Q104, Q108–Q110, Q115–Q116 and all Q118–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q117 only; the remaining saved 275-cell transcription is a draft. For Q118–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
