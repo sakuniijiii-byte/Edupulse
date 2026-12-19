@@ -91,6 +91,13 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   if (rotPublished.length) assert.deepEqual(Array.from(rotPublished, q => q.id).sort(),
     ['z01','z02','z03','z04','z05','z06','z07','z08','z09','z10'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04','z05'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex2${part}.json`))).questions.map(q => q.id))).concat(['z01','z02'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex3${part}.json`))).questions.map(q => q.id))).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const modernRaw = await vm.runInContext('loadRawBySlug("physics-dual-nature-of-radiation-and-matter")', context);
+  const modernCards = vm.runInContext('normalizeQuestions', context)(modernRaw, 'Physics', 'Dual Nature of Radiation and Matter');
+  const modernPublished = modernCards.filter(q => q.source === 'allen-pdf-modern1');
+  assert.equal(modernPublished.length, mode === 'site' || mode === 'complete' ? 26 : 0);
+  if (modernPublished.length) assert.deepEqual(Array.from(modernPublished, q => q.id).sort(),
+    ['z01','z02','z03'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex1${part}.json`))).questions.map(q => q.id)).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
     assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');
