@@ -25,7 +25,7 @@ def ranges(numbers):
     return [f'{start}-{end}' if start != end else str(start) for start, end in result]
 
 
-def inspect(pdf_path, output, sample_ocr):
+def inspect(pdf_path, output, sample_ocr, full_ocr):
     with pdf_path.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     label = pdf_path.stem.replace(' ', '_')
@@ -49,15 +49,17 @@ def inspect(pdf_path, output, sample_ocr):
               'pages_without_embedded_text': len(missing),
               'pages_requiring_ocr_ranges': ranges(missing),
               'embedded_text_file': output_file.name}
-    if missing and sample_ocr:
-        selected = missing[:2]
-        ocr_out = output / f'{label}.ocr-sample'
+    if missing and (sample_ocr or full_ocr):
+        selected = missing if full_ocr else missing[:2]
+        kind = 'full' if full_ocr else 'sample'
+        ocr_out = output / f'{label}.ocr-{kind}'
+        spec = 'all' if len(selected) == pages else ','.join(ranges(selected))
         command = [sys.executable, str(Path(__file__).with_name('ocr-scanned-pdf.py')),
-                   str(pdf_path), '--pages', ','.join(map(str, selected)),
+                   str(pdf_path), '--pages', spec,
                    '--columns', '2', '--dpi', '200', '--output-dir', str(ocr_out)]
-        subprocess.run(command, check=True, timeout=360)
-        record['ocr_sample_pages'] = selected
-        record['ocr_sample_text_file'] = str(ocr_out.relative_to(output) / 'document.txt')
+        subprocess.run(command, check=True, timeout=10800 if full_ocr else 360)
+        record[f'ocr_{kind}_pages'] = len(selected) if full_ocr else selected
+        record[f'ocr_{kind}_text_file'] = str(ocr_out.relative_to(output) / 'document.txt')
     return record
 
 
@@ -66,13 +68,16 @@ def main():
     parser.add_argument('pdfs', nargs='+', type=Path)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--no-ocr-sample', action='store_true')
+    parser.add_argument('--full-ocr-missing', action='store_true',
+                        help='OCR every page without an embedded text layer (unreviewed draft)')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     report = {'status': 'unreviewed extraction draft',
               'note': 'Text extraction/OCR can lose two-column order, equations, figures, and keys. Compare with rendered PDF pages.',
               'files': []}
     for pdf in args.pdfs:
-        report['files'].append(inspect(pdf, args.output_dir, not args.no_ocr_sample))
+        report['files'].append(inspect(pdf, args.output_dir, not args.no_ocr_sample,
+                                       args.full_ocr_missing))
     (args.output_dir / 'report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Append an unreviewed PDF page-count report to its published GitHub release notes.
 
-Only metadata is posted; full extracted text stays in a short-lived Actions artifact.
+Only metadata and Git blob fingerprints are posted in the notes. The unreviewed
+text is in an Actions artifact and unreferenced Git blobs, not Practice cards.
 """
 import argparse
 import json
@@ -47,8 +48,9 @@ def main():
         short['files'][-1]['pages_requiring_ocr_ranges'] = item['pages_requiring_ocr_ranges'][:30]
         short['files'][-1]['range_list_truncated'] = len(item['pages_requiring_ocr_ranges']) > 30
     section = ('\n\n' + START + '\n### Unreviewed PDF extraction report\n'
-               'Full text and OCR sample are in the GitHub Actions artifact for this run, '
-               'not published as Practice cards.\n\n```json\n'
+               'The unreviewed text/OCR samples are also available as public Git blobs by SHA '
+               '(because the source release is public); they are not Practice cards. '
+               'A short-lived Actions artifact contains the same drafts.\n\n```json\n'
                + json.dumps(short, indent=2) + '\n```\n' + END)
     github(f'releases/{release["id"]}', 'PATCH', {'body': previous.rstrip() + section})
     print('Posted page-count/text-layer report to release notes (no full text published).')

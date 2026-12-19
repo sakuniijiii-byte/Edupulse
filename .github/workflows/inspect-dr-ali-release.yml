@@ -9,7 +9,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,12 +27,16 @@ jobs:
           printf '%s\n' \
             'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd  DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf' \
             '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a  DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf' | sha256sum -c
-      - name: Extract all embedded text and sample image-only pages with offline OCR
+      - name: Extract embedded text and OCR every image-only page (draft only)
         run: |
           python scripts/inspect-release-pdfs.py \
             "$RUNNER_TEMP/dr-ali-input/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
             "$RUNNER_TEMP/dr-ali-input/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
-            --output-dir "$RUNNER_TEMP/dr-ali-output"
+            --output-dir "$RUNNER_TEMP/dr-ali-output" --full-ocr-missing
+      - name: Make text drafts accessible through GitHub's JSON blob API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/upload-release-extraction-blobs.py "$RUNNER_TEMP/dr-ali-output"
       - name: Upload unreviewed extraction draft (no source PDFs)
         uses: actions/upload-artifact@v4
         with:
