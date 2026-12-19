@@ -10,6 +10,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -94,11 +95,14 @@ def main():
             release = github('releases/tags/' + args.release_tag, method='GET')
             if release['draft']:
                 parser.error('release must be public before adding public source renders')
-            marker = '<!-- DR_ALI_REVIEW_PAGE_RENDER -->'
-            body = (release.get('body') or '').split(marker, 1)[0].rstrip()
-            body += (f'\n\n{marker}\nManual source review images for PDF pages '
-                     f'{args.start}–{args.end}: Git blob manifest `{digest}`. '
-                     'Source pages are not Practice cards.')
+            # Each volume/range has its own marker, so later review batches do
+            # not erase the earlier Animal Kingdom manifest or other ranges.
+            marker = f'<!-- DR_ALI_REVIEW_PAGE_RENDER_{source_sha[:12]}_{args.start}_{args.end} -->'
+            line = (f'{marker} {args.pdf.name} pages {args.start}–{args.end}: '
+                    f'Git blob manifest `{digest}`. Source pages are not Practice cards.')
+            body = (release.get('body') or '').rstrip()
+            body = (re.sub(re.escape(marker) + r'[^\n]*', line, body)
+                    if marker in body else body + '\n\n' + line)
             github(f'releases/{release["id"]}',
                    json.dumps({'body': body}).encode('utf-8'), method='PATCH')
     print(f'Wrote page-order manifest to {path}')

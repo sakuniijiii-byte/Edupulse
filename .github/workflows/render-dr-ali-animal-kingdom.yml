@@ -45,7 +45,7 @@ jobs:
           python scripts/render-release-review-pages.py \
             "$RUNNER_TEMP/dr-ali-source/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
             --start 98 --end 120 --dpi 144 --quality 78 \
-            --output-dir "$RUNNER_TEMP/dr-ali-morphology" --upload
+            --output-dir "$RUNNER_TEMP/dr-ali-morphology" --upload --release-tag Dr.ali
       - uses: actions/upload-artifact@v4
         with:
           name: dr-ali-volume-1-morphology-review-pages-98-120
@@ -63,7 +63,7 @@ jobs:
           python scripts/render-release-review-pages.py \
             "$RUNNER_TEMP/dr-ali-source/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
             --start 1 --end 8 --dpi 144 --quality 78 \
-            --output-dir "$RUNNER_TEMP/dr-ali-volume2-reproduction" --upload
+            --output-dir "$RUNNER_TEMP/dr-ali-volume2-reproduction" --upload --release-tag Dr.ali
       - uses: actions/upload-artifact@v4
         with:
           name: dr-ali-volume-2-reproduction-review-pages-1-8
