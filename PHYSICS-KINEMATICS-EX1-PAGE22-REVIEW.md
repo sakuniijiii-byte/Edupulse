@@ -1,0 +1,5 @@
+# Kinematics Exercise I — PDF p.22 (printed p.152)
+
+The final three questions Q205–207 appear immediately above the printed Exercise I answer grid. Rendered question options and the grid’s final row agree on keys **1, 3, 1**. Three Motion in a Plane cards locally published; no new figures or holds. Individual science checks and pinned card digests are in `data/pdf-kinematics-ex1-page22-source-review.json` and `scripts/test-kinematics-ex1-page22-published.py`. This completes the page-by-page source review through Exercise I’s 207th question but **does not** resolve four earlier unnumbered-disposition cells (Q21/Q38/Q40/Q41), or prove public-production deployment.
+
+Q205’s shortest time directs all 4 mph of boat speed across the 4-mile river, taking 1 h; downstream drift is allowed. Q206 gives 2 km upstream at 2 km/h and 2 km downstream at 6 km/h, totaling 80 min; the river width is irrelevant to that out-and-back trip. Q207’s B-relative-to-A velocity subtracts northward 5 km/min from eastward 5 km/min, producing 5√2 km/min south-east.
