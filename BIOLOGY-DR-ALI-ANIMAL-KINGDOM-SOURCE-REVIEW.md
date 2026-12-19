@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q51 (except holds).** Forty source-checked Practice cards, **59 numbered holds**, and 176 screening candidates still pending deep review (`40 + 59 + 176 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q63 (except holds).** Forty-six source-checked Practice cards, **62 numbered holds**, and 167 screening candidates still pending deep review (`46 + 62 + 167 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved forty of those candidates into the published bank and Q2, Q12, Q18, Q23 and Q33 into new numbered holds: **40 locally published + 59 held + 176 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the forty published cards have completed the subsequent card-level review.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved forty-six of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59 and Q62 into new numbered holds: **46 locally published + 62 held + 167 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the forty-six published cards have completed the subsequent card-level review.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -46,7 +46,11 @@ The rendered PDF p.72 (printed p.71, SHA-256 `2cc4d7fb41d01e2af7ead44ffdc1e7a128
 
 ## Incremental pages-73–74 publication — Q40–Q51 only
 
-The rendered PDF pp.73–74 (printed pp.72–73; SHA-256 `d5ded622f451d85851520cf7d329734d9bd8aec3f94c7c40a84e0f0cac431309` / `080b8508c3c4686f14f6f8ba81a9c79f232d73e4f5a2142fe8795d5fe7b1f0eb`) and the printed Q40–Q51 grid cells on PDF p.97 were compared in order. **Q40–Q42, Q44–Q45 and Q47–Q51** are ten source-checked, image-free cards appended to the same Dr. Ali bank. Q51's options (c) and (d) continue onto PDF p.74; both pages are pinned in `review-data/biology-animal-kingdom-dr-ali-q40-51.json` together with individual stem/choice digests. Q43 (source typo) and Q46 (two synonymous figure-matching answers) remain held; the twelve cells are **10 published + 2 held**. Q39 is separately held for its split-page figure. Q52–Q275 remain unpublished. Production deployment of this fifth batch is unverified.
+The rendered PDF pp.73–74 (printed pp.72–73; SHA-256 `d5ded622f451d85851520cf7d329734d9bd8aec3f94c7c40a84e0f0cac431309` / `080b8508c3c4686f14f6f8ba81a9c79f232d73e4f5a2142fe8795d5fe7b1f0eb`) and the printed Q40–Q51 grid cells on PDF p.97 were compared in order. **Q40–Q42, Q44–Q45 and Q47–Q51** are ten source-checked, image-free cards appended to the same Dr. Ali bank. Q51's options (c) and (d) continue onto PDF p.74; both pages are pinned in `review-data/biology-animal-kingdom-dr-ali-q40-51.json` together with individual stem/choice digests. Q43 (source typo) and Q46 (two synonymous figure-matching answers) remain held; the twelve cells are **10 published + 2 held**. Q39 is separately held for its split-page figure. Production deployment of this fifth batch is unverified.
+
+## Incremental page-74 publication — Q52–Q63 only
+
+The rendered PDF p.74 (printed p.73, SHA-256 `080b8508c3c4686f14f6f8ba81a9c79f232d73e4f5a2142fe8795d5fe7b1f0eb`) and Q52–Q63 printed-key cells on PDF p.97 were checked. **Q52–Q54, Q56, Q58 and Q61** are six text-only, source-ordered cards added to the same bank; the source page, key page and individual question/choice digests are pinned in `review-data/biology-animal-kingdom-dr-ali-q52-63.json`. Three new holds arose: Q55 (arthropod excretion varies by group), Q59 (not all molluscs have a radula), and Q62 (not all molluscs bear mantle-cavity gills). The earlier Q57, Q60 and Q63 holds remain. Thus **6 published + 6 held = 12 source cells**. Q64–Q275 remain unpublished. Production deployment is unverified.
 
 ### Numbered holds in the screened range
 
@@ -63,8 +67,11 @@ The rendered PDF pp.73–74 (printed pp.72–73; SHA-256 `d5ded622f451d85851520c
 | Q39 (PDF 72–73; key d) | Six figure labels A–F and the four matching options are split across pages. |
 | Q43 (PDF 73; key d) | Choice (a) actually prints “closed circular system,” not *circulatory* system; do not silently correct a choice in an “all” answer. |
 | Q46 (PDF 73; key a) | In the figure-matching choices, (a) calls D “Pila” and (c) calls the same animal “Snail”; both are substantively correct. |
+| Q55 (PDF 74; key c; **new deep-review hold**) | Arthropod excretion is not universally via Malpighian tubules: crustaceans and other groups have different excretory organs. |
 | Q57 (PDF 74; key a) | Balanoglossus identification requires its source diagram. |
+| Q59 (PDF 74; key d; **new deep-review hold**) | A radula is not universal in molluscs; bivalves lack one. Unqualified mouth/radula stem needs review. |
 | Q60 (PDF 74; key d) | “All of the above” includes molluscs being shelled without exceptions; some molluscs lack an external shell. |
+| Q62 (PDF 74; key a; **new deep-review hold**) | A mantle cavity may become a lung in terrestrial gastropods; gills are not universal. |
 | Q63 (PDF 74; key c) | The first **two** source options are both printed as “(b)”; the third is “(c).” Preserve the ordered choices and decide how to represent the duplicated labels. |
 | Q66 (PDF 75; key d) | “All” false fish includes Myxine/hagfish, conventionally a jawless fish; needs scientific adjudication. |
 | Q67 (PDF 75; key d) | “None” of the generalized mollusc statements is false, despite exceptions to indirect development and head tentacles; adjudicate. |
@@ -114,4 +121,4 @@ The rendered PDF pp.73–74 (printed pp.72–73; SHA-256 `d5ded622f451d85851520c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review remains open for 235 cells** (the eleven held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46 and all Q52–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q51 only; the remaining saved 275-cell transcription is a draft. For Q52–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 229 cells** (the seventeen held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63 and all Q64–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q63 only; the remaining saved 275-cell transcription is a draft. For Q64–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
