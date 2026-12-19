@@ -97,6 +97,16 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   assert.equal(modernPublished.length, mode === 'site' || mode === 'complete' ? 116 : 0);
   if (modernPublished.length) assert.deepEqual(Array.from(modernPublished, q => q.id).sort(),
     ['z01','z02','z03','z04','z05','z06','z07','z08'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex2${part}.json`))).questions.map(q => q.id))).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex3${part}.json`))).questions.map(q => q.id))).sort());
+  for (const [chapter, count, files] of [
+    ['Mechanical Properties of Solids', 21, ['physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z01.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z02.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z03.json']],
+    ['Mechanical Properties of Fluids', 7, ['physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z01.json']]
+  ]) {
+    const slug = `physics-${chapter.toLowerCase().replaceAll(' ', '-')}`;
+    const raw = await vm.runInContext(`loadRawBySlug(\"${slug}\")`, context);
+    const cards = vm.runInContext('normalizeQuestions', context)(raw, 'Physics', chapter).filter(q => q.source === 'allen-pdf-properties');
+    assert.equal(cards.length, mode === 'site' || mode === 'complete' ? count : 0);
+    if (cards.length) assert.deepEqual(Array.from(cards, q => q.id).sort(), files.flatMap(file => JSON.parse(fs.readFileSync(path.join(root, 'data', file))).questions.map(q => q.id)).sort());
+  }
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
