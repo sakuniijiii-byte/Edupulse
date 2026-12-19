@@ -80,9 +80,9 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const semiRaw = await vm.runInContext('loadRawBySlug("physics-semiconductor-electronics")', context);
   const semiCards = vm.runInContext('normalizeQuestions', context)(semiRaw, 'Physics', 'Semiconductor Electronics');
   const semiPublished = semiCards.filter(q => q.source === 'allen-pdf-semiconductor');
-  assert.equal(semiPublished.length, mode === 'site' || mode === 'complete' ? 17 : 0);
+  assert.equal(semiPublished.length, mode === 'site' || mode === 'complete' ? 25 : 0);
   if (semiPublished.length) assert.deepEqual(Array.from(semiPublished, q => q.id).sort(),
-    ['z01', 'z02'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex1${part}.json`))).questions.map(q => q.id)).sort());
+    ['z01', 'z02', 'z03'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex1${part}.json`))).questions.map(q => q.id)).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
