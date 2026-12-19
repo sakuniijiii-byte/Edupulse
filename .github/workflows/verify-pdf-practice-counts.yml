@@ -48,6 +48,16 @@ on:
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
       - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/test-kinematics-ex1-page10-published.py
+      - scripts/test-kinematics-ex1-page11-published.py
+      - scripts/test-kinematics-ex1-page12-published.py
+      - scripts/test-kinematics-ex1-page13-published.py
+      - scripts/test-kinematics-ex1-page14-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page14.py
+      - scripts/publish-reviewed-kinematics-ex1-page13.py
+      - scripts/publish-reviewed-kinematics-ex1-page12.py
+      - scripts/publish-reviewed-kinematics-ex1-page11.py
+      - scripts/publish-reviewed-kinematics-ex1-page10.py
       - scripts/publish-reviewed-kinematics-ex1-page9.py
       - scripts/test-kinematics-ex3-page28-published.py
       - scripts/test-kinematics-ex3-page29-published.py
@@ -573,6 +583,16 @@ on:
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
       - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/test-kinematics-ex1-page10-published.py
+      - scripts/test-kinematics-ex1-page11-published.py
+      - scripts/test-kinematics-ex1-page12-published.py
+      - scripts/test-kinematics-ex1-page13-published.py
+      - scripts/test-kinematics-ex1-page14-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page14.py
+      - scripts/publish-reviewed-kinematics-ex1-page13.py
+      - scripts/publish-reviewed-kinematics-ex1-page12.py
+      - scripts/publish-reviewed-kinematics-ex1-page11.py
+      - scripts/publish-reviewed-kinematics-ex1-page10.py
       - scripts/publish-reviewed-kinematics-ex1-page9.py
       - scripts/test-kinematics-ex3-page28-published.py
       - scripts/test-kinematics-ex3-page29-published.py
@@ -1286,6 +1306,16 @@ jobs:
           python3 scripts/test-properties-ex2-ex3-published.py
       - name: Guard Kinematics Exercise I PDF p.9 source options and disputed Q82
         run: python3 scripts/test-kinematics-ex1-page9-published.py
+      - name: Guard Kinematics Exercise I PDF p.10 graphs and rocket sequence
+        run: python3 scripts/test-kinematics-ex1-page10-published.py
+      - name: Guard Kinematics Exercise I PDF p.11 bounce graphs and held Q101
+        run: python3 scripts/test-kinematics-ex1-page11-published.py
+      - name: Guard Kinematics Exercise I PDF p.12 graph options and multiple-answer hold
+        run: python3 scripts/test-kinematics-ex1-page12-published.py
+      - name: Guard Kinematics Exercise I PDF p.13 mixed chapters and source graphs
+        run: python3 scripts/test-kinematics-ex1-page13-published.py
+      - name: Guard Kinematics Exercise I PDF p.14 projectile answers and contradictory Q123
+        run: python3 scripts/test-kinematics-ex1-page14-published.py
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done

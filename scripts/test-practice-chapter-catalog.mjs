@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 524);
+assert.equal(catalog.files.length, 530);
 assert.equal(catalog.chapterCounts['Physics|Ray Optics and Optical Instruments'], 139);
 assert.equal(catalog.chapterCounts['Physics|Semiconductor Electronics'], 119);
 assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
@@ -38,8 +38,8 @@ assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 123);
 assert.equal(catalog.chapterCounts['Biology|Biodiversity and Conservation'], 89);
 assert.equal(catalog.chapterCounts['Physics|Atoms'], 42);
 assert.equal(catalog.chapterCounts['Physics|Nuclei'], 82);
-assert.equal(catalog.chapterCounts['Physics|Motion in a Plane'], 123);
-assert.equal(catalog.chapterCounts['Physics|Motion in a Straight Line'], 102);
+assert.equal(catalog.chapterCounts['Physics|Motion in a Plane'], 137);
+assert.equal(catalog.chapterCounts['Physics|Motion in a Straight Line'], 124);
 assert.equal(catalog.chapterCounts['Physics|Oscillations'], 137);
 assert.equal(catalog.chapterCounts['Physics|Waves'], 146);
 assert.equal(catalog.chapterCounts['Physics|Electric Charges and Fields'], 80);
@@ -87,4 +87,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 78 chapter counts including Physics Gravitation 130, Atoms 42, Nuclei 82, Motion in a Plane 123, Motion in a Straight Line 102, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 78 chapter counts including Physics Gravitation 130, Atoms 42, Nuclei 82, Motion in a Plane 137, Motion in a Straight Line 124, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

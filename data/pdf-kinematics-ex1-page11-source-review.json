@@ -1,0 +1,122 @@
+{
+  "status": "LOCALLY PUBLISHED KINEMATICS EXERCISE I PDF P.11; PRODUCTION UNVERIFIED",
+  "source_pdf": "EXERCISE - KINEMATICS (1).pdf",
+  "source_sha256": "889adb94f512b1f90725e849b2292e95be7505c5a18a5afcf04a255a2f753b93",
+  "source_question_pdf_pages": [
+    11
+  ],
+  "printed_key_pdf_page": 22,
+  "questions": [
+    {
+      "id": "physics-kinematics-pdf-ex1-q100",
+      "printed_number": 100,
+      "pdf_page": 11,
+      "publisher_code": "KN0097",
+      "printed_key": 4,
+      "chapter": "Motion in a Straight Line",
+      "stem_sha256": "8cad49f108d9ca87a881fa640236ee88dd469ec98ab7f6120bddc26c97fdbd14",
+      "ordered_choice_sha256": [
+        "3934c9109c56dc515266318ef4758261b139126c3fffaee2256c8f86a4749066",
+        "b207931d2b4b3530667f6446fb5c463a0884a312159054c96f1d944f7de0a0fe",
+        "cdcf417d45bfc21ebc775f9f449b20fbb6ebc44a9b2f5982c695a57809cb4184",
+        "6f49cce3159f6bf904c4ab978e163d7c6e722dcfa8e0542e02a3bccd675bc7ed"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-kinematics-ex1-q95-rocket.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Velocity is positive along OA and AB (ascent), zero at B, and negative along BC (descent)."
+    },
+    {
+      "id": "physics-kinematics-pdf-ex1-q102",
+      "printed_number": 102,
+      "pdf_page": 11,
+      "publisher_code": "KN0099",
+      "printed_key": 3,
+      "chapter": "Motion in a Straight Line",
+      "stem_sha256": "387c3a7aa09bdc3b6205049327556de80b73b68156eb8c72b8044cb059c5b4de",
+      "ordered_choice_sha256": [
+        "ca57bde3bc2dbbc80cb0220a73b73f54ad24653fc39b37848b3d00f6b026bd11",
+        "3e28febca50572ddabe6873a57627895b2f0f300e5b75840bc675931e7abc560",
+        "37120bd07ab8db9916c4f706f9c11fadf08e8335cdc9a6e6ecaee4a520bfc500",
+        "91abe16e1839831275ed968252821fd79efd4fe2ad243a38fbf78bd5ef211fef"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-kinematics-ex1-q102-opt1.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q102-opt2.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q102-opt3.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q102-opt4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Between impacts downward-positive velocity grows linearly under gravity. Each elastic collision instantly reverses velocity from positive to negative; source graph 3 has these jumps."
+    },
+    {
+      "id": "physics-kinematics-pdf-ex1-q103",
+      "printed_number": 103,
+      "pdf_page": 11,
+      "publisher_code": "KN0100",
+      "printed_key": 2,
+      "chapter": "Motion in a Straight Line",
+      "stem_sha256": "9f68a9fcb5b7daa5e025298871c26108a68056b8cd89cc827ef5797700505139",
+      "ordered_choice_sha256": [
+        "ca57bde3bc2dbbc80cb0220a73b73f54ad24653fc39b37848b3d00f6b026bd11",
+        "3e28febca50572ddabe6873a57627895b2f0f300e5b75840bc675931e7abc560",
+        "37120bd07ab8db9916c4f706f9c11fadf08e8335cdc9a6e6ecaee4a520bfc500",
+        "91abe16e1839831275ed968252821fd79efd4fe2ad243a38fbf78bd5ef211fef"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-kinematics-ex1-q103-opt1.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q103-opt2.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q103-opt3.png"
+        ],
+        [
+          "pdf-figures/physics-kinematics-ex1-q103-opt4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "v²=2as implies v=√(2as), rising from zero with decreasing slope; source graph 2 is concave down."
+    }
+  ],
+  "held_source_questions": {
+    "101": {
+      "pdf_page": 11,
+      "publisher_code": "KN0098",
+      "printed_key": 1,
+      "chapter": "Motion in a Straight Line",
+      "reason": "The printed acceleration graph is +3 m/s² in the first two seconds and −3 m/s² in the next two. Keyed graph 1 starts at zero velocity, but the source never specifies initial velocity; all vertically shifted v–t curves share that acceleration. Hold missing initial condition."
+    }
+  },
+  "transcription_digest": "90e5c4b4179bfd63de6f8f65b457e88a99edeb8e29ec77338ed89f944525d6fb",
+  "figure_sha256": {
+    "q102-opt1": "d7339a6c980976b5b5dabbe8352914de52cb1f03a5ca8bcb34b87dd94f2b77e5",
+    "q102-opt2": "4a26bffff17eea209861dcf6c2145007b9628f82b2e3017e13266e9565e56484",
+    "q102-opt3": "2f1655caee60631a3fc7ce9925b0ec252fcc11e189bff791ce1441a06f726eab",
+    "q102-opt4": "b17e601e90fbbefa81299407b0b28363d826419eaf8250c49f6a3da3795a2d42",
+    "q103-opt1": "5c8a35dfc39acb5bfff62d053c510243f4fa7369659020a527e5e5856262c5a0",
+    "q103-opt2": "306a9b1800a389259e688072ccc0cba404bb96ed89bcf16bedf11f6af60bf1c8",
+    "q103-opt3": "64364d60ea690d266c219e169147663ae4f029707362ff9fd99f58a64498cad3",
+    "q103-opt4": "c7ab380fe3f7738fcdd4576631fdcbb52753f47a1d9d71ff7810eb3c7ecfa3b2"
+  },
+  "production_verified": false
+}

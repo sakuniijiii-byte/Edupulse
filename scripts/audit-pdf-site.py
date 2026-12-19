@@ -173,6 +173,11 @@ def audit(base_url=None):
                                           ('kinematics-ex1-page7', 1, 0),
                                           ('kinematics-ex1-page8', 2, 0),
                                           ('kinematics-ex1-page9', 1, 6),
+                                          ('kinematics-ex1-page10', 1, 8),
+                                          ('kinematics-ex1-page11', 1, 9),
+                                          ('kinematics-ex1-page12', 1, 11),
+                                          ('kinematics-ex1-page13', 2, 9),
+                                          ('kinematics-ex1-page14', 1, 1),
                                           ('kinematics-ex3-page28', 2, 2),
                                           ('kinematics-ex3-page29', 2, 0),
                                           ('kinematics-ex3-page30', 2, 0),
@@ -415,7 +420,7 @@ def audit(base_url=None):
             # A source-reviewed held question can retain a provenance crop without
             # attaching the disputed question to a published Practice card.
             manifest = json.loads(path.read_text())
-            if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page')):
+            if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page', 'kinematics-ex1-page14')):
                 ledger = json.loads((DATA / manifest['source_review_file'].removeprefix('data/')).read_text())
                 for name, ref in manifest.get('figure_files', {}).items():
                     assert hashlib.sha256((IMAGES / ref).read_bytes()).hexdigest() == ledger['figure_sha256'][name]
@@ -424,7 +429,7 @@ def audit(base_url=None):
                 for filename in sorted(banks):
                     verify_served_asset(base_url, DATA / filename)
                     totals['served_assets_checked'] += 1
-                for ref in sorted(images | (set(manifest['figure_files'].values()) if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page')) else set())):
+                for ref in sorted(images | (set(manifest['figure_files'].values()) if chapter.startswith(('current-electricity-ex1-page', 'current-electricity-ex2-page', 'kinematics-ex1-page14')) else set())):
                     verify_served_asset(base_url, IMAGES / ref)
                     totals['served_assets_checked'] += 1
             reviewed_banks.update(banks)
