@@ -51,7 +51,7 @@ def main():
   review.append({'id':ident,'printed_number':n,'pdf_page':2,'publisher_code':CODES[n-1],'printed_key':answer,
    'chapter':CH,'stem_sha256':sha(stem.encode()),'ordered_choice_sha256':[sha(c.encode()) for c in choices],
    'stem_figures':imgs,'ordered_option_figures':optfigs, 'transcribed_from_rendered_print':True,'scientific_answer_check':reason})
- bank={'sourceId':'allen-pdf-ray-optics','sourceLabel':'ALLEN PDF · Semiconductor Electronics (Exercise I partial)','exercise':'ex1',
+ bank={'sourceId':'allen-pdf-semiconductor','sourceLabel':'ALLEN PDF · Semiconductor Electronics (Exercise I partial)','exercise':'ex1',
   'exerciseLabel':'Exercise 1 (partial)','chapter':CH,'subject':'Physics','sourcePdf':PDF,'questions':questions}
  audit={'status':'LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE I PDF P.2; PRODUCTION UNVERIFIED','source_pdf':PDF,
   'source_sha256':digest,'source_question_pdf_pages':[2],'printed_key_pdf_page':9,'questions':review,

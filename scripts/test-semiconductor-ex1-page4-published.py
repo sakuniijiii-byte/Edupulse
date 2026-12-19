@@ -20,7 +20,7 @@ def main():
  assert manifest['bank_files']==[BANK] and manifest['chapter_bank_files']=={CH:BANK}
  assert manifest['held_questions']==[22,25,27] and set(review['held_source_questions'])=={'22','25','27'} and [review['held_source_questions'][str(n)]['printed_key'] for n in (22,25,27)]==[1,2,3]
  assert len(idx['files'])>=449 and idx['files'].count(BANK)==1 and idx['chapterCounts']['Physics|'+CH]>=25
- assert bank['chapter']==CH and bank['sourcePdf']==PDF and bank['exercise']=='ex1'
+ assert bank['chapter']==CH and bank['sourcePdf']==PDF and bank['exercise']=='ex1' and bank['sourceId']=='allen-pdf-semiconductor'
  questions=bank['questions'];rows=review['questions'];assert len(questions)==len(rows)==manifest['new_questions']==8 and manifest['new_ordered_choices']==32
  assert [q['no'] for q in questions]==[23,24,26,28,29,30,31,32]
  assert review['transcription_digest']==EXPECTED_DIGEST==sha(json.dumps(questions,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())
