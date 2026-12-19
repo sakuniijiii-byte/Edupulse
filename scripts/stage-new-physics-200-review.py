@@ -1197,6 +1197,13 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==3
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[]
         external_published+=3
+    for label,expected in [('final-disputed-codes',2),('q11-field-graphs',1)]:
+        path=ROOT/f'data/pdf-gravitation-ex1-{label}-source-review.json'
+        if path.exists():
+            audit=json.loads(path.read_text());manifest=json.loads((ROOT/f'data/pdf-gravitation-ex1-{label}-chapter-manifest.json').read_text())
+            assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==expected
+            assert audit['held_source_questions']=={} and manifest['held_questions']==[]
+            external_published+=expected
     for page,expected,holds in [(2,9,[5]),(3,11,[12,13,18]),(4,8,[]),(5,10,[39,41,42]),(6,9,[50,55,56]),(7,10,[60,64]),(8,12,[71]),(9,8,[84,90,93,94,95]),(10,9,[100,102]),(11,1,[108])]:
         path=ROOT/f'data/pdf-properties-ex1-page{page}-source-review.json'
         if path.exists():

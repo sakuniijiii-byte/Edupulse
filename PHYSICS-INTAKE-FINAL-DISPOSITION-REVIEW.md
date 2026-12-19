@@ -1,0 +1,17 @@
+# Final local reconciliation of the new Physics PDF intake
+
+The previously unresolved **14** source cells were rechecked against rendered pages and their printed answer grids. **Three** Gravitation Exercise I cells were independently answerable and are now locally published; **eleven** remain individually numbered holds. This closes the *repository-local disposition ledger* for 2,857 nonduplicate cells without inventing answers. Public production remains unverified.
+
+## Source-reviewed releases
+
+- **Gravitation I Q11 (PDF p.3, key on p.13):** the stem prints field **vector** intensity I⃗ versus increasing outward radius r for a uniform solid sphere. Its radial component is **−GMr/R³** inside and **−GM/r²** outside. Ordered printed option **1** is the linear negative segment followed by a negative tail tending to zero; positive option 4 is a *magnitude* graph instead. Four source option crops preserve the printed alternatives. See `data/pdf-gravitation-ex1-q11-field-graphs-source-review.json` and its pinned test.
+- **Gravitation I Q94–95 (PDF p.12, grid on p.13):** printed numbers and keys **2, 4** were visually verified. Q94's sub-escape missile has **negative** total energy; Q95's circular-satellite potential energy is **2E₀**, including its negative sign. The anomalous printed labels **GR0041** and **GR0047** are each unique in the source PDF but out of expected numeric sequence; the cards retain these labels instead of inferring GR0094/GR0095. See `data/pdf-gravitation-ex1-final-disputed-codes-source-review.json` and its pinned test.
+
+## Numbered holds — not Practice cards
+
+- **Kinematics I Q21:** “always” does not define displacement/distance at zero distance (0/0). **Q38:** printed *speed* lacks the absolute value of dx/dt. **Q40:** integrated acceleration gives **15 m/s** (option 1), versus keyed **5 m/s** (3). **Q41:** arbitrary constants can invalidate keyed option 3 (r=−1), while option 4 with exponent r=2 can also yield finite constant acceleration.
+- **Gravitation I Q1:** keyed “rotational motion” is not orbital revolution. **Q12:** the keyed net-force/weight curve C never reaches zero at the Earth–Mars balance point; D dips negative and returns positive and cannot represent nonnegative weight magnitude. **Q86:** the stated 1.4 h multiplied by 4^(3/2) is exactly **11.2 h**, not the keyed **8√2 h**; an unstated rounding convention would be needed. **Q88:** signed K/U is **−1/2**, versus keyed **+1/2** for K/|U|.
+- **Gravitation II Q11:** “gravitational free space” does not specify the astronauts’ mutual force or relative initial motion; keyed constant separation is not assured. **Q25:** first subsequent star/planet collinearity occurs after **4T/7**; keyed **8T** is not the minimum.
+- **Work/Energy I Q52:** the equilibrium energy of A/r¹²−B/r⁶ is **−B²/(4A)**; the keyed option prints the positive value and no option matches.
+
+Four source-specific hold ledgers pin the printed number, PDF question page, publisher code, printed grid key, source SHA-256 and scientific reason for each. `scripts/test-new-physics-source-disposition.py` independently reconciles every source/exercise/number identity from the intake against unique published banks or uniquely numbered hold ledgers: **2,606 cards + 251 holds = 2,857 nonduplicate cells**, with no overlaps and no gap. Historical broader “future-page held” records and the separate **200 unapproved rapid draft cells** are not counted as approved content.

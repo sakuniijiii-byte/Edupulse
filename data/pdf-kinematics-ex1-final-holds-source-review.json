@@ -1,0 +1,40 @@
+{
+  "status": "FINAL NUMBERED SOURCE HOLD / NO PRACTICE CARD / PUBLIC PRODUCTION UNVERIFIED",
+  "source_pdf": "EXERCISE - KINEMATICS (1).pdf",
+  "source_sha256": "889adb94f512b1f90725e849b2292e95be7505c5a18a5afcf04a255a2f753b93",
+  "exercise": "ex1",
+  "printed_key_pdf_page": 22,
+  "source_question_pdf_pages": [
+    3,
+    5
+  ],
+  "questions": [],
+  "held_source_questions": {
+    "21": {
+      "pdf_page": 3,
+      "publisher_code": "KN0018",
+      "printed_key": 3,
+      "reason": "The source says displacement/distance is “always” ≤1, but a zero-distance trajectory makes the ratio 0/0 undefined. The nonzero-distance domain is unstated."
+    },
+    "38": {
+      "pdf_page": 5,
+      "publisher_code": "KN0035",
+      "printed_key": 2,
+      "reason": "The source asks for instantaneous speed from x=at+bt²−ct³, but keyed option 2 prints the signed derivative a+2bt−3ct². Speed is its absolute value and the derivative can be negative; option 4 “none” also becomes defensible."
+    },
+    "40": {
+      "pdf_page": 5,
+      "publisher_code": "KN0037",
+      "printed_key": 3,
+      "reason": "From rest, integrating a(t)=2(t−1) from t=0 to 5 s gives 15 m/s, printed option 1. The source grid keys option 3, 5 m/s, a direct mismatch."
+    },
+    "41": {
+      "pdf_page": 5,
+      "publisher_code": "KN0038",
+      "printed_key": 3,
+      "reason": "Arbitrary constants make the keyed quadratic option 3 degenerate when r=−1 (zero acceleration); option 4 can also have finite constant acceleration when its exponent r=2 and q≠0. The purported single unique answer is not guaranteed."
+    }
+  },
+  "prior_review_notes": "PHYSICS-KINEMATICS-EX1-PAGE3-REVIEW.md and PHYSICS-KINEMATICS-EX1-PAGE5-REVIEW.md",
+  "production_verified": false
+}

@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-index.json')));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
-assert.equal(catalog.files.length, 541);
+assert.equal(catalog.files.length, 543);
 assert.equal(catalog.chapterCounts['Physics|Ray Optics and Optical Instruments'], 139);
 assert.equal(catalog.chapterCounts['Physics|Semiconductor Electronics'], 119);
 assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
@@ -48,7 +48,7 @@ assert.equal(catalog.chapterCounts['Physics|Moving Charges and Magnetism'], 147)
 assert.equal(catalog.chapterCounts['Physics|Magnetism and Matter'], 61);
 assert.equal(catalog.chapterCounts['Physics|Electrostatic Potential and Capacitance'], 53);
 assert.equal(catalog.chapterCounts['Physics|Work, Energy and Power'], 105);
-assert.equal(catalog.chapterCounts['Physics|Gravitation'], 130);
+assert.equal(catalog.chapterCounts['Physics|Gravitation'], 133);
 assert.equal(catalog.chapterCounts['Physics|Wave Optics'], 149);
 assert.equal(catalog.chapterCounts['Physics|Thermal Properties of Matter'], 125);
 assert.equal(catalog.chapterCounts['Physics|Kinetic Theory of Gases'], 92);
@@ -87,4 +87,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 78 chapter counts including Physics Gravitation 130, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 78 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

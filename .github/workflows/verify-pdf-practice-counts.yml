@@ -37,6 +37,10 @@ on:
       - scripts/test-gravitation-ex1-page10-published.py
       - scripts/test-gravitation-ex1-page11-published.py
       - scripts/test-gravitation-ex1-last-page-published.py
+      - scripts/test-gravitation-ex1-final-disputed-codes-published.py
+      - scripts/publish-reviewed-gravitation-ex1-final-disputed-codes.py
+      - scripts/test-gravitation-ex1-q11-field-graphs-published.py
+      - scripts/publish-reviewed-gravitation-ex1-q11-field-graphs.py
       - scripts/test-kinematics-ex1-page2-published.py
       - scripts/test-kinematics-ex1-page3-published.py
       - scripts/test-kinematics-ex1-page4-published.py
@@ -461,6 +465,7 @@ on:
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-new-physics-source-disposition.py
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
       - scripts/test-wave-optics-ex1-pages5-6-published.py
@@ -588,6 +593,10 @@ on:
       - scripts/test-gravitation-ex1-page10-published.py
       - scripts/test-gravitation-ex1-page11-published.py
       - scripts/test-gravitation-ex1-last-page-published.py
+      - scripts/test-gravitation-ex1-final-disputed-codes-published.py
+      - scripts/publish-reviewed-gravitation-ex1-final-disputed-codes.py
+      - scripts/test-gravitation-ex1-q11-field-graphs-published.py
+      - scripts/publish-reviewed-gravitation-ex1-q11-field-graphs.py
       - scripts/test-kinematics-ex1-page2-published.py
       - scripts/test-kinematics-ex1-page3-published.py
       - scripts/test-kinematics-ex1-page4-published.py
@@ -1012,6 +1021,7 @@ on:
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-new-physics-source-disposition.py
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
       - scripts/test-wave-optics-ex1-pages5-6-published.py
@@ -1158,7 +1168,7 @@ jobs:
         run: python3 scripts/test-gravitation-ex2-early-published.py
       - name: Guard Gravitation Exercise I Q2–10 and source-number hold
         run: python3 scripts/test-gravitation-ex1-first-published.py
-      - name: Guard Gravitation Exercise I Q13–25 and Q1/Q11–12 holds
+      - name: Guard Gravitation Exercise I Q13–25 and historical Q1/Q11–12 holds
         run: python3 scripts/test-gravitation-ex1-next-published.py
       - name: Guard Gravitation Exercise I Q26–35 and graph holds
         run: python3 scripts/test-gravitation-ex1-acceleration-published.py
@@ -1172,6 +1182,10 @@ jobs:
           python3 scripts/test-gravitation-ex1-page10-published.py
           python3 scripts/test-gravitation-ex1-page11-published.py
           python3 scripts/test-gravitation-ex1-last-page-published.py
+      - name: Guard Gravitation I Q11 graph and Q94–95 marker reconciliations
+        run: |
+          python3 scripts/test-gravitation-ex1-q11-field-graphs-published.py
+          python3 scripts/test-gravitation-ex1-final-disputed-codes-published.py
       - name: Guard split-chapter Kinematics Exercise I p.2 printed keys, figures and holds
         run: python3 scripts/test-kinematics-ex1-page2-published.py
       - name: Guard Kinematics Exercise I p.3 keys, math and Q21 scientific hold
@@ -1462,6 +1476,8 @@ jobs:
         run: python3 scripts/test-thermal-physics-ex3-page36-published.py
       - name: Keep rapid Physics draft strings separate from canonical Practice cards
         run: python3 scripts/test-new-physics-200-review-queue.py
+      - name: Require complete numbered-source disposition across the new Physics PDFs
+        run: python3 scripts/test-new-physics-source-disposition.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings
