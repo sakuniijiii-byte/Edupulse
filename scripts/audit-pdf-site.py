@@ -263,6 +263,7 @@ def audit(base_url=None):
                                           ('semiconductor-ex2-page10', 1, 10),
                                           ('semiconductor-ex2-page11', 1, 8),
                                           ('semiconductor-ex2-page12', 1, 1),
+                                          ('semiconductor-ex2-page13', 1, 6),
                                           ('current-electricity-ex2-page15', 1, 3),
                                           ('current-electricity-ex2-page16', 1, 3),
                                           ('current-electricity-ex2-page17', 1, 4),
