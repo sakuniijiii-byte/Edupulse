@@ -1,0 +1,82 @@
+name: Render Dr. Ali review range
+
+on:
+  workflow_dispatch:
+    inputs:
+      volume:
+        description: 'Source PDF volume (1 or 2)'
+        required: true
+        type: choice
+        options: ['1', '2']
+      first_page:
+        description: 'First PDF page (1-based)'
+        required: true
+        type: string
+      last_page:
+        description: 'Last PDF page (at most 16 pages per review)'
+        required: true
+        type: string
+
+permissions:
+  contents: write # upload source-page renders as Git blobs for reproducible review
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install PyMuPDF==1.28.2
+      - name: Validate page range and source
+        id: source
+        env:
+          VOLUME: ${{ inputs.volume }}
+          FIRST: ${{ inputs.first_page }}
+          LAST: ${{ inputs.last_page }}
+        run: |
+          set -euo pipefail
+          [[ "$FIRST" =~ ^[1-9][0-9]*$ && "$LAST" =~ ^[1-9][0-9]*$ ]] || exit 2
+          if [[ "$VOLUME" == '1' ]]; then
+            file='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
+            sha='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
+            max=597
+          elif [[ "$VOLUME" == '2' ]]; then
+            file='DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
+            sha='2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
+            max=345
+          else
+            exit 2
+          fi
+          (( 10#$FIRST <= 10#$LAST && 10#$LAST <= max && 10#$LAST - 10#$FIRST < 16 )) || exit 2
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Download and verify the public release PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.source.outputs.file }}
+          SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dr-ali-input" "$RUNNER_TEMP/dr-ali-review"
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-input" --pattern "$FILE"
+          printf '%s  %s\n' "$SHA" "$RUNNER_TEMP/dr-ali-input/$FILE" | sha256sum -c
+      - name: Render source pages and upload manifest Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.source.outputs.file }}
+          FIRST: ${{ inputs.first_page }}
+          LAST: ${{ inputs.last_page }}
+        run: |
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-input/$FILE" \
+            --start "$FIRST" --end "$LAST" --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-review" --upload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-ali-volume-${{ inputs.volume }}-pages-${{ inputs.first_page }}-${{ inputs.last_page }}
+          path: ${{ runner.temp }}/dr-ali-review/
+          retention-days: 7
+          if-no-files-found: error
