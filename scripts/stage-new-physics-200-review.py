@@ -1113,6 +1113,14 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==5
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[19,21,23,24]
         external_published+=5
+    for exercise,rows in [('ex2',[(12,7,[]),(13,7,[11,15]),(14,7,[17,20]),(15,7,[32]),(16,2,[35])]),('ex3',[(17,7,[]),(18,1,[9])])]:
+        for page,expected,holds in rows:
+            path=ROOT/f'data/pdf-rotational-{exercise}-page{page}-source-review.json'
+            if path.exists():
+                audit=json.loads(path.read_text());manifest=json.loads((ROOT/f'data/pdf-rotational-{exercise}-page{page}-chapter-manifest.json').read_text())
+                assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==expected
+                assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==holds
+                external_published+=expected
     for page,expected,holds in [(6,9,[59]),(7,8,[64,70,72,73,75]),(8,6,[77,81,83]),(9,11,[]),(10,9,[98,101]),(11,5,[108])]:
         path=ROOT/f'data/pdf-rotational-ex1-page{page}-source-review.json'
         if path.exists():
