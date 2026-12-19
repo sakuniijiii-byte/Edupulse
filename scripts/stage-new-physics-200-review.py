@@ -1120,6 +1120,14 @@ def main():
             assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==expected
             assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==holds
             external_published+=expected
+    for ex,rows in [('ex2',[(12,6,[1,5,9]),(13,9,[]),(14,9,[]),(15,8,[]),(16,7,[])]),('ex3',[(17,7,[2]),(18,6,[9,12]),(19,5,[19,23])])]:
+        for page,expected,holds in rows:
+            path=ROOT/f'data/pdf-properties-{ex}-page{page}-source-review.json'
+            if path.exists():
+                audit=json.loads(path.read_text());manifest=json.loads((ROOT/f'data/pdf-properties-{ex}-page{page}-chapter-manifest.json').read_text())
+                assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==expected
+                assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==holds
+                external_published+=expected
     for page,expected,holds in [(2,11,[]),(3,10,[13]),(4,5,[26,27,28]),(5,6,[33,36]),(6,9,[39]),(7,10,[56]),(8,10,[62,66]),(9,6,[])]:
         path=ROOT/f'data/pdf-modern1-ex1-page{page}-source-review.json'
         if path.exists():
