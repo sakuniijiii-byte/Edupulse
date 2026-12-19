@@ -87,9 +87,9 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const rotRaw = await vm.runInContext('loadRawBySlug("physics-rotational-motion")', context);
   const rotCards = vm.runInContext('normalizeQuestions', context)(rotRaw, 'Physics', 'Rotational Motion');
   const rotPublished = rotCards.filter(q => q.source === 'allen-pdf-rotational-motion');
-  assert.equal(rotPublished.length, mode === 'site' || mode === 'complete' ? 24 : 0);
+  assert.equal(rotPublished.length, mode === 'site' || mode === 'complete' ? 50 : 0);
   if (rotPublished.length) assert.deepEqual(Array.from(rotPublished, q => q.id).sort(),
-    ['z01','z02'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex1${part}.json`))).questions.map(q => q.id)).sort());
+    ['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex1${part}.json`))).questions.map(q => q.id)).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
