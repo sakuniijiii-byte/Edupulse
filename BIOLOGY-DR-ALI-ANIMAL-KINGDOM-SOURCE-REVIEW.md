@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q74 (except holds).** Fifty-three source-checked Practice cards, **63 numbered holds**, and 159 screening candidates still pending deep review (`53 + 63 + 159 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q88 (except holds).** Sixty source-checked Practice cards, **67 numbered holds**, and 148 screening candidates still pending deep review (`60 + 67 + 148 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved fifty-three of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62 and Q69 into new numbered holds: **53 locally published + 63 held + 159 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the fifty-three published cards have completed the subsequent card-level review.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved sixty of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87 and Q88 into new numbered holds: **60 locally published + 67 held + 148 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the sixty published cards have completed the subsequent card-level review.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -56,6 +56,10 @@ The rendered PDF p.74 (printed p.73, SHA-256 `080b8508c3c4686f14f6f8ba81a9c79f23
 
 The rendered PDF p.75 (printed p.74, SHA-256 `6dde0e696a2f5aaae41fc89c9aeb9cca5f4debe402785bd15963f90bd4e90466`) and Q64–Q74 printed-key cells on PDF p.97 were compared individually. **Q64–Q65 and Q70–Q74** are seven source-ordered, image-free cards added to the same bank, with ordered choice and stem digests in `review-data/biology-animal-kingdom-dr-ali-q64-74.json`. **Q69 is newly held:** the printed “none” answer treats Antedon (“Sea lily”) as a sound genus/common-name pairing, but Antedon is generally termed a feather star rather than a stalked sea lily. Q66 (Myxine as false fish), Q67 (unqualified mollusc traits) and Q68 (three illustrations) remain held. Thus **7 published + 4 held = 11 source cells**; Q75–Q275 are unapproved. Production deployment is unverified.
 
+## Incremental pages-75–77 publication — Q75–Q88 only
+
+Q75 begins on rendered PDF p.75 and finishes on p.76; Q86 options continue from p.76 onto p.77. All three rendered pages were checked alongside the **Q75–Q88 printed key cells** on PDF p.97. **Q77–Q80 and Q84–Q86** are seven source-ordered, text-only cards added to the Dr. Ali bank, with exact question/choice digests and page hashes pinned in `review-data/biology-animal-kingdom-dr-ali-q75-88.json`. Four new holds arose: Q75 (echinoderm anus not universal), Q82 (chordates can possess external skeletal elements), Q87 (lancelets lack a distinct ventral heart), and Q88 (vertebral-column replacement is not universal to all chordates). Q76, Q81 and Q83 remain held. The fourteen cells are **7 published + 7 held**; Q89–Q275 remain unapproved. Production deployment is unverified.
+
 ### Numbered holds in the screened range
 
 | Source question | Why it cannot be published as-is |
@@ -81,9 +85,13 @@ The rendered PDF p.75 (printed p.74, SHA-256 `6dde0e696a2f5aaae41fc89c9aeb9cca5f
 | Q67 (PDF 75; key d) | “None” of the generalized mollusc statements is false, despite exceptions to indirect development and head tentacles; adjudicate. |
 | Q68 (PDF 75; key c) | Answer relies on the three labeled animal drawings, not just their names. |
 | Q69 (PDF 75; key d; **new deep-review hold**) | Option (b) identifies Antedon as a “Sea lily,” while Antedon is generally called a feather star; printed “none wrong” needs common-name adjudication. |
+| Q75 (PDF 75–76; key c; **new deep-review hold**) | The echinoderm characteristic list includes a dorsal anus as a general trait, but ophiuroids/brittle stars lack an anus. |
 | Q76 (PDF 76; key b) | Chordate anatomy A–D requires the labeled figure. |
 | Q81 (PDF 76; key a) | Three labeled jawless/cartilaginous fish illustrations are required. |
+| Q82 (PDF 76; key d; **new deep-review hold**) | “Not found in Chordata” keys an external skeleton, though some chordates have external/dermal skeletal elements such as scales. |
 | Q83 (PDF 76; key d) | The “all members of Chordata” wording may make “endoskeleton” problematic in addition to “Vertebrate.” |
+| Q87 (PDF 77; key d; **new deep-review hold**) | “All” includes a ventral heart as a trait of all chordates, but lancelets lack a distinct heart. |
+| Q88 (PDF 77; key a; **new deep-review hold**) | “All are correct” includes unqualified replacement of the notochord by a vertebral column, which is specific to vertebrates. |
 | Q89 (PDF 77; key a) | Hippocampus and Catla identification depends on the two figures. |
 | Q90 (PDF 77; key a) | Vertebrata A–D division flowchart and answer table must be retained. |
 | Q92 (PDF 78; key d) | “All living Cyclostomata are ectoparasites” is questionable for scavenging hagfishes. |
@@ -126,4 +134,4 @@ The rendered PDF p.75 (printed p.74, SHA-256 `6dde0e696a2f5aaae41fc89c9aeb9cca5f
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review remains open for 222 cells** (the twenty-one held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69 and all Q75–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q74 only; the remaining saved 275-cell transcription is a draft. For Q75–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 215 cells** (the twenty-eight held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q88 and all Q89–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q88 only; the remaining saved 275-cell transcription is a draft. For Q89–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
