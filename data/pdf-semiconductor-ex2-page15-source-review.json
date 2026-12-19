@@ -1,0 +1,118 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE II PDF P.15; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    15
+  ],
+  "printed_key_pdf_page": 15,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q037",
+      "printed_number": 37,
+      "pdf_page": 15,
+      "publisher_code": "SC0293",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "939281910ec5aa625d54ea883865a9fa373c7c31f6bf33fb41a1928c888438ed",
+      "ordered_choice_sha256": [
+        "19b7567c5e255643b6f765ec200f16e91e22b39b24d03125cf9b8dc4bdf7c654",
+        "543bc63ccf57d57446b675248ca98d9034580a64fe965a52d0c27c2e4706182f",
+        "8b05dd1aff473c6316e6be2d6293f9355990b37c0f9fa575709eec70f47f967d",
+        "706f599e4eab6158c3af63ecfd4899cdd4226f4588d467b9a28affca6569b562"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The capacitor stores charge near waveform peaks and discharges between them, smoothing the pulsating rectified DC. The diodes rectify and the transformer supplies AC; neither alone removes ripple."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q038",
+      "printed_number": 38,
+      "pdf_page": 15,
+      "publisher_code": "SC0294",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "be6c0c5ffac3621c7a5804e82510a2737fb562294a65bd6e521eb0cf885e0566",
+      "ordered_choice_sha256": [
+        "5f8a9ec36bbe7710c9d3118892122ab79c44f7a0e7035dfd714853fedf329dfa",
+        "1dda25548b34c6432e95b1ed671097241f0b6f48f1695f594acd465873725b99",
+        "b807c814795dca34a6457c78ef5b6ad04df3b583085bef7860cf076c5fa578dd",
+        "e5913e5727133a94476cdf8265e11d24259a0b3aee37a3296332af03425402f6"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q38-inverters-nand.png"
+      ],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q38-option1.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q38-option2.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q38-option3.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q38-option4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The output is ¬(¬A·¬B)=A+B, OR, giving 0,1,1,1 in the printed 00/01/10/11 row order. The four source truth tables, including two continued at the top of the opposite column, are attached in position order."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q040",
+      "printed_number": 40,
+      "pdf_page": 15,
+      "publisher_code": "SC0296",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "eea4c9646310b9b9ac95f8073996ec189731c4a14f279f5cf8549cac8976a25a",
+      "ordered_choice_sha256": [
+        "72a773ae904bdca658a8dec68445b358790d98e383e79552245357f55df33d21",
+        "76bef035011614d4efd18a06fe6c224ee798ab49abfe562982df9976a8d4fe53",
+        "77b0ba396769c9bef1917a5a284cb554306f706e92cd3b844c9229d8205390e3",
+        "25b049a5984206dd6fe6eca9c02b468677615a568855010013d4960873c86527"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Boron is trivalent (group III), an acceptor in tetravalent germanium that creates majority holes. Antimony, phosphorus and arsenic are group-V donors and produce n-type material."
+    }
+  ],
+  "held_source_questions": {
+    "36": {
+      "pdf_page": 15,
+      "publisher_code": "SC0292",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Both printed statements are already reviewed elsewhere: photovoltaic conversion in Exercise II Q1 and reverse-breakdown Zener regulation in Exercise II Q25/Exercise I Q58. Hold combined semantic duplicate."
+    },
+    "39": {
+      "pdf_page": 15,
+      "publisher_code": "SC0295",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Two input inverters feeding NOR implement AND, exactly the previously published Exercise II Q3 network; the pictorial answer format does not make this a distinct concept. Hold diagram duplicate."
+    }
+  },
+  "transcription_digest": "cb234fb7d44e85da26f4554d0b6a3bc9600a1ab116e033288c42a027b4487c03",
+  "figure_sha256": {
+    "q38-inverters-nand": "3e96512fbf69944c6270ac205fa33eecb7adca2464119da42f40240f859e3f2c",
+    "q38-option1": "e843d91ea937c3de805f03ef7e232efe4b3acaea3c050deae5f825d627b547cf",
+    "q38-option2": "2b0033bc26de7b8dcf1c1c7129913124997fb250c9b31c9df440be57b8111964",
+    "q38-option3": "6e5d6b2ea201efa8ac154fa5237b33f0c488fe914cac94b0000a416a1cd8da86",
+    "q38-option4": "30e175689f1c8bb9e40dd83ae074ba93b9eabc8c7cb47656f301654f347bc810"
+  },
+  "production_verified": false
+}
