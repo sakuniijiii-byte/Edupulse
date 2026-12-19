@@ -214,6 +214,8 @@ on:
       - scripts/publish-reviewed-semiconductor-ex2-page15.py
       - scripts/test-semiconductor-ex3-page16-published.py
       - scripts/publish-reviewed-semiconductor-ex3-page16.py
+      - scripts/test-semiconductor-ex3-page17-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page17.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -641,6 +643,8 @@ on:
       - scripts/publish-reviewed-semiconductor-ex2-page15.py
       - scripts/test-semiconductor-ex3-page16-published.py
       - scripts/publish-reviewed-semiconductor-ex3-page16.py
+      - scripts/test-semiconductor-ex3-page17-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page17.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -1059,8 +1063,10 @@ jobs:
           python3 scripts/test-semiconductor-ex2-page13-published.py
           python3 scripts/test-semiconductor-ex2-page14-published.py
           python3 scripts/test-semiconductor-ex2-page15-published.py
-      - name: Guard Semiconductor Exercise III p.16 analytical grid and diode figure
-        run: python3 scripts/test-semiconductor-ex3-page16-published.py
+      - name: Guard Semiconductor Exercise III pp.16–17 figures and three holds
+        run: |
+          python3 scripts/test-semiconductor-ex3-page16-published.py
+          python3 scripts/test-semiconductor-ex3-page17-published.py
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
