@@ -179,6 +179,7 @@ def audit(base_url=None):
                                           ('kinematics-ex1-page13', 2, 9),
                                           ('kinematics-ex1-page14', 1, 1),
                                           ('kinematics-ex1-page15', 1, 0),
+                                          ('kinematics-ex1-page16', 1, 0),
                                           ('kinematics-ex3-page28', 2, 2),
                                           ('kinematics-ex3-page29', 2, 0),
                                           ('kinematics-ex3-page30', 2, 0),
