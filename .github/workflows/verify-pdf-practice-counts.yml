@@ -484,6 +484,10 @@ on:
       - review-data/biology-reproduction-dr-ali-v2-q41-53.json
       - review-data/biology-reproduction-dr-ali-v2-q54-67.json
       - review-data/biology-reproduction-dr-ali-v2-q68-72.json
+      - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
+      - review-data/biology-sexual-reproduction-dr-ali-v2-q1-6.json
+      - images/pdf-figures/biology-sexual-reproduction-dr-ali-v2-q004-anther.png
+      - scripts/test-dr-ali-sexual-reproduction-start.py
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q037-events.png
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q039-gametes.png
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q019-asexual-structures.png
@@ -1100,6 +1104,10 @@ on:
       - review-data/biology-reproduction-dr-ali-v2-q41-53.json
       - review-data/biology-reproduction-dr-ali-v2-q54-67.json
       - review-data/biology-reproduction-dr-ali-v2-q68-72.json
+      - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
+      - review-data/biology-sexual-reproduction-dr-ali-v2-q1-6.json
+      - images/pdf-figures/biology-sexual-reproduction-dr-ali-v2-q004-anther.png
+      - scripts/test-dr-ali-sexual-reproduction-start.py
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q037-events.png
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q039-gametes.png
       - images/pdf-figures/biology-reproduction-dr-ali-v2-q019-asexual-structures.png
@@ -1246,6 +1254,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Dr. Ali Volume 2 Sexual Reproduction starting cards and source figure
+        run: python3 scripts/test-dr-ali-sexual-reproduction-start.py
       - name: Verify catalog matches the published banks
         run: node scripts/generate-practice-bank-index.mjs --check
       - name: Assert every PDF bank and image is accounted for in the site audit

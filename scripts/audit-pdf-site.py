@@ -449,7 +449,8 @@ def audit(base_url=None):
     # direct figure assets (including served bytes), without certifying OCR.
     ali_banks = ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',
                  'biology-reproduction-in-organisms-dr-ali-ex1.json',
-                 'biology-animal-kingdom-dr-ali-ex1.json')
+                 'biology-animal-kingdom-dr-ali-ex1.json',
+                 'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json')
     ali_refs = set()
     for filename in ali_banks:
         path = DATA / filename
