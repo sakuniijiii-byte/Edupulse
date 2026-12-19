@@ -39,8 +39,18 @@ def main():
   if p not in sources or not isinstance(rows,dict) or not all(str(n).isdigit() for n in rows):continue
   ex=a.get('exercise') or next((x for x in ('ex1','ex2','ex3') if x in path.name),None)
   assert ex in ('ex1','ex2','ex3'),path.name
-  for n in rows:
+  assert a['source_sha256']==sources[p]['sha256'],path.name
+  section=next(sec for sec in sources[p]['sections'] if sec['exercise']==ex)
+  for n,row in rows.items():
    ident=(p,ex,int(n));assert ident in universe,(path.name,ident)
+   # Older individually numbered records sometimes store just the scientific reason.
+   # Newer records must additionally anchor their page, publisher marker and printed key.
+   if isinstance(row,str):
+    assert len(row)>=35,(path.name,n)
+   else:
+    assert isinstance(row,dict) and len(row['reason'])>=35,(path.name,n)
+    assert row['pdf_page'] in section['question_pages'] and row['publisher_code']
+    assert row['printed_key']==section['text_layer_key_candidate'][int(n)-1],(path.name,n)
    held[ident].append(path.name)
  assert len(held)==251 and all(len(files)==1 for files in held.values())
  assert set(published).isdisjoint(held) and set(published)|set(held)==universe
@@ -59,12 +69,16 @@ def main():
    assert (pdf,ex,n) in held and (pdf,ex,n) not in published
   source=R/'source-pdfs'/pdf
   if source.exists():
-   import pymupdf
    assert sha(source.read_bytes())==src['sha256']
-   document=pymupdf.open(source)
-   for n,(page,code,_) in expected.items():
-    text=document[page-1].get_text()
-    assert text.count(code)==1 and str(n)+'.' in text,(pdf,n)
+   # CI omits attached PDFs; system Python on local machines may lack PyMuPDF.
+   # With PyMuPDF installed, also verify each printed question/page marker.
+   import importlib.util
+   if importlib.util.find_spec('pymupdf') is not None:
+    import pymupdf
+    document=pymupdf.open(source)
+    for n,(page,code,_) in expected.items():
+     text=document[page-1].get_text()
+     assert text.count(code)==1 and str(n)+'.' in text,(pdf,n)
  assert sum(len(x['questions']) for x in [json.loads((D/'physics-gravitation-allen-pdf-gravitation-ex1z09.json').read_text()),json.loads((D/'physics-gravitation-allen-pdf-gravitation-ex1z10.json').read_text())])==3
  print('PASS new Physics source disposition: 2857 nonduplicate cells = 2606 canonical cards + 251 individually numbered holds; 11 final disputes and three resolved Gravitation cells pinned; production unverified')
 if __name__=='__main__':main()
