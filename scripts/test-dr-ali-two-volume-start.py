@@ -22,12 +22,13 @@ SOURCE = {
         'manifest': 'f9babb402c19113f32352ae2d86fdf4b6992fc37',
         'page': 98, 'keypage': 120, 'keys': 'cbdacdaabdd',
         'published': [1, 2, 3, 4, 5, 7, 9, 10, 11], 'held': [6, 8],
-        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 256,
-        'total_published': 34, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
+        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 264,
+        'total_published': 42, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
         'second_keys': 'baccccddbadba', 'second_published': list(range(12,25)), 'second_held': [],
         'third_audit': 'biology-morphology-dr-ali-v1-q25-37.json',
         'third_keys': 'ccbdcbddaacdb', 'third_published': [n for n in range(25,38) if n!=30], 'third_held': [30],
-        'fourth_audit': None, 'fourth_published': [],
+        'fourth_audit': 'biology-morphology-dr-ali-v1-q38-45.json',
+        'fourth_keys': 'ccaccbaa', 'fourth_published': list(range(38,46)), 'fourth_held': [],
     },
     'reproduction': {
         'bank': 'biology-reproduction-in-organisms-dr-ali-ex1.json',
@@ -43,7 +44,8 @@ SOURCE = {
         'second_keys': 'bbddcd', 'second_published': [12], 'second_held': [10,11,13,14,15],
         'third_audit': 'biology-reproduction-dr-ali-v2-q16-22.json',
         'third_keys': 'bdcbccd', 'third_published': list(range(16,23)), 'third_held': [],
-        'fourth_audit': 'biology-reproduction-dr-ali-v2-q23-33.json', 'fourth_published': [23,27,28,29,30,31],
+        'fourth_audit': 'biology-reproduction-dr-ali-v2-q23-33.json',
+        'fourth_keys': 'cbaaccdaddc', 'fourth_published': [23,27,28,29,30,31], 'fourth_held': [24,25,26,32,33],
     },
 }
 
@@ -165,15 +167,15 @@ def main():
         if item['fourth_audit']:
             fourth = json.loads((ROOT / 'review-data' / item['fourth_audit']).read_text())
             lo4, hi4 = fourth['source_question_span']
-            assert lo4 == hi3+1 and hi4 == 33
+            assert lo4 == hi3+1 and len(item['fourth_keys']) == hi4-lo4+1
             assert fourth['source_pdf'] == item['source'] and fourth['source_sha256'] == item['source_sha']
             assert fourth['chapter'] == item['chapter'] and fourth['bank_file'] == item['bank']
             assert fourth['source_render_manifest_git_blob_sha'] == item['manifest']
             assert fourth['printed_key_render_sha256'] == audit['printed_key_render_sha256']
-            keys4 = 'cbaaccdaddc'
+            keys4 = item['fourth_keys']
             assert fourth['verified_printed_keys'] == {str(n):keys4[n-lo4] for n in range(lo4,hi4+1)}
             assert [r['printed_question'] for r in fourth['published']] == item['fourth_published']
-            assert sorted(map(int, fourth['numbered_holds'])) == [24,25,26,32,33]
+            assert sorted(map(int, fourth['numbered_holds'])) == item['fourth_held']
             assert all(fourth['numbered_holds'].values())
             assert set(item['fourth_published']) | set(map(int,fourth['numbered_holds'])) == set(range(lo4,hi4+1))
             fourth_qs = [q for q in all_qs if lo4 <= q['no'] <= hi4]
@@ -183,13 +185,27 @@ def main():
                 assert q['id'] == q['qKey'] == row['id'] == f'{item["id_prefix"]}-q{n:03}'
                 assert q['a'] == row['printed_key'] == ord(keys4[n-lo4])-96
                 assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
-                assert q['sourcePdf']==item['source'] and q['sourcePage']==row['pdf_page']==4
-                assert q['sourcePages']==[4] and q['img']==[] and q['optionImages']==[[],[],[],[]]
+                assert q['sourcePdf']==item['source'] and q['sourcePage']==row['pdf_page']
+                assert q['sourcePages']==row.get('pdf_pages',[row['pdf_page']])
+                assert q['img']==([fourth['figure']['ref']] if 'figure' in fourth and fourth['figure']['printed_question']==n else [])
+                assert q['optionImages']==[[],[],[],[]]
                 assert sha(q['q'].encode())==row['stem_sha256']
                 assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+            if 'figure' in fourth:
+                fig = fourth['figure']
+                assert fig['printed_question']==45 and fig['source_page']==101
+                assert fig['source_crop_xyxy']==[480,898,835,1237]
+                raw=(ROOT/'images'/fig['ref']).read_bytes()
+                assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
             assert sorted(item['held']+item['second_held']+item['third_held']+
                           list(map(int,fourth['numbered_holds']))+[q['no'] for q in all_qs])==list(range(1,hi4+1))
         else:
+            if 'figure' in fourth:
+                fig = fourth['figure']
+                assert fig['printed_question']==45 and fig['source_page']==101
+                assert fig['source_crop_xyxy']==[480,898,835,1237]
+                raw=(ROOT/'images'/fig['ref']).read_bytes()
+                assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
             assert sorted(item['held']+item['second_held']+item['third_held']+
                           [q['no'] for q in all_qs])==list(range(1,hi3+1))
         source_dir = ROOT / 'source-pdfs/dr-ali-review' / f'volume-{1 if item["page"] == 98 else 2}-review-{98 if item["page"] == 98 else 1}-{120 if item["page"] == 98 else 8}'
@@ -208,10 +224,10 @@ def main():
             if render.exists():
                 assert sha(render.read_bytes()) == expected
     report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-    assert '34 additional source/key/figure-reviewed cards and 3 numbered holds' in report
+    assert '42 additional source/key/figure-reviewed cards and 3 numbered holds' in report
     assert '17 source/key-reviewed cards and 16 numbered holds' in report
     assert 'not a declaration that either whole PDF is published' in report
-    print('PASS Dr. Ali two-volume starts: V1 Morphology 34+3 holds; V2 Reproduction 17+16 holds; source/key/figure SHA pinned; PDFs incomplete')
+    print('PASS Dr. Ali two-volume starts: V1 Morphology 42+3 holds; V2 Reproduction 17+16 holds; source/key/figure SHA pinned; PDFs incomplete')
 
 
 if __name__ == '__main__':
