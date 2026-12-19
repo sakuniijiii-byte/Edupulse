@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Guard 186 source-reviewed Q1–Q275 cards and 89 numbered source holds.
+"""Guard 188 source-reviewed Q1–Q275 cards and 87 numbered source holds.
 
-Historical batches remain pinned to their original audits; Q57 has its own
-figure-resolution audit. Held source cells remain unapproved. When ignored
+Historical batches remain pinned to their original audits; Q16/Q57/Q68 have
+independent figure-resolution audits. Held source cells remain unapproved. When ignored
 source renders exist locally, check their bytes against the tracked fingerprints.
 """
 from pathlib import Path
@@ -55,13 +55,16 @@ def main():
     assert list(KEYS) == list(range(1, 276))
     qs = bank['questions']
     historical = [n for batch in BATCHES for n in batch]
-    assert [q['no'] for q in qs] == sorted(historical + [57])
+    resolved = {16: (70, 1, (146, 824, 910, 1224), 1),
+                57: (74, 1, (285, 686, 440, 910), 5),
+                68: (75, 3, (200, 480, 831, 719), 6)}
+    assert [q['no'] for q in qs] == sorted(historical + list(resolved))
     for batch, audit in zip(BATCHES, audits):
         assert audit['source_sha256'] == SOURCE_SHA
         assert audit['source_pdf'] == bank['sourcePdf'] and audit['chapter'] == bank['chapter']
         assert audit['bank_file'] == BANK_FILE and audit['printed_key_pdf_page'] == 97
         lo, hi = audit['source_question_span']
-        assert batch == [q['no'] for q in qs if lo <= q['no'] <= hi and q['no'] != 57]
+        assert batch == [q['no'] for q in qs if lo <= q['no'] <= hi and q['no'] not in resolved]
         assert batch == [r['printed_question'] for r in audit['published']]
         key_field = f'verified_printed_keys_q{lo}_to_q{hi}'
         assert audit[key_field] == {str(n): KEYS[n] for n in range(lo, hi + 1)}
@@ -85,48 +88,50 @@ def main():
             assert q['s'] and f'Q{n} · PDF p.{q["sourcePage"]}' in q['note']
             assert digest(q['q'].encode()) == row['stem_sha256']
             assert [digest(x.encode()) for x in q['o']] == row['ordered_choices_sha256']
-    held = {2, 5, 12, 16, 18, 23, 29, 33, 39, 43, 46, 55, 59, 60, 62, 63, 66, 67, 68, 69, 75, 76, 81, 82, 83, 87, 88, 89, 90, 91, 92, 96, 97, 101, 102, 103, 104, 108, 109, 110, 115, 116, 118, 123, 129, 132, 136, 137, 138, 139, 142, 143, 144, 147, 156, 159, 161, 173, 177, 183, 184, 189, 195, 197, 199, 203, 208, 210, 211, 212, 216, 217, 218, 219, 220, 221, 224, 228, 240, 251, 253, 254, 260, 261, 262, 263, 264, 268, 272}
+    held = {2, 5, 12, 18, 23, 29, 33, 39, 43, 46, 55, 59, 60, 62, 63, 66, 67, 69, 75, 76, 81, 82, 83, 87, 88, 89, 90, 91, 92, 96, 97, 101, 102, 103, 104, 108, 109, 110, 115, 116, 118, 123, 129, 132, 136, 137, 138, 139, 142, 143, 144, 147, 156, 159, 161, 173, 177, 183, 184, 189, 195, 197, 199, 203, 208, 210, 211, 212, 216, 217, 218, 219, 220, 221, 224, 228, 240, 251, 253, 254, 260, 261, 262, 263, 264, 268, 272}
     assert [{int(n) for n in a['new_numbered_holds']} for a in audits] == [{2}, {12, 18}, {23}, {33}, set(), {55, 59, 62}, {69}, {75, 82, 87, 88}, {91, 97, 101}, {102, 108, 109, 115, 116}, set(), {132}, {142}, {159}, set(), {183, 184}, {189, 195, 197, 199}, {210}, {219, 224, 228}, set(), {251}, {268}]
     assert [{int(n) for n in a['previously_held_in_span']} for a in audits] == [{5}, {16}, set(), set(), {43, 46}, {57, 60, 63}, {66, 67, 68}, {76, 81, 83}, {89, 90, 92, 96}, {103, 104, 110}, {118, 123}, {129}, {136, 137, 138, 139}, {143, 144, 147, 156, 161}, set(), {173, 177}, set(), {203, 208, 211, 212}, {216, 217, 218, 220, 221}, {240}, {253, 254}, {260, 261, 262, 263, 264, 272}]
-    assert len(qs) == 186 and len(held) == 89
+    assert len(qs) == 188 and len(held) == 87
     assert {q['no'] for q in qs}.isdisjoint(held)
     assert {q['no'] for q in qs} | held == set(range(1, 276))
     assert catalog['files'].count(BANK_FILE) == 1
-    assert catalog['chapterCounts']['Biology|Animal Kingdom'] == 378
+    assert catalog['chapterCounts']['Biology|Animal Kingdom'] == 380
     report = (ROOT / 'BIOLOGY-DR-ALI-ANIMAL-KINGDOM-SOURCE-REVIEW.md').read_text()
     listed = {int(n) for n in re.findall(r'^\| Q(\d+) \(PDF', report, re.M)}
-    assert held <= listed and len(listed) == 89
+    assert held <= listed and len(listed) == 87
     assert listed.isdisjoint({q['no'] for q in qs})
-    # Supplemental source-faithful figure release: do not rewrite the historical
-    # six-card Q52–Q63 audit, which records the state before Q57 was resolved.
-    fig_audit = json.loads((ROOT / 'review-data/biology-animal-kingdom-dr-ali-q57-figure-resolution.json').read_text())
-    q57 = next(q for q in qs if q['no'] == 57)
-    assert fig_audit['source_sha256'] == SOURCE_SHA
-    assert fig_audit['source_pdf'] == bank['sourcePdf'] and fig_audit['chapter'] == bank['chapter']
-    assert fig_audit['original_hold_audit'] == AUDITS[5].name
-    assert fig_audit['bank_file'] == BANK_FILE and fig_audit['printed_question'] == 57
-    assert fig_audit['source_pdf_page'] == q57['sourcePage'] == 74
-    assert fig_audit['printed_key_pdf_page'] == 97
-    assert KEYS[57] == 'a' and fig_audit['printed_key'] == q57['a'] == 1
-    assert q57['id'] == q57['qKey'] == fig_audit['id'] == 'ak-dr-ali-q057'
-    assert q57['acceptedCorrect'] == [0] and q57['lockOrder'] is True
-    assert q57['sourcePages'] == [74] and q57['sourcePdf'] == bank['sourcePdf']
-    assert q57['source'] == 'dr-ali' and q57['section'] == 'ex1'
-    assert len(q57['o']) == len(q57['optionImages']) == 4
-    assert q57['optionImages'] == [[], [], [], []]
-    assert digest(q57['q'].encode()) == fig_audit['stem_sha256']
-    assert [digest(x.encode()) for x in q57['o']] == fig_audit['ordered_choices_sha256']
-    assert digest(json.dumps(q57, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()) == fig_audit['question_sha256']
-    fig = fig_audit['figure']
-    assert fig['ref'] == 'animal-kingdom-dr-ali-ex1-q57.png' and q57['img'] == [fig['ref']]
-    assert fig['source_page'] == 74 and fig['source_crop_xyxy'] == [285, 686, 440, 910]
-    raw = (ROOT / 'images' / fig['ref']).read_bytes()
-    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and digest(raw) == fig['sha256']
-    for number, expected in [(74, fig_audit['source_page_render_sha256']),
-                             (97, fig_audit['printed_key_render_sha256'])]:
-        image = RENDERS / f'pdf-page-{number:04}.jpg'
-        if image.exists():
-            assert digest(image.read_bytes()) == expected
+    # Supplemental source-faithful figure releases leave the historical batch
+    # digests and hold records intact. Their own audits pin the complete cards.
+    for n, (page, answer, crop, batch_index) in resolved.items():
+        fig_audit = json.loads((ROOT / f'review-data/biology-animal-kingdom-dr-ali-q{n}-figure-resolution.json').read_text())
+        q = next(q for q in qs if q['no'] == n)
+        assert fig_audit['source_sha256'] == SOURCE_SHA
+        assert fig_audit['source_pdf'] == bank['sourcePdf'] and fig_audit['chapter'] == bank['chapter']
+        assert fig_audit['original_hold_audit'] == AUDITS[batch_index].name
+        assert fig_audit['bank_file'] == BANK_FILE and fig_audit['printed_question'] == n
+        assert fig_audit['source_pdf_page'] == q['sourcePage'] == page
+        assert fig_audit['printed_key_pdf_page'] == 97
+        assert KEYS[n] == chr(ord('a') + answer - 1) and fig_audit['printed_key'] == q['a'] == answer
+        assert q['id'] == q['qKey'] == fig_audit['id'] == f'ak-dr-ali-q{n:03}'
+        assert q['acceptedCorrect'] == [answer - 1] and q['lockOrder'] is True
+        assert q['sourcePages'] == [page] and q['sourcePdf'] == bank['sourcePdf']
+        assert q['source'] == 'dr-ali' and q['section'] == 'ex1'
+        assert len(q['o']) == len(q['optionImages']) == 4 and all(q['o'])
+        assert q['optionImages'] == [[], [], [], []]
+        assert q['s'] and f'Q{n} · PDF p.{page}' in q['note']
+        assert digest(q['q'].encode()) == fig_audit['stem_sha256']
+        assert [digest(x.encode()) for x in q['o']] == fig_audit['ordered_choices_sha256']
+        assert digest(json.dumps(q, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()) == fig_audit['question_sha256']
+        fig = fig_audit['figure']
+        assert fig['ref'] == f'animal-kingdom-dr-ali-ex1-q{n}.png' and q['img'] == [fig['ref']]
+        assert fig['source_page'] == page and fig['source_crop_xyxy'] == list(crop)
+        raw = (ROOT / 'images' / fig['ref']).read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n') and digest(raw) == fig['sha256']
+        for number, expected in [(page, fig_audit['source_page_render_sha256']),
+                                 (97, fig_audit['printed_key_render_sha256'])]:
+            image = RENDERS / f'pdf-page-{number:04}.jpg'
+            if image.exists():
+                assert digest(image.read_bytes()) == expected
     for audit in audits:
         page = audit['source_pdf_page']
         images = [(page, audit['source_page_render_sha256']),
@@ -146,7 +151,7 @@ def main():
         draft = json.loads(key_draft.read_text())
         assert draft['source_sha256'] == SOURCE_SHA
         assert all(draft['answers'][str(n)] == letter for n, letter in KEYS.items())
-    print('PASS Dr. Ali Animal Kingdom: 186 exact-order cards (including source-cropped Q57 figure) + 89 numbered chapter holds = 275 source cells; held cells unapproved')
+    print('PASS Dr. Ali Animal Kingdom: 188 exact-order cards (including 3 source-cropped figures) + 87 numbered chapter holds = 275 source cells; held cells unapproved')
 
 
 if __name__ == '__main__':
