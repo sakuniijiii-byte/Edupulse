@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: Q1–Q141 screened as source cells; no Animal Kingdom Practice cards published.** Skip the first three Volume 1 chapters already in the app. This review does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 screened as source cells; zero Animal Kingdom Practice cards approved or published.** Skip the first three Volume 1 chapters already in the app. This review does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -17,10 +17,14 @@
 | Q75–Q101 | 75–78 | 20 | Q76, Q81, Q83, Q89, Q90, Q92, Q96 |
 | Q102–Q117 | 79–81 | 13 | Q103, Q104, Q110 |
 | Q118–Q141 | 81–84 | 17 | Q118, Q123, Q129, Q136, Q137, Q138, Q139 |
-| **Screened Q1–Q141** | **69–84** | **112** | **29** |
-| **Still pending individual screening Q142–Q275** | **84–96** | — | **134 unscreened, not cleared** |
+| Q142–Q161 | 84–86 | 15 | Q143, Q144, Q147, Q156, Q161 |
+| Q162–Q188 | 86–88 | 25 | Q173, Q177 |
+| Q189–Q213 | 88–90 | 21 | Q203, Q208, Q211, Q212 |
+| Q214–Q232 | 91–92 | 14 | Q216, Q217, Q218, Q220, Q221 |
+| Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
+| **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**112 candidates + 29 numbered holds = 141 screened source cells.** “Candidate” only means the question location, ordered choices and draft printed key have been compared at screening level with the rendered source; it is **not** a complete transcribed or approved Practice card. Every candidate still needs exact wording, option order, printed-key cell and biological correctness verification before publication. Some later pages have been visually surveyed for risks, but that does not make Q142–Q275 individually screened.
+**221 screening candidates + 54 numbered holds = 275 screened source cells. Zero approved cards.** “Candidate” only means the question location, ordered choices and draft printed key have been compared at screening level with the rendered source; it is **not** a complete transcribed or approved Practice card. Every candidate still needs exact wording, option order, printed-key cell and biological correctness verification before publication. Some later pages have been visually surveyed for risks, but that does not make Q142–Q275 individually screened.
 
 ### Numbered holds in the screened range
 
@@ -55,11 +59,32 @@
 | Q137 (PDF 83; key a) | Two labeled germ-layer diagrams are essential to the answer. |
 | Q138 (PDF 83; key b) | Hydra and crab drawings are needed to identify radial and bilateral symmetry. |
 | Q139 (PDF 83; key c) | Parenchyma-filled body section and its labels are needed for identification. |
-
-### Later-page risk flags — NOT YET screened or cleared
-
-The source renders for later pages were browsed to identify follow-up work only. In particular: **Q144** has a large classification flowchart (PDF 84); **Q161** (PDF 86) prints key `a` for “mesodermal and dorsal to nerve cord,” although the notochord is **ventral** to the dorsal nerve cord (choice `c`); **Q208** has cnidarian diagrams and choices across PDF 89–90; **Q216–Q217** (PDF 91) need scientific and illustration review; **Q220** has a table and choices across PDF 91–92; **Q253** (PDF 94) needs leech/clitellum adjudication; **Q260** (PDF 95) prints two choices marked `(a)`; **Q261–Q262** (PDF 95) each appear to admit more than one correct option; **Q263** (PDF 95) has a salamander image and printed key `c` although “tympanum” (`b`) appears to be the false statement. **Q272** (PDF 96) concerns viruses/prions and may not belong in an Animal Kingdom bank. These are preliminary flags, **not** additions to the 29 screened holds or to approved cards. Verify numbers, figures, exact source wording and key cells during individual screening.
+| Q143 (PDF 84; key b) | The selected Salamandra row claims a tympanum and external fertilization; both are questionable for salamanders, while the other rows also appear false. |
+| Q144 (PDF 84; key a) | The large labeled animal-phyla classification flowchart must be preserved. |
+| Q147 (PDF 84–85; key d) | Both “all triploblastic” and “all eukaryote” appear correct for the specified phyla; printed “none” key conflicts. |
+| Q156 (PDF 85; key c) | Aurelia as well as Obelia may exhibit polyp/medusa alternation; adjudicate single-answer metagenesis wording. |
+| Q161 (PDF 86; key a) | Key places the mesodermal notochord **dorsal** to the nerve cord, while it is ventral to the dorsal hollow nerve cord (source choice c). |
+| Q173 (PDF 86; key c) | Calls lamprey “not a fish” because it lacks scales; lampreys are jawless fish and scale absence does not exclude a fish. |
+| Q177 (PDF 86; key c) | Treats cyclostomes as uniformly marine-to-freshwater spawning migrants; hagfishes are an exception (compare Q96). |
+| Q203 (PDF 89; key a) | The labeled transverse-section diagram is essential to identifying its coelom type. |
+| Q208 (PDF 89–90; key d) | Medusa/polyp drawings and their ordered options are split across pages. |
+| Q211 (PDF 90; key d) | The leech figure must be retained for the trait-count question. |
+| Q212 (PDF 90; key d) | The comparison depends on four labeled invertebrate drawings. |
+| Q216 (PDF 91; key c) | Key includes metagenesis for both Physalia and Obelia; colonial zooids versus alternating generations requires adjudication. |
+| Q217 (PDF 91; key d) | Four labeled animal drawings are needed, and the selected ventral double solid nerve-cord property appears inconsistent for a brittle star. |
+| Q218 (PDF 91; key c) | The fish drawing is needed for the identification and associated trait. |
+| Q220 (PDF 91–92; key a) | A–E organ/phylum/function table and ordered alternatives are split across pages. |
+| Q221 (PDF 92; key d) | The radial/acoelomate vertical classification diagram is integral to identifying phylum X. |
+| Q240 (PDF 93; key a) | Chondrichthyes being defined by jaws opening 180 degrees requires biological verification. |
+| Q253 (PDF 94; key d) | Leech trait-count key excludes clitellum, although it may be present at reproductive maturity. |
+| Q254 (PDF 94; key b) | “Mostly marine” is imprecise for an entirely marine group, affecting the count of true echinoderm statements. |
+| Q260 (PDF 95; key a) | The first two source choices are both labeled `(a)`; source order must not be silently altered. |
+| Q261 (PDF 95; key a) | Both Macropus traits (a) and Pavo traits (b) appear correct; single key is not unique. |
+| Q262 (PDF 95; key b) | Both the arthropod trio (b) and mollusc trio (d) appear correct; single key is not unique. |
+| Q263 (PDF 95; key c) | Salamander image required; key calls “anus” wrong, whereas “tympanum” (b) appears wrong. |
+| Q264 (PDF 95; key a) | Hippocampus illustration must accompany its anatomical options. |
+| Q272 (PDF 96; key c) | Viruses, viroids and prions are outside Animal Kingdom subject matter; decide chapter scope. |
 
 ## Release gate and next work
 
-Continue individual screening from **Q142** onward, reconcile all printed answer-grid cells against the rendered key, transcribe exact ordered options and crop any required figures. Track each excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For an incremental batch, record its precise reviewed page span and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram, or key solely from them. **No publisher was run, no new bank/index entry was written, and no existing card was changed.**
+The first-pass source-page screening is complete; **deep question-level card review is not**. Independently reconcile all 275 answer-grid cells against the rendered printed key (the saved transcription is only a draft), transcribe exact question wording and ordered options from images, adjudicate every numbered hold, and produce source-faithful crops for image-dependent cells. Review candidates for additional scientific conflicts and duplication before approving any card. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For an incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram, or key solely from them. **No publisher was run, no new bank/index entry was written, and no existing card was changed.**
