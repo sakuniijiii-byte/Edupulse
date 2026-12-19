@@ -19,6 +19,9 @@ def main():
  intake=json.loads((D/'pdf-new-physics-intake.json').read_text())
  assert len(intake['sources'])==19
  sources={s['source_pdf']:s for s in intake['sources']};assert EMI in sources
+ for p,src in sources.items():
+  source=R/'source-pdfs'/p
+  if source.exists():assert sha(source.read_bytes())==src['sha256'],p
  universe={(p,sec['exercise'],n) for p,s in sources.items() if p!=EMI
            for sec in s['sections'] for n in range(1,sec['candidate_key_cells']+1)}
  assert len(universe)==2857 and sum(sec['candidate_key_cells'] for sec in sources[EMI]['sections'])==143
@@ -28,9 +31,17 @@ def main():
   b=json.loads((D/f).read_text());p=b.get('sourcePdf')
   if p not in sources:continue
   assert p!=EMI,'duplicate standalone EMI attachment must not become a second bank'
+  section=next(sec for sec in sources[p]['sections'] if sec['exercise']==b['exercise'])
   for q in b['questions']:
    ident=(p,b['exercise'],q['no']);assert ident in universe,(f,ident)
-   assert q['sourcePdf']==p and q['section']==b['exercise']
+   assert q['sourcePdf']==p and q['section']==b['exercise'],(f,ident)
+   # Account for *usable* cards, not merely numbered JSON records. The intake's
+   # text-layer grid is only a candidate; individual publisher/source guards
+   # separately pin the rendered questions and resolve any key ambiguity.
+   assert q['a']==section['text_layer_key_candidate'][q['no']-1],(f,ident,'printed key')
+   assert q['sourcePage'] in section['question_pages'],(f,ident,'question page')
+   assert q['lockOrder'] is True and len(q['o'])==len(q['optionImages'])==4,(f,ident,'ordered choices')
+   assert q['acceptedCorrect']==[q['a']-1],(f,ident,'answer index')
    published[ident].append(f)
  assert len(published)==2606 and all(len(files)==1 for files in published.values())
  held=collections.defaultdict(list)
