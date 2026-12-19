@@ -11,7 +11,7 @@ const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/practice-bank-i
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/pdf-site-manifest.json')));
 assert(catalog.files.length >= 547);
 assert.equal(catalog.files.filter(name => name === 'biology-animal-kingdom-dr-ali-ex1.json').length, 1);
-assert.equal(catalog.chapterCounts['Biology|Animal Kingdom'], 238);
+assert.equal(catalog.chapterCounts['Biology|Animal Kingdom'], 245);
 assert.equal(catalog.chapterCounts['Physics|Electromagnetic Waves'], 41);
 assert.equal(catalog.chapterCounts['Physics|Ray Optics and Optical Instruments'], 139);
 assert.equal(catalog.chapterCounts['Physics|Semiconductor Electronics'], 119);
