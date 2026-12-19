@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–84 partial releases cover Q1–Q142 (except holds).** Ninety source-checked Practice cards, **77 numbered holds**, and 108 screening candidates still pending deep review (`90 + 77 + 108 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–86 partial releases cover Q1–Q161 (except holds).** One hundred and three source-checked Practice cards, **78 numbered holds**, and 94 screening candidates still pending deep review (`103 + 78 + 94 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved ninety of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115, Q116, Q132 and Q142 into new numbered holds: **90 locally published + 77 held + 108 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the ninety published cards have completed the subsequent card-level review.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved one hundred and three of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115, Q116, Q132, Q142 and Q159 into new numbered holds: **103 locally published + 78 held + 94 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the one hundred and three published cards have completed the subsequent card-level review.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -79,6 +79,10 @@ The rendered PDF p.82 (printed p.81) and Q129–Q135 printed-key cells on PDF p.
 ## Incremental pages-83–84 publication — Q136–Q142 only
 
 The rendered PDF pp.82–84 and the Q136–Q142 printed-key cells on PDF p.97 were compared individually. **Q140 and Q141** are two source-ordered, image-free cards; Q141's four choices continue onto p.84. Their ordered-choice digests and page hashes are pinned in `review-data/biology-animal-kingdom-dr-ali-q136-142.json`. Q136–Q139 remain figure-dependent holds. **Q142 is a new hold:** “tigris” alone is a specific epithet, not the complete binomial species name *Panthera tigris*, despite the printed key selecting that taxonomic match. The seven cells are **2 published + 5 held**; Q143–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental pages-84–86 publication — Q143–Q161 only
+
+The rendered PDF pp.84–86 and Q143–Q161 printed-key cells on PDF p.97 were compared individually. **Q145–Q146, Q148–Q155, Q157–Q158 and Q160** are thirteen source-ordered, image-free cards added to the Dr. Ali bank, with ordered-choice digests and source/key render fingerprints in `review-data/biology-animal-kingdom-dr-ali-q143-161.json`. Figure/answer conflicts Q143, Q144, Q147, Q156 and Q161 remain held. **Q159 is newly held:** the keyed A+B answer says nematodes are dioecious without qualification, although hermaphroditic nematodes exist. The nineteen cells are **13 published + 6 held**; Q162–Q275 remain unapproved. Production deployment is unverified.
 
 ### Numbered holds in the screened range
 
@@ -140,6 +144,7 @@ The rendered PDF pp.82–84 and the Q136–Q142 printed-key cells on PDF p.97 we
 | Q144 (PDF 84; key a) | The large labeled animal-phyla classification flowchart must be preserved. |
 | Q147 (PDF 84–85; key d) | Both “all triploblastic” and “all eukaryote” appear correct for the specified phyla; printed “none” key conflicts. |
 | Q156 (PDF 85; key c) | Aurelia as well as Obelia may exhibit polyp/medusa alternation; adjudicate single-answer metagenesis wording. |
+| Q159 (PDF 85; key a; **new deep-review hold**) | “They are dioecious” is not universal for nematodes: hermaphroditic free-living species exist, so the keyed A+B generalization needs review. |
 | Q161 (PDF 86; key a) | Key places the mesodermal notochord **dorsal** to the nerve cord, while it is ventral to the dorsal hollow nerve cord (source choice c). |
 | Q173 (PDF 86; key c) | Calls lamprey “not a fish” because it lacks scales; lampreys are jawless fish and scale absence does not exclude a fish. |
 | Q177 (PDF 86; key c) | Treats cyclostomes as uniformly marine-to-freshwater spawning migrants; hagfishes are an exception (compare Q96). |
@@ -164,4 +169,4 @@ The rendered PDF pp.82–84 and the Q136–Q142 printed-key cells on PDF p.97 we
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review remains open for 185 cells** (the fifty-two held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q92, Q96–Q97, Q101–Q104, Q108–Q110, Q115–Q116, Q118, Q123, Q129, Q132, Q136–Q139, Q142 and all Q143–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q142 only; the remaining saved 275-cell transcription is a draft. For Q143–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 172 cells** (the fifty-eight held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q92, Q96–Q97, Q101–Q104, Q108–Q110, Q115–Q116, Q118, Q123, Q129, Q132, Q136–Q139, Q142–Q144, Q147, Q156, Q159, Q161 and all Q162–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q161 only; the remaining saved 275-cell transcription is a draft. For Q162–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
