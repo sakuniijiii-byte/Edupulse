@@ -38,3 +38,35 @@ jobs:
           path: ${{ runner.temp }}/dr-ali-render/
           retention-days: 7
           if-no-files-found: error
+      - name: Render next Volume 1 chapter start and key for manual review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-source/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
+            --start 98 --end 120 --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-morphology" --upload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-ali-volume-1-morphology-review-pages-98-120
+          path: ${{ runner.temp }}/dr-ali-morphology/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify Volume 2 and render first chapter (unreviewed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-source" --pattern 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
+          cd "$RUNNER_TEMP/dr-ali-source"
+          printf '%s\n' '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a  DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf' | sha256sum -c
+          cd "$GITHUB_WORKSPACE"
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-source/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
+            --start 1 --end 8 --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-volume2-reproduction" --upload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-ali-volume-2-reproduction-review-pages-1-8
+          path: ${{ runner.temp }}/dr-ali-volume2-reproduction/
+          retention-days: 7
+          if-no-files-found: error
