@@ -1,0 +1,5 @@
+# Kinematics Exercise I — PDF p.17 (printed p.147)
+
+Rendered Q155–167 compared with the printed key grid on PDF p.22: **2, 1, 4, 4, 3, 1, 4, 1, 3, 3, 3, 3, 2**. Thirteen Motion in a Plane cards locally published, no new figures or holds. Public production unverified. The publisher marker for Q162 is **KN0205**, not the expected sequential KN0157; Q163 resumes KN0157. The per-card transcription digests and scientific checks are pinned in `data/pdf-kinematics-ex1-page17-source-review.json` and `scripts/test-kinematics-ex1-page17-published.py`.
+
+Q156 prints a *time-dependent* force **6t²î + 4tĵ** N (checked at high render resolution); integration for a 3 kg particle initially at rest yields **18î + 6ĵ** m/s. Q157's maximum-range circle has area π(u²/g)². Q160's complementary launches have the same range, not equal flight times or identical final **vectors**. Q161's 60° angle is to the *vertical*, so the peak-energy ratio is 4:1. Q163's horizontal speed √(2gh) yields 2h range. Q165 uses the 70 m initial tower height as well as the 25 m/s upward component; the positive landing-time root is 7 s.
