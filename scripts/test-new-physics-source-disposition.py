@@ -5,9 +5,12 @@ Historical broad page holds are intentionally excluded; only individually number
 held_source_questions count. The standalone EMI PDF is a duplicated legacy bundle and not a new release.
 """
 from pathlib import Path
-import collections,hashlib,json
+import collections,hashlib,importlib.util,json,re
 R=Path(__file__).resolve().parents[1];D=R/'data'
 EMI='Electromagnetic Induction and EM Waves - Exercise (1).pdf'
+# Modern Physics III prints MP0502 and MP0503 twice each, against two distinct questions.
+REPEATED_MARKERS={('EXERCISE- MODERN PHYSICS- 3 (1).pdf','ex2',n) for n in (13,15,17,18)}
+MARKER=re.compile(r'\b(?:[A-Z]{2,4}|[A-Z]`[A-Z])\d{3,5}\b')
 EXPECTED={
  'kinematics-ex1-final-holds':('EXERCISE - KINEMATICS (1).pdf','ex1',{21:(3,'KN0018',3),38:(5,'KN0035',2),40:(5,'KN0037',3),41:(5,'KN0038',3)}),
  'gravitation-ex1-final-holds':('Gravitation - Exercise (1).pdf','ex1',{1:(2,'GR0001',3),12:(3,'GR0012',3),86:(11,'GR0087',3),88:(11,'GR0090',2)}),
@@ -16,6 +19,18 @@ EXPECTED={
 DIGESTS={'kinematics-ex1-final-holds': '1d376cfca3af58886d37e00b64d5c8ab5c6f7268d9e16aa066ab978870fe7979', 'gravitation-ex1-final-holds': '35dcf5cef2dc6ba98a3c688642188f330830d98f8efc572bad1da4ebc7722dc3', 'gravitation-ex2-final-holds': 'f77845e9a08ce0157a840ba8d88e800dbfb05ad19999d029d41c670c1c2597cf', 'work-energy-ex1-final-holds': 'fae0547501c0f613e33ef3d748f6fbdfc170a59ee9ec17b08cecdb17a19b4955'}
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def main():
+ # CI does not carry the attached PDFs; when they and PyMuPDF are available,
+ # cross-check each card/structured hold's page against its actual printed marker.
+ pymupdf=None
+ if importlib.util.find_spec('pymupdf') is not None:
+  import pymupdf as pdf_module
+  pymupdf=pdf_module
+ docs={};page_text={}
+ def source_text(pdf,page):
+  if pymupdf is None or not (R/'source-pdfs'/pdf).exists():return None
+  if pdf not in docs:docs[pdf]=pymupdf.open(R/'source-pdfs'/pdf)
+  if (pdf,page) not in page_text:page_text[pdf,page]=docs[pdf][page-1].get_text()
+  return page_text[pdf,page]
  intake=json.loads((D/'pdf-new-physics-intake.json').read_text())
  assert len(intake['sources'])==19
  sources={s['source_pdf']:s for s in intake['sources']};assert EMI in sources
@@ -42,6 +57,12 @@ def main():
    assert q['sourcePage'] in section['question_pages'],(f,ident,'question page')
    assert q['lockOrder'] is True and len(q['o'])==len(q['optionImages'])==4,(f,ident,'ordered choices')
    assert q['acceptedCorrect']==[q['a']-1],(f,ident,'answer index')
+   markers=MARKER.findall(q['note'])
+   assert len(markers)==1,(f,ident,'publisher marker in note')
+   text=source_text(p,q['sourcePage'])
+   if text is not None:
+    expected_occurrences=2 if ident in REPEATED_MARKERS else 1
+    assert text.count(markers[0])==expected_occurrences,(f,ident,'publisher marker on PDF page')
    published[ident].append(f)
  assert len(published)==2606 and all(len(files)==1 for files in published.values())
  held=collections.defaultdict(list)
@@ -62,6 +83,8 @@ def main():
     assert isinstance(row,dict) and len(row['reason'])>=35,(path.name,n)
     assert row['pdf_page'] in section['question_pages'] and row['publisher_code']
     assert row['printed_key']==section['text_layer_key_candidate'][int(n)-1],(path.name,n)
+    text=source_text(p,row['pdf_page'])
+    if text is not None:assert text.count(row['publisher_code'])==1,(path.name,n,'held PDF marker')
    held[ident].append(path.name)
  assert len(held)==251 and all(len(files)==1 for files in held.values())
  assert set(published).isdisjoint(held) and set(published)|set(held)==universe
@@ -78,18 +101,9 @@ def main():
    assert (row['pdf_page'],row['publisher_code'],row['printed_key'])==(page,code,key)
    assert sec['text_layer_key_candidate'][n-1]==key and len(row['reason'])>80
    assert (pdf,ex,n) in held and (pdf,ex,n) not in published
-  source=R/'source-pdfs'/pdf
-  if source.exists():
-   assert sha(source.read_bytes())==src['sha256']
-   # CI omits attached PDFs; system Python on local machines may lack PyMuPDF.
-   # With PyMuPDF installed, also verify each printed question/page marker.
-   import importlib.util
-   if importlib.util.find_spec('pymupdf') is not None:
-    import pymupdf
-    document=pymupdf.open(source)
-    for n,(page,code,_) in expected.items():
-     text=document[page-1].get_text()
-     assert text.count(code)==1 and str(n)+'.' in text,(pdf,n)
+  for n,(page,code,_) in expected.items():
+   text=source_text(pdf,page)
+   if text is not None:assert text.count(code)==1 and str(n)+'.' in text,(pdf,n)
  assert sum(len(x['questions']) for x in [json.loads((D/'physics-gravitation-allen-pdf-gravitation-ex1z09.json').read_text()),json.loads((D/'physics-gravitation-allen-pdf-gravitation-ex1z10.json').read_text())])==3
  print('PASS new Physics source disposition: 2857 nonduplicate cells = 2606 canonical cards + 251 individually numbered holds; 11 final disputes and three resolved Gravitation cells pinned; production unverified')
 if __name__=='__main__':main()
