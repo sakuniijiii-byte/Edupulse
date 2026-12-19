@@ -17,7 +17,8 @@ def main(origin):
     audit=json.loads((DATA/'pdf-circular-physics-partial-source-review.json').read_text())
     index=json.loads((DATA/'practice-bank-index.json').read_text())
     assert manifest['source_sha256']==audit['source_sha256']
-    assert manifest['chapter_counts']=={'Physics|Motion in a Plane':25} and index['chapterCounts']['Physics|Motion in a Plane']==89
+    assert manifest['chapter_counts']=={'Physics|Motion in a Plane':25}
+    assert index['chapterCounts']['Physics|Motion in a Plane']>=89  # Later reviewed banks share the chapter.
     assert manifest['total_questions']==25 and manifest['ordered_choices']==100
     assert manifest['printed_key_cells_for_published_questions']==25
     assert manifest['printed_key_cells_independently_read_in_pdf']==audit['independently_read_printed_key_cells']==89

@@ -1,0 +1,9 @@
+# Magnetic Effects Exercise I — PDF p.4 source review
+
+The independently read printed p.13 key cells Q19–27 are **[1, 2, 4, 3, 3, 1, 3, 3, 2]**, agreeing with the intake candidates. Rendered PDF p.4 (printed p.55), MG0019–MG0027 and their ordered choices were checked. **Eight cards are locally published**; complete source arc diagrams accompany Q20 and Q24. **Q25 is held.**
+
+- **Q19–24:** Cancellation of fields for concentric 0.08 m/0.10 m loops requires 6.4 A anticlockwise in the smaller loop (choice 1). The pictured semicircle contributes `μ₀I/(4R)` at its centre; radial straight sections contribute zero (choice 2). Doubling coil radius and halving current gives one-quarter field (choice 4). A 2 A, 1 m-radius loop gives `μ₀` (choice 3). A westward 100 A line 4 m above ground gives `5×10⁻⁶ T` southward directly below it (choice 3). The clockwise π/2 arc contributes `μ₀i/(8R)` into the page; its radial straight parts contribute zero (choice 1).
+- **Q25 hold:** The printed answer chooses “electric field outside the current-carrying hollow pipe is zero.” Ampère's-law symmetry for an ideal thin current shell constrains its **magnetic** field, not that electric-field claim. Driving field, resistivity, charges and boundary conditions are unspecified. A normal DC conductor can have surface charges and a nonzero external electric field. The key is not source-locked without an additional model; no card for Q25 was published.
+- **Q26–27:** An ideal long solenoid has `B=μ₀nI`, independent of radius (choice 3); halving both its length and total turn count preserves `n=N/L` and hence its field (choice 2).
+
+Magnetic Effects Exercise I pp.2–4: **26/27 locally published, Q25 held, seven original source figures**. New-Physics intake: **1,329/2,540 locally published; 1,211 unpublished**. Public production remains unverified.

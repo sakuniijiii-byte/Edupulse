@@ -128,6 +128,34 @@ jobs:
         env:
           SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
         run: python3 scripts/test-ecology-biology-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare source-reviewed Kinematics Exercise I Q1–11 in both chapters
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page2-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.3 Q12–20, with Q21 held
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page3-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.4 Q22–33, with Q21 held
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page4-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.5 reviewed split banks and hold ledger
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page5-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.6 cards and held source cells
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page6-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.7 cards and held source cells
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page7-published.py --base-url "$SITE_ORIGIN"
+      - name: Byte-compare Kinematics Exercise I p.8 split banks and held source cells
+        env:
+          SITE_ORIGIN: ${{ inputs.base_url || 'https://edupulse.cc.cd' }}
+        run: python3 scripts/test-kinematics-ex1-page8-published.py --base-url "$SITE_ORIGIN"
       - name: Summarize production verification
         if: always()
         run: |

@@ -1,0 +1,134 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE II PDF P.12; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    12
+  ],
+  "printed_key_pdf_page": 15,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q016",
+      "printed_number": 16,
+      "pdf_page": 12,
+      "publisher_code": "SC0267",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "cf928115e911d51b6a244e237b7c4dc13d2f42f3eba6e4e92b0334e0725b656d",
+      "ordered_choice_sha256": [
+        "717024b0278b3c028995f55582f3f1dfb018f1cd00777969a63cffd1479f0dc2",
+        "634a97790816c07ae30e951b990cb648ab1cad099ca38c1f5c9375d3c56233bc",
+        "4158bc9ac28ec0a38b4597a2a304b2eb0c772be99d1ef62fe395847c2d0fb766",
+        "b666f71110b8422614c2ec7dec8d9a6a2d6eb9e015a39f5ba04bd3babe5eef21"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The emitted photon energy is approximately the gap: λ≈1240 eV·nm / 1.9 eV≈653 nm, rounded to the keyed 654 nm."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q017",
+      "printed_number": 17,
+      "pdf_page": 12,
+      "publisher_code": "SC0268",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "eb3d04b397d59345e7b88ce2088218f5fbce3cd2fa9585fad5330f54c88be9d7",
+      "ordered_choice_sha256": [
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19",
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q17-led-parallel-switches.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Switches in the 1 positions individually connect the LED supply node to ground through the parallel shunt, turning the LED off whenever A or B is 1. Only A=B=0 leaves it lit: Y=¬(A+B), NOR. The original switch/LED figure is attached."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q019",
+      "printed_number": 19,
+      "pdf_page": 12,
+      "publisher_code": "SC0271",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "fbbb6d86dbb369e5fb2241a992ead6c36c5b7f01a1e8707e32c111ffa400b492",
+      "ordered_choice_sha256": [
+        "da8edf0eed195f1df0b961d4a030769dcab53b525cef746c89655fcccc15d38a",
+        "a89604ce57440711702f8f68dd4cec888aa48fe1f1155c37b007bece1d4ae1ed",
+        "b70297dd262bc87233e649385c048d9e230327ae75907651d762d9e4a7c66cc7",
+        "0a1ed06cebe6f7d79b7ff9219adc21548c0af13ab302f922432b12b2069157d1"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "For typical insulating and semiconductor solids, thermally activated carrier generation raises conductivity as temperature rises, lowering resistance; ordinary metals instead have a positive coefficient in this regime."
+    }
+  ],
+  "held_source_questions": {
+    "18": {
+      "pdf_page": 12,
+      "publisher_code": "SC0270",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Reverse bias increases depletion width, already published as Exercise I Q48. Hold semantic duplicate."
+    },
+    "20": {
+      "pdf_page": 12,
+      "publisher_code": "SC0272",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The drawn two input inverters followed by NOR yield AND(A,B), matching the previously published Exercise II Q3 circuit. Hold duplicate even though the source presents the answer as four truth tables."
+    },
+    "21": {
+      "pdf_page": 12,
+      "publisher_code": "SC0273",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Determining which of four left-to-right diode potentials forward biases the diode repeats reviewed Exercise II Q11, with changed voltages only. Hold semantic/diagram duplicate."
+    },
+    "22": {
+      "pdf_page": 12,
+      "publisher_code": "SC0275",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "NAND as the universal gate was already published as Exercise I Q63. Hold semantic duplicate."
+    },
+    "23": {
+      "pdf_page": 12,
+      "publisher_code": "SC0276",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Group-V phosphorus donor doping creates n-type semiconductor, already the basis of reviewed Exercise I Q12. Hold semantic duplicate."
+    },
+    "24": {
+      "pdf_page": 12,
+      "publisher_code": "SC0277",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "At equal majority-carrier density and equal applied electric field, conductivity is greater for the n-type material because electron mobility exceeds hole mobility. But the stem asks to compare total currents without stating equal cross-sectional areas or equivalent sample geometries; I=qnμEA is not determined by density and field alone. Printed key 3 silently assumes matching dimensions. Hold missing geometry."
+    }
+  },
+  "transcription_digest": "ce7ee90464365c58f227216aec41ddf0d5e6a81b54b24fc1e0339c198b8a0cdc",
+  "figure_sha256": {
+    "q17-led-parallel-switches": "4514e579c26fc1246553fd068f5efc7383c06e6e50700acc105ffe052d23e165"
+  },
+  "production_verified": false
+}

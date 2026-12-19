@@ -33,10 +33,507 @@ on:
       - scripts/test-gravitation-ex1-acceleration-published.py
       - scripts/test-gravitation-ex1-potential-published.py
       - scripts/test-gravitation-ex1-orbits-published.py
+      - scripts/test-gravitation-ex1-planetary-published.py
+      - scripts/test-gravitation-ex1-page10-published.py
+      - scripts/test-gravitation-ex1-page11-published.py
+      - scripts/test-gravitation-ex1-last-page-published.py
+      - scripts/test-gravitation-ex1-final-disputed-codes-published.py
+      - scripts/publish-reviewed-gravitation-ex1-final-disputed-codes.py
+      - scripts/test-gravitation-ex1-q11-field-graphs-published.py
+      - scripts/publish-reviewed-gravitation-ex1-q11-field-graphs.py
+      - scripts/test-kinematics-ex1-page2-published.py
+      - scripts/test-kinematics-ex1-page3-published.py
+      - scripts/test-kinematics-ex1-page4-published.py
+      - scripts/test-kinematics-ex1-page5-published.py
+      - scripts/test-kinematics-ex1-page5-staged.py
+      - scripts/test-kinematics-ex1-page6-published.py
+      - scripts/test-kinematics-ex1-page6-staged.py
+      - scripts/test-kinematics-ex1-page7-published.py
+      - scripts/test-kinematics-ex1-page7-staged.py
+      - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/test-kinematics-ex1-page10-published.py
+      - scripts/test-kinematics-ex1-page11-published.py
+      - scripts/test-kinematics-ex1-page12-published.py
+      - scripts/test-kinematics-ex1-page13-published.py
+      - scripts/test-kinematics-ex1-page14-published.py
+      - scripts/test-kinematics-ex1-page15-published.py
+      - scripts/test-kinematics-ex1-page16-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page16.py
+      - scripts/test-kinematics-ex1-page17-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page17.py
+      - scripts/test-kinematics-ex1-page18-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page18.py
+      - scripts/test-kinematics-ex1-page19-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page19.py
+      - scripts/test-kinematics-ex1-page20-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page20.py
+      - scripts/test-kinematics-ex1-page21-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page21.py
+      - scripts/test-kinematics-ex1-page22-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page22.py
+      - scripts/publish-reviewed-kinematics-ex1-page15.py
+      - scripts/publish-reviewed-kinematics-ex1-page14.py
+      - scripts/publish-reviewed-kinematics-ex1-page13.py
+      - scripts/publish-reviewed-kinematics-ex1-page12.py
+      - scripts/publish-reviewed-kinematics-ex1-page11.py
+      - scripts/publish-reviewed-kinematics-ex1-page10.py
+      - scripts/publish-reviewed-kinematics-ex1-page9.py
+      - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/test-kinematics-ex3-page29-published.py
+      - scripts/test-kinematics-ex3-page30-published.py
+      - scripts/test-kinematics-ex2-page23-published.py
+      - scripts/test-kinematics-ex2-page24-published.py
+      - scripts/test-kinematics-ex2-page25-published.py
+      - scripts/test-kinematics-ex2-pages26-27-published.py
+      - scripts/test-shm-ex3-page15-published.py
+      - scripts/test-shm-ex3-pages16-17-published.py
+      - scripts/test-shm-ex2-page11-published.py
+      - scripts/test-shm-ex2-page12-published.py
+      - scripts/test-shm-ex2-pages13-14-published.py
+      - scripts/test-shm-ex1-page2-published.py
+      - scripts/test-shm-ex1-page3-published.py
+      - scripts/test-shm-ex1-page4-published.py
+      - scripts/test-shm-ex1-page5-published.py
+      - scripts/test-shm-ex1-page6-published.py
+      - scripts/test-shm-ex1-page7-published.py
+      - scripts/test-shm-ex1-page8-published.py
+      - scripts/test-shm-ex1-pages9-10-published.py
+      - scripts/test-wave-motion-ex3-page15-published.py
+      - scripts/test-wave-motion-ex3-pages16-17-published.py
+      - scripts/test-wave-motion-ex2-page12-published.py
+      - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/current-electricity-ex1-print-keys.py
+      - scripts/test-current-electricity-ex1-page2-published.py
+      - scripts/test-current-electricity-ex1-page3-published.py
+      - scripts/test-current-electricity-ex1-page4-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page2.py
+      - scripts/publish-reviewed-current-electricity-ex1-page3.py
+      - scripts/publish-reviewed-current-electricity-ex1-page4.py
+      - scripts/test-current-electricity-ex1-page5-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page5.py
+      - scripts/test-current-electricity-ex1-page6-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page6.py
+      - scripts/test-current-electricity-ex1-page7-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page7.py
+      - scripts/test-current-electricity-ex1-page8-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page8.py
+      - scripts/test-current-electricity-ex1-page9-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page9.py
+      - scripts/test-current-electricity-ex1-page10-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page10.py
+      - scripts/test-current-electricity-ex1-page11-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page11.py
+      - scripts/test-current-electricity-ex1-page12-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page12.py
+      - scripts/test-current-electricity-ex1-page13-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page13.py
+      - scripts/test-current-electricity-ex1-page14-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page14.py
+      - scripts/test-magnetic-effects-ex1-page2-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page2.py
+      - scripts/test-magnetic-effects-ex1-page3-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page3.py
+      - scripts/test-magnetic-effects-ex1-page4-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page4.py
+      - scripts/test-magnetic-effects-ex1-page5-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page5.py
+      - scripts/test-magnetic-effects-ex1-page6-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page6.py
+      - scripts/test-magnetic-effects-ex1-page7-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page7.py
+      - scripts/test-magnetic-effects-ex1-page8-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page8.py
+      - scripts/test-magnetic-effects-ex1-page9-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page9.py
+      - scripts/test-magnetic-effects-ex1-page10-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page10.py
+      - scripts/test-magnetic-effects-ex1-page11-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page11.py
+      - scripts/test-magnetic-effects-ex1-page12-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page12.py
+      - scripts/test-magnetic-effects-ex1-page13-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page13.py
+      - scripts/test-magnetic-effects-ex2-page14-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page14.py
+      - scripts/test-magnetic-effects-ex2-page15-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page15.py
+      - scripts/test-magnetic-effects-ex2-page16-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page16.py
+      - scripts/test-magnetic-effects-ex2-page17-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page17.py
+      - scripts/test-magnetic-effects-ex2-page18-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page18.py
+      - scripts/test-magnetic-effects-ex2-page19-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page19.py
+      - scripts/test-magnetic-effects-ex2-page20-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page20.py
+      - scripts/test-magnetic-effects-ex3-page21-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page21.py
+      - scripts/test-magnetic-effects-ex3-page22-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page22.py
+      - scripts/test-magnetic-effects-ex3-page23-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page23.py
+      - scripts/test-magnetic-effects-ex3-page24-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page24.py
+      - scripts/test-magnetic-effects-ex3-page25-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page25.py
+      - scripts/test-magnetic-effects-ex3-page26-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page26.py
+      - scripts/test-magnetic-effects-ex3-page27-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page27.py
+      - scripts/test-magnetic-effects-ex3-page28-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page28.py
+      - scripts/test-ray-optics-ex1-page2-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page2.py
+      - scripts/test-ray-optics-ex1-page3-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page3.py
+      - scripts/test-ray-optics-ex1-page4-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page4.py
+      - scripts/test-ray-optics-ex1-page5-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page5.py
+      - scripts/test-ray-optics-ex1-page6-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page6.py
+      - scripts/test-ray-optics-ex1-page7-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page7.py
+      - scripts/test-ray-optics-ex1-page8-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page8.py
+      - scripts/test-ray-optics-ex1-page9-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page9.py
+      - scripts/test-ray-optics-ex2-page10-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page10.py
+      - scripts/test-ray-optics-ex2-page11-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page11.py
+      - scripts/test-ray-optics-ex2-page12-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page12.py
+      - scripts/test-ray-optics-ex2-page13-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page13.py
+      - scripts/test-ray-optics-ex2-page14-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page14.py
+      - scripts/test-ray-optics-ex3-page15-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page15.py
+      - scripts/test-ray-optics-ex3-page16-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page16.py
+      - scripts/test-ray-optics-ex3-page17-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page17.py
+      - scripts/test-semiconductor-ex1-page2-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page2.py
+      - scripts/test-semiconductor-ex1-page3-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page3.py
+      - scripts/test-semiconductor-ex1-page4-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page4.py
+      - scripts/test-semiconductor-ex1-page5-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page5.py
+      - scripts/test-semiconductor-ex1-page6-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page6.py
+      - scripts/test-semiconductor-ex1-page7-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page7.py
+      - scripts/test-semiconductor-ex1-page8-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page8.py
+      - scripts/test-semiconductor-ex1-page9-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page9.py
+      - scripts/test-semiconductor-ex2-page10-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page10.py
+      - scripts/test-semiconductor-ex2-page11-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page11.py
+      - scripts/test-semiconductor-ex2-page12-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page12.py
+      - scripts/test-semiconductor-ex2-page13-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page13.py
+      - scripts/test-semiconductor-ex2-page14-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page14.py
+      - scripts/test-semiconductor-ex2-page15-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page15.py
+      - scripts/test-semiconductor-ex3-page16-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page16.py
+      - scripts/test-semiconductor-ex3-page17-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page17.py
+      - scripts/test-semiconductor-ex3-page18-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page18.py
+      - scripts/test-semiconductor-ex3-page19-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page19.py
+      - scripts/test-rotational-ex1-page2-published.py
+      - scripts/publish-reviewed-rotational-ex1-page2.py
+      - scripts/test-rotational-ex1-page3-published.py
+      - scripts/publish-reviewed-rotational-ex1-page3.py
+      - scripts/test-rotational-ex1-page4-published.py
+      - scripts/publish-reviewed-rotational-ex1-page4.py
+      - scripts/test-rotational-ex1-page5-published.py
+      - scripts/publish-reviewed-rotational-ex1-page5.py
+      - scripts/test-rotational-ex1-page6-published.py
+      - scripts/publish-reviewed-rotational-ex1-page6.py
+      - scripts/test-rotational-ex1-page7-published.py
+      - scripts/publish-reviewed-rotational-ex1-page7.py
+      - scripts/test-rotational-ex1-page8-published.py
+      - scripts/publish-reviewed-rotational-ex1-page8.py
+      - scripts/test-rotational-ex1-page9-published.py
+      - scripts/publish-reviewed-rotational-ex1-page9.py
+      - scripts/test-rotational-ex1-page10-published.py
+      - scripts/publish-reviewed-rotational-ex1-page10.py
+      - scripts/test-rotational-ex1-page11-published.py
+      - scripts/publish-reviewed-rotational-ex1-page11.py
+      - scripts/test-rotational-ex2-page12-published.py
+      - scripts/publish-reviewed-rotational-ex2-page12.py
+      - scripts/test-rotational-ex2-page13-published.py
+      - scripts/publish-reviewed-rotational-ex2-page13.py
+      - scripts/test-rotational-ex2-page14-published.py
+      - scripts/publish-reviewed-rotational-ex2-page14.py
+      - scripts/test-rotational-ex2-page15-published.py
+      - scripts/publish-reviewed-rotational-ex2-page15.py
+      - scripts/test-rotational-ex2-page16-published.py
+      - scripts/publish-reviewed-rotational-ex2-page16.py
+      - scripts/test-rotational-ex3-page17-published.py
+      - scripts/publish-reviewed-rotational-ex3-page17.py
+      - scripts/test-rotational-ex3-page18-published.py
+      - scripts/publish-reviewed-rotational-ex3-page18.py
+      - scripts/test-modern1-ex1-page2-published.py
+      - scripts/publish-reviewed-modern1-ex1-page2.py
+      - scripts/test-modern1-ex1-page3-published.py
+      - scripts/publish-reviewed-modern1-ex1-page3.py
+      - scripts/test-modern1-ex1-page4-published.py
+      - scripts/test-modern1-ex1-page5-published.py
+      - scripts/test-modern1-ex1-page6-published.py
+      - scripts/test-modern1-ex1-page7-published.py
+      - scripts/test-modern1-ex1-page8-published.py
+      - scripts/test-modern1-ex1-page9-published.py
+      - scripts/publish-reviewed-modern1-ex1-page4.py
+      - scripts/publish-reviewed-modern1-ex1-page5.py
+      - scripts/publish-reviewed-modern1-ex1-page6.py
+      - scripts/publish-reviewed-modern1-ex1-page7.py
+      - scripts/publish-reviewed-modern1-ex1-page8.py
+      - scripts/publish-reviewed-modern1-ex1-page9.py
+      - scripts/test-modern1-ex2-page10-published.py
+      - scripts/publish-reviewed-modern1-ex2-page10.py
+      - scripts/test-modern1-ex2-page11-published.py
+      - scripts/publish-reviewed-modern1-ex2-page11.py
+      - scripts/test-modern1-ex2-page12-published.py
+      - scripts/publish-reviewed-modern1-ex2-page12.py
+      - scripts/test-modern1-ex2-page13-published.py
+      - scripts/publish-reviewed-modern1-ex2-page13.py
+      - scripts/test-modern1-ex3-page14-published.py
+      - scripts/publish-reviewed-modern1-ex3-page14.py
+      - scripts/test-modern1-ex3-page15-published.py
+      - scripts/publish-reviewed-modern1-ex3-page15.py
+      - scripts/test-modern1-ex3-page16-published.py
+      - scripts/publish-reviewed-modern1-ex3-page16.py
+      - scripts/test-modern1-ex3-page17-published.py
+      - scripts/publish-reviewed-modern1-ex3-page17.py
+      - scripts/test-properties-ex1-page2-published.py
+      - scripts/publish-reviewed-properties-ex1-page2.py
+      - scripts/test-properties-ex1-page3-published.py
+      - scripts/publish-reviewed-properties-ex1-page3.py
+      - scripts/test-properties-ex1-page4-published.py
+      - scripts/publish-reviewed-properties-ex1-page4.py
+      - scripts/test-properties-ex1-page5-published.py
+      - scripts/publish-reviewed-properties-ex1-page5.py
+      - scripts/test-properties-ex1-page6-published.py
+      - scripts/publish-reviewed-properties-ex1-page6.py
+      - scripts/test-properties-ex1-page7-published.py
+      - scripts/publish-reviewed-properties-ex1-page7.py
+      - scripts/test-properties-ex1-page8-published.py
+      - scripts/publish-reviewed-properties-ex1-page8.py
+      - scripts/test-properties-ex1-page9-published.py
+      - scripts/publish-reviewed-properties-ex1-page9.py
+      - scripts/test-properties-ex1-page10-published.py
+      - scripts/publish-reviewed-properties-ex1-page10.py
+      - scripts/test-properties-ex1-page11-published.py
+      - scripts/publish-reviewed-properties-ex1-page11.py
+      - scripts/publish-reviewed-properties-ex2-page12.py
+      - scripts/test-properties-ex2-page12-published.py
+      - scripts/publish-reviewed-properties-remaining.py
+      - scripts/test-properties-ex2-ex3-published.py
+      - scripts/test-magnetic-effects-ex1-browser.mjs
+      - scripts/current-electricity-ex2-print-keys.py
+      - scripts/test-current-electricity-ex2-page15-published.py
+      - scripts/test-current-electricity-ex2-page16-published.py
+      - scripts/test-current-electricity-ex2-page17-published.py
+      - scripts/test-current-electricity-ex2-page18-published.py
+      - scripts/test-current-electricity-ex2-page19-published.py
+      - scripts/test-current-electricity-ex2-page20-published.py
+      - scripts/test-current-electricity-ex2-page21-published.py
+      - scripts/publish-reviewed-current-electricity-ex2-page15.py
+      - scripts/publish-reviewed-current-electricity-ex2-page16.py
+      - scripts/publish-reviewed-current-electricity-ex2-page17.py
+      - scripts/publish-reviewed-current-electricity-ex2-page18.py
+      - scripts/publish-reviewed-current-electricity-ex2-page19.py
+      - scripts/publish-reviewed-current-electricity-ex2-page20.py
+      - scripts/publish-reviewed-current-electricity-ex2-page21.py
+      - scripts/current-electricity-ex3-print-keys.py
+      - scripts/test-current-electricity-ex3-page22-published.py
+      - scripts/test-current-electricity-ex3-page23-published.py
+      - scripts/test-current-electricity-ex3-page24-published.py
+      - scripts/test-current-electricity-ex3-page25-published.py
+      - scripts/test-current-electricity-ex3-page26-published.py
+      - scripts/publish-reviewed-current-electricity-ex3-page22.py
+      - scripts/publish-reviewed-current-electricity-ex3-page23.py
+      - scripts/publish-reviewed-current-electricity-ex3-page24.py
+      - scripts/publish-reviewed-current-electricity-ex3-page25.py
+      - scripts/publish-reviewed-current-electricity-ex3-page26.py
+      - scripts/electrostatics-ex1-print-keys.py
+      - scripts/test-electrostatics-ex1-page2-published.py
+      - scripts/test-electrostatics-ex1-page3-published.py
+      - scripts/test-electrostatics-ex1-page4-published.py
+      - scripts/test-electrostatics-ex1-page5-published.py
+      - scripts/test-electrostatics-ex1-page6-published.py
+      - scripts/test-electrostatics-ex1-page7-published.py
+      - scripts/test-electrostatics-ex1-page8-published.py
+      - scripts/test-electrostatics-ex1-page9-published.py
+      - scripts/test-electrostatics-ex1-page10-published.py
+      - scripts/publish-reviewed-electrostatics-ex1-page2.py
+      - scripts/publish-reviewed-electrostatics-ex1-page3.py
+      - scripts/publish-reviewed-electrostatics-ex1-page4.py
+      - scripts/publish-reviewed-electrostatics-ex1-page5.py
+      - scripts/publish-reviewed-electrostatics-ex1-page6.py
+      - scripts/publish-reviewed-electrostatics-ex1-page7.py
+      - scripts/publish-reviewed-electrostatics-ex1-page8.py
+      - scripts/publish-reviewed-electrostatics-ex1-page9.py
+      - scripts/publish-reviewed-electrostatics-ex1-page10.py
+      - scripts/test-electrostatics-ex2-page11-published.py
+      - scripts/test-electrostatics-ex2-page12-published.py
+      - scripts/test-electrostatics-ex2-page13-published.py
+      - scripts/test-electrostatics-ex2-page14-published.py
+      - scripts/test-electrostatics-ex2-page15-published.py
+      - scripts/publish-reviewed-electrostatics-ex2-page11.py
+      - scripts/publish-reviewed-electrostatics-ex2-page12.py
+      - scripts/publish-reviewed-electrostatics-ex2-page13.py
+      - scripts/publish-reviewed-electrostatics-ex2-page14.py
+      - scripts/publish-reviewed-electrostatics-ex2-page15.py
+      - scripts/electrostatics-ex2-print-keys.py
+      - scripts/test-electrostatics-ex3-page16-published.py
+      - scripts/test-electrostatics-ex3-page17-published.py
+      - scripts/test-electrostatics-ex3-page18-published.py
+      - scripts/test-electrostatics-ex3-page19-published.py
+      - scripts/electrostatics-ex3-print-keys.py
+      - scripts/publish-reviewed-electrostatics-ex3-page16.py
+      - scripts/publish-reviewed-electrostatics-ex3-page17.py
+      - scripts/publish-reviewed-electrostatics-ex3-page18.py
+      - scripts/publish-reviewed-electrostatics-ex3-page19.py
+      - scripts/test-wave-motion-ex1-page2-published.py
+      - scripts/test-wave-motion-ex1-page3-published.py
+      - scripts/test-wave-motion-ex1-page4-published.py
+      - scripts/test-wave-motion-ex1-page5-published.py
+      - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/test-wave-motion-ex1-page7-published.py
+      - scripts/test-wave-motion-ex1-page8-published.py
+      - scripts/test-wave-motion-ex1-page9-published.py
+      - scripts/test-wave-motion-ex1-pages10-11-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page7.py
+      - scripts/publish-reviewed-wave-motion-ex1-page8.py
+      - scripts/publish-reviewed-wave-motion-ex1-page9.py
+      - scripts/publish-reviewed-wave-motion-ex1-pages10-11.py
+      - scripts/publish-reviewed-wave-motion-ex1-page6.py
+      - scripts/publish-reviewed-wave-motion-ex1-page4.py
+      - scripts/publish-reviewed-wave-motion-ex1-page5.py
+      - scripts/wave-motion-ex1-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex1-page2.py
+      - scripts/publish-reviewed-wave-motion-ex1-page3.py
+      - scripts/wave-motion-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex2-page12.py
+      - scripts/publish-reviewed-wave-motion-ex2-pages13-14.py
+      - scripts/publish-reviewed-wave-motion-ex3-pages16-17.py
+      - scripts/wave-motion-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex3-page15.py
+      - scripts/shm-ex1-print-keys.py
+      - scripts/publish-reviewed-shm-ex1-page2.py
+      - scripts/publish-reviewed-shm-ex1-page3.py
+      - scripts/publish-reviewed-shm-ex1-page4.py
+      - scripts/publish-reviewed-shm-ex1-page5.py
+      - scripts/publish-reviewed-shm-ex1-page6.py
+      - scripts/publish-reviewed-shm-ex1-page7.py
+      - scripts/publish-reviewed-shm-ex1-page8.py
+      - scripts/publish-reviewed-shm-ex1-pages9-10.py
+      - scripts/publish-reviewed-shm-ex2-page12.py
+      - scripts/publish-reviewed-shm-ex2-pages13-14.py
+      - scripts/shm-ex2-print-keys.py
+      - scripts/publish-reviewed-shm-ex2-page11.py
+      - scripts/shm-ex3-print-keys.py
+      - scripts/publish-reviewed-shm-ex3-page15.py
+      - scripts/publish-reviewed-shm-ex3-pages16-17.py
+      - scripts/publish-reviewed-kinematics-ex2-page25.py
+      - scripts/publish-reviewed-kinematics-ex2-pages26-27.py
+      - scripts/publish-reviewed-kinematics-ex2-page24.py
+      - scripts/kinematics-ex2-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex2-page23.py
+      - scripts/publish-reviewed-kinematics-ex3-page29.py
+      - scripts/publish-reviewed-kinematics-ex3-page30.py
+      - scripts/kinematics-ex3-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex3-page28.py
+      - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
+      - images/pdf-figures/physics-kinematics-ex1-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
+      - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-new-physics-source-disposition.py
+      - scripts/test-wave-optics-ex1-pages2-3-published.py
+      - scripts/test-wave-optics-ex1-page4-published.py
+      - scripts/test-wave-optics-ex1-pages5-6-published.py
+      - scripts/test-wave-optics-ex1-page7-published.py
+      - scripts/test-wave-optics-ex1-pages8-9-published.py
+      - scripts/test-wave-optics-ex1-pages10-11-published.py
+      - scripts/test-wave-optics-ex3-published.py
+      - scripts/test-wave-optics-ex2-page12-published.py
+      - scripts/test-wave-optics-ex2-page13-published.py
+      - scripts/test-wave-optics-ex2-pages14-15-published.py
+      - scripts/publish-reviewed-wave-optics-ex2-pages14-15.py
+      - scripts/publish-reviewed-wave-optics-ex2-page13.py
+      - scripts/wave-optics-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex2-page12.py
+      - scripts/wave-optics-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex3.py
+      - scripts/test-thermal-physics-ex1-page2-published.py
+      - scripts/test-thermal-physics-ex1-page3-published.py
+      - scripts/test-thermal-physics-ex1-page4-published.py
+      - scripts/test-thermal-physics-ex1-page5-published.py
+      - scripts/test-thermal-physics-ex1-pages6-7-published.py
+      - scripts/test-thermal-physics-ex1-page8-published.py
+      - scripts/test-thermal-physics-ex1-page9-published.py
+      - scripts/test-thermal-physics-ex1-page10-published.py
+      - scripts/test-thermal-physics-ex1-page11-published.py
+      - scripts/test-thermal-physics-ex1-page12-published.py
+      - scripts/test-thermal-physics-ex1-page13-published.py
+      - scripts/test-thermal-physics-ex1-page14-published.py
+      - scripts/test-thermal-physics-ex1-page15-published.py
+      - scripts/test-thermal-physics-ex1-page16-published.py
+      - scripts/test-thermal-physics-ex1-page17-published.py
+      - scripts/test-thermal-physics-ex1-page18-published.py
+      - scripts/test-thermal-physics-ex1-page19-published.py
+      - scripts/test-thermal-physics-ex1-page20-published.py
+      - scripts/test-thermal-physics-ex1-page21-published.py
+      - scripts/test-thermal-physics-ex1-page22-published.py
+      - scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - scripts/test-thermal-physics-ex2-page26-published.py
+      - scripts/test-thermal-physics-ex2-page27-published.py
+      - scripts/test-thermal-physics-ex2-page28-published.py
+      - scripts/test-thermal-physics-ex2-page29-published.py
+      - scripts/test-thermal-physics-ex2-page30-published.py
+      - scripts/test-thermal-physics-ex2-page31-published.py
+      - scripts/test-thermal-physics-ex2-page32-published.py
+      - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/test-thermal-physics-ex3-page34-published.py
+      - scripts/test-thermal-physics-ex3-page35-published.py
+      - scripts/test-thermal-physics-ex3-page36-published.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page36.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page35.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page34.py
+      - scripts/thermal-physics-ex3-print-keys.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page33.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page32.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page31.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page30.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page29.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page28.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page27.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page26.py
+      - scripts/thermal-physics-ex2-print-keys.py
+      - scripts/publish-reviewed-thermal-physics-ex1-pages23-24.py
+      - images/pdf-figures/physics-kinetic-theory-*.png
+      - images/pdf-figures/physics-thermal-properties-*.png
+      - images/pdf-figures/physics-thermodynamics-*.png
+      - images/pdf-figures/physics-thermal-ex2-*.png
+      - images/pdf-figures/physics-wave-optics-*.png
+      - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -92,10 +589,507 @@ on:
       - scripts/test-gravitation-ex1-acceleration-published.py
       - scripts/test-gravitation-ex1-potential-published.py
       - scripts/test-gravitation-ex1-orbits-published.py
+      - scripts/test-gravitation-ex1-planetary-published.py
+      - scripts/test-gravitation-ex1-page10-published.py
+      - scripts/test-gravitation-ex1-page11-published.py
+      - scripts/test-gravitation-ex1-last-page-published.py
+      - scripts/test-gravitation-ex1-final-disputed-codes-published.py
+      - scripts/publish-reviewed-gravitation-ex1-final-disputed-codes.py
+      - scripts/test-gravitation-ex1-q11-field-graphs-published.py
+      - scripts/publish-reviewed-gravitation-ex1-q11-field-graphs.py
+      - scripts/test-kinematics-ex1-page2-published.py
+      - scripts/test-kinematics-ex1-page3-published.py
+      - scripts/test-kinematics-ex1-page4-published.py
+      - scripts/test-kinematics-ex1-page5-published.py
+      - scripts/test-kinematics-ex1-page5-staged.py
+      - scripts/test-kinematics-ex1-page6-published.py
+      - scripts/test-kinematics-ex1-page6-staged.py
+      - scripts/test-kinematics-ex1-page7-published.py
+      - scripts/test-kinematics-ex1-page7-staged.py
+      - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/test-kinematics-ex1-page10-published.py
+      - scripts/test-kinematics-ex1-page11-published.py
+      - scripts/test-kinematics-ex1-page12-published.py
+      - scripts/test-kinematics-ex1-page13-published.py
+      - scripts/test-kinematics-ex1-page14-published.py
+      - scripts/test-kinematics-ex1-page15-published.py
+      - scripts/test-kinematics-ex1-page16-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page16.py
+      - scripts/test-kinematics-ex1-page17-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page17.py
+      - scripts/test-kinematics-ex1-page18-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page18.py
+      - scripts/test-kinematics-ex1-page19-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page19.py
+      - scripts/test-kinematics-ex1-page20-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page20.py
+      - scripts/test-kinematics-ex1-page21-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page21.py
+      - scripts/test-kinematics-ex1-page22-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page22.py
+      - scripts/publish-reviewed-kinematics-ex1-page15.py
+      - scripts/publish-reviewed-kinematics-ex1-page14.py
+      - scripts/publish-reviewed-kinematics-ex1-page13.py
+      - scripts/publish-reviewed-kinematics-ex1-page12.py
+      - scripts/publish-reviewed-kinematics-ex1-page11.py
+      - scripts/publish-reviewed-kinematics-ex1-page10.py
+      - scripts/publish-reviewed-kinematics-ex1-page9.py
+      - scripts/test-kinematics-ex3-page28-published.py
+      - scripts/test-kinematics-ex3-page29-published.py
+      - scripts/test-kinematics-ex3-page30-published.py
+      - scripts/test-kinematics-ex2-page23-published.py
+      - scripts/test-kinematics-ex2-page24-published.py
+      - scripts/test-kinematics-ex2-page25-published.py
+      - scripts/test-kinematics-ex2-pages26-27-published.py
+      - scripts/test-shm-ex3-page15-published.py
+      - scripts/test-shm-ex3-pages16-17-published.py
+      - scripts/test-shm-ex2-page11-published.py
+      - scripts/test-shm-ex2-page12-published.py
+      - scripts/test-shm-ex2-pages13-14-published.py
+      - scripts/test-shm-ex1-page2-published.py
+      - scripts/test-shm-ex1-page3-published.py
+      - scripts/test-shm-ex1-page4-published.py
+      - scripts/test-shm-ex1-page5-published.py
+      - scripts/test-shm-ex1-page6-published.py
+      - scripts/test-shm-ex1-page7-published.py
+      - scripts/test-shm-ex1-page8-published.py
+      - scripts/test-shm-ex1-pages9-10-published.py
+      - scripts/test-wave-motion-ex3-page15-published.py
+      - scripts/test-wave-motion-ex3-pages16-17-published.py
+      - scripts/test-wave-motion-ex2-page12-published.py
+      - scripts/test-wave-motion-ex2-pages13-14-published.py
+      - scripts/current-electricity-ex1-print-keys.py
+      - scripts/test-current-electricity-ex1-page2-published.py
+      - scripts/test-current-electricity-ex1-page3-published.py
+      - scripts/test-current-electricity-ex1-page4-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page2.py
+      - scripts/publish-reviewed-current-electricity-ex1-page3.py
+      - scripts/publish-reviewed-current-electricity-ex1-page4.py
+      - scripts/test-current-electricity-ex1-page5-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page5.py
+      - scripts/test-current-electricity-ex1-page6-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page6.py
+      - scripts/test-current-electricity-ex1-page7-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page7.py
+      - scripts/test-current-electricity-ex1-page8-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page8.py
+      - scripts/test-current-electricity-ex1-page9-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page9.py
+      - scripts/test-current-electricity-ex1-page10-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page10.py
+      - scripts/test-current-electricity-ex1-page11-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page11.py
+      - scripts/test-current-electricity-ex1-page12-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page12.py
+      - scripts/test-current-electricity-ex1-page13-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page13.py
+      - scripts/test-current-electricity-ex1-page14-published.py
+      - scripts/publish-reviewed-current-electricity-ex1-page14.py
+      - scripts/test-magnetic-effects-ex1-page2-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page2.py
+      - scripts/test-magnetic-effects-ex1-page3-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page3.py
+      - scripts/test-magnetic-effects-ex1-page4-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page4.py
+      - scripts/test-magnetic-effects-ex1-page5-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page5.py
+      - scripts/test-magnetic-effects-ex1-page6-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page6.py
+      - scripts/test-magnetic-effects-ex1-page7-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page7.py
+      - scripts/test-magnetic-effects-ex1-page8-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page8.py
+      - scripts/test-magnetic-effects-ex1-page9-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page9.py
+      - scripts/test-magnetic-effects-ex1-page10-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page10.py
+      - scripts/test-magnetic-effects-ex1-page11-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page11.py
+      - scripts/test-magnetic-effects-ex1-page12-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page12.py
+      - scripts/test-magnetic-effects-ex1-page13-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex1-page13.py
+      - scripts/test-magnetic-effects-ex2-page14-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page14.py
+      - scripts/test-magnetic-effects-ex2-page15-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page15.py
+      - scripts/test-magnetic-effects-ex2-page16-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page16.py
+      - scripts/test-magnetic-effects-ex2-page17-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page17.py
+      - scripts/test-magnetic-effects-ex2-page18-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page18.py
+      - scripts/test-magnetic-effects-ex2-page19-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page19.py
+      - scripts/test-magnetic-effects-ex2-page20-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex2-page20.py
+      - scripts/test-magnetic-effects-ex3-page21-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page21.py
+      - scripts/test-magnetic-effects-ex3-page22-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page22.py
+      - scripts/test-magnetic-effects-ex3-page23-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page23.py
+      - scripts/test-magnetic-effects-ex3-page24-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page24.py
+      - scripts/test-magnetic-effects-ex3-page25-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page25.py
+      - scripts/test-magnetic-effects-ex3-page26-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page26.py
+      - scripts/test-magnetic-effects-ex3-page27-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page27.py
+      - scripts/test-magnetic-effects-ex3-page28-published.py
+      - scripts/publish-reviewed-magnetic-effects-ex3-page28.py
+      - scripts/test-ray-optics-ex1-page2-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page2.py
+      - scripts/test-ray-optics-ex1-page3-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page3.py
+      - scripts/test-ray-optics-ex1-page4-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page4.py
+      - scripts/test-ray-optics-ex1-page5-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page5.py
+      - scripts/test-ray-optics-ex1-page6-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page6.py
+      - scripts/test-ray-optics-ex1-page7-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page7.py
+      - scripts/test-ray-optics-ex1-page8-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page8.py
+      - scripts/test-ray-optics-ex1-page9-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page9.py
+      - scripts/test-ray-optics-ex2-page10-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page10.py
+      - scripts/test-ray-optics-ex2-page11-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page11.py
+      - scripts/test-ray-optics-ex2-page12-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page12.py
+      - scripts/test-ray-optics-ex2-page13-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page13.py
+      - scripts/test-ray-optics-ex2-page14-published.py
+      - scripts/publish-reviewed-ray-optics-ex2-page14.py
+      - scripts/test-ray-optics-ex3-page15-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page15.py
+      - scripts/test-ray-optics-ex3-page16-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page16.py
+      - scripts/test-ray-optics-ex3-page17-published.py
+      - scripts/publish-reviewed-ray-optics-ex3-page17.py
+      - scripts/test-semiconductor-ex1-page2-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page2.py
+      - scripts/test-semiconductor-ex1-page3-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page3.py
+      - scripts/test-semiconductor-ex1-page4-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page4.py
+      - scripts/test-semiconductor-ex1-page5-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page5.py
+      - scripts/test-semiconductor-ex1-page6-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page6.py
+      - scripts/test-semiconductor-ex1-page7-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page7.py
+      - scripts/test-semiconductor-ex1-page8-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page8.py
+      - scripts/test-semiconductor-ex1-page9-published.py
+      - scripts/publish-reviewed-semiconductor-ex1-page9.py
+      - scripts/test-semiconductor-ex2-page10-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page10.py
+      - scripts/test-semiconductor-ex2-page11-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page11.py
+      - scripts/test-semiconductor-ex2-page12-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page12.py
+      - scripts/test-semiconductor-ex2-page13-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page13.py
+      - scripts/test-semiconductor-ex2-page14-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page14.py
+      - scripts/test-semiconductor-ex2-page15-published.py
+      - scripts/publish-reviewed-semiconductor-ex2-page15.py
+      - scripts/test-semiconductor-ex3-page16-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page16.py
+      - scripts/test-semiconductor-ex3-page17-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page17.py
+      - scripts/test-semiconductor-ex3-page18-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page18.py
+      - scripts/test-semiconductor-ex3-page19-published.py
+      - scripts/publish-reviewed-semiconductor-ex3-page19.py
+      - scripts/test-rotational-ex1-page2-published.py
+      - scripts/publish-reviewed-rotational-ex1-page2.py
+      - scripts/test-rotational-ex1-page3-published.py
+      - scripts/publish-reviewed-rotational-ex1-page3.py
+      - scripts/test-rotational-ex1-page4-published.py
+      - scripts/publish-reviewed-rotational-ex1-page4.py
+      - scripts/test-rotational-ex1-page5-published.py
+      - scripts/publish-reviewed-rotational-ex1-page5.py
+      - scripts/test-rotational-ex1-page6-published.py
+      - scripts/publish-reviewed-rotational-ex1-page6.py
+      - scripts/test-rotational-ex1-page7-published.py
+      - scripts/publish-reviewed-rotational-ex1-page7.py
+      - scripts/test-rotational-ex1-page8-published.py
+      - scripts/publish-reviewed-rotational-ex1-page8.py
+      - scripts/test-rotational-ex1-page9-published.py
+      - scripts/publish-reviewed-rotational-ex1-page9.py
+      - scripts/test-rotational-ex1-page10-published.py
+      - scripts/publish-reviewed-rotational-ex1-page10.py
+      - scripts/test-rotational-ex1-page11-published.py
+      - scripts/publish-reviewed-rotational-ex1-page11.py
+      - scripts/test-rotational-ex2-page12-published.py
+      - scripts/publish-reviewed-rotational-ex2-page12.py
+      - scripts/test-rotational-ex2-page13-published.py
+      - scripts/publish-reviewed-rotational-ex2-page13.py
+      - scripts/test-rotational-ex2-page14-published.py
+      - scripts/publish-reviewed-rotational-ex2-page14.py
+      - scripts/test-rotational-ex2-page15-published.py
+      - scripts/publish-reviewed-rotational-ex2-page15.py
+      - scripts/test-rotational-ex2-page16-published.py
+      - scripts/publish-reviewed-rotational-ex2-page16.py
+      - scripts/test-rotational-ex3-page17-published.py
+      - scripts/publish-reviewed-rotational-ex3-page17.py
+      - scripts/test-rotational-ex3-page18-published.py
+      - scripts/publish-reviewed-rotational-ex3-page18.py
+      - scripts/test-modern1-ex1-page2-published.py
+      - scripts/publish-reviewed-modern1-ex1-page2.py
+      - scripts/test-modern1-ex1-page3-published.py
+      - scripts/publish-reviewed-modern1-ex1-page3.py
+      - scripts/test-modern1-ex1-page4-published.py
+      - scripts/test-modern1-ex1-page5-published.py
+      - scripts/test-modern1-ex1-page6-published.py
+      - scripts/test-modern1-ex1-page7-published.py
+      - scripts/test-modern1-ex1-page8-published.py
+      - scripts/test-modern1-ex1-page9-published.py
+      - scripts/publish-reviewed-modern1-ex1-page4.py
+      - scripts/publish-reviewed-modern1-ex1-page5.py
+      - scripts/publish-reviewed-modern1-ex1-page6.py
+      - scripts/publish-reviewed-modern1-ex1-page7.py
+      - scripts/publish-reviewed-modern1-ex1-page8.py
+      - scripts/publish-reviewed-modern1-ex1-page9.py
+      - scripts/test-modern1-ex2-page10-published.py
+      - scripts/publish-reviewed-modern1-ex2-page10.py
+      - scripts/test-modern1-ex2-page11-published.py
+      - scripts/publish-reviewed-modern1-ex2-page11.py
+      - scripts/test-modern1-ex2-page12-published.py
+      - scripts/publish-reviewed-modern1-ex2-page12.py
+      - scripts/test-modern1-ex2-page13-published.py
+      - scripts/publish-reviewed-modern1-ex2-page13.py
+      - scripts/test-modern1-ex3-page14-published.py
+      - scripts/publish-reviewed-modern1-ex3-page14.py
+      - scripts/test-modern1-ex3-page15-published.py
+      - scripts/publish-reviewed-modern1-ex3-page15.py
+      - scripts/test-modern1-ex3-page16-published.py
+      - scripts/publish-reviewed-modern1-ex3-page16.py
+      - scripts/test-modern1-ex3-page17-published.py
+      - scripts/publish-reviewed-modern1-ex3-page17.py
+      - scripts/test-properties-ex1-page2-published.py
+      - scripts/publish-reviewed-properties-ex1-page2.py
+      - scripts/test-properties-ex1-page3-published.py
+      - scripts/publish-reviewed-properties-ex1-page3.py
+      - scripts/test-properties-ex1-page4-published.py
+      - scripts/publish-reviewed-properties-ex1-page4.py
+      - scripts/test-properties-ex1-page5-published.py
+      - scripts/publish-reviewed-properties-ex1-page5.py
+      - scripts/test-properties-ex1-page6-published.py
+      - scripts/publish-reviewed-properties-ex1-page6.py
+      - scripts/test-properties-ex1-page7-published.py
+      - scripts/publish-reviewed-properties-ex1-page7.py
+      - scripts/test-properties-ex1-page8-published.py
+      - scripts/publish-reviewed-properties-ex1-page8.py
+      - scripts/test-properties-ex1-page9-published.py
+      - scripts/publish-reviewed-properties-ex1-page9.py
+      - scripts/test-properties-ex1-page10-published.py
+      - scripts/publish-reviewed-properties-ex1-page10.py
+      - scripts/test-properties-ex1-page11-published.py
+      - scripts/publish-reviewed-properties-ex1-page11.py
+      - scripts/publish-reviewed-properties-ex2-page12.py
+      - scripts/test-properties-ex2-page12-published.py
+      - scripts/publish-reviewed-properties-remaining.py
+      - scripts/test-properties-ex2-ex3-published.py
+      - scripts/test-magnetic-effects-ex1-browser.mjs
+      - scripts/current-electricity-ex2-print-keys.py
+      - scripts/test-current-electricity-ex2-page15-published.py
+      - scripts/test-current-electricity-ex2-page16-published.py
+      - scripts/test-current-electricity-ex2-page17-published.py
+      - scripts/test-current-electricity-ex2-page18-published.py
+      - scripts/test-current-electricity-ex2-page19-published.py
+      - scripts/test-current-electricity-ex2-page20-published.py
+      - scripts/test-current-electricity-ex2-page21-published.py
+      - scripts/publish-reviewed-current-electricity-ex2-page15.py
+      - scripts/publish-reviewed-current-electricity-ex2-page16.py
+      - scripts/publish-reviewed-current-electricity-ex2-page17.py
+      - scripts/publish-reviewed-current-electricity-ex2-page18.py
+      - scripts/publish-reviewed-current-electricity-ex2-page19.py
+      - scripts/publish-reviewed-current-electricity-ex2-page20.py
+      - scripts/publish-reviewed-current-electricity-ex2-page21.py
+      - scripts/current-electricity-ex3-print-keys.py
+      - scripts/test-current-electricity-ex3-page22-published.py
+      - scripts/test-current-electricity-ex3-page23-published.py
+      - scripts/test-current-electricity-ex3-page24-published.py
+      - scripts/test-current-electricity-ex3-page25-published.py
+      - scripts/test-current-electricity-ex3-page26-published.py
+      - scripts/publish-reviewed-current-electricity-ex3-page22.py
+      - scripts/publish-reviewed-current-electricity-ex3-page23.py
+      - scripts/publish-reviewed-current-electricity-ex3-page24.py
+      - scripts/publish-reviewed-current-electricity-ex3-page25.py
+      - scripts/publish-reviewed-current-electricity-ex3-page26.py
+      - scripts/electrostatics-ex1-print-keys.py
+      - scripts/test-electrostatics-ex1-page2-published.py
+      - scripts/test-electrostatics-ex1-page3-published.py
+      - scripts/test-electrostatics-ex1-page4-published.py
+      - scripts/test-electrostatics-ex1-page5-published.py
+      - scripts/test-electrostatics-ex1-page6-published.py
+      - scripts/test-electrostatics-ex1-page7-published.py
+      - scripts/test-electrostatics-ex1-page8-published.py
+      - scripts/test-electrostatics-ex1-page9-published.py
+      - scripts/test-electrostatics-ex1-page10-published.py
+      - scripts/publish-reviewed-electrostatics-ex1-page2.py
+      - scripts/publish-reviewed-electrostatics-ex1-page3.py
+      - scripts/publish-reviewed-electrostatics-ex1-page4.py
+      - scripts/publish-reviewed-electrostatics-ex1-page5.py
+      - scripts/publish-reviewed-electrostatics-ex1-page6.py
+      - scripts/publish-reviewed-electrostatics-ex1-page7.py
+      - scripts/publish-reviewed-electrostatics-ex1-page8.py
+      - scripts/publish-reviewed-electrostatics-ex1-page9.py
+      - scripts/publish-reviewed-electrostatics-ex1-page10.py
+      - scripts/test-electrostatics-ex2-page11-published.py
+      - scripts/test-electrostatics-ex2-page12-published.py
+      - scripts/test-electrostatics-ex2-page13-published.py
+      - scripts/test-electrostatics-ex2-page14-published.py
+      - scripts/test-electrostatics-ex2-page15-published.py
+      - scripts/publish-reviewed-electrostatics-ex2-page11.py
+      - scripts/publish-reviewed-electrostatics-ex2-page12.py
+      - scripts/publish-reviewed-electrostatics-ex2-page13.py
+      - scripts/publish-reviewed-electrostatics-ex2-page14.py
+      - scripts/publish-reviewed-electrostatics-ex2-page15.py
+      - scripts/electrostatics-ex2-print-keys.py
+      - scripts/test-electrostatics-ex3-page16-published.py
+      - scripts/test-electrostatics-ex3-page17-published.py
+      - scripts/test-electrostatics-ex3-page18-published.py
+      - scripts/test-electrostatics-ex3-page19-published.py
+      - scripts/electrostatics-ex3-print-keys.py
+      - scripts/publish-reviewed-electrostatics-ex3-page16.py
+      - scripts/publish-reviewed-electrostatics-ex3-page17.py
+      - scripts/publish-reviewed-electrostatics-ex3-page18.py
+      - scripts/publish-reviewed-electrostatics-ex3-page19.py
+      - scripts/test-wave-motion-ex1-page2-published.py
+      - scripts/test-wave-motion-ex1-page3-published.py
+      - scripts/test-wave-motion-ex1-page4-published.py
+      - scripts/test-wave-motion-ex1-page5-published.py
+      - scripts/test-wave-motion-ex1-page6-published.py
+      - scripts/test-wave-motion-ex1-page7-published.py
+      - scripts/test-wave-motion-ex1-page8-published.py
+      - scripts/test-wave-motion-ex1-page9-published.py
+      - scripts/test-wave-motion-ex1-pages10-11-published.py
+      - scripts/publish-reviewed-wave-motion-ex1-page7.py
+      - scripts/publish-reviewed-wave-motion-ex1-page8.py
+      - scripts/publish-reviewed-wave-motion-ex1-page9.py
+      - scripts/publish-reviewed-wave-motion-ex1-pages10-11.py
+      - scripts/publish-reviewed-wave-motion-ex1-page6.py
+      - scripts/publish-reviewed-wave-motion-ex1-page4.py
+      - scripts/publish-reviewed-wave-motion-ex1-page5.py
+      - scripts/wave-motion-ex1-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex1-page2.py
+      - scripts/publish-reviewed-wave-motion-ex1-page3.py
+      - scripts/wave-motion-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex2-page12.py
+      - scripts/publish-reviewed-wave-motion-ex2-pages13-14.py
+      - scripts/publish-reviewed-wave-motion-ex3-pages16-17.py
+      - scripts/wave-motion-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-motion-ex3-page15.py
+      - scripts/shm-ex1-print-keys.py
+      - scripts/publish-reviewed-shm-ex1-page2.py
+      - scripts/publish-reviewed-shm-ex1-page3.py
+      - scripts/publish-reviewed-shm-ex1-page4.py
+      - scripts/publish-reviewed-shm-ex1-page5.py
+      - scripts/publish-reviewed-shm-ex1-page6.py
+      - scripts/publish-reviewed-shm-ex1-page7.py
+      - scripts/publish-reviewed-shm-ex1-page8.py
+      - scripts/publish-reviewed-shm-ex1-pages9-10.py
+      - scripts/publish-reviewed-shm-ex2-page12.py
+      - scripts/publish-reviewed-shm-ex2-pages13-14.py
+      - scripts/shm-ex2-print-keys.py
+      - scripts/publish-reviewed-shm-ex2-page11.py
+      - scripts/shm-ex3-print-keys.py
+      - scripts/publish-reviewed-shm-ex3-page15.py
+      - scripts/publish-reviewed-shm-ex3-pages16-17.py
+      - scripts/publish-reviewed-kinematics-ex2-page25.py
+      - scripts/publish-reviewed-kinematics-ex2-pages26-27.py
+      - scripts/publish-reviewed-kinematics-ex2-page24.py
+      - scripts/kinematics-ex2-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex2-page23.py
+      - scripts/publish-reviewed-kinematics-ex3-page29.py
+      - scripts/publish-reviewed-kinematics-ex3-page30.py
+      - scripts/kinematics-ex3-print-keys.py
+      - scripts/publish-reviewed-kinematics-ex3-page28.py
+      - scripts/test-kinematics-ex1-page8-staged.py
       - images/pdf-figures/physics-gravitation-ex1-*.png
       - images/pdf-figures/physics-gravitation-ex3-*.png
+      - images/pdf-figures/physics-kinematics-ex1-*.png
       - images/pdf-figures/physics-work-energy-*.png
       - scripts/test-new-physics-emi-duplicate.py
+      - scripts/test-new-physics-200-review-queue.py
+      - scripts/test-new-physics-source-disposition.py
+      - scripts/test-wave-optics-ex1-pages2-3-published.py
+      - scripts/test-wave-optics-ex1-page4-published.py
+      - scripts/test-wave-optics-ex1-pages5-6-published.py
+      - scripts/test-wave-optics-ex1-page7-published.py
+      - scripts/test-wave-optics-ex1-pages8-9-published.py
+      - scripts/test-wave-optics-ex1-pages10-11-published.py
+      - scripts/test-wave-optics-ex3-published.py
+      - scripts/test-wave-optics-ex2-page12-published.py
+      - scripts/test-wave-optics-ex2-page13-published.py
+      - scripts/test-wave-optics-ex2-pages14-15-published.py
+      - scripts/publish-reviewed-wave-optics-ex2-pages14-15.py
+      - scripts/publish-reviewed-wave-optics-ex2-page13.py
+      - scripts/wave-optics-ex2-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex2-page12.py
+      - scripts/wave-optics-ex3-print-keys.py
+      - scripts/publish-reviewed-wave-optics-ex3.py
+      - scripts/test-thermal-physics-ex1-page2-published.py
+      - scripts/test-thermal-physics-ex1-page3-published.py
+      - scripts/test-thermal-physics-ex1-page4-published.py
+      - scripts/test-thermal-physics-ex1-page5-published.py
+      - scripts/test-thermal-physics-ex1-pages6-7-published.py
+      - scripts/test-thermal-physics-ex1-page8-published.py
+      - scripts/test-thermal-physics-ex1-page9-published.py
+      - scripts/test-thermal-physics-ex1-page10-published.py
+      - scripts/test-thermal-physics-ex1-page11-published.py
+      - scripts/test-thermal-physics-ex1-page12-published.py
+      - scripts/test-thermal-physics-ex1-page13-published.py
+      - scripts/test-thermal-physics-ex1-page14-published.py
+      - scripts/test-thermal-physics-ex1-page15-published.py
+      - scripts/test-thermal-physics-ex1-page16-published.py
+      - scripts/test-thermal-physics-ex1-page17-published.py
+      - scripts/test-thermal-physics-ex1-page18-published.py
+      - scripts/test-thermal-physics-ex1-page19-published.py
+      - scripts/test-thermal-physics-ex1-page20-published.py
+      - scripts/test-thermal-physics-ex1-page21-published.py
+      - scripts/test-thermal-physics-ex1-page22-published.py
+      - scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - scripts/test-thermal-physics-ex2-page26-published.py
+      - scripts/test-thermal-physics-ex2-page27-published.py
+      - scripts/test-thermal-physics-ex2-page28-published.py
+      - scripts/test-thermal-physics-ex2-page29-published.py
+      - scripts/test-thermal-physics-ex2-page30-published.py
+      - scripts/test-thermal-physics-ex2-page31-published.py
+      - scripts/test-thermal-physics-ex2-page32-published.py
+      - scripts/test-thermal-physics-ex2-page33-published.py
+      - scripts/test-thermal-physics-ex3-page34-published.py
+      - scripts/test-thermal-physics-ex3-page35-published.py
+      - scripts/test-thermal-physics-ex3-page36-published.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page36.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page35.py
+      - scripts/publish-reviewed-thermal-physics-ex3-page34.py
+      - scripts/thermal-physics-ex3-print-keys.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page33.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page32.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page31.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page30.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page29.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page28.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page27.py
+      - scripts/publish-reviewed-thermal-physics-ex2-page26.py
+      - scripts/thermal-physics-ex2-print-keys.py
+      - scripts/publish-reviewed-thermal-physics-ex1-pages23-24.py
+      - images/pdf-figures/physics-kinetic-theory-*.png
+      - images/pdf-figures/physics-thermal-properties-*.png
+      - images/pdf-figures/physics-thermodynamics-*.png
+      - images/pdf-figures/physics-thermal-ex2-*.png
+      - images/pdf-figures/physics-wave-optics-*.png
+      - review-assets/new-physics-200-batch/**
       - scripts/test-practical-*.py
       - scripts/test-practical-*.mjs
       - scripts/test-cell-biology-*.py
@@ -174,7 +1168,7 @@ jobs:
         run: python3 scripts/test-gravitation-ex2-early-published.py
       - name: Guard Gravitation Exercise I Q2–10 and source-number hold
         run: python3 scripts/test-gravitation-ex1-first-published.py
-      - name: Guard Gravitation Exercise I Q13–25 and Q1/Q11–12 holds
+      - name: Guard Gravitation Exercise I Q13–25 and historical Q1/Q11–12 holds
         run: python3 scripts/test-gravitation-ex1-next-published.py
       - name: Guard Gravitation Exercise I Q26–35 and graph holds
         run: python3 scripts/test-gravitation-ex1-acceleration-published.py
@@ -182,6 +1176,308 @@ jobs:
         run: python3 scripts/test-gravitation-ex1-potential-published.py
       - name: Guard Gravitation Exercise I Q53–62 orbits and printed keys
         run: python3 scripts/test-gravitation-ex1-orbits-published.py
+      - name: Guard Gravitation Exercise I Q63–100 partial keys, diagrams and held rows
+        run: |
+          python3 scripts/test-gravitation-ex1-planetary-published.py
+          python3 scripts/test-gravitation-ex1-page10-published.py
+          python3 scripts/test-gravitation-ex1-page11-published.py
+          python3 scripts/test-gravitation-ex1-last-page-published.py
+      - name: Guard Gravitation I Q11 graph and Q94–95 marker reconciliations
+        run: |
+          python3 scripts/test-gravitation-ex1-q11-field-graphs-published.py
+          python3 scripts/test-gravitation-ex1-final-disputed-codes-published.py
+      - name: Guard split-chapter Kinematics Exercise I p.2 printed keys, figures and holds
+        run: python3 scripts/test-kinematics-ex1-page2-published.py
+      - name: Guard Kinematics Exercise I p.3 keys, math and Q21 scientific hold
+        run: python3 scripts/test-kinematics-ex1-page3-published.py
+      - name: Guard Kinematics Exercise I p.4 choices, calculus keys and Q21 hold
+        run: python3 scripts/test-kinematics-ex1-page4-published.py
+      - name: Guard Kinematics Exercise I p.5 split banks and disputed holds
+        run: python3 scripts/test-kinematics-ex1-page5-published.py
+      - name: Guard Kinematics Exercise I p.6 thirteen cards and disputed holds
+        run: python3 scripts/test-kinematics-ex1-page6-published.py
+      - name: Guard Kinematics Exercise I p.7 twelve cards and disputed holds
+        run: python3 scripts/test-kinematics-ex1-page7-published.py
+      - name: Guard Kinematics Exercise I p.8 split banks, radicals and held rows
+        run: python3 scripts/test-kinematics-ex1-page8-published.py
+      - name: Guard Kinematics III p.28 keys, two launch diagrams and disputed return time
+        run: python3 scripts/test-kinematics-ex3-page28-published.py
+      - name: Guard Kinematics III p.29 Q9–18 and self-referential holds
+        run: python3 scripts/test-kinematics-ex3-page29-published.py
+      - name: Guard Kinematics III p.30 unit and signed-power holds
+        run: python3 scripts/test-kinematics-ex3-page30-published.py
+      - name: Guard Kinematics II p.23 previous-year cards and Q6 distance hold
+        run: python3 scripts/test-kinematics-ex2-page23-published.py
+      - name: Guard Kinematics II p.24 nine cards and unspecified inclined launch
+        run: python3 scripts/test-kinematics-ex2-page24-published.py
+      - name: Guard Kinematics II p.25 displacement slopes and singular-speed hold
+        run: python3 scripts/test-kinematics-ex2-page25-published.py
+      - name: Guard Kinematics II pp.26–27 ordered x-t choices and resistance hold
+        run: python3 scripts/test-kinematics-ex2-pages26-27-published.py
+      - name: Guard SHM Exercise III p.15 phase figure and wrong total-energy key
+        run: python3 scripts/test-shm-ex3-page15-published.py
+      - name: Guard SHM Exercise III pp.16–17 graph and final printed cells
+        run: python3 scripts/test-shm-ex3-pages16-17-published.py
+      - name: Guard SHM Exercise II p.11 ordered acceleration graphs and printed keys
+        run: python3 scripts/test-shm-ex2-page11-published.py
+      - name: Guard SHM Exercise II p.12 circular projection and source keys
+        run: python3 scripts/test-shm-ex2-page12-published.py
+      - name: Guard SHM Exercise II pp.13–14 match table and full printed grid
+        run: python3 scripts/test-shm-ex2-pages13-14-published.py
+      - name: Guard SHM Exercise I p.2 print keys and ambiguous phase holds
+        run: python3 scripts/test-shm-ex1-page2-published.py
+      - name: Guard SHM Exercise I p.3 with held unspecified phases
+        run: python3 scripts/test-shm-ex1-page3-published.py
+      - name: Guard SHM Exercise I p.4 ordered acceleration graphs and period
+        run: python3 scripts/test-shm-ex1-page4-published.py
+      - name: Guard SHM Exercise I p.5 six-graph energy matching
+        run: python3 scripts/test-shm-ex1-page5-published.py
+      - name: Guard SHM Exercise I p.6 energy and cross-page graph legend
+        run: python3 scripts/test-shm-ex1-page6-published.py
+      - name: Guard SHM Exercise I p.7 four spring schematics
+        run: python3 scripts/test-shm-ex1-page7-published.py
+      - name: Guard SHM Exercise I p.8 mixed spring system
+        run: python3 scripts/test-shm-ex1-page8-published.py
+      - name: Guard SHM Exercise I pp.9–10 and Earth-scale pendulum holds
+        run: python3 scripts/test-shm-ex1-pages9-10-published.py
+      - name: Guard Wave Motion III p.15 source snapshot and beats
+        run: python3 scripts/test-wave-motion-ex3-page15-published.py
+      - name: Guard Wave Motion III pp.16–17 and erroneous double-key hold
+        run: python3 scripts/test-wave-motion-ex3-pages16-17-published.py
+      - name: Guard Wave Motion II p.12 closed pipes and strings
+        run: python3 scripts/test-wave-motion-ex2-page12-published.py
+      - name: Guard Wave Motion II pp.13–14 full printed grid
+        run: python3 scripts/test-wave-motion-ex2-pages13-14-published.py
+      - name: Guard Wave Motion I p.2 concepts and equations
+        run: python3 scripts/test-wave-motion-ex1-page2-published.py
+      - name: Guard Wave Motion I p.3 and unspecified-dispersion hold
+        run: python3 scripts/test-wave-motion-ex1-page3-published.py
+      - name: Guard Wave Motion I p.4 source rope profile and wave-speed ratio
+        run: python3 scripts/test-wave-motion-ex1-page4-published.py
+      - name: Guard Wave Motion I p.5 sound, echo, phase and superposition
+        run: python3 scripts/test-wave-motion-ex1-page5-published.py
+      - name: Guard Wave Motion I p.6 interference and matching table
+        run: python3 scripts/test-wave-motion-ex1-page6-published.py
+      - name: Guard Wave Motion I p.7 beats and stationary strings
+        run: python3 scripts/test-wave-motion-ex1-page7-published.py
+      - name: Guard Wave Motion I p.8 fundamental harmonics and tension
+        run: python3 scripts/test-wave-motion-ex1-page8-published.py
+      - name: Guard Wave Motion I p.9 organ pipes and plucked-string hold
+        run: python3 scripts/test-wave-motion-ex1-page9-published.py
+      - name: Guard Wave Motion I pp.10–11 final cells and full answer grid
+        run: python3 scripts/test-wave-motion-ex1-pages10-11-published.py
+      - name: Guard Current Electricity I pp.2–14 and Q3/Q78/Q81/Q83 holds
+        run: |
+          for p in 2 3 4 5 6 7 8 9 10 11 12 13 14; do python3 scripts/test-current-electricity-ex1-page${p}-published.py; done
+      - name: Guard Current Electricity II pp.15–21 and Q20 hold
+        run: |
+          for p in 15 16 17 18 19 20 21; do python3 scripts/test-current-electricity-ex2-page${p}-published.py; done
+      - name: Guard Current Electricity III pp.22–26 and two disputed cells
+        run: |
+          for p in 22 23 24 25 26; do python3 scripts/test-current-electricity-ex3-page${p}-published.py; done
+      - name: Guard Magnetic Effects Exercise I pp.2–13 full grid, split chapters and eleven holds
+        run: |
+          for p in 2 3 4 5 6 7 8 9 10 11 12 13; do python3 scripts/test-magnetic-effects-ex1-page${p}-published.py; done
+      - name: Guard Magnetic Effects Exercise II pp.14–20 full grid, diagrams and four scientific holds
+        run: |
+          for p in 14 15 16 17 18 19 20; do python3 scripts/test-magnetic-effects-ex2-page${p}-published.py; done
+      - name: Guard Ray Optics Exercise I pp.2–9 full grid, figures and four holds
+        run: |
+          python3 scripts/test-ray-optics-ex1-page2-published.py
+          python3 scripts/test-ray-optics-ex1-page3-published.py
+          python3 scripts/test-ray-optics-ex1-page4-published.py
+          python3 scripts/test-ray-optics-ex1-page5-published.py
+          python3 scripts/test-ray-optics-ex1-page6-published.py
+          python3 scripts/test-ray-optics-ex1-page7-published.py
+          python3 scripts/test-ray-optics-ex1-page8-published.py
+          python3 scripts/test-ray-optics-ex1-page9-published.py
+      - name: Guard Ray Optics Exercise II pp.10–14 complete grid, figures and six duplicate holds
+        run: |
+          python3 scripts/test-ray-optics-ex2-page10-published.py
+          python3 scripts/test-ray-optics-ex2-page11-published.py
+          python3 scripts/test-ray-optics-ex2-page12-published.py
+          python3 scripts/test-ray-optics-ex2-page13-published.py
+          python3 scripts/test-ray-optics-ex2-page14-published.py
+      - name: Guard Ray Optics Exercise III pp.15–17 full grid, figures and four holds
+        run: |
+          python3 scripts/test-ray-optics-ex3-page15-published.py
+          python3 scripts/test-ray-optics-ex3-page16-published.py
+          python3 scripts/test-ray-optics-ex3-page17-published.py
+      - name: Guard Semiconductor Exercise I pp.2–9 full grid, 35 figures and sixteen holds
+        run: |
+          python3 scripts/test-semiconductor-ex1-page2-published.py
+          python3 scripts/test-semiconductor-ex1-page3-published.py
+          python3 scripts/test-semiconductor-ex1-page4-published.py
+          python3 scripts/test-semiconductor-ex1-page5-published.py
+          python3 scripts/test-semiconductor-ex1-page6-published.py
+          python3 scripts/test-semiconductor-ex1-page7-published.py
+          python3 scripts/test-semiconductor-ex1-page8-published.py
+          python3 scripts/test-semiconductor-ex1-page9-published.py
+      - name: Guard Semiconductor Exercise II pp.10–15 full grid, figures and twelve holds
+        run: |
+          python3 scripts/test-semiconductor-ex2-page10-published.py
+          python3 scripts/test-semiconductor-ex2-page11-published.py
+          python3 scripts/test-semiconductor-ex2-page12-published.py
+          python3 scripts/test-semiconductor-ex2-page13-published.py
+          python3 scripts/test-semiconductor-ex2-page14-published.py
+          python3 scripts/test-semiconductor-ex2-page15-published.py
+      - name: Guard Semiconductor Exercise III pp.16–19 full grid, figures and ten holds
+        run: |
+          python3 scripts/test-semiconductor-ex3-page16-published.py
+          python3 scripts/test-semiconductor-ex3-page17-published.py
+          python3 scripts/test-semiconductor-ex3-page18-published.py
+          python3 scripts/test-semiconductor-ex3-page19-published.py
+      - name: Guard Rotational Motion Exercise I PDF pp.2–11 full grid, figures and fourteen holds
+        run: |
+          python3 scripts/test-rotational-ex1-page2-published.py
+          python3 scripts/test-rotational-ex1-page3-published.py
+          python3 scripts/test-rotational-ex1-page4-published.py
+          python3 scripts/test-rotational-ex1-page5-published.py
+          for p in 6 7 8 9 10 11; do python3 scripts/test-rotational-ex1-page${p}-published.py; done
+      - name: Guard Rotational Motion Exercises II–III full grids, source figures and seven holds
+        run: |
+          for p in 12 13 14 15 16; do python3 scripts/test-rotational-ex2-page${p}-published.py; done
+          for p in 17 18; do python3 scripts/test-rotational-ex3-page${p}-published.py; done
+      - name: Guard Modern Physics I Exercises I–III rendered-source cards
+        run: |
+          for p in 2 3 4 5 6 7 8 9; do python3 scripts/test-modern1-ex1-page${p}-published.py; done
+          for p in 10 11 12 13; do python3 scripts/test-modern1-ex2-page${p}-published.py; done
+          for p in 14 15 16 17; do python3 scripts/test-modern1-ex3-page${p}-published.py; done
+      - name: Guard Properties Exercise I pp.2–11 solids and fluids cards
+        run: |
+          for p in 2 3 4 5 6 7 8 9 10 11; do python3 scripts/test-properties-ex1-page${p}-published.py; done
+      - name: Guard Properties Exercises II–III full grids, rendered figures and eight holds
+        run: |
+          python3 scripts/test-properties-ex2-page12-published.py
+          python3 scripts/test-properties-ex2-ex3-published.py
+      - name: Guard Kinematics Exercise I PDF p.9 source options and disputed Q82
+        run: python3 scripts/test-kinematics-ex1-page9-published.py
+      - name: Guard Kinematics Exercise I PDF p.10 graphs and rocket sequence
+        run: python3 scripts/test-kinematics-ex1-page10-published.py
+      - name: Guard Kinematics Exercise I PDF p.11 bounce graphs and held Q101
+        run: python3 scripts/test-kinematics-ex1-page11-published.py
+      - name: Guard Kinematics Exercise I PDF p.12 graph options and multiple-answer hold
+        run: python3 scripts/test-kinematics-ex1-page12-published.py
+      - name: Guard Kinematics Exercise I PDF p.13 mixed chapters and source graphs
+        run: python3 scripts/test-kinematics-ex1-page13-published.py
+      - name: Guard Kinematics Exercise I PDF p.14 projectile answers and contradictory Q123
+        run: python3 scripts/test-kinematics-ex1-page14-published.py
+      - name: Guard Kinematics Exercise I PDF p.15 projectile equations and cross-references
+        run: python3 scripts/test-kinematics-ex1-page15-published.py
+      - name: Guard Kinematics Exercise I PDF p.16 projectile equations
+        run: python3 scripts/test-kinematics-ex1-page16-published.py
+      - name: Guard Kinematics Exercise I PDF p.17 projectile equations and publisher code KN0205
+        run: python3 scripts/test-kinematics-ex1-page17-published.py
+      - name: Guard Kinematics Exercise I PDF p.18 horizontal jumps, relative motion and source figures
+        run: python3 scripts/test-kinematics-ex1-page18-published.py
+      - name: Guard Kinematics Exercise I PDF p.19 pursuit diagrams and held Q180
+        run: python3 scripts/test-kinematics-ex1-page19-published.py
+      - name: Guard Kinematics Exercise I PDF p.20 relative motion and source equations
+        run: python3 scripts/test-kinematics-ex1-page20-published.py
+      - name: Guard Kinematics Exercise I PDF p.21 river vectors and projectile diagram
+        run: python3 scripts/test-kinematics-ex1-page21-published.py
+      - name: Guard Kinematics Exercise I PDF p.22 final river vectors and printed grid
+        run: python3 scripts/test-kinematics-ex1-page22-published.py
+      - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
+        run: |
+          for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
+      - name: Guard Electrostatics I pp.2–10 cards, figures and two disputed holds
+        run: |
+          for p in 2 3 4 5 6 7 8 9 10; do python3 scripts/test-electrostatics-ex1-page${p}-published.py; done
+      - name: Guard Electrostatics II pp.11–15 cards, diagrams and disputed Q19
+        run: |
+          for p in 11 12 13 14 15; do python3 scripts/test-electrostatics-ex2-page${p}-published.py; done
+      - name: Guard Electrostatics III pp.16–19 cards, diagrams and disputed holds
+        run: |
+          for p in 16 17 18 19; do python3 scripts/test-electrostatics-ex3-page${p}-published.py; done
+      - name: Guard canonical Wave Optics I pp.2–3 cards and three disputed holds
+        run: python3 scripts/test-wave-optics-ex1-pages2-3-published.py
+      - name: Guard Wave Optics I p.4 formulas and anomalous publisher codes
+        run: python3 scripts/test-wave-optics-ex1-page4-published.py
+      - name: Guard Wave Optics I pp.5–6 math, diagrams and six held cells
+        run: python3 scripts/test-wave-optics-ex1-pages5-6-published.py
+      - name: Guard Wave Optics I p.7 colors, phase and shifted fringes
+        run: python3 scripts/test-wave-optics-ex1-page7-published.py
+      - name: Guard Wave Optics I pp.8–9 diffraction math and three holds
+        run: python3 scripts/test-wave-optics-ex1-pages8-9-published.py
+      - name: Guard Wave Optics I pp.10–11 full printed grid and three held cells
+        run: python3 scripts/test-wave-optics-ex1-pages10-11-published.py
+      - name: Guard Wave Optics III printed grid, 14 reviewed cards and two holds
+        run: python3 scripts/test-wave-optics-ex3-published.py
+      - name: Guard Wave Optics II p.12 printed grid and first nine cards
+        run: python3 scripts/test-wave-optics-ex2-page12-published.py
+      - name: Guard Wave Optics II p.13 source-locked Q10–18
+        run: python3 scripts/test-wave-optics-ex2-page13-published.py
+      - name: Guard Wave Optics II final Q19–31 and disputed Brewster cell
+        run: python3 scripts/test-wave-optics-ex2-pages14-15-published.py
+      - name: Guard Thermal Physics I p.2 keys, three diagrams and chapter route
+        run: python3 scripts/test-thermal-physics-ex1-page2-published.py
+      - name: Guard Thermal Physics I p.3, diagrams and held Q14
+        run: python3 scripts/test-thermal-physics-ex1-page3-published.py
+      - name: Guard Thermal Physics I p.4 graphs and calorimetry keys
+        run: python3 scripts/test-thermal-physics-ex1-page4-published.py
+      - name: Guard Thermal Physics I p.5 matching figure and graphic choices
+        run: python3 scripts/test-thermal-physics-ex1-page5-published.py
+      - name: Guard Thermal Physics I pp.6–7 composite conductors and diagrams
+        run: python3 scripts/test-thermal-physics-ex1-pages6-7-published.py
+      - name: Guard Thermal Physics I p.8 radiation keys and held Q68
+        run: python3 scripts/test-thermal-physics-ex1-page8-published.py
+      - name: Guard Thermal Physics I p.9 Stefan math and held Q70
+        run: python3 scripts/test-thermal-physics-ex1-page9-published.py
+      - name: Guard Thermal Physics I p.10 cooling graphs and keys
+        run: python3 scripts/test-thermal-physics-ex1-page10-published.py
+      - name: Guard Thermal Physics I p.11 Wien figures and Q94 hold
+        run: python3 scripts/test-thermal-physics-ex1-page11-published.py
+      - name: Guard Thermal Physics I p.12 split chapters and graph choices
+        run: python3 scripts/test-thermal-physics-ex1-page12-published.py
+      - name: Guard Kinetic Theory I p.13 gas laws, graphs and Q125 hold
+        run: python3 scripts/test-thermal-physics-ex1-page13-published.py
+      - name: Guard Kinetic Theory I p.14 velocities, key grid and diagram
+        run: python3 scripts/test-thermal-physics-ex1-page14-published.py
+      - name: Guard Kinetic Theory I p.15 speeds and lunar hold
+        run: python3 scripts/test-thermal-physics-ex1-page15-published.py
+      - name: Guard Kinetic Theory I p.16 energy and four holds
+        run: python3 scripts/test-thermal-physics-ex1-page16-published.py
+      - name: Guard Kinetic Theory I p.17 energy and heat-capacity holds
+        run: python3 scripts/test-thermal-physics-ex1-page17-published.py
+      - name: Guard Thermal I p.18 chapter split, shared stem and first-law keys
+        run: python3 scripts/test-thermal-physics-ex1-page18-published.py
+      - name: Guard Thermodynamics I p.19 PV paths and diagrams
+        run: python3 scripts/test-thermal-physics-ex1-page19-published.py
+      - name: Guard Thermodynamics I p.20 cyclic paths and graph options
+        run: python3 scripts/test-thermal-physics-ex1-page20-published.py
+      - name: Guard Thermodynamics I p.21 graph options and three holds
+        run: python3 scripts/test-thermal-physics-ex1-page21-published.py
+      - name: Guard Thermodynamics I p.22 adiabatic curve and two holds
+        run: python3 scripts/test-thermal-physics-ex1-page22-published.py
+      - name: Guard Thermodynamics I pp.23–24 final Exercise I cards and Q232 hold
+        run: python3 scripts/test-thermal-physics-ex1-pages23-24-published.py
+      - name: Guard Thermal Exercise II p.26 three chapter banks and source figures
+        run: python3 scripts/test-thermal-physics-ex2-page26-published.py
+      - name: Guard Thermal Exercise II p.27 source figure and held model disputes
+        run: python3 scripts/test-thermal-physics-ex2-page27-published.py
+      - name: Guard Thermal Exercise II p.28 eight cards and parallel-rod diagram
+        run: python3 scripts/test-thermal-physics-ex2-page28-published.py
+      - name: Guard Thermal Exercise II p.29 diagrams and Q30/Q36 holds
+        run: python3 scripts/test-thermal-physics-ex2-page29-published.py
+      - name: Guard Thermal Exercise II p.30 nine cards and three held disputes
+        run: python3 scripts/test-thermal-physics-ex2-page30-published.py
+      - name: Guard Thermal Exercise II p.31 table, path and vibrational hold
+        run: python3 scripts/test-thermal-physics-ex2-page31-published.py
+      - name: Guard Thermal Exercise II p.32 graph and Work/Energy routing
+        run: python3 scripts/test-thermal-physics-ex2-page32-published.py
+      - name: Guard final Thermal Exercise II Q69–71 source cycle and printed keys
+        run: python3 scripts/test-thermal-physics-ex2-page33-published.py
+      - name: Guard Thermal Exercise III p.34 printed keys and four holds
+        run: python3 scripts/test-thermal-physics-ex3-page34-published.py
+      - name: Guard Thermal Exercise III p.35 cycle and ordered graphic choices
+        run: python3 scripts/test-thermal-physics-ex3-page35-published.py
+      - name: Guard final Thermal Exercise III Q20–23 and source cycle
+        run: python3 scripts/test-thermal-physics-ex3-page36-published.py
+      - name: Keep rapid Physics draft strings separate from canonical Practice cards
+        run: python3 scripts/test-new-physics-200-review-queue.py
+      - name: Require complete numbered-source disposition across the new Physics PDFs
+        run: python3 scripts/test-new-physics-source-disposition.py
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings

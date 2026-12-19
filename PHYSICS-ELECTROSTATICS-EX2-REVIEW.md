@@ -1,0 +1,8 @@
+# Electrostatics Exercise II — complete rendered-print review
+
+Source: `source-pdfs/EXERCISE- ELECTROSTATICS  (1).pdf`, PDF pp.11–15 Q1–36 (printed pp.49–53). The 36-cell answer grid on PDF p.15 was independently transcribed into `scripts/electrostatics-ex2-print-keys.py`. All stems, ordered choices, source codes, diagrams and keys were compared with the rendered pages and checked scientifically. Five page-specific source ledgers and guards lock the published transcriptions. Q6 retains all four equipotential layouts; Q18 retains all four ordered V(r) graphs in one labelled source snapshot; Q25, Q29 and Q33 keep their original printed diagrams.
+
+**Locally published: 35/36. One source hold:**
+- **Q19 (printed key 2):** The shown +q-left/−q-right dipole is exactly antiparallel to a *uniform* rightward electric field. Its net translational force and torque are both zero. The keyed statement that it moves right and loses potential energy is not implied by the supplied setup; introducing a perturbation or field gradient would change the problem. The disputed diagram is not published as a canonical card. The printed key and reason remain in the p.13 source ledger.
+
+Q5 and Q31 each print the same dipole-torque numbers but have separately ordered/different alternatives and separate exam labels; both source-locked cards are retained. The five page releases contain ten chapter-specific banks, with 18 cards routed to *Electric Charges and Fields* and 17 to *Electrostatic Potential and Capacitance*. Local review is not public production verification. New-Physics intake: **1,050/2,540 locally published; 1,490 unpublished**.

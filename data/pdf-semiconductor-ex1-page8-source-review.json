@@ -1,0 +1,232 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE I PDF P.8; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    8
+  ],
+  "printed_key_pdf_page": 9,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q066",
+      "printed_number": 66,
+      "pdf_page": 8,
+      "publisher_code": "SC0089",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "08e2daba915672d4d10e410c1fec7e0a0b59fa1fd7a7334ffd393016c0c851d6",
+      "ordered_choice_sha256": [
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19",
+        "a275a3e7dd3d2f90dae0ef8fd049bea71aec464d87f66791100beaf633ac6d7d"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "NOT reverses the NAND output: ¬[¬(A·B)]=A·B, the AND function."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q068",
+      "printed_number": 68,
+      "pdf_page": 8,
+      "publisher_code": "SC0091",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "da3b44735a458b20713259e1adde037d75b255d534bf1fd8645f71ee2144adb9",
+      "ordered_choice_sha256": [
+        "4157ca0d5c16e6c021361a3c2ee92bee4fe81b1e6beefcd44df5558c3f657126",
+        "9e619f524916cdb0077d27b0fb10b7bdf41db0e8ca86a623e7e841e8272e58bf",
+        "7ca6214b081a2eb3f46c6029d44ae047613cca48612047b89569f4e98405b93b",
+        "e9e620348005799282f791038b7cb108fd4068b339622c0bf33d61ee0f364b06"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "NOR produces ¬(A+B), which is 1 only when A=B=0."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q069",
+      "printed_number": 69,
+      "pdf_page": 8,
+      "publisher_code": "SC0092",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "d47d321336d2ca541f25e50e5594b3ee4f0bd63303b112a5c1cd13b37b3b6d77",
+      "ordered_choice_sha256": [
+        "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "ab76b1b9d217d570c92a5abad482497708ffbef5e3ed130b14bbb6cd2586d6e9",
+        "ca5b7e1c5b0ddba53ac5a73e3c49e9bb896a6f488ce4d605d24a6debedcc901d",
+        "14f01539c9dff38d31fa8227fc8431ab6af99401d923ecba7caea92e71d02e85"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q69-or-and.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The original drawing sends A to one AND input and (A+¬B) from the OR to the other. Absorption gives Y=A·(A+¬B)=A."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q070",
+      "printed_number": 70,
+      "pdf_page": 8,
+      "publisher_code": "SC0093",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "cc3eb387a17d26c888949bf246a6540d4e6e1c40ccbd45b5e59e99cdefb8d002",
+      "ordered_choice_sha256": [
+        "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "4816ba291d3573ae301a0a5aa179d01c4fbeca1faa10aedabf31e8fe5684212d",
+        "e0bd4ba41558c0911dacdaf47c5a348d9b01ffe647d01b563d004c3c0cd937f5"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "With A=1 and B=0, the first term A·¬B=1 and the second A·B=0, so Y=1. The source has a complement bar on B only in its first product."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q073",
+      "printed_number": 73,
+      "pdf_page": 8,
+      "publisher_code": "SC0096",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "6735171d63fb99a3f32693d21c54c6f84133edd6f074aef78244875d3e76b458",
+      "ordered_choice_sha256": [
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "8be3365cabaa6a0f90d2e64f03fa78268c135fe0b0758b576b447e9b2068d75d",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q73-nor-pair.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The first gate produces ¬(A+B). The tied inputs of the second NOR invert this result, giving A+B: OR."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q075",
+      "printed_number": 75,
+      "pdf_page": 8,
+      "publisher_code": "SC0098",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "295b7b9cf8231843cc1b4cfb565592687f98bc8e5fbcc6e29b5f2a9c49100dc9",
+      "ordered_choice_sha256": [
+        "f46051a3ead9542de97bf751c08cdc8119a8c1e5a4f91350c8be972f28b94fc5",
+        "9a0f12334e3aa3646b1f44f5a1099c205373a4a0556f075e05a4d9469df40c29",
+        "e936092b4c8931ed5b08f8d3577d38f5a02a579a884ab7a64a21f0c526080a99",
+        "fcd85406cb67872e11aa4b77de6557dea3e51a74d1a31927a75a30124a61b801"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q75-bubbled-gates.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "By De Morgan, (a) ¬A+¬B=¬(A·B) is NAND; (b) ¬A·¬B=¬(A+B) is NOR. The exact original bubble placements are attached."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q077",
+      "printed_number": 77,
+      "pdf_page": 8,
+      "publisher_code": "SC0100",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "e7f73c09d5204305fc2dd05963521b65adfa22e09f7f772b134c6371e2a707be",
+      "ordered_choice_sha256": [
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc",
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19",
+        "a275a3e7dd3d2f90dae0ef8fd049bea71aec464d87f66791100beaf633ac6d7d"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q77-xor-network.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The crossed lines in the original drawing do not join. Its product terms are ¬A·B and A·¬B, and their OR is A⊕B (XOR)."
+    }
+  ],
+  "held_source_questions": {
+    "67": {
+      "pdf_page": 8,
+      "publisher_code": "SC0090",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The printed key 4 claims that OR followed by either a NOR gate or a NAND gate works as an inverter as well as OR followed by NOT. This requires both input pins of the second two-input gate to be tied to the OR output; the stem does not specify that connection. Without it the NOR/NAND choices have an unconstrained second input."
+    },
+    "71": {
+      "pdf_page": 8,
+      "publisher_code": "SC0094",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The rendered OR(A,B) feeding AND with C yields Y=(A+B)·C. Printed key 3 selects 110, for which C=0 and Y=0. Choice 1 (101) actually yields 1. Hold printed-key/diagram contradiction."
+    },
+    "72": {
+      "pdf_page": 8,
+      "publisher_code": "SC0095",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "Two-input equality output is XNOR, already published in Exercise I Q64 with its source truth table. Hold semantic duplicate."
+    },
+    "74": {
+      "pdf_page": 8,
+      "publisher_code": "SC0097",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "reason": "NAND followed by a one-input inverter (the source calls it single-input NOR) gives AND, already published as Exercise I Q66 NAND followed by NOT. Hold semantic duplicate."
+    },
+    "76": {
+      "pdf_page": 8,
+      "publisher_code": "SC0099",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The pictured first tied NAND yields ¬A, the second tied NAND driven by ¬B yields B, the middle NAND yields ¬(¬A·B), and the final tied NOR inverts this to ¬A·B. This is not the printed keyed NOR(A,B) gate; hold diagram/key mismatch."
+    }
+  },
+  "transcription_digest": "732c7506a09db0725ec3e5091d406527fceb53ae13f4cc052277e67ea5ec973e",
+  "figure_sha256": {
+    "q69-or-and": "257e9580286dc927af9710683286c8df57b2e46b9023c6d69210d6aeeccdbc70",
+    "q73-nor-pair": "1f68964e20537f61b9ece2e475fb32d0c73ed5a6ccaff929fcbb7ab059cd600b",
+    "q75-bubbled-gates": "8755045c91a02261c482e6fee97619835e64c0e55e3351e67e7c790c3a248eeb",
+    "q77-xor-network": "4aba0eabee7ef258a7937d748552b15fb029654c75fb84311b6a14faf9c62c5b"
+  },
+  "production_verified": false
+}

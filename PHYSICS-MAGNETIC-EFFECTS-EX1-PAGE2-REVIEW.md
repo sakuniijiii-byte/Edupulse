@@ -1,0 +1,9 @@
+# Magnetic Effects Exercise I — PDF p.2 source review
+
+The first nine Exercise I key cells **[4, 1, 2, 2, 4, 1, 3, 2, 4]** were independently read from the printed grid on PDF p.13 and checked against the intake candidates. The rendered questions, four ordered options, and publisher codes MG0001–MG0009 were reviewed on PDF p.2 (printed p.53). **Q1–9 are locally published** under Physics → Moving Charges and Magnetism; the four complete source diagrams for Q2, Q3, Q7 and Q9 are attached. This does not approve the rest of the 124-cell grid or any other page. Production remains unverified.
+
+- **Q1–3:** A stationary charge has no magnetic interaction with a stationary magnet (choice 4). Each side of the counterclockwise square contributes equal field at its centre, making `4B` (choice 1). The clockwise loop and the external upward-current wire both give a field into the page at A, strengthening it (choice 2).
+- **Q4–6:** A 10 A +z wire produces `2 μT` toward +y at `(1 m,0,0)` (choice 2). At an axial distance `R√3`, a circular coil’s field is 1/8 its central field, giving `8:1` (choice 4). Rewinding the same length as two turns halves the radius and doubles the turns, giving fields in the ratio `1:4` (choice 1).
+- **Q7–9:** The clockwise loop’s centre field points into the page; the right-going straight sections give `μ₀I/(2πR)` out of it, so the net is `[μ₀I/(2R)](1−1/π)` into the page (choice 3). Biot–Savart’s vector law uses `dℓ⃗ × r̂` over `r²` (choice 2). For concentric loops with radius ratio 1:2 and *field magnitudes* 1:3, `2i₁/i₂=1/3`, hence `i₁/i₂=1/6` (choice 4).
+
+Current Electricity I–III retain **177 cards and 85 figures**, including their documented holds. Magnetic Effects I p.2 adds **9 cards and 4 figures**. The new-Physics intake is **1,312/2,540 locally published; 1,228 unpublished**. Other Magnetic Effects pages and the remainder of the printed grid are not reviewed yet.

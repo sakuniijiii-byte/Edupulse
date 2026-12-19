@@ -64,8 +64,50 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
     assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0, `${mode}: ${slug} invalid-format questions`);
     if (slug === 'chemistry-oxygen-containing-compounds') assert.equal(found.length, 74);
     if (slug === 'chemistry-general-organic-chemistry') assert.equal(found.length, 213);
+    if (slug === 'physics-ray-optics-and-optical-instruments') {
+      assert.equal(found.length, 11);
+      assert.deepEqual(found.map(q => q.no).sort((a,b) => a-b), [1,3,4,5,6,7,8,9,10,11,12]);
+    }
     total += found.length;
   }
+  const rayRaw = await vm.runInContext('loadRawBySlug("physics-ray-optics-and-optical-instruments")', context);
+  const rayCards = vm.runInContext('normalizeQuestions', context)(rayRaw, 'Physics', 'Ray Optics and Optical Instruments');
+  const rayPublished = rayCards.filter(q => q.source === 'allen-pdf-ray-optics');
+  assert.equal(rayPublished.length, mode === 'site' || mode === 'complete' ? 139 : 0);
+  if (rayPublished.length) assert.deepEqual(Array.from(rayPublished, q => q.id).sort(),
+    ['z01', 'z02', 'z03', 'z04', 'z05', 'z06', 'z07', 'z08'].map(part => `ex1${part}`).concat('ex2z01', 'ex2z02', 'ex2z03', 'ex2z04', 'ex2z05', 'ex3z01', 'ex3z02', 'ex3z03').flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-ray-optics-and-optical-instruments-allen-pdf-ray-optics-${part}.json`))).questions.map(q => q.id)).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const semiRaw = await vm.runInContext('loadRawBySlug("physics-semiconductor-electronics")', context);
+  const semiCards = vm.runInContext('normalizeQuestions', context)(semiRaw, 'Physics', 'Semiconductor Electronics');
+  const semiPublished = semiCards.filter(q => q.source === 'allen-pdf-semiconductor');
+  assert.equal(semiPublished.length, mode === 'site' || mode === 'complete' ? 119 : 0);
+  if (semiPublished.length) assert.deepEqual(Array.from(semiPublished, q => q.id).sort(),
+    ['z01', 'z02', 'z03', 'z04', 'z05', 'z06', 'z07', 'z08'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01', 'z02', 'z03', 'z04', 'z05', 'z06'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex2${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex3${part}.json`))).questions.map(q => q.id)))).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const rotRaw = await vm.runInContext('loadRawBySlug("physics-rotational-motion")', context);
+  const rotCards = vm.runInContext('normalizeQuestions', context)(rotRaw, 'Physics', 'Rotational Motion');
+  const rotPublished = rotCards.filter(q => q.source === 'allen-pdf-rotational-motion');
+  assert.equal(rotPublished.length, mode === 'site' || mode === 'complete' ? 136 : 0);
+  if (rotPublished.length) assert.deepEqual(Array.from(rotPublished, q => q.id).sort(),
+    ['z01','z02','z03','z04','z05','z06','z07','z08','z09','z10'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04','z05'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex2${part}.json`))).questions.map(q => q.id))).concat(['z01','z02'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-rotational-motion-allen-pdf-rotational-ex3${part}.json`))).questions.map(q => q.id))).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const modernRaw = await vm.runInContext('loadRawBySlug("physics-dual-nature-of-radiation-and-matter")', context);
+  const modernCards = vm.runInContext('normalizeQuestions', context)(modernRaw, 'Physics', 'Dual Nature of Radiation and Matter');
+  const modernPublished = modernCards.filter(q => q.source === 'allen-pdf-modern1');
+  assert.equal(modernPublished.length, mode === 'site' || mode === 'complete' ? 116 : 0);
+  if (modernPublished.length) assert.deepEqual(Array.from(modernPublished, q => q.id).sort(),
+    ['z01','z02','z03','z04','z05','z06','z07','z08'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex2${part}.json`))).questions.map(q => q.id))).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex3${part}.json`))).questions.map(q => q.id))).sort());
+  for (const [chapter, count, files] of [
+    ['Mechanical Properties of Solids', 32, ['physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z01.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z02.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex1z03.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex2z01.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex2z02.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex2z03.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex2z04.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex2z05.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex3z01.json','physics-mechanical-properties-of-solids-allen-pdf-properties-ex3z02.json']],
+    ['Mechanical Properties of Fluids', 112, ['physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z01.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z02.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z03.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z04.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z05.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z06.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z07.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex1z08.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex2z01.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex2z02.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex2z03.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex2z04.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex2z05.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex3z01.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex3z02.json','physics-mechanical-properties-of-fluids-allen-pdf-properties-ex3z03.json']]
+  ]) {
+    const slug = `physics-${chapter.toLowerCase().replaceAll(' ', '-')}`;
+    const raw = await vm.runInContext(`loadRawBySlug(\"${slug}\")`, context);
+    const cards = vm.runInContext('normalizeQuestions', context)(raw, 'Physics', chapter).filter(q => q.source === 'allen-pdf-properties');
+    assert.equal(cards.length, mode === 'site' || mode === 'complete' ? count : 0);
+    if (cards.length) assert.deepEqual(Array.from(cards, q => q.id).sort(), files.flatMap(file => JSON.parse(fs.readFileSync(path.join(root, 'data', file))).questions.map(q => q.id)).sort());
+  }
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
     assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');

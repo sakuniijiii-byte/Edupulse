@@ -1,0 +1,227 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE I PDF P.9; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    9
+  ],
+  "printed_key_pdf_page": 9,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q078",
+      "printed_number": 78,
+      "pdf_page": 9,
+      "publisher_code": "SC0101",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "6899661beefc93ee9b8d859f7ea4a10405c592c9d15de89febc25884ccfa4796",
+      "ordered_choice_sha256": [
+        "50fa6535b70ab527b277b610f012adfdc7b8a0373f550a7a989f2f4555f43f0c",
+        "b807c814795dca34a6457c78ef5b6ad04df3b583085bef7860cf076c5fa578dd",
+        "e5913e5727133a94476cdf8265e11d24259a0b3aee37a3296332af03425402f6",
+        "4f0d74a4cb1189216fc7047378f5549f7b6cd60ff35d6b0f07cdf6a6e8b4ec23"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q78-network.png"
+      ],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex1-q78-option1.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex1-q78-option2.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex1-q78-option3.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex1-q78-option4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The OR receives A directly and A·¬B from the AND. By absorption Y=A+A·¬B=A, yielding the first original truth table, 0,0,1,1 in printed input-row order. The four source tables are attached by option position."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q079",
+      "printed_number": 79,
+      "pdf_page": 9,
+      "publisher_code": "SC0102",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "2fd3781be8ea727347f1b10530625d73a2d179a61ae272ffdfdcabe80b9c46fa",
+      "ordered_choice_sha256": [
+        "ca5b7e1c5b0ddba53ac5a73e3c49e9bb896a6f488ce4d605d24a6debedcc901d",
+        "326531ad9c0c744d8aa825f49e7e384e63abc3485644668583113e86e3203b9a",
+        "14f01539c9dff38d31fa8227fc8431ab6af99401d923ecba7caea92e71d02e85",
+        "1ce26c59da7af8d723531741ec6731b3cd35112969908bb4265f933affb307fc"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q79-boolean-source.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "De Morgan’s law gives ¬A·¬B=¬(A+B), the second printed position. Source crop retains the original complement bars on stem and options."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q080",
+      "printed_number": 80,
+      "pdf_page": 9,
+      "publisher_code": "SC0103",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "0c8edafbb7ec7d58926e805e81eb62e2c58aee4ca504a55edb2c98a731647999",
+      "ordered_choice_sha256": [
+        "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+        "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+        "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+        "04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Two tied-input NORs produce ¬A and ¬B, a third NOR combines these into A·B, and a fourth tied-input NOR inverts A·B to NAND. Four are required in this standard two-input NOR-only construction."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q081",
+      "printed_number": 81,
+      "pdf_page": 9,
+      "publisher_code": "SC0104",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "eda017e8c2756199fd5be5d5dbd11406ab7fc5104e43e1909b1b0fd36d7afc22",
+      "ordered_choice_sha256": [
+        "8b5b9db0c13db24256c829aa364aa90c6d2eba318b9232a4ab9313b954d3555f",
+        "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+        "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+        "04efaf080f5a3e74e1c29d1ca6a48569382cbbcd324e8d59d2b83ef21c039f00"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The first NAND makes ¬(A·B), and a second NAND with both inputs tied to this output inverts it, yielding A·B. Thus two."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q082",
+      "printed_number": 82,
+      "pdf_page": 9,
+      "publisher_code": "SC0105",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "156e726bfa8104dce3c5d4d437493610e6f348204a8dc327b89055b5f1ab85e3",
+      "ordered_choice_sha256": [
+        "8e80bbd3909f147aa26e182def498b694879397bdbd6fcac104ca90c5424e107",
+        "084fb6ece76a69a73e87ba8189fa6fefee073d8dcd0a198b39644085fe9a84be",
+        "571a24f08184be7c4d5996ac12a2be6791e321173b87810abf23766a762e7819",
+        "80d898912133d056e0fe8eda2e3420b2840f56f763e111350c22351569d7bbd4"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex1-q82-gate-symbols.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The original figure shows (a) NOR(1,1)=0, (b) NOR(0,1)=0, (c) NAND(0,1)=1 and (d) XNOR(0,0)=1. Thus only (c) and (d)."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q084",
+      "printed_number": 84,
+      "pdf_page": 9,
+      "publisher_code": "SC0107",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "da6b2c453ad4a5fe187647d1ec5f99cd8a64e908afae467c0bf6e75677d193db",
+      "ordered_choice_sha256": [
+        "cad22afc3079dffd97e03cd136e2b469d30e8d29d8c0b37df0773a16e87a980f",
+        "0a853214be371a55611b4449992b8f7902508c4061ce8ce7978fffbe0d59fb87",
+        "1182d8a052337e310cb23ac5cd069329b6588e008fe73a2195f2c2be8ae6ed57",
+        "e0bd4ba41558c0911dacdaf47c5a348d9b01ffe647d01b563d004c3c0cd937f5"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Gates implement Boolean operations on binary states, forming the elementary components of digital circuits."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex1-q085",
+      "printed_number": 85,
+      "pdf_page": 9,
+      "publisher_code": "SC0108",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "f4252c6fd6f60ad5d52c9f57c44c21fa77b195fa5a99897c27dcc3f847da704d",
+      "ordered_choice_sha256": [
+        "08e4e1c34e288c718c5688a1ad59b4de4e4b92f94074e499d6960ddeba9c672d",
+        "9dfefd188bb1b086c33f632dabb2627b2c3f010fad3112b76f8bb9c06980d18e",
+        "994722e58e3f65b0f0133dd672eb88dc84d6cd48d7bcc49ee71f059abfffc9aa",
+        "5dfbefbe25bb590ec72817e08d0e52987d87800109653d9f1061572b72975fb5"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Boolean algebra formalizes logical operations and relationships between true/false variables."
+    }
+  ],
+  "held_source_questions": {
+    "83": {
+      "pdf_page": 9,
+      "publisher_code": "SC0106",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "reason": "NOR output high only when both inputs are low is already reviewed and published in Exercise I Q68; hold semantic duplicate."
+    },
+    "86": {
+      "pdf_page": 9,
+      "publisher_code": "SC0109",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The universal gate among NOT, OR, AND and NAND is NAND, already reviewed and published in Exercise I Q63; hold semantic duplicate."
+    },
+    "87": {
+      "pdf_page": 9,
+      "publisher_code": "SC0110",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The source diagram is NAND followed by tied-input NAND (an inverter), so it gives AND, already published as Exercise I Q66 NAND followed by NOT; hold semantic duplicate."
+    }
+  },
+  "transcription_digest": "00a94f85bc9d0e92e192f4040d6c266daac3d65a657bf7769e5346fe93b73b69",
+  "figure_sha256": {
+    "q78-network": "63a8161bcd5530537405701d39e6a9da79b55bc98de192b136022f334570c6c7",
+    "q78-option1": "348637c1d451f5e5a47dffeacfe819dd2cf91038678c810d860cd20725147411",
+    "q78-option2": "6195d07ad413e36aad3a0dc95e4822468187e3e87b19c92cf386d85ab26cf0bf",
+    "q78-option3": "83d649894b2c787e5a70b4c9439427673a199cc6125562af6d9180f6d273ccae",
+    "q78-option4": "22b59adad2eab015de1c51ffbdabc953cbb0898bdd942dd4c0b65f0d60eae48e",
+    "q79-boolean-source": "802e5667ef26a917a3d178ffbaa83236bbc19a986f56b8508e9bfb2ac599dd86",
+    "q82-gate-symbols": "d5fd5afd81a1b55303711460ddb871d5761814f772348acd21e499813e174cbf"
+  },
+  "production_verified": false
+}

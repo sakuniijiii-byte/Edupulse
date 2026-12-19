@@ -1,0 +1,121 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE II PDF P.13; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    13
+  ],
+  "printed_key_pdf_page": 15,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q025",
+      "printed_number": 25,
+      "pdf_page": 13,
+      "publisher_code": "SC0278",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "0c00cc7f1ddcbb836a46fc5a23760476517a94f555577b00a357708841a2cfc3",
+      "ordered_choice_sha256": [
+        "d7d1bc5ffa68a75dbb1ad91e2622f9eebd869148125a9638c47b13f3fda85aec",
+        "7eb12ee3bb7b7b787767f151151a2ca65f607d8ba013d3eb02ac6eecb6831d7e",
+        "112fb46a9479574d2a180970f5e456ce91c9dc3da9e76003dfc6853eaa7091df",
+        "c4cfe6622d4a7ff06861c6f48fe82ef72aafcf35c65221f3bf2d7f9ef6665a53"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "A Zener regulator operates in controlled reverse breakdown, so A is true. B is not a universal junction-barrier interval: a silicon junction is commonly around 0.7 V and the built-in voltage varies with material, doping and temperature."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q026",
+      "printed_number": 26,
+      "pdf_page": 13,
+      "publisher_code": "SC0279",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "825ccb8b610b46c170ffe9eb82808639cea3e9d9fb7f6d8a26addb5d2a17a2b2",
+      "ordered_choice_sha256": [
+        "6b04f2573b16cec3587dca4494530ce7d0a11765a94c7c3e91e3d400bb883172",
+        "2f9a3460da77e4332fedaac8ebe65deec8c4ed731f524bd38587b0725d4ed830",
+        "c61765d2ccd7bfc60342719df29b523c48482ac387cf1ea1fe51dd2d0f1344bd",
+        "dc8a361b746f445813f44286064e368793709b80f1290cabb20e2110882ac83c"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q26-inputs-and-gates.png"
+      ],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q26-option1.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q26-option2.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q26-option3.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q26-option4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The top gate gives A·B, the bottom gives ¬(B·C), and the final OR yields y=A·B+¬(B·C). Whenever B=0 the second term is 1; when B=1 the plotted C=0, so it remains 1. Output is 5 V throughout, matching the third original figure."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q029",
+      "printed_number": 29,
+      "pdf_page": 13,
+      "publisher_code": "SC0283",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "2870e3f6b21a29986f8ab281954667fb24cbe61a8cca5798379546de594f8dbc",
+      "ordered_choice_sha256": [
+        "dc1806cd88f1059b2f89bf169540066bb70e76882613f9d6b43e039351f8af01",
+        "259bbccb71d5784b37bc767dfdee464e036a080a0862a93f6940a431a496ebd4",
+        "d1b401847dcbdebabdb687933b0001fe8de43b09623ad2c487a57b988e479cce",
+        "f46dc2cbc7729ac141ad45faade65c640176d6de982e58e4f6a1a6bcb5af5721"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q29-three-circuits.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The identically oriented junctions in (a) are both biased alike in series. The reversed supply in (c) biases its two identically oriented junctions alike too. In (b) one junction faces the opposite way, so the drops need not match. Source circuits and polarities are retained."
+    }
+  ],
+  "held_source_questions": {
+    "27": {
+      "pdf_page": 13,
+      "publisher_code": "SC0280",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The 00→0, 01→1, 10→1, 11→0 truth table is XOR, already covered by published Exercise I Q60 and its pictured network Q77. Hold semantic duplicate."
+    },
+    "28": {
+      "pdf_page": 13,
+      "publisher_code": "SC0282",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "reason": "In forward bias diffusion current exceeds drift current, and conventional diffusion current flows p→n. Both component conclusions were already published in Exercise I Q35 and Q34. Hold combined duplicate."
+    }
+  },
+  "transcription_digest": "9489bda11f1d099a07f5c5721d3de2a13cd68d32003fd2692377b9380733fc7e",
+  "figure_sha256": {
+    "q26-inputs-and-gates": "4445d4d2e121d9488cbd88ca7b7ab7fd8f8c951f5b1f9cda2aab6df81730645e",
+    "q26-option1": "1469e9b720451d152963572c626468bfb03b5a77f39d0ad46d1abbec6a534b59",
+    "q26-option2": "6bcc98d404a3908505210d83f2ad8f98e6afe3f2dce508990fb006b653bcf55b",
+    "q26-option3": "1cdc8ac5c4e340e7794f612de62c8452318a5509f36f45ba0368e54b87705ee4",
+    "q26-option4": "557e6e552e982ca52d92bd113f67897b22c01da97f6e075a177a04c9b2e7551e",
+    "q29-three-circuits": "08c7c0a406c2a5f54f2b588022633a182a8541a3d35570db7effad1dd66630e6"
+  },
+  "production_verified": false
+}

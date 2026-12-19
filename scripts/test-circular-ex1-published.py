@@ -14,7 +14,9 @@ def main(origin):
     manifest=json.loads((data/'pdf-circular-ex1-chapter-manifest.json').read_text())
     audit=json.loads((data/'pdf-circular-ex1-source-review.json').read_text())
     prior=json.loads((data/'pdf-circular-physics-partial-chapter-manifest.json').read_text())
-    assert index['chapterCounts']['Physics|Motion in a Plane']==manifest['chapter_counts']['Physics|Motion in a Plane']==89
+    # The release ledger records 89 at that point; later reviewed Kinematics cards also use this chapter.
+    assert manifest['chapter_counts']['Physics|Motion in a Plane']==89
+    assert index['chapterCounts']['Physics|Motion in a Plane']>=89
     assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']

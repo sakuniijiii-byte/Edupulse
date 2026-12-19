@@ -1,0 +1,10 @@
+# Current Electricity Exercise I — PDF p.12 source review
+
+Rendered PDF p.12 (printed p.144) was compared question by question with the ordered printed choices, publisher codes, and the independently transcribed p.14 answer grid. Q86–94 are **nine locally published cards**, with the source circuits attached to Q86 and Q88. The crops reproduce their complete circuit diagrams (including source polarity and resistance labels); the figure bytes and bank assignments are pinned by the page guard. No question on this page was held.
+
+- **Q86:** The 4 V cell with a series 1 Ω resistor supplies the variable load R. Its power `16R/(1+R)²` W is at most 4 W, so 5 W and 8 W cannot occur: choice 2.
+- **Q87–89:** Terminal-voltage slope and intercept are `−r, ε` (choice 3); the 9 Ω resistor dissipating 36 W gives an 18 V parallel drop and a 10 V drop across the series 2 Ω (choice 3); cell internal resistance is 0.5 Ω (choice 3).
+- **Q90:** A resistance shunting the voltmeter reduces its branch's effective resistance; with the series ammeter's finite resistance the ammeter reading rises and the voltmeter's voltage falls: choice 3. This is the intended standard meter-circuit model.
+- **Q91–94:** The galvanometer shunt is 11.11 Ω (choice 1); the extra voltmeter range resistor is `(n−1)G` (choice 1); interchanging 10 Ω and 30 Ω bridge gaps moves the balance point from 25 cm to 75 cm, a 50 cm shift (choice 4); a voltmeter uses high series resistance (choice 1).
+
+Exercise I pp.2–12: **90/94** locally published; Q3/Q78/Q81/Q83 held. Current Electricity Exercises I–III: **167 local cards and 83 attached source figures**. New-Physics intake: **1,293/2,540 locally published; 1,247 unpublished**. Exercise I pp.13–14 Q95–104 and other sources remain. Public production is unverified. The p.13 print visibly includes Q101, and its extracted page text also contains `101.  20%...`: the intake number-marker regex excludes this digit-starting stem, so its `missing: [101]` flag is a parser artifact, **not** evidence of a missing printed question. This does not approve Q101 or the rest of p.13 for publication.

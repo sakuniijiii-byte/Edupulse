@@ -1,0 +1,41 @@
+{
+  "status": "FINAL NUMBERED SOURCE HOLD / NO PRACTICE CARD / PUBLIC PRODUCTION UNVERIFIED",
+  "source_pdf": "Gravitation - Exercise (1).pdf",
+  "source_sha256": "e7e96dc19e27fce9955a190f94683bdbd3239ff368a44c981eb8e3d9a6cbceb1",
+  "exercise": "ex1",
+  "printed_key_pdf_page": 13,
+  "source_question_pdf_pages": [
+    2,
+    3,
+    11
+  ],
+  "questions": [],
+  "held_source_questions": {
+    "1": {
+      "pdf_page": 2,
+      "publisher_code": "GR0001",
+      "printed_key": 3,
+      "reason": "Key 3 literally says Newton gravitation controls the rotational motion of satellites and planets; spin is not orbital revolution. The printed wording cannot be silently rewritten."
+    },
+    "12": {
+      "pdf_page": 3,
+      "publisher_code": "GR0012",
+      "printed_key": 3,
+      "reason": "The keyed curve C remains positive above zero between Earth and Mars. Net gravitational force must reach zero at the balance point when their opposing attractions cancel; curve D instead dips below zero and returns positive, also incompatible with a nonnegative weight magnitude. None is an unambiguous accurate graph."
+    },
+    "86": {
+      "pdf_page": 11,
+      "publisher_code": "GR0087",
+      "printed_key": 3,
+      "reason": "Kepler T∝r^(3/2) multiplies the printed 1.4 h by eight at radius 4R: 11.2 h. Printed key 3 is 8√2 h≈11.314 h, not exactly 11.2 h; no approximation instruction resolves the precision conflict."
+    },
+    "88": {
+      "pdf_page": 11,
+      "publisher_code": "GR0090",
+      "printed_key": 2,
+      "reason": "For a circular orbit K=GMm/(2r), signed U=−GMm/r and K/U=−1/2. The printed keyed +1/2 is the ratio to |U|, not to the stated potential energy."
+    }
+  },
+  "prior_review_notes": "PHYSICS-GRAVITATION-EX1-FIRST-REVIEW.md and PHYSICS-GRAVITATION-EX1-PLANETARY-AND-PAGE10-REVIEW.md",
+  "production_verified": false
+}

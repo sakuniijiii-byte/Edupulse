@@ -1,0 +1,177 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE II PDF P.14; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    14
+  ],
+  "printed_key_pdf_page": 15,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q030",
+      "printed_number": 30,
+      "pdf_page": 14,
+      "publisher_code": "SC0284",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "8ac7c05dc310361830034cde8e5a5be1a1a34ec8a8f941b575862014f71e1846",
+      "ordered_choice_sha256": [
+        "8236a528deef0f7a016faf4fd4bca47ef9afe7c403f7341317b68e10e9fdf984",
+        "654877813551173aeeb43334ff7c64a0fad1f8ad31ad0552bb0fba2188dbeb5c",
+        "34958bf710b0836179ce25a91cedfddde98952a34f75214286f13a121f775e27",
+        "f9194e73f9e9459e3450ea10a179cdf77aafa695beecd3b9344a98d111622243"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "A half-wave rectifier passes one pulse per input cycle, so the rectified output repeats at the original 60 Hz frequency. This contrasts with the doubled frequency of a full-wave rectifier."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q031",
+      "printed_number": 31,
+      "pdf_page": 14,
+      "publisher_code": "SC0285",
+      "printed_key": 2,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "a32f3b918bdfd49aee9d8fd9d091f7aaa1d810ecc5cdf0636e92bc79c851d7de",
+      "ordered_choice_sha256": [
+        "182ec1a633f2f5d377bcf10ce290bbddbd8e0f479d269db725128eab2b1cfc82",
+        "2199dfb4002b0fa7ff52ca728aecc24f06a2597bb2039cf64a219f11c53a74b4",
+        "f93c5c43535c8d9ba28dd507f28c8b4580f5909a0ef4ebc5dbb3c8a3fe0972be",
+        "a17dce8a48373dc6abd0dc7f14ddd5822ed7566f54c89bf7d03b4622a87cf52d"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q31-nand-network.png"
+      ],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q31-option1.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q31-option2.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q31-option3.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q31-option4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The crossed wire is not joined. The upper NAND is ¬(AB), lower NAND is ¬(¬A·B). Their AND gives ¬(AB)·¬(¬A·B)=¬B. Therefore the output sequence is 1,0,1,0 in print row order: option 2. Four source tables attached by position."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q033",
+      "printed_number": 33,
+      "pdf_page": 14,
+      "publisher_code": "SC0288",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "1a16b279ff4540ec4340a230b9eb7b9f8f76aa318b1b425e5c13113ea886f135",
+      "ordered_choice_sha256": [
+        "c85f7910c717f46b45afc1f6f5b94f000987ae1d125e69956cd91b657cc23fe4",
+        "de9037498c631f8e36b7a4d367fe1e4412797d0e8aed1ad3810abdf2ddb24b8a",
+        "fac45aac59abd13d72787da4523712bfc6434ac95069dd8c31db64378deda5c4",
+        "a91884ce7a6df2f804935390d3e1167b766c346cf8347e8f16a81a99e36a9430"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q33-bridge-switch.png"
+      ],
+      "ordered_option_figures": [
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q33-option1.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q33-option2.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q33-option3.png"
+        ],
+        [
+          "pdf-figures/physics-semiconductor-electronics-ex2-q33-option4.png"
+        ]
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "With S open the four-diode bridge gives full-wave rectification; closing S adds the side diode path and suppresses one half cycle of load conduction, leaving half-wave positive pulses separated by zero intervals. The fourth source trace matches."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q034",
+      "printed_number": 34,
+      "pdf_page": 14,
+      "publisher_code": "SC0289",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "5112846ac51cbb9c978148529f83c00541494c2660c47ea0b4b65580b1a51c3a",
+      "ordered_choice_sha256": [
+        "b1650f9fa8b4ab94827b71616271234dffca86ac405b24e21c7264d45f280581",
+        "b17ef5bb6119bb24ff3b40510a70be85a5bb7646e08efcff7d99fb4ad3c36b78",
+        "ef61dac4b7128c7019eece07a7b45a91667ae28d406d1330378e3b916f5dcad9",
+        "31cba95d771ceccd1c526684aee66de493a680936e4cf6488a45cafe540fa1be"
+      ],
+      "stem_figures": [],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Heavy doping makes the Zener junction depletion layer narrow rather than very wide. Its reverse-breakdown voltage remains approximately constant over its specified operating-current range."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex2-q035",
+      "printed_number": 35,
+      "pdf_page": 14,
+      "publisher_code": "SC0290",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "852862b65e0e1977ef56051f52861430de9c939bc49c7cfb9e1f3e99e82246ac",
+      "ordered_choice_sha256": [
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19",
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex2-q35-led-or.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "Either switch closed (input 1) completes a path from +6 V through the LED to ground, lighting it. Both open (00) leaves the LED dark. Thus Y=A+B, OR. Unlike the previously reviewed LED-shunt circuit, here the LED is upstream of the parallel switches."
+    }
+  ],
+  "held_source_questions": {
+    "32": {
+      "pdf_page": 14,
+      "publisher_code": "SC0287",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The pictured NOR(A,B) followed by tied-input NOR gives OR, the same reviewed NOR-plus-inverter circuit already published as Exercise I Q73. Hold semantic/circuit duplicate."
+    }
+  },
+  "transcription_digest": "da8ab269cd8a5a07d8a045e404f8dc8fb59328aa3c4e6b09aaddd0178f99eae1",
+  "figure_sha256": {
+    "q31-nand-network": "6f8647d8e6d168a62a0b1f2e2f5de9ac4a2ad9824f48801b664f3e4cef7817e5",
+    "q31-option1": "0a4e3c63b63821097dc043a1b273439154a673249fe5e873e367c063be08c05f",
+    "q31-option2": "635b2c45e727d3f1e68beab2e3a24ba208cc73c17d5b95967e2d0556d49d1751",
+    "q31-option3": "16c8ab89a689d4fc579f6b250a4f47fa688866f3980706b5a5ff275c3d3e96d7",
+    "q31-option4": "596de1b8cf89d23e808a8ac3185f643289e29c9c9c24a65c11487df2f1509817",
+    "q33-bridge-switch": "322cea8b0f49412109ed9e7611e2d349f547097f1e7e7c042d77ee39381bb940",
+    "q33-option1": "5b1e1615e97c4e0276d0ec39f5424f0b7a2d0fad53685b29f1e17cdb404fc2a1",
+    "q33-option2": "ee52b802b2d2e899b27fa2a547a99d795daa4becee22012480d3b95b4f520cc8",
+    "q33-option3": "4d1145a406f451d16eaf2868d0e77f3509eaabd6bb3df37d5d03991b87a4fe3c",
+    "q33-option4": "87edb3145949a17082f0d85c0b49b599e35c06471ab33c106e4275cfa034aba1",
+    "q35-led-or": "320489c105642c20b2599f83f63854a5130ad2e01933ec13d05b4fd4ce03ce44"
+  },
+  "production_verified": false
+}
