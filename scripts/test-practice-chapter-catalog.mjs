@@ -21,7 +21,7 @@ assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 3
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
 assert.equal(Object.keys(catalog.chapterCounts).length, 79);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 264);
-assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 17);
+assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 23);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
