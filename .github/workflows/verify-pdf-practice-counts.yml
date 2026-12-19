@@ -278,6 +278,14 @@ on:
       - scripts/publish-reviewed-modern1-ex2-page12.py
       - scripts/test-modern1-ex2-page13-published.py
       - scripts/publish-reviewed-modern1-ex2-page13.py
+      - scripts/test-modern1-ex3-page14-published.py
+      - scripts/publish-reviewed-modern1-ex3-page14.py
+      - scripts/test-modern1-ex3-page15-published.py
+      - scripts/publish-reviewed-modern1-ex3-page15.py
+      - scripts/test-modern1-ex3-page16-published.py
+      - scripts/publish-reviewed-modern1-ex3-page16.py
+      - scripts/test-modern1-ex3-page17-published.py
+      - scripts/publish-reviewed-modern1-ex3-page17.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -769,6 +777,14 @@ on:
       - scripts/publish-reviewed-modern1-ex2-page12.py
       - scripts/test-modern1-ex2-page13-published.py
       - scripts/publish-reviewed-modern1-ex2-page13.py
+      - scripts/test-modern1-ex3-page14-published.py
+      - scripts/publish-reviewed-modern1-ex3-page14.py
+      - scripts/test-modern1-ex3-page15-published.py
+      - scripts/publish-reviewed-modern1-ex3-page15.py
+      - scripts/test-modern1-ex3-page16-published.py
+      - scripts/publish-reviewed-modern1-ex3-page16.py
+      - scripts/test-modern1-ex3-page17-published.py
+      - scripts/publish-reviewed-modern1-ex3-page17.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -1204,10 +1220,11 @@ jobs:
         run: |
           for p in 12 13 14 15 16; do python3 scripts/test-rotational-ex2-page${p}-published.py; done
           for p in 17 18; do python3 scripts/test-rotational-ex3-page${p}-published.py; done
-      - name: Guard Modern Physics I Exercise I Exercises I–II rendered-source cards
+      - name: Guard Modern Physics I Exercise I Exercises I–III rendered-source cards
         run: |
           for p in 2 3 4 5 6 7 8 9; do python3 scripts/test-modern1-ex1-page${p}-published.py; done
           for p in 10 11 12 13; do python3 scripts/test-modern1-ex2-page${p}-published.py; done
+          for p in 14 15 16 17; do python3 scripts/test-modern1-ex3-page${p}-published.py; done
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
