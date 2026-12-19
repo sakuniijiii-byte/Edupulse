@@ -1,0 +1,162 @@
+# Dr. Ali Volume 1 — Animal Kingdom source review (draft)
+
+**Status: first-pass Q1–Q275 screened; PDF pp.69–82 partial releases cover Q1–Q135 (except holds).** Eighty-eight source-checked Practice cards, **76 numbered holds**, and 111 screening candidates still pending deep review (`88 + 76 + 111 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+
+## Source and boundaries
+
+- Published source: [Dr. Ali Objective Biology Volume 1](https://github.com/sakuniijiii-byte/Edupulse/releases/tag/Dr.ali), SHA-256 `f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd`.
+- Chapter 4 begins at **PDF page 69 / printed page 68**. Its questions continue through **PDF page 96 / printed page 95**. The printed **Q1–Q275 answer grid** is on **PDF page 97 / printed page 96**. PDF page 98 begins Morphology of Flowering Plants.
+- [Source-page render workflow](https://github.com/sakuniijiii-byte/Edupulse/actions/runs/50500200008) passed: it verified the complete PDF SHA-256 before rendering all **29 pages, PDF 69–97**. The JPEGs, page-order manifest, numbered review JSON and draft 275-cell key transcription are in the ignored `source-pdfs/dr-ali-review/animal-kingdom/` folder. The release notes carry the public Git-blob SHA for the render manifest. The rendered key was visually checked at selected cells; the **entire 275-cell grid is not independently image-verified**.
+
+## First-pass screening (historical baseline; not the current publication count)
+
+| Printed source cells | PDF question pages | Screened candidates | Numbered holds |
+|---|---|---:|---:|
+| Q1–Q29 | 69–72 | 26 | Q5, Q16, Q29 |
+| Q30–Q74 | 72–75 | 36 | Q39, Q43, Q46, Q57, Q60, Q63, Q66, Q67, Q68 |
+| Q75–Q101 | 75–78 | 20 | Q76, Q81, Q83, Q89, Q90, Q92, Q96 |
+| Q102–Q117 | 79–81 | 13 | Q103, Q104, Q110 |
+| Q118–Q141 | 81–84 | 17 | Q118, Q123, Q129, Q136, Q137, Q138, Q139 |
+| Q142–Q161 | 84–86 | 15 | Q143, Q144, Q147, Q156, Q161 |
+| Q162–Q188 | 86–88 | 25 | Q173, Q177 |
+| Q189–Q213 | 88–90 | 21 | Q203, Q208, Q211, Q212 |
+| Q214–Q232 | 91–92 | 14 | Q216, Q217, Q218, Q220, Q221 |
+| Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
+| **All Q1–Q275 screened** | **69–96** | **221** | **54** |
+
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved eighty-eight of those candidates into the published bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115, Q116 and Q132 into new numbered holds: **88 locally published + 76 held + 111 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the eighty-eight published cards have completed the subsequent card-level review.
+
+## Incremental page-69 publication — Q1–Q9 only
+
+The rendered PDF p.69 (printed p.68, SHA-256 `0486255323c98f2d5adf23e8874923352413e883aad514ec81f44bbdd63767eb`) was compared question-by-question with its printed Q1–Q9 answer-key cells on rendered PDF p.97 (SHA-256 `7bd7d2da0e3b0a0c5a5bc6b074e128b5b7bbd71142eacd15686d7bce1ad5c84f`). The exact ordered choices and source wording for **Q1, Q3, Q4, Q6, Q7, Q8 and Q9** are in `data/biology-animal-kingdom-dr-ali-ex1.json`; the audit with individual stem/choice SHA-256 digests and two holds is `review-data/biology-animal-kingdom-dr-ali-q1-9.json`. No figures occur in these seven questions. The Practice local catalog discovers the new bank as the separate Dr. Ali source (`Set E`) in Animal Kingdom; no earlier chapter or ALLEN card was changed. This is a **partial local publication; production deployment is unverified**.
+
+**Q2 is newly held**: printed key `d` (“None of the above”) treats unqualified bilateral symmetry of all molluscs as correct, but gastropods can be secondarily asymmetric after torsion. The already-held Q5 has a Porifera germ-layer conflict. Thus the first nine source cells are **7 published + 2 held**, not nine cards.
+
+## Incremental page-70 publication — Q10–Q18 only
+
+The rendered PDF p.70 (printed p.69, SHA-256 `18b99ea91834ea75985389032deb1ecdfba7d32c72e124f619eb57f7d323e4a3`) and p.71 continuation were compared with the printed Q10–Q18 key cells on PDF p.97. **Q10, Q11, Q13, Q14, Q15 and Q17** are source-checked, image-free cards appended to the *same* Dr. Ali bank, with their exact source order preserved. The tracked audit `review-data/biology-animal-kingdom-dr-ali-q10-18.json` pins their text and options, the two source page renders and the printed-key render. **Q12 and Q18 were newly held** after deeper review; Q16 remains held for its labeled sponge figures. The nine source cells are **6 published + 3 held**. Production deployment of this second batch is unverified.
+
+## Incremental page-71 publication — Q19–Q28 only
+
+The rendered PDF p.71 (printed p.70, SHA-256 `dcf927560bbaa3eabab7ae2374e8f5320596baf84624696f1b36869803413429`) and its printed key cells on PDF p.97 were checked question-by-question. The image-free **Q19–Q22 and Q24–Q28** were appended to the same Dr. Ali bank with their exact ordered alternatives. The text, choices, source render and key render are pinned in `review-data/biology-animal-kingdom-dr-ali-q19-28.json`. **Q23 is newly held**: the printed key `d` selects Obelia alone for metagenesis, although Aurelia also alternates polyp and medusa stages. The ten cells are **9 published + 1 held**. Q29's cross-page figure remains held. Production deployment of this third batch is unverified.
+
+## Incremental page-72 publication — Q30–Q38 only
+
+The rendered PDF p.72 (printed p.71, SHA-256 `2cc4d7fb41d01e2af7ead44ffdc1e7a12868283d9a1f9db44aa7d4279776ecdb`) and the printed Q30–Q38 key cells on PDF p.97 were checked individually. **Q30–Q32 and Q34–Q38** are eight image-free, source-ordered cards added to the same Dr. Ali bank; their exact text and options are pinned by `review-data/biology-animal-kingdom-dr-ali-q30-38.json`. **Q33 is newly held**: the printed “all” key treats the multiple larval stages of parasitic flatworms as though they applied without qualification to all flatworms, including free-living planarians. The nine cells are **8 published + 1 held**. Q29 and Q39 remain image-dependent holds. Production deployment of this fourth batch is unverified.
+
+## Incremental pages-73–74 publication — Q40–Q51 only
+
+The rendered PDF pp.73–74 (printed pp.72–73; SHA-256 `d5ded622f451d85851520cf7d329734d9bd8aec3f94c7c40a84e0f0cac431309` / `080b8508c3c4686f14f6f8ba81a9c79f232d73e4f5a2142fe8795d5fe7b1f0eb`) and the printed Q40–Q51 grid cells on PDF p.97 were compared in order. **Q40–Q42, Q44–Q45 and Q47–Q51** are ten source-checked, image-free cards appended to the same Dr. Ali bank. Q51's options (c) and (d) continue onto PDF p.74; both pages are pinned in `review-data/biology-animal-kingdom-dr-ali-q40-51.json` together with individual stem/choice digests. Q43 (source typo) and Q46 (two synonymous figure-matching answers) remain held; the twelve cells are **10 published + 2 held**. Q39 is separately held for its split-page figure. Production deployment of this fifth batch is unverified.
+
+## Incremental page-74 publication — Q52–Q63 only
+
+The rendered PDF p.74 (printed p.73, SHA-256 `080b8508c3c4686f14f6f8ba81a9c79f232d73e4f5a2142fe8795d5fe7b1f0eb`) and Q52–Q63 printed-key cells on PDF p.97 were checked. **Q52–Q54, Q56, Q58 and Q61** are six text-only, source-ordered cards added to the same bank; the source page, key page and individual question/choice digests are pinned in `review-data/biology-animal-kingdom-dr-ali-q52-63.json`. Three new holds arose: Q55 (arthropod excretion varies by group), Q59 (not all molluscs have a radula), and Q62 (not all molluscs bear mantle-cavity gills). The earlier Q57, Q60 and Q63 holds remain. Thus **6 published + 6 held = 12 source cells**. Q64–Q275 remain unpublished by this batch. Production deployment is unverified.
+
+## Incremental page-75 publication — Q64–Q74 only
+
+The rendered PDF p.75 (printed p.74, SHA-256 `6dde0e696a2f5aaae41fc89c9aeb9cca5f4debe402785bd15963f90bd4e90466`) and Q64–Q74 printed-key cells on PDF p.97 were compared individually. **Q64–Q65 and Q70–Q74** are seven source-ordered, image-free cards added to the same bank, with ordered choice and stem digests in `review-data/biology-animal-kingdom-dr-ali-q64-74.json`. **Q69 is newly held:** the printed “none” answer treats Antedon (“Sea lily”) as a sound genus/common-name pairing, but Antedon is generally termed a feather star rather than a stalked sea lily. Q66 (Myxine as false fish), Q67 (unqualified mollusc traits) and Q68 (three illustrations) remain held. Thus **7 published + 4 held = 11 source cells**; Q75–Q275 are unapproved. Production deployment is unverified.
+
+## Incremental pages-75–77 publication — Q75–Q88 only
+
+Q75 begins on rendered PDF p.75 and finishes on p.76; Q86 options continue from p.76 onto p.77. All three rendered pages were checked alongside the **Q75–Q88 printed key cells** on PDF p.97. **Q77–Q80 and Q84–Q86** are seven source-ordered, text-only cards added to the Dr. Ali bank, with exact question/choice digests and page hashes pinned in `review-data/biology-animal-kingdom-dr-ali-q75-88.json`. Four new holds arose: Q75 (echinoderm anus not universal), Q82 (chordates can possess external skeletal elements), Q87 (lancelets lack a distinct ventral heart), and Q88 (vertebral-column replacement is not universal to all chordates). Q76, Q81 and Q83 remain held. The fourteen cells are **7 published + 7 held**; Q89–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental page-78 publication — Q89–Q101 only
+
+Q89–Q90 figures begin on PDF p.77; Q91–Q101 occupy rendered PDF p.78 (printed p.77, SHA-256 `60e63a6efce400400eea9e9cb5638f1b4968f65d1ca372f3d078797c331b044c`). The Q89–Q101 printed-key cells on PDF p.97 were compared individually. **Q93–Q95 and Q98–Q100** are six source-ordered, text-only cards added to the same bank. The stem/ordered-choice digests and source/key page hashes are in `review-data/biology-animal-kingdom-dr-ali-q89-101.json`. Three new holds: Q91 generalizes cyclostome habitat as exclusively marine, Q97 assigns direct development to all bony fish, and Q101 presumes a swim bladder for all bony fish. Q89–Q90 (figures), Q92 (universal ectoparasitism) and Q96 (hagfish migration) remain held. The thirteen cells are **6 published + 7 held**; Q102–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental pages-79–81 publication — Q102–Q117 only
+
+The rendered PDF pp.79–81 (printed pp.78–80) and the Q102–Q117 printed-key cells on PDF p.97 were checked individually. **Q105–Q107, Q111–Q114 and Q117** are eight source-ordered, image-free cards added to the same bank. Q117's four matching choices continue from PDF p.80 to p.81; both pages and the ordered-option digests are pinned in `review-data/biology-animal-kingdom-dr-ali-q102-117.json`. Five new holds arose: Q102 (dioecy exceptions in bony fish), Q108 (non-universal tympanum), Q109 (non-universal amphibian eyelids/respiratory routes), Q115 (crocodilian heart exception), and Q116 (“poisonous” for venomous snakes). Q103, Q104 and Q110 remain held. The sixteen cells are **8 published + 8 held**; Q118–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental page-81 publication — Q118–Q128 only
+
+The rendered PDF p.81 (printed p.80, SHA-256 `2b7d90b8b96081394e0be2b1d3626ac21176f41f8993cd5f55a639d5f31b0ae3`) and Q118–Q128 printed-key cells on PDF p.97 were checked individually. **Q119–Q122 and Q124–Q128** are nine source-ordered, image-free cards appended to the Dr. Ali bank. Ordered-choice digests and page hashes are pinned in `review-data/biology-animal-kingdom-dr-ali-q118-128.json`. Figure-dependent Q118 and ambiguous Q123 remain held; no new holds arose. The eleven cells are **9 published + 2 held**; Q129–Q275 remain unapproved. Production deployment is unverified.
+
+## Incremental page-82 publication — Q129–Q135 only
+
+The rendered PDF p.82 (printed p.81) and Q129–Q135 printed-key cells on PDF p.97 were checked individually; p.81 is also pinned because Q129's illustrations occur there. **Q130–Q131 and Q133–Q135** are five source-ordered, text-only cards appended to the Dr. Ali bank, with stem/choice digests recorded in `review-data/biology-animal-kingdom-dr-ali-q129-135.json`. Q129 remains held for its cross-page figures, and **Q132 is newly held** because heterodont/thecodont teeth are not universal to all mammals. The seven cells are **5 published + 2 held**; Q136–Q275 remain unapproved. Production deployment is unverified.
+
+### Numbered holds in the screened range
+
+| Source question | Why it cannot be published as-is |
+|---|---|
+| Q2 (PDF 69; key d; **new deep-review hold**) | Printed “none false” key assumes unqualified bilateral symmetry for molluscs, while gastropods may be secondarily asymmetric. Do not silently edit the option. |
+| Q5 (PDF 69; key b) | Printed “all are correct” includes Porifera as diploblastic, despite sponges lacking true germ layers; scientific/source conflict. |
+| Q12 (PDF 70; key b; **new deep-review hold**) | Unqualified claim that choanocytes line both spongocoel and canals ignores different asconoid, syconoid and leuconoid canal structures. |
+| Q16 (PDF 70; key a) | Depends on labeled sponge figures A–C and matching table; source-faithful image needed. |
+| Q18 (PDF 70–71; key c; **new deep-review hold**) | Hypostome (a) is not a universal cnidarian structure; “cellular level” (c) is also wrong. A single-answer “not characteristic” stem is ambiguous. |
+| Q23 (PDF 71; key d; **new deep-review hold**) | Obelia and Aurelia both have polyp/medusa alternation; a single-answer metagenesis key selecting only Obelia is questionable. |
+| Q29 (PDF 71–72; key b) | Four labeled figures and their matching options occupy different pages; preserve both. |
+| Q33 (PDF 72; key d; **new deep-review hold**) | The “all” key includes many larval stages as a general flatworm trait, although free-living planarians do not typically have parasitic larval stages. |
+| Q39 (PDF 72–73; key d) | Six figure labels A–F and the four matching options are split across pages. |
+| Q43 (PDF 73; key d) | Choice (a) actually prints “closed circular system,” not *circulatory* system; do not silently correct a choice in an “all” answer. |
+| Q46 (PDF 73; key a) | In the figure-matching choices, (a) calls D “Pila” and (c) calls the same animal “Snail”; both are substantively correct. |
+| Q55 (PDF 74; key c; **new deep-review hold**) | Arthropod excretion is not universally via Malpighian tubules: crustaceans and other groups have different excretory organs. |
+| Q57 (PDF 74; key a) | Balanoglossus identification requires its source diagram. |
+| Q59 (PDF 74; key d; **new deep-review hold**) | A radula is not universal in molluscs; bivalves lack one. Unqualified mouth/radula stem needs review. |
+| Q60 (PDF 74; key d) | “All of the above” includes molluscs being shelled without exceptions; some molluscs lack an external shell. |
+| Q62 (PDF 74; key a; **new deep-review hold**) | A mantle cavity may become a lung in terrestrial gastropods; gills are not universal. |
+| Q63 (PDF 74; key c) | The first **two** source options are both printed as “(b)”; the third is “(c).” Preserve the ordered choices and decide how to represent the duplicated labels. |
+| Q66 (PDF 75; key d) | “All” false fish includes Myxine/hagfish, conventionally a jawless fish; needs scientific adjudication. |
+| Q67 (PDF 75; key d) | “None” of the generalized mollusc statements is false, despite exceptions to indirect development and head tentacles; adjudicate. |
+| Q68 (PDF 75; key c) | Answer relies on the three labeled animal drawings, not just their names. |
+| Q69 (PDF 75; key d; **new deep-review hold**) | Option (b) identifies Antedon as a “Sea lily,” while Antedon is generally called a feather star; printed “none wrong” needs common-name adjudication. |
+| Q75 (PDF 75–76; key c; **new deep-review hold**) | The echinoderm characteristic list includes a dorsal anus as a general trait, but ophiuroids/brittle stars lack an anus. |
+| Q76 (PDF 76; key b) | Chordate anatomy A–D requires the labeled figure. |
+| Q81 (PDF 76; key a) | Three labeled jawless/cartilaginous fish illustrations are required. |
+| Q82 (PDF 76; key d; **new deep-review hold**) | “Not found in Chordata” keys an external skeleton, though some chordates have external/dermal skeletal elements such as scales. |
+| Q83 (PDF 76; key d) | The “all members of Chordata” wording may make “endoskeleton” problematic in addition to “Vertebrate.” |
+| Q87 (PDF 77; key d; **new deep-review hold**) | “All” includes a ventral heart as a trait of all chordates, but lancelets lack a distinct heart. |
+| Q88 (PDF 77; key a; **new deep-review hold**) | “All are correct” includes unqualified replacement of the notochord by a vertebral column, which is specific to vertebrates. |
+| Q89 (PDF 77; key a) | Hippocampus and Catla identification depends on the two figures. |
+| Q90 (PDF 77; key a) | Vertebrata A–D division flowchart and answer table must be retained. |
+| Q91 (PDF 78; key c; **new deep-review hold**) | “All rows correct” includes cyclostomes as categorically marine, despite freshwater lampreys; habitat and sucking-mouth generalizations need adjudication. |
+| Q92 (PDF 78; key d) | “All living Cyclostomata are ectoparasites” is questionable for scavenging hagfishes. |
+| Q97 (PDF 78; key b; **new deep-review hold**) | The matching key groups direct development with all bony fish, despite larval phases in many teleosts. |
+| Q96 (PDF 78; key c) | The stem says both Petromyzon and Myxine migrate from marine to freshwater for spawning; that is not true for hagfish. |
+| Q101 (PDF 78; key d; **new deep-review hold**) | Buoyancy via swim bladder is not universal to all bony fish; the unqualified wording needs review. |
+| Q102 (PDF 79; key d; **new deep-review hold**) | “Both cartilaginous and bony fishes are dioecious” has hermaphroditic bony-fish exceptions, so more than one choice can be false. |
+| Q103 (PDF 79; key a) | Three labeled salamander/turtle/chameleon figures must be preserved for identification. |
+| Q104 (PDF 79; key d) | Choice (a) calls amphibian skin “without scales,” but caecilians can have dermal scales; the single-answer “not characteristic” question needs adjudication. |
+| Q108 (PDF 79; key b; **new deep-review hold**) | A tympanum is not shared by all amphibians and reptiles; snakes lack a typical external tympanum. |
+| Q109 (PDF 79; key c; **new deep-review hold**) | “Only III is wrong” assumes all amphibians have eyelids and the listed respiratory modes; caecilian anatomy and life histories complicate that generalization. |
+| Q110 (PDF 80; key a) | Three labeled vulture/ostrich/platypus figures must be preserved for identification. |
+| Q115 (PDF 80; key a; **new deep-review hold**) | The reptile characteristic list says three-chambered heart without the four-chambered crocodilian exception. |
+| Q116 (PDF 80; key d; **new deep-review hold**) | Cobra, krait and viper are venomous, not “poisonous” in the stem’s biological terminology. |
+| Q118 (PDF 81; key a) | Psittacula/Pavo identification requires the two labeled bird drawings. |
+| Q123 (PDF 81; key a) | “In which group are animals more alike?” compares broad classes without defining a similarity criterion; key selects birds. |
+| Q129 (PDF 81–82; key a) | The A–C bat/whale/kangaroo figures and ordered choices are split across pages. |
+| Q132 (PDF 82; key b; **new deep-review hold**) | The combined mammal trait list treats heterodont/thecodont teeth as universal, despite toothless adult monotremes and other mammalian exceptions. |
+| Q136 (PDF 82; key a) | Three labeled coelom/pseudocoelom/acoelom cross-sections are essential. |
+| Q137 (PDF 83; key a) | Two labeled germ-layer diagrams are essential to the answer. |
+| Q138 (PDF 83; key b) | Hydra and crab drawings are needed to identify radial and bilateral symmetry. |
+| Q139 (PDF 83; key c) | Parenchyma-filled body section and its labels are needed for identification. |
+| Q143 (PDF 84; key b) | The selected Salamandra row claims a tympanum and external fertilization; both are questionable for salamanders, while the other rows also appear false. |
+| Q144 (PDF 84; key a) | The large labeled animal-phyla classification flowchart must be preserved. |
+| Q147 (PDF 84–85; key d) | Both “all triploblastic” and “all eukaryote” appear correct for the specified phyla; printed “none” key conflicts. |
+| Q156 (PDF 85; key c) | Aurelia as well as Obelia may exhibit polyp/medusa alternation; adjudicate single-answer metagenesis wording. |
+| Q161 (PDF 86; key a) | Key places the mesodermal notochord **dorsal** to the nerve cord, while it is ventral to the dorsal hollow nerve cord (source choice c). |
+| Q173 (PDF 86; key c) | Calls lamprey “not a fish” because it lacks scales; lampreys are jawless fish and scale absence does not exclude a fish. |
+| Q177 (PDF 86; key c) | Treats cyclostomes as uniformly marine-to-freshwater spawning migrants; hagfishes are an exception (compare Q96). |
+| Q203 (PDF 89; key a) | The labeled transverse-section diagram is essential to identifying its coelom type. |
+| Q208 (PDF 89–90; key d) | Medusa/polyp drawings and their ordered options are split across pages. |
+| Q211 (PDF 90; key d) | The leech figure must be retained for the trait-count question. |
+| Q212 (PDF 90; key d) | The comparison depends on four labeled invertebrate drawings. |
+| Q216 (PDF 91; key c) | Key includes metagenesis for both Physalia and Obelia; colonial zooids versus alternating generations requires adjudication. |
+| Q217 (PDF 91; key d) | Four labeled animal drawings are needed, and the selected ventral double solid nerve-cord property appears inconsistent for a brittle star. |
+| Q218 (PDF 91; key c) | The fish drawing is needed for the identification and associated trait. |
+| Q220 (PDF 91–92; key a) | A–E organ/phylum/function table and ordered alternatives are split across pages. |
+| Q221 (PDF 92; key d) | The radial/acoelomate vertical classification diagram is integral to identifying phylum X. |
+| Q240 (PDF 93; key a) | Chondrichthyes being defined by jaws opening 180 degrees requires biological verification. |
+| Q253 (PDF 94; key d) | Leech trait-count key excludes clitellum, although it may be present at reproductive maturity. |
+| Q254 (PDF 94; key b) | “Mostly marine” is imprecise for an entirely marine group, affecting the count of true echinoderm statements. |
+| Q260 (PDF 95; key a) | The first two source choices are both labeled `(a)`; source order must not be silently altered. |
+| Q261 (PDF 95; key a) | Both Macropus traits (a) and Pavo traits (b) appear correct; single key is not unique. |
+| Q262 (PDF 95; key b) | Both the arthropod trio (b) and mollusc trio (d) appear correct; single key is not unique. |
+| Q263 (PDF 95; key c) | Salamander image required; key calls “anus” wrong, whereas “tympanum” (b) appears wrong. |
+| Q264 (PDF 95; key a) | Hippocampus illustration must accompany its anatomical options. |
+| Q272 (PDF 96; key c) | Viruses, viroids and prions are outside Animal Kingdom subject matter; decide chapter scope. |
+
+## Release gate and next work
+
+The first-pass source-page screening is complete; **deep question-level card review remains open for 187 cells** (the forty-seven held Q2, Q5, Q12, Q16, Q18, Q23, Q29, Q33, Q39, Q43, Q46, Q55, Q57, Q59, Q60, Q62, Q63, Q66–Q69, Q75–Q76, Q81–Q83, Q87–Q92, Q96–Q97, Q101–Q104, Q108–Q110, Q115–Q116, Q118, Q123, Q129, Q132 and all Q136–Q275). The rendered key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q135 only; the remaining saved 275-cell transcription is a draft. For Q136–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**

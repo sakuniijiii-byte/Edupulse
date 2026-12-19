@@ -26,7 +26,7 @@ def main():
  assert mf['chapter']=='Electromagnetic Waves' and (mf['new_questions'],mf['new_ordered_choices'])==(41,164)
  assert set(mf['held_questions'])==set(review['held_source_questions'])==HELD
  assert idx['chapterCounts']['Physics|Electromagnetic Waves']==41
- assert len(idx['files'])==546 and len(set(mf['bank_files']))==3
+ assert len(idx['files'])>=546 and len(set(mf['bank_files']))==3
  assert mf['figure_files']=={k:'pdf-figures/physics-electromagnetic-waves-'+k+'.png' for k in FIGURES}
  assert review['figure_sha256']=={Path(path).name:FIGURES[k] for k,path in mf['figure_files'].items()}
  for k,path in mf['figure_files'].items():

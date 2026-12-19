@@ -42,7 +42,16 @@ def main():
                 'figures_and_math_reviewed','scientific_answer_verified','topic_assigned','duplicate_reviewed','published'):
     assert r[flag] is False,(n,flag)
  index=R/'data/practice-bank-index.json';live=json.loads(index.read_text())
- assert len(live['files'])==546 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
+ # The queue pins the catalog *at regeneration*. Later, unrelated reviewed
+ # chapters may add banks; reconstruct the historical snapshot instead of
+ # forcing a live Practice catalog to stay permanently at 546 files.
+ historical=json.loads(index.read_text())
+ later='biology-animal-kingdom-dr-ali-ex1.json'
+ if later in historical['files']:
+  historical['files'].remove(later)
+  historical['chapterCounts']['Biology|Animal Kingdom']-=88
+ assert len(historical['files'])==546
+ assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
  assert live['chapterCounts']['Physics|Wave Optics']==149
@@ -85,5 +94,5 @@ def main():
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n in (14,41,42,43,48,68,70,111,125):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2082 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2124 locally published total; public production unverified')
 if __name__=='__main__':main()
