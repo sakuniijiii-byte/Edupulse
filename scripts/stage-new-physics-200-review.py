@@ -1113,7 +1113,7 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==5
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[19,21,23,24]
         external_published+=5
-    for page,expected,holds in [(2,9,[5]),(3,11,[12,13,18]),(4,8,[]),(5,10,[39,41,42]),(6,9,[50,55,56]),(7,10,[60,64]),(8,12,[71])]:
+    for page,expected,holds in [(2,9,[5]),(3,11,[12,13,18]),(4,8,[]),(5,10,[39,41,42]),(6,9,[50,55,56]),(7,10,[60,64]),(8,12,[71]),(9,8,[84,90,93,94,95]),(10,9,[100,102]),(11,1,[108])]:
         path=ROOT/f'data/pdf-properties-ex1-page{page}-source-review.json'
         if path.exists():
             audit=json.loads(path.read_text());manifest=json.loads((ROOT/f'data/pdf-properties-ex1-page{page}-chapter-manifest.json').read_text())
