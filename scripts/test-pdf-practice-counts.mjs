@@ -94,9 +94,9 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const modernRaw = await vm.runInContext('loadRawBySlug("physics-dual-nature-of-radiation-and-matter")', context);
   const modernCards = vm.runInContext('normalizeQuestions', context)(modernRaw, 'Physics', 'Dual Nature of Radiation and Matter');
   const modernPublished = modernCards.filter(q => q.source === 'allen-pdf-modern1');
-  assert.equal(modernPublished.length, mode === 'site' || mode === 'complete' ? 32 : 0);
+  assert.equal(modernPublished.length, mode === 'site' || mode === 'complete' ? 67 : 0);
   if (modernPublished.length) assert.deepEqual(Array.from(modernPublished, q => q.id).sort(),
-    ['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex1${part}.json`))).questions.map(q => q.id)).sort());
+    ['z01','z02','z03','z04','z05','z06','z07','z08'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-dual-nature-of-radiation-and-matter-allen-pdf-modern1-ex1${part}.json`))).questions.map(q => q.id)).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
