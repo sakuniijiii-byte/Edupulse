@@ -468,6 +468,14 @@ on:
       - scripts/test-new-physics-source-disposition.py
       - scripts/test-emw-published.py
       - scripts/test-dr-ali-animal-kingdom-partial-published.py
+      - scripts/test-dr-ali-two-volume-start.py
+      - review-data/biology-morphology-dr-ali-v1-q1-11.json
+      - review-data/biology-morphology-dr-ali-v1-q12-24.json
+      - review-data/biology-reproduction-dr-ali-v2-q1-9.json
+      - review-data/biology-reproduction-dr-ali-v2-q10-15.json
+      - images/pdf-figures/biology-morphology-dr-ali-v1-q010-root-zones.png
+      - images/pdf-figures/biology-morphology-dr-ali-v1-q017-roots.png
+      - DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md
       - review-data/biology-animal-kingdom-dr-ali-q1-9.json
       - review-data/biology-animal-kingdom-dr-ali-q10-18.json
       - review-data/biology-animal-kingdom-dr-ali-q16-figure-resolution.json
@@ -1062,6 +1070,14 @@ on:
       - scripts/test-new-physics-source-disposition.py
       - scripts/test-emw-published.py
       - scripts/test-dr-ali-animal-kingdom-partial-published.py
+      - scripts/test-dr-ali-two-volume-start.py
+      - review-data/biology-morphology-dr-ali-v1-q1-11.json
+      - review-data/biology-morphology-dr-ali-v1-q12-24.json
+      - review-data/biology-reproduction-dr-ali-v2-q1-9.json
+      - review-data/biology-reproduction-dr-ali-v2-q10-15.json
+      - images/pdf-figures/biology-morphology-dr-ali-v1-q010-root-zones.png
+      - images/pdf-figures/biology-morphology-dr-ali-v1-q017-roots.png
+      - DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md
       - review-data/biology-animal-kingdom-dr-ali-q1-9.json
       - review-data/biology-animal-kingdom-dr-ali-q10-18.json
       - review-data/biology-animal-kingdom-dr-ali-q16-figure-resolution.json
@@ -1558,6 +1574,8 @@ jobs:
         run: python3 scripts/test-emw-published.py
       - name: Guard partial Dr. Ali Animal Kingdom bank and numbered page-69 holds
         run: python3 scripts/test-dr-ali-animal-kingdom-partial-published.py
+      - name: Guard the first verified chapter cells from both Dr. Ali PDFs
+        run: python3 scripts/test-dr-ali-two-volume-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication

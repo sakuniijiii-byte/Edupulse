@@ -50,6 +50,11 @@ def main():
  if later in historical['files']:
   historical['files'].remove(later)
   historical['chapterCounts']['Biology|Animal Kingdom']-=190
+ for name,count,chapter in [('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',22,'Biology|Morphology and Anatomy of Flowering Plants'),
+                            ('biology-reproduction-in-organisms-dr-ali-ex1.json',4,'Biology|Reproduction in Organisms')]:
+  historical['files'].remove(name)
+  historical['chapterCounts'][chapter]-=count
+  if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']

@@ -19,7 +19,9 @@ assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
 assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'], 116);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
-assert.equal(Object.keys(catalog.chapterCounts).length, 78);
+assert.equal(Object.keys(catalog.chapterCounts).length, 79);
+assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 244);
+assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 4);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
@@ -90,4 +92,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 78 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 79 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

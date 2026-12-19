@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Guard the first individually checked chapter cells from *both* Dr. Ali PDFs.
+
+These partial releases do not certify the rest of either PDF or the legacy
+first-three-chapters bank. Source render bytes are optional in CI; the cropped
+published figure and its exact SHA are always required.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+canon = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+SOURCE = {
+    'morphology': {
+        'bank': 'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',
+        'audit': 'biology-morphology-dr-ali-v1-q1-11.json',
+        'source': 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf',
+        'source_sha': 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd',
+        'chapter': 'Morphology and Anatomy of Flowering Plants',
+        'manifest': 'f9babb402c19113f32352ae2d86fdf4b6992fc37',
+        'page': 98, 'keypage': 120, 'keys': 'cbdacdaabdd',
+        'published': [1, 2, 3, 4, 5, 7, 9, 10, 11], 'held': [6, 8],
+        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 244,
+        'total_published': 22, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
+        'second_keys': 'baccccddbadba', 'second_published': list(range(12,25)), 'second_held': [],
+    },
+    'reproduction': {
+        'bank': 'biology-reproduction-in-organisms-dr-ali-ex1.json',
+        'audit': 'biology-reproduction-dr-ali-v2-q1-9.json',
+        'source': 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf',
+        'source_sha': '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a',
+        'chapter': 'Reproduction in Organisms',
+        'manifest': '2aa41a52093f6647aa4f26acae36b6481be7479a',
+        'page': 1, 'keypage': 8, 'keys': 'dadbcadba',
+        'published': [1, 3, 7], 'held': [2, 4, 5, 6, 8, 9],
+        'id_prefix': 'roi-dr-ali-v2', 'total_chapter_count': 4,
+        'total_published': 4, 'second_audit': 'biology-reproduction-dr-ali-v2-q10-15.json',
+        'second_keys': 'bbddcd', 'second_published': [12], 'second_held': [10,11,13,14,15],
+    },
+}
+
+
+def main():
+    catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
+    assert len(catalog['chapterCounts']) == 79
+    for name in ('index.html', 'Js/core.js'):
+        app = (ROOT / name).read_text()
+        assert "'Chemical Coordination and Integration','Reproduction in Organisms','Sexual Reproduction in Flowering Plants'" in app
+    for item in SOURCE.values():
+        bank = json.loads((ROOT / 'data' / item['bank']).read_text())
+        audit = json.loads((ROOT / 'review-data' / item['audit']).read_text())
+        assert bank['sourceId'] == 'dr-ali' and bank['subject'] == 'Biology' and bank['exercise'] == 'ex1'
+        assert bank['sourcePdf'] == audit['source_pdf'] == item['source']
+        assert bank['chapter'] == audit['chapter'] == item['chapter']
+        assert audit['source_sha256'] == item['source_sha']
+        assert audit['source_render_manifest_git_blob_sha'] == item['manifest']
+        assert audit['source_pdf_page'] == item['page']
+        assert audit['printed_key_pdf_page'] == item['keypage']
+        assert audit['source_question_span'] == [1, len(item['keys'])]
+        assert audit['bank_file'] == item['bank']
+        assert audit['verified_printed_keys'] == {str(n): item['keys'][n-1] for n in range(1, len(item['keys'])+1)}
+        all_qs = bank['questions']
+        assert len(all_qs) == item['total_published']
+        qs = [q for q in all_qs if q['no'] <= len(item['keys'])]
+        assert [q['no'] for q in qs] == item['published']
+        assert [row['printed_question'] for row in audit['published']] == item['published']
+        assert sorted(map(int, audit['numbered_holds'])) == item['held']
+        assert set(item['published']) | set(item['held']) == set(range(1, len(item['keys'])+1))
+        assert all(audit['numbered_holds'].values())
+        assert sha(canon(qs)) == audit['bank_questions_sha256']
+        for q, row in zip(qs, audit['published']):
+            n = q['no']
+            assert q['id'] == q['qKey'] == row['id'] == f'{item["id_prefix"]}-q{n:03}'
+            assert q['a'] == row['printed_key'] == ord(item['keys'][n-1]) - 96
+            assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
+            assert q['c'] == item['chapter'] and q['source'] == 'dr-ali' and q['section'] == 'ex1'
+            assert q['sourcePdf'] == item['source'] and q['sourcePage'] == row['pdf_page'] == item['page']
+            assert q['sourcePages'] == [item['page']]
+            assert len(q['o']) == len(q['optionImages']) == 4 and all(q['o'])
+            assert q['optionImages'] == [[], [], [], []]
+            assert q['s'] and q['note'] and f'Q{n} · PDF p.{item["page"]}' in q['note']
+            assert sha(q['q'].encode()) == row['stem_sha256']
+            assert [sha(s.encode()) for s in q['o']] == row['ordered_choices_sha256']
+            assert q['img'] == ([audit['figure']['ref']] if 'figure' in audit and audit['figure']['printed_question'] == n else [])
+        if 'figure' in audit:
+            fig = audit['figure']
+            assert fig['printed_question'] == 10 and fig['source_page'] == item['page']
+            assert fig['source_crop_xyxy'] == [387, 942, 765, 1247]
+            raw = (ROOT / 'images' / fig['ref']).read_bytes()
+            assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
+        assert catalog['files'].count(item['bank']) == 1
+        assert catalog['chapterCounts'][f'Biology|{item["chapter"]}'] == item['total_chapter_count']
+        second = json.loads((ROOT / 'review-data' / item['second_audit']).read_text())
+        lo, hi = second['source_question_span']
+        assert second['source_pdf'] == item['source'] and second['source_sha256'] == item['source_sha']
+        assert second['chapter'] == item['chapter'] and second['bank_file'] == item['bank']
+        assert second['source_render_manifest_git_blob_sha'] == item['manifest']
+        assert second['printed_key_pdf_page'] == item['keypage'] and second['printed_key_render_sha256'] == audit['printed_key_render_sha256']
+        assert second['verified_printed_keys'] == {str(n): item['second_keys'][n-lo] for n in range(lo,hi+1)}
+        assert [row['printed_question'] for row in second['published']] == item['second_published']
+        assert sorted(map(int, second['numbered_holds'])) == item['second_held']
+        assert all(second['numbered_holds'].values())
+        assert set(item['second_published']) | set(item['second_held']) == set(range(lo,hi+1))
+        assert [q['no'] for q in all_qs] == sorted(item['published'] + item['second_published'])
+        part = [q for q in all_qs if lo <= q['no'] <= hi]
+        assert sha(canon(part)) == second['batch_questions_sha256']
+        assert [q['id'] for q in part] == [r['id'] for r in second['published']]
+        for q, row in zip(part, second['published']):
+            n = q['no']
+            assert q['a'] == row['printed_key'] == ord(item['second_keys'][n-lo])-96
+            assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
+            assert q['sourcePdf'] == item['source'] and q['sourcePage'] == row['pdf_page']
+            assert q['sourcePages'] == row.get('pdf_pages', [row['pdf_page']])
+            assert q['optionImages'] == [[],[],[],[]] and len(q['o']) == 4
+            assert sha(q['q'].encode()) == row['stem_sha256']
+            assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+            assert q['img'] == ([second['figure']['ref']] if 'figure' in second and second['figure']['printed_question']==n else [])
+        if 'figure' in second:
+            fig = second['figure']
+            assert fig['printed_question'] == 17 and fig['source_page'] == 99
+            assert fig['source_crop_xyxy'] == [365,396,1042,743]
+            raw = (ROOT / 'images' / fig['ref']).read_bytes()
+            assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
+        assert sorted(item['held'] + item['second_held'] + [q['no'] for q in all_qs]) == list(range(1, hi+1))
+        source_dir = ROOT / 'source-pdfs/dr-ali-review' / f'volume-{1 if item["page"] == 98 else 2}-review-{98 if item["page"] == 98 else 1}-{120 if item["page"] == 98 else 8}'
+        renders = [(item['page'], audit['source_page_render_sha256']),
+                   (item['keypage'], audit['printed_key_render_sha256']),
+                   (second['source_pdf_page'], second['source_page_render_sha256'])]
+        if 'preceding_page' in second:
+            renders.append((second['preceding_page'], second['preceding_page_render_sha256']))
+        for page, expected in renders:
+            render = source_dir / f'pdf-page-{page:04}.jpg'
+            if render.exists():
+                assert sha(render.read_bytes()) == expected
+    report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
+    assert '22 additional source/key/figure-reviewed cards and 2 numbered holds' in report
+    assert '4 source/key-reviewed cards and 11 numbered holds' in report
+    assert 'not a declaration that either whole PDF is published' in report
+    print('PASS Dr. Ali two-volume starts: V1 Morphology 22+2 holds; V2 Reproduction 4+11 holds; source/key/figure SHA pinned; PDFs incomplete')
+
+
+if __name__ == '__main__':
+    main()
