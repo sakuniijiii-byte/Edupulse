@@ -1,0 +1,49 @@
+name: Inspect Dr. Ali release PDFs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # download release assets and update release notes with metadata only
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install offline PDF and OCR tools
+        run: python -m pip install -r requirements-ocr.txt
+      - name: Download both public release PDFs and verify their source fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dr-ali-input" "$RUNNER_TEMP/dr-ali-output"
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-input" --pattern '*.pdf'
+          cd "$RUNNER_TEMP/dr-ali-input"
+          printf '%s\n' \
+            'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd  DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf' \
+            '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a  DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf' | sha256sum -c
+      - name: Extract all embedded text and sample image-only pages with offline OCR
+        run: |
+          python scripts/inspect-release-pdfs.py \
+            "$RUNNER_TEMP/dr-ali-input/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
+            "$RUNNER_TEMP/dr-ali-input/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
+            --output-dir "$RUNNER_TEMP/dr-ali-output"
+      - name: Upload unreviewed extraction draft (no source PDFs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dr-ali-extraction-draft
+          path: ${{ runner.temp }}/dr-ali-output/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Post small metadata report to the public source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/post-release-pdf-report.py --tag Dr.ali \
+            --report "$RUNNER_TEMP/dr-ali-output/report.json"
+          echo 'Draft text is in the Actions artifact; check equations, diagrams, and keys visually.' >> "$GITHUB_STEP_SUMMARY"
