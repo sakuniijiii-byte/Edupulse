@@ -1,0 +1,119 @@
+{
+  "status": "LOCALLY PUBLISHED SEMICONDUCTOR EXERCISE III PDF P.19; PRODUCTION UNVERIFIED",
+  "source_pdf": "Semiconductor and Digital Electronics and POC - Exercise (1).pdf",
+  "source_sha256": "1176019cbed642729a72c148f3472e5499af81c2973a24f3f8e86c6a892bd2c5",
+  "source_question_pdf_pages": [
+    19
+  ],
+  "printed_key_pdf_page": 19,
+  "questions": [
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex3-q027",
+      "printed_number": 27,
+      "pdf_page": 19,
+      "publisher_code": "SC0234",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "5d1f2ca0c145b9ababbd968db03e59de77635f631015eb4f27bf2cb975ce3533",
+      "ordered_choice_sha256": [
+        "701c7c15226d67fb8013cc65dee3451d66fc4f2f94e445d63be7fb32e0e9c72a",
+        "352e661888b22687196d29d88d2fe6ee609f2caeb2f93c955e0e00b9e60ec033",
+        "2e2cd05d32863d2fc846f7a96eb00f342782bae0d0ac61b1b88bd1c1598a64a9",
+        "e085b6a2d1cee155e037b18bcc302fcf03971a0018457151d5fef604eae3e150"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex3-q27-network.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The diagram produces (W+X)(W+Y). By distribution and absorption this equals W+XY, the fourth printed expression. The source network is attached."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex3-q029",
+      "printed_number": 29,
+      "pdf_page": 19,
+      "publisher_code": "SC0236",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "b1935d5b1c3942aa07d388962668c5b5f35f4bca3d64fb6328f4c2a695983744",
+      "ordered_choice_sha256": [
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc",
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex3-q29-and-absorption.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "The direct upper path carries A; the lower path forms ¬A+B. The final AND gives A(¬A+B)=A¬A+AB=AB, an AND gate."
+    },
+    {
+      "id": "physics-semiconductor-electronics-pdf-ex3-q030",
+      "printed_number": 30,
+      "pdf_page": 19,
+      "publisher_code": "SC0144",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "stem_sha256": "aa85e9d0431247277b3f1d357c1a9e337f76148b7069293e816d6df3aa008d6d",
+      "ordered_choice_sha256": [
+        "bd972cc4f15d8c175061381ba53c0b85cfb33c09637e55c2cf97721fbd1b3645",
+        "ce5015775f612493aacde83d5eb1ed214e8b2acf4e4f3b80fae8e5d2bed6c9cc",
+        "829e5b28af38ab3379fd0b4f3fd4f2f161326bb38dfeaf83bc97d08f60f84c88",
+        "d6607a20af7a411306654d9bee59bd3f653f2af948ba78bf98e6e1382e24cd19"
+      ],
+      "stem_figures": [
+        "pdf-figures/physics-semiconductor-electronics-ex3-q30-timed-waveforms.png"
+      ],
+      "ordered_option_figures": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "transcribed_from_rendered_print": true,
+      "scientific_answer_check": "C is high on every interval in which either A or B is high: from t₁ through t₄ and again t₅ through t₆, otherwise low. Thus C=A+B (OR). The original timed traces remain attached."
+    }
+  ],
+  "held_source_questions": {
+    "25": {
+      "pdf_page": 19,
+      "publisher_code": "SC0232",
+      "printed_key": 1,
+      "chapter": "Semiconductor Electronics",
+      "reason": "NOR output is low whenever at least one input is high, the complement of the NOR high-for-00 condition already published as Exercise I Q68. Hold semantic duplicate."
+    },
+    "26": {
+      "pdf_page": 19,
+      "publisher_code": "SC0233",
+      "printed_key": 4,
+      "chapter": "Semiconductor Electronics",
+      "reason": "NAND output is low if and only if all inputs are high, already captured by the reviewed NAND truth table published on Exercise III Q20. Hold semantic duplicate."
+    },
+    "28": {
+      "pdf_page": 19,
+      "publisher_code": "SC0235",
+      "printed_key": 3,
+      "chapter": "Semiconductor Electronics",
+      "reason": "The pictured OR(A,B) AND ¬(A·B) gives XOR, already published with other equivalent gate networks in Exercise I Q77 and Exercise II Q12 held as duplicate. Hold semantic/circuit duplicate."
+    }
+  },
+  "transcription_digest": "05bd5ea7e66cb84096d50008f3322545fb9810f9ff710882d58a1a115b8e8946",
+  "figure_sha256": {
+    "q27-network": "3364cdccf9a4172be92b99bafbf30da70555a84da89ae28e64f26b5fe7521931",
+    "q29-and-absorption": "581bf7d1bb025d43a9137ce85c9a042a0571f74e00bfb07ef1a0669cd189e031",
+    "q30-timed-waveforms": "9aefac587e0380ac182b2a5c04257c0e2135b62d90f2ce55b7c82b2804baceac"
+  },
+  "production_verified": false
+}

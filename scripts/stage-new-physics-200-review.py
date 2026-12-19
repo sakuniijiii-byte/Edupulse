@@ -1113,6 +1113,12 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==5
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[19,21,23,24]
         external_published+=5
+    semiconductor_ex3_p19=ROOT/'data/pdf-semiconductor-ex3-page19-source-review.json'
+    if semiconductor_ex3_p19.exists():
+        audit=json.loads(semiconductor_ex3_p19.read_text());manifest=json.loads((ROOT/'data/pdf-semiconductor-ex3-page19-chapter-manifest.json').read_text())
+        assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==3
+        assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[25,26,28]
+        external_published+=3
     for label,expected,holds in [('page21',6,[]),('page22',6,[12]),('page23',8,[]),('page24',9,[31]),('page25',5,[32,36,39]),('page26',9,[42]),('page27',9,[]),('page28',3,[])]:
         path=ROOT/f'data/pdf-magnetic-effects-ex3-{label}-source-review.json'
         if path.exists():
