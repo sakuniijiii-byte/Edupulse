@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: first-pass Q1–Q275 screened; PDF pp.69–74 partial releases cover Q1–Q135 (except holds).** Eighty-eight source-checked Practice cards, **76 numbered holds**, and 111 screening candidates still pending deep review (`88 + 76 + 111 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; PDF pp.69–82 partial releases cover Q1–Q135 (except holds).** Eighty-eight source-checked Practice cards, **76 numbered holds**, and 111 screening candidates still pending deep review (`88 + 76 + 111 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
