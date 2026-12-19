@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 screened as source cells; zero Animal Kingdom Practice cards approved or published.** Skip the first three Volume 1 chapters already in the app. This review does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: first-pass Q1–Q275 screened; incremental PDF p.69 release publishes Q1, Q3, Q4 and Q6–Q9 only.** Seven source-checked Practice cards, **55 numbered holds**, and 213 screening candidates still pending deep review (`7 + 55 + 213 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -8,7 +8,7 @@
 - Chapter 4 begins at **PDF page 69 / printed page 68**. Its questions continue through **PDF page 96 / printed page 95**. The printed **Q1–Q275 answer grid** is on **PDF page 97 / printed page 96**. PDF page 98 begins Morphology of Flowering Plants.
 - [Source-page render workflow](https://github.com/sakuniijiii-byte/Edupulse/actions/runs/50500200008) passed: it verified the complete PDF SHA-256 before rendering all **29 pages, PDF 69–97**. The JPEGs, page-order manifest, numbered review JSON and draft 275-cell key transcription are in the ignored `source-pdfs/dr-ali-review/animal-kingdom/` folder. The release notes carry the public Git-blob SHA for the render manifest. The rendered key was visually checked at selected cells; the **entire 275-cell grid is not independently image-verified**.
 
-## Screening progress (not publication)
+## First-pass screening (historical baseline; not the current publication count)
 
 | Printed source cells | PDF question pages | Screened candidates | Numbered holds |
 |---|---|---:|---:|
@@ -24,12 +24,19 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**221 screening candidates + 54 numbered holds = 275 screened source cells. Zero approved cards.** “Candidate” only means the question location, ordered choices and draft printed key have been compared at screening level with the rendered source; it is **not** a complete transcribed or approved Practice card. Every candidate still needs exact wording, option order, printed-key cell and biological correctness verification before publication. Some later pages have been visually surveyed for risks, but that does not make Q142–Q275 individually screened.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review has now moved seven of those candidates into the published bank and Q2 into a new numbered hold: **7 published + 55 held + 213 pending candidates = 275**. A pending candidate only has its source location, options and draft printed key screened; it still needs exact wording, option order, individually verified key and biological correctness checks before publication. All chapter pages have been viewed, but only the seven published cards have completed the subsequent card-level review.
+
+## Incremental page-69 publication — Q1–Q9 only
+
+The rendered PDF p.69 (printed p.68, SHA-256 `0486255323c98f2d5adf23e8874923352413e883aad514ec81f44bbdd63767eb`) was compared question-by-question with its printed Q1–Q9 answer-key cells on rendered PDF p.97 (SHA-256 `7bd7d2da0e3b0a0c5a5bc6b074e128b5b7bbd71142eacd15686d7bce1ad5c84f`). The exact ordered choices and source wording for **Q1, Q3, Q4, Q6, Q7, Q8 and Q9** are in `data/biology-animal-kingdom-dr-ali-ex1.json`; the audit with individual stem/choice SHA-256 digests and two holds is `review-data/biology-animal-kingdom-dr-ali-q1-9.json`. No figures occur in these seven questions. The Practice local catalog discovers the new bank as the separate Dr. Ali source (`Set E`) in Animal Kingdom; no earlier chapter or ALLEN card was changed. This is a **partial local publication; production deployment is unverified**.
+
+**Q2 is newly held**: printed key `d` (“None of the above”) treats unqualified bilateral symmetry of all molluscs as correct, but gastropods can be secondarily asymmetric after torsion. The already-held Q5 has a Porifera germ-layer conflict. Thus the first nine source cells are **7 published + 2 held**, not nine cards. Q10–Q275 remain unpublished and unapproved; the Q10–Q275 key draft has not been completely verified cell-by-cell.
 
 ### Numbered holds in the screened range
 
 | Source question | Why it cannot be published as-is |
 |---|---|
+| Q2 (PDF 69; key d; **new deep-review hold**) | Printed “none false” key assumes unqualified bilateral symmetry for molluscs, while gastropods may be secondarily asymmetric. Do not silently edit the option. |
 | Q5 (PDF 69; key b) | Printed “all are correct” includes Porifera as diploblastic, despite sponges lacking true germ layers; scientific/source conflict. |
 | Q16 (PDF 70; key a) | Depends on labeled sponge figures A–C and matching table; source-faithful image needed. |
 | Q29 (PDF 71–72; key b) | Four labeled figures and their matching options occupy different pages; preserve both. |
@@ -87,4 +94,4 @@
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **deep question-level card review is not**. Independently reconcile all 275 answer-grid cells against the rendered printed key (the saved transcription is only a draft), transcribe exact question wording and ordered options from images, adjudicate every numbered hold, and produce source-faithful crops for image-dependent cells. Review candidates for additional scientific conflicts and duplication before approving any card. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For an incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram, or key solely from them. **No publisher was run, no new bank/index entry was written, and no existing card was changed.**
+The first-pass source-page screening is complete; **deep question-level card review remains open for 266 cells** (Q2, Q5 and Q10–Q275). The rendered key was independently checked for Q1–Q9 only; the remaining saved 275-cell transcription is a draft. For Q10–Q275, reconcile each printed key cell, transcribe exact question wording and ordered options from images, adjudicate numbered holds and produce source-faithful crops for image-dependent cells. Review all pending candidates for additional scientific conflicts and duplication before approving them. Track every excluded question by printed number and reason; confirm `published + held = 275` before claiming a full-chapter release. For each incremental batch, record the precise fully reviewed range and never imply the rest is approved. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
