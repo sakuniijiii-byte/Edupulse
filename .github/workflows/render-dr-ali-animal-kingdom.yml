@@ -1,0 +1,40 @@
+name: Render Dr. Ali Animal Kingdom source pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # read the public source release; post source-page manifest Git SHA
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install PyMuPDF==1.28.2
+      - name: Get and verify Dr. Ali Volume 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/dr-ali-source" "$RUNNER_TEMP/dr-ali-render"
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-source" --pattern 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
+          cd "$RUNNER_TEMP/dr-ali-source"
+          printf '%s\n' 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd  DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf' | sha256sum -c
+      - name: Render PDF pages 69–97 (Animal Kingdom and printed answer key)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-source/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
+            --start 69 --end 97 --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-render" --upload --release-tag Dr.ali
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-ali-animal-kingdom-source-pages-69-97
+          path: ${{ runner.temp }}/dr-ali-render/
+          retention-days: 7
+          if-no-files-found: error
