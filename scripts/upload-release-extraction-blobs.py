@@ -48,8 +48,9 @@ def main():
     report = json.loads(report_path.read_text(encoding='utf-8'))
     for record in report['files']:
         record['embedded_text_blob'] = upload(args.output_dir / record['embedded_text_file'])
-        if 'ocr_sample_text_file' in record:
-            record['ocr_sample_blob'] = upload(args.output_dir / record['ocr_sample_text_file'])
+        for kind in ('sample', 'full'):
+            if f'ocr_{kind}_text_file' in record:
+                record[f'ocr_{kind}_blob'] = upload(args.output_dir / record[f'ocr_{kind}_text_file'])
     report_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('Uploaded text drafts as unreferenced Git blobs; no PDFs committed.')
 
