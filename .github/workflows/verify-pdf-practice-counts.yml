@@ -47,6 +47,8 @@ on:
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page9.py
       - scripts/test-kinematics-ex3-page28-published.py
       - scripts/test-kinematics-ex3-page29-published.py
       - scripts/test-kinematics-ex3-page30-published.py
@@ -570,6 +572,8 @@ on:
       - scripts/test-kinematics-ex1-page7-published.py
       - scripts/test-kinematics-ex1-page7-staged.py
       - scripts/test-kinematics-ex1-page8-published.py
+      - scripts/test-kinematics-ex1-page9-published.py
+      - scripts/publish-reviewed-kinematics-ex1-page9.py
       - scripts/test-kinematics-ex3-page28-published.py
       - scripts/test-kinematics-ex3-page29-published.py
       - scripts/test-kinematics-ex3-page30-published.py
@@ -1280,6 +1284,8 @@ jobs:
         run: |
           python3 scripts/test-properties-ex2-page12-published.py
           python3 scripts/test-properties-ex2-ex3-published.py
+      - name: Guard Kinematics Exercise I PDF p.9 source options and disputed Q82
+        run: python3 scripts/test-kinematics-ex1-page9-published.py
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
