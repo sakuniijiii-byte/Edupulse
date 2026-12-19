@@ -963,6 +963,12 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==7
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[89]
         external_published+=7
+    ray_ex2_p10=ROOT/'data/pdf-ray-optics-ex2-page10-source-review.json'
+    if ray_ex2_p10.exists():
+        audit=json.loads(ray_ex2_p10.read_text());manifest=json.loads((ROOT/'data/pdf-ray-optics-ex2-page10-chapter-manifest.json').read_text())
+        assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==6
+        assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[2]
+        external_published+=6
     for label,expected,holds in [('page21',6,[]),('page22',6,[12]),('page23',8,[]),('page24',9,[31]),('page25',5,[32,36,39]),('page26',9,[42]),('page27',9,[]),('page28',3,[])]:
         path=ROOT/f'data/pdf-magnetic-effects-ex3-{label}-source-review.json'
         if path.exists():
