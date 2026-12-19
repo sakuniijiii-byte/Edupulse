@@ -42,7 +42,7 @@ def main():
                 'figures_and_math_reviewed','scientific_answer_verified','topic_assigned','duplicate_reviewed','published'):
     assert r[flag] is False,(n,flag)
  index=R/'data/practice-bank-index.json';live=json.loads(index.read_text())
- assert len(live['files'])==543 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
+ assert len(live['files'])==546 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
  assert live['chapterCounts']['Physics|Wave Optics']==149

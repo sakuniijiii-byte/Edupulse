@@ -466,6 +466,10 @@ on:
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
       - scripts/test-new-physics-source-disposition.py
+      - scripts/test-emw-published.py
+      - scripts/test-emw-math.mjs
+      - scripts/publish-reviewed-emw.py
+      - images/pdf-figures/physics-electromagnetic-waves-*.png
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
       - scripts/test-wave-optics-ex1-pages5-6-published.py
@@ -1022,6 +1026,10 @@ on:
       - scripts/test-new-physics-emi-duplicate.py
       - scripts/test-new-physics-200-review-queue.py
       - scripts/test-new-physics-source-disposition.py
+      - scripts/test-emw-published.py
+      - scripts/test-emw-math.mjs
+      - scripts/publish-reviewed-emw.py
+      - images/pdf-figures/physics-electromagnetic-waves-*.png
       - scripts/test-wave-optics-ex1-pages2-3-published.py
       - scripts/test-wave-optics-ex1-page4-published.py
       - scripts/test-wave-optics-ex1-pages5-6-published.py
@@ -1478,6 +1486,10 @@ jobs:
         run: python3 scripts/test-new-physics-200-review-queue.py
       - name: Require complete numbered-source disposition across the new Physics PDFs
         run: python3 scripts/test-new-physics-source-disposition.py
+      - name: Guard source-reviewed EMW banks, seven holds and three tables
+        run: python3 scripts/test-emw-published.py
+      - name: Render source-reviewed EMW formulas with bundled KaTeX
+        run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
         run: python3 scripts/test-new-physics-emi-duplicate.py
       - name: Verify Hydrocarbons source-locked bank and figure mappings

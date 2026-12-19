@@ -132,12 +132,13 @@ def audit(base_url=None):
     actual_banks = ({p.name for p in DATA.glob('*-allen-pdf-*-ex[123].json')}
                     | {p.name for ex in (1, 2, 3) for p in DATA.glob(f'*-allen-pdf-*-ex{ex}z[0-9][0-9].json')}
                     | {p.name for p in DATA.glob('*-allen-pdf-*-ex2[ab][0-9][0-9].json')}
-                    | {p.name for p in DATA.glob('*-allen-pdf-*-ex3[ab][0-9][0-9].json')})
+                    | {p.name for p in DATA.glob('*-allen-pdf-*-ex3[ab][0-9][0-9].json')}
+                    | {p.name for p in DATA.glob('physics-electromagnetic-waves-allen-digital-emw-ex[123].json')})
     actual_images = {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*.png')}
     # Reviewed chapters have separate source ledgers and served-byte tests;
     # this legacy 19-source audit must account for, but not recertify, them.
     reviewed_banks, reviewed_images = set(), set()
-    for chapter, bank_count, expected in (('hydrocarbons', 3, 236), ('biomolecules', 3, 10),
+    for chapter, bank_count, expected in (('emw', 3, 3), ('hydrocarbons', 3, 236), ('biomolecules', 3, 10),
                                           ('practical-chemistry', 3, 35), ('cell-biology', 6, 13),
                                           ('microbes-biology', 3, 10), ('reproductive-biology', 3, 12),
                                           ('evolution-biology', 3, 4), ('biology-biomolecules', 3, 20),
