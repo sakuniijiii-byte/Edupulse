@@ -162,6 +162,8 @@ on:
       - scripts/publish-reviewed-ray-optics-ex1-page5.py
       - scripts/test-ray-optics-ex1-page6-published.py
       - scripts/publish-reviewed-ray-optics-ex1-page6.py
+      - scripts/test-ray-optics-ex1-page7-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page7.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -537,6 +539,8 @@ on:
       - scripts/publish-reviewed-ray-optics-ex1-page5.py
       - scripts/test-ray-optics-ex1-page6-published.py
       - scripts/publish-reviewed-ray-optics-ex1-page6.py
+      - scripts/test-ray-optics-ex1-page7-published.py
+      - scripts/publish-reviewed-ray-optics-ex1-page7.py
       - scripts/test-magnetic-effects-ex1-browser.mjs
       - scripts/current-electricity-ex2-print-keys.py
       - scripts/test-current-electricity-ex2-page15-published.py
@@ -915,13 +919,14 @@ jobs:
       - name: Guard Magnetic Effects Exercise II pp.14–20 full grid, diagrams and four scientific holds
         run: |
           for p in 14 15 16 17 18 19 20; do python3 scripts/test-magnetic-effects-ex2-page${p}-published.py; done
-      - name: Guard Ray Optics Exercise I pp.2–6 cards, ordered graphs and Q2/Q52 holds
+      - name: Guard Ray Optics Exercise I pp.2–7 cards, source diagrams and Q2/Q52 holds
         run: |
           python3 scripts/test-ray-optics-ex1-page2-published.py
           python3 scripts/test-ray-optics-ex1-page3-published.py
           python3 scripts/test-ray-optics-ex1-page4-published.py
           python3 scripts/test-ray-optics-ex1-page5-published.py
           python3 scripts/test-ray-optics-ex1-page6-published.py
+          python3 scripts/test-ray-optics-ex1-page7-published.py
       - name: Guard Magnetic Effects Exercise III pp.21–28 full grid, diagrams and six holds
         run: |
           for p in 21 22 23 24 25 26 27 28; do python3 scripts/test-magnetic-effects-ex3-page${p}-published.py; done
