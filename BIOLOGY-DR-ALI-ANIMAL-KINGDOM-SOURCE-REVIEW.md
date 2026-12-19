@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 188 published cards (including original figures for Q16, Q57 and Q68), with 87 numbered holds still unresolved.** One hundred and eighty-eight source-checked Practice cards, **87 numbered holds**, no pending screening candidates (`188 + 87 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 190 published cards (including original figures for Q16, Q57, Q68, Q76 and Q81), with 85 numbered holds still unresolved.** One hundred and ninety source-checked Practice cards, **85 numbered holds**, no pending screening candidates (`190 + 85 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -24,7 +24,7 @@
 | Q233–Q275 | 93–96 | 34 | Q240, Q253, Q254, Q260, Q261, Q262, Q263, Q264, Q272 |
 | **All Q1–Q275 screened** | **69–96** | **221** | **54** |
 
-**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review moved one hundred and eighty-five of those candidates into the local bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115, Q116, Q132, Q142, Q159, Q183, Q184, Q189, Q195, Q197, Q199, Q210, Q219, Q224, Q228, Q251 and Q268 into new numbered holds: **185 initially published + 90 initially held = 275**. Subsequently the Q57 figure was source-cropped and its original printed key verified: **186 published + 89 held = 275** at that stage; after Q16 and Q68 figure resolution, **188 locally published + 87 held = 275**. All rendered chapter pages were viewed; each published card was checked against its source wording, ordered options and printed key. Held cells are tracked by source number and reason, but not approved for Practice. Production deployment remains unverified.
+**At first pass: 221 screening candidates + 54 holds = 275 source cells.** This table records the earlier screening, not a current Practice count. Deep review moved one hundred and eighty-five of those candidates into the local bank and Q2, Q12, Q18, Q23, Q33, Q55, Q59, Q62, Q69, Q75, Q82, Q87, Q88, Q91, Q97, Q101, Q102, Q108, Q109, Q115, Q116, Q132, Q142, Q159, Q183, Q184, Q189, Q195, Q197, Q199, Q210, Q219, Q224, Q228, Q251 and Q268 into new numbered holds: **185 initially published + 90 initially held = 275**. Subsequently the Q57 figure was source-cropped and its original printed key verified: **186 published + 89 held = 275** at that stage; after Q16 and Q68 figure resolution, **188 published + 87 held = 275**; after Q76 and Q81, **190 locally published + 85 held = 275**. All rendered chapter pages were viewed; each published card was checked against its source wording, ordered options and printed key. Held cells are tracked by source number and reason, but not approved for Practice. Production deployment remains unverified.
 
 ## Incremental page-69 publication — Q1–Q9 only
 
@@ -63,7 +63,16 @@ Two additional figure-dependent holds have been resolved from the original rende
 - **Q16 (PDF p.70; key a):** the source crop `images/animal-kingdom-dr-ali-ex1-q16.png` (SHA-256 `1492c6894d0df0e592f38ca4aeea73cd719269d96b131669db7e52565613cec9`) includes all three labeled sponge drawings **and the original four-row A/B/C answer table**. Option (a) matches A Sycon, B Euspongia, C Spongilla. The printed misspelling “Spngilla” in option (c) is retained in the ordered choices, not silently repaired. The supplemental source/key and image audit is `review-data/biology-animal-kingdom-dr-ali-q16-figure-resolution.json`.
 - **Q68 (PDF p.75; key c):** the source crop `images/animal-kingdom-dr-ali-ex1-q68.png` (SHA-256 `c77c96438fffe645f98f99c0857e434f5f5bf0830b122b61e5774269cabb0e27`) retains labeled figures A Octopus, B Asterias and C Ophiura. The four ordered alternatives and figure/key fingerprints are pinned in `review-data/biology-animal-kingdom-dr-ali-q68-figure-resolution.json`.
 
-These are supplemental releases; the Q10–Q18 and Q64–Q74 historical batch digests and hold records remain unchanged. **Current chapter disposition: 188 published + 87 held = 275**, not a full 275-card release. Other holds are still unapproved; production deployment remains unverified.
+These are supplemental releases; the Q10–Q18 and Q64–Q74 historical batch digests and hold records remain unchanged. **At this stage: 188 published + 87 held = 275**, not a full 275-card release. Other holds are still unapproved; production deployment remains unverified.
+
+## Further figure-hold resolutions — Q76 and Q81 only
+
+The rendered PDF p.76 (printed p.75) and Q76/Q81 cells of the printed key on PDF p.97 were checked together with the original labeled figures and four source-ordered options for each card.
+
+- **Q76 (key b):** A points to the dorsal nerve cord, B to the notochord, C to the pharyngeal gill slits and D to the post-anal part. The intact A–D anatomy crop `images/animal-kingdom-dr-ali-ex1-q76.png` has SHA-256 `4d8d9f1f4da859f7237c5a0478e0a1c78a7d6b9802168b0181ec6f3edc449fb9`; source/key page hashes, exact coordinates and ordered-option digests are in `review-data/biology-animal-kingdom-dr-ali-q76-figure-resolution.json`.
+- **Q81 (key a):** the source figure and genus captions identify A *Petromyzon* as Cyclostomata, B *Scoliodon* and C *Pristis* as Chondrichthyes. The crop `images/animal-kingdom-dr-ali-ex1-q81.png` has SHA-256 `42f1d4d21a0e725bd0546f742deb6ca537e9f58359948343e133a2d3ce8660b5`; the full captions, source stem and three drawings remain together. Its exact ordered alternatives, page/key hashes and crop coordinates are pinned in `review-data/biology-animal-kingdom-dr-ali-q81-figure-resolution.json`.
+
+The earlier Q75–Q88 batch remains historically unchanged; these are separate, later resolutions. **Current chapter disposition: 190 published + 85 held = 275**. Other holds remain unresolved and production deployment is unverified.
 
 ## Incremental page-75 publication — Q64–Q74 only
 
@@ -71,7 +80,7 @@ The rendered PDF p.75 (printed p.74, SHA-256 `6dde0e696a2f5aaae41fc89c9aeb9cca5f
 
 ## Incremental pages-75–77 publication — Q75–Q88 only
 
-Q75 begins on rendered PDF p.75 and finishes on p.76; Q86 options continue from p.76 onto p.77. All three rendered pages were checked alongside the **Q75–Q88 printed key cells** on PDF p.97. **Q77–Q80 and Q84–Q86** are seven source-ordered, text-only cards added to the Dr. Ali bank, with exact question/choice digests and page hashes pinned in `review-data/biology-animal-kingdom-dr-ali-q75-88.json`. Four new holds arose: Q75 (echinoderm anus not universal), Q82 (chordates can possess external skeletal elements), Q87 (lancelets lack a distinct ventral heart), and Q88 (vertebral-column replacement is not universal to all chordates). Q76, Q81 and Q83 remain held. The fourteen cells are **7 published + 7 held**; Q89–Q275 remain unapproved. Production deployment is unverified.
+Q75 begins on rendered PDF p.75 and finishes on p.76; Q86 options continue from p.76 onto p.77. All three rendered pages were checked alongside the **Q75–Q88 printed key cells** on PDF p.97. **Q77–Q80 and Q84–Q86** are seven source-ordered, text-only cards added to the Dr. Ali bank, with exact question/choice digests and page hashes pinned in `review-data/biology-animal-kingdom-dr-ali-q75-88.json`. Four new holds arose: Q75 (echinoderm anus not universal), Q82 (chordates can possess external skeletal elements), Q87 (lancelets lack a distinct ventral heart), and Q88 (vertebral-column replacement is not universal to all chordates). Q76, Q81 and Q83 remained held at the time of this batch (Q76 and Q81 were resolved above). The fourteen cells were **7 published + 7 held** at that stage; Q89–Q275 remain unapproved. Production deployment is unverified.
 
 ## Incremental page-78 publication — Q89–Q101 only
 
@@ -152,8 +161,6 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q67 (PDF 75; key d) | “None” of the generalized mollusc statements is false, despite exceptions to indirect development and head tentacles; adjudicate. |
 | Q69 (PDF 75; key d; **new deep-review hold**) | Option (b) identifies Antedon as a “Sea lily,” while Antedon is generally called a feather star; printed “none wrong” needs common-name adjudication. |
 | Q75 (PDF 75–76; key c; **new deep-review hold**) | The echinoderm characteristic list includes a dorsal anus as a general trait, but ophiuroids/brittle stars lack an anus. |
-| Q76 (PDF 76; key b) | Chordate anatomy A–D requires the labeled figure. |
-| Q81 (PDF 76; key a) | Three labeled jawless/cartilaginous fish illustrations are required. |
 | Q82 (PDF 76; key d; **new deep-review hold**) | “Not found in Chordata” keys an external skeleton, though some chordates have external/dermal skeletal elements such as scales. |
 | Q83 (PDF 76; key d) | The “all members of Chordata” wording may make “endoskeleton” problematic in addition to “Vertebrate.” |
 | Q87 (PDF 77; key d; **new deep-review hold**) | “All” includes a ventral heart as a trait of all chordates, but lancelets lack a distinct heart. |
@@ -223,4 +230,4 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **Question-level resolution remains open for the 87 held cells.** The printed key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q275; Q29 and Q39 remain figure-dependent holds whose key cells still need independent confirmation. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **188 source-reviewed cards + 87 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **Question-level resolution remains open for the 85 held cells.** The printed key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q275; Q29 and Q39 remain figure-dependent holds whose key cells still need independent confirmation. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **190 source-reviewed cards + 85 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
