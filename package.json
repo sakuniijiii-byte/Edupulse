@@ -10,10 +10,11 @@
     "android:widget:setup": "node scripts/setup-android-widget.mjs"
   },
   "dependencies": {
-    "@capacitor/core": "^7.4.0"
+    "@capacitor/core": "^7.4.0",
+    "pdf-lib": "^1.17.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.0",
-    "@capacitor/android": "^7.4.0"
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/cli": "^7.4.0"
   }
 }

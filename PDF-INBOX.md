@@ -1,6 +1,12 @@
 # Large-PDF intake (chat attachments cap at 10 MB/file)
 
-Run the temporary PDF upload form in the sandbox:
+## Reliable browser-only option (no temporary sandbox required)
+
+Open `/pdf-split.html` on the deployed EduPulse site. Choose a PDF and click **Split PDF on this device**. Download each numbered PDF part (each at most 9,000,000 bytes) and attach them here in chat in page order. The PDF is **never uploaded to the site**; splitting happens in the browser, and the assistant extracts/OCRs the resulting attachments after they are sent. Download and optionally attach the SHA-256 manifest as well. If a single page is over the cap, ask for another transfer method; page-boundary splitting alone cannot fix it. Mobile browsers can run out of memory on large files; try a desktop for documents above 80 MiB.
+
+## Temporary direct-to-workspace upload (only while the live sandbox exists)
+
+This route can receive the entire PDF without downloading/reattaching parts, but **sandbox preview links can expire and show “sandbox not found” even when the code still exists**. Do not treat an old preview URL as a permanent upload address. Start the temporary PDF upload form in the currently running sandbox:
 
 ```bash
 .venv/bin/python scripts/pdf-inbox-server.py --port 8889
