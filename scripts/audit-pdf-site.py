@@ -250,6 +250,7 @@ def audit(base_url=None):
                                           ('ray-optics-ex2-page13', 1, 1),
                                           ('ray-optics-ex2-page14', 1, 1),
                                           ('ray-optics-ex3-page15', 1, 1),
+                                          ('ray-optics-ex3-page16', 1, 1),
                                           ('current-electricity-ex2-page15', 1, 3),
                                           ('current-electricity-ex2-page16', 1, 3),
                                           ('current-electricity-ex2-page17', 1, 4),
