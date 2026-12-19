@@ -20,8 +20,8 @@ assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
 assert.equal(Object.keys(catalog.chapterCounts).length, 79);
-assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 244);
-assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 4);
+assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 256);
+assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 11);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
