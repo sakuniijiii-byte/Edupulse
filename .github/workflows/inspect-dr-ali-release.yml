@@ -33,6 +33,10 @@ jobs:
             "$RUNNER_TEMP/dr-ali-input/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
             "$RUNNER_TEMP/dr-ali-input/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
             --output-dir "$RUNNER_TEMP/dr-ali-output"
+      - name: Make text drafts accessible through GitHub's JSON blob API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/upload-release-extraction-blobs.py "$RUNNER_TEMP/dr-ali-output"
       - name: Upload unreviewed extraction draft (no source PDFs)
         uses: actions/upload-artifact@v4
         with:
