@@ -77,6 +77,13 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   if (rayPublished.length) assert.deepEqual(Array.from(rayPublished, q => q.id).sort(),
     ['z01', 'z02', 'z03', 'z04', 'z05', 'z06', 'z07', 'z08'].map(part => `ex1${part}`).concat('ex2z01', 'ex2z02', 'ex2z03', 'ex2z04', 'ex2z05', 'ex3z01', 'ex3z02', 'ex3z03').flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-ray-optics-and-optical-instruments-allen-pdf-ray-optics-${part}.json`))).questions.map(q => q.id)).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const semiRaw = await vm.runInContext('loadRawBySlug("physics-semiconductor-electronics")', context);
+  const semiCards = vm.runInContext('normalizeQuestions', context)(semiRaw, 'Physics', 'Semiconductor Electronics');
+  const semiPublished = semiCards.filter(q => q.source === 'allen-pdf-semiconductor');
+  assert.equal(semiPublished.length, mode === 'site' || mode === 'complete' ? 9 : 0);
+  if (semiPublished.length) assert.deepEqual(Array.from(semiPublished, q => q.id).sort(),
+    JSON.parse(fs.readFileSync(path.join(root, 'data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex1z01.json'))).questions.map(q => q.id).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
     assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');
