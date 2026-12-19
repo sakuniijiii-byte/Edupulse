@@ -73,9 +73,9 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   const rayRaw = await vm.runInContext('loadRawBySlug("physics-ray-optics-and-optical-instruments")', context);
   const rayCards = vm.runInContext('normalizeQuestions', context)(rayRaw, 'Physics', 'Ray Optics and Optical Instruments');
   const rayPublished = rayCards.filter(q => q.source === 'allen-pdf-ray-optics');
-  assert.equal(rayPublished.length, mode === 'site' || mode === 'complete' ? 70 : 0);
+  assert.equal(rayPublished.length, mode === 'site' || mode === 'complete' ? 80 : 0);
   if (rayPublished.length) assert.deepEqual(Array.from(rayPublished, q => q.id).sort(),
-    ['z01', 'z02', 'z03', 'z04', 'z05', 'z06'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-ray-optics-and-optical-instruments-allen-pdf-ray-optics-ex1${part}.json`))).questions.map(q => q.id)).sort());
+    ['z01', 'z02', 'z03', 'z04', 'z05', 'z06', 'z07'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-ray-optics-and-optical-instruments-allen-pdf-ray-optics-ex1${part}.json`))).questions.map(q => q.id)).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
