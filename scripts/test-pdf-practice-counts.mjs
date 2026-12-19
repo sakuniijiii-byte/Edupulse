@@ -84,6 +84,13 @@ for (const mode of ['site', 'complete', 'stale', 'unavailable']) {
   if (semiPublished.length) assert.deepEqual(Array.from(semiPublished, q => q.id).sort(),
     ['z01', 'z02', 'z03', 'z04', 'z05', 'z06', 'z07', 'z08'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex1${part}.json`))).questions.map(q => q.id)).concat(['z01', 'z02', 'z03', 'z04', 'z05', 'z06'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex2${part}.json`))).questions.map(q => q.id)).concat(['z01','z02','z03','z04'].flatMap(part => JSON.parse(fs.readFileSync(path.join(root, `data/physics-semiconductor-electronics-allen-pdf-semiconductor-ex3${part}.json`))).questions.map(q => q.id)))).sort());
   assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
+  const rotRaw = await vm.runInContext('loadRawBySlug("physics-rotational-motion")', context);
+  const rotCards = vm.runInContext('normalizeQuestions', context)(rotRaw, 'Physics', 'Rotational Motion');
+  const rotPublished = rotCards.filter(q => q.source === 'allen-pdf-rotational-motion');
+  assert.equal(rotPublished.length, mode === 'site' || mode === 'complete' ? 12 : 0);
+  if (rotPublished.length) assert.deepEqual(Array.from(rotPublished, q => q.id).sort(),
+    JSON.parse(fs.readFileSync(path.join(root, 'data/physics-rotational-motion-allen-pdf-rotational-ex1z01.json'))).questions.map(q => q.id).sort());
+  assert.equal(vm.runInContext('EP_BANK_ISSUES.length', context), 0);
   assert.equal(total, 2642);
   if (mode === 'site') {
     assert.equal(githubRequests, 0, 'local catalog must never wait for GitHub');

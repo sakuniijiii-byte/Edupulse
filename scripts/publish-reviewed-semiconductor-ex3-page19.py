@@ -32,7 +32,7 @@ CARDS={
  'The direct upper path carries A; the lower path forms ¬A+B. The final AND gives A(¬A+B)=A¬A+AB=AB, an AND gate.'),
 30:('For the original labeled A/B input and C output voltage waveforms, which two-input gate produces C?',
  ['AND','NAND','OR','NOR'],
- 'C is high on every interval in which either A or B is high: from t₁ through t₄ and again t₅ through t₆, otherwise low. Thus C=A+B (OR). The original timed traces remain attached.'),
+ 'C is high on every interval in which either A or B is high: from t₁ through t₄ and from t₅ onward, otherwise low. Thus C=A+B (OR). The original timed traces remain attached.'),
 }
 def sha(b):return hashlib.sha256(b).hexdigest()
 def norm(s):return re.sub(r'\W+','',s.lower())

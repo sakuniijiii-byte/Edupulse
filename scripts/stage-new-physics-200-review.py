@@ -1113,6 +1113,12 @@ def main():
         assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==5
         assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[19,21,23,24]
         external_published+=5
+    rotational_p2=ROOT/'data/pdf-rotational-ex1-page2-source-review.json'
+    if rotational_p2.exists():
+        audit=json.loads(rotational_p2.read_text());manifest=json.loads((ROOT/'data/pdf-rotational-ex1-page2-chapter-manifest.json').read_text())
+        assert audit['production_verified'] is False and len(audit['questions'])==manifest['new_questions']==12
+        assert sorted(map(int,audit['held_source_questions']))==manifest['held_questions']==[]
+        external_published+=12
     semiconductor_ex3_p19=ROOT/'data/pdf-semiconductor-ex3-page19-source-review.json'
     if semiconductor_ex3_p19.exists():
         audit=json.loads(semiconductor_ex3_p19.read_text());manifest=json.loads((ROOT/'data/pdf-semiconductor-ex3-page19-chapter-manifest.json').read_text())

@@ -7,6 +7,6 @@ Rendered analytical Q25–30 and ordered options were compared with the **comple
 - **Q27 (4):** two OR gates compute `W+X` and `W+Y`; their AND gives `(W+X)(W+Y)=W+XY` by absorption. Original circuit attached; keyed fourth expression is `W+(X·Y)`.
 - **Q28 (held; printed 3):** `(A+B)·¬(AB)` implements XOR, already published as Exercise I Q77’s distinct XOR circuit and related truth questions.
 - **Q29 (1):** direct A AND `(¬A+B)` yields `A¬A+AB=AB`; original inverter/OR/AND diagram attached.
-- **Q30 (3):** original traces show C high whenever A **or** B is high (t₁–t₄ and t₅–t₆), otherwise low. Gate is OR; timed waveforms retained.
+- **Q30 (3):** original traces show C high whenever A **or** B is high (t₁–t₄ and from t₅ onward), otherwise low. Gate is OR; timed waveforms retained.
 
 **Semiconductor Exercise III complete locally: 20/30 published, ten documented holds, 15 source figures.** Combined Exercises I–III: **119/157 published, 38 held, 91 figures**. New-Physics intake **1,769/2,540 locally published**. Public production unverified.
