@@ -12,7 +12,7 @@ ledger=json.loads((R/'review-data/biology-transport-in-plants-dr-ali-v1-q1-29.js
 bank=json.loads((R/'data'/name).read_text())
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf';chapter='Transport in Plants'
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 11 · partial source-reviewed (Q1–Q55; sixteen holds excluded)'
+assert bank['exerciseLabel']=='Volume 1 · Chapter 11 · partial source-reviewed (Q1–Q78; eighteen holds excluded)'
 assert ledger['status']=='PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert ledger['source_pdf']==source and ledger['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert ledger['source_render_manifest_git_blob_shas']=={'281-296':'ad0df0ae196db1aee23a92ebb3946f830155401b','313-313':'699cf8bc23a3790ccbe6be2002e70ae0ab7d370f'}
@@ -89,8 +89,49 @@ for q,row in zip(cards2,second['published']):
 for page,digest in second['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-281-296/pdf-page-{int(page):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
-assert sorted({q['no'] for q in bank['questions']} | held | held2)==list(range(1,56))
-assert len(bank['questions'])==39
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=55} | held | held2)==list(range(1,56))
+assert len([q for q in bank['questions'] if q['no']<=55])==39
+third=json.loads((R/'review-data/biology-transport-in-plants-dr-ali-v1-q56-78.json').read_text())
+keys3={56:'c',57:'c',58:'a',59:'b',60:'d',61:'d',62:'a',63:'c',64:'b',65:'d',66:'d',67:'c',68:'d',69:'a',70:'d',71:'c',72:'c',73:'b',74:'a',75:'c',76:'a',77:'c',78:'c'}
+assert third['status']==ledger['status'] and third['source_pdf']==source and third['source_sha256']==ledger['source_sha256']
+assert third['source_render_manifest_git_blob_shas']==ledger['source_render_manifest_git_blob_shas']
+assert third['chapter']==chapter and third['bank_file']==name
+assert third['source_question_span']==[56,78] and third['source_pdf_pages']==[290,291,292]
+assert third['source_page_render_sha256']=={'290':'56a45afda6b9c3b84e60f71d65217898621c600d37d891c06ab5f0c54ea5c247','291':'30ddc77513b6b432e9cd2358895675beeec545462f5e1fb5ea418674c65956d9','292':'92e1d303a1f470fa02826ee73295c64b5704844aa9454a84162f7e84e506841e'}
+assert third['printed_key_pdf_page']==313 and third['printed_key_render_sha256']==ledger['printed_key_render_sha256']
+assert third['verified_printed_keys']=={str(n):keys3[n] for n in range(56,79)}
+held3={69,71}
+assert list(third['numbered_holds'])==[str(n) for n in sorted(held3)]
+assert sha(canon(third['numbered_holds']))=='400b74de84ebf559df34e4633ce35b430216b3c909ed4d279168b412705331af'
+def pages3(n):return [290,291] if n==56 else [291] if n<=63 else [291,292] if n==64 else [292]
+for n in held3:
+    h=third['numbered_holds'][str(n)]
+    assert h['source_pdf_pages']==pages3(n) and h['printed_key']==keys3[n] and h['reason']
+refs3={57:'pdf-figures/biology-transport-dr-ali-v1-q57-osmometer.png',58:'pdf-figures/biology-transport-dr-ali-v1-q58-selective-membrane.png'}
+assert third['figures']=={refs3[57]:'136496e9090298906cf7e804a6b4170e920e81872f4d1be34a9c269c59eb69ba',refs3[58]:'5381c632059b14a4d4db0e761971a98540dbccb94b5ca74cd55164de24cdb186'}
+for ref,digest in third['figures'].items():
+    raw=(R/'images'/ref).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==digest
+cards3=[q for q in bank['questions'] if 56<=q['no']<=78]
+assert [q['no'] for q in cards3]==[n for n in range(56,79) if n not in held3]
+assert third['batch_questions_sha256']==sha(canon(cards3))=='51c46f1467827545be271667ec0ebce91136f97d888e04b98aa74b9d05552dfc'
+assert [row['printed_question'] for row in third['published']]==[q['no'] for q in cards3]
+for q,row in zip(cards3,third['published']):
+    n=q['no'];pg=pages3(n)[0];imgs=[refs3[n]] if n in refs3 else []
+    assert q['id']==q['qKey']==row['id']==f'transport-plants-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys3[n])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==pg and q['sourcePages']==row['pdf_pages']==pages3(n)
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==chapter and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==imgs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in third['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-281-296/pdf-page-{int(page):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3)==list(range(1,79))
+assert len(bank['questions'])==60
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Transport in Plants']==39
-print('PASS Volume 1 Transport in Plants Q1–Q55: 39 scored, sixteen numbered holds; remaining Q56–Q264 unreviewed')
+assert name in index['files'] and index['chapterCounts']['Biology|Transport in Plants']==60
+print('PASS Volume 1 Transport in Plants Q1–Q78: 60 scored, eighteen numbered holds; remaining Q79–Q264 unreviewed')
