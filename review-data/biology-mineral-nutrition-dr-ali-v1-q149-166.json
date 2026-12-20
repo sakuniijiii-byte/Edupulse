@@ -42,7 +42,7 @@
     "166": "c"
   },
   "bank_file": "biology-mineral-nutrition-dr-ali-ex1b.json",
-  "batch_questions_sha256": "fc4f66c5edbff3e0c0c98ceaddf0dfd2b224eab961265f48a442fef0fb452525",
+  "batch_questions_sha256": "cba6130a46c92fe792fe8c802dbabdda5e0d7b758374754b171d279b41792aa0",
   "published": [
     {
       "printed_question": 150,
@@ -58,23 +58,6 @@
         "ba35f40e3c1933c07468af8eab22bd103a1d0f36209beb6e29cd4306f0ec898f",
         "cd839df0b797626563071a0df8e9acebd30228a9975b9ee4ebdeae803bdd2f36",
         "4e9435df6cafe32d54852cb6b7a048751b872e3bb4532fbffe9fe456b9c7bc05"
-      ],
-      "figure_refs": []
-    },
-    {
-      "printed_question": 151,
-      "id": "mineral-nutrition-dr-ali-v1-q151",
-      "pdf_page": 326,
-      "pdf_pages": [
-        326
-      ],
-      "printed_key": 3,
-      "stem_sha256": "4e69125ff140e1529921492385b3487587c03a1a566e431e7975ceda20645dc6",
-      "ordered_choices_sha256": [
-        "5ccda364fca963af08848250a8fc3c09bc6776a51fa1fd526802c2bd048aa50b",
-        "9baa20692e653190f0fbb38518a7da63b363054fb5ae3078ec5dc27bb90d0556",
-        "b5284e68fd1d65b56095e1c6ab64d3670f5ffe340a71e00fb1d73a52ab2dd9db",
-        "e8d988c8004cfa4cc85a6dc1cab8eb48088adfe020c510b2558e2764f20220f6"
       ],
       "figure_refs": []
     },
@@ -312,6 +295,13 @@
       ],
       "printed_key": "b",
       "reason": "The source treats Zn and sulfur mobility as categorical: Zn can be phloem-mobile under some conditions and sulfur varies with species/age. Its “none are false” answer cannot be uniquely guaranteed."
+    },
+    "151": {
+      "source_pdf_pages": [
+        326
+      ],
+      "printed_key": "c",
+      "reason": "Both source options “amino acids” and “amide” are true: asparagine and glutamine are amino acids with side-chain amide groups. The earlier scored paraphrase changed option a to force the printed key; it is withdrawn."
     },
     "155": {
       "source_pdf_pages": [
