@@ -585,6 +585,12 @@ on:
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q110-220-unkeyed.json
       - review-data/biology-microbes-dr-ali-v2-q1-109-untrusted-copied-key.json
       - scripts/test-dr-ali-microbes-key-integrity.py
+      - data/biology-biotechnology-principles-and-processes-dr-ali-ex1.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q1-20.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q21-40.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q41-65.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q66-90.json
+      - scripts/test-dr-ali-biotechnology-principles-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1481,6 +1487,12 @@ on:
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q110-220-unkeyed.json
       - review-data/biology-microbes-dr-ali-v2-q1-109-untrusted-copied-key.json
       - scripts/test-dr-ali-microbes-key-integrity.py
+      - data/biology-biotechnology-principles-and-processes-dr-ali-ex1.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q1-20.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q21-40.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q41-65.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q66-90.json
+      - scripts/test-dr-ali-biotechnology-principles-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1816,6 +1828,8 @@ jobs:
         run: python3 scripts/test-dr-ali-food-production-start.py
       - name: Block Dr. Ali Microbes copied answer grid and hold every numbered cell
         run: python3 scripts/test-dr-ali-microbes-key-integrity.py
+      - name: Verify Dr. Ali Volume 2 Biotechnology Principles Q1–Q90 and holds
+        run: python3 scripts/test-dr-ali-biotechnology-principles-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds

@@ -59,7 +59,8 @@ def main():
                             ('biology-molecular-basis-of-inheritance-dr-ali-ex1.json',288,'Biology|Molecular Basis of Inheritance'),
                             ('biology-evolution-dr-ali-ex1.json',189,'Biology|Evolution'),
                             ('biology-human-health-and-disease-dr-ali-ex1.json',180,'Biology|Human Health and Disease'),
-                            ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production')]:
+                            ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production'),
+                            ('biology-biotechnology-principles-and-processes-dr-ali-ex1.json',71,'Biology|Biotechnology: Principles and Processes')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
@@ -107,5 +108,5 @@ def main():
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n in (14,41,42,43,48,68,70,111,125):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2221 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 other releases at queue regeneration, 21 selected cells held; live Practice totals are in the index; public production unverified')
 if __name__=='__main__':main()
