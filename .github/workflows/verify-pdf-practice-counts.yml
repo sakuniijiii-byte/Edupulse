@@ -498,6 +498,11 @@ on:
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q164-stomatal-apparatus.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q168-dicot-stem-labels.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q173-root-zones.png
+      - review-data/biology-anatomy-dr-ali-v1-q181-201.json
+      - review-data/biology-anatomy-dr-ali-v1-q202-222.json
+      - review-data/biology-anatomy-dr-ali-v1-q223-238.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q192-shoot-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q215-isobilateral-leaf.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -1515,6 +1520,11 @@ on:
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q164-stomatal-apparatus.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q168-dicot-stem-labels.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q173-root-zones.png
+      - review-data/biology-anatomy-dr-ali-v1-q181-201.json
+      - review-data/biology-anatomy-dr-ali-v1-q202-222.json
+      - review-data/biology-anatomy-dr-ali-v1-q223-238.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q192-shoot-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q215-isobilateral-leaf.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -2438,7 +2448,7 @@ jobs:
         run: python3 scripts/test-dr-ali-animal-kingdom-partial-published.py
       - name: Guard the first verified chapter cells from both Dr. Ali PDFs
         run: python3 scripts/test-dr-ali-two-volume-start.py
-      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q180, figures and twenty-four holds
+      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q238, figures and thirty holds
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

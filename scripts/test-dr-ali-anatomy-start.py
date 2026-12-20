@@ -16,7 +16,7 @@ ledger = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q1-13.json').rea
 assert bank['subject'] == 'Biology' and bank['chapter'] == ledger['chapter'] == 'Morphology and Anatomy of Flowering Plants'
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b'
 assert bank['sourcePdf'] == ledger['source_pdf'] == source
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q180; 24 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q238; 30 holds excluded)'
 assert ledger['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert ledger['bank_file'] == name and ledger['source_question_span'] == [1, 13]
 assert ledger['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
@@ -26,7 +26,7 @@ assert ledger['printed_key_pdf_page'] == 146 and ledger['printed_key_render_sha2
 assert ledger['verified_printed_keys'] == {str(n): keys[n-1] for n in range(1, 14)}
 assert sha(canon(ledger['numbered_holds'])) == '2d669faa0ab5aa425e58e9f7f60b6ebbe4e3ac35887cf3433b6c8f2047db93b6'
 assert list(ledger['numbered_holds']) == ['2']
-assert len(bank['questions']) == 156
+assert len(bank['questions']) == 208
 qs = bank['questions'][:12]
 assert len(qs) == 12 and [q['no'] for q in qs] == [n for n in range(1, 14) if n != 2]
 assert ledger['batch_questions_sha256'] == sha(canon(qs)) == 'c9e6369b2b0409ff32287faad0ee49cae6807bd80b98ccc9bfe29473a565dff2'
@@ -407,7 +407,7 @@ assert eleventh['figures'] == {f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png
 for ref, digest in eleventh['figures'].items():
     blob = (R / 'images' / ref).read_bytes()
     assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob) == digest
-eleventh_cards = bank['questions'][141:]
+eleventh_cards = bank['questions'][141:156]
 assert [q['no'] for q in eleventh_cards] == [n for n in range(163, 181) if n not in (165, 167, 180)]
 assert eleventh['batch_questions_sha256'] == sha(canon(eleventh_cards)) == '81f664a8c07a750820468a2ce83634c6d66658ddcc33f0bf7520c14731644818'
 assert [row['printed_question'] for row in eleventh['published']] == [q['no'] for q in eleventh_cards]
@@ -427,6 +427,51 @@ for q, row in zip(eleventh_cards, eleventh['published']):
 for page, expected in eleventh['source_page_render_sha256'].items():
     render = R / f'source-pdfs/dr-ali-review/volume-1-review-137-152/pdf-page-{int(page):04}.jpg'
     if render.exists(): assert sha(render.read_bytes()) == expected
+# Terminal Anatomy source ranges: complete question-number disposition, not complete PDF publication.
+for label, lo, hi, keystring, batch_digest, hold_digest, held, pages, page_digests, figure_digests in [
+    ('181-201', 181, 201, 'ddabccbccaddbabbdaacc', 'a943123ee745bdaed58adaed22da8203864d544f6c2ce1122b12a833c01b875d', '86bf81a20d22d0599faa8d9096c1b69942a269cb044fe4a4b06cfacf1ae2fdc7', {181, 182, 184, 189}, [140, 141], {'140': 'cc56559637baa7733ee5c4269443f8870b303967a5d74224a33808d8e0cddcd2', '141': '5fe96d4a6072e4dfd8adf6303e19c0f07b252b4d94fc267e0c15655774d177cc'}, {'q192-shoot-apex': '921b39299cdc771ca0edbc6d5f3aeea43cad5e0e1d2a3006d3e2895dc3c81595'}),
+    ('202-222', 202, 222, 'accbbadabbcaccbbbaddb', 'fa2efc7fee1b3f6655c94a01cba897c1d90d92b59fa4b9f6072b9af30ac0ed28', None, set(), [142, 143], {'142': '594fbb387828927e2a6a1d1bd581113da5c895fe8edd7a30fdb1f214a9933ca3', '143': '301e79cf3b81dd0b17d8bcca717e4692476d2ffaa1281773e4c04584bf49e669'}, {'q215-isobilateral-leaf': '510d70feba6aacc959f3c7b8db71960348011c75a27c2b1a87b69fb347c417dc'}),
+    ('223-238', 223, 238, 'ddacbcbdcbacbdbd', '47a95fbdbfc884960b575e8bc23bd1c31ef3e70d54fc66c13217482e0d63ba99', '039d1a02e0da241038297e67cf2e4350ffca3542eac4a3191b8d2004a0831f0f', {226, 236}, [144, 145], {'144': '59c017c2cc10f60a1a18e17c84404ace93c05a72208a486718a3d41ebbfd9af1', '145': 'c2b094dc5e524f24c8a4dbbde3aeb776ab590193268ffb72f082de2c042de12d'}, {}),
+]:
+    audit = json.loads((R / f'review-data/biology-anatomy-dr-ali-v1-q{label}.json').read_text())
+    expected_status = 'LOCAL SOURCE-VERIFIED CHAPTER NUMBERING / PRODUCTION UNVERIFIED' if lo == 223 else ledger['status']
+    assert audit['status'] == expected_status and audit['source_pdf'] == source
+    assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
+    assert audit['source_sha256'] == ledger['source_sha256']
+    assert audit['source_render_manifest_git_blob_shas'] == ledger['source_render_manifest_git_blob_shas']
+    assert audit['source_question_span'] == [lo, hi] and audit['source_pdf_pages'] == pages
+    assert audit['source_page_render_sha256'] == page_digests
+    assert audit['printed_key_pdf_page'] == 146 and audit['printed_key_render_sha256'] == ledger['printed_key_render_sha256']
+    assert len(keystring) == hi-lo+1 and audit['verified_printed_keys'] == {str(n): keystring[n-lo] for n in range(lo, hi+1)}
+    assert {int(n) for n in audit['numbered_holds']} == held
+    if hold_digest is not None: assert sha(canon(audit['numbered_holds'])) == hold_digest
+    for n, hold in audit['numbered_holds'].items():
+        assert hold['printed_key'] == keystring[int(n)-lo] and hold['reason'] and hold['source_pdf_pages']
+    refs_expected = {f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png': digest for tag, digest in figure_digests.items()}
+    assert audit['figures'] == refs_expected
+    for ref, digest in refs_expected.items():
+        blob = (R / 'images' / ref).read_bytes()
+        assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob) == digest
+    cards = [q for q in bank['questions'] if lo <= q['no'] <= hi]
+    assert [q['no'] for q in cards] == [n for n in range(lo, hi+1) if n not in held]
+    assert audit['batch_questions_sha256'] == sha(canon(cards)) == batch_digest
+    assert [row['printed_question'] for row in audit['published']] == [q['no'] for q in cards]
+    for q, row in zip(cards, audit['published']):
+        n = q['no']; page = 140 if n <= 192 else 141 if n <= 201 else 142 if n <= 212 else 143 if n <= 222 else 144 if n <= 236 else 145
+        refs = [f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png' for tag in figure_digests if tag.startswith(f'q{n:03}-')]
+        assert q['id'] == q['qKey'] == row['id'] == f'anatomy-dr-ali-v1-q{n:03}'
+        assert q['a'] == row['printed_key'] == ord(keystring[n-lo])-96 and q['acceptedCorrect'] == [q['a']-1]
+        assert q['sourcePage'] == row['pdf_page'] == page and q['sourcePages'] == row['pdf_pages'] == [page]
+        assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['sourcePdf'] == source
+        assert q['c'] == bank['chapter'] and q['topic'] == 'Anatomy of Flowering Plants'
+        assert q['lockOrder'] is True and q['img'] == row['figure_refs'] == refs and q['optionImages'] == [[], [], [], []]
+        assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+        assert sha(q['q'].encode()) == row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+    for page, expected in page_digests.items():
+        render = R / f'source-pdfs/dr-ali-review/volume-1-review-137-152/pdf-page-{int(page):04}.jpg'
+        if render.exists(): assert sha(render.read_bytes()) == expected
+assert set(range(1, 239)) == {q['no'] for q in bank['questions']} | {int(n) for label in ('1-13', '14-26', '27-39', '40-49', '50-62', '63-76', '77-87', '88-97', '98-110', '111-119', '120-133', '134-149', '150-162', '163-180', '181-201', '202-222', '223-238') for n in json.loads((R / f'review-data/biology-anatomy-dr-ali-v1-q{label}.json').read_text())['numbered_holds']}
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 585
-print('PASS Volume 1 Anatomy Q1–Q180: 156 cards, 24 holds, sixteen figures, source pp.121–139 and printed key p.146')
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 637
+print('PASS Volume 1 Anatomy Q1–Q238: 208 cards, 30 holds, eighteen figures, source pp.121–145 and printed key p.146')
