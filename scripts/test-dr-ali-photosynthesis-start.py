@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard reviewed Dr. Ali Photosynthesis Q1–Q129 and explicit numbered holds."""
+"""Guard reviewed Dr. Ali Photosynthesis Q1–Q196 and explicit numbered holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ chapter = 'Photosynthesis in Plants'
 bank = json.loads((R/'data'/name).read_text())
 a = json.loads((R/'review-data/biology-photosynthesis-dr-ali-v1-q1-19.json').read_text())
 assert (bank['sourceId'], bank['sourcePdf'], bank['chapter'], bank['subject']) == ('dr-ali', source, chapter, 'Biology')
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 13 · partial source-reviewed (Q1–Q129; nineteen holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 13 · partial source-reviewed (Q1–Q196; thirty-seven holds excluded)'
 assert a['status'] == 'PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_pdf'] == source and a['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert a['source_render_manifest_git_blob_shas'] == {
@@ -61,7 +61,7 @@ for pg,digest in a['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-364-364/pdf-page-0364.jpg'
 if image.exists():assert sha(image.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Photosynthesis in Plants']==276
+assert name in index['files'] and index['chapterCounts']['Biology|Photosynthesis in Plants']==325
 
 
 second=json.loads((R/'review-data/biology-photosynthesis-dr-ali-v1-q20-32.json').read_text())
@@ -288,6 +288,98 @@ for q,row in zip(cards7,seventh['published']):
 for pg,digest in seventh['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-333-348/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
-assert len(bank['questions'])==110
-assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3 | held4 | held5 | held6 | held7)==list(range(1,130))
-print('PASS Volume 1 Photosynthesis Q1–Q129: 110 scored, nineteen numbered holds; Q130–Q296 unreviewed')
+assert len([q for q in bank['questions'] if q['no']<=129])==110
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=129} | held | held2 | held3 | held4 | held5 | held6 | held7)==list(range(1,130))
+
+
+# Later bounded batches share a uniform guard rather than duplicating the
+# card/key/figure/source assertions; each digest below is independently pinned.
+def check_batch(filename, lo, hi, keys, held_numbers, pages, page_digests, hold_digest, card_digest, figure_digests):
+    ledger=json.loads((R/'review-data'/filename).read_text())
+    assert ledger['status']==a['status'] and ledger['source_pdf']==source and ledger['source_sha256']==a['source_sha256']
+    assert ledger['source_render_manifest_git_blob_shas']==({**a['source_render_manifest_git_blob_shas'], '349-363':'f609416e20fcc03154b031451851e0dc4e6ab923'} if lo>=175 else a['source_render_manifest_git_blob_shas'])
+    assert ledger['chapter']==chapter and ledger['bank_file']==name
+    assert ledger['source_question_span']==[lo,hi] and ledger['source_pdf_pages']==sorted(page_digests)
+    assert ledger['source_page_render_sha256']=={str(n):digest for n,digest in page_digests.items()}
+    assert ledger['printed_key_pdf_page']==364 and ledger['printed_key_render_sha256']==a['printed_key_render_sha256']
+    assert ledger['verified_printed_keys']=={str(n):keys[n] for n in range(lo,hi+1)}
+    assert list(ledger['numbered_holds'])==[str(n) for n in sorted(held_numbers)]
+    assert sha(canon(ledger['numbered_holds']))==hold_digest
+    for n in held_numbers:
+        h=ledger['numbered_holds'][str(n)]
+        assert h['source_pdf_pages']==pages(n) and h['printed_key']==keys[n] and h['reason']
+    assert ledger['figures']==figure_digests
+    for ref,digest in figure_digests.items():
+        raw=(R/'images'/ref).read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==digest
+    cards=[q for q in bank['questions'] if lo<=q['no']<=hi]
+    assert len(cards)==hi-lo+1-len(held_numbers)
+    assert [q['no'] for q in cards]==[n for n in range(lo,hi+1) if n not in held_numbers]
+    assert ledger['batch_questions_sha256']==sha(canon(cards))==card_digest
+    assert [row['printed_question'] for row in ledger['published']]==[q['no'] for q in cards]
+    for q,row in zip(cards,ledger['published']):
+        n=q['no'];pp=pages(n);pg=pp[0]
+        assert q['id']==q['qKey']==row['id']==f'photosynthesis-dr-ali-v1-q{n:03}'
+        assert q['a']==row['printed_key']==ord(keys[n])-96 and q['acceptedCorrect']==[q['a']-1]
+        assert q['sourcePage']==row['pdf_page']==pg and q['sourcePages']==row['pdf_pages']==pp
+        assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+        assert q['c']==q['topic']==chapter and q['lockOrder'] is True
+        assert q['img']==row['figure_refs'] and all(img in figure_digests for img in q['img'])
+        assert q['optionImages']==[[],[],[],[]] and q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+        assert sha(q['q'].encode())==row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    for pg,digest in page_digests.items():
+        image=R/f'source-pdfs/dr-ali-review/volume-1-review-{"349-363" if pg>=349 else "333-348"}/pdf-page-{pg:04}.jpg'
+        if image.exists():assert sha(image.read_bytes())==digest
+    return held_numbers
+
+held8=check_batch('biology-photosynthesis-dr-ali-v1-q130-141.json',130,141,
+    {130:'b',131:'d',132:'d',133:'b',134:'c',135:'c',136:'d',137:'a',138:'d',139:'b',140:'b',141:'d'},
+    {131,141},lambda n:[343,344] if n==130 else [344],
+    {343:'e8277d1cafa243b87b77a56e841cc457391a9f80816e17f015f49e5444d23022',344:'61ebb9782e62dc86de7a4307cca4441c1af2703eb4937ae714970cde136f3496'},
+    '7738e4e586a647382dad01360738eb3ad011b51603be9b8b8067d9616b0a376c',
+    '090be8581a2219cdf2ff139f8b514844de9c3a768185ec1db03a62abee5d33a3',{})
+held9=check_batch('biology-photosynthesis-dr-ali-v1-q142-159.json',142,159,
+    {142:'c',143:'b',144:'b',145:'c',146:'d',147:'d',148:'a',149:'b',150:'d',151:'d',152:'a',153:'d',154:'b',155:'a',156:'a',157:'c',158:'a',159:'a'},
+    {143,146,147,158},lambda n:[345] if n<=154 else [346],
+    {345:'dd04161b3943d7de50d503697abdeab977ae75c9f1ede07f3fd5fbd2e01ed653',346:'4f4f80d12b73525b63bdd0dd4caefa4f760788f1ae05cbfc846b2e81db8ae097'},
+    '78b791e7e4426d2930530bc3d23d97d266e0f7765d29515d39110ed16cca590c',
+    '9bfb7d0dfc3c8e88c3d455c273ba0563e3c869ccd9ef6d1a70d3e84391110083',
+    {'pdf-figures/biology-photosynthesis-dr-ali-v1-q155-c4-match.png':'759363999ed15640a1ec555b5acf46bfb4dffcbc5dba3eb7ee07b6578a887444',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q156-chloroplast.png':'81be805280ef64fc8b33d7ad734be0f33b96fe5e6c75a2e73ef9704bb138f6bf',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q157-chloroplast.png':'97fa76c49389b7a5143c3e35eb5bbfdaea409a7a27bb45f68d179ab9eb9bd70b',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q159-calvin-cycle.png':'0dc73bf9e3a6efb357e96b5f0d235386a5e7a182756917cb3bb9ab5b87cbc772'})
+held10=check_batch('biology-photosynthesis-dr-ali-v1-q160-174.json',160,174,
+    {160:'c',161:'d',162:'d',163:'c',164:'a',165:'a',166:'a',167:'a',168:'d',169:'b',170:'c',171:'d',172:'d',173:'d',174:'c'},
+    {162,164,165,166,172,174},lambda n:[347,348] if n==165 else [347] if n<=165 else [348],
+    {347:'f7499293e169ff155e1ddb77ff2f2659e58dcb28d53c45f194e13e78a3f1814e',348:'5be56d873c5d6e6acbce2679715d78a18b2353ca1b97726617f44c4ae7fd769a'},
+    'c0760c43b38bb1824a097273dbe68bd61fb9b3449ed013b648d295113129f0cf',
+    '64e203b07f0f00709b06c0f880af7209959b1ff77d6ef42199a0557e40771978',
+    {'pdf-figures/biology-photosynthesis-dr-ali-v1-q160-chloroplast-inputs.png':'3878002c72330692c8b7d4fd8f730cd0674c233a8fde5306cd4b27197b771e0c'})
+assert len([q for q in bank['questions'] if q['no']<=174])==143
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=174} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10)==list(range(1,175))
+held11=check_batch('biology-photosynthesis-dr-ali-v1-q175-189.json',175,189,
+    {175:'b',176:'a',177:'b',178:'b',179:'a',180:'b',181:'a',182:'c',183:'b',184:'d',185:'c',186:'d',187:'a',188:'a',189:'d'},
+    {176,177,178,182},lambda n:[349,350] if n==182 else [350,351] if n==188 else [349] if n<=182 else [350] if n<=188 else [351],
+    {349:'2aaf1e5238c9a682ea45236e6187427349e1fdd097be75528a6b7ddfe498b837',350:'a5b929aaf273ec176408ae5bda8c2cc6488a59babbf5d05794ed59cc23ec207f',351:'a64b963d97d20ced09fddce23ed30d664f033a061498230443d5b92235e9a08f'},
+    'a0e0c7fc4dd35ce5c56f408c5a3876bb2bfd78460edec1be080b70aff5a28f24',
+    '9ca72a734812e2f0d1d6c610a40a0216e2fd4340382b0eaeb925ce678d68e329',
+    {'pdf-figures/biology-photosynthesis-dr-ali-v1-q175-light-curve.png':'8a200aaec2ab7629f2aa9ed0550a44f0741d4b9911b8dda6c8ef94eb1e078a9b',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q185-calvin-cycle.png':'468abfd06329425e35651b131640bd0fe1b4e0d4092eb997e8a66429393c11ff',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q188-ph-gradient.png':'e45abe2166d8fcae7bb894991e4f9e6f4ed055242911fa9461a4a21f7e2c53d7',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q189-chemiosmosis.png':'4e3c21a2fafb4c44ce9dcd1c9ba79afa3770841719fe28d648d015f5cd67712e'})
+assert len([q for q in bank['questions'] if q['no']<=189])==154
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=189} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10 | held11)==list(range(1,190))
+held12=check_batch('biology-photosynthesis-dr-ali-v1-q190-196.json',190,196,
+    {190:'c',191:'a',192:'c',193:'b',194:'a',195:'c',196:'d'},
+    {193,194},lambda n:[351,352] if n==190 else [352] if n<=194 else [353],
+    {351:'a64b963d97d20ced09fddce23ed30d664f033a061498230443d5b92235e9a08f',352:'02dfa1b807a27e8f5c92e8e0524674548ee3c615379e96b909702759976792ae',353:'a02b4aed1118981ffeca2d70a74c0a2f5d37f2f8d76ef4518781bfe361883a4e'},
+    '2051844bf87dcbb58cfbc1012a4147c63a3b539a9229b0457a826ea50534cb2f',
+    'b9034a43d619fd5163a790231c897a70f66da0289b48d6fae2eacbd5677804fc',
+    {'pdf-figures/biology-photosynthesis-dr-ali-v1-q190-light-dark-graph.png':'b98328b29489128a44ac381db5a75610e00ac70c781c12199e1f4d2c5af2ef2b',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q191-calvin-cycle.png':'cdd475dfcfdf2fc770c3f5d558d73882f7cf74dbfff07e9a826f2a4302816410',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q195-c4-pathway.png':'bf1443cdefe70e8d7a787babb084e546574bfb5e875e81f4a017ecda5a430bd9',
+     'pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png':'8350a079b96e0b1dc7d31d73364aae6961263bc583e69099675be973defaa504'})
+assert len(bank['questions'])==159
+assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10 | held11 | held12)==list(range(1,197))
+print('PASS Volume 1 Photosynthesis Q1–Q196: 159 scored, thirty-seven numbered holds; Q197–Q296 unreviewed')

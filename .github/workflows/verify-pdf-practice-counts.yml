@@ -564,6 +564,24 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q63-83.json
       - review-data/biology-photosynthesis-dr-ali-v1-q84-104.json
       - review-data/biology-photosynthesis-dr-ali-v1-q105-129.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q130-141.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q142-159.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q160-174.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q155-c4-match.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q156-chloroplast.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q157-chloroplast.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q159-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q160-chloroplast-inputs.png
+      - review-data/biology-photosynthesis-dr-ali-v1-q175-189.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q175-light-curve.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q185-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q188-ph-gradient.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q189-chemiosmosis.png
+      - review-data/biology-photosynthesis-dr-ali-v1-q190-196.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q190-light-dark-graph.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q191-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q195-c4-pathway.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -1856,6 +1874,24 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q63-83.json
       - review-data/biology-photosynthesis-dr-ali-v1-q84-104.json
       - review-data/biology-photosynthesis-dr-ali-v1-q105-129.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q130-141.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q142-159.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q160-174.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q155-c4-match.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q156-chloroplast.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q157-chloroplast.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q159-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q160-chloroplast-inputs.png
+      - review-data/biology-photosynthesis-dr-ali-v1-q175-189.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q175-light-curve.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q185-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q188-ph-gradient.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q189-chemiosmosis.png
+      - review-data/biology-photosynthesis-dr-ali-v1-q190-196.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q190-light-dark-graph.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q191-calvin-cycle.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q195-c4-pathway.png
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -3002,7 +3038,7 @@ jobs:
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q202 and forty-one holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
-      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q129 and nineteen holds"
+      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q196 and thirty-seven holds"
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
