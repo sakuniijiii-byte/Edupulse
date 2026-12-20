@@ -536,6 +536,11 @@ on:
       - images/pdf-figures/biology-transport-dr-ali-v1-q48-osmosis.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q50-transport-modes.png
       - scripts/test-dr-ali-transport-start.py
+      - data/biology-mineral-nutrition-dr-ali-ex1b.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q1-29.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q30-50.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
+      - scripts/test-dr-ali-mineral-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -1798,6 +1803,11 @@ on:
       - images/pdf-figures/biology-transport-dr-ali-v1-q48-osmosis.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q50-transport-modes.png
       - scripts/test-dr-ali-transport-start.py
+      - data/biology-mineral-nutrition-dr-ali-ex1b.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q1-29.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q30-50.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
+      - scripts/test-dr-ali-mineral-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -2940,6 +2950,8 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q264 and fifty-one holds"
         run: python3 scripts/test-dr-ali-transport-start.py
+      - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q50 and eight holds"
+        run: python3 scripts/test-dr-ali-mineral-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
