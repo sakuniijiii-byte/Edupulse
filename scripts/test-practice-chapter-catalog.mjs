@@ -52,7 +52,7 @@ assert.equal(catalog.files.filter(name => name === 'biology-strategies-for-enhan
 assert.equal(catalog.files.filter(name => name === 'biology-human-health-and-disease-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-evolution-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);
-assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 187);
+assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 202);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 123);
 assert.equal(catalog.chapterCounts['Biology|Biodiversity and Conservation'], 89);
 assert.equal(catalog.chapterCounts['Physics|Atoms'], 42);

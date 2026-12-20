@@ -12,7 +12,7 @@ a=json.loads((R/'review-data/biology-organisms-dr-ali-v2-q1-22.json').read_text(
 source='DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 assert bank['chapter']==a['chapter']=='Organisms and Populations' and bank['subject']=='Biology'
 assert bank['sourceId']=='dr-ali' and bank['sourcePdf']==a['source_pdf']==source
-assert bank['exerciseLabel']=='Volume 2 · Chapter 13 · source-reviewed (Q1–Q143; 37 holds excluded)'
+assert bank['exerciseLabel']=='Volume 2 · Chapter 13 · source-reviewed (Q1–Q165; 44 holds excluded)'
 assert a['status']=='PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_sha256']=='2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 assert a['source_render_manifest_git_blob_shas']=={'270-272':'49b98ba8879ccf7a79dd4bfa1cbfccf17f090d4a','273-288':'428d608854bc2f4a96dedffa5b2534fcef243220'}
@@ -44,7 +44,7 @@ for page,digest in a['source_page_render_sha256'].items():
 keyrender=R/'source-pdfs/dr-ali-review/volume-2-review-289-304/pdf-page-0291.jpg'
 if keyrender.exists():assert sha(keyrender.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Organisms and Populations']==187
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Organisms and Populations']==202
 a2=json.loads((R/'review-data/biology-organisms-dr-ali-v2-q23-42.json').read_text())
 assert a2['status']==a['status'] and a2['source_pdf']==source and a2['source_sha256']==a['source_sha256']
 assert a2['chapter']==bank['chapter'] and a2['bank_file']==name
@@ -243,5 +243,32 @@ for q,row in zip(qs8,a8['published']):
 for page,digest in a8['source_page_render_sha256'].items():
  render=R/f'source-pdfs/dr-ali-review/volume-2-review-273-288/pdf-page-{int(page):04}.jpg'
  if render.exists():assert sha(render.read_bytes())==digest
-assert len(bank['questions'])==106 and {q['no'] for q in bank['questions']}|{*map(int,a['numbered_holds']),*map(int,a2['numbered_holds']),*map(int,a3['numbered_holds']),*map(int,a4['numbered_holds']),*map(int,a5['numbered_holds']),*map(int,a6['numbered_holds']),*map(int,a7['numbered_holds']),*map(int,a8['numbered_holds'])}==set(range(1,144))
-print('PASS Dr. Ali Organisms and Populations Q1–Q143: 106 source/key-reviewed cards, 37 numbered holds; later cells unreviewed')
+a9=json.loads((R/'review-data/biology-organisms-dr-ali-v2-q144-165.json').read_text())
+assert a9['status']==a['status'] and a9['source_pdf']==source and a9['source_sha256']==a['source_sha256']
+assert a9['chapter']==bank['chapter'] and a9['bank_file']==name
+assert a9['source_render_manifest_git_blob_shas']==a2['source_render_manifest_git_blob_shas']
+assert a9['key_render_manifest_git_blob_sha']==a['key_render_manifest_git_blob_sha']
+assert a9['source_question_span']==[144,165] and a9['source_pdf_pages']==[287,288]
+assert a9['source_page_render_sha256']=={'287':'41cf27fbe2f53b4128f7ec8184ec7c0792129fe73c1ec10d167e9b108e4ea3d8','288':'40fdae4670ff5576b84289a9ead960dccec3fb07722d2d4c8519b10635e37891'}
+assert a9['printed_key_pdf_page']==291 and a9['printed_key_render_sha256']==a['printed_key_render_sha256']
+keys9='bdcbdbcbcbbddaddcbdcda'
+assert len(keys9)==22 and a9['verified_printed_keys']==dict(zip(map(str,range(144,166)),keys9))
+assert list(a9['numbered_holds'])==list(map(str,[145,146,148,156,159,163,164])) and all(a9['numbered_holds'].values())
+qs9=[q for q in bank['questions'] if 144<=q['no']<=165]
+assert [q['no'] for q in qs9]==[n for n in range(144,166) if str(n) not in a9['numbered_holds']]
+assert a9['batch_questions_sha256']=='4a97bd7dd4222110ad1dfa5b81359925a61a7d720be4b42328cbd481c24ab816'==sha(canon(qs9))
+assert a9['figures']=={} and [r['printed_question'] for r in a9['published']]==[q['no'] for q in qs9]
+for q,row in zip(qs9,a9['published']):
+ n=q['no'];page=287 if n<=155 else 288
+ assert q['id']==q['qKey']==row['id']==f'organisms-dr-ali-v2-q{n:03}'
+ assert q['a']==row['printed_key']==ord(keys9[n-144])-96 and q['acceptedCorrect']==[q['a']-1]
+ assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==[page]
+ assert q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source and q['c']==bank['chapter']
+ assert q['lockOrder'] is True and q['img']==[] and q['optionImages']==[[],[],[],[]]
+ assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+ assert sha(q['q'].encode())==row['stem_sha256'] and [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in a9['source_page_render_sha256'].items():
+ render=R/f'source-pdfs/dr-ali-review/volume-2-review-273-288/pdf-page-{int(page):04}.jpg'
+ if render.exists():assert sha(render.read_bytes())==digest
+assert len(bank['questions'])==121 and {q['no'] for q in bank['questions']}|{*map(int,a['numbered_holds']),*map(int,a2['numbered_holds']),*map(int,a3['numbered_holds']),*map(int,a4['numbered_holds']),*map(int,a5['numbered_holds']),*map(int,a6['numbered_holds']),*map(int,a7['numbered_holds']),*map(int,a8['numbered_holds']),*map(int,a9['numbered_holds'])}==set(range(1,166))
+print('PASS Dr. Ali Organisms and Populations Q1–Q165: 121 source/key-reviewed cards, 44 numbered holds; later cells unreviewed')
