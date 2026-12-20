@@ -13,8 +13,8 @@ audit = json.loads((R / 'review-data/biology-cell-unit-dr-ali-v1-q1-19.json').re
 source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
 assert bank['chapter'] == 'Cell: The Unit of Life' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q335; 43 holds excluded)'
-assert len(bank['questions']) == 292
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q361; 50 holds excluded)'
+assert len(bank['questions']) == 311
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf'] == source and audit['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
@@ -703,9 +703,9 @@ render=R/'source-pdfs/dr-ali-review/volume-1-review-201-216/pdf-page-0205.jpg'
 if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['205']
 assert {q['no'] for q in bank['questions'] if q['no'] <= 233} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227} == set(range(1,234))
 # Bounded ledgers after Q233 share a strict, immutable card/figure/source check.
-def check_new_batch(label, span, pages, page_sha, keys, card_sha, hold_sha, hold_numbers, figures):
+def check_new_batch(label, span, pages, page_sha, keys, card_sha, hold_sha, hold_numbers, figures, status=None):
     ledger=json.loads((R/f'review-data/biology-cell-unit-dr-ali-v1-q{label}.json').read_text())
-    assert ledger['status']==audit['status'] and ledger['source_pdf']==source and ledger['source_sha256']==audit['source_sha256']
+    assert ledger['status']==(status or audit['status']) and ledger['source_pdf']==source and ledger['source_sha256']==audit['source_sha256']
     assert ledger['chapter']==bank['chapter'] and ledger['bank_file']==name
     assert ledger['source_render_manifest_git_blob_shas']=={'201-216':'a0ddcff0b74226f623a1739c4c50917be58f4b61'}
     assert ledger['source_question_span']==list(span) and ledger['source_pdf_pages']==pages
@@ -796,7 +796,20 @@ check_new_batch('321-335',(321,335),[213],
     '5250ffd7e9c446606a4923bcba962433222d441466259e565567e6d173cbde2b',
     'cb8e0341d0f6e64e7c3bc7b65dbd1e0e049d619d250839c9b11a2eda4e5c936e',
     [323,324,326,330],{})
-assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317,323,324,326,330}==set(range(1,336))
+assert {q['no'] for q in bank['questions'] if q['no'] <= 335} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317,323,324,326,330}==set(range(1,336))
+check_new_batch('336-348',(336,348),[214],
+    {'214':'9dae33dac4c992192f0147ff4fa5ac8e603cdb0495f9a86d0e32fbedb1c77b11'},
+    dict(zip(range(336,349),'ddabdddcadaac')),
+    'ae74ceb77b92130266969f8570aa4ac2149e37e2a51b7013d3d695f6d9d54f28',
+    'f7404f3365353f97b0cb569076744aea09c8f12fa950c2c19a83784aedef942f',
+    [336,337,342,344,347],{})
+check_new_batch('349-361',(349,361),[215],
+    {'215':'32e36ccc2b9911f2a2b0e8731affe43f7d92711701f0df87776e1cf9711a272a'},
+    dict(zip(range(349,362),'bbddbdcbbcdda')),
+    '0ab9048b36f27f8f62a472f7bbe0db1bf7a2325d9eeb01b75e04956e80328b61',
+    '8d15cfbf0b8bc390d51eefdf03f5140ee05e77fa52e7af68a3443c6b9d0ccd9a',
+    [351,358],{},status='CHAPTER COMPLETE LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED')
+assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317,323,324,326,330,336,337,342,344,347,351,358}==set(range(1,362))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==484
-print('PASS Volume 1 Cell: The Unit of Life Q1–Q335: 292 cards, forty-three holds, key p.216; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==503
+print('PASS Volume 1 Cell: The Unit of Life Q1–Q361: 311 cards, fifty holds, key p.216; chapter complete, PDF incomplete')
