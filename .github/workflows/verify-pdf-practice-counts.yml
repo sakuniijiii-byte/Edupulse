@@ -540,6 +540,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
       - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
       - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
+      - review-data/biology-biomolecules-dr-ali-v1-q87-107.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q103-glucose.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q104-ribose.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q074-lecithin.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q076-lipid-options.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q079-bases.png
@@ -1694,6 +1697,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
       - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
       - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
+      - review-data/biology-biomolecules-dr-ali-v1-q87-107.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q103-glucose.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q104-ribose.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q074-lecithin.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q076-lipid-options.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q079-bases.png
@@ -2718,7 +2724,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q86 and eight holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q107 and nine holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
