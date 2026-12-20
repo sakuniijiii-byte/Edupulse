@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard Dr. Ali Volume 1 Chapter 10 bounded Q1–Q167; remaining questions unreviewed."""
+"""Guard Dr. Ali Volume 1 Chapter 10 bounded Q1–Q177; remaining questions unreviewed."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ audit=json.loads((R/'review-data/biology-cell-cycle-dr-ali-v1-q1-25.json').read_
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 chapter='Cell Cycle and Cell Division'
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 10 · partial source-reviewed (Q1–Q167; twenty-eight holds excluded)'
+assert bank['exerciseLabel']=='Volume 1 · Chapter 10 · partial source-reviewed (Q1–Q177; thirty-one holds excluded)'
 assert audit['status']=='PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf']==source and audit['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['source_render_manifest_git_blob_shas']=={'249-264':'22887a01639520ccf5ab5997f611e10b379263b5','281-296':'ad0df0ae196db1aee23a92ebb3946f830155401b'}
@@ -370,9 +370,50 @@ for q,row in zip(cards9,ninth['published']):
 for page,digest in ninth['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-265-280/pdf-page-{int(page):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
-assert sorted({q['no'] for q in bank['questions']} | held | {32,56} | held4 | held5 | held6 | held7 | held8 | held9)==list(range(1,168))
-assert len(bank['questions'])==139
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=167} | held | {32,56} | held4 | held5 | held6 | held7 | held8 | held9)==list(range(1,168))
+assert len([q for q in bank['questions'] if q['no']<=167])==139
+tenth=json.loads((R/'review-data/biology-cell-cycle-dr-ali-v1-q168-177.json').read_text())
+keys10=dict(zip(range(168,178),'bcbcaddaaa'))
+assert len(keys10)==10
+assert tenth['status']==audit['status'] and tenth['source_pdf']==source
+assert tenth['source_sha256']==audit['source_sha256']
+assert tenth['source_render_manifest_git_blob_shas']==ninth['source_render_manifest_git_blob_shas']
+assert tenth['chapter']==chapter and tenth['bank_file']==name
+assert tenth['source_question_span']==[168,177] and tenth['source_pdf_pages']==[269]
+assert tenth['source_page_render_sha256']=={'269':'843cdb2408cb903f3858e7cae4cdcffc2760f2b3281533b622a23624e744c4ef'}
+assert tenth['printed_key_pdf_page']==284 and tenth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert tenth['verified_printed_keys']=={str(n):keys10[n] for n in range(168,178)}
+held10={172,173,177}
+assert list(tenth['numbered_holds'])==[str(n) for n in sorted(held10)]
+assert sha(canon(tenth['numbered_holds']))=='5b1eaa2aa72dc162f14aeb7d768d38c12d2a12c4836ef68e3a1f0e6202335e4b'
+for n in held10:
+    h=tenth['numbered_holds'][str(n)]
+    assert h['printed_key']==keys10[n] and h['reason'] and h['source_pdf_pages']==[269]
+ref10='pdf-figures/biology-cell-cycle-dr-ali-v1-q168-missing-stage.png'
+assert tenth['figures']=={ref10:'429df8eb636c6e5e0c2cf04c9d22b42f008bc6dad68bedf1b90e5c49d30b4fd7'}
+raw=(R/'images'/ref10).read_bytes()
+assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==tenth['figures'][ref10]
+cards10=[q for q in bank['questions'] if 168<=q['no']<=177]
+assert [q['no'] for q in cards10]==[n for n in range(168,178) if n not in held10]
+assert tenth['batch_questions_sha256']==sha(canon(cards10))=='9f6a755997db5c8b44bee3e872278d4d12e881ed6c0248409931b8258e320473'
+assert [row['printed_question'] for row in tenth['published']]==[q['no'] for q in cards10]
+for q,row in zip(cards10,tenth['published']):
+    n=q['no'];page=269;imgs=[ref10] if n==168 else []
+    assert q['id']==q['qKey']==row['id']==f'cell-cycle-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys10[n])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==[page]
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==chapter and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==imgs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in tenth['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-265-280/pdf-page-{int(page):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+assert sorted({q['no'] for q in bank['questions']} | held | {32,56} | held4 | held5 | held6 | held7 | held8 | held9 | held10)==list(range(1,178))
+assert len(bank['questions'])==146
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==291
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==298
 assert name in idx['files']
-print('PASS Volume 1 Cell Cycle Q1–Q167: 139 cards, twenty-eight numbered holds; chapter and PDF incomplete')
+print('PASS Volume 1 Cell Cycle Q1–Q177: 146 cards, thirty-one numbered holds; chapter and PDF incomplete')
