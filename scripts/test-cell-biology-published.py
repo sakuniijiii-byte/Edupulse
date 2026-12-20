@@ -35,11 +35,14 @@ def main(base=None):
     assert source['figure_assignments']==17 and len(source['diagram_files'])==13
     assert intake['public_chapter_counts']==manifest['chapter_counts']
     # This manifest fixes the six independently reviewed Allen banks at their
-    # original release counts; newer Dr. Ali cards share the Cell Unit route.
+    # original release counts; newer Dr. Ali cards share both chapter routes.
     expected_live=dict(manifest['chapter_counts'])
     ali=json.loads((DATA/'biology-cell-the-unit-of-life-dr-ali-ex1b.json').read_text())
     assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==311
     expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])
+    cycle=json.loads((DATA/'biology-cell-cycle-and-cell-division-dr-ali-ex1b.json').read_text())
+    assert cycle['chapter']=='Cell Cycle and Cell Division' and len(cycle['questions'])==164
+    expected_live['Biology|Cell Cycle and Cell Division']+=len(cycle['questions'])
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:
@@ -86,7 +89,7 @@ def main(base=None):
     # The original Allen figure set remains fixed; Dr. Ali has its own
     # separately source-pinned figure guard and must not mutate this fixture.
     assert {p.name for p in (ROOT/'images/pdf-figures').glob('biology-cell-*.png')
-            if not p.name.startswith('biology-cell-unit-dr-ali-')}=={f.split('/')[-1] for f in figures}
+            if not p.name.startswith(('biology-cell-unit-dr-ali-', 'biology-cell-cycle-dr-ali-'))}=={f.split('/')[-1] for f in figures}
     for ref in figures:
         raw=(ROOT/'images'/ref).read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==source['diagram_files'][ref]
