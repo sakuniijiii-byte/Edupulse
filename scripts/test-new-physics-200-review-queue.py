@@ -62,7 +62,7 @@ def main():
                             ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production'),
                             ('biology-biotechnology-principles-and-processes-dr-ali-ex1.json',138,'Biology|Biotechnology: Principles and Processes'),
                             ('biology-biotechnology-and-its-applications-dr-ali-ex1.json',133,'Biology|Biotechnology and its Applications'),
-                            ('biology-organisms-and-populations-dr-ali-ex1.json',121,'Biology|Organisms and Populations')]:
+                            ('biology-organisms-and-populations-dr-ali-ex1.json',135,'Biology|Organisms and Populations')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
