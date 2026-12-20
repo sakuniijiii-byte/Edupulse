@@ -19,6 +19,9 @@ page_hashes = {
     '152': '9fff4d7c6928d93248d3fcfb393c71399e71ee45ccb03faec42dd39a9ada5523',
     '153': '525efb1ef15300243bbb18222f20b9e169d7890b96421b4fce342424df615532',
     '154': 'd8cc66c894ac6fad0dc5aaf4c02aba048a3c3ac1f9f154e6b56f03e571f20f57',
+    '155': '28b39bb4608a751daadb5ed3ecc13f13ef9b476599ba914364756a499d1569f6',
+    '156': '7e2fe13b5f399daaf01fbe2650bae62fd655919ebba7f4bbf8ab5ba32540e5ae',
+    '157': '149eeae251fff6d4b7f824519eb08a41eb3dc31ae9364f033bef30869c96cb6d',
 }
 # The key row is from PDF p.177, not the page's printed footer (176).
 key_hash = '5b3fb4c845ce1be13576e53ed23bc0bb55787b63ae472d85dc97152873d8f9e5'
@@ -27,13 +30,15 @@ spans = [
     (15, 28, 151, 'ddaa ddacabc ccc'.replace(' ', ''), (15,17,19,25,27), '6dcd20d6833e61f908ab6a945034ae4848359876b99b51f98749037e3f4b5baf'),
     (29, 42, 152, 'bccdbaaddddcaa', (29,31,38,39,41), 'f8918d436ab83e886c5799817321ba0d64a0b7afe3ca1a63b3034dc09d3ae0b8'),
     (43, 69, 153, 'baccdbcacdadadacbcdccbbadab', (57,59,61,65,68), '209134657a7c3a1f76277f0d6fa80503a03d8134738275fdd505f2fa2d4026b4'),
+    (70, 82, 155, 'abcacbddccbab', (71,72,74), '213c1bd6d2925a2b0cb45fcf4bbc8bd6c43d246dcb7640981b53e413ba3ecd1c'),
+    (83, 91, 155, 'dcacaaaad', (84,86,88,89,91), '2a204a385087fef9f0facda21113710870a9577dcccb145380cf28a8e80ed652'),
 ]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Evolution'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 7 · source-reviewed (Q1–Q69; 25 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 7 · source-reviewed (Q1–Q91; 33 holds excluded)'
 questions = bank['questions']
-assert len(questions) == 44 and len({q['no'] for q in questions}) == 44
-assert len({q['id'] for q in questions}) == 44
+assert len(questions) == 58 and len({q['no'] for q in questions}) == 58
+assert len({q['id'] for q in questions}) == 58
 holds = set()
 for first, last, page, key_string, held, digest in spans:
     assert len(key_string) == last - first + 1, (first, key_string)
@@ -42,7 +47,7 @@ for first, last, page, key_string, held, digest in spans:
     assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
     assert (audit['source_pdf'], audit['source_sha256'], audit['source_render_manifest_git_blob_sha'], audit['key_render_manifest_git_blob_sha']) == (source, source_hash, source_blob, key_blob)
     assert (audit['chapter'], audit['bank_file'], audit['source_question_span']) == ('Evolution', name, [first,last])
-    expected_pages = [153,154] if first == 43 else [page]
+    expected_pages = [153,154] if first == 43 else [155,156,157] if first == 83 else [page]
     assert audit['source_pdf_pages'] == expected_pages and audit['source_page_render_sha256'] == {str(n):page_hashes[str(n)] for n in expected_pages}
     assert audit['printed_key_pdf_page'] == 177 and audit['printed_key_render_sha256'] == key_hash
     assert audit['verified_printed_keys'] == dict(zip(map(str,range(first,last+1)), key_string))
@@ -58,18 +63,18 @@ for first, last, page, key_string, held, digest in spans:
         assert q['a'] == row['printed_key'] == ord(audit['verified_printed_keys'][str(n)])-96
         assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
         assert q['c'] == 'Evolution' and q['source'] == 'dr-ali' and q['section'] == 'ex1'
-        item_page = 154 if 56 <= n <= 69 else page
+        item_page = 154 if 56 <= n <= 69 else 156 if n in (85,87) else 157 if n == 90 else page
         assert q['sourcePdf'] == source and q['sourcePage'] == row['pdf_page'] == item_page
-        assert q['sourcePages'] == row['pdf_pages'] == ([153,154] if n == 55 else [item_page])
+        assert q['sourcePages'] == row['pdf_pages'] == ([153,154] if n == 55 else [155,156] if n == 83 else [item_page])
         assert q['img'] == [] and q['optionImages'] == [[],[],[],[]]
         assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
         assert sha(q['q'].encode()) == row['stem_sha256']
         assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
     render = R/f'source-pdfs/dr-ali-review/volume-2-review-150-165/pdf-page-{page:04}.jpg'
     if render.exists(): assert sha(render.read_bytes()) == page_hashes[str(page)]
-assert holds == set(range(1,70)) - {q['no'] for q in questions} and len(holds) == 25
+assert holds == set(range(1,92)) - {q['no'] for q in questions} and len(holds) == 33
 key_render = R/'source-pdfs/dr-ali-review/volume-2-review-166-181/pdf-page-0177.jpg'
 if key_render.exists(): assert sha(key_render.read_bytes()) == key_hash
 index = json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Evolution'] == 299
-print('PASS Dr. Ali Evolution Q1–Q69: 44 source/key-reviewed cards, 25 individually numbered holds; later questions unreviewed')
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Evolution'] == 313
+print('PASS Dr. Ali Evolution Q1–Q91: 58 source/key-reviewed cards, 33 individually numbered holds; later questions unreviewed')
