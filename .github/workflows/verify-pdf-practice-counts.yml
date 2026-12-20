@@ -551,6 +551,7 @@ on:
       - review-data/biology-evolution-dr-ali-v2-q99-118.json
       - review-data/biology-evolution-dr-ali-v2-q119-135.json
       - review-data/biology-evolution-dr-ali-v2-q136-153.json
+      - review-data/biology-evolution-dr-ali-v2-q154-169.json
       - images/pdf-figures/biology-evolution-dr-ali-v2-q092-forelimb-homology.png
       - images/pdf-figures/biology-evolution-dr-ali-v2-q093-moth-recapture-table.png
       - images/pdf-figures/biology-evolution-dr-ali-v2-q095-fossil-strata.png
@@ -1412,6 +1413,7 @@ on:
       - review-data/biology-evolution-dr-ali-v2-q99-118.json
       - review-data/biology-evolution-dr-ali-v2-q119-135.json
       - review-data/biology-evolution-dr-ali-v2-q136-153.json
+      - review-data/biology-evolution-dr-ali-v2-q154-169.json
       - images/pdf-figures/biology-evolution-dr-ali-v2-q092-forelimb-homology.png
       - images/pdf-figures/biology-evolution-dr-ali-v2-q093-moth-recapture-table.png
       - images/pdf-figures/biology-evolution-dr-ali-v2-q095-fossil-strata.png
@@ -1740,7 +1742,7 @@ jobs:
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
-      - name: Verify Dr. Ali Volume 2 Evolution Q1–Q153 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Evolution Q1–Q169 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
