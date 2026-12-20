@@ -452,7 +452,8 @@ def audit(base_url=None):
                  'biology-animal-kingdom-dr-ali-ex1.json',
                  'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',
                  'biology-human-reproduction-dr-ali-ex1.json',
-                 'biology-reproductive-health-dr-ali-ex1.json')
+                 'biology-reproductive-health-dr-ali-ex1.json',
+                 'biology-principles-of-inheritance-and-variation-dr-ali-ex1.json')
     ali_refs = set()
     for filename in ali_banks:
         path = DATA / filename

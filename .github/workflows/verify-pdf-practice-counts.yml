@@ -518,6 +518,10 @@ on:
       - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
       - data/biology-human-reproduction-dr-ali-ex1.json
       - data/biology-reproductive-health-dr-ali-ex1.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-ex1.json
+      - review-data/biology-inheritance-dr-ali-v2-q1-14.json
+      - review-data/biology-inheritance-dr-ali-v2-q15-27.json
+      - review-data/biology-inheritance-dr-ali-v2-q28-42.json
       - review-data/biology-reproductive-health-dr-ali-v2-q1-17.json
       - review-data/biology-reproductive-health-dr-ali-v2-q18-37.json
       - review-data/biology-reproductive-health-dr-ali-v2-q38-54.json
@@ -555,6 +559,7 @@ on:
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-d.png
       - scripts/test-dr-ali-human-reproduction-extended.py
       - scripts/test-dr-ali-reproductive-health.py
+      - scripts/test-dr-ali-inheritance-start.py
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q028-gametogenesis.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q029-hormone-cycle.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q019-female-sagittal.png
@@ -1267,6 +1272,10 @@ on:
       - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
       - data/biology-human-reproduction-dr-ali-ex1.json
       - data/biology-reproductive-health-dr-ali-ex1.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-ex1.json
+      - review-data/biology-inheritance-dr-ali-v2-q1-14.json
+      - review-data/biology-inheritance-dr-ali-v2-q15-27.json
+      - review-data/biology-inheritance-dr-ali-v2-q28-42.json
       - review-data/biology-reproductive-health-dr-ali-v2-q1-17.json
       - review-data/biology-reproductive-health-dr-ali-v2-q18-37.json
       - review-data/biology-reproductive-health-dr-ali-v2-q38-54.json
@@ -1304,6 +1313,7 @@ on:
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-d.png
       - scripts/test-dr-ali-human-reproduction-extended.py
       - scripts/test-dr-ali-reproductive-health.py
+      - scripts/test-dr-ali-inheritance-start.py
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q028-gametogenesis.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q029-hormone-cycle.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q019-female-sagittal.png
@@ -1512,6 +1522,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q42 and numbered holds
+        run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
       - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start
