@@ -18,18 +18,20 @@ page_hashes = {
     '181': '7e91b72a03ded362113bb61cb6599db5adba141a1b2835d627fe3a225d341b62',
     '182': 'a1c1d5d4f9e0834e073acea71ff980ed1bb919d9f5e2f6470c5c5341d5998177',
     '183': '0c5fe385c85f8968b5de0db03351bdc8fcedfa22062f60829fc4055fc6b40055',
+    '184': '9929d3e2aad05a226b3499459928cc722071a2a586fab30b38b06046d0cbe391',
 }
 key_hash = '63a6427caebb679ddcafeeff0ef5981eba222bf43b501d24ec6ee542d6e1e920'
 spans = [
     (1, 29, [178,179], 'acbbbbabddbaacbddbbaaabdbbdcc', (3,6,9,10,17), '4b3fe12f2de0ed86985e721c79d2f38d30aa9f993c4ddbdd074ddc59c124fc1f'),
     (30, 54, [180,181], 'ddaccdaaccbaadaddbcbddadc', (30,34,38,43,44,45,52), '7264915e48903a0432c49c621440ce986b7d2d0dd497fc0c9513b93848c2f34e'),
     (55, 79, [182,183], 'acddcbddbcdccdbccabccdabb', (55,56,57,59,60,64,75), 'a9d51649951daaa00168e588bf33ced2be59461d779cd8cd0a1ff8bd813d2043'),
+    (80, 93, [184], 'babcbdddbbcbaa', (85,88,93), '4fdc8a39fcc20dee80942845e0c666aa33b9d3d36fe32589811f50e0ba9efc7a'),
 ]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Human Health and Disease'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q79; 19 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q93; 22 holds excluded)'
 questions = bank['questions']
-assert len(questions) == 60 and len({q['id'] for q in questions}) == 60
+assert len(questions) == 71 and len({q['id'] for q in questions}) == 71
 holds = set()
 for first, last, pages, key_string, held, digest in spans:
     assert len(key_string) == last-first+1, (first, key_string)
@@ -37,7 +39,7 @@ for first, last, pages, key_string, held, digest in spans:
     rows = [q for q in questions if first <= q['no'] <= last]
     keys = dict(zip(map(str,range(first,last+1)),key_string))
     assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
-    assert (audit['source_pdf'], audit['source_sha256'], audit['source_render_manifest_git_blob_sha'], audit['key_render_manifest_git_blob_sha']) == (source,source_hash,'209b2b5df65fa6ba68b178d5f74a2595eca60cfa' if first == 55 else '13e8a3a4b21abfad0483759fc755c30619540515','d0ef70ce27e6d71feb903bac85b285bfc0e62c06')
+    assert (audit['source_pdf'], audit['source_sha256'], audit['source_render_manifest_git_blob_sha'], audit['key_render_manifest_git_blob_sha']) == (source,source_hash,'209b2b5df65fa6ba68b178d5f74a2595eca60cfa' if first >= 55 else '13e8a3a4b21abfad0483759fc755c30619540515','d0ef70ce27e6d71feb903bac85b285bfc0e62c06')
     assert (audit['chapter'],audit['bank_file'],audit['source_question_span']) == (bank['chapter'],name,[first,last])
     assert audit['source_pdf_pages'] == pages and audit['source_page_render_sha256'] == {str(n):page_hashes[str(n)] for n in pages}
     assert audit['printed_key_pdf_page'] == 199 and audit['printed_key_render_sha256'] == key_hash
@@ -49,7 +51,7 @@ for first, last, pages, key_string, held, digest in spans:
     assert audit['figures'] == {} and [r['printed_question'] for r in audit['published']] == [q['no'] for q in rows]
     for q, row in zip(rows,audit['published']):
         n = q['no']
-        page = 178 if n<=15 else 179 if n<=29 else 180 if n<=45 else 181 if n<=54 else 182 if n<=65 else 183
+        page = 178 if n<=15 else 179 if n<=29 else 180 if n<=45 else 181 if n<=54 else 182 if n<=65 else 183 if n<=79 else 184
         assert q['id'] == q['qKey'] == row['id'] == f'hhd-dr-ali-v2-q{n:03}'
         assert q['a'] == row['printed_key'] == ord(keys[str(n)])-96
         assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
@@ -64,9 +66,9 @@ for first, last, pages, key_string, held, digest in spans:
         folder = 'volume-2-review-182-197' if page >= 182 else 'volume-2-review-166-181'
         render = R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
         if render.exists(): assert sha(render.read_bytes()) == page_hashes[str(page)]
-assert holds == set(range(1,80)) - {q['no'] for q in questions} and len(holds) == 19
+assert holds == set(range(1,94)) - {q['no'] for q in questions} and len(holds) == 22
 key_render = R/'source-pdfs/dr-ali-review/volume-2-review-198-199/pdf-page-0199.jpg'
 if key_render.exists(): assert sha(key_render.read_bytes()) == key_hash
 index = json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 237
-print('PASS Dr. Ali Human Health and Disease Q1–Q79: 60 source/key-reviewed cards, 19 individually numbered holds; later questions unreviewed')
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 248
+print('PASS Dr. Ali Human Health and Disease Q1–Q93: 71 source/key-reviewed cards, 22 individually numbered holds; later questions unreviewed')
