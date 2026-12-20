@@ -21,7 +21,7 @@ assert audit['source_pdf_page'] == 9 and audit['printed_key_pdf_page'] == 31
 assert audit['verified_printed_keys'] == dict(zip(map(str, range(1,7)), 'aacddc'))
 assert audit['numbered_holds'] == {} and len(audit['published']) == 6
 qs = bank['questions']
-assert [q['no'] for q in qs] == [n for n in range(1,66) if n not in (21,25,48,55,61,65)]
+assert [q['no'] for q in qs] == [n for n in range(1,81) if n not in (21,25,48,55,61,65,69,75,76,78)]
 assert sha(canon(qs[:6])) == audit['batch_questions_sha256']
 assert bank['sourceId'] == 'dr-ali' and bank['subject'] == 'Biology' and bank['exercise'] == 'ex1'
 for q, row in zip(qs[:6], audit['published']):
@@ -182,8 +182,8 @@ assert seventh['verified_printed_keys']==dict(zip(map(str,range(49,66)),'bcddcdc
 assert sorted(map(int,seventh['numbered_holds']))==[55,61,65] and all(seventh['numbered_holds'].values())
 assert [r['printed_question'] for r in seventh['published']]==[n for n in range(49,66) if n not in (55,61,65)]
 assert set(map(int,seventh['numbered_holds'])) | {r['printed_question'] for r in seventh['published']}==set(range(49,66))
-assert sha(canon(qs[45:]))==seventh['batch_questions_sha256']
-for q,row in zip(qs[45:],seventh['published']):
+assert sha(canon(qs[45:59]))==seventh['batch_questions_sha256']
+for q,row in zip(qs[45:59],seventh['published']):
     n=q['no']
     assert q['id']==q['qKey']==row['id']==f'srfp-dr-ali-v2-q{n:03}'
     assert row['printed_question']==n and q['a']==row['printed_key']==ord('bcddcdcbbabaaabcd'[n-49])-96
@@ -194,12 +194,44 @@ for q,row in zip(qs[45:],seventh['published']):
     assert q['img']==[] and q['optionImages']==[[],[],[],[]]
     assert sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+eighth=json.loads((ROOT/'review-data/biology-sexual-reproduction-dr-ali-v2-q66-80.json').read_text())
+assert eighth['source_pdf']==source and eighth['source_sha256']==audit['source_sha256']
+assert eighth['source_render_manifest_git_blob_sha']==audit['source_render_manifest_git_blob_sha']
+assert eighth['key_render_manifest_git_blob_sha']==audit['key_render_manifest_git_blob_sha']
+assert eighth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert eighth['chapter']==bank['chapter'] and eighth['bank_file']==bank_name
+assert eighth['source_question_span']==[66,80] and eighth['source_pdf_pages']==[15,16,17]
+keys80={66:'c',67:'d',68:'c',69:'c',70:'d',71:'c',72:'d',73:'d',74:'d',75:None,76:'a',77:'a',78:'c',79:'d',80:'c'}
+assert eighth['verified_printed_keys']=={str(n):key for n,key in keys80.items()}
+assert sorted(map(int,eighth['numbered_holds']))==[69,75,76,78] and all(eighth['numbered_holds'].values())
+assert [r['printed_question'] for r in eighth['published']]==[n for n in range(66,81) if n not in (69,75,76,78)]
+assert set(map(int,eighth['numbered_holds'])) | {r['printed_question'] for r in eighth['published']}==set(range(66,81))
+assert sha(canon(qs[59:]))==eighth['batch_questions_sha256']
+for q,row in zip(qs[59:],eighth['published']):
+    n=q['no']
+    assert q['id']==q['qKey']==row['id']==f'srfp-dr-ali-v2-q{n:03}'
+    assert row['printed_question']==n and q['a']==row['printed_key']==ord(keys80[n])-96
+    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+    assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1'
+    assert q['sourcePdf']==source and q['sourcePage']==row['pdf_page']==(15 if n==66 else 16 if n<=71 else 17)
+    assert q['sourcePages']==row['pdf_pages']==([15,16] if n==66 else [16,17] if n==71 else [q['sourcePage']])
+    assert len(q['o'])==4 and all(q['o']) and q['optionImages']==[[],[],[],[]]
+    assert q['img']==([eighth['figures'][str(n)]['ref']] if str(n) in eighth['figures'] else [])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for n,box in ((66,[875,195,1880,820]),(68,[865,1330,1860,1830])):
+    f=eighth['figures'][str(n)]
+    assert f['printed_question']==n and f['source_page']==16 and f['source_crop_xyxy']==box
+    raw=(ROOT/'images'/f['ref']).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==f['sha256']
 fig = audit['figure']
 assert fig['printed_question'] == 4 and fig['source_page'] == 9
 assert fig['source_crop_xyxy'] == [700,1310,1800,2220]
 raw = (ROOT / 'images' / fig['ref']).read_bytes()
 assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
-for directory, number, digest in [('volume-2-review-9-20', 15, seventh['source_page_render_sha256']),
+for directory, number, digest in [( 'volume-2-review-9-20', 16, eighth['source_page_render_sha256']['16']),
+                                  ('volume-2-review-9-20', 17, eighth['source_page_render_sha256']['17']),
+                                  ('volume-2-review-9-20', 15, seventh['source_page_render_sha256']),
                                   ('volume-2-review-9-20', 14, sixth['source_page_render_sha256']),
                                   ('volume-2-review-9-20', 13, fifth['source_page_render_sha256']),
                                   ('volume-2-review-9-20', 12, fourth['source_page_render_sha256']),
@@ -212,7 +244,7 @@ for directory, number, digest in [('volume-2-review-9-20', 15, seventh['source_p
         assert sha(path.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 256
+assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 267
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 2 Sexual Reproduction Q1–Q65: 59' in report
-print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q65: 59 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
+assert 'Chapter 2 Sexual Reproduction Q1–Q80: 70' in report
+print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q80: 70 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
