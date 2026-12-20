@@ -12,7 +12,7 @@ source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 bank = json.loads((R / 'data' / name).read_text())
 audit = json.loads((R / 'review-data/biology-structural-animals-dr-ali-v1-q1-15.json').read_text())
 assert bank['sourceId'] == 'dr-ali' and bank['sourceLabel'] == 'Dr. Ali'
-assert bank['exercise'] == 'ex1b' and bank['exerciseLabel'] == 'Volume 1 · Chapter 7 · source-reviewed (Q1–Q164; 7 holds excluded)'
+assert bank['exercise'] == 'ex1b' and bank['exerciseLabel'] == 'Volume 1 · Chapter 7 · source-reviewed (Q1–Q180; 8 holds excluded)'
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Structural Organisation in Animals'
 assert bank['sourcePdf'] == audit['source_pdf'] == source
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
@@ -25,7 +25,7 @@ assert audit['printed_key_pdf_page'] == 182 and audit['printed_key_render_sha256
 keys = 'babdddbbbbccdcd'
 assert audit['verified_printed_keys'] == {str(n): keys[n-1] for n in range(1, 16)}
 assert audit['numbered_holds'] == {} and audit['figures'] == {}
-assert len(bank['questions']) == 157
+assert len(bank['questions']) == 172
 qs = bank['questions'][:15]
 assert len(qs) == 15 and [q['no'] for q in qs] == list(range(1, 16))
 assert audit['batch_questions_sha256'] == sha(canon(qs)) == 'ed2a83dfb243384f4acfc9195a94e2bf5860288afadc4bbe05dad8a97125d2cb'
@@ -433,6 +433,38 @@ for q, row in zip(cards, later['published']):
     assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
 render163 = R / 'source-pdfs/dr-ali-review/volume-1-review-153-168/pdf-page-0163.jpg'
 if render163.exists(): assert sha(render163.read_bytes()) == later['source_page_render_sha256']['163']
+# The Q174 printed solution describes a different order, so the cockroach cell is held.
+later = json.loads((R / 'review-data/biology-structural-animals-dr-ali-v1-q165-180.json').read_text())
+keys = 'cdddaacadcdaacbd'
+assert later['status'] == audit['status'] and later['source_pdf'] == source and later['source_sha256'] == audit['source_sha256']
+assert later['chapter'] == bank['chapter'] and later['bank_file'] == name
+assert later['source_render_manifest_git_blob_shas'] == {'153-168': 'a0e42c388c5956cb6474b2fad2bb4cb66a2e4ed9', '169-184': '420eb156d49d5b96c30f9e78ac61008a7e80f57b'}
+assert later['source_question_span'] == [165, 180] and later['source_pdf_pages'] == [163, 164]
+assert later['source_page_render_sha256'] == {'163': 'dc5dcf89b06a6b13c918bf9bf46733c2a4520a00472e7f58283cdb9c2d446afa', '164': '690e7eeb53041e39daef9b9cc9ae3e399678097b967de3ef093676bac40104fd'}
+assert later['printed_key_pdf_page'] == 182 and later['printed_key_render_sha256'] == audit['printed_key_render_sha256']
+assert later['verified_printed_keys'] == {str(n): keys[n-165] for n in range(165,181)}
+assert list(later['numbered_holds']) == ['174'] and later['numbered_holds']['174']['printed_key'] == 'c'
+assert later['numbered_holds']['174']['source_pdf_pages'] == [164, 182] and later['numbered_holds']['174']['reason']
+assert sha(canon(later['numbered_holds'])) == '77e4b2d8b71697fdb2be75b19271d93d797e5b1f674fb31637ca329445e5a407'
+assert later['figures'] == {}
+cards = [q for q in bank['questions'] if 165 <= q['no'] <= 180]
+assert [q['no'] for q in cards] == [n for n in range(165,181) if n != 174]
+assert later['batch_questions_sha256'] == sha(canon(cards)) == '399d7a20754b7baf369e8d60407357d291d981ba59791516b23b69fc9c1f6cd4'
+assert [row['printed_question'] for row in later['published']] == [q['no'] for q in cards]
+for q, row in zip(cards, later['published']):
+    n = q['no'];pages = [163,164] if n == 165 else [164]
+    assert q['id'] == q['qKey'] == row['id'] == f'structural-animals-dr-ali-v1-q{n:03}'
+    assert q['a'] == row['printed_key'] == ord(keys[n-165])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == 164 and q['sourcePages'] == row['pdf_pages'] == pages
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['sourcePdf'] == source
+    assert q['c'] == bank['chapter'] and q['topic'] == bank['chapter']
+    assert q['lockOrder'] is True and q['img'] == row['figure_refs'] == [] and q['optionImages'] == [[], [], [], []]
+    assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for page, expected in later['source_page_render_sha256'].items():
+    render = R / f'source-pdfs/dr-ali-review/volume-1-review-153-168/pdf-page-{int(page):04}.jpg'
+    if render.exists(): assert sha(render.read_bytes()) == expected
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Structural Organisation in Animals'] == 290
-print('PASS Volume 1 Structural Organisation in Animals Q1–Q164: 157 cards, seven holds, fifteen figures, source pp.147–163 and printed key p.182; PDF incomplete')
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Structural Organisation in Animals'] == 305
+print('PASS Volume 1 Structural Organisation in Animals Q1–Q180: 172 cards, eight holds, fifteen figures, source pp.147–164 and printed key p.182; PDF incomplete')
