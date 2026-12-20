@@ -42,7 +42,7 @@ assert.equal(catalog.chapterCounts['Biology|Cell: The Unit of Life'], 192);
 assert.equal(catalog.chapterCounts['Biology|Microbes in Human Welfare'], 102);
 assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 154);
 assert.equal(catalog.chapterCounts['Biology|Evolution'], 444);
-assert.equal(catalog.chapterCounts['Biology|Human Health and Disease'], 272);
+assert.equal(catalog.chapterCounts['Biology|Human Health and Disease'], 286);
 assert.equal(catalog.files.filter(name => name === 'biology-human-health-and-disease-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-evolution-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);

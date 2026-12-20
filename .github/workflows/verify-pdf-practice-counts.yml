@@ -570,6 +570,7 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q80-93.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q94-108.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q109-127.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q128-144.json
       - scripts/test-dr-ali-human-health-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
@@ -1446,6 +1447,7 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q80-93.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q94-108.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q109-127.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q128-144.json
       - scripts/test-dr-ali-human-health-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
@@ -1770,7 +1772,7 @@ jobs:
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
-      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q127 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q144 and numbered holds
         run: python3 scripts/test-dr-ali-human-health-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
