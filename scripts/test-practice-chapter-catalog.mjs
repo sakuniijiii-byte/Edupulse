@@ -19,7 +19,7 @@ assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
 assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'], 116);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
-assert.equal(Object.keys(catalog.chapterCounts).length, 80);
+assert.equal(Object.keys(catalog.chapterCounts).length, 81);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 429);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
@@ -56,6 +56,8 @@ assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 216);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 289);
 assert.equal(catalog.files.filter(name => name === 'biology-ecosystem-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biodiversity and Conservation'], 160);
+assert.equal(catalog.chapterCounts['Biology|Environmental Issues'], 41);
+assert.equal(catalog.files.filter(name => name === 'biology-environmental-issues-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-biodiversity-and-conservation-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Physics|Atoms'], 42);
 assert.equal(catalog.chapterCounts['Physics|Nuclei'], 82);
@@ -108,4 +110,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 80 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 81 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

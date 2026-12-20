@@ -459,7 +459,8 @@ def audit(base_url=None):
                  'biology-human-health-and-disease-dr-ali-ex1.json',
                  'biology-organisms-and-populations-dr-ali-ex1.json',
                  'biology-ecosystem-dr-ali-ex1.json',
-                 'biology-biodiversity-and-conservation-dr-ali-ex1.json')
+                 'biology-biodiversity-and-conservation-dr-ali-ex1.json',
+                 'biology-environmental-issues-dr-ali-ex1.json')
     ali_refs = set()
     for filename in ali_banks:
         path = DATA / filename

@@ -625,6 +625,15 @@ on:
       - images/pdf-figures/biology-organisms-dr-ali-v2-q175-respiration-curves.png
       - images/pdf-figures/biology-organisms-dr-ali-v2-q178-age-pyramid.png
       - scripts/test-dr-ali-organisms-start.py
+      - data/biology-environmental-issues-dr-ali-ex1.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q1-21.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q22-46.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q47-61.json
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q016-wet-scrubber.png
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q052-river-oxygen.png
+      - scripts/test-dr-ali-environment-start.py
+      - index.html
+      - Js/core.js
       - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
       - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
       - review-data/biology-biodiversity-dr-ali-v2-q26-40.json
@@ -1598,6 +1607,15 @@ on:
       - images/pdf-figures/biology-organisms-dr-ali-v2-q175-respiration-curves.png
       - images/pdf-figures/biology-organisms-dr-ali-v2-q178-age-pyramid.png
       - scripts/test-dr-ali-organisms-start.py
+      - data/biology-environmental-issues-dr-ali-ex1.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q1-21.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q22-46.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q47-61.json
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q016-wet-scrubber.png
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q052-river-oxygen.png
+      - scripts/test-dr-ali-environment-start.py
+      - index.html
+      - Js/core.js
       - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
       - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
       - review-data/biology-biodiversity-dr-ali-v2-q26-40.json
@@ -1980,6 +1998,8 @@ jobs:
         run: python3 scripts/test-dr-ali-ecosystem-start.py
       - name: Guard Dr. Ali Biodiversity Q1–Q131, figures and numbered holds
         run: python3 scripts/test-dr-ali-biodiversity-start.py
+      - name: Guard Dr. Ali Environmental Issues Q1–Q61, figures and holds
+        run: python3 scripts/test-dr-ali-environment-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
