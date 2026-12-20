@@ -24,6 +24,7 @@ assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering 
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
 assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 408);
+assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 155);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
@@ -37,7 +38,7 @@ assert.equal(catalog.chapterCounts['Chemistry|Principles Related to Practical Ch
 assert.equal(catalog.chapterCounts['Biology|Cell Cycle and Cell Division'], 152);
 assert.equal(catalog.chapterCounts['Biology|Cell: The Unit of Life'], 192);
 assert.equal(catalog.chapterCounts['Biology|Microbes in Human Welfare'], 102);
-assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 91);
+assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 155);
 assert.equal(catalog.chapterCounts['Biology|Evolution'], 255);
 assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);
 assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 81);

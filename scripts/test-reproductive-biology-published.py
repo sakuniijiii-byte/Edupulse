@@ -17,7 +17,9 @@ def main(base=None):
     catalog=json.loads((data/'practice-bank-index.json').read_text())
     assert review['local_published'] and not review['production_verified']
     assert manifest['chapter_counts']=={'Biology|Reproductive Health':91}
-    assert catalog['chapterCounts']['Biology|Reproductive Health']==91
+    # This manifest certifies only the older three PDF banks; newer Dr. Ali cards
+    # have their own source/key/hold guard and add to the combined app chapter.
+    assert catalog['chapterCounts']['Biology|Reproductive Health']==155
     assert manifest['source_sha256']==review['source_sha256'] and manifest['source_pdf']==review['source_pdf']
     assert manifest['total_questions']==review['question_count']==91
     assert review['independently_read_printed_key_cells']==manifest['printed_key_cells_independently_read']==91
