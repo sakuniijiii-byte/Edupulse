@@ -39,7 +39,7 @@ assert.equal(catalog.chapterCounts['Chemistry|Hydrocarbons'], 151);
 assert.equal(catalog.chapterCounts['Chemistry|Biomolecules'], 98);
 assert.equal(catalog.chapterCounts['Chemistry|Principles Related to Practical Chemistry'], 192);
 assert.equal(catalog.chapterCounts['Biology|Cell Cycle and Cell Division'], 152);
-assert.equal(catalog.chapterCounts['Biology|Cell: The Unit of Life'], 381);
+assert.equal(catalog.chapterCounts['Biology|Cell: The Unit of Life'], 390);
 assert.equal(catalog.chapterCounts['Biology|Microbes in Human Welfare'], 102);
 assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 154);
 assert.equal(catalog.chapterCounts['Biology|Evolution'], 444);
