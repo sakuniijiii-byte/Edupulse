@@ -12,8 +12,8 @@ bank=json.loads((R/'data'/name).read_text())
 audit=json.loads((R/'review-data/biology-biomolecules-dr-ali-v1-q1-16.json').read_text())
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,'Biomolecules','Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 9 · source-reviewed (Q1–Q156; 22 holds excluded)'
-assert len(bank['questions'])==134
+assert bank['exerciseLabel']=='Volume 1 · Chapter 9 · source-reviewed (Q1–Q166; 24 holds excluded)'
+assert len(bank['questions'])==142
 assert audit['status']=='PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf']==source and audit['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['source_render_manifest_git_blob_shas']=={'217-232':'ab05c5aec54aedcbd0c0b072b3d38f038d1f0794','249-264':'22887a01639520ccf5ab5997f611e10b379263b5'}
@@ -377,7 +377,47 @@ for q,row in zip(cards,ninth['published']):
 for page,digest in ninth['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-233-248/pdf-page-{int(page):04}.jpg'
     if image.exists(): assert sha(image.read_bytes())==digest
-assert {q['no'] for q in bank['questions']} | {1,11,33,45,50,57,58,59,106,120,121,122,123,124,126,127,130,135,*held}==set(range(1,157))
+assert {q['no'] for q in bank['questions'] if q['no']<=156} | {1,11,33,45,50,57,58,59,106,120,121,122,123,124,126,127,130,135,*held}==set(range(1,157))
+# Q157–Q166: one retained energy profile, two individually held cofactors/thermal cells.
+tenth=json.loads((R/'review-data/biology-biomolecules-dr-ali-v1-q157-166.json').read_text())
+keys10=dict(zip(range(157,167),'bddbbddabd'))
+assert len(keys10)==10
+assert tenth['status']==audit['status'] and tenth['source_pdf']==source and tenth['source_sha256']==audit['source_sha256']
+assert tenth['source_render_manifest_git_blob_shas']==ninth['source_render_manifest_git_blob_shas']
+assert tenth['chapter']==bank['chapter'] and tenth['bank_file']==name
+assert tenth['source_question_span']==[157,166] and tenth['source_pdf_pages']==[235,236]
+assert tenth['source_page_render_sha256']=={'235':'668b1f5d40a23c5e95b7c2e0e988a6d49b41ff37e0a1be4b8c3d5a04433dbeed','236':'2ea242a1b5d844a09904276c2ffea79459292b3744307bd305f82fe4c0a0cc6e'}
+assert tenth['printed_key_pdf_page']==249 and tenth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert tenth['verified_printed_keys']=={str(n):keys10[n] for n in range(157,167)}
+held=(158,162)
+assert list(tenth['numbered_holds'])==[str(n) for n in held]
+assert sha(canon(tenth['numbered_holds']))=='8938108a5c1d7c88beac462c65269b40830f7ef41be28f4a5837373da92496a5'
+for n in held:
+    h=tenth['numbered_holds'][str(n)]
+    assert h['printed_key']==keys10[n] and h['reason'] and h['source_pdf_pages']==[235 if n==158 else 236]
+ref10='pdf-figures/biology-biomolecules-dr-ali-v1-q160-energy-profile.png'
+assert tenth['figures']=={ref10:'0b56890f1ac73bc83989ee72dd03c3438fcc7ed993b4fe87df6863cef361e7c1'}
+raw=(R/'images'/ref10).read_bytes()
+assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==tenth['figures'][ref10]
+cards=[q for q in bank['questions'] if 157<=q['no']<=166]
+assert [q['no'] for q in cards]==[n for n in range(157,167) if n not in held]
+assert tenth['batch_questions_sha256']==sha(canon(cards))=='e44d685e3b35dba6523878ac448c180f3200610d8710679ed702eb0a870366b8'
+assert [row['printed_question'] for row in tenth['published']]==[q['no'] for q in cards]
+for q,row in zip(cards,tenth['published']):
+    n=q['no'];page=235 if n<=161 else 236;imgs=[ref10] if n==160 else []
+    assert q['id']==q['qKey']==row['id']==f'biomolecules-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys10[n])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==[page]
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==bank['chapter'] and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==imgs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in tenth['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-233-248/pdf-page-{int(page):04}.jpg'
+    if image.exists(): assert sha(image.read_bytes())==digest
+assert {q['no'] for q in bank['questions']} | {1,11,33,45,50,57,58,59,106,120,121,122,123,124,126,127,130,135,139,140,141,144,*held}==set(range(1,167))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==313
-print('PASS Volume 1 Biomolecules Q1–Q156: 134 cards, twenty-two holds; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==321
+print('PASS Volume 1 Biomolecules Q1–Q166: 142 cards, twenty-four holds; chapter and PDF incomplete')
