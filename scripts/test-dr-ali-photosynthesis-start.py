@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard reviewed Dr. Ali Photosynthesis Q1–Q196 and explicit numbered holds."""
+"""Guard reviewed Dr. Ali Photosynthesis Q1–Q205 and explicit numbered holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ chapter = 'Photosynthesis in Plants'
 bank = json.loads((R/'data'/name).read_text())
 a = json.loads((R/'review-data/biology-photosynthesis-dr-ali-v1-q1-19.json').read_text())
 assert (bank['sourceId'], bank['sourcePdf'], bank['chapter'], bank['subject']) == ('dr-ali', source, chapter, 'Biology')
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 13 · partial source-reviewed (Q1–Q196; thirty-seven holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 13 · partial source-reviewed (Q1–Q205; forty holds excluded)'
 assert a['status'] == 'PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_pdf'] == source and a['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert a['source_render_manifest_git_blob_shas'] == {
@@ -61,7 +61,7 @@ for pg,digest in a['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-364-364/pdf-page-0364.jpg'
 if image.exists():assert sha(image.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Photosynthesis in Plants']==325
+assert name in index['files'] and index['chapterCounts']['Biology|Photosynthesis in Plants']==331
 
 
 second=json.loads((R/'review-data/biology-photosynthesis-dr-ali-v1-q20-32.json').read_text())
@@ -380,6 +380,14 @@ held12=check_batch('biology-photosynthesis-dr-ali-v1-q190-196.json',190,196,
      'pdf-figures/biology-photosynthesis-dr-ali-v1-q191-calvin-cycle.png':'cdd475dfcfdf2fc770c3f5d558d73882f7cf74dbfff07e9a826f2a4302816410',
      'pdf-figures/biology-photosynthesis-dr-ali-v1-q195-c4-pathway.png':'bf1443cdefe70e8d7a787babb084e546574bfb5e875e81f4a017ecda5a430bd9',
      'pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png':'8350a079b96e0b1dc7d31d73364aae6961263bc583e69099675be973defaa504'})
-assert len(bank['questions'])==159
-assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10 | held11 | held12)==list(range(1,197))
-print('PASS Volume 1 Photosynthesis Q1–Q196: 159 scored, thirty-seven numbered holds; Q197–Q296 unreviewed')
+assert len([q for q in bank['questions'] if q['no']<=196])==159
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=196} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10 | held11 | held12)==list(range(1,197))
+held13=check_batch('biology-photosynthesis-dr-ali-v1-q197-205.json',197,205,
+    {197:'b',198:'d',199:'c',200:'a',201:'c',202:'d',203:'c',204:'b',205:'d'},
+    {198,203,204},lambda n:[354],
+    {354:'bcde6b3636c6ef65b01b21d31c08d8cb701a1266012943cf889c757cc9d2881a'},
+    '2e5ab499a7e913204c4adbd1e8421f08f9c8210a25e880721ac3da94ab7577a6',
+    '117529620045179ab3b242ec1188cbdd3332a23e1973cede2801296d7c453d6b',{})
+assert len(bank['questions'])==165
+assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3 | held4 | held5 | held6 | held7 | held8 | held9 | held10 | held11 | held12 | held13)==list(range(1,206))
+print('PASS Volume 1 Photosynthesis Q1–Q205: 165 scored, forty numbered holds; Q206–Q296 unreviewed')
