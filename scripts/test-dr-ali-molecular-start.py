@@ -17,7 +17,7 @@ key_sha = '13c74953b846eaf0dfc747838abc9ecb3c5725956e859abc9b9b19d2d083b2fd'
 keys = dict(zip(map(str, range(1, 14)), 'ccbaddddbacba'))
 assert len(keys) == 13
 assert bank['sourceId'] == 'dr-ali' and bank['chapter'] == 'Molecular Basis of Inheritance'
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 6 · source-reviewed (Q1–Q30; 8 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 6 · source-reviewed (Q1–Q47; 12 holds excluded)'
 assert bank['sourcePdf'] == audit['source_pdf'] == source and audit['source_sha256'] == source_sha
 assert audit['source_render_manifest_git_blob_sha'] == '5998891ae56382ce84f6d666497fbf1a73c4c326'
 assert audit['key_render_manifest_git_blob_sha'] == 'ea0b92c7d69292f4803707e1fc9b13453d682260'
@@ -29,7 +29,7 @@ assert audit['verified_printed_keys'] == keys
 assert list(audit['numbered_holds']) == ['1', '6', '11'] and all(audit['numbered_holds'].values())
 assert audit['figures'] == {}
 questions = bank['questions']
-assert [q['no'] for q in questions] == [n for n in range(1, 31) if n not in (1, 6, 11, 17, 27, 28, 29, 30)]
+assert [q['no'] for q in questions] == [n for n in range(1, 48) if n not in (1, 6, 11, 17, 27, 28, 29, 30, 33, 34, 44, 46)]
 assert sha(canon([q for q in questions if q['no'] <= 13])) == audit['batch_questions_sha256'] == '2e5f8bdc8b22365bc2cae53e50f89d17afaac633069b473e0c20bb4d3b1f871e'
 first_batch = [q for q in questions if q['no'] <= 13]
 assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in first_batch]
@@ -79,9 +79,38 @@ for q,row in zip(second_batch,audit2['published']):
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 render110=ROOT/'source-pdfs/dr-ali-review/volume-2-review-110-125/pdf-page-0110.jpg'
 if render110.exists(): assert sha(render110.read_bytes())==audit2['source_page_render_sha256']['110']
+audit3 = json.loads((ROOT / 'review-data/biology-molecular-basis-dr-ali-v2-q31-47.json').read_text())
+keys3 = dict(zip(map(str, range(31, 48)), 'bbdbbbbbacbbacddb'))
+third_batch = [q for q in questions if 31 <= q['no'] <= 47]
+assert len(keys3)==17 and [q['no'] for q in third_batch]==[n for n in range(31,48) if n not in (33,34,44,46)]
+assert audit3['chapter']==bank['chapter'] and audit3['bank_file']==name
+assert audit3['source_pdf']==source and audit3['source_sha256']==source_sha
+assert audit3['source_render_manifest_git_blob_sha']==audit2['source_render_manifest_git_blob_sha']
+assert audit3['key_render_manifest_git_blob_sha']==audit['key_render_manifest_git_blob_sha']
+assert audit3['source_question_span']==[31,47] and audit3['source_pdf_pages']==[111]
+assert audit3['source_page_render_sha256']=={'111':'f1f3281c9d06aa200ba05f5e25bbea7e5d5ffec5363aa292339935bd0c774bcf'}
+assert audit3['printed_key_pdf_page']==149 and audit3['printed_key_render_sha256']==key_sha
+assert audit3['verified_printed_keys']==keys3
+assert list(audit3['numbered_holds'])==['33','34','44','46'] and all(audit3['numbered_holds'].values())
+assert audit3['figures']=={}
+assert sha(canon(third_batch))==audit3['batch_questions_sha256']=='c2f52a0b10c3eecb2efddf21c8458f137192aadce87f4a5ed52608f0e059cdc7'
+assert [r['printed_question'] for r in audit3['published']]==[q['no'] for q in third_batch]
+for q,row in zip(third_batch,audit3['published']):
+    n=q['no']
+    assert q['id']==q['qKey']==row['id']==f'mbi-dr-ali-v2-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys3[str(n)])-96
+    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+    assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source
+    assert q['sourcePage']==row['pdf_page']==111 and q['sourcePages']==row['pdf_pages']==[111]
+    assert q['img']==[] and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+render111=ROOT/'source-pdfs/dr-ali-review/volume-2-review-110-125/pdf-page-0111.jpg'
+if render111.exists(): assert sha(render111.read_bytes())==audit3['source_page_render_sha256']['111']
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 373
+assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 386
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 6 Molecular Basis of Inheritance Q1–Q30: 22' in report
-print('PASS Dr. Ali Molecular Basis Q1–Q30: 22 source/key-reviewed cards, 8 numbered holds; Q31–Q377 unreviewed')
+assert 'Chapter 6 Molecular Basis of Inheritance Q1–Q47: 35' in report
+print('PASS Dr. Ali Molecular Basis Q1–Q47: 35 source/key-reviewed cards, 12 numbered holds; Q48–Q377 unreviewed')

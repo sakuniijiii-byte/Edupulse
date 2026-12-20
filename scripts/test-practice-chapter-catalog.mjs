@@ -26,7 +26,7 @@ assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Pla
 assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 408);
 assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 154);
 assert.equal(catalog.chapterCounts['Biology|Principles of Inheritance and Variation'], 595);
-assert.equal(catalog.chapterCounts['Biology|Molecular Basis of Inheritance'], 373);
+assert.equal(catalog.chapterCounts['Biology|Molecular Basis of Inheritance'], 386);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
