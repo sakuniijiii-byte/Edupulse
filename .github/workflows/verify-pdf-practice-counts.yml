@@ -550,6 +550,8 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q196-219.json
       - review-data/biology-biomolecules-dr-ali-v1-q220-242.json
       - review-data/biology-biomolecules-dr-ali-v1-q243-270.json
+      - review-data/biology-biomolecules-dr-ali-v1-q271-287.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q277-uncatalyzed-curves.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q252-activation-energy.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q230-ribose.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q231-amino-acids.png
@@ -1737,6 +1739,8 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q196-219.json
       - review-data/biology-biomolecules-dr-ali-v1-q220-242.json
       - review-data/biology-biomolecules-dr-ali-v1-q243-270.json
+      - review-data/biology-biomolecules-dr-ali-v1-q271-287.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q277-uncatalyzed-curves.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q252-activation-energy.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q230-ribose.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q231-amino-acids.png
@@ -2784,7 +2788,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q270 and forty-nine holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
