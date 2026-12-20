@@ -515,6 +515,12 @@ on:
       - review-data/biology-transport-in-plants-dr-ali-v1-q149-168.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q169-184.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q185-202.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q203-232.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q233-264.json
+      - images/pdf-figures/biology-transport-dr-ali-v1-q257-ion-kinetics.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q220-water-potentials.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q221-pathways-table.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q226-sucrose.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q185-root-pathways.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q190-potato-graph.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q169-potato-osmosis.png
@@ -1771,6 +1777,12 @@ on:
       - review-data/biology-transport-in-plants-dr-ali-v1-q149-168.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q169-184.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q185-202.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q203-232.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q233-264.json
+      - images/pdf-figures/biology-transport-dr-ali-v1-q257-ion-kinetics.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q220-water-potentials.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q221-pathways-table.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q226-sucrose.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q185-root-pathways.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q190-potato-graph.png
       - images/pdf-figures/biology-transport-dr-ali-v1-q169-potato-osmosis.png
@@ -2926,7 +2938,7 @@ jobs:
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q310 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
-      - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q202 and forty-one holds"
+      - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q264 and fifty-one holds"
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
