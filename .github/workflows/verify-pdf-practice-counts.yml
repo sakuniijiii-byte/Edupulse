@@ -508,6 +508,7 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q58-87.json
       - scripts/test-dr-ali-cell-cycle-start.py
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
@@ -1702,6 +1703,7 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q58-87.json
       - scripts/test-dr-ali-cell-cycle-start.py
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
@@ -2800,7 +2802,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q57 and seven holds"
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q87 and eleven holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
