@@ -14,12 +14,12 @@ source_hash='2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 blobs={'219-230':'a8e1a57b64b6337c35438eeea829d151e3709955','231-246':'e9c2fb050f38f830c1f7a47da6c2c40f7acfd99d'}
 key_blob='6e816eadeb0e5e36045ef7c9860c98e46b3266ea'
 key_hash='db3cd709b7d67195b74eb5eab050a3ff19194f496a28e070feac8bdc00bb3671'
-pagehash={230:'8adc884c2437e0b3bec1ffa2980ff43909515ed64548967ab09d3a5b6ac6cc52',231:'b3b0107d4dfa737de6bfa31dc453d9dc7511dc205d90ca1abc2bc07cd401950f',232:'2aafadc751970f4693632f7da5c98baacb553b36bcf8bd3aa63a2134b8de55de',233:'3d6f1f45d8f5d7a9fbc22a3cb72db6369f9e79e0bb07372ee364079969a35883',234:'e3b3e9324b2654c5748f582bc244134ea1283841fc2c4595633adc6b7c31c0a1',235:'19f316ea1306c5e1ebd10d8e514e110ed520cdb22c33691bd1a1dfb2deb58e88',236:'f9122a896c9143e3b8268b9a342b23cbaec5c3b6e7c9481aea3906a5dc07a3cd',237:'29c4a224ef2f9bd14888d4594e26d35abc89161a29064f093b354ae31492fa78',238:'30c1a6d6b7e753cbb8ac7a7583c64ceedd9e9b4c8f9d35ffecd4f9869881b660'}
-spans=[(1,20,[230,231],'badadbcccbacacaabacb',(6,7,9,16,17,19,20),'2c8f7500ea465fb8a686b7d6186f3f21b4a105a514127da6a1ae866b7a6bde78'),(21,40,[231,232,233],'adddbbaccaccbacaddcd',(21,26,34),'4b428f08caaa8a58543af1475e64483ce5655742c1a482a174a0c51f0bf33ed5'),(41,65,[233,234,235,236],'bbaadbabccdcdbdbaadddbaad',(49,57,59,61,62,64),'7471e73e4a3d5799b5155feeb7ee3f23b51b89e69a2e94b74544e017ed8bd38d'),(66,90,[236,237,238],'abccaacbcdccbddbbcbbaddca',(72,81,87),'131bfb044baaccef45eda7622ea615c42e2c7b9ac556bb5a4b953e53f7b0fc58')]
+pagehash={230:'8adc884c2437e0b3bec1ffa2980ff43909515ed64548967ab09d3a5b6ac6cc52',231:'b3b0107d4dfa737de6bfa31dc453d9dc7511dc205d90ca1abc2bc07cd401950f',232:'2aafadc751970f4693632f7da5c98baacb553b36bcf8bd3aa63a2134b8de55de',233:'3d6f1f45d8f5d7a9fbc22a3cb72db6369f9e79e0bb07372ee364079969a35883',234:'e3b3e9324b2654c5748f582bc244134ea1283841fc2c4595633adc6b7c31c0a1',235:'19f316ea1306c5e1ebd10d8e514e110ed520cdb22c33691bd1a1dfb2deb58e88',236:'f9122a896c9143e3b8268b9a342b23cbaec5c3b6e7c9481aea3906a5dc07a3cd',237:'29c4a224ef2f9bd14888d4594e26d35abc89161a29064f093b354ae31492fa78',238:'30c1a6d6b7e753cbb8ac7a7583c64ceedd9e9b4c8f9d35ffecd4f9869881b660',239:'2265558122243f0e2762c27853ac5dbf94bd164bc576355527d1ba445d58d5c5',240:'937f6a1a199daa8b0e8ee456c9d07e0667eae2396ccf0ab8d7453336b32c4235',241:'6f321109d766c0358d4145103a79c62f4089cd275505085c7e818d1d8b4b8565'}
+spans=[(1,20,[230,231],'badadbcccbacacaabacb',(6,7,9,16,17,19,20),'45722a0eeb737e91cc710fcbca35249c93df163348f6f20f642a0878128235ac'),(21,40,[231,232,233],'adddbbaccaccbacaddcd',(21,26,34),'4b428f08caaa8a58543af1475e64483ce5655742c1a482a174a0c51f0bf33ed5'),(41,65,[233,234,235,236],'bbaadbabccdcdbdbaadddbaad',(49,57,59,61,62,64),'7471e73e4a3d5799b5155feeb7ee3f23b51b89e69a2e94b74544e017ed8bd38d'),(66,90,[236,237,238],'abccaacbcdccbddbbcbbaddca',(72,81,87),'131bfb044baaccef45eda7622ea615c42e2c7b9ac556bb5a4b953e53f7b0fc58'),(91,125,[238,239,240,241],'ccabadbacbbadddaadaabdbabdbacdccdcc',(94,98,100,102,110,113,114,119,120,121,123),'44b5adfec93560bec329a084130827d62bdc628b14550e74eec4d3fdf7d4abe6')]
 assert bank['subject']=='Biology' and bank['chapter']=='Biotechnology: Principles and Processes'
 assert bank['sourceId']=='dr-ali' and bank['sourcePdf']==source
-assert bank['exerciseLabel']=='Volume 2 · Chapter 11 · source-reviewed (Q1–Q90; 19 holds excluded)'
-qs=bank['questions'];assert len(qs)==71 and len({q['id'] for q in qs})==71
+assert bank['exerciseLabel']=='Volume 2 · Chapter 11 · source-reviewed (Q1–Q125; 30 holds excluded)'
+qs=bank['questions'];assert len(qs)==95 and len({q['id'] for q in qs})==95
 holds=set()
 for first,last,pages,grid,held,digest in spans:
     assert len(grid)==last-first+1
@@ -38,8 +38,8 @@ for first,last,pages,grid,held,digest in spans:
     assert audit['batch_questions_sha256']==digest==sha(canon(rows))
     assert audit['figures']=={} and [r['printed_question'] for r in audit['published']]==[q['no'] for q in rows]
     for q,row in zip(rows,audit['published']):
-        n=q['no'];page=230 if n<=13 else 231 if n<=21 else 232 if n<=28 else 233 if n<=41 else 234 if n<=51 else 235 if n<=63 else 236 if n<=73 else 237 if n<=83 else 238
-        pages_used=[233,234] if n==41 else [234,235] if n==51 else [235,236] if n==63 else [236,237] if n==73 else [237,238] if n==83 else [page]
+        n=q['no'];page=230 if n<=13 else 231 if n<=21 else 232 if n<=28 else 233 if n<=41 else 234 if n<=51 else 235 if n<=63 else 236 if n<=73 else 237 if n<=83 else 238 if n<=93 else 239 if n<=105 else 240 if n<=116 else 241
+        pages_used=[230,231] if n==13 else [233,234] if n==41 else [234,235] if n==51 else [235,236] if n==63 else [236,237] if n==73 else [237,238] if n==83 else [238,239] if n==93 else [239,240] if n==105 else [240,241] if n==116 else [page]
         assert q['id']==q['qKey']==row['id']==f'biotech-dr-ali-v2-q{n:03}'
         assert q['a']==row['printed_key']==ord(keys[str(n)])-96
         assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
@@ -53,9 +53,9 @@ for first,last,pages,grid,held,digest in spans:
         folder='volume-2-review-219-230' if page==230 else 'volume-2-review-231-246'
         render=R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
         if render.exists():assert sha(render.read_bytes())==pagehash[page]
-assert holds==set(range(1,91))-{q['no'] for q in qs} and len(holds)==19
+assert holds==set(range(1,126))-{q['no'] for q in qs} and len(holds)==30
 key_render=R/'source-pdfs/dr-ali-review/volume-2-review-247-253/pdf-page-0252.jpg'
 if key_render.exists():assert sha(key_render.read_bytes())==key_hash
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology: Principles and Processes']==300
-print('PASS Dr. Ali Biotechnology Principles Q1–Q90: 71 source/key-reviewed cards, 19 numbered holds; later questions unreviewed')
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology: Principles and Processes']==324
+print('PASS Dr. Ali Biotechnology Principles Q1–Q125: 95 source/key-reviewed cards, 30 numbered holds; later questions unreviewed')
