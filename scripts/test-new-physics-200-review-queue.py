@@ -53,7 +53,7 @@ def main():
  for name,count,chapter in [('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',207,'Biology|Morphology and Anatomy of Flowering Plants'),
                             ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
                             ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
-                            ('biology-human-reproduction-dr-ali-ex1.json',10,'Biology|Human Reproduction')]:
+                            ('biology-human-reproduction-dr-ali-ex1.json',13,'Biology|Human Reproduction')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]

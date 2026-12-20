@@ -32,7 +32,7 @@ assert all(audit['numbered_holds'].values())
 assert [row['printed_question'] for row in audit['published']] == [4, 6, 8, 9, 11]
 assert set(map(int, audit['numbered_holds'])) | {r['printed_question'] for r in audit['published']} == set(range(1, 13))
 qs = bank['questions']
-assert [q['no'] for q in qs] == [4, 6, 8, 9, 11, 14, 15, 16, 17, 18]
+assert [q['no'] for q in qs] == [4, 6, 8, 9, 11, 14, 15, 16, 17, 18, 19, 22, 23]
 assert sha(canon(qs[:5])) == audit['batch_questions_sha256']
 for q, row in zip(qs[:5], audit['published']):
     n = q['no']
@@ -70,8 +70,8 @@ assert second['verified_printed_keys'] == dict(zip(map(str, range(13, 19)), 'bac
 assert sorted(map(int, second['numbered_holds'])) == [13] and all(second['numbered_holds'].values())
 assert [r['printed_question'] for r in second['published']] == [14, 15, 16, 17, 18]
 assert set(map(int, second['numbered_holds'])) | {r['printed_question'] for r in second['published']} == set(range(13, 19))
-assert sha(canon(qs[5:])) == second['batch_questions_sha256']
-for q, row in zip(qs[5:], second['published']):
+assert sha(canon(qs[5:10])) == second['batch_questions_sha256']
+for q, row in zip(qs[5:10], second['published']):
     n = q['no']
     assert q['id'] == q['qKey'] == row['id'] == f'hr-dr-ali-v2-q{n:03}'
     assert row['printed_question'] == n and q['a'] == row['printed_key'] == ord('bacbad'[n-13]) - 96
@@ -95,11 +95,51 @@ for n, page, box, filename in (
     assert fig['ref'] == f'pdf-figures/biology-human-reproduction-dr-ali-v2-q{n:03}-{filename}.png'
     raw = (ROOT / 'images' / fig['ref']).read_bytes()
     assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
+third = json.loads((ROOT / 'review-data/biology-human-reproduction-dr-ali-v2-q19-23.json').read_text())
+assert third['source_pdf'] == source and third['source_sha256'] == audit['source_sha256']
+assert third['source_render_manifest_git_blob_sha'] == audit['source_render_manifest_git_blob_sha']
+assert third['key_render_manifest_git_blob_sha'] == audit['key_render_manifest_git_blob_sha']
+assert third['printed_key_render_sha256'] == audit['printed_key_render_sha256']
+assert third['chapter'] == bank['chapter'] and third['bank_file'] == bank_name
+assert third['source_question_span'] == [19, 23] and third['source_pdf_pages'] == [36, 37]
+assert third['source_page_render_sha256'] == {
+    '36': '6c31723851e006af23a323dfbb0447a06734cb15d8a6c51dd4dcace852d4eda7',
+    '37': 'e23dbec6fe05bb8f6b1fcd4b727fa04d775834d5e08de391982247ba06821198',
+}
+assert third['verified_printed_keys'] == dict(zip(map(str, range(19, 24)), 'dcdbd'))
+assert sorted(map(int, third['numbered_holds'])) == [20, 21] and all(third['numbered_holds'].values())
+assert [r['printed_question'] for r in third['published']] == [19, 22, 23]
+assert set(map(int, third['numbered_holds'])) | {r['printed_question'] for r in third['published']} == set(range(19, 24))
+assert sha(canon(qs[10:])) == third['batch_questions_sha256']
+for q, row in zip(qs[10:], third['published']):
+    n = q['no']
+    assert q['id'] == q['qKey'] == row['id'] == f'hr-dr-ali-v2-q{n:03}'
+    assert row['printed_question'] == n and q['a'] == row['printed_key'] == ord('dcdbd'[n-19]) - 96
+    assert q['acceptedCorrect'] == [q['a'] - 1] and q['lockOrder'] is True
+    assert q['c'] == bank['chapter'] and q['source'] == 'dr-ali' and q['section'] == 'ex1'
+    assert q['sourcePdf'] == source and q['sourcePage'] == row['pdf_page'] == (36 if n == 19 else 37)
+    assert q['sourcePages'] == row['pdf_pages'] == [q['sourcePage']]
+    assert len(q['o']) == 4 and all(q['o']) and q['optionImages'] == [[], [], [], []]
+    assert q['img'] == [third['figures'][str(n)]['ref']]
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for n, page, box, tag in (
+    (19, 36, [630, 210, 2090, 875], 'female-sagittal'),
+    (22, 37, [900, 715, 1890, 1560], 'male-system'),
+    (23, 37, [730, 1900, 2050, 2690], 'ovarian-hormones'),
+):
+    fig = third['figures'][str(n)]
+    assert fig['printed_question'] == n and fig['source_page'] == page and fig['source_crop_xyxy'] == box
+    assert fig['ref'] == f'pdf-figures/biology-human-reproduction-dr-ali-v2-q{n:03}-{tag}.png'
+    raw = (ROOT / 'images' / fig['ref']).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
 for directory, n, digest in (
     ('volume-2-review-32-47', 32, audit['source_page_render_sha256']['32']),
     ('volume-2-review-32-47', 33, audit['source_page_render_sha256']['33']),
     ('volume-2-review-32-47', 34, second['source_page_render_sha256']['34']),
     ('volume-2-review-32-47', 35, second['source_page_render_sha256']['35']),
+    ('volume-2-review-32-47', 36, third['source_page_render_sha256']['36']),
+    ('volume-2-review-32-47', 37, third['source_page_render_sha256']['37']),
     ('volume-2-review-48-61', 61, audit['printed_key_render_sha256']),
 ):
     page = ROOT / 'source-pdfs/dr-ali-review' / directory / f'pdf-page-{n:04}.jpg'
@@ -107,7 +147,7 @@ for directory, n, digest in (
         assert sha(page.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Human Reproduction'] == 246
+assert catalog['chapterCounts']['Biology|Human Reproduction'] == 249
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 3 Human Reproduction Q1–Q18: 10' in report
-print('PASS Dr. Ali Volume 2 Human Reproduction Q1–Q18: 10 source/key-reviewed cards, 8 numbered holds; rest of PDF incomplete')
+assert 'Chapter 3 Human Reproduction Q1–Q23: 13' in report
+print('PASS Dr. Ali Volume 2 Human Reproduction Q1–Q23: 13 source/key-reviewed cards, 10 numbered holds; rest of PDF incomplete')
