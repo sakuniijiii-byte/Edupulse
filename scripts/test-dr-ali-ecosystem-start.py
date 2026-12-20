@@ -13,7 +13,7 @@ a = json.loads((R / 'review-data/biology-ecosystem-dr-ali-v2-q1-36.json').read_t
 source = 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 assert bank['subject'] == 'Biology' and bank['chapter'] == a['chapter'] == 'Ecosystem'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == a['source_pdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 14 · source-reviewed (Q1–Q127; 35 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 14 · source-reviewed (Q1–Q149; 45 holds excluded)'
 assert a['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_sha256'] == '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 assert a['source_render_manifest_git_blob_shas'] == {'289-304': 'bed28625b88a77f902e3acee793cce48096ea474', '305-315': '0ce9de1fd435a5e84ffb68ecadba23e2428a78a0'}
@@ -50,7 +50,7 @@ for page, digest in a['source_page_render_sha256'].items():
 keyrender = R / 'source-pdfs/dr-ali-review/volume-2-review-305-315/pdf-page-0315.jpg'
 if keyrender.exists(): assert sha(keyrender.read_bytes()) == a['printed_key_render_sha256']
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Ecosystem'] == 215
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Ecosystem'] == 227
 b = json.loads((R / 'review-data/biology-ecosystem-dr-ali-v2-q37-63.json').read_text())
 assert b['status'] == a['status'] and b['source_pdf'] == source and b['source_sha256'] == a['source_sha256']
 assert b['chapter'] == a['chapter'] and b['bank_file'] == name
@@ -98,7 +98,7 @@ keys3 = 'dbadaabbbaacbaabacdd'
 assert len(keys3) == 20 and c['verified_printed_keys'] == dict(zip(map(str, range(64, 84)), keys3))
 assert list(c['numbered_holds']) == list(map(str, [69, 71, 77, 80, 81])) and all(c['numbered_holds'].values())
 qs3 = [q for q in bank['questions'] if 64 <= q['no'] <= 83]
-assert len(bank['questions']) == 92 and len(qs3) == 15
+assert len(qs3) == 15
 assert [q['no'] for q in qs3] == [n for n in range(64, 84) if str(n) not in c['numbered_holds']]
 assert c['batch_questions_sha256'] == '95c3088215aa723e25a3c7a3310696728e41c7841dcc701856fd164861e49465' == sha(canon(qs3))
 assert [row['printed_question'] for row in c['published']] == [q['no'] for q in qs3]
@@ -162,4 +162,45 @@ for filename, start, end, pages, digests, keys, holds, batch_digest in [
         render = R / f'source-pdfs/dr-ali-review/volume-2-review-289-304/pdf-page-{int(page):04}.jpg'
         if render.exists(): assert sha(render.read_bytes()) == digest
 assert json.loads((R / 'review-data/biology-ecosystem-dr-ali-v2-q84-109.json').read_text())['verified_printed_keys']['101'] == ''
-print('PASS Dr. Ali Ecosystem Q1–Q127: 92 source/key-checked cards; 35 individually numbered, unscored holds')
+e = json.loads((R / 'review-data/biology-ecosystem-dr-ali-v2-q128-149.json').read_text())
+assert e['status'] == a['status'] and e['source_pdf'] == source and e['source_sha256'] == a['source_sha256']
+assert e['chapter'] == a['chapter'] and e['bank_file'] == name
+assert e['source_render_manifest_git_blob_shas'] == a['source_render_manifest_git_blob_shas']
+assert e['source_question_span'] == [128, 149] and e['source_pdf_pages'] == [303, 304, 305]
+assert e['source_page_render_sha256'] == {
+    '303': '9db3190ea513b1b31b00a0b943005fa445351d7d292a407dee888c542176a122',
+    '304': 'aa54465d2524d8094e9c60459ee2b9b71d0f64eb02674b1b10693ee34034fa47',
+    '305': 'a8c81a708a6ba2e6c5251b6345fbfd0a79bf044a56a4ca057f6873ae797e0ea3',
+}
+assert e['printed_key_pdf_page'] == 315 and e['printed_key_render_sha256'] == a['printed_key_render_sha256']
+keys4 = 'cabccbbadddbccaaccadca'
+assert len(keys4) == 22 and e['verified_printed_keys'] == dict(zip(map(str, range(128, 150)), keys4))
+assert list(e['numbered_holds']) == list(map(str, [128, 130, 131, 134, 135, 139, 140, 142, 143, 148]))
+assert all(e['numbered_holds'].values())
+qs4 = [q for q in bank['questions'] if 128 <= q['no'] <= 149]
+assert len(bank['questions']) == 104 and len(qs4) == 12
+assert [q['no'] for q in qs4] == [n for n in range(128, 150) if str(n) not in e['numbered_holds']]
+assert e['batch_questions_sha256'] == 'd6b4d1d64dcf9089caebd8411d6a18d0c74c5e1cab6715d73e09ad1cac63bf16' == sha(canon(qs4))
+assert [row['printed_question'] for row in e['published']] == [q['no'] for q in qs4]
+figures4 = {
+    'pdf-figures/biology-ecosystem-dr-ali-v2-q136-trophic-chains.png': (303, [335, 2235, 2550, 3150], '545175e2282695c616c11b11e743e16d7a2e4e68d05b6a4a4908dcf18423abae'),
+    'pdf-figures/biology-ecosystem-dr-ali-v2-q138-nutrient-paths.png': (304, [875, 620, 2050, 1580], 'f13ecf8fdf452271e0a6d812471be1efffd0fedfee5cda0bbe12672342f55a68'),
+    'pdf-figures/biology-ecosystem-dr-ali-v2-q147-nitrogen-cycle.png': (305, [555, 1600, 2220, 2250], 'c8f6eaafd74d83d8115db8edebdd6a1e4c7551a4e5615d85bbfc73a60a345e0f'),
+}
+assert e['figures'] == {f: {'sha256': digest, 'source_pdf_page': page, 'crop_box_144dpi': box} for f, (page, box, digest) in figures4.items()}
+for ref, (_, _, digest) in figures4.items(): assert sha((R / 'images' / ref).read_bytes()) == digest
+for q, row in zip(qs4, e['published']):
+    n = q['no']; page = 303 if n <= 136 else 304 if n <= 142 else 305
+    assert q['id'] == q['qKey'] == row['id'] == f'ecosystem-dr-ali-v2-q{n:03}'
+    assert q['a'] == row['printed_key'] == ord(keys4[n-128])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == page and q['sourcePages'] == row['pdf_pages'] == [page]
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1' and q['sourcePdf'] == source and q['c'] == bank['chapter']
+    assert q['lockOrder'] is True and q['img'] == [f for f in figures4 if f'q{n:03}' in f]
+    assert q['optionImages'] == [[], [], [], []] and q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for page, digest in e['source_page_render_sha256'].items():
+    directory = '289-304' if int(page) <= 304 else '305-315'
+    render = R / f'source-pdfs/dr-ali-review/volume-2-review-{directory}/pdf-page-{int(page):04}.jpg'
+    if render.exists(): assert sha(render.read_bytes()) == digest
+print('PASS Dr. Ali Ecosystem Q1–Q149: 104 source/key-checked cards; 45 individually numbered, unscored holds')
