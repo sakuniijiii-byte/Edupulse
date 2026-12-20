@@ -17,7 +17,11 @@ def main(base=None):
     catalog=json.loads((data/'practice-bank-index.json').read_text())
     assert review['local_published'] and not review['production_verified']
     assert manifest['chapter_counts']=={'Biology|Biomolecules':179}
-    assert catalog['chapterCounts']['Biology|Biomolecules']==179
+    # The Allen manifest is a historical 179-card fixture. The live Practice
+    # chapter also includes separately guarded, source-reviewed Dr. Ali cards.
+    ali=json.loads((data/'biology-biomolecules-dr-ali-ex1b.json').read_text())
+    assert ali['sourceId']=='dr-ali' and ali['chapter']=='Biomolecules'
+    assert catalog['chapterCounts']['Biology|Biomolecules']==179+len(ali['questions'])
     assert catalog['chapterCounts']['Chemistry|Biomolecules']==98
     assert manifest['source_sha256']==review['source_sha256'] and manifest['source_pdf']==review['source_pdf']
     assert manifest['total_questions']==review['question_count']==179
