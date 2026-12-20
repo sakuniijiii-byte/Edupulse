@@ -76,6 +76,9 @@ def main():
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
  historical['files'].remove('biology-transport-in-plants-dr-ali-ex1b.json')
  del historical['chapterCounts']['Biology|Transport in Plants']
+ # Mineral Nutrition was added after the frozen Physics queue snapshot too.
+ historical['files'].remove('biology-mineral-nutrition-dr-ali-ex1b.json')
+ del historical['chapterCounts']['Biology|Mineral Nutrition']
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
