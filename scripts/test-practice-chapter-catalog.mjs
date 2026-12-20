@@ -20,7 +20,7 @@ assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
 assert.equal(Object.keys(catalog.chapterCounts).length, 81);
-assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 441);
+assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 454);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
 assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 408);

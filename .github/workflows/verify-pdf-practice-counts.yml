@@ -471,6 +471,7 @@ on:
       - scripts/test-dr-ali-two-volume-start.py
       - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json
       - review-data/biology-anatomy-dr-ali-v1-q1-13.json
+      - review-data/biology-anatomy-dr-ali-v1-q14-26.json
       - scripts/test-dr-ali-anatomy-start.py
       - review-data/biology-morphology-dr-ali-v1-q1-11.json
       - review-data/biology-morphology-dr-ali-v1-q12-24.json
@@ -1459,6 +1460,7 @@ on:
       - scripts/test-dr-ali-two-volume-start.py
       - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json
       - review-data/biology-anatomy-dr-ali-v1-q1-13.json
+      - review-data/biology-anatomy-dr-ali-v1-q14-26.json
       - scripts/test-dr-ali-anatomy-start.py
       - review-data/biology-morphology-dr-ali-v1-q1-11.json
       - review-data/biology-morphology-dr-ali-v1-q12-24.json
@@ -2380,7 +2382,7 @@ jobs:
         run: python3 scripts/test-dr-ali-animal-kingdom-partial-published.py
       - name: Guard the first verified chapter cells from both Dr. Ali PDFs
         run: python3 scripts/test-dr-ali-two-volume-start.py
-      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q13 and Q2 hold
+      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q26 and Q2 hold
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
