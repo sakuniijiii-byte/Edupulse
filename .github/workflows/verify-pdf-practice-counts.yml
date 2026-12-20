@@ -541,6 +541,8 @@ on:
       - review-data/biology-mineral-nutrition-dr-ali-v1-q30-50.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q51-76.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q77-104.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q105-132.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q117-nitrogen-assimilation.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
       - scripts/test-dr-ali-mineral-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -1810,6 +1812,8 @@ on:
       - review-data/biology-mineral-nutrition-dr-ali-v1-q30-50.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q51-76.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q77-104.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q105-132.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q117-nitrogen-assimilation.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
       - scripts/test-dr-ali-mineral-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -2954,7 +2958,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q264 and fifty-one holds"
         run: python3 scripts/test-dr-ali-transport-start.py
-      - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q104 and sixteen holds"
+      - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q132 and twenty-three holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
