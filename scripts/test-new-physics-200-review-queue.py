@@ -58,7 +58,7 @@ def main():
                             ('biology-principles-of-inheritance-and-variation-dr-ali-ex1.json',207,'Biology|Principles of Inheritance and Variation'),
                             ('biology-molecular-basis-of-inheritance-dr-ali-ex1.json',288,'Biology|Molecular Basis of Inheritance'),
                             ('biology-evolution-dr-ali-ex1.json',189,'Biology|Evolution'),
-                            ('biology-human-health-and-disease-dr-ali-ex1.json',118,'Biology|Human Health and Disease')]:
+                            ('biology-human-health-and-disease-dr-ali-ex1.json',134,'Biology|Human Health and Disease')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
