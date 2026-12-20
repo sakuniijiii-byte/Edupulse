@@ -53,7 +53,7 @@ def main():
  for name,count,chapter in [('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',207,'Biology|Morphology and Anatomy of Flowering Plants'),
                             ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json',208,'Biology|Morphology and Anatomy of Flowering Plants'),
                             ('biology-structural-organisation-in-animals-dr-ali-ex1b.json',359,'Biology|Structural Organisation in Animals'),
-                            ('biology-cell-the-unit-of-life-dr-ali-ex1b.json',41,'Biology|Cell: The Unit of Life'),
+                            ('biology-cell-the-unit-of-life-dr-ali-ex1b.json',54,'Biology|Cell: The Unit of Life'),
                             ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
                             ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
                             ('biology-human-reproduction-dr-ali-ex1.json',172,'Biology|Human Reproduction'),
