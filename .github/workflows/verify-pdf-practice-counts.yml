@@ -561,6 +561,10 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q243-260.json
       - review-data/biology-molecular-basis-dr-ali-v2-q261-270.json
       - review-data/biology-molecular-basis-dr-ali-v2-q271-292.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q293-316.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q317-328.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q329-360.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q361-377.json
       - images/pdf-figures/biology-molecular-dr-ali-v2-q215-eukaryotic-transcription.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q243-genome-project.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q206-lac-operon-enzymes.png
@@ -1402,6 +1406,10 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q243-260.json
       - review-data/biology-molecular-basis-dr-ali-v2-q261-270.json
       - review-data/biology-molecular-basis-dr-ali-v2-q271-292.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q293-316.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q317-328.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q329-360.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q361-377.json
       - images/pdf-figures/biology-molecular-dr-ali-v2-q215-eukaryotic-transcription.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q243-genome-project.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q206-lac-operon-enzymes.png
@@ -1698,7 +1706,7 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q286 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
-      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q292 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
