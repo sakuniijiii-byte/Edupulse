@@ -547,6 +547,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q157-166.json
       - review-data/biology-biomolecules-dr-ali-v1-q167-180.json
       - review-data/biology-biomolecules-dr-ali-v1-q181-195.json
+      - review-data/biology-biomolecules-dr-ali-v1-q196-219.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q197-amino-acids.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q205-tetrapeptide.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q186-dadp.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q191-atp.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q193-dna-components.png
@@ -1725,6 +1728,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q157-166.json
       - review-data/biology-biomolecules-dr-ali-v1-q167-180.json
       - review-data/biology-biomolecules-dr-ali-v1-q181-195.json
+      - review-data/biology-biomolecules-dr-ali-v1-q196-219.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q197-amino-acids.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q205-tetrapeptide.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q186-dadp.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q191-atp.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q193-dna-components.png
@@ -2766,7 +2772,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q195 and thirty-six holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q219 and forty holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
