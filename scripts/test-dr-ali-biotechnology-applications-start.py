@@ -12,7 +12,7 @@ a=json.loads((R/'review-data/biology-biotechnology-applications-dr-ali-v2-q1-12.
 source='DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 assert bank['chapter']==a['chapter']=='Biotechnology and its Applications' and bank['subject']=='Biology'
 assert bank['sourceId']=='dr-ali' and bank['sourcePdf']==a['source_pdf']==source
-assert bank['exerciseLabel']=='Volume 2 · next biotechnology chapter · source-reviewed (Q1–Q166; 53 holds excluded)'
+assert bank['exerciseLabel']=='Volume 2 · next biotechnology chapter · source-reviewed (Q1–Q194; 61 holds excluded)'
 assert a['status']=='PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_sha256']=='2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 assert a['source_render_manifest_git_blob_shas']=={'247-253':'6e816eadeb0e5e36045ef7c9860c98e46b3266ea'}
@@ -38,7 +38,7 @@ for q,row in zip(qs,a['published']):
 for path,digest in [(R/'source-pdfs/dr-ali-review/volume-2-review-247-253/pdf-page-0253.jpg',a['source_page_render_sha256']['253']),(R/'source-pdfs/dr-ali-review/volume-2-review-270-272/pdf-page-0271.jpg',a['printed_key_render_sha256'])]:
  if path.exists():assert sha(path.read_bytes())==digest
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology and its Applications']==241
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology and its Applications']==261
 a2=json.loads((R/'review-data/biology-biotechnology-applications-dr-ali-v2-q13-33.json').read_text())
 assert a2['status']==a['status'] and a2['source_pdf']==source and a2['source_sha256']==a['source_sha256']
 assert a2['chapter']==bank['chapter'] and a2['bank_file']==name
@@ -232,5 +232,33 @@ for q,row in zip(qs8,a8['published']):
 for page,digest in a8['source_page_render_sha256'].items():
  render=R/f'source-pdfs/dr-ali-review/volume-2-review-254-269/pdf-page-{int(page):04}.jpg'
  if render.exists():assert sha(render.read_bytes())==digest
-assert len(bank['questions'])==113 and {q['no'] for q in bank['questions']}|{*map(int,a['numbered_holds']),*map(int,a2['numbered_holds']),*map(int,a3['numbered_holds']),*map(int,a4['numbered_holds']),*map(int,a5['numbered_holds']),*map(int,a6['numbered_holds']),*map(int,a7['numbered_holds']),*map(int,a8['numbered_holds'])}==set(range(1,167))
-print('PASS Dr. Ali Biotechnology Applications Q1–Q166: 113 source/key-reviewed cards, 53 numbered holds; duplicated chapter heading recorded')
+a9=json.loads((R/'review-data/biology-biotechnology-applications-dr-ali-v2-q167-194.json').read_text())
+assert a9['status']==a['status'] and a9['source_pdf']==source and a9['source_sha256']==a['source_sha256']
+assert a9['chapter']==bank['chapter'] and a9['bank_file']==name
+assert a9['source_render_manifest_git_blob_shas']=={'254-269':'84296545bfbd22feb409e7afe042f9a3d45305d2','270-272':'49b98ba8879ccf7a79dd4bfa1cbfccf17f090d4a'}
+assert a9['key_render_manifest_git_blob_sha']==a['key_render_manifest_git_blob_sha']
+assert a9['source_question_span']==[167,194] and a9['source_pdf_pages']==[268,269,270]
+assert a9['source_page_render_sha256']=={'268':'9565c5bf8a37121070b84b6d41dbe53b21281adcb267152a57807bdc3bb58fef','269':'9201935961ef09973603d0643d7a8eadb9f4a489c57afaaf0c51594d9ffda1d9','270':'8bdc94053585975e0d9fa27992e50d6ad0179c71f80a3910fd46a75b49eb2389'}
+assert a9['printed_key_pdf_page']==271 and a9['printed_key_render_sha256']==a['printed_key_render_sha256']
+keys9='aaacdbbbcaabdacacabcdccaacaa'
+assert len(keys9)==28 and a9['verified_printed_keys']==dict(zip(map(str,range(167,195)),keys9))
+assert list(a9['numbered_holds'])==list(map(str,[167,169,173,177,182,187,192,194])) and all(a9['numbered_holds'].values())
+qs9=[q for q in bank['questions'] if 167<=q['no']<=194]
+assert [q['no'] for q in qs9]==[n for n in range(167,195) if str(n) not in a9['numbered_holds']]
+assert a9['batch_questions_sha256']=='d07202e745b7380d513e56a2297bf8733f9e48a570adb22ff874740dbc468c0e'==sha(canon(qs9))
+assert a9['figures']=={} and [r['printed_question'] for r in a9['published']]==[q['no'] for q in qs9]
+for q,row in zip(qs9,a9['published']):
+ n=q['no'];page=268 if n<=172 else 269 if n<=182 else 270
+ pages=[268,269] if n==172 else [269,270] if n==183 else [page]
+ assert q['id']==q['qKey']==row['id']==f'biotech-app-dr-ali-v2-q{n:03}'
+ assert q['a']==row['printed_key']==ord(keys9[n-167])-96 and q['acceptedCorrect']==[q['a']-1]
+ assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==pages
+ assert q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source and q['c']==bank['chapter']
+ assert q['lockOrder'] is True and q['img']==[] and q['optionImages']==[[],[],[],[]]
+ assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+ assert sha(q['q'].encode())==row['stem_sha256'] and [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in a9['source_page_render_sha256'].items():
+ render=R/f'source-pdfs/dr-ali-review/volume-2-review-{"254-269" if int(page)<270 else "270-272"}/pdf-page-{int(page):04}.jpg'
+ if render.exists():assert sha(render.read_bytes())==digest
+assert len(bank['questions'])==133 and {q['no'] for q in bank['questions']}|{*map(int,a['numbered_holds']),*map(int,a2['numbered_holds']),*map(int,a3['numbered_holds']),*map(int,a4['numbered_holds']),*map(int,a5['numbered_holds']),*map(int,a6['numbered_holds']),*map(int,a7['numbered_holds']),*map(int,a8['numbered_holds']),*map(int,a9['numbered_holds'])}==set(range(1,195))
+print('PASS Dr. Ali Biotechnology Applications Q1–Q194: 133 source/key-reviewed cards, 61 numbered holds; duplicated chapter heading recorded')

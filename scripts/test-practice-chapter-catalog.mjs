@@ -45,7 +45,7 @@ assert.equal(catalog.chapterCounts['Biology|Evolution'], 444);
 assert.equal(catalog.chapterCounts['Biology|Human Health and Disease'], 357);
 assert.equal(catalog.chapterCounts['Biology|Strategies for Enhancement in Food Production'], 19);
 assert.equal(catalog.chapterCounts['Biology|Biotechnology: Principles and Processes'], 367);
-assert.equal(catalog.chapterCounts['Biology|Biotechnology and its Applications'], 241);
+assert.equal(catalog.chapterCounts['Biology|Biotechnology and its Applications'], 261);
 assert.equal(catalog.files.filter(name => name === 'biology-biotechnology-and-its-applications-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-biotechnology-principles-and-processes-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json').length, 1);
