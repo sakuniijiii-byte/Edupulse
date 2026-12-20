@@ -17,7 +17,7 @@ key_sha = '89fc98ad4c5f1276dce3b4bd239bbdd650f288c122a5a2d3cfedfeb649764e5e'
 keys = 'bccdaddbbdcacb'
 assert len(keys) == 14
 assert bank['sourceId'] == 'dr-ali' and bank['chapter'] == 'Principles of Inheritance and Variation'
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 5 · source-reviewed (Q1–Q129; 27 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 5 · source-reviewed (Q1–Q146; 34 holds excluded)'
 assert bank['sourcePdf'] == audit['source_pdf'] == source and audit['source_sha256'] == source_sha
 assert audit['source_render_manifest_git_blob_sha'] == '03583c819afa67bc9541e6ad61ff1ac7dd3c3b10'
 assert audit['key_render_manifest_git_blob_sha'] == '3c44ff0811fe388d94c35c90b920b86bbc3dccf1'
@@ -28,7 +28,7 @@ assert audit['printed_key_pdf_page'] == 108 and audit['printed_key_render_sha256
 assert audit['verified_printed_keys'] == dict(zip(map(str,range(1,15)),keys))
 assert list(audit['numbered_holds']) == ['6'] and 'heterozygous' in audit['numbered_holds']['6']
 questions = bank['questions']
-assert [q['no'] for q in questions] == [n for n in range(1,130) if n not in (6,15,25,26,37,42,44,46,49,52,58,61,62,66,79,89,90,93,94,98,101,109,110,113,115,117,121)]
+assert [q['no'] for q in questions] == [n for n in range(1,147) if n not in (6,15,25,26,37,42,44,46,49,52,58,61,62,66,79,89,90,93,94,98,101,109,110,113,115,117,121,133,134,137,138,140,141,142)]
 first_batch = [q for q in questions if q['no'] <= 14]
 assert sha(canon(first_batch)) == audit['batch_questions_sha256'] == 'e6091aa52af3010153b6b1304f7476887d25f4d143041fc36d18874b7b97780d'
 assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in first_batch]
@@ -480,9 +480,53 @@ for q, row in zip(twelfth_batch, audit12['published']):
 render91 = ROOT / 'source-pdfs/dr-ali-review/volume-2-review-78-93/pdf-page-0091.jpg'
 if render91.exists():
     assert sha(render91.read_bytes()) == audit12['source_page_render_sha256']['91']
+audit13 = json.loads((ROOT / 'review-data/biology-inheritance-dr-ali-v2-q130-146.json').read_text())
+keys13 = dict(zip(map(str,range(130,147)), 'accdbabacbdbacbcb'))
+thirteenth_batch = [q for q in questions if 130 <= q['no'] <= 146]
+assert [q['no'] for q in thirteenth_batch] == [130,131,132,135,136,139,143,144,145,146]
+assert audit13['chapter'] == bank['chapter'] and audit13['bank_file'] == name
+assert audit13['source_pdf'] == source and audit13['source_sha256'] == source_sha
+assert audit13['source_render_manifest_git_blob_sha'] == audit5['source_render_manifest_git_blob_sha']
+assert audit13['key_render_manifest_git_blob_sha'] == audit['key_render_manifest_git_blob_sha']
+assert audit13['source_question_span'] == [130,146] and audit13['source_pdf_pages'] == [91,92,93]
+assert audit13['source_page_render_sha256'] == {
+    '91':'88bcef786f2c6c6e08c6edcb874388ad785a783558fb84332b4d79280bebc9d2',
+    '92':'9e4a326451386034476ddef71d4c591f1009d0ad6e044407fadd37f96393aec2',
+    '93':'2afe5392af644c0109559a725233ebe43ddea38812686ae1f21756e40c0818e7'}
+assert audit13['printed_key_pdf_page'] == 108 and audit13['printed_key_render_sha256'] == key_sha
+assert audit13['verified_printed_keys'] == keys13
+assert list(audit13['numbered_holds']) == list(map(str,(133,134,137,138,140,141,142))) and all(audit13['numbered_holds'].values())
+assert sha(canon(thirteenth_batch)) == audit13['batch_questions_sha256'] == '36ee1217861c4eb5c8cfe997d6e9f6f7ff161933751a7ed23912ae9838929b6a'
+assert [r['printed_question'] for r in audit13['published']] == [q['no'] for q in thirteenth_batch]
+figure_specs13 = {
+    130:(92,[540,145,2260,695],'8b09e546eb713e9dd32bff8fde0237f4b6d0083f20bdba501904e57c46cd769e'),
+    132:(92,[810,1620,1870,2320],'bdbf09d13a7613e927c785500093f27447da8f92a698f2f8fb74cf9410113a96'),
+    135:(93,[720,165,1780,550],'38b0738ae37d5c4498b14aec636fce53cd13bebcedbd842335dd1811525acf45'),
+}
+assert set(map(int,audit13['figures'])) == set(figure_specs13)
+for q,row in zip(thirteenth_batch,audit13['published']):
+    n=q['no'];page=91 if n==130 else 92 if n<=135 else 93
+    assert q['id']==q['qKey']==row['id']==f'iv-dr-ali-v2-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys13[str(n)])-96
+    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+    assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source
+    assert q['sourcePage']==row['pdf_page']==page
+    assert q['sourcePages']==row['pdf_pages']==([91,92] if n==130 else [92,93] if n==135 else [page])
+    assert q['img']==([audit13['figures'][str(n)]['ref']] if n in figure_specs13 else [])
+    assert q['optionImages']==[[],[],[],[]] and q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for key,fig in audit13['figures'].items():
+    n=int(key)
+    assert (fig['printed_question'],fig['source_page'],fig['source_crop_xyxy'],fig['sha256'])==(n,*figure_specs13[n])
+    raw=(ROOT/'images'/fig['ref']).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
+for page,digest in audit13['source_page_render_sha256'].items():
+    render=ROOT/f'source-pdfs/dr-ali-review/volume-2-review-78-93/pdf-page-{int(page):04}.jpg'
+    if render.exists(): assert sha(render.read_bytes())==digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Principles of Inheritance and Variation'] == 490
+assert catalog['chapterCounts']['Biology|Principles of Inheritance and Variation'] == 500
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 5 Principles of Inheritance and Variation Q1–Q129: 102' in report
-print('PASS Dr. Ali Inheritance Q1–Q129: 102 source/key/figure-reviewed cards, 27 numbered holds; Q130–Q286 unreviewed')
+assert 'Chapter 5 Principles of Inheritance and Variation Q1–Q146: 112' in report
+print('PASS Dr. Ali Inheritance Q1–Q146: 112 source/key/figure-reviewed cards, 34 numbered holds; Q147–Q286 unreviewed')

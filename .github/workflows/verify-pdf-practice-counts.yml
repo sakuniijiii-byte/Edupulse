@@ -531,6 +531,10 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q103-112.json
       - review-data/biology-inheritance-dr-ali-v2-q113-124.json
       - review-data/biology-inheritance-dr-ali-v2-q125-129.json
+      - review-data/biology-inheritance-dr-ali-v2-q130-146.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q132-base-insertion.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q135-gene-inversion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q125-gametes.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q114-myotonic-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q119-x-linked-pedigree.png
@@ -1311,6 +1315,10 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q103-112.json
       - review-data/biology-inheritance-dr-ali-v2-q113-124.json
       - review-data/biology-inheritance-dr-ali-v2-q125-129.json
+      - review-data/biology-inheritance-dr-ali-v2-q130-146.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q132-base-insertion.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q135-gene-inversion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q125-gametes.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q114-myotonic-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q119-x-linked-pedigree.png
@@ -1574,7 +1582,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q129 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q146 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
