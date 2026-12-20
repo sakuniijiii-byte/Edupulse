@@ -542,6 +542,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
       - review-data/biology-biomolecules-dr-ali-v1-q87-107.json
       - review-data/biology-biomolecules-dr-ali-v1-q108-121.json
+      - review-data/biology-biomolecules-dr-ali-v1-q122-135.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q129-energy-graphs.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q133-energy-graph.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q108-glycogen-branch.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q110-condensation.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q103-glucose.png
@@ -1702,6 +1705,9 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
       - review-data/biology-biomolecules-dr-ali-v1-q87-107.json
       - review-data/biology-biomolecules-dr-ali-v1-q108-121.json
+      - review-data/biology-biomolecules-dr-ali-v1-q122-135.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q129-energy-graphs.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q133-energy-graph.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q108-glycogen-branch.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q110-condensation.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q103-glucose.png
@@ -2730,7 +2736,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q121 and eleven holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q135 and eighteen holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
