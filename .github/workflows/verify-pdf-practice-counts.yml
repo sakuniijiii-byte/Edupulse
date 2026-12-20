@@ -556,6 +556,13 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q191-200.json
       - review-data/biology-molecular-basis-dr-ali-v2-q201-205.json
       - review-data/biology-molecular-basis-dr-ali-v2-q206-214.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q215-230.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q231-242.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q243-260.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q261-270.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q271-292.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q215-eukaryotic-transcription.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q243-genome-project.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q206-lac-operon-enzymes.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q208-dna-strand-choices.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q209-stop-trna-diagrams.png
@@ -1390,6 +1397,13 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q191-200.json
       - review-data/biology-molecular-basis-dr-ali-v2-q201-205.json
       - review-data/biology-molecular-basis-dr-ali-v2-q206-214.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q215-230.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q231-242.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q243-260.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q261-270.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q271-292.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q215-eukaryotic-transcription.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q243-genome-project.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q206-lac-operon-enzymes.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q208-dna-strand-choices.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q209-stop-trna-diagrams.png
@@ -1684,7 +1698,7 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q286 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
-      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q214 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q292 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
