@@ -593,6 +593,7 @@ on:
       - review-data/biology-biotechnology-principles-dr-ali-v2-q91-125.json
       - review-data/biology-biotechnology-principles-dr-ali-v2-q126-149.json
       - review-data/biology-biotechnology-principles-dr-ali-v2-q150-166.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q167-195.json
       - scripts/test-dr-ali-biotechnology-principles-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
@@ -1498,6 +1499,7 @@ on:
       - review-data/biology-biotechnology-principles-dr-ali-v2-q91-125.json
       - review-data/biology-biotechnology-principles-dr-ali-v2-q126-149.json
       - review-data/biology-biotechnology-principles-dr-ali-v2-q150-166.json
+      - review-data/biology-biotechnology-principles-dr-ali-v2-q167-195.json
       - scripts/test-dr-ali-biotechnology-principles-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
@@ -1834,7 +1836,7 @@ jobs:
         run: python3 scripts/test-dr-ali-food-production-start.py
       - name: Block Dr. Ali Microbes copied answer grid and hold every numbered cell
         run: python3 scripts/test-dr-ali-microbes-key-integrity.py
-      - name: Verify Dr. Ali Volume 2 Biotechnology Principles Q1–Q166 and holds
+      - name: Verify Dr. Ali Volume 2 Biotechnology Principles Q1–Q195 and holds
         run: python3 scripts/test-dr-ali-biotechnology-principles-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py

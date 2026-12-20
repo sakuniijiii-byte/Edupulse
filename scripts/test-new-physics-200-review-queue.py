@@ -60,7 +60,7 @@ def main():
                             ('biology-evolution-dr-ali-ex1.json',189,'Biology|Evolution'),
                             ('biology-human-health-and-disease-dr-ali-ex1.json',180,'Biology|Human Health and Disease'),
                             ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production'),
-                            ('biology-biotechnology-principles-and-processes-dr-ali-ex1.json',117,'Biology|Biotechnology: Principles and Processes')]:
+                            ('biology-biotechnology-principles-and-processes-dr-ali-ex1.json',138,'Biology|Biotechnology: Principles and Processes')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
