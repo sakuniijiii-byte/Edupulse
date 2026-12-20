@@ -13,8 +13,8 @@ audit = json.loads((R / 'review-data/biology-cell-unit-dr-ali-v1-q1-19.json').re
 source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
 assert bank['chapter'] == 'Cell: The Unit of Life' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q138; 7 holds excluded)'
-assert len(bank['questions']) == 131
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q150; 7 holds excluded)'
+assert len(bank['questions']) == 143
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf'] == source and audit['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
@@ -318,7 +318,36 @@ for q,row in zip(cards,later['published']):
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 render=R/'source-pdfs/dr-ali-review/volume-1-review-185-200/pdf-page-0193.jpg'
 if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['193']
-assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138} == set(range(1,139))
+assert {q['no'] for q in bank['questions'] if q['no'] <= 138} | {14,17,18,24,62,137,138} == set(range(1,139))
+# Centrosome and nuclear-envelope Q139–Q150; source p.194.
+later = json.loads((R/'review-data/biology-cell-unit-dr-ali-v1-q139-150.json').read_text())
+keys11='bddcdcddcbba'
+assert later['status']==audit['status'] and later['source_pdf']==source and later['source_sha256']==audit['source_sha256']
+assert later['chapter']==bank['chapter'] and later['bank_file']==name
+assert later['source_render_manifest_git_blob_shas']=={'185-200':'08336dd5de144bcb401b24c551b48b45f6bbc9b4','201-216':'a0ddcff0b74226f623a1739c4c50917be58f4b61'}
+assert later['source_question_span']==[139,150] and later['source_pdf_pages']==[194]
+assert later['source_page_render_sha256']=={'194':'fc6ecde1452934056de87fd537a912492e477232bdfbc1f530ebfc3a92e9e182'}
+assert later['printed_key_pdf_page']==216 and later['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert later['verified_printed_keys']=={str(n):keys11[n-139] for n in range(139,151)}
+assert later['numbered_holds']==later['figures']=={}
+cards=[q for q in bank['questions'] if 139<=q['no']<=150]
+assert [q['no'] for q in cards]==list(range(139,151))
+assert later['batch_questions_sha256']==sha(canon(cards))=='3e0f4060f969e182e66ed7d779dae9fb826999c4e00eec703e7888e4796319ea'
+assert [row['printed_question'] for row in later['published']]==[q['no'] for q in cards]
+for q,row in zip(cards,later['published']):
+    n=q['no']
+    assert q['id']==q['qKey']==row['id']==f'cell-unit-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys11[n-139])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==194 and q['sourcePages']==row['pdf_pages']==[194]
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==bank['chapter'] and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==[] and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+render=R/'source-pdfs/dr-ali-review/volume-1-review-185-200/pdf-page-0194.jpg'
+if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['194']
+assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138} == set(range(1,151))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==323
-print('PASS Volume 1 Cell: The Unit of Life Q1–Q138: 131 cards, seven holds, key p.216; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==335
+print('PASS Volume 1 Cell: The Unit of Life Q1–Q150: 143 cards, seven holds, key p.216; chapter and PDF incomplete')
