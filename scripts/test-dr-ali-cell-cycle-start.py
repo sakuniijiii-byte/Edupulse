@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Guard Dr. Ali Volume 1 Chapter 10 bounded Q1–Q25; remaining questions unreviewed."""
+import hashlib
+import json
+from pathlib import Path
+
+R=Path(__file__).resolve().parents[1]
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+canon=lambda obj:json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
+name='biology-cell-cycle-and-cell-division-dr-ali-ex1b.json'
+bank=json.loads((R/'data'/name).read_text())
+audit=json.loads((R/'review-data/biology-cell-cycle-dr-ali-v1-q1-25.json').read_text())
+source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
+chapter='Cell Cycle and Cell Division'
+assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
+assert bank['exerciseLabel']=='Volume 1 · Chapter 10 · partial source-reviewed (Q1–Q25; five holds excluded)'
+assert audit['status']=='PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
+assert audit['source_pdf']==source and audit['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
+assert audit['source_render_manifest_git_blob_shas']=={'249-264':'22887a01639520ccf5ab5997f611e10b379263b5','281-296':'ad0df0ae196db1aee23a92ebb3946f830155401b'}
+assert audit['chapter']==chapter and audit['bank_file']==name
+assert audit['source_question_span']==[1,25] and audit['source_pdf_pages']==[250,251,252]
+assert audit['source_page_render_sha256']=={'250':'927d53a4f4366db0f939a23369c387caed3f444b171aa5fa2b876d4477239791','251':'ac643c6a9fb384080286c641f71ab8d967011295685c74c6eb6371c9a0a2def2','252':'e7a0412d49ec570285eb97918fb22cc024e695adf86b56f100d0afb10dc7a9f5'}
+assert audit['printed_key_pdf_page']==284 and audit['printed_key_render_sha256']=='fdc8b9802184758650b675ba875ed92420cdce2412cf3c9a6f875788c1177f33'
+keys='dcbcbdaadcdbabaccdbbdaacb'
+assert len(keys)==25
+assert audit['verified_printed_keys']=={str(n):keys[n-1] for n in range(1,26)}
+held={5,7,12,13,20}
+assert list(audit['numbered_holds'])==[str(n) for n in sorted(held)]
+assert sha(canon(audit['numbered_holds']))=='4efebf6b3aa7a478af9c321e109e472a201c6d39ae7dbc628b31f301a8a3b2c3'
+for n in held:
+    h=audit['numbered_holds'][str(n)]
+    assert h['printed_key']==keys[n-1] and h['reason']
+    assert h['source_pdf_pages']==([250,251] if n==13 else [250 if n<=13 else 251])
+assert audit['figures']=={}
+cards=bank['questions']
+assert [q['no'] for q in cards]==[n for n in range(1,26) if n not in held]
+assert audit['batch_questions_sha256']==sha(canon(cards))=='cff26814e6f4771cd760d08091ede710b7bd413ff57783a74bde5222ac5a17b2'
+assert [row['printed_question'] for row in audit['published']]==[q['no'] for q in cards]
+for q,row in zip(cards,audit['published']):
+    n=q['no'];page=250 if n<=13 else 251;pages=[251,252] if n==25 else [page]
+    assert q['id']==q['qKey']==row['id']==f'cell-cycle-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys[n-1])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==pages
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==chapter and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==[] and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in audit['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-249-264/pdf-page-{int(page):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+key=R/'source-pdfs/dr-ali-review/volume-1-review-281-296/pdf-page-0284.jpg'
+if key.exists():assert sha(key.read_bytes())==audit['printed_key_render_sha256']
+idx=json.loads((R/'data/practice-bank-index.json').read_text())
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==172
+assert name in idx['files']
+print('PASS Volume 1 Cell Cycle Q1–Q25: 20 cards, five numbered holds; chapter and PDF incomplete')

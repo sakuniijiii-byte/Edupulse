@@ -504,6 +504,9 @@ on:
       - data/biology-structural-organisation-in-animals-dr-ali-ex1b.json
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
       - data/biology-biomolecules-dr-ali-ex1b.json
+      - data/biology-cell-cycle-and-cell-division-dr-ali-ex1b.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
+      - scripts/test-dr-ali-cell-cycle-start.py
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
       - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
@@ -1693,6 +1696,9 @@ on:
       - data/biology-structural-organisation-in-animals-dr-ali-ex1b.json
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
       - data/biology-biomolecules-dr-ali-ex1b.json
+      - data/biology-cell-cycle-and-cell-division-dr-ali-ex1b.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
+      - scripts/test-dr-ali-cell-cycle-start.py
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
       - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
@@ -2790,6 +2796,8 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q25 and five holds"
+        run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
