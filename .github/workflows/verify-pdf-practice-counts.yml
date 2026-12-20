@@ -629,8 +629,11 @@ on:
       - review-data/biology-environmental-issues-dr-ali-v2-q1-21.json
       - review-data/biology-environmental-issues-dr-ali-v2-q22-46.json
       - review-data/biology-environmental-issues-dr-ali-v2-q47-61.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q62-100.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q101-131.json
       - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q016-wet-scrubber.png
       - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q052-river-oxygen.png
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q102-ozone-hole.png
       - scripts/test-dr-ali-environment-start.py
       - index.html
       - Js/core.js
@@ -1611,8 +1614,11 @@ on:
       - review-data/biology-environmental-issues-dr-ali-v2-q1-21.json
       - review-data/biology-environmental-issues-dr-ali-v2-q22-46.json
       - review-data/biology-environmental-issues-dr-ali-v2-q47-61.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q62-100.json
+      - review-data/biology-environmental-issues-dr-ali-v2-q101-131.json
       - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q016-wet-scrubber.png
       - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q052-river-oxygen.png
+      - images/pdf-figures/biology-environmental-issue-dr-ali-v2-q102-ozone-hole.png
       - scripts/test-dr-ali-environment-start.py
       - index.html
       - Js/core.js
@@ -1998,7 +2004,7 @@ jobs:
         run: python3 scripts/test-dr-ali-ecosystem-start.py
       - name: Guard Dr. Ali Biodiversity Q1–Q131, figures and numbered holds
         run: python3 scripts/test-dr-ali-biodiversity-start.py
-      - name: Guard Dr. Ali Environmental Issues Q1–Q61, figures and holds
+      - name: Guard Dr. Ali Environmental Issues Q1–Q131, figures and holds
         run: python3 scripts/test-dr-ali-environment-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py

@@ -65,7 +65,7 @@ def main():
                             ('biology-organisms-and-populations-dr-ali-ex1.json',135,'Biology|Organisms and Populations'),
                             ('biology-ecosystem-dr-ali-ex1.json',166,'Biology|Ecosystem'),
                             ('biology-biodiversity-and-conservation-dr-ali-ex1.json',71,'Biology|Biodiversity and Conservation'),
-                            ('biology-environmental-issues-dr-ali-ex1.json',41,'Biology|Environmental Issues')]:
+                            ('biology-environmental-issues-dr-ali-ex1.json',75,'Biology|Environmental Issues')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]

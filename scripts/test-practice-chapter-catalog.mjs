@@ -56,7 +56,7 @@ assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 216);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 289);
 assert.equal(catalog.files.filter(name => name === 'biology-ecosystem-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biodiversity and Conservation'], 160);
-assert.equal(catalog.chapterCounts['Biology|Environmental Issues'], 41);
+assert.equal(catalog.chapterCounts['Biology|Environmental Issues'], 75);
 assert.equal(catalog.files.filter(name => name === 'biology-environmental-issues-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-biodiversity-and-conservation-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Physics|Atoms'], 42);
