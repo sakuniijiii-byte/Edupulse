@@ -22,7 +22,7 @@ assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 1
 assert.equal(Object.keys(catalog.chapterCounts).length, 83);
 assert.equal(catalog.chapterCounts['Biology|Transport in Plants'], 213);
 assert.equal(catalog.chapterCounts['Biology|Mineral Nutrition'], 161);
-assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 374);
+assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 401);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 637);
 assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 492);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
