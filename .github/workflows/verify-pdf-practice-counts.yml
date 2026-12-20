@@ -578,6 +578,10 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q216-224.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q225-244.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q245-261.json
+      - data/biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json
+      - review-data/biology-strategies-for-food-production-dr-ali-v2-q1-40.json
+      - review-data/biology-strategies-for-food-production-dr-ali-v2-q41-83.json
+      - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q205-hiv-lifecycle.png
@@ -1466,6 +1470,10 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q216-224.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q225-244.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q245-261.json
+      - data/biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json
+      - review-data/biology-strategies-for-food-production-dr-ali-v2-q1-40.json
+      - review-data/biology-strategies-for-food-production-dr-ali-v2-q41-83.json
+      - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q205-hiv-lifecycle.png
@@ -1796,6 +1804,8 @@ jobs:
         run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q261 and numbered holds
         run: python3 scripts/test-dr-ali-human-health-start.py
+      - name: Verify Dr. Ali Volume 2 food production Q1–Q83 and numbered holds
+        run: python3 scripts/test-dr-ali-food-production-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds

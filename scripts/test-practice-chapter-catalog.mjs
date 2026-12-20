@@ -19,7 +19,7 @@ assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
 assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'], 116);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
-assert.equal(Object.keys(catalog.chapterCounts).length, 79);
+assert.equal(Object.keys(catalog.chapterCounts).length, 80);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 429);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
@@ -43,6 +43,8 @@ assert.equal(catalog.chapterCounts['Biology|Microbes in Human Welfare'], 102);
 assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 154);
 assert.equal(catalog.chapterCounts['Biology|Evolution'], 444);
 assert.equal(catalog.chapterCounts['Biology|Human Health and Disease'], 357);
+assert.equal(catalog.chapterCounts['Biology|Strategies for Enhancement in Food Production'], 16);
+assert.equal(catalog.files.filter(name => name === 'biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-human-health-and-disease-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-evolution-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);
@@ -100,4 +102,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 79 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 80 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');

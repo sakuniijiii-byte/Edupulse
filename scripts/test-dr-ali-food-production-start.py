@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Pin verified Dr. Ali Volume 2 Chapter 9 cells and separately held printed numbers."""
+import hashlib
+import json
+from pathlib import Path
+
+R = Path(__file__).resolve().parents[1]
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+canon = lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+name = 'biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json'
+bank = json.loads((R/'data'/name).read_text())
+source = 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
+source_hash = '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
+source_blob = '6b21d7b97260b82f004db2035ed5d644ae3fc386'
+key_blob = '366035df54597eb6205e62533c09a91125a60266'
+page_hashes = {
+    '200': '03b6e0b91d4db8ef16449fab457102c4585ad55e9354325ae1d9ac931046b08b',
+    '201': '95fac80ab1d33a0e0dea4e887da8421c6a95e56dbd86a382798b1965fbde9e8b',
+    '202': '3dfaecddf0bd3914199a493415c4eeb909a69700ed8d0872e97b6473bc6dba7f',
+    '203': 'a82973ae067f519fee34ca14bd7fcccfad9007522f580736020971d3f9e5b653',
+    '204': '1f335bacce2e3431a7ec7126723ceedc6b0364ee4d57d28ad529a2e658bb3c5a',
+    '205': '03e3dce22ba454c5da2a3fc8b7593fd3a9f19e818db080bc7b2fb42718e20ceb',
+}
+key_hash = '94157d1885ddb4a9f52a3ef01b4dd014bc24cb5d0f2041ea79426baf3d098dd5'
+spans = [
+    (1, 40, [200,201,202], 'adddcaaabcabbcaaddaabddaacbbbdbccccbdbca',
+     (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,22,23,25,26,27,28,29,30,31,33,35,36,38,39,40),
+     '390e4ea81890be433365c81bd54e6c0e61c7c8e4f8cb000c78a26db0bba83d90'),
+    (41, 83, [202,203,204,205], 'aadaccabddcddbaadbdddbcbabcbbcbcaddbadadacb',
+     (41,42,43,44,46,47,48,49,50,52,53,55,56,58,59,60,63,65,67,69,70,71,72,73,74,75,76,77,78,79,80,81,83),
+     '6225532d01a076b8f069aa44d560d4aabd35fd6d83ff1fd6f9643d8efe8aa32d'),
+]
+assert bank['subject'] == 'Biology' and bank['chapter'] == 'Strategies for Enhancement in Food Production'
+assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 9 · source-reviewed (Q1–Q83; 67 holds excluded)'
+questions = bank['questions']
+assert len(questions) == 16 and len({q['id'] for q in questions}) == 16
+holds = set()
+for first, last, pages, grid, held, digest in spans:
+    assert len(grid) == last-first+1
+    audit = json.loads((R/f'review-data/biology-strategies-for-food-production-dr-ali-v2-q{first}-{last}.json').read_text())
+    keys = dict(zip(map(str,range(first,last+1)),grid))
+    rows = [q for q in questions if first<=q['no']<=last]
+    assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
+    assert (audit['source_pdf'],audit['source_sha256'],audit['source_render_manifest_git_blob_sha'],audit['key_render_manifest_git_blob_sha']) == (source,source_hash,source_blob,key_blob)
+    assert (audit['chapter'],audit['bank_file'],audit['source_question_span']) == (bank['chapter'],name,[first,last])
+    assert audit['source_pdf_pages'] == pages and audit['source_page_render_sha256'] == {str(n):page_hashes[str(n)] for n in pages}
+    assert audit['printed_key_pdf_page'] == 217 and audit['printed_key_render_sha256'] == key_hash
+    assert audit['verified_printed_keys'] == keys
+    assert list(audit['numbered_holds']) == list(map(str,held)) and all(audit['numbered_holds'].values())
+    holds.update(held)
+    assert [q['no'] for q in rows] == [n for n in range(first,last+1) if n not in held]
+    assert audit['batch_questions_sha256'] == digest == sha(canon(rows))
+    assert audit['figures'] == {}
+    assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in rows]
+    for q,row in zip(rows,audit['published']):
+        n=q['no'];page=200 if n<=15 else 201 if n<=28 else 202 if n<=42 else 203 if n<=54 else 204 if n<=68 else 205
+        assert q['id'] == q['qKey'] == row['id'] == f'food-dr-ali-v2-q{n:03}'
+        assert q['a'] == row['printed_key'] == ord(keys[str(n)])-96
+        assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
+        assert q['c'] == bank['chapter'] and q['source'] == 'dr-ali' and q['section'] == 'ex1'
+        assert q['sourcePdf'] == source and q['sourcePage'] == row['pdf_page'] == page
+        assert q['sourcePages'] == row['pdf_pages'] == [page]
+        assert q['img'] == [] and q['optionImages'] == [[],[],[],[]]
+        assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+        assert sha(q['q'].encode()) == row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+    for page in pages:
+        render=R/f'source-pdfs/dr-ali-review/volume-2-review-200-215/pdf-page-{page:04}.jpg'
+        if render.exists():assert sha(render.read_bytes()) == page_hashes[str(page)]
+assert holds == set(range(1,84)) - {q['no'] for q in questions} and len(holds) == 67
+key_render=R/'source-pdfs/dr-ali-review/volume-2-review-216-218/pdf-page-0217.jpg'
+if key_render.exists():assert sha(key_render.read_bytes()) == key_hash
+index=json.loads((R/'data/practice-bank-index.json').read_text())
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==16
+print('PASS Dr. Ali food production Q1–Q83: 16 source/key-reviewed cards, 67 individually numbered holds; later questions unreviewed')
