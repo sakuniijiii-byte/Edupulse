@@ -521,6 +521,22 @@ on:
       - review-data/biology-human-reproduction-dr-ali-v2-q13-18.json
       - review-data/biology-human-reproduction-dr-ali-v2-q19-23.json
       - review-data/biology-human-reproduction-dr-ali-v2-q24-29.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q30-37.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q38-48.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q49-72.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q73-94.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q031-female-hormone-flow.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q033-sperm.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q034-blastocyst.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q036-ovary.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q039-cycle-hormones.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q047-cleavage-implantation.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q048-ovulation.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-a.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-b.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-c.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-d.png
+      - scripts/test-dr-ali-human-reproduction-extended.py
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q028-gametogenesis.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q029-hormone-cycle.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q019-female-sagittal.png
@@ -1236,6 +1252,22 @@ on:
       - review-data/biology-human-reproduction-dr-ali-v2-q13-18.json
       - review-data/biology-human-reproduction-dr-ali-v2-q19-23.json
       - review-data/biology-human-reproduction-dr-ali-v2-q24-29.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q30-37.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q38-48.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q49-72.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q73-94.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q031-female-hormone-flow.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q033-sperm.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q034-blastocyst.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q036-ovary.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q039-cycle-hormones.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q047-cleavage-implantation.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q048-ovulation.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-a.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-b.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-c.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q073-option-d.png
+      - scripts/test-dr-ali-human-reproduction-extended.py
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q028-gametogenesis.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q029-hormone-cycle.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q019-female-sagittal.png
@@ -1446,6 +1478,8 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start
         run: python3 scripts/test-dr-ali-human-reproduction-start.py
+      - name: Verify Dr. Ali Volume 2 Human Reproduction Q30–Q94 audits
+        run: python3 scripts/test-dr-ali-human-reproduction-extended.py
       - name: Verify Dr. Ali Volume 2 Sexual Reproduction starting cards and source figure
         run: python3 scripts/test-dr-ali-sexual-reproduction-start.py
       - name: Verify catalog matches the published banks

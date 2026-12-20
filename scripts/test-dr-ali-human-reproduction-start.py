@@ -32,7 +32,7 @@ assert all(audit['numbered_holds'].values())
 assert [row['printed_question'] for row in audit['published']] == [4, 6, 8, 9, 11]
 assert set(map(int, audit['numbered_holds'])) | {r['printed_question'] for r in audit['published']} == set(range(1, 13))
 qs = bank['questions']
-assert [q['no'] for q in qs] == [4, 6, 8, 9, 11, 14, 15, 16, 17, 18, 19, 22, 23, 24, 28, 29]
+assert [q['no'] for q in qs[:16]] == [4, 6, 8, 9, 11, 14, 15, 16, 17, 18, 19, 22, 23, 24, 28, 29]
 assert sha(canon(qs[:5])) == audit['batch_questions_sha256']
 for q, row in zip(qs[:5], audit['published']):
     n = q['no']
@@ -148,8 +148,8 @@ assert fourth['verified_printed_keys'] == dict(zip(map(str, range(24, 30)), 'cac
 assert sorted(map(int, fourth['numbered_holds'])) == [25, 26, 27] and all(fourth['numbered_holds'].values())
 assert [r['printed_question'] for r in fourth['published']] == [24, 28, 29]
 assert set(map(int, fourth['numbered_holds'])) | {r['printed_question'] for r in fourth['published']} == set(range(24, 30))
-assert sha(canon(qs[13:])) == fourth['batch_questions_sha256']
-for q, row in zip(qs[13:], fourth['published']):
+assert sha(canon(qs[13:16])) == fourth['batch_questions_sha256']
+for q, row in zip(qs[13:16], fourth['published']):
     n = q['no']
     assert q['id'] == q['qKey'] == row['id'] == f'hr-dr-ali-v2-q{n:03}'
     assert row['printed_question'] == n and q['a'] == row['printed_key'] == ord('cacacc'[n-24]) - 96
@@ -186,7 +186,7 @@ for directory, n, digest in (
         assert sha(page.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Human Reproduction'] == 252
+assert catalog['chapterCounts']['Biology|Human Reproduction'] == 303
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 3 Human Reproduction Q1–Q29: 16' in report
+assert 'Chapter 3 Human Reproduction Q1–Q94: 67' in report
 print('PASS Dr. Ali Volume 2 Human Reproduction Q1–Q29: 16 source/key-reviewed cards, 13 numbered holds; rest of PDF incomplete')

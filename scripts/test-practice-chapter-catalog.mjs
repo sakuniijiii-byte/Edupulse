@@ -23,7 +23,7 @@ assert.equal(Object.keys(catalog.chapterCounts).length, 79);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 429);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
-assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 252);
+assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 303);
 for (const [slug, entries] of Object.entries(manifest.chapters)) {
   const first = JSON.parse(fs.readFileSync(path.join(root, 'data', entries[0].file)));
   const key = `${first.subject}|${first.chapter}`;
