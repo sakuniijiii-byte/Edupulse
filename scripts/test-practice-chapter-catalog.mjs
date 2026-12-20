@@ -21,7 +21,7 @@ assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 3
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
 assert.equal(Object.keys(catalog.chapterCounts).length, 81);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 637);
-assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 219);
+assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 233);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
 assert.equal(catalog.chapterCounts['Biology|Sexual Reproduction in Flowering Plants'], 355);
 assert.equal(catalog.chapterCounts['Biology|Human Reproduction'], 408);
