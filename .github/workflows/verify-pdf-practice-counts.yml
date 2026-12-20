@@ -606,6 +606,9 @@ on:
       - review-data/biology-biotechnology-applications-dr-ali-v2-q143-166.json
       - review-data/biology-biotechnology-applications-dr-ali-v2-q167-194.json
       - scripts/test-dr-ali-biotechnology-applications-start.py
+      - data/biology-organisms-and-populations-dr-ali-ex1.json
+      - review-data/biology-organisms-dr-ali-v2-q1-22.json
+      - scripts/test-dr-ali-organisms-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1523,6 +1526,9 @@ on:
       - review-data/biology-biotechnology-applications-dr-ali-v2-q143-166.json
       - review-data/biology-biotechnology-applications-dr-ali-v2-q167-194.json
       - scripts/test-dr-ali-biotechnology-applications-start.py
+      - data/biology-organisms-and-populations-dr-ali-ex1.json
+      - review-data/biology-organisms-dr-ali-v2-q1-22.json
+      - scripts/test-dr-ali-organisms-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1862,6 +1868,8 @@ jobs:
         run: python3 scripts/test-dr-ali-biotechnology-principles-start.py
       - name: Verify Dr. Ali Volume 2 Biotechnology Applications Q1–Q194 and holds
         run: python3 scripts/test-dr-ali-biotechnology-applications-start.py
+      - name: Verify Dr. Ali Volume 2 Organisms and Populations Q1–Q22 and holds
+        run: python3 scripts/test-dr-ali-organisms-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
