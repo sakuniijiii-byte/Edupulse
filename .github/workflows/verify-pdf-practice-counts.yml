@@ -583,6 +583,8 @@ on:
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q41-83.json
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q84-109.json
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q110-220-unkeyed.json
+      - review-data/biology-microbes-dr-ali-v2-q1-109-untrusted-copied-key.json
+      - scripts/test-dr-ali-microbes-key-integrity.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1477,6 +1479,8 @@ on:
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q41-83.json
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q84-109.json
       - review-data/biology-strategies-for-food-production-dr-ali-v2-q110-220-unkeyed.json
+      - review-data/biology-microbes-dr-ali-v2-q1-109-untrusted-copied-key.json
+      - scripts/test-dr-ali-microbes-key-integrity.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
@@ -1810,6 +1814,8 @@ jobs:
         run: python3 scripts/test-dr-ali-human-health-start.py
       - name: Verify Dr. Ali Volume 2 food production Q1–Q220 and numbered holds
         run: python3 scripts/test-dr-ali-food-production-start.py
+      - name: Block Dr. Ali Microbes copied answer grid and hold every numbered cell
+        run: python3 scripts/test-dr-ali-microbes-key-integrity.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
