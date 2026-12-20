@@ -582,6 +582,9 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q206-214.json
       - review-data/biology-photosynthesis-dr-ali-v1-q215-228.json
       - review-data/biology-photosynthesis-dr-ali-v1-q229-238.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q239-248.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q249-261.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q241-electron-flow.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q232-priestley-bell-jars.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q215-light-graphs-ab.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q215-light-graphs-cd.png
@@ -1899,6 +1902,9 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q206-214.json
       - review-data/biology-photosynthesis-dr-ali-v1-q215-228.json
       - review-data/biology-photosynthesis-dr-ali-v1-q229-238.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q239-248.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q249-261.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q241-electron-flow.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q232-priestley-bell-jars.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q215-light-graphs-ab.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q215-light-graphs-cd.png
@@ -3052,7 +3058,7 @@ jobs:
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q202 and forty-one holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
-      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q238 and forty-seven holds"
+      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q261 and fifty-three holds"
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
