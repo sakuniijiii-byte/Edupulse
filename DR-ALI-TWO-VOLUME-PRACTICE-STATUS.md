@@ -17,6 +17,10 @@ Volume 1 Chapter 7 Structural Organisation in Animals has a **partial** Q1–Q15
 
 Current source-reviewed publication from these focused audits is **2,796 cards** (190 Animal Kingdom, 207 Morphology, 208 Anatomy, 152 Structural Organisation in Animals, 45 Reproduction, 158 Sexual Reproduction, 172 Human Reproduction, 63 Reproductive Health, 207 Inheritance, 288 Molecular Basis, 189 Evolution, 180 Human Health and Disease, 19 Strategies for Enhancement in Food Production, zero Dr. Ali Microbes, 138 Biotechnology Principles, 133 Biotechnology Applications, 135 Organisms and Populations, 166 Ecosystem, 71 Biodiversity and Conservation, 75 Environmental Issues); **1,322 numbered holds** remain in those reviewed source ranges. This is *not* the full content of either PDF. The drafts in ignored `source-pdfs/dr-ali-review/` cover all 942 PDF pages structurally (Volume 1 embedded text, Volume 2 image OCR). They are **unreviewed extraction aids**, not source-checked question banks. Volume 2 OCR already loses option text and misreads answer letters. Do not promote either extraction wholesale or count all source cells as approved cards.
 
+## Deployment reality check
+
+The connected Vercel `edupulse` project reports its latest **production** deployment as READY from `main` commit `0c6a2408c88e95aa25ad60d069fcad99a5032fda`, not from this open PR branch. The preview deployment returned by Vercel is from earlier PR commit `23743ed`, not the current reviewed bank. These deployment metadata checks establish that **the current source-reviewed additions have not been verified on public production**; they are local/PR releases only. Do not equate a passing build or an old READY deployment with publication of either PDF. Recheck the deployed source commit and served Practice assets after a future release.
+
 ## Release gate for every additional source chapter
 
 1. Verify the public release PDF's SHA-256 before rendering. Save page-order, render and printed-key fingerprints; check every included question's exact stem, ordered choices, figures, key and scientific answer against the image, not merely OCR.
