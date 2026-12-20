@@ -505,6 +505,7 @@ on:
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
+      - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
       - scripts/test-dr-ali-cell-unit-start.py
       - review-data/biology-structural-animals-dr-ali-v1-q1-15.json
       - review-data/biology-structural-animals-dr-ali-v1-q16-30.json
@@ -1590,6 +1591,7 @@ on:
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
+      - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
       - scripts/test-dr-ali-cell-unit-start.py
       - review-data/biology-structural-animals-dr-ali-v1-q1-15.json
       - review-data/biology-structural-animals-dr-ali-v1-q16-30.json
@@ -2578,7 +2580,7 @@ jobs:
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Guard Dr. Ali Volume 1 Structural Organisation in Animals source start
         run: python3 scripts/test-dr-ali-structural-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q30 and four holds"
+      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q45 and four holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
