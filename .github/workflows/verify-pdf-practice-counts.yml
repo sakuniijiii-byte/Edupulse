@@ -575,6 +575,8 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q159-187.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q188-199.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q200-215.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q216-224.json
+      - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q205-hiv-lifecycle.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q193-matching-table.png
@@ -1459,6 +1461,8 @@ on:
       - review-data/biology-human-health-and-disease-dr-ali-v2-q159-187.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q188-199.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q200-215.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q216-224.json
+      - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q203-lymphatic-system.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q205-hiv-lifecycle.png
       - images/pdf-figures/biology-human-health-dr-ali-v2-q193-matching-table.png
@@ -1786,7 +1790,7 @@ jobs:
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
-      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q215 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q224 and numbered holds
         run: python3 scripts/test-dr-ali-human-health-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
