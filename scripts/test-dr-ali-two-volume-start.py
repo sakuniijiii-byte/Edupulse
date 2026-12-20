@@ -116,7 +116,7 @@ SOURCE = {
 
 def main():
     catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
-    assert len(catalog['chapterCounts']) == 81
+    assert len(catalog['chapterCounts']) == 82
     for name in ('index.html', 'Js/core.js'):
         app = (ROOT / name).read_text()
         assert "'Chemical Coordination and Integration','Reproduction in Organisms','Sexual Reproduction in Flowering Plants'" in app
