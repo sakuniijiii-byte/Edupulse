@@ -561,6 +561,9 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q20-32.json
       - review-data/biology-photosynthesis-dr-ali-v1-q33-46.json
       - review-data/biology-photosynthesis-dr-ali-v1-q47-62.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q63-83.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q84-104.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q105-129.json
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -1850,6 +1853,9 @@ on:
       - review-data/biology-photosynthesis-dr-ali-v1-q20-32.json
       - review-data/biology-photosynthesis-dr-ali-v1-q33-46.json
       - review-data/biology-photosynthesis-dr-ali-v1-q47-62.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q63-83.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q84-104.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q105-129.json
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
@@ -2996,7 +3002,7 @@ jobs:
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q202 and forty-one holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
-      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q62 and twelve holds"
+      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q129 and nineteen holds"
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
