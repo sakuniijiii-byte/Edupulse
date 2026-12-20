@@ -12,7 +12,7 @@ bank=json.loads((R/'data'/name).read_text())
 a=json.loads((R/'review-data/biology-mineral-nutrition-dr-ali-v1-q1-29.json').read_text())
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf';chapter='Mineral Nutrition'
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 12 · partial source-reviewed (Q1–Q76; twelve holds excluded)'
+assert bank['exerciseLabel']=='Volume 1 · Chapter 12 · partial source-reviewed (Q1–Q104; sixteen holds excluded)'
 assert a['status']=='PARTIAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert a['source_pdf']==source and a['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert a['source_render_manifest_git_blob_shas']=={'314-329':'3912e37699bf1f34038cc6e26544dad55b4a5577','330-332':'864da128dd6314029c513e2851ca9d4caf6a3181'}
@@ -50,7 +50,7 @@ for pg,digest in a['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-330-332/pdf-page-0332.jpg'
 if image.exists():assert sha(image.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Mineral Nutrition']==64
+assert name in index['files'] and index['chapterCounts']['Biology|Mineral Nutrition']==88
 
 
 second=json.loads((R/'review-data/biology-mineral-nutrition-dr-ali-v1-q30-50.json').read_text())
@@ -129,6 +129,45 @@ for q,row in zip(cards3,third['published']):
 for pg,digest in third['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-314-329/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
-assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3)==list(range(1,77))
-assert len(bank['questions'])==64
-print('PASS Volume 1 Mineral Nutrition Q1–Q76: 64 scored, twelve numbered holds; Q77–Q202 unreviewed')
+assert sorted({q['no'] for q in bank['questions'] if q['no']<=76} | held | held2 | held3)==list(range(1,77))
+assert len([q for q in bank['questions'] if q['no']<=76])==64
+
+
+fourth=json.loads((R/'review-data/biology-mineral-nutrition-dr-ali-v1-q77-104.json').read_text())
+keys4={77:'c',78:'d',79:'a',80:'a',81:'d',82:'d',83:'b',84:'c',85:'a',86:'b',87:'c',88:'a',89:'c',90:'b',91:'d',92:'b',93:'d',94:'a',95:'c',96:'b',97:'c',98:'d',99:'d',100:'c',101:'b',102:'c',103:'c',104:'c'}
+assert fourth['verified_printed_keys']=={str(n):keys4[n] for n in range(77,105)}
+assert fourth['status']==a['status'] and fourth['source_pdf']==source and fourth['source_sha256']==a['source_sha256']
+assert fourth['source_render_manifest_git_blob_shas']==a['source_render_manifest_git_blob_shas']
+assert fourth['chapter']==chapter and fourth['bank_file']==name
+assert fourth['source_question_span']==[77,104] and fourth['source_pdf_pages']==[320,321]
+assert fourth['source_page_render_sha256']=={'320':'d60deeeab411e6bc0bbe82b087cb83581122e708c4a7ba0cb86dc48304c143c6','321':'c500f2aad7f958874df781b301c6e3606cbfd6d4c25f45fce9f96f4133332dbb'}
+assert fourth['printed_key_pdf_page']==332 and fourth['printed_key_render_sha256']==a['printed_key_render_sha256']
+held4={80,81,95,102}
+assert list(fourth['numbered_holds'])==[str(n) for n in sorted(held4)]
+assert sha(canon(fourth['numbered_holds']))=='11838c0d588b6e4fa6f543b8bc6bdff2f25328860c608fdaf349ceb2078ae090'
+def pages4(n):return [320] if n<=92 else [321]
+for n in held4:
+    h=fourth['numbered_holds'][str(n)]
+    assert h['source_pdf_pages']==pages4(n) and h['printed_key']==keys4[n] and h['reason']
+assert fourth['figures']=={}
+cards4=[q for q in bank['questions'] if 77<=q['no']<=104]
+assert len(cards4)==24 and [q['no'] for q in cards4]==[n for n in range(77,105) if n not in held4]
+assert fourth['batch_questions_sha256']==sha(canon(cards4))=='c9c07faf0f4e680796de3b28a10b1e074d301c6ac45712f41b90f9ceec136747'
+assert [row['printed_question'] for row in fourth['published']]==[q['no'] for q in cards4]
+for q,row in zip(cards4,fourth['published']):
+    n=q['no'];pg=pages4(n)[0]
+    assert q['id']==q['qKey']==row['id']==f'mineral-nutrition-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys4[n])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==pg and q['sourcePages']==row['pdf_pages']==pages4(n)
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==chapter and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==[] and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for pg,digest in fourth['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-314-329/pdf-page-{int(pg):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+assert sorted({q['no'] for q in bank['questions']} | held | held2 | held3 | held4)==list(range(1,105))
+assert len(bank['questions'])==88
+print('PASS Volume 1 Mineral Nutrition Q1–Q104: 88 scored, sixteen numbered holds; Q105–Q202 unreviewed')
