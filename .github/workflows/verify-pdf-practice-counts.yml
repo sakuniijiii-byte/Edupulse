@@ -535,6 +535,7 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q147-163.json
       - review-data/biology-inheritance-dr-ali-v2-q164-176.json
       - review-data/biology-inheritance-dr-ali-v2-q177-195.json
+      - review-data/biology-inheritance-dr-ali-v2-q196-215.json
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q132-base-insertion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q135-gene-inversion.png
@@ -1322,6 +1323,7 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q147-163.json
       - review-data/biology-inheritance-dr-ali-v2-q164-176.json
       - review-data/biology-inheritance-dr-ali-v2-q177-195.json
+      - review-data/biology-inheritance-dr-ali-v2-q196-215.json
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q132-base-insertion.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q135-gene-inversion.png
@@ -1588,7 +1590,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q195 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q215 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
