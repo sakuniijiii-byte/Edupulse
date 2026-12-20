@@ -21,7 +21,7 @@ assert audit['source_pdf_page'] == 9 and audit['printed_key_pdf_page'] == 31
 assert audit['verified_printed_keys'] == dict(zip(map(str, range(1,7)), 'aacddc'))
 assert audit['numbered_holds'] == {} and len(audit['published']) == 6
 qs = bank['questions']
-assert [q['no'] for q in qs] == [n for n in range(1,81) if n not in (21,25,48,55,61,65,69,75,76,78)]
+assert [q['no'] for q in qs] == [n for n in range(1,89) if n not in (21,25,48,55,61,65,69,75,76,78)]
 assert sha(canon(qs[:6])) == audit['batch_questions_sha256']
 assert bank['sourceId'] == 'dr-ali' and bank['subject'] == 'Biology' and bank['exercise'] == 'ex1'
 for q, row in zip(qs[:6], audit['published']):
@@ -206,8 +206,8 @@ assert eighth['verified_printed_keys']=={str(n):key for n,key in keys80.items()}
 assert sorted(map(int,eighth['numbered_holds']))==[69,75,76,78] and all(eighth['numbered_holds'].values())
 assert [r['printed_question'] for r in eighth['published']]==[n for n in range(66,81) if n not in (69,75,76,78)]
 assert set(map(int,eighth['numbered_holds'])) | {r['printed_question'] for r in eighth['published']}==set(range(66,81))
-assert sha(canon(qs[59:]))==eighth['batch_questions_sha256']
-for q,row in zip(qs[59:],eighth['published']):
+assert sha(canon(qs[59:70]))==eighth['batch_questions_sha256']
+for q,row in zip(qs[59:70],eighth['published']):
     n=q['no']
     assert q['id']==q['qKey']==row['id']==f'srfp-dr-ali-v2-q{n:03}'
     assert row['printed_question']==n and q['a']==row['printed_key']==ord(keys80[n])-96
@@ -224,12 +224,39 @@ for n,box in ((66,[875,195,1880,820]),(68,[865,1330,1860,1830])):
     assert f['printed_question']==n and f['source_page']==16 and f['source_crop_xyxy']==box
     raw=(ROOT/'images'/f['ref']).read_bytes()
     assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==f['sha256']
+ninth=json.loads((ROOT/'review-data/biology-sexual-reproduction-dr-ali-v2-q81-88.json').read_text())
+assert ninth['source_pdf']==source and ninth['source_sha256']==audit['source_sha256']
+assert ninth['source_render_manifest_git_blob_sha']==audit['source_render_manifest_git_blob_sha']
+assert ninth['key_render_manifest_git_blob_sha']==audit['key_render_manifest_git_blob_sha']
+assert ninth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert ninth['chapter']==bank['chapter'] and ninth['bank_file']==bank_name
+assert ninth['source_question_span']==[81,88] and ninth['source_pdf_page']==18
+assert ninth['verified_printed_keys']==dict(zip(map(str,range(81,89)),'cbcdaddc'))
+assert ninth['numbered_holds']=={} and [r['printed_question'] for r in ninth['published']]==list(range(81,89))
+assert sha(canon(qs[70:]))==ninth['batch_questions_sha256']
+for q,row in zip(qs[70:],ninth['published']):
+    n=q['no']
+    assert q['id']==q['qKey']==row['id']==f'srfp-dr-ali-v2-q{n:03}'
+    assert row['printed_question']==n and q['a']==row['printed_key']==ord('cbcdaddc'[n-81])-96
+    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+    assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1'
+    assert q['sourcePdf']==source and q['sourcePage']==row['pdf_page']==18 and q['sourcePages']==[18]
+    assert len(q['o'])==4 and all(q['o']) and q['optionImages']==[[],[],[],[]]
+    assert q['img']==([ninth['figures'][str(n)]['ref']] if str(n) in ninth['figures'] else [])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for n,box in ((81,[285,385,1910,1200]),(88,[1580,2390,2210,3220])):
+    f=ninth['figures'][str(n)]
+    assert f['printed_question']==n and f['source_page']==18 and f['source_crop_xyxy']==box
+    raw=(ROOT/'images'/f['ref']).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==f['sha256']
 fig = audit['figure']
 assert fig['printed_question'] == 4 and fig['source_page'] == 9
 assert fig['source_crop_xyxy'] == [700,1310,1800,2220]
 raw = (ROOT / 'images' / fig['ref']).read_bytes()
 assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == fig['sha256']
-for directory, number, digest in [( 'volume-2-review-9-20', 16, eighth['source_page_render_sha256']['16']),
+for directory, number, digest in [('volume-2-review-9-20', 18, ninth['source_page_render_sha256']),
+                                  ('volume-2-review-9-20', 16, eighth['source_page_render_sha256']['16']),
                                   ('volume-2-review-9-20', 17, eighth['source_page_render_sha256']['17']),
                                   ('volume-2-review-9-20', 15, seventh['source_page_render_sha256']),
                                   ('volume-2-review-9-20', 14, sixth['source_page_render_sha256']),
@@ -244,7 +271,7 @@ for directory, number, digest in [( 'volume-2-review-9-20', 16, eighth['source_p
         assert sha(path.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 267
+assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 275
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 2 Sexual Reproduction Q1–Q80: 70' in report
-print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q80: 70 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
+assert 'Chapter 2 Sexual Reproduction Q1–Q88: 78' in report
+print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q88: 78 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')
