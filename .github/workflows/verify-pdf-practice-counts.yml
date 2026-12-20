@@ -614,6 +614,7 @@ on:
       - review-data/biology-organisms-dr-ali-v2-q61-72.json
       - images/pdf-figures/biology-organisms-dr-ali-v2-q072-population-flows.png
       - review-data/biology-organisms-dr-ali-v2-q73-92.json
+      - review-data/biology-organisms-dr-ali-v2-q93-104.json
       - scripts/test-dr-ali-organisms-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
@@ -1540,6 +1541,7 @@ on:
       - review-data/biology-organisms-dr-ali-v2-q61-72.json
       - images/pdf-figures/biology-organisms-dr-ali-v2-q072-population-flows.png
       - review-data/biology-organisms-dr-ali-v2-q73-92.json
+      - review-data/biology-organisms-dr-ali-v2-q93-104.json
       - scripts/test-dr-ali-organisms-start.py
       - scripts/test-dr-ali-food-production-start.py
       - images/pdf-figures/biology-human-health-dr-ali-v2-q222-tumour-comparison.png
@@ -1880,7 +1882,7 @@ jobs:
         run: python3 scripts/test-dr-ali-biotechnology-principles-start.py
       - name: Verify Dr. Ali Volume 2 Biotechnology Applications Q1–Q194 and holds
         run: python3 scripts/test-dr-ali-biotechnology-applications-start.py
-      - name: Verify Dr. Ali Volume 2 Organisms and Populations Q1–Q92 and holds
+      - name: Verify Dr. Ali Volume 2 Organisms and Populations Q1–Q104 and holds
         run: python3 scripts/test-dr-ali-organisms-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
