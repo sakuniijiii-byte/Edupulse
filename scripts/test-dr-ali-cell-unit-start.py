@@ -13,8 +13,8 @@ audit = json.loads((R / 'review-data/biology-cell-unit-dr-ali-v1-q1-19.json').re
 source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
 assert bank['chapter'] == 'Cell: The Unit of Life' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q320; 39 holds excluded)'
-assert len(bank['questions']) == 281
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q335; 43 holds excluded)'
+assert len(bank['questions']) == 292
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf'] == source and audit['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
@@ -789,7 +789,14 @@ check_new_batch('311-320',(311,320),[212],
     '0d6842cae59591fd07b18ea30fecf3bc077e24a7be862086af8b73bf084a5362',
     'ee99c4c9a157b0b68795ec093afb6f31eeaf080da0356dc0ba900bb3bcd4db63',
     [317],{})
-assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317}==set(range(1,321))
+assert {q['no'] for q in bank['questions'] if q['no'] <= 320} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317}==set(range(1,321))
+check_new_batch('321-335',(321,335),[213],
+    {'213':'feb6cd51a38193f99d73b3f87b923e312a4744e7d29673dd0b59f9e6b4163af7'},
+    dict(zip(range(321,336),'adbccbdbaddbddc')),
+    '5250ffd7e9c446606a4923bcba962433222d441466259e565567e6d173cbde2b',
+    'cb8e0341d0f6e64e7c3bc7b65dbd1e0e049d619d250839c9b11a2eda4e5c936e',
+    [323,324,326,330],{})
+assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317,323,324,326,330}==set(range(1,336))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==473
-print('PASS Volume 1 Cell: The Unit of Life Q1–Q320: 281 cards, thirty-nine holds, key p.216; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==484
+print('PASS Volume 1 Cell: The Unit of Life Q1–Q335: 292 cards, forty-three holds, key p.216; chapter and PDF incomplete')
