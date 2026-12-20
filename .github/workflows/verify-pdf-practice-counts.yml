@@ -512,6 +512,11 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q88-112.json
       - review-data/biology-cell-cycle-dr-ali-v1-q113-131.json
       - review-data/biology-cell-cycle-dr-ali-v1-q132-146.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q147-157.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q153-meiosis-stages.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q154-mitosis-order.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q155-centromere-distances.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q156-cell-cycle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q137-transition.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q138-meiotic-products.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q139-daughters.png
@@ -1717,6 +1722,11 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q88-112.json
       - review-data/biology-cell-cycle-dr-ali-v1-q113-131.json
       - review-data/biology-cell-cycle-dr-ali-v1-q132-146.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q147-157.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q153-meiosis-stages.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q154-mitosis-order.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q155-centromere-distances.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q156-cell-cycle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q137-transition.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q138-meiotic-products.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q139-daughters.png
@@ -2822,7 +2832,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q146 and twenty-four holds"
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q157 and twenty-six holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
