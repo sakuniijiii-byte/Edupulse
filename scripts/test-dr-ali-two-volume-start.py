@@ -22,8 +22,8 @@ SOURCE = {
         'manifest': 'f9babb402c19113f32352ae2d86fdf4b6992fc37',
         'page': 98, 'keypage': 120, 'keys': 'cbdacdaabdd',
         'published': [1, 2, 3, 4, 5, 7, 9, 10, 11], 'held': [6, 8],
-        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 376,
-        'total_published': 154, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
+        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 382,
+        'total_published': 160, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
         'second_keys': 'baccccddbadba', 'second_published': list(range(12,25)), 'second_held': [],
         'third_audit': 'biology-morphology-dr-ali-v1-q25-37.json',
         'third_keys': 'ccbdcbddaacdb', 'third_published': [n for n in range(25,38) if n!=30], 'third_held': [30],
@@ -55,6 +55,10 @@ SOURCE = {
         'seventeenth_keys': 'aacadaacabbcbcdbd',
         'seventeenth_published': [n for n in range(150,167) if n not in (150,154,157,159)],
         'seventeenth_held': [150,154,157,159],
+        'eighteenth_audit': 'biology-morphology-dr-ali-v1-q167-176.json',
+        'eighteenth_keys': 'cabcbaabaa',
+        'eighteenth_published': [167,168,172,174,175,176],
+        'eighteenth_held': [169,170,171,173],
     },
     'reproduction': {
         'bank': 'biology-reproduction-in-organisms-dr-ali-ex1.json',
@@ -90,6 +94,7 @@ SOURCE = {
         'fifteenth_audit': None, 'fifteenth_published': [],
         'sixteenth_audit': None, 'sixteenth_published': [],
         'seventeenth_audit': None, 'seventeenth_published': [],
+        'eighteenth_audit': None, 'eighteenth_published': [],
     },
 }
 
@@ -155,7 +160,7 @@ def main():
         assert sorted(map(int, second['numbered_holds'])) == item['second_held']
         assert all(second['numbered_holds'].values())
         assert set(item['second_published']) | set(item['second_held']) == set(range(lo,hi+1))
-        assert [q['no'] for q in all_qs] == sorted(item['published'] + item['second_published'] + item['third_published'] + item['fourth_published'] + item['fifth_published'] + item['sixth_published'] + item['seventh_published'] + item['eighth_published'] + item['ninth_published'] + item['tenth_published'] + item['eleventh_published'] + item['twelfth_published'] + item['thirteenth_published'] + item['fourteenth_published'] + item['fifteenth_published'] + item['sixteenth_published'] + item['seventeenth_published'])
+        assert [q['no'] for q in all_qs] == sorted(item['published'] + item['second_published'] + item['third_published'] + item['fourth_published'] + item['fifth_published'] + item['sixth_published'] + item['seventh_published'] + item['eighth_published'] + item['ninth_published'] + item['tenth_published'] + item['eleventh_published'] + item['twelfth_published'] + item['thirteenth_published'] + item['fourteenth_published'] + item['fifteenth_published'] + item['sixteenth_published'] + item['seventeenth_published'] + item['eighteenth_published'])
         part = [q for q in all_qs if lo <= q['no'] <= hi]
         assert sha(canon(part)) == second['batch_questions_sha256']
         assert [q['id'] for q in part] == [r['id'] for r in second['published']]
@@ -641,6 +646,41 @@ def main():
                     assert len(q['o'])==4 and all(q['o'])
                     assert sha(q['q'].encode())==row['stem_sha256']
                     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+            eighteenth = None
+            if item['eighteenth_audit']:
+                eighteenth=json.loads((ROOT/'review-data'/item['eighteenth_audit']).read_text())
+                lo18,hi18=eighteenth['source_question_span']
+                assert lo18==hi17+1 and len(item['eighteenth_keys'])==hi18-lo18+1
+                assert eighteenth['source_pdf']==item['source'] and eighteenth['source_sha256']==item['source_sha']
+                assert eighteenth['chapter']==item['chapter'] and eighteenth['bank_file']==item['bank']
+                assert eighteenth['source_render_manifest_git_blob_sha']==item['manifest']
+                assert eighteenth['printed_key_pdf_page']==item['keypage']
+                assert eighteenth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+                assert eighteenth['source_pdf_page']==114
+                assert eighteenth['verified_printed_keys']=={str(n):item['eighteenth_keys'][n-lo18] for n in range(lo18,hi18+1)}
+                assert [r['printed_question'] for r in eighteenth['published']]==item['eighteenth_published']
+                assert sorted(map(int,eighteenth['numbered_holds']))==item['eighteenth_held']
+                assert all(eighteenth['numbered_holds'].values())
+                assert set(item['eighteenth_published'])|set(map(int,eighteenth['numbered_holds']))==set(range(lo18,hi18+1))
+                eighteenth_qs=[q for q in all_qs if lo18<=q['no']<=hi18]
+                assert sha(canon(eighteenth_qs))==eighteenth['batch_questions_sha256']
+                for q,row in zip(eighteenth_qs,eighteenth['published']):
+                    n=q['no']
+                    assert q['id']==q['qKey']==row['id']==f'{item["id_prefix"]}-q{n:03}'
+                    assert q['a']==row['printed_key']==ord(item['eighteenth_keys'][n-lo18])-96
+                    assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+                    assert q['c']==item['chapter'] and q['source']=='dr-ali' and q['section']=='ex1'
+                    assert q['sourcePdf']==item['source'] and q['sourcePage']==row['pdf_page']==114
+                    assert q['sourcePages']==[114] and len(q['o'])==4 and all(q['o'])
+                    assert q['img']==([eighteenth['figure']['ref']] if n==175 else [])
+                    assert q['optionImages']==[[],[],[],[]]
+                    assert sha(q['q'].encode())==row['stem_sha256']
+                    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+                fig=eighteenth['figure']
+                assert fig['printed_question']==175 and fig['source_page']==114
+                assert fig['source_crop_xyxy']==[175,1058,1155,1093]
+                raw=(ROOT/'images'/fig['ref']).read_bytes()
+                assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==fig['sha256']
             all_holds=item['held']+item['second_held']+item['third_held']+list(map(int,fourth['numbered_holds']))
             if fifth: all_holds+=list(map(int,fifth['numbered_holds']))
             if sixth: all_holds+=list(map(int,sixth['numbered_holds']))
@@ -655,7 +695,8 @@ def main():
             if fifteenth: all_holds+=list(map(int,fifteenth['numbered_holds']))
             if sixteenth: all_holds+=list(map(int,sixteenth['numbered_holds']))
             if seventeenth: all_holds+=list(map(int,seventeenth['numbered_holds']))
-            assert sorted(all_holds+[q['no'] for q in all_qs])==list(range(1,hi17+1 if seventeenth else hi16+1 if sixteenth else hi15+1 if fifteenth else hi14+1 if fourteenth else hi13+1 if thirteenth else hi12+1 if twelfth else hi11+1 if eleventh else hi10+1 if tenth else hi9+1 if ninth else hi8+1 if eighth else hi7+1 if seventh else hi6+1 if sixth else hi5+1 if fifth else hi4+1))
+            if eighteenth: all_holds+=list(map(int,eighteenth['numbered_holds']))
+            assert sorted(all_holds+[q['no'] for q in all_qs])==list(range(1,hi18+1 if eighteenth else hi17+1 if seventeenth else hi16+1 if sixteenth else hi15+1 if fifteenth else hi14+1 if fourteenth else hi13+1 if thirteenth else hi12+1 if twelfth else hi11+1 if eleventh else hi10+1 if tenth else hi9+1 if ninth else hi8+1 if eighth else hi7+1 if seventh else hi6+1 if sixth else hi5+1 if fifth else hi4+1))
         else:
             assert sorted(item['held']+item['second_held']+item['third_held']+
                           [q['no'] for q in all_qs])==list(range(1,hi3+1))
@@ -696,15 +737,17 @@ def main():
             renders.append((sixteenth['source_pdf_page'],sixteenth['source_page_render_sha256']))
         if item['seventeenth_audit']:
             renders.append((seventeenth['source_pdf_page'],seventeenth['source_page_render_sha256']))
+        if item['eighteenth_audit']:
+            renders.append((eighteenth['source_pdf_page'],eighteenth['source_page_render_sha256']))
         for page, expected in renders:
             render = source_dir / f'pdf-page-{page:04}.jpg'
             if render.exists():
                 assert sha(render.read_bytes()) == expected
     report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-    assert '154 additional source/key/figure-reviewed cards and 12 numbered holds' in report
+    assert '160 additional source/key/figure-reviewed cards and 16 numbered holds' in report
     assert '45 source/key-reviewed cards and 27 numbered holds' in report
     assert 'not a declaration that either whole PDF is published' in report
-    print('PASS Dr. Ali two-volume starts: V1 Morphology 154+12 holds; V2 Reproduction 45+27 holds; source/key/figure SHA pinned; PDFs incomplete')
+    print('PASS Dr. Ali two-volume starts: V1 Morphology 160+16 holds; V2 Reproduction 45+27 holds; source/key/figure SHA pinned; PDFs incomplete')
 
 
 if __name__ == '__main__':
