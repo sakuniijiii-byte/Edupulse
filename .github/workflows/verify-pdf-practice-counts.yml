@@ -538,6 +538,11 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
       - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
+      - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q060-peptide-bond.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q068-triglyceride.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q070-cholesterol.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q072-phospholipid.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q039-terminal-positions.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q053-amino-acid-structures.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q020-amino-acid-structures.png
@@ -1679,6 +1684,11 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
       - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
+      - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q060-peptide-bond.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q068-triglyceride.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q070-cholesterol.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q072-phospholipid.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q039-terminal-positions.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q053-amino-acid-structures.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q020-amino-acid-structures.png
@@ -2692,7 +2702,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q57 and six holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q73 and eight holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

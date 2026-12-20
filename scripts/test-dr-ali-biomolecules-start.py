@@ -12,8 +12,8 @@ bank=json.loads((R/'data'/name).read_text())
 audit=json.loads((R/'review-data/biology-biomolecules-dr-ali-v1-q1-16.json').read_text())
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,'Biomolecules','Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 9 · source-reviewed (Q1–Q57; 6 holds excluded)'
-assert len(bank['questions'])==51
+assert bank['exerciseLabel']=='Volume 1 · Chapter 9 · source-reviewed (Q1–Q73; 8 holds excluded)'
+assert len(bank['questions'])==65
 assert audit['status']=='PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf']==source and audit['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['source_render_manifest_git_blob_shas']=={'217-232':'ab05c5aec54aedcbd0c0b072b3d38f038d1f0794','249-264':'22887a01639520ccf5ab5997f611e10b379263b5'}
@@ -133,7 +133,48 @@ for q,row in zip(cards,third['published']):
 for page,digest in third['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-217-232/pdf-page-{int(page):04}.jpg'
     if image.exists(): assert sha(image.read_bytes())==digest
-assert {q['no'] for q in bank['questions']} | {1,11,33,45,50,57}==set(range(1,58))
+assert {q['no'] for q in bank['questions'] if q['no']<=57} | {1,11,33,45,50,57}==set(range(1,58))
+# Q58–Q73 lipid and protein structures: four inspected retained source crops.
+fourth=json.loads((R/'review-data/biology-biomolecules-dr-ali-v1-q58-73.json').read_text())
+keys4=dict(zip(range(58,74),'cbbdbdcbbbcacadc'))
+assert len(keys4)==16 and keys4[58]=='c' and keys4[73]=='c'
+assert fourth['status']==audit['status'] and fourth['source_pdf']==source and fourth['source_sha256']==audit['source_sha256']
+assert fourth['source_render_manifest_git_blob_shas']==audit['source_render_manifest_git_blob_shas']
+assert fourth['chapter']==bank['chapter'] and fourth['bank_file']==name
+assert fourth['source_question_span']==[58,73] and fourth['source_pdf_pages']==[223,224]
+assert fourth['source_page_render_sha256']=={'223':'5225f249b7051dad936ba072613300cfa55efc78805e040d05ea7fd556272d41','224':'7b6e766d8011253bcc048fd109ecf5795909397ee2e0a74ef9de619f47d1beee'}
+assert fourth['printed_key_pdf_page']==249 and fourth['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert fourth['verified_printed_keys']=={str(n):keys4[n] for n in range(58,74)}
+assert list(fourth['numbered_holds'])==['58','59']
+assert sha(canon(fourth['numbered_holds']))=='2e42423b40567579942fdb34a194e817d97e65bcb3d977da79e27581aae2b377'
+for n in (58,59):
+    h=fourth['numbered_holds'][str(n)]
+    assert h['printed_key']==keys4[n] and h['reason'] and h['source_pdf_pages']==[223]
+refs4={60:'pdf-figures/biology-biomolecules-dr-ali-v1-q060-peptide-bond.png',68:'pdf-figures/biology-biomolecules-dr-ali-v1-q068-triglyceride.png',70:'pdf-figures/biology-biomolecules-dr-ali-v1-q070-cholesterol.png',72:'pdf-figures/biology-biomolecules-dr-ali-v1-q072-phospholipid.png'}
+expected4={refs4[60]:'dfdb2007f8be15f68e479ff92d51cf0a9269f4d4827470ed535e4475e4792f20',refs4[68]:'272ce5de4a35a03d12868b528a259cf792e595e7c620da6018c437ee0adfa2a6',refs4[70]:'25911ed2128c50a714a6355dab1bdfb5c82e1b994eb538589ce07f74ca632611',refs4[72]:'9e0499cd63c9c9a58d58c85474ff913445a4b64663227b0bd193e4f7b05f6c6a'}
+assert fourth['figures']==expected4
+for ref,digest in expected4.items():
+    raw=(R/'images'/ref).read_bytes()
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==digest
+cards=[q for q in bank['questions'] if 58<=q['no']<=73]
+assert [q['no'] for q in cards]==[n for n in range(58,74) if n not in (58,59)]
+assert fourth['batch_questions_sha256']==sha(canon(cards))=='f8686c7b4420ef4318a037f63efc6aafee8eb9019d3acb8a45ffd8e34097f9d3'
+assert [row['printed_question'] for row in fourth['published']]==[q['no'] for q in cards]
+for q,row in zip(cards,fourth['published']):
+    n=q['no'];page=223 if n<=67 else 224;pages=[223,224] if n==67 else [page];imgs=[refs4[n]] if n in refs4 else []
+    assert q['id']==q['qKey']==row['id']==f'biomolecules-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==ord(keys4[n])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==pages
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==bank['chapter'] and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==imgs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for page,digest in fourth['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-217-232/pdf-page-{int(page):04}.jpg'
+    if image.exists(): assert sha(image.read_bytes())==digest
+assert {q['no'] for q in bank['questions']} | {1,11,33,45,50,57,58,59}==set(range(1,74))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==230
-print('PASS Volume 1 Biomolecules Q1–Q57: 51 cards, six holds; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==244
+print('PASS Volume 1 Biomolecules Q1–Q73: 65 cards, eight holds; chapter and PDF incomplete')
