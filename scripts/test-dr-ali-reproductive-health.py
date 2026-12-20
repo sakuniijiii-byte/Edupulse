@@ -11,10 +11,10 @@ name = 'biology-reproductive-health-dr-ali-ex1.json'
 bank = json.loads((ROOT / 'data' / name).read_text())
 questions = bank['questions']
 by_no = {q['no']: q for q in questions}
-assert len(questions) == len(by_no) == 64
+assert len(questions) == len(by_no) == 63
 assert list(by_no) == sorted(by_no)
 assert bank['chapter'] == 'Reproductive Health' and bank['sourceId'] == 'dr-ali'
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 4 · source-reviewed (Q1–Q90; 26 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 4 · source-reviewed (Q1–Q90; 27 holds excluded)'
 source = 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 source_sha = '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 manifest = '03583c819afa67bc9541e6ad61ff1ac7dd3c3b10'
@@ -42,7 +42,7 @@ specs = [
     ('1-17', 1, 17, 'ccdadcbbbcdacacbb', [1,2,3,4,6,9], '13a940aef83ff75bd9dbe63462f0f34051f424800e303cfb05083c3d5bf4f911'),
     ('18-37', 18, 37, 'ccccdbacaacdbbaacaab', [24,29,36,37], '4acde4d7ff1de149de5582c3fd87ee406e34068b73a5af8309940e10bbaf0190'),
     ('38-54', 38, 54, 'bcdbabbaccbbadccd', [42,44], '4a1dc23a800e761791220347fc0f7f5d72232d7bd31d540c43857cc6aed09017'),
-    ('55-73', 55, 73, 'ddcdcdbdaacacdcbbcd', [58,63,64,66,67,68,69,72,73], 'c75a101acd733a44a3fe13e29a0cc01631ac21ab67d94a10031c3f6ab9cb153c'),
+    ('55-73', 55, 73, 'ddcdcdbdaacacdcbbcd', [58,63,64,66,67,68,69,70,72,73], '482fe854c7022e5755f876c81e6016029069e8f90ca0c3d3b4a79ae9b1ec9021'),
     ('74-90', 74, 90, 'dcbbcbdccaaddabcd', [74,80,83,84,89], '23dd8f7bf3acf6bd4403e91200015e09642ac8e5298ff36d8eef9e9322b49cce'),
 ]
 seen = set()
@@ -94,13 +94,13 @@ for suffix, first, last, key_letters, holds, digest in specs:
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == figure['sha256']
         assert figure['source_crop_xyxy'] and ref.startswith('pdf-figures/biology-reproductive-health-dr-ali-v2-')
 assert seen == set(range(1,91))
-assert len(held) == 26 and set(by_no) == seen - held
+assert len(held) == 27 and set(by_no) == seen - held
 key_render = ROOT / 'source-pdfs/dr-ali-review/volume-2-review-62-77/pdf-page-0073.jpg'
 if key_render.exists():
     assert sha(key_render.read_bytes()) == key_sha
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Reproductive Health'] == 155
+assert catalog['chapterCounts']['Biology|Reproductive Health'] == 154
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 4 Reproductive Health Q1–Q90: 64' in report
-print('PASS Dr. Ali Reproductive Health Q1–Q90: 64 source-reviewed cards, 26 numbered holds; held cells excluded')
+assert 'Chapter 4 Reproductive Health Q1–Q90: 63' in report
+print('PASS Dr. Ali Reproductive Health Q1–Q90: 63 source-reviewed cards, 27 numbered holds; held cells excluded')

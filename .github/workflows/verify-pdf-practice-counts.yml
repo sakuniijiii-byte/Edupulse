@@ -528,6 +528,12 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q75-81.json
       - review-data/biology-inheritance-dr-ali-v2-q82-93.json
       - review-data/biology-inheritance-dr-ali-v2-q94-102.json
+      - review-data/biology-inheritance-dr-ali-v2-q103-112.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q104-sickle-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q105-sex-chromosomes.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q106-autosomes.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q108-dominant-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q112-dominant-family.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q095-abo-table.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q097-polydactyly-family.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q100-earlobes-family.png
@@ -1297,6 +1303,12 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q75-81.json
       - review-data/biology-inheritance-dr-ali-v2-q82-93.json
       - review-data/biology-inheritance-dr-ali-v2-q94-102.json
+      - review-data/biology-inheritance-dr-ali-v2-q103-112.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q104-sickle-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q105-sex-chromosomes.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q106-autosomes.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q108-dominant-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q112-dominant-family.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q095-abo-table.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q097-polydactyly-family.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q100-earlobes-family.png
@@ -1552,7 +1564,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q102 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q112 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py

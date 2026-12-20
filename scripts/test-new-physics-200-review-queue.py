@@ -54,8 +54,8 @@ def main():
                             ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
                             ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
                             ('biology-human-reproduction-dr-ali-ex1.json',172,'Biology|Human Reproduction'),
-                            ('biology-reproductive-health-dr-ali-ex1.json',64,'Biology|Reproductive Health'),
-                            ('biology-principles-of-inheritance-and-variation-dr-ali-ex1.json',81,'Biology|Principles of Inheritance and Variation')]:
+                            ('biology-reproductive-health-dr-ali-ex1.json',63,'Biology|Reproductive Health'),
+                            ('biology-principles-of-inheritance-and-variation-dr-ali-ex1.json',89,'Biology|Principles of Inheritance and Variation')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
