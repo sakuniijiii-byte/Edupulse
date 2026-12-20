@@ -529,6 +529,9 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q82-93.json
       - review-data/biology-inheritance-dr-ali-v2-q94-102.json
       - review-data/biology-inheritance-dr-ali-v2-q103-112.json
+      - review-data/biology-inheritance-dr-ali-v2-q113-124.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q114-myotonic-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q119-x-linked-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q104-sickle-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q105-sex-chromosomes.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q106-autosomes.png
@@ -1304,6 +1307,9 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q82-93.json
       - review-data/biology-inheritance-dr-ali-v2-q94-102.json
       - review-data/biology-inheritance-dr-ali-v2-q103-112.json
+      - review-data/biology-inheritance-dr-ali-v2-q113-124.json
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q114-myotonic-pedigree.png
+      - images/pdf-figures/biology-inheritance-dr-ali-v2-q119-x-linked-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q104-sickle-pedigree.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q105-sex-chromosomes.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q106-autosomes.png
@@ -1564,7 +1570,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q112 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q124 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
