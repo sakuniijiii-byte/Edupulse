@@ -2578,7 +2578,7 @@ jobs:
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Guard Dr. Ali Volume 1 Structural Organisation in Animals source start
         run: python3 scripts/test-dr-ali-structural-start.py
-      - name: Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q19 and three holds
+      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q30 and four holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
