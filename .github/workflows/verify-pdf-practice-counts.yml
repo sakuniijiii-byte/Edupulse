@@ -516,6 +516,17 @@ on:
       - review-data/biology-reproduction-dr-ali-v2-q54-67.json
       - review-data/biology-reproduction-dr-ali-v2-q68-72.json
       - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
+      - data/biology-human-reproduction-dr-ali-ex1.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q1-12.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q13-18.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q014-female-tract.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q015-female-system.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q016-mammary-gland.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q017-menstrual-cycle.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q018-testis-section.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q009-male-system.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q011-testosterone-feedback.png
+      - scripts/test-dr-ali-human-reproduction-start.py
       - review-data/biology-sexual-reproduction-dr-ali-v2-q1-6.json
       - review-data/biology-sexual-reproduction-dr-ali-v2-q7-12.json
       - review-data/biology-sexual-reproduction-dr-ali-v2-q13-19.json
@@ -1213,6 +1224,17 @@ on:
       - review-data/biology-reproduction-dr-ali-v2-q54-67.json
       - review-data/biology-reproduction-dr-ali-v2-q68-72.json
       - data/biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json
+      - data/biology-human-reproduction-dr-ali-ex1.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q1-12.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q13-18.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q014-female-tract.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q015-female-system.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q016-mammary-gland.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q017-menstrual-cycle.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q018-testis-section.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q009-male-system.png
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q011-testosterone-feedback.png
+      - scripts/test-dr-ali-human-reproduction-start.py
       - review-data/biology-sexual-reproduction-dr-ali-v2-q1-6.json
       - review-data/biology-sexual-reproduction-dr-ali-v2-q7-12.json
       - review-data/biology-sexual-reproduction-dr-ali-v2-q13-19.json
@@ -1408,6 +1430,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start
+        run: python3 scripts/test-dr-ali-human-reproduction-start.py
       - name: Verify Dr. Ali Volume 2 Sexual Reproduction starting cards and source figure
         run: python3 scripts/test-dr-ali-sexual-reproduction-start.py
       - name: Verify catalog matches the published banks
