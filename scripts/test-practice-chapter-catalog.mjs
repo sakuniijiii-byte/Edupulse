@@ -52,7 +52,7 @@ assert.equal(catalog.files.filter(name => name === 'biology-biotechnology-princi
 assert.equal(catalog.files.filter(name => name === 'biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-human-health-and-disease-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.files.filter(name => name === 'biology-evolution-dr-ali-ex1.json').length, 1);
-assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 244);
+assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 257);
 assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 216);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 289);
 assert.equal(catalog.files.filter(name => name === 'biology-ecosystem-dr-ali-ex1.json').length, 1);

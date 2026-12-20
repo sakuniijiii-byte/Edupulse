@@ -539,6 +539,14 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
       - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
+      - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q074-lecithin.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q076-lipid-options.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q079-bases.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q080-nucleotide-options.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q081-adenosine.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q084-phosphate-ester.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q086-base-nucleoside-nucleotide.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q060-peptide-bond.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q068-triglyceride.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q070-cholesterol.png
@@ -1685,6 +1693,14 @@ on:
       - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
       - review-data/biology-biomolecules-dr-ali-v1-q38-57.json
       - review-data/biology-biomolecules-dr-ali-v1-q58-73.json
+      - review-data/biology-biomolecules-dr-ali-v1-q74-86.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q074-lecithin.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q076-lipid-options.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q079-bases.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q080-nucleotide-options.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q081-adenosine.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q084-phosphate-ester.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q086-base-nucleoside-nucleotide.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q060-peptide-bond.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q068-triglyceride.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q070-cholesterol.png
@@ -2702,7 +2718,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q73 and eight holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q86 and eight holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
