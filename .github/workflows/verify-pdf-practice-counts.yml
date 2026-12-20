@@ -628,6 +628,10 @@ on:
       - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
       - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
       - review-data/biology-biodiversity-dr-ali-v2-q26-40.json
+      - review-data/biology-biodiversity-dr-ali-v2-q41-63.json
+      - images/pdf-figures/biology-biodiversity-dr-ali-v2-q041-diversity-types.png
+      - review-data/biology-biodiversity-dr-ali-v2-q64-80.json
+      - images/pdf-figures/biology-biodiversity-dr-ali-v2-q073-conservation-flowchart.png
       - images/pdf-figures/biology-biodiversity-dr-ali-v2-q035-species-area-graph.png
       - images/pdf-figures/biology-biodiversity-dr-ali-v2-q037-gradient-arrows.png
       - scripts/test-dr-ali-biodiversity-start.py
@@ -1595,6 +1599,10 @@ on:
       - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
       - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
       - review-data/biology-biodiversity-dr-ali-v2-q26-40.json
+      - review-data/biology-biodiversity-dr-ali-v2-q41-63.json
+      - images/pdf-figures/biology-biodiversity-dr-ali-v2-q041-diversity-types.png
+      - review-data/biology-biodiversity-dr-ali-v2-q64-80.json
+      - images/pdf-figures/biology-biodiversity-dr-ali-v2-q073-conservation-flowchart.png
       - images/pdf-figures/biology-biodiversity-dr-ali-v2-q035-species-area-graph.png
       - images/pdf-figures/biology-biodiversity-dr-ali-v2-q037-gradient-arrows.png
       - scripts/test-dr-ali-biodiversity-start.py
@@ -1966,7 +1974,7 @@ jobs:
         run: python3 scripts/test-dr-ali-organisms-start.py
       - name: Guard Dr. Ali Ecosystem reviewed start
         run: python3 scripts/test-dr-ali-ecosystem-start.py
-      - name: Guard Dr. Ali Biodiversity Q1–Q40, figures and numbered holds
+      - name: Guard Dr. Ali Biodiversity Q1–Q80, figures and numbered holds
         run: python3 scripts/test-dr-ali-biodiversity-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
