@@ -37,7 +37,7 @@ spans = [
 ]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Strategies for Enhancement in Food Production'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 9 · source-reviewed (Q1–Q109; 90 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 9 · source-number-reviewed (Q1–Q220; 201 holds excluded; no printed key after Q109)'
 questions = bank['questions']
 assert len(questions) == 19 and len({q['id'] for q in questions}) == 19
 holds = set()
@@ -73,9 +73,30 @@ for first, last, pages, grid, held, digest in spans:
     for page in pages:
         render=R/f'source-pdfs/dr-ali-review/volume-2-review-200-215/pdf-page-{page:04}.jpg'
         if render.exists():assert sha(render.read_bytes()) == page_hashes[str(page)]
-assert holds == set(range(1,110)) - {q['no'] for q in questions} and len(holds) == 90
+missing = json.loads((R/'review-data/biology-strategies-for-food-production-dr-ali-v2-q110-220-unkeyed.json').read_text())
+assert missing['status'] == 'SOURCE NUMBERING REVIEWED / NO PRINTED KEY FOR Q110–Q220 / NO CARDS PUBLISHED / PRODUCTION UNVERIFIED'
+assert (missing['source_pdf'],missing['source_sha256'],missing['source_render_manifest_git_blob_shas']) == (source,source_hash,{'200-215':source_blob,'216-218':key_blob})
+assert missing['source_question_span'] == [110,220] and missing['source_pdf_pages'] == list(range(207,218))
+assert missing['printed_key_pdf_page'] == 217 and missing['printed_key_render_sha256'] == key_hash
+assert missing['last_printed_key_question'] == 109 and missing['verified_printed_keys'] == {} and missing['published'] == [] and missing['bank_file'] == name
+unkeyed_ranges = {207:(110,110),208:(111,117),209:(118,132),210:(133,143),211:(144,160),212:(161,167),213:(168,174),214:(175,182),215:(183,191),216:(192,206),217:(207,220)}
+assert missing['source_page_question_ranges'] == {str(page):list(pair) for page,pair in unkeyed_ranges.items()}
+missing_hashes = {207:'e8e73b4f404a50e6a3c367c828188912f814f6b006559989d6e87a317ecce730',208:'902d17b3d92c21c86dde3d50afc78f5d2058509750382e52fc9e3b71b34a7227',209:'35f55d8dc73dbfbf5faea9607fa3cca15d660f3b1328ea82a03b9b5f5ce3fbad',210:'31baedc6042f1206fa78db9ebe0d0404b657f1f895ba91521c80f44ae7815329',211:'c274faeb579f84c266caceb41f53dcb8276bf74790c93df46252b034e9893f34',212:'4fe039afad30fd07bcb078c29fde6b57e46148ffd8185f9d4d57d176071120b7',213:'affca2a29e36a81f0fbbe9f8f49ca83e4ff7e092e9ef2aa43def404a64542d2f',214:'b39ad0084e8ee18b74ee7ce97d02fee232fa5f69bed2bf8a815ffe40cb2e86db',215:'560654cde80c721ec5ec6c45fba731368462fa3096fa3729a0fd325394d9e0c1',216:'7eadc7c5aae0e9c2130a66832890826b0e79eec4348af5884330d487f69d20cc',217:key_hash}
+assert missing['source_page_render_sha256'] == {str(page):digest for page,digest in missing_hashes.items()}
+for page,digest in missing_hashes.items():
+    folder = 'volume-2-review-200-215' if page<=215 else 'volume-2-review-216-218'
+    render = R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
+    if render.exists():assert sha(render.read_bytes())==digest
+assert sha(canon(missing['numbered_holds'])) == '8d18f740c877c8ba3a6766076148bf43d08fb84f322fec6338cb87715cbdf5d2'
+assert list(missing['numbered_holds']) == list(map(str,range(110,221)))
+for page,(first,last) in unkeyed_ranges.items():
+    for n in range(first,last+1):
+        row=missing['numbered_holds'][str(n)]
+        assert row['source_page']==page and f'Q{n}' in row['reason'] and f'p.{page}' in row['reason'] and 'no key' in row['reason']
+holds.update(range(110,221))
+assert holds == set(range(1,221)) - {q['no'] for q in questions} and len(holds) == 201
 key_render=R/'source-pdfs/dr-ali-review/volume-2-review-216-218/pdf-page-0217.jpg'
 if key_render.exists():assert sha(key_render.read_bytes()) == key_hash
 index=json.loads((R/'data/practice-bank-index.json').read_text())
 assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==19
-print('PASS Dr. Ali food production Q1–Q109: 19 source/key-reviewed cards, 90 individually numbered holds; later questions unreviewed')
+print('PASS Dr. Ali food production Q1–Q220: 19 source/key-reviewed cards, 201 individually numbered holds; Q110–Q220 lack printed keys and are unscored; chapter numbering reviewed')
