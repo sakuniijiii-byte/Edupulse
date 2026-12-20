@@ -543,6 +543,9 @@ on:
       - review-data/biology-mineral-nutrition-dr-ali-v1-q77-104.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q105-132.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q133-148.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q149-166.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q160-nodule.png
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q161-nitrogenase.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q133-nitrogen-cycle.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q137-hydroponics.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q138-pump.png
@@ -1819,6 +1822,9 @@ on:
       - review-data/biology-mineral-nutrition-dr-ali-v1-q77-104.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q105-132.json
       - review-data/biology-mineral-nutrition-dr-ali-v1-q133-148.json
+      - review-data/biology-mineral-nutrition-dr-ali-v1-q149-166.json
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q160-nodule.png
+      - images/pdf-figures/biology-mineral-dr-ali-v1-q161-nitrogenase.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q133-nitrogen-cycle.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q137-hydroponics.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q138-pump.png
@@ -2968,7 +2974,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q264 and fifty-one holds"
         run: python3 scripts/test-dr-ali-transport-start.py
-      - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q148 and twenty-seven holds"
+      - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q166 and thirty holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
