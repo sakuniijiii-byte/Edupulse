@@ -16,7 +16,7 @@ ledger = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q1-13.json').rea
 assert bank['subject'] == 'Biology' and bank['chapter'] == ledger['chapter'] == 'Morphology and Anatomy of Flowering Plants'
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b'
 assert bank['sourcePdf'] == ledger['source_pdf'] == source
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q133; 15 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q162; 21 holds excluded)'
 assert ledger['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert ledger['bank_file'] == name and ledger['source_question_span'] == [1, 13]
 assert ledger['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
@@ -26,7 +26,7 @@ assert ledger['printed_key_pdf_page'] == 146 and ledger['printed_key_render_sha2
 assert ledger['verified_printed_keys'] == {str(n): keys[n-1] for n in range(1, 14)}
 assert sha(canon(ledger['numbered_holds'])) == '2d669faa0ab5aa425e58e9f7f60b6ebbe4e3ac35887cf3433b6c8f2047db93b6'
 assert list(ledger['numbered_holds']) == ['2']
-assert len(bank['questions']) == 118
+assert len(bank['questions']) == 141
 qs = bank['questions'][:12]
 assert len(qs) == 12 and [q['no'] for q in qs] == [n for n in range(1, 14) if n != 2]
 assert ledger['batch_questions_sha256'] == sha(canon(qs)) == 'c9e6369b2b0409ff32287faad0ee49cae6807bd80b98ccc9bfe29473a565dff2'
@@ -293,6 +293,97 @@ for label, lo, hi, keys, digest, hold_digest, held, pages, page_digests in [
     for page, expected in page_digests.items():
         render = R / f'source-pdfs/dr-ali-review/volume-1-review-121-136/pdf-page-{int(page):04}.jpg'
         if render.exists(): assert sha(render.read_bytes()) == expected
+ninth = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q134-149.json').read_text())
+assert ninth['status'] == ledger['status'] and ninth['source_pdf'] == source
+assert ninth['chapter'] == bank['chapter'] and ninth['bank_file'] == name
+assert ninth['source_sha256'] == ledger['source_sha256']
+assert ninth['source_render_manifest_git_blob_shas'] == ledger['source_render_manifest_git_blob_shas']
+assert ninth['source_question_span'] == [134, 149] and ninth['source_pdf_pages'] == [131, 132, 133, 134]
+assert ninth['source_page_render_sha256'] == {'131': '5a00325cbe6fde7bb9d685ee829cb3b99975852f9a1c4d544b21fb03e20a9c0e', '132': '719260d9f38643e6c171f0452215224fc63724864f710d0982d2d80baccc3b88', '133': '0b65f55e85153b1618424e13459c0a6e6dc0b1c85be8ba4feda4c7f035d40fba', '134': 'eb01ca199d2dcf62dac647cc1ef4d76111e759a433d0f655e6b5b508ec8106f0'}
+assert ninth['printed_key_pdf_page'] == 146 and ninth['printed_key_render_sha256'] == ledger['printed_key_render_sha256']
+ninth_keys = 'dabacbbaccacabbd'
+assert ninth['verified_printed_keys'] == {str(n): ninth_keys[n-134] for n in range(134, 150)}
+assert sha(canon(ninth['numbered_holds'])) == 'bf9b7762fba1d5a58cee0cc2afcfdfaca466f09f167b485a694d9e79e3ca2c9d'
+assert {int(n) for n in ninth['numbered_holds']} == {142, 146}
+for n, hold in ninth['numbered_holds'].items():
+    assert hold['printed_key'] == ninth_keys[int(n)-134] and hold['reason'] and hold['source_pdf_pages']
+figure_shas = {
+    'q144-monocot-stem-bundle': '508b1d55b9339766e971fd31f078188996f6399a20b31ef3d51c457488ae0ccf',
+    'q145-root-apex': '69ac2fd0ce0053e656733946c64c72c2775804127cef62538f9af7508b5a5b92',
+    'q147-dicot-stem': '7e890cf67495f469a748388d61b2c64dd915f88b020cdf7760a125940a83fc66',
+    'q148-dicot-leaf': 'b4bb8b9b7201dc01e82fe5c2912e2895dbe014208e77a8cdfbf41259d4cabb03',
+    'q149-dicot-root': '5784abcd834f2cd93ab88c2f5da6d2261f058c50597e8476b5832340b85b5be0',
+}
+assert ninth['figures'] == {f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png': digest for tag, digest in figure_shas.items()}
+for ref, digest in ninth['figures'].items():
+    blob = (R / 'images' / ref).read_bytes()
+    assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob) == digest
+ninth_cards = bank['questions'][118:132]
+assert [q['no'] for q in ninth_cards] == [n for n in range(134, 150) if n not in (142, 146)]
+assert ninth['batch_questions_sha256'] == sha(canon(ninth_cards)) == '75de3feceac44ed6e49d9eac556f27d4f7fff320ddd7471b4670bedaa95cbf03'
+assert [row['printed_question'] for row in ninth['published']] == [q['no'] for q in ninth_cards]
+for q, row in zip(ninth_cards, ninth['published']):
+    n = q['no']; page = 132 if n <= 144 else 133 if n <= 147 else 134
+    pages = [131, 132] if n == 134 else [133, 134] if n == 147 else [page]
+    refs = [f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png' for tag in figure_shas if tag.startswith(f'q{n:03}-')]
+    assert q['id'] == q['qKey'] == row['id'] == f'anatomy-dr-ali-v1-q{n:03}'
+    assert q['a'] == row['printed_key'] == ord(ninth_keys[n-134])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == page and q['sourcePages'] == row['pdf_pages'] == pages
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['sourcePdf'] == source
+    assert q['c'] == bank['chapter'] and q['topic'] == 'Anatomy of Flowering Plants'
+    assert q['lockOrder'] is True and q['img'] == row['figure_refs'] == refs and q['optionImages'] == [[], [], [], []]
+    assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for page, expected in ninth['source_page_render_sha256'].items():
+    render = R / f'source-pdfs/dr-ali-review/volume-1-review-121-136/pdf-page-{int(page):04}.jpg'
+    if render.exists(): assert sha(render.read_bytes()) == expected
+tenth = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q150-162.json').read_text())
+assert tenth['status'] == ledger['status'] and tenth['source_pdf'] == source
+assert tenth['chapter'] == bank['chapter'] and tenth['bank_file'] == name
+assert tenth['source_sha256'] == ledger['source_sha256']
+assert tenth['source_render_manifest_git_blob_shas'] == ledger['source_render_manifest_git_blob_shas']
+assert tenth['source_question_span'] == [150, 162] and tenth['source_pdf_pages'] == [135, 136, 137]
+assert tenth['source_page_render_sha256'] == {'135': 'e2689c03e7b82b2fb495258b1bd7710099669ea8fa6095abab48ec4221275541', '136': '31416b86ca1b1382445b6872d2f1627b03213aac0b7d78acd3fb8918daaa28a5', '137': 'a606d375bf100590d1dc532002e9da19ec3561d4c3db924f823ed6f7f245da48'}
+assert tenth['printed_key_pdf_page'] == 146 and tenth['printed_key_render_sha256'] == ledger['printed_key_render_sha256']
+tenth_keys = 'aaaaaaadadcad'
+assert tenth['verified_printed_keys'] == {str(n): tenth_keys[n-150] for n in range(150, 163)}
+assert sha(canon(tenth['numbered_holds'])) == '8911e2b7f846cda51867413f975abcb30181a1e61efccc40d9bb0402fa999a25'
+assert {int(n) for n in tenth['numbered_holds']} == {151, 154, 155, 159}
+for n, hold in tenth['numbered_holds'].items():
+    assert hold['printed_key'] == tenth_keys[int(n)-150] and hold['reason'] and hold['source_pdf_pages']
+tenth_figure_shas = {
+    'q150-monocot-stem': 'c05758d512342e7a3f3441b8d3c9f28c8522c4f3abbb835648a56b6f6f1e8d07',
+    'q152-shoot-apex': '1451e7fcd03e026dca148b7b4a72aeeab786d0052da0f754d4d8f528904b2f76',
+    'q153-simple-tissues': '0602b33204773c67dcb71caab949796d9d34d7fc3e195e6d359fe91f35da1021',
+    'q156-dicot-secondary-growth': 'a8a00c0d22b524bdc65ac657f9f00725a28f0ed6d13ba84ccd3f5bbc0ed921c8',
+    'q157-lenticel': '5bfce2e7fc2d8feddecf512130b0d9a0fe6add675ee1e11bdf36516c657c81ae',
+    'q158-old-dicot-root': '73ecc61d8f755f84368fbb36a9b0e27da0bb203e443b09d9a4c5019a94ec7e4a',
+}
+assert tenth['figures'] == {f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png': digest for tag, digest in tenth_figure_shas.items()}
+for ref, digest in tenth['figures'].items():
+    blob = (R / 'images' / ref).read_bytes()
+    assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob) == digest
+tenth_cards = bank['questions'][132:]
+assert [q['no'] for q in tenth_cards] == [n for n in range(150, 163) if n not in (151, 154, 155, 159)]
+assert tenth['batch_questions_sha256'] == sha(canon(tenth_cards)) == '857312bc4bcec7de317ffd3d506fafc4681d0632fbbaabb5a18c6e815499c7f4'
+assert [row['printed_question'] for row in tenth['published']] == [q['no'] for q in tenth_cards]
+for q, row in zip(tenth_cards, tenth['published']):
+    n = q['no']; page = 135 if n <= 152 else 136 if n <= 156 else 137
+    refs = [f'pdf-figures/biology-anatomy-dr-ali-v1-{tag}.png' for tag in tenth_figure_shas if tag.startswith(f'q{n:03}-')]
+    assert q['id'] == q['qKey'] == row['id'] == f'anatomy-dr-ali-v1-q{n:03}'
+    assert q['a'] == row['printed_key'] == ord(tenth_keys[n-150])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == page and q['sourcePages'] == row['pdf_pages'] == [page]
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['sourcePdf'] == source
+    assert q['c'] == bank['chapter'] and q['topic'] == 'Anatomy of Flowering Plants'
+    assert q['lockOrder'] is True and q['img'] == row['figure_refs'] == refs and q['optionImages'] == [[], [], [], []]
+    assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for page, expected in tenth['source_page_render_sha256'].items():
+    folder = 'volume-1-review-121-136' if int(page) <= 136 else 'volume-1-review-137-152'
+    render = R / f'source-pdfs/dr-ali-review/{folder}/pdf-page-{int(page):04}.jpg'
+    if render.exists(): assert sha(render.read_bytes()) == expected
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 547
-print('PASS Volume 1 Anatomy Q1–Q133: 118 cards, 15 holds, two figures, source pp.121–131 and printed key p.146')
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 570
+print('PASS Volume 1 Anatomy Q1–Q162: 141 cards, 21 holds, thirteen figures, source pp.121–137 and printed key p.146')

@@ -481,6 +481,19 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q98-110.json
       - review-data/biology-anatomy-dr-ali-v1-q111-119.json
       - review-data/biology-anatomy-dr-ali-v1-q120-133.json
+      - review-data/biology-anatomy-dr-ali-v1-q134-149.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q144-monocot-stem-bundle.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q145-root-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q147-dicot-stem.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q148-dicot-leaf.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q149-dicot-root.png
+      - review-data/biology-anatomy-dr-ali-v1-q150-162.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q150-monocot-stem.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q152-shoot-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q153-simple-tissues.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q156-dicot-secondary-growth.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q157-lenticel.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q158-old-dicot-root.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -1481,6 +1494,19 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q98-110.json
       - review-data/biology-anatomy-dr-ali-v1-q111-119.json
       - review-data/biology-anatomy-dr-ali-v1-q120-133.json
+      - review-data/biology-anatomy-dr-ali-v1-q134-149.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q144-monocot-stem-bundle.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q145-root-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q147-dicot-stem.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q148-dicot-leaf.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q149-dicot-root.png
+      - review-data/biology-anatomy-dr-ali-v1-q150-162.json
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q150-monocot-stem.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q152-shoot-apex.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q153-simple-tissues.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q156-dicot-secondary-growth.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q157-lenticel.png
+      - images/pdf-figures/biology-anatomy-dr-ali-v1-q158-old-dicot-root.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -2404,7 +2430,7 @@ jobs:
         run: python3 scripts/test-dr-ali-animal-kingdom-partial-published.py
       - name: Guard the first verified chapter cells from both Dr. Ali PDFs
         run: python3 scripts/test-dr-ali-two-volume-start.py
-      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q133, figures and fifteen holds
+      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q162, figures and twenty-one holds
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
