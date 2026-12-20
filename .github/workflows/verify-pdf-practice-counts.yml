@@ -545,6 +545,16 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q31-47.json
       - review-data/biology-molecular-basis-dr-ali-v2-q48-65.json
       - review-data/biology-molecular-basis-dr-ali-v2-q66-80.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q81-95.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q96-112.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q113-131.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q132-139.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q121-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q127-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q132-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q097-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q103-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q112-match-table.png
       - scripts/test-dr-ali-molecular-start.py
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q241-consanguinity.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q226-abo-pie.png
@@ -1345,6 +1355,16 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q31-47.json
       - review-data/biology-molecular-basis-dr-ali-v2-q48-65.json
       - review-data/biology-molecular-basis-dr-ali-v2-q66-80.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q81-95.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q96-112.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q113-131.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q132-139.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q121-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q127-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q132-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q097-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q103-match-table.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q112-match-table.png
       - scripts/test-dr-ali-molecular-start.py
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q241-consanguinity.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q226-abo-pie.png
@@ -1616,7 +1636,7 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q286 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
-      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q80 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q139 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py

@@ -17,7 +17,7 @@ key_sha = '13c74953b846eaf0dfc747838abc9ecb3c5725956e859abc9b9b19d2d083b2fd'
 keys = dict(zip(map(str, range(1, 14)), 'ccbaddddbacba'))
 assert len(keys) == 13
 assert bank['sourceId'] == 'dr-ali' and bank['chapter'] == 'Molecular Basis of Inheritance'
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 6 · source-reviewed (Q1–Q80; 19 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 6 · source-reviewed (Q1–Q139; 33 holds excluded)'
 assert bank['sourcePdf'] == audit['source_pdf'] == source and audit['source_sha256'] == source_sha
 assert audit['source_render_manifest_git_blob_sha'] == '5998891ae56382ce84f6d666497fbf1a73c4c326'
 assert audit['key_render_manifest_git_blob_sha'] == 'ea0b92c7d69292f4803707e1fc9b13453d682260'
@@ -29,7 +29,7 @@ assert audit['verified_printed_keys'] == keys
 assert list(audit['numbered_holds']) == ['1', '6', '11'] and all(audit['numbered_holds'].values())
 assert audit['figures'] == {}
 questions = bank['questions']
-assert [q['no'] for q in questions] == [n for n in range(1, 81) if n not in (1, 6, 11, 17, 27, 28, 29, 30, 33, 34, 44, 46, 50, 56, 57, 61, 64, 66, 69)]
+assert [q['no'] for q in questions] == [n for n in range(1, 140) if n not in (1, 6, 11, 17, 27, 28, 29, 30, 33, 34, 44, 46, 50, 56, 57, 61, 64, 66, 69, 89, 99, 100, 105, 107, 114, 116, 117, 120, 128, 129, 133, 134, 138)]
 assert sha(canon([q for q in questions if q['no'] <= 13])) == audit['batch_questions_sha256'] == '2e5f8bdc8b22365bc2cae53e50f89d17afaac633069b473e0c20bb4d3b1f871e'
 first_batch = [q for q in questions if q['no'] <= 13]
 assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in first_batch]
@@ -166,9 +166,86 @@ for q,row in zip(fifth_batch,audit5['published']):
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 render113=ROOT/'source-pdfs/dr-ali-review/volume-2-review-110-125/pdf-page-0113.jpg'
 if render113.exists(): assert sha(render113.read_bytes())==audit5['source_page_render_sha256']['113']
+# Source-checked printed cells on pp.114–116, including original matching tables.
+for first, last, pages, key_string, held, digest, page_hashes, expected_figures in [
+    (81, 95, (114,), 'dabadbbdbbbcbcc', (89,), '4bfd5e9276e721dbc92d72d5510497e8d8d3fec142f76d338f0434215e8a2cbb', {'114': 'cfee7600596ac822981f125c23d784975694e8b1e567ec114b7bde906dd15d33'}, {}),
+    (96, 112, (115,116), 'caccadcbdcdcddcac', (99,100,105,107), '6143249131b0a30036453a9cca07537e307ca01ddd054486600eeff183ca4292', {'115': '9a8862cfc51432a97dd9d0b8989a1c1a4212e47293a85f4ec3dee303de0ee63e', '116': '41f878e3d9540b40487379bed2c1ad139f0fd1c8c9ad88df7bafa6af29d3c816'}, {'97': {'printed_question': 97, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q097-match-table.png', 'source_page': 115, 'source_crop_xyxy': [310, 355, 2370, 700], 'sha256': '5c955556ea94272deed4c8f3814002994c25a05b3329e429470c420bdbef5c10'}, '103': {'printed_question': 103, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q103-match-table.png', 'source_page': 115, 'source_crop_xyxy': [305, 2480, 2360, 3150], 'sha256': 'bb2d609e1094b8b64a758d3cb46743f6031fa196dbdc712959d0602cf3f7e640'}, '112': {'printed_question': 112, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q112-match-table.png', 'source_page': 116, 'source_crop_xyxy': [310, 2620, 2400, 3240], 'sha256': '9f70ab54b4533352582bfa0eb29cdde5a311dde7a111a4937dd28d06b9fe231a'}}),
+]:
+    current = json.loads((ROOT/f'review-data/biology-molecular-basis-dr-ali-v2-q{first}-{last}.json').read_text())
+    rows = [q for q in questions if first <= q['no'] <= last]
+    expected_keys = dict(zip(map(str,range(first,last+1)),key_string))
+    assert len(key_string)==last-first+1 and len(rows)+len(held)==len(key_string)
+    assert [q['no'] for q in rows]==[n for n in range(first,last+1) if n not in held]
+    assert (current['chapter'],current['bank_file'],current['source_pdf'],current['source_sha256'])==(bank['chapter'],name,source,source_sha)
+    assert current['source_render_manifest_git_blob_sha']=='2a091fcea4518c9c924080713b98eaaa96b25409'
+    assert current['key_render_manifest_git_blob_sha']==audit['key_render_manifest_git_blob_sha']
+    assert current['source_question_span']==[first,last] and current['source_pdf_pages']==list(pages)
+    assert current['source_page_render_sha256']==page_hashes
+    assert current['printed_key_pdf_page']==149 and current['printed_key_render_sha256']==key_sha
+    assert current['verified_printed_keys']==expected_keys
+    assert list(current['numbered_holds'])==list(map(str,held)) and all(current['numbered_holds'].values())
+    assert current['batch_questions_sha256']==digest==sha(canon(rows))
+    assert [r['printed_question'] for r in current['published']]==[q['no'] for q in rows]
+    assert current['figures']==expected_figures
+    for q,row in zip(rows,current['published']):
+        n=q['no'];page=114 if first==81 else 115 if n<=103 else 116
+        assert q['id']==q['qKey']==row['id']==f'mbi-dr-ali-v2-q{n:03}'
+        assert q['a']==row['printed_key']==ord(expected_keys[str(n)])-96
+        assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+        assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source
+        assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==[page]
+        assert q['img']==([expected_figures[str(n)]['ref']] if str(n) in expected_figures else [])
+        assert q['optionImages']==[[],[],[],[]] and q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+        assert sha(q['q'].encode())==row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    for figure in expected_figures.values():
+        raw=(ROOT/'images'/figure['ref']).read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==figure['sha256']
+    for page, expected_sha in page_hashes.items():
+        render=ROOT/f'source-pdfs/dr-ali-review/volume-2-review-110-125/pdf-page-{int(page):04}.jpg'
+        if render.exists(): assert sha(render.read_bytes())==expected_sha
+# Next two source-checked batches; Q138's printed answer key is actually blank.
+for first, last, pages, key_string, held, digest, page_hashes, expected_figures in [
+    (113, 131, (117,118), 'aaaaadbcbcacadcbdac', (114,116,117,120,128,129), 'b7a301e145ded03725676480bd6554d572bcdc5e93ee3091aaebd2fb7d5d0d1d', {'117': 'ca40e5cd18000fc5f6ebf3e6160df58e262665c1bacb7de14194027257ed6bf0', '118': '8a6b476d9779bbbb9f09383f26990724c43030b55640db23084c9ad94f0dcef4'}, {'121': {'printed_question': 121, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q121-match-table.png', 'source_page': 117, 'source_crop_xyxy': [320, 2180, 2370, 2560], 'sha256': 'f26d18660e8b558719e5834cd2acb6e25a180b1922f121760ddf0ee97a1fcf7f'}, '127': {'printed_question': 127, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q127-match-table.png', 'source_page': 118, 'source_crop_xyxy': [320, 1230, 2390, 1640], 'sha256': '9509842c37caad82adb7407660f62c66a7644506cdca9e374b42a470feb5bcbe'}}),
+    (132, 139, (119,), 'aadadb?c', (133,134,138), '17a855a297b83626130cac27b2677c924812cc3ff97a90133e231d32d7a259e0', {'119': '840eb842b2df50ca26f6b977f504802ade16955ead7875dbdc093cdb4294f874'}, {'132': {'printed_question': 132, 'ref': 'pdf-figures/biology-molecular-dr-ali-v2-q132-match-table.png', 'source_page': 119, 'source_crop_xyxy': [320, 150, 2390, 560], 'sha256': '37f7717015a368f1a4c6f990832fac64136f06504b12c3fc5da6fdfa674c2354'}}),
+]:
+    current = json.loads((ROOT/f'review-data/biology-molecular-basis-dr-ali-v2-q{first}-{last}.json').read_text())
+    rows = [q for q in questions if first <= q['no'] <= last]
+    expected_keys = dict(zip(map(str,range(first,last+1)),(None if ch=='?' else ch for ch in key_string)))
+    assert len(key_string)==last-first+1 and len(rows)+len(held)==len(key_string)
+    assert [q['no'] for q in rows]==[n for n in range(first,last+1) if n not in held]
+    assert (current['chapter'],current['bank_file'],current['source_pdf'],current['source_sha256'])==(bank['chapter'],name,source,source_sha)
+    assert current['source_render_manifest_git_blob_sha']=='2a091fcea4518c9c924080713b98eaaa96b25409'
+    assert current['key_render_manifest_git_blob_sha']==audit['key_render_manifest_git_blob_sha']
+    assert current['source_question_span']==[first,last] and current['source_pdf_pages']==list(pages)
+    assert current['source_page_render_sha256']==page_hashes
+    assert current['printed_key_pdf_page']==149 and current['printed_key_render_sha256']==key_sha
+    assert current['verified_printed_keys']==expected_keys
+    assert list(current['numbered_holds'])==list(map(str,held)) and all(current['numbered_holds'].values())
+    assert current['batch_questions_sha256']==digest==sha(canon(rows))
+    assert [r['printed_question'] for r in current['published']]==[q['no'] for q in rows]
+    assert current['figures']==expected_figures
+    for q,row in zip(rows,current['published']):
+        n=q['no'];page=117 if n<=123 else 118 if n<=131 else 119
+        assert q['id']==q['qKey']==row['id']==f'mbi-dr-ali-v2-q{n:03}'
+        assert q['a']==row['printed_key']==ord(expected_keys[str(n)])-96
+        assert q['acceptedCorrect']==[q['a']-1] and q['lockOrder'] is True
+        assert q['c']==bank['chapter'] and q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source
+        assert q['sourcePage']==row['pdf_page']==page and q['sourcePages']==row['pdf_pages']==([117,118] if n==123 else [page])
+        assert q['img']==([expected_figures[str(n)]['ref']] if str(n) in expected_figures else [])
+        assert q['optionImages']==[[],[],[],[]] and q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+        assert sha(q['q'].encode())==row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    for figure in expected_figures.values():
+        raw=(ROOT/'images'/figure['ref']).read_bytes()
+        assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==figure['sha256']
+    for page, expected_sha in page_hashes.items():
+        render=ROOT/f'source-pdfs/dr-ali-review/volume-2-review-110-125/pdf-page-{int(page):04}.jpg'
+        if render.exists(): assert sha(render.read_bytes())==expected_sha
+assert json.loads((ROOT/'review-data/biology-molecular-basis-dr-ali-v2-q132-139.json').read_text())['verified_printed_keys']['138'] is None
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 412
+assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 457
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 6 Molecular Basis of Inheritance Q1–Q80: 61' in report
-print('PASS Dr. Ali Molecular Basis Q1–Q80: 61 source/key-reviewed cards, 19 numbered holds; Q81–Q377 unreviewed')
+assert 'Chapter 6 Molecular Basis of Inheritance Q1–Q139: 106' in report
+print('PASS Dr. Ali Molecular Basis Q1–Q139: 106 source/key/figure-reviewed cards, 33 numbered holds; Q140–Q377 unreviewed')
