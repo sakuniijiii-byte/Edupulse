@@ -503,6 +503,7 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q223-238.json
       - data/biology-structural-organisation-in-animals-dr-ali-ex1b.json
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
+      - data/biology-biomolecules-dr-ali-ex1b.json
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
       - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
@@ -534,6 +535,10 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q321-335.json
       - review-data/biology-cell-unit-dr-ali-v1-q336-348.json
       - review-data/biology-cell-unit-dr-ali-v1-q349-361.json
+      - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q003-fractions-table.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q009-composition-table.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q016-peptide-groups.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q213-membrane-fluidity.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q221-mitochondrion.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q211-rough-er.png
@@ -550,6 +555,7 @@ on:
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q165-chloroplast-section.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q160-chromosome-centromere.png
       - scripts/test-dr-ali-cell-unit-start.py
+      - scripts/test-dr-ali-biomolecules-start.py
       - review-data/biology-structural-animals-dr-ali-v1-q1-15.json
       - review-data/biology-structural-animals-dr-ali-v1-q16-30.json
       - images/pdf-figures/biology-structural-animals-dr-ali-v1-q017-gland-epithelium.png
@@ -1632,6 +1638,7 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q223-238.json
       - data/biology-structural-organisation-in-animals-dr-ali-ex1b.json
       - data/biology-cell-the-unit-of-life-dr-ali-ex1b.json
+      - data/biology-biomolecules-dr-ali-ex1b.json
       - review-data/biology-cell-unit-dr-ali-v1-q1-19.json
       - review-data/biology-cell-unit-dr-ali-v1-q20-30.json
       - review-data/biology-cell-unit-dr-ali-v1-q31-45.json
@@ -1663,6 +1670,10 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q321-335.json
       - review-data/biology-cell-unit-dr-ali-v1-q336-348.json
       - review-data/biology-cell-unit-dr-ali-v1-q349-361.json
+      - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q003-fractions-table.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q009-composition-table.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q016-peptide-groups.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q213-membrane-fluidity.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q221-mitochondrion.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q211-rough-er.png
@@ -1679,6 +1690,7 @@ on:
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q165-chloroplast-section.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q160-chromosome-centromere.png
       - scripts/test-dr-ali-cell-unit-start.py
+      - scripts/test-dr-ali-biomolecules-start.py
       - review-data/biology-structural-animals-dr-ali-v1-q1-15.json
       - review-data/biology-structural-animals-dr-ali-v1-q16-30.json
       - images/pdf-figures/biology-structural-animals-dr-ali-v1-q017-gland-epithelium.png
@@ -2668,6 +2680,8 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q16 and two holds"
+        run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
