@@ -19,7 +19,11 @@ def main(base=None):
     assert not review['production_verified'] and not manifest['production_verified']
     assert routing['content_publication_approved'] and routing['routing_is_final']
     assert manifest['chapter_counts']=={'Biology|'+ch:count for ch,count in CHAPTERS.items()}
-    assert all(catalog['chapterCounts']['Biology|'+ch]==count for ch,count in CHAPTERS.items())
+    # The manifest pins the independent Allen Ecology release; the live route
+    # additionally includes source-reviewed Dr. Ali Organisms cards. Its own
+    # guard pins their 135 questions and 55 numbered, unscored holds.
+    assert all(catalog['chapterCounts']['Biology|'+ch]==count+(135 if ch=='Organisms and Populations' else 0)
+               for ch,count in CHAPTERS.items())
     assert manifest['source_sha256']==review['source_sha256']==routing['source_sha256']
     assert manifest['source_pdf']==review['source_pdf']==routing['source_pdf']
     assert manifest['total_source_questions']==review['question_count']==318
