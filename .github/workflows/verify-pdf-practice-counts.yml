@@ -520,6 +520,11 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q214-226.json
       - review-data/biology-cell-cycle-dr-ali-v1-q227-251.json
       - review-data/biology-cell-cycle-dr-ali-v1-q252-275.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q276-310.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q276-anaphase.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q293-294-dna-content.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q296-dna-bars.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q298-plant-division.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q255-dna-cycle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q242-anaphase-options.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q217-dna-content.png
@@ -1746,6 +1751,11 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q214-226.json
       - review-data/biology-cell-cycle-dr-ali-v1-q227-251.json
       - review-data/biology-cell-cycle-dr-ali-v1-q252-275.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q276-310.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q276-anaphase.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q293-294-dna-content.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q296-dna-bars.png
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q298-plant-division.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q255-dna-cycle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q242-anaphase-options.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q217-dna-content.png
@@ -2864,7 +2874,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q275 and forty-two holds"
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q310 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
