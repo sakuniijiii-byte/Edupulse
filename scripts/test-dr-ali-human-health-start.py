@@ -31,6 +31,7 @@ page_hashes = {
     '194': 'b3473d57c68674e45c635d5d280acb4cf2a15162ddf1e2596847cfd39b4f4dcd',
     '195': 'eff067645d3c98eb9d80a60639c3f3bb087b0539e497e679872326d8bb0a1572',
     '196': '063aa64ca51fa3812ad7139e15a265b421b271ddd71283c4a5ed4f68d9307d31',
+    '197': '4ec44a74af88c94e828dbf63428e724f926b7e8360e95efe99d1362364dd833c',
 }
 key_hash = '63a6427caebb679ddcafeeff0ef5981eba222bf43b501d24ec6ee542d6e1e920'
 spans = [
@@ -45,13 +46,14 @@ spans = [
     (159, 187, [189,190], 'ddddbaddadbdddd aaccabaddacdcd'.replace(' ',''), (159,160,161,162,164,167,174,178,181,182,183,185,186), 'b04293092977556d0922294b862a92f83aaababb8f8ecd068084d6e4b75b797a'),
     (188, 199, [190,191,192], 'bdabcaaddadb', (188,192,194,197), 'c51d368712ecb12e2ca38aa5b81542dc7a90a5bd8e6ec058cd1f116292c55788'),
     (200, 215, [192,193,194], 'bcccbccbcddcacac', (200,201,202,206,208,212,215), 'e7b93a4e966ad29a826a902c6870d2953659deb5d7536099c384ad1ed0ff324f'),
-    (216, 224, [195,196], 'ddbb babaa'.replace(' ',''), (217,218,219,220,223,224), '5f2aba8ddb571a788a50009a765a04ea4aea453c0cfee9f6641c79e37d0407e1'),
+    (216, 224, [195,196], 'ddbbbabaa', (217,218,219,220,223,224), '5f2aba8ddb571a788a50009a765a04ea4aea453c0cfee9f6641c79e37d0407e1'),
+    (225, 244, [197], 'bbbcdbaccdddccbccddd', (225,227,236,241,244), 'ed1bddaae5e041575d468bc39e9f4be3dc105fb3a0a47d6d8431e5f1d81bbf8e'),
 ]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Human Health and Disease'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q224; 70 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q244; 75 holds excluded)'
 questions = bank['questions']
-assert len(questions) == 154 and len({q['id'] for q in questions}) == 154
+assert len(questions) == 169 and len({q['id'] for q in questions}) == 169
 holds = set()
 for first, last, pages, key_string, held, digest in spans:
     assert len(key_string) == last-first+1, (first, key_string)
@@ -72,7 +74,7 @@ for first, last, pages, key_string, held, digest in spans:
     assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in rows]
     for q, row in zip(rows,audit['published']):
         n = q['no']
-        page = 178 if n<=15 else 179 if n<=29 else 180 if n<=45 else 181 if n<=54 else 182 if n<=65 else 183 if n<=79 else 184 if n<=93 else 185 if n<=108 else 186 if n<=127 else 187 if n<=144 else 188 if n<=158 else 189 if n<=173 else 190 if n<=187 else 191 if n<=193 else 192 if n<=199 else 193 if n<=204 else 194 if n<=215 else 195 if n<=220 else 196
+        page = 178 if n<=15 else 179 if n<=29 else 180 if n<=45 else 181 if n<=54 else 182 if n<=65 else 183 if n<=79 else 184 if n<=93 else 185 if n<=108 else 186 if n<=127 else 187 if n<=144 else 188 if n<=158 else 189 if n<=173 else 190 if n<=187 else 191 if n<=193 else 192 if n<=199 else 193 if n<=204 else 194 if n<=215 else 195 if n<=220 else 196 if n<=224 else 197
         assert q['id'] == q['qKey'] == row['id'] == f'hhd-dr-ali-v2-q{n:03}'
         assert q['a'] == row['printed_key'] == ord(keys[str(n)])-96
         assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
@@ -94,9 +96,9 @@ for first, last, pages, key_string, held, digest in spans:
         folder = 'volume-2-review-182-197' if page >= 182 else 'volume-2-review-166-181'
         render = R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
         if render.exists(): assert sha(render.read_bytes()) == page_hashes[str(page)]
-assert holds == set(range(1,225)) - {q['no'] for q in questions} and len(holds) == 70
+assert holds == set(range(1,245)) - {q['no'] for q in questions} and len(holds) == 75
 key_render = R/'source-pdfs/dr-ali-review/volume-2-review-198-199/pdf-page-0199.jpg'
 if key_render.exists(): assert sha(key_render.read_bytes()) == key_hash
 index = json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 331
-print('PASS Dr. Ali Human Health and Disease Q1–Q224: 154 source/key-reviewed cards, 70 individually numbered holds; later questions unreviewed')
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 346
+print('PASS Dr. Ali Human Health and Disease Q1–Q244: 169 source/key-reviewed cards, 75 individually numbered holds; later questions unreviewed')
