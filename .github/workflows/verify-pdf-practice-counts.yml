@@ -516,6 +516,10 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q139-150.json
       - review-data/biology-cell-unit-dr-ali-v1-q151-160.json
       - review-data/biology-cell-unit-dr-ali-v1-q161-165.json
+      - review-data/biology-cell-unit-dr-ali-v1-q166-168.json
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q166-mitochondrion.png
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q167-organelle-diagram.png
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q168-cell-membrane.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q161-satellite-chromosome.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q162-centromere-count.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q164-kinetochore.png
@@ -1617,6 +1621,10 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q139-150.json
       - review-data/biology-cell-unit-dr-ali-v1-q151-160.json
       - review-data/biology-cell-unit-dr-ali-v1-q161-165.json
+      - review-data/biology-cell-unit-dr-ali-v1-q166-168.json
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q166-mitochondrion.png
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q167-organelle-diagram.png
+      - images/pdf-figures/biology-cell-unit-dr-ali-v1-q168-cell-membrane.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q161-satellite-chromosome.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q162-centromere-count.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q164-kinetochore.png
@@ -2610,7 +2618,7 @@ jobs:
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Guard Dr. Ali Volume 1 Structural Organisation in Animals source start
         run: python3 scripts/test-dr-ali-structural-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q165 and seven holds"
+      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q168 and seven holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

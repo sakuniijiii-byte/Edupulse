@@ -13,8 +13,8 @@ audit = json.loads((R / 'review-data/biology-cell-unit-dr-ali-v1-q1-19.json').re
 source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
 assert bank['chapter'] == 'Cell: The Unit of Life' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q165; 7 holds excluded)'
-assert len(bank['questions']) == 158
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q168; 7 holds excluded)'
+assert len(bank['questions']) == 161
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf'] == source and audit['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
@@ -416,7 +416,41 @@ for q,row in zip(cards,later['published']):
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 render=R/'source-pdfs/dr-ali-review/volume-1-review-185-200/pdf-page-0196.jpg'
 if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['196']
-assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138} == set(range(1,166))
+assert {q['no'] for q in bank['questions'] if q['no'] <= 165} | {14,17,18,24,62,137,138} == set(range(1,166))
+# Three inspected organelle diagrams, pp.197 and 216.
+later = json.loads((R/'review-data/biology-cell-unit-dr-ali-v1-q166-168.json').read_text())
+assert later['status']==audit['status'] and later['source_pdf']==source and later['source_sha256']==audit['source_sha256']
+assert later['chapter']==bank['chapter'] and later['bank_file']==name
+assert later['source_render_manifest_git_blob_shas']=={'185-200':'08336dd5de144bcb401b24c551b48b45f6bbc9b4','201-216':'a0ddcff0b74226f623a1739c4c50917be58f4b61'}
+assert later['source_question_span']==[166,168] and later['source_pdf_pages']==[197]
+assert later['source_page_render_sha256']=={'197':'d126e571bd8d269d6ec49038ae96610a45c1935c53972e44ae42f6d7c1f4a9b7'}
+assert later['printed_key_pdf_page']==216 and later['printed_key_render_sha256']==audit['printed_key_render_sha256']
+assert later['verified_printed_keys']=={str(n):'a' for n in range(166,169)}
+assert later['numbered_holds']=={}
+refs={166:'pdf-figures/biology-cell-unit-dr-ali-v1-q166-mitochondrion.png',167:'pdf-figures/biology-cell-unit-dr-ali-v1-q167-organelle-diagram.png',168:'pdf-figures/biology-cell-unit-dr-ali-v1-q168-cell-membrane.png'}
+expected={refs[166]:'f920c673531294e1eb01d941704d952b7c83de5af4bfa3e78d10e8d082ac8212',refs[167]:'595cbc4f6787578ea9fdbc9617fe5c32aeab40dc59104388605df647bc29c875',refs[168]:'cefdd1fd24b33d79c8261249c1289e989593b91f4927b69c895f1106938f3d1c'}
+assert later['figures']==expected
+for ref,digest in expected.items():
+    blob=(R/'images'/ref).read_bytes()
+    assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob)==digest
+cards=[q for q in bank['questions'] if 166<=q['no']<=168]
+assert [q['no'] for q in cards]==list(range(166,169))
+assert later['batch_questions_sha256']==sha(canon(cards))=='d0f73280415bd75475e80ccb81970030252236645c6ba5279ef78062f4dec603'
+assert [row['printed_question'] for row in later['published']]==[q['no'] for q in cards]
+for q,row in zip(cards,later['published']):
+    n=q['no'];imgs=[refs[n]]
+    assert q['id']==q['qKey']==row['id']==f'cell-unit-dr-ali-v1-q{n:03}'
+    assert q['a']==row['printed_key']==1 and q['acceptedCorrect']==[0]
+    assert q['sourcePage']==row['pdf_page']==197 and q['sourcePages']==row['pdf_pages']==[197]
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']==bank['chapter'] and q['lockOrder'] is True
+    assert q['img']==row['figure_refs']==imgs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+render=R/'source-pdfs/dr-ali-review/volume-1-review-185-200/pdf-page-0197.jpg'
+if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['197']
+assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138} == set(range(1,169))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==350
-print('PASS Volume 1 Cell: The Unit of Life Q1–Q165: 158 cards, seven holds, key p.216; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==353
+print('PASS Volume 1 Cell: The Unit of Life Q1–Q168: 161 cards, seven holds, key p.216; chapter and PDF incomplete')
