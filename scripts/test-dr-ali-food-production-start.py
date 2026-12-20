@@ -20,6 +20,8 @@ page_hashes = {
     '203': 'a82973ae067f519fee34ca14bd7fcccfad9007522f580736020971d3f9e5b653',
     '204': '1f335bacce2e3431a7ec7126723ceedc6b0364ee4d57d28ad529a2e658bb3c5a',
     '205': '03e3dce22ba454c5da2a3fc8b7593fd3a9f19e818db080bc7b2fb42718e20ceb',
+    '206': '15ffed954fb581470624f363430fe73b95d4d8295c33ec47843490317ba15bd8',
+    '207': 'e8e73b4f404a50e6a3c367c828188912f814f6b006559989d6e87a317ecce730',
 }
 key_hash = '94157d1885ddb4a9f52a3ef01b4dd014bc24cb5d0f2041ea79426baf3d098dd5'
 spans = [
@@ -29,12 +31,15 @@ spans = [
     (41, 83, [202,203,204,205], 'aadaccabddcddbaadbdddbcbabcbbcbcaddbadadacb',
      (41,42,43,44,46,47,48,49,50,52,53,55,56,58,59,60,63,65,67,69,70,71,72,73,74,75,76,77,78,79,80,81,83),
      '6225532d01a076b8f069aa44d560d4aabd35fd6d83ff1fd6f9643d8efe8aa32d'),
+    (84, 109, [206,207], 'adbbcdcbbcabdcbaabcccaadcd',
+     (84,85,87,88,89,91,92,93,94,95,96,97,98,99,100,101,103,104,105,106,107,108,109),
+     '4e662b6ce42ec036879b81cbe4b58348130cda4ef8958d825286d713071c9398'),
 ]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Strategies for Enhancement in Food Production'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 9 · source-reviewed (Q1–Q83; 67 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 9 · source-reviewed (Q1–Q109; 90 holds excluded)'
 questions = bank['questions']
-assert len(questions) == 16 and len({q['id'] for q in questions}) == 16
+assert len(questions) == 19 and len({q['id'] for q in questions}) == 19
 holds = set()
 for first, last, pages, grid, held, digest in spans:
     assert len(grid) == last-first+1
@@ -54,7 +59,7 @@ for first, last, pages, grid, held, digest in spans:
     assert audit['figures'] == {}
     assert [r['printed_question'] for r in audit['published']] == [q['no'] for q in rows]
     for q,row in zip(rows,audit['published']):
-        n=q['no'];page=200 if n<=15 else 201 if n<=28 else 202 if n<=42 else 203 if n<=54 else 204 if n<=68 else 205
+        n=q['no'];page=200 if n<=15 else 201 if n<=28 else 202 if n<=42 else 203 if n<=54 else 204 if n<=68 else 205 if n<=83 else 206 if n<=96 else 207
         assert q['id'] == q['qKey'] == row['id'] == f'food-dr-ali-v2-q{n:03}'
         assert q['a'] == row['printed_key'] == ord(keys[str(n)])-96
         assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
@@ -68,9 +73,9 @@ for first, last, pages, grid, held, digest in spans:
     for page in pages:
         render=R/f'source-pdfs/dr-ali-review/volume-2-review-200-215/pdf-page-{page:04}.jpg'
         if render.exists():assert sha(render.read_bytes()) == page_hashes[str(page)]
-assert holds == set(range(1,84)) - {q['no'] for q in questions} and len(holds) == 67
+assert holds == set(range(1,110)) - {q['no'] for q in questions} and len(holds) == 90
 key_render=R/'source-pdfs/dr-ali-review/volume-2-review-216-218/pdf-page-0217.jpg'
 if key_render.exists():assert sha(key_render.read_bytes()) == key_hash
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==16
-print('PASS Dr. Ali food production Q1–Q83: 16 source/key-reviewed cards, 67 individually numbered holds; later questions unreviewed')
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==19
+print('PASS Dr. Ali food production Q1–Q109: 19 source/key-reviewed cards, 90 individually numbered holds; later questions unreviewed')

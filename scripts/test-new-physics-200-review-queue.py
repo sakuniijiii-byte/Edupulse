@@ -59,7 +59,7 @@ def main():
                             ('biology-molecular-basis-of-inheritance-dr-ali-ex1.json',288,'Biology|Molecular Basis of Inheritance'),
                             ('biology-evolution-dr-ali-ex1.json',189,'Biology|Evolution'),
                             ('biology-human-health-and-disease-dr-ali-ex1.json',180,'Biology|Human Health and Disease'),
-                            ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',16,'Biology|Strategies for Enhancement in Food Production')]:
+                            ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production')]:
   historical['files'].remove(name)
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
