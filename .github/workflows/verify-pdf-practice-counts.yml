@@ -551,6 +551,16 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q132-139.json
       - review-data/biology-molecular-basis-dr-ali-v2-q140-161.json
       - review-data/biology-molecular-basis-dr-ali-v2-q162-169.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q170-183.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q184-190.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q191-200.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q196-complementary-strands.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q199-lac-operon.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q200-replication-options.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q179-central-dogma.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q181-daughter-dna-options.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q185-replication-fork.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q186-translation-diagram.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q162-transcription-unit.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q121-match-table.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q127-match-table.png
@@ -1364,6 +1374,16 @@ on:
       - review-data/biology-molecular-basis-dr-ali-v2-q132-139.json
       - review-data/biology-molecular-basis-dr-ali-v2-q140-161.json
       - review-data/biology-molecular-basis-dr-ali-v2-q162-169.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q170-183.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q184-190.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q191-200.json
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q196-complementary-strands.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q199-lac-operon.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q200-replication-options.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q179-central-dogma.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q181-daughter-dna-options.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q185-replication-fork.png
+      - images/pdf-figures/biology-molecular-dr-ali-v2-q186-translation-diagram.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q162-transcription-unit.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q121-match-table.png
       - images/pdf-figures/biology-molecular-dr-ali-v2-q127-match-table.png
@@ -1642,7 +1662,7 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q286 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
-      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q169 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q200 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
