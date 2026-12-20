@@ -539,6 +539,10 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q216-238.json
       - review-data/biology-inheritance-dr-ali-v2-q239-260.json
       - review-data/biology-inheritance-dr-ali-v2-q261-286.json
+      - data/biology-molecular-basis-of-inheritance-dr-ali-ex1.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
+      - scripts/test-dr-ali-molecular-start.py
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q241-consanguinity.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q226-abo-pie.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
@@ -1332,6 +1336,10 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q216-238.json
       - review-data/biology-inheritance-dr-ali-v2-q239-260.json
       - review-data/biology-inheritance-dr-ali-v2-q261-286.json
+      - data/biology-molecular-basis-of-inheritance-dr-ali-ex1.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
+      - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
+      - scripts/test-dr-ali-molecular-start.py
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q241-consanguinity.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q226-abo-pie.png
       - images/pdf-figures/biology-inheritance-dr-ali-v2-q130-duplication-deletion.png
@@ -1602,6 +1610,8 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Inheritance Q1–Q286 and numbered holds
         run: python3 scripts/test-dr-ali-inheritance-start.py
+      - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q30 and numbered holds
+        run: python3 scripts/test-dr-ali-molecular-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
       - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start
