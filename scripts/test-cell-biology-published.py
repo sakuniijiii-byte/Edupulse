@@ -34,7 +34,13 @@ def main(base=None):
     assert source['question_count']==intake['published']==344 and intake['source_glyphs_and_row_boundaries_checked']==344
     assert source['figure_assignments']==17 and len(source['diagram_files'])==13
     assert intake['public_chapter_counts']==manifest['chapter_counts']
-    assert {c:index['chapterCounts'][c] for c in manifest['chapter_counts']}==manifest['chapter_counts']
+    # This manifest fixes the six independently reviewed Allen banks at their
+    # original release counts; newer Dr. Ali cards share the Cell Unit route.
+    expected_live=dict(manifest['chapter_counts'])
+    ali=json.loads((DATA/'biology-cell-the-unit-of-life-dr-ali-ex1b.json').read_text())
+    assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==41
+    expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])
+    assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:
         assert source['production_verified'] is True
