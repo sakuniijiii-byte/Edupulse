@@ -625,6 +625,9 @@ on:
       - images/pdf-figures/biology-organisms-dr-ali-v2-q175-respiration-curves.png
       - images/pdf-figures/biology-organisms-dr-ali-v2-q178-age-pyramid.png
       - scripts/test-dr-ali-organisms-start.py
+      - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
+      - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
+      - scripts/test-dr-ali-biodiversity-start.py
       - data/biology-ecosystem-dr-ali-ex1.json
       - review-data/biology-ecosystem-dr-ali-v2-q1-36.json
       - review-data/biology-ecosystem-dr-ali-v2-q37-63.json
@@ -1586,6 +1589,9 @@ on:
       - images/pdf-figures/biology-organisms-dr-ali-v2-q175-respiration-curves.png
       - images/pdf-figures/biology-organisms-dr-ali-v2-q178-age-pyramid.png
       - scripts/test-dr-ali-organisms-start.py
+      - data/biology-biodiversity-and-conservation-dr-ali-ex1.json
+      - review-data/biology-biodiversity-dr-ali-v2-q1-25.json
+      - scripts/test-dr-ali-biodiversity-start.py
       - data/biology-ecosystem-dr-ali-ex1.json
       - review-data/biology-ecosystem-dr-ali-v2-q1-36.json
       - review-data/biology-ecosystem-dr-ali-v2-q37-63.json
@@ -1954,6 +1960,8 @@ jobs:
         run: python3 scripts/test-dr-ali-organisms-start.py
       - name: Guard Dr. Ali Ecosystem reviewed start
         run: python3 scripts/test-dr-ali-ecosystem-start.py
+      - name: Guard Dr. Ali Biodiversity Q1–Q25 and numbered holds
+        run: python3 scripts/test-dr-ali-biodiversity-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
