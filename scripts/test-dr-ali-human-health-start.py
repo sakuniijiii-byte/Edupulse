@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pin the source-reviewed Human Health and Disease start, key, and unscored holds."""
+"""Pin source-reviewed Dr. Ali Human Health cards, key digests and unscored holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -9,47 +9,60 @@ sha = lambda raw: hashlib.sha256(raw).hexdigest()
 canon = lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
 name = 'biology-human-health-and-disease-dr-ali-ex1.json'
 bank = json.loads((R/'data'/name).read_text())
-audit = json.loads((R/'review-data/biology-human-health-and-disease-dr-ali-v2-q1-29.json').read_text())
 source = 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 source_hash = '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
-page_hashes = {'178': '13b2e81b12e0a8871b7bafe053fb2a49052b0a9079983ece55c12c8e0bbc35a1',
-               '179': 'a9bb1f2d12c96744dccbc8c590a4c70f3af4dbe545cf50a45082c56c6b2763c0'}
-keys = dict(zip(map(str, range(1, 30)), 'acbbbbabddbaacbddbba'+'aabdbbdcc'))
-held = (3, 6, 9, 10, 17)
+page_hashes = {
+    '178': '13b2e81b12e0a8871b7bafe053fb2a49052b0a9079983ece55c12c8e0bbc35a1',
+    '179': 'a9bb1f2d12c96744dccbc8c590a4c70f3af4dbe545cf50a45082c56c6b2763c0',
+    '180': '74bfd5e2975787520daba5c2d5a63d6727f1e73940bb0736e013243f5794aac0',
+    '181': '7e91b72a03ded362113bb61cb6599db5adba141a1b2835d627fe3a225d341b62',
+}
+key_hash = '63a6427caebb679ddcafeeff0ef5981eba222bf43b501d24ec6ee542d6e1e920'
+spans = [
+    (1, 29, [178,179], 'acbbbbabddbaacbddbbaaabdbbdcc', (3,6,9,10,17), '4b3fe12f2de0ed86985e721c79d2f38d30aa9f993c4ddbdd074ddc59c124fc1f'),
+    (30, 54, [180,181], 'ddaccdaaccbaadaddbcbddadc', (30,34,38,43,44,45,52), '7264915e48903a0432c49c621440ce986b7d2d0dd497fc0c9513b93848c2f34e'),
+]
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Human Health and Disease'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q29; 5 holds excluded)'
-q = bank['questions']
-assert len(q) == 24 and [x['no'] for x in q] == [n for n in range(1, 30) if n not in held]
-assert len({x['id'] for x in q}) == 24 and all(x['no'] not in held for x in q)
-assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
-assert (audit['source_pdf'], audit['source_sha256'], audit['source_render_manifest_git_blob_sha'], audit['key_render_manifest_git_blob_sha']) == (source, source_hash, '13e8a3a4b21abfad0483759fc755c30619540515', 'd0ef70ce27e6d71feb903bac85b285bfc0e62c06')
-assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
-assert audit['source_question_span'] == [1, 29] and audit['source_pdf_pages'] == [178, 179]
-assert audit['source_page_render_sha256'] == page_hashes
-assert audit['printed_key_pdf_page'] == 199 and audit['printed_key_render_sha256'] == '63a6427caebb679ddcafeeff0ef5981eba222bf43b501d24ec6ee542d6e1e920'
-assert audit['verified_printed_keys'] == keys
-assert list(audit['numbered_holds']) == list(map(str, held)) and all(audit['numbered_holds'].values())
-assert audit['batch_questions_sha256'] == '4b3fe12f2de0ed86985e721c79d2f38d30aa9f993c4ddbdd074ddc59c124fc1f' == sha(canon(q))
-assert audit['figures'] == {} and [r['printed_question'] for r in audit['published']] == [x['no'] for x in q]
-for x, row in zip(q, audit['published']):
-    n = x['no']
-    page = 178 if n <= 15 else 179
-    assert x['id'] == x['qKey'] == row['id'] == f'hhd-dr-ali-v2-q{n:03}'
-    assert x['a'] == row['printed_key'] == ord(keys[str(n)])-96
-    assert x['acceptedCorrect'] == [x['a']-1] and x['lockOrder'] is True
-    assert x['c'] == bank['chapter'] and x['source'] == 'dr-ali' and x['section'] == 'ex1'
-    assert x['sourcePdf'] == source and x['sourcePage'] == row['pdf_page'] == page
-    assert x['sourcePages'] == row['pdf_pages'] == [page]
-    assert x['img'] == [] and x['optionImages'] == [[], [], [], []]
-    assert x['q'] and x['s'] and len(x['o']) == 4 and all(x['o'])
-    assert sha(x['q'].encode()) == row['stem_sha256']
-    assert [sha(o.encode()) for o in x['o']] == row['ordered_choices_sha256']
-for page in (178, 179, 199):
-    folder = 'volume-2-review-198-199' if page == 199 else 'volume-2-review-166-181'
-    render = R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
-    if render.exists():
-        assert sha(render.read_bytes()) == ('63a6427caebb679ddcafeeff0ef5981eba222bf43b501d24ec6ee542d6e1e920' if page == 199 else page_hashes[str(page)])
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 8 · source-reviewed (Q1–Q54; 12 holds excluded)'
+questions = bank['questions']
+assert len(questions) == 42 and len({q['id'] for q in questions}) == 42
+holds = set()
+for first, last, pages, key_string, held, digest in spans:
+    assert len(key_string) == last-first+1, (first, key_string)
+    audit = json.loads((R/f'review-data/biology-human-health-and-disease-dr-ali-v2-q{first}-{last}.json').read_text())
+    rows = [q for q in questions if first <= q['no'] <= last]
+    keys = dict(zip(map(str,range(first,last+1)),key_string))
+    assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
+    assert (audit['source_pdf'], audit['source_sha256'], audit['source_render_manifest_git_blob_sha'], audit['key_render_manifest_git_blob_sha']) == (source,source_hash,'13e8a3a4b21abfad0483759fc755c30619540515','d0ef70ce27e6d71feb903bac85b285bfc0e62c06')
+    assert (audit['chapter'],audit['bank_file'],audit['source_question_span']) == (bank['chapter'],name,[first,last])
+    assert audit['source_pdf_pages'] == pages and audit['source_page_render_sha256'] == {str(n):page_hashes[str(n)] for n in pages}
+    assert audit['printed_key_pdf_page'] == 199 and audit['printed_key_render_sha256'] == key_hash
+    assert audit['verified_printed_keys'] == keys
+    assert list(audit['numbered_holds']) == list(map(str,held)) and all(audit['numbered_holds'].values())
+    holds.update(held)
+    assert [q['no'] for q in rows] == [n for n in range(first,last+1) if n not in held]
+    assert audit['batch_questions_sha256'] == digest == sha(canon(rows))
+    assert audit['figures'] == {} and [r['printed_question'] for r in audit['published']] == [q['no'] for q in rows]
+    for q, row in zip(rows,audit['published']):
+        n = q['no']
+        page = 178 if n<=15 else 179 if n<=29 else 180 if n<=45 else 181
+        assert q['id'] == q['qKey'] == row['id'] == f'hhd-dr-ali-v2-q{n:03}'
+        assert q['a'] == row['printed_key'] == ord(keys[str(n)])-96
+        assert q['acceptedCorrect'] == [q['a']-1] and q['lockOrder'] is True
+        assert q['c'] == bank['chapter'] and q['source'] == 'dr-ali' and q['section'] == 'ex1'
+        assert q['sourcePdf'] == source and q['sourcePage'] == row['pdf_page'] == page
+        assert q['sourcePages'] == row['pdf_pages'] == [page]
+        assert q['img'] == [] and q['optionImages'] == [[],[],[],[]]
+        assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+        assert sha(q['q'].encode()) == row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+    for page in pages:
+        render = R/f'source-pdfs/dr-ali-review/volume-2-review-166-181/pdf-page-{page:04}.jpg'
+        if render.exists(): assert sha(render.read_bytes()) == page_hashes[str(page)]
+assert holds == set(range(1,55)) - {q['no'] for q in questions} and len(holds) == 12
+key_render = R/'source-pdfs/dr-ali-review/volume-2-review-198-199/pdf-page-0199.jpg'
+if key_render.exists(): assert sha(key_render.read_bytes()) == key_hash
 index = json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 201
-print('PASS Dr. Ali Human Health and Disease Q1–Q29: 24 source/key-reviewed cards, 5 individually numbered holds; later questions unreviewed')
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Human Health and Disease'] == 219
+print('PASS Dr. Ali Human Health and Disease Q1–Q54: 42 source/key-reviewed cards, 12 individually numbered holds; later questions unreviewed')

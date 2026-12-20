@@ -565,6 +565,7 @@ on:
       - scripts/test-dr-ali-evolution-start.py
       - data/biology-human-health-and-disease-dr-ali-ex1.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q1-29.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q30-54.json
       - scripts/test-dr-ali-human-health-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
@@ -1436,6 +1437,7 @@ on:
       - scripts/test-dr-ali-evolution-start.py
       - data/biology-human-health-and-disease-dr-ali-ex1.json
       - review-data/biology-human-health-and-disease-dr-ali-v2-q1-29.json
+      - review-data/biology-human-health-and-disease-dr-ali-v2-q30-54.json
       - scripts/test-dr-ali-human-health-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
@@ -1760,7 +1762,7 @@ jobs:
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
-      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q29 and numbered holds
+      - name: Verify Dr. Ali Volume 2 Human Health and Disease Q1–Q54 and numbered holds
         run: python3 scripts/test-dr-ali-human-health-start.py
       - name: Verify Dr. Ali Volume 2 Evolution Q1–Q276 and numbered holds
         run: python3 scripts/test-dr-ali-evolution-start.py
