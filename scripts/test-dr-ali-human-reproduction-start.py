@@ -186,7 +186,7 @@ for directory, n, digest in (
         assert sha(page.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Human Reproduction'] == 349
+assert catalog['chapterCounts']['Biology|Human Reproduction'] == 408
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 3 Human Reproduction Q1–Q167: 113' in report
+assert 'Chapter 3 Human Reproduction Q1–Q260: 172' in report
 print('PASS Dr. Ali Volume 2 Human Reproduction Q1–Q29: 16 source/key-reviewed cards, 13 numbered holds; rest of PDF incomplete')

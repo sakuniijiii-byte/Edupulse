@@ -10,10 +10,10 @@ canon = lambda obj: json.dumps(obj, ensure_ascii=False, sort_keys=True, separato
 bank_name = 'biology-human-reproduction-dr-ali-ex1.json'
 bank = json.loads((ROOT / 'data' / bank_name).read_text())
 by_no = {q['no']: q for q in bank['questions']}
-assert len(by_no) == len(bank['questions']) == 113
+assert len(by_no) == len(bank['questions']) == 172
 assert [q['no'] for q in bank['questions']] == sorted(by_no)
 assert bank['chapter'] == 'Human Reproduction' and bank['sourceId'] == 'dr-ali'
-assert bank['exerciseLabel'] == 'Volume 2 · Chapter 3 · source-reviewed (Q1–Q167; 54 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 2 · Chapter 3 · source-reviewed (Q1–Q260; 88 holds excluded)'
 source = 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
 source_digest = '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
 key_digest = 'eba5d5a0d5169c6abe388c34e371aa92cd84458bc191bcfb5d3f15eeb81e98c0'
@@ -26,8 +26,13 @@ specs = [
     ('95-121', 95, 121, 'cdccc cc?babadddbabab cdbbbdc'.replace(' ', ''), [95, 96, 97, 98, 99, 102, 109, 111, 121], [100, 101, 103, 104, 105, 106, 107, 108, 110, 112, 113, 114, 115, 116, 117, 118, 119, 120], {48: '55d0f7da74d46b55862743d828ac42e13691cfe540eab20529dc3451888abe26', 49: '657f4e0a1eefe62292a769d2cfdd2d5afc0331561cafeedc30c9d5dca3449b82'}, {}),
     ('122-144', 122, 144, 'daccdddcacbbdbaabacbbda', [122, 126, 128, 129, 130, 138, 140], [123, 124, 125, 127, 131, 132, 133, 134, 135, 136, 137, 139, 141, 142, 143, 144], {50: '3f4fe43eb760d66b264fdebd1213053769896f173bd8022ceb323b2e56194e3d', 51: '18541bf7b88bf4ec3ef93af62eec5fc8ddea16fcf13420d3588be573eeb5079d', 52: '8a707f2c11e79d867e9e0ae1d7681523a33cd7f0a36a6406014f6c35c96b4f4d'}, {}),
     ('145-167', 145, 167, 'dbcdcdaadccbadababdcdcd', [148, 151, 152, 153, 155, 158, 163, 164, 166, 167], [145, 146, 147, 149, 150, 154, 156, 157, 159, 160, 161, 162, 165], {52: '8a707f2c11e79d867e9e0ae1d7681523a33cd7f0a36a6406014f6c35c96b4f4d', 53: '910585eea0f409bdfd00f1fd4f1f65144c4bbbf2ca4b56b7567d53ba8103367a'}, {}),
+    ('168-179', 168, 179, 'cbcbdbccacad', [171, 172, 175, 177], [168, 169, 170, 173, 174, 176, 178, 179], {54: 'bb97b2c597acb65a2e6ec52b708a4f9e1ac9f10c993d3e9463f6f402a07fd8c2'}, {}),
+    ('180-210', 180, 210, 'acaaddaaddaccbacdbbccaaabbcadbc', [180, 182, 184, 188, 191, 192, 193, 194, 197, 209], [181, 183, 185, 186, 187, 189, 190, 195, 196, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 210], {55: 'e54b237ef087b46f861529e3a5287bbcd7afa8ab597863fd2e9c75b832ad2dde', 56: 'c6521fdaf69e1a9725f3f111280ec87b7003f6bb256f5259281f90fc2d21651b', 57: '79bbb6c28b60572e7be0435d9486535cbb0d0000156e05024c917d641d5ef04c'}, {}),
+    ('211-236', 211, 236, 'cacdbcacbdcbbabcdbcccdbbaa', [212, 214, 219, 221, 223, 224, 226, 231, 233, 234], [211, 213, 215, 216, 217, 218, 220, 222, 225, 227, 228, 229, 230, 232, 235, 236], {58: 'e989704b38d1a51e3d539176e856952f4b4b5f7c59fcffc0713540df2ee73402', 59: 'c03d65c6aa5e84e3d7f17e617b3271a7bd0b2b3b2a53abc24a3b9408262a4a68'}, {211: (58, [850, 275, 1370, 640], 'blastocyst')}),
+    ('237-260', 237, 260, 'dacbacbdabcbaaccbcabbbcc', [237, 238, 244, 246, 249, 250, 252, 254, 256, 259], [239, 240, 241, 242, 243, 245, 247, 248, 251, 253, 255, 257, 258, 260], {60: '20e0ceb4deb96e825187b4fde393047cfd050adda094e465e1645a8ac649090b', 61: 'eba5d5a0d5169c6abe388c34e371aa92cd84458bc191bcfb5d3f15eeb81e98c0'}, {}),
 ]
 seen = set()
+all_holds = set()
 for suffix, first, last, keys, holds, published, page_digests, figure_specs in specs:
     audit = json.loads((ROOT / 'review-data' / f'biology-human-reproduction-dr-ali-v2-q{suffix}.json').read_text())
     assert len(keys) == last-first+1, suffix
@@ -42,6 +47,7 @@ for suffix, first, last, keys, holds, published, page_digests, figure_specs in s
     assert audit['source_page_render_sha256'] == {str(k): v for k, v in page_digests.items()}
     assert audit['verified_printed_keys'] == dict(zip(map(str, range(first, last+1)), [None if key == '?' else key for key in keys]))
     assert sorted(map(int, audit['numbered_holds'])) == holds
+    all_holds.update(holds)
     assert all(audit['numbered_holds'].values())
     assert [row['printed_question'] for row in audit['published']] == published
     assert set(published) | set(holds) == set(range(first, last+1)) and not set(published) & set(holds)
@@ -82,14 +88,15 @@ for suffix, first, last, keys, holds, published, page_digests, figure_specs in s
             assert figure['source_page'] == page and figure['source_crop_xyxy'] == box
         raw = (ROOT / 'images' / figure['ref']).read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw) == figure['sha256']
-assert seen == set(range(30, 168))
-assert len(by_no) == 113 and all(n not in by_no for n in (30, 32, 37, 40, 41, 45, 46, 49, 51, 52, 67, 84, 87, 88, 90, 95, 96, 97, 98, 99, 102, 109, 111, 121, 122, 126, 128, 129, 130, 138, 140, 148, 151, 152, 153, 155, 158, 163, 164, 166, 167))
+assert seen == set(range(30, 261))
+assert len(by_no) == 172 and len(all_holds) == 75
+assert set(by_no).intersection(seen) == seen - all_holds
 key_render = ROOT / 'source-pdfs/dr-ali-review/volume-2-review-48-61/pdf-page-0061.jpg'
 if key_render.exists():
     assert sha(key_render.read_bytes()) == key_digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Human Reproduction'] == 349
+assert catalog['chapterCounts']['Biology|Human Reproduction'] == 408
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
-assert 'Chapter 3 Human Reproduction Q1–Q167: 113' in report
-print('PASS Dr. Ali Human Reproduction Q30–Q167: 97 reviewed cards, 41 numbered holds; later source cells unapproved')
+assert 'Chapter 3 Human Reproduction Q1–Q260: 172' in report
+print('PASS Dr. Ali Human Reproduction Q30–Q260: 156 reviewed cards, 75 numbered holds; chapter numbering reviewed, held cells unapproved')

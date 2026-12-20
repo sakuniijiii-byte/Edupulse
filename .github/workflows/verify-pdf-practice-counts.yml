@@ -528,6 +528,11 @@ on:
       - review-data/biology-human-reproduction-dr-ali-v2-q95-121.json
       - review-data/biology-human-reproduction-dr-ali-v2-q122-144.json
       - review-data/biology-human-reproduction-dr-ali-v2-q145-167.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q168-179.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q180-210.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q211-236.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q237-260.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q211-blastocyst.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q031-female-hormone-flow.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q033-sperm.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q034-blastocyst.png
@@ -1262,6 +1267,11 @@ on:
       - review-data/biology-human-reproduction-dr-ali-v2-q95-121.json
       - review-data/biology-human-reproduction-dr-ali-v2-q122-144.json
       - review-data/biology-human-reproduction-dr-ali-v2-q145-167.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q168-179.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q180-210.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q211-236.json
+      - review-data/biology-human-reproduction-dr-ali-v2-q237-260.json
+      - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q211-blastocyst.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q031-female-hormone-flow.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q033-sperm.png
       - images/pdf-figures/biology-human-reproduction-dr-ali-v2-q034-blastocyst.png
@@ -1484,7 +1494,7 @@ jobs:
           node-version: '22'
       - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start
         run: python3 scripts/test-dr-ali-human-reproduction-start.py
-      - name: Verify Dr. Ali Volume 2 Human Reproduction Q30–Q167 audits
+      - name: Verify Dr. Ali Volume 2 Human Reproduction Q30–Q260 audits
         run: python3 scripts/test-dr-ali-human-reproduction-extended.py
       - name: Verify Dr. Ali Volume 2 Sexual Reproduction starting cards and source figure
         run: python3 scripts/test-dr-ali-sexual-reproduction-start.py
