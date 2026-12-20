@@ -536,6 +536,9 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q336-348.json
       - review-data/biology-cell-unit-dr-ali-v1-q349-361.json
       - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
+      - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q020-amino-acid-structures.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q024-zwitterion-forms.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q003-fractions-table.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q009-composition-table.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q016-peptide-groups.png
@@ -1671,6 +1674,9 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q336-348.json
       - review-data/biology-cell-unit-dr-ali-v1-q349-361.json
       - review-data/biology-biomolecules-dr-ali-v1-q1-16.json
+      - review-data/biology-biomolecules-dr-ali-v1-q17-37.json
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q020-amino-acid-structures.png
+      - images/pdf-figures/biology-biomolecules-dr-ali-v1-q024-zwitterion-forms.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q003-fractions-table.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q009-composition-table.png
       - images/pdf-figures/biology-biomolecules-dr-ali-v1-q016-peptide-groups.png
@@ -2680,7 +2686,7 @@ jobs:
         run: python3 scripts/test-dr-ali-structural-start.py
       - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q361 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
-      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q16 and two holds"
+      - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q37 and three holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
