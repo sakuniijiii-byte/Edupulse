@@ -16,7 +16,7 @@ ledger = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q1-13.json').rea
 assert bank['subject'] == 'Biology' and bank['chapter'] == ledger['chapter'] == 'Morphology and Anatomy of Flowering Plants'
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b'
 assert bank['sourcePdf'] == ledger['source_pdf'] == source
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q62; 6 holds excluded)'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 6 · source-reviewed (Q1–Q76; 8 holds excluded)'
 assert ledger['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert ledger['bank_file'] == name and ledger['source_question_span'] == [1, 13]
 assert ledger['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
@@ -26,7 +26,7 @@ assert ledger['printed_key_pdf_page'] == 146 and ledger['printed_key_render_sha2
 assert ledger['verified_printed_keys'] == {str(n): keys[n-1] for n in range(1, 14)}
 assert sha(canon(ledger['numbered_holds'])) == '2d669faa0ab5aa425e58e9f7f60b6ebbe4e3ac35887cf3433b6c8f2047db93b6'
 assert list(ledger['numbered_holds']) == ['2']
-assert len(bank['questions']) == 56
+assert len(bank['questions']) == 68
 qs = bank['questions'][:12]
 assert len(qs) == 12 and [q['no'] for q in qs] == [n for n in range(1, 14) if n != 2]
 assert ledger['batch_questions_sha256'] == sha(canon(qs)) == 'c9e6369b2b0409ff32287faad0ee49cae6807bd80b98ccc9bfe29473a565dff2'
@@ -146,7 +146,7 @@ fifth_keys = 'bbddcbdbbcddb'
 assert fifth['verified_printed_keys'] == {str(n): fifth_keys[n-50] for n in range(50, 63)}
 assert sha(canon(fifth['numbered_holds'])) == '78f29dd44c2bf90135b63f98ab99e1065ea89ce0903ae5155b133c808126c328'
 assert list(fifth['numbered_holds']) == ['51', '61'] and fifth['figures'] == {}
-final_batch = bank['questions'][45:]
+final_batch = bank['questions'][45:56]
 assert [q['no'] for q in final_batch] == [n for n in range(50, 63) if n not in (51, 61)]
 assert fifth['batch_questions_sha256'] == sha(canon(final_batch)) == '313ed0d69d5974018f3087fd043bfb4571693aa6dd88324fd0cc7e7cd3d848da'
 assert [row['printed_question'] for row in fifth['published']] == [q['no'] for q in final_batch]
@@ -163,6 +163,35 @@ for q, row in zip(final_batch, fifth['published']):
     assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
 render125 = R / 'source-pdfs/dr-ali-review/volume-1-review-121-136/pdf-page-0125.jpg'
 if render125.exists(): assert sha(render125.read_bytes()) == fifth['source_page_render_sha256']['125']
+sixth = json.loads((R / 'review-data/biology-anatomy-dr-ali-v1-q63-76.json').read_text())
+assert sixth['status'] == ledger['status'] and sixth['source_pdf'] == source
+assert sixth['chapter'] == bank['chapter'] and sixth['bank_file'] == name
+assert sixth['source_sha256'] == ledger['source_sha256']
+assert sixth['source_render_manifest_git_blob_shas'] == ledger['source_render_manifest_git_blob_shas']
+assert sixth['source_question_span'] == [63, 76] and sixth['source_pdf_pages'] == [126]
+assert sixth['source_page_render_sha256'] == {'126': '31a4183d1571848f8926c39c1b91edc869dcf735e303a2a27b2764f8808e5d07'}
+assert sixth['printed_key_pdf_page'] == 146 and sixth['printed_key_render_sha256'] == ledger['printed_key_render_sha256']
+sixth_keys = 'cadacadddaccdd'
+assert sixth['verified_printed_keys'] == {str(n): sixth_keys[n-63] for n in range(63, 77)}
+assert sha(canon(sixth['numbered_holds'])) == 'be666bdc3f9ffb82fe3a4111171f25425183b9dacfa4d684480e65190fab9ab0'
+assert list(sixth['numbered_holds']) == ['70', '74'] and sixth['figures'] == {}
+tail = bank['questions'][56:]
+assert [q['no'] for q in tail] == [n for n in range(63, 77) if n not in (70, 74)]
+assert sixth['batch_questions_sha256'] == sha(canon(tail)) == '8e1b7d7602d40cad33f08b18942352666893115c12e74aa5ec65449908e88cca'
+assert [row['printed_question'] for row in sixth['published']] == [q['no'] for q in tail]
+for q, row in zip(tail, sixth['published']):
+    n = q['no']
+    assert q['id'] == q['qKey'] == row['id'] == f'anatomy-dr-ali-v1-q{n:03}'
+    assert q['a'] == row['printed_key'] == ord(sixth_keys[n-63])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == 126 and q['sourcePages'] == row['pdf_pages'] == [126]
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['sourcePdf'] == source
+    assert q['c'] == bank['chapter'] and q['topic'] == 'Anatomy of Flowering Plants'
+    assert q['lockOrder'] is True and q['img'] == row['figure_refs'] == [] and q['optionImages'] == [[], [], [], []]
+    assert q['q'] and q['s'] and len(q['o']) == 4 and all(q['o'])
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+render126 = R / 'source-pdfs/dr-ali-review/volume-1-review-121-136/pdf-page-0126.jpg'
+if render126.exists(): assert sha(render126.read_bytes()) == sixth['source_page_render_sha256']['126']
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 485
-print('PASS Volume 1 Anatomy Q1–Q62: 56 cards, 6 holds, source pp.121–125 and printed key p.146')
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 497
+print('PASS Volume 1 Anatomy Q1–Q76: 68 cards, 8 holds, source pp.121–126 and printed key p.146')
