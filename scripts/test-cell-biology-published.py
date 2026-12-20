@@ -38,7 +38,7 @@ def main(base=None):
     # original release counts; newer Dr. Ali cards share the Cell Unit route.
     expected_live=dict(manifest['chapter_counts'])
     ali=json.loads((DATA/'biology-cell-the-unit-of-life-dr-ali-ex1b.json').read_text())
-    assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==215
+    assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==220
     expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True

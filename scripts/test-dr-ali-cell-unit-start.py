@@ -13,8 +13,8 @@ audit = json.loads((R / 'review-data/biology-cell-unit-dr-ali-v1-q1-19.json').re
 source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 assert bank['sourceId'] == 'dr-ali' and bank['sourcePdf'] == source
 assert bank['chapter'] == 'Cell: The Unit of Life' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q233; 18 holds excluded)'
-assert len(bank['questions']) == 215
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 8 · source-reviewed (Q1–Q243; 23 holds excluded)'
+assert len(bank['questions']) == 220
 assert audit['status'] == 'PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED'
 assert audit['source_pdf'] == source and audit['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
 assert audit['chapter'] == bank['chapter'] and audit['bank_file'] == name
@@ -701,7 +701,53 @@ for q,row in zip(cards,later['published']):
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 render=R/'source-pdfs/dr-ali-review/volume-1-review-201-216/pdf-page-0205.jpg'
 if render.exists(): assert sha(render.read_bytes())==later['source_page_render_sha256']['205']
-assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227} == set(range(1,234))
+assert {q['no'] for q in bank['questions'] if q['no'] <= 233} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227} == set(range(1,234))
+# Bounded ledgers after Q233 share a strict, immutable card/figure/source check.
+def check_new_batch(label, span, pages, page_sha, keys, card_sha, hold_sha, hold_numbers, figures):
+    ledger=json.loads((R/f'review-data/biology-cell-unit-dr-ali-v1-q{label}.json').read_text())
+    assert ledger['status']==audit['status'] and ledger['source_pdf']==source and ledger['source_sha256']==audit['source_sha256']
+    assert ledger['chapter']==bank['chapter'] and ledger['bank_file']==name
+    assert ledger['source_render_manifest_git_blob_shas']=={'201-216':'a0ddcff0b74226f623a1739c4c50917be58f4b61'}
+    assert ledger['source_question_span']==list(span) and ledger['source_pdf_pages']==pages
+    assert ledger['source_page_render_sha256']==page_sha
+    assert ledger['printed_key_pdf_page']==216 and ledger['printed_key_render_sha256']==audit['printed_key_render_sha256']
+    assert ledger['verified_printed_keys']=={str(n):keys[n] for n in range(span[0],span[1]+1)}
+    assert list(map(int,ledger['numbered_holds']))==hold_numbers
+    assert sha(canon(ledger['numbered_holds']))==hold_sha
+    for n in hold_numbers:
+        h=ledger['numbered_holds'][str(n)]
+        assert h['printed_key']==keys[n] and h['reason'] and h['source_pdf_pages']
+    assert ledger['figures']==figures
+    for ref,digest in figures.items():
+        blob=(R/'images'/ref).read_bytes()
+        assert blob.startswith(b'\x89PNG\r\n\x1a\n') and sha(blob)==digest
+    cards=[q for q in bank['questions'] if span[0]<=q['no']<=span[1]]
+    assert [q['no'] for q in cards]==[n for n in range(span[0],span[1]+1) if n not in hold_numbers]
+    assert ledger['batch_questions_sha256']==sha(canon(cards))==card_sha
+    assert [row['printed_question'] for row in ledger['published']]==[q['no'] for q in cards]
+    for q,row in zip(cards,ledger['published']):
+        n=q['no']
+        assert q['id']==q['qKey']==row['id']==f'cell-unit-dr-ali-v1-q{n:03}'
+        assert q['a']==row['printed_key']==ord(keys[n])-96 and q['acceptedCorrect']==[q['a']-1]
+        assert q['sourcePage']==row['pdf_page'] and q['sourcePages']==row['pdf_pages']
+        assert set(q['sourcePages']).issubset(pages) and q['sourcePage'] in q['sourcePages']
+        assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+        assert q['c']==q['topic']==bank['chapter'] and q['lockOrder'] is True
+        assert q['img']==row['figure_refs'] and all(ref in figures for ref in q['img']) and q['optionImages']==[[],[],[],[]]
+        assert q['q'] and q['s'] and len(q['o'])==4 and all(q['o'])
+        assert sha(q['q'].encode())==row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    for page,digest in page_sha.items():
+        image=R/f'source-pdfs/dr-ali-review/volume-1-review-201-216/pdf-page-{int(page):04}.jpg'
+        if image.exists(): assert sha(image.read_bytes())==digest
+
+check_new_batch('234-243',(234,243),[205,206],
+    {'205':'441ae80be5376ef3b3302f1e624c56a4993dde2f50b58f8f00de54efe71166fb','206':'8fa6107e4d0473003da82b40774964b372608bdf0fafe4888c87d9a81f36fba0'},
+    dict(zip(range(234,244),'cdcadadddc')),
+    '6b89f5f302423eac3bc71eb3b257100e6a7f8e633cb17471cc108071c37f98ff',
+    'eccd201cfa337f28c545aa919481ae0ed69c1e9443446ea3acc2b7219eb16ec6',
+    [236,237,239,240,243],{})
+assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243}==set(range(1,244))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==407
-print('PASS Volume 1 Cell: The Unit of Life Q1–Q233: 215 cards, eighteen holds, key p.216; chapter and PDF incomplete')
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==412
+print('PASS Volume 1 Cell: The Unit of Life Q1–Q243: 220 cards, twenty-three holds, key p.216; chapter and PDF incomplete')
