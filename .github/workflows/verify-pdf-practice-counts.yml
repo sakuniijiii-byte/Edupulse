@@ -516,6 +516,8 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q158-167.json
       - review-data/biology-cell-cycle-dr-ali-v1-q168-177.json
       - review-data/biology-cell-cycle-dr-ali-v1-q178-196.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q197-213.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q213-meiosis-sequence.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q185-spindle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q193-metaphase.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q168-missing-stage.png
@@ -1733,6 +1735,8 @@ on:
       - review-data/biology-cell-cycle-dr-ali-v1-q158-167.json
       - review-data/biology-cell-cycle-dr-ali-v1-q168-177.json
       - review-data/biology-cell-cycle-dr-ali-v1-q178-196.json
+      - review-data/biology-cell-cycle-dr-ali-v1-q197-213.json
+      - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q213-meiosis-sequence.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q185-spindle.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q193-metaphase.png
       - images/pdf-figures/biology-cell-cycle-dr-ali-v1-q168-missing-stage.png
@@ -2846,7 +2850,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q196 and thirty-two holds"
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q213 and thirty-four holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

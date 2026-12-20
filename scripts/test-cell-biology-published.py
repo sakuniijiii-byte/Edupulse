@@ -41,7 +41,7 @@ def main(base=None):
     assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==311
     expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])
     cycle=json.loads((DATA/'biology-cell-cycle-and-cell-division-dr-ali-ex1b.json').read_text())
-    assert cycle['chapter']=='Cell Cycle and Cell Division' and len(cycle['questions'])==164
+    assert cycle['chapter']=='Cell Cycle and Cell Division' and len(cycle['questions'])==179
     expected_live['Biology|Cell Cycle and Cell Division']+=len(cycle['questions'])
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
