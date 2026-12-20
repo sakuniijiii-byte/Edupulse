@@ -52,6 +52,7 @@ def main():
   historical['chapterCounts']['Biology|Animal Kingdom']-=190
  for name,count,chapter in [('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',207,'Biology|Morphology and Anatomy of Flowering Plants'),
                             ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json',208,'Biology|Morphology and Anatomy of Flowering Plants'),
+                            ('biology-structural-organisation-in-animals-dr-ali-ex1b.json',15,'Biology|Structural Organisation in Animals'),
                             ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
                             ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
                             ('biology-human-reproduction-dr-ali-ex1.json',172,'Biology|Human Reproduction'),
