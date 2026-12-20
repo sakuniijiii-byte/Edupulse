@@ -530,6 +530,7 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q269-284.json
       - review-data/biology-cell-unit-dr-ali-v1-q285-297.json
       - review-data/biology-cell-unit-dr-ali-v1-q298-310.json
+      - review-data/biology-cell-unit-dr-ali-v1-q311-320.json
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q213-membrane-fluidity.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q221-mitochondrion.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q211-rough-er.png
@@ -1655,6 +1656,7 @@ on:
       - review-data/biology-cell-unit-dr-ali-v1-q269-284.json
       - review-data/biology-cell-unit-dr-ali-v1-q285-297.json
       - review-data/biology-cell-unit-dr-ali-v1-q298-310.json
+      - review-data/biology-cell-unit-dr-ali-v1-q311-320.json
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q213-membrane-fluidity.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q221-mitochondrion.png
       - images/pdf-figures/biology-cell-unit-dr-ali-v1-q211-rough-er.png
@@ -2658,7 +2660,7 @@ jobs:
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Guard Dr. Ali Volume 1 Structural Organisation in Animals source start
         run: python3 scripts/test-dr-ali-structural-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q310 and thirty-eight holds"
+      - name: "Guard Dr. Ali Volume 1 Cell: The Unit of Life Q1–Q320 and thirty-nine holds"
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
