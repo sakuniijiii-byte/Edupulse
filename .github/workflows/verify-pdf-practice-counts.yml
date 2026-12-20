@@ -478,6 +478,8 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q63-76.json
       - review-data/biology-anatomy-dr-ali-v1-q77-87.json
       - review-data/biology-anatomy-dr-ali-v1-q88-97.json
+      - review-data/biology-anatomy-dr-ali-v1-q98-110.json
+      - review-data/biology-anatomy-dr-ali-v1-q111-119.json
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -1475,6 +1477,8 @@ on:
       - review-data/biology-anatomy-dr-ali-v1-q63-76.json
       - review-data/biology-anatomy-dr-ali-v1-q77-87.json
       - review-data/biology-anatomy-dr-ali-v1-q88-97.json
+      - review-data/biology-anatomy-dr-ali-v1-q98-110.json
+      - review-data/biology-anatomy-dr-ali-v1-q111-119.json
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q082-vascular-bundles.png
       - images/pdf-figures/biology-anatomy-dr-ali-v1-q083-vascular-bundles.png
       - scripts/test-dr-ali-anatomy-start.py
@@ -2398,7 +2402,7 @@ jobs:
         run: python3 scripts/test-dr-ali-animal-kingdom-partial-published.py
       - name: Guard the first verified chapter cells from both Dr. Ali PDFs
         run: python3 scripts/test-dr-ali-two-volume-start.py
-      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q97, figures and eight holds
+      - name: Guard Dr. Ali Volume 1 Anatomy Q1–Q119, figures and thirteen holds
         run: python3 scripts/test-dr-ali-anatomy-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
