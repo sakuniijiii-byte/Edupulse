@@ -540,6 +540,12 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q239-260.json
       - review-data/biology-inheritance-dr-ali-v2-q261-286.json
       - data/biology-molecular-basis-of-inheritance-dr-ali-ex1.json
+      - data/biology-evolution-dr-ali-ex1.json
+      - review-data/biology-evolution-dr-ali-v2-q1-14.json
+      - review-data/biology-evolution-dr-ali-v2-q15-28.json
+      - review-data/biology-evolution-dr-ali-v2-q29-42.json
+      - review-data/biology-evolution-dr-ali-v2-q43-69.json
+      - scripts/test-dr-ali-evolution-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
       - review-data/biology-molecular-basis-dr-ali-v2-q31-47.json
@@ -1385,6 +1391,12 @@ on:
       - review-data/biology-inheritance-dr-ali-v2-q239-260.json
       - review-data/biology-inheritance-dr-ali-v2-q261-286.json
       - data/biology-molecular-basis-of-inheritance-dr-ali-ex1.json
+      - data/biology-evolution-dr-ali-ex1.json
+      - review-data/biology-evolution-dr-ali-v2-q1-14.json
+      - review-data/biology-evolution-dr-ali-v2-q15-28.json
+      - review-data/biology-evolution-dr-ali-v2-q29-42.json
+      - review-data/biology-evolution-dr-ali-v2-q43-69.json
+      - scripts/test-dr-ali-evolution-start.py
       - review-data/biology-molecular-basis-dr-ali-v2-q1-13.json
       - review-data/biology-molecular-basis-dr-ali-v2-q14-30.json
       - review-data/biology-molecular-basis-dr-ali-v2-q31-47.json
@@ -1708,6 +1720,8 @@ jobs:
         run: python3 scripts/test-dr-ali-inheritance-start.py
       - name: Verify Dr. Ali Volume 2 Molecular Basis Q1–Q377 and numbered holds
         run: python3 scripts/test-dr-ali-molecular-start.py
+      - name: Verify Dr. Ali Volume 2 Evolution Q1–Q69 and numbered holds
+        run: python3 scripts/test-dr-ali-evolution-start.py
       - name: Verify Dr. Ali Volume 2 Reproductive Health Q1–Q90 and numbered holds
         run: python3 scripts/test-dr-ali-reproductive-health.py
       - name: Verify Dr. Ali Volume 2 Human Reproduction source-reviewed start

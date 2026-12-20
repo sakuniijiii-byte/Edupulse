@@ -41,7 +41,8 @@ assert.equal(catalog.chapterCounts['Biology|Cell Cycle and Cell Division'], 152)
 assert.equal(catalog.chapterCounts['Biology|Cell: The Unit of Life'], 192);
 assert.equal(catalog.chapterCounts['Biology|Microbes in Human Welfare'], 102);
 assert.equal(catalog.chapterCounts['Biology|Reproductive Health'], 154);
-assert.equal(catalog.chapterCounts['Biology|Evolution'], 255);
+assert.equal(catalog.chapterCounts['Biology|Evolution'], 299);
+assert.equal(catalog.files.filter(name => name === 'biology-evolution-dr-ali-ex1.json').length, 1);
 assert.equal(catalog.chapterCounts['Biology|Biomolecules'], 179);
 assert.equal(catalog.chapterCounts['Biology|Organisms and Populations'], 81);
 assert.equal(catalog.chapterCounts['Biology|Ecosystem'], 123);
