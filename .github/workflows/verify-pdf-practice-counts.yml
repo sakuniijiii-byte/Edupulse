@@ -507,6 +507,9 @@ on:
       - data/biology-cell-cycle-and-cell-division-dr-ali-ex1b.json
       - data/biology-transport-in-plants-dr-ali-ex1b.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q1-29.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q30-55.json
+      - images/pdf-figures/biology-transport-dr-ali-v1-q48-osmosis.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q50-transport-modes.png
       - scripts/test-dr-ali-transport-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
@@ -1741,6 +1744,9 @@ on:
       - data/biology-cell-cycle-and-cell-division-dr-ali-ex1b.json
       - data/biology-transport-in-plants-dr-ali-ex1b.json
       - review-data/biology-transport-in-plants-dr-ali-v1-q1-29.json
+      - review-data/biology-transport-in-plants-dr-ali-v1-q30-55.json
+      - images/pdf-figures/biology-transport-dr-ali-v1-q48-osmosis.png
+      - images/pdf-figures/biology-transport-dr-ali-v1-q50-transport-modes.png
       - scripts/test-dr-ali-transport-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
@@ -2882,7 +2888,7 @@ jobs:
         run: python3 scripts/test-dr-ali-biomolecules-start.py
       - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q310 and fifty holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
-      - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q29 and eight holds"
+      - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q55 and sixteen holds"
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
