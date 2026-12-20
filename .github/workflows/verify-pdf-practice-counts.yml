@@ -556,6 +556,13 @@ on:
       - images/pdf-figures/biology-mineral-dr-ali-v1-q117-nitrogen-assimilation.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
       - scripts/test-dr-ali-mineral-start.py
+      - data/biology-photosynthesis-in-plants-dr-ali-ex1b.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q1-19.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q20-32.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q33-46.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q47-62.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
+      - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -1838,6 +1845,13 @@ on:
       - images/pdf-figures/biology-mineral-dr-ali-v1-q117-nitrogen-assimilation.png
       - images/pdf-figures/biology-mineral-dr-ali-v1-q43-match.png
       - scripts/test-dr-ali-mineral-start.py
+      - data/biology-photosynthesis-in-plants-dr-ali-ex1b.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q1-19.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q20-32.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q33-46.json
+      - review-data/biology-photosynthesis-dr-ali-v1-q47-62.json
+      - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
+      - scripts/test-dr-ali-photosynthesis-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -2982,6 +2996,8 @@ jobs:
         run: python3 scripts/test-dr-ali-transport-start.py
       - name: "Guard Dr. Ali Volume 1 Mineral Nutrition Q1–Q202 and forty-one holds"
         run: python3 scripts/test-dr-ali-mineral-start.py
+      - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q62 and twelve holds"
+        run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication

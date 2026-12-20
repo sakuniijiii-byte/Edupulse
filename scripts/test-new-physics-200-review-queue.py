@@ -79,6 +79,10 @@ def main():
  # Mineral Nutrition was added after the frozen Physics queue snapshot too.
  historical['files'].remove('biology-mineral-nutrition-dr-ali-ex1b.json')
  del historical['chapterCounts']['Biology|Mineral Nutrition']
+ # The later Photosynthesis review joins an existing Allen chapter, so subtract
+ # only its reviewed Dr. Ali cards when reconstructing the frozen snapshot.
+ historical['files'].remove('biology-photosynthesis-in-plants-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Photosynthesis in Plants']-=50
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
