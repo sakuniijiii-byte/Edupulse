@@ -448,6 +448,7 @@ def audit(base_url=None):
     # Dr. Ali has separate source-render/key/hold guards. Here account for its
     # direct figure assets (including served bytes), without certifying OCR.
     ali_banks = ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',
+                 'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json',
                  'biology-reproduction-in-organisms-dr-ali-ex1.json',
                  'biology-animal-kingdom-dr-ali-ex1.json',
                  'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',
