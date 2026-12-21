@@ -111,11 +111,13 @@ def main():
  for file in ('biology-digestion-and-absorption-dr-ali-v1-full-test1-q1-15.json',
               'biology-biomolecules-dr-ali-v1-full-test1-q1-15.json',
               'biology-diversity-in-the-living-world-dr-ali-v1-full-test1-q1-15.json',
-              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json'):
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json',
+              'biology-sexual-reproduction-in-flowering-plants-dr-ali-v1-full-test1-q16-30.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
-               ('Diversity in the Living World',3),('Morphology and Anatomy of Flowering Plants',4)):
+               ('Diversity in the Living World',13),('Morphology and Anatomy of Flowering Plants',5),
+               ('Sexual Reproduction in Flowering Plants',2)):
   historical['chapterCounts']['Biology|'+ch]-=n
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
