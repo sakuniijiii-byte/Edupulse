@@ -91,6 +91,9 @@ def main():
  historical['chapterCounts']['Biology|Plant Growth and Development']-=157
  historical['files'].remove('biology-digestion-and-absorption-dr-ali-ex1b.json')
  del historical['chapterCounts']['Biology|Digestion and Absorption']
+ # Breathing joins an existing Allen chapter after the frozen snapshot.
+ historical['files'].remove('biology-breathing-and-exchange-of-gases-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Breathing and Exchange of Gases']-=160
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
