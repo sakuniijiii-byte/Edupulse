@@ -1,0 +1,26 @@
+{
+  "status": "SUPPLEMENTAL SEMANTIC RECHECK / PRODUCTION UNVERIFIED",
+  "source_pdf": "DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf",
+  "source_sha256": "f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd",
+  "source_pages_sha256": {
+    "428": "7ba470b03db124671cb1715a966f6837f4fa4a47da7b70b73c1d7e50cf24aada",
+    "430": "612581aa30a5cd332e9db25083e6951fedbf31f5da217160640af77f58fc91d1",
+    "446": "6134e5fc1e9c0e1ed483500724436141806d8dd20ce50239a3cc7f8dfa264ed3"
+  },
+  "original_ledger_files": [
+    "biology-breathing-dr-ali-v1-q1-31.json",
+    "biology-breathing-dr-ali-v1-q32-49.json"
+  ],
+  "original_q1_31_batch_sha256": "fbb500609a82ee4a96dc0bd2f25a4593956c4b875d362351341e5cd8f5b5302c",
+  "corrected_q1_31_batch_sha256": "053231672768691694d964f705317a91c1f53cc1a3b5e892ef07a30f3987489a",
+  "q29_original_explanation": "Conducting passages filter and warm inspired air; systemic exchange of O₂ and CO₂ occurs across alveoli.",
+  "q29_corrected_explanation": "Inspired air is warmed and filtered in the conducting passages. O₂ and CO₂ exchange with blood across the alveolar membrane after air reaches the alveoli.",
+  "decisions": {
+    "29": "p.428 stem lists warmed, filtered, deprived of oxygen and enriched with CO₂; option (b) is 1 and 2, matching the p.446 key. Keep scored (b). Correct the earlier explanation: alveolar gas exchange is pulmonary, not systemic; systemic exchange takes place at tissues.",
+    "45": "p.430 asks the percentage of O₂ transported by haemoglobin/RBC, with options 3%, 97%, 49%, 100%; p.446 key (b) is 97%. Retain scored (b): about 97% of O₂ is carried by haemoglobin.",
+    "46": "p.430 asks the plasma-dissolved O₂ percentage, with options 3%, 97%, 49%, 25%; p.446 key (a) is 3%. Retain scored (a).",
+    "47": "p.430 lists transport of CO₂ by RBC, as bicarbonates and dissolved through plasma, then (d) All; p.446 key (d) is All. Retain scored (d): CO₂ is transported as carbamino compounds, bicarbonate and dissolved gas.",
+    "48": "p.430 lists carbonates, bicarbonates, carbaminohaemoglobin and dissolved gas for the majority CO₂ form; p.446 key (b) is bicarbonates. Retain scored (b)."
+  },
+  "note": "This supplemental recheck preserves the original bounded ledgers and records the sole corrected published field (Q29 explanation). It does not independently certify other questions or deployment. Source choices are paraphrased in the existing cards; key order and distinctions were visually checked here."
+}

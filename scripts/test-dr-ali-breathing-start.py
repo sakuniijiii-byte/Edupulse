@@ -42,6 +42,21 @@ batches=[
   {167,170,188,189},'21c66ce94f94f68bc0396cb49735b030bae64b1d2ce7a797086716e07d2c9dbc','3174353eb8715b4cb55767f3ca21fe1bc2301bb9ed333f3bae279ab2eeb5f3cf',
   {443:'8ae03c8cf02078e4461050a907a981b141e03cd24bd40ef8ea7b442797f88a49',444:'5c1abeed75877456f2d5e8b8f8fdf19cb92c319e35cee39d598c2b3a6af5e18e',445:'a0c49b80a3486022d69892ec22d2e968c149ac70fb563e0e6c6e0189c3463c4a'},{}),
 ]
+# Q29's original ledger is immutable. A supplemental source recheck corrects only
+# its explanation, with both the original and corrected batch hashes pinned.
+recheck=json.loads((R/'review-data/biology-breathing-dr-ali-v1-q29-45-48-recheck.json').read_text())
+assert recheck['status']=='SUPPLEMENTAL SEMANTIC RECHECK / PRODUCTION UNVERIFIED'
+assert recheck['source_pdf']==source and recheck['source_sha256']=='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
+assert recheck['source_pages_sha256']=={
+    '428':'7ba470b03db124671cb1715a966f6837f4fa4a47da7b70b73c1d7e50cf24aada',
+    '430':'612581aa30a5cd332e9db25083e6951fedbf31f5da217160640af77f58fc91d1',
+    '446':'6134e5fc1e9c0e1ed483500724436141806d8dd20ce50239a3cc7f8dfa264ed3'}
+assert recheck['original_ledger_files']==['biology-breathing-dr-ali-v1-q1-31.json','biology-breathing-dr-ali-v1-q32-49.json']
+assert recheck['original_q1_31_batch_sha256']=='fbb500609a82ee4a96dc0bd2f25a4593956c4b875d362351341e5cd8f5b5302c'
+assert recheck['corrected_q1_31_batch_sha256']=='053231672768691694d964f705317a91c1f53cc1a3b5e892ef07a30f3987489a'
+assert set(map(int,recheck['decisions']))=={29,45,46,47,48} and all(recheck['decisions'].values())
+assert recheck['q29_original_explanation']=='Conducting passages filter and warm inspired air; systemic exchange of O₂ and CO₂ occurs across alveoli.'
+assert recheck['q29_corrected_explanation']=='Inspired air is warmed and filtered in the conducting passages. O₂ and CO₂ exchange with blood across the alveolar membrane after air reaches the alveoli.'
 held_all=set()
 for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches:
     l=json.loads((R/f'review-data/biology-breathing-dr-ali-v1-{label}.json').read_text())
@@ -61,7 +76,14 @@ for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==digest
     cards=[q for q in bank['questions'] if first<=q['no']<=last]
     assert [q['no'] for q in cards]==[n for n in range(first,last+1) if n not in held]
-    assert sha(canon(cards))==l['batch_questions_sha256']==batch_digest
+    if label=='q1-31':
+        assert l['batch_questions_sha256']==batch_digest==recheck['original_q1_31_batch_sha256']
+        assert sha(canon(cards))==recheck['corrected_q1_31_batch_sha256']
+        original=[{**q,'s':recheck['q29_original_explanation']} if q['no']==29 else q for q in cards]
+        assert sha(canon(original))==batch_digest
+        assert next(q for q in cards if q['no']==29)['s']==recheck['q29_corrected_explanation']
+    else:
+        assert sha(canon(cards))==l['batch_questions_sha256']==batch_digest
     assert [r['printed_question'] for r in l['published']]==[q['no'] for q in cards]
     for q,row in zip(cards,l['published']):
         n=q['no'];pp=q['sourcePages']
@@ -81,6 +103,15 @@ for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches
     held_all|=held
 image=R/'source-pdfs/dr-ali-review/volume-1-review-442-446/pdf-page-0446.jpg'
 if image.exists():assert sha(image.read_bytes())=='6134e5fc1e9c0e1ed483500724436141806d8dd20ce50239a3cc7f8dfa264ed3'
+# Separately checked against the visible p.430 choices and printed key p.446.
+for n,choices,key in (
+    (45,['3%','97%','49%','100%'],2),
+    (46,['3%','97%','49%','25%'],1),
+    (47,['Associated with red cells','As bicarbonate','Dissolved in plasma','All three routes'],4),
+    (48,['Carbonate ions','Bicarbonate ions','Carbaminohaemoglobin','Dissolved CO₂'],2),
+):
+    card=next(q for q in bank['questions'] if q['no']==n)
+    assert card['o']==choices and card['a']==key and card['sourcePages']==[430]
 assert len(bank['questions'])==160 and len(held_all)==35
 assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,196))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
