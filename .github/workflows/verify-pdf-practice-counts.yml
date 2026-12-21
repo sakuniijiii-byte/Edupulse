@@ -724,6 +724,8 @@ on:
       - review-data/biology-chemical-dr-ali-v1-q62-93.json
       - review-data/biology-chemical-dr-ali-v1-q94-113.json
       - review-data/biology-chemical-dr-ali-v1-q114-146.json
+      - review-data/biology-chemical-dr-ali-v1-q147-188.json
+      - review-data/biology-chemical-dr-ali-v1-q189-202.json
       - scripts/test-dr-ali-neural-start.py
       - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
@@ -2182,6 +2184,8 @@ on:
       - review-data/biology-chemical-dr-ali-v1-q62-93.json
       - review-data/biology-chemical-dr-ali-v1-q94-113.json
       - review-data/biology-chemical-dr-ali-v1-q114-146.json
+      - review-data/biology-chemical-dr-ali-v1-q147-188.json
+      - review-data/biology-chemical-dr-ali-v1-q189-202.json
       - scripts/test-dr-ali-neural-start.py
       - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
@@ -3352,7 +3356,7 @@ jobs:
         run: python3 scripts/test-dr-ali-locomotion-start.py
       - name: Guard Dr. Ali Neural Q1–Q237 and 46 holds
         run: python3 scripts/test-dr-ali-neural-start.py
-      - name: Guard Dr. Ali Chemical Q1–Q146 and 16 holds
+      - name: Guard Dr. Ali Chemical Q1–Q202 and 27 holds
         run: python3 scripts/test-dr-ali-chemical-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
