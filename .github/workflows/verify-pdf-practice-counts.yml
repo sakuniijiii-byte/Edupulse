@@ -3590,7 +3590,7 @@ jobs:
         run: python3 scripts/test-dr-ali-excretion-start.py
       - name: Guard Dr. Ali Locomotion Q1–Q194 and 28 holds
         run: python3 scripts/test-dr-ali-locomotion-start.py
-      - name: Guard Dr. Ali Neural Q1–Q237 and 39 holds
+      - name: Guard Dr. Ali Neural Q1–Q237 and 35 holds
         run: python3 scripts/test-dr-ali-neural-start.py
       - name: Guard Dr. Ali Chemical Q1–Q202 and 27 holds
         run: python3 scripts/test-dr-ali-chemical-start.py

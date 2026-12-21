@@ -31,7 +31,7 @@ assert.equal(catalog.chapterCounts['Biology|Breathing and Exchange of Gases'], 3
 assert.equal(catalog.chapterCounts['Biology|Body Fluids and Circulation'], 474);
 assert.equal(catalog.chapterCounts['Biology|Excretory Products and their Elimination'], 383);
 assert.equal(catalog.chapterCounts['Biology|Locomotion and Movement'], 254);
-assert.equal(catalog.chapterCounts['Biology|Neural Control and Coordination'], 334);
+assert.equal(catalog.chapterCounts['Biology|Neural Control and Coordination'], 338);
 assert.equal(catalog.chapterCounts['Biology|Chemical Coordination and Integration'], 339);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 665);
 assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 500);

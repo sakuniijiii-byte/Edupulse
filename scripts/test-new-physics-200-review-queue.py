@@ -104,7 +104,7 @@ def main():
  historical['files'].remove('biology-locomotion-and-movement-dr-ali-ex1b.json')
  historical['chapterCounts']['Biology|Locomotion and Movement']-=166
  historical['files'].remove('biology-neural-control-and-coordination-dr-ali-ex1b.json')
- historical['chapterCounts']['Biology|Neural Control and Coordination']-=198
+ historical['chapterCounts']['Biology|Neural Control and Coordination']-=202
  historical['files'].remove('biology-chemical-coordination-and-integration-dr-ali-ex1b.json')
  historical['chapterCounts']['Biology|Chemical Coordination and Integration']-=175
  # First XI Full Syllabus Test I source-routed cells postdate the frozen snapshot.
