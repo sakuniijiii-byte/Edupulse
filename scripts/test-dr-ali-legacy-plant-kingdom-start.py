@@ -221,8 +221,9 @@ assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_c
 assert idx['chapterCounts']['Biology|Diversity in the Living World']==5519
 print('PASS legacy Plant Kingdom Q1–Q136: 121 source-checked, 15 numbered holds; next ledger checked separately')
 
-# The PDF scan is not in question-number order around pp.55–57: Q164–Q167
-# are on p.57, while Q168–Q180 are on p.56. Pin pages per question.
+# Independently rechecked the actual page renders: p.55 begins Q160,
+# p.56 begins Q164, p.57 begins Q168 and p.58 begins Q181.
+# Earlier Q164–Q180 page pointers were reversed; keep visual boundaries pinned.
 review_specs=(
  ('137-159',137,159,'dcdbabcbddccadbadbbacca',{143,144,153},
   {53:'42906d23ad8724d2cc7deafbd08c6e4ad272d9ed256c7fa761640e2b18d917f4',
@@ -253,8 +254,8 @@ def expected_page(n):
  if n<=147:return 53
  if n<=159:return 54
  if n<=163:return 55
- if n<=167:return 57
- if n<=180:return 56
+ if n<=167:return 56
+ if n<=180:return 57
  if n<=191:return 58
  if n<=202:return 59
  if n<=215:return 60
@@ -269,6 +270,7 @@ for slug,first,last,keys,holds,pages,batch_digest,hold_digest,figures in review_
   assert ledger[field]==fifth[field],(slug,field)
  assert ledger['render_manifest_git_blob']==fifth['render_manifest_git_blob']
  assert ledger['source_question_span']==[first,last]
+ if slug=='160-187':assert 'Seventeen scored Q164–Q180 page pointers corrected' in ledger['page_attribution_recheck']
  assert ledger['source_pdf_pages']==sorted(pages)
  assert ledger['source_page_render_sha256']=={str(n):digest for n,digest in pages.items()}
  assert ledger['verified_printed_keys']=={str(n):keys[n-first] for n in range(first,last+1)}
@@ -344,6 +346,7 @@ for slug,first,last,keys,holds,pages,batch_digest,hold_digest,figures in final_s
  assert ledger['render_manifest_git_blob']==('e42c8331d27372d34115830c116e3354b35eb0cf'
                                               if last<=267 else 'f92cc90952dcc3d46e45dd3508f00c3aae56a621')
  assert ledger['source_question_span']==[first,last]
+ if slug=='160-187':assert 'Seventeen scored Q164–Q180 page pointers corrected' in ledger['page_attribution_recheck']
  assert ledger['source_pdf_pages']==sorted(pages)
  assert ledger['source_page_render_sha256']=={str(n):digest for n,digest in pages.items()}
  assert len(keys)==last-first+1
