@@ -461,6 +461,7 @@ def audit(base_url=None):
                  'biology-digestion-and-absorption-dr-ali-ex1b.json',
                  'biology-breathing-and-exchange-of-gases-dr-ali-ex1b.json',
                  'biology-body-fluids-and-circulation-dr-ali-ex1b.json',
+                 'biology-neural-control-and-coordination-dr-ali-ex1b.json',
                  'biology-reproduction-in-organisms-dr-ali-ex1.json',
                  'biology-animal-kingdom-dr-ali-ex1.json',
                  'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',
