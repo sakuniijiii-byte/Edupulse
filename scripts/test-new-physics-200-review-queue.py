@@ -178,8 +178,8 @@ def main():
   if historical['chapterCounts']['Biology|'+ch]==0:
    del historical['chapterCounts']['Biology|'+ch]
  # Reconstruct the frozen catalog before the legacy Living World withdrawals.
- # Five duplicate NCERT-label rows are separately withdrawn; 32 catalog cells changed.
- historical['chapterCounts']['Biology|Diversity in the Living World']+=32
+ # Five duplicate NCERT-label rows are separately withdrawn; five corrected figure cards were restored, leaving 27 catalog cells changed.
+ historical['chapterCounts']['Biology|Diversity in the Living World']+=27
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']

@@ -3486,9 +3486,9 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-2-start.py
       - name: Guard Dr. Ali XI Test III Q1–Q90, alphabetical key and holds
         run: python3 scripts/test-dr-ali-full-test-3-start.py
-      - name: Guard legacy Living World Q1–Q164 source correction and twenty-three holds
+      - name: Guard legacy Living World Q1–Q164 with twenty holds and three resolved figures
         run: python3 scripts/test-dr-ali-legacy-living-world-start.py
-      - name: Guard legacy Biological Classification Q1–Q87 and ten holds
+      - name: Guard legacy Biological Classification Q1–Q87 with eight holds and two resolved figures
         run: python3 scripts/test-dr-ali-legacy-classification-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

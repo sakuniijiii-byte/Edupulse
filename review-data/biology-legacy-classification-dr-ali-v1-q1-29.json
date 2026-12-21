@@ -53,7 +53,7 @@
     "29": "b"
   },
   "bank_file": "biology-diversity-in-the-living-world-dr-ali-ex1.json",
-  "bank_batch_sha256": "bf924ae3c1e6dcc302da5e72641048a781adf5399651bdb65df660893b62e0de",
+  "bank_batch_sha256": "a7db8004fe6e17d0576800fab420564eb8e0db5bba26b88858e8fe2616569b40",
   "approved": [
     {
       "printed_question": 2,
@@ -93,6 +93,20 @@
         "6c00b30f87042042e0d35df4592f984b85d5e3dd67fb56ad614938569f72d528"
       ],
       "printed_key": "b"
+    },
+    {
+      "printed_question": 5,
+      "bank_id": "bc5",
+      "pdf_page": 18,
+      "stem_sha256": "6648913d489786a1e51c1e6c8af6f20d7be6145e7be7d5eec58c1f8f5cc00746",
+      "ordered_choices_sha256": [
+        "580e364e71aaf750fd8207532cf2980cfb3638ca89ba006ee48f0ef082564545",
+        "c6949ccbfaeaf5bf49aabfd5b07ffae5f61487b40af4bf8299bf74a5c7add506",
+        "917f8d6dcda8d25d0efa6224f28784b93fb4eb934b13243851ac2c05e443794c",
+        "69de5229fca98e4fb1907c61cb25bcac8ab589eb50998e5326ace2252b596f2d"
+      ],
+      "printed_key": "a",
+      "figure_sha256": "fb057c0b9d8f00debf79c8aa8b2e3e9e01018764731ba7f9dda7a8b4aaca38b2"
     },
     {
       "printed_question": 6,
@@ -366,6 +380,20 @@
         "8fcb4e23fc741f657a90a6555fd697421562bb524b4c7612e40b2bd5f4047898"
       ],
       "printed_key": "c"
+    },
+    {
+      "printed_question": 29,
+      "bank_id": "bc29",
+      "pdf_page": 19,
+      "stem_sha256": "4a7b54eb745952e0318a9d715ffc67265ddd855ff4bb1af8dc9d6eca41d823b0",
+      "ordered_choices_sha256": [
+        "bb0939a0dd649afe9642400f3501120b2580eb02976872ae92ddfb24bc6eaa61",
+        "1fda19b43733fdee4eafade5d8b9194b2c3b8f5a497b6f4638e252a583e8a26c",
+        "8f41a0a32d06d51f45666810079e669432d1fe581f882a9ba66c06130f6d1552",
+        "8f7361734c4703e2104f738fa6390df571b0859c48ce9c0db8e8a16372bd9837"
+      ],
+      "printed_key": "b",
+      "figure_sha256": "9eaa2a197a2795b64567690a1ccefdf86d2fe1746dda6ad32e2aa45840ef975d"
     }
   ],
   "numbered_holds": {
@@ -375,13 +403,6 @@
       ],
       "printed_key": "a",
       "reason": "“Most abundant microorganism” is not defined by individuals, biomass or classification; viruses outnumber cellular bacteria as particles, while printed key a selects bacteria. Needs a specified metric and virus convention."
-    },
-    "5": {
-      "source_pdf_pages": [
-        18
-      ],
-      "printed_key": "a",
-      "reason": "Printed Q5 requires the four bacterial shape drawings A–D on PDF p.18; the scored bank omits these figures."
     },
     "15": {
       "source_pdf_pages": [
@@ -396,19 +417,36 @@
       ],
       "printed_key": "b",
       "reason": "The source says nitrates, nitrites and ammonia are oxidized for ATP. Nitrate is already a maximally oxidized inorganic nitrogen species; the biochemical wording needs resolution before scoring."
-    },
-    "29": {
-      "source_pdf_pages": [
-        19,
-        20
-      ],
-      "printed_key": "b",
-      "reason": "Printed Q29 requires two labeled diagrams, a dividing bacterium and a Nostoc filament, on PDF p.20. The scored bank provides no figure."
     }
   },
   "note": "Only Chapter 2 Q1–Q29 audited; Q30–Q273 and Chapter 3 Q1–Q285 remain unaudited.",
   "cross_page_notes": {
     "12": "Option d continues from PDF p.18 onto p.19. Both render hashes are bound to this ledger.",
-    "29": "The two labeled source diagrams and ordered choices continue from PDF p.19 to p.20; the figureless bank row is held."
+    "29": "The two labeled source diagrams and ordered choices continue from PDF p.19 to p.20. The previously held row is restored with its pre-existing cropped figure, locked by SHA."
+  },
+  "resolved_previous_holds": {
+    "5": {
+      "previous_hold": {
+        "source_pdf_pages": [
+          18
+        ],
+        "printed_key": "a",
+        "reason": "Printed Q5 requires the four bacterial shape drawings A–D on PDF p.18; the scored bank omits these figures."
+      },
+      "resolution": "Existing images/diversity-in-the-living-world-dr-ali-ex1-q169.png reproduces the printed figure; explicit img/needsImage now requires it in scored Practice. Source ordered choices and printed key independently rechecked.",
+      "figure_sha256": "fb057c0b9d8f00debf79c8aa8b2e3e9e01018764731ba7f9dda7a8b4aaca38b2"
+    },
+    "29": {
+      "previous_hold": {
+        "source_pdf_pages": [
+          19,
+          20
+        ],
+        "printed_key": "b",
+        "reason": "Printed Q29 requires two labeled diagrams, a dividing bacterium and a Nostoc filament, on PDF p.20. The scored bank provides no figure."
+      },
+      "resolution": "Existing images/diversity-in-the-living-world-dr-ali-ex1-q193.png reproduces the printed figure; explicit img/needsImage now requires it in scored Practice. Source ordered choices and printed key independently rechecked.",
+      "figure_sha256": "9eaa2a197a2795b64567690a1ccefdf86d2fe1746dda6ad32e2aa45840ef975d"
+    }
   }
 }

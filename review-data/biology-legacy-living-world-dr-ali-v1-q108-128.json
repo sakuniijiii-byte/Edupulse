@@ -42,7 +42,7 @@
     "128": "d"
   },
   "bank_file": "biology-diversity-in-the-living-world-dr-ali-ex1.json",
-  "bank_batch_sha256": "6d193695fcf1368a8d81996dbff95e5438e792577776430eedc81fa13d57f117",
+  "bank_batch_sha256": "f91703227594196f48c16826a4cf4d64a2e0ca25fbe30f2611d211998a30b0ed",
   "approved": [
     {
       "printed_question": 108,
@@ -147,6 +147,20 @@
         "bfcf8c3bb9cecbd20ac96b03d4eb5475954a6212e5906f2dcb47a5f2557dd5d5"
       ],
       "printed_key": "c"
+    },
+    {
+      "printed_question": 116,
+      "bank_id": "lw116",
+      "pdf_page": 11,
+      "stem_sha256": "c862c0d9bb9481d37e98f96cdfbff567b1b7aa2ef8b290cb1246694102b9fa39",
+      "ordered_choices_sha256": [
+        "22acd7091c816a67ad42d102acf306af7995d5f4e7ae53c3b9f485c8774cf2e3",
+        "81dd89e4c4d5570af68433b8cc8330f2fc961de0384309c03b79697af24222a7",
+        "8c82f707769b1644de89731b56065b9fa31f847d703eab524571a61492c198bf",
+        "e58c60e418dedc484a1a3b8ecea57cad68c6e94003a8dc2cf68f267845357623"
+      ],
+      "printed_key": "b",
+      "figure_sha256": "c0fd1e0189017f758e75df84394c39b10e922a1cfe4494b91201c91adf26e3a9"
     },
     {
       "printed_question": 117,
@@ -293,13 +307,6 @@
     }
   ],
   "numbered_holds": {
-    "116": {
-      "source_pdf_pages": [
-        11
-      ],
-      "printed_key": "b",
-      "reason": "Printed Q116 relies on a branching diagram of Dog, Cat, Tiger and Man on PDF p.11; the scored bank has neither figure nor equivalent topology."
-    },
     "128": {
       "source_pdf_pages": [
         12
@@ -308,5 +315,18 @@
       "reason": "Printed key d treats “either DNA or RNA” as false because organisms have both, but option b “can reproduce themselves” is also false for sterile living organisms. Nonunique single answer."
     }
   },
-  "note": "Only legacy Chapter 1 Q1–Q128 audited across seven ledgers; Q129–Q164 and Chapters 2–3 remain unaudited."
+  "note": "Only legacy Chapter 1 Q1–Q128 audited across seven ledgers; Q129–Q164 and Chapters 2–3 remain unaudited.",
+  "resolved_previous_holds": {
+    "116": {
+      "previous_hold": {
+        "source_pdf_pages": [
+          11
+        ],
+        "printed_key": "b",
+        "reason": "Printed Q116 relies on a branching diagram of Dog, Cat, Tiger and Man on PDF p.11; the scored bank has neither figure nor equivalent topology."
+      },
+      "resolution": "Existing images/diversity-in-the-living-world-dr-ali-ex1-q116.png reproduces the printed figure; explicit img/needsImage now requires it in scored Practice. Source ordered choices and printed key independently rechecked.",
+      "figure_sha256": "c0fd1e0189017f758e75df84394c39b10e922a1cfe4494b91201c91adf26e3a9"
+    }
+  }
 }

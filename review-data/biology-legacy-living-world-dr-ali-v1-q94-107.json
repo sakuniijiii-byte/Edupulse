@@ -33,7 +33,7 @@
     "107": "c"
   },
   "bank_file": "biology-diversity-in-the-living-world-dr-ali-ex1.json",
-  "bank_batch_sha256": "332d2411b49ed54f5b2571731c011c145dc850b352c4b46135a911d1725d3868",
+  "bank_batch_sha256": "bdbe4c85775e9a666627ce3c1f2e659cc2dc10232026e7378ded22e6d2f5f50e",
   "approved": [
     {
       "printed_question": 94,
@@ -73,6 +73,20 @@
         "00925268559177232fa599418b554b7f83faab293f3b7a031e22c1d507991a40"
       ],
       "printed_key": "d"
+    },
+    {
+      "printed_question": 97,
+      "bank_id": "lw97",
+      "pdf_page": 10,
+      "stem_sha256": "187fab28f8345c65a8f76211b2cabd24a133637181c64b38dada0a3e486bb9ea",
+      "ordered_choices_sha256": [
+        "877f19c0d849b41fa3ae5ffb983b0c03ef07dcd72aa3e8c8bdfa4cd96d183dfa",
+        "0e615e1280ac8eb8ce064eecc991803219718b674294deda1b505b5dccc9feba",
+        "ca9f5e873faa9a4544d3d59fc8abbe5f90b6a601d8b1d339129e4a3873c6e2e9",
+        "fe02206b0b67d61b96bf4af19a20500dd402b26074697ad853cc8bef6ec44704"
+      ],
+      "printed_key": "b",
+      "figure_sha256": "77e3c9be2954ea73996213d586601fe2e2743560bebd907c35bf2e37c4c78af0"
     },
     {
       "printed_question": 98,
@@ -193,13 +207,6 @@
     }
   ],
   "numbered_holds": {
-    "97": {
-      "source_pdf_pages": [
-        10
-      ],
-      "printed_key": "b",
-      "reason": "The printed question identifies the animal with a tiger figure. The scored bank omits the figure and never names the animal; reproduce the source figure before restoring this card."
-    },
     "104": {
       "source_pdf_pages": [
         10
@@ -208,5 +215,18 @@
       "reason": "Printed key c presumes self-consciousness uniquely belongs to humans; the term is undefined and animal self-awareness makes the unqualified exclusivity claim scientifically unresolved."
     }
   },
-  "note": "Only legacy Chapter 1 Q1–Q107 audited across six ledgers; Q108–Q164 and Chapters 2–3 remain unaudited."
+  "note": "Only legacy Chapter 1 Q1–Q107 audited across six ledgers; Q108–Q164 and Chapters 2–3 remain unaudited.",
+  "resolved_previous_holds": {
+    "97": {
+      "previous_hold": {
+        "source_pdf_pages": [
+          10
+        ],
+        "printed_key": "b",
+        "reason": "The printed question identifies the animal with a tiger figure. The scored bank omits the figure and never names the animal; reproduce the source figure before restoring this card."
+      },
+      "resolution": "Existing images/diversity-in-the-living-world-dr-ali-ex1-q97.png reproduces the printed figure; explicit img/needsImage now requires it in scored Practice. Source ordered choices and printed key independently rechecked.",
+      "figure_sha256": "77e3c9be2954ea73996213d586601fe2e2743560bebd907c35bf2e37c4c78af0"
+    }
+  }
 }

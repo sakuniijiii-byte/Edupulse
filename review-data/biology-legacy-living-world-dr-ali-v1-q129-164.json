@@ -61,7 +61,7 @@
     "164": "c"
   },
   "bank_file": "biology-diversity-in-the-living-world-dr-ali-ex1.json",
-  "bank_batch_sha256": "8d49028c46728bdee6456a637609247cdca03c370d4f6962b7e65d7357a34dae",
+  "bank_batch_sha256": "8df71024200494dacb0d91cffb627791bc957d32f95427c08e1a36737bb0f9d7",
   "approved": [
     {
       "printed_question": 129,
@@ -231,6 +231,20 @@
         "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
       ],
       "printed_key": "c"
+    },
+    {
+      "printed_question": 144,
+      "bank_id": "lw144",
+      "pdf_page": 14,
+      "stem_sha256": "c862c0d9bb9481d37e98f96cdfbff567b1b7aa2ef8b290cb1246694102b9fa39",
+      "ordered_choices_sha256": [
+        "651425193c5c3411cebf2e8f337af1e126766c1998dfe262bddcdfde4a8bc56b",
+        "5c82ca6dc5815aff631eb264bd0587b46c087dead82aec138cdc582dc21893d6",
+        "e69f0f38bfe05e274092b458d2f5ad37cad150e72ef73bbb5037b5f0b35f7216",
+        "ab6b4e355f0c459a26c48c532b678b07140d2933cc4ca3f6802cb41a9d2c874c"
+      ],
+      "printed_key": "a",
+      "figure_sha256": "49ab646b6b08e82766f58492ca1593e28a008fbbaef8f9bc39761b3f819c89b4"
     },
     {
       "printed_question": 145,
@@ -482,13 +496,6 @@
       "printed_key": "c",
       "reason": "New species require reproductive isolation and evolutionary divergence; interbreeding, variation and differential reproduction alone are not unambiguous alternative causes. Printed key c unsupported by the stem."
     },
-    "144": {
-      "source_pdf_pages": [
-        14
-      ],
-      "printed_key": "a",
-      "reason": "Printed Q144 uses a branching diagram grouping Datura/Potato, Mango and Wheat; the scored bank omits this essential figure."
-    },
     "151": {
       "source_pdf_pages": [
         15
@@ -504,5 +511,18 @@
       "reason": "The statement that correlated characters are traits shared by all species in a genus misdefines correlated characters. Printed key d claims zero statements incorrect; no option for one incorrect statement."
     }
   },
-  "note": "Legacy Chapter 1 Living World Q1–Q164 audited by eight ledgers. Legacy Chapters 2–3 remain unaudited; no claim of whole-PDF publication."
+  "note": "Legacy Chapter 1 Living World Q1–Q164 audited by eight ledgers. Classification Q1–Q87 has a separate bounded audit; Classification Q88–Q273 and Plant Kingdom remain unaudited. No whole-PDF claim.",
+  "resolved_previous_holds": {
+    "144": {
+      "previous_hold": {
+        "source_pdf_pages": [
+          14
+        ],
+        "printed_key": "a",
+        "reason": "Printed Q144 uses a branching diagram grouping Datura/Potato, Mango and Wheat; the scored bank omits this essential figure."
+      },
+      "resolution": "Existing images/diversity-in-the-living-world-dr-ali-ex1-q144.png reproduces the printed figure; explicit img/needsImage now requires it in scored Practice. Source ordered choices and printed key independently rechecked.",
+      "figure_sha256": "49ab646b6b08e82766f58492ca1593e28a008fbbaef8f9bc39761b3f819c89b4"
+    }
+  }
 }
