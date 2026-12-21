@@ -690,6 +690,7 @@ on:
       - review-data/biology-body-fluids-dr-ali-v1-q44-65.json
       - review-data/biology-body-fluids-dr-ali-v1-q66-89.json
       - review-data/biology-body-fluids-dr-ali-v1-q90-108.json
+      - review-data/biology-body-fluids-dr-ali-v1-q109-128.json
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q45-circulation.png
       - review-data/biology-breathing-dr-ali-v1-q29-45-48-recheck.json
@@ -2110,6 +2111,7 @@ on:
       - review-data/biology-body-fluids-dr-ali-v1-q44-65.json
       - review-data/biology-body-fluids-dr-ali-v1-q66-89.json
       - review-data/biology-body-fluids-dr-ali-v1-q90-108.json
+      - review-data/biology-body-fluids-dr-ali-v1-q109-128.json
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q45-circulation.png
       - review-data/biology-breathing-dr-ali-v1-q29-45-48-recheck.json
@@ -3268,7 +3270,7 @@ jobs:
         run: python3 scripts/test-dr-ali-digestion-start.py
       - name: Guard Dr. Ali Volume 1 Breathing Q1–Q195 and 35 holds
         run: python3 scripts/test-dr-ali-breathing-start.py
-      - name: Guard Dr. Ali Body Fluids Q1–Q108
+      - name: Guard Dr. Ali Body Fluids Q1–Q128
         run: python3 scripts/test-dr-ali-body-fluids-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

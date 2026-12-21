@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard bounded Volume 1 Body Fluids Q1–Q108, not the whole chapter."""
+"""Guard bounded Volume 1 Body Fluids Q1–Q128, not the whole chapter."""
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ assert ledger['source_render_manifest_git_blob_shas'] == {
     '463-477': 'd3fc4df7ee97741845133d7da830ce99d48d6fa7'}
 assert ledger['chapter'] == bank['chapter'] == chapter and bank['subject'] == 'Biology'
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 18 · source-reviewed Q1–Q108; 16 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 18 · source-reviewed Q1–Q128; 20 holds excluded'
 assert ledger['bank_file'] == name and ledger['source_question_span'] == [1, 23]
 assert ledger['source_pdf_pages'] == [447, 448] and ledger['printed_key_pdf_page'] == 477
 assert ledger['source_page_render_sha256'] == {
@@ -114,6 +114,13 @@ extra = [
          '456': '6c6bd4eaff5b058a401370056d312f27a66ebb87aaae2ec6c9963005f8aa5407',
          '457': 'df87a62678782fc43136b87f17a44e16f9a5da8a514d93169d8b83bc71687eb7'}, {},
      '0a17c6c8b0f6e9c714d5ad9b955426a5066d45f400244e5a1818ca919dafa80f'),
+    ('q109-128', 109, 128, 'dcbcaaccacacdbdcacbc', {115, 120, 124, 128},
+     '8f1efcd00f5e2980a2536b792186bd5ee0ec207b42f52236d0adce5e0e737b6b',
+     [457, 458, 459], {
+         '457': 'df87a62678782fc43136b87f17a44e16f9a5da8a514d93169d8b83bc71687eb7',
+         '458': 'e2b3f2e763a66bc21d6a86a87d864a21754bbb10d75865755e91bd1db79b4c4c',
+         '459': 'bb412a9b56a23d2b5c88a8200b0a3b4ff8b4e88cc78670c773a07770537a26d1'}, {},
+     '8c2062f1a13da727904208432939103f71d21c2bdce2685ffa78ee2919eb84db'),
 ]
 for label, first, last, keyletters, holds, digest, pages, page_hashes, figures, hold_digest in extra:
     batch = json.loads((R / f'review-data/biology-body-fluids-dr-ali-v1-{label}.json').read_text())
@@ -156,7 +163,7 @@ for label, first, last, keyletters, holds, digest, pages, page_hashes, figures, 
         image = R / f'source-pdfs/dr-ali-review/volume-1-review-447-462/pdf-page-{int(pg):04}.jpg'
         if image.exists():
             assert sha(image.read_bytes()) == image_digest
-all_holds = {21, 23, 27, 28, 31, 32, 35, 37, 77, 81, 91, 93, 94, 96, 97, 99}
-assert len(bank['questions']) == 92 and sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 109))
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 347
-print('PASS Volume 1 Body Fluids Q1–Q108: 92 scored, 16 numbered holds; Q109–Q283 unreviewed')
+all_holds = {21, 23, 27, 28, 31, 32, 35, 37, 77, 81, 91, 93, 94, 96, 97, 99, 115, 120, 124, 128}
+assert len(bank['questions']) == 108 and sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 129))
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 363
+print('PASS Volume 1 Body Fluids Q1–Q128: 108 scored, 20 numbered holds; Q129–Q283 unreviewed')
