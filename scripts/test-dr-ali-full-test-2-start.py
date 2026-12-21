@@ -95,7 +95,7 @@ for pg,digest in second['source_page_render_sha256'].items():
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
 assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==665
 assert index['chapterCounts']['Biology|Respiration in Plants']==272
-assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==422
+assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==423
 print('PASS Volume 1 XI Test II Q1–Q26: 17 routed scored, 9 held; next ledger checked separately')
 
 third=json.loads((R/'review-data/biology-full-test-2-dr-ali-v1-q27-38.json').read_text())

@@ -137,7 +137,7 @@ assert len(all_scored)==45 and len(all_held)==8 and not (all_scored.keys() & all
 assert sorted(all_scored.keys() | all_held)==list(range(1,54))
 assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
 assert idx['chapterCounts']['Biology|Biomolecules']==422
-assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==422
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==423
 assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
 assert idx['chapterCounts']['Biology|Transport in Plants']==219
 assert idx['chapterCounts']['Biology|Mineral Nutrition']==167

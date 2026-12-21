@@ -3568,7 +3568,7 @@ jobs:
         run: python3 scripts/test-dr-ali-cell-unit-start.py
       - name: "Guard Dr. Ali Volume 1 Biomolecules Q1–Q287 and fifty-one holds"
         run: python3 scripts/test-dr-ali-biomolecules-start.py
-      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q310 and fifty holds"
+      - name: "Guard Dr. Ali Volume 1 Cell Cycle Q1–Q310 and forty-nine holds"
         run: python3 scripts/test-dr-ali-cell-cycle-start.py
       - name: "Guard Dr. Ali Volume 1 Transport in Plants Q1–Q264 and fifty-one holds"
         run: python3 scripts/test-dr-ali-transport-start.py
