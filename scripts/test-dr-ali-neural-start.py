@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard source-reviewed Neural Control Q1–Q173 with numbered unscored holds."""
+"""Guard full Neural Control Q1–Q237 disposition with 46 numbered holds with numbered unscored holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ source = 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 chapter = 'Neural Control and Coordination'
 bank = json.loads((R / 'data' / name).read_text())
 assert bank['sourceId'] == 'dr-ali' and bank['sourceLabel'] == 'Dr. Ali' and bank['exercise'] == 'ex1b'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q173; 28 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 46 holds excluded'
 assert bank['subject'] == 'Biology' and bank['sourcePdf'] == source and bank['chapter'] == chapter
 batches = [
     (1, 22, 'dcdcadaddbbcbbdcbcacab', {4, 5, 8, 12, 17, 18, 19, 22},
@@ -80,7 +80,7 @@ if image.exists():
     assert sha(image.read_bytes()) == 'df0f8168f738445db8e0bfecea0338f59687a1cc5ec6d70687b04ad264af786f'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 54] + list(batches[0][3] | batches[1][3])) == list(range(1, 55))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 264
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 310
 
 third = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q55-92.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -124,10 +124,10 @@ for pg, digest in third_hashes.items():
     image = R / f'source-pdfs/dr-ali-review/volume-1-review-522-537/pdf-page-{int(pg):04}.jpg'
     if image.exists():
         assert sha(image.read_bytes()) == digest
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q173; 28 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 46 holds excluded'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 92] + list(batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])))) == list(range(1, 93))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 264
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 310
 
 fourth = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q93-131.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -171,10 +171,10 @@ for pg, digest in fourth_hashes.items():
     image = R / f'source-pdfs/dr-ali-review/volume-1-review-522-537/pdf-page-{int(pg):04}.jpg'
     if image.exists():
         assert sha(image.read_bytes()) == digest
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q173; 28 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 46 holds excluded'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 131] + list(batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])) | set(map(int, fourth['numbered_holds'])))) == list(range(1, 132))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 264
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 310
 
 fifth = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q132-173.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -219,11 +219,66 @@ for pg, digest in fifth_hashes.items():
     image = R / f'source-pdfs/dr-ali-review/volume-1-review-{folder}/pdf-page-{int(pg):04}.jpg'
     if image.exists():
         assert sha(image.read_bytes()) == digest
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q173; 28 holds excluded'
-assert len(bank['questions']) == 145
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 46 holds excluded'
 all_holds = batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])) | set(map(int, fourth['numbered_holds'])) | set(map(int, fifth['numbered_holds']))
 assert len(all_holds) == 28
-assert sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 174))
+assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 173] + list(all_holds)) == list(range(1, 174))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 264
-print('PASS Volume 1 Neural Q1–Q173: 145 scored, 28 holds; Q174–Q237 unreviewed; production unverified')
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 310
+
+final_batch = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q174-237.json').read_text())
+for field in ('source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
+              'chapter', 'printed_key_pdf_page', 'printed_key_render_sha256', 'bank_file'):
+    assert final_batch[field] == fifth[field]
+assert final_batch['status'] == 'COMPLETE CHAPTER-NUMBERING DISPOSITION / PRODUCTION UNVERIFIED'
+last_hashes = {
+    '540': 'f803470b92a711a20fd3b8eaf9fa5a8d1a1b09e66f28416ded22115474b4126b',
+    '541': '631a2b52c4f866a25135006a971e434f15ede849310ba922811c18a441cf3cdd',
+    '542': '8213e48aa75d0300515e0d4d86b52089aa04483b95fefa840a6433cc8478cd52',
+    '543': '8ea43aedc2b33aad6c19bf3dd4fd53a1f64f496c6d16c75905d497ed87a31795',
+    '544': '3eb02b82baad865aeadd87da141113be58ee2c888b947c4612c8bf87e747cf08',
+    '545': '5c6272642a84562f0e97ab8926a2868663bfe4ec02e00debecf0cb453c840590',
+    '546': '9b743506000cbb68a4fa284aa14ec01cf0608f84ccab1e5a8b95cf0ebe267f8e',
+    '547': '9559e7d02dfd0e54ce6768faa59612b1b080d399c5a3aaf9527946733a66a93c',
+}
+assert final_batch['source_question_span'] == [174, 237]
+assert final_batch['source_pdf_pages'] == list(range(540, 548)) and final_batch['source_page_render_sha256'] == last_hashes
+# Printed grid p.548, including literal digit 4 for held Q235.
+last_keys_string = 'cabdcaadcabdccddbacbcdccddbdcbacbcdbbdcaadbcdcabdcddcbdaaacbb4ad'
+assert len(last_keys_string) == 64
+last_keys = dict(zip(range(174, 238), last_keys_string))
+assert final_batch['verified_printed_keys'] == {str(n): last_keys[n] for n in range(174, 238)}
+assert set(map(int, final_batch['numbered_holds'])) == {174, 175, 176, 178, 179, 180, 185, 188, 189, 190, 194, 195, 200, 216, 222, 225, 235, 237}
+assert sha(canon(final_batch['numbered_holds'])) == '941828587b8006e15de3f87f36d0ac871fd65490fba36d699e96ac03afe871fc'
+assert final_batch['figures'] == {}
+assert final_batch['numbered_holds']['235']['printed_key'] == '4'
+assert all(h['printed_key'] == last_keys[int(n)] and h['reason'] and set(h['source_pdf_pages']) <= set(range(540, 548))
+           for n, h in final_batch['numbered_holds'].items())
+last_cards = [q for q in bank['questions'] if 174 <= q['no'] <= 237]
+assert [q['no'] for q in last_cards] == [n for n in range(174, 238) if str(n) not in final_batch['numbered_holds']]
+assert sha(canon(last_cards)) == final_batch['batch_questions_sha256'] == '81cc795fe7b83063b415b8e32fef58426c743f281fa22273ec42e611872ecfe1'
+assert [row['printed_question'] for row in final_batch['published']] == [q['no'] for q in last_cards]
+for q, row in zip(last_cards, final_batch['published']):
+    n = q['no']
+    expected = (540 if n <= 177 else 541 if n <= 182 else 542 if n <= 188 else 543 if n <= 193
+                else 544 if n <= 202 else 545 if n <= 215 else 546 if n <= 224 else 547)
+    assert q['id'] == q['qKey'] == row['id'] == f'neural-dr-ali-v1-q{n:03d}'
+    assert q['a'] == row['printed_key'] == ord(last_keys[n])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == expected
+    assert q['sourcePages'] == row['pdf_pages'] == [expected]
+    assert q['sourcePdf'] == source and q['c'] == q['topic'] == chapter
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['lockOrder'] is True
+    assert q['img'] == row['figure_refs'] == [] and q['optionImages'] == [[], [], [], []]
+    assert q['s'] and len(q['o']) == 4 and sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(option.encode()) for option in q['o']] == row['ordered_choices_sha256']
+for pg, digest in last_hashes.items():
+    image = R / f'source-pdfs/dr-ali-review/volume-1-review-538-548/pdf-page-{int(pg):04}.jpg'
+    if image.exists():
+        assert sha(image.read_bytes()) == digest
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 46 holds excluded'
+all_holds = batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])) | set(map(int, fourth['numbered_holds'])) | set(map(int, fifth['numbered_holds'])) | set(map(int, final_batch['numbered_holds']))
+assert len(all_holds) == 46 and len(bank['questions']) == 191
+assert sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 238))
+index = json.loads((R / 'data/practice-bank-index.json').read_text())
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 310
+print('PASS Volume 1 Neural Q1–Q237: 191 scored, 46 holds; production unverified')
