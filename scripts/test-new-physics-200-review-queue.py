@@ -123,16 +123,19 @@ def main():
               'biology-organisms-and-populations-dr-ali-v1-full-test1-q53-90.json',
               'biology-strategies-for-enhancement-in-food-production-dr-ali-v1-full-test1-q53-90.json',
               'biology-transport-in-plants-dr-ali-v1-full-test1-q53-90.json',
-              'biology-diversity-in-the-living-world-dr-ali-v1-full-test2-q1-10.json'):
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test2-q1-10.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test2-q11-26.json',
+              'biology-respiration-in-plants-dr-ali-v1-full-test2-q11-26.json',
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test2-q11-26.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
-               ('Diversity in the Living World',34),('Morphology and Anatomy of Flowering Plants',18),
-               ('Cell Cycle and Cell Division',2),('Molecular Basis of Inheritance',1),
+               ('Diversity in the Living World',35),('Morphology and Anatomy of Flowering Plants',23),
+               ('Cell Cycle and Cell Division',5),('Molecular Basis of Inheritance',1),
                ('Chemical Coordination and Integration',3),('Human Reproduction',1),
                ('Biotechnology and its Applications',1),
                ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
-               ('Photosynthesis in Plants',1),
+               ('Photosynthesis in Plants',1),('Respiration in Plants',1),
                ('Sexual Reproduction in Flowering Plants',3)):
   historical['chapterCounts']['Biology|'+ch]-=n
   if historical['chapterCounts']['Biology|'+ch]==0:

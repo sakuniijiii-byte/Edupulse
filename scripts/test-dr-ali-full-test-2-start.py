@@ -27,13 +27,14 @@ assert all(h['printed_key'] == keys[int(n)-1] and h['reason'] and set(h['source_
            for n,h in d['numbered_holds'].items())
 assert d['figures'] == {}
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-2'
-assert bank['exerciseLabel'] == 'Volume 1 · XI Full Syllabus Test II · source-reviewed Q1–Q10; 3 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · XI Full Syllabus Test II · source-reviewed Q1–Q26; 9 holds excluded'
 assert bank['subject'] == 'Biology' and bank['chapter'] == 'Diversity in the Living World'
-assert [q['no'] for q in bank['questions']] == [1,2,3,4,5,8,9]
-assert d['bank_files'] == {name:sha(canon(bank['questions']))}
-assert sha(canon(bank['questions'])) == '4fcb8fc650dd0719b8b53240302b327fa507661dbe09445c626734b2b337fc93'
-assert [row['printed_question'] for row in d['published']] == [q['no'] for q in bank['questions']]
-for q,row in zip(bank['questions'],d['published']):
+first_cards=[q for q in bank['questions'] if q['no']<=10]
+assert [q['no'] for q in first_cards] == [1,2,3,4,5,8,9]
+assert d['bank_files'] == {name:sha(canon(first_cards))}
+assert sha(canon(first_cards)) == '4fcb8fc650dd0719b8b53240302b327fa507661dbe09445c626734b2b337fc93'
+assert [row['printed_question'] for row in d['published']] == [q['no'] for q in first_cards]
+for q,row in zip(first_cards,d['published']):
     n=q['no']
     assert row['bank_file'] == name and row['chapter'] == bank['chapter'] == q['c'] == q['topic']
     assert q['id'] == q['qKey'] == row['id'] == f'v1-full-test2-q{n:03d}'
@@ -48,5 +49,51 @@ for pg,digest in (*d['source_page_render_sha256'].items(),('589',d['printed_key_
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-{folder}/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes()) == digest
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Diversity in the Living World']==5574
-print('PASS Volume 1 XI Test II Q1–Q10: 7 routed scored, 3 held; Q11–Q90 unreviewed')
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Diversity in the Living World']==5575
+print('PASS Volume 1 XI Test II Q1–Q10: 7 routed scored, 3 held; next ledger checked separately')
+
+second=json.loads((R/'review-data/biology-full-test-2-dr-ali-v1-q11-26.json').read_text())
+for field in ('source_pdf','source_sha256','source_render_manifest_git_blobs','section',
+              'printed_key_pdf_page','printed_key_render_sha256'):
+    assert second[field]==d[field]
+assert second['status']==d['status'] and second['source_question_span']==[11,26]
+assert second['source_pdf_pages']==[581,582] and second['source_page_render_sha256']=={
+    '581':'f910f5965c9e82aacfbbd2c4392e42a2dc288eb0f4df4bbb94542ef2fd66f3e2',
+    '582':'a004b9026208c9156469f49b8584d54fc0454b172d45c5473b748a271bcaf0a6'}
+second_keys='1144133343442322'
+assert second['verified_printed_keys']=={str(n):second_keys[n-11] for n in range(11,27)}
+assert set(second['numbered_holds'])=={'14','15','18','21','22','23'}
+assert sha(canon(second['numbered_holds']))=='becb71b121ce1942895621104aabf20ca5db876340236b0f6fa77730cf331999'
+assert second['figures']=={}
+assert len(second['bank_files'])==4
+assert [r['printed_question'] for r in second['published']]==[n for n in range(11,27) if str(n) not in second['numbered_holds']]
+second_cards={}
+for filename,digest in second['bank_files'].items():
+    b=json.loads((R/'data'/filename).read_text())
+    assert b['sourceId']=='dr-ali' and b['exercise']=='full-test-2' and b['subject']=='Biology' and b['sourcePdf']==d['source_pdf']
+    assert b['exerciseLabel']=='Volume 1 · XI Full Syllabus Test II · source-reviewed Q1–Q26; 9 holds excluded'
+    subset=[q for q in b['questions'] if 11<=q['no']<=26]
+    assert sha(canon(subset))==digest
+    for q in subset:
+        assert q['no'] not in second_cards and q['c']==q['topic']==b['chapter']
+        second_cards[q['no']]=(filename,q)
+assert sorted(second_cards)==[r['printed_question'] for r in second['published']]
+for row in second['published']:
+    n=row['printed_question'];filename,q=second_cards[n];pg=581 if n<=18 else 582
+    assert row['bank_file']==filename and row['chapter']==q['c']
+    assert q['id']==q['qKey']==row['id']==f'v1-full-test2-q{n:03d}'
+    assert q['a']==row['printed_key']==int(second_keys[n-11]) and q['acceptedCorrect']==[q['a']-1]
+    assert q['source']=='dr-ali' and q['section']=='full-test-2' and q['lockOrder'] is True
+    assert q['sourcePage']==row['pdf_page']==pg and q['sourcePages']==row['pdf_pages']==[pg]
+    assert q['sourcePdf']==d['source_pdf'] and q['img']==row['figure_refs']==[]
+    assert q['optionImages']==[[],[],[],[]] and len(q['o'])==4 and q['s']
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for pg,digest in second['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-{int(pg):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+assert sorted([q['no'] for q in first_cards]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==660
+assert index['chapterCounts']['Biology|Respiration in Plants']==268
+assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==417
+print('PASS Volume 1 XI Test II Q1–Q26: 17 routed scored, 9 held; Q27–Q90 unreviewed')
