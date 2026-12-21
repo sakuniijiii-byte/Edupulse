@@ -624,6 +624,12 @@ on:
       - images/pdf-figures/biology-respiration-dr-ali-v1-q162-decarboxylation.png
       - images/pdf-figures/biology-respiration-dr-ali-v1-q176-pep.png
       - scripts/test-dr-ali-respiration-start.py
+      - data/biology-plant-growth-and-development-dr-ali-ex1b.json
+      - review-data/biology-plant-growth-dr-ali-v1-q1-23.json
+      - review-data/biology-plant-growth-dr-ali-v1-q24-54.json
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
+      - scripts/test-dr-ali-plant-growth-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -1974,6 +1980,12 @@ on:
       - images/pdf-figures/biology-respiration-dr-ali-v1-q162-decarboxylation.png
       - images/pdf-figures/biology-respiration-dr-ali-v1-q176-pep.png
       - scripts/test-dr-ali-respiration-start.py
+      - data/biology-plant-growth-and-development-dr-ali-ex1b.json
+      - review-data/biology-plant-growth-dr-ali-v1-q1-23.json
+      - review-data/biology-plant-growth-dr-ali-v1-q24-54.json
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
+      - scripts/test-dr-ali-plant-growth-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -3122,6 +3134,8 @@ jobs:
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: "Guard Dr. Ali Volume 1 Respiration Q1–Q192 and forty-seven holds"
         run: python3 scripts/test-dr-ali-respiration-start.py
+      - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q54 and seven holds"
+        run: python3 scripts/test-dr-ali-plant-growth-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
