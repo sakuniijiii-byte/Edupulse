@@ -656,14 +656,14 @@
         596
       ],
       "printed_key": "a",
-      "reason": "Human-eye label I requires the printed eye cross-section figure; no verified source crop accompanies the card."
+      "reason": "The source Q84 asks only “Which part of human eye represents the point” without identifying which anatomical point is sought; choice I is a figure label, but a crop cannot repair the incomplete stem. The printed a cannot be safely scored."
     },
     "86": {
       "source_pdf_pages": [
         596
       ],
       "printed_key": "b",
-      "reason": "Polarized, depolarized and repolarized labelled nerve-fibre regions depend on the source charge diagram; no verified figure crop accompanies the card."
+      "reason": "The source nerve diagram shows I depolarized (positive inside), but II to the right of the advancing impulse is still polarized and III to the left has repolarized. Printed b reverses II/III; the diagram-dependent printed key is not scientifically safe even if a crop is supplied."
     },
     "54": {
       "source_pdf_pages": [
@@ -696,5 +696,42 @@
     }
   },
   "figures": {},
-  "note": "Test III Q1–Q90 all have a scored or explicit unscored hold disposition; remaining PDF chapters unreviewed."
+  "note": "Test III Q1–Q90 all have a scored or explicit unscored hold disposition; remaining PDF chapters unreviewed.",
+  "final_page_recheck": {
+    "printed_key_pdf_page": 597,
+    "source_pdf_pages": [
+      595,
+      596
+    ],
+    "questions_checked": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "cross_page_question": 80,
+    "scored": [
+      80,
+      81,
+      82,
+      83,
+      87,
+      88,
+      89,
+      90
+    ],
+    "numbered_holds": [
+      84,
+      85,
+      86
+    ],
+    "note": "Q80 stem on PDF p.595 and options on p.596. Q81–Q90 source on p.596; keys Q80–Q90 reread from p.597. Q84 is incomplete and Q86 printed key contradicts charge propagation; both stay held. Q85 repeats Q82."
+  }
 }

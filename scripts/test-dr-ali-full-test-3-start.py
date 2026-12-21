@@ -159,7 +159,7 @@ assert last['source_page_render_sha256']=={
 last_keys='acacdaccaccddcaaccaadaccbaabbcadbdbda'
 assert last['verified_printed_keys']=={str(n):last_keys[n-54] for n in range(54,91)}
 assert set(last['numbered_holds'])=={'54','69','71','76','84','85','86'}
-assert sha(canon(last['numbered_holds']))=='865827ad2d09620b20d110162cf0963b9edc6ab1c7a689a9a58da42afef22fd8'
+assert sha(canon(last['numbered_holds']))=='b474e9a46262f1c4519a6c9be4bb14a92e4e92194d03075af2eb7d6b1e7e7446'
 assert last['figures']=={}
 for n,h in last['numbered_holds'].items():
     assert h['printed_key']==last_keys[int(n)-54] and h['reason'] and set(h['source_pdf_pages'])<=set(last['source_pdf_pages'])
@@ -200,3 +200,19 @@ assert idx['chapterCounts']['Biology|Digestion and Absorption']==242
 assert idx['chapterCounts']['Biology|Excretory Products and their Elimination']==383
 assert idx['chapterCounts']['Biology|Neural Control and Coordination']==327
 print('PASS Volume 1 XI Test III Q1–Q90: 75 routed scored, 15 held; whole-PDF production still unverified')
+
+# Final-page source/key recheck, including Q80's page-turn options.
+assert last['final_page_recheck']['printed_key_pdf_page']==597
+assert last['final_page_recheck']['source_pdf_pages']==[595,596]
+assert last['final_page_recheck']['questions_checked']==list(range(80,91))
+assert last['final_page_recheck']['cross_page_question']==80
+assert last['final_page_recheck']['scored']==[80,81,82,83,87,88,89,90]
+assert last['final_page_recheck']['numbered_holds']==[84,85,86]
+assert ''.join(last['verified_printed_keys'][str(n)] for n in range(80,91))=='abbcadbdbda'
+rows={r['printed_question']:r for r in last['published'] if r['printed_question']>=80}
+assert rows[80]['pdf_page']==595 and rows[80]['pdf_pages']==[595,596]
+assert all(rows[n]['pdf_page']==596 and rows[n]['pdf_pages']==[596] for n in (81,82,83,87,88,89,90))
+assert all(last['numbered_holds'][str(n)]['source_pdf_pages']==[596] for n in (84,85,86))
+assert 'incomplete stem' in last['numbered_holds']['84']['reason']
+assert 'reverses II/III' in last['numbered_holds']['86']['reason']
+print('PASS Test III final-page reread Q80–Q90: 8 scored, 3 held, cross-page Q80 pinned')
