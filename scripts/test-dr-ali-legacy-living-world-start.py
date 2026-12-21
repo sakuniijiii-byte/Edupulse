@@ -17,7 +17,7 @@ assert d['source_page_render_sha256']=={'2':'16f8a6789e3e581d240b8105c890d8dbaa3
 assert d['printed_key_pdf_page']==17 and d['printed_key_render_sha256']=='8d521466febc1b7264c9d99d3f55f62e7dc06c2aff4ca0376ee02f35a866b138'
 keys='dabbccccbcd'
 assert d['verified_printed_keys']=={str(n):keys[n-1] for n in range(1,12)}
-assert len(b['qs'])==b['meta']['total']==714
+assert len(b['qs'])==b['meta']['total']==712
 assert set(d['numbered_holds'])=={'11'} and d['numbered_holds']['11']['printed_key']=='d'
 assert sha(canon(d['numbered_holds']))=='61b47f86eebda8164d5b9b04adf167c83e6c958d67e39a51661d3aa50296dee0'
 assert not any(q['id']=='lw11' for q in b['qs'])
@@ -34,7 +34,7 @@ for pg,digest in (*d['source_page_render_sha256'].items(),('17',d['printed_key_r
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-2-17/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5583
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5581
 print('PASS legacy Living World Q1–Q11: 10 previously scored cards source-checked, Q4 table restored, Q11 withdrawn; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-legacy-living-world-dr-ali-v1-q12-27.json').read_text())
@@ -96,5 +96,37 @@ for pg,digest in third['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-2-17/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards]+[11,13,14,15,19,27,33,46])==list(range(1,49))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5583
-print('PASS legacy Living World Q1–Q48: 40 retained source-checked, 8 withdrawn/held; Q49–Q164 and Chapters 2–3 unaudited')
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5581
+print('PASS legacy Living World Q1–Q48: 40 retained source-checked, 8 withdrawn/held; next ledger checked separately')
+
+fourth=json.loads((R/'review-data/biology-legacy-living-world-dr-ali-v1-q49-73.json').read_text())
+for field in ('status','source_pdf','source_sha256','render_manifest_git_blob','section','bank_file',
+              'printed_key_pdf_page','printed_key_render_sha256'):
+    assert fourth[field]==d[field]
+assert fourth['source_question_span']==[49,73] and fourth['source_pdf_pages']==[6,7]
+assert fourth['source_page_render_sha256']=={
+    '6':'e74a2e546d2054a870e2aa9ee0d321f344220ffa1112c24b5a5074fbf502b8d5',
+    '7':'0b63c3e180e74f28fb787e4c8b22fc62862963e6e32fc9d1addde53c9eb60ffa'}
+fourth_keys='dcddbdddcdbcddbbacbababca'
+assert fourth['verified_printed_keys']=={str(n):fourth_keys[n-49] for n in range(49,74)}
+assert set(fourth['numbered_holds'])=={'49','69'}
+assert sha(canon(fourth['numbered_holds']))=='a740ec1efc6d68d3f3a567cdf41f3068cdd30898b24d5190a096181605ae0ccf'
+assert all(h['printed_key']==fourth_keys[int(n)-49] and h['reason'] and h['source_pdf_pages']==[6 if int(n)<=61 else 7] for n,h in fourth['numbered_holds'].items())
+assert not any(q['id'] in {'lw49','lw69'} for q in b['qs'])
+fourth_cards=[q for q in b['qs'] if q['id'].startswith('lw') and q['id'][2:].isdigit() and 49<=int(q['id'][2:])<=73]
+assert len(fourth_cards)==23 and [int(q['id'][2:]) for q in fourth_cards]==[n for n in range(49,74) if n not in (49,69)]
+assert sha(canon(fourth_cards))==fourth['bank_batch_sha256']
+assert 'Monocotyledonae; ii — Poales; Family — iii' in next(q['q'] for q in fourth_cards if q['id']=='lw59')
+for q,row in zip(fourth_cards,fourth['approved']):
+    n=row['printed_question']
+    assert q['id']==row['bank_id']==f'lw{n}' and q['no']==n
+    assert row['pdf_page']==(6 if n<=61 else 7)
+    assert q['a']==ord(fourth_keys[n-49])-96 and row['printed_key']==fourth_keys[n-49]
+    assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+for pg,digest in fourth['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-2-17/pdf-page-{int(pg):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards]+[11,13,14,15,19,27,33,46,49,69])==list(range(1,74))
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5581
+print('PASS legacy Living World Q1–Q73: 63 retained source-checked, 10 withdrawn/held; Q74–Q164 and Chapters 2–3 unaudited')
