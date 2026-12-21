@@ -3198,7 +3198,7 @@ jobs:
         run: python3 scripts/test-dr-ali-respiration-start.py
       - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q168 and eleven holds"
         run: python3 scripts/test-dr-ali-plant-growth-start.py
-      - name: Guard Dr. Ali Volume 1 Digestion Q1–Q173 and seven holds
+      - name: Guard Dr. Ali Volume 1 Digestion Q1–Q251 and 27 holds
         run: python3 scripts/test-dr-ali-digestion-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
