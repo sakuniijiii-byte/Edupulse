@@ -604,6 +604,25 @@ on:
       - data/biology-respiration-in-plants-dr-ali-ex1b.json
       - review-data/biology-respiration-dr-ali-v1-q1-26.json
       - review-data/biology-respiration-dr-ali-v1-q27-37.json
+      - review-data/biology-respiration-dr-ali-v1-q38-53.json
+      - review-data/biology-respiration-dr-ali-v1-q54-72.json
+      - review-data/biology-respiration-dr-ali-v1-q73-86.json
+      - review-data/biology-respiration-dr-ali-v1-q87-113.json
+      - review-data/biology-respiration-dr-ali-v1-q114-144.json
+      - review-data/biology-respiration-dr-ali-v1-q145-167.json
+      - review-data/biology-respiration-dr-ali-v1-q168-192.json
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q48-fermentation.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q54-glycolysis.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q73-tca-markers.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q78-tca-carbon.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q106-chemiosmosis.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q116-ets.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q117-vesicles.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q131-pathways.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q142-pep.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q149-yeast.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q162-decarboxylation.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q176-pep.png
       - scripts/test-dr-ali-respiration-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
@@ -1935,6 +1954,25 @@ on:
       - data/biology-respiration-in-plants-dr-ali-ex1b.json
       - review-data/biology-respiration-dr-ali-v1-q1-26.json
       - review-data/biology-respiration-dr-ali-v1-q27-37.json
+      - review-data/biology-respiration-dr-ali-v1-q38-53.json
+      - review-data/biology-respiration-dr-ali-v1-q54-72.json
+      - review-data/biology-respiration-dr-ali-v1-q73-86.json
+      - review-data/biology-respiration-dr-ali-v1-q87-113.json
+      - review-data/biology-respiration-dr-ali-v1-q114-144.json
+      - review-data/biology-respiration-dr-ali-v1-q145-167.json
+      - review-data/biology-respiration-dr-ali-v1-q168-192.json
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q48-fermentation.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q54-glycolysis.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q73-tca-markers.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q78-tca-carbon.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q106-chemiosmosis.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q116-ets.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q117-vesicles.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q131-pathways.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q142-pep.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q149-yeast.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q162-decarboxylation.png
+      - images/pdf-figures/biology-respiration-dr-ali-v1-q176-pep.png
       - scripts/test-dr-ali-respiration-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
@@ -3082,7 +3120,7 @@ jobs:
         run: python3 scripts/test-dr-ali-mineral-start.py
       - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q296 and sixty-one holds"
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
-      - name: "Guard Dr. Ali Volume 1 Respiration Q1–Q37 and six holds"
+      - name: "Guard Dr. Ali Volume 1 Respiration Q1–Q192 and forty-seven holds"
         run: python3 scripts/test-dr-ali-respiration-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
