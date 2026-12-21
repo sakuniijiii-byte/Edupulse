@@ -44,7 +44,7 @@ for page,digest in a['source_page_render_sha256'].items():
 keyrender=R/'source-pdfs/dr-ali-review/volume-2-review-289-304/pdf-page-0291.jpg'
 if keyrender.exists():assert sha(keyrender.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Organisms and Populations']==216
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Organisms and Populations']==217
 a2=json.loads((R/'review-data/biology-organisms-dr-ali-v2-q23-42.json').read_text())
 assert a2['status']==a['status'] and a2['source_pdf']==source and a2['source_sha256']==a['source_sha256']
 assert a2['chapter']==bank['chapter'] and a2['bank_file']==name

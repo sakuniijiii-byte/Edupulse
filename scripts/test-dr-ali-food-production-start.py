@@ -98,5 +98,5 @@ assert holds == set(range(1,221)) - {q['no'] for q in questions} and len(holds) 
 key_render=R/'source-pdfs/dr-ali-review/volume-2-review-216-218/pdf-page-0217.jpg'
 if key_render.exists():assert sha(key_render.read_bytes()) == key_hash
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==19
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Strategies for Enhancement in Food Production']==20
 print('PASS Dr. Ali food production Q1–Q220: 19 source/key-reviewed cards, 201 individually numbered holds; Q110–Q220 lack printed keys and are unscored; chapter numbering reviewed')

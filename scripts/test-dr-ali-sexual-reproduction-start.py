@@ -565,7 +565,7 @@ for directory, number, digest in [('volume-2-review-21-31', 29, nineteenth['sour
         assert sha(path.read_bytes()) == digest
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(bank_name) == 1
-assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 355
+assert catalog['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 358
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
 assert 'Chapter 2 Sexual Reproduction Q1–Q186: 158' in report
 print('PASS Dr. Ali Volume 2 chapter 2 Q1–Q186: 158 ordered, printed-key-reviewed cards; source figure SHA pinned; PDF incomplete')

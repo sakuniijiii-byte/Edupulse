@@ -534,7 +534,7 @@ for first,last,pages,key_string,held,digest,page_hashes in [
 assert len(questions)==288 and sum(len(json.loads((ROOT/f'review-data/biology-molecular-basis-dr-ali-v2-q{first}-{last}.json').read_text())['numbered_holds']) for first,last in [(293,316),(317,328),(329,360),(361,377)])==19
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 639
+assert catalog['chapterCounts']['Biology|Molecular Basis of Inheritance'] == 640
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
 assert 'Chapter 6 Molecular Basis of Inheritance Q1–Q377: 288' in report
 print('PASS Dr. Ali Molecular Basis Q1–Q377: 288 source/key/figure-reviewed cards, 89 numbered holds; complete numbered chapter disposition')
