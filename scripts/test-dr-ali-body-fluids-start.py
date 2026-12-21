@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard bounded Volume 1 Body Fluids Q1–Q128, not the whole chapter."""
+"""Guard bounded Volume 1 Body Fluids Q1–Q205, not the whole chapter."""
 import hashlib
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ assert ledger['source_render_manifest_git_blob_shas'] == {
     '463-477': 'd3fc4df7ee97741845133d7da830ce99d48d6fa7'}
 assert ledger['chapter'] == bank['chapter'] == chapter and bank['subject'] == 'Biology'
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 18 · source-reviewed Q1–Q128; 20 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 18 · source-reviewed Q1–Q205; 49 holds excluded'
 assert ledger['bank_file'] == name and ledger['source_question_span'] == [1, 23]
 assert ledger['source_pdf_pages'] == [447, 448] and ledger['printed_key_pdf_page'] == 477
 assert ledger['source_page_render_sha256'] == {
@@ -121,6 +121,33 @@ extra = [
          '458': 'e2b3f2e763a66bc21d6a86a87d864a21754bbb10d75865755e91bd1db79b4c4c',
          '459': 'bb412a9b56a23d2b5c88a8200b0a3b4ff8b4e88cc78670c773a07770537a26d1'}, {},
      '8c2062f1a13da727904208432939103f71d21c2bdce2685ffa78ee2919eb84db'),
+    ('q129-158', 129, 158, 'addacbbbcadbddacddcabcbcccabbb',
+     {129, 130, 131, 132, 133, 134, 135, 137, 148, 149, 152, 154},
+     '8324b5a5513b4d87e6e3c25f0920f9949a08ef5076e75046b2d80ef1f795cbfd',
+     [459, 460, 461, 462, 463], {
+         '459': 'bb412a9b56a23d2b5c88a8200b0a3b4ff8b4e88cc78670c773a07770537a26d1',
+         '460': 'ec49eb3730c5ecf0794a58a98dffd682e1800355ec21372b1df1a5d6735cf98c',
+         '461': 'ee38e5f25ea7388bbc441263bff20ce7fd33a78ba82bbb44bab2bebc753b6753',
+         '462': 'ff410824d549914cf7b6a42898e58b80c8ab2c08f45db9359ca1f3f14be925bb',
+         '463': '8fed8dbe72d8df73e819566bfeb37db4139e21324a7062d6a0f35406e0c896a2'}, {
+         'pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png': '1ae32d31547ce70da8f68e256f06092a0dc8c0f35da4b3a935f13280806d2e50'},
+     '02b73c91affab3a809cb4737021de5a04ea098a09980c27196b3a2350891d611'),
+    ('q159-183', 159, 183, 'aacabbcbbbabdddbdaabdccac',
+     {162, 168, 170, 171, 174, 175, 178, 179, 182},
+     '854ef763cdd46c1f0d7635e44e158a351693ba8e3de62e74a73f96e011404f20',
+     [464, 465, 466], {
+         '464': '8f4beb43d1780d58d1b246a7f1c068a41ad5dc01805f9ee30557efbca93721ba',
+         '465': '0459c4e3249a111c22eb4291609e735473e79254d7769cf74ce133ce9db419d9',
+         '466': '47daa256a04648be57e4b92bcdc143e731dc44b96cbceaf53d061ad0e8ddf130'}, {},
+     '6935e895cfd97d1c4835750189602bb502aadb77f89770376bb0120c68c9e641'),
+    ('q184-205', 184, 205, 'accabdcccd aabbdcabdadb'.replace(' ', ''),
+     {184, 185, 186, 189, 193, 196, 199, 203},
+     'c6a5fe073c2a3743c47ba2dd297dd46b55fc5062fc622a5e3474e553c6203ee8',
+     [467, 468, 469], {
+         '467': '880ee87c698c45a4fbce598054a51dcf58bb4aa3b737333e00985113d2bbb2b6',
+         '468': 'aaa407a65779497ec0484cc716e47c012caa70b2148dab0b2a227c9a9cf7cd0f',
+         '469': '6a18b24635742a1be3675c676f55dadb188b7bd45c7a180d5833982d22b7ddea'}, {},
+     'c7b5e51e5ac803cb6ab807011dc07a16a837c821c86b88a73cb3a7909b39d7d9'),
 ]
 for label, first, last, keyletters, holds, digest, pages, page_hashes, figures, hold_digest in extra:
     batch = json.loads((R / f'review-data/biology-body-fluids-dr-ali-v1-{label}.json').read_text())
@@ -160,10 +187,11 @@ for label, first, last, keyletters, holds, digest, pages, page_hashes, figures, 
         assert sha(q['q'].encode()) == row['stem_sha256']
         assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
     for pg, image_digest in page_hashes.items():
-        image = R / f'source-pdfs/dr-ali-review/volume-1-review-447-462/pdf-page-{int(pg):04}.jpg'
+        folder = '447-462' if int(pg) <= 462 else '463-477'
+        image = R / f'source-pdfs/dr-ali-review/volume-1-review-{folder}/pdf-page-{int(pg):04}.jpg'
         if image.exists():
             assert sha(image.read_bytes()) == image_digest
-all_holds = {21, 23, 27, 28, 31, 32, 35, 37, 77, 81, 91, 93, 94, 96, 97, 99, 115, 120, 124, 128}
-assert len(bank['questions']) == 108 and sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 129))
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 363
-print('PASS Volume 1 Body Fluids Q1–Q128: 108 scored, 20 numbered holds; Q129–Q283 unreviewed')
+all_holds = {21, 23, 27, 28, 31, 32, 35, 37, 77, 81, 91, 93, 94, 96, 97, 99, 115, 120, 124, 128, 129, 130, 131, 132, 133, 134, 135, 137, 148, 149, 152, 154, 162, 168, 170, 171, 174, 175, 178, 179, 182, 184, 185, 186, 189, 193, 196, 199, 203}
+assert len(bank['questions']) == 156 and sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 206))
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 411
+print('PASS Volume 1 Body Fluids Q1–Q205: 156 scored, 49 numbered holds; Q206–Q283 unreviewed')
