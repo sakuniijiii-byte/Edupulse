@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Independent source/page/key and chapter-routing guard for Test I Q1–Q15."""
+import hashlib
+import json
+from pathlib import Path
+R = Path(__file__).resolve().parents[1]
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+canon = lambda x: json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
+d = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q1-15.json').read_text())
+assert d['status'] == 'PARTIAL TEST-NUMBERING DISPOSITION / PRODUCTION UNVERIFIED'
+assert d['source_pdf'] == 'DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
+assert d['source_sha256'] == 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
+assert d['source_render_manifest_git_blob_sha'] == '50146eac87a06db763e8d0549fe04bd32027eae0'
+assert d['section'] == 'XI Full Syllabus Test I' and d['source_question_span'] == [1, 15]
+assert d['source_pdf_pages'] == [571] and d['source_page_render_sha256'] == {
+    '571': '24120956d37dda7895ea092352a5b435d014d64a9f273c0fdd5ec2db2c46771e'}
+assert d['printed_key_pdf_page'] == 579
+assert d['printed_key_render_sha256'] == '7a27fab1ae3987b5b5cea49b110460ae2d583acc0482bccb0e57be93120ba76f'
+keys_string = 'badbdbabdbccaba'
+assert len(keys_string) == 15
+keys = dict(zip(range(1, 16), keys_string))
+assert d['verified_printed_keys'] == {str(n): keys[n] for n in range(1, 16)}
+assert set(d['numbered_holds']) == {'3', '4', '5', '6', '9', '15'}
+assert sha(canon(d['numbered_holds'])) == '2d14a5f5cc138e1cd223b7ca014dcdbc341e97fe7b3434bdc39567b76f9f71b8'
+assert d['figures'] == {}
+assert all(h['printed_key'] == keys[int(n)] and h['source_pdf_pages'] == [571] and h['reason']
+           for n, h in d['numbered_holds'].items())
+expected_routes = {1: 'Digestion and Absorption', 2: 'Biomolecules',
+                   7: 'Diversity in the Living World', 8: 'Diversity in the Living World',
+                   10: 'Diversity in the Living World',
+                   **{n: 'Morphology and Anatomy of Flowering Plants' for n in range(11, 15)}}
+assert [r['printed_question'] for r in d['published']] == sorted(expected_routes)
+assert {r['printed_question']: r['chapter'] for r in d['published']} == expected_routes
+assert len(d['bank_files']) == 4
+cards = {}
+for filename, digest in d['bank_files'].items():
+    bank = json.loads((R / 'data' / filename).read_text())
+    assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-1'
+    assert bank['subject'] == 'Biology' and bank['sourcePdf'] == d['source_pdf']
+    assert bank['exerciseLabel'] == 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q15; 6 holds excluded'
+    assert sha(canon(bank['questions'])) == digest
+    for q in bank['questions']:
+        assert q['no'] not in cards
+        assert q['c'] == q['topic'] == bank['chapter'] == expected_routes[q['no']]
+        cards[q['no']] = (filename, q)
+assert sorted(cards) == sorted(expected_routes)
+for row in d['published']:
+    n = row['printed_question']
+    filename, q = cards[n]
+    assert filename == row['bank_file'] and q['id'] == q['qKey'] == row['id'] == f'v1-full-test1-q{n:03d}'
+    assert q['a'] == row['printed_key'] == ord(keys[n]) - 96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['source'] == 'dr-ali' and q['section'] == 'full-test-1' and q['lockOrder'] is True
+    assert q['sourcePage'] == row['pdf_page'] == 571 and q['sourcePages'] == row['pdf_pages'] == [571]
+    assert q['sourcePdf'] == d['source_pdf'] and q['img'] == row['figure_refs'] == []
+    assert q['optionImages'] == [[], [], [], []] and len(q['o']) == 4 and q['s']
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for pg, digest in [('571', d['source_page_render_sha256']['571']),
+                   ('579', d['printed_key_render_sha256'])]:
+    image = R / f'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-{int(pg):04}.jpg'
+    if image.exists():
+        assert sha(image.read_bytes()) == digest
+index = json.loads((R / 'data/practice-bank-index.json').read_text())
+for filename in d['bank_files']:
+    assert index['files'].count(filename) == 1
+assert index['chapterCounts']['Biology|Digestion and Absorption'] == 225
+assert index['chapterCounts']['Biology|Biomolecules'] == 416
+assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5543
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 641
+print('PASS Volume 1 Test I Q1–Q15: 9 routed scored, 6 held; Q16–Q90 unreviewed')

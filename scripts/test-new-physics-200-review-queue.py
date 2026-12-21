@@ -107,6 +107,16 @@ def main():
  historical['chapterCounts']['Biology|Neural Control and Coordination']-=191
  historical['files'].remove('biology-chemical-coordination-and-integration-dr-ali-ex1b.json')
  historical['chapterCounts']['Biology|Chemical Coordination and Integration']-=175
+ # First XI Full Syllabus Test I source-routed cells postdate the frozen snapshot.
+ for file in ('biology-digestion-and-absorption-dr-ali-v1-full-test1-q1-15.json',
+              'biology-biomolecules-dr-ali-v1-full-test1-q1-15.json',
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test1-q1-15.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json'):
+  historical['files'].remove(file)
+ # Digestion count was deleted above with its only pre-test source bank.
+ for ch, n in (('Biomolecules',1),
+               ('Diversity in the Living World',3),('Morphology and Anatomy of Flowering Plants',4)):
+  historical['chapterCounts']['Biology|'+ch]-=n
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
