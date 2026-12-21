@@ -183,7 +183,7 @@ if image.exists():assert sha(image.read_bytes())==fourth['source_page_render_sha
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+list(third_cards)+list(fourth_cards)+[int(n) for batch in (d,second,third,fourth) for n in batch['numbered_holds']])==list(range(1,49))
 assert index['chapterCounts']['Biology|Plant Growth and Development']==285
 assert index['chapterCounts']['Biology|Structural Organisation in Animals']==500
-assert index['chapterCounts']['Biology|Animal Kingdom']==388
+assert index['chapterCounts']['Biology|Animal Kingdom']==393
 print('PASS Volume 1 XI Test II Q1–Q48: 35 routed scored, 13 held; next ledgers checked separately')
 
 # The last two bounded ledgers finish Test II, while Test III remains untouched.

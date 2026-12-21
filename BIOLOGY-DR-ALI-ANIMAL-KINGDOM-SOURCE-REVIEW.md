@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 192 published cards (including original figures for Q16, Q29, Q39, Q57, Q68, Q76 and Q81), with 83 numbered holds still unresolved.** One hundred and ninety-two source-checked Practice cards, **83 numbered holds**, no pending screening candidates (`192 + 83 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 197 published cards (including original figures for Q16, Q29, Q39, Q57, Q68, Q76, Q81, Q89, Q90, Q103, Q110 and Q118), with 78 numbered holds still unresolved.** One hundred and ninety-seven source-checked Practice cards, **78 numbered holds**, no pending screening candidates (`197 + 78 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -76,7 +76,15 @@ The earlier Q75–Q88 batch remains historically unchanged; these are separate, 
 
 ## Cross-page figure-hold resolutions — Q29 and Q39
 
-PDF p.71 Q29 figures A–D (A *Aurelia*, B *Adamsia*, C cnidoblast, D *Pleurobrachia*) and the complete ordered matching table on p.72 support printed **b**. PDF p.72 Q39 figures A–F (tapeworm, liver fluke, curved-tailed male roundworm, female roundworm, *Nereis*, *Hirudinaria*) and the p.73 matching options support printed **d**. Crops `images/animal-kingdom-dr-ali-ex1-q29.png` and `images/animal-kingdom-dr-ali-ex1-q39.png` preserve the labeled figures without AI redrawing; the ordered table choices are rendered as text. Supplemental figure-resolution ledgers pin both PDF page hashes, the p.97 printed key, crop coordinates, exact stem and ordered choices, and card/figure digests. The original batch ledgers remain historical. **Current disposition: 192 scored + 83 held = 275; no production publication claim.**
+PDF p.71 Q29 figures A–D (A *Aurelia*, B *Adamsia*, C cnidoblast, D *Pleurobrachia*) and the complete ordered matching table on p.72 support printed **b**. PDF p.72 Q39 figures A–F (tapeworm, liver fluke, curved-tailed male roundworm, female roundworm, *Nereis*, *Hirudinaria*) and the p.73 matching options support printed **d**. Crops `images/animal-kingdom-dr-ali-ex1-q29.png` and `images/animal-kingdom-dr-ali-ex1-q39.png` preserve the labeled figures without AI redrawing; the ordered table choices are rendered as text. Supplemental figure-resolution ledgers pin both PDF page hashes, the p.97 printed key, crop coordinates, exact stem and ordered choices, and card/figure digests. The original batch ledgers remain historical. **At that stage: 192 scored + 83 held = 275; Q89/Q90 were resolved later.**
+
+## Source figure-hold resolutions — Q89 and Q90
+
+On PDF p.77 the two labeled Q89 images identify A as *Hippocampus* and B as *Catla*, both bony fishes; the printed p.97 key is **a**. The Q90 A–D flowchart splits jawless Agnatha/Cyclostomata from jawed fin-bearing Pisces and limb-bearing Tetrapods, matching the original option **a** in the source textbook classification. The source images are cropped intact into `images/animal-kingdom-dr-ali-ex1-q89.png` and `images/animal-kingdom-dr-ali-ex1-q90.png`, while all four answer choices for each are preserved in printed order as text. Separate resolution ledgers pin source/key hashes, crop bounds, image and exact card/choice digests. Historical Q89–Q101 records remain unchanged. **At that stage: 194 scored + 81 held = 275; Q103/Q110/Q118 were resolved later.**
+
+## Further labeled-figure resolutions — Q103, Q110 and Q118
+
+PDF p.79 Q103 shows A salamander (*Salamandra*, Amphibia), B turtle (*Chelone*, Reptilia), C chameleon (Reptilia): printed **a**. PDF p.80 Q110 shows A vulture (*Neophron*, Aves), B ostrich (*Struthio*, Aves), C platypus (*Ornithorhynchus*, Mammalia): printed **a**. PDF p.81 Q118 shows A parrot (*Psittacula*), B peacock (*Pavo*): printed **a**. The original labeled figures are retained in three source-cropped PNGs; each source-ordered alternative remains text, with exact source/key hashes and card/figure digests in separate resolution ledgers. Historical batch ledgers are unchanged. **Current disposition: 197 scored + 78 held = 275. Public production remains unverified.**
 
 ## Incremental page-75 publication — Q64–Q74 only
 
@@ -167,22 +175,17 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q83 (PDF 76; key d) | The “all members of Chordata” wording may make “endoskeleton” problematic in addition to “Vertebrate.” |
 | Q87 (PDF 77; key d; **new deep-review hold**) | “All” includes a ventral heart as a trait of all chordates, but lancelets lack a distinct heart. |
 | Q88 (PDF 77; key a; **new deep-review hold**) | “All are correct” includes unqualified replacement of the notochord by a vertebral column, which is specific to vertebrates. |
-| Q89 (PDF 77; key a) | Hippocampus and Catla identification depends on the two figures. |
-| Q90 (PDF 77; key a) | Vertebrata A–D division flowchart and answer table must be retained. |
 | Q91 (PDF 78; key c; **new deep-review hold**) | “All rows correct” includes cyclostomes as categorically marine, despite freshwater lampreys; habitat and sucking-mouth generalizations need adjudication. |
 | Q92 (PDF 78; key d) | “All living Cyclostomata are ectoparasites” is questionable for scavenging hagfishes. |
 | Q97 (PDF 78; key b; **new deep-review hold**) | The matching key groups direct development with all bony fish, despite larval phases in many teleosts. |
 | Q96 (PDF 78; key c) | The stem says both Petromyzon and Myxine migrate from marine to freshwater for spawning; that is not true for hagfish. |
 | Q101 (PDF 78; key d; **new deep-review hold**) | Buoyancy via swim bladder is not universal to all bony fish; the unqualified wording needs review. |
 | Q102 (PDF 79; key d; **new deep-review hold**) | “Both cartilaginous and bony fishes are dioecious” has hermaphroditic bony-fish exceptions, so more than one choice can be false. |
-| Q103 (PDF 79; key a) | Three labeled salamander/turtle/chameleon figures must be preserved for identification. |
 | Q104 (PDF 79; key d) | Choice (a) calls amphibian skin “without scales,” but caecilians can have dermal scales; the single-answer “not characteristic” question needs adjudication. |
 | Q108 (PDF 79; key b; **new deep-review hold**) | A tympanum is not shared by all amphibians and reptiles; snakes lack a typical external tympanum. |
 | Q109 (PDF 79; key c; **new deep-review hold**) | “Only III is wrong” assumes all amphibians have eyelids and the listed respiratory modes; caecilian anatomy and life histories complicate that generalization. |
-| Q110 (PDF 80; key a) | Three labeled vulture/ostrich/platypus figures must be preserved for identification. |
 | Q115 (PDF 80; key a; **new deep-review hold**) | The reptile characteristic list says three-chambered heart without the four-chambered crocodilian exception. |
 | Q116 (PDF 80; key d; **new deep-review hold**) | Cobra, krait and viper are venomous, not “poisonous” in the stem’s biological terminology. |
-| Q118 (PDF 81; key a) | Psittacula/Pavo identification requires the two labeled bird drawings. |
 | Q123 (PDF 81; key a) | “In which group are animals more alike?” compares broad classes without defining a similarity criterion; key selects birds. |
 | Q129 (PDF 81–82; key a) | The A–C bat/whale/kangaroo figures and ordered choices are split across pages. |
 | Q132 (PDF 82; key b; **new deep-review hold**) | The combined mammal trait list treats heterodont/thecodont teeth as universal, despite toothless adult monotremes and other mammalian exceptions. |
@@ -232,4 +235,4 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **Question-level resolution remains open for the 83 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **192 source-reviewed cards + 83 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **Question-level resolution remains open for the 78 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **197 source-reviewed cards + 78 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
