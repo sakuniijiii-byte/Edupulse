@@ -445,6 +445,56 @@ def audit(base_url=None):
                     totals['served_assets_checked'] += 1
             reviewed_banks.update(banks)
             reviewed_images.update(images)
+    # Dr. Ali has separate source-render/key/hold guards. Here account for its
+    # direct figure assets (including served bytes), without certifying OCR.
+    ali_banks = ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',
+                 'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json',
+                 'biology-structural-organisation-in-animals-dr-ali-ex1b.json',
+                 'biology-cell-the-unit-of-life-dr-ali-ex1b.json',
+                 'biology-biomolecules-dr-ali-ex1b.json',
+                 'biology-cell-cycle-and-cell-division-dr-ali-ex1b.json',
+                 'biology-transport-in-plants-dr-ali-ex1b.json',
+                 'biology-mineral-nutrition-dr-ali-ex1b.json',
+                 'biology-photosynthesis-in-plants-dr-ali-ex1b.json',
+                 'biology-respiration-in-plants-dr-ali-ex1b.json',
+                 'biology-plant-growth-and-development-dr-ali-ex1b.json',
+                 'biology-digestion-and-absorption-dr-ali-ex1b.json',
+                 'biology-breathing-and-exchange-of-gases-dr-ali-ex1b.json',
+                 'biology-body-fluids-and-circulation-dr-ali-ex1b.json',
+                 'biology-neural-control-and-coordination-dr-ali-ex1b.json',
+                 'biology-microbes-in-human-welfare-dr-ali-ex1.json',
+                 'biology-microbes-in-human-welfare-dr-ali-ex1b.json',
+                 'biology-reproduction-in-organisms-dr-ali-ex1.json',
+                 'biology-animal-kingdom-dr-ali-ex1.json',
+                 'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',
+                 'biology-human-reproduction-dr-ali-ex1.json',
+                 'biology-reproductive-health-dr-ali-ex1.json',
+                 'biology-principles-of-inheritance-and-variation-dr-ali-ex1.json',
+                 'biology-molecular-basis-of-inheritance-dr-ali-ex1.json',
+                 'biology-evolution-dr-ali-ex1.json',
+                 'biology-human-health-and-disease-dr-ali-ex1.json',
+                 'biology-organisms-and-populations-dr-ali-ex1.json',
+                 'biology-ecosystem-dr-ali-ex1.json',
+                 'biology-biodiversity-and-conservation-dr-ali-ex1.json',
+                 'biology-environmental-issues-dr-ali-ex1.json')
+    ali_refs = set()
+    for filename in ali_banks:
+        path = DATA / filename
+        assert path.is_file()
+        for q in json.loads(path.read_text())['questions']:
+            ali_refs.update(q['img'])
+            ali_refs.update(ref for group in q['optionImages'] for ref in group)
+        if base_url:
+            verify_served_asset(base_url, path)
+            totals['served_assets_checked'] += 1
+    assert all((IMAGES / ref).is_file() for ref in ali_refs)
+    ali_direct_refs = {ref for ref in ali_refs if ref.startswith('pdf-figures/')}
+    assert ali_direct_refs == {'pdf-figures/' + p.name for p in (IMAGES / 'pdf-figures').glob('*dr-ali*.png')}
+    if base_url:
+        for ref in sorted(ali_refs):
+            verify_served_asset(base_url, IMAGES / ref)
+            totals['served_assets_checked'] += 1
+    reviewed_images.update(ali_direct_refs)
     assert actual_banks == seen_banks | reviewed_banks and actual_images == seen_images | reviewed_images
     assert (totals['exercise_files'], totals['questions'], totals['figures']) == (57, 2642, 686)
     assert len(per_chapter) == 17

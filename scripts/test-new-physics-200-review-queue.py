@@ -42,7 +42,149 @@ def main():
                 'figures_and_math_reviewed','scientific_answer_verified','topic_assigned','duplicate_reviewed','published'):
     assert r[flag] is False,(n,flag)
  index=R/'data/practice-bank-index.json';live=json.loads(index.read_text())
- assert len(live['files'])==546 and sha(index.read_bytes())==q['practice_bank_index_sha256_at_regeneration']
+ # The queue pins the catalog *at regeneration*. Later, unrelated reviewed
+ # chapters may add banks; reconstruct the historical snapshot instead of
+ # forcing a live Practice catalog to stay permanently at 546 files.
+ historical=json.loads(index.read_text())
+ later='biology-animal-kingdom-dr-ali-ex1.json'
+ if later in historical['files']:
+  historical['files'].remove(later)
+  historical['chapterCounts']['Biology|Animal Kingdom']-=190
+ for name,count,chapter in [('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1.json',207,'Biology|Morphology and Anatomy of Flowering Plants'),
+                            ('biology-morphology-and-anatomy-of-flowering-plants-dr-ali-ex1b.json',208,'Biology|Morphology and Anatomy of Flowering Plants'),
+                            ('biology-structural-organisation-in-animals-dr-ali-ex1b.json',359,'Biology|Structural Organisation in Animals'),
+                            ('biology-cell-the-unit-of-life-dr-ali-ex1b.json',311,'Biology|Cell: The Unit of Life'),
+                            ('biology-cell-cycle-and-cell-division-dr-ali-ex1b.json',261,'Biology|Cell Cycle and Cell Division'),
+    ('biology-biomolecules-dr-ali-ex1b.json',236,'Biology|Biomolecules'),
+                            ('biology-microbes-in-human-welfare-dr-ali-ex1.json',26,'Biology|Microbes in Human Welfare'),
+                            ('biology-microbes-in-human-welfare-dr-ali-ex1b.json',48,'Biology|Microbes in Human Welfare'),
+                            ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
+                            ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
+                            ('biology-human-reproduction-dr-ali-ex1.json',172,'Biology|Human Reproduction'),
+                            ('biology-reproductive-health-dr-ali-ex1.json',63,'Biology|Reproductive Health'),
+                            ('biology-principles-of-inheritance-and-variation-dr-ali-ex1.json',207,'Biology|Principles of Inheritance and Variation'),
+                            ('biology-molecular-basis-of-inheritance-dr-ali-ex1.json',288,'Biology|Molecular Basis of Inheritance'),
+                            ('biology-evolution-dr-ali-ex1.json',189,'Biology|Evolution'),
+                            ('biology-human-health-and-disease-dr-ali-ex1.json',180,'Biology|Human Health and Disease'),
+                            ('biology-strategies-for-enhancement-in-food-production-dr-ali-ex1.json',19,'Biology|Strategies for Enhancement in Food Production'),
+                            ('biology-biotechnology-principles-and-processes-dr-ali-ex1.json',138,'Biology|Biotechnology: Principles and Processes'),
+                            ('biology-biotechnology-and-its-applications-dr-ali-ex1.json',133,'Biology|Biotechnology and its Applications'),
+                            ('biology-organisms-and-populations-dr-ali-ex1.json',135,'Biology|Organisms and Populations'),
+                            ('biology-ecosystem-dr-ali-ex1.json',166,'Biology|Ecosystem'),
+                            ('biology-biodiversity-and-conservation-dr-ali-ex1.json',71,'Biology|Biodiversity and Conservation'),
+                            ('biology-environmental-issues-dr-ali-ex1.json',75,'Biology|Environmental Issues')]:
+  historical['files'].remove(name)
+  historical['chapterCounts'][chapter]-=count
+  if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
+ historical['files'].remove('biology-transport-in-plants-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Transport in Plants']-=213
+ # Mineral Nutrition was added after the frozen Physics queue snapshot too.
+ historical['files'].remove('biology-mineral-nutrition-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Mineral Nutrition']-=161
+ # The later Photosynthesis review joins an existing Allen chapter, so subtract
+ # only its reviewed Dr. Ali cards when reconstructing the frozen snapshot.
+ historical['files'].remove('biology-photosynthesis-in-plants-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Photosynthesis in Plants']-=235
+ # Respiration joins an existing Allen chapter too.
+ historical['files'].remove('biology-respiration-in-plants-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Respiration in Plants']-=145
+ # Plant Growth joins the existing Allen chapter; keep the frozen snapshot.
+ historical['files'].remove('biology-plant-growth-and-development-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Plant Growth and Development']-=157
+ historical['files'].remove('biology-digestion-and-absorption-dr-ali-ex1b.json')
+ del historical['chapterCounts']['Biology|Digestion and Absorption']
+ # Breathing joins an existing Allen chapter after the frozen snapshot.
+ historical['files'].remove('biology-breathing-and-exchange-of-gases-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Breathing and Exchange of Gases']-=160
+ # Body Fluids joins existing Allen cards after the frozen Physics snapshot.
+ historical['files'].remove('biology-body-fluids-and-circulation-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Body Fluids and Circulation']-=216
+ # First source-verified Excretion batch postdates the frozen Physics snapshot.
+ historical['files'].remove('biology-excretory-products-and-their-elimination-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Excretory Products and their Elimination']-=211
+ # Locomotion source-reviewed start postdates the frozen snapshot.
+ historical['files'].remove('biology-locomotion-and-movement-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Locomotion and Movement']-=166
+ historical['files'].remove('biology-neural-control-and-coordination-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Neural Control and Coordination']-=202
+ historical['files'].remove('biology-chemical-coordination-and-integration-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Chemical Coordination and Integration']-=175
+ # First XI Full Syllabus Test I source-routed cells postdate the frozen snapshot.
+ for file in ('biology-digestion-and-absorption-dr-ali-v1-full-test1-q1-15.json',
+              'biology-biomolecules-dr-ali-v1-full-test1-q1-15.json',
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test1-q1-15.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json',
+              'biology-sexual-reproduction-in-flowering-plants-dr-ali-v1-full-test1-q16-30.json',
+              'biology-mineral-nutrition-dr-ali-v1-full-test1-q31-52.json',
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test1-q31-52.json',
+              'biology-biotechnology-and-its-applications-dr-ali-v1-full-test1-q53-90.json',
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test1-q53-90.json',
+              'biology-chemical-coordination-and-integration-dr-ali-v1-full-test1-q53-90.json',
+              'biology-human-reproduction-dr-ali-v1-full-test1-q53-90.json',
+              'biology-molecular-basis-of-inheritance-dr-ali-v1-full-test1-q53-90.json',
+              'biology-organisms-and-populations-dr-ali-v1-full-test1-q53-90.json',
+              'biology-strategies-for-enhancement-in-food-production-dr-ali-v1-full-test1-q53-90.json',
+              'biology-transport-in-plants-dr-ali-v1-full-test1-q53-90.json',
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test2-q1-10.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test2-q11-26.json',
+              'biology-respiration-in-plants-dr-ali-v1-full-test2-q11-26.json',
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test2-q11-26.json',
+              'biology-transport-in-plants-dr-ali-v1-full-test2-q27-38.json',
+              'biology-mineral-nutrition-dr-ali-v1-full-test2-q27-38.json',
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json',
+              'biology-plant-growth-and-development-dr-ali-v1-full-test2-q39-48.json',
+              'biology-structural-organisation-in-animals-dr-ali-v1-full-test2-q39-48.json',
+              'biology-animal-kingdom-dr-ali-v1-full-test2-q39-48.json',
+              'biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json',
+              'biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json',
+              'biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json',
+              'biology-biomolecules-dr-ali-v1-full-test2-q49-68.json',
+              'biology-locomotion-and-movement-dr-ali-v1-full-test2-q49-68.json',
+              'biology-neural-control-and-coordination-dr-ali-v1-full-test2-q69-90.json',
+              'biology-chemical-coordination-and-integration-dr-ali-v1-full-test2-q69-90.json',
+              'biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json',
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test3-q1-16.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json',
+              'biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json',
+              'biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json',
+              'biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q27-40.json',
+              'biology-biomolecules-dr-ali-v1-full-test3-q27-40.json',
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test3-q27-40.json',
+              'biology-cell-the-unit-of-life-dr-ali-v1-full-test3-q27-40.json',
+              'biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q27-40.json',
+              'biology-transport-in-plants-dr-ali-v1-full-test3-q41-53.json',
+              'biology-mineral-nutrition-dr-ali-v1-full-test3-q41-53.json',
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test3-q41-53.json',
+              'biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json',
+              'biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json',
+              'biology-digestion-and-absorption-dr-ali-v1-full-test3-q54-90.json',
+              'biology-excretory-products-and-their-elimination-dr-ali-v1-full-test3-q54-90.json',
+              'biology-neural-control-and-coordination-dr-ali-v1-full-test3-q54-90.json'):
+  historical['files'].remove(file)
+ # Digestion count was deleted above with its only pre-test source bank.
+ for ch, n in (('Biomolecules',1),
+               ('Diversity in the Living World',50),('Morphology and Anatomy of Flowering Plants',28),
+               ('Cell Cycle and Cell Division',10),('Molecular Basis of Inheritance',1),
+               ('Chemical Coordination and Integration',3),('Human Reproduction',1),
+               ('Biotechnology and its Applications',1),
+               ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
+               ('Photosynthesis in Plants',6),('Respiration in Plants',5),
+               ('Plant Growth and Development',9),('Structural Organisation in Animals',8),('Animal Kingdom',22),
+               ('Excretory Products and their Elimination',11),('Body Fluids and Circulation',3),
+               ('Biomolecules',6),('Locomotion and Movement',1),
+               ('Neural Control and Coordination',17),('Chemical Coordination and Integration',3),
+               ('Breathing and Exchange of Gases',3),
+               ('Transport in Plants',6),('Mineral Nutrition',6),
+               ('Sexual Reproduction in Flowering Plants',3),('Principles of Inheritance and Variation',2),('Cell: The Unit of Life',5)):
+  historical['chapterCounts']['Biology|'+ch]-=n
+  if historical['chapterCounts']['Biology|'+ch]==0:
+   del historical['chapterCounts']['Biology|'+ch]
+ # Reconstruct the frozen catalog before the legacy Living World withdrawals.
+ # Five duplicate NCERT-label rows are separately withdrawn; five corrected figure cards were restored, leaving 54 catalog cells changed.
+ # Restore seventeen further indexed Plant Kingdom cells withdrawn after this snapshot.
+ historical['chapterCounts']['Biology|Diversity in the Living World']+=71
+ assert len(historical['files'])==546
+ assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
  assert live['chapterCounts']['Physics|Wave Optics']==149
@@ -85,5 +227,5 @@ def main():
     'question_id':card['id'],'local_published':True,'public_production_verified':False}
   elif n in (14,41,42,43,48,68,70,111,125):assert r['held_source_dispute']
   else:assert 'canonical_release' not in r and 'held_source_dispute' not in r
- print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 nonqueued releases, 21 selected cells held, 2082 locally published total; public production unverified')
+ print('PASS 200 draft snapshots (never promoted); 179 linked canonical releases, 1903 other releases at queue regeneration, 21 selected cells held; live Practice totals are in the index; public production unverified')
 if __name__=='__main__':main()

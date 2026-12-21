@@ -34,7 +34,18 @@ def main(base=None):
     assert source['question_count']==intake['published']==344 and intake['source_glyphs_and_row_boundaries_checked']==344
     assert source['figure_assignments']==17 and len(source['diagram_files'])==13
     assert intake['public_chapter_counts']==manifest['chapter_counts']
-    assert {c:index['chapterCounts'][c] for c in manifest['chapter_counts']}==manifest['chapter_counts']
+    # This manifest fixes the six independently reviewed Allen banks at their
+    # original release counts; newer Dr. Ali cards share both chapter routes.
+    expected_live=dict(manifest['chapter_counts'])
+    ali=json.loads((DATA/'biology-cell-the-unit-of-life-dr-ali-ex1b.json').read_text())
+    assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==311
+    expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])+5
+    cycle=json.loads((DATA/'biology-cell-cycle-and-cell-division-dr-ali-ex1b.json').read_text())
+    assert cycle['chapter']=='Cell Cycle and Cell Division' and len(cycle['questions'])==261
+    expected_live['Biology|Cell Cycle and Cell Division']+=len(cycle['questions'])
+    # Ten independently audited XI Tests I/II/III cells join this live Practice route.
+    expected_live['Biology|Cell Cycle and Cell Division']+=10
+    assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:
         assert source['production_verified'] is True
@@ -77,7 +88,10 @@ def main(base=None):
         if base:served(base,'data/'+name)
     assert len(ids)==len(codes)==344 and choices==1376 and assignments==17
     assert len(figures)==13 and figures==set(source['diagram_files'])
-    assert {p.name for p in (ROOT/'images/pdf-figures').glob('biology-cell-*.png')}=={f.split('/')[-1] for f in figures}
+    # The original Allen figure set remains fixed; Dr. Ali has its own
+    # separately source-pinned figure guard and must not mutate this fixture.
+    assert {p.name for p in (ROOT/'images/pdf-figures').glob('biology-cell-*.png')
+            if not p.name.startswith(('biology-cell-unit-dr-ali-', 'biology-cell-cycle-dr-ali-'))}=={f.split('/')[-1] for f in figures}
     for ref in figures:
         raw=(ROOT/'images'/ref).read_bytes()
         assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==source['diagram_files'][ref]

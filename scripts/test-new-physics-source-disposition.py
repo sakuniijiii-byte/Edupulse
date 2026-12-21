@@ -40,7 +40,7 @@ def main():
  universe={(p,sec['exercise'],n) for p,s in sources.items() if p!=EMI
            for sec in s['sections'] for n in range(1,sec['candidate_key_cells']+1)}
  assert len(universe)==2857 and sum(sec['candidate_key_cells'] for sec in sources[EMI]['sections'])==143
- index=json.loads((D/'practice-bank-index.json').read_text());assert len(index['files'])==546
+ index=json.loads((D/'practice-bank-index.json').read_text());assert len(index['files'])>=546
  published=collections.defaultdict(list)
  for f in index['files']:
   b=json.loads((D/f).read_text());p=b.get('sourcePdf')

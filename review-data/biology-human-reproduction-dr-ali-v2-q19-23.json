@@ -1,0 +1,124 @@
+{
+  "status": "PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED",
+  "source_pdf": "DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf",
+  "source_sha256": "2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a",
+  "source_render_manifest_git_blob_sha": "1a0bd12d6232a5c52f731cc2fe2ece85de4c2a65",
+  "key_render_manifest_git_blob_sha": "e5c51370423811bc153ea5c44ce36e0f9040d6e7",
+  "chapter": "Human Reproduction",
+  "source_question_span": [
+    19,
+    23
+  ],
+  "source_pdf_pages": [
+    36,
+    37
+  ],
+  "source_page_render_sha256": {
+    "36": "6c31723851e006af23a323dfbb0447a06734cb15d8a6c51dd4dcace852d4eda7",
+    "37": "e23dbec6fe05bb8f6b1fcd4b727fa04d775834d5e08de391982247ba06821198"
+  },
+  "printed_key_pdf_page": 61,
+  "printed_key_render_sha256": "eba5d5a0d5169c6abe388c34e371aa92cd84458bc191bcfb5d3f15eeb81e98c0",
+  "verified_printed_keys": {
+    "19": "d",
+    "20": "c",
+    "21": "d",
+    "22": "b",
+    "23": "d"
+  },
+  "bank_file": "biology-human-reproduction-dr-ali-ex1.json",
+  "batch_questions_sha256": "4fba1acc93fc197980245526819a2e166a9181f6418ed9ffe13b9f8edb041806",
+  "published": [
+    {
+      "printed_question": 19,
+      "id": "hr-dr-ali-v2-q019",
+      "pdf_page": 36,
+      "pdf_pages": [
+        36
+      ],
+      "printed_key": 4,
+      "stem_sha256": "e96be735c06402f12a9e7b287e1a52d80cac6fdae97a8e3ce96612f81b687eb9",
+      "ordered_choices_sha256": [
+        "885aa3bdc9b33e55f39c0196cd202368882b3a1efadf039639acfeb3826aa863",
+        "d65c15e9c06c7785114983f5d430118b9415bc360b515991a16b7f9b9e6c7e22",
+        "885aa3bdc9b33e55f39c0196cd202368882b3a1efadf039639acfeb3826aa863",
+        "5602d200d875d679985d2b2e28113837450c422a272030b54ce9919713693b6d"
+      ]
+    },
+    {
+      "printed_question": 22,
+      "id": "hr-dr-ali-v2-q022",
+      "pdf_page": 37,
+      "pdf_pages": [
+        37
+      ],
+      "printed_key": 2,
+      "stem_sha256": "92c1829795b5251046397804b4948c6915668bd818478fda34f489be3a057084",
+      "ordered_choices_sha256": [
+        "8c9555666ed6b64d53543e77ff98c1b23cb434195800e07a9651125339c13b1f",
+        "9feaeddddc5dd2332be1359e6cd0d905a8c8742aa38a8b6c768035a971b40a6a",
+        "d7d245049a11e4dcdf933b3f9d1a9940c88e3158387f0487b30e251198154da6",
+        "0bb19feafd9bbd3a2766592fbc1973d3cf2a8b8429172c1757d501f90301ce6c"
+      ]
+    },
+    {
+      "printed_question": 23,
+      "id": "hr-dr-ali-v2-q023",
+      "pdf_page": 37,
+      "pdf_pages": [
+        37
+      ],
+      "printed_key": 4,
+      "stem_sha256": "ba0353ca12706089e7406589e3bd70e503ace1e08b1b5acc05dcbe1c5e72b72a",
+      "ordered_choices_sha256": [
+        "0d557c808caba7958e134338e91fb8f03a4dd4a343ed442c84d13b683e3967cb",
+        "4ecb8ff6ff5e70398e393adc5bdc700ae3c04a1f15238f33ed80a4a67e0c4be9",
+        "6d344db8f9ae777c0422a4dfe566cc9e8c6d5d2b48bc5402ed686c1560f8ba0f",
+        "084560ddac47dde550d59332f18330b45dabd7a5a6ea861d0520dc3afa974adf"
+      ]
+    }
+  ],
+  "numbered_holds": {
+    "20": "The source list of ten anatomical terms is paired with option (d) truncated after “G–” at the page edge; at least one ordered choice is incomplete. Hold instead of inventing the missing match.",
+    "21": "The source option (a) prints “Sertoli c&sis” (unidentifiable) in the C position and its choices continue on p.37. Although the keyed d is legible, not all ordered choices can be given faithful scientific meaning; hold the damaged cell."
+  },
+  "figures": {
+    "19": {
+      "printed_question": 19,
+      "source_page": 36,
+      "source_crop_xyxy": [
+        630,
+        210,
+        2090,
+        875
+      ],
+      "ref": "pdf-figures/biology-human-reproduction-dr-ali-v2-q019-female-sagittal.png",
+      "sha256": "f3d91f97418791f6a41c729ac6cd4575b9d9f8e2a59b5e4cc1a905e43004713d"
+    },
+    "22": {
+      "printed_question": 22,
+      "source_page": 37,
+      "source_crop_xyxy": [
+        900,
+        715,
+        1890,
+        1560
+      ],
+      "ref": "pdf-figures/biology-human-reproduction-dr-ali-v2-q022-male-system.png",
+      "sha256": "9b01055ad20cb94bac112480aa74eb0cff8a1202a9b67e051c634239178f102d"
+    },
+    "23": {
+      "printed_question": 23,
+      "source_page": 37,
+      "source_crop_xyxy": [
+        730,
+        1900,
+        2050,
+        2690
+      ],
+      "ref": "pdf-figures/biology-human-reproduction-dr-ali-v2-q023-ovarian-hormones.png",
+      "sha256": "9430cd0bf9b606515c906db92fa8ea680a3f2b2b400e3bbbe39d54d1d1bebefe"
+    }
+  },
+  "note": "Q20 source option d is truncated; Q21 option a is corrupted and its choices continue p.37. Neither is scored."
+}

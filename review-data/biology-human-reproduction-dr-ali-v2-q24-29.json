@@ -1,0 +1,114 @@
+{
+  "status": "PARTIAL LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED",
+  "source_pdf": "DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf",
+  "source_sha256": "2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a",
+  "source_render_manifest_git_blob_sha": "1a0bd12d6232a5c52f731cc2fe2ece85de4c2a65",
+  "key_render_manifest_git_blob_sha": "e5c51370423811bc153ea5c44ce36e0f9040d6e7",
+  "chapter": "Human Reproduction",
+  "source_question_span": [
+    24,
+    29
+  ],
+  "source_pdf_pages": [
+    38,
+    39
+  ],
+  "source_page_render_sha256": {
+    "38": "28d3c007facef37069fa56eac05403b904a09c89e6f83b60272f51e174cf24eb",
+    "39": "49284c87dcf907da7acf5a3f92e995aa68bfc842bc1fd14f2cc40d944d94bb82"
+  },
+  "printed_key_pdf_page": 61,
+  "printed_key_render_sha256": "eba5d5a0d5169c6abe388c34e371aa92cd84458bc191bcfb5d3f15eeb81e98c0",
+  "verified_printed_keys": {
+    "24": "c",
+    "25": "a",
+    "26": "c",
+    "27": "a",
+    "28": "c",
+    "29": "c"
+  },
+  "bank_file": "biology-human-reproduction-dr-ali-ex1.json",
+  "batch_questions_sha256": "9540173164bd688d25e92c27bd6fc85c7698f0fded3e34cf5958036fc9eba590",
+  "published": [
+    {
+      "printed_question": 24,
+      "id": "hr-dr-ali-v2-q024",
+      "pdf_page": 38,
+      "pdf_pages": [
+        38
+      ],
+      "printed_key": 3,
+      "stem_sha256": "9999c489ffc9137828f99b18536434430a372d3fae098c55e24cbaf15cc7f9dd",
+      "ordered_choices_sha256": [
+        "dbc1f1713be2ab0fd56d97b555df0f26e6fa8a1b980048395ff2dd4eab325ad8",
+        "807460037ac62db1389485930409e91849c72be74e3e3ebc690442cd58044928",
+        "79d0591c1901f36668bcbca73cda96f11cb4881f5e2380ef3eef98e5dab0c63b",
+        "6f582229a8bf0494bb6e741d011fde877cc22bbf4f7cd8a3effaec949d70cb35"
+      ]
+    },
+    {
+      "printed_question": 28,
+      "id": "hr-dr-ali-v2-q028",
+      "pdf_page": 39,
+      "pdf_pages": [
+        39
+      ],
+      "printed_key": 3,
+      "stem_sha256": "12d225df54d7b878b34ebd9d504c264b714d402553545d30130866833331c3af",
+      "ordered_choices_sha256": [
+        "e9ceba1baf9ef206103bb1e14be9900dae4e1c7c9cf1d44dee0539ca03712adf",
+        "89845230a9f506eac8d2ccf61b00b8fde0ab4760bcb66f9b0b0ee3227d09c78d",
+        "d60e4cbbcd04b4d34f2ff5a2265e98f743fecb556ad9aa797b23148d45478589",
+        "255e941c46feec7743ddb484ae7b345e13103eec1ec5e16ddbea2e2fdaf563b5"
+      ]
+    },
+    {
+      "printed_question": 29,
+      "id": "hr-dr-ali-v2-q029",
+      "pdf_page": 39,
+      "pdf_pages": [
+        39
+      ],
+      "printed_key": 3,
+      "stem_sha256": "5f70e8d565e9518fa65ffec0e816495d0816ddcf1acb2d4e57a8cf2597249f91",
+      "ordered_choices_sha256": [
+        "0b3e178aaba9075df1b5887bef003c8621d02d87f43fe459bb1ed8ff1dcc6754",
+        "f4c6d69acae31cf2eaa7fc2af8450835a1217bcc2336dc2b0147ed0aa684dcba",
+        "02881c61ad65df0f06c775a2044583aa983f18264b95e890c1057fc9b7ef74f8",
+        "14aed0ed47896e00bdb3635f5177f8dc10baa05528dc5d820e04b3a3aa6396e0"
+      ]
+    }
+  ],
+  "numbered_holds": {
+    "25": "The source premise says the epididymis is formed by merging seminiferous tubules and the two vasa deferentia merge to form the urethra; these anatomical claims are false. Even though the printed key is (a), do not score a scientifically erroneous stem.",
+    "26": "The diagram shows label 6 at the caput (head) of the epididymis and label 3 near the cauda (tail), but keyed option (c) calls both 3 and 6 cauda. No printed choice identifies both correctly; hold the key/diagram mismatch.",
+    "27": "The printed key is (a), but the F leader in the seminiferous-tubule diagram ends in the unlabelled white interior/lumen rather than a clearly identifiable Sertoli cell. Do not infer an unprinted cell boundary."
+  },
+  "figures": {
+    "28": {
+      "printed_question": 28,
+      "source_page": 39,
+      "source_crop_xyxy": [
+        250,
+        900,
+        2510,
+        1770
+      ],
+      "ref": "pdf-figures/biology-human-reproduction-dr-ali-v2-q028-gametogenesis.png",
+      "sha256": "74d8fb7de35f80aa725bc6a63748d387d8341871050d871c608e6ea387b26822"
+    },
+    "29": {
+      "printed_question": 29,
+      "source_page": 39,
+      "source_crop_xyxy": [
+        780,
+        2340,
+        2100,
+        2910
+      ],
+      "ref": "pdf-figures/biology-human-reproduction-dr-ali-v2-q029-hormone-cycle.png",
+      "sha256": "9e56dbdd323af607905f44b7b4b3b9924328d8161af32ca295cd15d6e636b48b"
+    }
+  },
+  "note": "Q25 source premise has false anatomical statements; Q26 keyed diagram labels conflict; Q27 diagram F is not a clear Sertoli cell. These are not scored."
+}

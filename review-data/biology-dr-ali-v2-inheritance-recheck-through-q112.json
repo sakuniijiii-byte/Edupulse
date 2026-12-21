@@ -1,0 +1,94 @@
+{
+  "status": "LOCAL VISUAL RECHECK; PRODUCTION UNVERIFIED",
+  "source_pdf_sha256": "2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a",
+  "inheritance_printed_key_pdf_page": 108,
+  "reproductive_health_printed_key_pdf_page": 73,
+  "method": "Compared source-page renders, ordered choices, summarized bank stems and printed answer rows by eye. This document records a human-style visual adjudication; hash guards only check subsequent data consistency, not the correctness of the visual reading.",
+  "inheritance_q1_54": {
+    "source_pdf_pages": [
+      74,
+      75,
+      76,
+      77
+    ],
+    "reviewed_cards": 44,
+    "numbered_holds": [
+      6,
+      15,
+      25,
+      26,
+      37,
+      42,
+      44,
+      46,
+      49,
+      52
+    ],
+    "finding": "The 44 published stems, choice order and printed-key letters match these renders after normalized wording; existing holds remain held. Q28 starts at the foot of p.75 and finishes on p.76. Q42 has diagram choices and remains held. Q23's keyed homologous-chromosome wording describes chromosome-pair segregation/orientation in meiosis I, not independence of genes on one chromosome; retain the source key with that restricted interpretation.",
+    "reference_audits": [
+      "biology-inheritance-dr-ali-v2-q1-14.json",
+      "biology-inheritance-dr-ali-v2-q15-27.json",
+      "biology-inheritance-dr-ali-v2-q28-42.json",
+      "biology-inheritance-dr-ali-v2-q43-54.json"
+    ]
+  },
+  "inheritance_q82_102": {
+    "source_pdf_pages": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+    ],
+    "reviewed_cards": 15,
+    "numbered_holds": [
+      89,
+      90,
+      93,
+      94,
+      98,
+      101
+    ],
+    "finding": "Q82 begins at the bottom of p.81 with broad leaf completely dominant, red flower incompletely dominant, independent loci, and a heterozygote crossed with true-breeding broad red; choices continue on p.82 and keyed (b) 2 in 4 is correct. The bank and key letters for all other published Q83–Q102 cells were compared to source pp.82–87 and key p.108, including the boundary-crossing Q88, Q96, Q99 and Q102. The six unresolved cells remain withheld.",
+    "reference_audits": [
+      "biology-inheritance-dr-ali-v2-q82-93.json",
+      "biology-inheritance-dr-ali-v2-q94-102.json"
+    ]
+  },
+  "inheritance_q103_112": {
+    "source_pdf_pages": [
+      87,
+      88,
+      89
+    ],
+    "reviewed_cards": [
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      111,
+      112
+    ],
+    "numbered_holds": [
+      109,
+      110
+    ],
+    "finding": "Q103–Q112 were compared against the source image and p.108 key; five attached source-figure crops were displayed at their final crop bounds. Q109 prints male fowl XX, not the bird ZZ complement; Q110 says a sex-linked allele NEVER passes father to son despite Y-linkage. Both are individually held rather than rewritten as X-linked-only claims.",
+    "reference_audit": "biology-inheritance-dr-ali-v2-q103-112.json"
+  },
+  "reproductive_health_q55_q70": {
+    "source_pdf_pages": [
+      69,
+      71,
+      73
+    ],
+    "q55": "The option (d) literally describes transfer of an embryo with more than 8 blastomeres into the uterus (IUT). The stem asks what is false FOR ZIFT, where the transfer is into a fallopian tube. Keep keyed (d), with the restricted ZIFT-context interpretation rather than calling the IUT statement false in isolation.",
+    "q70": "Hold despite the correct keyed (b) year 1971: its composite calls destruction of an embryo foeticide and treats the rhythm method as synonymous with all natural family planning. The date does not make every blank defensible.",
+    "reference_audit": "biology-reproductive-health-dr-ali-v2-q55-73.json"
+  },
+  "scope_limit": "Chapter 3 held cells and the held Chapter 5 cells and later Volume 2 chapters are not certified by this recheck or the subsequent Q113–Q286 audits. Local validation, PR CI, preview deployment and production availability are separate claims."
+}

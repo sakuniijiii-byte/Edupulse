@@ -2,6 +2,19 @@ name: Render Dr. Ali Animal Kingdom source pages
 
 on:
   workflow_dispatch:
+    inputs:
+      volume:
+        description: 'Optional volume for a bounded follow-on source range (1 or 2); blank keeps legacy renders'
+        required: false
+        type: string
+      first_page:
+        description: 'First PDF page, 1-based (required for a follow-on range)'
+        required: false
+        type: string
+      last_page:
+        description: 'Last PDF page, at most 16 pages per follow-on range'
+        required: false
+        type: string
 
 permissions:
   contents: write # read the public source release; post source-page manifest Git SHA
@@ -17,6 +30,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install PyMuPDF==1.28.2
       - name: Get and verify Dr. Ali Volume 1
+        if: ${{ inputs.volume == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -25,6 +39,7 @@ jobs:
           cd "$RUNNER_TEMP/dr-ali-source"
           printf '%s\n' 'f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd  DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf' | sha256sum -c
       - name: Render PDF pages 69–97 (Animal Kingdom and printed answer key)
+        if: ${{ inputs.volume == '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -33,8 +48,81 @@ jobs:
             --start 69 --end 97 --dpi 144 --quality 78 \
             --output-dir "$RUNNER_TEMP/dr-ali-render" --upload --release-tag Dr.ali
       - uses: actions/upload-artifact@v4
+        if: ${{ inputs.volume == '' }}
         with:
           name: dr-ali-animal-kingdom-source-pages-69-97
           path: ${{ runner.temp }}/dr-ali-render/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Render next Volume 1 chapter start and key for manual review
+        if: ${{ inputs.volume == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-source/DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf" \
+            --start 98 --end 120 --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-morphology" --upload --release-tag Dr.ali
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.volume == '' }}
+        with:
+          name: dr-ali-volume-1-morphology-review-pages-98-120
+          path: ${{ runner.temp }}/dr-ali-morphology/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify Volume 2 and render first chapter (unreviewed)
+        if: ${{ inputs.volume == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-source" --pattern 'DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
+          cd "$RUNNER_TEMP/dr-ali-source"
+          printf '%s\n' '2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a  DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf' | sha256sum -c
+          cd "$GITHUB_WORKSPACE"
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-source/DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf" \
+            --start 1 --end 8 --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-volume2-reproduction" --upload --release-tag Dr.ali
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.volume == '' }}
+        with:
+          name: dr-ali-volume-2-reproduction-review-pages-1-8
+          path: ${{ runner.temp }}/dr-ali-volume2-reproduction/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Render bounded follow-on range for source review
+        if: ${{ inputs.volume != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOLUME: ${{ inputs.volume }}
+          FIRST: ${{ inputs.first_page }}
+          LAST: ${{ inputs.last_page }}
+        run: |
+          set -euo pipefail
+          [[ "$FIRST" =~ ^[1-9][0-9]*$ && "$LAST" =~ ^[1-9][0-9]*$ ]] || exit 2
+          if [[ "$VOLUME" == '1' ]]; then
+            file='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
+            digest='f6726dfe84af352d6aad340e3e56d9c9432938528ecd6455f114846b2e5785bd'
+            max=597
+          elif [[ "$VOLUME" == '2' ]]; then
+            file='DR.-ALI-OBJECTIVE-BIOLOGY-VOL-2.NOVA.pdf'
+            digest='2b7af47956eab2b2719a510da9605ed55d221684a284ad8d8ca110dec1479d3a'
+            max=345
+          else
+            exit 2
+          fi
+          (( 10#$FIRST <= 10#$LAST && 10#$LAST <= max && 10#$LAST - 10#$FIRST < 16 )) || exit 2
+          mkdir -p "$RUNNER_TEMP/dr-ali-follow-on" "$RUNNER_TEMP/dr-ali-follow-on-pages"
+          gh release download Dr.ali --dir "$RUNNER_TEMP/dr-ali-follow-on" --pattern "$file"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/dr-ali-follow-on/$file" | sha256sum -c
+          python scripts/render-release-review-pages.py \
+            "$RUNNER_TEMP/dr-ali-follow-on/$file" \
+            --start "$FIRST" --end "$LAST" --dpi 144 --quality 78 \
+            --output-dir "$RUNNER_TEMP/dr-ali-follow-on-pages" --upload --release-tag Dr.ali
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.volume != '' }}
+        with:
+          name: dr-ali-follow-on-review-pages
+          path: ${{ runner.temp }}/dr-ali-follow-on-pages/
           retention-days: 7
           if-no-files-found: error
