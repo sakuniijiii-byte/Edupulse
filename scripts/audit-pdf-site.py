@@ -456,6 +456,7 @@ def audit(base_url=None):
                  'biology-transport-in-plants-dr-ali-ex1b.json',
                  'biology-mineral-nutrition-dr-ali-ex1b.json',
                  'biology-photosynthesis-in-plants-dr-ali-ex1b.json',
+                 'biology-respiration-in-plants-dr-ali-ex1b.json',
                  'biology-reproduction-in-organisms-dr-ali-ex1.json',
                  'biology-animal-kingdom-dr-ali-ex1.json',
                  'biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',

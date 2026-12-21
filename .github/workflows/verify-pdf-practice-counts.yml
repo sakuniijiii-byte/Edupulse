@@ -601,6 +601,10 @@ on:
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
+      - data/biology-respiration-in-plants-dr-ali-ex1b.json
+      - review-data/biology-respiration-dr-ali-v1-q1-26.json
+      - review-data/biology-respiration-dr-ali-v1-q27-37.json
+      - scripts/test-dr-ali-respiration-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -1928,6 +1932,10 @@ on:
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q196-light-pathway.png
       - images/pdf-figures/biology-photosynthesis-dr-ali-v1-q18-spectra.png
       - scripts/test-dr-ali-photosynthesis-start.py
+      - data/biology-respiration-in-plants-dr-ali-ex1b.json
+      - review-data/biology-respiration-dr-ali-v1-q1-26.json
+      - review-data/biology-respiration-dr-ali-v1-q27-37.json
+      - scripts/test-dr-ali-respiration-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -3074,6 +3082,8 @@ jobs:
         run: python3 scripts/test-dr-ali-mineral-start.py
       - name: "Guard Dr. Ali Volume 1 Photosynthesis Q1–Q296 and sixty-one holds"
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
+      - name: "Guard Dr. Ali Volume 1 Respiration Q1–Q37 and six holds"
+        run: python3 scripts/test-dr-ali-respiration-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
