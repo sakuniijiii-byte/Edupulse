@@ -18,7 +18,7 @@ assert d['source_render_manifest_git_blob_shas'] == {
     '549-564': 'b06aaef67792e89f2b9576650a03b28fe50cc323',
     '565-570': 'c5b54c8fd1934030e90bac5946aa66a56d0f1542'}
 assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'ex1b' and bank['subject'] == 'Biology'
-assert bank['exerciseLabel'] == 'Volume 1 · Chapter 22 · source-reviewed Q1–Q61; 7 holds excluded'
+assert bank['exerciseLabel'] == 'Volume 1 · Chapter 22 · source-reviewed Q1–Q93; 13 holds excluded'
 assert d['bank_file'] == name and d['source_question_span'] == [1, 26]
 assert d['source_pdf_pages'] == [549, 550, 551, 552] and d['printed_key_pdf_page'] == 570
 assert d['source_page_render_sha256'] == {
@@ -60,7 +60,7 @@ if image.exists():
     assert sha(image.read_bytes()) == d['printed_key_render_sha256']
 assert len(first_cards) == 22
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Chemical Coordination and Integration'] == 212
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Chemical Coordination and Integration'] == 238
 print('PASS Volume 1 Chemical Coordination Q1–Q26: 22 scored, 4 holds; continuing ledger Q27–Q61 checked')
 
 second = json.loads((R / 'review-data/biology-chemical-dr-ali-v1-q27-61.json').read_text())
@@ -102,6 +102,49 @@ for pg, digest in second['source_page_render_sha256'].items():
     image = R / f'source-pdfs/dr-ali-review/volume-1-review-549-564/pdf-page-{int(pg):04}.jpg'
     if image.exists():
         assert sha(image.read_bytes()) == digest
-assert len(bank['questions']) == 54
-assert sorted([q['no'] for q in bank['questions']] + list(map(int, d['numbered_holds'])) + list(map(int, second['numbered_holds']))) == list(range(1, 62))
+assert len(first_cards) + len(second_cards) == 54
+assert sorted([q['no'] for q in first_cards + second_cards] + list(map(int, d['numbered_holds'])) + list(map(int, second['numbered_holds']))) == list(range(1, 62))
 print('PASS Volume 1 Chemical Coordination Q1–Q61: 54 scored, 7 holds; Q62–Q202 unreviewed')
+
+third = json.loads((R / 'review-data/biology-chemical-dr-ali-v1-q62-93.json').read_text())
+for field in ('source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
+              'chapter', 'printed_key_pdf_page', 'printed_key_render_sha256', 'bank_file'):
+    assert third[field] == d[field]
+assert third['status'] == d['status'] and third['source_question_span'] == [62, 93]
+assert third['source_pdf_pages'] == [556, 557, 558]
+assert third['source_page_render_sha256'] == {
+    '556': 'e754c662f87460a5a438e04c8af796e4af0cded94445d86771567ee5418ad316',
+    '557': 'c5c1889439a8df27855207d3596d1afa431882c51f19cee4279e30580a074ae5',
+    '558': '144549ac3e1faaf7e0939e283f96a1e52dee860161728facc05923791b793c92'}
+third_letters = 'cbddacddcabcbdabccdacdcbdbbccdbb'
+assert len(third_letters) == 32
+third_keys = dict(zip(range(62, 94), third_letters))
+assert third['verified_printed_keys'] == {str(n): third_keys[n] for n in range(62, 94)}
+assert set(third['numbered_holds']) == {'65', '69', '80', '83', '87', '91'}
+assert sha(canon(third['numbered_holds'])) == '0e9e05d0d284f20ce8acf5f133fcbca197f1dff13e84b1f2711c15295590da40'
+assert third['figures'] == {}
+assert all(h['printed_key'] == third_keys[int(n)] and h['reason'] and set(h['source_pdf_pages']) <= {556, 557, 558}
+           for n, h in third['numbered_holds'].items())
+third_cards = [q for q in bank['questions'] if 62 <= q['no'] <= 93]
+assert [q['no'] for q in third_cards] == [n for n in range(62, 94) if str(n) not in third['numbered_holds']]
+assert sha(canon(third_cards)) == third['batch_questions_sha256'] == 'b0bf0c31390a2f647648f0959caec05feabeaeb9fa22207ae655519dbde1a6e1'
+assert [row['printed_question'] for row in third['published']] == [q['no'] for q in third_cards]
+for q, row in zip(third_cards, third['published']):
+    n = q['no']
+    pg = 556 if n <= 70 else 557 if n <= 83 else 558
+    pages = [557, 558] if n == 83 else [pg]
+    assert q['id'] == q['qKey'] == row['id'] == f'chemical-dr-ali-v1-q{n:03d}'
+    assert q['a'] == row['printed_key'] == ord(third_keys[n])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['sourcePage'] == row['pdf_page'] == pg and q['sourcePages'] == row['pdf_pages'] == pages
+    assert q['sourcePdf'] == source and q['c'] == q['topic'] == chapter
+    assert q['source'] == 'dr-ali' and q['section'] == 'ex1b' and q['lockOrder'] is True
+    assert q['img'] == row['figure_refs'] == [] and q['optionImages'] == [[], [], [], []]
+    assert q['s'] and len(q['o']) == 4 and sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(option.encode()) for option in q['o']] == row['ordered_choices_sha256']
+for pg, digest in third['source_page_render_sha256'].items():
+    image = R / f'source-pdfs/dr-ali-review/volume-1-review-549-564/pdf-page-{int(pg):04}.jpg'
+    if image.exists():
+        assert sha(image.read_bytes()) == digest
+assert len(bank['questions']) == 80
+assert sorted([q['no'] for q in bank['questions']] + list(map(int, d['numbered_holds'])) + list(map(int, second['numbered_holds'])) + list(map(int, third['numbered_holds']))) == list(range(1, 94))
+print('PASS Volume 1 Chemical Coordination Q1–Q93: 80 scored, 13 holds; Q94–Q202 unreviewed')
