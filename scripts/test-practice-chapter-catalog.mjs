@@ -26,7 +26,7 @@ assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 402);
 assert.equal(catalog.chapterCounts['Biology|Respiration in Plants'], 267);
 assert.equal(catalog.chapterCounts['Biology|Plant Growth and Development'], 276);
 assert.equal(catalog.chapterCounts['Biology|Digestion and Absorption'], 230);
-assert.equal(catalog.chapterCounts['Biology|Diversity in the Living World'], 5567);
+assert.equal(catalog.chapterCounts['Biology|Diversity in the Living World'], 5574);
 assert.equal(catalog.chapterCounts['Biology|Breathing and Exchange of Gases'], 308);
 assert.equal(catalog.chapterCounts['Biology|Body Fluids and Circulation'], 471);
 assert.equal(catalog.chapterCounts['Biology|Excretory Products and their Elimination'], 372);
