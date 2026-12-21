@@ -22,7 +22,7 @@ def main(base=None):
     # The manifest pins the independent Allen Ecology release; the live route
     # additionally includes source-reviewed Dr. Ali Organisms and Ecosystem
     # cards. Their own guards pin the cards and numbered, unscored holds.
-    ali_additions={'Organisms and Populations':135,'Ecosystem':166,'Biodiversity and Conservation':71}
+    ali_additions={'Organisms and Populations':136,'Ecosystem':166,'Biodiversity and Conservation':71}
     assert all(catalog['chapterCounts']['Biology|'+ch]==count+ali_additions.get(ch,0)
                for ch,count in CHAPTERS.items())
     assert manifest['source_sha256']==review['source_sha256']==routing['source_sha256']
