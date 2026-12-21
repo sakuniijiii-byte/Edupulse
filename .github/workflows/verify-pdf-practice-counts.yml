@@ -712,6 +712,10 @@ on:
       - review-data/biology-locomotion-dr-ali-v1-q91-126.json
       - review-data/biology-locomotion-dr-ali-v1-q127-169.json
       - review-data/biology-locomotion-dr-ali-v1-q170-194.json
+      - data/biology-neural-control-and-coordination-dr-ali-ex1b.json
+      - review-data/biology-neural-dr-ali-v1-q1-22.json
+      - review-data/biology-neural-dr-ali-v1-q23-54.json
+      - scripts/test-dr-ali-neural-start.py
       - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
@@ -2157,6 +2161,10 @@ on:
       - review-data/biology-locomotion-dr-ali-v1-q91-126.json
       - review-data/biology-locomotion-dr-ali-v1-q127-169.json
       - review-data/biology-locomotion-dr-ali-v1-q170-194.json
+      - data/biology-neural-control-and-coordination-dr-ali-ex1b.json
+      - review-data/biology-neural-dr-ali-v1-q1-22.json
+      - review-data/biology-neural-dr-ali-v1-q23-54.json
+      - scripts/test-dr-ali-neural-start.py
       - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
@@ -3324,6 +3332,8 @@ jobs:
         run: python3 scripts/test-dr-ali-excretion-start.py
       - name: Guard Dr. Ali Locomotion Q1–Q194 and 28 holds
         run: python3 scripts/test-dr-ali-locomotion-start.py
+      - name: Guard Dr. Ali Neural Q1–Q54 and eleven holds
+        run: python3 scripts/test-dr-ali-neural-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
