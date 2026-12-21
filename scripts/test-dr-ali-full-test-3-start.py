@@ -44,7 +44,7 @@ for pg,digest in (*d['source_page_render_sha256'].items(),('597',d['printed_key_
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-587-597/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Diversity in the Living World']==5562
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Diversity in the Living World']==5560
 print('PASS Volume 1 XI Test III Q1–Q16: 15 routed scored, 1 figure hold; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-full-test-3-dr-ali-v1-q17-26.json').read_text())
