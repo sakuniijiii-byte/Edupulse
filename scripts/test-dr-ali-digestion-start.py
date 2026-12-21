@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard individually reviewed Dr. Ali Digestion Q1–Q173 with numbered holds."""
+"""Guard individually reviewed Dr. Ali Digestion Q1–Q251 with numbered holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ chapter='Digestion and Absorption'
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 bank=json.loads((R/'data'/name).read_text())
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 16 · partial source-reviewed (Q1–Q173; seven holds excluded)'
+assert bank['exerciseLabel']=='Volume 1 · Chapter 16 · source-reviewed Q1–Q251; 27 holds excluded'
 refs={'402-417':'0b66acd93ba42c371b2af69fcca1f7a3838486e5','418-425':'a1ddd7bf185bb9a00723692697529aaa7513458c'}
 batches=[
  ('q1-29',1,29,{1:'d',2:'c',3:'d',4:'c',5:'c',6:'c',7:'d',8:'a',9:'d',10:'d',11:'c',12:'b',13:'b',14:'a',15:'b',16:'b',17:'a',18:'a',19:'c',20:'d',21:'c',22:'b',23:'a',24:'c',25:'c',26:'a',27:'a',28:'c',29:'d'},
@@ -41,6 +41,18 @@ batches=[
   {142,168,170},'7818f491dc5f0a8cc2b62cb779a930d7f8f7006235dc715127a55ca9179246c7','374549201982517ceaf086d2d293dcc0d637d1b5545dca51ceda157cd5b5db88',
   {415:'7fe3d278b80ee208211880c64a65f7dea46c7e97adccd7cb5e41dec55d17fd19',416:'eb3772b542a03d3ee234062997e0a0991a20e7a5bf5c3dc9cccfb667bfe10cb4'},
   {'pdf-figures/biology-digestion-dr-ali-v1-q173-malnutrition-statements.png':'c2c83b5d03fb31941db8f856d9e67a6fc18cf3dc69e380906f53ee33d0cc3162'}),
+ ('q174-193',174,193,{174:'a',175:'a',176:'a',177:'d',178:'b',179:'b',180:'a',181:'b',182:'d',183:'a',184:'c',185:'b',186:'d',187:'c',188:'a',189:'b',190:'d',191:'c',192:'c',193:'d'},
+  {175,178,180,181,184,189,190,192},'f3ad272749bb6a5d8fe9781c619ead8a285b4ace14bcf700c11b11347020b89f','621cd2f1f982a4066331316867fbe2b62d18e18c3cc85609454b85854f0200cb',
+  {416:'eb3772b542a03d3ee234062997e0a0991a20e7a5bf5c3dc9cccfb667bfe10cb4',417:'dc173e848e4a4e453bb42b790a699454896926073dfa8801e8dc95a20b57435d',418:'40679876dc5fcf30c3bbfae22e378c7c2b9d125d6fe5d4de8689c2c70b9b82f9',419:'e18d1e96199ca5f9250a0d106de9442f0c723cee6143a04f332a10bfb3b15851'},{}),
+ ('q194-216',194,216,{194:'c',195:'a',196:'a',197:'a',198:'d',199:'c',200:'a',201:'d',202:'d',203:'b',204:'a',205:'a',206:'b',207:'d',208:'a',209:'c',210:'b',211:'a',212:'a',213:'d',214:'a',215:'d',216:'c'},
+  {196,199,213,214,216},'e3593b4cc689f2d9c96bf41f9da94b93a6fe364f4e3eb2a31e36993de38d8cf5','e83fe8a34890bb59bafd42342fedfe01ce4ed3e56826438876f6b93da801baad',
+  {419:'e18d1e96199ca5f9250a0d106de9442f0c723cee6143a04f332a10bfb3b15851',420:'421decd01a6b62093451d87070b941303bb5be611b0184cf84cd53de02948b73'},{'pdf-figures/biology-digestion-dr-ali-v1-q210-transport-routes.png': '14d00df29da550816e6ef73db7fad3094dc661881bfc36966aa9ea2fba5204ef'}),
+ ('q217-236',217,236,{217:'d',218:'b',219:'d',220:'a',221:'c',222:'b',223:'d',224:'d',225:'a',226:'d',227:'b',228:'a',229:'c',230:'a',231:'a',232:'c',233:'b',234:'c',235:'b',236:'d'},
+  {217,224,228,231},'9e53856198c9c2dd24611cc1b1d1cf944028ab65cfe316dd921852425730dd37','ae339acb683ae2841918988e21e576fc1e93b3f2000457465746f9173e001153',
+  {421:'2ddfe7d1a0ec60046cf355c6426f22af443d3267fcabb9a1bf415c429790477a',422:'2ce65627980badef90a552b0d05e967dc9511d9fd8b1c830960c1fe385a7addb'},{}),
+ ('q237-251',237,251,{237:'a',238:'d',239:'c',240:'c',241:'d',242:'c',243:'b',244:'a',245:'c',246:'c',247:'a',248:'b',249:'c',250:'a',251:'a'},
+  {238,241,249},'d210f997597c559c41e90570d1afbd785f19157d908f1da0c8d6b837a9119b54','d43660aa2145a101909eea1808e785b623737fe9ef4ed677ab6d735d5decec1b',
+  {423:'a49e2a5cbecaee98add41cff4b21592f4361985a791c0bbf9ba3e2de8830ef2a',424:'d39fa3ac925eb7434aeeabd2b15ec7f2106133fa81df8f958c7fcafa050dd921'},{}),
 ]
 held_all=set()
 for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches:
@@ -75,16 +87,17 @@ for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches
         assert sha(q['q'].encode())==row['stem_sha256']
         assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
     for pg,digest in pages.items():
-        image=R/f'source-pdfs/dr-ali-review/volume-1-review-402-417/pdf-page-{pg:04}.jpg'
+        folder='402-417' if pg<=417 else '418-425'
+        image=R/f'source-pdfs/dr-ali-review/volume-1-review-{folder}/pdf-page-{pg:04}.jpg'
         if image.exists():assert sha(image.read_bytes())==digest
     held_all|=held
 image=R/'source-pdfs/dr-ali-review/volume-1-review-418-425/pdf-page-0425.jpg'
 if image.exists():assert sha(image.read_bytes())=='c7309abd7429226027f424817fd70134fb4f5ef603ab5ceb5910aaaf95fb59cf'
-assert len(bank['questions'])==166 and held_all=={28,67,83,90,142,168,170}
-assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,174))
+assert len(bank['questions'])==224 and len(held_all)==27
+assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,252))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==166
+assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==224
 for app in ('index.html','Js/core.js'):
     text=(R/app).read_text()
     assert "'Plant Growth and Development','Digestion and Absorption','Breathing and Exchange of Gases'" in text
-print('PASS Volume 1 Digestion Q1–Q173: 166 scored, seven holds; Q174–Q251 unreviewed')
+print('PASS Volume 1 Digestion Q1–Q251: 224 scored, 27 numbered holds; chapter numbering complete')

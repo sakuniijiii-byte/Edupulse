@@ -25,7 +25,7 @@ assert.equal(catalog.chapterCounts['Biology|Mineral Nutrition'], 161);
 assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 401);
 assert.equal(catalog.chapterCounts['Biology|Respiration in Plants'], 267);
 assert.equal(catalog.chapterCounts['Biology|Plant Growth and Development'], 276);
-assert.equal(catalog.chapterCounts['Biology|Digestion and Absorption'], 166);
+assert.equal(catalog.chapterCounts['Biology|Digestion and Absorption'], 224);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 637);
 assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 492);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
