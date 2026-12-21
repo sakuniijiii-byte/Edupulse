@@ -97,7 +97,7 @@ def main():
     assert {q['no'] for q in qs}.isdisjoint(held)
     assert {q['no'] for q in qs} | held == set(range(1, 276))
     assert catalog['files'].count(BANK_FILE) == 1
-    assert catalog['chapterCounts']['Biology|Animal Kingdom'] == 382
+    assert catalog['chapterCounts']['Biology|Animal Kingdom'] == 386
     report = (ROOT / 'BIOLOGY-DR-ALI-ANIMAL-KINGDOM-SOURCE-REVIEW.md').read_text()
     listed = {int(n) for n in re.findall(r'^\| Q(\d+) \(PDF', report, re.M)}
     assert held <= listed and len(listed) == 85

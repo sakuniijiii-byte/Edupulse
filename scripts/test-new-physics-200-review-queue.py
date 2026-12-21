@@ -129,7 +129,18 @@ def main():
               'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test2-q11-26.json',
               'biology-transport-in-plants-dr-ali-v1-full-test2-q27-38.json',
               'biology-mineral-nutrition-dr-ali-v1-full-test2-q27-38.json',
-              'biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json'):
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json',
+              'biology-plant-growth-and-development-dr-ali-v1-full-test2-q39-48.json',
+              'biology-structural-organisation-in-animals-dr-ali-v1-full-test2-q39-48.json',
+              'biology-animal-kingdom-dr-ali-v1-full-test2-q39-48.json',
+              'biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json',
+              'biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json',
+              'biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json',
+              'biology-biomolecules-dr-ali-v1-full-test2-q49-68.json',
+              'biology-locomotion-and-movement-dr-ali-v1-full-test2-q49-68.json',
+              'biology-neural-control-and-coordination-dr-ali-v1-full-test2-q69-90.json',
+              'biology-chemical-coordination-and-integration-dr-ali-v1-full-test2-q69-90.json',
+              'biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
@@ -138,7 +149,12 @@ def main():
                ('Chemical Coordination and Integration',3),('Human Reproduction',1),
                ('Biotechnology and its Applications',1),
                ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
-               ('Photosynthesis in Plants',3),('Respiration in Plants',2),
+               ('Photosynthesis in Plants',4),('Respiration in Plants',3),
+               ('Plant Growth and Development',5),('Structural Organisation in Animals',4),('Animal Kingdom',4),
+               ('Excretory Products and their Elimination',4),('Body Fluids and Circulation',3),
+               ('Biomolecules',3),('Locomotion and Movement',1),
+               ('Neural Control and Coordination',6),('Chemical Coordination and Integration',3),
+               ('Breathing and Exchange of Gases',3),
                ('Transport in Plants',3),('Mineral Nutrition',4),
                ('Sexual Reproduction in Flowering Plants',3)):
   historical['chapterCounts']['Biology|'+ch]-=n

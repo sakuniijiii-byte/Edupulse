@@ -214,5 +214,5 @@ for label, first, last, keyletters, holds, digest, pages, page_hashes, figures, 
             assert sha(image.read_bytes()) == image_digest
 all_holds = {21, 23, 27, 28, 31, 32, 35, 37, 77, 81, 91, 93, 94, 96, 97, 99, 115, 120, 124, 128, 129, 130, 131, 132, 133, 134, 135, 137, 148, 149, 152, 154, 162, 168, 170, 171, 174, 175, 178, 179, 182, 184, 185, 186, 189, 193, 196, 199, 203, 214, 215, 217, 218, 226, 227, 236, 241, 245, 246, 253, 257, 258, 262, 263, 276, 279, 280}
 assert len(all_holds) == 67 and len(bank['questions']) == 216 and sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 284))
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 471
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Body Fluids and Circulation'] == 474
 print('PASS Volume 1 Body Fluids Q1–Q283: 216 scored, 67 numbered holds; production unverified')

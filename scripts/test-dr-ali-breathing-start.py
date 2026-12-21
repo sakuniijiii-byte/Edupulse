@@ -115,7 +115,7 @@ for n,choices,key in (
 assert len(bank['questions'])==160 and len(held_all)==35
 assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,196))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Breathing and Exchange of Gases']==308
+assert name in index['files'] and index['chapterCounts']['Biology|Breathing and Exchange of Gases']==311
 for app in ('index.html','Js/core.js'):
     assert "'Digestion and Absorption','Breathing and Exchange of Gases','Body Fluids and Circulation'" in (R/app).read_text()
 print('PASS Volume 1 Breathing Q1–Q195: 160 scored, 35 numbered holds; chapter numbering complete')

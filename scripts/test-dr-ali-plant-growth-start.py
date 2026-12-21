@@ -84,5 +84,5 @@ if image.exists():assert sha(image.read_bytes())=='dea83d80d79afd74944bda1dc33a8
 assert len(bank['questions'])==157 and len(all_held)==11
 assert sorted({q['no'] for q in bank['questions']}|all_held)==list(range(1,169))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Plant Growth and Development']==276
+assert name in index['files'] and index['chapterCounts']['Biology|Plant Growth and Development']==281
 print('PASS Volume 1 Plant Growth Q1–Q168: 157 scored, eleven numbered holds; complete chapter numbering, production unverified')

@@ -60,7 +60,7 @@ if image.exists():
     assert sha(image.read_bytes()) == d['printed_key_render_sha256']
 assert len(first_cards) == 22
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Chemical Coordination and Integration'] == 336
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Chemical Coordination and Integration'] == 339
 print('PASS Volume 1 Chemical Coordination Q1–Q26: 22 scored, 4 holds; continuing ledger Q27–Q61 checked')
 
 second = json.loads((R / 'review-data/biology-chemical-dr-ali-v1-q27-61.json').read_text())

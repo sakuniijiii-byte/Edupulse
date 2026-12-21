@@ -61,7 +61,7 @@ if image.exists():
     assert sha(image.read_bytes()) == ledger['printed_key_render_sha256']
 assert sorted([q['no'] for q in cards] + [2, 3, 20, 22, 30]) == list(range(1, 31))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Locomotion and Movement'] == 253
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Locomotion and Movement'] == 254
 
 second = json.loads((R / 'review-data/biology-locomotion-dr-ali-v1-q31-55.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -187,5 +187,5 @@ assert bank['exerciseLabel'] == 'Volume 1 · Chapter 20 · source-reviewed Q1–
 assert len(all_holds) == 28 and len(bank['questions']) == 166
 assert sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(range(1, 195))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Locomotion and Movement'] == 253
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Locomotion and Movement'] == 254
 print('PASS Volume 1 Locomotion Q1–Q194: 166 scored, 28 holds; production unverified')

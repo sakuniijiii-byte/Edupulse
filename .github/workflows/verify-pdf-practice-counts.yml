@@ -733,6 +733,20 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q1-10.json
       - review-data/biology-full-test-2-dr-ali-v1-q11-26.json
       - review-data/biology-full-test-2-dr-ali-v1-q27-38.json
+      - review-data/biology-full-test-2-dr-ali-v1-q39-48.json
+      - review-data/biology-full-test-2-dr-ali-v1-q49-68.json
+      - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
+      - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-biomolecules-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-locomotion-and-movement-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-neural-control-and-coordination-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-chemical-coordination-and-integration-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-plant-growth-and-development-dr-ali-v1-full-test2-q39-48.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test2-q39-48.json
+      - data/biology-animal-kingdom-dr-ali-v1-full-test2-q39-48.json
       - data/biology-transport-in-plants-dr-ali-v1-full-test2-q27-38.json
       - data/biology-mineral-nutrition-dr-ali-v1-full-test2-q27-38.json
       - data/biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json
@@ -2203,6 +2217,20 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q1-10.json
       - review-data/biology-full-test-2-dr-ali-v1-q11-26.json
       - review-data/biology-full-test-2-dr-ali-v1-q27-38.json
+      - review-data/biology-full-test-2-dr-ali-v1-q39-48.json
+      - review-data/biology-full-test-2-dr-ali-v1-q49-68.json
+      - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
+      - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-biomolecules-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-locomotion-and-movement-dr-ali-v1-full-test2-q49-68.json
+      - data/biology-neural-control-and-coordination-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-chemical-coordination-and-integration-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json
+      - data/biology-plant-growth-and-development-dr-ali-v1-full-test2-q39-48.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test2-q39-48.json
+      - data/biology-animal-kingdom-dr-ali-v1-full-test2-q39-48.json
       - data/biology-transport-in-plants-dr-ali-v1-full-test2-q27-38.json
       - data/biology-mineral-nutrition-dr-ali-v1-full-test2-q27-38.json
       - data/biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json
@@ -3380,7 +3408,7 @@ jobs:
         run: python3 scripts/test-dr-ali-chemical-start.py
       - name: Guard Dr. Ali XI Test I Q1–Q90, chapter routing and holds
         run: python3 scripts/test-dr-ali-full-test-1-start.py
-      - name: Guard Dr. Ali XI Test II Q1–Q38, numeric key and holds
+      - name: Guard Dr. Ali XI Test II Q1–Q90, numeric key and holds
         run: python3 scripts/test-dr-ali-full-test-2-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
