@@ -767,6 +767,9 @@ on:
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q68-90.json
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q91-118.json
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q119-136.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q137-159.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q160-187.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q188-225.json
       - scripts/test-dr-ali-legacy-plant-kingdom-start.py
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
@@ -2302,6 +2305,9 @@ on:
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q68-90.json
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q91-118.json
       - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q119-136.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q137-159.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q160-187.json
+      - review-data/biology-legacy-plant-kingdom-dr-ali-v1-q188-225.json
       - scripts/test-dr-ali-legacy-plant-kingdom-start.py
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
@@ -3518,7 +3524,7 @@ jobs:
         run: python3 scripts/test-dr-ali-legacy-living-world-start.py
       - name: Guard complete legacy Biological Classification Q1–Q273 with twenty-seven holds and eleven source figures
         run: python3 scripts/test-dr-ali-legacy-classification-start.py
-      - name: Guard legacy Plant Kingdom Q1–Q136 with fifteen holds and three source figures
+      - name: Guard legacy Plant Kingdom Q1–Q225 with 26 holds and seven source figures
         run: python3 scripts/test-dr-ali-legacy-plant-kingdom-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

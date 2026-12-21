@@ -21,7 +21,7 @@ assert d['source_page_render_sha256']=={
 assert d['printed_key_pdf_page']==68 and d['printed_key_render_sha256']=='c6bb8aa4874121373973da6d4366db29449286fd0d2fbfcb5f2447d340c7f1e8'
 keys='aacdbbdccdacacadcdcdb'
 assert d['verified_printed_keys']=={str(n):keys[n-1] for n in range(1,22)}
-assert len(b['qs'])==b['meta']['total']==660
+assert len(b['qs'])==b['meta']['total']==649
 assert set(d['numbered_holds'])=={'4','12'}
 assert sha(canon(d['numbered_holds']))=='0853562b5219151514f7121332dfcba4518f06f30296cf2092035cc29371ebbd'
 assert all(h['printed_key']==keys[int(n)-1] and h['reason'] and h['source_pdf_pages'] for n,h in d['numbered_holds'].items())
@@ -47,7 +47,7 @@ for pg,digest in d['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-66-68/pdf-page-0068.jpg'
 if image.exists():assert sha(image.read_bytes())==d['printed_key_render_sha256']
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
 print('PASS legacy Plant Kingdom Q1–Q21: 19 source-checked, 2 numbered holds; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q22-43.json').read_text())
@@ -84,7 +84,7 @@ for pg,digest in second['source_page_render_sha256'].items():
  image=R/f'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-{int(pg):04}.jpg'
  if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards]+[4,12,29,36,37])==list(range(1,44))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
 print('PASS legacy Plant Kingdom Q1–Q43: 38 source-checked, 5 numbered holds; next ledger checked separately')
 
 third=json.loads((R/'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q44-67.json').read_text())
@@ -117,7 +117,7 @@ for pg,digest in third['source_page_render_sha256'].items():
  image=R/f'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-{int(pg):04}.jpg'
  if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards]+[4,12,29,36,37,51,56])==list(range(1,68))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
 print('PASS legacy Plant Kingdom Q1–Q67: 60 source-checked, 7 numbered holds; next ledger checked separately')
 
 fourth=json.loads((R/'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q68-90.json').read_text())
@@ -153,7 +153,7 @@ for pg,digest in fourth['source_page_render_sha256'].items():
  image=R/f'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-{int(pg):04}.jpg'
  if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards]+[4,12,29,36,37,51,56,68])==list(range(1,91))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
 print('PASS legacy Plant Kingdom Q1–Q90: 82 source-checked, 8 numbered holds; next ledger checked separately')
 
 fifth=json.loads((R/'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q91-118.json').read_text())
@@ -187,7 +187,7 @@ for pg,digest in fifth['source_page_render_sha256'].items():
  image=R/f'source-pdfs/dr-ali-review/volume-1-review-50-65/pdf-page-{int(pg):04}.jpg'
  if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards]+[4,12,29,36,37,51,56,68,99,101,113])==list(range(1,119))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
 print('PASS legacy Plant Kingdom Q1–Q118: 107 source-checked, 11 numbered holds; next ledger checked separately')
 
 sixth=json.loads((R/'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q119-136.json').read_text())
@@ -218,5 +218,91 @@ for q,row in zip(sixth_cards,sixth['approved']):
 image=R/'source-pdfs/dr-ali-review/volume-1-review-50-65/pdf-page-0052.jpg'
 if image.exists():assert sha(image.read_bytes())==sixth['source_page_render_sha256']['52']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards]+[4,12,29,36,37,51,56,68,99,101,113,127,130,133,135])==list(range(1,137))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5536
-print('PASS legacy Plant Kingdom Q1–Q136: 121 source-checked, 15 numbered holds; Q137–Q285 unaudited')
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
+print('PASS legacy Plant Kingdom Q1–Q136: 121 source-checked, 15 numbered holds; next ledger checked separately')
+
+# The PDF scan is not in question-number order around pp.55–57: Q164–Q167
+# are on p.57, while Q168–Q180 are on p.56. Pin pages per question.
+review_specs=(
+ ('137-159',137,159,'dcdbabcbddccadbadbbacca',{143,144,153},
+  {53:'42906d23ad8724d2cc7deafbd08c6e4ad272d9ed256c7fa761640e2b18d917f4',
+   54:'04a3f249b34133ab77f3beb6d7baa110626d564c87ec382708ef78f6b8733fff'},
+  '80c2c25ec09cf8e11d12847d03396fdd41857c306f47da1e00860d8803ca652c',
+  '10f941120abfaabf58b146d49f7c13f1b0fe2674ad87e1c33a505eb33ca40f03',
+  {142:'diversity-in-the-living-world-dr-ali-ex1-q579.png'}),
+ ('160-187',160,187,'bdadaabaacbabababdabbbdabbdd',{160,186},
+  {55:'d2f0f1b72036fc8f01be9804de4ea69822124f9edfb1798ad3fb368d51e6c867',
+   56:'5df80fa207fc633eec4405249bb9d708393def7062e16344bfedb0fdd93b7d4b',
+   57:'7b63701e14ed9b2dc194446eb0ac7bbac1ba7a6bf24b3c6cfd7ed2f7ab5a6f59',
+   58:'f65676d589dc05431d0351a23abc81e48c009cab8585dbc5afb881d6c6475477'},
+  '10aa866e2c049c12236c070219697914344add496ef10d56754a5f048a1991e0',
+  '11be7cfa833f59d31d8186ee777a18dae12d34c030a5919e5b5ff627c9cae36e',
+  {161:'diversity-in-the-living-world-dr-ali-ex1-q598.png',
+   164:'diversity-in-the-living-world-dr-ali-ex1-q601.png',
+   165:'diversity-in-the-living-world-dr-ali-ex1-q602.png'}),
+ ('188-225',188,225,'dbbadcddbcdbcbbcdcdcacdbbcdaddddcdddcb',
+  {189,191,193,195,203,218},
+  {58:'f65676d589dc05431d0351a23abc81e48c009cab8585dbc5afb881d6c6475477',
+   59:'a55c33a325c303e0a16eb91d207eb69ea1c15f3ed82b59df12edf726a5456335',
+   60:'4dd8559a6d20f3efda3bf20f096ba5833ff0ab1d078054ee073c08ad7b635974',
+   61:'e05c6c50d07b326944f681522262c6ec05771765ec8b2b944d2f4e5954b9e587'},
+  '249075ff4cc2cb840fcbab1ee0cb6b78edd6c034adbd7f0f99dd4c58d4d7dc89',
+  'c1ba233cfc78dec7a7da0787ea79db728b080910ae05f1c91f8e9c2ed09fa7f4',{}))
+
+def expected_page(n):
+ if n<=147:return 53
+ if n<=159:return 54
+ if n<=163:return 55
+ if n<=167:return 57
+ if n<=180:return 56
+ if n<=191:return 58
+ if n<=202:return 59
+ if n<=215:return 60
+ return 61
+
+all_approved=cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards
+all_held={4,12,29,36,37,51,56,68,99,101,113,127,130,133,135}
+for slug,first,last,keys,holds,pages,batch_digest,hold_digest,figures in review_specs:
+ ledger=json.loads((R/f'review-data/biology-legacy-plant-kingdom-dr-ali-v1-q{slug}.json').read_text())
+ for field in ('status','source_pdf','source_sha256','printed_key_render_manifest_git_blob',
+               'section','bank_file','printed_key_pdf_page','printed_key_render_sha256'):
+  assert ledger[field]==fifth[field],(slug,field)
+ assert ledger['render_manifest_git_blob']==fifth['render_manifest_git_blob']
+ assert ledger['source_question_span']==[first,last]
+ assert ledger['source_pdf_pages']==sorted(pages)
+ assert ledger['source_page_render_sha256']=={str(n):digest for n,digest in pages.items()}
+ assert ledger['verified_printed_keys']=={str(n):keys[n-first] for n in range(first,last+1)}
+ assert set(map(int,ledger['numbered_holds']))==holds
+ assert sha(canon(ledger['numbered_holds']))==hold_digest
+ assert len(ledger['approved'])==last-first+1-len(holds)
+ assert [row['printed_question'] for row in ledger['approved']]==[n for n in range(first,last+1) if n not in holds]
+ assert all(h['printed_key']==keys[int(n)-first] and h['reason'] and
+            h['source_pdf_pages']==[expected_page(int(n))]
+            for n,h in ledger['numbered_holds'].items())
+ part=[q for q in b['qs'] if q['id'].startswith('pk') and q['id'][2:].isdigit()
+       and first<=int(q['id'][2:])<=last]
+ assert [int(q['id'][2:]) for q in part]==[n for n in range(first,last+1) if n not in holds]
+ assert sha(canon(part))==ledger['bank_batch_sha256']==batch_digest
+ for q,row in zip(part,ledger['approved']):
+  n=row['printed_question']
+  assert q['id']==row['bank_id']==f'pk{n}' and q['no']==n+437
+  assert q['a']==ord(keys[n-first])-96 and row['printed_key']==keys[n-first]
+  assert row['pdf_page']==expected_page(n)
+  assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
+  assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+  if n in figures:
+   assert q['needsImage'] is True and q['img']==figures[n]
+   assert row['figure_sha256']==sha((R/'images'/q['img']).read_bytes())
+  else:assert 'figure_sha256' not in row
+ for pg,digest in pages.items():
+  image=R/f'source-pdfs/dr-ali-review/volume-1-review-50-65/pdf-page-{pg:04}.jpg'
+  if image.exists():assert sha(image.read_bytes())==digest
+ all_approved+=part
+ all_held|=holds
+assert sorted([int(q['id'][2:]) for q in all_approved]+list(all_held))==list(range(1,226))
+assert len(all_approved)==199 and len(all_held)==26
+assert 'Column I:' in next(q['q'] for q in b['qs'] if q['id']=='pk208')
+for n in (162,174,181):
+ assert 'Column II:' in next(q['q'] for q in b['qs'] if q['id']==f'pk{n}')
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5528
+print('PASS legacy Plant Kingdom Q1–Q225: 199 source-checked, 26 numbered holds; Q226–Q285 unaudited')
