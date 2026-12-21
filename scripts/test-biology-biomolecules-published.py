@@ -21,7 +21,7 @@ def main(base=None):
     # chapter also includes separately guarded, source-reviewed Dr. Ali cards.
     ali=json.loads((data/'biology-biomolecules-dr-ali-ex1b.json').read_text())
     assert ali['sourceId']=='dr-ali' and ali['chapter']=='Biomolecules'
-    assert catalog['chapterCounts']['Biology|Biomolecules']==183+len(ali['questions'])
+    assert catalog['chapterCounts']['Biology|Biomolecules']==186+len(ali['questions'])
     assert catalog['chapterCounts']['Chemistry|Biomolecules']==98
     assert manifest['source_sha256']==review['source_sha256'] and manifest['source_pdf']==review['source_pdf']
     assert manifest['total_questions']==review['question_count']==179

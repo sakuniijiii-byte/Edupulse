@@ -25,7 +25,7 @@ assert sha(canon(d['numbered_holds']))=='c9e209589ebde0eda6ee68e3268bbc371ea664a
 assert d['figures']=={} and d['numbered_holds']['16']['reason']
 assert b['sourceId']=='dr-ali' and b['exercise']=='full-test-3' and b['subject']=='Biology'
 assert b['chapter']=='Diversity in the Living World'
-assert b['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q26; 3 holds excluded'
+assert b['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
 assert d['bank_files']=={name:sha(canon(b['questions']))}
 assert [q['no'] for q in b['questions']]==list(range(1,16))
 assert [r['printed_question'] for r in d['published']]==list(range(1,16))
@@ -64,7 +64,7 @@ second_cards={}
 for fn,digest in second['bank_files'].items():
     bank=json.loads((R/'data'/fn).read_text())
     assert bank['sourceId']=='dr-ali' and bank['exercise']=='full-test-3' and bank['sourcePdf']==d['source_pdf']
-    assert bank['subject']=='Biology' and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q26; 3 holds excluded'
+    assert bank['subject']=='Biology' and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
     assert sha(canon(bank['questions']))==digest and idx['files'].count(fn)==1
     for q in bank['questions']:
         assert q['no'] not in second_cards and q['c']==q['topic']==bank['chapter']
@@ -83,6 +83,63 @@ for row in second['published']:
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([q['no'] for q in b['questions']]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
 assert idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==665
-assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==498
-assert idx['chapterCounts']['Biology|Principles of Inheritance and Variation']==596
-print('PASS Volume 1 XI Test III Q1–Q26: 23 routed scored, 3 held; Q27–Q90 unreviewed')
+assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
+assert idx['chapterCounts']['Biology|Principles of Inheritance and Variation']==597
+print('PASS Volume 1 XI Test III Q1–Q26: 23 routed scored, 3 held; next ledgers checked separately')
+
+reviewed=[d,second]
+all_scored={q['no']:q for q in b['questions']}
+all_scored.update((n,q) for n,(_,q) in second_cards.items())
+for batch,span,keys,pages,expected_holds,hold_digest in (
+    ('q27-40',[27,40],'cdcacbadcbdcbd',[591,592,593],{'27','32','40'},'245a454bbb249bc5c360afcca6902ebb4c3bc6b57f3d3af732ed84cb2223ade5'),
+    ('q41-53',[41,53],'abadaadbdbbbc',[593],{'43','51'},'af181760f3dbb7aa28c4f4a368b42f7f52c19acf959669c12102108eb7db8359')):
+    ledger=json.loads((R/f'review-data/biology-full-test-3-dr-ali-v1-{batch}.json').read_text())
+    reviewed.append(ledger)
+    for field in ('status','source_pdf','source_sha256','source_render_manifest_git_blob','section',
+                  'printed_key_pdf_page','printed_key_render_sha256'):
+        assert ledger[field]==d[field]
+    assert ledger['source_question_span']==span and ledger['source_pdf_pages']==pages
+    assert ledger['verified_printed_keys']=={str(n):keys[n-span[0]] for n in range(span[0],span[1]+1)}
+    assert set(ledger['numbered_holds'])==expected_holds
+    assert sha(canon(ledger['numbered_holds']))==hold_digest and ledger['figures']=={}
+    for n,h in ledger['numbered_holds'].items():
+        assert h['printed_key']==keys[int(n)-span[0]] and h['reason'] and set(h['source_pdf_pages'])<=set(pages)
+    for pg,digest in ledger['source_page_render_sha256'].items():
+        image=R/f'source-pdfs/dr-ali-review/volume-1-review-587-597/pdf-page-{int(pg):04}.jpg'
+        if image.exists():assert sha(image.read_bytes())==digest
+    batch_cards={}
+    for filename,digest in ledger['bank_files'].items():
+        bank=json.loads((R/'data'/filename).read_text())
+        assert bank['sourceId']=='dr-ali' and bank['exercise']=='full-test-3' and bank['subject']=='Biology'
+        assert bank['sourcePdf']==d['source_pdf'] and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
+        assert idx['files'].count(filename)==1
+        subset=[q for q in bank['questions'] if span[0]<=q['no']<=span[1]]
+        assert sha(canon(subset))==digest
+        for q in subset:
+            assert q['no'] not in all_scored and q['no'] not in batch_cards and q['c']==q['topic']==bank['chapter']
+            batch_cards[q['no']]=(filename,q)
+    assert sorted(batch_cards)==[r['printed_question'] for r in ledger['published']]
+    for row in ledger['published']:
+        n=row['printed_question'];filename,q=batch_cards[n]
+        assert row['bank_file']==filename and row['chapter']==q['c']
+        assert q['id']==q['qKey']==row['id']==f'v1-full-test3-q{n:03d}'
+        assert q['a']==ord(row['printed_key'])-96==ord(keys[n-span[0]])-96 and q['acceptedCorrect']==[q['a']-1]
+        assert q['source']=='dr-ali' and q['section']=='full-test-3' and q['lockOrder'] is True
+        assert q['sourcePage']==row['pdf_page'] and q['sourcePages']==row['pdf_pages']
+        assert set(q['sourcePages'])<=set(pages) and q['sourcePage'] in q['sourcePages']
+        assert q['sourcePdf']==d['source_pdf'] and q['img']==row['figure_refs']==[]
+        assert q['optionImages']==[[],[],[],[]] and len(q['o'])==4 and q['s']
+        assert sha(q['q'].encode())==row['stem_sha256']
+        assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    all_scored.update((n,q) for n,(_,q) in batch_cards.items())
+all_held={int(n) for ledger in reviewed for n in ledger['numbered_holds']}
+assert len(all_scored)==45 and len(all_held)==8 and not (all_scored.keys() & all_held)
+assert sorted(all_scored.keys() | all_held)==list(range(1,54))
+assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
+assert idx['chapterCounts']['Biology|Biomolecules']==422
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==422
+assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
+assert idx['chapterCounts']['Biology|Transport in Plants']==219
+assert idx['chapterCounts']['Biology|Mineral Nutrition']==167
+assert idx['chapterCounts']['Biology|Photosynthesis in Plants']==407
+print('PASS Volume 1 XI Test III Q1–Q53: 45 routed scored, 8 explicitly held; Q54–Q90 unreviewed')

@@ -741,7 +741,7 @@ assert fig_raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(fig_raw)==fig19['241']['
 assert json.loads((ROOT/'review-data/biology-inheritance-dr-ali-v2-q261-286.json').read_text())['figures']=={}
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Principles of Inheritance and Variation'] == 596
+assert catalog['chapterCounts']['Biology|Principles of Inheritance and Variation'] == 597
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
 assert 'Chapter 5 Principles of Inheritance and Variation Q1–Q286: 207' in report
 print('PASS Dr. Ali Inheritance Q1–Q286: 207 source/key/figure-reviewed cards, 79 numbered holds; chapter numbering complete')

@@ -738,6 +738,16 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
       - review-data/biology-full-test-3-dr-ali-v1-q1-16.json
       - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
+      - review-data/biology-full-test-3-dr-ali-v1-q27-40.json
+      - review-data/biology-full-test-3-dr-ali-v1-q41-53.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-biomolecules-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-cell-cycle-and-cell-division-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-cell-the-unit-of-life-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-transport-in-plants-dr-ali-v1-full-test3-q41-53.json
+      - data/biology-mineral-nutrition-dr-ali-v1-full-test3-q41-53.json
+      - data/biology-photosynthesis-in-plants-dr-ali-v1-full-test3-q41-53.json
       - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json
       - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json
       - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json
@@ -2229,6 +2239,16 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
       - review-data/biology-full-test-3-dr-ali-v1-q1-16.json
       - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
+      - review-data/biology-full-test-3-dr-ali-v1-q27-40.json
+      - review-data/biology-full-test-3-dr-ali-v1-q41-53.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-biomolecules-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-cell-cycle-and-cell-division-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-cell-the-unit-of-life-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q27-40.json
+      - data/biology-transport-in-plants-dr-ali-v1-full-test3-q41-53.json
+      - data/biology-mineral-nutrition-dr-ali-v1-full-test3-q41-53.json
+      - data/biology-photosynthesis-in-plants-dr-ali-v1-full-test3-q41-53.json
       - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json
       - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json
       - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json
@@ -3424,7 +3444,7 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-1-start.py
       - name: Guard Dr. Ali XI Test II Q1–Q90, numeric key and holds
         run: python3 scripts/test-dr-ali-full-test-2-start.py
-      - name: Guard Dr. Ali XI Test III Q1–Q26, alphabetical key and figure holds
+      - name: Guard Dr. Ali XI Test III Q1–Q53, alphabetical key and holds
         run: python3 scripts/test-dr-ali-full-test-3-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

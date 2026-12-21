@@ -811,5 +811,5 @@ check_new_batch('349-361',(349,361),[215],
     [351,358],{},status='CHAPTER COMPLETE LOCAL SOURCE-VERIFIED RELEASE / PRODUCTION UNVERIFIED')
 assert {q['no'] for q in bank['questions']} | {14,17,18,24,62,137,138,169,174,181,183,195,196,205,215,218,222,227,236,237,239,240,243,246,248,260,263,264,265,268,280,287,288,291,294,301,309,310,317,323,324,326,330,336,337,342,344,347,351,358}==set(range(1,362))
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==503
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
 print('PASS Volume 1 Cell: The Unit of Life Q1–Q361: 311 cards, fifty holds, key p.216; chapter complete, PDF incomplete')

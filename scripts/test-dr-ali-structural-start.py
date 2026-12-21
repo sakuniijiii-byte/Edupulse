@@ -933,5 +933,5 @@ for first,last,keystr,digest,page,render_hash,held,hold_hash in [
     if render.exists(): assert sha(render.read_bytes()) == render_hash
 assert {q['no'] for q in bank['questions']} | {16,49,82,106,119,127,152,174,185,239,241,251,256,267,276,287,325,327,330,334,357,367,377} == set(range(1,383))
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Structural Organisation in Animals'] == 498
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Structural Organisation in Animals'] == 500
 print('PASS Volume 1 Structural Organisation in Animals Q1–Q382: 359 cards, twenty-three holds, twenty-five figures, source pp.147–181 and printed key p.182; PDF incomplete')

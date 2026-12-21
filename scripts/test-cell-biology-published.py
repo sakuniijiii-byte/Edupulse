@@ -39,12 +39,12 @@ def main(base=None):
     expected_live=dict(manifest['chapter_counts'])
     ali=json.loads((DATA/'biology-cell-the-unit-of-life-dr-ali-ex1b.json').read_text())
     assert ali['chapter']=='Cell: The Unit of Life' and len(ali['questions'])==311
-    expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])
+    expected_live['Biology|Cell: The Unit of Life']+=len(ali['questions'])+5
     cycle=json.loads((DATA/'biology-cell-cycle-and-cell-division-dr-ali-ex1b.json').read_text())
     assert cycle['chapter']=='Cell Cycle and Cell Division' and len(cycle['questions'])==260
     expected_live['Biology|Cell Cycle and Cell Division']+=len(cycle['questions'])
-    # Six independently audited XI Test I/II cells join this live Practice route.
-    expected_live['Biology|Cell Cycle and Cell Division']+=6
+    # Ten independently audited XI Tests I/II/III cells join this live Practice route.
+    expected_live['Biology|Cell Cycle and Cell Division']+=10
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:

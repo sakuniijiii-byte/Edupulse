@@ -95,7 +95,7 @@ for pg,digest in second['source_page_render_sha256'].items():
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
 assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==665
 assert index['chapterCounts']['Biology|Respiration in Plants']==270
-assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==418
+assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==422
 print('PASS Volume 1 XI Test II Q1–Q26: 17 routed scored, 9 held; next ledger checked separately')
 
 third=json.loads((R/'review-data/biology-full-test-2-dr-ali-v1-q27-38.json').read_text())
@@ -140,9 +140,9 @@ for pg,digest in third['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+list(third_cards)+[int(n) for batch in (d,second,third) for n in batch['numbered_holds']])==list(range(1,39))
-assert index['chapterCounts']['Biology|Transport in Plants']==216
-assert index['chapterCounts']['Biology|Mineral Nutrition']==165
-assert index['chapterCounts']['Biology|Photosynthesis in Plants']==405
+assert index['chapterCounts']['Biology|Transport in Plants']==219
+assert index['chapterCounts']['Biology|Mineral Nutrition']==167
+assert index['chapterCounts']['Biology|Photosynthesis in Plants']==407
 print('PASS Volume 1 XI Test II Q1–Q38: 25 routed scored, 13 held; next ledger checked separately')
 
 fourth=json.loads((R/'review-data/biology-full-test-2-dr-ali-v1-q39-48.json').read_text())
@@ -182,7 +182,7 @@ image=R/'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-0584.jpg'
 if image.exists():assert sha(image.read_bytes())==fourth['source_page_render_sha256']['584']
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+list(third_cards)+list(fourth_cards)+[int(n) for batch in (d,second,third,fourth) for n in batch['numbered_holds']])==list(range(1,49))
 assert index['chapterCounts']['Biology|Plant Growth and Development']==281
-assert index['chapterCounts']['Biology|Structural Organisation in Animals']==498
+assert index['chapterCounts']['Biology|Structural Organisation in Animals']==500
 assert index['chapterCounts']['Biology|Animal Kingdom']==386
 print('PASS Volume 1 XI Test II Q1–Q48: 35 routed scored, 13 held; next ledgers checked separately')
 

@@ -675,5 +675,5 @@ assert len(all_holds)==51 and len(bank['questions'])==236
 assert sorted({q['no'] for q in bank['questions']} | all_holds)==list(range(1,288))
 assert not ({q['no'] for q in bank['questions']} & all_holds)
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==419
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Biomolecules']==422
 print('PASS Volume 1 Biomolecules Q1–Q287: 236 cards, fifty-one holds; chapter and PDF incomplete')
