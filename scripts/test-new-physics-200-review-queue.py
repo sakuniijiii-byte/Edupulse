@@ -75,10 +75,10 @@ def main():
   historical['chapterCounts'][chapter]-=count
   if historical['chapterCounts'][chapter]==0:del historical['chapterCounts'][chapter]
  historical['files'].remove('biology-transport-in-plants-dr-ali-ex1b.json')
- del historical['chapterCounts']['Biology|Transport in Plants']
+ historical['chapterCounts']['Biology|Transport in Plants']-=213
  # Mineral Nutrition was added after the frozen Physics queue snapshot too.
  historical['files'].remove('biology-mineral-nutrition-dr-ali-ex1b.json')
- del historical['chapterCounts']['Biology|Mineral Nutrition']
+ historical['chapterCounts']['Biology|Mineral Nutrition']-=161
  # The later Photosynthesis review joins an existing Allen chapter, so subtract
  # only its reviewed Dr. Ali cards when reconstructing the frozen snapshot.
  historical['files'].remove('biology-photosynthesis-in-plants-dr-ali-ex1b.json')
@@ -126,16 +126,20 @@ def main():
               'biology-diversity-in-the-living-world-dr-ali-v1-full-test2-q1-10.json',
               'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test2-q11-26.json',
               'biology-respiration-in-plants-dr-ali-v1-full-test2-q11-26.json',
-              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test2-q11-26.json'):
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test2-q11-26.json',
+              'biology-transport-in-plants-dr-ali-v1-full-test2-q27-38.json',
+              'biology-mineral-nutrition-dr-ali-v1-full-test2-q27-38.json',
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test2-q27-38.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
                ('Diversity in the Living World',35),('Morphology and Anatomy of Flowering Plants',23),
-               ('Cell Cycle and Cell Division',5),('Molecular Basis of Inheritance',1),
+               ('Cell Cycle and Cell Division',6),('Molecular Basis of Inheritance',1),
                ('Chemical Coordination and Integration',3),('Human Reproduction',1),
                ('Biotechnology and its Applications',1),
                ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
-               ('Photosynthesis in Plants',1),('Respiration in Plants',1),
+               ('Photosynthesis in Plants',3),('Respiration in Plants',2),
+               ('Transport in Plants',3),('Mineral Nutrition',4),
                ('Sexual Reproduction in Flowering Plants',3)):
   historical['chapterCounts']['Biology|'+ch]-=n
   if historical['chapterCounts']['Biology|'+ch]==0:

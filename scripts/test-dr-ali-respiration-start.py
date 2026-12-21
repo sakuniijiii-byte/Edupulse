@@ -52,7 +52,7 @@ for pg,digest in a['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-381-385/pdf-page-0385.jpg'
 if image.exists():assert sha(image.read_bytes())==a['printed_key_render_sha256']
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Respiration in Plants']==268
+assert name in index['files'] and index['chapterCounts']['Biology|Respiration in Plants']==269
 second=json.loads((R/'review-data/biology-respiration-dr-ali-v1-q27-37.json').read_text())
 keys2={27:'a',28:'d',29:'b',30:'a',31:'d',32:'c',33:'a',34:'d',35:'a',36:'b',37:'c'}
 assert second['verified_printed_keys']=={str(n):keys2[n] for n in range(27,38)}
