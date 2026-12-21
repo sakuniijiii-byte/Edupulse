@@ -37,7 +37,7 @@ for filename, digest in d['bank_files'].items():
     bank = json.loads((R / 'data' / filename).read_text())
     assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-1'
     assert bank['subject'] == 'Biology' and bank['sourcePdf'] == d['source_pdf']
-    assert bank['exerciseLabel'] == ('Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded' if any(q['no'] >= 31 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q30; 8 holds excluded' if any(q['no'] >= 16 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q15; 6 holds excluded')
+    assert bank['exerciseLabel'] == ('Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q90; 21 holds excluded' if any(q['no'] >= 53 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded' if any(q['no'] >= 31 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q30; 8 holds excluded' if any(q['no'] >= 16 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q15; 6 holds excluded')
     first_batch = [q for q in bank['questions'] if q['no'] <= 15]
     assert sha(canon(first_batch)) == digest
     for q in first_batch:
@@ -64,10 +64,10 @@ for pg, digest in [('571', d['source_page_render_sha256']['571']),
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
 for filename in d['bank_files']:
     assert index['files'].count(filename) == 1
-assert index['chapterCounts']['Biology|Digestion and Absorption'] == 225
+assert index['chapterCounts']['Biology|Digestion and Absorption'] == 230
 assert index['chapterCounts']['Biology|Biomolecules'] == 416
-assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5564
-assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 645
+assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5567
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 655
 print('PASS Volume 1 Test I Q1–Q15: 9 routed scored, 6 held; next ledger checked separately')
 
 second = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q16-30.json').read_text())
@@ -99,7 +99,7 @@ for filename, digest in second['bank_files'].items():
     bank = json.loads((R/'data'/filename).read_text())
     assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-1'
     assert bank['subject'] == 'Biology' and bank['sourcePdf'] == d['source_pdf']
-    assert bank['exerciseLabel'] == ('Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded' if any(q['no'] >= 31 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q30; 8 holds excluded')
+    assert bank['exerciseLabel'] == ('Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q90; 21 holds excluded' if any(q['no'] >= 53 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded' if any(q['no'] >= 31 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q30; 8 holds excluded')
     batch = [q for q in bank['questions'] if 16 <= q['no'] <= 30]
     assert sha(canon(batch)) == digest
     for q in batch:
@@ -124,7 +124,7 @@ for pg, digest in second['source_page_render_sha256'].items():
     if image.exists():
         assert sha(image.read_bytes()) == digest
 assert sorted(list(cards) + list(second_cards) + [int(n) for n in d['numbered_holds']] + [int(n) for n in second['numbered_holds']]) == list(range(1,31))
-assert index['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 357
+assert index['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 358
 print('PASS Volume 1 Test I Q1–Q30: 22 routed scored, 8 held; next ledger checked separately')
 
 third = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q31-52.json').read_text())
@@ -154,7 +154,7 @@ for filename,digest in third['bank_files'].items():
     bank = json.loads((R/'data'/filename).read_text())
     assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-1'
     assert bank['subject'] == 'Biology' and bank['sourcePdf'] == d['source_pdf']
-    assert bank['exerciseLabel'] == 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded'
+    assert bank['exerciseLabel'] == ('Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q90; 21 holds excluded' if any(q['no'] >= 53 for q in bank['questions']) else 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q52; 14 holds excluded')
     batch = [q for q in bank['questions'] if 31 <= q['no'] <= 52]
     assert sha(canon(batch)) == digest
     for q in batch:
@@ -179,6 +179,61 @@ for pg,digest in third['source_page_render_sha256'].items():
     if image.exists():
         assert sha(image.read_bytes()) == digest
 assert sorted(list(cards)+list(second_cards)+list(third_cards)+[int(n) for batch in (d,second,third) for n in batch['numbered_holds']]) == list(range(1,53))
-assert index['chapterCounts']['Biology|Mineral Nutrition'] == 162
+assert index['chapterCounts']['Biology|Mineral Nutrition'] == 163
 assert index['chapterCounts']['Biology|Photosynthesis in Plants'] == 402
-print('PASS Volume 1 Test I Q1–Q52: 38 routed scored, 14 held; Q53–Q90 unreviewed')
+print('PASS Volume 1 Test I Q1–Q52: 38 routed scored, 14 held; final ledger checked separately')
+
+last = json.loads((R/'review-data/biology-full-test-1-dr-ali-v1-q53-90.json').read_text())
+for field in ('source_pdf','source_sha256','source_render_manifest_git_blob_sha','section',
+              'printed_key_pdf_page','printed_key_render_sha256'):
+    assert last[field] == d[field]
+assert last['status'] == 'COMPLETE TEST-NUMBERING DISPOSITION / PRODUCTION UNVERIFIED'
+assert last['source_question_span'] == [53,90] and last['source_pdf_pages'] == [575,576,577,578]
+assert last['source_page_render_sha256'] == {
+    '575': '17ebf6e6e9f19a06c542023b35f6f3013a82b0bfbcc0e7838ae969e0041587ef',
+    '576': 'd60074c1ee892f7c9644022b2d648d6342c291eca98e11173c01ce4a8e2b774c',
+    '577': '85ed34d525d96ca73cf3eee8bcb87853ec58234f039bb408259ae5062f7d9068',
+    '578': '32448e0d677bb8d6a15f7e46e9be02e4206ed46d54f6ac37c459b00f1c7ce285'}
+last_letters = 'adcbdbbbadabbcbabbbabbcbcdaadcdbcbbbcd'
+assert len(last_letters) == 38
+last_keys = dict(zip(range(53,91), last_letters))
+assert last['verified_printed_keys'] == {str(n):last_keys[n] for n in range(53,91)}
+assert set(last['numbered_holds']) == {'59','61','64','69','75','81','85'}
+assert sha(canon(last['numbered_holds'])) == '7edc46f8e9dc237e6b9a77e2ce71251a30066e1d829e2d7735eaaa3c1d42447a'
+assert last['figures'] == {}
+assert len(last['bank_files']) == 13
+assert [r['printed_question'] for r in last['published']] == [n for n in range(53,91) if str(n) not in last['numbered_holds']]
+last_cards = {}
+for filename,digest in last['bank_files'].items():
+    bank = json.loads((R/'data'/filename).read_text())
+    assert bank['sourceId'] == 'dr-ali' and bank['exercise'] == 'full-test-1'
+    assert bank['subject'] == 'Biology' and bank['sourcePdf'] == d['source_pdf']
+    assert bank['exerciseLabel'] == 'Volume 1 · XI Full Syllabus Test I · source-reviewed Q1–Q90; 21 holds excluded'
+    batch = [q for q in bank['questions'] if 53<=q['no']<=90]
+    assert sha(canon(batch)) == digest
+    for q in batch:
+        assert q['no'] not in last_cards and q['c'] == q['topic'] == bank['chapter']
+        last_cards[q['no']] = (filename,q)
+assert sorted(last_cards) == [r['printed_question'] for r in last['published']]
+for row in last['published']:
+    n=row['printed_question'];filename,q=last_cards[n]
+    pg = 575 if n<=63 else 576 if n<=73 else 577 if n<=81 else 578
+    pages = [576,577] if n==73 else [pg]
+    assert filename == row['bank_file'] and q['c'] == row['chapter']
+    assert q['id'] == q['qKey'] == row['id'] == f'v1-full-test1-q{n:03d}'
+    assert q['a'] == row['printed_key'] == ord(last_keys[n])-96 and q['acceptedCorrect'] == [q['a']-1]
+    assert q['source'] == 'dr-ali' and q['section'] == 'full-test-1' and q['lockOrder'] is True
+    assert q['sourcePage'] == row['pdf_page'] == pg and q['sourcePages'] == row['pdf_pages'] == pages
+    assert q['sourcePdf'] == d['source_pdf'] and q['img'] == row['figure_refs'] == []
+    assert q['optionImages'] == [[],[],[],[]] and len(q['o'])==4 and q['s']
+    assert sha(q['q'].encode()) == row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']] == row['ordered_choices_sha256']
+for pg,digest in last['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-{int(pg):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+holds=[int(n) for batch in (d,second,third,last) for n in batch['numbered_holds']]
+assert len(holds)==21 and sorted(list(cards)+list(second_cards)+list(third_cards)+list(last_cards)+holds)==list(range(1,91))
+expected_counts={'Digestion and Absorption':230,'Diversity in the Living World':5567,'Morphology and Anatomy of Flowering Plants':655,'Mineral Nutrition':163,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':414,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':336,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':214}
+for chapter,count in expected_counts.items():
+    assert index['chapterCounts']['Biology|'+chapter]==count
+print('PASS Volume 1 XI Full Syllabus Test I Q1–Q90: 69 routed scored, 21 numbered holds; production unverified')

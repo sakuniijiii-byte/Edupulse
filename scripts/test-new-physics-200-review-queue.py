@@ -114,14 +114,28 @@ def main():
               'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json',
               'biology-sexual-reproduction-in-flowering-plants-dr-ali-v1-full-test1-q16-30.json',
               'biology-mineral-nutrition-dr-ali-v1-full-test1-q31-52.json',
-              'biology-photosynthesis-in-plants-dr-ali-v1-full-test1-q31-52.json'):
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test1-q31-52.json',
+              'biology-biotechnology-and-its-applications-dr-ali-v1-full-test1-q53-90.json',
+              'biology-cell-cycle-and-cell-division-dr-ali-v1-full-test1-q53-90.json',
+              'biology-chemical-coordination-and-integration-dr-ali-v1-full-test1-q53-90.json',
+              'biology-human-reproduction-dr-ali-v1-full-test1-q53-90.json',
+              'biology-molecular-basis-of-inheritance-dr-ali-v1-full-test1-q53-90.json',
+              'biology-organisms-and-populations-dr-ali-v1-full-test1-q53-90.json',
+              'biology-strategies-for-enhancement-in-food-production-dr-ali-v1-full-test1-q53-90.json',
+              'biology-transport-in-plants-dr-ali-v1-full-test1-q53-90.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
-               ('Diversity in the Living World',24),('Morphology and Anatomy of Flowering Plants',8),
+               ('Diversity in the Living World',27),('Morphology and Anatomy of Flowering Plants',18),
+               ('Cell Cycle and Cell Division',2),('Molecular Basis of Inheritance',1),
+               ('Chemical Coordination and Integration',3),('Human Reproduction',1),
+               ('Biotechnology and its Applications',1),
+               ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
                ('Photosynthesis in Plants',1),
-               ('Sexual Reproduction in Flowering Plants',2)):
+               ('Sexual Reproduction in Flowering Plants',3)):
   historical['chapterCounts']['Biology|'+ch]-=n
+  if historical['chapterCounts']['Biology|'+ch]==0:
+   del historical['chapterCounts']['Biology|'+ch]
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
