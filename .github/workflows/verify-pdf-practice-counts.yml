@@ -700,6 +700,11 @@ on:
       - data/biology-excretory-products-and-their-elimination-dr-ali-ex1b.json
       - review-data/biology-excretion-dr-ali-v1-q1-22.json
       - review-data/biology-excretion-dr-ali-v1-q23-32.json
+      - review-data/biology-excretion-dr-ali-v1-q33-70.json
+      - review-data/biology-excretion-dr-ali-v1-q71-105.json
+      - review-data/biology-excretion-dr-ali-v1-q106-150.json
+      - review-data/biology-excretion-dr-ali-v1-q151-203.json
+      - review-data/biology-excretion-dr-ali-v1-q204-257.json
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
@@ -2132,6 +2137,11 @@ on:
       - data/biology-excretory-products-and-their-elimination-dr-ali-ex1b.json
       - review-data/biology-excretion-dr-ali-v1-q1-22.json
       - review-data/biology-excretion-dr-ali-v1-q23-32.json
+      - review-data/biology-excretion-dr-ali-v1-q33-70.json
+      - review-data/biology-excretion-dr-ali-v1-q71-105.json
+      - review-data/biology-excretion-dr-ali-v1-q106-150.json
+      - review-data/biology-excretion-dr-ali-v1-q151-203.json
+      - review-data/biology-excretion-dr-ali-v1-q204-257.json
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
@@ -3294,7 +3304,7 @@ jobs:
         run: python3 scripts/test-dr-ali-breathing-start.py
       - name: Guard Dr. Ali Body Fluids Q1–Q283 and 67 holds
         run: python3 scripts/test-dr-ali-body-fluids-start.py
-      - name: Guard Dr. Ali Excretion Q1–Q32 and four holds
+      - name: Guard Dr. Ali Excretion Q1–Q257 and 46 holds
         run: python3 scripts/test-dr-ali-excretion-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
