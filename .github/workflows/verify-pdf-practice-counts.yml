@@ -748,6 +748,7 @@ on:
       - review-data/biology-legacy-living-world-dr-ali-v1-q74-93.json
       - review-data/biology-legacy-living-world-dr-ali-v1-q94-107.json
       - review-data/biology-legacy-living-world-dr-ali-v1-q108-128.json
+      - review-data/biology-legacy-living-world-dr-ali-v1-q129-164.json
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
       - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
@@ -2263,6 +2264,7 @@ on:
       - review-data/biology-legacy-living-world-dr-ali-v1-q74-93.json
       - review-data/biology-legacy-living-world-dr-ali-v1-q94-107.json
       - review-data/biology-legacy-living-world-dr-ali-v1-q108-128.json
+      - review-data/biology-legacy-living-world-dr-ali-v1-q129-164.json
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
       - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
@@ -3474,7 +3476,7 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-2-start.py
       - name: Guard Dr. Ali XI Test III Q1–Q90, alphabetical key and holds
         run: python3 scripts/test-dr-ali-full-test-3-start.py
-      - name: Guard legacy Living World Q1–Q128 source correction and eighteen holds
+      - name: Guard legacy Living World Q1–Q164 source correction and twenty-three holds
         run: python3 scripts/test-dr-ali-legacy-living-world-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
