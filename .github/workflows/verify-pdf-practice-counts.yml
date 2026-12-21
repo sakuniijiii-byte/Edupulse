@@ -736,6 +736,13 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q39-48.json
       - review-data/biology-full-test-2-dr-ali-v1-q49-68.json
       - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
+      - review-data/biology-full-test-3-dr-ali-v1-q1-16.json
+      - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
+      - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-diversity-in-the-living-world-dr-ali-v1-full-test3-q1-16.json
+      - scripts/test-dr-ali-full-test-3-start.py
       - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json
       - data/biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json
       - data/biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json
@@ -2220,6 +2227,13 @@ on:
       - review-data/biology-full-test-2-dr-ali-v1-q39-48.json
       - review-data/biology-full-test-2-dr-ali-v1-q49-68.json
       - review-data/biology-full-test-2-dr-ali-v1-q69-90.json
+      - review-data/biology-full-test-3-dr-ali-v1-q1-16.json
+      - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
+      - data/biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json
+      - data/biology-diversity-in-the-living-world-dr-ali-v1-full-test3-q1-16.json
+      - scripts/test-dr-ali-full-test-3-start.py
       - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test2-q49-68.json
       - data/biology-body-fluids-and-circulation-dr-ali-v1-full-test2-q49-68.json
       - data/biology-digestion-and-absorption-dr-ali-v1-full-test2-q49-68.json
@@ -3410,6 +3424,8 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-1-start.py
       - name: Guard Dr. Ali XI Test II Q1–Q90, numeric key and holds
         run: python3 scripts/test-dr-ali-full-test-2-start.py
+      - name: Guard Dr. Ali XI Test III Q1–Q26, alphabetical key and figure holds
+        run: python3 scripts/test-dr-ali-full-test-3-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication

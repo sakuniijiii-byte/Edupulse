@@ -49,7 +49,7 @@ for pg,digest in (*d['source_page_render_sha256'].items(),('589',d['printed_key_
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-{folder}/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes()) == digest
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Diversity in the Living World']==5575
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Diversity in the Living World']==5590
 print('PASS Volume 1 XI Test II Q1–Q10: 7 routed scored, 3 held; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-full-test-2-dr-ali-v1-q11-26.json').read_text())
@@ -93,7 +93,7 @@ for pg,digest in second['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
-assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==660
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==665
 assert index['chapterCounts']['Biology|Respiration in Plants']==270
 assert index['chapterCounts']['Biology|Cell Cycle and Cell Division']==418
 print('PASS Volume 1 XI Test II Q1–Q26: 17 routed scored, 9 held; next ledger checked separately')
@@ -182,7 +182,7 @@ image=R/'source-pdfs/dr-ali-review/volume-1-review-571-586/pdf-page-0584.jpg'
 if image.exists():assert sha(image.read_bytes())==fourth['source_page_render_sha256']['584']
 assert sorted([q['no'] for q in first_cards]+list(second_cards)+list(third_cards)+list(fourth_cards)+[int(n) for batch in (d,second,third,fourth) for n in batch['numbered_holds']])==list(range(1,49))
 assert index['chapterCounts']['Biology|Plant Growth and Development']==281
-assert index['chapterCounts']['Biology|Structural Organisation in Animals']==496
+assert index['chapterCounts']['Biology|Structural Organisation in Animals']==498
 assert index['chapterCounts']['Biology|Animal Kingdom']==386
 print('PASS Volume 1 XI Test II Q1–Q48: 35 routed scored, 13 held; next ledgers checked separately')
 
@@ -238,4 +238,4 @@ for label,span,keys,pages,expected_holds,hold_digest in (
 all_held={int(n) for batch in reviewed for n in batch['numbered_holds']}
 assert len(all_scored)==69 and len(all_held)==21 and not (all_scored.keys() & all_held)
 assert sorted(all_scored.keys() | all_held)==list(range(1,91))
-print('PASS Volume 1 XI Test II Q1–Q90: 69 routed scored, 21 explicitly held; Test III unreviewed')
+print('PASS Volume 1 XI Test II Q1–Q90: 69 routed scored, 21 explicitly held; Test III reviewed separately')

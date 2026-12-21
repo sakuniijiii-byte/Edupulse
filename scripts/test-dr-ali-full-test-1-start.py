@@ -66,8 +66,8 @@ for filename in d['bank_files']:
     assert index['files'].count(filename) == 1
 assert index['chapterCounts']['Biology|Digestion and Absorption'] == 236
 assert index['chapterCounts']['Biology|Biomolecules'] == 419
-assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5575
-assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 660
+assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5590
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 665
 print('PASS Volume 1 Test I Q1–Q15: 9 routed scored, 6 held; next ledger checked separately')
 
 second = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q16-30.json').read_text())
@@ -233,7 +233,7 @@ for pg,digest in last['source_page_render_sha256'].items():
     if image.exists():assert sha(image.read_bytes())==digest
 holds=[int(n) for batch in (d,second,third,last) for n in batch['numbered_holds']]
 assert len(holds)==21 and sorted(list(cards)+list(second_cards)+list(third_cards)+list(last_cards)+holds)==list(range(1,91))
-expected_counts={'Digestion and Absorption':236,'Diversity in the Living World':5575,'Morphology and Anatomy of Flowering Plants':660,'Mineral Nutrition':165,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':418,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':339,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':216}
+expected_counts={'Digestion and Absorption':236,'Diversity in the Living World':5590,'Morphology and Anatomy of Flowering Plants':665,'Mineral Nutrition':165,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':418,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':339,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':216}
 for chapter,count in expected_counts.items():
     assert index['chapterCounts']['Biology|'+chapter]==count
 print('PASS Volume 1 XI Full Syllabus Test I Q1–Q90: 69 routed scored, 21 numbered holds; production unverified')

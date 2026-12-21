@@ -140,23 +140,27 @@ def main():
               'biology-locomotion-and-movement-dr-ali-v1-full-test2-q49-68.json',
               'biology-neural-control-and-coordination-dr-ali-v1-full-test2-q69-90.json',
               'biology-chemical-coordination-and-integration-dr-ali-v1-full-test2-q69-90.json',
-              'biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json'):
+              'biology-breathing-and-exchange-of-gases-dr-ali-v1-full-test2-q69-90.json',
+              'biology-diversity-in-the-living-world-dr-ali-v1-full-test3-q1-16.json',
+              'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test3-q17-26.json',
+              'biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q17-26.json',
+              'biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q17-26.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
-               ('Diversity in the Living World',35),('Morphology and Anatomy of Flowering Plants',23),
+               ('Diversity in the Living World',50),('Morphology and Anatomy of Flowering Plants',28),
                ('Cell Cycle and Cell Division',6),('Molecular Basis of Inheritance',1),
                ('Chemical Coordination and Integration',3),('Human Reproduction',1),
                ('Biotechnology and its Applications',1),
                ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
                ('Photosynthesis in Plants',4),('Respiration in Plants',3),
-               ('Plant Growth and Development',5),('Structural Organisation in Animals',4),('Animal Kingdom',4),
+               ('Plant Growth and Development',5),('Structural Organisation in Animals',6),('Animal Kingdom',4),
                ('Excretory Products and their Elimination',4),('Body Fluids and Circulation',3),
                ('Biomolecules',3),('Locomotion and Movement',1),
                ('Neural Control and Coordination',6),('Chemical Coordination and Integration',3),
                ('Breathing and Exchange of Gases',3),
                ('Transport in Plants',3),('Mineral Nutrition',4),
-               ('Sexual Reproduction in Flowering Plants',3)):
+               ('Sexual Reproduction in Flowering Plants',3),('Principles of Inheritance and Variation',1)):
   historical['chapterCounts']['Biology|'+ch]-=n
   if historical['chapterCounts']['Biology|'+ch]==0:
    del historical['chapterCounts']['Biology|'+ch]

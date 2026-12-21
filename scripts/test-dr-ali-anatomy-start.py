@@ -473,5 +473,5 @@ for label, lo, hi, keystring, batch_digest, hold_digest, held, pages, page_diges
         if render.exists(): assert sha(render.read_bytes()) == expected
 assert set(range(1, 239)) == {q['no'] for q in bank['questions']} | {int(n) for label in ('1-13', '14-26', '27-39', '40-49', '50-62', '63-76', '77-87', '88-97', '98-110', '111-119', '120-133', '134-149', '150-162', '163-180', '181-201', '202-222', '223-238') for n in json.loads((R / f'review-data/biology-anatomy-dr-ali-v1-q{label}.json').read_text())['numbered_holds']}
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 660
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 665
 print('PASS Volume 1 Anatomy Q1–Q238: 208 cards, 30 holds, eighteen figures, source pp.121–145 and printed key p.146')
