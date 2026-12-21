@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 197 published cards (including original figures for Q16, Q29, Q39, Q57, Q68, Q76, Q81, Q89, Q90, Q103, Q110 and Q118), with 78 numbered holds still unresolved.** One hundred and ninety-seven source-checked Practice cards, **78 numbered holds**, no pending screening candidates (`197 + 78 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 202 published cards (including 17 original source-cropped figures), with 73 numbered holds still unresolved.** Two hundred and two source-checked Practice cards, **73 numbered holds**, no pending screening candidates (`202 + 73 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -84,7 +84,11 @@ On PDF p.77 the two labeled Q89 images identify A as *Hippocampus* and B as *Cat
 
 ## Further labeled-figure resolutions — Q103, Q110 and Q118
 
-PDF p.79 Q103 shows A salamander (*Salamandra*, Amphibia), B turtle (*Chelone*, Reptilia), C chameleon (Reptilia): printed **a**. PDF p.80 Q110 shows A vulture (*Neophron*, Aves), B ostrich (*Struthio*, Aves), C platypus (*Ornithorhynchus*, Mammalia): printed **a**. PDF p.81 Q118 shows A parrot (*Psittacula*), B peacock (*Pavo*): printed **a**. The original labeled figures are retained in three source-cropped PNGs; each source-ordered alternative remains text, with exact source/key hashes and card/figure digests in separate resolution ledgers. Historical batch ledgers are unchanged. **Current disposition: 197 scored + 78 held = 275. Public production remains unverified.**
+PDF p.79 Q103 shows A salamander (*Salamandra*, Amphibia), B turtle (*Chelone*, Reptilia), C chameleon (Reptilia): printed **a**. PDF p.80 Q110 shows A vulture (*Neophron*, Aves), B ostrich (*Struthio*, Aves), C platypus (*Ornithorhynchus*, Mammalia): printed **a**. PDF p.81 Q118 shows A parrot (*Psittacula*), B peacock (*Pavo*): printed **a**. The original labeled figures are retained in three source-cropped PNGs; each source-ordered alternative remains text, with exact source/key hashes and card/figure digests in separate resolution ledgers. Historical batch ledgers are unchanged. **At that stage: 197 scored + 78 held = 275; Q129 and Q136–Q139 were resolved later.**
+
+## Cross-page mammal and body-plan figure resolutions — Q129 and Q136–Q139
+
+Source PDF p.81 shows Q129 A bat, B whale and C kangaroo; the options continue on p.82 and printed **a** pairs *Pteropus*, *Balaenoptera* and *Macropus*. PDF p.82 Q136 labels true coelom, pseudocoelom and acoelom, supporting the printed annelid/aschelminth/flatworm **a**. On PDF p.83 Q137 labels the two germ layers plus mesoglea in A and the additional mesoderm in B (printed **a**); Q138 has radial Hydra A and bilateral crab B (printed **b**); Q139 has a parenchyma-filled acoelomate body section identifying flatworm *Planaria* (printed **c**). All five original figures are cropped directly from SHA-verified page renders, with printed-key p.97, ordered alternatives, figure bytes and exact card digests pinned in supplemental resolution ledgers. The historical batch ledgers remain unchanged. **Current disposition: 202 scored + 73 held = 275.** Public production remains unverified.
 
 ## Incremental page-75 publication — Q64–Q74 only
 
@@ -187,12 +191,7 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q115 (PDF 80; key a; **new deep-review hold**) | The reptile characteristic list says three-chambered heart without the four-chambered crocodilian exception. |
 | Q116 (PDF 80; key d; **new deep-review hold**) | Cobra, krait and viper are venomous, not “poisonous” in the stem’s biological terminology. |
 | Q123 (PDF 81; key a) | “In which group are animals more alike?” compares broad classes without defining a similarity criterion; key selects birds. |
-| Q129 (PDF 81–82; key a) | The A–C bat/whale/kangaroo figures and ordered choices are split across pages. |
 | Q132 (PDF 82; key b; **new deep-review hold**) | The combined mammal trait list treats heterodont/thecodont teeth as universal, despite toothless adult monotremes and other mammalian exceptions. |
-| Q136 (PDF 82; key a) | Three labeled coelom/pseudocoelom/acoelom cross-sections are essential. |
-| Q137 (PDF 83; key a) | Two labeled germ-layer diagrams are essential to the answer. |
-| Q138 (PDF 83; key b) | Hydra and crab drawings are needed to identify radial and bilateral symmetry. |
-| Q139 (PDF 83; key c) | Parenchyma-filled body section and its labels are needed for identification. |
 | Q142 (PDF 84; key a; **new deep-review hold**) | “tiger–tigris, species” uses only the specific epithet, not the full binomial *Panthera tigris*; the other taxonomic-rank choices also conflict. |
 | Q143 (PDF 84; key b) | The selected Salamandra row claims a tympanum and external fertilization; both are questionable for salamanders, while the other rows also appear false. |
 | Q144 (PDF 84; key a) | The large labeled animal-phyla classification flowchart must be preserved. |
@@ -235,4 +234,4 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **Question-level resolution remains open for the 78 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **197 source-reviewed cards + 78 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **Question-level resolution remains open for the 73 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **202 source-reviewed cards + 73 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
