@@ -40,7 +40,65 @@ for page,nums in page_map.items():
     render=R/f'source-pdfs/dr-ali-review/{folder}/pdf-page-{page:04}.jpg'
     if render.exists():assert sha(render.read_bytes())==pagehash[page]
 assert audit['numbered_holds']['72']['source_status']=='missing' and audit['numbered_holds']['72']['source_page']==226
+# Keep the historical copied-grid audit immutable. New answers must be derived
+# independently from the actual stems/ordered choices, never the p.229 grid.
+new=json.loads((R/'review-data/biology-microbes-dr-ali-v2-independent-key-q1-35.json').read_text())
+name='biology-microbes-in-human-welfare-dr-ali-ex1.json'
+bank=json.loads((R/'data'/name).read_text())
+assert new['status']=='PARTIAL INDEPENDENT SCIENTIFIC ANSWER KEY / COPIED PRINTED GRID IGNORED / PRODUCTION UNVERIFIED'
+assert new['source_pdf']==source and new['source_sha256']==source_hash and new['chapter']=='Microbes in Human Welfare'
+assert new['source_question_span']==[1,35] and new['source_pdf_pages']==[218,219,220]
+assert new['source_page_render_sha256']=={str(p):pagehash[p] for p in (218,219,220)}
+assert new['copied_grid_audit']=='biology-microbes-dr-ali-v2-q1-109-untrusted-copied-key.json'
+assert new['copied_grid_used_for_scoring'] is False and new['bank_file']==name
+assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,'Microbes in Human Welfare','Biology')
+assert bank['exercise']=='ex1' and bank['exerciseLabel']=='Volume 2 · Chapter 10 · independently keyed source-reviewed Q1–Q35 (nine holds excluded; copied printed grid ignored)'
+assert len(bank['questions'])==26
+independent={4:4,5:3,6:1,8:1,9:2,10:3,11:1,12:2,13:2,14:3,15:1,16:1,18:4,
+             20:1,21:2,23:4,24:1,25:1,26:3,27:2,28:2,30:4,31:2,32:3,33:3,35:3}
+held={1,2,3,7,17,19,22,29,34}
+assert set(independent)|held==set(range(1,36)) and not set(independent)&held
+assert [q['no'] for q in bank['questions']]==sorted(independent)
+assert list(map(int,new['independently_keyed']))==sorted(independent)
+assert set(map(int,new['numbered_holds']))==held
+assert sha(canon(new['numbered_holds']))=='da0bac584d3e8ead8ca09e94583cf989753d26c455054dbf40f98796ddb04989'
+assert new['batch_questions_sha256']==sha(canon(bank['questions']))=='893df46f056659441f75054d30922d2420acd572353a07269ebf848b4ef6f0c8'
+for q in bank['questions']:
+    n=q['no'];row=new['independently_keyed'][str(n)]
+    pg=audit['numbered_holds'][str(n)]['source_page']
+    pages=[218,219] if n==10 else [pg]
+    refs=[f'pdf-figures/biology-microbes-dr-ali-v2-q{n:03}-table.png'] if n in (11,15) else []
+    assert q['id']==q['qKey']==f'microbes-dr-ali-v2-q{n:03}'
+    assert q['a']==row['answer']==independent[n] and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==pg and q['sourcePages']==row['source_pdf_pages']==pages
+    assert q['source']=='dr-ali' and q['section']=='ex1' and q['sourcePdf']==source
+    assert q['c']==q['topic']=='Microbes in Human Welfare' and q['lockOrder'] is True
+    assert q['img']==refs and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s']==row['reason'] and len(q['o'])==4 and all(q['o'])
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    assert sha(canon(q))==row['question_sha256']
+    assert 'copied p.229 printed grid NOT used' in q['note']
+for n in held:
+    h=new['numbered_holds'][str(n)]
+    assert h['answer'] is None and h['reason'] and h['source_pdf_pages']==[audit['numbered_holds'][str(n)]['source_page']]
+assert set(new['figures'])=={'11','15'}
+import shutil,subprocess
+for n,xyxy,digest in [(11,[300,275,2250,1085],'d3828ee2196736d7cd53142140d0cadf759f8b051f990986c8c0fd9a70d8c691'),
+                     (15,[300,1780,2250,2580],'09181eddedff44322a739c481f337bb314f42ff52f81f183f0a0ac6a76146fbc')]:
+    f=new['figures'][str(n)];ref=f'pdf-figures/biology-microbes-dr-ali-v2-q{n:03}-table.png'
+    raw=(R/'images'/ref).read_bytes()
+    assert f['ref']==ref and f['source_pdf_page']==219 and f['crop_xyxy']==xyxy
+    assert raw.startswith(b'\x89PNG\r\n\x1a\n') and sha(raw)==f['sha256']==digest
+    render=R/'source-pdfs/dr-ali-review/volume-2-review-219-230/pdf-page-0219.jpg'
+    if shutil.which('convert') and render.exists():
+        x0,y0,x1,y1=xyxy
+        a=subprocess.check_output(['convert',str(render),'-crop',f'{x1-x0}x{y1-y0}+{x0}+{y0}','+repage','-resize','50%','-depth','8','gray:-'])
+        b=subprocess.check_output(['convert',str(R/'images'/ref),'-depth','8','gray:-'])
+        assert a==b
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['chapterCounts']['Biology|Microbes in Human Welfare']==102
-assert not any('microbes' in f and 'dr-ali' in f for f in index['files'])
-print('PASS Dr. Ali Microbes Q1–Q109: copied unrelated key and missing Q72; zero Dr. Ali cards scored; 109 individually numbered holds')
+assert index['chapterCounts']['Biology|Microbes in Human Welfare']==128
+assert index['files'].count(name)==1
+assert len(set(range(1,110))-set(independent))==83
+assert 72 not in independent and audit['numbered_holds']['72']['source_status']=='missing'
+print('PASS Dr. Ali Microbes Q1–Q35: 26 independently scientifically keyed cards, nine adjudicated holds; 74 later numbers still copied-grid holds, including absent Q72; no printed grid used for scoring')

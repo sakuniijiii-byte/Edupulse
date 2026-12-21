@@ -56,6 +56,7 @@ def main():
                             ('biology-cell-the-unit-of-life-dr-ali-ex1b.json',311,'Biology|Cell: The Unit of Life'),
                             ('biology-cell-cycle-and-cell-division-dr-ali-ex1b.json',261,'Biology|Cell Cycle and Cell Division'),
     ('biology-biomolecules-dr-ali-ex1b.json',236,'Biology|Biomolecules'),
+                            ('biology-microbes-in-human-welfare-dr-ali-ex1.json',26,'Biology|Microbes in Human Welfare'),
                             ('biology-reproduction-in-organisms-dr-ali-ex1.json',45,'Biology|Reproduction in Organisms'),
                             ('biology-sexual-reproduction-in-flowering-plants-dr-ali-ex1.json',158,'Biology|Sexual Reproduction in Flowering Plants'),
                             ('biology-human-reproduction-dr-ali-ex1.json',172,'Biology|Human Reproduction'),

@@ -15,7 +15,7 @@ def main():
     assert intake['source_question_count'] == len(candidates) == 945
     assert [s['question_count'] for s in intake['sources']] == [91,318,102,255,179]
     assert all(v == 0 for v in intake['biology_chapter_counts_before_publication'].values())
-    assert catalog['chapterCounts']['Biology|Microbes in Human Welfare'] in (0,102)
+    assert catalog['chapterCounts']['Biology|Microbes in Human Welfare'] in (0,102,128)
     assert catalog['chapterCounts']['Biology|Reproductive Health'] in (0,91,154)
     assert catalog['chapterCounts']['Biology|Evolution'] in (0,255)
     assert catalog['chapterCounts']['Biology|Biomolecules'] in (0,179)
