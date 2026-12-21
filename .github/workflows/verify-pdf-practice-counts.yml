@@ -705,6 +705,14 @@ on:
       - review-data/biology-excretion-dr-ali-v1-q106-150.json
       - review-data/biology-excretion-dr-ali-v1-q151-203.json
       - review-data/biology-excretion-dr-ali-v1-q204-257.json
+      - data/biology-locomotion-and-movement-dr-ali-ex1b.json
+      - review-data/biology-locomotion-dr-ali-v1-q1-30.json
+      - review-data/biology-locomotion-dr-ali-v1-q31-55.json
+      - review-data/biology-locomotion-dr-ali-v1-q56-90.json
+      - review-data/biology-locomotion-dr-ali-v1-q91-126.json
+      - review-data/biology-locomotion-dr-ali-v1-q127-169.json
+      - review-data/biology-locomotion-dr-ali-v1-q170-194.json
+      - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
@@ -2142,6 +2150,14 @@ on:
       - review-data/biology-excretion-dr-ali-v1-q106-150.json
       - review-data/biology-excretion-dr-ali-v1-q151-203.json
       - review-data/biology-excretion-dr-ali-v1-q204-257.json
+      - data/biology-locomotion-and-movement-dr-ali-ex1b.json
+      - review-data/biology-locomotion-dr-ali-v1-q1-30.json
+      - review-data/biology-locomotion-dr-ali-v1-q31-55.json
+      - review-data/biology-locomotion-dr-ali-v1-q56-90.json
+      - review-data/biology-locomotion-dr-ali-v1-q91-126.json
+      - review-data/biology-locomotion-dr-ali-v1-q127-169.json
+      - review-data/biology-locomotion-dr-ali-v1-q170-194.json
+      - scripts/test-dr-ali-locomotion-start.py
       - scripts/test-dr-ali-excretion-start.py
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q136-oxygen-curve.png
       - images/pdf-figures/biology-body-fluids-dr-ali-v1-q44-hearts.png
@@ -3306,6 +3322,8 @@ jobs:
         run: python3 scripts/test-dr-ali-body-fluids-start.py
       - name: Guard Dr. Ali Excretion Q1–Q257 and 46 holds
         run: python3 scripts/test-dr-ali-excretion-start.py
+      - name: Guard Dr. Ali Locomotion Q1–Q194 and 28 holds
+        run: python3 scripts/test-dr-ali-locomotion-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication
