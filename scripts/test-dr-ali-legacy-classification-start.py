@@ -45,4 +45,27 @@ image=R/'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-0041.jpg'
 if image.exists():assert sha(image.read_bytes())==d['printed_key_render_sha256']
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
 assert idx['chapterCounts']['Biology|Diversity in the Living World']==5563
-print('PASS legacy Biological Classification Q1–Q29: 24 source-checked, 5 withdrawn/held; Q30–Q273 and Plant Kingdom unaudited')
+print('PASS legacy Biological Classification Q1–Q29: 24 source-checked, 5 withdrawn/held; next ledger checked separately')
+
+second=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q30-39.json').read_text())
+for field in ('status','source_pdf','source_sha256','render_manifest_git_blob',
+              'printed_key_render_manifest_git_blob','section','bank_file',
+              'printed_key_pdf_page','printed_key_render_sha256'):
+    assert second[field]==d[field]
+assert second['source_question_span']==[30,39] and second['source_pdf_pages']==[20]
+assert second['source_page_render_sha256']=={'20':'d083433c23dc39a27ade829657c9778568ae56093d8d5324945116e656ba97b2'}
+second_keys='cbbcadaddd'
+assert second['verified_printed_keys']=={str(n):second_keys[n-30] for n in range(30,40)}
+assert second['numbered_holds']=={}
+second_cards=[q for q in b['qs'] if q['id'].startswith('bc') and q['id'][2:].isdigit() and 30<=int(q['id'][2:])<=39]
+assert len(second_cards)==10 and [int(q['id'][2:]) for q in second_cards]==list(range(30,40))
+assert sha(canon(second_cards))==second['bank_batch_sha256']
+for q,row in zip(second_cards,second['approved']):
+    n=row['printed_question']
+    assert q['id']==row['bank_id']==f'bc{n}' and q['no']==n+164 and row['pdf_page']==20
+    assert q['a']==ord(second_keys[n-30])-96 and row['printed_key']==second_keys[n-30]
+    assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+assert sorted([int(q['id'][2:]) for q in cards+second_cards]+[1,5,15,21,29])==list(range(1,40))
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5563
+print('PASS legacy Biological Classification Q1–Q39: 34 source-checked, 5 withdrawn/held; Q40–Q273 and Plant Kingdom unaudited')
