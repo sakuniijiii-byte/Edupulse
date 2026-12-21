@@ -178,8 +178,8 @@ def main():
   if historical['chapterCounts']['Biology|'+ch]==0:
    del historical['chapterCounts']['Biology|'+ch]
  # Reconstruct the frozen catalog before the legacy Living World withdrawals.
- # One withdrawn source row was already normalized out; thirteen changed the count.
- historical['chapterCounts']['Biology|Diversity in the Living World']+=13
+ # One withdrawn source row was already normalized out; fifteen changed the count.
+ historical['chapterCounts']['Biology|Diversity in the Living World']+=15
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
