@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 202 published cards (including 17 original source-cropped figures), with 73 numbered holds still unresolved.** Two hundred and two source-checked Practice cards, **73 numbered holds**, no pending screening candidates (`202 + 73 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 206 published cards (including 21 original source-cropped figures), with 69 numbered holds still unresolved.** Two hundred and six source-checked Practice cards, **69 numbered holds**, no pending screening candidates (`206 + 69 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -88,7 +88,11 @@ PDF p.79 Q103 shows A salamander (*Salamandra*, Amphibia), B turtle (*Chelone*, 
 
 ## Cross-page mammal and body-plan figure resolutions — Q129 and Q136–Q139
 
-Source PDF p.81 shows Q129 A bat, B whale and C kangaroo; the options continue on p.82 and printed **a** pairs *Pteropus*, *Balaenoptera* and *Macropus*. PDF p.82 Q136 labels true coelom, pseudocoelom and acoelom, supporting the printed annelid/aschelminth/flatworm **a**. On PDF p.83 Q137 labels the two germ layers plus mesoglea in A and the additional mesoderm in B (printed **a**); Q138 has radial Hydra A and bilateral crab B (printed **b**); Q139 has a parenchyma-filled acoelomate body section identifying flatworm *Planaria* (printed **c**). All five original figures are cropped directly from SHA-verified page renders, with printed-key p.97, ordered alternatives, figure bytes and exact card digests pinned in supplemental resolution ledgers. The historical batch ledgers remain unchanged. **Current disposition: 202 scored + 73 held = 275.** Public production remains unverified.
+Source PDF p.81 shows Q129 A bat, B whale and C kangaroo; the options continue on p.82 and printed **a** pairs *Pteropus*, *Balaenoptera* and *Macropus*. PDF p.82 Q136 labels true coelom, pseudocoelom and acoelom, supporting the printed annelid/aschelminth/flatworm **a**. On PDF p.83 Q137 labels the two germ layers plus mesoglea in A and the additional mesoderm in B (printed **a**); Q138 has radial Hydra A and bilateral crab B (printed **b**); Q139 has a parenchyma-filled acoelomate body section identifying flatworm *Planaria* (printed **c**). All five original figures are cropped directly from SHA-verified page renders, with printed-key p.97, ordered alternatives, figure bytes and exact card digests pinned in supplemental resolution ledgers. The historical batch ledgers remain unchanged. **At that stage: 202 scored + 73 held = 275; Q144/Q203/Q208/Q218 were resolved later.**
+
+## Further classification and cnidarian/fish diagram resolutions — Q144, Q203, Q208 and Q218
+
+PDF p.84 Q144's complete animal-phyla flowchart yields printed **a** (Cnidaria, Platyhelminthes, Aschelminthes, Arthropoda, Annelida, Echinodermata, Chordata). PDF p.89 Q203's transverse section depicts a roundworm pseudocoelom (**a**). Q208's source medusa A and polyp B are on p.89 and its four alternatives continue onto p.90; the polyp buds medusae asexually and the medusa gives rise to the polyp stage sexually (**d**). PDF p.91 Q218 depicts a bony fish for the externally fertilised, oviparous choice (**c**). Original diagrams, printed key p.97, both pages at Q208's turn, all alternatives and hashes are pinned in four supplemental resolution ledgers. **Q211 and Q212 remain unscored:** their diagrams alone do not resolve the leech circulatory-system or unqualified starfish-dioecy claims. Historical batch ledgers are unchanged. **Current disposition: 206 scored + 69 held = 275.** Production remains unverified.
 
 ## Incremental page-75 publication — Q64–Q74 only
 
@@ -194,7 +198,6 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q132 (PDF 82; key b; **new deep-review hold**) | The combined mammal trait list treats heterodont/thecodont teeth as universal, despite toothless adult monotremes and other mammalian exceptions. |
 | Q142 (PDF 84; key a; **new deep-review hold**) | “tiger–tigris, species” uses only the specific epithet, not the full binomial *Panthera tigris*; the other taxonomic-rank choices also conflict. |
 | Q143 (PDF 84; key b) | The selected Salamandra row claims a tympanum and external fertilization; both are questionable for salamanders, while the other rows also appear false. |
-| Q144 (PDF 84; key a) | The large labeled animal-phyla classification flowchart must be preserved. |
 | Q147 (PDF 84–85; key d) | Both “all triploblastic” and “all eukaryote” appear correct for the specified phyla; printed “none” key conflicts. |
 | Q156 (PDF 85; key c) | Aurelia as well as Obelia may exhibit polyp/medusa alternation; adjudicate single-answer metagenesis wording. |
 | Q159 (PDF 85; key a; **new deep-review hold**) | “They are dioecious” is not universal for nematodes: hermaphroditic free-living species exist, so the keyed A+B generalization needs review. |
@@ -207,14 +210,11 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q195 (PDF 88; key c; **new deep-review hold**) | Porifera also reproduce asexually; Ctenophora is the usual exclusively sexual choice, conflicting with the printed key. |
 | Q197 (PDF 88; key b; **new deep-review hold**) | Centipede, millipede, spider and scorpion are not Insecta; the house fly/butterfly/tsetsefly/silverfish group is. Printed key conflicts. |
 | Q199 (PDF 88–89; key d; **new deep-review hold**) | Flying fish is Chordata, not Arthropoda; silverfish (source choice b) is the insect arthropod. |
-| Q203 (PDF 89; key a) | The labeled transverse-section diagram is essential to identifying its coelom type. |
-| Q208 (PDF 89–90; key d) | Medusa/polyp drawings and their ordered options are split across pages. |
 | Q210 (PDF 90; key a; **new deep-review hold**) | “All organ-system-level animals have tube-within-tube plan” is not universal (e.g. brittle stars lack an anus); other listed statements also appear false. |
-| Q211 (PDF 90; key d) | The leech figure must be retained for the trait-count question. |
-| Q212 (PDF 90; key d) | The comparison depends on four labeled invertebrate drawings. |
+| Q211 (PDF 90; key d) | The leech figure is essential; moreover, whether a reduced leech circulatory system supports the unqualified “closed circulatory” statement (iv) needs biological adjudication before counting three as keyed. |
+| Q212 (PDF 90; key d) | The four source drawings identify a fluke, Nereis, Pila and a starfish, but keyed (d) treats the unlabeled starfish as dioecious without a species restriction; some sea stars are hermaphroditic. A crop alone does not settle this single-key claim. |
 | Q216 (PDF 91; key c) | Key includes metagenesis for both Physalia and Obelia; colonial zooids versus alternating generations requires adjudication. |
 | Q217 (PDF 91; key d) | Four labeled animal drawings are needed, and the selected ventral double solid nerve-cord property appears inconsistent for a brittle star. |
-| Q218 (PDF 91; key c) | The fish drawing is needed for the identification and associated trait. |
 | Q219 (PDF 91; key a; **new deep-review hold**) | The keyed echinoderm list treats dioecy as universal, although hermaphroditic echinoderm species occur. |
 | Q220 (PDF 91–92; key a) | A–E organ/phylum/function table and ordered alternatives are split across pages. |
 | Q221 (PDF 92; key d) | The radial/acoelomate vertical classification diagram is integral to identifying phylum X. |
@@ -234,4 +234,4 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **Question-level resolution remains open for the 73 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **202 source-reviewed cards + 73 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **Question-level resolution remains open for the 69 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **206 source-reviewed cards + 69 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
