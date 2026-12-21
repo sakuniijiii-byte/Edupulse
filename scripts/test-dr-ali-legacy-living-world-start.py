@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard first legacy Living World source audit and withdrawal of unsafe Q11."""
+"""Guard bounded legacy Living World source audits and numbered unsafe holds."""
 import hashlib
 import json
 from pathlib import Path
