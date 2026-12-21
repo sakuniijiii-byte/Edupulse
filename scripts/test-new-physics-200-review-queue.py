@@ -152,7 +152,12 @@ def main():
               'biology-principles-of-inheritance-and-variation-dr-ali-v1-full-test3-q27-40.json',
               'biology-transport-in-plants-dr-ali-v1-full-test3-q41-53.json',
               'biology-mineral-nutrition-dr-ali-v1-full-test3-q41-53.json',
-              'biology-photosynthesis-in-plants-dr-ali-v1-full-test3-q41-53.json'):
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test3-q41-53.json',
+              'biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json',
+              'biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json',
+              'biology-digestion-and-absorption-dr-ali-v1-full-test3-q54-90.json',
+              'biology-excretory-products-and-their-elimination-dr-ali-v1-full-test3-q54-90.json',
+              'biology-neural-control-and-coordination-dr-ali-v1-full-test3-q54-90.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
@@ -161,11 +166,11 @@ def main():
                ('Chemical Coordination and Integration',3),('Human Reproduction',1),
                ('Biotechnology and its Applications',1),
                ('Strategies for Enhancement in Food Production',1),('Organisms and Populations',1),
-               ('Photosynthesis in Plants',6),('Respiration in Plants',3),
-               ('Plant Growth and Development',5),('Structural Organisation in Animals',8),('Animal Kingdom',4),
-               ('Excretory Products and their Elimination',4),('Body Fluids and Circulation',3),
+               ('Photosynthesis in Plants',6),('Respiration in Plants',5),
+               ('Plant Growth and Development',9),('Structural Organisation in Animals',8),('Animal Kingdom',4),
+               ('Excretory Products and their Elimination',11),('Body Fluids and Circulation',3),
                ('Biomolecules',6),('Locomotion and Movement',1),
-               ('Neural Control and Coordination',6),('Chemical Coordination and Integration',3),
+               ('Neural Control and Coordination',17),('Chemical Coordination and Integration',3),
                ('Breathing and Exchange of Gases',3),
                ('Transport in Plants',6),('Mineral Nutrition',6),
                ('Sexual Reproduction in Flowering Plants',3),('Principles of Inheritance and Variation',2),('Cell: The Unit of Life',5)):

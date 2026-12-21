@@ -276,5 +276,5 @@ assert sorted([q['no'] for q in bank['questions']] + list(all_holds)) == list(ra
 
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
 assert index['files'].count(name) == 1
-assert index['chapterCounts']['Biology|Excretory Products and their Elimination'] == 376
+assert index['chapterCounts']['Biology|Excretory Products and their Elimination'] == 383
 print('PASS Volume 1 Excretion Q1–Q257: 211 scored, 46 numbered holds; production unverified')

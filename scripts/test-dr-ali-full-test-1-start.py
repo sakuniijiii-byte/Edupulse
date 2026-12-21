@@ -64,7 +64,7 @@ for pg, digest in [('571', d['source_page_render_sha256']['571']),
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
 for filename in d['bank_files']:
     assert index['files'].count(filename) == 1
-assert index['chapterCounts']['Biology|Digestion and Absorption'] == 236
+assert index['chapterCounts']['Biology|Digestion and Absorption'] == 242
 assert index['chapterCounts']['Biology|Biomolecules'] == 422
 assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5590
 assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 665
@@ -233,7 +233,7 @@ for pg,digest in last['source_page_render_sha256'].items():
     if image.exists():assert sha(image.read_bytes())==digest
 holds=[int(n) for batch in (d,second,third,last) for n in batch['numbered_holds']]
 assert len(holds)==21 and sorted(list(cards)+list(second_cards)+list(third_cards)+list(last_cards)+holds)==list(range(1,91))
-expected_counts={'Digestion and Absorption':236,'Diversity in the Living World':5590,'Morphology and Anatomy of Flowering Plants':665,'Mineral Nutrition':167,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':422,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':339,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':219}
+expected_counts={'Digestion and Absorption':242,'Diversity in the Living World':5590,'Morphology and Anatomy of Flowering Plants':665,'Mineral Nutrition':167,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':422,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':339,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':219}
 for chapter,count in expected_counts.items():
     assert index['chapterCounts']['Biology|'+chapter]==count
 print('PASS Volume 1 XI Full Syllabus Test I Q1–Q90: 69 routed scored, 21 numbered holds; production unverified')

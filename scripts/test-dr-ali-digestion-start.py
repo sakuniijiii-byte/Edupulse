@@ -96,7 +96,7 @@ if image.exists():assert sha(image.read_bytes())=='c7309abd7429226027f424817fd70
 assert len(bank['questions'])==224 and len(held_all)==27
 assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,252))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==236
+assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==242
 for app in ('index.html','Js/core.js'):
     text=(R/app).read_text()
     assert "'Plant Growth and Development','Digestion and Absorption','Breathing and Exchange of Gases'" in text

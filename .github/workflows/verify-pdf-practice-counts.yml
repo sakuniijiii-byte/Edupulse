@@ -740,6 +740,12 @@ on:
       - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
       - review-data/biology-full-test-3-dr-ali-v1-q27-40.json
       - review-data/biology-full-test-3-dr-ali-v1-q41-53.json
+      - review-data/biology-full-test-3-dr-ali-v1-q54-90.json
+      - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-digestion-and-absorption-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-neural-control-and-coordination-dr-ali-v1-full-test3-q54-90.json
       - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q27-40.json
       - data/biology-biomolecules-dr-ali-v1-full-test3-q27-40.json
       - data/biology-cell-cycle-and-cell-division-dr-ali-v1-full-test3-q27-40.json
@@ -2241,6 +2247,12 @@ on:
       - review-data/biology-full-test-3-dr-ali-v1-q17-26.json
       - review-data/biology-full-test-3-dr-ali-v1-q27-40.json
       - review-data/biology-full-test-3-dr-ali-v1-q41-53.json
+      - review-data/biology-full-test-3-dr-ali-v1-q54-90.json
+      - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-digestion-and-absorption-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-excretory-products-and-their-elimination-dr-ali-v1-full-test3-q54-90.json
+      - data/biology-neural-control-and-coordination-dr-ali-v1-full-test3-q54-90.json
       - data/biology-structural-organisation-in-animals-dr-ali-v1-full-test3-q27-40.json
       - data/biology-biomolecules-dr-ali-v1-full-test3-q27-40.json
       - data/biology-cell-cycle-and-cell-division-dr-ali-v1-full-test3-q27-40.json
@@ -3444,7 +3456,7 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-1-start.py
       - name: Guard Dr. Ali XI Test II Q1–Q90, numeric key and holds
         run: python3 scripts/test-dr-ali-full-test-2-start.py
-      - name: Guard Dr. Ali XI Test III Q1–Q53, alphabetical key and holds
+      - name: Guard Dr. Ali XI Test III Q1–Q90, alphabetical key and holds
         run: python3 scripts/test-dr-ali-full-test-3-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

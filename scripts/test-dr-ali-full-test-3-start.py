@@ -25,7 +25,7 @@ assert sha(canon(d['numbered_holds']))=='c9e209589ebde0eda6ee68e3268bbc371ea664a
 assert d['figures']=={} and d['numbered_holds']['16']['reason']
 assert b['sourceId']=='dr-ali' and b['exercise']=='full-test-3' and b['subject']=='Biology'
 assert b['chapter']=='Diversity in the Living World'
-assert b['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
+assert b['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q90; 15 holds excluded'
 assert d['bank_files']=={name:sha(canon(b['questions']))}
 assert [q['no'] for q in b['questions']]==list(range(1,16))
 assert [r['printed_question'] for r in d['published']]==list(range(1,16))
@@ -64,7 +64,7 @@ second_cards={}
 for fn,digest in second['bank_files'].items():
     bank=json.loads((R/'data'/fn).read_text())
     assert bank['sourceId']=='dr-ali' and bank['exercise']=='full-test-3' and bank['sourcePdf']==d['source_pdf']
-    assert bank['subject']=='Biology' and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
+    assert bank['subject']=='Biology' and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q90; 15 holds excluded'
     assert sha(canon(bank['questions']))==digest and idx['files'].count(fn)==1
     for q in bank['questions']:
         assert q['no'] not in second_cards and q['c']==q['topic']==bank['chapter']
@@ -111,7 +111,7 @@ for batch,span,keys,pages,expected_holds,hold_digest in (
     for filename,digest in ledger['bank_files'].items():
         bank=json.loads((R/'data'/filename).read_text())
         assert bank['sourceId']=='dr-ali' and bank['exercise']=='full-test-3' and bank['subject']=='Biology'
-        assert bank['sourcePdf']==d['source_pdf'] and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q53; 8 holds excluded'
+        assert bank['sourcePdf']==d['source_pdf'] and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q90; 15 holds excluded'
         assert idx['files'].count(filename)==1
         subset=[q for q in bank['questions'] if span[0]<=q['no']<=span[1]]
         assert sha(canon(subset))==digest
@@ -142,4 +142,61 @@ assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
 assert idx['chapterCounts']['Biology|Transport in Plants']==219
 assert idx['chapterCounts']['Biology|Mineral Nutrition']==167
 assert idx['chapterCounts']['Biology|Photosynthesis in Plants']==407
-print('PASS Volume 1 XI Test III Q1–Q53: 45 routed scored, 8 explicitly held; Q54–Q90 unreviewed')
+print('PASS Volume 1 XI Test III Q1–Q53: 45 routed scored, 8 explicitly held; last ledger checked separately')
+
+last=json.loads((R/'review-data/biology-full-test-3-dr-ali-v1-q54-90.json').read_text())
+reviewed.append(last)
+assert last['status']=='COMPLETE TEST-NUMBERING DISPOSITION / PRODUCTION UNVERIFIED'
+for field in ('source_pdf','source_sha256','source_render_manifest_git_blob','section',
+              'printed_key_pdf_page','printed_key_render_sha256'):
+    assert last[field]==d[field]
+assert last['source_question_span']==[54,90] and last['source_pdf_pages']==[593,594,595,596]
+assert last['source_page_render_sha256']=={
+    '593':'27f7e0ec23fa2efa8259da8f83e1754c9d2e2777f4ba7695cb62233683e55c12',
+    '594':'81cdedb0636e1ac3475ae908ad32bc972ccbc6761dc4e8626670ea8d3afd1cdc',
+    '595':'8893c6c3bcfe0c9bbdaeca74f3a2c84aa636bd12c2685ef1f93b176959b1d02d',
+    '596':'e395046f11b2c21b9e882c328de56a5e218b0ff5915e4557610292ab11fbace5'}
+last_keys='acacdaccaccddcaaccaadaccbaabbcadbdbda'
+assert last['verified_printed_keys']=={str(n):last_keys[n-54] for n in range(54,91)}
+assert set(last['numbered_holds'])=={'54','69','71','76','84','85','86'}
+assert sha(canon(last['numbered_holds']))=='865827ad2d09620b20d110162cf0963b9edc6ab1c7a689a9a58da42afef22fd8'
+assert last['figures']=={}
+for n,h in last['numbered_holds'].items():
+    assert h['printed_key']==last_keys[int(n)-54] and h['reason'] and set(h['source_pdf_pages'])<=set(last['source_pdf_pages'])
+for pg,digest in last['source_page_render_sha256'].items():
+    image=R/f'source-pdfs/dr-ali-review/volume-1-review-587-597/pdf-page-{int(pg):04}.jpg'
+    if image.exists():assert sha(image.read_bytes())==digest
+last_cards={}
+for filename,digest in last['bank_files'].items():
+    bank=json.loads((R/'data'/filename).read_text())
+    assert bank['sourceId']=='dr-ali' and bank['exercise']=='full-test-3' and bank['subject']=='Biology'
+    assert bank['sourcePdf']==d['source_pdf'] and bank['exerciseLabel']=='Volume 1 · XI Full Syllabus Test III · source-reviewed Q1–Q90; 15 holds excluded'
+    assert idx['files'].count(filename)==1
+    subset=[q for q in bank['questions'] if 54<=q['no']<=90]
+    assert sha(canon(subset))==digest
+    for q in subset:
+        assert q['no'] not in all_scored and q['no'] not in last_cards and q['c']==q['topic']==bank['chapter']
+        last_cards[q['no']]=(filename,q)
+assert sorted(last_cards)==[r['printed_question'] for r in last['published']]
+for row in last['published']:
+    n=row['printed_question'];filename,q=last_cards[n]
+    assert row['bank_file']==filename and row['chapter']==q['c']
+    assert q['id']==q['qKey']==row['id']==f'v1-full-test3-q{n:03d}'
+    assert q['a']==ord(row['printed_key'])-96==ord(last_keys[n-54])-96 and q['acceptedCorrect']==[q['a']-1]
+    assert q['source']=='dr-ali' and q['section']=='full-test-3' and q['lockOrder'] is True
+    assert q['sourcePage']==row['pdf_page'] and q['sourcePages']==row['pdf_pages']
+    assert set(q['sourcePages'])<=set(last['source_pdf_pages']) and q['sourcePage'] in q['sourcePages']
+    assert q['sourcePdf']==d['source_pdf'] and q['img']==row['figure_refs']==[]
+    assert q['optionImages']==[[],[],[],[]] and len(q['o'])==4 and q['s']
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+all_scored.update((n,q) for n,(_,q) in last_cards.items())
+all_held={int(n) for ledger in reviewed for n in ledger['numbered_holds']}
+assert len(all_scored)==75 and len(all_held)==15 and not (all_scored.keys() & all_held)
+assert sorted(all_scored.keys() | all_held)==list(range(1,91))
+assert idx['chapterCounts']['Biology|Respiration in Plants']==272
+assert idx['chapterCounts']['Biology|Plant Growth and Development']==285
+assert idx['chapterCounts']['Biology|Digestion and Absorption']==242
+assert idx['chapterCounts']['Biology|Excretory Products and their Elimination']==383
+assert idx['chapterCounts']['Biology|Neural Control and Coordination']==327
+print('PASS Volume 1 XI Test III Q1–Q90: 75 routed scored, 15 held; whole-PDF production still unverified')
