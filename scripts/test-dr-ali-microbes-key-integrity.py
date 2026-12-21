@@ -97,8 +97,47 @@ for n,xyxy,digest in [(11,[300,275,2250,1085],'d3828ee2196736d7cd53142140d0cadf7
         b=subprocess.check_output(['convert',str(R/'images'/ref),'-depth','8','gray:-'])
         assert a==b
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['chapterCounts']['Biology|Microbes in Human Welfare']==128
-assert index['files'].count(name)==1
-assert len(set(range(1,110))-set(independent))==83
+# Continuation independently disposes every number Q36–Q109, while the
+# Q1–Q35 batch above remains bit-for-bit pinned and the copied grid stays held.
+rest=json.loads((R/'review-data/biology-microbes-dr-ali-v2-independent-key-q36-109.json').read_text())
+rest_name='biology-microbes-in-human-welfare-dr-ali-ex1b.json'
+more=json.loads((R/'data'/rest_name).read_text())
+assert rest['source_pdf']==source and rest['source_sha256']==source_hash
+assert rest['source_question_span']==[36,109] and rest['source_pdf_pages']==list(range(221,230))
+assert rest['source_page_render_sha256']=={str(p):pagehash[p] for p in range(221,230)}
+assert rest['copied_grid_audit']==new['copied_grid_audit'] and rest['copied_grid_used_for_scoring'] is False
+assert rest['bank_file']==rest_name and rest['status']=='COMPLETE NUMBERING / PARTIAL INDEPENDENT SCIENTIFIC ANSWER KEY / COPIED GRID IGNORED / PRODUCTION UNVERIFIED'
+assert (more['sourceId'],more['sourcePdf'],more['chapter'],more['subject'],more['exercise'])==('dr-ali',source,'Microbes in Human Welfare','Biology','ex1b')
+assert more['exerciseLabel']=='Volume 2 · Chapter 10 · independently keyed Q36–Q109 (scientific holds excluded; copied printed grid ignored)'
+rest_keys={37:4,40:1,41:1,43:4,44:4,48:2,49:4,52:4,53:4,55:3,57:4,58:2,59:4,60:3,61:4,62:2,63:3,64:2,66:2,67:3,68:2,70:3,71:2,75:1,76:2,78:4,79:1,80:4,81:1,82:3,83:2,84:1,85:4,86:2,87:2,88:3,89:4,90:3,91:2,92:2,93:3,95:2,97:3,103:3,104:3,105:1,107:4,109:4}
+rest_holds={36,38,39,42,45,46,47,50,51,54,56,65,69,72,73,74,77,94,96,98,99,100,101,102,106,108}
+assert set(rest_keys)|rest_holds==set(range(36,110)) and not set(rest_keys)&rest_holds
+assert len(more['questions'])==48 and [q['no'] for q in more['questions']]==sorted(rest_keys)
+assert set(map(int,rest['independently_keyed']))==set(rest_keys)
+assert set(map(int,rest['numbered_holds']))==rest_holds
+assert sha(canon(rest['numbered_holds']))=='af5da34bcd17224cbf0c8559fcea066b98a6542de8a5fa7d462820770e923040'
+assert rest['batch_questions_sha256']==sha(canon(more['questions']))=='3ed29606be6a1b1d83bcfa6ceb69e0f38d939b68b24993458c353871671fd867'
+for q in more['questions']:
+    n=q['no'];row=rest['independently_keyed'][str(n)]
+    pg=audit['numbered_holds'][str(n)]['source_page']
+    pages={40:[221,222],57:[224,225],102:[228,229]}.get(n,[pg])
+    assert q['id']==q['qKey']==f'microbes-dr-ali-v2-q{n:03}'
+    assert q['a']==row['answer']==rest_keys[n] and q['acceptedCorrect']==[q['a']-1]
+    assert q['sourcePage']==pg and q['sourcePages']==row['source_pdf_pages']==pages
+    assert q['source']=='dr-ali' and q['section']=='ex1b' and q['sourcePdf']==source
+    assert q['c']==q['topic']=='Microbes in Human Welfare' and q['lockOrder'] is True
+    assert q['img']==[] and q['optionImages']==[[],[],[],[]]
+    assert q['q'] and q['s']==row['reason'] and len(q['o'])==4 and len(set(q['o']))==4
+    assert sha(q['q'].encode())==row['stem_sha256']
+    assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
+    assert sha(canon(q))==row['question_sha256'] and 'copied p.229 grid NOT used' in q['note']
+for n in rest_holds:
+    h=rest['numbered_holds'][str(n)]
+    assert h['answer'] is None and h['reason'] and h['source_pdf_pages']==[audit['numbered_holds'][str(n)]['source_page']]
+assert len({q['id'] for q in bank['questions']+more['questions']})==74
+assert set(range(1,110))=={q['no'] for q in bank['questions']+more['questions']}|held|rest_holds
+assert index['chapterCounts']['Biology|Microbes in Human Welfare']==176
+assert index['files'].count(name)==index['files'].count(rest_name)==1
+assert len(set(range(1,110))-(set(independent)|set(rest_keys)))==35
 assert 72 not in independent and audit['numbered_holds']['72']['source_status']=='missing'
-print('PASS Dr. Ali Microbes Q1–Q35: 26 independently scientifically keyed cards, nine adjudicated holds; 74 later numbers still copied-grid holds, including absent Q72; no printed grid used for scoring')
+print('PASS Dr. Ali Microbes Q1–Q109: 74 independently scientifically keyed cards, 35 explicit holds including absent Q72; copied p.229 grid never used for scoring')

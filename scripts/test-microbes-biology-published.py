@@ -23,7 +23,7 @@ def main(base=None):
     index=json.loads((DATA/'practice-bank-index.json').read_text())
     assert source['local_published'] and not source['production_verified']
     assert manifest['chapter_counts']=={'Biology|Microbes in Human Welfare':102}
-    assert index['chapterCounts']['Biology|Microbes in Human Welfare']==128
+    assert index['chapterCounts']['Biology|Microbes in Human Welfare']==176
     assert manifest['source_sha256']==source['source_sha256'] and manifest['source_pdf']==source['source_pdf']
     assert manifest['total_questions']==source['question_count']==102
     assert source['independently_read_printed_key_cells']==manifest['printed_key_cells_independently_read']==102
