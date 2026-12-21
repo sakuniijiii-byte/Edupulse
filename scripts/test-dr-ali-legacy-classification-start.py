@@ -21,7 +21,7 @@ assert d['source_page_render_sha256']=={
 assert d['printed_key_pdf_page']==41 and d['printed_key_render_sha256']=='b1376a592527a811fd3f920dc985ab52cfbf62bc5ef714d7968298af4f7ccbac'
 keys='adcbadccdbccbcaddabcbaacdaacb'
 assert d['verified_printed_keys']=={str(n):keys[n-1] for n in range(1,30)}
-assert len(b['qs'])==b['meta']['total']==675
+assert len(b['qs'])==b['meta']['total']==673
 assert set(d['numbered_holds'])=={'1','15','21'}
 assert sha(canon(d['numbered_holds']))=='ba56d48021c6178210fb1553a46773fc3f61d395c53476f368eba4db6db4f26c'
 assert all(h['printed_key']==keys[int(n)-1] and h['reason'] and h['source_pdf_pages'] for n,h in d['numbered_holds'].items())
@@ -44,7 +44,7 @@ for pg,digest in d['source_page_render_sha256'].items():
 image=R/'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-0041.jpg'
 if image.exists():assert sha(image.read_bytes())==d['printed_key_render_sha256']
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q29: 26 source-checked, 3 withdrawn/held; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q30-39.json').read_text())
@@ -67,7 +67,7 @@ for q,row in zip(second_cards,second['approved']):
     assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards]+[1,15,21])==list(range(1,40))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q39: 36 source-checked, 3 withdrawn/held; next ledger checked separately')
 
 third=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q40-55.json').read_text())
@@ -104,7 +104,7 @@ for q,row in zip(third_cards,third['approved']):
     assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards]+[1,15,21,51])==list(range(1,56))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q55: 51 source-checked, 4 numbered holds; next ledger checked separately')
 
 fourth=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q56-68.json').read_text())
@@ -139,7 +139,7 @@ for q,row in zip(fourth_cards,fourth['approved']):
     assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards]+[1,15,21,51,58,67])==list(range(1,69))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q68: 62 source-checked, 6 numbered holds; next ledger checked separately')
 
 fifth=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q69-87.json').read_text())
@@ -174,7 +174,7 @@ for q,row in zip(fifth_cards,fifth['approved']):
     assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards]+[1,15,21,51,58,67,77,85])==list(range(1,88))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q87: 79 source-checked, 8 numbered holds; next ledger checked separately')
 
 for n in (5,29):
@@ -220,7 +220,7 @@ assert q['img']=='diversity-in-the-living-world-dr-ali-ex1-q254.png' and q['need
 assert row['figure_sha256']=='18c21008a902a630ef6c25bebc550f24a52ced22018ff2dec93eb969c9ef9a34'
 assert sha((R/'images'/q['img']).read_bytes())==row['figure_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards]+[1,15,21,51,58,67,77,85,91])==list(range(1,111))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q110: 101 source-checked, 9 numbered holds; next ledger checked separately')
 
 seventh=json.loads((R/'review-data/biology-legacy-classification-dr-ali-v1-q111-121.json').read_text())
@@ -246,7 +246,7 @@ for q,row in zip(seventh_cards,seventh['approved']):
     assert len(q['o'])==4 and sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+seventh_cards]+[1,15,21,51,58,67,77,85,91,112,120])==list(range(1,122))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q121: 110 source-checked, 11 numbered holds; next ledger checked separately')
 
 
@@ -283,7 +283,7 @@ for pg,digest in eighth['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-18-33/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+seventh_cards+eighth_cards]+[1,15,21,51,58,67,77,85,91,112,120])==list(range(1,147))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q146: 135 source-checked, 11 numbered holds; next ledger checked separately')
 
 
@@ -321,7 +321,7 @@ for pg,digest in ninth['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-18-33/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+seventh_cards+eighth_cards+ninth_cards]+[1,15,21,51,58,67,77,85,91,112,120,156,157,164,167,175])==list(range(1,181))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q180: 164 source-checked, 16 numbered holds; next ledger checked separately')
 
 
@@ -357,7 +357,7 @@ for pg,digest in tenth['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-18-33/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+seventh_cards+eighth_cards+ninth_cards+tenth_cards]+[1,15,21,51,58,67,77,85,91,112,120,156,157,164,167,175,204])==list(range(1,209))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q208: 191 source-checked, 17 numbered holds; next ledger checked separately')
 
 
@@ -393,7 +393,7 @@ for pg,digest in eleventh['source_page_render_sha256'].items():
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-34-49/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 assert sorted([int(q['id'][2:]) for q in cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+seventh_cards+eighth_cards+ninth_cards+tenth_cards+eleventh_cards]+[1,15,21,51,58,67,77,85,91,112,120,156,157,164,167,175,204,212,230,231,235])==list(range(1,236))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS legacy Biological Classification Q1–Q235: 214 source-checked, 21 numbered holds; Plant Kingdom unaudited')
 
 
@@ -440,5 +440,5 @@ all_cards=cards+second_cards+third_cards+fourth_cards+fifth_cards+sixth_cards+se
 all_holds=set().union(*(set(v['numbered_holds']) for v in (d,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,twelfth)))
 assert len(all_cards)==246 and len(all_holds)==27
 assert sorted([int(q['id'][2:]) for q in all_cards]+list(map(int,all_holds)))==list(range(1,274))
-assert idx['chapterCounts']['Biology|Diversity in the Living World']==5551
+assert idx['chapterCounts']['Biology|Diversity in the Living World']==5549
 print('PASS complete legacy Biological Classification Q1–Q273: 246 source-checked, 27 numbered holds; Plant Kingdom unaudited')
