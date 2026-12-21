@@ -97,6 +97,9 @@ def main():
  # Body Fluids joins existing Allen cards after the frozen Physics snapshot.
  historical['files'].remove('biology-body-fluids-and-circulation-dr-ali-ex1b.json')
  historical['chapterCounts']['Biology|Body Fluids and Circulation']-=216
+ # First source-verified Excretion batch postdates the frozen Physics snapshot.
+ historical['files'].remove('biology-excretory-products-and-their-elimination-dr-ali-ex1b.json')
+ historical['chapterCounts']['Biology|Excretory Products and their Elimination']-=28
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
