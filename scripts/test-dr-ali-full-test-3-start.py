@@ -198,7 +198,7 @@ assert idx['chapterCounts']['Biology|Respiration in Plants']==272
 assert idx['chapterCounts']['Biology|Plant Growth and Development']==285
 assert idx['chapterCounts']['Biology|Digestion and Absorption']==242
 assert idx['chapterCounts']['Biology|Excretory Products and their Elimination']==383
-assert idx['chapterCounts']['Biology|Neural Control and Coordination']==327
+assert idx['chapterCounts']['Biology|Neural Control and Coordination']==333
 print('PASS Volume 1 XI Test III Q1–Q90: 75 routed scored, 15 held; whole-PDF production still unverified')
 
 # Final-page source/key recheck, including Q80's page-turn options.
