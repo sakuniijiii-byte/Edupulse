@@ -1,6 +1,6 @@
 # Dr. Ali Volume 1 — Animal Kingdom source review (draft)
 
-**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 190 published cards (including original figures for Q16, Q57, Q68, Q76 and Q81), with 85 numbered holds still unresolved.** One hundred and ninety source-checked Practice cards, **85 numbered holds**, no pending screening candidates (`190 + 85 = 275`). Skip the first three Volume 1 chapters already in the app. This release does not modify the existing 722-card Dr. Ali Diversity bank or the existing ALLEN Animal Kingdom banks.
+**Status: all Q1–Q275 source cells disposed; PDF pp.69–96 reviewed for 192 published cards (including original figures for Q16, Q29, Q39, Q57, Q68, Q76 and Q81), with 83 numbered holds still unresolved.** One hundred and ninety-two source-checked Practice cards, **83 numbered holds**, no pending screening candidates (`192 + 83 = 275`). Skip the first three Volume 1 chapters already in the app. This Animal Kingdom update does not change the separately reviewed first-three-chapters Diversity bank or the existing ALLEN Animal Kingdom banks.
 
 ## Source and boundaries
 
@@ -72,7 +72,11 @@ The rendered PDF p.76 (printed p.75) and Q76/Q81 cells of the printed key on PDF
 - **Q76 (key b):** A points to the dorsal nerve cord, B to the notochord, C to the pharyngeal gill slits and D to the post-anal part. The intact A–D anatomy crop `images/animal-kingdom-dr-ali-ex1-q76.png` has SHA-256 `4d8d9f1f4da859f7237c5a0478e0a1c78a7d6b9802168b0181ec6f3edc449fb9`; source/key page hashes, exact coordinates and ordered-option digests are in `review-data/biology-animal-kingdom-dr-ali-q76-figure-resolution.json`.
 - **Q81 (key a):** the source figure and genus captions identify A *Petromyzon* as Cyclostomata, B *Scoliodon* and C *Pristis* as Chondrichthyes. The crop `images/animal-kingdom-dr-ali-ex1-q81.png` has SHA-256 `42f1d4d21a0e725bd0546f742deb6ca537e9f58359948343e133a2d3ce8660b5`; the full captions, source stem and three drawings remain together. Its exact ordered alternatives, page/key hashes and crop coordinates are pinned in `review-data/biology-animal-kingdom-dr-ali-q81-figure-resolution.json`.
 
-The earlier Q75–Q88 batch remains historically unchanged; these are separate, later resolutions. **Current chapter disposition: 190 published + 85 held = 275**. Other holds remain unresolved and production deployment is unverified.
+The earlier Q75–Q88 batch remains historically unchanged; these are separate, later resolutions. **At that stage: 190 published + 85 held = 275**. Cross-page Q29 and Q39 were resolved later (below); production deployment is unverified.
+
+## Cross-page figure-hold resolutions — Q29 and Q39
+
+PDF p.71 Q29 figures A–D (A *Aurelia*, B *Adamsia*, C cnidoblast, D *Pleurobrachia*) and the complete ordered matching table on p.72 support printed **b**. PDF p.72 Q39 figures A–F (tapeworm, liver fluke, curved-tailed male roundworm, female roundworm, *Nereis*, *Hirudinaria*) and the p.73 matching options support printed **d**. Crops `images/animal-kingdom-dr-ali-ex1-q29.png` and `images/animal-kingdom-dr-ali-ex1-q39.png` preserve the labeled figures without AI redrawing; the ordered table choices are rendered as text. Supplemental figure-resolution ledgers pin both PDF page hashes, the p.97 printed key, crop coordinates, exact stem and ordered choices, and card/figure digests. The original batch ledgers remain historical. **Current disposition: 192 scored + 83 held = 275; no production publication claim.**
 
 ## Incremental page-75 publication — Q64–Q74 only
 
@@ -147,9 +151,7 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 | Q12 (PDF 70; key b; **new deep-review hold**) | Unqualified claim that choanocytes line both spongocoel and canals ignores different asconoid, syconoid and leuconoid canal structures. |
 | Q18 (PDF 70–71; key c; **new deep-review hold**) | Hypostome (a) is not a universal cnidarian structure; “cellular level” (c) is also wrong. A single-answer “not characteristic” stem is ambiguous. |
 | Q23 (PDF 71; key d; **new deep-review hold**) | Obelia and Aurelia both have polyp/medusa alternation; a single-answer metagenesis key selecting only Obelia is questionable. |
-| Q29 (PDF 71–72; key b) | Four labeled figures and their matching options occupy different pages; preserve both. |
 | Q33 (PDF 72; key d; **new deep-review hold**) | The “all” key includes many larval stages as a general flatworm trait, although free-living planarians do not typically have parasitic larval stages. |
-| Q39 (PDF 72–73; key d) | Six figure labels A–F and the four matching options are split across pages. |
 | Q43 (PDF 73; key d) | Choice (a) actually prints “closed circular system,” not *circulatory* system; do not silently correct a choice in an “all” answer. |
 | Q46 (PDF 73; key a) | In the figure-matching choices, (a) calls D “Pila” and (c) calls the same animal “Snail”; both are substantively correct. |
 | Q55 (PDF 74; key c; **new deep-review hold**) | Arthropod excretion is not universally via Malpighian tubules: crustaceans and other groups have different excretory organs. |
@@ -230,4 +232,4 @@ The rendered PDF pp.95–96 and Q259–Q275 printed-key cells on PDF p.97 were c
 
 ## Release gate and next work
 
-The first-pass source-page screening is complete; **Question-level resolution remains open for the 85 held cells.** The printed key was independently checked for Q1–Q28, Q30–Q38 and Q40–Q275; Q29 and Q39 remain figure-dependent holds whose key cells still need independent confirmation. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **190 source-reviewed cards + 85 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
+The first-pass source-page screening is complete; **Question-level resolution remains open for the 83 held cells.** The printed Q1–Q275 key is now independently checked, including the formerly held cross-page Q29 and Q39. The saved complete 275-cell transcription remains a draft outside these verified ranges. The chapter-wide disposition is now **192 source-reviewed cards + 83 held = 275**; this is *not* a full 275-card publication. Next, adjudicate scientific/key conflicts, produce source-faithful crops for image-dependent cells, resolve printed-label errors without silently rewriting source options, and document any still-excluded cells. Production deployment is unverified; do not claim that the partial local bank is live. OCR and extracted text are only drafts; never publish a question, option, diagram or key solely from them. **The prior EMW publisher and completed bulk extraction were not rerun.**
