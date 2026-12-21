@@ -627,6 +627,22 @@ on:
       - data/biology-plant-growth-and-development-dr-ali-ex1b.json
       - review-data/biology-plant-growth-dr-ali-v1-q1-23.json
       - review-data/biology-plant-growth-dr-ali-v1-q24-54.json
+      - review-data/biology-plant-growth-dr-ali-v1-q55-84.json
+      - review-data/biology-plant-growth-dr-ali-v1-q85-102.json
+      - review-data/biology-plant-growth-dr-ali-v1-q103-110.json
+      - review-data/biology-plant-growth-dr-ali-v1-q111-130.json
+      - review-data/biology-plant-growth-dr-ali-v1-q131-149.json
+      - review-data/biology-plant-growth-dr-ali-v1-q150-168.json
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q112-light-bars.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q113-night-clocks.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q121-phototropism.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q103-photoperiod.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q104-coleoptiles.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q106-apical.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q107-sigmoid.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q108-germination.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q109-growth-types.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q110-linear.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
       - scripts/test-dr-ali-plant-growth-start.py
@@ -1983,6 +1999,22 @@ on:
       - data/biology-plant-growth-and-development-dr-ali-ex1b.json
       - review-data/biology-plant-growth-dr-ali-v1-q1-23.json
       - review-data/biology-plant-growth-dr-ali-v1-q24-54.json
+      - review-data/biology-plant-growth-dr-ali-v1-q55-84.json
+      - review-data/biology-plant-growth-dr-ali-v1-q85-102.json
+      - review-data/biology-plant-growth-dr-ali-v1-q103-110.json
+      - review-data/biology-plant-growth-dr-ali-v1-q111-130.json
+      - review-data/biology-plant-growth-dr-ali-v1-q131-149.json
+      - review-data/biology-plant-growth-dr-ali-v1-q150-168.json
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q112-light-bars.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q113-night-clocks.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q121-phototropism.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q103-photoperiod.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q104-coleoptiles.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q106-apical.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q107-sigmoid.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q108-germination.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q109-growth-types.png
+      - images/pdf-figures/biology-plant-growth-dr-ali-v1-q110-linear.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
       - scripts/test-dr-ali-plant-growth-start.py
@@ -3134,7 +3166,7 @@ jobs:
         run: python3 scripts/test-dr-ali-photosynthesis-start.py
       - name: "Guard Dr. Ali Volume 1 Respiration Q1–Q192 and forty-seven holds"
         run: python3 scripts/test-dr-ali-respiration-start.py
-      - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q54 and seven holds"
+      - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q168 and eleven holds"
         run: python3 scripts/test-dr-ali-plant-growth-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
