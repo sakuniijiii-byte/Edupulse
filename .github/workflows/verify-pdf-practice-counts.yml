@@ -653,6 +653,8 @@ on:
       - review-data/biology-digestion-dr-ali-v1-q68-97.json
       - review-data/biology-digestion-dr-ali-v1-q98-120.json
       - review-data/biology-digestion-dr-ali-v1-q121-140.json
+      - review-data/biology-digestion-dr-ali-v1-q141-173.json
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q173-malnutrition-statements.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q140-digestive-system.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q110-carbohydrate-pathways.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q30-gut-wall.png
@@ -2038,6 +2040,8 @@ on:
       - review-data/biology-digestion-dr-ali-v1-q68-97.json
       - review-data/biology-digestion-dr-ali-v1-q98-120.json
       - review-data/biology-digestion-dr-ali-v1-q121-140.json
+      - review-data/biology-digestion-dr-ali-v1-q141-173.json
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q173-malnutrition-statements.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q140-digestive-system.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q110-carbohydrate-pathways.png
       - images/pdf-figures/biology-digestion-dr-ali-v1-q30-gut-wall.png
@@ -3194,7 +3198,7 @@ jobs:
         run: python3 scripts/test-dr-ali-respiration-start.py
       - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q168 and eleven holds"
         run: python3 scripts/test-dr-ali-plant-growth-start.py
-      - name: Guard Dr. Ali Volume 1 Digestion Q1–Q140 and four holds
+      - name: Guard Dr. Ali Volume 1 Digestion Q1–Q173 and seven holds
         run: python3 scripts/test-dr-ali-digestion-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard individually reviewed Dr. Ali Digestion Q1–Q140 with numbered holds."""
+"""Guard individually reviewed Dr. Ali Digestion Q1–Q173 with numbered holds."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ chapter='Digestion and Absorption'
 source='DR-ALI-OBJECTIVE-BIOLOGY-VOL-1.pdf'
 bank=json.loads((R/'data'/name).read_text())
 assert (bank['sourceId'],bank['sourcePdf'],bank['chapter'],bank['subject'])==('dr-ali',source,chapter,'Biology')
-assert bank['exerciseLabel']=='Volume 1 · Chapter 16 · partial source-reviewed (Q1–Q140; four holds excluded)'
+assert bank['exerciseLabel']=='Volume 1 · Chapter 16 · partial source-reviewed (Q1–Q173; seven holds excluded)'
 refs={'402-417':'0b66acd93ba42c371b2af69fcca1f7a3838486e5','418-425':'a1ddd7bf185bb9a00723692697529aaa7513458c'}
 batches=[
  ('q1-29',1,29,{1:'d',2:'c',3:'d',4:'c',5:'c',6:'c',7:'d',8:'a',9:'d',10:'d',11:'c',12:'b',13:'b',14:'a',15:'b',16:'b',17:'a',18:'a',19:'c',20:'d',21:'c',22:'b',23:'a',24:'c',25:'c',26:'a',27:'a',28:'c',29:'d'},
@@ -37,6 +37,10 @@ batches=[
   set(),'f83074d38bd87d1dfe7ebd730148431bc6280456f395539408d777ccd8992cc3','44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a',
   {412:'b096ec5fa561b0e6910b718f2ad62f5e01f8126d2a677bd3eefc17354b4585bd',413:'d966b81059fa519232107f0e20781353f0ed4eee4dfd1255f7c23bf1ffd4252e',414:'6dbd59a29fc0be89dcce97ac81b42b9a71fe0411e106abdf3a753e53fb6d4ad8'},
   {'pdf-figures/biology-digestion-dr-ali-v1-q140-digestive-system.png':'523422e9f7f9b2f90f56b377e335b710cf8dcc9ec44de11a55efb2ceec81e98a'}),
+ ('q141-173',141,173,{141:'d',142:'c',143:'a',144:'b',145:'c',146:'b',147:'d',148:'d',149:'d',150:'b',151:'c',152:'d',153:'c',154:'b',155:'c',156:'d',157:'d',158:'b',159:'d',160:'b',161:'d',162:'c',163:'d',164:'b',165:'c',166:'a',167:'c',168:'d',169:'a',170:'a',171:'c',172:'b',173:'a'},
+  {142,168,170},'7818f491dc5f0a8cc2b62cb779a930d7f8f7006235dc715127a55ca9179246c7','374549201982517ceaf086d2d293dcc0d637d1b5545dca51ceda157cd5b5db88',
+  {415:'7fe3d278b80ee208211880c64a65f7dea46c7e97adccd7cb5e41dec55d17fd19',416:'eb3772b542a03d3ee234062997e0a0991a20e7a5bf5c3dc9cccfb667bfe10cb4'},
+  {'pdf-figures/biology-digestion-dr-ali-v1-q173-malnutrition-statements.png':'c2c83b5d03fb31941db8f856d9e67a6fc18cf3dc69e380906f53ee33d0cc3162'}),
 ]
 held_all=set()
 for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches:
@@ -76,11 +80,11 @@ for label,first,last,keys,held,batch_digest,hold_digest,pages,figures in batches
     held_all|=held
 image=R/'source-pdfs/dr-ali-review/volume-1-review-418-425/pdf-page-0425.jpg'
 if image.exists():assert sha(image.read_bytes())=='c7309abd7429226027f424817fd70134fb4f5ef603ab5ceb5910aaaf95fb59cf'
-assert len(bank['questions'])==136 and held_all=={28,67,83,90}
-assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,141))
+assert len(bank['questions'])==166 and held_all=={28,67,83,90,142,168,170}
+assert sorted({q['no'] for q in bank['questions']}|held_all)==list(range(1,174))
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==136
+assert name in index['files'] and index['chapterCounts']['Biology|Digestion and Absorption']==166
 for app in ('index.html','Js/core.js'):
     text=(R/app).read_text()
     assert "'Plant Growth and Development','Digestion and Absorption','Breathing and Exchange of Gases'" in text
-print('PASS Volume 1 Digestion Q1–Q140: 136 scored, four holds; Q141–Q251 unreviewed')
+print('PASS Volume 1 Digestion Q1–Q173: 166 scored, seven holds; Q174–Q251 unreviewed')
