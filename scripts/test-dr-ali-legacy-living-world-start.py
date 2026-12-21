@@ -17,7 +17,7 @@ assert d['source_page_render_sha256']=={'2':'16f8a6789e3e581d240b8105c890d8dbaa3
 assert d['printed_key_pdf_page']==17 and d['printed_key_render_sha256']=='8d521466febc1b7264c9d99d3f55f62e7dc06c2aff4ca0376ee02f35a866b138'
 keys='dabbccccbcd'
 assert d['verified_printed_keys']=={str(n):keys[n-1] for n in range(1,12)}
-assert len(b['qs'])==b['meta']['total']==691
+assert len(b['qs'])==b['meta']['total']==686
 assert set(d['numbered_holds'])=={'11'} and d['numbered_holds']['11']['printed_key']=='d'
 assert sha(canon(d['numbered_holds']))=='61b47f86eebda8164d5b9b04adf167c83e6c958d67e39a51661d3aa50296dee0'
 assert not any(q['id']=='lw11' for q in b['qs'])

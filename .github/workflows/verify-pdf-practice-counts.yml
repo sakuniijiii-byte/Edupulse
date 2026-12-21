@@ -756,6 +756,8 @@ on:
       - review-data/biology-legacy-classification-dr-ali-v1-q69-87.json
       - review-data/biology-legacy-classification-dr-ali-v1-q88-110.json
       - review-data/biology-legacy-classification-dr-ali-v1-q111-121.json
+      - review-data/biology-legacy-classification-dr-ali-v1-q122-146.json
+      - review-data/biology-legacy-classification-dr-ali-v1-q147-180.json
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
       - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
@@ -2279,6 +2281,8 @@ on:
       - review-data/biology-legacy-classification-dr-ali-v1-q69-87.json
       - review-data/biology-legacy-classification-dr-ali-v1-q88-110.json
       - review-data/biology-legacy-classification-dr-ali-v1-q111-121.json
+      - review-data/biology-legacy-classification-dr-ali-v1-q122-146.json
+      - review-data/biology-legacy-classification-dr-ali-v1-q147-180.json
       - scripts/test-dr-ali-legacy-living-world-start.py
       - data/biology-respiration-in-plants-dr-ali-v1-full-test3-q54-90.json
       - data/biology-plant-growth-and-development-dr-ali-v1-full-test3-q54-90.json
@@ -3492,7 +3496,7 @@ jobs:
         run: python3 scripts/test-dr-ali-full-test-3-start.py
       - name: Guard legacy Living World Q1–Q164 with twenty holds and three resolved figures
         run: python3 scripts/test-dr-ali-legacy-living-world-start.py
-      - name: Guard legacy Biological Classification Q1–Q121 with eleven holds and three source figures
+      - name: Guard legacy Biological Classification Q1–Q180 with sixteen holds and seven source figures
         run: python3 scripts/test-dr-ali-legacy-classification-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
