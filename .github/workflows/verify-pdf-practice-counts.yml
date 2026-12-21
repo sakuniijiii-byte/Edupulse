@@ -646,6 +646,19 @@ on:
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
       - scripts/test-dr-ali-plant-growth-start.py
+      - data/biology-digestion-and-absorption-dr-ali-ex1b.json
+      - review-data/biology-digestion-dr-ali-v1-q1-29.json
+      - review-data/biology-digestion-dr-ali-v1-q30-40.json
+      - review-data/biology-digestion-dr-ali-v1-q41-67.json
+      - review-data/biology-digestion-dr-ali-v1-q68-97.json
+      - review-data/biology-digestion-dr-ali-v1-q98-120.json
+      - review-data/biology-digestion-dr-ali-v1-q121-140.json
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q140-digestive-system.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q110-carbohydrate-pathways.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q30-gut-wall.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q40-villus.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q60-ducts.png
+      - scripts/test-dr-ali-digestion-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -2018,6 +2031,19 @@ on:
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q17-arithmetic-graphs.png
       - images/pdf-figures/biology-plant-growth-dr-ali-v1-q26-leaf-rates.png
       - scripts/test-dr-ali-plant-growth-start.py
+      - data/biology-digestion-and-absorption-dr-ali-ex1b.json
+      - review-data/biology-digestion-dr-ali-v1-q1-29.json
+      - review-data/biology-digestion-dr-ali-v1-q30-40.json
+      - review-data/biology-digestion-dr-ali-v1-q41-67.json
+      - review-data/biology-digestion-dr-ali-v1-q68-97.json
+      - review-data/biology-digestion-dr-ali-v1-q98-120.json
+      - review-data/biology-digestion-dr-ali-v1-q121-140.json
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q140-digestive-system.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q110-carbohydrate-pathways.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q30-gut-wall.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q40-villus.png
+      - images/pdf-figures/biology-digestion-dr-ali-v1-q60-ducts.png
+      - scripts/test-dr-ali-digestion-start.py
       - review-data/biology-cell-cycle-dr-ali-v1-q1-25.json
       - review-data/biology-cell-cycle-dr-ali-v1-q26-47.json
       - review-data/biology-cell-cycle-dr-ali-v1-q48-57.json
@@ -3168,6 +3194,8 @@ jobs:
         run: python3 scripts/test-dr-ali-respiration-start.py
       - name: "Guard Dr. Ali Volume 1 Plant Growth Q1–Q168 and eleven holds"
         run: python3 scripts/test-dr-ali-plant-growth-start.py
+      - name: Guard Dr. Ali Volume 1 Digestion Q1–Q140 and four holds
+        run: python3 scripts/test-dr-ali-digestion-start.py
       - name: Render source-reviewed EMW formulas with bundled KaTeX
         run: node scripts/test-emw-math.mjs
       - name: Guard standalone EMI attachment against duplicate publication

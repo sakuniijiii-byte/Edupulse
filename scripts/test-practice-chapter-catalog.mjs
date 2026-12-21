@@ -19,12 +19,13 @@ assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 136);
 assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'], 116);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 32);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 112);
-assert.equal(Object.keys(catalog.chapterCounts).length, 83);
+assert.equal(Object.keys(catalog.chapterCounts).length, 84);
 assert.equal(catalog.chapterCounts['Biology|Transport in Plants'], 213);
 assert.equal(catalog.chapterCounts['Biology|Mineral Nutrition'], 161);
 assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 401);
 assert.equal(catalog.chapterCounts['Biology|Respiration in Plants'], 267);
 assert.equal(catalog.chapterCounts['Biology|Plant Growth and Development'], 276);
+assert.equal(catalog.chapterCounts['Biology|Digestion and Absorption'], 136);
 assert.equal(catalog.chapterCounts['Biology|Morphology and Anatomy of Flowering Plants'], 637);
 assert.equal(catalog.chapterCounts['Biology|Structural Organisation in Animals'], 492);
 assert.equal(catalog.chapterCounts['Biology|Reproduction in Organisms'], 45);
@@ -116,4 +117,4 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 83 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 84 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
