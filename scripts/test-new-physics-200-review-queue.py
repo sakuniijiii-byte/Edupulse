@@ -112,11 +112,14 @@ def main():
               'biology-biomolecules-dr-ali-v1-full-test1-q1-15.json',
               'biology-diversity-in-the-living-world-dr-ali-v1-full-test1-q1-15.json',
               'biology-morphology-and-anatomy-of-flowering-plants-dr-ali-v1-full-test1-q1-15.json',
-              'biology-sexual-reproduction-in-flowering-plants-dr-ali-v1-full-test1-q16-30.json'):
+              'biology-sexual-reproduction-in-flowering-plants-dr-ali-v1-full-test1-q16-30.json',
+              'biology-mineral-nutrition-dr-ali-v1-full-test1-q31-52.json',
+              'biology-photosynthesis-in-plants-dr-ali-v1-full-test1-q31-52.json'):
   historical['files'].remove(file)
  # Digestion count was deleted above with its only pre-test source bank.
  for ch, n in (('Biomolecules',1),
-               ('Diversity in the Living World',13),('Morphology and Anatomy of Flowering Plants',5),
+               ('Diversity in the Living World',24),('Morphology and Anatomy of Flowering Plants',8),
+               ('Photosynthesis in Plants',1),
                ('Sexual Reproduction in Flowering Plants',2)):
   historical['chapterCounts']['Biology|'+ch]-=n
  assert len(historical['files'])==546
