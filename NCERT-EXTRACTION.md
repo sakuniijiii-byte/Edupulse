@@ -178,3 +178,8 @@ Narration extended (p36b): BC p.21 chunk 3 done; Plant Kingdom pp.27-28
 complete, p.29 chunk 1 done (5 clips; the rest of the batch was
 rate-limited and queued). 55 clips total. Remaining (15): BC p21-2,
 p22-1; PK p26-1/2, p29-2, pp.30, 32-36 (fig. pp.25/31 stay on TTS).
+
+Narration extended (p37b): Biological Classification narration now
+COMPLETE (pp.10-22, incl. Exercises p.22). Plant Kingdom pp.26-30 and
+32 complete, p.33 chunk 1 done. 65 clips total. Remaining (5):
+PK p33-2, p34-1, p35-1/2, p36-1 — one final batch.
