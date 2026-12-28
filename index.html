@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p35-library-bugfix-polish";</script>
+<script>window.EP_BUILD="2026-12-28.p36-overlays-nav-fix";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -20323,7 +20323,7 @@ html body #ai-chatbot-widget{transition:left .22s ease,top .22s ease}
 </style>
 <style id="ep-focus-tab-css">
 html body .bottom-nav{grid-template-columns:repeat(6,1fr)!important}
-html body .bottom-nav .bn-item span{font-size:10.5px}
+html body .bottom-nav .bn-item span{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .bottom-nav .bn-item{min-width:0;padding-left:2px;padding-right:2px}
 </style>
 <script id="ep-focus-tab-js">
@@ -25090,7 +25090,7 @@ var modal=document.getElementById('appModal');if(modal)new MutationObserver(enha
 })();
 </script>
 <style id="ep-p650-css">
-html body #bottom-nav{grid-template-columns:repeat(7,1fr)!important}
+html body #bottom-nav{grid-template-columns:repeat(8,1fr)!important}
 .bn-650{display:inline-grid;place-items:center;min-width:30px;height:20px;padding:0 4px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:-.02em;line-height:1;border:2px solid currentColor}
 .bn-item.active .bn-650{background:currentColor}.bn-item.active .bn-650 b{color:var(--card-bg,#fff)}
 #p650-frame{display:block;width:100%;border:0;border-radius:18px;background:transparent}
@@ -28187,8 +28187,8 @@ html.dark .ncl-stat.ok{color:#6ee7b7}
 }
 @media(prefers-reduced-motion:reduce){.ncl-bar i{transition:none}}
 
-.ncl-visual{margin:0;display:grid;gap:6px}
-.ncl-visual img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border-color,#e2e8f0);background:#fff}
+.ncl-visual{margin:0;display:grid;gap:6px;min-width:0;max-width:100%}
+.ncl-visual img{width:100%;height:auto;display:block;min-width:0;border-radius:14px;border:1px solid var(--border-color,#e2e8f0);background:#fff}
 .ncl-visual figcaption{font-size:11.5px;color:var(--text-muted,#64748b);display:flex;gap:10px;align-items:center;flex-wrap:wrap;line-height:1.5}
 .ncl-visual figcaption .ncl-btn{margin-left:auto;flex:none}
 #ncl-3d{position:fixed;inset:0;z-index:100001;background:rgba(2,6,23,.72);display:flex;align-items:stretch;justify-content:center;padding:14px}
@@ -28201,7 +28201,7 @@ html.dark .ncl-stat.ok{color:#6ee7b7}
 .ncl-3d-body{flex:1;min-height:320px;position:relative}
 .ncl-3d-body canvas{display:block}
 .ncl-3d-msg{padding:22px;text-align:center;font-weight:700;font-size:13px;color:var(--text-muted,#64748b)}
-.ncl-3d-fallback{width:100%;height:auto;display:block}
+.ncl-3d-fallback{width:100%;height:auto;display:block;max-height:72vh;object-fit:contain}
 @media(max-width:640px){#ncl-3d{padding:0}.ncl-3d-box{border-radius:0}}
 
 .ncl-maps{background:var(--card-bg,#fff);border:1px solid var(--border-color,#e2e8f0);border-radius:20px;padding:16px 18px;box-shadow:0 8px 28px -20px rgba(15,23,42,.42)}
@@ -28213,6 +28213,7 @@ html.dark .ncl-stat.ok{color:#6ee7b7}
 .ncl-map img{width:100%;height:auto;border-radius:9px;display:block}
 .ncl-map span{display:block;font:700 10.5px system-ui;margin-top:6px;line-height:1.35}
 .ncl-map:hover{border-color:#0d9488}
+.ncl-detail>*,.ncl-chapter,.ncl-maps{min-width:0}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -28496,9 +28497,14 @@ if(typeof origRender==='function'){
 }
 /* belt-and-braces: guarantee the library paints when its tab is selected,
    even if a later patch re-wraps renderView */
+function dismissTransientOverlays(tab){
+  var pv=document.getElementById('cm-pv');if(pv)pv.remove();
+  var lbs=document.querySelectorAll('.epc-lbov');for(var i=0;i<lbs.length;i++)lbs[i].remove();
+  if(tab!=='ncertlib'&&typeof closeModelViewer==='function')closeModelViewer();
+}
 var origSwitch=window.switchTab;
 if(typeof origSwitch==='function'&&!origSwitch.__ncl){
-  var swWrap=function(tab){var r=origSwitch.apply(this,arguments);if(tab==='ncertlib')renderLib();return r;};
+  var swWrap=function(tab){try{dismissTransientOverlays(tab);}catch(e){}var r=origSwitch.apply(this,arguments);if(tab==='ncertlib')renderLib();return r;};
   swWrap.__ncl=1;window.switchTab=swWrap;
 }
 /* ---------- nav-button injection ---------- */

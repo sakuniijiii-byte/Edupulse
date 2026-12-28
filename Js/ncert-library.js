@@ -279,9 +279,14 @@ if(typeof origRender==='function'){
 }
 /* belt-and-braces: guarantee the library paints when its tab is selected,
    even if a later patch re-wraps renderView */
+function dismissTransientOverlays(tab){
+  var pv=document.getElementById('cm-pv');if(pv)pv.remove();
+  var lbs=document.querySelectorAll('.epc-lbov');for(var i=0;i<lbs.length;i++)lbs[i].remove();
+  if(tab!=='ncertlib'&&typeof closeModelViewer==='function')closeModelViewer();
+}
 var origSwitch=window.switchTab;
 if(typeof origSwitch==='function'&&!origSwitch.__ncl){
-  var swWrap=function(tab){var r=origSwitch.apply(this,arguments);if(tab==='ncertlib')renderLib();return r;};
+  var swWrap=function(tab){try{dismissTransientOverlays(tab);}catch(e){}var r=origSwitch.apply(this,arguments);if(tab==='ncertlib')renderLib();return r;};
   swWrap.__ncl=1;window.switchTab=swWrap;
 }
 /* ---------- nav-button injection ---------- */
