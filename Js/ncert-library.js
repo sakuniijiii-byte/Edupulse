@@ -35,10 +35,16 @@ function readerProgress(id){
   var s=readerStore(),ch=(s.chapters||{})[id];
   if(!ch||!CAT)return null;
   var cat=CAT.chapters.filter(function(c){return c.id===id;})[0];
-  if(!cat||!cat.reader||!cat.reader.available||!cat.reader.pageRange)return null;
-  var total=cat.reader.pageRange[1]-cat.reader.pageRange[0]+1;
+  if(!cat)return null;
+  var total,firstPg,lastPg;
+  if(cat.reader&&cat.reader.available&&cat.reader.pageRange){firstPg=cat.reader.pageRange[0];lastPg=cat.reader.pageRange[1];total=lastPg-firstPg+1;}
+  else{
+    var ib=null;try{ib=JSON.parse(localStorage.getItem('edupulse_ncert_imported_'+id)||'null');}catch(e){}
+    if(!ib||!ib.counts||!ib.pages||!ib.pages.length)return null;
+    total=ib.counts.pages;firstPg=ib.pages[0].pg;lastPg=ib.pages[ib.pages.length-1].pg;
+  }
   var max=ch.max||0;
-  return {pct:Math.round((max+1)/total*100),pageIdx:max,total:total,done:!!ch.done,bookmarks:(ch.marks||[]).length};
+  return {pct:Math.min(100,Math.round((max+1)/total*100)),pageIdx:max,total:total,firstPg:firstPg,lastPg:lastPg,done:!!ch.done,bookmarks:(ch.marks||[]).length};
 }
 function loadCatalogue(){
   if(CAT)return Promise.resolve(CAT);
@@ -70,11 +76,11 @@ function filtered(){
     if(state.subj!=='All'&&c.subject!==state.subj)return false;
     if(state.cls!=='All'&&String(c.classLevel)!==String(state.cls))return false;
     if(state.status==='reader'&&!(c.reader.available||imp.indexOf(c.id)>=0))return false;
-    if(state.status==='hub'&&c.reader.available)return false;
+    if(state.status==='hub'&&(c.reader.available||imp.indexOf(c.id)>=0))return false;
     if(state.status==='revised'&&!rev.has(c.id))return false;
     if(state.status==='visual'&&!(c.visual&&c.visual.flagship))return false;
     if(q){
-      var hay=(c.title+' '+c.subject+' '+c.topics.join(' ')).toLowerCase();
+      var hay=(c.title+' '+c.subject+' '+(c.classLevel===11?'class xi class 11':'class xii class 12')+' '+(c.chapterNo!=null?('chapter '+c.chapterNo+' ch '+c.chapterNo):'')+' '+c.topics.join(' ')).toLowerCase();
       if(hay.indexOf(q)<0)return false;
     }
     return true;
@@ -86,14 +92,14 @@ function filtered(){
 function continueCardHtml(){
   var s=readerStore(),id=s.lastBook;
   if(!id||!CAT)return '';
-  var cat=CAT.chapters.filter(function(c){return c.id===id&&c.reader.available;})[0];
+  var cat=CAT.chapters.filter(function(c){return c.id===id;})[0];
   if(!cat)return '';
   var p=readerProgress(id);if(!p)return '';
-  var pg=cat.reader.pageRange[0]+p.pageIdx;
+  var pg=p.firstPg+p.pageIdx;
   return '<section class="ncl-card ncl-continue"><div class="ncl-cont-txt"><span class="ncl-kicker"><i class="fa-solid fa-clock-rotate-left"></i> Continue reading</span>'
     +'<h3>'+esc(cat.title)+' <small>'+esc(cat.subject+' · Class '+cat.classLevel)+'</small></h3>'
     +'<div class="ncl-bar"><i style="width:'+p.pct+'%"></i></div>'
-    +'<p>'+p.pct+'% through · last at NCERT p. '+pg+' of '+cat.reader.pageRange[1]+(p.bookmarks?' · '+p.bookmarks+' bookmark'+(p.bookmarks===1?'':'s'):'')+(p.done?' · <b>Finished</b>':'')+'</p></div>'
+    +'<p>'+p.pct+'% through · last at NCERT p. '+pg+' of '+p.lastPg+(p.bookmarks?' · '+p.bookmarks+' bookmark'+(p.bookmarks===1?'':'s'):'')+(p.done?' · <b>Finished</b>':'')+'</p></div>'
     +'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(id)+'"><i class="fa-solid fa-book-open"></i> Resume reading</button></section>';
 }
 function statsHtml(){
@@ -203,7 +209,7 @@ function refreshHeaderBits(){
   var s=$('ncl-stats');if(s)s.innerHTML=statsHtml();
   var c=$('ncl-continue');if(c)c.innerHTML=continueCardHtml();
 }
-function renderLib(){
+function renderLib(keepScroll){
   var main=$('main-container');if(!main)return;
   if(!CAT){
     main.innerHTML='<div class="ncl-wrap"><section class="ncl-hero"><h2>NCERT Library</h2><p>Loading the chapter shelf…</p><div class="ep-skeleton" style="height:120px;margin-top:14px"></div></section></div>';
@@ -215,14 +221,16 @@ function renderLib(){
     });
     return;
   }
+  var keepY=keepScroll?main.scrollTop:0,keepWY=keepScroll?window.scrollY:0;
   main.innerHTML=libraryHtml();
+  if(keepScroll){main.scrollTop=keepY;try{window.scrollTo(0,keepWY);}catch(e){}}
   refreshGrid();
 }
 function chapterById(id){return CAT.chapters.filter(function(c){return c.id===id;})[0];}
 function handleAction(act,id,val,el){
-  if(act==='subj'){state.subj=val;renderLib();}
-  else if(act==='cls'){state.cls=val;renderLib();}
-  else if(act==='status'){state.status=val;renderLib();}
+  if(act==='subj'){state.subj=val;renderLib(true);}
+  else if(act==='cls'){state.cls=val;renderLib(true);}
+  else if(act==='status'){state.status=val;renderLib(true);}
   else if(act==='clear'){state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:null};renderLib();}
   else if(act==='hub'){state.openId=state.openId===id?null:id;refreshGrid();}
   else if(act==='revise'){
@@ -232,9 +240,9 @@ function handleAction(act,id,val,el){
   }
   else if(act==='mapopen'){state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:id};renderLib();requestAnimationFrame(function(){var el=document.querySelector('.ncl-chapter[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});}
   else if(act==='importpdf'){pendingImport=id;var fi=$('ncl-import-file');if(fi)fi.click();}
-  else if(act==='removeimport'){removeImported(id);renderLib();toast('Imported copy removed from this device');}
+  else if(act==='removeimport'){removeImported(id);renderLib(true);toast('Imported copy removed from this device');}
   else if(act==='model3d'){if(window.epOpenModel3d)window.epOpenModel3d(el.dataset.model,el.dataset.title,el.dataset.img);}
-  else if(act==='read'){var c=chapterById(id);if(c&&c.reader.available&&window.epOpenNcert)window.epOpenNcert(id);}
+  else if(act==='read'){var c=chapterById(id);if(c&&(c.reader.available||hasImported(id))&&window.epOpenNcert)window.epOpenNcert(id);}
   else if(act==='practise'){
     var ch=chapterById(id);if(!ch||!ch.practiceChapters.length)return;
     var p=ch.practiceChapters[0];
@@ -354,7 +362,9 @@ function ensureViewerDom(){
   return v;
 }
 function disposeModel(){
+  modelState.token=(modelState.token||0)+1;
   if(modelState.raf)cancelAnimationFrame(modelState.raf);modelState.raf=0;
+  if(modelState.onResize){window.removeEventListener('resize',modelState.onResize);modelState.onResize=null;}
   if(modelState.renderer){try{modelState.renderer.dispose();}catch(e){}modelState.renderer=null;}
   var b=$('ncl-3d-body');if(b)b.innerHTML='';
 }
@@ -364,6 +374,7 @@ window.epOpenModel3d=function(model,title,img){
   var v=ensureViewerDom();v.hidden=false;
   $('ncl-3d-title').textContent=title||'3D model';
   var body=$('ncl-3d-body');disposeModel();body.innerHTML='<p class="ncl-3d-msg">Loading 3D viewer…</p>';
+  var tk=modelState.token;
   var libs=['https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js'];
   var chain=Promise.resolve();
   libs.forEach(function(s){chain=chain.then(function(){return loadScriptOnce(s);});});
@@ -380,6 +391,7 @@ window.epOpenModel3d=function(model,title,img){
     var d1=new THREE.DirectionalLight(0xffffff,0.85);d1.position.set(4,6,5);scene.add(d1);
     var d2=new THREE.DirectionalLight(0xffffff,0.3);d2.position.set(-5,-2,-4);scene.add(d2);
     new THREE.OBJLoader().load(model,function(obj){
+      if(tk!==modelState.token)return;
       obj.traverse(function(o){
         if(o.isMesh){
           var key=MODEL_COLORS[o.name]||MODEL_COLORS[(o.parent&&o.parent.name)||'']||[0x0d9488,1];
@@ -396,9 +408,9 @@ window.epOpenModel3d=function(model,title,img){
       controls.enableDamping=true;controls.target.copy(sph.center);
       var loop=function(){modelState.raf=requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);};
       loop();
-    },undefined,function(){showModelFallback(body,img,'Could not load the 3D model file. Showing the diagram instead.');});
-    window.addEventListener('resize',resize);
-  }).catch(function(){showModelFallback(body,img,'Could not load the 3D viewer (check your connection). Showing the diagram instead.');});
+    },undefined,function(){if(tk!==modelState.token)return;showModelFallback(body,img,'Could not load the 3D model file. Showing the diagram instead.');});
+    modelState.onResize=resize;window.addEventListener('resize',resize);
+  }).catch(function(){if(tk!==modelState.token)return;showModelFallback(body,img,'Could not load the 3D viewer (check your connection). Showing the diagram instead.');});
 };
 
 /* ---- import a user-downloaded NCERT chapter PDF (pdf.js, on-device) ---- */
