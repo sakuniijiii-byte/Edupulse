@@ -133,3 +133,38 @@ html.dark .lw-hl{background:linear-gradient(transparent 52%,rgba(250,204,21,.30)
 .lec-heroimg{height:110px}
 }
 @media(prefers-reduced-motion:reduce){.lw-line,.lw-point,.lec-imgcard,.lec-prog i{transition:none}.lec-poll.ready{animation:none}.lec-opt.wrong{animation:none}}
+
+/* ===== fun layer: HUD, mascot, confetti, turbo (p40) ===== */
+.lec-hud{border:2px solid color-mix(in srgb,#7c3aed 45%,var(--border-color,#e2e8f0));border-radius:16px;padding:13px 15px;background:linear-gradient(160deg,color-mix(in srgb,#7c3aed 12%,transparent),color-mix(in srgb,#0d9488 10%,transparent) 75%)}
+.lec-hud-top{display:flex;gap:10px;align-items:flex-start}
+.lw-mascot{flex:none;font-size:34px;line-height:1;animation:lwBob 2.4s ease-in-out infinite}
+.lw-mascot.talk{animation:lwBob 2.4s ease-in-out infinite,lwTalk .5s ease}
+@keyframes lwBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes lwTalk{0%{transform:scale(1)}35%{transform:scale(1.25) rotate(-6deg)}70%{transform:scale(1.1) rotate(5deg)}100%{transform:scale(1)}}
+.lw-bubble{flex:1;font-size:12.5px;font-weight:700;line-height:1.55;background:#fff;border:1px solid var(--border-color,#e2e8f0);border-radius:4px 14px 14px 14px;padding:9px 12px;color:var(--text-primary,#1e293b)}
+html.dark .lw-bubble{background:#1e293b;color:#e2e8f0}
+.lw-hud-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+#lw-level{font:900 12.5px system-ui;color:#5b21b6}
+html.dark #lw-level{color:#c4b5fd}
+.lw-combo{font:900 12px system-ui;color:#ea580c;min-height:1em}
+.lw-combo.hot{animation:lwComboPulse .7s ease-in-out infinite}
+@keyframes lwComboPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.lw-hud-row .lec-pill{margin-left:auto;padding:6px 10px;min-height:30px}
+.lec-prog.lw-xpbar{margin-top:9px}
+.lec-prog.lw-xpbar i{background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+.lw-hud-meta{font:800 11px system-ui;color:var(--text-muted,#64748b);margin-top:7px}
+.lw-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:19px;line-height:1.3}
+.lw-badges span{filter:none;transition:transform .25s ease}
+.lw-badges span:hover{transform:scale(1.3) rotate(-6deg)}
+.lw-badges span.locked{filter:grayscale(1);opacity:.3}
+.lec-turbo{height:8px;border-radius:99px;background:rgba(100,116,139,.18);overflow:hidden;margin-top:10px}
+.lec-turbo i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:99px}
+.lw-fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:80}
+.lw-conf{position:absolute;width:8px;height:12px;border-radius:2px;opacity:.95;animation-name:lwFall;animation-timing-function:cubic-bezier(.2,.7,.4,1);animation-fill-mode:forwards}
+@keyframes lwFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(54vh) rotate(560deg);opacity:.85}}
+.lw-floatxp{position:absolute;font:900 15px system-ui;color:#b45309;text-shadow:0 1px 0 #fff,0 0 8px rgba(245,158,11,.5);transform:translate(-50%,-50%);white-space:nowrap;animation:lwFloatUp 1.25s ease-out forwards}
+html.dark .lw-floatxp{text-shadow:0 1px 0 #0f172a,0 0 8px rgba(245,158,11,.6);color:#fbbf24}
+@keyframes lwFloatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-60%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}
+.lec-opt{transition:transform .15s ease,border-color .15s ease}
+.lec-opt:hover:not(:disabled){transform:scale(1.03) rotate(-.4deg)}
+@media(prefers-reduced-motion:reduce){.lw-mascot,.lw-mascot.talk,.lw-combo.hot{animation:none}.lw-conf{animation:none}.lw-floatxp{animation:none}}
