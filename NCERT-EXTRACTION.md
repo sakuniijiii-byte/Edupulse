@@ -159,3 +159,11 @@ inert until chunk 1 is regenerated — the reader falls back to device TTS
 for that page meanwhile. Remaining queue: Living World p.11-1,
 Biological Classification pp.13-22, Plant Kingdom pp.26-36 (~37 clips;
 Plant Kingdom p.25/p.31 are figure pages and stay on TTS).
+
+Narration extended (p34d): Living World narration now COMPLETE (pp.1-11,
+p.11 chunk 1 regenerated with the garbled figure-table fragment removed).
+Biological Classification pp.14-15 complete; pp.13/16 chunk 1s were
+declined by the speech filter (their chunk 2s are held inert; reader uses
+device TTS there meanwhile) and p.17 chunk 1 done. Clips total: 40.
+Remaining queue (~30 clips): BC p13-1, p16-1 (retry), p17-2, pp.18-22;
+Plant Kingdom pp.26-36.
