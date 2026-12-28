@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p54-uniform169";</script>
+<script>window.EP_BUILD="2026-12-28.p55-controlsfix";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -28851,6 +28851,13 @@ html.lw3-fson{overflow:hidden}
 .lw3-facename{display:none}
 .lw3-top-scene{display:none}
 }
+
+/* ===== v11 (p55): controls + caption hamesha stage ke BOTTOM par absolute =====
+   Screenshot bug: p53 ki ≤1024 relative rules jeet rahi thi, isliye kaali control-strip
+   screen ke beech mein aa gayi thi aur play button aadha cut ho raha tha.
+   16:9 stage (p54) par controls/caption absolute bottom hi sahi hai — sab sizes par. */
+.lw3-controls{position:absolute;left:0;right:0;bottom:0}
+.lw3-caption{position:absolute;left:16px;right:16px;bottom:14cqw}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
