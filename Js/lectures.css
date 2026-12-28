@@ -230,3 +230,66 @@
 .lw3-caption{margin:10px 10px 0}
 }
 @media(prefers-reduced-motion:reduce){.lw3-screen.lw3-fsfake{transition:none}}
+/* ===== v3.2: YouTube-style player + teaching animations ===== */
+html.lw3-fson{overflow:hidden}
+.lw3-screen{cursor:pointer}
+.lw3-screen button{cursor:pointer}
+.lw3-controls{transition:opacity .3s ease}
+.lw3-screen.chrome-hide{cursor:none}
+.lw3-screen.chrome-hide .lw3-controls{opacity:0;pointer-events:none}
+.lw3-minibar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);z-index:13;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.lw3-minibar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#34d399);border-radius:0 99px 99px 0}
+.lw3-screen.chrome-hide .lw3-minibar{opacity:1}
+.lw3-segs{position:relative;touch-action:none}
+.lw3-seg i{transition:height .15s ease,background-color .15s ease}
+.lw3-segs:hover .lw3-seg i{height:6px}
+.lw3-seg:hover i{background:rgba(255,255,255,.7)}
+.lw3-seek-tip{position:absolute;bottom:24px;left:0;transform:translateX(-50%);background:rgba(2,6,23,.92);color:#fff;font:700 11px system-ui;padding:5px 9px;border-radius:7px;white-space:nowrap;pointer-events:none;z-index:6}
+.lw3-flash{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(2,6,23,.55);color:#fff;display:grid;place-items:center;font-size:30px;z-index:10;opacity:0;pointer-events:none}
+.lw3-flash.go{animation:lw3Flash .55s ease-out}
+@keyframes lw3Flash{0%{opacity:.9;transform:translate(-50%,-50%) scale(.7)}55%{opacity:.85;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.28)}}
+.lw3-word{transition:opacity .16s ease,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.lw3-word.lw3-wcur{background:linear-gradient(transparent 58%,rgba(45,212,191,.5) 58%);border-radius:3px}
+.lw3-hl.on{animation:lw3HlGlow .55s ease-out}
+@keyframes lw3HlGlow{0%{box-shadow:inset 0 -15px 0 rgba(250,204,21,.9)}100%{box-shadow:inset 0 0 0 rgba(250,204,21,0)}}
+@keyframes lw3LinesIn{from{opacity:0;transform:translateY(10px)}}
+#lw3-lines{animation:lw3LinesIn .45s ease both}
+.lw3-diagram.show .lw3-dia>*{animation:lw3DiaIn .45s cubic-bezier(.2,.9,.3,1.15) both}
+.lw3-diagram.show .lw3-dia>*:nth-child(2){animation-delay:.07s}
+.lw3-diagram.show .lw3-dia>*:nth-child(3){animation-delay:.14s}
+.lw3-diagram.show .lw3-dia>*:nth-child(4){animation-delay:.21s}
+.lw3-diagram.show .lw3-dia>*:nth-child(5){animation-delay:.28s}
+.lw3-diagram.show .lw3-dia>*:nth-child(6){animation-delay:.35s}
+@keyframes lw3DiaIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.lw3-diagram.show .lw3-bar i{animation:lw3BarGrow 1.1s ease-out both}
+@keyframes lw3BarGrow{from{width:0%}}
+.lw3-diagram.show .lw3-rung{animation:lw3RungIn .4s ease both}
+.lw3-diagram.show .lw3-rung:nth-child(2){animation-delay:.06s}
+.lw3-diagram.show .lw3-rung:nth-child(3){animation-delay:.12s}
+.lw3-diagram.show .lw3-rung:nth-child(4){animation-delay:.18s}
+.lw3-diagram.show .lw3-rung:nth-child(5){animation-delay:.24s}
+.lw3-diagram.show .lw3-rung:nth-child(6){animation-delay:.3s}
+.lw3-diagram.show .lw3-rung:nth-child(7){animation-delay:.36s}
+@keyframes lw3RungIn{from{opacity:0;transform:translateX(-8px) scale(.94)}}
+.lw3-flow i{animation:lw3ArrowX 1.1s ease-in-out infinite}
+@keyframes lw3ArrowX{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.lw3-keyflow i{animation:lw3ArrowY 1.1s ease-in-out infinite}
+@keyframes lw3ArrowY{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.lw3-diagram.show .lw3-trio>div{animation:lw3Pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.lw3-diagram.show .lw3-trio>div:nth-child(2){animation-delay:.09s}
+.lw3-diagram.show .lw3-trio>div:nth-child(3){animation-delay:.18s}
+@keyframes lw3Pop{from{opacity:0;transform:scale(.6) translateY(8px)}}
+.lw3-diagram.show .lw3-check li{animation:lw3DiaIn .4s ease both}
+.lw3-diagram.show .lw3-check li:nth-child(2){animation-delay:.08s}
+.lw3-diagram.show .lw3-check li:nth-child(3){animation-delay:.16s}
+.lw3-diagram.show .lw3-check li:nth-child(4){animation-delay:.24s}
+.lw3-diagram.show .lw3-check li:nth-child(5){animation-delay:.32s}
+.lw3-diagram.show .lw3-check li:nth-child(6){animation-delay:.4s}
+.lw3-opt.correct{animation:lw3CorrectPop .45s ease}
+@keyframes lw3CorrectPop{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.lw3-bigplay{animation:lw3BigPulse 1.8s ease-in-out infinite}
+@keyframes lw3BigPulse{0%,100%{box-shadow:0 18px 36px -12px rgba(13,148,136,.7),0 0 0 0 rgba(13,148,136,.45)}50%{box-shadow:0 18px 36px -12px rgba(13,148,136,.7),0 0 0 14px rgba(13,148,136,0)}}
+@media(prefers-reduced-motion:reduce){
+.lw3-diagram.show .lw3-dia>*,.lw3-diagram.show .lw3-rung,.lw3-diagram.show .lw3-trio>div,.lw3-diagram.show .lw3-check li,.lw3-diagram.show .lw3-bar i,.lw3-hl.on,.lw3-opt.correct,.lw3-bigplay,#lw3-lines,.lw3-flash.go{animation:none!important}
+.lw3-flow i,.lw3-keyflow i{animation:none!important}
+}

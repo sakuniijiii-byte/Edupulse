@@ -29,7 +29,7 @@ var LW_NOTES_URL = 'https://ncert.nic.in/ncerts/l/kebo101.pdf';
 
 /* ---------------- diagrams ---------------- */
 function diaDiversity() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🌍 Diversity — bade numbers</div><div class="lw3-bignums"><div><b>8.7M</b><span>estimated species</span></div><div><b>1.7M</b><span>described so far</span></div></div><div class="lw3-bar"><i style="width:20%"></i></div><div class="lw3-chips"><span>🌿 Plants</span><span>🐾 Animals</span><span>🍄 Fungi</span><span>🦠 Microbes</span></div><p>Sirf ~20% discover hue — baaki ab bhi unknown!</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🌍 Diversity — bade numbers</div><div class="lw3-bignums"><div><b><span data-count="8.7">0.0</span>M</b><span>estimated species</span></div><div><b><span data-count="1.7">0.0</span>M</b><span>described so far</span></div></div><div class="lw3-bar"><i style="width:20%"></i></div><div class="lw3-chips"><span>🌿 Plants</span><span>🐾 Animals</span><span>🍄 Fungi</span><span>🦠 Microbes</span></div><p>Sirf ~20% discover hue — baaki ab bhi unknown!</p></div>';
 }
 function diaGrowth() {
   return '<div class="lw3-dia"><div class="lw3-dia-t">🌱 Growth — andar ya bahar se?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>Intrinsic ✓</b><span>Living: andar se material banta hai</span></div><div class="lw3-vs-card no"><b>Extrinsic ✗</b><span>Pahaad · barf · crystal: bahar se jama</span></div></div><div class="lw3-chips"><span>🌿 Plants: indeterminate</span><span>🐾 Animals: determinate</span></div><p>⚠️ Mule + worker honeybee sterile — phir bhi living!</p></div>';
@@ -241,6 +241,21 @@ function currentFrac() {
   if (S.audioOK && S.audio && S.audio.duration) return Math.min(1, S.audio.currentTime / S.audio.duration);
   return sc.dur ? Math.min(1, S.timedElapsed / sc.dur) : 0;
 }
+function diaJustShown(dia) {
+  var els = dia.querySelectorAll('[data-count]');
+  for (var i = 0; i < els.length; i++) {
+    (function (el) {
+      var target = parseFloat(el.getAttribute('data-count')) || 0, t0 = null;
+      var step = function (ts) {
+        if (!t0) t0 = ts;
+        var pp = Math.min(1, (ts - t0) / 950);
+        el.textContent = (target * (1 - Math.pow(1 - pp, 3))).toFixed(1);
+        if (pp < 1 && D.contains(el)) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    })(els[i]);
+  }
+}
 function applyFraction(f) {
   var sc = S.lec && S.lec.scenes[S.idx]; if (!sc) return;
   f = Math.min(1, Math.max(0, f));
@@ -254,6 +269,9 @@ function applyFraction(f) {
       if (on) last = wd;
     }
     S.wordShown = last ? S.words.indexOf(last) + 1 : 0;
+    if (S._wcur && S._wcur !== (last ? last.el : null)) S._wcur.classList.remove('lw3-wcur');
+    if (last) last.el.classList.add('lw3-wcur');
+    S._wcur = last ? last.el : null;
   }
   var els = D.querySelectorAll('#lw3-lines .lw3-line');
   for (i = 0; i < els.length; i++) els[i].classList.toggle('lw3-hide', !(f >= (sc.cues[i] || 0) - 0.001 && i < cap));
@@ -267,6 +285,11 @@ function applyFraction(f) {
     var showD = false;
     if (sc.diagram && f >= sc.diagram.at - 0.001) showD = true;
     else if (sc.diagram2 && S.pollDone && f >= sc.diagram2.at - 0.001) showD = true;
+    if (showD && dia.dataset.shown !== '1') {
+      dia.dataset.shown = '1';
+      dia.classList.remove('show'); void dia.offsetWidth;
+      diaJustShown(dia);
+    } else if (!showD && dia.dataset.shown === '1') dia.dataset.shown = '';
     dia.hidden = !showD;
     dia.classList.toggle('show', !!showD);
   }
@@ -278,6 +301,8 @@ function applyFraction(f) {
 function updateSegments(f) {
   var segs = D.querySelectorAll('#lw3-segs .lw3-seg em');
   for (var i = 0; i < segs.length; i++) segs[i].style.width = (i < S.idx ? 100 : i > S.idx ? 0 : Math.round((f || 0) * 100)) + '%';
+  var mf = $('lw3-minibar-fill');
+  if (mf && S.lec) mf.style.width = (((S.idx + (f || 0)) / S.lec.scenes.length) * 100) + '%';
 }
 function setTime(t) { var el = $('lw3-time'); if (el) el.textContent = t; }
 function setPlayIcon() {
@@ -307,10 +332,21 @@ function startTimed() {
     applyFraction(f);
   }, 200);
 }
+var chromeTimer = null;
+function lw3ChromeShow() { var s = $('lw3-screen'); if (s) s.classList.remove('chrome-hide'); if (chromeTimer) { clearTimeout(chromeTimer); chromeTimer = null; } }
+function lw3ChromeSched() {
+  lw3ChromeShow();
+  chromeTimer = setTimeout(function () { var s = $('lw3-screen'); if (s && S.playing && !S.gatePaused && !S.scrubbing) s.classList.add('chrome-hide'); chromeTimer = null; }, 2600);
+}
+function flashPlayIcon() {
+  var f = $('lw3-flash'); if (!f) return;
+  f.innerHTML = (S.playing && !S.gatePaused) ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
 function playLecture() {
   var sc = S.lec && S.lec.scenes[S.idx];
   if (sc && sc.poll && S.pollGate && !S.pollDone) { nudgePoll(); return; }
-  S.playing = true; S.wantPlay = true; setPlayIcon(); startFaceLoop();
+  S.playing = true; S.wantPlay = true; setPlayIcon(); startFaceLoop(); lw3ChromeSched();
   var a = S.audio;
   if (a) {
     var p = null;
@@ -320,7 +356,7 @@ function playLecture() {
   } else startTimed();
 }
 function pauseLecture() {
-  S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop();
+  S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop(); lw3ChromeShow();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
@@ -345,20 +381,25 @@ function advanceManual(dir) {
   if (n < 0 || n > S.lec.scenes.length - 1) return;
   buildScene(n, S.playing);
 }
-function seekToScene(idx, frac) {
-  var was = S.playing;
-  buildScene(idx, was);
-  frac = Math.min(1, Math.max(0, frac || 0));
-  S.pendingSeek = frac;
+function seekTo(idx, frac, resume) {
+  var sc0 = S.lec && S.lec.scenes[idx]; if (!sc0) return;
+  frac = Math.min(0.999, Math.max(0, frac || 0));
+  var was = (resume === undefined || resume === null) ? (S.playing && !S.gatePaused) : !!resume;
+  if (idx !== S.idx) buildScene(idx, false);
   var sc = S.lec.scenes[idx];
-  if (S.audio && S.audioOK && S.audio.duration) {
-    try { S.audio.currentTime = frac * S.audio.duration; } catch (e) {}
+  S.timedElapsed = frac * sc.dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
+  S.pendingSeek = frac;
+  var a = S.audio;
+  if (a && S.audioOK && isFinite(a.duration) && a.duration > 0) {
+    try { a.currentTime = frac * a.duration; } catch (e) {}
     S.pendingSeek = null;
-  } else {
-    S.timedElapsed = frac * sc.dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
   }
   applyFraction(frac);
   if (was && !S.gatePaused) playLecture();
+}
+function seekBy(sec) {
+  var sc = S.lec && S.lec.scenes[S.idx]; if (!sc || !sc.dur) return;
+  seekTo(S.idx, currentFrac() + sec / sc.dur, S.playing && !S.gatePaused);
 }
 
 /* ---------------- poll ---------------- */
@@ -468,7 +509,7 @@ function buildScene(i, autoplay) {
     }
   }
   var dia = $('lw3-diagram');
-  if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); }
+  if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); dia.dataset.shown = ''; }
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
   var pollSlot = $('lw3-poll-slot');
@@ -544,9 +585,10 @@ function renderLectures() {
             '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' +
             '<div class="lw3-facewrap" id="lw3-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw3-facecircle">' + FACE_SVG + '</div><span class="lw3-facename">Marker Sir 🎓</span></div>' +
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
+            '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
             '<div class="lw3-controls">' +
-              '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '</div>' +
+              '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '<div class="lw3-seek-tip" id="lw3-seek-tip" hidden></div></div>' +
               '<div class="lw3-crow">' +
                 '<button type="button" class="lw3-cbtn" id="lw3-prev" aria-label="Pichhla scene"><i class="fa-solid fa-backward-step"></i></button>' +
                 '<button type="button" class="lw3-play" id="lw3-play" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
@@ -560,10 +602,11 @@ function renderLectures() {
                 '<button type="button" class="lw3-cbtn" id="lw3-fs" title="Fullscreen (F)" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>' +
               '</div>' +
             '</div>' +
+            '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
           '<div id="lw3-poll-slot"></div>' +
           '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
-          '<p class="lw3-keys">⌨️ Space Play/Pause · ← → Scene · R Replay · C Captions · F Fullscreen</p>' +
+          '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen</p>' +
         '</main>' +
         '<aside class="lw3-side">' +
           '<div class="lw3-tabs"><button type="button" class="lw3-tab on" id="lw3-tab-ch">Chapters</button><button type="button" class="lw3-tab" id="lw3-tab-notes">Notes ✍️</button></div>' +
@@ -624,7 +667,7 @@ function wireControls() {
       return function (ev) {
         var rect = null, fr = 0;
         try { rect = segs[k].getBoundingClientRect(); if (rect.width) fr = Math.min(0.98, Math.max(0, (ev.clientX - rect.left) / rect.width)); } catch (e) {}
-        seekToScene(k, fr);
+        seekTo(k, fr);
       };
     })(i);
   }
@@ -640,20 +683,101 @@ function wireControls() {
   };
   if (tabCh) tabCh.onclick = function () { setTab(false); };
   if (tabNotes) tabNotes.onclick = function () { setTab(true); };
+  /* ---- YouTube-style screen interactions ---- */
+  var screenEl = $('lw3-screen');
+  if (screenEl) {
+    screenEl.addEventListener('pointermove', function () { if (!S.scrubbing) lw3ChromeSched(); });
+    screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
+    screenEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      if (S.scrubbing) return;
+      flashPlayIcon();
+      togglePlay();
+    });
+    screenEl.addEventListener('dblclick', function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      toggleFs();
+    });
+  }
+  var segsBox = $('lw3-segs'), seekTip = $('lw3-seek-tip');
+  function segAt(clientX) {
+    if (!segsBox || !S.lec) return null;
+    var r = segsBox.getBoundingClientRect(); if (!r.width) return null;
+    var total = Math.min(0.9999, Math.max(0, (clientX - r.left) / r.width));
+    var n = S.lec.scenes.length;
+    var idx = Math.min(n - 1, Math.floor(total * n));
+    return { idx: idx, f: total * n - idx, x: clientX - r.left, w: r.width };
+  }
+  function showTip(t) {
+    if (!seekTip) return;
+    seekTip.hidden = false;
+    seekTip.textContent = 'Scene ' + (t.idx + 1) + ' · ' + fmtT(t.f * S.lec.scenes[t.idx].dur) + ' / ' + fmtT(S.lec.scenes[t.idx].dur);
+    seekTip.style.left = Math.min(95, Math.max(4, (t.x / t.w) * 100)) + '%';
+  }
+  function hideTip() { if (seekTip) seekTip.hidden = true; }
+  if (segsBox) {
+    segsBox.addEventListener('pointerdown', function (ev) {
+      var t = segAt(ev.clientX); if (!t) return;
+      ev.preventDefault();
+      S.scrubbing = true;
+      S.scrubWasPlaying = !!(S.playing && !S.gatePaused);
+      if (S.playing) pauseLecture();
+      try { segsBox.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (t.idx !== S.idx) buildScene(t.idx, false);
+      S.scrubF = t.f;
+      applyFraction(t.f);
+      showTip(t);
+      lw3ChromeShow();
+    });
+    segsBox.addEventListener('pointermove', function (ev) {
+      var t = segAt(ev.clientX); if (!t) return;
+      if (S.scrubbing) {
+        if (t.idx !== S.idx) buildScene(t.idx, false);
+        S.scrubF = t.f;
+        applyFraction(t.f);
+      }
+      showTip(t);
+    });
+    var endScrub = function (ev) {
+      if (!S.scrubbing) { hideTip(); return; }
+      var t = (ev && ev.clientX != null) ? segAt(ev.clientX) : null;
+      var idx = t ? t.idx : S.idx, fr = t ? t.f : (S.scrubF || 0);
+      S.scrubbing = false;
+      hideTip();
+      seekTo(idx, fr, S.scrubWasPlaying);
+      lw3ChromeSched();
+    };
+    segsBox.addEventListener('pointerup', endScrub);
+    segsBox.addEventListener('pointercancel', endScrub);
+    segsBox.addEventListener('pointerleave', function () { if (!S.scrubbing) hideTip(); });
+  }
 }
+function lw3FakeOn(el) { el.classList.add('lw3-fsfake'); D.documentElement.classList.add('lw3-fson'); }
+function lw3FakeOff(el) { el.classList.remove('lw3-fsfake'); D.documentElement.classList.remove('lw3-fson'); }
 function toggleFs() {
   var el = $('lw3-screen'); if (!el) return;
-  var fsEl = D.fullscreenElement || D.webkitFullscreenElement || null;
-  if (el.classList.contains('lw3-fsfake')) { el.classList.remove('lw3-fsfake'); return; }
-  if (fsEl) { try { (D.exitFullscreen || D.webkitExitFullscreen).call(D); } catch (e) {} return; }
-  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || null;
-  var fake = function () { el.classList.add('lw3-fsfake'); };
-  if (!req) { fake(); return; }
-  try { var pr = req.call(el); if (pr && typeof pr.catch === 'function') pr.catch(function () { fake(); }); }
-  catch (e) { fake(); }
+  if (el.classList.contains('lw3-fsfake')) { lw3FakeOff(el); return; }
+  var fsEl = D.fullscreenElement || D.webkitFullscreenElement || D.mozFullScreenElement || null;
+  if (fsEl) { try { (D.exitFullscreen || D.webkitExitFullscreen || D.mozCancelFullScreen).call(D); } catch (e) {} return; }
+  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen || null;
+  if (!req) { lw3FakeOn(el); return; }
+  el._fsPending = true;
+  var fail = function () { if (el._fsPending) { el._fsPending = false; lw3FakeOn(el); } };
+  try {
+    var pr = null;
+    try { pr = req.call(el, { navigationUI: 'show' }); }
+    catch (e1) { pr = req.call(el); }
+    if (pr && typeof pr.catch === 'function') pr.catch(fail);
+  } catch (e) { fail(); }
+  setTimeout(function () { if (el._fsPending && !D.fullscreenElement && !D.webkitFullscreenElement) fail(); }, 800);
 }
-D.addEventListener('fullscreenchange', function () { var el = $('lw3-screen'); if (el && D.fullscreenElement) el.classList.remove('lw3-fsfake'); });
-D.addEventListener('webkitfullscreenchange', function () { var el = $('lw3-screen'); if (el && D.webkitFullscreenElement) el.classList.remove('lw3-fsfake'); });
+var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } };
+D.addEventListener('fullscreenchange', lw3FsEnter);
+D.addEventListener('webkitfullscreenchange', lw3FsEnter);
+D.addEventListener('mozfullscreenchange', lw3FsEnter);
+D.addEventListener('fullscreenerror', function () { var el = $('lw3-screen'); if (el && el._fsPending) { el._fsPending = false; lw3FakeOn(el); } });
 D.addEventListener('keydown', function (e) {
   if (!$('lw3-wrap') || !S.lec) return;
   var tg = e.target, tag = tg && tg.tagName;
@@ -665,7 +789,10 @@ D.addEventListener('keydown', function (e) {
   else if (k === 'r' || k === 'R') { buildScene(S.idx, true); }
   else if (k === 'c' || k === 'C') { toggleCaptions(); }
   else if (k === 'f' || k === 'F') { toggleFs(); }
-  else if (k === 'Escape') { var fsx = $('lw3-screen'); if (fsx) fsx.classList.remove('lw3-fsfake'); }
+  else if (k === 'j' || k === 'J') { seekBy(-10); }
+  else if (k === 'l' || k === 'L') { seekBy(10); }
+  else if (k === 'k' || k === 'K') { flashPlayIcon(); if (S.playing && !S.gatePaused) pauseLecture(); else playLecture(); }
+  else if (k === 'Escape') { var fsx = $('lw3-screen'); if (fsx) lw3FakeOff(fsx); }
 });
 
 /* ---------------- nav + tab wiring ---------------- */
