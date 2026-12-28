@@ -503,3 +503,23 @@ html.lw3-fson{overflow:hidden}
 .lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{position:absolute;left:16px;right:16px;bottom:88px;transform:none;width:auto;margin:0}
 .lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{position:absolute;left:0;right:0;bottom:0;margin:0}
 }
+
+/* ===== v9 (p53): portrait/embedded — animation board ke ANDAR, lines ke bilkul neeche, ek hi surface =====
+   Pehle: board min-height khaali gap + diagram board ke bahar neeche (fold ke bahar cut)।
+   Ab: ek hi graph-paper surface, board compact (min-height 0), diagram usi par lines ke neeche centered,
+   controls in-flow — screen content ke hisab se compact, koi khaali expand nahi. */
+@media(max-width:1024px){
+.lw3-screen{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;padding-bottom:0;background-color:#fdfdf6;background-image:linear-gradient(rgba(20,60,120,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,60,120,.055) 1px,transparent 1px);background-size:26px 26px}
+.lw3-board{position:relative;inset:auto;flex:none;min-height:0;background:transparent;background-image:none;padding:52px 18px 2px}
+.lw3-diagram{position:relative;top:auto;right:auto;width:min(88%,340px);max-width:88%;margin:0 auto;flex:none}
+.lw3-caption{margin:6px 12px 0}
+.lw3-controls{position:relative;flex:none;margin-top:8px;left:auto;right:auto;bottom:auto}
+.lw3-screen.has-dia #lw3-lines{max-width:100%}
+#lw3-lines{max-width:100%}
+}
+@media(max-width:640px){
+.lw3-board{min-height:0;padding:48px 14px 2px}
+.lw3-title{padding-right:72px}
+.lw3-diagram{width:min(86%,300px);max-width:86%}
+.lw3-line{font-size:clamp(15px,4.6cqw,20px)}
+}
