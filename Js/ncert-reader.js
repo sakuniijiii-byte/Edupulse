@@ -49,6 +49,13 @@ function loadBook(id){
   }).then(function(book){BOOKS[id]=book;return book;});
 }
 function getBook(){return cur.b?BOOKS[cur.b]:null;}
+var OFFICIAL_CODES={'Biology XI':'kebo1','Biology XII':'kebo2','Chemistry XI':'kech1','Chemistry XII':'kech2','Physics XI':'keph1','Physics XII':'keph2'};
+function officialUrlFor(book){
+  var m=String((book&&book.book)||'').match(/(Biology|Chemistry|Physics).*?\b(XII|XI)\b/);
+  if(!m||book.chapter==null)return 'https://ncert.nic.in/textbook.php';
+  var code=OFFICIAL_CODES[m[1]+' '+m[2]];
+  return code?('https://ncert.nic.in/ncerts/l/'+code+String(book.chapter).padStart(2,'0')+'.pdf'):'https://ncert.nic.in/textbook.php';
+}
 function pageIdxOfPg(book,pg){return book.pages.findIndex(function(p){return p.pg===Number(pg);});}
 function resolveBookId(b){
   var req=b==='PK'?'plant-kingdom':b, ids=(INDEX.chapters||[]).map(function(c){return c.id;});
@@ -148,6 +155,7 @@ function renderResults(book){
 function syncChrome(book){
   var page=book.pages[cur.idx], st=chState(cur.b);
   $('epn-title').textContent=(book.book||'NCERT')+' · '+book.title;
+  var src=$('epn-source');if(src)src.href=officialUrlFor(book);
   $('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
   var hlCount=(book.counts&&book.counts.highlightedSentences)||0;
   $('epn-status').textContent='Selected extracts · '+book.pages.length+' pages · '+hlCount+' NEET-highlighted lines'+(cur.mode==='scroll'?' · continuous scroll':' · one page at a time');
@@ -206,6 +214,7 @@ function bindScrollObserver(book){
   body.querySelectorAll('.epn-page').forEach(function(el){observer.observe(el);});
 }
 function goTo(idx,ord){
+  stopNarration();
   var book=getBook();if(!book)return;
   cur.idx=Math.min(Math.max(0,idx),book.pages.length-1);
   cur.hl=(ord==null?-1:ord);
@@ -252,12 +261,14 @@ window.epOpenNcert=function(b,pg,i){
     var id=resolveBookId(b);
     cur.q='';var s=$('epn-search');if(s)s.value='';
     return openChapter(id,pg,i);
-  }).catch(function(){
+  }).catch(function(err){
+    if(window.console&&console.error)console.error('NCERT load failed: '+((err&&err.stack)||err));
     $('epn-body').innerHTML='<div class="epn-empty"><p>NCERT chapter extracts could not be loaded.</p><button type="button" class="nbtn" id="epn-retry">Try again</button></div>';
     var r=$('epn-retry');if(r)r.onclick=function(){window.epOpenNcert(b,pg,i);};
   });
 };
 window.epCloseNcert=function(){
+  stopNarration();
   flushReadTime();if(readTimer){clearInterval(readTimer);readTimer=null;}
   if(observer){observer.disconnect();observer=null;}
   var box=$('ep-ncert');if(box)box.classList.remove('on');
@@ -270,6 +281,44 @@ window.epNcertStore=function(){return store;};
 function persistChapterPrefs(){
   var st=chState(cur.b);st.mode=cur.mode;st.theme=cur.theme;st.font=cur.font;st.hlOnly=cur.hlOnly;
   store.mode=cur.mode;store.theme=cur.theme;store.font=cur.font;saveStore();
+}
+
+/* ---- narration: studio clips where generated, device TTS everywhere else ---- */
+var narr={mode:null,audio:null,chunk:0,on:false};
+function narrationSetBtn(){var b=$('epn-listen-btn');if(!b)return;b.innerHTML=narr.on?'<i class="fa-solid fa-stop"></i> Stop':'<i class="fa-solid fa-volume-high"></i> Listen';b.classList.toggle('on',narr.on);}
+function stopNarration(){narr.on=false;narr.mode=null;if(narr.audio){try{narr.audio.pause();}catch(e){}narr.audio=null;}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}narrationSetBtn();}
+function pagePlainParts(book,idx){var parts=[];(book.pages[idx].blocks||[]).forEach(function(b){if(b.type==='heading'&&b.text)parts.push(b.text);(b.sentences||[]).forEach(function(s){if(s.text)parts.push(s.text);});});return parts;}
+function speakWithDevice(parts){
+  if(!window.speechSynthesis){toast('Speech playback is not supported in this browser');narr.on=false;narrationSetBtn();return;}
+  var voices=[];try{voices=speechSynthesis.getVoices()||[];}catch(e){}
+  var v=null,i;
+  for(i=0;i<voices.length&&!v;i++)if(/^en[-_]IN/i.test(voices[i].lang))v=voices[i];
+  if(!v)for(i=0;i<voices.length&&!v;i++)if(/^en[-_]GB/i.test(voices[i].lang))v=voices[i];
+  try{speechSynthesis.cancel();}catch(e){}
+  parts.forEach(function(t,k){
+    var u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-IN';u.rate=0.98;
+    if(k===parts.length-1)u.onend=function(){narr.on=false;narr.mode=null;narrationSetBtn();};
+    try{speechSynthesis.speak(u);}catch(e){}
+  });
+}
+function playStudioChain(pg,parts){
+  narr.mode='studio';narr.chunk=1;
+  function next(){
+    if(!narr.on)return;
+    var a;
+    try{a=new Audio('/audio/ncert/'+cur.b+'-p'+pg+'-'+narr.chunk+'.mp3');}catch(e){narr.mode='device';speakWithDevice(parts);return;}
+    narr.audio=a;
+    a.onended=function(){narr.chunk++;next();};
+    a.onerror=function(){if(narr.chunk===1){narr.mode='device';speakWithDevice(parts);}else{narr.on=false;narr.mode=null;narrationSetBtn();}};
+    try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+  }
+  next();
+}
+function toggleListen(){
+  if(narr.on){stopNarration();return;}
+  var book=getBook();if(!book)return;
+  narr.on=true;narrationSetBtn();
+  playStudioChain(book.pages[cur.idx].pg,pagePlainParts(book,cur.idx));
 }
 function bindReader(){
   if(cur.eventsBound)return;cur.eventsBound=true;
@@ -291,6 +340,7 @@ function bindReader(){
   $('epn-prev').onclick=function(){if(cur.idx>0)goTo(cur.idx-1);};
   $('epn-next').onclick=function(){var b=getBook();if(b&&cur.idx<b.pages.length-1)goTo(cur.idx+1);};
   $('epn-close').onclick=window.epCloseNcert;
+  var listenBtn=$('epn-listen-btn');if(listenBtn)listenBtn.onclick=toggleListen;
   $('epn-practice').onclick=function(){
     var book=getBook();if(!book)return;
     var mapped=PRACTICE_MAP[cur.b];

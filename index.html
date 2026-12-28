@@ -14492,7 +14492,7 @@ html.dark .ep-ncert-btn{color:#6ee7b7}
     <button type="button" class="nbtn" id="epn-find-prev" aria-label="Previous search match" title="Previous match">↑</button>
     <button type="button" class="nbtn" id="epn-find-next" aria-label="Next search match" title="Next match">↓</button>
     <span id="epn-match-count" aria-live="polite"></span>
-    <button type="button" class="nbtn" id="epn-hl-btn" aria-pressed="false" title="Show only highlighted (NEET-important) lines"><i class="fa-solid fa-highlighter" aria-hidden="true"></i> Highlights only</button>
+    <button type="button" class="nbtn" id="epn-hl-btn" aria-pressed="false" title="Show only highlighted (NEET-important) lines"><i class="fa-solid fa-highlighter" aria-hidden="true"></i> Highlights only</button><button type="button" class="nbtn" id="epn-listen-btn" title="Listen to this page — studio voice where available, else your device voice"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Listen</button>
     <button type="button" class="nbtn" id="epn-mode-btn" title="Toggle continuous scroll / one page at a time"></button>
     <button type="button" class="nbtn" id="epn-font-dec" aria-label="Decrease text size" title="Smaller text">A−</button>
     <button type="button" class="nbtn" id="epn-font-inc" aria-label="Increase text size" title="Larger text">A+</button>
@@ -14578,6 +14578,13 @@ function loadBook(id){
   }).then(function(book){BOOKS[id]=book;return book;});
 }
 function getBook(){return cur.b?BOOKS[cur.b]:null;}
+var OFFICIAL_CODES={'Biology XI':'kebo1','Biology XII':'kebo2','Chemistry XI':'kech1','Chemistry XII':'kech2','Physics XI':'keph1','Physics XII':'keph2'};
+function officialUrlFor(book){
+  var m=String((book&&book.book)||'').match(/(Biology|Chemistry|Physics).*?\b(XII|XI)\b/);
+  if(!m||book.chapter==null)return 'https://ncert.nic.in/textbook.php';
+  var code=OFFICIAL_CODES[m[1]+' '+m[2]];
+  return code?('https://ncert.nic.in/ncerts/l/'+code+String(book.chapter).padStart(2,'0')+'.pdf'):'https://ncert.nic.in/textbook.php';
+}
 function pageIdxOfPg(book,pg){return book.pages.findIndex(function(p){return p.pg===Number(pg);});}
 function resolveBookId(b){
   var req=b==='PK'?'plant-kingdom':b, ids=(INDEX.chapters||[]).map(function(c){return c.id;});
@@ -14677,6 +14684,7 @@ function renderResults(book){
 function syncChrome(book){
   var page=book.pages[cur.idx], st=chState(cur.b);
   $('epn-title').textContent=(book.book||'NCERT')+' · '+book.title;
+  var src=$('epn-source');if(src)src.href=officialUrlFor(book);
   $('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
   var hlCount=(book.counts&&book.counts.highlightedSentences)||0;
   $('epn-status').textContent='Selected extracts · '+book.pages.length+' pages · '+hlCount+' NEET-highlighted lines'+(cur.mode==='scroll'?' · continuous scroll':' · one page at a time');
@@ -14735,6 +14743,7 @@ function bindScrollObserver(book){
   body.querySelectorAll('.epn-page').forEach(function(el){observer.observe(el);});
 }
 function goTo(idx,ord){
+  stopNarration();
   var book=getBook();if(!book)return;
   cur.idx=Math.min(Math.max(0,idx),book.pages.length-1);
   cur.hl=(ord==null?-1:ord);
@@ -14781,12 +14790,14 @@ window.epOpenNcert=function(b,pg,i){
     var id=resolveBookId(b);
     cur.q='';var s=$('epn-search');if(s)s.value='';
     return openChapter(id,pg,i);
-  }).catch(function(){
+  }).catch(function(err){
+    if(window.console&&console.error)console.error('NCERT load failed: '+((err&&err.stack)||err));
     $('epn-body').innerHTML='<div class="epn-empty"><p>NCERT chapter extracts could not be loaded.</p><button type="button" class="nbtn" id="epn-retry">Try again</button></div>';
     var r=$('epn-retry');if(r)r.onclick=function(){window.epOpenNcert(b,pg,i);};
   });
 };
 window.epCloseNcert=function(){
+  stopNarration();
   flushReadTime();if(readTimer){clearInterval(readTimer);readTimer=null;}
   if(observer){observer.disconnect();observer=null;}
   var box=$('ep-ncert');if(box)box.classList.remove('on');
@@ -14799,6 +14810,44 @@ window.epNcertStore=function(){return store;};
 function persistChapterPrefs(){
   var st=chState(cur.b);st.mode=cur.mode;st.theme=cur.theme;st.font=cur.font;st.hlOnly=cur.hlOnly;
   store.mode=cur.mode;store.theme=cur.theme;store.font=cur.font;saveStore();
+}
+
+/* ---- narration: studio clips where generated, device TTS everywhere else ---- */
+var narr={mode:null,audio:null,chunk:0,on:false};
+function narrationSetBtn(){var b=$('epn-listen-btn');if(!b)return;b.innerHTML=narr.on?'<i class="fa-solid fa-stop"></i> Stop':'<i class="fa-solid fa-volume-high"></i> Listen';b.classList.toggle('on',narr.on);}
+function stopNarration(){narr.on=false;narr.mode=null;if(narr.audio){try{narr.audio.pause();}catch(e){}narr.audio=null;}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}narrationSetBtn();}
+function pagePlainParts(book,idx){var parts=[];(book.pages[idx].blocks||[]).forEach(function(b){if(b.type==='heading'&&b.text)parts.push(b.text);(b.sentences||[]).forEach(function(s){if(s.text)parts.push(s.text);});});return parts;}
+function speakWithDevice(parts){
+  if(!window.speechSynthesis){toast('Speech playback is not supported in this browser');narr.on=false;narrationSetBtn();return;}
+  var voices=[];try{voices=speechSynthesis.getVoices()||[];}catch(e){}
+  var v=null,i;
+  for(i=0;i<voices.length&&!v;i++)if(/^en[-_]IN/i.test(voices[i].lang))v=voices[i];
+  if(!v)for(i=0;i<voices.length&&!v;i++)if(/^en[-_]GB/i.test(voices[i].lang))v=voices[i];
+  try{speechSynthesis.cancel();}catch(e){}
+  parts.forEach(function(t,k){
+    var u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=(v&&v.lang)||'en-IN';u.rate=0.98;
+    if(k===parts.length-1)u.onend=function(){narr.on=false;narr.mode=null;narrationSetBtn();};
+    try{speechSynthesis.speak(u);}catch(e){}
+  });
+}
+function playStudioChain(pg,parts){
+  narr.mode='studio';narr.chunk=1;
+  function next(){
+    if(!narr.on)return;
+    var a;
+    try{a=new Audio('/audio/ncert/'+cur.b+'-p'+pg+'-'+narr.chunk+'.mp3');}catch(e){narr.mode='device';speakWithDevice(parts);return;}
+    narr.audio=a;
+    a.onended=function(){narr.chunk++;next();};
+    a.onerror=function(){if(narr.chunk===1){narr.mode='device';speakWithDevice(parts);}else{narr.on=false;narr.mode=null;narrationSetBtn();}};
+    try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+  }
+  next();
+}
+function toggleListen(){
+  if(narr.on){stopNarration();return;}
+  var book=getBook();if(!book)return;
+  narr.on=true;narrationSetBtn();
+  playStudioChain(book.pages[cur.idx].pg,pagePlainParts(book,cur.idx));
 }
 function bindReader(){
   if(cur.eventsBound)return;cur.eventsBound=true;
@@ -14820,6 +14869,7 @@ function bindReader(){
   $('epn-prev').onclick=function(){if(cur.idx>0)goTo(cur.idx-1);};
   $('epn-next').onclick=function(){var b=getBook();if(b&&cur.idx<b.pages.length-1)goTo(cur.idx+1);};
   $('epn-close').onclick=window.epCloseNcert;
+  var listenBtn=$('epn-listen-btn');if(listenBtn)listenBtn.onclick=toggleListen;
   $('epn-practice').onclick=function(){
     var book=getBook();if(!book)return;
     var mapped=PRACTICE_MAP[cur.b];
@@ -28131,6 +28181,23 @@ html.dark .ncl-stat.ok{color:#6ee7b7}
   .ncl-btn{min-height:42px;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.ncl-bar i{transition:none}}
+
+.ncl-visual{margin:0;display:grid;gap:6px}
+.ncl-visual img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border-color,#e2e8f0);background:#fff}
+.ncl-visual figcaption{font-size:11.5px;color:var(--text-muted,#64748b);display:flex;gap:10px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.ncl-visual figcaption .ncl-btn{margin-left:auto;flex:none}
+#ncl-3d{position:fixed;inset:0;z-index:100001;background:rgba(2,6,23,.72);display:flex;align-items:stretch;justify-content:center;padding:14px}
+#ncl-3d[hidden]{display:none}
+.ncl-3d-box{background:var(--card-bg,#fff);color:var(--text-primary,#0f172a);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;width:min(920px,100%);max-height:100%}
+.ncl-3d-hd{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border-color,#e2e8f0);font-size:12px;flex-wrap:wrap}
+.ncl-3d-hd b{font-size:14px}
+.ncl-3d-hd span{color:var(--text-muted,#64748b);font-weight:700}
+.ncl-3d-hd button{margin-left:auto}
+.ncl-3d-body{flex:1;min-height:320px;position:relative}
+.ncl-3d-body canvas{display:block}
+.ncl-3d-msg{padding:22px;text-align:center;font-weight:700;font-size:13px;color:var(--text-muted,#64748b)}
+.ncl-3d-fallback{width:100%;height:auto;display:block}
+@media(max-width:640px){#ncl-3d{padding:0}.ncl-3d-box{border-radius:0}}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -28201,6 +28268,7 @@ function filtered(){
     if(state.status==='reader'&&!c.reader.available)return false;
     if(state.status==='hub'&&c.reader.available)return false;
     if(state.status==='revised'&&!rev.has(c.id))return false;
+    if(state.status==='visual'&&!c.visual)return false;
     if(q){
       var hay=(c.title+' '+c.subject+' '+c.topics.join(' ')).toLowerCase();
       if(hay.indexOf(q)<0)return false;
@@ -28256,7 +28324,10 @@ function cardHtml(c){
     var readerNote=c.reader.available
       ? '<p><b>In-app extracts:</b> '+c.reader.sections.length+' sections from the annotated NCERT chapter (yellow = key NEET lines, green = names/examples).</p>'
       : '<p><b>In-app extracts:</b> not added for this chapter yet. Use the topic map below with the official NCERT textbook, then practise here.</p>';
-    detail='<div class="ncl-detail"><ul>'+c.topics.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+readerNote+practiceNote
+    var officialNote=c.officialChapterUrl
+      ? '<p><b>Official chapter:</b> <a href="'+esc(c.officialChapterUrl)+'" target="_blank" rel="noopener noreferrer">read/download \u2018'+esc(c.title)+'\u2019 on ncert.nic.in</a> ('+esc(c.pdfFile||'')+')</p>'
+      : '<p><b>Official chapter:</b> browse the book on the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">NCERT textbook index</a>.</p>';
+    detail='<div class="ncl-detail">'+(c.visual?('<figure class="ncl-visual"><img src="'+esc(c.visual.image)+'" alt="'+esc(c.visual.alt||'')+'" loading="lazy"><figcaption><span>'+esc(c.visual.caption||'')+'</span>'+(c.visual.model?'<button type="button" class="ncl-btn primary" data-act="model3d" data-model="'+esc(c.visual.model)+'" data-title="'+esc(c.visual.modelTitle||c.title)+'" data-img="'+esc(c.visual.image)+'"><i class="fa-solid fa-cube"></i> Open 3D model</button>':'')+'</figcaption></figure>'):'')+'<ul>'+c.topics.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+readerNote+officialNote+practiceNote
       +(c.legacy?'<p class="ncl-legacy-note">Legacy chapter: removed in the rationalised NCERT book, kept here because EduPulse has practice questions for it.</p>':'')
       +'</div>';
   }
@@ -28273,7 +28344,7 @@ function cardHtml(c){
     +(c.reader.available?'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(c.id)+'"><i class="fa-solid fa-book-open"></i> Read extracts</button>':'')
     +'<button type="button" class="ncl-btn" data-act="hub" data-id="'+esc(c.id)+'"><i class="fa-solid fa-list-ul"></i> '+(state.openId===c.id?'Hide topics':'Chapter hub')+'</button>'
     +(firstPractice&&c.practiceQuestions>0?'<button type="button" class="ncl-btn" data-act="practise" data-id="'+esc(c.id)+'"><i class="fa-solid fa-bolt"></i> Practise</button>':'')
-    +'<a class="ncl-btn ghost" href="'+esc(c.officialUrl||'https://ncert.nic.in/textbook.php')+'" target="_blank" rel="noopener noreferrer">Official NCERT <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
+    +'<a class="ncl-btn ghost" href="'+esc(c.officialChapterUrl||c.officialUrl||'https://ncert.nic.in/textbook.php')+'" target="_blank" rel="noopener noreferrer">'+(c.officialChapterUrl?'Official chapter':'NCERT books')+' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
     +'</div></article>';
 }
 function gridHtml(){
@@ -28295,7 +28366,7 @@ function libraryHtml(){
     +'<label class="ncl-search"><i class="fa-solid fa-magnifying-glass"></i><input id="ncl-q" type="search" placeholder="Search chapters or topics… e.g. photosynthesis, equilibrium" value="'+esc(state.q)+'" aria-label="Search NCERT chapters"></label>'
     +'<div class="ncl-chiprow" role="group" aria-label="Subject">'+chip('All subjects','All',state.subj==='All','subj')+chip('Biology','Biology',state.subj==='Biology','subj')+chip('Chemistry','Chemistry',state.subj==='Chemistry','subj')+chip('Physics','Physics',state.subj==='Physics','subj')+'</div>'
     +'<div class="ncl-chiprow" role="group" aria-label="Class">'+chip('XI + XII','All',state.cls==='All','cls')+chip('Class XI','11',state.cls==='11','cls')+chip('Class XII','12',state.cls==='12','cls')+'</div>'
-    +'<div class="ncl-chiprow" role="group" aria-label="Status">'+chip('All','all',state.status==='all','status')+chip('Reader extracts','reader',state.status==='reader','status')+chip('Chapter hubs','hub',state.status==='hub','status')+chip('My revised','revised',state.status==='revised','status')+'</div>'
+    +'<div class="ncl-chiprow" role="group" aria-label="Status">'+chip('All','all',state.status==='all','status')+chip('Reader extracts','reader',state.status==='reader','status')+chip('Chapter hubs','hub',state.status==='hub','status')+chip('My revised','revised',state.status==='revised','status')+chip('3D & diagrams','visual',state.status==='visual','status')+'</div>'
     +'<label class="ncl-sort">Sort <select id="ncl-sort"><option value="order"'+(state.sort==='order'?' selected':'')+'>Chapter order</option><option value="questions"'+(state.sort==='questions'?' selected':'')+'>Most practice questions</option><option value="title"'+(state.sort==='title'?' selected':'')+'>Title A–Z</option></select></label>'
     +'</section>'
     +'<p class="ncl-count" id="ncl-count" aria-live="polite"></p>'
@@ -28339,6 +28410,7 @@ function handleAction(act,id,val,el){
     if(set.has(id)){set.delete(id);toast('Removed from revised');}else{set.add(id);toast('Marked revised — nice!');}
     saveRevised(set);refreshGrid();refreshHeaderBits();
   }
+  else if(act==='model3d'){if(window.epOpenModel3d)window.epOpenModel3d(el.dataset.model,el.dataset.title,el.dataset.img);}
   else if(act==='read'){var c=chapterById(id);if(c&&c.reader.available&&window.epOpenNcert)window.epOpenNcert(id);}
   else if(act==='practise'){
     var ch=chapterById(id);if(!ch||!ch.practiceChapters.length)return;
@@ -28443,6 +28515,67 @@ window.addEventListener('load',function(){
     }catch(e){}
   },300);
 });
+
+/* ---- 3D model viewer (Three.js loaded lazily; diagram fallback) ---- */
+var modelState={raf:0,renderer:null};
+var MODEL_COLORS={membrane:[0x65a30d,0.45],vacuole:[0x7dd3fc,0.6],nucleus:[0x7c3aed,1],nucleolus:[0x4c1d95,1],chloroplast:[0x16a34a,1],mitochondrion:[0xea580c,1],strandA:[0x0d9488,1],strandB:[0xdb2777,1],rungs:[0xf59e0b,1],oxygen:[0xdc2626,1],hydrogen:[0xf1f5f9,1],bond:[0x94a3b8,1]};
+function loadScriptOnce(src){return new Promise(function(res,rej){if(document.querySelector('script[data-ncl-src="'+src+'"]'))return res();var s=document.createElement('script');s.src=src;s.setAttribute('data-ncl-src',src);s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function ensureViewerDom(){
+  var v=$('ncl-3d');if(v)return v;
+  v=document.createElement('div');v.id='ncl-3d';v.hidden=true;
+  v.innerHTML='<div class="ncl-3d-box" role="dialog" aria-modal="true" aria-label="3D model viewer"><div class="ncl-3d-hd"><b id="ncl-3d-title">3D model</b><span>Drag to rotate · scroll to zoom</span><button type="button" class="ncl-btn" id="ncl-3d-close">Close</button></div><div class="ncl-3d-body" id="ncl-3d-body"><p class="ncl-3d-msg">Loading…</p></div></div>';
+  document.body.appendChild(v);
+  $('ncl-3d-close').onclick=closeModelViewer;
+  v.addEventListener('click',function(e){if(e.target===v)closeModelViewer();});
+  return v;
+}
+function disposeModel(){
+  if(modelState.raf)cancelAnimationFrame(modelState.raf);modelState.raf=0;
+  if(modelState.renderer){try{modelState.renderer.dispose();}catch(e){}modelState.renderer=null;}
+  var b=$('ncl-3d-body');if(b)b.innerHTML='';
+}
+function closeModelViewer(){disposeModel();var v=$('ncl-3d');if(v)v.hidden=true;}
+function showModelFallback(body,img,msg){body.innerHTML=(img?'<img class="ncl-3d-fallback" src="'+img+'" alt="">':'')+'<p class="ncl-3d-msg"></p>';var p=body.querySelector('.ncl-3d-msg');if(p)p.textContent=msg;}
+window.epOpenModel3d=function(model,title,img){
+  var v=ensureViewerDom();v.hidden=false;
+  $('ncl-3d-title').textContent=title||'3D model';
+  var body=$('ncl-3d-body');disposeModel();body.innerHTML='<p class="ncl-3d-msg">Loading 3D viewer…</p>';
+  var libs=['https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js'];
+  var chain=Promise.resolve();
+  libs.forEach(function(s){chain=chain.then(function(){return loadScriptOnce(s);});});
+  chain.then(function(){
+    if(!(window.THREE&&THREE.OBJLoader&&THREE.OrbitControls))throw new Error('3D libraries unavailable');
+    body.innerHTML='';
+    var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    body.appendChild(renderer.domElement);modelState.renderer=renderer;
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(45,1,0.1,200);
+    var resize=function(){var w=body.clientWidth||600,h=body.clientHeight||420;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};
+    scene.add(new THREE.AmbientLight(0xffffff,0.8));
+    var d1=new THREE.DirectionalLight(0xffffff,0.85);d1.position.set(4,6,5);scene.add(d1);
+    var d2=new THREE.DirectionalLight(0xffffff,0.3);d2.position.set(-5,-2,-4);scene.add(d2);
+    new THREE.OBJLoader().load(model,function(obj){
+      obj.traverse(function(o){
+        if(o.isMesh){
+          var key=MODEL_COLORS[o.name]||MODEL_COLORS[(o.parent&&o.parent.name)||'']||[0x0d9488,1];
+          o.material=new THREE.MeshStandardMaterial({color:key[0],roughness:0.45,metalness:0.05,transparent:key[1]<1,opacity:key[1]});
+        }
+      });
+      var box=new THREE.Box3().setFromObject(obj);
+      var sph=box.getBoundingSphere(new THREE.Sphere());
+      var size=(sph.radius||2)*2;
+      camera.position.set(sph.center.x+size*0.8,sph.center.y+size*0.55,sph.center.z+size*1.35);
+      camera.lookAt(sph.center);
+      scene.add(obj);resize();
+      var controls=new THREE.OrbitControls(camera,renderer.domElement);
+      controls.enableDamping=true;controls.target.copy(sph.center);
+      var loop=function(){modelState.raf=requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);};
+      loop();
+    },undefined,function(){showModelFallback(body,img,'Could not load the 3D model file. Showing the diagram instead.');});
+    window.addEventListener('resize',resize);
+  }).catch(function(){showModelFallback(body,img,'Could not load the 3D viewer (check your connection). Showing the diagram instead.');});
+};
 })();
 </script>
 

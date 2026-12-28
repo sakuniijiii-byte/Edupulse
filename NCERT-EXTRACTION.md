@@ -1,0 +1,55 @@
+# Adding NCERT chapter extracts (local extraction)
+
+EduPulse's reader shows *extracts* of NCERT chapters. Only chapters whose
+JSON exists in `ncert/` (listed in `ncert/ncert-index.json`) can open in the
+reader; every other catalogue chapter is a hub linking to the official
+chapter PDF and to EduPulse practice questions.
+
+## Copyright first
+
+NCERT textbooks are copyrighted. NCERT's own notice (on
+https://ncert.nic.in/textbook.php) says copies may be downloaded and used
+as textbooks or for reference, but **republication or redistribution —
+including inside software or content packages — is prohibited**, and
+websites may not host the textbooks.
+
+So the workflow in this repo is:
+
+1. **Download chapter PDFs yourself** from the official site — every
+   Library hub card has an *Official chapter* button linking straight to
+   the PDF (e.g. `https://ncert.nic.in/ncerts/l/kebo104.pdf`).
+2. **Run the extractor locally** to turn your downloaded PDF into reader
+   JSON for your own study copy.
+3. Extracted files are **git-ignored by default** (see `.gitignore`) so
+   they stay on your machine. Only force-add them if you hold the rights.
+
+## Extract chapters
+
+```bash
+pip install pypdf
+
+# one chapter (start-page = printed page number of the PDF's first page;
+# the extractor auto-detects it when omitted for batch runs)
+python scripts/extract-ncert-chapters.py --pdf kebo104.pdf \
+    --slug animal-kingdom --title "Animal Kingdom" --chapter 4 \
+    --book "NCERT Biology Class XI" --start-page 46
+
+# batch: a folder of keXXnnn.pdf files, matched to the catalogue
+# (book codes: kebo1/2 Biology, kech1/2 Chemistry, keph1/2 Physics)
+python scripts/extract-ncert-chapters.py --dir ~/ncert-pdfs
+
+# refresh the catalogue so the Library marks the chapter as readable
+node scripts/generate-ncert-catalogue.mjs
+```
+
+The extractor writes `ncert/ncert-<slug>.json` in the same schema as the
+existing annotated extracts (pages → blocks → sentences, sections,
+exercises) and updates `ncert/ncert-index.json`. Highlights
+(yellow/green marks) are **not** reproduced — plain extracts only.
+
+## Official chapter PDF URLs
+
+`https://ncert.nic.in/ncerts/l/<book-code><chapter:02d>.pdf`
+(e.g. Biology XI ch. 4 → `kebo104.pdf`, Physics XII ch. 14 → `keph214.pdf`).
+The catalogue generator derives these per chapter (`officialChapterUrl`)
+for every non-legacy chapter.

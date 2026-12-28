@@ -7,3 +7,13 @@ source-pdfs/
 
 node_modules/
 android/
+
+# Locally-extracted NCERT chapter JSON (see NCERT-EXTRACTION.md).
+# NCERT texts may not be redistributed inside software; generated
+# extracts stay on the developer's machine unless rights are held.
+ncert/ncert-*.json
+!ncert/ncert-index.json
+!ncert/ncert-catalogue.json
+!ncert/ncert-the-living-world.json
+!ncert/ncert-biological-classification.json
+!ncert/ncert-plant-kingdom.json

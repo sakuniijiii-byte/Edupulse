@@ -144,6 +144,32 @@ for (const item of readerIndex.chapters || []) {
 const sharedUse = {};
 for (const c of CHAPTERS) for (const pc of c[5]) sharedUse[`${c[1]}|${pc}`] = (sharedUse[`${c[1]}|${pc}`] || 0) + 1;
 
+const codeByBook = Object.fromEntries(BOOKS.map((b) => [`${b.subject}|${b.classLevel}`, b.code]));
+
+// Direct official chapter-PDF deep link, e.g. kebo104.pdf =
+// https://ncert.nic.in/ncerts/l/kebo104.pdf (linking only — NCERT texts are
+// never copied into this repo; see NCERT-EXTRACTION.md). Legacy chapters
+// removed from the rationalised books have no file: they fall back to the
+// textbook index page.
+function officialChapter(subject, classLevel, chapterNo, legacy) {
+  if (legacy || chapterNo == null) return { pdfFile: null, officialChapterUrl: null };
+  const code = codeByBook[`${subject}|${classLevel}`];
+  const pdfFile = `${code}${String(chapterNo).padStart(2, "0")}.pdf`;
+  return { pdfFile, officialChapterUrl: `https://ncert.nic.in/ncerts/l/${pdfFile}` };
+}
+
+
+const VISUALS = {
+  "cell-unit-of-life": { image: "images/ncert-visuals/cell-3d.jpg", alt: "3D cross-section of a plant cell with organelles", caption: "Inside a plant cell: vacuole, chloroplasts, mitochondria and nucleus.", model: "models/cell.obj", modelTitle: "Plant cell \u2014 3D model" },
+  "photosynthesis": { image: "images/ncert-visuals/photosynthesis-3d.jpg", alt: "3D illustration of photosynthesis in a leaf", caption: "A leaf in sunlight: carbon dioxide in, oxygen out, chloroplasts at work." },
+  "body-fluids-circulation": { image: "images/ncert-visuals/heart-3d.jpg", alt: "3D human heart with four chambers", caption: "The human heart: four chambers, one-way valves, red = oxygen-rich blood." },
+  "molecular-basis-inheritance": { image: "images/ncert-visuals/dna-3d.jpg", alt: "3D DNA double helix unwinding at a replication fork", caption: "DNA replication: the double helix unwinds and each strand templates a new one.", model: "models/dna-helix.obj", modelTitle: "DNA double helix \u2014 3D model" },
+  "chem-chemical-bonding": { image: "images/ncert-visuals/molecule-bonding-3d.jpg", alt: "3D ball-and-stick molecules showing chemical bonding", caption: "Ball-and-stick models: covalent bonds share electrons; ionic bonds transfer them.", model: "models/water-molecule.obj", modelTitle: "Water molecule \u2014 3D model" },
+  "phy-ray-optics": { image: "images/ncert-visuals/ray-optics-3d.jpg", alt: "3D convex lens converging parallel light rays", caption: "A convex lens bends parallel rays together at the focal point." },
+  "ecosystem": { image: "images/ncert-visuals/ecosystem-3d.jpg", alt: "3D diorama of a forest ecosystem", caption: "An ecosystem diorama: producers, consumers, decomposers and soil layers working as one system." },
+  "cell-cycle-cell-division": { image: "images/ncert-visuals/cell-division-3d.jpg", alt: "3D cell pinching into two daughter cells", caption: "Cell division: one cell pinches in two and becomes two identical daughter cells." },
+};
+
 const warnings = [];
 const chapters = CHAPTERS.map((c) => {
   const [id, subject, classLevel, chapterNo, title, practice, weightage, topics, legacy] = c;
@@ -174,6 +200,8 @@ const chapters = CHAPTERS.map((c) => {
       ? { available: true, sections: reader.sections, legend: reader.legend, pageRange: reader.pageRange, bookLabel: reader.bookLabel }
       : { available: false },
     officialUrl: NCERT_OFFICIAL,
+    ...officialChapter(subject, classLevel, chapterNo, legacy),
+    visual: VISUALS[id] || null,
   };
 });
 
