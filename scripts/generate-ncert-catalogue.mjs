@@ -16,8 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHAPTERS = [
   // ---- Biology Class XI (rationalised NCERT) ----
   ["the-living-world","Biology",11,1,"The Living World",["Diversity in the Living World"],"Lower",["What is living?","Biodiversity & taxonomy basics","Taxonomic categories: species to kingdom"],0],
-  ["biological-classification","Biology",11,2,"Biological Classification",[],"Medium",["Five-kingdom classification","Kingdom Monera & Protista","Kingdom Fungi","Viruses, viroids, prions & lichens"],0],
-  ["plant-kingdom","Biology",11,3,"Plant Kingdom",[],"Medium",["Algae: Chloro-, Phaeo- & Rhodophyceae","Bryophytes","Pteridophytes","Gymnosperms & angiosperms"],0],
+  ["biological-classification","Biology",11,2,"Biological Classification",["Biological Classification"],"Medium",["Five-kingdom classification","Kingdom Monera & Protista","Kingdom Fungi","Viruses, viroids, prions & lichens"],0],
+  ["plant-kingdom","Biology",11,3,"Plant Kingdom",["Plant Kingdom"],"Medium",["Algae: Chloro-, Phaeo- & Rhodophyceae","Bryophytes","Pteridophytes","Gymnosperms & angiosperms"],0],
   ["animal-kingdom","Biology",11,4,"Animal Kingdom",["Animal Kingdom"],"High",["Basis of classification","Non-chordates: porifera to echinoderms","Chordates & vertebrate classes"],0],
   ["morphology-flowering-plants","Biology",11,5,"Morphology of Flowering Plants",["Morphology and Anatomy of Flowering Plants"],"Medium",["Root, stem & leaf modification","Flower & inflorescence","Fruit, seed and family features"],0],
   ["anatomy-flowering-plants","Biology",11,6,"Anatomy of Flowering Plants",["Morphology and Anatomy of Flowering Plants"],"Medium",["Tissues & tissue systems","Anatomy of root, stem & leaf","Secondary growth"],0],
@@ -172,6 +172,10 @@ const VISUALS = {
   "breathing-exchange-gases": { image: "images/ncert-visuals/breathing-3d.jpg", alt: "3D lungs with trachea and branching bronchi", caption: "Breathing: air travels down the trachea and branches through the bronchi into the lungs." },
   "chem-electrochemical-cells": { image: "images/ncert-visuals/electrochemical-3d.jpg", alt: "3D galvanic cell with electrodes, salt bridge and glowing bulb", caption: "A galvanic cell turns a spontaneous redox reaction into electric current." },
   "phy-oscillations": { image: "images/ncert-visuals/oscillations-3d.jpg", alt: "3D pendulum and spring showing oscillation", caption: "Oscillations: pendulum and spring-mass systems repeat motion back and forth through equilibrium." },
+  "principles-inheritance-variation": { image: "images/ncert-visuals/inheritance-3d.jpg", alt: "3D paired chromosomes with a highlighted DNA helix", caption: "Inheritance: chromosome pairs carry the genes that pass traits from parents to offspring." },
+  "human-health-disease": { image: "images/ncert-visuals/immunity-3d.jpg", alt: "3D antibodies and white blood cells attacking a virus", caption: "Immunity: antibodies tag and neutralise pathogens before they can make you ill." },
+  "chem-classification-periodicity": { image: "images/ncert-visuals/periodicity-3d.jpg", alt: "3D stepped rows of colourful blocks showing periodic trends", caption: "Periodicity: properties repeat in a recognisable pattern across the table." },
+  "phy-semiconductor-electronics": { image: "images/ncert-visuals/semiconductor-3d.jpg", alt: "3D microchip with glowing circuits and a transistor", caption: "Semiconductors: engineered silicon devices switch and amplify electronic signals." },
 };
 
 const flagshipIds = new Set(Object.keys(VISUALS));

@@ -84,3 +84,17 @@ stores it in your browser (localStorage `edupulse_ncert_imported_<id>`).
 The chapter card then shows **Read in reader** and the book appears in the
 reader dropdown. Nothing is uploaded or re-hosted — it stays between you
 and your device. **Remove import** deletes it.
+
+## Practice banks + narration (2026-12-28.p33)
+
+- Biological Classification & Plant Kingdom now have original EduPulse
+  question banks (`data/biology-biological-classification-ex1.json`,
+  `data/biology-plant-kingdom-ex1.json`, 14 authored each, 12 retained by
+  the normaliser) and both chapters joined the site practice list
+  (86 site chapters). Every catalogue chapter now has practice questions.
+- Studio narration (voice-00) now covers complete clip chains for
+  The Living World pp.1-4, Biological Classification pp.10-11 and
+  Plant Kingdom p.23; other pages use device TTS. Plant Kingdom p.24
+  chunk 2 is pending regeneration (per-turn speech cap).
+- Regenerate the coverage table anytime:
+  `python3 scripts/generate-coverage-report.py`.
