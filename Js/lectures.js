@@ -28,45 +28,202 @@ var EXPR_MOUTH = { neutral: 'closed', happy: 'grin', excited: 'wide', surprised:
 var LW_NOTES_URL = 'https://ncert.nic.in/ncerts/l/kebo101.pdf';
 
 /* ---------------- diagrams ---------------- */
+function diaTitle(txt, fs) {
+  return '<text x="6" y="20" class="ltr" font-size="' + (fs || 16) + '" font-weight="700" fill="#1d4e89">' + txt + '</text><path class="dr dr-t" pathLength="100" style="animation-delay:.15s" d="M6 28 Q85 34 175 28"/>';
+}
 function diaDiversity() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🌍 Diversity — bade numbers</div><div class="lw3-bignums"><div><b><span data-count="8.7">0.0</span>M</b><span>estimated species</span></div><div><b><span data-count="1.7">0.0</span>M</b><span>described so far</span></div></div><div class="lw3-bar"><i style="width:20%"></i></div><div class="lw3-chips"><span>🌿 Plants</span><span>🐾 Animals</span><span>🍄 Fungi</span><span>🦠 Microbes</span></div><p>Sirf ~20% discover hue — baaki ab bhi unknown!</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Diversity tree">';
+  s += diaTitle('Diversity — bade numbers');
+  s += '<g class="rays"><circle class="dr dr-o" pathLength="100" style="animation-delay:.25s" cx="264" cy="40" r="11"/><path class="dr dr-o thin" pathLength="100" style="animation-delay:.4s" d="M264 18v-6 M264 62v6 M242 40h-6 M286 40h6 M249 25l-5-5 M279 25l5-5 M249 55l-5 5 M279 55l5 5"/></g>';
+  s += '<g class="bob"><path class="dr dr-d thin" pathLength="100" style="animation-delay:1s" d="M196 56 q6-6 12 0 q6-6 12 0"/><path class="dr dr-d thin" pathLength="100" style="animation-delay:1.15s" d="M228 72 q5-5 10 0 q5-5 10 0"/></g>';
+  s += '<path class="dr" pathLength="100" style="animation-delay:.3s;animation-duration:1.3s" d="M92 170 C90 142 92 122 96 102 M97 120 C84 110 74 102 66 90 M98 114 C111 104 121 98 129 86"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.8s" cx="68" cy="74" r="23"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.95s" cx="118" cy="68" r="25"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1.1s" cx="94" cy="50" r="21"/>';
+  s += '<g class="idle-sway">';
+  s += '<ellipse class="flf pp" style="animation-delay:1.25s" cx="56" cy="62" rx="7" ry="4.5" fill="#059669"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.35s" cx="134" cy="58" rx="7" ry="4.5" fill="#059669"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.45s" cx="94" cy="38" rx="7" ry="4.5" fill="#34d399"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.55s" cx="76" cy="88" rx="6" ry="4" fill="#34d399"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.65s" cx="122" cy="86" rx="6" ry="4" fill="#059669"/>';
+  s += '</g>';
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:.45s" d="M14 172 Q150 180 288 172"/>';
+  s += '<path class="dr dr-g thin" pathLength="100" style="animation-delay:1.5s" d="M38 170 q2-9 7-12 M46 170 q-2-8-6-11 M150 173 q2-8 6-11"/>';
+  s += '<text x="158" y="112" class="ltr" font-size="28" font-weight="700" fill="#047857"><tspan data-count="8.7">0.0</tspan><tspan font-size="16">M</tspan></text>';
+  s += '<text x="160" y="130" class="ltr fl" style="animation-delay:1.3s" font-size="12.5" fill="#475569">estimated species</text>';
+  s += '<text x="158" y="156" class="ltr" font-size="24" font-weight="700" fill="#b91c1c"><tspan data-count="1.7">0.0</tspan><tspan font-size="14">M</tspan></text>';
+  s += '<text x="160" y="172" class="ltr fl" style="animation-delay:1.5s" font-size="12.5" fill="#475569">described so far</text>';
+  s += '<rect class="dr dr-d thin" pathLength="100" x="160" y="180" width="118" height="7" rx="3.5"/>';
+  s += '<rect class="flf barfill" x="160" y="180" width="118" height="7" rx="3.5" fill="#14b8a6"/>';
+  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:1.7s" font-size="12.5" fill="#475569">Sirf ~20% mile — baaki abhi unknown!</text>';
+  s += '<text x="6" y="212" class="ltr fl" style="animation-delay:1.85s" font-size="11.5" fill="#0f766e">Plants · Animals · Fungi · Microbes</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaGrowth() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🌱 Growth — andar ya bahar se?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>Intrinsic ✓</b><span>Living: andar se material banta hai</span></div><div class="lw3-vs-card no"><b>Extrinsic ✗</b><span>Pahaad · barf · crystal: bahar se jama</span></div></div><div class="lw3-chips"><span>🌿 Plants: indeterminate</span><span>🐾 Animals: determinate</span></div><p>⚠️ Mule + worker honeybee sterile — phir bhi living!</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 206" role="img" aria-label="Growth intrinsic extrinsic">';
+  s += diaTitle('Growth — andar ya bahar se?');
+  s += '<path class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.2s" d="M16 158 L68 66 L80 88 L90 74 L138 158"/>';
+  s += '<path class="flf pp" style="animation-delay:.9s" d="M68 66 L80 88 L73 82 L68 90 L62 80 Z" fill="#e0f2fe"/>';
+  s += '<polygon class="dr dr-t" pathLength="100" style="animation-delay:.6s" points="158,116 172,138 158,162 144,138"/>';
+  s += '<path class="dr dr-t thin" pathLength="100" style="animation-delay:.85s" d="M144 138 H172 M158 116 V162"/>';
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:.35s" d="M200 164 Q246 170 292 164"/>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:.55s" d="M246 164 C244 142 246 126 248 110"/>';
+  s += '<path class="flf pp" style="animation-delay:1s" d="M248 122 C230 118 220 104 220 90 C236 92 246 104 248 122 Z" fill="#059669"/>';
+  s += '<path class="flf pp" style="animation-delay:1.15s" d="M248 122 C266 118 276 104 276 90 C260 92 250 104 248 122 Z" fill="#059669"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.3s" cx="248" cy="100" rx="5" ry="8" fill="#34d399"/>';
+  s += '<text x="10" y="184" class="ltr fl" style="animation-delay:1.2s" font-size="12" fill="#b91c1c">Pahaad · crystal — extrinsic ✗</text>';
+  s += '<text x="184" y="184" class="ltr fl" style="animation-delay:1.35s" font-size="12" fill="#047857">Plant — intrinsic ✓</text>';
+  s += '<text x="6" y="202" class="ltr fl" style="animation-delay:1.55s" font-size="11.5" fill="#475569">Mule + worker honeybee sterile — phir bhi living!</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaTrio() {
-  var ic1 = '<svg viewBox="0 0 24 24" class="lw3-ic"><circle cx="12" cy="12" r="3.2" fill="#0d9488"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"></path></svg>';
-  var ic2 = '<svg viewBox="0 0 24 24" class="lw3-ic"><circle cx="12" cy="12" r="9" fill="none" stroke="#2563eb" stroke-width="2.2"></circle><circle cx="12" cy="12" r="3.4" fill="#2563eb"></circle></svg>';
-  var ic3 = '<svg viewBox="0 0 24 24" class="lw3-ic"><path d="M2 12 Q12 3 22 12 Q12 21 2 12 Z" fill="none" stroke="#7c3aed" stroke-width="2.2"></path><circle cx="12" cy="12" r="3.4" fill="#7c3aed"></circle></svg>';
-  return '<div class="lw3-dia"><div class="lw3-dia-t">⭐ Defining Trio — bina exception</div><div class="lw3-trio"><div>' + ic1 + '<b>Metabolism</b><span>saari reactions</span></div><div>' + ic2 + '<b>Cellular Org.</b><span>ek ya zyada cells</span></div><div>' + ic3 + '<b>Consciousness</b><span>feel + respond</span></div></div><div class="lw3-dia-strip">✓ Teeno — bina exception, har living thing mein</div><p>Growth &amp; reproduction = sirf characteristics</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 192" role="img" aria-label="Defining trio icons">';
+  s += diaTitle('Defining Trio — bina exception');
+  s += '<ellipse class="dr dr-t" pathLength="100" style="animation-delay:.2s" cx="50" cy="95" rx="34" ry="12" transform="rotate(0 50 95)"/>';
+  s += '<ellipse class="dr dr-t" pathLength="100" style="animation-delay:.34s" cx="50" cy="95" rx="34" ry="12" transform="rotate(60 50 95)"/>';
+  s += '<ellipse class="dr dr-t" pathLength="100" style="animation-delay:.48s" cx="50" cy="95" rx="34" ry="12" transform="rotate(120 50 95)"/>';
+  s += '<circle class="flf pp" style="animation-delay:.65s" cx="50" cy="95" r="7" fill="#0d9488"/>';
+  s += '<circle class="dr" pathLength="100" style="animation-delay:.3s" cx="150" cy="95" r="34"/>';
+  s += '<circle class="flf pp" style="animation-delay:.8s" cx="146" cy="92" r="11" fill="#2563eb"/>';
+  s += '<path class="dr thin" pathLength="100" style="animation-delay:.95s" d="M126 112 q12-12 24-5 q12 7 24-4 q10-8 20-2"/>';
+  s += '<path class="dr dr-p" pathLength="100" style="animation-delay:.3s" d="M216 95 Q250 60 284 95 Q250 130 216 95"/>';
+  s += '<circle class="dr dr-p" pathLength="100" style="animation-delay:.65s" cx="250" cy="95" r="11"/>';
+  s += '<circle class="flf pp" style="animation-delay:.9s" cx="250" cy="95" r="4.5" fill="#7c3aed"/>';
+  s += '<text x="50" y="142" class="ltr fl" style="animation-delay:.85s" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">Metabolism</text>';
+  s += '<text x="50" y="158" class="ltr fl" style="animation-delay:.95s" font-size="10.5" fill="#64748b" text-anchor="middle">saari reactions</text>';
+  s += '<text x="150" y="142" class="ltr fl" style="animation-delay:.95s" font-size="12.5" font-weight="700" fill="#1d4e89" text-anchor="middle">Cellular organisation</text>';
+  s += '<text x="150" y="158" class="ltr fl" style="animation-delay:1.05s" font-size="10.5" fill="#64748b" text-anchor="middle">ek ya zyada cells</text>';
+  s += '<text x="250" y="142" class="ltr fl" style="animation-delay:1.05s" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="middle">Consciousness</text>';
+  s += '<text x="250" y="158" class="ltr fl" style="animation-delay:1.15s" font-size="10.5" fill="#64748b" text-anchor="middle">feel + respond</text>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:1.2s;stroke-width:4" d="M8 176 l7 8 l15-18"/>';
+  s += '<text x="34" y="184" class="ltr fl" style="animation-delay:1.35s" font-size="12" fill="#065f46">Teeno har living thing mein — bina exception</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaTaxonomy() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🧭 Taxonomy ke 4 steps</div><div class="lw3-flow"><span>1 · Characterisation</span><i>→</i><span>2 · Identification</span><i>→</i><span>3 · Classification</span><i>→</i><span>4 · Nomenclature</span></div><div class="lw3-chips"><span>👨‍🏫 Carolus Linnaeus — father of taxonomy</span></div><p>+ Systematics = taxonomy + <b>evolution</b></p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 186" role="img" aria-label="Taxonomy four steps">';
+  s += diaTitle('Taxonomy ke 4 steps');
+  s += '<path class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.5s" d="M26 62 C80 34 118 88 168 60 C212 36 238 74 270 58"/>';
+  var steps = [['1', 'Characterise', 34, 58, .55], ['2', 'Identify', 110, 64, .85], ['3', 'Classify', 190, 54, 1.15], ['4', 'Name', 262, 60, 1.45]];
+  steps.forEach(function (st) {
+    s += '<circle class="flf pp" style="animation-delay:' + st[4].toFixed(2) + 's" cx="' + st[2] + '" cy="' + st[3] + '" r="12.5" fill="#0d9488"/>';
+    s += '<text class="ltr fl" style="animation-delay:' + (st[4] + 0.18).toFixed(2) + 's" x="' + st[2] + '" y="' + (st[3] + 5) + '" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">' + st[0] + '</text>';
+    s += '<text class="ltr fl" style="animation-delay:' + (st[4] + 0.1).toFixed(2) + 's" x="' + st[2] + '" y="104" font-size="12" fill="#1d4e89" text-anchor="middle">' + st[1] + '</text>';
+  });
+  s += '<text x="6" y="150" class="ltr fl" style="animation-delay:1.9s" font-size="13" fill="#0f766e">+ Systematics = taxonomy + evolution</text>';
+  s += '<text x="6" y="174" class="ltr fl" style="animation-delay:2.1s" font-size="12.5" fill="#475569">Carolus Linnaeus — father of taxonomy</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaHierarchy() {
-  var rows = [['Kingdom', 100], ['Phylum / Division', 88], ['Class', 76], ['Order', 64], ['Family', 52], ['Genus', 40], ['Species', 28]];
-  var h = '<div class="lw3-dia"><div class="lw3-dia-t">🪜 Hierarchy — upar bada, neeche precise</div><div class="lw3-ladder">';
-  rows.forEach(function (r) { h += '<div class="lw3-rung" style="width:' + r[1] + '%">' + r[0] + '</div>'; });
-  h += '</div><div class="lw3-chips"><span>Species = sabse chhoti category</span><span>Kingdom = sabse badi</span></div><p>↑ common characters kam &nbsp;·&nbsp; ↓ shared characters zyada</p></div>';
-  return h;
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 210" role="img" aria-label="Hierarchy stairs">';
+  s += diaTitle('Taxonomy Hierarchy — seedhi', 15);
+  s += '<path class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.7s" d="M16 186 H56 V164 H96 V142 H136 V120 H176 V98 H216 V76 H256 V56"/>';
+  var lv = [['Species', 20, 180], ['Genus', 60, 158], ['Family', 100, 136], ['Order', 140, 114], ['Class', 180, 92], ['Phylum', 220, 70]];
+  lv.forEach(function (L, i) {
+    s += '<text class="ltr fl" style="animation-delay:' + (0.55 + i * 0.22).toFixed(2) + 's" x="' + L[1] + '" y="' + L[2] + '" font-size="12" font-weight="700" fill="#065f46">' + L[0] + '</text>';
+  });
+  s += '<text class="ltr fl" style="animation-delay:1.9s" x="254" y="50" font-size="13" font-weight="700" fill="#0f766e" text-anchor="end">Kingdom</text>';
+  s += '<path class="dr dr-r" pathLength="100" style="animation-delay:1.4s" d="M284 182 V86 M284 86 l-9 15 M284 86 l9 15"/>';
+  s += '<text x="6" y="204" class="ltr fl" style="animation-delay:2s" font-size="11.5" fill="#475569">↑ upar common characters kam · neeche zyada</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaBinomial() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🏷️ Binomial naam ki anatomy</div><div class="lw3-bin"><span class="lw3-bin-g">Mangifera</span><span class="lw3-bin-s">indica</span></div><div class="lw3-bin-labels"><span>↑ Genus (Capital)</span><span>↑ species (chhota)</span></div><div class="lw3-chips"><span>Print: italics</span><span>Haath se: alag underline</span><span>ICBN · ICZN</span></div><div class="lw3-chips"><span>👤 Homo sapiens</span><span>🌱 Pisum sativum Linn.</span></div></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 208" role="img" aria-label="Binomial name tag">';
+  s += diaTitle('Binomial naam ki anatomy', 15);
+  s += '<g transform="rotate(-3 150 100)">';
+  s += '<rect class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.1s" x="68" y="60" width="164" height="66" rx="14"/>';
+  s += '<circle class="dr dr-d thin" pathLength="100" style="animation-delay:.55s" cx="92" cy="93" r="7"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M92 93 C72 72 62 60 46 50"/>';
+  s += '<text class="ltr fl" style="animation-delay:.85s" x="166" y="94" font-size="24" font-weight="700" fill="#1d4e89" text-anchor="middle">Mangifera</text>';
+  s += '<text class="ltr fl" style="animation-delay:1s" x="166" y="121" font-size="20" font-style="italic" fill="#b91c1c" text-anchor="middle">indica</text>';
+  s += '<path class="dr dr-r" pathLength="100" style="animation-delay:1.25s" d="M138 129 q14 5 28 0 q14-5 28 0"/>';
+  s += '</g>';
+  s += '<text x="100" y="156" class="ltr fl" style="animation-delay:1.4s" font-size="12" fill="#1d4e89" text-anchor="middle">Genus = Capital</text>';
+  s += '<text x="210" y="156" class="ltr fl" style="animation-delay:1.55s" font-size="12" fill="#b91c1c" text-anchor="middle">species = chhota</text>';
+  s += '<text x="6" y="182" class="ltr fl" style="animation-delay:1.7s" font-size="12" fill="#334155">Print = italics · Haath se = alag underline</text>';
+  s += '<text x="6" y="200" class="ltr fl" style="animation-delay:1.85s" font-size="12" fill="#065f46">Homo sapiens · Pisum sativum · ICBN / ICZN</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaAids1() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🗂️ Do pehle aids — preserved ya living?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>🌿 Herbarium</b><span>Sookhi pressed sheets + label</span></div><div class="lw3-vs-card no" style="border-color:#059669"><b>🌴 Botanical Garden</b><span>Living plants, labelled</span></div></div><div class="lw3-chips"><span>🏛 Museum = preserved</span><span>🦁 Zoo = living</span></div><p>Examples: Kew (London) · Howrah (India)</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 212" role="img" aria-label="Herbarium sheet and garden plant">';
+  s += diaTitle('Pehle 2 aids — preserved ya living?', 15);
+  s += '<rect class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.1s" x="24" y="50" width="104" height="120" rx="4"/>';
+  s += '<rect class="flf pp" style="animation-delay:.95s" x="63" y="43" width="26" height="12" fill="#fde68a"/>';
+  s += '<path class="dr dr-g thin" pathLength="100" style="animation-delay:.85s" d="M76 112 V148"/>';
+  var petals = [[76, 89], [91, 100], [86, 117], [66, 117], [61, 100]];
+  petals.forEach(function (pt, i) { s += '<ellipse class="flf pp" style="animation-delay:' + (1.05 + i * 0.09).toFixed(2) + 's" cx="' + pt[0] + '" cy="' + pt[1] + '" rx="8" ry="5" fill="#db2777"/>'; });
+  s += '<circle class="flf pp" style="animation-delay:1.15s" cx="76" cy="105" r="6" fill="#d97706"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:1.35s" d="M42 156 H110 M42 164 H94"/>';
+  s += '<path class="dr dr-b" pathLength="100" style="animation-delay:.5s" d="M196 132 H268 L260 168 H204 Z"/>';
+  s += '<path class="dr dr-b" pathLength="100" style="animation-delay:.7s" d="M192 132 H272"/>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:.75s" d="M232 132 C230 112 232 98 234 84"/>';
+  s += '<path class="flf pp" style="animation-delay:1s" d="M233 102 C214 96 206 82 207 68 C222 72 231 84 233 102 Z" fill="#059669"/>';
+  s += '<path class="flf pp" style="animation-delay:1.12s" d="M234 102 C253 96 261 82 260 68 C245 72 236 84 234 102 Z" fill="#059669"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:1.25s" cx="234" cy="80" rx="5" ry="8" fill="#34d399"/>';
+  s += '<text x="76" y="192" class="ltr fl" style="animation-delay:1.45s" font-size="12.5" font-weight="700" fill="#1d4e89" text-anchor="middle">Herbarium — sookhi sheet</text>';
+  s += '<text x="228" y="192" class="ltr fl" style="animation-delay:1.55s" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">Garden — living plant</text>';
+  s += '<text x="6" y="206" class="ltr fl" style="animation-delay:1.7s" font-size="11" fill="#64748b">Kew · Howrah IBG — Museum preserved, Zoo living</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaKey() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🔑 Key — couplet → lead</div><div class="lw3-keyflow"><div class="lw3-kf-q">Character hai? Haan / Naa</div><i>↓</i><div class="lw3-kf-row"><span>Lead A ✓ accept</span><span>Lead B ✗ reject</span></div><i>↓</i><div class="lw3-kf-q ok">Sahi pehchan tak!</div></div><div class="lw3-chips"><span>📖 Flora</span><span>📘 Manual</span><span>📗 Monograph</span><span>🗂 Catalogue</span></div><p>Har category ke liye alag key</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Key decision tree">';
+  s += diaTitle('Key — couplet se pehchan tak', 15);
+  s += '<circle class="dr" pathLength="100" style="animation-delay:.25s" cx="150" cy="56" r="17"/>';
+  s += '<text class="ltr fl" style="animation-delay:.6s" x="150" y="63" font-size="19" font-weight="700" fill="#1d4e89" text-anchor="middle">?</text>';
+  s += '<text class="ltr fl" style="animation-delay:.7s" x="176" y="60" font-size="12.5" fill="#475569">Character hai?</text>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:.5s" d="M139 69 C122 92 104 104 86 117"/>';
+  s += '<path class="dr dr-r" pathLength="100" style="animation-delay:.65s" d="M161 69 C178 92 196 104 214 117"/>';
+  s += '<circle class="dr dr-g" pathLength="100" style="animation-delay:.9s" cx="76" cy="131" r="15"/>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:1.15s;stroke-width:3.5" d="M69 131 l5 5 l10-11"/>';
+  s += '<circle class="dr dr-r" pathLength="100" style="animation-delay:1.05s" cx="224" cy="131" r="15"/>';
+  s += '<path class="dr dr-r" pathLength="100" style="animation-delay:1.3s;stroke-width:3.5" d="M218 125 l12 12 M230 125 l-12 12"/>';
+  s += '<text x="150" y="112" class="ltr fl" style="animation-delay:1.1s" font-size="11.5" fill="#64748b" text-anchor="middle">har category ke liye alag key</text>';
+  s += '<text x="76" y="162" class="ltr fl" style="animation-delay:1.35s" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">Lead A ✓ accept</text>';
+  s += '<text x="224" y="162" class="ltr fl" style="animation-delay:1.5s" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Lead B ✗ reject</text>';
+  s += '<path class="dr" pathLength="100" style="animation-delay:1.6s" d="M86 146 C112 166 188 166 214 146"/>';
+  s += '<path class="flf pp" style="animation-delay:1.85s" d="M150 166 l5 11 l12 1 -9 8 3 12 -11-6 -11 6 3-12 -9-8 12-1 Z" fill="#f59e0b"/>';
+  s += '<text x="172" y="188" class="ltr fl" style="animation-delay:2s" font-size="12.5" font-weight="700" fill="#92400e">Sahi pehchan!</text>';
+  s += '<text x="6" y="210" class="ltr fl" style="animation-delay:2.1s" font-size="12" fill="#475569">Flora · Manual · Monograph · Catalogue</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaMetab() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🎯 Key phrase — LIVING BODY</div><div class="lw3-vs"><div class="lw3-vs-card no"><b>🧪 Test-tube reactions</b><span>Living body ke <b>bahar</b> → metabolism NAHI</span></div><div class="lw3-vs-card ok"><b>🧍 Living body</b><span>Saari chemical reactions ka total = <b>Metabolism ✓</b></span></div></div><p>NCERT ki exact line yaad rakho — definition Q yahin se!</p></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 192" role="img" aria-label="Test tube versus living body">';
+  s += diaTitle('Key phrase — LIVING BODY');
+  s += '<path class="dr" pathLength="100" style="animation-delay:.3s;animation-duration:1.1s" d="M52 58 V138 a16 16 0 0 0 32 0 V58"/>';
+  s += '<path class="dr" pathLength="100" style="animation-delay:.5s" d="M44 58 H92"/>';
+  s += '<path class="flf pp" style="animation-delay:.85s" d="M55 122 H81 V136 a13 13 0 0 1 -26 0 Z" fill="#93c5fd"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.05s" cx="63" cy="112" r="3" fill="#60a5fa"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.2s" cx="74" cy="104" r="2.2" fill="#60a5fa"/>';
+  s += '<circle class="dr dr-r" pathLength="100" style="animation-delay:1.3s" cx="68" cy="100" r="31"/>';
+  s += '<path class="dr dr-r" pathLength="100" style="animation-delay:1.55s;stroke-width:4" d="M47 79 L89 121"/>';
+  s += '<text x="68" y="182" class="ltr fl" style="animation-delay:1.7s" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Test-tube = bahar ✗</text>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.45s" cx="228" cy="72" r="14"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.6s;animation-duration:1.2s" d="M228 86 V132 M196 108 C210 102 246 102 260 108 M228 132 L212 166 M228 132 L244 166"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.35s" cx="262" cy="62" r="11" fill="#059669"/>';
+  s += '<path class="dr" pathLength="100" style="animation-delay:1.55s;stroke:#ffffff;stroke-width:3.5" d="M256 62 l4 4 l8-9"/>';
+  s += '<text x="228" y="182" class="ltr fl" style="animation-delay:1.85s" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">Body = Metabolism ✓</text>';
+  s += '</svg></div>';
+  return s;
 }
 function diaRevision() {
-  var items = ['Defining trio: Metabolism · Cell · Consciousness', 'Traps: growth extrinsic, reproduction sterile exceptions', 'Hierarchy mnemonic + golden rule', 'Binomial: Capital / small / italics / underline', 'Preserved: herbarium, museum · Living: garden, zoo'];
-  var h = '<div class="lw3-dia"><div class="lw3-dia-t">✅ Rapid checklist</div><ul class="lw3-check">';
-  items.forEach(function (s) { h += '<li>' + esc(s) + '</li>'; });
-  return h + '</ul></div>';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 178" role="img" aria-label="Rapid checklist">';
+  s += diaTitle('Poora chapter — rapid checklist', 15);
+  var rows = ['Trio: Metabolism · Cell · Consciousness', 'Traps: extrinsic growth · sterile exceptions', 'King Philip Came Over For Good Spaghetti', 'Binomial: Capital/small · italics/underline', 'Preserved vs living aids — pakka yaad'];
+  rows.forEach(function (txt, i) {
+    var y = 52 + i * 27;
+    s += '<rect class="dr" pathLength="100" style="animation-delay:' + (0.3 + i * 0.3).toFixed(2) + 's" x="14" y="' + (y - 13) + '" width="18" height="18" rx="4"/>';
+    s += '<path class="dr dr-g" pathLength="100" style="animation-delay:' + (0.5 + i * 0.3).toFixed(2) + 's;stroke-width:3.5" d="M18 ' + (y - 4) + ' l5 5 l9-11"/>';
+    s += '<text class="ltr fl" style="animation-delay:' + (0.45 + i * 0.3).toFixed(2) + 's" x="44" y="' + (y + 1) + '" font-size="11.5" fill="#334155">' + txt + '</text>';
+  });
+  s += '</svg></div>';
+  return s;
 }
 
 /* ---------------- lecture data (fresh v3) ---------------- */

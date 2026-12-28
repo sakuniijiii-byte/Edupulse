@@ -293,3 +293,33 @@ html.lw3-fson{overflow:hidden}
 .lw3-diagram.show .lw3-dia>*,.lw3-diagram.show .lw3-rung,.lw3-diagram.show .lw3-trio>div,.lw3-diagram.show .lw3-check li,.lw3-diagram.show .lw3-bar i,.lw3-hl.on,.lw3-opt.correct,.lw3-bigplay,#lw3-lines,.lw3-flash.go{animation:none!important}
 .lw3-flow i,.lw3-keyflow i{animation:none!important}
 }
+/* ===== v3.3: chalk 2D animation diagrams (no blocks/cards) ===== */
+.lw3-dia{background:transparent!important;border:0;box-shadow:none;padding:4px 2px}
+.lw3-dia svg{display:block;width:100%;height:auto;overflow:visible}
+.ltr{font-family:'Kalam','Segoe Print','Comic Sans MS',cursive}
+.dr{fill:none;stroke:#1d4e89;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.dr-t{stroke:#0f766e}.dr-g{stroke:#059669}.dr-r{stroke:#b91c1c}.dr-d{stroke:#64748b}.dr-o{stroke:#d97706}.dr-b{stroke:#b45309}.dr-p{stroke:#7c3aed}
+.dr.thin{stroke-width:2}
+.lw3-diagram.show .dr{animation:lw3Draw 1s ease both}
+@keyframes lw3Draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.flf{stroke:none}
+.fl{opacity:0}
+.lw3-diagram.show .fl{animation:lw3FadeIn .5s ease forwards}
+@keyframes lw3FadeIn{to{opacity:1}}
+.pp{transform-box:fill-box;transform-origin:center}
+.lw3-diagram.show .pp{animation:lw3PopIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes lw3PopIn{from{opacity:0;transform:scale(.4) rotate(-10deg)}}
+.lw3-diagram.show .barfill{animation:lw3BarX 1.1s .45s ease both;transform-box:fill-box;transform-origin:left center}
+@keyframes lw3BarX{from{transform:scaleX(0)}to{transform:scaleX(.2)}}
+.idle-sway{transform-box:fill-box;transform-origin:50% 90%;animation:lw3Sway 3.2s ease-in-out infinite alternate}
+@keyframes lw3Sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+.bob{animation:lw3Bob 2.4s ease-in-out infinite alternate}
+@keyframes lw3Bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.rays{transform-box:fill-box;transform-origin:center;animation:lw3Rays 46s linear infinite}
+@keyframes lw3Rays{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+.lw3-diagram.show .dr,.lw3-diagram.show .pp,.lw3-diagram.show .barfill{animation:none!important}
+.lw3-diagram.show .fl{animation:none!important}
+.fl{opacity:1}
+.idle-sway,.bob,.rays{animation:none!important}
+}
