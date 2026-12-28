@@ -79,7 +79,7 @@ function diaGrowth() {
   return s;
 }
 function diaTrio() {
-  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 192" role="img" aria-label="Defining trio icons">';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Defining trio icons">';
   s += diaTitle('Defining Trio — bina exception');
   s += '<ellipse class="dr dr-t" pathLength="100" style="animation-delay:.2s" cx="50" cy="95" rx="34" ry="12" transform="rotate(0 50 95)"/>';
   s += '<ellipse class="dr dr-t" pathLength="100" style="animation-delay:.34s" cx="50" cy="95" rx="34" ry="12" transform="rotate(60 50 95)"/>';
@@ -99,11 +99,12 @@ function diaTrio() {
   s += '<text x="250" y="158" class="ltr fl" style="animation-delay:1.15s" font-size="10.5" fill="#64748b" text-anchor="middle">feel + respond</text>';
   s += '<path class="dr dr-g" pathLength="100" style="animation-delay:1.2s;stroke-width:4" d="M8 176 l7 8 l15-18"/>';
   s += '<text x="34" y="184" class="ltr fl" style="animation-delay:1.35s" font-size="12" fill="#065f46">Teeno har living thing mein — bina exception</text>';
+  s += '<text x="150" y="206" class="ltr fl" style="animation-delay:1.55s" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">🧠 Trick: M-C-C yaad — Metabolism · Cellular · Consciousness</text>';
   s += '</svg></div>';
   return s;
 }
 function diaTaxonomy() {
-  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 186" role="img" aria-label="Taxonomy four steps">';
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 210" role="img" aria-label="Taxonomy four steps">';
   s += diaTitle('Taxonomy ke 4 steps');
   s += '<path class="dr" pathLength="100" style="animation-delay:.25s;animation-duration:1.5s" d="M26 62 C80 34 118 88 168 60 C212 36 238 74 270 58"/>';
   var steps = [['1', 'Characterise', 34, 58, .55], ['2', 'Identify', 110, 64, .85], ['3', 'Classify', 190, 54, 1.15], ['4', 'Name', 262, 60, 1.45]];
@@ -114,6 +115,7 @@ function diaTaxonomy() {
   });
   s += '<text x="6" y="150" class="ltr fl" style="animation-delay:1.9s" font-size="13" fill="#0f766e">+ Systematics = taxonomy + evolution</text>';
   s += '<text x="6" y="174" class="ltr fl" style="animation-delay:2.1s" font-size="12.5" fill="#475569">Carolus Linnaeus — father of taxonomy</text>';
+  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:2.3s" font-size="12" font-weight="700" fill="#92400e">🧠 Trick: C-I-C-N — Characterise, Identify, Classify, Name!</text>';
   s += '</svg></div>';
   return s;
 }
@@ -171,7 +173,7 @@ function diaReproTable() {
   return diaTable('Asexual vs Sexual — reproduction', ['Point', 'Asexual', 'Sexual'], [['Parents', 'Ek hi parent', 'Do parents (mother + father)'], ['Offspring', 'Identical — clones', 'Parents se thode alag (variations)'], ['Gametes', 'Fusion nahi hota', 'Gametes fuse hote hain'], ['Examples', 'Fungi spores · yeast/hydra budding', 'Zyadatar animals aur plants']], 'Planaria: true regeneration bhi asexual mein aata hai');
 }
 function diaDefTable() {
-  return diaTable('Defining vs Characteristic — master table', ['Feature', 'Defining?', 'Kyun?'], [['Growth', '✗ Nahi', 'Pahaad, crystal bhi badhte hain (extrinsic)'], ['Reproduction', '✗ Nahi', 'Mule, worker bee sterile hain'], ['Metabolism', '✓ Haan', 'Bina exception — har living mein'], ['Cellular organisation', '✓ Haan', 'Sab organisms cells se bane'], ['Consciousness', '✓ Haan', 'Awareness; self-consciousness sirf insaan mein']], null, true);
+  return diaTable('Defining vs Characteristic — master table', ['Feature', 'Defining?', 'Kyun?'], [['Growth', '✗ Nahi', 'Pahaad, crystal bhi badhte hain (extrinsic)'], ['Reproduction', '✗ Nahi', 'Mule, worker bee sterile hain'], ['Metabolism', '✓ Haan', 'Bina exception — har living mein'], ['Cellular organisation', '✓ Haan', 'Sab organisms cells se bane'], ['Consciousness', '✓ Haan', 'Awareness; self-consciousness sirf insaan mein']], '🧠 Trick: M-C-C — Metabolism · Cellular · Consciousness (bina exception!)', true);
 }
 function diaTaxTable() {
   return diaTable('Taxonomy vs Systematics', ['Basis', 'Taxonomy', 'Systematics'], [['Scope', 'Identification + nomenclature + classification', 'Teeno + evolutionary relationships'], ['Evolution', 'Discuss nahi karta', 'Phylogeny shamil hai'], ['Origin', 'Pehchan ka science', 'Latin systema = systematic arrangement']]);
@@ -182,10 +184,10 @@ function diaLadder() {
   rows.forEach(function (r, i) {
     h += '<tr><td style="padding-left:' + (i * 13 + 8) + 'px"><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
   });
-  return h + '</tbody></table><p class="lw3-tfoot">Neeche common characters zyada · Upar organisms zyada</p></div>';
+  return h + '</tbody></table><p class="lw3-tfoot">Neeche common characters zyada · Upar organisms zyada</p><div class="lw3-trickstrip">🧠 <b>King Philip Came Over For Good Spaghetti</b><br>K→Kingdom · P→Phylum · C→Class · O→Order · F→Family · G→Genus · S→Species<br><span>Ulta trick (PDF): <b>Small Gardens Feed Our Calm, Peaceful Kingdom</b> = Species → Kingdom</span></div></div>';
 }
 function diaBinTable() {
-  return diaTable('Binomial ke rules — table', ['Hissa', 'Rule', 'Example'], [['Genus', 'Capital letter se shuru', 'Mangifera'], ['Species epithet', 'Chhota letter se shuru', 'indica'], ['Language', 'Latin / Latinised', '—'], ['Print mein', 'Italics', '<i>Mangifera indica</i>'], ['Haath se', 'Dono shabd alag underline', 'Mangifera indica'], ['Author', 'Abbreviated naam aakhir mein', 'Linn.']], 'Ek organism = ek hi correct naam · Codes: ICBN, ICZN, ICVN, ICNB', true);
+  return diaTable('Binomial — Sahi ✓ vs Galat ✗ (PDF table)', ['Rule', '✓ Sahi', '✗ Galat'], [['Language', '<i>Mangifera indica</i> — Latin', 'Mango indica'], ['Capital', 'Mangifera (Genus capital)', 'Mangifera Indica'], ['Haath likhai', 'Dono alag underline', 'Ek lambi line dono ke neeche'], ['Author', 'Linn. — Roman, italic nahi', 'Linn. italic mein'], ['Naam', 'Ek organism = ek hi naam', 'Har jagah alag naam']], '🧠 Trick: Bada Raja = Genus, chhota sipahi = species! · Codes: ICBN, ICZN', true);
 }
 function diaAidsTable() {
   return diaTable('Taxonomical aids — preserved ya living?', ['Aid', 'Type', 'Kya hota hai'], [['Herbarium', 'Preserved', 'Dried, pressed sheets + labels'], ['Botanical Garden', 'Living', 'Labelled living plants · Kew, Howrah'], ['Museum', 'Preserved', 'Jars, dry specimens, stuffed, skeletons'], ['Zoological Park', 'Living', 'Natural jaise protected mahol']], 'Golden rule: herbarium + museum preserved · garden + zoo living');
@@ -194,7 +196,7 @@ function diaToolsTable() {
   return diaTable('Identification tools', ['Tool', 'Kya batata hai'], [['Key', 'Contrasting characters (couplet-lead) se pehchan'], ['Flora', 'Area ke plants — habitat + distribution'], ['Manual', 'Area ki species identify karne ki jaankari'], ['Monograph', 'Ek taxon ki detailed study'], ['Catalogue', 'Area ki described species ki list']]);
 }
 function diaSummaryTable() {
-  return diaTable('One-page revision — poora chapter', ['Topic', 'Ek line mein yaad'], [['Living?', 'Trio defining; growth/reproduction exceptions'], ['Taxonomy', '4 steps; + evolution = systematics'], ['Hierarchy', 'Species → Kingdom — King Philip…'], ['Binomial', 'Genus Capital, species small, Linn.'], ['Aids', 'Preserved vs living golden rule'], ['Virus', 'Host ke bahar inert, andar replicate']], null, true);
+  return diaTable('One-page revision — poora chapter (PDF style)', ['Topic', 'Ek line mein yaad'], [['Living?', 'Trio defining; growth/reproduction exceptions'], ['Taxonomy', '4 steps; + evolution = systematics'], ['Hierarchy', 'Species → Kingdom — King Philip…'], ['Binomial', 'Genus Capital, species small, Linn.'], ['Aids', 'Preserved vs living golden rule'], ['Virus', 'Host ke bahar inert, andar replicate'], ['Short tricks 🧠', 'MCC · MRS GREN · C-I-C-N · King Philip'], ['PDF Table 1.1 📋', 'Man · Housefly · Mango · Wheat']], 'Aage: Exam Traps table — galat options pehchano! 🪤', true);
 }
 function diaSpecies() {
   var s = '<div class="lw3-dia"><svg viewBox="0 0 300 196" role="img" aria-label="Species concept Venn diagram">';
@@ -227,50 +229,117 @@ function diaLinn() {
   s += '</svg></div>';
   return s;
 }
+
+/* ---- v5: tables, graphics & short tricks from popular PDFs ---- */
+function diaMrsGren() {
+  var items = [['M','Movement'],['R','Respiration'],['S','Sensation'],['G','Growth'],['R','Reproduction'],['E','Excretion'],['N','Nutrition']];
+  var h = '<div class="lw3-dia lw3-twrap"><div class="lw3-dia-t">🧠 Short Trick — MRS GREN (PDF mnemonic)</div><div class="lw3-trickgrid">';
+  items.forEach(function (it) { h += '<div class="lw3-tchip"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>'; });
+  h += '<div class="lw3-tchip"><b>🧠</b><span>Mrs Gren!</span></div></div>';
+  h += '<p class="lw3-tfoot">Trick: “Mrs Gren” — living ki general characteristics ek saath yaad! Par defining trio alag hai: Metabolism · Cells · Consciousness</p></div>';
+  return h;
+}
+function diaFlameTable() {
+  return diaTable('🔥 Candle flame vs Living — PDF table', ['Feature', 'Flame / Pahaad', 'Living'], [['Growth', 'Bahar se material jama (wax, layers)', 'Andar se — cell division (intrinsic)'], ['Metabolism', 'Apni chemical reactions nahi', 'Saari reactions = metabolism ✓'], ['Cells', 'Koi cell nahi', 'Ek ya zyada cells ✓'], ['Consciousness', 'Feel / respond nahi karta', 'Surroundings sense karta hai ✓']], 'Trick: Flame badhe, phir bhi living nahi — cells + metabolism + consciousness missing!', true);
+}
+function diaReproTrick() {
+  return diaTable('🧠 Trick — Reproduce nahi, phir bhi living!', ['Exception', 'Kyun zinda hai?'], [['Mule', 'Sterile hybrid — phir bhi cells + metabolism ✓'], ['Worker honeybee', 'Sterile, par colony ke liye jeevit ✓'], ['Infertile couple', 'Reproduction fail, living hai ✓']], 'Yaad rakho: Reproduction = characteristic, defining NAHI!', true);
+}
+function diaTable11() {
+  var head = ['Category', '👤 Man', '🪰 Housefly', '🥭 Mango', '🌾 Wheat'];
+  var rows = [['Kingdom','Animalia','Animalia','Plantae','Plantae'],['Phylum / Division','Chordata','Arthropoda','Angiospermae','Angiospermae'],['Class','Mammalia','Insecta','Dicotyledonae','Monocotyledonae'],['Order','Primata','Diptera','Sapindales','Poales'],['Family','Hominidae','Muscidae','Anacardiaceae','Poaceae'],['Genus','Homo','Musca','Mangifera','Triticum'],['Species','sapiens','domestica','indica','aestivum']];
+  var h = '<div class="lw3-dia lw3-twrap"><div class="lw3-dia-t">📋 NCERT Table 1.1 — PDF wali poori table</div><table class="lw3-ttable tiny"><thead><tr>';
+  head.forEach(function (c) { h += '<th>' + c + '</th>'; });
+  h += '</tr></thead><tbody>';
+  rows.forEach(function (r) { h += '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>'; });
+  return h + '</tbody></table><p class="lw3-tfoot">🧠 Trick: Mango + Wheat dono Angiospermae, phir Class mein alag — Dicot vs Mono!</p></div>';
+}
+function diaSpeciesTrick() {
+  return diaTable('🧠 Trick — Species problems yaad karo: A-F-H', ['Problem', 'Mayr ka test kyun fail?'], [['A — Asexual', 'Interbreed hi nahi karte'], ['F — Fossils', 'Dead organisms ka breeding test impossible'], ['H — Hybrids', 'Hybridising plants mein boundaries dhundli']], 'A-F-H yaad = Mayr concept ki 3 limits pakki!', true);
+}
+function diaTrapTable() {
+  return diaTable('🪤 Exam Traps — PDF wale jaal!', ['⚠️ Trap (galat)', '✓ Sach'], [['Mangifera Indica', 'indica chhota — Capital sirf Genus ko'], ['Ek line dono shabd ke neeche', 'Haath se alag-alag underline'], ['Linn. italic mein', 'Author Roman mein, italic NAHI'], ['Taxonomy mein evolution', 'Evolution = Systematics mein'], ['Lion + cat alag family?', 'Panthera + Felis dono Felidae'], ['Mango ka Phylum', 'Plants mein Division — Angiospermae']], 'Har trap pehchano = ek mark pakka! 🧠', true);
+}
+function diaAidsGraphic() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 200" role="img" aria-label="Aids preserved versus living graphic">';
+  s += diaTitle('Aids — graphic: preserved ya living?', 15);
+  s += '<rect class="dr" pathLength="100" style="animation-delay:.3s" x="14" y="52" width="48" height="62" rx="4"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.55s" d="M22 70h32 M22 82h32 M22 94h24"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:.8s" cx="50" cy="102" rx="6" ry="3.5" fill="#059669" transform="rotate(-30 50 102)"/>';
+  s += '<rect class="dr dr-p" pathLength="100" style="animation-delay:.4s" x="88" y="58" width="48" height="56" rx="8"/>';
+  s += '<path class="dr dr-p thin" pathLength="100" style="animation-delay:.6s" d="M96 58v-9h32v9"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:.85s" cx="112" cy="90" rx="10" ry="14" fill="#94a3b8"/>';
+  s += '<path class="dr dr-g" pathLength="100" style="animation-delay:.45s;animation-duration:1s" d="M188 114 C188 94 187 82 188 68"/>';
+  s += '<circle class="flf pp" style="animation-delay:.7s" cx="188" cy="48" r="8" fill="#f472b6"/>';
+  s += '<circle class="flf pp" style="animation-delay:.8s" cx="174" cy="56" r="6.5" fill="#f9a8d4"/>';
+  s += '<circle class="flf pp" style="animation-delay:.9s" cx="202" cy="56" r="6.5" fill="#f9a8d4"/>';
+  s += '<circle class="flf pp" style="animation-delay:1s" cx="188" cy="48" r="4" fill="#f59e0b"/>';
+  s += '<path class="flf pp" style="animation-delay:1.1s" d="M188 92 C176 88 170 80 170 72 C182 74 188 82 188 92 Z" fill="#059669"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:.7s" cx="262" cy="88" rx="16" ry="13" fill="#d97706"/>';
+  s += '<circle class="flf pp" style="animation-delay:.85s" cx="238" cy="66" r="6" fill="#d97706"/>';
+  s += '<circle class="flf pp" style="animation-delay:.95s" cx="254" cy="58" r="6" fill="#d97706"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.05s" cx="270" cy="58" r="6" fill="#d97706"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.15s" cx="284" cy="68" r="5.5" fill="#d97706"/>';
+  var labs = [['Herbarium',38,'#b91c1c','P','preserved',.9],['Museum',112,'#b91c1c','P','preserved',1],['Garden',188,'#047857','L','living',1.1],['Zoo',262,'#047857','L','living',1.2]];
+  labs.forEach(function (L) {
+    s += '<text x="' + L[1] + '" y="132" class="ltr fl" style="animation-delay:' + L[5] + 's" font-size="11.5" font-weight="700" fill="#1d4e89" text-anchor="middle">' + L[0] + '</text>';
+    s += '<circle class="flf pp" style="animation-delay:' + (L[5] + .15) + 's" cx="' + L[1] + '" cy="148" r="9" fill="' + L[2] + '"/>';
+    s += '<text x="' + L[1] + '" y="152.5" class="ltr fl" style="animation-delay:' + (L[5] + .25) + 's" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">' + L[3] + '</text>';
+    s += '<text x="' + L[1] + '" y="170" class="ltr fl" style="animation-delay:' + (L[5] + .2) + 's" font-size="10" fill="#475569" text-anchor="middle">' + L[4] + '</text>';
+  });
+  s += '<text x="150" y="192" class="ltr fl" style="animation-delay:1.7s" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Golden rule: Herbarium + Museum = P · Garden + Zoo = Living</text>';
+  return s + '</svg></div>';
+}
 /* ---------------- lecture data (fresh v4) ---------------- */
 var DUR4 = [79.8, 72.3, 71.0, 78.0, 75.8, 78.1, 72.4, 70.1, 71.8, 72.8, 58.8, 79.9];
 var LECTURE = {
-  id: 'living-world-v4', title: 'The Living World', sub: 'Biology · Class XI · Chapter 1 · NCERT + Allen PYQ',
+  id: 'living-world-v4', title: 'The Living World', sub: 'Biology · Class XI · Chapter 1 · NCERT + Popular PDFs + Allen PYQ',
   scenes: [
     { t: 'Diversity — Earth Ka Jeevan Kitna Zyada Hai?', dur: DUR4[0], cues: [0, .045, .259, .33, .525, .726, .813],
       lines: ['Biology = **science of life forms** aur living processes', 'Described species: **1.7–1.8 million** (NCERT)', 'Total estimate ≈ **8.7 million**', 'Biodiversity = organisms ki **number aur types**', 'Local naam har jagah alag — **confusion!**', 'Standard naam: **nomenclature** + identification', 'Classification = characters par **grouping**'],
       diagram: { at: 0.18, html: diaDiversity(), cap: 'Diversity ke bade numbers — NCERT lines' },
-      points: ['Biology = science of life forms aur living processes', 'Described species: **1.7–1.8 million** (NCERT)', 'Total estimate ≈ **8.7 million** — baaki abhi unknown', 'Biodiversity = number aur types of organisms', 'Local names place-to-place badalte hain — confusion', 'Standard naam = **nomenclature**; pehchan = identification', 'Classification = characters par grouping', 'Sab organisms past se related — **conservation movements** isi se aaye', 'Layman view: living = move, grow, reproduce jaise dikhna', '**Anthropocentric view** se biology ki progress limited rahi', 'Early man ne wind, sea, fire ko bhi **devta** mana tha', 'Har jagah jeev — lakes, mountains, hot springs, forests, deserts', 'Similarities **horizontal + vertical** dono directions mein share hote hain'] },
+      diagram2: { at: 0.78, html: diaMrsGren(), cap: 'Short trick — MRS GREN (PDF mnemonic)' },
+      points: ['Biology = science of life forms aur living processes', 'Described species: **1.7–1.8 million** (NCERT)', 'Total estimate ≈ **8.7 million** — baaki abhi unknown', 'Biodiversity = number aur types of organisms', 'Local names place-to-place badalte hain — confusion', 'Standard naam = **nomenclature**; pehchan = identification', 'Classification = characters par grouping', 'Sab organisms past se related — **conservation movements** isi se aaye', 'Layman view: living = move, grow, reproduce jaise dikhna', '**Anthropocentric view** se biology ki progress limited rahi', 'Early man ne wind, sea, fire ko bhi **devta** mana tha', 'Har jagah jeev — lakes, mountains, hot springs, forests, deserts', 'Similarities **horizontal + vertical** dono directions mein share hote hain', '🧠 **PDF Trick — MRS GREN:** Movement · Respiration · Sensation · Growth · Reproduction · Excretion · Nutrition'] },
     { t: 'Growth — Andar Se Ya Bahar Se?', dur: DUR4[1], cues: [0, .074, .226, .375, .503, .761, .906],
       lines: ['**Growth:** size / mass badhna', 'Pahaad, barf, crystal bhi **badhte hain** ⚠️', 'Living growth = **intrinsic**, irreversible', 'Non-living = **extrinsic** (reversible, bahar se)', 'Plants: **indeterminate** (meristems life-long)', 'Animals: certain age tak · Unicellular: **cell division**', 'Dead organism grow nahi karta — NOT defining'],
       diagram: { at: 0.12, html: diaGrowth(), cap: 'Intrinsic vs extrinsic growth' },
-      points: ['Growth = mass/size increase', 'Living = **intrinsic** (andar se banta hai); non-living = **extrinsic**', 'Crystal layers jama karke badhta hai — accretion', 'Plants: **indeterminate** — meristems life-long active', 'Animals: certain age tak hi; baad mein cell division sirf replacement', 'Unicellular: **cell division** se hi growth', 'Dead organism grow nahi karta', 'Growth = characteristic, **NOT defining**', '**Intrinsic** growth irreversible; **extrinsic** reversible hota hai', 'Unicellular mein growth + reproduction **saath-saath** (cell division)', 'Sand mounds, boulders bhi accumulation se badhte hain'] },
+      diagram2: { at: 0.74, html: diaFlameTable(), cap: 'Candle flame vs Living — PDF table' },
+      points: ['Growth = mass/size increase', 'Living = **intrinsic** (andar se banta hai); non-living = **extrinsic**', 'Crystal layers jama karke badhta hai — accretion', 'Plants: **indeterminate** — meristems life-long active', 'Animals: certain age tak hi; baad mein cell division sirf replacement', 'Unicellular: **cell division** se hi growth', 'Dead organism grow nahi karta', 'Growth = characteristic, **NOT defining**', '**Intrinsic** growth irreversible; **extrinsic** reversible hota hai', 'Unicellular mein growth + reproduction **saath-saath** (cell division)', 'Sand mounds, boulders bhi accumulation se badhte hain', '🔥 **PDF Table — Flame vs Living:** flame badhta hai phir bhi living nahi (cells, metabolism, consciousness nahi)'] },
     { t: 'Reproduction — Asexual vs Sexual', dur: DUR4[2], cues: [0, .07, .238, .363, .545, .663, .895],
       lines: ['**Reproduction** = naye jeev banana', 'Exceptions: **mule, worker bee** sterile ⚠️', 'Phir bhi living — reproduction NOT defining', 'Asexual: **ek parent** · Fungi spores · Budding', '**Planaria:** true regeneration', 'Sexual: **do parents** · gamete fusion', 'Asexual = **clones** · Sexual = **variation**'],
       diagram: { at: 0.4, html: diaReproTable(), cap: 'Asexual vs Sexual — table' },
-      points: ['Reproduction = naye jeev banana', 'Exceptions: **mule** (sterile cross), **worker bee**, infertile couples', 'Reproduction = characteristic, **NOT defining**', 'Asexual: **ek parent** — fungi ke millions spores, yeast/hydra budding, Planaria regeneration', 'Asexual offspring identical = **clones**', 'Sexual: gamete **fusion** → variations', 'Variations hi **evolution** ka raw material hain', 'Reproduction = progeny with features **more or less similar** to parents', 'Asexual fission: Amoeba mein binary fission'] },
+      diagram2: { at: 0.78, html: diaReproTrick(), cap: 'Trick — reproduce nahi, phir bhi living' },
+      points: ['Reproduction = naye jeev banana', 'Exceptions: **mule** (sterile cross), **worker bee**, infertile couples', 'Reproduction = characteristic, **NOT defining**', 'Asexual: **ek parent** — fungi ke millions spores, yeast/hydra budding, Planaria regeneration', 'Asexual offspring identical = **clones**', 'Sexual: gamete **fusion** → variations', 'Variations hi **evolution** ka raw material hain', 'Reproduction = progeny with features **more or less similar** to parents', 'Asexual fission: Amoeba mein binary fission', '🧠 **Trick yaad rakho:** mule, worker bee, infertile couple reproduce nahi karte phir bhi living hain'] },
     { t: 'Metabolism, Cells & Consciousness', dur: DUR4[3], cues: [0, .069, .246, .416, .588, .759, .903],
       lines: ['**Metabolism:** saari reactions ka total', '**Anabolism** banna · **Catabolism** tootna', 'Test-tube reactions = metabolism **NAHI**', '**Cellular organisation:** sab cells se bane', '**Consciousness:** surroundings sense karna', '**Photoperiod** → seasonal breeders', '**Self-consciousness** sirf insaanon mein'],
       diagram: { at: 0.1, html: diaTrio(), cap: 'Defining trio — bina exception' },
       diagram2: { at: 0.78, html: diaDefTable(), cap: 'Master table: defining vs characteristic' },
-      points: ['Metabolism = living body ki **saari reactions** ka total', '**Anabolism** (banna) + **Catabolism** (tootna)', 'Test tube (in vitro) reactions = living reactions, living things **nahi**', 'Cellular organisation = **defining** — sab cells se bane', 'Consciousness = surroundings sense karna', '**Photoperiod** → seasonal breeders affected', '**Self-consciousness** sirf insaanon mein', 'Teeno trio = **bina exception** defining', '**Defining feature** = exclusively sab living organisms mein', '**Characteristic** = living + non-living mein bhi, ya exceptions ke saath', 'In **vivo** = body ke andar = metabolism; in **vitro** = test tube', 'Stimuli ke te types: **physical, chemical, biological**', 'Homeostasis aur adaptability bhi shared traits hain', 'Locomotion bhi characteristic hai — defining nahi', 'Consciousness = sabse obvious aur technically complex feature'] },
+      points: ['Metabolism = living body ki **saari reactions** ka total', '**Anabolism** (banna) + **Catabolism** (tootna)', 'Test tube (in vitro) reactions = living reactions, living things **nahi**', 'Cellular organisation = **defining** — sab cells se bane', 'Consciousness = surroundings sense karna', '**Photoperiod** → seasonal breeders affected', '**Self-consciousness** sirf insaanon mein', 'Teeno trio = **bina exception** defining', '**Defining feature** = exclusively sab living organisms mein', '**Characteristic** = living + non-living mein bhi, ya exceptions ke saath', 'In **vivo** = body ke andar = metabolism; in **vitro** = test tube', 'Stimuli ke te types: **physical, chemical, biological**', 'Homeostasis aur adaptability bhi shared traits hain', 'Locomotion bhi characteristic hai — defining nahi', 'Consciousness = sabse obvious aur technically complex feature', '🧠 **Trick — M-C-C:** Metabolism · Cellular organisation · Consciousness'] },
     { t: 'Taxonomy vs Systematics', dur: DUR4[4], cues: [0, .08, .234, .332, .512, .704, .908],
       lines: ['**Taxonomy** = pehchan + naam + vargikaran', '4 steps: **characterise → identify**', '**→ classify → name**', '**Systematics** = taxonomy + evolution', 'Latin **systema** = systematic arrangement', 'Linnaeus: **Systema Naturae**', 'Systematics bada hai — **synonyms NAHI!**'],
       diagram: { at: 0.2, html: diaTaxonomy(), cap: 'Taxonomy ke chaar steps' },
       diagram2: { at: 0.66, html: diaTaxTable(), cap: 'Taxonomy vs Systematics — table' },
-      points: ['Taxonomy = identification + nomenclature + classification', 'Characters = morphological, anatomical, physiological', '4 processes: characterisation → identification → classification → nomenclature', '**Systematics** = taxonomy + evolutionary relationships (phylogeny)', 'Latin **systema** = systematic arrangement', 'Linnaeus: **Systema Naturae** — father of taxonomy', 'Trap: taxonomy ≠ systematics (synonyms nahi)', '**Characterisation** = naye organism ke features ka study (pehla step)', 'Identification = features ko known organisms se relate karna', '**First step in taxonomy = characterisation** (PYQ favourite)', 'Taxonomy word **A.P. de Candolle (1813)** ne introduce kiya', 'Neo-systematics concept **Julian Huxley (1940)** ka hai'] },
+      points: ['Taxonomy = identification + nomenclature + classification', 'Characters = morphological, anatomical, physiological', '4 processes: characterisation → identification → classification → nomenclature', '**Systematics** = taxonomy + evolutionary relationships (phylogeny)', 'Latin **systema** = systematic arrangement', 'Linnaeus: **Systema Naturae** — father of taxonomy', 'Trap: taxonomy ≠ systematics (synonyms nahi)', '**Characterisation** = naye organism ke features ka study (pehla step)', 'Identification = features ko known organisms se relate karna', '**First step in taxonomy = characterisation** (PYQ favourite)', 'Taxonomy word **A.P. de Candolle (1813)** ne introduce kiya', 'Neo-systematics concept **Julian Huxley (1940)** ka hai', '🧠 **Trick — C-I-C-N:** Characterise → Identify → Classify → Name (pehla step characterisation)'] },
     { t: 'Hierarchy Ki Seedhi', dur: DUR4[5], cues: [0, .141, .218, .346, .497, .687, .874],
       lines: ['Seedhi: **Species → … → Kingdom**', 'Har step = **category** · har unit = **taxon**', 'Genus **Panthera:** lion · tiger · leopard', 'Family **Felidae** · Order **Carnivora**', 'Class **Mammalia** · Phylum **Chordata**', 'Plants mein phylum = **division**', 'Neeche common zyada · upar **organisms zyada**'],
       diagram: { at: 0.12, html: diaLadder(), cap: 'Hierarchy ladder — table form' },
-      points: ['Seedhi ascending: Species → Genus → Family → Order → Class → Phylum/Division → Kingdom', 'Har step = **category/rank** · har unit = **taxon**', 'Species: fundamental similarities (sapiens)', 'Genus Panthera: leo, tigris, pardus · Solanum: tuberosum, melongena', 'Family Felidae (Panthera+Felis) · Canidae alag', 'Order Carnivora (Felidae+Canidae) · Polymoniales (Solanaceae+Convolvulaceae)', 'Class Mammalia (Primata + Carnivora)', 'Phylum **Chordata**: notochord + dorsal hollow neural system', 'Plants mein phylum = **division** · sub-categories bhi use hote hain', 'Golden rule: neeche common zyada, upar organisms zyada', 'Mnemonic: **King Philip Came Over For Good Spaghetti**', 'Man: Homo → Hominidae → Primata → Mammalia → **Chordata**', 'Mango: Mangifera → Anacardiaceae → Sapindales → **Angiospermae**', 'Housefly: Musca domestica → Muscidae → Diptera → Insecta → Arthropoda'] },
+      diagram2: { at: 0.68, html: diaTable11(), cap: 'NCERT Table 1.1 — Man/Housefly/Mango/Wheat (PDF table)' },
+      points: ['Seedhi ascending: Species → Genus → Family → Order → Class → Phylum/Division → Kingdom', 'Har step = **category/rank** · har unit = **taxon**', 'Species: fundamental similarities (sapiens)', 'Genus Panthera: leo, tigris, pardus · Solanum: tuberosum, melongena', 'Family Felidae (Panthera+Felis) · Canidae alag', 'Order Carnivora (Felidae+Canidae) · Polymoniales (Solanaceae+Convolvulaceae)', 'Class Mammalia (Primata + Carnivora)', 'Phylum **Chordata**: notochord + dorsal hollow neural system', 'Plants mein phylum = **division** · sub-categories bhi use hote hain', 'Golden rule: neeche common zyada, upar organisms zyada', 'Mnemonic: **King Philip Came Over For Good Spaghetti**', 'Man: Homo → Hominidae → Primata → Mammalia → **Chordata**', 'Mango: Mangifera → Anacardiaceae → Sapindales → **Angiospermae**', 'Housefly: Musca domestica → Muscidae → Diptera → Insecta → Arthropoda', '📋 **PDF Table 1.1 pakki karo:** Man · Housefly · Mango · Wheat ki poori hierarchy (Kingdom se Species tak)', '🧠 **Ulta trick (PDF):** Small Gardens Feed Our Calm, Peaceful Kingdom = Species → Kingdom'] },
     { t: 'Binomial Nomenclature — Naam Ke Rules', dur: DUR4[6], cues: [0, .167, .268, .353, .443, .611, .836],
       lines: ['Binomial = **do shabd** (Linnaeus, 1753)', 'Pehla: **Genus** — Capital letter', 'Dusra: **species** — chhota letter', 'Print: **italics** · Haath se: **underline**', 'Aakhir mein **author** — Linn.', 'Codes: **ICBN** plants · **ICZN** animals', 'Ek organism = **ek hi naam**'],
       diagram: { at: 0.15, html: diaBinomial(), cap: 'Binomial naam ki anatomy' },
       diagram2: { at: 0.62, html: diaBinTable(), cap: 'Binomial rules — table' },
-      points: ['Binomial by **Carolus Linnaeus** — Species Plantarum 1753', 'Do hisse: **genus** (Capital) + **specific epithet** (chhota)', 'Language: **Latin** / Latinised', 'Print: **italics** · Haath se: **separately underlined**', 'Author ka abbreviated naam aakhir mein — **Linn.**', 'Ek organism = **ek hi correct naam**', 'Codes: **ICBN** (plants) · **ICZN** (animals) · ICVN (viruses) · ICNB (bacteria)', 'Examples: Mangifera indica · Pisum sativum · Homo sapiens', 'Naam **chhota aur bolne mein asaan** hona chahiye (rule 7)', 'Two-word format duniya mein **convenient** mana gaya (NCERT)', 'Author short form bhi milta hai — Mangifera indica **L.**'] },
+      points: ['Binomial by **Carolus Linnaeus** — Species Plantarum 1753', 'Do hisse: **genus** (Capital) + **specific epithet** (chhota)', 'Language: **Latin** / Latinised', 'Print: **italics** · Haath se: **separately underlined**', 'Author ka abbreviated naam aakhir mein — **Linn.**', 'Ek organism = **ek hi correct naam**', 'Codes: **ICBN** (plants) · **ICZN** (animals) · ICVN (viruses) · ICNB (bacteria)', 'Examples: Mangifera indica · Pisum sativum · Homo sapiens', 'Naam **chhota aur bolne mein asaan** hona chahiye (rule 7)', 'Two-word format duniya mein **convenient** mana gaya (NCERT)', 'Author short form bhi milta hai — Mangifera indica **L.**', '🧠 **Trick:** Bada Raja = Genus (Capital), chhota sipahi = species (small letter)', '📋 **Sahi vs Galat table:** Mangifera indica ✓ sahi · Mangifera Indica ✗ galat'] },
     { t: 'Species — Mayr Ka Concept', dur: DUR4[7], cues: [0, .175, .282, .416, .592, .683, .885],
       lines: ['**Species:** fundamental similarities wala group', 'Concept by **Ernst Mayr**', '**Interbreeding** natural populations', '**Reproductively isolated** dusri species se', 'Problem 1: **asexual** organisms', 'Problem 2: **fossils** · Problem 3: **hybrids**', 'Mayr = **Darwin of 20th century**'],
       diagram: { at: 0.3, html: diaSpecies(), cap: 'Species — interbreeding + isolation' },
-      points: ['Species = fundamental similarities + distinct morphological differences', '**Mayr** biological species concept', 'Species = **interbreeding** natural populations', 'Dusri species se **reproductively isolated**', 'Problem 1: **asexual** organisms interbreed nahi karte', 'Problem 2: **fossils** — breeding test impossible', 'Problem 3: **hybridising plants** — boundaries dhundli', 'Mayr = **Darwin of the 20th century**', 'Mayr box: born **1904** Germany · Harvard join **1953**', 'Mayr ne **species diversity** ko evolutionary biology ka central question banaya'] },
+      diagram2: { at: 0.78, html: diaSpeciesTrick(), cap: 'Trick — A-F-H species problems' },
+      points: ['Species = fundamental similarities + distinct morphological differences', '**Mayr** biological species concept', 'Species = **interbreeding** natural populations', 'Dusri species se **reproductively isolated**', 'Problem 1: **asexual** organisms interbreed nahi karte', 'Problem 2: **fossils** — breeding test impossible', 'Problem 3: **hybridising plants** — boundaries dhundli', 'Mayr = **Darwin of the 20th century**', 'Mayr box: born **1904** Germany · Harvard join **1953**', 'Mayr ne **species diversity** ko evolutionary biology ka central question banaya', '🧠 **Trick — A-F-H:** Asexual · Fossils · Hybrids = Mayr concept ki 3 problems'] },
     { t: 'Taxonomical Aids I — Herbarium, Garden, Museum, Zoo', dur: DUR4[8], cues: [0, .083, .23, .392, .557, .639, .828],
       lines: ['**Taxonomical aids** = specimens ka store', '**Herbarium:** dried, pressed sheets', 'Label: date · jagah · naam · collector', '**Botanical Garden:** living plants (**Kew**)', 'India: **Howrah** Indian Botanic Garden', '**Museum:** preserved specimens (jars)', '**Zoo:** living animals, natural mahol'],
       diagram: { at: 0.15, html: diaAidsTable(), cap: 'Aids — preserved vs living table' },
-      points: ['Aids = specimens ka store/reference', 'Herbarium: **dried, pressed, preserved** sheets', 'Label: date · place · local/botanical naam · family · collector', 'Sheets **universal classification** se arranged — quick reference', 'Botanical Garden: **living**, labelled · **Kew** (London) · **Howrah** (India)', 'Museum: **preserved** — jars, dry specimens, insect boxes, stuffed, skeletons', 'Zoological Park: **living** wild animals, natural-like protected conditions', 'Golden rule: preserved = herbarium+museum · living = garden+zoo', 'Herbarium technique: collect → dry/press → **poison** → mount → label', 'Insects **pinned** karke insect boxes mein preserved hote hain', 'Kew = **botanical capital of world**, duniya ka sabse bada garden', 'Aids **industry, forestry, agriculture** mein bhi help karte hain'] },
+      diagram2: { at: 0.72, html: diaAidsGraphic(), cap: 'Aids graphic — preserved vs living icons' },
+      points: ['Aids = specimens ka store/reference', 'Herbarium: **dried, pressed, preserved** sheets', 'Label: date · place · local/botanical naam · family · collector', 'Sheets **universal classification** se arranged — quick reference', 'Botanical Garden: **living**, labelled · **Kew** (London) · **Howrah** (India)', 'Museum: **preserved** — jars, dry specimens, insect boxes, stuffed, skeletons', 'Zoological Park: **living** wild animals, natural-like protected conditions', 'Golden rule: preserved = herbarium+museum · living = garden+zoo', 'Herbarium technique: collect → dry/press → **poison** → mount → label', 'Insects **pinned** karke insect boxes mein preserved hote hain', 'Kew = **botanical capital of world**, duniya ka sabse bada garden', 'Aids **industry, forestry, agriculture** mein bhi help karte hain', '🎨 **Graphic:** Herbarium sheet + Museum jar = Preserved (P) · Garden flower + Zoo paw = Living (L)'] },
     { t: 'Taxonomical Aids II — Key Aur Tools', dur: DUR4[9], cues: [0, .098, .292, .472, .55, .665, .832],
       lines: ['**Key:** contrasting characters ke pairs', 'Pair = **couplet** · Statement = **lead**', 'Ek accept → dusra **reject**', '**Flora:** area ke plants — habitat+distribution', '**Manual:** species pehchan mein madad', '**Catalogue:** described species ki list', '**Monograph:** ek taxon ki gehri study'],
       diagram: { at: 0.18, html: diaKey(), cap: 'Key ka flowchart — couplet se pehchan tak' },
@@ -287,7 +356,8 @@ var LECTURE = {
     { t: 'Rapid Revision — Poora Chapter Ek Nazar Mein', dur: DUR4[11], cues: [0, .093, .218, .357, .586, .681, .786],
       lines: ['⚡ **60-second revision** — poora chapter!', 'Defining: **Metabolism · Cell · Consciousness**', 'Taxonomy + **evolution** = Systematics', '**King Philip Came Over For Good Spaghetti**', 'Binomial: **Capital/small · italics/underline**', 'Preserved: herbarium, museum · **Living: garden, zoo**', 'Virus border par — **host ke andar hi replicate**'],
       diagram: { at: 0.12, html: diaSummaryTable(), cap: 'One-page revision table' },
-      points: ['Defining trio: **Metabolism · Cellular organisation · Consciousness**', 'Growth/Reproduction = sirf characteristics (exceptions yaad rakho)', 'Taxonomy 4 steps + evolution = **Systematics**', 'Hierarchy mnemonic: **King Philip Came Over For Good Spaghetti**', 'Binomial: Capital/small · italics/underline · **Linn.**', 'Aids golden rule: preserved (herbarium, museum) vs living (garden, zoo)', 'Key = couplet-lead · Flora/Manual/Monograph/Catalogue definitions pakke', '**Virus** border par: host ke bahar inert, andar replicate', 'Species concept (Mayr) + 3 problems: asexual, fossils, hybrids', '**Defining vs Characteristic** ki definitions pakki kar lo', 'Taxonomy ka **first step = characterisation** (PYQ point)'] }
+      diagram2: { at: 0.68, html: diaTrapTable(), cap: 'Exam traps — PDF wale jaal' },
+      points: ['Defining trio: **Metabolism · Cellular organisation · Consciousness**', 'Growth/Reproduction = sirf characteristics (exceptions yaad rakho)', 'Taxonomy 4 steps + evolution = **Systematics**', 'Hierarchy mnemonic: **King Philip Came Over For Good Spaghetti**', 'Binomial: Capital/small · italics/underline · **Linn.**', 'Aids golden rule: preserved (herbarium, museum) vs living (garden, zoo)', 'Key = couplet-lead · Flora/Manual/Monograph/Catalogue definitions pakke', '**Virus** border par: host ke bahar inert, andar replicate', 'Species concept (Mayr) + 3 problems: asexual, fossils, hybrids', '**Defining vs Characteristic** ki definitions pakki kar lo', 'Taxonomy ka **first step = characterisation** (PYQ point)', '🧠 **Saari short tricks:** MCC · MRS GREN · C-I-C-N · King Philip Came Over For Good Spaghetti · Small Gardens…', '🪤 **Exam traps:** Indica capital ✗ · Linn. italic ✗ · Mango ka Phylum ✗ (Division hai) · Taxonomy mein evolution ✗'] }
   ]
 };
 

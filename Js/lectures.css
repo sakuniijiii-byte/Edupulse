@@ -344,3 +344,23 @@ html.lw3-fson{overflow:hidden}
 @keyframes lw3RowIn{from{opacity:0}}
 .bar-dash{fill:none;stroke:#b91c1c;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 7}
 @media(prefers-reduced-motion:reduce){.lw3-diagram.show .lw3-ttable tbody tr{animation:none!important}}
+
+/* ===== v5 (p49): PDF tables, graphics & short tricks ===== */
+.lw3-ttable.tiny{font-size:10px}
+.lw3-ttable.tiny th,.lw3-ttable.tiny td{padding:4px 5px}
+.lw3-trickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.lw3-tchip{background:rgba(255,255,255,.55);border:2px dashed rgba(180,83,9,.55);border-radius:10px;padding:7px 4px;text-align:center;font-family:'Kalam','Segoe Print',cursive}
+.lw3-tchip b{display:block;font-size:17px;color:#92400e;line-height:1.05}
+.lw3-tchip span{font-size:10.5px;color:#26313f;line-height:1.25}
+.lw3-trickstrip{margin-top:8px;font-family:'Kalam','Segoe Print',cursive;font-size:12px;line-height:1.55;color:#92400e;background:rgba(254,243,199,.55);border:2px dashed rgba(180,83,9,.6);border-radius:10px;padding:7px 9px}
+.lw3-trickstrip span{font-size:11px;color:#475569}
+.lw3-diagram.show .lw3-tchip{animation:lw3PopIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.lw3-diagram.show .lw3-tchip:nth-child(2){animation-delay:.06s}
+.lw3-diagram.show .lw3-tchip:nth-child(3){animation-delay:.12s}
+.lw3-diagram.show .lw3-tchip:nth-child(4){animation-delay:.18s}
+.lw3-diagram.show .lw3-tchip:nth-child(5){animation-delay:.24s}
+.lw3-diagram.show .lw3-tchip:nth-child(6){animation-delay:.3s}
+.lw3-diagram.show .lw3-tchip:nth-child(7){animation-delay:.36s}
+.lw3-diagram.show .lw3-tchip:nth-child(8){animation-delay:.42s}
+.lw3-diagram.show .lw3-trickstrip{animation:lw3DiaIn .45s ease both}
+@media(prefers-reduced-motion:reduce){.lw3-diagram.show .lw3-tchip,.lw3-diagram.show .lw3-trickstrip{animation:none!important}}
