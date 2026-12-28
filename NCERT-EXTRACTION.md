@@ -167,3 +167,9 @@ declined by the speech filter (their chunk 2s are held inert; reader uses
 device TTS there meanwhile) and p.17 chunk 1 done. Clips total: 40.
 Remaining queue (~30 clips): BC p13-1, p16-1 (retry), p17-2, pp.18-22;
 Plant Kingdom pp.26-36.
+
+Narration extended (p34e): Biological Classification pp.13 and 16 chunk 1s
+regenerated successfully on verbatim retry (the speech-filter declines are
+inconsistent, not content-based). BC pp.13-20 now complete, p.21 chunk 1
+done. 50 clips total. Remaining: BC p21-2/3, p22-1; Plant Kingdom
+pp.26-36 (17 clips) — two more batches.
