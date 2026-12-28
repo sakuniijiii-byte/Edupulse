@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p49-pdftricks";</script>
+<script>window.EP_BUILD="2026-12-28.p50-newplayer";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -28648,6 +28648,78 @@ html.lw3-fson{overflow:hidden}
 .lw3-diagram.show .lw3-tchip:nth-child(8){animation-delay:.42s}
 .lw3-diagram.show .lw3-trickstrip{animation:lw3DiaIn .45s ease both}
 @media(prefers-reduced-motion:reduce){.lw3-diagram.show .lw3-tchip,.lw3-diagram.show .lw3-trickstrip{animation:none!important}}
+
+/* ===== v6 (p50): new player — dark top bar, solid controls, ON-SCREEN poll, ideal fullscreen ===== */
+/* board top padding taaki dark top-bar board title ko na dhake */
+.lw3-board{padding-top:64px}
+/* --- dark top bar (mockup 1) — chrome-hide ke saath gayab --- */
+.lw3-screen-top{position:absolute;left:0;right:0;top:0;height:42px;z-index:8;display:flex;align-items:center;gap:9px;padding:0 16px;background:linear-gradient(180deg,rgba(5,10,20,.90),rgba(5,10,20,.55) 68%,transparent);color:#f1f5f9;pointer-events:none;transition:opacity .3s ease}
+.lw3-live-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#34d399;animation:lw3LivePulse 1.6s ease-out infinite}
+@keyframes lw3LivePulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.lw3-top-title{font:800 13px system-ui;letter-spacing:.02em}
+.lw3-top-scene{margin-left:auto;margin-right:106px;font:700 11.5px system-ui;color:#a5b4c8;white-space:nowrap}
+.lw3-screen.chrome-hide .lw3-screen-top{opacity:0}
+/* --- solid dark controls strip (mockup 1) --- */
+.lw3-controls{background:linear-gradient(180deg,rgba(4,10,20,.78),rgba(4,10,20,.97));border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(6px)}
+.lw3-play{background:#ffffff;color:#0b1220;box-shadow:0 10px 24px -8px rgba(0,0,0,.75)}
+.lw3-play:hover{background:#5eead4}
+/* --- ON-SCREEN poll (mockup 2 glass card) — screen element ke ANDAR, isliye fullscreen me bhi dikhega --- */
+.lw3-poll-slot{position:absolute;inset:0;z-index:14;pointer-events:none}
+.lw3-poll.lw3-poll-overlay{position:absolute;right:18px;bottom:112px;width:min(430px,calc(100% - 36px));pointer-events:auto;background:linear-gradient(160deg,rgba(13,34,52,.94),rgba(6,22,36,.97));backdrop-filter:blur(10px);border:1px solid rgba(94,234,212,.38);border-radius:20px;padding:18px 18px 14px;color:#eaf6f3;box-shadow:0 28px 54px -18px rgba(0,0,0,.7);max-height:calc(100% - 196px);overflow-y:auto}
+.lw3-poll.lw3-poll-overlay[hidden]{display:none!important}
+.lw3-poll.lw3-poll-overlay.ready{animation:lw3PollIn .45s cubic-bezier(.2,1.3,.35,1) both}
+@keyframes lw3PollIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
+.lw3-poll.lw3-poll-overlay.nudge{animation:lw3PollNudge .45s ease}
+@keyframes lw3PollNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.lw3-poll-top{display:flex;gap:10px;align-items:flex-start}
+.lw3-poll-qmark{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5eead4;color:#5eead4;display:grid;place-items:center;font:900 15px system-ui;line-height:1}
+.lw3-poll-overlay .lw3-poll-q{flex:1;margin:0;font:800 15.5px/1.45 system-ui;color:#ffffff}
+.lw3-poll-timer{flex:none;font:800 12px system-ui;color:#5eead4;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.32);padding:5px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.lw3-poll-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin:11px 0 10px;overflow:hidden}
+.lw3-poll-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2dd4bf,#34d399);transition:width 1s linear}
+.lw3-poll-overlay .lw3-poll-h{color:#5eead4;margin-bottom:10px}
+.lw3-poll-overlay .lw3-poll-h small{color:#94a3b8}
+.lw3-poll-overlay .lw3-opts{gap:9px}
+.lw3-poll-overlay .lw3-opt{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e2e8f0;border-radius:13px;padding:11px 13px;font:700 13px/1.45 system-ui;text-align:left}
+.lw3-poll-overlay .lw3-opt:enabled:hover{border-color:#2dd4bf;background:rgba(45,212,191,.16);transform:translateY(-1px)}
+.lw3-opt-letter{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(94,234,212,.16);color:#5eead4;display:grid;place-items:center;font:900 12px system-ui}
+.lw3-poll-overlay .lw3-opt.correct{opacity:1;background:linear-gradient(135deg,#059669,#10b981);border-color:#34d399;color:#ffffff;animation:lw3CorrectPop .45s ease}
+.lw3-poll-overlay .lw3-opt.correct .lw3-opt-letter{background:#ffffff;color:#047857}
+.lw3-poll-overlay .lw3-opt.wrong{opacity:1;background:rgba(220,38,38,.22);border-color:#f87171;color:#fecaca}
+.lw3-poll-overlay .lw3-opt.wrong .lw3-opt-letter{background:rgba(248,113,113,.25);color:#fecaca}
+.lw3-poll-overlay .lw3-poll-status{color:#a7f3ea}
+.lw3-poll-overlay .lw3-poll-status.wait{color:#94a3b8}
+.lw3-poll-overlay .lw3-why{background:rgba(5,150,105,.17);border-left-color:#34d399;color:#d1fae5;font-size:13px;line-height:1.65}
+.lw3-poll-overlay .lw3-poll-skip{color:#cbd5e1;border-color:rgba(255,255,255,.28);background:transparent}
+.lw3-poll-continue{margin-top:11px;width:100%;font:900 14px system-ui;padding:13px 16px;border-radius:999px;border:0;background:linear-gradient(90deg,#0d9488,#10b981);color:#ffffff;cursor:pointer;box-shadow:0 12px 24px -10px rgba(16,185,129,.75)}
+.lw3-poll-continue:hover{filter:brightness(1.1)}
+/* --- IDEAL FULLSCREEN: real :fullscreen ho ya fake fallback .lw3-fsfake — dono same bada layout ---
+   App ka sidebar/topbar khud gayab — fullscreen element sirf .lw3-screen hai;
+   board/diagram/captions/poll scale-up, controls auto-hide hoke sirf minibar bachta hai. */
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{padding:76px 52px 142px 56px}
+.lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{font-size:clamp(30px,3.1vw,46px)}
+.lw3-screen:fullscreen .lw3-line,.lw3-screen.lw3-fsfake .lw3-line{font-size:clamp(20px,1.9vw,29px)}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:min(44%,620px);top:106px;right:30px}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:118px;top:14px;right:18px}
+.lw3-screen:fullscreen .lw3-top-scene,.lw3-screen.lw3-fsfake .lw3-top-scene{display:none}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{left:50%;right:auto;transform:translateX(-50%);width:min(92%,920px);font-size:16.5px;bottom:110px}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{padding:34px 28px 18px}
+.lw3-screen:fullscreen .lw3-play,.lw3-screen.lw3-fsfake .lw3-play{width:56px;height:56px;font-size:19px}
+.lw3-screen:fullscreen .lw3-cbtn,.lw3-screen.lw3-fsfake .lw3-cbtn{width:46px;height:46px}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{width:min(540px,58%);right:34px;bottom:126px;padding:22px 22px 18px;max-height:calc(100% - 230px)}
+.lw3-screen:fullscreen .lw3-poll-overlay .lw3-poll-q,.lw3-screen.lw3-fsfake .lw3-poll-overlay .lw3-poll-q{font-size:18px}
+.lw3-screen:fullscreen .lw3-poll-overlay .lw3-opt,.lw3-screen.lw3-fsfake .lw3-poll-overlay .lw3-opt{font-size:15px;padding:14px 16px}
+@media(max-width:640px){
+.lw3-screen-top{height:36px;padding:0 12px}
+.lw3-top-scene{display:none}
+.lw3-board{padding-top:56px}
+.lw3-poll.lw3-poll-overlay{left:10px;right:10px;width:auto;bottom:102px;max-height:62%}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{left:14px;right:14px;width:auto;bottom:118px}
+}
+@media(prefers-reduced-motion:reduce){
+.lw3-poll.lw3-poll-overlay.ready,.lw3-poll.lw3-poll-overlay.nudge,.lw3-live-dot{animation:none!important}
+.lw3-poll-bar i{transition:none}
+}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -29788,6 +29860,8 @@ function flashPlayIcon() {
 function playLecture() {
   var sc = S.lec && S.lec.scenes[S.idx];
   if (sc && sc.poll && S.pollGate && !S.pollDone) { nudgePoll(); return; }
+  var pwhy = $('lw3-poll-why'), pcard = $('lw3-poll');
+  if (sc && sc.poll && S.pollDone && S.gatePaused && pcard && !pcard.hidden && pwhy && !pwhy.hidden) { S.playing = true; resumeAfterPoll(); return; }
   S.playing = true; S.wantPlay = true; setPlayIcon(); startFaceLoop(); lw3ChromeSched();
   var a = S.audio;
   if (a) {
@@ -29803,7 +29877,7 @@ function pauseLecture() {
   setPlayIcon();
 }
 function stopLecture() {
-  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop();
+  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop(); stopPollTimer();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
@@ -29829,6 +29903,7 @@ function seekTo(idx, frac, resume) {
   var was = (resume === undefined || resume === null) ? (S.playing && !S.gatePaused) : !!resume;
   if (idx !== S.idx) buildScene(idx, false);
   var sc = S.lec.scenes[idx];
+  if (S.pollDone) closePollOverlay();
   S.timedElapsed = frac * sc.dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
   S.pendingSeek = frac;
   var a = S.audio;
@@ -29847,12 +29922,15 @@ function seekBy(sec) {
 /* ---------------- poll ---------------- */
 function pollHtml(sc) {
   var p = sc.poll;
-  return '<div class="lw3-poll" id="lw3-poll"><div class="lw3-poll-h">🗳️ PYQ Poll <small>' + esc(p.src) + '</small></div>' +
-    '<div class="lw3-poll-q">' + esc(p.q) + '</div>' +
-    '<div class="lw3-opts">' + p.opts.map(function (o, i) { return '<button type="button" class="lw3-opt" data-poll="' + i + '" disabled>' + esc(o) + '</button>'; }).join('') + '</div>' +
+  return '<div class="lw3-poll lw3-poll-overlay" id="lw3-poll" hidden>' +
+    '<div class="lw3-poll-top"><span class="lw3-poll-qmark">?</span><div class="lw3-poll-q">' + esc(p.q) + '</div><span class="lw3-poll-timer" id="lw3-poll-timer">⏱ 0:15</span></div>' +
+    '<div class="lw3-poll-bar"><i id="lw3-poll-timerbar"></i></div>' +
+    '<div class="lw3-poll-h">🗳️ PYQ Poll <small>' + esc(p.src) + '</small></div>' +
+    '<div class="lw3-opts">' + p.opts.map(function (o, i) { return '<button type="button" class="lw3-opt" data-poll="' + i + '" disabled><span class="lw3-opt-letter">' + 'ABCD'.charAt(i) + '</span><span>' + esc(o.replace(/^[A-D]\)\s*/, '')) + '</span></button>'; }).join('') + '</div>' +
     '<div class="lw3-poll-status wait" id="lw3-poll-status">🎧 Audio suno… sahi time par poll khulega!</div>' +
     '<div class="lw3-why" id="lw3-poll-why" hidden>' + p.why + '</div>' +
-    '<button type="button" class="lw3-poll-skip" id="lw3-poll-skip" hidden>⏭ Bina jawab aage badhao</button></div>';
+    '<button type="button" class="lw3-poll-skip" id="lw3-poll-skip" hidden>⏭ Bina jawab aage badhao</button>' +
+    '<button type="button" class="lw3-poll-continue" id="lw3-poll-continue" hidden>Continue ▶ Audio aage badhao</button></div>';
 }
 function openGate() {
   var sc = S.lec.scenes[S.idx];
@@ -29863,28 +29941,33 @@ function openGate() {
   if (S.audioOK && S.audio) { try { S.audio.pause(); } catch (e) {} }
   var card = $('lw3-poll');
   if (card) {
+    card.hidden = false;
     card.classList.add('ready');
     var btns = card.querySelectorAll('.lw3-opt');
     for (var i = 0; i < btns.length; i++) btns[i].disabled = false;
     var skip = $('lw3-poll-skip'); if (skip) skip.hidden = false;
-    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    var cont = $('lw3-poll-continue'); if (cont) cont.hidden = true;
   }
+  lw3ChromeShow();
+  startPollTimer();
   var st = $('lw3-poll-status');
   if (st) { st.className = 'lw3-poll-status'; st.textContent = '🗳️ Ab tumhari baari! Jawab choose karo — audio ruk gaya hai.'; }
 }
 function nudgePoll() {
   var card = $('lw3-poll'); if (!card) return;
-  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  if (card.hidden) card.hidden = false;
+  card.classList.remove('nudge'); void card.offsetWidth; card.classList.add('nudge');
+  lw3ChromeShow();
   var st = $('lw3-poll-status');
   if (st) st.textContent = '👇 Pehle poll ka jawab do — phir audio aage badhega!';
 }
-function markPoll(picked, revealOnly) {
+function markPoll(picked, revealOnly, isTimeout) {
   var sc = S.lec.scenes[S.idx];
   if (!sc || !sc.poll || S.pollDone) return;
-  S.pollDone = true; S.pollGate = false; S.gatePaused = false;
+  S.pollDone = true; S.pollGate = false; stopPollTimer(); /* gatePaused true rahega — explanation padh ke Continue dabane par resume hoga */
   var card = $('lw3-poll');
   if (card) {
-    card.classList.remove('ready');
+    card.classList.remove('ready'); card.classList.add('answered');
     var btns = card.querySelectorAll('.lw3-opt');
     for (var i = 0; i < btns.length; i++) {
       btns[i].disabled = true;
@@ -29894,18 +29977,50 @@ function markPoll(picked, revealOnly) {
   }
   var why = $('lw3-poll-why'); if (why) why.hidden = false;
   var skip = $('lw3-poll-skip'); if (skip) skip.hidden = true;
+  var cont = $('lw3-poll-continue'); if (cont) cont.hidden = false;
   var st = $('lw3-poll-status');
   var okP = picked === sc.poll.ans;
   if (st) {
     st.className = 'lw3-poll-status';
-    st.textContent = revealOnly ? '👀 Sahi jawab upar green mein hai — audio aage badhega.' : (okP ? '✅ Sahi jawab! Audio aage badhega.' : '❌ Galat — sahi jawab green mein hai. Audio aage badhega.');
+    st.textContent = isTimeout ? '⏰ Time up! Sahi jawab green mein hai — neeche explanation padho.' : (revealOnly ? '👀 Sahi jawab green mein hai — explanation padh ke Continue dabao.' : (okP ? '✅ Bilkul sahi! Neeche explanation padho, phir Continue karo.' : '❌ Galat — sahi jawab green mein hai. Explanation padho!'));
   }
   setExpression(okP ? 'happy' : 'encourage');
   applyFraction(currentFrac());
-  if (S.playing) {
-    startFaceLoop();
-    if (S.audioOK && S.audio) { var p = null; try { p = S.audio.play(); } catch (e) {} if (p && p.catch) p.catch(function () {}); }
-  }
+  /* Audio auto-resume NAHI hoga — Continue button (ya Play press) explanation band karke aage badhayega */
+}
+var pollTimerInt = null;
+function startPollTimer() {
+  stopPollTimer();
+  var total = 15, left = total;
+  var tEl = $('lw3-poll-timer'), bar = $('lw3-poll-timerbar');
+  var paint = function () {
+    if (tEl) tEl.textContent = '⏱ 0:' + pad2(left);
+    if (bar) bar.style.width = Math.round(left / total * 100) + '%';
+  };
+  paint();
+  pollTimerInt = setInterval(function () {
+    var sc = S.lec && S.lec.scenes[S.idx];
+    if (!sc || !sc.poll || S.pollDone) { stopPollTimer(); return; }
+    left--; paint();
+    if (left <= 0) { stopPollTimer(); markPoll(-1, true, true); }
+  }, 1000);
+}
+function stopPollTimer() { if (pollTimerInt) { clearInterval(pollTimerInt); pollTimerInt = null; } }
+function closePollOverlay() {
+  var card = $('lw3-poll'); if (card) card.hidden = true;
+  stopPollTimer();
+  if (S.pollDone) S.gatePaused = false;
+}
+function resumeAfterPoll() {
+  closePollOverlay();
+  S.playing = true; S.wantPlay = true; setPlayIcon(); lw3ChromeSched();
+  startFaceLoop();
+  var a = S.audio;
+  if (a) {
+    var p = null; try { p = a.play(); } catch (e) { p = null; }
+    if (p && p.catch) p.catch(function () { startTimed(); });
+    if (!S.audioOK) startTimed();
+  } else startTimed();
 }
 function wirePoll() {
   var card = $('lw3-poll'); if (!card) return;
@@ -29913,6 +30028,8 @@ function wirePoll() {
   for (var i = 0; i < btns.length; i++) btns[i].onclick = (function (k) { return function () { markPoll(k, false); }; })(i);
   var skip = $('lw3-poll-skip');
   if (skip) skip.onclick = function () { markPoll(-1, true); };
+  var cont = $('lw3-poll-continue');
+  if (cont) cont.onclick = function () { resumeAfterPoll(); };
 }
 
 /* ---------------- scene builder ---------------- */
@@ -29930,7 +30047,7 @@ function updateTopProgress() {
   var bar = $('lw3-prog-fill'); if (bar) bar.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
 }
 function buildScene(i, autoplay) {
-  stopTimers(); stopFaceLoop();
+  stopTimers(); stopFaceLoop(); stopPollTimer();
   if (S.audio) { try { S.audio.pause(); S.audio.src = ''; } catch (e) {} S.audio = null; }
   S.idx = i; S.audioOK = false; S.pollGate = false; S.pollDone = false; S.gatePaused = false;
   S.timedElapsed = 0; S.timedBase = 0; S.timedT0 = null; S.pendingSeek = null; S.wordShown = 0;
@@ -29967,6 +30084,7 @@ function buildScene(i, autoplay) {
   var st = $('lw3-status');
   if (st) st.textContent = 'Scene ' + (i + 1) + ' — ' + sc.t;
   var ttl = $('lw3-scene-title'); if (ttl) ttl.textContent = sc.t;
+  var tsc = $('lw3-top-scene'); if (tsc) tsc.textContent = 'Scene ' + (i + 1) + ' / ' + S.lec.scenes.length;
   var cnt = $('lw3-count'); if (cnt) cnt.textContent = 'Scene ' + (i + 1) + ' / ' + S.lec.scenes.length;
   /* captions reset + load */
   S.captionText = null; S.captionSents = []; S.capIdx = -1;
@@ -30029,6 +30147,8 @@ function renderLectures() {
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
+            '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
+            '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
             '<div class="lw3-controls">' +
               '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '<div class="lw3-seek-tip" id="lw3-seek-tip" hidden></div></div>' +
               '<div class="lw3-crow">' +
@@ -30046,7 +30166,6 @@ function renderLectures() {
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
-          '<div id="lw3-poll-slot"></div>' +
           '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen</p>' +
         '</main>' +
@@ -30132,14 +30251,14 @@ function wireControls() {
     screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
     screenEl.addEventListener('click', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
       if (S.scrubbing) return;
       flashPlayIcon();
       togglePlay();
     });
     screenEl.addEventListener('dblclick', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
       toggleFs();
     });
   }
@@ -30196,11 +30315,11 @@ function wireControls() {
     segsBox.addEventListener('pointerleave', function () { if (!S.scrubbing) hideTip(); });
   }
 }
-function lw3FakeOn(el) { el.classList.add('lw3-fsfake'); D.documentElement.classList.add('lw3-fson'); }
+function lw3FakeOn(el) { el.classList.add('lw3-fsfake'); D.documentElement.classList.add('lw3-fson'); lw3ChromeShow(); lw3ChromeSched(); }
 function lw3FakeOff(el) { el.classList.remove('lw3-fsfake'); D.documentElement.classList.remove('lw3-fson'); }
 function toggleFs() {
   var el = $('lw3-screen'); if (!el) return;
-  if (el.classList.contains('lw3-fsfake')) { lw3FakeOff(el); return; }
+  if (el.classList.contains('lw3-fsfake')) { lw3FakeOff(el); lw3ChromeShow(); return; }
   var fsEl = D.fullscreenElement || D.webkitFullscreenElement || D.mozFullScreenElement || null;
   if (fsEl) { try { (D.exitFullscreen || D.webkitExitFullscreen || D.mozCancelFullScreen).call(D); } catch (e) {} return; }
   var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen || null;
@@ -30215,7 +30334,7 @@ function toggleFs() {
   } catch (e) { fail(); }
   setTimeout(function () { if (el._fsPending && !D.fullscreenElement && !D.webkitFullscreenElement) fail(); }, 800);
 }
-var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } };
+var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } lw3ChromeShow(); lw3ChromeSched(); };
 D.addEventListener('fullscreenchange', lw3FsEnter);
 D.addEventListener('webkitfullscreenchange', lw3FsEnter);
 D.addEventListener('mozfullscreenchange', lw3FsEnter);

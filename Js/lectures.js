@@ -593,6 +593,8 @@ function flashPlayIcon() {
 function playLecture() {
   var sc = S.lec && S.lec.scenes[S.idx];
   if (sc && sc.poll && S.pollGate && !S.pollDone) { nudgePoll(); return; }
+  var pwhy = $('lw3-poll-why'), pcard = $('lw3-poll');
+  if (sc && sc.poll && S.pollDone && S.gatePaused && pcard && !pcard.hidden && pwhy && !pwhy.hidden) { S.playing = true; resumeAfterPoll(); return; }
   S.playing = true; S.wantPlay = true; setPlayIcon(); startFaceLoop(); lw3ChromeSched();
   var a = S.audio;
   if (a) {
@@ -608,7 +610,7 @@ function pauseLecture() {
   setPlayIcon();
 }
 function stopLecture() {
-  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop();
+  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop(); stopPollTimer();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
@@ -634,6 +636,7 @@ function seekTo(idx, frac, resume) {
   var was = (resume === undefined || resume === null) ? (S.playing && !S.gatePaused) : !!resume;
   if (idx !== S.idx) buildScene(idx, false);
   var sc = S.lec.scenes[idx];
+  if (S.pollDone) closePollOverlay();
   S.timedElapsed = frac * sc.dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
   S.pendingSeek = frac;
   var a = S.audio;
@@ -652,12 +655,15 @@ function seekBy(sec) {
 /* ---------------- poll ---------------- */
 function pollHtml(sc) {
   var p = sc.poll;
-  return '<div class="lw3-poll" id="lw3-poll"><div class="lw3-poll-h">🗳️ PYQ Poll <small>' + esc(p.src) + '</small></div>' +
-    '<div class="lw3-poll-q">' + esc(p.q) + '</div>' +
-    '<div class="lw3-opts">' + p.opts.map(function (o, i) { return '<button type="button" class="lw3-opt" data-poll="' + i + '" disabled>' + esc(o) + '</button>'; }).join('') + '</div>' +
+  return '<div class="lw3-poll lw3-poll-overlay" id="lw3-poll" hidden>' +
+    '<div class="lw3-poll-top"><span class="lw3-poll-qmark">?</span><div class="lw3-poll-q">' + esc(p.q) + '</div><span class="lw3-poll-timer" id="lw3-poll-timer">⏱ 0:15</span></div>' +
+    '<div class="lw3-poll-bar"><i id="lw3-poll-timerbar"></i></div>' +
+    '<div class="lw3-poll-h">🗳️ PYQ Poll <small>' + esc(p.src) + '</small></div>' +
+    '<div class="lw3-opts">' + p.opts.map(function (o, i) { return '<button type="button" class="lw3-opt" data-poll="' + i + '" disabled><span class="lw3-opt-letter">' + 'ABCD'.charAt(i) + '</span><span>' + esc(o.replace(/^[A-D]\)\s*/, '')) + '</span></button>'; }).join('') + '</div>' +
     '<div class="lw3-poll-status wait" id="lw3-poll-status">🎧 Audio suno… sahi time par poll khulega!</div>' +
     '<div class="lw3-why" id="lw3-poll-why" hidden>' + p.why + '</div>' +
-    '<button type="button" class="lw3-poll-skip" id="lw3-poll-skip" hidden>⏭ Bina jawab aage badhao</button></div>';
+    '<button type="button" class="lw3-poll-skip" id="lw3-poll-skip" hidden>⏭ Bina jawab aage badhao</button>' +
+    '<button type="button" class="lw3-poll-continue" id="lw3-poll-continue" hidden>Continue ▶ Audio aage badhao</button></div>';
 }
 function openGate() {
   var sc = S.lec.scenes[S.idx];
@@ -668,28 +674,33 @@ function openGate() {
   if (S.audioOK && S.audio) { try { S.audio.pause(); } catch (e) {} }
   var card = $('lw3-poll');
   if (card) {
+    card.hidden = false;
     card.classList.add('ready');
     var btns = card.querySelectorAll('.lw3-opt');
     for (var i = 0; i < btns.length; i++) btns[i].disabled = false;
     var skip = $('lw3-poll-skip'); if (skip) skip.hidden = false;
-    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    var cont = $('lw3-poll-continue'); if (cont) cont.hidden = true;
   }
+  lw3ChromeShow();
+  startPollTimer();
   var st = $('lw3-poll-status');
   if (st) { st.className = 'lw3-poll-status'; st.textContent = '🗳️ Ab tumhari baari! Jawab choose karo — audio ruk gaya hai.'; }
 }
 function nudgePoll() {
   var card = $('lw3-poll'); if (!card) return;
-  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  if (card.hidden) card.hidden = false;
+  card.classList.remove('nudge'); void card.offsetWidth; card.classList.add('nudge');
+  lw3ChromeShow();
   var st = $('lw3-poll-status');
   if (st) st.textContent = '👇 Pehle poll ka jawab do — phir audio aage badhega!';
 }
-function markPoll(picked, revealOnly) {
+function markPoll(picked, revealOnly, isTimeout) {
   var sc = S.lec.scenes[S.idx];
   if (!sc || !sc.poll || S.pollDone) return;
-  S.pollDone = true; S.pollGate = false; S.gatePaused = false;
+  S.pollDone = true; S.pollGate = false; stopPollTimer(); /* gatePaused true rahega — explanation padh ke Continue dabane par resume hoga */
   var card = $('lw3-poll');
   if (card) {
-    card.classList.remove('ready');
+    card.classList.remove('ready'); card.classList.add('answered');
     var btns = card.querySelectorAll('.lw3-opt');
     for (var i = 0; i < btns.length; i++) {
       btns[i].disabled = true;
@@ -699,18 +710,50 @@ function markPoll(picked, revealOnly) {
   }
   var why = $('lw3-poll-why'); if (why) why.hidden = false;
   var skip = $('lw3-poll-skip'); if (skip) skip.hidden = true;
+  var cont = $('lw3-poll-continue'); if (cont) cont.hidden = false;
   var st = $('lw3-poll-status');
   var okP = picked === sc.poll.ans;
   if (st) {
     st.className = 'lw3-poll-status';
-    st.textContent = revealOnly ? '👀 Sahi jawab upar green mein hai — audio aage badhega.' : (okP ? '✅ Sahi jawab! Audio aage badhega.' : '❌ Galat — sahi jawab green mein hai. Audio aage badhega.');
+    st.textContent = isTimeout ? '⏰ Time up! Sahi jawab green mein hai — neeche explanation padho.' : (revealOnly ? '👀 Sahi jawab green mein hai — explanation padh ke Continue dabao.' : (okP ? '✅ Bilkul sahi! Neeche explanation padho, phir Continue karo.' : '❌ Galat — sahi jawab green mein hai. Explanation padho!'));
   }
   setExpression(okP ? 'happy' : 'encourage');
   applyFraction(currentFrac());
-  if (S.playing) {
-    startFaceLoop();
-    if (S.audioOK && S.audio) { var p = null; try { p = S.audio.play(); } catch (e) {} if (p && p.catch) p.catch(function () {}); }
-  }
+  /* Audio auto-resume NAHI hoga — Continue button (ya Play press) explanation band karke aage badhayega */
+}
+var pollTimerInt = null;
+function startPollTimer() {
+  stopPollTimer();
+  var total = 15, left = total;
+  var tEl = $('lw3-poll-timer'), bar = $('lw3-poll-timerbar');
+  var paint = function () {
+    if (tEl) tEl.textContent = '⏱ 0:' + pad2(left);
+    if (bar) bar.style.width = Math.round(left / total * 100) + '%';
+  };
+  paint();
+  pollTimerInt = setInterval(function () {
+    var sc = S.lec && S.lec.scenes[S.idx];
+    if (!sc || !sc.poll || S.pollDone) { stopPollTimer(); return; }
+    left--; paint();
+    if (left <= 0) { stopPollTimer(); markPoll(-1, true, true); }
+  }, 1000);
+}
+function stopPollTimer() { if (pollTimerInt) { clearInterval(pollTimerInt); pollTimerInt = null; } }
+function closePollOverlay() {
+  var card = $('lw3-poll'); if (card) card.hidden = true;
+  stopPollTimer();
+  if (S.pollDone) S.gatePaused = false;
+}
+function resumeAfterPoll() {
+  closePollOverlay();
+  S.playing = true; S.wantPlay = true; setPlayIcon(); lw3ChromeSched();
+  startFaceLoop();
+  var a = S.audio;
+  if (a) {
+    var p = null; try { p = a.play(); } catch (e) { p = null; }
+    if (p && p.catch) p.catch(function () { startTimed(); });
+    if (!S.audioOK) startTimed();
+  } else startTimed();
 }
 function wirePoll() {
   var card = $('lw3-poll'); if (!card) return;
@@ -718,6 +761,8 @@ function wirePoll() {
   for (var i = 0; i < btns.length; i++) btns[i].onclick = (function (k) { return function () { markPoll(k, false); }; })(i);
   var skip = $('lw3-poll-skip');
   if (skip) skip.onclick = function () { markPoll(-1, true); };
+  var cont = $('lw3-poll-continue');
+  if (cont) cont.onclick = function () { resumeAfterPoll(); };
 }
 
 /* ---------------- scene builder ---------------- */
@@ -735,7 +780,7 @@ function updateTopProgress() {
   var bar = $('lw3-prog-fill'); if (bar) bar.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
 }
 function buildScene(i, autoplay) {
-  stopTimers(); stopFaceLoop();
+  stopTimers(); stopFaceLoop(); stopPollTimer();
   if (S.audio) { try { S.audio.pause(); S.audio.src = ''; } catch (e) {} S.audio = null; }
   S.idx = i; S.audioOK = false; S.pollGate = false; S.pollDone = false; S.gatePaused = false;
   S.timedElapsed = 0; S.timedBase = 0; S.timedT0 = null; S.pendingSeek = null; S.wordShown = 0;
@@ -772,6 +817,7 @@ function buildScene(i, autoplay) {
   var st = $('lw3-status');
   if (st) st.textContent = 'Scene ' + (i + 1) + ' — ' + sc.t;
   var ttl = $('lw3-scene-title'); if (ttl) ttl.textContent = sc.t;
+  var tsc = $('lw3-top-scene'); if (tsc) tsc.textContent = 'Scene ' + (i + 1) + ' / ' + S.lec.scenes.length;
   var cnt = $('lw3-count'); if (cnt) cnt.textContent = 'Scene ' + (i + 1) + ' / ' + S.lec.scenes.length;
   /* captions reset + load */
   S.captionText = null; S.captionSents = []; S.capIdx = -1;
@@ -834,6 +880,8 @@ function renderLectures() {
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
+            '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
+            '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
             '<div class="lw3-controls">' +
               '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '<div class="lw3-seek-tip" id="lw3-seek-tip" hidden></div></div>' +
               '<div class="lw3-crow">' +
@@ -851,7 +899,6 @@ function renderLectures() {
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
-          '<div id="lw3-poll-slot"></div>' +
           '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen</p>' +
         '</main>' +
@@ -937,14 +984,14 @@ function wireControls() {
     screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
     screenEl.addEventListener('click', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
       if (S.scrubbing) return;
       flashPlayIcon();
       togglePlay();
     });
     screenEl.addEventListener('dblclick', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
       toggleFs();
     });
   }
@@ -1001,11 +1048,11 @@ function wireControls() {
     segsBox.addEventListener('pointerleave', function () { if (!S.scrubbing) hideTip(); });
   }
 }
-function lw3FakeOn(el) { el.classList.add('lw3-fsfake'); D.documentElement.classList.add('lw3-fson'); }
+function lw3FakeOn(el) { el.classList.add('lw3-fsfake'); D.documentElement.classList.add('lw3-fson'); lw3ChromeShow(); lw3ChromeSched(); }
 function lw3FakeOff(el) { el.classList.remove('lw3-fsfake'); D.documentElement.classList.remove('lw3-fson'); }
 function toggleFs() {
   var el = $('lw3-screen'); if (!el) return;
-  if (el.classList.contains('lw3-fsfake')) { lw3FakeOff(el); return; }
+  if (el.classList.contains('lw3-fsfake')) { lw3FakeOff(el); lw3ChromeShow(); return; }
   var fsEl = D.fullscreenElement || D.webkitFullscreenElement || D.mozFullScreenElement || null;
   if (fsEl) { try { (D.exitFullscreen || D.webkitExitFullscreen || D.mozCancelFullScreen).call(D); } catch (e) {} return; }
   var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen || null;
@@ -1020,7 +1067,7 @@ function toggleFs() {
   } catch (e) { fail(); }
   setTimeout(function () { if (el._fsPending && !D.fullscreenElement && !D.webkitFullscreenElement) fail(); }, 800);
 }
-var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } };
+var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } lw3ChromeShow(); lw3ChromeSched(); };
 D.addEventListener('fullscreenchange', lw3FsEnter);
 D.addEventListener('webkitfullscreenchange', lw3FsEnter);
 D.addEventListener('mozfullscreenchange', lw3FsEnter);

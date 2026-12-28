@@ -364,3 +364,75 @@ html.lw3-fson{overflow:hidden}
 .lw3-diagram.show .lw3-tchip:nth-child(8){animation-delay:.42s}
 .lw3-diagram.show .lw3-trickstrip{animation:lw3DiaIn .45s ease both}
 @media(prefers-reduced-motion:reduce){.lw3-diagram.show .lw3-tchip,.lw3-diagram.show .lw3-trickstrip{animation:none!important}}
+
+/* ===== v6 (p50): new player — dark top bar, solid controls, ON-SCREEN poll, ideal fullscreen ===== */
+/* board top padding taaki dark top-bar board title ko na dhake */
+.lw3-board{padding-top:64px}
+/* --- dark top bar (mockup 1) — chrome-hide ke saath gayab --- */
+.lw3-screen-top{position:absolute;left:0;right:0;top:0;height:42px;z-index:8;display:flex;align-items:center;gap:9px;padding:0 16px;background:linear-gradient(180deg,rgba(5,10,20,.90),rgba(5,10,20,.55) 68%,transparent);color:#f1f5f9;pointer-events:none;transition:opacity .3s ease}
+.lw3-live-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#34d399;animation:lw3LivePulse 1.6s ease-out infinite}
+@keyframes lw3LivePulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.lw3-top-title{font:800 13px system-ui;letter-spacing:.02em}
+.lw3-top-scene{margin-left:auto;margin-right:106px;font:700 11.5px system-ui;color:#a5b4c8;white-space:nowrap}
+.lw3-screen.chrome-hide .lw3-screen-top{opacity:0}
+/* --- solid dark controls strip (mockup 1) --- */
+.lw3-controls{background:linear-gradient(180deg,rgba(4,10,20,.78),rgba(4,10,20,.97));border-top:1px solid rgba(255,255,255,.09);backdrop-filter:blur(6px)}
+.lw3-play{background:#ffffff;color:#0b1220;box-shadow:0 10px 24px -8px rgba(0,0,0,.75)}
+.lw3-play:hover{background:#5eead4}
+/* --- ON-SCREEN poll (mockup 2 glass card) — screen element ke ANDAR, isliye fullscreen me bhi dikhega --- */
+.lw3-poll-slot{position:absolute;inset:0;z-index:14;pointer-events:none}
+.lw3-poll.lw3-poll-overlay{position:absolute;right:18px;bottom:112px;width:min(430px,calc(100% - 36px));pointer-events:auto;background:linear-gradient(160deg,rgba(13,34,52,.94),rgba(6,22,36,.97));backdrop-filter:blur(10px);border:1px solid rgba(94,234,212,.38);border-radius:20px;padding:18px 18px 14px;color:#eaf6f3;box-shadow:0 28px 54px -18px rgba(0,0,0,.7);max-height:calc(100% - 196px);overflow-y:auto}
+.lw3-poll.lw3-poll-overlay[hidden]{display:none!important}
+.lw3-poll.lw3-poll-overlay.ready{animation:lw3PollIn .45s cubic-bezier(.2,1.3,.35,1) both}
+@keyframes lw3PollIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
+.lw3-poll.lw3-poll-overlay.nudge{animation:lw3PollNudge .45s ease}
+@keyframes lw3PollNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.lw3-poll-top{display:flex;gap:10px;align-items:flex-start}
+.lw3-poll-qmark{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5eead4;color:#5eead4;display:grid;place-items:center;font:900 15px system-ui;line-height:1}
+.lw3-poll-overlay .lw3-poll-q{flex:1;margin:0;font:800 15.5px/1.45 system-ui;color:#ffffff}
+.lw3-poll-timer{flex:none;font:800 12px system-ui;color:#5eead4;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.32);padding:5px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.lw3-poll-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin:11px 0 10px;overflow:hidden}
+.lw3-poll-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2dd4bf,#34d399);transition:width 1s linear}
+.lw3-poll-overlay .lw3-poll-h{color:#5eead4;margin-bottom:10px}
+.lw3-poll-overlay .lw3-poll-h small{color:#94a3b8}
+.lw3-poll-overlay .lw3-opts{gap:9px}
+.lw3-poll-overlay .lw3-opt{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e2e8f0;border-radius:13px;padding:11px 13px;font:700 13px/1.45 system-ui;text-align:left}
+.lw3-poll-overlay .lw3-opt:enabled:hover{border-color:#2dd4bf;background:rgba(45,212,191,.16);transform:translateY(-1px)}
+.lw3-opt-letter{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(94,234,212,.16);color:#5eead4;display:grid;place-items:center;font:900 12px system-ui}
+.lw3-poll-overlay .lw3-opt.correct{opacity:1;background:linear-gradient(135deg,#059669,#10b981);border-color:#34d399;color:#ffffff;animation:lw3CorrectPop .45s ease}
+.lw3-poll-overlay .lw3-opt.correct .lw3-opt-letter{background:#ffffff;color:#047857}
+.lw3-poll-overlay .lw3-opt.wrong{opacity:1;background:rgba(220,38,38,.22);border-color:#f87171;color:#fecaca}
+.lw3-poll-overlay .lw3-opt.wrong .lw3-opt-letter{background:rgba(248,113,113,.25);color:#fecaca}
+.lw3-poll-overlay .lw3-poll-status{color:#a7f3ea}
+.lw3-poll-overlay .lw3-poll-status.wait{color:#94a3b8}
+.lw3-poll-overlay .lw3-why{background:rgba(5,150,105,.17);border-left-color:#34d399;color:#d1fae5;font-size:13px;line-height:1.65}
+.lw3-poll-overlay .lw3-poll-skip{color:#cbd5e1;border-color:rgba(255,255,255,.28);background:transparent}
+.lw3-poll-continue{margin-top:11px;width:100%;font:900 14px system-ui;padding:13px 16px;border-radius:999px;border:0;background:linear-gradient(90deg,#0d9488,#10b981);color:#ffffff;cursor:pointer;box-shadow:0 12px 24px -10px rgba(16,185,129,.75)}
+.lw3-poll-continue:hover{filter:brightness(1.1)}
+/* --- IDEAL FULLSCREEN: real :fullscreen ho ya fake fallback .lw3-fsfake — dono same bada layout ---
+   App ka sidebar/topbar khud gayab — fullscreen element sirf .lw3-screen hai;
+   board/diagram/captions/poll scale-up, controls auto-hide hoke sirf minibar bachta hai. */
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{padding:76px 52px 142px 56px}
+.lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{font-size:clamp(30px,3.1vw,46px)}
+.lw3-screen:fullscreen .lw3-line,.lw3-screen.lw3-fsfake .lw3-line{font-size:clamp(20px,1.9vw,29px)}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:min(44%,620px);top:106px;right:30px}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:118px;top:14px;right:18px}
+.lw3-screen:fullscreen .lw3-top-scene,.lw3-screen.lw3-fsfake .lw3-top-scene{display:none}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{left:50%;right:auto;transform:translateX(-50%);width:min(92%,920px);font-size:16.5px;bottom:110px}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{padding:34px 28px 18px}
+.lw3-screen:fullscreen .lw3-play,.lw3-screen.lw3-fsfake .lw3-play{width:56px;height:56px;font-size:19px}
+.lw3-screen:fullscreen .lw3-cbtn,.lw3-screen.lw3-fsfake .lw3-cbtn{width:46px;height:46px}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{width:min(540px,58%);right:34px;bottom:126px;padding:22px 22px 18px;max-height:calc(100% - 230px)}
+.lw3-screen:fullscreen .lw3-poll-overlay .lw3-poll-q,.lw3-screen.lw3-fsfake .lw3-poll-overlay .lw3-poll-q{font-size:18px}
+.lw3-screen:fullscreen .lw3-poll-overlay .lw3-opt,.lw3-screen.lw3-fsfake .lw3-poll-overlay .lw3-opt{font-size:15px;padding:14px 16px}
+@media(max-width:640px){
+.lw3-screen-top{height:36px;padding:0 12px}
+.lw3-top-scene{display:none}
+.lw3-board{padding-top:56px}
+.lw3-poll.lw3-poll-overlay{left:10px;right:10px;width:auto;bottom:102px;max-height:62%}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{left:14px;right:14px;width:auto;bottom:118px}
+}
+@media(prefers-reduced-motion:reduce){
+.lw3-poll.lw3-poll-overlay.ready,.lw3-poll.lw3-poll-overlay.nudge,.lw3-live-dot{animation:none!important}
+.lw3-poll-bar i{transition:none}
+}
