@@ -1,79 +1,412 @@
-
+/* EduPulse NCERT Reader v2 — source of the #ep-ncert-js block in index.html
+   and the first block of Js/features-2.js. Keeps the public API:
+   window.epOpenNcert(bookId?, ncertPage?, sentenceIndex?) / window.epCloseNcert().
+   New: per-chapter lazy loading, contents drawer, paged + continuous-scroll
+   modes, accurate yellow/green mark highlighting, highlights-only filter,
+   sentence-level search results, page jump, bookmarks, exercises panel,
+   per-chapter progress (furthest page + finished), reading-time tracking,
+   light/sepia/dark themes and font scaling. Progress persists in
+   localStorage under edupulse_ncert_reader_v2 (migrates the v1 key). */
 (function(){
 'use strict';
-var DATA=null,cur={b:'plant-kingdom',idx:0,hl:-1,q:'',matchIndex:0},lastFocus=null,STORE='edupulse_ncert_reader_v1';
-function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}
-function load(){if(DATA)return Promise.resolve(DATA);return fetch('/ncert/ncert-index.json',{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Chapter list unavailable');return r.json();}).then(function(index){return Promise.all((index.chapters||[]).map(function(item){return fetch('/ncert/'+encodeURIComponent(item.file),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Chapter unavailable');return r.json();}).then(function(book){return [item.id,book];});})).then(function(entries){DATA=Object.fromEntries(entries);if(!Object.keys(DATA).length)throw new Error('No chapters are available');return DATA;});});}
-function getBook(){return DATA&&DATA[cur.b];}
-function getSentences(book){return (book.pages||[]).map(function(page){return (page.blocks||[]).flatMap(function(block){return block.sentences||[];});});}
-function searchPages(){var book=getBook(),q=cur.q.trim().toLowerCase();if(!book||!q)return [];return getSentences(book).map(function(sentences,i){return sentences.some(function(s){return String(s.text||'').toLowerCase().includes(q);})?i:-1;}).filter(function(i){return i>=0;});}
-function safeText(text){var html=esc(text),q=cur.q.trim();if(!q)return html;try{return html.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'<mark class="ep-search">$&</mark>');}catch(e){return html;}}
-function sentenceHtml(sentence,index){var html=safeText(sentence.text||'');return index===cur.hl?'<mark class="ep-hl">'+html+'</mark>':sentence.hl?'<mark class="ep-hl">'+html+'</mark>':html;}
-function saveLocation(){try{localStorage.setItem(STORE,JSON.stringify({book:cur.b,page:cur.idx}));}catch(e){}}
-function fillBooks(){var sel=document.getElementById('epn-book');sel.innerHTML=Object.keys(DATA).map(function(k){return '<option value="'+esc(k)+'">'+esc(DATA[k].title)+'</option>';}).join('');sel.value=cur.b;}
-function render(){var book=getBook();if(!book)return;var page=book.pages[cur.idx],body=document.getElementById('epn-body'),sentenceIndex=0;
- document.getElementById('epn-title').textContent='NCERT Biology · '+book.title;
- document.getElementById('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
- document.getElementById('epn-status').textContent='Selected text extract · '+(book.counts&&book.counts.pages||book.pages.length)+' pages indexed in this chapter';
- var pct=Math.round((cur.idx+1)/book.pages.length*100),bar=document.getElementById('epn-progress-bar'),progress=document.getElementById('epn-progress');bar.style.width=pct+'%';progress.setAttribute('aria-valuenow',String(pct));
- var content=(page.blocks||[]).map(function(block){if(block.type==='heading')return '<h3>'+safeText(block.text||'')+'</h3>';var sentences=block.sentences||[];if(!sentences.length)return '';return '<p>'+sentences.map(function(sentence){var html=sentenceHtml(sentence,sentenceIndex++);return html;}).join(' ')+'</p>';}).join('');
- body.innerHTML=content||'<p>This page has no readable text in the current extract.</p>';
- var matches=searchPages(),counter=document.getElementById('epn-match-count');counter.textContent=cur.q.trim()?(matches.length?((matches.indexOf(cur.idx)+1)+'/'+matches.length):'0 matches'):'';
- document.getElementById('epn-find-prev').disabled=!matches.length;document.getElementById('epn-find-next').disabled=!matches.length;
- document.getElementById('epn-prev').disabled=cur.idx===0;document.getElementById('epn-next').disabled=cur.idx===book.pages.length-1;
- document.getElementById('epn-practice').onclick=function(){if(typeof openPracticeSetup==='function')openPracticeSetup('Biology',book.title);};
- saveLocation();
+var STORE='edupulse_ncert_reader_v2', STORE_V1='edupulse_ncert_reader_v1';
+var INDEX=null, BOOKS={}, cur={b:null,idx:0,hl:-1,q:'',matchPos:0,mode:'paged',eventsBound:false};
+var lastFocus=null, searchTimer=null, readTimer=null, openSince=0, observer=null;
+var PRACTICE_MAP={'the-living-world':['Biology','Diversity in the Living World']};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+function toast(m){try{if(typeof showToast==='function')showToast(m,'info');}catch(e){}}
+function loadStore(){
+  var s={lastBook:null,theme:null,font:1,mode:'paged',chapters:{},readSeconds:{}};
+  try{var raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&typeof raw==='object')s=Object.assign(s,raw);}catch(e){}
+  if(!s.chapters)s.chapters={};
+  try{var old=JSON.parse(localStorage.getItem(STORE_V1)||'null');
+    if(old&&old.book&&!s.lastBook){s.lastBook=old.book;if(!s.chapters[old.book])s.chapters[old.book]={page:Math.max(0,Number(old.page)||0)};}
+  }catch(e){}
+  return s;
 }
-function moveMatch(delta){var matches=searchPages();if(!matches.length)return;var current=matches.indexOf(cur.idx);cur.matchIndex=(current<0?0:(current+delta+matches.length)%matches.length);cur.idx=matches[cur.matchIndex];cur.hl=-1;render();}
-window.epOpenNcert=function(b,pg,i){var box=document.getElementById('ep-ncert');lastFocus=document.activeElement;box.classList.add('on');if(typeof toggleMobileNav==='function'){try{toggleMobileNav(false);}catch(e){}}document.getElementById('epn-body').textContent='Loading chapter extracts…';document.getElementById('epn-close').focus();load().then(function(){var saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}var requested=b==='PK'?'plant-kingdom':b;cur.b=DATA[requested]?requested:(DATA[saved.book]?saved.book:Object.keys(DATA)[0]);fillBooks();cur.q='';document.getElementById('epn-search').value='';var pages=DATA[cur.b].pages||[],target=pg!=null?pages.findIndex(function(p){return p.pg===Number(pg);}):-1;cur.idx=target>=0?target:(b&&DATA[requested]?0:Math.min(Number(saved.page)||0,pages.length-1));cur.hl=i==null?-1:Number(i);render();}).catch(function(){document.getElementById('epn-body').innerHTML='<p>NCERT chapter extracts could not be loaded. Check your connection and try again.</p>';});};
-window.epCloseNcert=function(){document.getElementById('ep-ncert').classList.remove('on');if(lastFocus&&lastFocus.isConnected)lastFocus.focus();};
-document.getElementById('epn-book').addEventListener('change',function(e){cur.b=e.target.value;cur.idx=0;cur.hl=-1;cur.q='';document.getElementById('epn-search').value='';render();});
-document.getElementById('epn-search').addEventListener('input',function(e){cur.q=e.target.value;cur.matchIndex=0;var matches=searchPages();if(matches.length)cur.idx=matches[0];cur.hl=-1;render();});
-document.getElementById('epn-find-prev').onclick=function(){moveMatch(-1);};document.getElementById('epn-find-next').onclick=function(){moveMatch(1);};
-document.getElementById('epn-prev').onclick=function(){if(cur.idx>0){cur.idx--;cur.hl=-1;render();}};document.getElementById('epn-next').onclick=function(){var book=getBook();if(book&&cur.idx<book.pages.length-1){cur.idx++;cur.hl=-1;render();}};
-document.getElementById('epn-close').onclick=window.epCloseNcert;
-document.addEventListener('keydown',function(e){var box=document.getElementById('ep-ncert');if(!box.classList.contains('on'))return;if(e.key==='Escape'){e.stopPropagation();window.epCloseNcert();}if(e.key==='Tab'){var focusable=Array.from(box.querySelectorAll('button:not(:disabled),a[href],input,select')).filter(function(el){return el.offsetParent!==null;});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}},true);
-document.getElementById('ep-ncert').addEventListener('click',function(e){if(e.target.id==='ep-ncert')window.epCloseNcert();});
-})();
-
-;
-
-(function(){'use strict';
-var L=window.localStorage,H=document.documentElement;
-function g(k,d){try{var v=L.getItem(k);return v==null?d:v}catch(e){return d}}
-function st(k,v){try{L.setItem(k,v)}catch(e){}}
-function toast(m){try{showToast(m,'info')}catch(e){}}
-function curFs(){return Math.min(1.5,Math.max(.85,parseFloat(g('edupulse_fs','1'))||1))}
-var fs=curFs();function applyFs(save){H.style.setProperty('--ep-fs',fs);if(save)st('edupulse_fs',fs)}applyFs();
-function flag(k,on){H.classList.toggle(k,on);st(k,on?'1':'0')}
-['ep50_cb','ep50_rm'].forEach(function(k){H.classList.toggle(k,g(k)==='1')});
-function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
-var strip=el('div',{id:'ep50-strip'},'<i></i>'),tm=el('div',{id:'ep50-tm'}),off=el('div',{id:'ep50-off'},'Offline - saved progress still works'),fab=el('button',{id:'ep50-fab','aria-label':'Tools'},'&#9881;'),menu=el('div',{id:'ep50-menu'});
-var items=[['A- Smaller text',function(){fs=Math.max(.85,+(curFs()-.08).toFixed(2));applyFs(1)}],['A+ Larger text',function(){fs=Math.min(1.5,+(curFs()+.08).toFixed(2));applyFs(1)}],['Text size: back to Medium',function(){fs=1;applyFs(1)}],['Colour-blind safe colours',function(){flag('ep50_cb',!H.classList.contains('ep50_cb'))}],['Reduce motion',function(){flag('ep50_rm',!H.classList.contains('ep50_rm'))}],
-['Focus mode',function(){window._ep50f=!window._ep50f;try{toggleFullScreenMode(window._ep50f)}catch(e){}}],
-['Flag this question',function(){var q=quizState.questions&&quizState.questions[quizState.currentIndex];if(!q)return toast('Open a question first');var a=JSON.parse(g('ep50_flags','[]'));a.push({k:q.qKey,q:String(q.question).slice(0,120),t:Date.now()});st('ep50_flags',JSON.stringify(a));toast('Flagged for review')}],
-['Export progress',function(){var o={};for(var i=0;i<L.length;i++){var k=L.key(i);o[k]=L.getItem(k)}var a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),download:'edupulse-backup.json'});a.click()}],
-['Import progress',function(){var f=el('input',{type:'file',accept:'application/json'});f.onchange=function(){f.files[0].text().then(function(t){var o=JSON.parse(t);Object.keys(o).forEach(function(k){st(k,o[k])});location.reload()}).catch(function(){toast('Invalid backup file')})};f.click()}],
-['Report a problem (copy info)',function(){var t=JSON.stringify({d:window.EP_DIAGNOSTICS,ua:navigator.userAgent,flags:g('ep50_flags','[]')},null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Diagnostics copied - paste it to the developer')}).catch(function(){toast('Could not copy')})}]];
-items.forEach(function(i){var b=el('button',{type:'button'},i[0]);b.onclick=function(){i[1]();menu.style.display='none'};menu.appendChild(b)});
-fab.onclick=function(){menu.style.display=menu.style.display==='flex'?'none':'flex'};
-document.body.append(strip,tm,off,fab,menu);
-function net(){off.style.display=navigator.onLine?'none':'block'}addEventListener('online',net);addEventListener('offline',net);net();
-addEventListener('beforeunload',function(e){try{if(quizState.mode==='test'&&quizState.testEndTimestamp&&Date.now()<quizState.testEndTimestamp){e.preventDefault();e.returnValue=''}}catch(x){}});
-document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[role=radio]');if(r){setTimeout(function(){if(!navigator.vibrate)return;navigator.vibrate(r.classList.contains('border-emerald-500')?20:[40,40,40])},80)}
-var im=e.target.closest&&e.target.closest('.quiz-session-layout img');if(im){var z=el('div',{id:'ep50-zoom'},'<img src="'+im.src+'">');z.onclick=function(){z.remove()};document.body.appendChild(z)}});
-var busy=false;function tick(){busy=false;try{
-var Q=quizState.questions||[],lay=document.querySelector('.quiz-session-layout');
-strip.style.display=tm.style.display='none';fab.style.display=lay?'none':'block';if(lay)menu.style.display='none';
-if(lay&&Q.length){strip.firstChild.style.width=((quizState.currentIndex+1)/Q.length*100)+'%';
-var c=lay.querySelector('.select-none'),q=Q[quizState.currentIndex];
-if(c&&q&&!c.querySelector('.ep-why[data-k="'+q.qKey+'"]')){var o=c.querySelector('.ep-why');if(o)o.remove();var tags=[].concat(q.exam?[q.exam]:[],q.why||[]);if(tags.length)c.insertBefore(el('div',{'class':'ep-why','data-k':q.qKey},tags.map(function(t){return '<b>'+escapeHtml(t)+'</b>'}).join('')),c.firstChild)}
-var w=document.createTreeWalker(lay,NodeFilter.SHOW_TEXT),n,hit=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('**')>-1&&!/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))hit.push(n)}
-hit.forEach(function(n){var sp=el('span',{},escapeHtml(n.nodeValue).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>'));n.parentNode.replaceChild(sp,n)});
-lay.querySelectorAll('button[aria-label]:not([title])').forEach(function(b){b.title=b.getAttribute('aria-label')})}
-}catch(e){}}
-new MutationObserver(function(){if(!busy){busy=true;requestAnimationFrame(tick)}}).observe(document.body,{childList:true,subtree:true});
-setInterval(function(){try{if(quizState.questionStartTimer&&strip.style.display==='block')tm.textContent=Math.round((Date.now()-quizState.questionStartTimer)/1000)+'s'}catch(e){}},1000);
+var store=loadStore();
+function saveStore(){try{localStorage.setItem(STORE,JSON.stringify(store));}catch(e){}}
+function chState(id){if(!store.chapters[id])store.chapters[id]={page:0,max:0,marks:[],done:false};return store.chapters[id];}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function flushReadTime(){
+  if(!openSince)return;var secs=Math.round((Date.now()-openSince)/1000);if(secs<5)return;
+  var k=todayKey();store.readSeconds[k]=(store.readSeconds[k]||0)+secs;openSince=Date.now();saveStore();
+}
+/* ---------- data loading (per chapter, lazy) ---------- */
+function loadIndex(){
+  if(INDEX)return Promise.resolve(INDEX);
+  return fetch('/ncert/ncert-index.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('Chapter list unavailable');return r.json();
+  }).then(function(ix){INDEX=ix;return ix;});
+}
+function loadBook(id){
+  if(BOOKS[id])return Promise.resolve(BOOKS[id]);
+  var item=(INDEX.chapters||[]).filter(function(c){return c.id===id;})[0];
+  if(!item)return Promise.reject(new Error('Unknown chapter'));
+  return fetch('/ncert/'+encodeURIComponent(item.file),{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('Chapter unavailable');return r.json();
+  }).then(function(book){BOOKS[id]=book;return book;});
+}
+function getBook(){return cur.b?BOOKS[cur.b]:null;}
+function pageIdxOfPg(book,pg){return book.pages.findIndex(function(p){return p.pg===Number(pg);});}
+function resolveBookId(b){
+  var req=b==='PK'?'plant-kingdom':b, ids=(INDEX.chapters||[]).map(function(c){return c.id;});
+  if(req&&ids.indexOf(req)>=0)return req;
+  if(store.lastBook&&ids.indexOf(store.lastBook)>=0)return store.lastBook;
+  return ids[0];
+}
+/* ---------- text rendering (marks-accurate) ---------- */
+function applySearch(escaped){
+  var q=cur.q.trim();if(!q)return escaped;
+  var eq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  try{return escaped.replace(new RegExp('('+eq+')','gi'),'<mark class="ep-search">$1</mark>');}catch(e){return escaped;}
+}
+function sentenceInner(s){
+  var text=String(s.text||''), marks=(s.marks||[]).filter(function(m){return m&&m.text;}), html='', pos=0, ok=true;
+  if(marks.length){
+    var parts=marks.map(function(m){var i=text.indexOf(m.text,pos);if(i<0)ok=false;pos=i<0?pos:i+m.text.length;return i<0?null:{i:i,m:m};}).filter(Boolean);
+    if(ok&&parts.length===marks.length){
+      var cur2=0;
+      parts.forEach(function(p){html+=applySearch(esc(text.slice(cur2,p.i)));html+='<mark class="mk-'+esc(p.m.c||'yellow')+'">'+applySearch(esc(p.m.text))+'</mark>';cur2=p.i+p.m.text.length;});
+      html+=applySearch(esc(text.slice(cur2)));
+    }else{html=applySearch(esc(text));}
+  }else{
+    html=applySearch(esc(text));
+    if(s.hl)html='<mark class="mk-'+esc(s.hl)+'">'+html+'</mark>';
+  }
+  return html;
+}
+function sentenceIsHighlighted(s){return !!(s.hl||(s.marks&&s.marks.length));}
+function pageHtml(book,idx){
+  var page=book.pages[idx];var ordinal=0;
+  var inner=(page.blocks||[]).map(function(block){
+    if(block.type==='heading')return '<h3>'+applySearch(esc(block.text||''))+'</h3>';
+    if(block.type==='caption'&&block.text)return '<p class="epn-caption">'+applySearch(esc(block.text))+' '+((block.sentences||[]).map(function(s){var o=ordinal++;return '<span class="epn-s'+(sentenceIsHighlighted(s)?'':' epn-dim-s')+((idx===cur.idx&&o===cur.hl)?' epn-target':'')+'" data-sid="'+esc(s.id||'')+'" data-ord="'+o+'">'+sentenceInner(s)+'</span>';}).join(' '))+'</p>';
+    var sentences=block.sentences||[];
+    if(!sentences.length)return block.text?'<p>'+applySearch(esc(block.text))+'</p>':'';
+    return '<p>'+sentences.map(function(s){
+      var myOrdinal=ordinal++;var cls='epn-s'+(sentenceIsHighlighted(s)?'':' epn-dim-s')+((idx===cur.idx&&myOrdinal===cur.hl)?' epn-target':'');
+      return '<span class="'+cls+'" data-sid="'+esc(s.id||'')+'" data-ord="'+myOrdinal+'">'+sentenceInner(s)+'</span>';
+    }).join(' ')+'</p>';
+  }).join('');
+  return '<section class="epn-page" data-idx="'+idx+'"><div class="epn-pagechip">NCERT p. '+page.pg+'</div>'+(inner||'<p>This page has no readable text in the current extract.</p>')+'</section>';
+}
+function allSentences(book){
+  var out=[];
+  (book.pages||[]).forEach(function(page,idx){
+    var ord=0;
+    (page.blocks||[]).forEach(function(block){(block.sentences||[]).forEach(function(s){out.push({s:s,idx:idx,ord:ord++,pg:page.pg});});});
+  });
+  return out;
+}
+function searchMatches(book){
+  var q=cur.q.trim().toLowerCase();if(!q||!book)return [];
+  return allSentences(book).filter(function(x){return String(x.s.text||'').toLowerCase().indexOf(q)>=0;});
+}
+function currentSection(book){
+  var secs=book.sections||[],best=null;
+  secs.forEach(function(sec){var i=pageIdxOfPg(book,sec.page);if(i>=0&&i<=cur.idx)best=sec;});
+  return best;
+}
+/* ---------- render ---------- */
+function fillBooks(){
+  var sel=$('epn-book');if(!sel||!INDEX)return;
+  sel.innerHTML=(INDEX.chapters||[]).map(function(c){
+    var n=c.chapter!=null?('Ch. '+c.chapter+' · '):'';
+    return '<option value="'+esc(c.id)+'">'+esc(n+c.title)+'</option>';
+  }).join('');
+  sel.value=cur.b;
+}
+function renderToc(book){
+  var toc=$('epn-toc');if(!toc)return;
+  var active=currentSection(book), st=chState(cur.b);
+  var secs=(book.sections||[]).map(function(sec){
+    var i=pageIdxOfPg(book,sec.page);
+    return '<button type="button" class="epn-toc-item'+(sec===active?' on':'')+(sec.level===3?' sub':'')+'" data-toc-idx="'+i+'"><span>'+esc(sec.title)+'</span><small>p. '+esc(sec.page)+'</small></button>';
+  }).join('');
+  var marks=(st.marks||[]).slice().sort(function(a,b){return a-b;}).map(function(i){
+    var p=book.pages[i];return '<button type="button" class="epn-toc-item" data-toc-idx="'+i+'"><span><i class="fa-solid fa-bookmark"></i> Bookmarked page</span><small>p. '+(p?p.pg:'—')+'</small></button>';
+  }).join('');
+  toc.innerHTML='<div class="epn-toc-h">Contents</div>'+(secs||'<p class="epn-toc-empty">No section list for this chapter.</p>')
+    +'<div class="epn-toc-h">Bookmarks</div>'+(marks||'<p class="epn-toc-empty">Tap the bookmark button to save a page here.</p>')
+    +'<div class="epn-toc-h">End of chapter</div><button type="button" class="epn-toc-item" data-toc-ex="1"><span><i class="fa-solid fa-list-check"></i> NCERT exercises ('+((book.exercises||[]).length)+')</span><small>' + ((book.exercises||[]).length?'try them':'—') + '</small></button>';
+}
+function renderResults(book){
+  var box=$('epn-results');if(!box)return;
+  if(!cur.q.trim()){box.hidden=true;box.innerHTML='';return;}
+  var m=searchMatches(book);
+  box.hidden=false;
+  if(!m.length){box.innerHTML='<div class="epn-res-h">No matches for “'+esc(cur.q.trim())+'”</div>';return;}
+  box.innerHTML='<div class="epn-res-h">'+m.length+' match'+(m.length===1?'':'es')+' for “'+esc(cur.q.trim())+'” <small>· tap to jump</small></div>'
+    +m.slice(0,60).map(function(x,i){
+      var t=String(x.s.text||'');var at=t.toLowerCase().indexOf(cur.q.trim().toLowerCase());
+      var snip=(at>70?'…':'')+t.slice(Math.max(0,at-70),at+110)+(at+110<t.length?'…':'');
+      return '<button type="button" class="epn-res-item" data-res-i="'+i+'" data-res-idx="'+x.idx+'" data-res-ord="'+x.ord+'"><b>p. '+x.pg+'</b><span>'+esc(snip)+'</span></button>';
+    }).join('')+(m.length>60?'<div class="epn-res-h">Showing first 60 — refine your search.</div>':'');
+}
+function syncChrome(book){
+  var page=book.pages[cur.idx], st=chState(cur.b);
+  $('epn-title').textContent=(book.book||'NCERT')+' · '+book.title;
+  $('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
+  var hlCount=(book.counts&&book.counts.highlightedSentences)||0;
+  $('epn-status').textContent='Selected extracts · '+book.pages.length+' pages · '+hlCount+' NEET-highlighted lines'+(cur.mode==='scroll'?' · continuous scroll':' · one page at a time');
+  var pct=Math.round(((st.max||cur.idx)+1)/book.pages.length*100);
+  var bar=$('epn-progress-bar'),prog=$('epn-progress');
+  bar.style.width=pct+'%';prog.setAttribute('aria-valuenow',String(pct));
+  var matches=searchMatches(book), pagesHit={};
+  matches.forEach(function(x){pagesHit[x.idx]=1;});
+  var hitPages=Object.keys(pagesHit).map(Number).sort(function(a,b){return a-b;});
+  var counter=$('epn-match-count');
+  if(cur.q.trim()){var pos=hitPages.indexOf(cur.idx);counter.textContent=matches.length?((pos>=0?(pos+1):'–')+'/'+hitPages.length+' pages · '+matches.length+' hits'):'0 matches';}
+  else counter.textContent='';
+  $('epn-find-prev').disabled=!hitPages.length;$('epn-find-next').disabled=!hitPages.length;
+  var paged=cur.mode==='paged';
+  $('epn-prev').disabled=!paged||cur.idx===0;
+  $('epn-next').disabled=!paged||cur.idx===book.pages.length-1;
+  var jump=$('epn-jump-input');if(jump&&document.activeElement!==jump)jump.value=page.pg;
+  var bm=$('epn-bookmark-btn');
+  if(bm){var saved=(st.marks||[]).indexOf(cur.idx)>=0;bm.classList.toggle('on',saved);bm.title=saved?'Remove bookmark from this page':'Bookmark this page';}
+  var fin=$('epn-finish-btn');if(fin){fin.classList.toggle('on',!!st.done);fin.innerHTML=st.done?'<i class="fa-solid fa-circle-check"></i> Chapter finished':'<i class="fa-regular fa-circle-check"></i> Mark finished';}
+  var modeBtn=$('epn-mode-btn');if(modeBtn)modeBtn.innerHTML=cur.mode==='scroll'?'<i class="fa-solid fa-book-open"></i> Paged':'<i class="fa-solid fa-scroll"></i> Scroll';
+}
+function render(){
+  var book=getBook();if(!book)return;
+  var st=chState(cur.b);
+  st.page=cur.idx;st.max=Math.max(st.max||0,cur.idx);if(cur.idx>=book.pages.length-1&&st.max>=book.pages.length-1){/* finishing handled by button */}
+  store.lastBook=cur.b;saveStore();
+  var body=$('epn-body');
+  document.querySelector('#ep-ncert .nb').dataset.theme=cur.theme;
+  body.style.setProperty('--epn-fs',String(cur.font));
+  body.classList.toggle('hlonly',!!cur.hlOnly);
+  if(cur.mode==='scroll'){
+    body.innerHTML=book.pages.map(function(_,i){return pageHtml(book,i);}).join('');
+    bindScrollObserver(book);
+    var target=body.querySelector('.epn-page[data-idx="'+cur.idx+'"]');
+    if(target)requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});
+  }else{
+    body.innerHTML=pageHtml(book,cur.idx);
+    body.scrollTop=0;
+  }
+  syncChrome(book);renderToc(book);renderResults(book);
+  if(cur.hl>=0){var t=body.querySelector('.epn-page[data-idx="'+cur.idx+'"] [data-ord="'+cur.hl+'"]')||body.querySelector('.epn-page[data-idx="'+cur.idx+'"] .epn-target');if(t){requestAnimationFrame(function(){t.scrollIntoView({block:'center'});t.classList.add('epn-flash');setTimeout(function(){t.classList.remove('epn-flash');},2600);});}}
+}
+function bindScrollObserver(book){
+  if(observer)observer.disconnect();
+  if(typeof IntersectionObserver==='undefined')return;
+  var body=$('epn-body');
+  observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var i=Number(en.target.dataset.idx);
+        if(i!==cur.idx){cur.idx=i;var st=chState(cur.b);st.page=i;st.max=Math.max(st.max||0,i);store.lastBook=cur.b;saveStore();syncChrome(book);renderToc(book);}
+      }
+    });
+  },{root:body,threshold:[0.35]});
+  body.querySelectorAll('.epn-page').forEach(function(el){observer.observe(el);});
+}
+function goTo(idx,ord){
+  var book=getBook();if(!book)return;
+  cur.idx=Math.min(Math.max(0,idx),book.pages.length-1);
+  cur.hl=(ord==null?-1:ord);
+  render();
+  if(cur.mode==='scroll'&&ord!=null){
+    var body=$('epn-body');var t=body.querySelector('.epn-page[data-idx="'+cur.idx+'"] [data-ord="'+ord+'"]');
+    if(t)requestAnimationFrame(function(){t.scrollIntoView({block:'center'});t.classList.add('epn-flash');setTimeout(function(){t.classList.remove('epn-flash');},2600);});
+  }
+}
+function moveMatch(delta){
+  var book=getBook();if(!book)return;
+  var hits={};searchMatches(book).forEach(function(x){hits[x.idx]=1;});
+  var pages=Object.keys(hits).map(Number).sort(function(a,b){return a-b;});
+  if(!pages.length)return;
+  var curPos=pages.indexOf(cur.idx);
+  var nextPos=curPos<0?(delta>0?0:pages.length-1):(curPos+delta+pages.length)%pages.length;
+  goTo(pages[nextPos]);
+}
+function openChapter(id,pg,ord){
+  return loadBook(id).then(function(book){
+    cur.b=id;fillBooks();
+    var st=chState(id);
+    cur.mode=st.mode||store.mode||'paged';cur.theme=st.theme||store.theme||(document.documentElement.classList.contains('dark')?'dark':'light');
+    cur.font=st.font||store.font||1;cur.hlOnly=!!st.hlOnly;
+    var target=pg!=null?pageIdxOfPg(book,pg):-1;
+    if(target>=0)cur.idx=target;
+    else if(pg!=null)cur.idx=0;
+    else cur.idx=Math.min(Number(st.page)||0,book.pages.length-1);
+    cur.hl=ord==null?-1:Number(ord);
+    document.querySelector('#ep-ncert .nb').dataset.theme=cur.theme;
+    render();
+  });
+}
+window.epOpenNcert=function(b,pg,i){
+  var box=$('ep-ncert');if(!box)return;
+  lastFocus=document.activeElement;box.classList.add('on');
+  if(typeof toggleMobileNav==='function'){try{toggleMobileNav(false);}catch(e){}}
+  document.body.style.overflow='hidden';
+  openSince=Date.now();
+  if(readTimer)clearInterval(readTimer);
+  readTimer=setInterval(flushReadTime,30000);
+  var closeBtn=$('epn-close');if(closeBtn)closeBtn.focus();
+  loadIndex().then(function(){
+    var id=resolveBookId(b);
+    cur.q='';var s=$('epn-search');if(s)s.value='';
+    return openChapter(id,pg,i);
+  }).catch(function(){
+    $('epn-body').innerHTML='<div class="epn-empty"><p>NCERT chapter extracts could not be loaded.</p><button type="button" class="nbtn" id="epn-retry">Try again</button></div>';
+    var r=$('epn-retry');if(r)r.onclick=function(){window.epOpenNcert(b,pg,i);};
+  });
+};
+window.epCloseNcert=function(){
+  flushReadTime();if(readTimer){clearInterval(readTimer);readTimer=null;}
+  if(observer){observer.disconnect();observer=null;}
+  var box=$('ep-ncert');if(box)box.classList.remove('on');
+  document.body.style.overflow='';
+  /* keep the library counters fresh without a reload */
+  try{window.dispatchEvent(new CustomEvent('ep-ncert-progress'));}catch(e){}
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+};
+window.epNcertStore=function(){return store;};
+function persistChapterPrefs(){
+  var st=chState(cur.b);st.mode=cur.mode;st.theme=cur.theme;st.font=cur.font;st.hlOnly=cur.hlOnly;
+  store.mode=cur.mode;store.theme=cur.theme;store.font=cur.font;saveStore();
+}
+function bindReader(){
+  if(cur.eventsBound)return;cur.eventsBound=true;
+  var box=$('ep-ncert');if(!box)return;
+  $('epn-book').addEventListener('change',function(e){
+    cur.q='';var s=$('epn-search');if(s)s.value='';
+    openChapter(e.target.value).catch(function(){toast('Could not load that chapter');});
+  });
+  $('epn-search').addEventListener('input',function(e){
+    clearTimeout(searchTimer);
+    var v=e.target.value;
+    searchTimer=setTimeout(function(){
+      cur.q=v;cur.hl=-1;render();
+      var book=getBook();if(book&&v.trim()){var m=searchMatches(book);if(m.length&&cur.mode==='paged')goTo(m[0].idx,m[0].ord);}
+    },180);
+  });
+  $('epn-find-prev').onclick=function(){moveMatch(-1);};
+  $('epn-find-next').onclick=function(){moveMatch(1);};
+  $('epn-prev').onclick=function(){if(cur.idx>0)goTo(cur.idx-1);};
+  $('epn-next').onclick=function(){var b=getBook();if(b&&cur.idx<b.pages.length-1)goTo(cur.idx+1);};
+  $('epn-close').onclick=window.epCloseNcert;
+  $('epn-practice').onclick=function(){
+    var book=getBook();if(!book)return;
+    var mapped=PRACTICE_MAP[cur.b];
+    var subj='Biology',chap=mapped?mapped[1]:book.title;
+    try{
+      if(mapped&&typeof data!=='undefined'&&data[subj]&&data[subj].indexOf(chap)<0)mapped=null;
+      if(!mapped&&typeof data!=='undefined'&&data.Biology&&data.Biology.indexOf(book.title)>=0)chap=book.title;
+      else if(!mapped){toast('This chapter has no EduPulse practice bank yet — its extracts are the study material here.');return;}
+    }catch(e){if(!mapped){toast('No practice bank for this chapter yet.');return;}}
+    window.epCloseNcert();
+    if(typeof openPracticeSetup==='function')openPracticeSetup(subj,chap);
+  };
+  var tocBtn=$('epn-toc-btn');if(tocBtn)tocBtn.onclick=function(){$('epn-toc-wrap').classList.toggle('open');};
+  var fontDec=$('epn-font-dec'),fontInc=$('epn-font-inc');
+  if(fontDec)fontDec.onclick=function(){cur.font=Math.max(0.85,Math.round((cur.font-0.12)*100)/100);persistChapterPrefs();render();};
+  if(fontInc)fontInc.onclick=function(){cur.font=Math.min(1.6,Math.round((cur.font+0.12)*100)/100);persistChapterPrefs();render();};
+  var themeBtn=$('epn-theme-btn');
+  if(themeBtn)themeBtn.onclick=function(){
+    var order=['light','sepia','dark'];var nx=order[(order.indexOf(cur.theme)+1)%order.length];
+    cur.theme=nx;persistChapterPrefs();render();
+    toast('Reader theme: '+nx.charAt(0).toUpperCase()+nx.slice(1));
+  };
+  var modeBtn=$('epn-mode-btn');
+  if(modeBtn)modeBtn.onclick=function(){
+    cur.mode=cur.mode==='scroll'?'paged':'scroll';persistChapterPrefs();render();
+    toast(cur.mode==='scroll'?'Continuous scroll — all pages':'One page at a time');
+  };
+  var hlBtn=$('epn-hl-btn');
+  if(hlBtn)hlBtn.onclick=function(){
+    cur.hlOnly=!cur.hlOnly;hlBtn.classList.toggle('on',cur.hlOnly);hlBtn.setAttribute('aria-pressed',String(cur.hlOnly));
+    persistChapterPrefs();render();
+  };
+  var bmBtn=$('epn-bookmark-btn');
+  if(bmBtn)bmBtn.onclick=function(){
+    var st=chState(cur.b);var i=st.marks.indexOf(cur.idx);
+    if(i>=0){st.marks.splice(i,1);toast('Bookmark removed');}else{st.marks.push(cur.idx);toast('Page bookmarked — find it in Contents');}
+    saveStore();render();
+  };
+  var finBtn=$('epn-finish-btn');
+  if(finBtn)finBtn.onclick=function(){
+    var st=chState(cur.b);st.done=!st.done;
+    if(st.done){var b=getBook();st.max=b.pages.length-1;}
+    saveStore();render();toast(st.done?'Chapter marked finished. Nice work!':'Chapter reopened');
+  };
+  var copyBtn=$('epn-copy-btn');
+  if(copyBtn)copyBtn.onclick=function(){
+    var book=getBook();if(!book)return;var page=book.pages[cur.idx];
+    var txt=(book.book||'NCERT Biology')+' — '+book.title+' (Ch. '+book.chapter+'), p. '+page.pg;
+    var done=function(){toast('Citation copied: '+txt);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){toast(txt);});
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast(txt);}ta.remove();}
+  };
+  var jumpBtn=$('epn-jump-btn'),jumpIn=$('epn-jump-input');
+  function doJump(){
+    var book=getBook();if(!book||!jumpIn)return;
+    var i=pageIdxOfPg(book,jumpIn.value.trim());
+    if(i<0){toast('Page '+jumpIn.value+' is not in this chapter extract');return;}
+    goTo(i);
+  }
+  if(jumpBtn)jumpBtn.onclick=doJump;
+  if(jumpIn)jumpIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doJump();}});
+  var exBtn=$('epn-ex-btn');
+  if(exBtn)exBtn.onclick=function(){openExercises();};
+  var exClose=$('epn-ex-close');if(exClose)exClose.onclick=function(){$('epn-exercises').hidden=true;};
+  /* TOC + results + sentence clicks (delegated) */
+  box.addEventListener('click',function(e){
+    var tocItem=e.target.closest&&e.target.closest('[data-toc-idx]');
+    if(tocItem){var i=Number(tocItem.dataset.tocIdx);if(i>=0){goTo(i);$('epn-toc-wrap').classList.remove('open');}return;}
+    if(e.target.closest&&e.target.closest('[data-toc-ex]')){$('epn-toc-wrap').classList.remove('open');openExercises();return;}
+    var res=e.target.closest&&e.target.closest('[data-res-idx]');
+    if(res){cur.hl=Number(res.dataset.resOrd);goTo(Number(res.dataset.resIdx),cur.hl);return;}
+    var sent=e.target.closest&&e.target.closest('.epn-s');
+    if(sent){
+      box.querySelectorAll('.epn-s.epn-picked').forEach(function(x){x.classList.remove('epn-picked');});
+      sent.classList.add('epn-picked');cur.hl=Number(sent.dataset.ord||-1);
+    }
+  });
+  box.addEventListener('click',function(e){if(e.target.id==='ep-ncert')window.epCloseNcert();});
+  document.addEventListener('keydown',function(e){
+    var open=box.classList.contains('on');if(!open)return;
+    var tag=(e.target&&e.target.tagName)||'';
+    var typing=/INPUT|TEXTAREA|SELECT/.test(tag);
+    if(e.key==='Escape'){
+      var ex=$('epn-exercises');if(ex&&!ex.hidden){ex.hidden=true;return;}
+      if($('epn-toc-wrap').classList.contains('open')){$('epn-toc-wrap').classList.remove('open');return;}
+      e.stopPropagation();window.epCloseNcert();return;
+    }
+    if(typing)return;
+    if(e.key==='ArrowRight'){e.preventDefault();if(cur.mode==='paged')$('epn-next').click();else goTo(cur.idx+1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();if(cur.mode==='paged')$('epn-prev').click();else goTo(cur.idx-1);}
+    else if(e.key==='+'||e.key==='='){$('epn-font-inc').click();}
+    else if(e.key==='-'){$('epn-font-dec').click();}
+    else if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')){e.preventDefault();var s=$('epn-search');if(s)s.focus();}
+    else if(e.key==='Tab'){
+      var focusable=Array.from(box.querySelectorAll('button:not(:disabled),a[href],input,select')).filter(function(el){return el.offsetParent!==null;});
+      if(!focusable.length)return;
+      var first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  },true);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)flushReadTime();});
+}
+function openExercises(){
+  var book=getBook();if(!book)return;
+  var panel=$('epn-exercises'),list=$('epn-ex-list');if(!panel||!list)return;
+  var exs=book.exercises||[];
+  list.innerHTML=exs.length?exs.map(function(x){
+    return '<div class="epn-ex-item"><b>Q'+esc(x.no)+'.</b><span>'+esc(x.text)+'</span><button type="button" class="nbtn" data-ex-pg="'+esc(x.page)+'">p. '+esc(x.page)+'</button></div>';
+  }).join(''):'<p class="epn-toc-empty">This chapter extract does not include the exercise set.</p>';
+  panel.hidden=false;
+  list.querySelectorAll('[data-ex-pg]').forEach(function(btn){
+    btn.onclick=function(){panel.hidden=true;var i=pageIdxOfPg(book,btn.dataset.exPg);if(i>=0)goTo(i);};
+  });
+}
+bindReader();
 })();
 
 ;

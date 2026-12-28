@@ -1,0 +1,2685 @@
+{
+ "schema": 1,
+ "generatedFrom": "data/practice-bank-index.json + ncert/ncert-index.json (scripts/generate-ncert-catalogue.mjs)",
+ "books": [
+  {
+   "subject": "Biology",
+   "classLevel": 11,
+   "label": "Biology · Class XI",
+   "code": "kebo1",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "subject": "Biology",
+   "classLevel": 12,
+   "label": "Biology · Class XII",
+   "code": "kebo2",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "label": "Chemistry · Class XI",
+   "code": "kech1",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "label": "Chemistry · Class XII",
+   "code": "kech2",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "subject": "Physics",
+   "classLevel": 11,
+   "label": "Physics · Class XI",
+   "code": "keph1",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "subject": "Physics",
+   "classLevel": 12,
+   "label": "Physics · Class XII",
+   "code": "keph2",
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "the-living-world",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 1,
+   "title": "The Living World",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Diversity in the Living World",
+     "questions": 5519,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 5519,
+   "weightage": "Lower",
+   "topics": [
+    "What is living?",
+    "Biodiversity & taxonomy basics",
+    "Taxonomic categories: species to kingdom"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": true,
+    "sections": [
+     {
+      "id": "1.1",
+      "title": "What Is ‘Living ’?",
+      "level": 2,
+      "page": 3
+     },
+     {
+      "id": "1.2",
+      "title": "Diversity In The Living World",
+      "level": 2,
+      "page": 6
+     },
+     {
+      "id": "1.3",
+      "title": "Taxonomic Categories",
+      "level": 2,
+      "page": 8
+     },
+     {
+      "id": "1.3.1",
+      "title": "Species",
+      "level": 3,
+      "page": 9
+     },
+     {
+      "id": "1.3.2",
+      "title": "Genus",
+      "level": 3,
+      "page": 9
+     },
+     {
+      "id": "1.3.3",
+      "title": "Family",
+      "level": 3,
+      "page": 9
+     },
+     {
+      "id": "1.3.4",
+      "title": "Order",
+      "level": 3,
+      "page": 10
+     },
+     {
+      "id": "1.3.5",
+      "title": "Class",
+      "level": 3,
+      "page": 10
+     },
+     {
+      "id": "1.3.6",
+      "title": "Phylum",
+      "level": 3,
+      "page": 10
+     },
+     {
+      "id": "1.3.7",
+      "title": "Kingdom",
+      "level": 3,
+      "page": 10
+     },
+     {
+      "id": "1.4",
+      "title": "Taxonomical Aids",
+      "level": 2,
+      "page": 11
+     },
+     {
+      "id": "1.4.1",
+      "title": "Herbarium",
+      "level": 3,
+      "page": 11
+     }
+    ],
+    "legend": {
+     "yellow": "key line highlighted in the annotated PDF",
+     "green": "secondary highlight (names, examples, extra-important facts)"
+    },
+    "pageRange": [
+     1,
+     11
+    ],
+    "bookLabel": "NCERT Biology Class XI"
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "biological-classification",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 2,
+   "title": "Biological Classification",
+   "practiceChapters": [],
+   "practiceQuestions": 0,
+   "weightage": "Medium",
+   "topics": [
+    "Five-kingdom classification",
+    "Kingdom Monera & Protista",
+    "Kingdom Fungi",
+    "Viruses, viroids, prions & lichens"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": true,
+    "sections": [
+     {
+      "id": "2.1",
+      "title": "Kingdom Monera",
+      "level": 2,
+      "page": 12
+     },
+     {
+      "id": "2.1.1",
+      "title": "Archaebacteria",
+      "level": 3,
+      "page": 13
+     },
+     {
+      "id": "2.1.2",
+      "title": "Eubacteria",
+      "level": 3,
+      "page": 13
+     },
+     {
+      "id": "2.2",
+      "title": "Kingdom Protista",
+      "level": 2,
+      "page": 14
+     },
+     {
+      "id": "2.2.1",
+      "title": "Chrysophytes",
+      "level": 3,
+      "page": 14
+     },
+     {
+      "id": "2.2.2",
+      "title": "Dinoflagellates",
+      "level": 3,
+      "page": 15
+     },
+     {
+      "id": "2.2.3",
+      "title": "Euglenoids",
+      "level": 3,
+      "page": 15
+     },
+     {
+      "id": "2.2.4",
+      "title": "Slime Moulds",
+      "level": 3,
+      "page": 15
+     },
+     {
+      "id": "2.2.5",
+      "title": "Protozoans",
+      "level": 3,
+      "page": 15
+     },
+     {
+      "id": "2.3",
+      "title": "Kingdom Fungi",
+      "level": 2,
+      "page": 16
+     },
+     {
+      "id": "2.3.1",
+      "title": "Phycomycetes",
+      "level": 3,
+      "page": 17
+     },
+     {
+      "id": "2.3.2",
+      "title": "Ascomycetes",
+      "level": 3,
+      "page": 17
+     },
+     {
+      "id": "2.3.3",
+      "title": "Basidiomycetes",
+      "level": 3,
+      "page": 18
+     },
+     {
+      "id": "2.3.4",
+      "title": "Deuteromycetes",
+      "level": 3,
+      "page": 18
+     },
+     {
+      "id": "2.4",
+      "title": "Kingdom Plantae",
+      "level": 2,
+      "page": 19
+     },
+     {
+      "id": "2.5",
+      "title": "Kingdom Animalia",
+      "level": 2,
+      "page": 19
+     },
+     {
+      "id": "2.6",
+      "title": "Viruses , Viroids , Prions And Lichens",
+      "level": 2,
+      "page": 19
+     }
+    ],
+    "legend": {
+     "yellow": "key line highlighted in the annotated PDF",
+     "green": "secondary highlight (names, examples, extra-important facts)"
+    },
+    "pageRange": [
+     10,
+     22
+    ],
+    "bookLabel": "NCERT Biology Class XI"
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "plant-kingdom",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 3,
+   "title": "Plant Kingdom",
+   "practiceChapters": [],
+   "practiceQuestions": 0,
+   "weightage": "Medium",
+   "topics": [
+    "Algae: Chloro-, Phaeo- & Rhodophyceae",
+    "Bryophytes",
+    "Pteridophytes",
+    "Gymnosperms & angiosperms"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": true,
+    "sections": [
+     {
+      "id": "3.1",
+      "title": "Algae",
+      "level": 2,
+      "page": 24
+     },
+     {
+      "id": "3.1.1",
+      "title": "Chlorophyceae",
+      "level": 3,
+      "page": 26
+     },
+     {
+      "id": "3.1.2",
+      "title": "Phaeophyceae",
+      "level": 3,
+      "page": 26
+     },
+     {
+      "id": "3.1.3",
+      "title": "Rhodophyceae",
+      "level": 3,
+      "page": 27
+     },
+     {
+      "id": "3.2",
+      "title": "Bryophytes",
+      "level": 2,
+      "page": 28
+     },
+     {
+      "id": "3.2.1",
+      "title": "Liverworts",
+      "level": 3,
+      "page": 29
+     },
+     {
+      "id": "3.2.2",
+      "title": "Mosses",
+      "level": 3,
+      "page": 30
+     },
+     {
+      "id": "3.3",
+      "title": "Pteridophytes",
+      "level": 2,
+      "page": 30
+     },
+     {
+      "id": "3.4",
+      "title": "Gymnosperms",
+      "level": 2,
+      "page": 32
+     },
+     {
+      "id": "3.5",
+      "title": "Angiosperms",
+      "level": 2,
+      "page": 34
+     }
+    ],
+    "legend": {
+     "yellow": "key line highlighted in the annotated PDF",
+     "green": "secondary highlight (names, examples, extra-important facts)"
+    },
+    "pageRange": [
+     23,
+     36
+    ],
+    "bookLabel": "NCERT Biology Class XI"
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "animal-kingdom",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 4,
+   "title": "Animal Kingdom",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Animal Kingdom",
+     "questions": 404,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 404,
+   "weightage": "High",
+   "topics": [
+    "Basis of classification",
+    "Non-chordates: porifera to echinoderms",
+    "Chordates & vertebrate classes"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "morphology-flowering-plants",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 5,
+   "title": "Morphology of Flowering Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Morphology and Anatomy of Flowering Plants",
+     "questions": 665,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 665,
+   "weightage": "Medium",
+   "topics": [
+    "Root, stem & leaf modification",
+    "Flower & inflorescence",
+    "Fruit, seed and family features"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "anatomy-flowering-plants",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 6,
+   "title": "Anatomy of Flowering Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Morphology and Anatomy of Flowering Plants",
+     "questions": 665,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 665,
+   "weightage": "Medium",
+   "topics": [
+    "Tissues & tissue systems",
+    "Anatomy of root, stem & leaf",
+    "Secondary growth"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "structural-organisation-animals",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 7,
+   "title": "Structural Organisation in Animals",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Structural Organisation in Animals",
+     "questions": 500,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 500,
+   "weightage": "Medium",
+   "topics": [
+    "Animal tissues",
+    "Earthworm, cockroach & frog (organ systems)"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "cell-unit-of-life",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 8,
+   "title": "Cell: The Unit of Life",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Cell: The Unit of Life",
+     "questions": 508,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 508,
+   "weightage": "High",
+   "topics": [
+    "Cell theory & prokaryotic cell",
+    "Organelles & membrane system",
+    "Cytoskeleton, cilia & flagella"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "biomolecules",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 9,
+   "title": "Biomolecules",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Biomolecules",
+     "questions": 422,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 422,
+   "weightage": "Medium",
+   "topics": [
+    "Carbohydrates, amino acids & proteins",
+    "Lipids & nucleic acids",
+    "Enzymes"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "cell-cycle-cell-division",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 10,
+   "title": "Cell Cycle and Cell Division",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Cell Cycle and Cell Division",
+     "questions": 423,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 423,
+   "weightage": "High",
+   "topics": [
+    "Cell cycle & mitosis",
+    "Meiosis & significance"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "photosynthesis",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 11,
+   "title": "Photosynthesis in Higher Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Photosynthesis in Plants",
+     "questions": 407,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 407,
+   "weightage": "High",
+   "topics": [
+    "Photosynthetic pigments & reactions",
+    "C3, C4 & CAM pathways",
+    "Photorespiration & factors"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "respiration-in-plants",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 12,
+   "title": "Respiration in Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Respiration in Plants",
+     "questions": 272,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 272,
+   "weightage": "Medium",
+   "topics": [
+    "Glycolysis, Krebs cycle & ETS",
+    "Fermentation",
+    "Respiratory quotient"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "plant-growth-development",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 13,
+   "title": "Plant Growth and Development",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Plant Growth and Development",
+     "questions": 285,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 285,
+   "weightage": "Medium",
+   "topics": [
+    "Growth phases & differentiation",
+    "Plant hormones (auxin to ABA)",
+    "Photoperiodism & vernalisation"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "breathing-exchange-gases",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 14,
+   "title": "Breathing and Exchange of Gases",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Breathing and Exchange of Gases",
+     "questions": 311,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 311,
+   "weightage": "High",
+   "topics": [
+    "Respiratory system & mechanism",
+    "Gas exchange & transport",
+    "Neural & chemical regulation, disorders"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "body-fluids-circulation",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 15,
+   "title": "Body Fluids and Circulation",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Body Fluids and Circulation",
+     "questions": 474,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 474,
+   "weightage": "High",
+   "topics": [
+    "Blood & lymph",
+    "Human heart & cardiac cycle",
+    "Circulatory pathways, BP & ECG"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "excretory-products",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 16,
+   "title": "Excretory Products and their Elimination",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Excretory Products and their Elimination",
+     "questions": 383,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 383,
+   "weightage": "High",
+   "topics": [
+    "Modes of excretion",
+    "Human excretory system & urine formation",
+    "Counter-current mechanism & disorders"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "locomotion-movement",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 17,
+   "title": "Locomotion and Movement",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Locomotion and Movement",
+     "questions": 254,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 254,
+   "weightage": "Medium",
+   "topics": [
+    "Muscle contraction",
+    "Skeletal system & joints",
+    "Disorders of muscular & skeletal systems"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "neural-control",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 18,
+   "title": "Neural Control and Coordination",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Neural Control and Coordination",
+     "questions": 338,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 338,
+   "weightage": "High",
+   "topics": [
+    "Neuron & nerve impulse",
+    "Human brain & reflex arc",
+    "Sense organs: eye & ear"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chemical-coordination",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": 19,
+   "title": "Chemical Coordination and Integration",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Chemical Coordination and Integration",
+     "questions": 339,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 339,
+   "weightage": "High",
+   "topics": [
+    "Endocrine glands & hormones",
+    "Hypothalamus & pituitary",
+    "Thyroid, parathyroid, adrenal & pancreatic hormones"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "transport-in-plants",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": null,
+   "title": "Transport in Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Transport in Plants",
+     "questions": 219,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 219,
+   "weightage": "Medium",
+   "topics": [
+    "Membrane transport & osmosis",
+    "Water & mineral uptake",
+    "Transpiration & translocation"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "mineral-nutrition",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": null,
+   "title": "Mineral Nutrition",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Mineral Nutrition",
+     "questions": 167,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 167,
+   "weightage": "Lower",
+   "topics": [
+    "Essential elements & criteria",
+    "Role of macro/micro nutrients",
+    "Deficiency symptoms"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "digestion-absorption",
+   "subject": "Biology",
+   "classLevel": 11,
+   "chapterNo": null,
+   "title": "Digestion and Absorption",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Digestion and Absorption",
+     "questions": 242,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 242,
+   "weightage": "High",
+   "topics": [
+    "Alimentary canal & glands",
+    "Digestion of food components",
+    "Absorption & assimilation"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "sexual-reproduction-flowering-plants",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 1,
+   "title": "Sexual Reproduction in Flowering Plants",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Sexual Reproduction in Flowering Plants",
+     "questions": 358,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 358,
+   "weightage": "High",
+   "topics": [
+    "Flower structure & microsporogenesis",
+    "Pollination & agents",
+    "Double fertilisation & seed"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "human-reproduction",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 2,
+   "title": "Human Reproduction",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Human Reproduction",
+     "questions": 409,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 409,
+   "weightage": "High",
+   "topics": [
+    "Male & female reproductive systems",
+    "Spermatogenesis & oogenesis",
+    "Fertilisation, implantation & pregnancy"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "reproductive-health",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 3,
+   "title": "Reproductive Health",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Reproductive Health",
+     "questions": 154,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 154,
+   "weightage": "Medium",
+   "topics": [
+    "Reproductive health & rights",
+    "Contraception methods",
+    "Infertility & ART (IVF, ZIFT)"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "principles-inheritance-variation",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 4,
+   "title": "Principles of Inheritance and Variation",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Principles of Inheritance and Variation",
+     "questions": 597,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 597,
+   "weightage": "High",
+   "topics": [
+    "Mendel's laws & crosses",
+    "Linkage, crossing over & sex determination",
+    "Mutation & Mendelian disorders"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "molecular-basis-inheritance",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 5,
+   "title": "Molecular Basis of Inheritance",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Molecular Basis of Inheritance",
+     "questions": 640,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 640,
+   "weightage": "High",
+   "topics": [
+    "DNA structure & packaging",
+    "Replication, transcription & translation",
+    "Genetic code & lac operon"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "evolution",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 6,
+   "title": "Evolution",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Evolution",
+     "questions": 444,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 444,
+   "weightage": "Medium",
+   "topics": [
+    "Origin of life & evidences",
+    "Natural selection & speciation",
+    "Hardy-Weinberg & human evolution"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "human-health-disease",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 7,
+   "title": "Human Health and Disease",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Human Health and Disease",
+     "questions": 357,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 357,
+   "weightage": "High",
+   "topics": [
+    "Common diseases: bacterial, viral, protozoan",
+    "Immunity: innate & acquired",
+    "AIDS, cancer & drugs/alcohol abuse"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "microbes-human-welfare",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 8,
+   "title": "Microbes in Human Welfare",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Microbes in Human Welfare",
+     "questions": 176,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 176,
+   "weightage": "Medium",
+   "topics": [
+    "Microbes in households & industry",
+    "Antibiotics & enzymes",
+    "Biogas & biocontrol agents"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "biotechnology-principles",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 9,
+   "title": "Biotechnology: Principles and Processes",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Biotechnology: Principles and Processes",
+     "questions": 367,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 367,
+   "weightage": "High",
+   "topics": [
+    "Restriction enzymes & vectors",
+    "PCR & gel electrophoresis",
+    "Recombinant DNA steps"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "biotechnology-applications",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 10,
+   "title": "Biotechnology and Its Applications",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Biotechnology and its Applications",
+     "questions": 262,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 262,
+   "weightage": "Medium",
+   "topics": [
+    "Bt cotton & pest-resistant plants",
+    "Transgenic animals",
+    "Gene therapy & molecular diagnostics"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "organisms-populations",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 11,
+   "title": "Organisms and Populations",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Organisms and Populations",
+     "questions": 217,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 217,
+   "weightage": "Medium",
+   "topics": [
+    "Population attributes & growth",
+    "Interspecific interactions",
+    "Adaptations"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "ecosystem",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 12,
+   "title": "Ecosystem",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Ecosystem",
+     "questions": 289,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 289,
+   "weightage": "Medium",
+   "topics": [
+    "Ecosystem structure & functions",
+    "Energy flow & ecological pyramids",
+    "Nutrient cycling & succession"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "biodiversity-conservation",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": 13,
+   "title": "Biodiversity and Conservation",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Biodiversity and Conservation",
+     "questions": 160,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 160,
+   "weightage": "Medium",
+   "topics": [
+    "Levels & patterns of biodiversity",
+    "Losses & invasive species",
+    "In-situ & ex-situ conservation"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "reproduction-organisms",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": null,
+   "title": "Reproduction in Organisms",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Reproduction in Organisms",
+     "questions": 45,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 45,
+   "weightage": "Lower",
+   "topics": [
+    "Asexual reproduction modes",
+    "Sexual reproduction events",
+    "Fertilisation types"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "strategies-food-production",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": null,
+   "title": "Strategies for Enhancement in Food Production",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Strategies for Enhancement in Food Production",
+     "questions": 20,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 20,
+   "weightage": "Lower",
+   "topics": [
+    "Animal husbandry: poultry & fisheries",
+    "Apiary & dairy management",
+    "Plant breeding basics"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "environmental-issues",
+   "subject": "Biology",
+   "classLevel": 12,
+   "chapterNo": null,
+   "title": "Environmental Issues",
+   "practiceChapters": [
+    {
+     "subject": "Biology",
+     "chapter": "Environmental Issues",
+     "questions": 75,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 75,
+   "weightage": "Lower",
+   "topics": [
+    "Air & water pollution",
+    "Greenhouse effect & global warming",
+    "Solid waste & ozone depletion"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-basic-concepts",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 1,
+   "title": "Some Basic Concepts of Chemistry",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Some Basic Concepts of Chemistry",
+     "questions": 143,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 143,
+   "weightage": "Medium",
+   "topics": [
+    "Mole concept & molar mass",
+    "Empirical & molecular formulae",
+    "Stoichiometry"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-structure-atom",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 2,
+   "title": "Structure of Atom",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Structure of Atom",
+     "questions": 216,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 216,
+   "weightage": "High",
+   "topics": [
+    "Subatomic particles & atomic models",
+    "Quantum numbers & orbitals",
+    "Electronic configuration"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-classification-periodicity",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 3,
+   "title": "Classification of Elements and Periodicity in Properties",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Classification of Elements and Periodicity",
+     "questions": 181,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 181,
+   "weightage": "Medium",
+   "topics": [
+    "Modern periodic table",
+    "Periodic trends: radius, IE, EA, EN",
+    "Diagonal relationship"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-chemical-bonding",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 4,
+   "title": "Chemical Bonding and Molecular Structure",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Chemical Bonding",
+     "questions": 256,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 256,
+   "weightage": "High",
+   "topics": [
+    "Ionic & covalent bonding",
+    "VSEPR, hybridisation & MO theory",
+    "Hydrogen & coordinate bonding"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-thermodynamics",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 5,
+   "title": "Thermodynamics",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Chemical Thermodynamics",
+     "questions": 216,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 216,
+   "weightage": "High",
+   "topics": [
+    "First law, enthalpy & Hess's law",
+    "Entropy & Gibbs energy",
+    "Spontaneity criteria"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-equilibrium",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 6,
+   "title": "Equilibrium",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Chemical and Ionic Equilibrium",
+     "questions": 356,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 356,
+   "weightage": "High",
+   "topics": [
+    "Chemical equilibrium & Le Chatelier",
+    "Ionic equilibrium, pH & buffers",
+    "Solubility product"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-redox",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 7,
+   "title": "Redox Reactions",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Electrochemistry and Redox Reactions",
+     "questions": 169,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 169,
+   "weightage": "Medium",
+   "topics": [
+    "Oxidation numbers",
+    "Balancing redox reactions",
+    "Types of redox processes"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-organic-basic-principles",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 8,
+   "title": "Organic Chemistry – Basic Principles and Techniques",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "General Organic Chemistry",
+     "questions": 213,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 213,
+   "weightage": "High",
+   "topics": [
+    "IUPAC nomenclature & isomerism",
+    "Electronic effects & intermediates",
+    "Purification & qualitative analysis"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-hydrocarbons",
+   "subject": "Chemistry",
+   "classLevel": 11,
+   "chapterNo": 9,
+   "title": "Hydrocarbons",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Hydrocarbons",
+     "questions": 151,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 151,
+   "weightage": "Medium",
+   "topics": [
+    "Alkanes & cycloalkanes",
+    "Alkenes, alkynes & dienes",
+    "Aromatic hydrocarbons"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-solutions",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 1,
+   "title": "Solutions",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Solutions",
+     "questions": 201,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 201,
+   "weightage": "High",
+   "topics": [
+    "Concentration units & types of solutions",
+    "Colligative properties",
+    "Abnormal molar mass & van't Hoff factor"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-electrochemical-cells",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 2,
+   "title": "Electrochemical Cells",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Electrochemistry and Redox Reactions",
+     "questions": 169,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 169,
+   "weightage": "High",
+   "topics": [
+    "Galvanic & electrolytic cells",
+    "Nernst equation & conductance",
+    "Electrolysis & Faraday's laws"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-chemical-kinetics",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 3,
+   "title": "Chemical Kinetics",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Chemical Kinetics",
+     "questions": 168,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 168,
+   "weightage": "High",
+   "topics": [
+    "Rate laws & order",
+    "Integrated rate equations",
+    "Arrhenius equation & catalysis"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-p-block",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 4,
+   "title": "The p-Block Elements",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "p-Block Elements",
+     "questions": 130,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 130,
+   "weightage": "Medium",
+   "topics": [
+    "Group 15–18 trends & compounds",
+    "Oxides & oxoacids",
+    "Interhalogen & noble gases"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-d-f-block",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 5,
+   "title": "The d- and f-Block Elements",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "d- and f-Block Elements",
+     "questions": 100,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 100,
+   "weightage": "Medium",
+   "topics": [
+    "Transition metal trends & colour",
+    "Important compounds (K2Cr2O7, KMnO4)",
+    "Lanthanoids & actinoids"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-coordination-compounds",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 6,
+   "title": "Coordination Compounds",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Coordination Compounds",
+     "questions": 188,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 188,
+   "weightage": "High",
+   "topics": [
+    "Werner theory & nomenclature",
+    "Isomerism in coordination compounds",
+    "Bonding (VBT/CFT) & stability"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-haloalkanes-haloarenes",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 7,
+   "title": "Haloalkanes and Haloarenes",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Haloalkanes and Haloarenes",
+     "questions": 80,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 80,
+   "weightage": "Medium",
+   "topics": [
+    "Nucleophilic substitution (SN1/SN2)",
+    "Elimination reactions",
+    "Organometallic compounds"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-alcohols-phenols-ethers",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 8,
+   "title": "Alcohols, Phenols and Ethers",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Oxygen-Containing Compounds",
+     "questions": 74,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 74,
+   "weightage": "Medium",
+   "topics": [
+    "Preparation & properties of alcohols",
+    "Phenol: acidity & reactions",
+    "Ethers: cleavage & Williamson synthesis"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-aldehydes-ketones-acids",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 9,
+   "title": "Aldehydes, Ketones and Carboxylic Acids",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Oxygen-Containing Compounds",
+     "questions": 74,
+     "shared": true
+    }
+   ],
+   "practiceQuestions": 74,
+   "weightage": "High",
+   "topics": [
+    "Nucleophilic addition reactions",
+    "Oxidation/reduction & aldol/Claisen",
+    "Carboxylic acids & derivatives"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-amines",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 10,
+   "title": "Amines",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Nitrogen-Containing Compounds",
+     "questions": 103,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 103,
+   "weightage": "Medium",
+   "topics": [
+    "Classification, structure & basicity",
+    "Preparation & reactions",
+    "Diazonium salts & coupling"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-biomolecules",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 11,
+   "title": "Biomolecules",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Biomolecules",
+     "questions": 98,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 98,
+   "weightage": "Medium",
+   "topics": [
+    "Carbohydrates & disaccharides",
+    "Proteins, enzymes & vitamins",
+    "Nucleic acids"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "chem-practical-chemistry",
+   "subject": "Chemistry",
+   "classLevel": 12,
+   "chapterNo": 12,
+   "title": "Principles Related to Practical Chemistry",
+   "practiceChapters": [
+    {
+     "subject": "Chemistry",
+     "chapter": "Principles Related to Practical Chemistry",
+     "questions": 192,
+     "shared": false
+    },
+    {
+     "subject": "Chemistry",
+     "chapter": "Purification and Characterisation",
+     "questions": 33,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 225,
+   "weightage": "Medium",
+   "topics": [
+    "Salt analysis basics",
+    "Detection of functional groups",
+    "Thermochemistry & kinetics experiments"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-units-measurement",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 1,
+   "title": "Units and Measurement",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Units and Measurements",
+     "questions": 101,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 101,
+   "weightage": "Lower",
+   "topics": [
+    "SI units & dimensions",
+    "Errors & significant figures",
+    "Vectors basics for physics"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-motion-straight-line",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 2,
+   "title": "Motion in a Straight Line",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Motion in a Straight Line",
+     "questions": 140,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 140,
+   "weightage": "Medium",
+   "topics": [
+    "Position, velocity & acceleration",
+    "Kinematic equations",
+    "Graphs of motion"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-motion-plane",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 3,
+   "title": "Motion in a Plane",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Motion in a Plane",
+     "questions": 198,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 198,
+   "weightage": "Medium",
+   "topics": [
+    "Scalars, vectors & dot/cross products",
+    "Projectile motion",
+    "Relative velocity"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-laws-motion",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 4,
+   "title": "Laws of Motion",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Laws of Motion",
+     "questions": 150,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 150,
+   "weightage": "High",
+   "topics": [
+    "Newton's laws & momentum",
+    "Friction & circular motion",
+    "Statics of extended bodies"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-work-energy-power",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 5,
+   "title": "Work, Energy and Power",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Work, Energy and Power",
+     "questions": 105,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 105,
+   "weightage": "High",
+   "topics": [
+    "Work-energy theorem",
+    "Conservation of energy",
+    "Power & collisions"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-rotational-motion",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 6,
+   "title": "System of Particles and Rotational Motion",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Rotational Motion",
+     "questions": 136,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 136,
+   "weightage": "High",
+   "topics": [
+    "Centre of mass",
+    "Torque & angular momentum",
+    "Moment of inertia"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-gravitation",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 7,
+   "title": "Gravitation",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Gravitation",
+     "questions": 133,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 133,
+   "weightage": "Medium",
+   "topics": [
+    "Kepler's laws",
+    "Acceleration due to gravity",
+    "Escape velocity & satellites"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-mechanical-properties-solids",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 8,
+   "title": "Mechanical Properties of Solids",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Mechanical Properties of Solids",
+     "questions": 32,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 32,
+   "weightage": "Lower",
+   "topics": [
+    "Stress, strain & Hooke's law",
+    "Elastic moduli",
+    "Behaviour of materials"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-mechanical-properties-fluids",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 9,
+   "title": "Mechanical Properties of Fluids",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Mechanical Properties of Fluids",
+     "questions": 112,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 112,
+   "weightage": "Medium",
+   "topics": [
+    "Pressure, Pascal's law",
+    "Bernoulli's theorem & viscosity",
+    "Surface tension"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-thermal-properties-matter",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 10,
+   "title": "Thermal Properties of Matter",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Thermal Properties of Matter",
+     "questions": 125,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 125,
+   "weightage": "Medium",
+   "topics": [
+    "Temperature & expansion",
+    "Heat capacity & calorimetry",
+    "Conduction, convection, radiation"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-thermodynamics",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 11,
+   "title": "Thermodynamics",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Thermodynamics",
+     "questions": 85,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 85,
+   "weightage": "High",
+   "topics": [
+    "Zeroth & first laws",
+    "Thermodynamic processes",
+    "Second law & Carnot cycle"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-kinetic-theory",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 12,
+   "title": "Kinetic Theory",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Kinetic Theory of Gases",
+     "questions": 92,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 92,
+   "weightage": "Lower",
+   "topics": [
+    "Kinetic theory postulates",
+    "Law of equipartition",
+    "Mean free path"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-oscillations",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 13,
+   "title": "Oscillations",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Oscillations",
+     "questions": 137,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 137,
+   "weightage": "Medium",
+   "topics": [
+    "SHM basics & equations",
+    "SHM systems: spring & pendulum",
+    "Energy in SHM"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-waves",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": 14,
+   "title": "Waves",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Waves",
+     "questions": 146,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 146,
+   "weightage": "Medium",
+   "topics": [
+    "Propagation of waves",
+    "Superposition & standing waves",
+    "Doppler effect"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-electric-charges-fields",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 1,
+   "title": "Electric Charges and Fields",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Electric Charges and Fields",
+     "questions": 80,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 80,
+   "weightage": "High",
+   "topics": [
+    "Coulomb's law & superposition",
+    "Electric field & dipole",
+    "Gauss's law"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-electrostatic-potential-capacitance",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 2,
+   "title": "Electrostatic Potential and Capacitance",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Electrostatic Potential and Capacitance",
+     "questions": 53,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 53,
+   "weightage": "Medium",
+   "topics": [
+    "Electric potential & potential energy",
+    "Conductors & dielectrics",
+    "Capacitors & combinations"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-current-electricity",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 3,
+   "title": "Current Electricity",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Current Electricity",
+     "questions": 177,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 177,
+   "weightage": "High",
+   "topics": [
+    "Drift velocity & Ohm's law",
+    "Kirchhoff's laws",
+    "Wheatstone bridge & potentiometer"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-moving-charges-magnetism",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 4,
+   "title": "Moving Charges and Magnetism",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Moving Charges and Magnetism",
+     "questions": 147,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 147,
+   "weightage": "High",
+   "topics": [
+    "Magnetic force on charge/current",
+    "Biot-Savart & Ampere's law",
+    "Cyclotron & galvanometer"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-magnetism-matter",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 5,
+   "title": "Magnetism and Matter",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Magnetism and Matter",
+     "questions": 61,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 61,
+   "weightage": "Lower",
+   "topics": [
+    "Magnetic dipole & torque",
+    "Para, dia & ferromagnetism",
+    "Electromagnets"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-electromagnetic-induction",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 6,
+   "title": "Electromagnetic Induction",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Electromagnetic Induction",
+     "questions": 143,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 143,
+   "weightage": "High",
+   "topics": [
+    "Faraday's law & Lenz's law",
+    "Motional EMF",
+    "Inductance"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-alternating-current",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 7,
+   "title": "Alternating Current",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Alternating Current",
+     "questions": 127,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 127,
+   "weightage": "Medium",
+   "topics": [
+    "AC through R, L, C & resonance",
+    "RMS values & phasors",
+    "AC generator & transformer"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-electromagnetic-waves",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 8,
+   "title": "Electromagnetic Waves",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Electromagnetic Waves",
+     "questions": 41,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 41,
+   "weightage": "Lower",
+   "topics": [
+    "EM spectrum",
+    "Displacement current",
+    "Properties & uses"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-ray-optics",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 9,
+   "title": "Ray Optics and Optical Instruments",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Ray Optics and Optical Instruments",
+     "questions": 139,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 139,
+   "weightage": "High",
+   "topics": [
+    "Reflection & refraction",
+    "Lenses, mirrors & TIR",
+    "Optical instruments"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-wave-optics",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 10,
+   "title": "Wave Optics",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Wave Optics",
+     "questions": 149,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 149,
+   "weightage": "Medium",
+   "topics": [
+    "Huygens principle",
+    "Interference: YDSE",
+    "Diffraction & polarisation"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-dual-nature",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 11,
+   "title": "Dual Nature of Radiation and Matter",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Dual Nature of Radiation and Matter",
+     "questions": 116,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 116,
+   "weightage": "High",
+   "topics": [
+    "Photoelectric effect",
+    "De Broglie waves",
+    "Davisson-Germer experiment"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-atoms",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 12,
+   "title": "Atoms",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Atoms",
+     "questions": 42,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 42,
+   "weightage": "Medium",
+   "topics": [
+    "Alpha scattering & Rutherford model",
+    "Bohr model & spectra",
+    "Hydrogen spectrum series"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-nuclei",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 13,
+   "title": "Nuclei",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Nuclei",
+     "questions": 82,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 82,
+   "weightage": "Medium",
+   "topics": [
+    "Binding energy & nuclear forces",
+    "Radioactivity & decay law",
+    "Fission & fusion"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-semiconductor-electronics",
+   "subject": "Physics",
+   "classLevel": 12,
+   "chapterNo": 14,
+   "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Semiconductor Electronics",
+     "questions": 119,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 119,
+   "weightage": "Medium",
+   "topics": [
+    "Energy bands & intrinsic/extrinsic types",
+    "P-N junction, diode & LED",
+    "Logic gates & zener diode"
+   ],
+   "legacy": false,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  },
+  {
+   "id": "phy-basic-maths-vectors",
+   "subject": "Physics",
+   "classLevel": 11,
+   "chapterNo": null,
+   "title": "Basic Mathematics and Vectors (Maths Toolkit)",
+   "practiceChapters": [
+    {
+     "subject": "Physics",
+     "chapter": "Basic Mathematics and Vectors",
+     "questions": 105,
+     "shared": false
+    }
+   ],
+   "practiceQuestions": 105,
+   "weightage": "Lower",
+   "topics": [
+    "Trigonometry & calculus refreshers",
+    "Vectors, dot & cross products",
+    "Graphs & approximation"
+   ],
+   "legacy": true,
+   "reader": {
+    "available": false
+   },
+   "officialUrl": "https://ncert.nic.in/textbook.php"
+  }
+ ]
+}

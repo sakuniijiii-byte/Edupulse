@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-11-30.p29-practice-option-figures";</script>
+<script>window.EP_BUILD="2026-12-28.p30-ncert-library-reader";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -14403,93 +14403,542 @@ ${opt('gemini', 'Google via Gemini', 'Gemini\'s own search. Only works on paid G
 html.dark .ep-ncert-btn{color:#6ee7b7}
 #ep-ncert{position:fixed;inset:0;z-index:100000;display:none;align-items:stretch;justify-content:center;background:rgba(2,6,23,.68);backdrop-filter:blur(4px)}
 #ep-ncert.on{display:flex}
-#ep-ncert .nb{width:min(900px,100%);margin:auto;height:min(92vh,100%);display:flex;flex-direction:column;background:#fff;color:#0f172a;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-html.dark #ep-ncert .nb{background:#0f172a;color:#e2e8f0}
-#ep-ncert header{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#ep-ncert header b{font-size:13px;flex:1 1 170px;min-width:120px}
-#ep-ncert select,#ep-ncert input,#ep-ncert button.nbtn,#ep-ncert a.nbtn{font:700 11px system-ui;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;text-decoration:none;cursor:pointer}
-#ep-ncert input{min-width:160px;flex:1}
+#ep-ncert .nb{--epn-bg:#fff;--epn-fg:#0f172a;--epn-muted:#64748b;--epn-line:rgba(148,163,184,.3);--epn-accent:#0f766e;--epn-chip:#f1f5f9;width:min(1080px,100%);margin:auto;height:min(94vh,100%);display:flex;flex-direction:column;background:var(--epn-bg);color:var(--epn-fg);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative}
+#ep-ncert .nb[data-theme="sepia"]{--epn-bg:#f8eeda;--epn-fg:#3d2c14;--epn-muted:#8a7148;--epn-line:rgba(150,116,64,.35);--epn-accent:#92600d;--epn-chip:#efe0c3}
+#ep-ncert .nb[data-theme="dark"]{--epn-bg:#0f172a;--epn-fg:#e2e8f0;--epn-muted:#94a3b8;--epn-line:rgba(100,116,139,.45);--epn-accent:#5eead4;--epn-chip:#1e293b}
+#ep-ncert header{padding:10px 14px 8px;border-bottom:1px solid var(--epn-line)}
+#ep-ncert .epn-hdrow{display:flex;gap:8px;align-items:center}
+#ep-ncert .epn-hd-main{flex:1 1 auto;min-width:0}
+#ep-ncert header b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ep-ncert .epn-status{font:700 10px system-ui;color:var(--epn-muted)}
+#ep-ncert .epn-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#ep-ncert select,#ep-ncert input,#ep-ncert button.nbtn,#ep-ncert a.nbtn{font:700 11px system-ui;padding:7px 9px;border-radius:10px;border:1px solid var(--epn-line);background:transparent;color:inherit;text-decoration:none;cursor:pointer;min-height:34px}
+#ep-ncert input{min-width:130px;flex:1 1 150px}
+#ep-ncert button.nbtn.on,#ep-ncert button.nbtn[aria-pressed="true"]{background:#0d9488;border-color:#0d9488;color:#fff}
 #ep-ncert button:disabled{opacity:.45;cursor:not-allowed}
-#ep-ncert .epn-progress{height:4px;background:rgba(148,163,184,.2)}
+#ep-ncert .epn-progress{height:4px;background:var(--epn-line);flex:none}
 #ep-ncert .epn-progress i{display:block;height:100%;background:#10b981;transition:width .2s}
-#ep-ncert .epn-status{padding:6px 16px;font:700 10px system-ui;color:#64748b;border-bottom:1px solid rgba(148,163,184,.18)}
-#ep-ncert .body{flex:1;overflow:auto;padding:clamp(18px,4vw,34px);font:16px/1.8 Georgia,'Times New Roman',serif;scroll-behavior:smooth}
-#ep-ncert .body p{margin:0 0 1em}
-#ep-ncert .body h3{margin:1.5em 0 .55em;font:800 18px/1.35 system-ui;color:#0f766e}
-html.dark #ep-ncert .body h3{color:#5eead4}
-#ep-ncert mark.ep-hl{background:#fde68a;color:#1e293b;border-radius:4px;padding:1px 2px;box-shadow:0 0 0 2px rgba(251,191,36,.25)}
-#ep-ncert mark.ep-search{background:#a7f3d0;color:#064e3b;border-radius:3px}
-#ep-ncert footer{padding:10px 14px;border-top:1px solid rgba(148,163,184,.3);display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 11px system-ui}
-@media(max-width:560px){#ep-ncert .nb{height:100%;border-radius:0}#ep-ncert header{gap:6px}#ep-ncert header b{flex-basis:calc(100% - 48px)}#epn-practice,#epn-source{flex:1;justify-content:center}}
-@media(prefers-reduced-motion:reduce){#ep-ncert .body{scroll-behavior:auto}#ep-ncert .epn-progress i{transition:none}}
+#ep-ncert .epn-main{flex:1;display:flex;min-height:0;position:relative}
+#ep-ncert .epn-toc-wrap{width:262px;flex:none;border-right:1px solid var(--epn-line);overflow:auto;padding:12px 10px;background:color-mix(in srgb,var(--epn-bg) 92%,var(--epn-accent) 8%)}
+#ep-ncert .epn-toc-h{font:900 10px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--epn-muted);margin:12px 4px 6px}
+#ep-ncert .epn-toc-h:first-child{margin-top:0}
+#ep-ncert .epn-toc-item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:0;background:transparent;color:inherit;font:600 12px system-ui;cursor:pointer}
+#ep-ncert .epn-toc-item.sub{padding-left:22px;font-weight:500}
+#ep-ncert .epn-toc-item small{color:var(--epn-muted);font-weight:700;flex:none}
+#ep-ncert .epn-toc-item.on{background:rgba(16,185,129,.16);color:var(--epn-accent);font-weight:800}
+#ep-ncert .epn-toc-empty{font:600 11px system-ui;color:var(--epn-muted);padding:2px 10px 6px}
+#ep-ncert .epn-readcol{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#ep-ncert .body{flex:1;overflow:auto;padding:clamp(16px,3.5vw,34px);font-size:calc(16.5px * var(--epn-fs,1));line-height:1.82;font-family:Georgia,'Times New Roman',serif;scroll-behavior:smooth}
+#ep-ncert .body p{margin:0 0 1em;max-width:72ch}
+#ep-ncert .body h3{margin:1.4em 0 .55em;font:800 18px/1.35 system-ui;color:var(--epn-accent)}
+#ep-ncert .body p.epn-caption{font:italic 600 13px system-ui;color:var(--epn-muted);border-left:3px solid var(--epn-line);padding-left:10px}
+#ep-ncert .epn-page{padding-bottom:26px;margin-bottom:26px;border-bottom:1px dashed var(--epn-line)}
+#ep-ncert .epn-page:last-child{border-bottom:0}
+#ep-ncert .epn-pagechip{display:inline-block;font:800 10px system-ui;letter-spacing:.08em;text-transform:uppercase;background:var(--epn-chip);color:var(--epn-muted);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+#ep-ncert mark.mk-yellow{background:#fde68a;color:#422006;border-radius:4px;padding:1px 2px}
+#ep-ncert mark.mk-green{background:#bbf7d0;color:#052e16;border-radius:4px;padding:1px 2px}
+#ep-ncert .nb[data-theme="dark"] mark.mk-yellow{background:rgba(250,204,21,.35);color:#fef9c3}
+#ep-ncert .nb[data-theme="dark"] mark.mk-green{background:rgba(74,222,128,.28);color:#dcfce7}
+#ep-ncert mark.ep-search{background:#6ee7b7;color:#022c22;border-radius:3px;padding:0 1px}
+#ep-ncert .epn-s{border-radius:4px}
+#ep-ncert .epn-s.epn-picked{outline:2px solid #0d9488;outline-offset:1px}
+#ep-ncert .epn-s.epn-target{box-shadow:0 0 0 2px rgba(13,148,136,.55)}
+#ep-ncert .epn-s.epn-flash{animation:epnFlash 1.1s ease-in-out 2}
+@keyframes epnFlash{0%,100%{background:transparent}50%{background:rgba(45,212,191,.45)}}
+#ep-ncert .body.hlonly .epn-dim-s{display:none}
+#ep-ncert .epn-legend{display:flex;gap:12px;flex-wrap:wrap;padding:6px 14px;font:700 10px system-ui;color:var(--epn-muted);border-bottom:1px solid var(--epn-line)}
+#ep-ncert .epn-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+#ep-ncert #epn-results{max-height:38%;overflow:auto;border-top:1px solid var(--epn-line);padding:10px 14px;background:color-mix(in srgb,var(--epn-bg) 94%,var(--epn-accent) 6%)}
+#ep-ncert .epn-res-h{font:800 11px system-ui;margin-bottom:8px}
+#ep-ncert .epn-res-item{display:flex;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--epn-line);background:transparent;color:inherit;font:500 12px system-ui;cursor:pointer;margin-bottom:6px}
+#ep-ncert .epn-res-item b{flex:none;color:var(--epn-accent)}
+#ep-ncert footer{padding:9px 12px;border-top:1px solid var(--epn-line);display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 11px system-ui;flex-wrap:wrap}
+#ep-ncert footer .epn-foot-mid{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+#ep-ncert #epn-jump-input{width:64px;min-width:0;flex:none;text-align:center}
+#ep-ncert #epn-bookmark-btn.on{color:#d97706}
+#ep-ncert #epn-finish-btn.on{background:rgba(16,185,129,.18);border-color:#10b981;color:var(--epn-accent)}
+#ep-ncert .epn-empty{text-align:center;padding:40px 16px;font:700 13px system-ui}
+#ep-ncert #epn-exercises{position:absolute;inset:0;z-index:5;background:var(--epn-bg);color:var(--epn-fg);display:flex;flex-direction:column}
+#ep-ncert #epn-exercises[hidden]{display:none}
+#ep-ncert .epn-ex-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--epn-line);font-weight:900;font-size:14px}
+#ep-ncert #epn-ex-list{flex:1;overflow:auto;padding:14px 18px}
+#ep-ncert .epn-ex-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--epn-line);font-size:13px;line-height:1.6}
+#ep-ncert .epn-ex-item span{flex:1}
+@media(max-width:900px){
+  #ep-ncert .epn-toc-wrap{position:absolute;top:0;bottom:0;left:0;z-index:6;transform:translateX(-102%);transition:transform .22s ease;box-shadow:12px 0 32px rgba(0,0,0,.25);width:min(300px,86vw)}
+  #ep-ncert .epn-toc-wrap.open{transform:none}
+}
+@media(max-width:560px){
+  #ep-ncert .nb{height:100%;border-radius:0}
+  #ep-ncert header b{font-size:13px}
+  #ep-ncert .epn-toolbar{gap:5px}
+  #ep-ncert select,#ep-ncert input,#ep-ncert button.nbtn,#ep-ncert a.nbtn{min-height:40px}
+  #ep-ncert footer{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){#ep-ncert .body{scroll-behavior:auto}#ep-ncert .epn-progress i{transition:none}#ep-ncert .epn-s.epn-flash{animation:none;background:rgba(45,212,191,.45)}}
 </style>
-<div id="ep-ncert" role="dialog" aria-modal="true" aria-label="NCERT reader"><div class="nb">
-<header><b id="epn-title">NCERT reader</b><button type="button" class="nbtn" id="epn-practice"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Practise chapter</button><a id="epn-source" class="nbtn" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">NCERT source</a><select id="epn-book" aria-label="NCERT chapter"></select><input type="search" id="epn-search" placeholder="Find in this chapter" aria-label="Search this chapter"><button type="button" class="nbtn" id="epn-find-prev" aria-label="Previous search result" title="Previous match">↑</button><button type="button" class="nbtn" id="epn-find-next" aria-label="Next search result" title="Next match">↓</button><span id="epn-match-count" aria-live="polite"></span><button type="button" class="nbtn" id="epn-close" aria-label="Close NCERT reader">Close</button></header>
-<div class="epn-progress" role="progressbar" id="epn-progress" aria-label="Chapter reading progress" aria-valuemin="0" aria-valuemax="100"><i id="epn-progress-bar" style="width:0%"></i></div><div class="epn-status" id="epn-status" aria-live="polite"></div>
-<div class="body" id="epn-body" tabindex="0"></div>
-<footer><button type="button" class="nbtn" id="epn-prev">← Previous page</button><span id="epn-pg" aria-live="polite"></span><button type="button" class="nbtn" id="epn-next">Next page →</button></footer>
+<div id="ep-ncert" role="dialog" aria-modal="true" aria-label="NCERT reader"><div class="nb" data-theme="light">
+<header>
+  <div class="epn-hdrow">
+    <button type="button" class="nbtn" id="epn-close" aria-label="Close NCERT reader"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="epn-hd-main"><b id="epn-title">NCERT reader</b><span class="epn-status" id="epn-status" aria-live="polite"></span></div>
+    <button type="button" class="nbtn" id="epn-practice"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Practise chapter</button>
+    <a id="epn-source" class="nbtn" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">Official NCERT <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </div>
+  <div class="epn-toolbar">
+    <button type="button" class="nbtn" id="epn-toc-btn"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Contents</button>
+    <select id="epn-book" aria-label="NCERT chapter"></select>
+    <input type="search" id="epn-search" placeholder="Find in this chapter…" aria-label="Search this chapter">
+    <button type="button" class="nbtn" id="epn-find-prev" aria-label="Previous search match" title="Previous match">↑</button>
+    <button type="button" class="nbtn" id="epn-find-next" aria-label="Next search match" title="Next match">↓</button>
+    <span id="epn-match-count" aria-live="polite"></span>
+    <button type="button" class="nbtn" id="epn-hl-btn" aria-pressed="false" title="Show only highlighted (NEET-important) lines"><i class="fa-solid fa-highlighter" aria-hidden="true"></i> Highlights only</button>
+    <button type="button" class="nbtn" id="epn-mode-btn" title="Toggle continuous scroll / one page at a time"></button>
+    <button type="button" class="nbtn" id="epn-font-dec" aria-label="Decrease text size" title="Smaller text">A−</button>
+    <button type="button" class="nbtn" id="epn-font-inc" aria-label="Increase text size" title="Larger text">A+</button>
+    <button type="button" class="nbtn" id="epn-theme-btn" aria-label="Cycle reader theme (light, sepia, dark)" title="Light / Sepia / Dark"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+  </div>
+</header>
+<div class="epn-progress" role="progressbar" id="epn-progress" aria-label="Chapter reading progress" aria-valuemin="0" aria-valuemax="100"><i id="epn-progress-bar" style="width:0%"></i></div>
+<div class="epn-legend" aria-hidden="true"><span><i style="background:#fde68a"></i>Key NEET line</span><span><i style="background:#bbf7d0"></i>Important name / example</span><span>Tap a line to pin it · ← → keys turn pages</span></div>
+<div class="epn-main">
+  <aside class="epn-toc-wrap" id="epn-toc-wrap"><nav id="epn-toc" aria-label="Chapter contents"></nav></aside>
+  <div class="epn-readcol">
+    <div class="body" id="epn-body" tabindex="0"></div>
+    <div id="epn-results" hidden aria-label="Search results"></div>
+  </div>
+</div>
+<div id="epn-exercises" hidden role="dialog" aria-label="NCERT exercises">
+  <div class="epn-ex-hd"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> NCERT exercises</span><button type="button" class="nbtn" id="epn-ex-close">Back to reading</button></div>
+  <div id="epn-ex-list"></div>
+</div>
+<footer>
+  <button type="button" class="nbtn" id="epn-prev">← Previous page</button>
+  <div class="epn-foot-mid">
+    <span id="epn-pg" aria-live="polite"></span>
+    <input id="epn-jump-input" type="number" min="1" aria-label="Go to NCERT page number" title="NCERT page number">
+    <button type="button" class="nbtn" id="epn-jump-btn">Go</button>
+    <button type="button" class="nbtn" id="epn-bookmark-btn" title="Bookmark this page"><i class="fa-solid fa-bookmark" aria-hidden="true"></i></button>
+    <button type="button" class="nbtn" id="epn-copy-btn" title="Copy page citation"><i class="fa-solid fa-copy" aria-hidden="true"></i> Citation</button>
+    <button type="button" class="nbtn" id="epn-ex-btn"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Exercises</button>
+    <button type="button" class="nbtn" id="epn-finish-btn"></button>
+  </div>
+  <button type="button" class="nbtn" id="epn-next">Next page →</button>
+</footer>
 </div></div>
 <script id="ep-ncert-js">
+/* EduPulse NCERT Reader v2 — source of the #ep-ncert-js block in index.html
+   and the first block of Js/features-2.js. Keeps the public API:
+   window.epOpenNcert(bookId?, ncertPage?, sentenceIndex?) / window.epCloseNcert().
+   New: per-chapter lazy loading, contents drawer, paged + continuous-scroll
+   modes, accurate yellow/green mark highlighting, highlights-only filter,
+   sentence-level search results, page jump, bookmarks, exercises panel,
+   per-chapter progress (furthest page + finished), reading-time tracking,
+   light/sepia/dark themes and font scaling. Progress persists in
+   localStorage under edupulse_ncert_reader_v2 (migrates the v1 key). */
 (function(){
 'use strict';
-var DATA=null,cur={b:'plant-kingdom',idx:0,hl:-1,q:'',matchIndex:0},lastFocus=null,STORE='edupulse_ncert_reader_v1';
-function esc(s){return String(s==null?'':s).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});}
-function load(){if(DATA)return Promise.resolve(DATA);return fetch('/ncert/ncert-index.json',{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Chapter list unavailable');return r.json();}).then(function(index){return Promise.all((index.chapters||[]).map(function(item){return fetch('/ncert/'+encodeURIComponent(item.file),{cache:'force-cache'}).then(function(r){if(!r.ok)throw new Error('Chapter unavailable');return r.json();}).then(function(book){return [item.id,book];});})).then(function(entries){DATA=Object.fromEntries(entries);if(!Object.keys(DATA).length)throw new Error('No chapters are available');return DATA;});});}
-function getBook(){return DATA&&DATA[cur.b];}
-function getSentences(book){return (book.pages||[]).map(function(page){return (page.blocks||[]).flatMap(function(block){return block.sentences||[];});});}
-function searchPages(){var book=getBook(),q=cur.q.trim().toLowerCase();if(!book||!q)return [];return getSentences(book).map(function(sentences,i){return sentences.some(function(s){return String(s.text||'').toLowerCase().includes(q);})?i:-1;}).filter(function(i){return i>=0;});}
-function safeText(text){var html=esc(text),q=cur.q.trim();if(!q)return html;try{return html.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'<mark class="ep-search">$&</mark>');}catch(e){return html;}}
-function sentenceHtml(sentence,index){var html=safeText(sentence.text||'');return index===cur.hl?'<mark class="ep-hl">'+html+'</mark>':sentence.hl?'<mark class="ep-hl">'+html+'</mark>':html;}
-function saveLocation(){try{localStorage.setItem(STORE,JSON.stringify({book:cur.b,page:cur.idx}));}catch(e){}}
-function fillBooks(){var sel=document.getElementById('epn-book');sel.innerHTML=Object.keys(DATA).map(function(k){return '<option value="'+esc(k)+'">'+esc(DATA[k].title)+'</option>';}).join('');sel.value=cur.b;}
-function render(){var book=getBook();if(!book)return;var page=book.pages[cur.idx],body=document.getElementById('epn-body'),sentenceIndex=0;
- document.getElementById('epn-title').textContent='NCERT Biology · '+book.title;
- document.getElementById('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
- document.getElementById('epn-status').textContent='Selected text extract · '+(book.counts&&book.counts.pages||book.pages.length)+' pages indexed in this chapter';
- var pct=Math.round((cur.idx+1)/book.pages.length*100),bar=document.getElementById('epn-progress-bar'),progress=document.getElementById('epn-progress');bar.style.width=pct+'%';progress.setAttribute('aria-valuenow',String(pct));
- var content=(page.blocks||[]).map(function(block){if(block.type==='heading')return '<h3>'+safeText(block.text||'')+'</h3>';var sentences=block.sentences||[];if(!sentences.length)return '';return '<p>'+sentences.map(function(sentence){var html=sentenceHtml(sentence,sentenceIndex++);return html;}).join(' ')+'</p>';}).join('');
- body.innerHTML=content||'<p>This page has no readable text in the current extract.</p>';
- var matches=searchPages(),counter=document.getElementById('epn-match-count');counter.textContent=cur.q.trim()?(matches.length?((matches.indexOf(cur.idx)+1)+'/'+matches.length):'0 matches'):'';
- document.getElementById('epn-find-prev').disabled=!matches.length;document.getElementById('epn-find-next').disabled=!matches.length;
- document.getElementById('epn-prev').disabled=cur.idx===0;document.getElementById('epn-next').disabled=cur.idx===book.pages.length-1;
- document.getElementById('epn-practice').onclick=function(){if(typeof openPracticeSetup==='function')openPracticeSetup('Biology',book.title);};
- saveLocation();
+var STORE='edupulse_ncert_reader_v2', STORE_V1='edupulse_ncert_reader_v1';
+var INDEX=null, BOOKS={}, cur={b:null,idx:0,hl:-1,q:'',matchPos:0,mode:'paged',eventsBound:false};
+var lastFocus=null, searchTimer=null, readTimer=null, openSince=0, observer=null;
+var PRACTICE_MAP={'the-living-world':['Biology','Diversity in the Living World']};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+function toast(m){try{if(typeof showToast==='function')showToast(m,'info');}catch(e){}}
+function loadStore(){
+  var s={lastBook:null,theme:null,font:1,mode:'paged',chapters:{},readSeconds:{}};
+  try{var raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&typeof raw==='object')s=Object.assign(s,raw);}catch(e){}
+  if(!s.chapters)s.chapters={};
+  try{var old=JSON.parse(localStorage.getItem(STORE_V1)||'null');
+    if(old&&old.book&&!s.lastBook){s.lastBook=old.book;if(!s.chapters[old.book])s.chapters[old.book]={page:Math.max(0,Number(old.page)||0)};}
+  }catch(e){}
+  return s;
 }
-function moveMatch(delta){var matches=searchPages();if(!matches.length)return;var current=matches.indexOf(cur.idx);cur.matchIndex=(current<0?0:(current+delta+matches.length)%matches.length);cur.idx=matches[cur.matchIndex];cur.hl=-1;render();}
-window.epOpenNcert=function(b,pg,i){var box=document.getElementById('ep-ncert');lastFocus=document.activeElement;box.classList.add('on');if(typeof toggleMobileNav==='function'){try{toggleMobileNav(false);}catch(e){}}document.getElementById('epn-body').textContent='Loading chapter extracts…';document.getElementById('epn-close').focus();load().then(function(){var saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}var requested=b==='PK'?'plant-kingdom':b;cur.b=DATA[requested]?requested:(DATA[saved.book]?saved.book:Object.keys(DATA)[0]);fillBooks();cur.q='';document.getElementById('epn-search').value='';var pages=DATA[cur.b].pages||[],target=pg!=null?pages.findIndex(function(p){return p.pg===Number(pg);}):-1;cur.idx=target>=0?target:(b&&DATA[requested]?0:Math.min(Number(saved.page)||0,pages.length-1));cur.hl=i==null?-1:Number(i);render();}).catch(function(){document.getElementById('epn-body').innerHTML='<p>NCERT chapter extracts could not be loaded. Check your connection and try again.</p>';});};
-window.epCloseNcert=function(){document.getElementById('ep-ncert').classList.remove('on');if(lastFocus&&lastFocus.isConnected)lastFocus.focus();};
-document.getElementById('epn-book').addEventListener('change',function(e){cur.b=e.target.value;cur.idx=0;cur.hl=-1;cur.q='';document.getElementById('epn-search').value='';render();});
-document.getElementById('epn-search').addEventListener('input',function(e){cur.q=e.target.value;cur.matchIndex=0;var matches=searchPages();if(matches.length)cur.idx=matches[0];cur.hl=-1;render();});
-document.getElementById('epn-find-prev').onclick=function(){moveMatch(-1);};document.getElementById('epn-find-next').onclick=function(){moveMatch(1);};
-document.getElementById('epn-prev').onclick=function(){if(cur.idx>0){cur.idx--;cur.hl=-1;render();}};document.getElementById('epn-next').onclick=function(){var book=getBook();if(book&&cur.idx<book.pages.length-1){cur.idx++;cur.hl=-1;render();}};
-document.getElementById('epn-close').onclick=window.epCloseNcert;
-document.addEventListener('keydown',function(e){var box=document.getElementById('ep-ncert');if(!box.classList.contains('on'))return;if(e.key==='Escape'){e.stopPropagation();window.epCloseNcert();}if(e.key==='Tab'){var focusable=Array.from(box.querySelectorAll('button:not(:disabled),a[href],input,select')).filter(function(el){return el.offsetParent!==null;});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}},true);
-document.getElementById('ep-ncert').addEventListener('click',function(e){if(e.target.id==='ep-ncert')window.epCloseNcert();});
+var store=loadStore();
+function saveStore(){try{localStorage.setItem(STORE,JSON.stringify(store));}catch(e){}}
+function chState(id){if(!store.chapters[id])store.chapters[id]={page:0,max:0,marks:[],done:false};return store.chapters[id];}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function flushReadTime(){
+  if(!openSince)return;var secs=Math.round((Date.now()-openSince)/1000);if(secs<5)return;
+  var k=todayKey();store.readSeconds[k]=(store.readSeconds[k]||0)+secs;openSince=Date.now();saveStore();
+}
+/* ---------- data loading (per chapter, lazy) ---------- */
+function loadIndex(){
+  if(INDEX)return Promise.resolve(INDEX);
+  return fetch('/ncert/ncert-index.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('Chapter list unavailable');return r.json();
+  }).then(function(ix){INDEX=ix;return ix;});
+}
+function loadBook(id){
+  if(BOOKS[id])return Promise.resolve(BOOKS[id]);
+  var item=(INDEX.chapters||[]).filter(function(c){return c.id===id;})[0];
+  if(!item)return Promise.reject(new Error('Unknown chapter'));
+  return fetch('/ncert/'+encodeURIComponent(item.file),{cache:'force-cache'}).then(function(r){
+    if(!r.ok)throw new Error('Chapter unavailable');return r.json();
+  }).then(function(book){BOOKS[id]=book;return book;});
+}
+function getBook(){return cur.b?BOOKS[cur.b]:null;}
+function pageIdxOfPg(book,pg){return book.pages.findIndex(function(p){return p.pg===Number(pg);});}
+function resolveBookId(b){
+  var req=b==='PK'?'plant-kingdom':b, ids=(INDEX.chapters||[]).map(function(c){return c.id;});
+  if(req&&ids.indexOf(req)>=0)return req;
+  if(store.lastBook&&ids.indexOf(store.lastBook)>=0)return store.lastBook;
+  return ids[0];
+}
+/* ---------- text rendering (marks-accurate) ---------- */
+function applySearch(escaped){
+  var q=cur.q.trim();if(!q)return escaped;
+  var eq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  try{return escaped.replace(new RegExp('('+eq+')','gi'),'<mark class="ep-search">$1</mark>');}catch(e){return escaped;}
+}
+function sentenceInner(s){
+  var text=String(s.text||''), marks=(s.marks||[]).filter(function(m){return m&&m.text;}), html='', pos=0, ok=true;
+  if(marks.length){
+    var parts=marks.map(function(m){var i=text.indexOf(m.text,pos);if(i<0)ok=false;pos=i<0?pos:i+m.text.length;return i<0?null:{i:i,m:m};}).filter(Boolean);
+    if(ok&&parts.length===marks.length){
+      var cur2=0;
+      parts.forEach(function(p){html+=applySearch(esc(text.slice(cur2,p.i)));html+='<mark class="mk-'+esc(p.m.c||'yellow')+'">'+applySearch(esc(p.m.text))+'</mark>';cur2=p.i+p.m.text.length;});
+      html+=applySearch(esc(text.slice(cur2)));
+    }else{html=applySearch(esc(text));}
+  }else{
+    html=applySearch(esc(text));
+    if(s.hl)html='<mark class="mk-'+esc(s.hl)+'">'+html+'</mark>';
+  }
+  return html;
+}
+function sentenceIsHighlighted(s){return !!(s.hl||(s.marks&&s.marks.length));}
+function pageHtml(book,idx){
+  var page=book.pages[idx];var ordinal=0;
+  var inner=(page.blocks||[]).map(function(block){
+    if(block.type==='heading')return '<h3>'+applySearch(esc(block.text||''))+'</h3>';
+    if(block.type==='caption'&&block.text)return '<p class="epn-caption">'+applySearch(esc(block.text))+' '+((block.sentences||[]).map(function(s){var o=ordinal++;return '<span class="epn-s'+(sentenceIsHighlighted(s)?'':' epn-dim-s')+((idx===cur.idx&&o===cur.hl)?' epn-target':'')+'" data-sid="'+esc(s.id||'')+'" data-ord="'+o+'">'+sentenceInner(s)+'</span>';}).join(' '))+'</p>';
+    var sentences=block.sentences||[];
+    if(!sentences.length)return block.text?'<p>'+applySearch(esc(block.text))+'</p>':'';
+    return '<p>'+sentences.map(function(s){
+      var myOrdinal=ordinal++;var cls='epn-s'+(sentenceIsHighlighted(s)?'':' epn-dim-s')+((idx===cur.idx&&myOrdinal===cur.hl)?' epn-target':'');
+      return '<span class="'+cls+'" data-sid="'+esc(s.id||'')+'" data-ord="'+myOrdinal+'">'+sentenceInner(s)+'</span>';
+    }).join(' ')+'</p>';
+  }).join('');
+  return '<section class="epn-page" data-idx="'+idx+'"><div class="epn-pagechip">NCERT p. '+page.pg+'</div>'+(inner||'<p>This page has no readable text in the current extract.</p>')+'</section>';
+}
+function allSentences(book){
+  var out=[];
+  (book.pages||[]).forEach(function(page,idx){
+    var ord=0;
+    (page.blocks||[]).forEach(function(block){(block.sentences||[]).forEach(function(s){out.push({s:s,idx:idx,ord:ord++,pg:page.pg});});});
+  });
+  return out;
+}
+function searchMatches(book){
+  var q=cur.q.trim().toLowerCase();if(!q||!book)return [];
+  return allSentences(book).filter(function(x){return String(x.s.text||'').toLowerCase().indexOf(q)>=0;});
+}
+function currentSection(book){
+  var secs=book.sections||[],best=null;
+  secs.forEach(function(sec){var i=pageIdxOfPg(book,sec.page);if(i>=0&&i<=cur.idx)best=sec;});
+  return best;
+}
+/* ---------- render ---------- */
+function fillBooks(){
+  var sel=$('epn-book');if(!sel||!INDEX)return;
+  sel.innerHTML=(INDEX.chapters||[]).map(function(c){
+    var n=c.chapter!=null?('Ch. '+c.chapter+' · '):'';
+    return '<option value="'+esc(c.id)+'">'+esc(n+c.title)+'</option>';
+  }).join('');
+  sel.value=cur.b;
+}
+function renderToc(book){
+  var toc=$('epn-toc');if(!toc)return;
+  var active=currentSection(book), st=chState(cur.b);
+  var secs=(book.sections||[]).map(function(sec){
+    var i=pageIdxOfPg(book,sec.page);
+    return '<button type="button" class="epn-toc-item'+(sec===active?' on':'')+(sec.level===3?' sub':'')+'" data-toc-idx="'+i+'"><span>'+esc(sec.title)+'</span><small>p. '+esc(sec.page)+'</small></button>';
+  }).join('');
+  var marks=(st.marks||[]).slice().sort(function(a,b){return a-b;}).map(function(i){
+    var p=book.pages[i];return '<button type="button" class="epn-toc-item" data-toc-idx="'+i+'"><span><i class="fa-solid fa-bookmark"></i> Bookmarked page</span><small>p. '+(p?p.pg:'—')+'</small></button>';
+  }).join('');
+  toc.innerHTML='<div class="epn-toc-h">Contents</div>'+(secs||'<p class="epn-toc-empty">No section list for this chapter.</p>')
+    +'<div class="epn-toc-h">Bookmarks</div>'+(marks||'<p class="epn-toc-empty">Tap the bookmark button to save a page here.</p>')
+    +'<div class="epn-toc-h">End of chapter</div><button type="button" class="epn-toc-item" data-toc-ex="1"><span><i class="fa-solid fa-list-check"></i> NCERT exercises ('+((book.exercises||[]).length)+')</span><small>' + ((book.exercises||[]).length?'try them':'—') + '</small></button>';
+}
+function renderResults(book){
+  var box=$('epn-results');if(!box)return;
+  if(!cur.q.trim()){box.hidden=true;box.innerHTML='';return;}
+  var m=searchMatches(book);
+  box.hidden=false;
+  if(!m.length){box.innerHTML='<div class="epn-res-h">No matches for “'+esc(cur.q.trim())+'”</div>';return;}
+  box.innerHTML='<div class="epn-res-h">'+m.length+' match'+(m.length===1?'':'es')+' for “'+esc(cur.q.trim())+'” <small>· tap to jump</small></div>'
+    +m.slice(0,60).map(function(x,i){
+      var t=String(x.s.text||'');var at=t.toLowerCase().indexOf(cur.q.trim().toLowerCase());
+      var snip=(at>70?'…':'')+t.slice(Math.max(0,at-70),at+110)+(at+110<t.length?'…':'');
+      return '<button type="button" class="epn-res-item" data-res-i="'+i+'" data-res-idx="'+x.idx+'" data-res-ord="'+x.ord+'"><b>p. '+x.pg+'</b><span>'+esc(snip)+'</span></button>';
+    }).join('')+(m.length>60?'<div class="epn-res-h">Showing first 60 — refine your search.</div>':'');
+}
+function syncChrome(book){
+  var page=book.pages[cur.idx], st=chState(cur.b);
+  $('epn-title').textContent=(book.book||'NCERT')+' · '+book.title;
+  $('epn-pg').textContent='Page '+page.pg+' ('+(cur.idx+1)+'/'+book.pages.length+')';
+  var hlCount=(book.counts&&book.counts.highlightedSentences)||0;
+  $('epn-status').textContent='Selected extracts · '+book.pages.length+' pages · '+hlCount+' NEET-highlighted lines'+(cur.mode==='scroll'?' · continuous scroll':' · one page at a time');
+  var pct=Math.round(((st.max||cur.idx)+1)/book.pages.length*100);
+  var bar=$('epn-progress-bar'),prog=$('epn-progress');
+  bar.style.width=pct+'%';prog.setAttribute('aria-valuenow',String(pct));
+  var matches=searchMatches(book), pagesHit={};
+  matches.forEach(function(x){pagesHit[x.idx]=1;});
+  var hitPages=Object.keys(pagesHit).map(Number).sort(function(a,b){return a-b;});
+  var counter=$('epn-match-count');
+  if(cur.q.trim()){var pos=hitPages.indexOf(cur.idx);counter.textContent=matches.length?((pos>=0?(pos+1):'–')+'/'+hitPages.length+' pages · '+matches.length+' hits'):'0 matches';}
+  else counter.textContent='';
+  $('epn-find-prev').disabled=!hitPages.length;$('epn-find-next').disabled=!hitPages.length;
+  var paged=cur.mode==='paged';
+  $('epn-prev').disabled=!paged||cur.idx===0;
+  $('epn-next').disabled=!paged||cur.idx===book.pages.length-1;
+  var jump=$('epn-jump-input');if(jump&&document.activeElement!==jump)jump.value=page.pg;
+  var bm=$('epn-bookmark-btn');
+  if(bm){var saved=(st.marks||[]).indexOf(cur.idx)>=0;bm.classList.toggle('on',saved);bm.title=saved?'Remove bookmark from this page':'Bookmark this page';}
+  var fin=$('epn-finish-btn');if(fin){fin.classList.toggle('on',!!st.done);fin.innerHTML=st.done?'<i class="fa-solid fa-circle-check"></i> Chapter finished':'<i class="fa-regular fa-circle-check"></i> Mark finished';}
+  var modeBtn=$('epn-mode-btn');if(modeBtn)modeBtn.innerHTML=cur.mode==='scroll'?'<i class="fa-solid fa-book-open"></i> Paged':'<i class="fa-solid fa-scroll"></i> Scroll';
+}
+function render(){
+  var book=getBook();if(!book)return;
+  var st=chState(cur.b);
+  st.page=cur.idx;st.max=Math.max(st.max||0,cur.idx);if(cur.idx>=book.pages.length-1&&st.max>=book.pages.length-1){/* finishing handled by button */}
+  store.lastBook=cur.b;saveStore();
+  var body=$('epn-body');
+  document.querySelector('#ep-ncert .nb').dataset.theme=cur.theme;
+  body.style.setProperty('--epn-fs',String(cur.font));
+  body.classList.toggle('hlonly',!!cur.hlOnly);
+  if(cur.mode==='scroll'){
+    body.innerHTML=book.pages.map(function(_,i){return pageHtml(book,i);}).join('');
+    bindScrollObserver(book);
+    var target=body.querySelector('.epn-page[data-idx="'+cur.idx+'"]');
+    if(target)requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});
+  }else{
+    body.innerHTML=pageHtml(book,cur.idx);
+    body.scrollTop=0;
+  }
+  syncChrome(book);renderToc(book);renderResults(book);
+  if(cur.hl>=0){var t=body.querySelector('.epn-page[data-idx="'+cur.idx+'"] [data-ord="'+cur.hl+'"]')||body.querySelector('.epn-page[data-idx="'+cur.idx+'"] .epn-target');if(t){requestAnimationFrame(function(){t.scrollIntoView({block:'center'});t.classList.add('epn-flash');setTimeout(function(){t.classList.remove('epn-flash');},2600);});}}
+}
+function bindScrollObserver(book){
+  if(observer)observer.disconnect();
+  if(typeof IntersectionObserver==='undefined')return;
+  var body=$('epn-body');
+  observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var i=Number(en.target.dataset.idx);
+        if(i!==cur.idx){cur.idx=i;var st=chState(cur.b);st.page=i;st.max=Math.max(st.max||0,i);store.lastBook=cur.b;saveStore();syncChrome(book);renderToc(book);}
+      }
+    });
+  },{root:body,threshold:[0.35]});
+  body.querySelectorAll('.epn-page').forEach(function(el){observer.observe(el);});
+}
+function goTo(idx,ord){
+  var book=getBook();if(!book)return;
+  cur.idx=Math.min(Math.max(0,idx),book.pages.length-1);
+  cur.hl=(ord==null?-1:ord);
+  render();
+  if(cur.mode==='scroll'&&ord!=null){
+    var body=$('epn-body');var t=body.querySelector('.epn-page[data-idx="'+cur.idx+'"] [data-ord="'+ord+'"]');
+    if(t)requestAnimationFrame(function(){t.scrollIntoView({block:'center'});t.classList.add('epn-flash');setTimeout(function(){t.classList.remove('epn-flash');},2600);});
+  }
+}
+function moveMatch(delta){
+  var book=getBook();if(!book)return;
+  var hits={};searchMatches(book).forEach(function(x){hits[x.idx]=1;});
+  var pages=Object.keys(hits).map(Number).sort(function(a,b){return a-b;});
+  if(!pages.length)return;
+  var curPos=pages.indexOf(cur.idx);
+  var nextPos=curPos<0?(delta>0?0:pages.length-1):(curPos+delta+pages.length)%pages.length;
+  goTo(pages[nextPos]);
+}
+function openChapter(id,pg,ord){
+  return loadBook(id).then(function(book){
+    cur.b=id;fillBooks();
+    var st=chState(id);
+    cur.mode=st.mode||store.mode||'paged';cur.theme=st.theme||store.theme||(document.documentElement.classList.contains('dark')?'dark':'light');
+    cur.font=st.font||store.font||1;cur.hlOnly=!!st.hlOnly;
+    var target=pg!=null?pageIdxOfPg(book,pg):-1;
+    if(target>=0)cur.idx=target;
+    else if(pg!=null)cur.idx=0;
+    else cur.idx=Math.min(Number(st.page)||0,book.pages.length-1);
+    cur.hl=ord==null?-1:Number(ord);
+    document.querySelector('#ep-ncert .nb').dataset.theme=cur.theme;
+    render();
+  });
+}
+window.epOpenNcert=function(b,pg,i){
+  var box=$('ep-ncert');if(!box)return;
+  lastFocus=document.activeElement;box.classList.add('on');
+  if(typeof toggleMobileNav==='function'){try{toggleMobileNav(false);}catch(e){}}
+  document.body.style.overflow='hidden';
+  openSince=Date.now();
+  if(readTimer)clearInterval(readTimer);
+  readTimer=setInterval(flushReadTime,30000);
+  var closeBtn=$('epn-close');if(closeBtn)closeBtn.focus();
+  loadIndex().then(function(){
+    var id=resolveBookId(b);
+    cur.q='';var s=$('epn-search');if(s)s.value='';
+    return openChapter(id,pg,i);
+  }).catch(function(){
+    $('epn-body').innerHTML='<div class="epn-empty"><p>NCERT chapter extracts could not be loaded.</p><button type="button" class="nbtn" id="epn-retry">Try again</button></div>';
+    var r=$('epn-retry');if(r)r.onclick=function(){window.epOpenNcert(b,pg,i);};
+  });
+};
+window.epCloseNcert=function(){
+  flushReadTime();if(readTimer){clearInterval(readTimer);readTimer=null;}
+  if(observer){observer.disconnect();observer=null;}
+  var box=$('ep-ncert');if(box)box.classList.remove('on');
+  document.body.style.overflow='';
+  /* keep the library counters fresh without a reload */
+  try{window.dispatchEvent(new CustomEvent('ep-ncert-progress'));}catch(e){}
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+};
+window.epNcertStore=function(){return store;};
+function persistChapterPrefs(){
+  var st=chState(cur.b);st.mode=cur.mode;st.theme=cur.theme;st.font=cur.font;st.hlOnly=cur.hlOnly;
+  store.mode=cur.mode;store.theme=cur.theme;store.font=cur.font;saveStore();
+}
+function bindReader(){
+  if(cur.eventsBound)return;cur.eventsBound=true;
+  var box=$('ep-ncert');if(!box)return;
+  $('epn-book').addEventListener('change',function(e){
+    cur.q='';var s=$('epn-search');if(s)s.value='';
+    openChapter(e.target.value).catch(function(){toast('Could not load that chapter');});
+  });
+  $('epn-search').addEventListener('input',function(e){
+    clearTimeout(searchTimer);
+    var v=e.target.value;
+    searchTimer=setTimeout(function(){
+      cur.q=v;cur.hl=-1;render();
+      var book=getBook();if(book&&v.trim()){var m=searchMatches(book);if(m.length&&cur.mode==='paged')goTo(m[0].idx,m[0].ord);}
+    },180);
+  });
+  $('epn-find-prev').onclick=function(){moveMatch(-1);};
+  $('epn-find-next').onclick=function(){moveMatch(1);};
+  $('epn-prev').onclick=function(){if(cur.idx>0)goTo(cur.idx-1);};
+  $('epn-next').onclick=function(){var b=getBook();if(b&&cur.idx<b.pages.length-1)goTo(cur.idx+1);};
+  $('epn-close').onclick=window.epCloseNcert;
+  $('epn-practice').onclick=function(){
+    var book=getBook();if(!book)return;
+    var mapped=PRACTICE_MAP[cur.b];
+    var subj='Biology',chap=mapped?mapped[1]:book.title;
+    try{
+      if(mapped&&typeof data!=='undefined'&&data[subj]&&data[subj].indexOf(chap)<0)mapped=null;
+      if(!mapped&&typeof data!=='undefined'&&data.Biology&&data.Biology.indexOf(book.title)>=0)chap=book.title;
+      else if(!mapped){toast('This chapter has no EduPulse practice bank yet — its extracts are the study material here.');return;}
+    }catch(e){if(!mapped){toast('No practice bank for this chapter yet.');return;}}
+    window.epCloseNcert();
+    if(typeof openPracticeSetup==='function')openPracticeSetup(subj,chap);
+  };
+  var tocBtn=$('epn-toc-btn');if(tocBtn)tocBtn.onclick=function(){$('epn-toc-wrap').classList.toggle('open');};
+  var fontDec=$('epn-font-dec'),fontInc=$('epn-font-inc');
+  if(fontDec)fontDec.onclick=function(){cur.font=Math.max(0.85,Math.round((cur.font-0.12)*100)/100);persistChapterPrefs();render();};
+  if(fontInc)fontInc.onclick=function(){cur.font=Math.min(1.6,Math.round((cur.font+0.12)*100)/100);persistChapterPrefs();render();};
+  var themeBtn=$('epn-theme-btn');
+  if(themeBtn)themeBtn.onclick=function(){
+    var order=['light','sepia','dark'];var nx=order[(order.indexOf(cur.theme)+1)%order.length];
+    cur.theme=nx;persistChapterPrefs();render();
+    toast('Reader theme: '+nx.charAt(0).toUpperCase()+nx.slice(1));
+  };
+  var modeBtn=$('epn-mode-btn');
+  if(modeBtn)modeBtn.onclick=function(){
+    cur.mode=cur.mode==='scroll'?'paged':'scroll';persistChapterPrefs();render();
+    toast(cur.mode==='scroll'?'Continuous scroll — all pages':'One page at a time');
+  };
+  var hlBtn=$('epn-hl-btn');
+  if(hlBtn)hlBtn.onclick=function(){
+    cur.hlOnly=!cur.hlOnly;hlBtn.classList.toggle('on',cur.hlOnly);hlBtn.setAttribute('aria-pressed',String(cur.hlOnly));
+    persistChapterPrefs();render();
+  };
+  var bmBtn=$('epn-bookmark-btn');
+  if(bmBtn)bmBtn.onclick=function(){
+    var st=chState(cur.b);var i=st.marks.indexOf(cur.idx);
+    if(i>=0){st.marks.splice(i,1);toast('Bookmark removed');}else{st.marks.push(cur.idx);toast('Page bookmarked — find it in Contents');}
+    saveStore();render();
+  };
+  var finBtn=$('epn-finish-btn');
+  if(finBtn)finBtn.onclick=function(){
+    var st=chState(cur.b);st.done=!st.done;
+    if(st.done){var b=getBook();st.max=b.pages.length-1;}
+    saveStore();render();toast(st.done?'Chapter marked finished. Nice work!':'Chapter reopened');
+  };
+  var copyBtn=$('epn-copy-btn');
+  if(copyBtn)copyBtn.onclick=function(){
+    var book=getBook();if(!book)return;var page=book.pages[cur.idx];
+    var txt=(book.book||'NCERT Biology')+' — '+book.title+' (Ch. '+book.chapter+'), p. '+page.pg;
+    var done=function(){toast('Citation copied: '+txt);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){toast(txt);});
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast(txt);}ta.remove();}
+  };
+  var jumpBtn=$('epn-jump-btn'),jumpIn=$('epn-jump-input');
+  function doJump(){
+    var book=getBook();if(!book||!jumpIn)return;
+    var i=pageIdxOfPg(book,jumpIn.value.trim());
+    if(i<0){toast('Page '+jumpIn.value+' is not in this chapter extract');return;}
+    goTo(i);
+  }
+  if(jumpBtn)jumpBtn.onclick=doJump;
+  if(jumpIn)jumpIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doJump();}});
+  var exBtn=$('epn-ex-btn');
+  if(exBtn)exBtn.onclick=function(){openExercises();};
+  var exClose=$('epn-ex-close');if(exClose)exClose.onclick=function(){$('epn-exercises').hidden=true;};
+  /* TOC + results + sentence clicks (delegated) */
+  box.addEventListener('click',function(e){
+    var tocItem=e.target.closest&&e.target.closest('[data-toc-idx]');
+    if(tocItem){var i=Number(tocItem.dataset.tocIdx);if(i>=0){goTo(i);$('epn-toc-wrap').classList.remove('open');}return;}
+    if(e.target.closest&&e.target.closest('[data-toc-ex]')){$('epn-toc-wrap').classList.remove('open');openExercises();return;}
+    var res=e.target.closest&&e.target.closest('[data-res-idx]');
+    if(res){cur.hl=Number(res.dataset.resOrd);goTo(Number(res.dataset.resIdx),cur.hl);return;}
+    var sent=e.target.closest&&e.target.closest('.epn-s');
+    if(sent){
+      box.querySelectorAll('.epn-s.epn-picked').forEach(function(x){x.classList.remove('epn-picked');});
+      sent.classList.add('epn-picked');cur.hl=Number(sent.dataset.ord||-1);
+    }
+  });
+  box.addEventListener('click',function(e){if(e.target.id==='ep-ncert')window.epCloseNcert();});
+  document.addEventListener('keydown',function(e){
+    var open=box.classList.contains('on');if(!open)return;
+    var tag=(e.target&&e.target.tagName)||'';
+    var typing=/INPUT|TEXTAREA|SELECT/.test(tag);
+    if(e.key==='Escape'){
+      var ex=$('epn-exercises');if(ex&&!ex.hidden){ex.hidden=true;return;}
+      if($('epn-toc-wrap').classList.contains('open')){$('epn-toc-wrap').classList.remove('open');return;}
+      e.stopPropagation();window.epCloseNcert();return;
+    }
+    if(typing)return;
+    if(e.key==='ArrowRight'){e.preventDefault();if(cur.mode==='paged')$('epn-next').click();else goTo(cur.idx+1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();if(cur.mode==='paged')$('epn-prev').click();else goTo(cur.idx-1);}
+    else if(e.key==='+'||e.key==='='){$('epn-font-inc').click();}
+    else if(e.key==='-'){$('epn-font-dec').click();}
+    else if(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')){e.preventDefault();var s=$('epn-search');if(s)s.focus();}
+    else if(e.key==='Tab'){
+      var focusable=Array.from(box.querySelectorAll('button:not(:disabled),a[href],input,select')).filter(function(el){return el.offsetParent!==null;});
+      if(!focusable.length)return;
+      var first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  },true);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)flushReadTime();});
+}
+function openExercises(){
+  var book=getBook();if(!book)return;
+  var panel=$('epn-exercises'),list=$('epn-ex-list');if(!panel||!list)return;
+  var exs=book.exercises||[];
+  list.innerHTML=exs.length?exs.map(function(x){
+    return '<div class="epn-ex-item"><b>Q'+esc(x.no)+'.</b><span>'+esc(x.text)+'</span><button type="button" class="nbtn" data-ex-pg="'+esc(x.page)+'">p. '+esc(x.page)+'</button></div>';
+  }).join(''):'<p class="epn-toc-empty">This chapter extract does not include the exercise set.</p>';
+  panel.hidden=false;
+  list.querySelectorAll('[data-ex-pg]').forEach(function(btn){
+    btn.onclick=function(){panel.hidden=true;var i=pageIdxOfPg(book,btn.dataset.exPg);if(i>=0)goTo(i);};
+  });
+}
+bindReader();
 })();
 </script>
-<style id="ep-v50">
-.eps-bar{position:sticky;bottom:0;z-index:30;background:var(--card-bg,#fff);backdrop-filter:blur(8px)}
-body.dark .text-slate-400,body.dark .text-slate-500{color:#a9b4c6!important}
-.quiz-session-layout table{display:block;overflow-x:auto;max-width:100%}.quiz-session-layout th{position:sticky;top:0;background:var(--card-bg,#fff)}
-.ep50_rm *{animation:none!important;transition:none!important}
-.ep50_cb [role=radio].border-emerald-500{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.3)!important}
-.ep50_cb [role=radio].border-emerald-500>span:first-child{background:#2563eb!important}
-.ep50_cb [role=radio].border-rose-500{border-color:#ea580c!important;border-style:dashed!important}
-.ep50_cb [role=radio].border-rose-500>span:first-child{background:#ea580c!important}
-#ep50-strip{position:fixed;top:0;left:0;right:0;height:4px;z-index:100000;background:rgba(148,163,184,.25);display:none}
-#ep50-strip i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#0d9488);transition:width .3s}
-#ep50-tm{position:fixed;top:8px;right:10px;z-index:100000;font:800 11px system-ui;padding:3px 8px;border-radius:99px;background:rgba(15,23,42,.7);color:#fff;display:none}
-#ep50-fab{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:100000;width:42px;height:42px;border-radius:15px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(145deg,#14b8a6,#0f766e);color:#fff;font-size:17px;box-shadow:0 8px 22px rgba(13,148,136,.3);display:grid;place-items:center;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-#ep50-fab:hover{transform:translateY(-2px);box-shadow:0 11px 26px rgba(13,148,136,.38);filter:saturate(1.08)}
-#ep50-fab:focus-visible{outline:3px solid rgba(20,184,166,.38);outline-offset:3px}
-#ep50-menu{position:fixed;left:12px;bottom:calc(190px + env(safe-area-inset-bottom,0px));z-index:100000;display:none;flex-direction:column;gap:6px;padding:10px;border-radius:18px;background:var(--card-bg,#fff);color:var(--text-primary,#0f172a);border:1px solid var(--border-color,#cbd5e1);box-shadow:0 16px 38px rgba(2,6,23,.22);width:min(230px,calc(100vw - 24px));max-height:min(60dvh,420px);overflow-y:auto;overscroll-behavior:contain}
-#ep50-menu button{font:700 12px system-ui;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--border-color,#e2e8f0);background:transparent;color:inherit;min-height:40px}
-@media(max-width:640px) and (max-height:520px){#ep50-fab,#ep50-menu{display:none!important}}
-#ep50-off{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:100001;padding:4px 12px;border-radius:99px;background:#f59e0b;color:#111;font:800 11px system-ui;display:none}
-.ep-why{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ep-why b{font:800 10px system-ui;padding:3px 8px;border-radius:99px;background:rgba(20,184,166,.14);color:#0f766e}
-#ep50-zoom{position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.9);overflow:auto;touch-action:pinch-zoom pan-x pan-y;display:flex}
-#ep50-zoom img{margin:auto;max-width:none;width:100vw}
-</style>
+
 <script id="ep-v50-js">
 (function(){'use strict';
 var L=window.localStorage,H=document.documentElement;
@@ -27609,5 +28058,393 @@ if(landing)window.switchTab('about');
 .cx .cx-tabs button.on{border-bottom-color:#3f7d4e;color:#3f7d4e}
 .cx .cx-r button.pr{background:#3f7d4e;box-shadow:none;height:44px}
 </style>
+<style id="ep-ncertlib-css">
+.ncl-wrap{max-width:1180px;margin:0 auto;display:grid;gap:16px;color:var(--text-primary,#0f172a)}
+.ncl-wrap *{box-sizing:border-box}
+.ncl-hero,.ncl-card,.ncl-chapter,.ncl-filters{background:var(--card-bg,#fff);border:1px solid var(--border-color,#e2e8f0);border-radius:20px;box-shadow:0 8px 28px -20px rgba(15,23,42,.42)}
+.ncl-hero{padding:22px 22px 18px;position:relative;overflow:hidden}
+.ncl-hero:after{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.28),transparent 70%)}
+.ncl-hero h2{font-size:clamp(22px,3.4vw,30px);font-weight:900;letter-spacing:-.03em;margin:6px 0 6px}
+.ncl-hero p{font-size:13px;color:var(--text-muted,#64748b);max-width:68ch;margin:0}
+.ncl-kicker{display:inline-flex;align-items:center;gap:6px;font:900 10px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#0d9488}
+.ncl-statsrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.ncl-statsrow span{font:700 11px system-ui;color:var(--text-muted,#64748b);background:color-mix(in srgb,#0d9488 8%,transparent);border:1px solid color-mix(in srgb,#0d9488 22%,transparent);padding:6px 11px;border-radius:999px}
+.ncl-statsrow b{color:#0f766e}
+html.dark .ncl-statsrow b{color:#5eead4}
+.ncl-card{padding:18px 20px;display:flex;gap:16px;align-items:center}
+.ncl-card h3{margin:4px 0 6px;font-size:17px;font-weight:900;letter-spacing:-.02em}
+.ncl-card h3 small{font-size:11px;color:var(--text-muted,#64748b);font-weight:700}
+.ncl-card p{margin:0;font-size:12px;color:var(--text-muted,#64748b)}
+.ncl-cont-txt{flex:1;min-width:0}
+.ncl-bar{height:8px;border-radius:99px;background:color-mix(in srgb,#0d9488 14%,transparent);overflow:hidden;margin:8px 0;max-width:520px}
+.ncl-bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#34d399);border-radius:99px;transition:width .3s}
+.ncl-btn{display:inline-flex;align-items:center;gap:6px;font:800 12px system-ui;padding:9px 13px;border-radius:12px;border:1px solid var(--border-color,#e2e8f0);background:transparent;color:inherit;cursor:pointer;text-decoration:none;min-height:38px}
+.ncl-btn:hover{border-color:#0d9488}
+.ncl-btn.primary{background:#0d9488;border-color:#0d9488;color:#fff}
+.ncl-btn.primary:hover{background:#0f766e}
+.ncl-btn.ghost{color:var(--text-muted,#64748b);font-weight:700}
+.ncl-filters{padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ncl-search{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1px solid var(--border-color,#e2e8f0);border-radius:12px;padding:0 12px;color:var(--text-muted,#64748b)}
+.ncl-search input{flex:1;border:0;background:transparent;padding:11px 0;font:600 13px system-ui;color:inherit;outline:none;min-width:0}
+.ncl-chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.ncl-chip{font:800 11px system-ui;padding:8px 12px;border-radius:999px;border:1px solid var(--border-color,#e2e8f0);background:transparent;color:var(--text-muted,#64748b);cursor:pointer;min-height:34px}
+.ncl-chip.on{background:#0d9488;border-color:#0d9488;color:#fff}
+.ncl-sort{font:800 11px system-ui;color:var(--text-muted,#64748b);display:flex;gap:6px;align-items:center}
+.ncl-sort select{font:700 12px system-ui;padding:8px 10px;border-radius:10px;border:1px solid var(--border-color,#e2e8f0);background:transparent;color:inherit;min-height:36px}
+.ncl-count{font:700 11px system-ui;color:var(--text-muted,#64748b);margin:0}
+.ncl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}
+.ncl-chapter{padding:16px 18px;display:grid;gap:8px}
+.ncl-chapter.open{border-color:#0d9488}
+.ncl-ch-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ncl-ch-no{font:900 11px system-ui;color:var(--text-muted,#64748b);text-transform:uppercase;letter-spacing:.08em}
+.ncl-pill{font:800 10px system-ui;padding:4px 9px;border-radius:999px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-muted,#64748b)}
+.ncl-pill.bio{background:rgba(16,185,129,.12);color:#047857;border-color:rgba(16,185,129,.3)}
+.ncl-pill.chem{background:rgba(139,92,246,.12);color:#6d28d9;border-color:rgba(139,92,246,.3)}
+.ncl-pill.phy{background:rgba(59,130,246,.12);color:#1d4ed8;border-color:rgba(59,130,246,.3)}
+.ncl-pill.w-high{background:rgba(245,158,11,.14);color:#b45309;border-color:rgba(245,158,11,.35)}
+html.dark .ncl-pill.bio{color:#6ee7b7}html.dark .ncl-pill.chem{color:#c4b5fd}html.dark .ncl-pill.phy{color:#93c5fd}html.dark .ncl-pill.w-high{color:#fcd34d}
+.ncl-rev{margin-left:auto;width:32px;height:32px;border-radius:10px;border:1px solid var(--border-color,#e2e8f0);background:transparent;color:var(--text-muted,#64748b);cursor:pointer}
+.ncl-rev.on{background:#0d9488;border-color:#0d9488;color:#fff}
+.ncl-chapter h3{margin:0;font-size:16px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.ncl-topics{margin:0;font-size:12px;color:var(--text-muted,#64748b);line-height:1.55}
+.ncl-topics em{font-style:normal;opacity:.75}
+.ncl-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0}
+.ncl-stat{font:700 11px system-ui;color:var(--text-muted,#64748b);display:inline-flex;gap:5px;align-items:center}
+.ncl-stat.ok{color:#047857}
+html.dark .ncl-stat.ok{color:#6ee7b7}
+.ncl-chapter .ncl-bar{max-width:none;margin:2px 0}
+.ncl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ncl-detail{border-top:1px dashed var(--border-color,#e2e8f0);padding-top:10px;display:grid;gap:8px}
+.ncl-detail ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;line-height:1.55}
+.ncl-detail p{margin:0;font-size:12px;color:var(--text-muted,#64748b);line-height:1.6}
+.ncl-legacy-note{font-weight:700}
+.ncl-empty{grid-column:1/-1;text-align:center;padding:42px 18px;background:var(--card-bg,#fff);border:1px dashed var(--border-color,#e2e8f0);border-radius:20px}
+.ncl-empty h3{margin:0 0 6px}.ncl-empty p{color:var(--text-muted,#64748b);font-size:12px;margin:0 0 14px}
+.ncl-foot{font-size:11px;color:var(--text-muted,#64748b);text-align:center;margin:0}
+.ncl-foot a{color:#0d9488;font-weight:800}
+.ncl-dash{margin-top:18px}
+.ncl-dash h3{margin:2px 0 4px}
+@media(max-width:640px){
+  .ncl-card{flex-direction:column;align-items:stretch}
+  .ncl-grid{grid-template-columns:1fr}
+  .ncl-search{flex-basis:100%}
+  .ncl-btn{min-height:42px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.ncl-bar i{transition:none}}
+</style>
+<script id="ep-ncertlib-js">
+/* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
+   Full NCERT catalogue (Biology/Chemistry/Physics, Classes XI & XII) from
+   /ncert/ncert-catalogue.json (generated by scripts/generate-ncert-catalogue.mjs;
+   practice counts are refreshed live from /data/practice-bank-index.json).
+   Chapters with real extracts open in the reader; others are hubs linking
+   the topic map, the EduPulse practice bank and the official NCERT site.
+   Adds sidebar + bottom-nav entry (tab "ncertlib"), a dashboard strip card,
+   and EP registry entries. Reading progress is read from the reader store. */
+(function(){
+'use strict';
+if(window.__epNcertLib)return;window.__epNcertLib=1;
+var CAT=null,catPromise=null;
+var state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:null};
+var REV_KEY='edupulse_ncertlib_v1';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(m){try{if(typeof showToast==='function')showToast(m,'info');}catch(e){}}
+function revisedSet(){
+  try{var o=JSON.parse(localStorage.getItem(REV_KEY)||'{}');return new Set(o.revised||[]);}catch(e){return new Set();}
+}
+function saveRevised(set){try{localStorage.setItem(REV_KEY,JSON.stringify({revised:Array.from(set)}));}catch(e){}}
+function readerStore(){
+  try{if(window.epNcertStore)return window.epNcertStore();}catch(e){}
+  try{return JSON.parse(localStorage.getItem('edupulse_ncert_reader_v2')||'{}')||{};}catch(e){return {};}
+}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function readMinutesToday(){var s=readerStore();var secs=(s.readSeconds||{})[todayKey()]||0;return Math.floor(secs/60);}
+function readerProgress(id){
+  var s=readerStore(),ch=(s.chapters||{})[id];
+  if(!ch||!CAT)return null;
+  var cat=CAT.chapters.filter(function(c){return c.id===id;})[0];
+  if(!cat||!cat.reader||!cat.reader.available||!cat.reader.pageRange)return null;
+  var total=cat.reader.pageRange[1]-cat.reader.pageRange[0]+1;
+  var max=ch.max||0;
+  return {pct:Math.round((max+1)/total*100),pageIdx:max,total:total,done:!!ch.done,bookmarks:(ch.marks||[]).length};
+}
+function loadCatalogue(){
+  if(CAT)return Promise.resolve(CAT);
+  if(!catPromise){
+    catPromise=fetch('/ncert/ncert-catalogue.json',{cache:'force-cache'}).then(function(r){
+      if(!r.ok)throw new Error('Catalogue unavailable');return r.json();
+    }).then(function(cat){
+      CAT=cat;
+      /* refresh practice counts from the live deployment index when present */
+      return fetch('/data/practice-bank-index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(bank){
+        if(bank&&bank.chapterCounts){
+          CAT.chapters.forEach(function(c){
+            c.practiceQuestions=c.practiceChapters.reduce(function(sum,p){
+              var n=bank.chapterCounts[p.subject+'|'+p.chapter];p.questions=(n==null?p.questions:n);return sum+p.questions;
+            },0);
+          });
+        }
+        return CAT;
+      }).catch(function(){return CAT;});
+    });
+  }
+  return catPromise;
+}
+var SUBJ_CLASS={Biology:'bio',Chemistry:'chem',Physics:'phy'};
+var WEIGHT_CLASS={'High':'w-high','Medium':'w-med','Lower':'w-low'};
+function filtered(){
+  var q=state.q.trim().toLowerCase(),rev=revisedSet();
+  var list=CAT.chapters.filter(function(c){
+    if(state.subj!=='All'&&c.subject!==state.subj)return false;
+    if(state.cls!=='All'&&String(c.classLevel)!==String(state.cls))return false;
+    if(state.status==='reader'&&!c.reader.available)return false;
+    if(state.status==='hub'&&c.reader.available)return false;
+    if(state.status==='revised'&&!rev.has(c.id))return false;
+    if(q){
+      var hay=(c.title+' '+c.subject+' '+c.topics.join(' ')).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  if(state.sort==='questions')list.sort(function(a,b){return b.practiceQuestions-a.practiceQuestions;});
+  else if(state.sort==='title')list.sort(function(a,b){return a.title.localeCompare(b.title);});
+  return list;
+}
+function continueCardHtml(){
+  var s=readerStore(),id=s.lastBook;
+  if(!id||!CAT)return '';
+  var cat=CAT.chapters.filter(function(c){return c.id===id&&c.reader.available;})[0];
+  if(!cat)return '';
+  var p=readerProgress(id);if(!p)return '';
+  var pg=cat.reader.pageRange[0]+p.pageIdx;
+  return '<section class="ncl-card ncl-continue"><div class="ncl-cont-txt"><span class="ncl-kicker"><i class="fa-solid fa-clock-rotate-left"></i> Continue reading</span>'
+    +'<h3>'+esc(cat.title)+' <small>'+esc(cat.subject+' · Class '+cat.classLevel)+'</small></h3>'
+    +'<div class="ncl-bar"><i style="width:'+p.pct+'%"></i></div>'
+    +'<p>'+p.pct+'% through · last at NCERT p. '+pg+' of '+cat.reader.pageRange[1]+(p.bookmarks?' · '+p.bookmarks+' bookmark'+(p.bookmarks===1?'':'s'):'')+(p.done?' · <b>Finished</b>':'')+'</p></div>'
+    +'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(id)+'"><i class="fa-solid fa-book-open"></i> Resume reading</button></section>';
+}
+function statsHtml(){
+  var rev=revisedSet(),readerN=CAT.chapters.filter(function(c){return c.reader.available;}).length;
+  var finished=CAT.chapters.filter(function(c){var p=readerProgress(c.id);return p&&p.done;}).length;
+  var mins=readMinutesToday();
+  return '<span><b>'+CAT.chapters.length+'</b> NCERT chapters</span>'
+    +'<span><b>'+readerN+'</b> with in-app extracts</span>'
+    +'<span><b>'+finished+'</b> chapters finished</span>'
+    +'<span><b>'+rev.size+'</b> marked revised</span>'
+    +'<span><b>'+mins+'m</b> reading today</span>';
+}
+function cardHtml(c){
+  var rev=revisedSet().has(c.id), prog=readerProgress(c.id);
+  var firstPractice=c.practiceChapters[0];
+  var topicsShown=c.topics.slice(0,3).join(' · ');
+  var more=c.topics.length>3?(' <em>+'+(c.topics.length-3)+' more topics</em>'):'';
+  var statusLine=c.reader.available
+    ? '<span class="ncl-stat ok"><i class="fa-solid fa-book-open"></i> Reader extracts · NCERT pp. '+c.reader.pageRange[0]+'–'+c.reader.pageRange[1]+'</span>'
+    : '<span class="ncl-stat"><i class="fa-solid fa-compass"></i> Chapter hub · topic map + practice</span>';
+  var qLine=firstPractice
+    ? '<span class="ncl-stat"><i class="fa-solid fa-bolt"></i> '+c.practiceQuestions.toLocaleString()+' practice questions</span>'
+    : '<span class="ncl-stat"><i class="fa-solid fa-bolt"></i> Extracts-only chapter</span>';
+  var progHtml=prog?'<div class="ncl-bar" title="Reading progress"><i style="width:'+prog.pct+'%"></i></div>':'';
+  var detail='';
+  if(state.openId===c.id){
+    var practiceNote=firstPractice
+      ? '<p><b>Practice in EduPulse:</b> '+esc(firstPractice.chapter)+' ('+esc(firstPractice.subject)+')'
+        +(c.practiceChapters.length>1?' + '+c.practiceChapters.slice(1).map(function(p){return esc(p.chapter);}).join(', '):'')
+        +(firstPractice.shared?' — this bank chapter is shared with a sister NCERT chapter, so both hubs link to it.':'')+'</p>'
+      : '<p><b>Practice in EduPulse:</b> no bank chapter for this title yet — read the highlighted extracts here, then use the official NCERT book for the rest.</p>';
+    var readerNote=c.reader.available
+      ? '<p><b>In-app extracts:</b> '+c.reader.sections.length+' sections from the annotated NCERT chapter (yellow = key NEET lines, green = names/examples).</p>'
+      : '<p><b>In-app extracts:</b> not added for this chapter yet. Use the topic map below with the official NCERT textbook, then practise here.</p>';
+    detail='<div class="ncl-detail"><ul>'+c.topics.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+readerNote+practiceNote
+      +(c.legacy?'<p class="ncl-legacy-note">Legacy chapter: removed in the rationalised NCERT book, kept here because EduPulse has practice questions for it.</p>':'')
+      +'</div>';
+  }
+  return '<article class="ncl-chapter'+(state.openId===c.id?' open':'')+'" data-id="'+esc(c.id)+'">'
+    +'<div class="ncl-ch-top"><span class="ncl-ch-no">'+(c.chapterNo!=null?('Ch. '+c.chapterNo):'Legacy')+'</span>'
+    +'<span class="ncl-pill '+SUBJ_CLASS[c.subject]+'">'+esc(c.subject+' · '+(c.classLevel===11?'Class XI':'Class XII'))+'</span>'
+    +'<span class="ncl-pill '+WEIGHT_CLASS[c.weightage]+'" title="Indicative NEET weightage">NEET · '+esc(c.weightage)+'</span>'
+    +'<button type="button" class="ncl-rev'+(rev?' on':'')+'" data-act="revise" data-id="'+esc(c.id)+'" aria-pressed="'+rev+'" title="Mark revised"><i class="fa-solid fa-check"></i></button></div>'
+    +'<h3>'+esc(c.title)+'</h3>'
+    +'<p class="ncl-topics">'+esc(topicsShown)+more+'</p>'
+    +'<p class="ncl-stats">'+statusLine+qLine+'</p>'
+    +progHtml+detail
+    +'<div class="ncl-actions">'
+    +(c.reader.available?'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(c.id)+'"><i class="fa-solid fa-book-open"></i> Read extracts</button>':'')
+    +'<button type="button" class="ncl-btn" data-act="hub" data-id="'+esc(c.id)+'"><i class="fa-solid fa-list-ul"></i> '+(state.openId===c.id?'Hide topics':'Chapter hub')+'</button>'
+    +(firstPractice&&c.practiceQuestions>0?'<button type="button" class="ncl-btn" data-act="practise" data-id="'+esc(c.id)+'"><i class="fa-solid fa-bolt"></i> Practise</button>':'')
+    +'<a class="ncl-btn ghost" href="'+esc(c.officialUrl||'https://ncert.nic.in/textbook.php')+'" target="_blank" rel="noopener noreferrer">Official NCERT <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
+    +'</div></article>';
+}
+function gridHtml(){
+  var list=filtered();
+  if(!list.length)return '<div class="ncl-empty"><h3>No chapters match</h3><p>Try a different search or clear the filters.</p><button type="button" class="ncl-btn primary" data-act="clear">Clear filters</button></div>';
+  return list.map(cardHtml).join('');
+}
+function chip(label,value,active,act){
+  return '<button type="button" class="ncl-chip'+(active?' on':'')+'" data-act="'+act+'" data-val="'+esc(value)+'">'+esc(label)+'</button>';
+}
+function libraryHtml(){
+  return '<div class="ncl-wrap">'
+    +'<section class="ncl-hero"><span class="ncl-kicker"><i class="fa-solid fa-layer-group"></i> NCERT Library</span>'
+    +'<h2>Every NCERT chapter, in one shelf.</h2>'
+    +'<p>Biology, Chemistry and Physics for Classes XI &amp; XII. Chapters with in-app extracts open in the reader with NEET-highlighted lines; every chapter hub has the topic map and its linked EduPulse practice questions.</p>'
+    +'<div class="ncl-statsrow" id="ncl-stats">'+statsHtml()+'</div></section>'
+    +'<div id="ncl-continue">'+continueCardHtml()+'</div>'
+    +'<section class="ncl-filters">'
+    +'<label class="ncl-search"><i class="fa-solid fa-magnifying-glass"></i><input id="ncl-q" type="search" placeholder="Search chapters or topics… e.g. photosynthesis, equilibrium" value="'+esc(state.q)+'" aria-label="Search NCERT chapters"></label>'
+    +'<div class="ncl-chiprow" role="group" aria-label="Subject">'+chip('All subjects','All',state.subj==='All','subj')+chip('Biology','Biology',state.subj==='Biology','subj')+chip('Chemistry','Chemistry',state.subj==='Chemistry','subj')+chip('Physics','Physics',state.subj==='Physics','subj')+'</div>'
+    +'<div class="ncl-chiprow" role="group" aria-label="Class">'+chip('XI + XII','All',state.cls==='All','cls')+chip('Class XI','11',state.cls==='11','cls')+chip('Class XII','12',state.cls==='12','cls')+'</div>'
+    +'<div class="ncl-chiprow" role="group" aria-label="Status">'+chip('All','all',state.status==='all','status')+chip('Reader extracts','reader',state.status==='reader','status')+chip('Chapter hubs','hub',state.status==='hub','status')+chip('My revised','revised',state.status==='revised','status')+'</div>'
+    +'<label class="ncl-sort">Sort <select id="ncl-sort"><option value="order"'+(state.sort==='order'?' selected':'')+'>Chapter order</option><option value="questions"'+(state.sort==='questions'?' selected':'')+'>Most practice questions</option><option value="title"'+(state.sort==='title'?' selected':'')+'>Title A–Z</option></select></label>'
+    +'</section>'
+    +'<p class="ncl-count" id="ncl-count" aria-live="polite"></p>'
+    +'<section class="ncl-grid" id="ncl-grid">'+gridHtml()+'</section>'
+    +'<p class="ncl-foot">Extracts are selected, highlighted lines from the annotated NCERT PDFs already in EduPulse. Full textbooks: <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">official NCERT site</a>. Weightage pills are indicative.</p>'
+    +'</div>';
+}
+function refreshGrid(){
+  var g=$('ncl-grid'),count=$('ncl-count');if(!g)return;
+  g.innerHTML=gridHtml();
+  if(count)count.textContent='Showing '+filtered().length+' of '+CAT.chapters.length+' chapters';
+}
+function refreshHeaderBits(){
+  var s=$('ncl-stats');if(s)s.innerHTML=statsHtml();
+  var c=$('ncl-continue');if(c)c.innerHTML=continueCardHtml();
+}
+function renderLib(){
+  var main=$('main-container');if(!main)return;
+  if(!CAT){
+    main.innerHTML='<div class="ncl-wrap"><section class="ncl-hero"><h2>NCERT Library</h2><p>Loading the chapter shelf…</p><div class="ep-skeleton" style="height:120px;margin-top:14px"></div></section></div>';
+    loadCatalogue().then(function(){
+      try{if(typeof currentTab!=='undefined'&&currentTab==='ncertlib')renderLib();}catch(e){renderLib();}
+    }).catch(function(){
+      main.innerHTML='<div class="ncl-wrap"><section class="ncl-hero"><h2>NCERT Library</h2><p>The catalogue could not be loaded. Check your connection and try again.</p><button type="button" class="ncl-btn primary" id="ncl-retry">Try again</button></section></div>';
+      var r=$('ncl-retry');if(r)r.onclick=function(){catPromise=null;renderLib();};
+    });
+    return;
+  }
+  main.innerHTML=libraryHtml();
+  refreshGrid();
+}
+function chapterById(id){return CAT.chapters.filter(function(c){return c.id===id;})[0];}
+function handleAction(act,id,val,el){
+  if(act==='subj'){state.subj=val;renderLib();}
+  else if(act==='cls'){state.cls=val;renderLib();}
+  else if(act==='status'){state.status=val;renderLib();}
+  else if(act==='clear'){state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:null};renderLib();}
+  else if(act==='hub'){state.openId=state.openId===id?null:id;refreshGrid();}
+  else if(act==='revise'){
+    var set=revisedSet();
+    if(set.has(id)){set.delete(id);toast('Removed from revised');}else{set.add(id);toast('Marked revised — nice!');}
+    saveRevised(set);refreshGrid();refreshHeaderBits();
+  }
+  else if(act==='read'){var c=chapterById(id);if(c&&c.reader.available&&window.epOpenNcert)window.epOpenNcert(id);}
+  else if(act==='practise'){
+    var ch=chapterById(id);if(!ch||!ch.practiceChapters.length)return;
+    var p=ch.practiceChapters[0];
+    if(typeof openPracticeSetup==='function')openPracticeSetup(p.subject,p.chapter);
+    else toast('Practice is not available right now');
+  }
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;
+  /* only handle clicks inside the library view */
+  var main=$('main-container');if(!main||!main.contains(t))return;
+  handleAction(t.dataset.act,t.dataset.id,t.dataset.val,t);
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='ncl-q'){state.q=e.target.value;refreshGrid();}
+});
+document.addEventListener('change',function(e){
+  if(e.target&&e.target.id==='ncl-sort'){state.sort=e.target.value;refreshGrid();}
+});
+window.addEventListener('ep-ncert-progress',function(){
+  try{if(typeof currentTab!=='undefined'&&currentTab==='ncertlib'){refreshHeaderBits();refreshGrid();}}catch(e){}
+  tryDashCard(true);
+});
+window.epOpenNcertLib=function(){try{switchTab('ncertlib');}catch(e){}};
+/* ---------- route into existing tab system ---------- */
+var origRender=window.renderView;
+if(typeof origRender==='function'){
+  window.renderView=function(){
+    try{var tab=currentTab;}catch(e){}
+    if(typeof tab!=='undefined'&&tab==='ncertlib'){renderLib();return;}
+    return origRender.apply(this,arguments);
+  };
+}
+/* belt-and-braces: guarantee the library paints when its tab is selected,
+   even if a later patch re-wraps renderView */
+var origSwitch=window.switchTab;
+if(typeof origSwitch==='function'&&!origSwitch.__ncl){
+  var swWrap=function(tab){var r=origSwitch.apply(this,arguments);if(tab==='ncertlib')renderLib();return r;};
+  swWrap.__ncl=1;window.switchTab=swWrap;
+}
+/* ---------- nav-button injection ---------- */
+function injectNav(){
+  var navNcert=$('nav-ncert');
+  if(navNcert&&!$('nav-ncertlib')){
+    var b=document.createElement('button');b.id='nav-ncertlib';
+    b.setAttribute('onclick',"switchTab('ncertlib')");
+    b.innerHTML='<i class="fa-solid fa-layer-group w-5 text-teal-500"></i> NCERT Library';
+    navNcert.after(b);
+  }
+  var bn=$('bottom-nav');
+  if(bn&&!bn.querySelector('[data-tab="ncertlib"]')){
+    var i=document.createElement('button');i.type='button';i.className='bn-item';i.dataset.tab='ncertlib';
+    i.setAttribute('onclick',"switchTab('ncertlib')");
+    i.innerHTML='<i class="fa-solid fa-book-open"></i><span>Library</span>';
+    bn.appendChild(i);
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){injectNav();setTimeout(injectNav,900);});
+else{injectNav();setTimeout(injectNav,900);}
+/* ---------- dashboard strip card ---------- */
+function dashCardHtml(){
+  var s=readerStore(),id=s.lastBook,p=id?readerProgress(id):null;
+  var cat=id&&CAT?CAT.chapters.filter(function(c){return c.id===id;})[0]:null;
+  var mins=readMinutesToday();
+  var body=p&&cat
+    ?'<div><span class="ncl-kicker"><i class="fa-solid fa-book-open"></i> NCERT reading</span><h3>'+esc(cat.title)+'</h3><div class="ncl-bar"><i style="width:'+p.pct+'%"></i></div><p>'+p.pct+'% through this chapter'+(mins?' · '+mins+'m read today':'')+'</p></div><button type="button" class="ncl-btn primary" id="ncl-dash-read"><i class="fa-solid fa-book-open"></i> Continue</button>'
+    :'<div><span class="ncl-kicker"><i class="fa-solid fa-layer-group"></i> NCERT Library</span><h3>All 88 NCERT chapters, one shelf</h3><p>Highlighted extracts, chapter hubs and linked practice for Biology, Chemistry &amp; Physics (XI–XII).</p></div><button type="button" class="ncl-btn primary" id="ncl-dash-open">Open library</button>';
+  return '<section class="ncl-card ncl-dash" id="ncl-dash-card">'+body+'</section>';
+}
+function tryDashCard(force){
+  try{
+    var tab=currentTab;if(typeof tab==='undefined'||tab!=='dashboard')return;
+    var main=$('main-container');if(!main)return;
+    var existing=$('ncl-dash-card');
+    if(existing&&!force)return;
+    var load=function(){
+      var card=document.createElement('div');
+      card.innerHTML=dashCardHtml();
+      var node=card.firstChild;
+      if(existing)existing.replaceWith(node);else main.appendChild(node);
+      var read=$('ncl-dash-read'),open=$('ncl-dash-open');
+      if(read)read.onclick=function(){if(window.epOpenNcert)window.epOpenNcert(readerStore().lastBook);};
+      if(open)open.onclick=function(){try{switchTab('ncertlib');}catch(e){}};
+    };
+    if(CAT)load();else loadCatalogue().then(load).catch(load);
+  }catch(e){}
+}
+var dashBusy=false;
+new MutationObserver(function(){
+  if(dashBusy)return;dashBusy=true;
+  requestAnimationFrame(function(){dashBusy=false;tryDashCard(false);});
+}).observe(document.body,{childList:true,subtree:true});
+/* ---------- registry ---------- */
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    try{
+      if(window.EP&&EP.register){
+        EP.register('ncertlib',{open:function(){return window.epOpenNcertLib();}});
+        if(EP.route&&EP.route.view)EP.route.view('ncertlib',{open:function(){return window.epOpenNcertLib();},close:function(){}});
+      }
+    }catch(e){}
+  },300);
+});
+})();
+</script>
+
 </body>
 </html>
