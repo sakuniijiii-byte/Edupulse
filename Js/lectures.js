@@ -1,9 +1,11 @@
-/* EduPulse Lectures — whiteboard lessons in Hinglish.
-   Source of the #ep-lectures-js block in index.html.
+/* EduPulse Lectures v2 — interactive whiteboard lessons in Hinglish.
+   Source of the #ep-lectures-js block in index.html (CSS: Js/lectures.css).
    A lecture = ordered scenes; each scene has board lines + one audio clip
    (audio/lectures/<lecture>-NN.mp3) + transcript (…-NN.txt).
-   Player reveals board lines in sync with the clip; if audio is missing
-   it falls back to timed reveals so the board still teaches. */
+   v2 additions: per-line weighted reveal (sync), image cards, Exam Points
+   panel, gated live polls on PYQ scenes (audio pauses, student votes,
+   explanation resumes), a rapid-fire quiz scene, theatre mode, roadmap
+   jumps and resume-progress. Timed fallback when audio is unavailable. */
 (function () {
 'use strict';
 var D = document, W = window;
@@ -11,196 +13,573 @@ function $(id) { return D.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 function fmtT(sec) { if (!isFinite(sec) || sec < 0) sec = 0; var m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ':' + pad2(s); }
+function fmtLine(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<span class=\"lw-hl\">$1</span>'); }
+function plainLen(s) { return String(s).replace(/\*\*/g, '').length; }
 
 /* ---------------- lecture data ---------------- */
+/* dur = measured clip length (seconds) — drives timed fallback + time label */
+var DUR = [51.0,48.2,49.5,49.7,48.0,46.0,47.4,48.8,48.9,50.9,55.3,49.5,51.8,54.3,50.4,47.1,49.5,55.1,48.8,41.2,49.3,44.7,45.8,18.8,47.2,38.4];
 var LECTURES = [{
   id: 'the-living-world', title: 'The Living World', sub: 'Biology · Class XI · Chapter 1',
-  mins: '~17 min', tag: 'NCERT + Allen PYQs',
+  mins: '~21 min', tag: 'NCERT + Allen PYQs',
   scenes: [
-    { t: 'Swagat Hai!', lines: ['The Living World', 'Class 11 Biology — Chapter 1', 'Aaj: poora chapter, ek saath!', '**NCERT concepts + NEET PYQs**', 'Board pen ready hai? Chaliye shuru!'] },
-    { t: 'Living World Kitna Bada Hai?', lines: ['Zindagi har jagah hai!', 'Estimated **8.7 million** species', 'Discover hue abhi sirf ~1.7 million', 'Living vs Non-living — farak kya hai?'] },
-    { t: 'Growth — Andar Se Badhna', lines: ['**Growth** = size / mass mein badhotari', 'Living mein growth andar se — **intrinsic**', 'Pahaad / barf = **extrinsic** (bahar se jama)', 'Plants mein growth **indeterminate** hoti hai', 'Ek cell wale mein growth = **cell division**'] },
-    { t: 'Reproduction', lines: ['Reproduction = naye jeev banana', '**Asexual:** ek parent — Amoeba, budding', '**Sexual:** gametes ka fusion', 'Exception: **mule, worker honeybee** (sterile!)', 'Isliye reproduction **essential nahi** hai'] },
-    { t: 'Metabolism', lines: ['**Metabolism** = saari chemical reactions ka total', '**Anabolism:** banna (photosynthesis)', '**Catabolism:** tootna (respiration)', 'Liver = metabolic factory', 'Test-tube reactions = living metabolism **nahi**'] },
-    { t: 'Cellular Organisation', lines: ['**Cell** = life ki sabse chhoti unit', 'Bacteria = 1 cell, hum = trillions', '**Prokaryote:** nucleus nahi | **Eukaryote:** nucleus hai', 'Har living body cells se bani hai'] },
-    { t: 'Consciousness', lines: ['**Consciousness** = surroundings ko feel karna', 'Light, temperature, touch, chemicals = **stimuli**', 'Plants bhi respond karte hain!', 'Insaan mein hai **self-consciousness**'] },
-    { t: 'Recap + PYQ', lines: ['Growth ✓  Reproduction ✓  Metabolism ✓', 'Cellular organisation ✓  Consciousness ✓', '**PYQ (Allen):** Reproduction defining property kyun nahi?', 'A) Unicellular mein cell division hota hai', 'B) Multicellular dono methods use karte hain', 'C) **Kuch jeev sterile hote hain**', 'D) Reproduction sab living mein hota hai'] },
-    { t: 'Classification Kyun Zaroori?', lines: ['Itni zyada diversity — yaad kaise rakhein?', 'Har jeev ko **naam** dena zaroori hai', 'Pehchan (identification) chahiye', 'Isiliye aayi **taxonomy**'] },
-    { t: 'Taxonomy & Systematics', lines: ['**Taxonomy** = classification ka science', 'Father of Taxonomy = **Linnaeus**', '**Systematics** = taxonomy + evolutionary history', 'Binomial naam: **Mangifera indica**', 'Genus capital letter, species chhota letter'] },
-    { t: 'Hierarchy Ki Seedhi', lines: ['Kingdom → Phylum → Class → Order', '→ Family → Genus → **Species**', 'Mnemonic: **K**ing **P**hilip **C**ame **O**ver', '**F**or **G**ood **S**paghetti', 'Hum: genus **Homo**, species **sapiens**', 'Upar = bada group | Neeche = zyada similarities'] },
-    { t: 'Taxonomical Aids — I', lines: ['**Herbarium:** sookhi plant sheet + label', 'Label = jagah + date + local naam', '**Botanical Garden:** living plants', 'Example: **Kew Garden**, London'] },
-    { t: 'Taxonomical Aids — II', lines: ['**Zoological Park:** living animals', 'Natural jaise mahol mein study', '**Museum:** preserved specimens', '**Key:** dichotomous — haan / naa steps', 'Key se koi bhi pehchan kar sakta hai'] },
-    { t: 'PYQ — Metabolism', lines: ['**PYQ (Allen):** Metabolism can be defined as?', 'A) Body ke bahar ki saari reactions', 'B) Sirf kuch khaas cells ki reactions', 'C) **Living body ki saari reactions ka total**', 'D) Cells ke bahar hone wali reactions'] },
-    { t: 'PYQ — Hierarchy', lines: ['**PYQ (Allen):** Hierarchy ke baare mein sahi kya hai?', 'A) Upar jaane par common characters badhte hain', 'B) Upar jaane par common characters ghatte hain', 'C) Neeche taxa mein shared characters zyada hote hain', 'D) **B aur C dono**'] },
-    { t: 'PYQ — Galat Statement Chuno', lines: ['**PYQ (Allen):** Find the incorrect statement', 'A) Growth, reproduction, consciousness = features', 'B) Growth-reproduction = defining characters ✗', 'C) Metabolism, cellular org., consciousness = defining', 'D) Living = self-replicating, evolving, regulating'] },
-    { t: 'Traps Board', lines: ['Trap 1: Reproduction **≠ essential** characteristic', 'Trap 2: Test-tube reaction **≠ metabolism**', 'Trap 3: Pahaad ki growth **≠ living growth**', 'Trap 4: Lowest rank = **Species**', 'Trap 5: Genus hamesha **capital** letter se'] },
-    { t: 'Rapid Revision', lines: ['Growth — andar se badhna', 'Metabolism — reactions ka total', 'Consciousness — feel karna', 'Hierarchy — **7 steps** yaad rakho', 'King Philip Came Over For Good Spaghetti'] },
-    { t: 'Exam Strategy', lines: ['NEET style: **statement-based** questions', 'NCERT lines se seedhe questions', 'Assertion-Reason bhi aata hai', '**1–2 Qs pakke** — scoring chapter hai'] },
-    { t: 'Wrap-Up', lines: ['Aaj: characteristics + taxonomy + aids', 'Ab app mein **practice set** lagao', 'Galtiyon ko notebook mein likho', 'Next lecture: **Biological Classification**'] }
+    { t: 'Swagat Hai!', sub: 'Poora chapter — ek board par!',
+      images: [{ src: 'images/lectures/biodiversity.jpg', at: 0.06, cap: '🌿 Biodiversity — dharti par jeevan ki variety, soch se kahin zyada!' }],
+      lines: ['The Living World', 'Class 11 Biology — Chapter 1', 'Aaj: poora chapter, ek saath!', '**NCERT concepts + NEET PYQs**', 'Board pen ready hai? Chaliye shuru!'],
+      points: ['Chapter 1 ke **5 defining features**: growth, reproduction, metabolism, cellular organisation, consciousness', 'Phir **taxonomy**: hierarchy + binomial naming + taxonomical aids', 'End mein **Allen PYQs**, live polls aur bonus rapid-fire quiz', 'Har scene ke **Exam Points** copy mein likho — wahi NEET lines hain'] },
+    { t: 'Living World Kitna Bada Hai?',
+      lines: ['Zindagi har jagah hai!', 'Estimated **8.7 million** species', 'Discover hue abhi sirf ~1.7 million', 'Living vs Non-living — farak kya hai?'],
+      points: ['Earth par estimated species ≈ **8.7 million**', 'Abhi tak discover ≈ **1.7 million** hi hue', 'Living vs non-living ka farak **characteristics** se pata chalta hai'] },
+    { t: 'Growth — Andar Se Badhna',
+      lines: ['**Growth** = size / mass mein badhotari', 'Living mein growth andar se — **intrinsic**', 'Pahaad / barf = **extrinsic** (bahar se jama)', 'Plants mein growth **indeterminate** hoti hai', 'Ek cell wale mein growth = **cell division**'],
+      points: ['Living growth = **intrinsic** (andar se badhna)', 'Pahaad/barf ki growth = extrinsic — **living growth nahi hai**', 'Plants mein growth **indeterminate** (jahan meristem ho, wahan)', 'Unicellular mein growth = **cell division**'] },
+    { t: 'Reproduction',
+      lines: ['Reproduction = naye jeev banana', '**Asexual:** ek parent — Amoeba, budding', '**Sexual:** gametes ka fusion', 'Exception: **mule, worker honeybee** (sterile!)', 'Isliye reproduction **essential nahi** hai'],
+      points: ['**Sterile exceptions:** mule, worker honeybee', 'Isliye reproduction **essential/defining nahi** hai', 'Asexual = ek parent · Sexual = gamete fusion'] },
+    { t: 'Metabolism',
+      lines: ['**Metabolism** = saari chemical reactions ka total', '**Anabolism:** banna (photosynthesis)', '**Catabolism:** tootna (respiration)', 'Liver = metabolic factory', 'Test-tube reactions = living metabolism **nahi**'],
+      points: ['Metabolism = living body ki **saari** chemical reactions ka total', '**Anabolism** (banna) + **Catabolism** (tootna)', 'Test-tube reactions ≠ metabolism — **key trap!**'] },
+    { t: 'Cellular Organisation',
+      lines: ['**Cell** = life ki sabse chhoti unit', 'Bacteria = 1 cell, hum = trillions', '**Prokaryote:** nucleus nahi | **Eukaryote:** nucleus hai', 'Har living body cells se bani hai'],
+      points: ['Cell = life ki structural & functional **unit**', '**Prokaryote:** no true nucleus · **Eukaryote:** nucleus present', 'Har living body **ek ya zyada** cells se bani hai'] },
+    { t: 'Consciousness',
+      lines: ['**Consciousness** = surroundings ko feel karna', 'Light, temperature, touch, chemicals = **stimuli**', 'Plants bhi respond karte hain!', 'Insaan mein hai **self-consciousness**'],
+      points: ['Consciousness = surroundings ko **feel** karna', 'Light, temperature, touch, chemicals = **stimuli**', 'Humans mein **self-consciousness** bhi hoti hai', 'Plants bhi stimuli ko respond karte hain'] },
+    { t: 'Recap + PYQ Poll', sub: 'Allen PYQ · Live Poll 🗳️', chip: ['poll', '🗳️ Poll'],
+      poll: { src: 'Allen Ex-1 · Q3', at: 0.52, pre: 4, ans: 2,
+        q: 'Reproduction ko defining property isliye nahi maan sakte kyunki…',
+        opts: ['A) Unicellular jeev cell division se badhte hain', 'B) Multicellular jeev dono methods use karte hain', 'C) Kuch jeev sterile nature ke hote hain', 'D) Reproduction har living mein hota hai'],
+        why: '<b>Sahi jawab: C.</b> Mule aur worker honeybee sterile hote hain — reproduce nahi karte — phir bhi living hain. <b>Defining property</b> wahi hai jo bina exception har living organism mein mile.' },
+      lines: ['Growth ✓  Reproduction ✓  Metabolism ✓', 'Cellular organisation ✓  Consciousness ✓', '**PYQ (Allen):** Reproduction defining property kyun nahi?', '👉 Ab tumhari baari — neeche poll mein vote karo!', 'Sahi jawab: **C) Kuch jeev sterile hote hain**', 'Mule 🐴 + worker honeybee = sterile, phir bhi living!', 'Defining property = bina exception har living mein mile'],
+      points: ['**Defining property** = bina exception har living mein mile', 'Mule + worker honeybee **sterile** hain — reproduction essential nahi', 'Growth bhi defining nahi (non-living mein bhi dikh sakti hai)'] },
+    { t: 'Classification Kyun Zaroori?',
+      lines: ['Itni zyada diversity — yaad kaise rakhein?', 'Har jeev ko **naam** dena zaroori hai', 'Pehchan (identification) chahiye', 'Isiliye aayi **taxonomy**'],
+      points: ['Diversity itni zyada hai ki **naam/pehchan** zaroori hai', 'Pehchan ke liye **classification** chahiye', 'Classification ka science = **taxonomy**'] },
+    { t: 'Taxonomy & Systematics',
+      lines: ['**Taxonomy** = classification ka science', 'Father of Taxonomy = **Linnaeus**', '**Systematics** = taxonomy + evolutionary history', 'Binomial naam: **Mangifera indica**', 'Genus capital letter, species chhota letter'],
+      points: ['Father of Taxonomy = **Linnaeus**', '**Systematics** = taxonomy + evolutionary relationships', 'Binomial: **Mangifera indica** — Genus capital, species chhota'] },
+    { t: 'Hierarchy Ki Seedhi',
+      lines: ['Kingdom → Phylum → Class → Order', '→ Family → Genus → **Species**', 'Mnemonic: **K**ing **P**hilip **C**ame **O**ver', '**F**or **G**ood **S**paghetti', 'Hum: genus **Homo**, species **sapiens**', 'Upar = bada group | Neeche = zyada similarities'],
+      points: ['Asc order: **Species → Genus → Family → Order → Class → Phylum → Kingdom**', 'Mnemonic: **King Philip Came Over For Good Spaghetti**', 'Upar = bada group, kam common characters · Neeche = ulta', 'Hum: **Homo sapiens**'] },
+    { t: 'Taxonomical Aids — I',
+      images: [{ src: 'images/lectures/herbarium-sheet.jpg', at: 0.08, cap: '🗂️ Herbarium sheet — sookha plant, label ke saath saalon tak record.' }],
+      lines: ['**Herbarium:** sookhi plant sheet + label', 'Label = jagah + date + local naam', '**Botanical Garden:** living plants', 'Example: **Kew Garden**, London'],
+      points: ['**Herbarium** = pressed/dried plant sheet + label (jagah, date, local naam)', '**Botanical Garden** = living plants ka collection', 'Example: **Kew Garden**, London'] },
+    { t: 'Taxonomical Aids — II',
+      lines: ['**Zoological Park:** living animals', 'Natural jaise mahol mein study', '**Museum:** preserved specimens', '**Key:** dichotomous — haan / naa steps', 'Key se koi bhi pehchan kar sakta hai'],
+      points: ['**Zoological Park** = living animals, natural mahol', '**Museum** = preserved specimens', '**Key** = dichotomous (haan/naa) — koi bhi pehchan kar sakta hai'] },
+    { t: 'PYQ — Metabolism Poll', sub: 'Allen PYQ · Live Poll 🗳️', chip: ['poll', '🗳️ Poll'],
+      poll: { src: 'Allen Ex-1 · Q5', at: 0.28, pre: 2, ans: 2,
+        q: 'Metabolism can be defined as?',
+        opts: ['A) Body ke bahar hone wali saari reactions', 'B) Sirf kuch khaas cells ki reactions', 'C) Living body ki saari reactions ka total', 'D) Cells ke bahar hone wali reactions'],
+        why: '<b>Sahi jawab: C.</b> Key shabd hai <b>living body</b>. Test-tube mein reactions ho sakti hain, lekin wo metabolism nahi kyunki living system ke andar nahi ho rahi. NCERT line: “sum total of all chemical reactions occurring in living organisms”.' },
+      lines: ['**PYQ (Allen):** Metabolism can be defined as?', '👉 Pehle khud socho — metabolism asl mein hota kya hai?', 'Sahi jawab: **C) Living body ki saari reactions**', 'Key shabd: **living body** — test-tube reactions metabolism nahi!', 'NCERT line: sum total of all chemical reactions in living organisms'],
+      points: ['Definition wale sawal mein **exact NCERT wording** dhoondho', 'Metabolism = **living** body ki saari reactions — test-tube nahi', 'Options A/D (outside) aur B (sirf kuch cells) isiliye galat'] },
+    { t: 'PYQ — Hierarchy Poll', sub: 'Allen PYQ · Live Poll 🗳️', chip: ['poll', '🗳️ Poll'],
+      poll: { src: 'Allen Ex-3 · Q1', at: 0.28, pre: 2, ans: 3,
+        q: 'Taxonomic hierarchy ke baare mein kaun sa statement sahi hai?',
+        opts: ['A) Upar jaane par common characters badhte hain', 'B) Upar jaane par common characters ghatte hain', 'C) Neeche taxa mein shared characters zyada hote hain', 'D) B aur C dono'],
+        why: '<b>Sahi jawab: D (B aur C dono).</b> Upar jaoge to group bada hoga, common cheezein kam. Neeche species par aao to group chhota, shared characteristics sabse zyada. Bas ek rule: <b>upar = bada group, kam common; neeche = chhota group, zyada common</b>.' },
+      lines: ['**PYQ (Allen Ex-3):** Hierarchy mein sahi kya hai?', '👉 Har statement check karo, phir vote karo!', 'Sahi jawab: **D) B aur C dono**', 'Upar jao → group bada, common characters **kam**', 'Neeche aao → group chhota, common characters **zyada**'],
+      points: ['**Upar** = bada group, common characters **kam**', '**Neeche** = chhota group, shared characters **zyada**', 'Yahi ek rule hierarchy ke saare sawal solve karta hai'] },
+    { t: 'PYQ — Galat Statement Poll', sub: 'Allen PYQ · Live Poll 🗳️', chip: ['poll', '🗳️ Poll'],
+      poll: { src: 'Allen Ex-1 · Q1', at: 0.34, pre: 2, ans: 1,
+        q: 'Find the INCORRECT statement:',
+        opts: ['A) Growth, reproduction, consciousness = living ke features', 'B) Growth aur reproduction = defining characters ✗', 'C) Metabolism, cellular organisation, consciousness = defining characters', 'D) Living = self-replicating, evolving, self-regulating'],
+        why: '<b>Sahi jawab: B ✗.</b> Sawal <b>galat</b> statement pooch raha hai. Growth non-living mein bhi dikhai de sakti hai, aur reproduction sterile jeevon mein hota hi nahi — isiliye dono defining characters nahi hain. Baaki teeno NCERT ki seedhi lines hain.' },
+      lines: ['**PYQ (Allen):** Galat statement chuno!', '👉 Har statement alag se check karo — jaldi mat karo', 'Sahi jawab: **B** — ye statement galat hai ✗', 'Growth non-living mein bhi dikhai de sakta hai', 'Reproduction sterile jeevon mein hota hi nahi'],
+      points: ['“Incorrect statement” sawal mein pehle **galat** dhoondho — ulta mat padho', 'Growth & reproduction = features, **defining nahi**', 'Statement-based pattern NEET mein bahut common hai'] },
+    { t: 'Traps Board',
+      lines: ['Trap 1: Reproduction **≠ essential** characteristic', 'Trap 2: Test-tube reaction **≠ metabolism**', 'Trap 3: Pahaad ki growth **≠ living growth**', 'Trap 4: Lowest rank = **Species**', 'Trap 5: Genus hamesha **capital** letter se'],
+      points: ['Trap 1: Reproduction **≠ essential** characteristic', 'Trap 2: Test-tube reaction **≠ metabolism**', 'Trap 3: Pahaad ki growth **≠ living growth**', 'Trap 4: Lowest rank = **Species**', 'Trap 5: Genus hamesha **capital** letter se'] },
+    { t: 'Rapid Revision',
+      lines: ['Growth — andar se badhna', 'Metabolism — reactions ka total', 'Consciousness — feel karna', 'Hierarchy — **7 steps** yaad rakho', 'King Philip Came Over For Good Spaghetti'],
+      points: ['Growth andar se · Metabolism reactions ka total · Consciousness = feel karna', 'Hierarchy = **7 steps** — King Philip… Spaghetti', 'Aids: herbarium, botanical garden, zoo, museum, key'] },
+    { t: 'Exam Strategy',
+      lines: ['NEET style: **statement-based** questions', 'NCERT lines se seedhe questions', 'Assertion-Reason bhi aata hai', '**1–2 Qs pakke** — scoring chapter hai'],
+      points: ['NEET style: **statement-based** aur assertion-reason zyada', 'Sawal seedha **NCERT lines** se banta hai', 'Is chapter se **1–2 Qs pakke** — scoring chapter hai', 'Definition wale sawal mein exact NCERT wording dhoondho'] },
+    { t: 'Wrap-Up',
+      lines: ['Aaj: characteristics + taxonomy + aids', 'Ab app mein **practice set** lagao', 'Galtiyon ko notebook mein likho', 'Next lecture: **Biological Classification**'],
+      points: ['Characteristics + taxonomy + aids = **poora chapter done**', 'Ab app mein **practice set** lagao (25+ questions)', 'Galtiyon ko notebook mein likho — wahi exam mein kaam aayega', 'Next lecture: **Biological Classification**'] },
+    { t: 'Bonus ⭐ — Herbarium Steps + Garden', sub: 'Bonus deep-dive', chip: ['bonus', '⭐ Bonus'],
+      images: [
+        { src: 'images/lectures/herbarium-sheet.jpg', at: 0.04, cap: '🗂️ Herbarium steps: collect → press → dry → mount + label → file.' },
+        { src: 'images/lectures/botanical-garden.jpg', at: 0.55, cap: '🌴 Botanical Garden — living plants: research, education, conservation.' }],
+      lines: ['Bonus block: aids ko gehraai se!', '**Step 1–2:** fresh plant collect → press karo', '**Step 3:** achhe se sukhao (fungus na lage)', '**Step 4:** sheet par chipkao + label lagao', '**Step 5:** systematic file mein rakho', 'Botanical garden = **jeevant** plants', 'Kaam: research · education · **conservation**', 'Herbarium = sookhi pehchan, Garden = jeevant pehchan'],
+      points: ['Herbarium steps: **collect → press → dry → mount+label → file**', 'Label par: jagah + date + local naam + collector', 'Botanical garden ke kaam: **research, education, conservation**', 'Herbarium = sookhi pehchan · Garden = **jeevant** pehchan'] },
+    { t: 'Bonus ⭐ — Binomial Nomenclature Rules', sub: 'Bonus deep-dive', chip: ['bonus', '⭐ Bonus'],
+      lines: ['Rule 1: Naam **Latin** bhasha mein hota hai', 'Rule 2: Pehla hissa **Genus** — capital letter', 'Rule 3: Dusra hissa **species** — chhota letter', 'Rule 4: Dono naam **italics** (ya underline)', 'Rule 5: Baad mein scientist ka naam', 'Example: **Pisum sativum Linn.**'],
+      points: ['Naam **Latin** mein — duniya bhar mein ek hi naam', '**Genus = Capital** letter · **Species = chhota** letter', 'Dono naam **italics** mein (haath se likho to underline)', 'Baad mein scientist ka naam: Pisum sativum **Linn.**'] },
+    { t: 'Bonus ⭐ — Key in Action: Mystery Plant', sub: 'Activity · Tum bhi socho', chip: ['bonus', '⭐ Bonus'],
+      lines: ['🔍 Mystery plant ki pehchan karte hain!', 'Step 1: Phool hai? → **Haan**', 'Step 2: Phool bade hain? → **Haan**', 'Step 3: Patte guchhe mein? → **Haan**', 'Step 4: Patto par tendril hai? → **Nahi**', 'End point = **mystery plant ki pehchan** ✓', 'Bina expert ke — sirf haan/naa se pehchan!'],
+      points: ['Key = **dichotomous** steps (haan / naa)', 'Har step par **ek character** check karo', 'End point par jo naam likha hai wahi **pehchan**', 'Exam mein bhi yahi pattern aata hai'] },
+    { t: 'Bonus 🏁 — Rapid Fire Quiz', sub: '5 sawal · Allen Exercises', chip: ['quiz', '🏁 Quiz'], kind: 'quiz',
+      quiz: [
+        { q: 'Classification ki sabse chhoti (basic/smallest) unit kaun si hai?', opts: ['Genus', 'Species', 'Order', 'Family'], ans: 1, note: 'Species sabse chhota taxon hai — isse neeche koi rank nahi. (Allen Ex-1)' },
+        { q: '“Taxon” shabd kis cheez ko kehte hain?', opts: ['Sirf species ka naam', 'Sirf genus ka naam', 'Koi bhi taxonomic group — kisi bhi rank par', 'Sirf kingdom ka group'], ans: 2, note: 'Taxon = taxonomic group of any rank. Species bhi taxon, kingdom bhi! (Allen Ex-1)' },
+        { q: 'Kis group mein reproduction aur growth bilkul ek jaise hote hain (synonymous)?', opts: ['Amoeba, bacteria aur unicellular algae', 'Algae, fungi aur lichen', 'Lower organisms', 'Higher multicellular organisms'], ans: 0, note: 'Unicellular mein cell division hi growth bhi hai aur reproduction bhi. (Allen Ex-1)' },
+        { q: 'Taxonomic categories ka sahi ascending order (neeche se upar) kaun sa hai?', opts: ['Species → Genus → Family → Order → Class → Phylum → Kingdom', 'Kingdom → Phylum → Class → Order → Family → Genus → Species', 'Species → Family → Genus → Order → Class → Phylum → Kingdom', 'Genus → Species → Family → Class → Order → Division → Kingdom'], ans: 0, note: 'King Philip wala mnemonic ulta ghumao — Species sabse neeche, Kingdom sabse upar. (Allen Ex-3)' },
+        { q: 'Binomial system of nomenclature kisne diya tha?', opts: ['Aristotle', 'Linnaeus', 'Whittaker', 'Woese'], ans: 1, note: 'Carl Linnaeus — isiliye naam ke baad aksar “Linn.” likha dikhta hai. (Allen Ex-1)' }],
+      lines: ['🏁 Bonus rapid fire quiz ka time hai!', 'Board par **paanch sawal** aayenge — Allen se', 'Har sawal: pehle socho, phir option tap karo', 'End mein tumhaara **score** dikhega', 'Chalo shuru karte hain — poora dhyaan board par!'],
+      points: ['**5 sawal** — sab Allen exercises se', 'Har sawal ke baad turant **explanation** milegi', 'Score 5/5 aaya to chapter pakka!'] },
+    { t: 'Bonus ⭐ — Flash Sprint', sub: '60-second revision', chip: ['bonus', '⭐ Bonus'],
+      lines: ['⚡ Flash sprint — poora chapter tezi se!', 'Growth andar se · Pahaad bahar se', 'Reproduction essential nahi — mule sterile', 'Metabolism living body ki reactions', 'Cell = life ki unit · Consciousness = feel karna', 'Taxonomy father = **Linnaeus**', 'Hierarchy 7 steps — **King Philip… Spaghetti**', 'Binomial: Genus capital, species chhota'],
+      points: ['Growth andar se, pahaad bahar se', 'Metabolism = living body — test-tube nahi', 'Hierarchy **7 steps** · Aids **5 types** · Binomial rules pakke'] },
+    { t: 'Bonus ⭐ — Final Challenges', sub: 'Lecture wrap-up', chip: ['bonus', '⭐ Bonus'],
+      images: [{ src: 'images/lectures/biodiversity.jpg', at: 0.08, cap: '🌍 Ab tumhari baari — challenges complete karo, practice set lagao!' }],
+      lines: ['🏆 Teen final challenges tumhaare liye!', '**Challenge 1:** 5 traps bade aksharon mein likho', '**Challenge 2:** Paas ke ped ka binomial naam dhundho', '**Challenge 3:** 25+ practice questions bina dekhe', 'Mantra: **NCERT line hi PYQ line hai**', 'Next: **Biological Classification** — Whittaker ke 5 kingdoms', 'Padhte raho, practice karte raho. Jai Hind! 🇮🇳'],
+      points: ['Challenge 1: **5 traps** bade aksharon mein likho', 'Challenge 2: paas ke ped ka **binomial naam** dhundho', 'Challenge 3: **25+ practice questions** bina dekhe', 'Mantra: **NCERT line hi PYQ line hai**'] }
   ]
 }];
+for (var di = 0; di < LECTURES[0].scenes.length; di++) LECTURES[0].scenes[di].dur = DUR[di] || 45;
 var UPCOMING = [
   { title: 'Biological Classification', sub: 'Biology · Class XI · Chapter 2' },
   { title: 'Plant Kingdom', sub: 'Biology · Class XI · Chapter 3' }
 ];
 
 /* ---------------- player state ---------------- */
-var S = { lec: null, idx: 0, playing: false, wantPlay: false, audio: null, audioOK: false, timer: null, endTimer: null, shown: 0, speed: 1, transOn: false, transCache: {} };
-function audioUrl(i) { var n = i + 1; return 'audio/lectures/living-world-' + pad2(n) + '.mp3'; }
-function txtUrl(i) { var n = i + 1; return 'audio/lectures/living-world-' + pad2(n) + '.txt'; }
-function fmtLine(s) {
-  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<span class="lw-hl">$1</span>');
-}
+var S = { lec: null, idx: 0, playing: false, wantPlay: false, audio: null, audioOK: false,
+  timer: null, endTimer: null, shown: 0, shownPts: 0, speed: 1, transOn: false, transCache: {},
+  pollGate: false, pollDone: false, gatePaused: false, imgIdx: -1,
+  quizIdx: 0, quizScore: 0, timedElapsed: 0, starts: [] };
+var PROG_KEY = 'ep_lec_lw_progress_v2';
+function audioUrl(i) { return 'audio/lectures/living-world-' + pad2(i + 1) + '.mp3'; }
+function txtUrl(i) { return 'audio/lectures/living-world-' + pad2(i + 1) + '.txt'; }
 function stopTimers() { if (S.timer) { clearInterval(S.timer); S.timer = null; } if (S.endTimer) { clearTimeout(S.endTimer); S.endTimer = null; } }
-function stopLecture() {
-  S.playing = false; S.wantPlay = false; stopTimers();
-  if (S.audio) { try { S.audio.pause(); } catch (e) {} }
-  setPlayIcon();
-}
-function lineEls() { return D.querySelectorAll('#lw-lines .lw-line'); }
-function revealNext() {
-  var els = lineEls(); if (S.shown < els.length) { els[S.shown].classList.remove('lw-hide'); S.shown++; }
-  return S.shown < els.length;
-}
-function revealAll() { var els = lineEls(); for (var k = 0; k < els.length; k++) els[k].classList.remove('lw-hide'); S.shown = els.length; }
-function revealFrac(f) {
-  var els = lineEls(), want = Math.floor(f * els.length);
-  while (S.shown < want && S.shown < els.length) { els[S.shown].classList.remove('lw-hide'); S.shown++; }
-  setProgress((S.idx + Math.min(1, Math.max(0, f))) / S.lec.scenes.length);
-}
 function setProgress(f) { var b = $('lw-prog-bar'); if (b) b.style.width = Math.round(Math.min(1, Math.max(0, f)) * 100) + '%'; }
 function setTime(t) { var el = $('lw-time'); if (el) el.textContent = t; }
 function setCount() { var el = $('lw-count'); if (el) el.textContent = 'Scene ' + (S.idx + 1) + ' / ' + S.lec.scenes.length; }
 function setPlayIcon() {
   var b = $('lw-play'); if (!b) return;
-  b.innerHTML = S.playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+  b.innerHTML = S.playing ? '<i class=\"fa-solid fa-pause\"></i>' : '<i class=\"fa-solid fa-play\"></i>';
   b.setAttribute('aria-label', S.playing ? 'Pause lecture' : 'Play lecture');
 }
-function startFallback() {
+function saveProgress() {
+  try {
+    var old = parseInt(localStorage.getItem(PROG_KEY) || '0', 10) || 0;
+    if (S.idx > old) localStorage.setItem(PROG_KEY, String(S.idx));
+  } catch (e) {}
+}
+function savedProgress() { try { return parseInt(localStorage.getItem(PROG_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
+
+/* weighted line starts: each line appears when narration reaches its share */
+function computeStarts(sc) {
+  var ws = [], tot = 0, i;
+  for (i = 0; i < sc.lines.length; i++) { var w = 6 + plainLen(sc.lines[i]); ws.push(w); tot += w; }
+  var starts = [], acc = 0;
+  for (i = 0; i < ws.length; i++) { starts.push(tot ? acc / tot : 0); acc += ws[i]; }
+  return starts;
+}
+function lineEls() { return D.querySelectorAll('#lw-lines .lw-line'); }
+function pointEls() { return D.querySelectorAll('#lw-points .lw-point'); }
+function revealLinesTo(f) {
+  var sc = S.lec.scenes[S.idx]; if (!sc) return;
+  var els = lineEls(), want = 0, i;
+  for (i = 0; i < els.length; i++) if (f >= S.starts[i] - 0.001) want = i + 1;
+  if (sc.poll && !S.pollDone) want = Math.min(want, sc.pre);
+  while (S.shown < want && S.shown < els.length) { els[S.shown].classList.remove('lw-hide'); S.shown++; }
+}
+function revealPointsTo(f) {
+  var els = pointEls(), n = els.length, i;
+  if (!n) return;
+  /* points stagger in across the second half of the scene */
+  var want = 0;
+  for (i = 0; i < n; i++) { var th = n === 1 ? 0.4 : 0.3 + 0.55 * (i / (n - 1)); if (f >= th) want = i + 1; }
+  while (S.shownPts < want && S.shownPts < n) { els[S.shownPts].classList.remove('lw-hide'); S.shownPts++; }
+}
+function revealAll() {
+  var els = lineEls(), i;
+  for (i = 0; i < els.length; i++) els[i].classList.remove('lw-hide');
+  S.shown = els.length;
+  var ps = pointEls();
+  for (i = 0; i < ps.length; i++) ps[i].classList.remove('lw-hide');
+  S.shownPts = ps.length;
+}
+function setImage(f) {
+  var sc = S.lec.scenes[S.idx]; if (!sc || !sc.images) return;
+  var card = $('lw-imgcard'); if (!card) return;
+  var pick = -1, i;
+  for (i = 0; i < sc.images.length; i++) if (f >= sc.images[i].at - 0.001) pick = i;
+  if (pick === S.imgIdx) return;
+  S.imgIdx = pick;
+  if (pick < 0) { card.hidden = true; card.classList.remove('show'); return; }
+  var im = sc.images[pick];
+  card.hidden = false;
+  var img = $('lw-img'), cap = $('lw-imgcap');
+  if (img && img.getAttribute('src') !== im.src) img.src = im.src;
+  if (cap) cap.textContent = im.cap;
+  /* re-trigger fade */
+  card.classList.remove('show');
+  try { void card.offsetWidth; } catch (e) {}
+  card.classList.add('show');
+}
+function currentFrac() {
+  var sc = S.lec.scenes[S.idx]; if (!sc) return 0;
+  if (S.audioOK && S.audio && S.audio.duration) return Math.min(1, S.audio.currentTime / S.audio.duration);
+  return sc.dur ? Math.min(1, S.timedElapsed / sc.dur) : 0;
+}
+function revealTo(f) {
+  revealLinesTo(f); revealPointsTo(f); setImage(f);
+  setProgress((S.idx + Math.min(1, Math.max(0, f))) / S.lec.scenes.length);
+  var sc = S.lec.scenes[S.idx];
+  if (sc && sc.poll && !S.pollDone && !S.pollGate && f >= sc.poll.at) openPollGate();
+}
+
+/* ---------------- timed fallback ---------------- */
+function startTimed() {
   stopTimers();
   S.timer = setInterval(function () {
-    if (!S.playing) return;
-    if (revealNext()) { setProgress((S.idx + 0.05) / S.lec.scenes.length); }
-    else { stopTimers(); S.endTimer = setTimeout(function () { if (S.playing) advance(); }, 1700 / S.speed); }
-  }, Math.round(1150 / S.speed));
+    if (!S.playing || S.gatePaused) return;
+    if (S.audioOK) return; /* real audio took over */
+    var sc = S.lec.scenes[S.idx]; if (!sc) return;
+    S.timedElapsed += 0.2 * S.speed;
+    var f = sc.dur ? S.timedElapsed / sc.dur : 1;
+    if (f >= 1) {
+      revealAll(); setProgress((S.idx + 1) / S.lec.scenes.length);
+      setTime(fmtT(sc.dur) + ' / ' + fmtT(sc.dur));
+      if (sc.poll && !S.pollDone) { openPollGate(); return; }
+      stopTimers();
+      if (sc.kind === 'quiz') { S.playing = false; setPlayIcon(); return; }
+      S.endTimer = setTimeout(function () { if (S.playing) advance(); }, 1500 / S.speed);
+      return;
+    }
+    revealTo(f);
+    setTime(fmtT(S.timedElapsed) + ' / ' + fmtT(sc.dur));
+  }, 200);
 }
+
+/* ---------------- transport ---------------- */
 function playLecture() {
+  var sc = S.lec.scenes[S.idx];
+  if (sc && sc.poll && S.pollGate && !S.pollDone) { nudgePoll(); return; }
   S.playing = true; S.wantPlay = true; setPlayIcon();
   var a = S.audio;
   if (a) {
     var p = null;
     try { p = a.play(); } catch (e) { p = null; }
-    if (p && p.catch) p.catch(function () {});
-    if (!S.audioOK) startFallback();
-  } else startFallback();
+    if (p && p.catch) p.catch(function () { startTimed(); });
+    if (!S.audioOK) startTimed();
+  } else startTimed();
 }
 function pauseLecture() {
-  S.playing = false; S.wantPlay = false; setPlayIcon(); stopTimers();
+  S.playing = false; S.wantPlay = false; stopTimers();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
+  setPlayIcon();
+}
+function stopLecture() {
+  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers();
+  if (S.audio) { try { S.audio.pause(); } catch (e) {} }
+  setPlayIcon();
+}
+function resumeAfterGate() {
+  S.gatePaused = false;
+  if (!S.playing) return;
+  if (S.audioOK && S.audio) { var p = null; try { p = S.audio.play(); } catch (e) {} if (p && p.catch) p.catch(function () {}); }
+  /* timed mode: interval is still running and gatePaused=false resumes it */
+  revealTo(currentFrac());
 }
 function advance() {
   if (!S.lec) return;
   if (S.idx >= S.lec.scenes.length - 1) { pauseLecture(); setProgress(1); return; }
   buildScene(S.idx + 1, S.playing);
 }
+
+/* ---------------- polls ---------------- */
+function pollCardHtml(sc) {
+  var p = sc.poll;
+  return '<div class=\"lec-poll\" id=\"lw-poll\">' +
+    '<div class=\"lec-poll-h\">🗳️ Live Poll <small>' + esc(p.src) + ' · pehle socho, phir vote!</small></div>' +
+    '<div class=\"lec-poll-q\">' + esc(p.q) + '</div>' +
+    '<div class=\"lec-opts\">' + p.opts.map(function (o, i) {
+      return '<button type=\"button\" class=\"lec-opt\" data-poll=\"' + i + '\" disabled>' + esc(o) + '</button>';
+    }).join('') + '</div>' +
+    '<div class=\"lec-poll-status wait\" id=\"lw-poll-status\">🎧 Audio suno… sahi time par poll khulega!</div>' +
+    '<div class=\"lec-why\" id=\"lw-poll-why\" hidden>' + p.why + '</div>' +
+    '<button type=\"button\" class=\"lec-poll-skip\" id=\"lw-poll-skip\" hidden>⏭ Bina jawab aage badhao</button>' +
+  '</div>';
+}
+function openPollGate() {
+  var sc = S.lec.scenes[S.idx];
+  if (!sc || !sc.poll || S.pollGate || S.pollDone) return;
+  S.pollGate = true; S.gatePaused = true;
+  revealLinesTo(sc.poll.at);
+  if (S.audioOK && S.audio) { try { S.audio.pause(); } catch (e) {} }
+  var card = $('lw-poll');
+  if (card) {
+    card.classList.add('ready');
+    var btns = card.querySelectorAll('.lec-opt');
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = false;
+    var skip = $('lw-poll-skip'); if (skip) skip.hidden = false;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+  var st = $('lw-poll-status');
+  if (st) { st.className = 'lec-poll-status'; st.textContent = '🗳️ Ab tumhari baari! Apna jawab choose karo — audio ruk gaya hai.'; }
+}
+function nudgePoll() {
+  var card = $('lw-poll'); if (!card) return;
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  var st = $('lw-poll-status');
+  if (st) st.textContent = '👇 Pehle poll ka jawab do — phir audio aage badhega!';
+}
+function markPoll(picked, revealOnly) {
+  var sc = S.lec.scenes[S.idx]; if (!sc || !sc.poll || S.pollDone) return;
+  S.pollDone = true; S.pollGate = false;
+  var card = $('lw-poll');
+  if (card) {
+    card.classList.remove('ready');
+    var btns = card.querySelectorAll('.lec-opt');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === sc.poll.ans) btns[i].classList.add('correct');
+      else if (i === picked) btns[i].classList.add('wrong');
+    }
+  }
+  var why = $('lw-poll-why'); if (why) why.hidden = false;
+  var skip = $('lw-poll-skip'); if (skip) skip.hidden = true;
+  var st = $('lw-poll-status');
+  if (st) {
+    st.className = 'lec-poll-status';
+    st.textContent = revealOnly ? '👀 Sahi jawab upar green mein hai — explanation padho, audio aage badhega.'
+      : (picked === sc.poll.ans ? '✅ Sahi jawab! Bahut badhiya — audio aage badhega.' : '❌ Galat — koi baat nahi, sahi jawab green mein hai. Audio aage badhega.');
+  }
+  resumeAfterGate();
+}
+function wirePoll() {
+  var card = $('lw-poll'); if (!card) return;
+  var btns = card.querySelectorAll('.lec-opt');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].onclick = (function (k) { return function () { markPoll(k, false); }; })(i);
+  }
+  var skip = $('lw-poll-skip');
+  if (skip) skip.onclick = function () { markPoll(-1, true); };
+}
+
+/* ---------------- quiz ---------------- */
+function quizCardHtml() { return '<div class=\"lec-quiz\" id=\"lw-quiz\"></div>'; }
+function renderQuiz() {
+  var box = $('lw-quiz'); if (!box) return;
+  var sc = S.lec.scenes[S.idx]; if (!sc || !sc.quiz) return;
+  if (S.quizIdx >= sc.quiz.length) {
+    var stars = '';
+    for (var sI = 0; sI < 5; sI++) stars += (sI < S.quizScore ? '★' : '☆');
+    var msg = S.quizScore >= 5 ? 'Perfect! Chapter tumhaare control mein hai 🏆'
+      : S.quizScore >= 4 ? 'Bahut badhiya! Ek-du sawal aur practice karo, pakka ho jayega 💪'
+      : S.quizScore >= 3 ? 'Achha start! Galat sawalon ke notes dobara padho 📚'
+      : 'Koi baat nahi! Upar wale scenes dobara dekho, phir quiz khelo 🎯';
+    box.innerHTML = '<div class=\"lec-quiz-h\">🏁 Rapid Fire · Result</div>' +
+      '<div class=\"lec-quiz-final\"><span class=\"lec-quiz-stars\">' + stars + '</span><br>Score: ' + S.quizScore + ' / ' + sc.quiz.length + '<br>' + esc(msg) + '</div>' +
+      '<button type=\"button\" class=\"lec-quiz-next\" id=\"lw-quiz-again\">🔁 Dobara khelo</button> ' +
+      '<button type=\"button\" class=\"lec-quiz-restart\" id=\"lw-quiz-next-scene\">Agla scene →</button>';
+    var ag = $('lw-quiz-again');
+    if (ag) ag.onclick = function () { S.quizIdx = 0; S.quizScore = 0; renderQuiz(); };
+    var nx = $('lw-quiz-next-scene');
+    if (nx) nx.onclick = function () { if (S.idx < S.lec.scenes.length - 1) buildScene(S.idx + 1, S.playing); };
+    return;
+  }
+  var q = sc.quiz[S.quizIdx];
+  box.innerHTML = '<div class=\"lec-quiz-h\">🏁 Rapid Fire <small>Sawal ' + (S.quizIdx + 1) + ' / ' + sc.quiz.length + ' · Score: ' + S.quizScore + '</small></div>' +
+    '<div class=\"lec-quiz-q\">' + esc(q.q) + '</div>' +
+    '<div class=\"lec-opts\">' + q.opts.map(function (o, i) {
+      return '<button type=\"button\" class=\"lec-opt\" data-quiz=\"' + i + '\">' + esc(o) + '</button>';
+    }).join('') + '</div>' +
+    '<div class=\"lec-why\" id=\"lw-quiz-why\" hidden></div>' +
+    '<button type=\"button\" class=\"lec-quiz-next\" id=\"lw-quiz-next-btn\" hidden>' + (S.quizIdx === sc.quiz.length - 1 ? 'Result dekho 🏁' : 'Agla sawal →') + '</button>';
+  var btns = box.querySelectorAll('.lec-opt');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].onclick = (function (k) { return function () { answerQuiz(k); }; })(i);
+  }
+  var nb = $('lw-quiz-next-btn');
+  if (nb) nb.onclick = function () { S.quizIdx++; renderQuiz(); };
+}
+function answerQuiz(picked) {
+  var sc = S.lec.scenes[S.idx]; if (!sc || !sc.quiz || S.quizIdx >= sc.quiz.length) return;
+  var q = sc.quiz[S.quizIdx];
+  var box = $('lw-quiz'); if (!box) return;
+  var btns = box.querySelectorAll('.lec-opt');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].disabled = true;
+    if (i === q.ans) btns[i].classList.add('correct');
+    else if (i === picked) btns[i].classList.add('wrong');
+  }
+  var ok = picked === q.ans;
+  if (ok) S.quizScore++;
+  var why = $('lw-quiz-why');
+  if (why) { why.innerHTML = (ok ? '✅ <b>Sahi jawab!</b> ' : '❌ <b>Sahi jawab upar green mein hai.</b> ') + esc(q.note); why.hidden = false; }
+  var nb = $('lw-quiz-next-btn'); if (nb) nb.hidden = false;
+}
+
+/* ---------------- scene builder ---------------- */
 function loadTranscript(i) {
   var box = $('lw-transcript'); if (!box) return;
   var sc = S.lec.scenes[i];
-  box.innerHTML = '<div class="lec-trans-h">' + esc(sc.t) + ' — Transcript</div><p class="lec-trans-loading">Transcript load ho raha hai…</p>';
+  box.innerHTML = '<div class=\"lec-trans-h\">' + esc(sc.t) + ' — Transcript</div><p class=\"lec-trans-loading\">Transcript load ho raha hai…</p>';
   var url = txtUrl(i);
-  if (S.transCache[url]) { box.innerHTML = '<div class="lec-trans-h">' + esc(sc.t) + ' — Transcript</div><p>' + esc(S.transCache[url]) + '</p>'; return; }
+  if (S.transCache[url]) { box.innerHTML = '<div class=\"lec-trans-h\">' + esc(sc.t) + ' — Transcript</div><p>' + esc(S.transCache[url]) + '</p>'; return; }
   fetch(url).then(function (r) { if (!r.ok) throw new Error('nf'); return r.text(); }).then(function (t) {
     S.transCache[url] = t;
-    if (S.idx === i) box.innerHTML = '<div class="lec-trans-h">' + esc(sc.t) + ' — Transcript</div><p>' + esc(t) + '</p>';
+    if (S.idx === i) box.innerHTML = '<div class=\"lec-trans-h\">' + esc(sc.t) + ' — Transcript</div><p>' + esc(t) + '</p>';
   }).catch(function () {
-    if (S.idx === i) box.innerHTML = '<div class="lec-trans-h">' + esc(sc.t) + ' — Transcript</div><p>Transcript jald hi aa raha hai — pehle audio suno, board par saare points likhe hain.</p>';
+    if (S.idx === i) box.innerHTML = '<div class=\"lec-trans-h\">' + esc(sc.t) + ' — Transcript</div><p>Transcript jald hi aa raha hai — pehle audio suno, board par saare points likhe hain.</p>';
   });
 }
 function buildScene(i, autoplay) {
   stopTimers();
   if (S.audio) { try { S.audio.pause(); S.audio.src = ''; } catch (e) {} S.audio = null; }
-  S.idx = i; S.shown = 0; S.audioOK = false;
+  S.idx = i; S.shown = 0; S.shownPts = 0; S.audioOK = false;
+  S.pollGate = false; S.pollDone = false; S.gatePaused = false; S.imgIdx = -1;
+  S.quizIdx = 0; S.quizScore = 0; S.timedElapsed = 0;
   var sc = S.lec.scenes[i];
+  S.starts = computeStarts(sc);
+  saveProgress();
   var board = $('lw-board'); if (!board) return;
-  board.innerHTML = '<div class="lw-title">' + esc(sc.t) + '</div><div id="lw-lines">' +
-    sc.lines.map(function (l) { return '<div class="lw-line lw-hide">' + fmtLine(l) + '</div>'; }).join('') + '</div>';
-  setCount(); setProgress(i / S.lec.scenes.length); setTime('--:--');
+  board.innerHTML = '<div class=\"lw-title\">' + esc(sc.t) + '</div>' +
+    (sc.sub ? '<p class=\"lw-sub\">' + esc(sc.sub) + '</p>' : '') +
+    '<div id=\"lw-lines\">' + sc.lines.map(function (l) { return '<div class=\"lw-line lw-hide\">' + fmtLine(l) + '</div>'; }).join('') + '</div>';
+  /* board ke neeche poll / quiz slots */
+  var pollSlot = $('lw-poll-slot'), quizSlot = $('lw-quiz-slot');
+  if (pollSlot) pollSlot.innerHTML = sc.poll ? pollCardHtml(sc) : '';
+  if (quizSlot) quizSlot.innerHTML = sc.kind === 'quiz' ? quizCardHtml() : '';
+  if (sc.poll) wirePoll();
+  if (sc.kind === 'quiz') renderQuiz();
+  /* side: image card (hidden until its cue) + exam points */
+  var imgCard = $('lw-imgcard');
+  if (imgCard) { imgCard.hidden = true; imgCard.classList.remove('show'); }
+  var pts = $('lw-points');
+  if (pts) {
+    var list = sc.points && sc.points.length ? sc.points : ['Board par likhe saare points copy mein likho — wahi exam lines hain.'];
+    pts.innerHTML = '<div class=\"lec-points-h\">⭐ Exam Points<small>copy mein likho — ye lines NEET mein aati hain</small></div><ul>' +
+      list.map(function (p) { return '<li class=\"lw-point lw-hide\">' + fmtLine(p) + '</li>'; }).join('') + '</ul>';
+  }
+  setCount(); setProgress(i / S.lec.scenes.length); setTime('0:00 / ' + fmtT(sc.dur));
   if (S.transOn) loadTranscript(i);
   var a = new Audio(); a.preload = 'metadata'; a.playbackRate = S.speed; a.src = audioUrl(i);
   S.audio = a;
-  a.addEventListener('loadedmetadata', function () { if (S.audio === a) setTime('0:00 / ' + fmtT(a.duration)); });
+  a.addEventListener('loadedmetadata', function () { if (S.audio === a) setTime('0:00 / ' + fmtT(a.duration || sc.dur)); });
   a.addEventListener('playing', function () { if (S.audio === a) { S.audioOK = true; stopTimers(); } });
   a.addEventListener('timeupdate', function () {
     if (S.audio !== a || !S.playing) return;
     var f = a.duration ? a.currentTime / a.duration : 0;
-    revealFrac(f); setTime(fmtT(a.currentTime) + ' / ' + fmtT(a.duration));
+    revealTo(f);
+    setTime(fmtT(a.currentTime) + ' / ' + fmtT(a.duration || sc.dur));
   });
-  a.addEventListener('ended', function () { if (S.audio !== a) return; revealAll(); setProgress((S.idx + 1) / S.lec.scenes.length); advance(); });
-  a.addEventListener('error', function () { if (S.audio === a) { S.audioOK = false; if (S.wantPlay) startFallback(); } });
+  a.addEventListener('ended', function () {
+    if (S.audio !== a) return;
+    if (sc.poll && !S.pollDone) { revealTo(1); openPollGate(); return; }
+    revealAll(); setProgress((S.idx + 1) / S.lec.scenes.length);
+    if (sc.kind === 'quiz') { S.playing = false; setPlayIcon(); return; }
+    advance();
+  });
+  a.addEventListener('error', function () { if (S.audio === a) { S.audioOK = false; if (S.wantPlay) startTimed(); } });
   if (autoplay) playLecture(); else setPlayIcon();
 }
 
 /* ---------------- page render ---------------- */
+function chipHtml(sc) { return sc.chip ? '<span class=\"lec-chip ' + esc(sc.chip[0]) + '\">' + esc(sc.chip[1]) + '</span>' : (sc.images ? '<span class=\"lec-chip img\">🖼️ Image</span>' : ''); }
 function renderLectures() {
   var main = $('main-container'); if (!main) return;
   stopLecture();
   var lec = LECTURES[0];
   S.lec = lec;
-  var chips = [[lec.mins], ['Hinglish'], [lec.scenes.length + ' scenes'], [lec.tag]];
+  var saved = savedProgress();
+  var chips = [[lec.mins, 1], ['26 scenes'], ['🗳️ 4 live polls'], ['🏁 5-Q quiz'], ['Hinglish'], [lec.tag]];
   main.innerHTML =
-    '<div class="lec-wrap">' +
-      '<section class="lec-head">' +
-        '<span class="lec-kicker"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> EduPulse Lectures</span>' +
-        '<h2>' + esc(lec.title) + '</h2>' +
-        '<p>Ek board, ek marker, poora chapter — Hinglish mein, NCERT extracts aur Allen PYQs ke saath.</p>' +
-        '<div class="lec-chips">' + chips.map(function (c) { return '<span>' + esc(c[0]) + '</span>'; }).join('') + '</div>' +
+    '<div class=\"lec-wrap\" id=\"lw-wrap\">' +
+      '<section class=\"lec-head\">' +
+        '<img class=\"lec-heroimg\" src=\"images/lectures/biodiversity.jpg\" alt=\"Rainforest biodiversity — ek scarlet macaw\">' +
+        '<div class=\"lec-head-in\">' +
+          '<span class=\"lec-kicker\"><i class=\"fa-solid fa-chalkboard-user\" aria-hidden=\"true\"></i> EduPulse Lectures · Interactive</span>' +
+          '<h2>' + esc(lec.title) + '</h2>' +
+          '<p>Ek board, ek marker, poora chapter — Hinglish mein, NCERT extracts aur Allen PYQs ke saath. Ab sirf sunna nahi: <b>vote karo, quiz khelo, points likho!</b></p>' +
+          '<div class=\"lec-how\"><span>🎧 1 · Suno</span><span>🗳️ 2 · Poll mein vote karo</span><span>✍️ 3 · Exam Points likho</span><span>🏁 4 · Quiz khelo</span></div>' +
+          '<div class=\"lec-chips\">' + chips.map(function (c) { return '<span' + (c[1] ? ' class=\"hot\"' : '') + '>' + esc(c[0]) + '</span>'; }).join('') + '</div>' +
+          (saved > 0 ? '<button type=\"button\" class=\"lec-resume\" id=\"lw-resume\">▶ Scene ' + (saved + 1) + ' se continue karo</button>' : '') +
+        '</div>' +
       '</section>' +
-      '<section class="lec-pick" aria-label="Lectures">' +
-        '<button type="button" class="lec-card on" aria-current="true">' +
-          '<span class="lec-card-ic"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>' +
-          '<span class="lec-card-tx"><b>The Living World</b><small>Biology · Class XI · Chapter 1</small></span>' +
-          '<span class="lec-live">Board par live</span>' +
+      '<section class=\"lec-pick\" aria-label=\"Lectures\">' +
+        '<button type=\"button\" class=\"lec-card on\" aria-current=\"true\">' +
+          '<span class=\"lec-card-ic\"><i class=\"fa-solid fa-chalkboard-user\" aria-hidden=\"true\"></i></span>' +
+          '<span class=\"lec-card-tx\"><b>The Living World</b><small>Biology · Class XI · Chapter 1</small></span>' +
+          '<span class=\"lec-live\">Board par live</span>' +
         '</button>' +
         UPCOMING.map(function (u) {
-          return '<button type="button" class="lec-card" disabled>' +
-            '<span class="lec-card-ic"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>' +
-            '<span class="lec-card-tx"><b>' + esc(u.title) + '</b><small>' + esc(u.sub) + '</small></span>' +
-            '<span class="lec-soon">Jald aa raha hai</span></button>';
+          return '<button type=\"button\" class=\"lec-card\" disabled>' +
+            '<span class=\"lec-card-ic\"><i class=\"fa-solid fa-lock\" aria-hidden=\"true\"></i></span>' +
+            '<span class=\"lec-card-tx\"><b>' + esc(u.title) + '</b><small>' + esc(u.sub) + '</small></span>' +
+            '<span class=\"lec-soon\">Jald aa raha hai</span></button>';
         }).join('') +
       '</section>' +
-      '<section class="lec-stage">' +
-        '<div class="lec-board-shell">' +
-          '<div class="lec-board" id="lw-board" aria-live="polite"></div>' +
-          '<div class="lec-tray" aria-hidden="true"><span class="mk mk-blue"></span><span class="mk mk-black"></span><span class="mk mk-red"></span><span class="mk mk-green"></span></div>' +
+      '<section class=\"lec-stage\" id=\"lw-stage\">' +
+        '<div class=\"lec-main\">' +
+          '<div class=\"lec-board-shell\">' +
+            '<div class=\"lec-board\" id=\"lw-board\" aria-live=\"polite\"></div>' +
+            '<div class=\"lec-tray\" aria-hidden=\"true\"><span class=\"mk mk-blue\"></span><span class=\"mk mk-black\"></span><span class=\"mk mk-red\"></span><span class=\"mk mk-green\"></span></div>' +
+          '</div>' +
+          '<div id=\"lw-poll-slot\"></div>' +
+          '<div id=\"lw-quiz-slot\"></div>' +
+          '<div class=\"lec-controls\">' +
+            '<button type=\"button\" class=\"lec-cbtn\" id=\"lw-prev\" aria-label=\"Pichhla scene\"><i class=\"fa-solid fa-backward-step\"></i></button>' +
+            '<button type=\"button\" class=\"lec-play\" id=\"lw-play\" aria-label=\"Play lecture\"><i class=\"fa-solid fa-play\"></i></button>' +
+            '<button type=\"button\" class=\"lec-cbtn\" id=\"lw-next\" aria-label=\"Agla scene\"><i class=\"fa-solid fa-forward-step\"></i></button>' +
+            '<div class=\"lec-prog\"><i id=\"lw-prog-bar\"></i></div>' +
+            '<span class=\"lec-count\" id=\"lw-count\"></span>' +
+            '<span class=\"lec-time\" id=\"lw-time\">--:--</span>' +
+            '<button type=\"button\" class=\"lec-pill\" id=\"lw-speed\" aria-label=\"Playback speed\">1×</button>' +
+            '<button type=\"button\" class=\"lec-pill\" id=\"lw-theatre\" aria-pressed=\"false\">🎬 Theatre</button>' +
+            '<button type=\"button\" class=\"lec-pill\" id=\"lw-transbtn\" aria-pressed=\"false\">Transcript</button>' +
+          '</div>' +
+          '<div class=\"lec-transcript\" id=\"lw-transcript\" hidden></div>' +
         '</div>' +
-        '<div class="lec-controls">' +
-          '<button type="button" class="lec-cbtn" id="lw-prev" aria-label="Pichhla scene"><i class="fa-solid fa-backward-step"></i></button>' +
-          '<button type="button" class="lec-play" id="lw-play" aria-label="Play lecture"><i class="fa-solid fa-play"></i></button>' +
-          '<button type="button" class="lec-cbtn" id="lw-next" aria-label="Agla scene"><i class="fa-solid fa-forward-step"></i></button>' +
-          '<div class="lec-prog"><i id="lw-prog-bar"></i></div>' +
-          '<span class="lec-count" id="lw-count"></span>' +
-          '<span class="lec-time" id="lw-time">--:--</span>' +
-          '<button type="button" class="lec-pill" id="lw-speed" aria-label="Playback speed">1×</button>' +
-          '<button type="button" class="lec-pill" id="lw-transbtn" aria-pressed="false">Transcript</button>' +
-        '</div>' +
-        '<div class="lec-transcript" id="lw-transcript" hidden></div>' +
+        '<aside class=\"lec-side\">' +
+          '<div class=\"lec-imgcard\" id=\"lw-imgcard\" hidden><img id=\"lw-img\" alt=\"Lecture visual\"><p id=\"lw-imgcap\"></p></div>' +
+          '<div class=\"lec-points\" id=\"lw-points\"></div>' +
+          '<div class=\"lec-side-note\">💡 <b>Study loop:</b> pehle audio suno → poll aaye to ruk kar vote karo → Exam Points copy mein likho → end mein rapid-fire quiz khelo. Galat ho to wahi scene dobara dekho!</div>' +
+        '</aside>' +
+      '</section>' +
+      '<section class=\"lec-road-sec\">' +
+        '<h3>🗺️ Lecture Roadmap — 26 scenes</h3>' +
+        '<p>Kisi bhi scene par tap karo — lecture wahi se shuru hoga. 🗳️ = live poll · 🏁 = quiz · ⭐ = bonus · 🖼️ = image scene</p>' +
+        '<div class=\"lec-road\">' + lec.scenes.map(function (sc, i) {
+          return '<button type=\"button\" class=\"lec-road-it\" data-scene=\"' + i + '\"><span class=\"lec-road-n\">' + (i + 1) + '</span><span class=\"lec-road-t\">' + esc(sc.t) + '</span>' + chipHtml(sc) + '</button>';
+        }).join('') + '</div>' +
       '</section>' +
     '</div>';
   wireControls();
   buildScene(0, false);
+  var rb = $('lw-resume');
+  if (rb) rb.onclick = function () { buildScene(saved, false); scrollStage(); };
+  var road = D.querySelectorAll('.lec-road-it');
+  for (var r = 0; r < road.length; r++) {
+    road[r].onclick = (function (k) { return function () { buildScene(k, false); scrollStage(); }; })(r);
+  }
   var st = $('main-container'); if (st) st.scrollTop = 0;
+  try { S.transOn = S.transOn; } catch (e) {}
+}
+function scrollStage() {
+  var el = $('lw-stage'); if (!el) return;
+  try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
 }
 function wireControls() {
-  var play = $('lw-play'), prev = $('lw-prev'), next = $('lw-next'), speed = $('lw-speed'), trans = $('lw-transbtn');
-  if (play) play.onclick = function () { if (S.playing) pauseLecture(); else playLecture(); };
+  var play = $('lw-play'), prev = $('lw-prev'), next = $('lw-next'), speed = $('lw-speed'), trans = $('lw-transbtn'), theatre = $('lw-theatre');
+  if (play) play.onclick = function () { if (S.playing && !S.gatePaused) pauseLecture(); else if (S.gatePaused && S.playing) playLecture(); else if (S.playing) pauseLecture(); else playLecture(); };
   if (prev) prev.onclick = function () { if (S.idx > 0) buildScene(S.idx - 1, S.playing); };
-  if (next) next.onclick = function () { if (S.idx < S.lec.scenes.length - 1) { revealAll(); buildScene(S.idx + 1, S.playing); } };
+  if (next) next.onclick = function () {
+    var sc = S.lec.scenes[S.idx];
+    if (sc && sc.poll && !S.pollDone) S.pollDone = true; /* skip gate */
+    if (S.idx < S.lec.scenes.length - 1) buildScene(S.idx + 1, S.playing);
+  };
   if (speed) speed.onclick = function () {
     var seq = [1, 1.25, 1.5, 0.75], k = seq.indexOf(S.speed);
     S.speed = seq[(k + 1) % seq.length];
     speed.textContent = S.speed + '×';
     if (S.audio) S.audio.playbackRate = S.speed;
-    if (S.playing && !S.audioOK) startFallback();
+    if (S.playing && !S.audioOK) startTimed();
+  };
+  if (theatre) theatre.onclick = function () {
+    var wrap = $('lw-wrap'); if (!wrap) return;
+    var on = wrap.classList.toggle('theatre');
+    theatre.setAttribute('aria-pressed', on ? 'true' : 'false');
+    theatre.classList.toggle('on', on);
   };
   if (trans) trans.onclick = function () {
     S.transOn = !S.transOn;
@@ -217,14 +596,14 @@ function injectNav() {
   if (anchor && !$('nav-lectures')) {
     var b = D.createElement('button'); b.id = 'nav-lectures';
     b.setAttribute('onclick', "switchTab('lectures')");
-    b.innerHTML = '<i class="fa-solid fa-chalkboard-user w-5 text-teal-500"></i> Lectures';
+    b.innerHTML = '<i class=\"fa-solid fa-chalkboard-user w-5 text-teal-500\"></i> Lectures';
     anchor.after(b);
   }
   var bn = $('bottom-nav');
-  if (bn && !bn.querySelector('[data-tab="lectures"]')) {
+  if (bn && !bn.querySelector('[data-tab=\"lectures\"]')) {
     var i = D.createElement('button'); i.type = 'button'; i.className = 'bn-item'; i.dataset.tab = 'lectures';
     i.setAttribute('onclick', "switchTab('lectures')");
-    i.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i><span>Lectures</span>';
+    i.innerHTML = '<i class=\"fa-solid fa-chalkboard-user\"></i><span>Lectures</span>';
     bn.appendChild(i);
   }
 }
@@ -241,5 +620,5 @@ if (typeof origSwitch === 'function' && !origSwitch.__lec) {
   };
   lecWrap.__lec = 1; W.switchTab = lecWrap;
 }
-W.epLectures = { render: renderLectures, stop: stopLecture };
+W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); } };
 })();
