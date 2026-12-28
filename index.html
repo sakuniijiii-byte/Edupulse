@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p55-controlsfix";</script>
+<script>window.EP_BUILD="2026-12-28.p56-titlefix";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -28858,6 +28858,30 @@ html.lw3-fson{overflow:hidden}
    16:9 stage (p54) par controls/caption absolute bottom hi sahi hai — sab sizes par. */
 .lw3-controls{position:absolute;left:0;right:0;bottom:0}
 .lw3-caption{position:absolute;left:16px;right:16px;bottom:14cqw}
+
+/* ===== v12 (p56): title/diagram/face overlap fix — har zone apni jagah =====
+   Screenshot bug: title diagram ke upar ghus raha tha, face table-title dhak raha tha,
+   table ki last row controls ke peeche cut ho rahi thi.
+   Ab: title+lines left 52% zone me, diagram right 40% zone me face ke neeche,
+   diagram height controls-zone tak capped, table thoda compact. */
+.lw3-screen.has-dia .lw3-title{max-width:52%}
+.lw3-title{font-size:clamp(10px,3.1cqw,34px);padding-right:10cqw}
+.lw3-screen.has-dia .lw3-title:after{width:calc(100% - 10cqw)}
+@keyframes lw3TitleLine{to{width:calc(100% - 10cqw)}}
+#lw3-lines{max-width:52%}
+.lw3-screen.has-dia #lw3-lines{max-width:52%}
+.lw3-diagram{width:40%;right:2.5%;top:calc(18% + 3cqw);max-height:calc(100% - 18% - 13cqw);overflow:hidden}
+.lw3-facewrap{width:clamp(34px,8cqw,96px)}
+.lw3-ttable th,.lw3-ttable td{padding-top:clamp(2px,.7cqw,6px);padding-bottom:clamp(2px,.7cqw,6px)}
+.lw3-twrap .lw3-dia-t{margin-bottom:clamp(3px,.8cqw,7px)}
+.lw3-tfoot{margin-top:clamp(3px,.7cqw,8px)}
+.lw3-bigplay{width:clamp(38px,8cqw,76px);height:clamp(38px,8cqw,76px)}
+.lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{font-size:clamp(10px,3.1cqw,34px)}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:40%;right:2.5%;top:calc(18% + 3cqw);max-height:calc(100% - 18% - 13cqw)}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(40px,8cqw,96px)}
+@media (orientation:portrait){
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:40%;right:2.5%;top:calc(18% + 3cqw);max-height:calc(100% - 18% - 13cqw)}
+}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
