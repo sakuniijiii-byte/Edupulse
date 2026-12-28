@@ -16,9 +16,6 @@ function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
 /* ---------------- teacher face (redrawn from generated reference) ---------------- */
 var FACE_SVG = '<svg id="lw3-face-svg" class="lw-face-svg expr-neutral" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lw3-clip"><circle cx="50" cy="50" r="48"></circle></clipPath><linearGradient id="lw3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf6e3"></stop><stop offset="1" stop-color="#e3f0ea"></stop></linearGradient></defs><g clip-path="url(#lw3-clip)"><rect width="100" height="100" fill="url(#lw3-bg)"></rect><path d="M14 100 Q18 80 36 75 L64 75 Q82 80 86 100 Z" fill="#0e5a6d"></path><path d="M41 75 L50 86 L59 75 L64 80 L50 96 L36 80 Z" fill="#0a4453"></path><path d="M50 86 L50 100" stroke="#0a4453" stroke-width="2"></path><circle cx="50" cy="92" r="1.7" fill="#bfd9de"></circle><path d="M43 60 L57 60 L57 74 Q50 78 43 74 Z" fill="#dd9257"></path><ellipse cx="50" cy="72.5" rx="7" ry="3" fill="#d98a4e" opacity=".55"></ellipse><ellipse cx="24.5" cy="50" rx="4.6" ry="6.5" fill="#eda76f"></ellipse><ellipse cx="75.5" cy="50" rx="4.6" ry="6.5" fill="#eda76f"></ellipse><path d="M24.5 47 Q23.5 50 24.5 53" stroke="#cf8550" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M75.5 47 Q76.5 50 75.5 53" stroke="#cf8550" stroke-width="1.6" fill="none" stroke-linecap="round"></path><ellipse cx="50" cy="47" rx="25" ry="27" fill="#f0aa73"></ellipse><path class="lw-beard" d="M26 52 Q27 75 50 79 Q73 75 74 52 Q70 66 60 70 Q50 73 40 70 Q30 66 26 52 Z" fill="#2b211c"></path><ellipse class="lw-soulpatch" cx="50" cy="73.5" rx="4" ry="2.3" fill="#2b211c"></ellipse><path class="lw-moustache" d="M39 63.5 Q45 61 50 62.8 Q55 61 61 63.5 Q56 66.5 50 65.8 Q44 66.5 39 63.5 Z" fill="#2b211c"></path><path d="M41 66.5 Q50 70.5 59 66.5 Q50 68.4 41 66.5 Z" id="lw3-mouth" fill="#9c3d2e"></path><ellipse id="lw3-tongue" cx="50" cy="70.5" rx="5" ry="2" fill="#e2746b" opacity="0"></ellipse><path id="lw3-teeth" d="M43.5 66.8 Q50 69.6 56.5 66.8 L55.5 69.6 Q50 71.4 44.5 69.6 Z" fill="#ffffff" opacity="0"></path><path d="M24 47 Q21 14 48 12 Q75 13 76 45 Q74 29 61 24 Q43 17 32 27 Q26 33 24 47 Z" fill="#17130f"></path><path d="M34 24 Q46 17 62 22" stroke="#453a30" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"></path><path class="lw-brow lw-brow-l" d="M33 41.5 Q39 38.5 45.5 40.5" stroke="#241a14" stroke-width="3.4" fill="none" stroke-linecap="round"></path><path class="lw-brow lw-brow-r" d="M54.5 40.5 Q61 38.5 67 41.5" stroke="#241a14" stroke-width="3.4" fill="none" stroke-linecap="round"></path><ellipse class="lw-eye" cx="39.5" cy="48.5" rx="4.4" ry="3.3" fill="#ffffff"></ellipse><ellipse class="lw-eye" cx="60.5" cy="48.5" rx="4.4" ry="3.3" fill="#ffffff"></ellipse><g class="lw-pupils"><circle cx="39.5" cy="48.8" r="1.9" fill="#26313f"></circle><circle cx="60.5" cy="48.8" r="1.9" fill="#26313f"></circle></g><g fill="none" stroke="#26313f" stroke-width="2"><circle cx="39.5" cy="48.5" r="8.6"></circle><circle cx="60.5" cy="48.5" r="8.6"></circle><path d="M48.1 47.5 L51.9 47.5"></path><path d="M30.9 46 L24.8 44.5"></path><path d="M69.1 46 L75.2 44.5"></path></g><path d="M50 52 Q52 57.5 49.2 60" stroke="#cf8550" stroke-width="2.2" fill="none" stroke-linecap="round"></path><ellipse class="lw-cheek" cx="34" cy="59" rx="4.6" ry="2.8" fill="#e88ca0" opacity="0"></ellipse><ellipse class="lw-cheek" cx="66" cy="59" rx="4.6" ry="2.8" fill="#e88ca0" opacity="0"></ellipse></g></svg>';
-var MARKER_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 12 L54 19 L48 30 L36 24 Z" fill="#0e5a6d"></path><g transform="rotate(36 32 40)"><rect class="lw-pen-cap" x="28" y="2" width="9" height="9" rx="3" fill="#1e40af"></rect><rect class="lw-pen-body" x="28" y="10" width="9" height="24" rx="3" fill="#2563eb"></rect><path d="M28 34 L37 34 L32.5 46 Z" fill="#fde68a"></path><path d="M31 42 L34 42 L32.5 46.5 Z" fill="#111827"></path></g><ellipse cx="37" cy="30" rx="11" ry="7.5" fill="#f0aa73" transform="rotate(34 37 30)"></ellipse><path d="M30 24.5 Q37 20.5 44 25.5" stroke="#cf8550" stroke-width="2.4" fill="none" stroke-linecap="round"></path><path d="M31.5 27.5 Q38 31 45 27.8" stroke="#cf8550" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>';
-var PEN_COLORS = ['#2563eb', '#111827', '#dc2626', '#059669'];
-var PEN_CAPS = ['#1e40af', '#000000', '#991b1b', '#065f46'];
 var MOUTHS = {
   closed: 'M41 66.5 Q50 70.5 59 66.5 Q50 68.4 41 66.5 Z',
   flat: 'M43 68.5 Q50 69.6 57 68.5 Q50 70.6 43 68.5 Z',
@@ -32,35 +29,38 @@ var LW_NOTES_URL = 'https://ncert.nic.in/ncerts/l/kebo101.pdf';
 
 /* ---------------- diagrams ---------------- */
 function diaDiversity() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🌍 Diversity — bade numbers</div><div class="lw3-bignums"><div><b>8.7M</b><span>estimated species</span></div><div><b>1.7M</b><span>described so far</span></div></div><div class="lw3-bar"><i style="width:20%"></i></div><p>Sirf ~20% discover hue — baaki ab bhi unknown!</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🌍 Diversity — bade numbers</div><div class="lw3-bignums"><div><b>8.7M</b><span>estimated species</span></div><div><b>1.7M</b><span>described so far</span></div></div><div class="lw3-bar"><i style="width:20%"></i></div><div class="lw3-chips"><span>🌿 Plants</span><span>🐾 Animals</span><span>🍄 Fungi</span><span>🦠 Microbes</span></div><p>Sirf ~20% discover hue — baaki ab bhi unknown!</p></div>';
 }
 function diaGrowth() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🌱 Growth — andar ya bahar se?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>Intrinsic ✓</b><span>Living: andar se material banta hai</span></div><div class="lw3-vs-card no"><b>Extrinsic ✗</b><span>Pahaad · barf · crystal: bahar se jama</span></div></div><p>⚠️ Mule + worker honeybee sterile — phir bhi living!</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🌱 Growth — andar ya bahar se?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>Intrinsic ✓</b><span>Living: andar se material banta hai</span></div><div class="lw3-vs-card no"><b>Extrinsic ✗</b><span>Pahaad · barf · crystal: bahar se jama</span></div></div><div class="lw3-chips"><span>🌿 Plants: indeterminate</span><span>🐾 Animals: determinate</span></div><p>⚠️ Mule + worker honeybee sterile — phir bhi living!</p></div>';
 }
 function diaTrio() {
   var ic1 = '<svg viewBox="0 0 24 24" class="lw3-ic"><circle cx="12" cy="12" r="3.2" fill="#0d9488"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round"></path></svg>';
   var ic2 = '<svg viewBox="0 0 24 24" class="lw3-ic"><circle cx="12" cy="12" r="9" fill="none" stroke="#2563eb" stroke-width="2.2"></circle><circle cx="12" cy="12" r="3.4" fill="#2563eb"></circle></svg>';
   var ic3 = '<svg viewBox="0 0 24 24" class="lw3-ic"><path d="M2 12 Q12 3 22 12 Q12 21 2 12 Z" fill="none" stroke="#7c3aed" stroke-width="2.2"></path><circle cx="12" cy="12" r="3.4" fill="#7c3aed"></circle></svg>';
-  return '<div class="lw3-dia"><div class="lw3-dia-t">⭐ Defining Trio — bina exception</div><div class="lw3-trio"><div>' + ic1 + '<b>Metabolism</b><span>saari reactions</span></div><div>' + ic2 + '<b>Cellular Org.</b><span>ek ya zyada cells</span></div><div>' + ic3 + '<b>Consciousness</b><span>feel + respond</span></div></div><p>Growth &amp; reproduction = sirf characteristics</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">⭐ Defining Trio — bina exception</div><div class="lw3-trio"><div>' + ic1 + '<b>Metabolism</b><span>saari reactions</span></div><div>' + ic2 + '<b>Cellular Org.</b><span>ek ya zyada cells</span></div><div>' + ic3 + '<b>Consciousness</b><span>feel + respond</span></div></div><div class="lw3-dia-strip">✓ Teeno — bina exception, har living thing mein</div><p>Growth &amp; reproduction = sirf characteristics</p></div>';
 }
 function diaTaxonomy() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🧭 Taxonomy ke 4 steps</div><div class="lw3-flow"><span>1 · Characterisation</span><i>→</i><span>2 · Identification</span><i>→</i><span>3 · Classification</span><i>→</i><span>4 · Nomenclature</span></div><p>+ Systematics = taxonomy + <b>evolution</b></p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🧭 Taxonomy ke 4 steps</div><div class="lw3-flow"><span>1 · Characterisation</span><i>→</i><span>2 · Identification</span><i>→</i><span>3 · Classification</span><i>→</i><span>4 · Nomenclature</span></div><div class="lw3-chips"><span>👨‍🏫 Carolus Linnaeus — father of taxonomy</span></div><p>+ Systematics = taxonomy + <b>evolution</b></p></div>';
 }
 function diaHierarchy() {
   var rows = [['Kingdom', 100], ['Phylum / Division', 88], ['Class', 76], ['Order', 64], ['Family', 52], ['Genus', 40], ['Species', 28]];
   var h = '<div class="lw3-dia"><div class="lw3-dia-t">🪜 Hierarchy — upar bada, neeche precise</div><div class="lw3-ladder">';
   rows.forEach(function (r) { h += '<div class="lw3-rung" style="width:' + r[1] + '%">' + r[0] + '</div>'; });
-  h += '</div><p>↑ common characters kam &nbsp;·&nbsp; ↓ shared characters zyada</p></div>';
+  h += '</div><div class="lw3-chips"><span>Species = sabse chhoti category</span><span>Kingdom = sabse badi</span></div><p>↑ common characters kam &nbsp;·&nbsp; ↓ shared characters zyada</p></div>';
   return h;
 }
 function diaBinomial() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🏷️ Binomial naam ki anatomy</div><div class="lw3-bin"><span class="lw3-bin-g">Mangifera</span><span class="lw3-bin-s">indica</span></div><div class="lw3-bin-labels"><span>↑ Genus (Capital)</span><span>↑ species (chhota)</span></div><div class="lw3-chips"><span>Print: italics</span><span>Haath se: alag underline</span><span>ICBN · ICZN</span></div></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🏷️ Binomial naam ki anatomy</div><div class="lw3-bin"><span class="lw3-bin-g">Mangifera</span><span class="lw3-bin-s">indica</span></div><div class="lw3-bin-labels"><span>↑ Genus (Capital)</span><span>↑ species (chhota)</span></div><div class="lw3-chips"><span>Print: italics</span><span>Haath se: alag underline</span><span>ICBN · ICZN</span></div><div class="lw3-chips"><span>👤 Homo sapiens</span><span>🌱 Pisum sativum Linn.</span></div></div>';
 }
 function diaAids1() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🗂️ Do pehle aids — preserved ya living?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>🌿 Herbarium</b><span>Sookhi pressed sheets + label</span></div><div class="lw3-vs-card no" style="border-color:#059669"><b>🌴 Botanical Garden</b><span>Living plants, labelled</span></div></div><p>Examples: Kew (London) · Howrah (India)</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🗂️ Do pehle aids — preserved ya living?</div><div class="lw3-vs"><div class="lw3-vs-card ok"><b>🌿 Herbarium</b><span>Sookhi pressed sheets + label</span></div><div class="lw3-vs-card no" style="border-color:#059669"><b>🌴 Botanical Garden</b><span>Living plants, labelled</span></div></div><div class="lw3-chips"><span>🏛 Museum = preserved</span><span>🦁 Zoo = living</span></div><p>Examples: Kew (London) · Howrah (India)</p></div>';
 }
 function diaKey() {
-  return '<div class="lw3-dia"><div class="lw3-dia-t">🔑 Key — couplet → lead</div><div class="lw3-keyflow"><div class="lw3-kf-q">Character hai? Haan / Naa</div><i>↓</i><div class="lw3-kf-row"><span>Lead A ✓ accept</span><span>Lead B ✗ reject</span></div><i>↓</i><div class="lw3-kf-q ok">Sahi pehchan tak!</div></div><p>Har category ke liye alag key</p></div>';
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🔑 Key — couplet → lead</div><div class="lw3-keyflow"><div class="lw3-kf-q">Character hai? Haan / Naa</div><i>↓</i><div class="lw3-kf-row"><span>Lead A ✓ accept</span><span>Lead B ✗ reject</span></div><i>↓</i><div class="lw3-kf-q ok">Sahi pehchan tak!</div></div><div class="lw3-chips"><span>📖 Flora</span><span>📘 Manual</span><span>📗 Monograph</span><span>🗂 Catalogue</span></div><p>Har category ke liye alag key</p></div>';
+}
+function diaMetab() {
+  return '<div class="lw3-dia"><div class="lw3-dia-t">🎯 Key phrase — LIVING BODY</div><div class="lw3-vs"><div class="lw3-vs-card no"><b>🧪 Test-tube reactions</b><span>Living body ke <b>bahar</b> → metabolism NAHI</span></div><div class="lw3-vs-card ok"><b>🧍 Living body</b><span>Saari chemical reactions ka total = <b>Metabolism ✓</b></span></div></div><p>NCERT ki exact line yaad rakho — definition Q yahin se!</p></div>';
 }
 function diaRevision() {
   var items = ['Defining trio: Metabolism · Cell · Consciousness', 'Traps: growth extrinsic, reproduction sterile exceptions', 'Hierarchy mnemonic + golden rule', 'Binomial: Capital / small / italics / underline', 'Preserved: herbarium, museum · Living: garden, zoo'];
@@ -111,6 +111,7 @@ var LECTURE = {
         q: 'Metabolism can be defined as?',
         opts: ['A) Body ke bahar hone wali saari reactions', 'B) Sirf kuch khaas cells ki reactions', 'C) Living body ki saari reactions ka total', 'D) Cells ke bahar hone wali reactions'],
         why: '<b>Sahi jawab: C.</b> Key phrase hai <b>living body</b>. Test-tube reactions metabolism nahi hain kyunki wo living system ke andar nahi ho rahi. NCERT: “sum total of all chemical reactions occurring in living organisms”.' },
+      diagram2: { at: 0.55, html: diaMetab(), cap: 'Key phrase = LIVING BODY' },
       lines: ['**PYQ Poll 🗳️** — metabolism kya hai?', 'Options neeche hain — pehle socho!', 'Sahi jawab: **C — living body ki reactions**', 'Key word: **living body**', 'Test-tube reactions metabolism **nahi**', 'Elimination trick se options kato 🎯'],
       points: ['Sahi jawab **C**: sum total of all chemical reactions in living body','Key phrase: **living body** — test-tube/outside reactions galat','Definition Qs = NCERT exact wording','Elimination: outside-body options pehle kato, fir sirf-kuch-cells wale','Allen Ex-1 Q5 pattern — definition traps NEET favourite'] },
     { t: 'Rapid Revision + Exam Strategy', dur: DUR3[9], cues: [0, .098, .257, .378, .533, .656, .821],
@@ -193,23 +194,6 @@ function lineWordsHtml(line) {
   }
   return out;
 }
-function placeMarker(wordEl, lineIdx) {
-  var mk = $('lw3-marker'), screen = $('lw3-screen');
-  if (!mk || !screen || !wordEl) return;
-  var nextW = (S.words && S.wordShown < S.words.length) ? S.words[S.wordShown] : null;
-  mk.classList.toggle('lift', !nextW || nextW.line !== lineIdx);
-  var wr, sr;
-  try { wr = wordEl.getBoundingClientRect(); sr = screen.getBoundingClientRect(); } catch (e) { return; }
-  if (!wr.width && !sr.width) return;
-  mk.style.left = (wr.right - sr.left - 21) + 'px';
-  mk.style.top = (wr.bottom - sr.top - 34) + 'px';
-  var ci = ((lineIdx || 0) % 4 + 4) % 4;
-  var body = mk.querySelector('.lw-pen-body'), cap = mk.querySelector('.lw-pen-cap');
-  if (body) body.setAttribute('fill', PEN_COLORS[ci]);
-  if (cap) cap.setAttribute('fill', PEN_CAPS[ci]);
-  mk.classList.add('show');
-}
-function hideMarker() { var mk = $('lw3-marker'); if (mk) mk.classList.remove('show'); }
 
 /* ---------------- captions ---------------- */
 function splitSents(text) {
@@ -280,11 +264,12 @@ function applyFraction(f) {
   }
   var dia = $('lw3-diagram');
   if (dia) {
-    var showD = sc.diagram && f >= sc.diagram.at - 0.001;
+    var showD = false;
+    if (sc.diagram && f >= sc.diagram.at - 0.001) showD = true;
+    else if (sc.diagram2 && S.pollDone && f >= sc.diagram2.at - 0.001) showD = true;
     dia.hidden = !showD;
     dia.classList.toggle('show', !!showD);
   }
-  if (last) placeMarker(last.el, last.line); else hideMarker();
   renderCaptions(f);
   updateSegments(f);
   setTime(fmtT(f * sc.dur) + ' / ' + fmtT(sc.dur));
@@ -483,7 +468,9 @@ function buildScene(i, autoplay) {
     }
   }
   var dia = $('lw3-diagram');
-  if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : ''; dia.hidden = true; dia.classList.remove('show'); }
+  if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); }
+  var scrEl = $('lw3-screen');
+  if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
   var pollSlot = $('lw3-poll-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollHtml(sc) : '';
   if (sc.poll) wirePoll();
@@ -505,7 +492,6 @@ function buildScene(i, autoplay) {
   loadCaptionText(i);
   stopFaceLoop();
   setExpression(sc.poll ? 'thinking' : (i === 1 ? 'surprised' : 'neutral'));
-  hideMarker();
   updateChapters(); updateTopProgress(); updateSegments(0);
   setTime('0:00 / ' + fmtT(sc.dur));
   /* audio */
@@ -556,7 +542,6 @@ function renderLectures() {
           '<section class="lw3-screen" id="lw3-screen">' +
             '<div class="lw3-board" id="lw3-board"></div>' +
             '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' +
-            '<div class="lw3-marker" id="lw3-marker" aria-hidden="true">' + MARKER_SVG + '</div>' +
             '<div class="lw3-facewrap" id="lw3-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw3-facecircle">' + FACE_SVG + '</div><span class="lw3-facename">Marker Sir 🎓</span></div>' +
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
@@ -657,11 +642,18 @@ function wireControls() {
   if (tabNotes) tabNotes.onclick = function () { setTab(true); };
 }
 function toggleFs() {
-  try {
-    if (D.fullscreenElement) { D.exitFullscreen(); }
-    else { var el = $('lw3-screen'); if (el && el.requestFullscreen) el.requestFullscreen(); }
-  } catch (e) {}
+  var el = $('lw3-screen'); if (!el) return;
+  var fsEl = D.fullscreenElement || D.webkitFullscreenElement || null;
+  if (el.classList.contains('lw3-fsfake')) { el.classList.remove('lw3-fsfake'); return; }
+  if (fsEl) { try { (D.exitFullscreen || D.webkitExitFullscreen).call(D); } catch (e) {} return; }
+  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || null;
+  var fake = function () { el.classList.add('lw3-fsfake'); };
+  if (!req) { fake(); return; }
+  try { var pr = req.call(el); if (pr && typeof pr.catch === 'function') pr.catch(function () { fake(); }); }
+  catch (e) { fake(); }
 }
+D.addEventListener('fullscreenchange', function () { var el = $('lw3-screen'); if (el && D.fullscreenElement) el.classList.remove('lw3-fsfake'); });
+D.addEventListener('webkitfullscreenchange', function () { var el = $('lw3-screen'); if (el && D.webkitFullscreenElement) el.classList.remove('lw3-fsfake'); });
 D.addEventListener('keydown', function (e) {
   if (!$('lw3-wrap') || !S.lec) return;
   var tg = e.target, tag = tg && tg.tagName;
@@ -673,6 +665,7 @@ D.addEventListener('keydown', function (e) {
   else if (k === 'r' || k === 'R') { buildScene(S.idx, true); }
   else if (k === 'c' || k === 'C') { toggleCaptions(); }
   else if (k === 'f' || k === 'F') { toggleFs(); }
+  else if (k === 'Escape') { var fsx = $('lw3-screen'); if (fsx) fsx.classList.remove('lw3-fsfake'); }
 });
 
 /* ---------------- nav + tab wiring ---------------- */

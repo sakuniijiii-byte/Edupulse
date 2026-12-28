@@ -206,3 +206,27 @@
 @media(prefers-reduced-motion:reduce){.lw3-word,.lw3-line,.lw3-point,.lw3-diagram,.lw3-marker{transition:none}.lw3-marker svg,.lw-eye,.lw3-face-svg.expr-excited,.lw3-poll.ready{animation:none}.lw3-title:after{animation:none;width:calc(100% - 118px)}}
 .lw3-seg i{overflow:hidden}
 .lw3-seg em{display:block;height:100%;width:0;background:#2dd4bf;border-radius:99px;transition:width .2s linear}
+/* ===== v3.1 fixes: no overlap, fake-fs fallback, bigger diagrams ===== */
+.lw3-marker{display:none!important}
+.lw3-diagram{width:332px}
+.lw3-dia{padding:15px 16px}
+.lw3-dia-t{font-size:13px}
+.lw3-dia p{font-size:12.5px}
+.lw3-dia-strip{margin-top:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font:800 11.5px system-ui;border-radius:10px;padding:8px 10px;text-align:center;line-height:1.5}
+.lw3-screen.has-dia #lw3-lines{max-width:calc(100% - 372px)}
+.lw3-screen.lw3-fsfake{position:fixed!important;inset:0!important;z-index:9999;height:100dvh;border-radius:0;aspect-ratio:auto}
+@media(max-width:1024px){
+.lw3-screen{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;padding-bottom:108px}
+.lw3-board{position:relative;inset:auto;flex:none;min-height:300px;padding:22px 20px 10px}
+.lw3-diagram{position:relative;top:auto;right:auto;width:auto;max-width:none;margin:6px 14px 2px;flex:none}
+.lw3-caption{position:relative;left:auto;right:auto;bottom:auto;margin:10px 14px 0;flex:none}
+#lw3-lines{max-width:100%}
+.lw3-screen.has-dia #lw3-lines{max-width:100%}
+.lw3-screen.lw3-fsfake .lw3-board{flex:1 1 auto;min-height:0}
+}
+@media(max-width:640px){
+.lw3-board{min-height:280px;padding:18px 14px 8px}
+.lw3-diagram{margin:6px 10px 0}
+.lw3-caption{margin:10px 10px 0}
+}
+@media(prefers-reduced-motion:reduce){.lw3-screen.lw3-fsfake{transition:none}}
