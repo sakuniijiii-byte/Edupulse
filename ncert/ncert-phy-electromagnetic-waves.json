@@ -1,0 +1,4652 @@
+{
+ "schema": 1,
+ "id": "phy-electromagnetic-waves",
+ "book": "NCERT Physics Class XII",
+ "chapter": 8,
+ "title": "Electromagnetic Waves",
+ "sourcePdf": "ta20181001153836656412PhysicsNcertChapter8.pdf",
+ "pageOffset": 268,
+ "legend": {
+  "note": "Plain-text extraction; no highlights. See NCERT-EXTRACTION.md."
+ },
+ "counts": {
+  "pages": 19,
+  "sections": 19,
+  "sentences": 610,
+  "highlightedSentences": 0,
+  "exercises": 15
+ },
+ "sections": [
+  {
+   "id": "8.1",
+   "title": "INTRODUCTION",
+   "level": 2,
+   "page": 269
+  },
+  {
+   "id": "8.2",
+   "title": "DISPLACEMENT CURRENT",
+   "level": 2,
+   "page": 270
+  },
+  {
+   "id": "8.3",
+   "title": "ELECTROMAGNETIC WAVES",
+   "level": 2,
+   "page": 274
+  },
+  {
+   "id": "8.3.1",
+   "title": "Sources of electromagnetic waves",
+   "level": 3,
+   "page": 274
+  },
+  {
+   "id": "8.3.2",
+   "title": "Nature of electromagnetic waves",
+   "level": 3,
+   "page": 275
+  },
+  {
+   "id": "2.9",
+   "title": "V m",
+   "level": 2,
+   "page": 280
+  },
+  {
+   "id": "8.4",
+   "title": "ELECTROMAGNETIC SPECTRUM",
+   "level": 2,
+   "page": 280
+  },
+  {
+   "id": "8.4.1",
+   "title": "Radio waves",
+   "level": 3,
+   "page": 281
+  },
+  {
+   "id": "8.4.2",
+   "title": "Microwaves",
+   "level": 3,
+   "page": 281
+  },
+  {
+   "id": "8.4.3",
+   "title": "Infrared waves",
+   "level": 3,
+   "page": 282
+  },
+  {
+   "id": "8.4.4",
+   "title": "Visible rays",
+   "level": 3,
+   "page": 282
+  },
+  {
+   "id": "8.4.5",
+   "title": "Ultraviolet rays",
+   "level": 3,
+   "page": 282
+  },
+  {
+   "id": "8.4.6",
+   "title": "X-rays",
+   "level": 3,
+   "page": 283
+  },
+  {
+   "id": "8.4.7",
+   "title": "Gamma rays",
+   "level": 3,
+   "page": 283
+  },
+  {
+   "id": "3",
+   "title": "Electromagnetic waves with wavelength of the order of a few metres were",
+   "level": 1,
+   "page": 284
+  },
+  {
+   "id": "7",
+   "title": "The spectrum of electromagnetic waves stretches, in principle, over an",
+   "level": 1,
+   "page": 284
+  },
+  {
+   "id": "1",
+   "title": "The basic difference between various types of electromagnetic waves",
+   "level": 1,
+   "page": 285
+  },
+  {
+   "id": "4",
+   "title": "Infrared waves, with frequencies lower than those of visible light,",
+   "level": 1,
+   "page": 285
+  },
+  {
+   "id": "5",
+   "title": "The centre of sensitivity of our eyes coincides with the centre of the",
+   "level": 1,
+   "page": 285
+  }
+ ],
+ "pages": [
+  {
+   "pg": 269,
+   "pdf": 1,
+   "blocks": [
+    {
+     "type": "text",
+     "section": null,
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p269-0-0",
+       "text": "Chapter Eight",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Electromagnetic"
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Waves"
+    },
+    {
+     "type": "heading",
+     "section": "8.1",
+     "text": "INTRODUCTION"
+    },
+    {
+     "type": "text",
+     "section": "8.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p269-4-0",
+       "text": "In Chapter 4, we learnt that an electric current produces magnetic field and that two current-carrying wires exert a magnetic force on each other.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-1",
+       "text": "Further, in Chapter 6, we have seen that a magnetic field changing with time gives rise to an electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-2",
+       "text": "Is the converse also true?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-3",
+       "text": "Does an electric field changing with time give rise to a magnetic field?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-4",
+       "text": "James Clerk Maxwell (1831-1879), argued that this was indeed the case – not only an electric current but also a time-varying electric field generates magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-5",
+       "text": "While applying the Ampere’s circuital law to find magnetic field at a point outside a capacitor connected to a time-varying current, Maxwell noticed an inconsistency in the Ampere’s circuital law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-6",
+       "text": "He suggested the existence of an additional current, called by him, the displacement current to remove this inconsistency.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-7",
+       "text": "Maxwell formulated a set of equations involving electric and magnetic fields, and their sources, the charge and current densities.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-8",
+       "text": "These equations are known as Maxwell’s equations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-9",
+       "text": "Together with the Lorentz force formula (Chapter 4), they mathematically express all the basic laws of electromagnetism.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-10",
+       "text": "The most important prediction to emerge from Maxwell’s equations is the existence of electromagnetic waves, which are (coupled) time- varying electric and magnetic fields that propagate in space.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p269-4-11",
+       "text": "The speed of the waves, according to these equations, turned out to be very close to",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 270,
+   "pdf": 2,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p270-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "8.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p270-1-0",
+       "text": "the speed of light( 3 ×108 m/s), obtained from optical measurements.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-1",
+       "text": "This led to the remarkable conclusion that light is an electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-2",
+       "text": "Maxwell’s work thus unified the domain of electricity, magnetism and light.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-3",
+       "text": "Hertz, in 1885, experimentally demonstrated the existence of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-4",
+       "text": "Its technological use by Marconi and others led in due course to the revolution in communication that we are witnessing today.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-5",
+       "text": "In this chapter, we first discuss the need for displacement current and its consequences.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-6",
+       "text": "Then we present a descriptive account of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-7",
+       "text": "The broad spectrum of electromagnetic waves, stretching from γ rays (wavelength ~10–12 m) to long radio waves (wavelength ~106 m) is described.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-1-8",
+       "text": "How the electromagnetic waves are sent and received for communication is discussed in Chapter 15.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "DISPLACEMENT CURRENT"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p270-3-0",
+       "text": "We have seen in Chapter 4 that an electrical current produces a magnetic field around it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-1",
+       "text": "Maxwell showed that for logical consistency, a changing electric field must also produce a magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-2",
+       "text": "This effect is of great importance because it explains the existence of radio waves, gamma rays and visible light, as well as all other forms of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-3",
+       "text": "To see how a changing electric field gives rise to a magnetic field, let us consider the process of charging of a capacitor and apply Ampere’s circuital law given by (Chapter 4) “B.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-4",
+       "text": "dl = μ0 i (t) (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-5",
+       "text": "1) to find magnetic field at a point outside the capacitor.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-6",
+       "text": "Figure 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-7",
+       "text": "1(a) shows a parallel plate capacitor C which is a part of circuit through which a time-dependent current i (t) flows .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-8",
+       "text": "Let us find the magnetic field at a point such as P, in a region outside the parallel plate capacitor.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-9",
+       "text": "For this, we consider a plane circular loop of radius r whose plane is perpendicular to the direction of the current-carrying wire, and which is centred symmetrically with respect to the wire [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-10",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-11",
+       "text": "1(a)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-12",
+       "text": "From symmetry, the magnetic field is directed along the circumference of the circular loop and is the same in magnitude at all points on the loop so that if B is the magnitude of the field, the left side of Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-13",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-14",
+       "text": "1) is B (2π r).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-15",
+       "text": "So we have B (2πr) = μ0i (t) (8 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-3-16",
+       "text": "2)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "James Clerk Maxwell (1831–1879)"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p270-5-0",
+       "text": "James Clerk Maxwell (1831 – 1879) Born in Edinburgh, Scotland, was among the greatest physicists of the nineteenth century.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-5-1",
+       "text": "He derived the thermal velocity distribution of molecules in a gas and was among the first to obtain reliable estimates of molecular parameters from measurable quantities like viscosity, etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-5-2",
+       "text": "Maxwell’s greatest acheivement was the unification of the laws of electricity and magnetism (discovered by Coulomb, Oersted, Ampere and Faraday) into a consistent set of equations now called Maxwell’s equations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-5-3",
+       "text": "From these he arrived at the most important conclusion that light is an electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p270-5-4",
+       "text": "Interestingly, Maxwell did not agree with the idea (strongly suggested by the Faraday’s laws of electrolysis) that electricity was particulate in nature.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 271,
+   "pdf": 3,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p271-0-0",
+       "text": "Electromagnetic Waves 271 Now, consider a different surface, which has the same boundary.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-1",
+       "text": "This is a pot like surface [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-2",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-3",
+       "text": "1(b)] which nowhere touches the current, but has its bottom between the capacitor plates; its mouth is the circular loop mentioned above.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-4",
+       "text": "Another such surface is shaped like a tiffin box (without the lid) [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-5",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-6",
+       "text": "1(c)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-7",
+       "text": "On applying Ampere’s circuital law to such surfaces with the same perimeter, we find that the left hand side of Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-8",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-9",
+       "text": "1) has not changed but the right hand side is zero and not μ0i, since no current passes through the surface of Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-10",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-11",
+       "text": "1(b) and (c).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-12",
+       "text": "So we have a contradiction; calculated one way, there is a magnetic field at a point P; calculated another way, the magnetic field at P is zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-13",
+       "text": "Since the contradiction arises from our use of Ampere’s circuital law, this law must be missing something.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-14",
+       "text": "The missing term must be such that one gets the same magnetic field at point P, no matter what surface is used.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-15",
+       "text": "We can actually guess the missing term by looking carefully at Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-16",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-17",
+       "text": "1(c).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-18",
+       "text": "Is there anything passing through the surface S between the plates of the capacitor?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-19",
+       "text": "Yes, of course, the electric field!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-20",
+       "text": "If the plates of the capacitor have an area A, and a total charge Q, the magnitude of the electric field E between the plates is (Q/A)/ε0 (see Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-21",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-22",
+       "text": "41).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-23",
+       "text": "The field is perpendicular to the surface S of Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-24",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-25",
+       "text": "1(c).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-26",
+       "text": "It has the same magnitude over the area A of the capacitor plates, and vanishes outside it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-27",
+       "text": "So what is the electric flux ΦE through the surface S ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-28",
+       "text": "Using Gauss’s law, it is E 00 1==QQAAAΦ ε ε=E (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-29",
+       "text": "3) Now if the charge Q on the capacitor plates changes with time, there is a current i = (dQ/dt), so that using Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-30",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-0-31",
+       "text": "3), we have 00 d d1d dd d",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "E Qq"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p271-2-0",
+       "text": "tt t Φ εε ⎛⎞==⎜⎟⎝⎠ This implies that for consistency, 0 d d E t Φε ⎛⎞⎜⎟⎝⎠ = i (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-1",
+       "text": "4) This is the missing term in Ampere’s circuital law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-2",
+       "text": "If we generalise this law by adding to the total current carried by conductors through the surface, another term which is ε0 times the rate of change of electric flux through the same surface, the total has the same value of current i for all surfaces.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-3",
+       "text": "If this is done, there is no contradiction in the value of B obtained anywhere using the generalised Ampere’s law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-4",
+       "text": "B at the point P is non-zero no matter which surface is used for calculating it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-5",
+       "text": "B at a point P outside the plates [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-6",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-7",
+       "text": "1(a)] is the same as at a point M just inside, as it should be.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-8",
+       "text": "The current carried by conductors due to flow of charges is called conduction current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-9",
+       "text": "The current, given by Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-10",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-11",
+       "text": "4), is a new term, and is due to changing electric field (or electric displacement, an old term still used sometimes).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-12",
+       "text": "It is, therefore, called displacement current or Maxwell’s displacement current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-13",
+       "text": "Figure 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-14",
+       "text": "2 shows the electric and magnetic fields inside the parallel plate capacitor discussed above.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-15",
+       "text": "The generalisation made by Maxwell then is the following.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-2-16",
+       "text": "The source of a magnetic field is not just the conduction electric current due to flowing",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "Figure 8.1 A"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p271-4-0",
+       "text": "parallel plate capacitor C, as part of a circuit through which a time dependent current i (t) flows, (a) a loop of radius r, to determine magnetic field at a point P on the loop; (b) a pot-shaped surface passing through the interior between the capacitor plates with the loop shown in (a) as its rim; (c) a tiffin- shaped surface with the circular loop as its rim and a flat circular bottom S between the capacitor plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p271-4-1",
+       "text": "The arrows show uniform electric field between the capacitor plates.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 272,
+   "pdf": 4,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p272-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p272-1-0",
+       "text": "charges, but also the time rate of change of electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-1",
+       "text": "More precisely, the total current i is the sum of the conduction current denoted by ic, and the displacement current denoted by id (= ε0 (dΦE/ dt)).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-2",
+       "text": "So we have 0 d d E edcii i i t Φε=+=+ (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-3",
+       "text": "5) In explicit terms, this means that outside the capacitor plates, we have only conduction current ic = i, and no displacement current, i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-4",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-5",
+       "text": ", id = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-6",
+       "text": "On the other hand, inside the capacitor, there is no conduction current, i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-7",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-8",
+       "text": ", ic = 0, and there is only displacement current, so that id = i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-9",
+       "text": "The generalised (and correct) Ampere’s circuital law has the same form as Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-10",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-11",
+       "text": "1), with one difference: “the total current passing through any surface of which the closed loop is the perimeter” is the sum of the conduction current and the displacement current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-12",
+       "text": "The generalised law is 000 dd= d E ci t Φμμε+∫ Bliv (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-13",
+       "text": "6) and is known as Ampere-Maxwell law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-14",
+       "text": "In all respects, the displacement current has the same physical effects as the conduction current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-15",
+       "text": "In some cases, for example, steady electric fields in a conducting wire, the displacement current may be zero since the electric field E does not change with time.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-16",
+       "text": "In other cases, for example, the charging capacitor above, both conduction and displacement currents may be present in different regions of space.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-17",
+       "text": "In most of the cases, they both may be present in the same region of space, as there exist no perfectly conducting or perfectly insulating medium.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-18",
+       "text": "Most interestingly, there may be large regions of space where there is no conduction current, but there is only a displacement current due to time-varying electric fields.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-19",
+       "text": "In such a region, we expect a magnetic field, though there is no (conduction) current source nearby!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-20",
+       "text": "The prediction of such a displacement current can be verified experimentally.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-21",
+       "text": "For example, a magnetic field (say at point M) between the plates of the capacitor in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-22",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-23",
+       "text": "2(a) can be measured and is seen to be the same as that just outside (at P).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-24",
+       "text": "The displacement current has (literally) far reaching consequences.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-25",
+       "text": "One thing we immediately notice is that the laws of electricity and magnetism are now more symmetrical*.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-26",
+       "text": "Faraday’s law of induction states that there is an induced emf equal to the rate of change of magnetic flux.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-27",
+       "text": "Now, since the emf between two points 1 and 2 is the work done per unit charge in taking it from 1 to 2, the existence of an emf implies the existence of an electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-28",
+       "text": "So, we can rephrase Faraday’s law of electromagnetic induction by saying that a magnetic field, changing with time, gives rise to an electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-29",
+       "text": "Then, the fact that an electric field changing with time gives rise to a magnetic field, is the symmetrical counterpart, and is FIGURE 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-30",
+       "text": "2 (a) The electric and magnetic fields E and B between the capacitor plates, at the point M.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-31",
+       "text": "(b) A cross sectional view of Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-32",
+       "text": "(a).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p272-1-33",
+       "text": "* They are still not perfectly symmetrical; there are no known sources of magnetic field (magnetic monopoles) analogous to electric charges which are sources of electric field.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 273,
+   "pdf": 5,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p273-0-0",
+       "text": "Electromagnetic Waves 273",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "Example 8.1"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p273-2-0",
+       "text": "a consequence of the displacement current being a source of a magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-2-1",
+       "text": "Thus, time- dependent electric and magnetic fields give rise to each other!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-2-2",
+       "text": "Faraday’s law of electromagnetic induction and Ampere-Maxwell law give a quantitative expression of this statement, with the current being the total current, as in Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-2-3",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-2-4",
+       "text": "5).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-2-5",
+       "text": "One very important consequence of this symmetry is the existence of electromagnetic waves, which we discuss qualitatively in the next section.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "Maxwell’S Equations"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p273-4-0",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-1",
+       "text": "0d=/Q ε∫ EAiv (Gauss’s Law for electricity) 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-2",
+       "text": "d=0∫ BAiv (Gauss’s Law for magnetism) 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-3",
+       "text": "B–dd= dt Φ ∫ Eliv (Faraday’s Law) 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-4",
+       "text": "000 dd= d E ci t Φμμε+∫ Bliv (Ampere – Maxwell Law) Example 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-5",
+       "text": "1 A parallel plate capacitor with circular plates of radius 1 m has a capacitance of 1 nF.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-6",
+       "text": "At t = 0, it is connected for charging in series with a resistor R = 1 M Ω across a 2V battery (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-7",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-8",
+       "text": "3).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-9",
+       "text": "Calculate the magnetic field at a point P, halfway between the centre and the periphery of the plates, after t = 10–3 s.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-4-10",
+       "text": "(The charge on the capacitor at time t is q (t) = CV [1 – exp (–t/τ )], where the time constant τ is equal to CR.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.2",
+     "text": "Figure 8.3"
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p273-6-0",
+       "text": "Solution The time constant of the CR circuit is τ = CR = 10–3 s.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-6-1",
+       "text": "Then, we have q(t) = CV [1 – exp (–t/τ)] = 2 × 10–9 [1– exp (–t/10–3)] The electric field in between the plates at time t is ( ) 00 qt qE Aε ε==π ; A = π (1)2 m2 = area of the plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-6-2",
+       "text": "Consider now a circular loop of radius (1/2) m parallel to the plates passing through P.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p273-6-3",
+       "text": "The magnetic field B at all points on the loop is",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 274,
+   "pdf": 6,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p274-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "8.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p274-1-0",
+       "text": "along the loop and of the same value.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-1-1",
+       "text": "The flux ΦE through this loop is ΦE = E × area of the loop = 2 0 1 244 EqE ε π⎛⎞×π× = =⎜⎟⎝⎠ The displacement current 0 d d E di t Φε= ( ) –61d 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-1-2",
+       "text": "5 10 exp –14d q t==× at t = 10–3s.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-1-3",
+       "text": "Now, applying Ampere-Maxwell law to the loop, we get ()()00 1202 cd dBiiiμμ⎛⎞×π× = + = +⎜⎟⎝⎠ = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-1-4",
+       "text": "5×10–6 μ0exp(–1) or, B = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-1-5",
+       "text": "74 × 10–13 T",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3",
+     "text": "ELECTROMAGNETIC WAVES"
+    },
+    {
+     "type": "heading",
+     "section": "8.3.1",
+     "text": "Sources of electromagnetic waves"
+    },
+    {
+     "type": "text",
+     "section": "8.3.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p274-4-0",
+       "text": "How are electromagnetic waves produced?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-1",
+       "text": "Neither stationary charges nor charges in uniform motion (steady currents) can be sources of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-2",
+       "text": "The former produces only electrostatic fields, while the latter produces magnetic fields that, however, do not vary with time.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-3",
+       "text": "It is an important result of Maxwell’s theory that accelerated charges radiate electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-4",
+       "text": "The proof of this basic result is beyond the scope of this book, but we can accept it on the basis of rough, qualitative reasoning.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-5",
+       "text": "Consider a charge oscillating with some frequency.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-6",
+       "text": "(An oscillating charge is an example of accelerating charge.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-7",
+       "text": ") This produces an oscillating electric field in space, which produces an oscillating magnetic field, which in turn, is a source of oscillating electric field, and so on.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-8",
+       "text": "The oscillating electric and magnetic fields thus regenerate each other, so to speak, as the wave propagates through the space.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-9",
+       "text": "The frequency of the electromagnetic wave naturally equals the frequency of oscillation of the charge.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-10",
+       "text": "The energy associated with the propagating wave comes at the expense of the energy of the source – the accelerated charge.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-11",
+       "text": "From the preceding discussion, it might appear easy to test the prediction that light is an electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-12",
+       "text": "We might think that all we needed to do was to set up an ac circuit in which the current oscillate at the frequency of visible light, say, yellow light.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-13",
+       "text": "But, alas, that is not possible.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-14",
+       "text": "The frequency of yellow light is about 6 × 1014 Hz, while the frequency that we get even with modern electronic circuits is hardly about 1011 Hz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-15",
+       "text": "This is why the experimental demonstration of electromagnetic wave had to come in the low frequency region (the radio wave region), as in the Hertz’s experiment (1887).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-16",
+       "text": "Hertz’s successful experimental test of Maxwell’s theory created a sensation and sparked off other important works in this field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-17",
+       "text": "Two important achievements in this connection deserve mention.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p274-4-18",
+       "text": "Seven years after Hertz, Jagdish Chandra Bose, working at Calcutta (now Kolkata), E",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.1",
+     "text": "Xample"
+    },
+    {
+     "type": "text",
+     "section": "8.3.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p274-6-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 275,
+   "pdf": 7,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p275-0-0",
+       "text": "Electromagnetic Waves 275 succeeded in producing and observing electromagnetic waves of much shorter wavelength (25 mm to 5 mm).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-0-1",
+       "text": "His experiment, like that of Hertz’s, was confined to the laboratory.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-0-2",
+       "text": "At around the same time, Guglielmo Marconi in Italy followed Hertz’s work and succeeded in transmitting electromagnetic waves over distances of many kilometres.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-0-3",
+       "text": "Marconi’s experiment marks the beginning of the field of communication using electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Nature of electromagnetic waves"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p275-2-0",
+       "text": "It can be shown from Maxwell’s equations that electric and magnetic fields in an electromagnetic wave are perpendicular to each other, and to the direction of propagation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-1",
+       "text": "It appears reasonable, say from our discussion of the displacement current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-2",
+       "text": "Consider Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-3",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-4",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-5",
+       "text": "The electric field inside the plates of the capacitor is directed perpendicular to the plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-6",
+       "text": "The magnetic field this gives rise to via the displacement current is along the perimeter of a circle parallel to the capacitor plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-7",
+       "text": "So B and E are perpendicular in this case.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-8",
+       "text": "This is a general feature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-9",
+       "text": "In Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-10",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-11",
+       "text": "4, we show a typical example of a plane electromagnetic wave propagating along the z direction (the fields are shown as a function of the z coordinate, at a given time t).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-12",
+       "text": "The electric field Ex is along the x-axis, and varies sinusoidally with z, at a given time.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-13",
+       "text": "The magnetic field By is along the y-axis, and again varies sinusoidally with z.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-14",
+       "text": "The electric and magnetic fields Ex and By are perpendicular to each other, and to the direction z of propagation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-15",
+       "text": "We can write Ex and By as follows: Ex= E0 sin (kz–ωt) [8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-16",
+       "text": "7(a)] By= B0 sin (kz–ωt) [8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-17",
+       "text": "7(b)] Here k is related to the wave length λ of the wave by the usual equation 2k λ π= (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-18",
+       "text": "8) and ω is the angular frequency.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-19",
+       "text": "k is the magnitude of the wave vector (or propagation vector) k and its direction describes the direction of propagation of the wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-20",
+       "text": "The speed of propagation of the wave is (ω/k ).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-21",
+       "text": "Using Eqs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-22",
+       "text": "[8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-23",
+       "text": "7(a) and (b)] for Ex and By and Maxwell’s equations, one finds that Heinrich Rudolf Hertz (1857 – 1894) German physicist who was the first to broadcast and receive radio waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-24",
+       "text": "He produced electro- magnetic waves, sent them through space, and measured their wave- length and speed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-25",
+       "text": "He showed that the nature of their vibration, reflection and refraction was the same as that of light and heat waves, establishing their identity for the first time.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-2-26",
+       "text": "He also pioneered research on discharge of electricity through gases, and discovered the photoelectric effect.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Heinrich Rudolf Hertz (1857–1894)"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p275-4-0",
+       "text": "FIGURE 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p275-4-1",
+       "text": "4 A linearly polarised electromagnetic wave, propagating in the z-direction with the oscillating electric field E along the x-direction and the oscillating magnetic field B along the y-direction.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 276,
+   "pdf": 8,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p276-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p276-1-0",
+       "text": "ω = ck, where, c = 1/ 00μ ε [8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-1",
+       "text": "9(a)] The relation ω = ck is the standard one for waves (see for example, Section 15.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-2",
+       "text": "4 of class XI Physics textbook).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-3",
+       "text": "This relation is often written in terms of frequency, ν (=ω/2π) and wavelength, λ (=2π/k) as 22 c πν λ ⎛⎞π=⎜⎟⎝⎠ or νλ = c [8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-4",
+       "text": "9(b)] It is also seen from Maxwell’s equations that the magnitude of the electric and the magnetic fields in an electromagnetic wave are related as B0 = (E0/c) (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-5",
+       "text": "10) We here make remarks on some features of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-6",
+       "text": "They are self-sustaining oscillations of electric and magnetic fields in free space, or vacuum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-7",
+       "text": "They differ from all the other waves we have studied so far, in respect that no material medium is involved in the vibrations of the electric and magnetic fields.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-8",
+       "text": "Sound waves in air are longitudinal waves of compression and rarefaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-9",
+       "text": "Transverse waves on the surface of water consist of water moving up and down as the wave spreads horizontally and radially onwards.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-10",
+       "text": "Transverse elastic (sound) waves can also propagate in a solid, which is rigid and that resists shear.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-11",
+       "text": "Scientists in the nineteenth century were so much used to this mechanical picture that they thought that there must be some medium pervading all space and all matter, which responds to electric and magnetic fields just as any elastic medium does.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-12",
+       "text": "They called this medium ether.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-13",
+       "text": "They were so convinced of the reality of this medium, that there is even a novel called The Poison Belt by Sir Arthur Conan Doyle (the creator of the famous detective Sherlock Holmes) where the solar system is supposed to pass through a poisonous region of ether!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-14",
+       "text": "We now accept that no such physical medium is needed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-15",
+       "text": "The famous experiment of Michelson and Morley in 1887 demolished conclusively the hypothesis of ether.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-16",
+       "text": "Electric and magnetic fields, oscillating in space and time, can sustain each other in vacuum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-17",
+       "text": "But what if a material medium is actually there?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-18",
+       "text": "We know that light, an electromagnetic wave, does propagate through glass, for example.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-19",
+       "text": "We have seen earlier that the total electric and magnetic fields inside a medium are described in terms of a permittivity ε and a magnetic permeability μ (these describe the factors by which the total fields differ from the external fields).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-20",
+       "text": "These replace ε0 and μ0 in the description to electric and magnetic fields in Maxwell’s equations with the result that in a material medium of permittivity ε and magnetic permeability μ, the velocity of light becomes, 1v με = (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-21",
+       "text": "11) Thus, the velocity of light depends on electric and magnetic properties of the medium.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-22",
+       "text": "We shall see in the next chapter that the refractive index of one medium with respect to the other is equal to the ratio of velocities of light in the two media.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-23",
+       "text": "The velocity of electromagnetic waves in free space or vacuum is an important fundamental constant.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-24",
+       "text": "It has been shown by experiments on electromagnetic waves of different wavelengths that this velocity is the Simulate propagation of electromagnetic waves (i) http://www.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-25",
+       "text": "amanogawa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-26",
+       "text": "com/waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-27",
+       "text": "html (ii) http://www.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-28",
+       "text": "phys.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-29",
+       "text": "hawaii.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-30",
+       "text": "edu/~teb/java/ntnujava/emWave/emWave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p276-1-31",
+       "text": "html",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 277,
+   "pdf": 9,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p277-0-0",
+       "text": "Electromagnetic Waves 277 same (independent of wavelength) to within a few metres per second, out of a value of 3×108 m/s.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-1",
+       "text": "The constancy of the velocity of em waves in vacuum is so strongly supported by experiments and the actual value is so well known now that this is used to define a standard of length.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-2",
+       "text": "Namely, the metre is now defined as the distance travelled by light in vacuum in a time (1/c) seconds = (2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-3",
+       "text": "99792458 × 108)–1 seconds.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-4",
+       "text": "This has come about for the following reason.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-5",
+       "text": "The basic unit of time can be defined very accurately in terms of some atomic frequency, i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-6",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-7",
+       "text": ", frequency of light emitted by an atom in a particular process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-8",
+       "text": "The basic unit of length is harder to define as accurately in a direct way.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-9",
+       "text": "Earlier measurement of c using earlier units of length (metre rods, etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-10",
+       "text": ") converged to a value of about 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-11",
+       "text": "9979246 × 108 m/s.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-12",
+       "text": "Since c is such a strongly fixed number, unit of length can be defined in terms of c and the unit of time!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-13",
+       "text": "Hertz not only showed the existence of electromagnetic waves, but also demonstrated that the waves, which had wavelength ten million times that of the light waves, could be diffracted, refracted and polarised.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-14",
+       "text": "Thus, he conclusively established the wave nature of the radiation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-15",
+       "text": "Further, he produced stationary electromagnetic waves and determined their wavelength by measuring the distance between two successive nodes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-16",
+       "text": "Since the frequency of the wave was known (being equal to the frequency of the oscillator), he obtained the speed of the wave using the formula v = νλ and found that the waves travelled with the same speed as the speed of light.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-17",
+       "text": "The fact that electromagnetic waves are polarised can be easily seen in the response of a portable AM radio to a broadcasting station.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-18",
+       "text": "If an AM radio has a telescopic antenna, it responds to the electric part of the signal.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-19",
+       "text": "When the antenna is turned horizontal, the signal will be greatly diminished.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-20",
+       "text": "Some portable radios have horizontal antenna (usually inside the case of radio), which are sensitive to the magnetic component of the electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-21",
+       "text": "Such a radio must remain horizontal in order to receive the signal.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-22",
+       "text": "In such cases, response also depends on the orientation of the radio with respect to the station.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-23",
+       "text": "Do electromagnetic waves carry energy and momentum like other waves?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-24",
+       "text": "Yes, they do.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-25",
+       "text": "We have seen in chapter 2 that in a region of free space with electric field E, there is an energy density (ε0E2/2).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-26",
+       "text": "Similarly, as seen in Chapter 6, associated with a magnetic field B is a magnetic energy density (B2/2μ0).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-27",
+       "text": "As electromagnetic wave contains both electric and magnetic fields, there is a non-zero energy density associated with it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-28",
+       "text": "Now consider a plane perpendicular to the direction of propagation of the electromagnetic wave (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-29",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-30",
+       "text": "4).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-31",
+       "text": "If there are, on this plane, electric charges, they will be set and sustained in motion by the electric and magnetic fields of the electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-32",
+       "text": "The charges thus acquire energy and momentum from the waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-33",
+       "text": "This just illustrates the fact that an electromagnetic wave (like other waves) carries energy and momentum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-34",
+       "text": "Since it carries momentum, an electromagnetic wave also exerts pressure, called radiation pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-35",
+       "text": "If the total energy transferred to a surface in time t is U, it can be shown that the magnitude of the total momentum delivered to this surface (for complete absorption) is, Up c= (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p277-0-36",
+       "text": "12)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 278,
+   "pdf": 10,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p278-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "278  E"
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Xample"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p278-3-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-3-1",
+       "text": "3 E",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Xample"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p278-5-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-1",
+       "text": "2 When the sun shines on your hand, you feel the energy being absorbed from the electromagnetic waves (your hands get warm).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-2",
+       "text": "Electromagnetic waves also transfer momentum to your hand but because c is very large, the amount of momentum transferred is extremely small and you do not feel the pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-3",
+       "text": "In 1903, the American scientists Nicols and Hull succeeded in measuring radiation pressure of visible light and verified Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-4",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-5",
+       "text": "12).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-6",
+       "text": "It was found to be of the order of 7 × 10–6 N/m2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-7",
+       "text": "Thus, on a surface of area 10 cm2, the force due to radiation is only about 7 × 10–9 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-8",
+       "text": "The great technological importance of electromagnetic waves stems from their capability to carry energy from one place to another.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-9",
+       "text": "The radio and TV signals from broadcasting stations carry energy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-10",
+       "text": "Light carries energy from the sun to the earth, thus making life possible on the earth.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-11",
+       "text": "Example 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-12",
+       "text": "2 A plane electromagnetic wave of frequency 25 MHz travels in free space along the x-direction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-13",
+       "text": "At a particular point in space and time, E = 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-14",
+       "text": "3 ˆj V/m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-15",
+       "text": "What is B at this point?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-16",
+       "text": "Solution Using Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-17",
+       "text": "(8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-18",
+       "text": "10), the magnitude of B is –8 8 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-19",
+       "text": "3 V/m 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-20",
+       "text": "1 10 T310m/s EB c= ==×× To find the direction, we note that E is along y-direction and the wave propagates along x-axis.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-21",
+       "text": "Therefore, B should be in a direction perpendicular to both x- and y-axes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-22",
+       "text": "Using vector algebra, E × B should be along x-direction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-23",
+       "text": "Since, (+ ˆj) × (+ ˆk ) = ˆi , B is along the z-direction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-24",
+       "text": "Thus, B = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-25",
+       "text": "1 × 10–8 ˆk T Example 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-26",
+       "text": "3 The magnetic field in a plane electromagnetic wave is given by By = 2 × 10–7 sin (0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-27",
+       "text": "5×103x+1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-28",
+       "text": "5×1011t) T.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-29",
+       "text": "(a) What is the wavelength and frequency of the wave?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-30",
+       "text": "(b) Write an expression for the electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-31",
+       "text": "Solution (a) Comparing the given equation with By = B0 sin 2 xt Tπ λ ⎡⎤⎛⎞+⎜⎟⎢⎥⎝⎠⎣⎦ We get, 3 2 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-32",
+       "text": "5 10 πλ = × m = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-33",
+       "text": "26 cm, and () 111 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-34",
+       "text": "5 10 /2 23.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-35",
+       "text": "9 GHzT ν== × π= (b) E0 = B0c = 2×10–7 T × 3 × 108 m/s = 6 × 101 V/m The electric field component is perpendicular to the direction of propagation and the direction of magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-36",
+       "text": "Therefore, the electric field component along the z-axis is obtained as Ez = 60 sin (0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-37",
+       "text": "5 × 103x + 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p278-5-38",
+       "text": "5 × 1011 t) V/m",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 279,
+   "pdf": 11,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p279-0-0",
+       "text": "Electromagnetic Waves 279",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Example 8.4"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p279-2-0",
+       "text": "Example 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-2-1",
+       "text": "4 Light with an energy flux of 18 W/cm2 falls on a non- reflecting surface at normal incidence.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-2-2",
+       "text": "If the surface has an area of 20 cm2, find the average force exerted on the surface during a 30 minute time span.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-2-3",
+       "text": "Solution The total energy falling on the surface is U = (18 W/cm2) × (20 cm2) × (30 × 60)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "= 6.48 × 105 J"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p279-4-0",
+       "text": "Therefore, the total momentum delivered (for complete absorption) is p = 5 8",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "6.48 10 J"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p279-6-0",
+       "text": "310m/s U c ×= × = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-1",
+       "text": "16 × 10–3 kg m/s The average force exerted on the surface is F = 3 6 4 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-2",
+       "text": "16 10 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-3",
+       "text": "210N0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-4",
+       "text": "18 10 p t − −×==×× How will your result be modified if the surface is a perfect reflector?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-5",
+       "text": "Example 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-6",
+       "text": "5 Calculate the electric and magnetic fields produced by the radiation coming from a 100 W bulb at a distance of 3 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-7",
+       "text": "Assume that the efficiency of the bulb is 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-8",
+       "text": "5% and it is a point source.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-9",
+       "text": "Solution The bulb, as a point source, radiates light in all directions uniformly.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-10",
+       "text": "At a distance of 3 m, the surface area of the surrounding sphere is 22 244(3)113mAr=π =π = The intensity at this distance is 2 100 W 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-11",
+       "text": "5 %Power Area 113 mI ×== = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-12",
+       "text": "022 W/m2 Half of this intensity is provided by the electric field and half by the magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-13",
+       "text": "() () 2 0 2 11 22 1 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-14",
+       "text": "022 W/m2 rmsIEcε= = ()() 12 8 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-15",
+       "text": "022 V/m 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-16",
+       "text": "85 10 3 10 rmsE −= ×× = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-17",
+       "text": "9 V/m The value of E found above is the root mean square value of the electric field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-18",
+       "text": "Since the electric field in a light beam is sinusoidal, the peak electric field, E0 is E0 = rms222.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-19",
+       "text": "9V/mE =× = 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-20",
+       "text": "07 V/m Thus, you see that the electric field strength of the light that you use for reading is fairly large.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p279-6-21",
+       "text": "Compare it with electric field strength of TV or FM waves, which is of the order of a few microvolts per metre.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Example 8.5"
+    }
+   ]
+  },
+  {
+   "pg": 280,
+   "pdf": 12,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p280-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": []
+    },
+    {
+     "type": "heading",
+     "section": "8.3.2",
+     "text": "Xample"
+    },
+    {
+     "type": "text",
+     "section": "8.3.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p280-3-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-3-1",
+       "text": "5 Now, let us calculate the strength of the magnetic field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-3-2",
+       "text": "It is 1 81",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "2.9",
+     "text": "V m"
+    },
+    {
+     "type": "text",
+     "section": "2.9",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p280-5-0",
+       "text": "310ms rms rms EB c − −==× = 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-5-1",
+       "text": "6 × 10–9 T Again, since the field in the light beam is sinusoidal, the peak magnetic field is B0 = 2 Brms = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-5-2",
+       "text": "4 × 10–8 T.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-5-3",
+       "text": "Note that although the energy in the magnetic field is equal to the energy in the electric field, the magnetic field strength is evidently very weak.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4",
+     "text": "ELECTROMAGNETIC SPECTRUM"
+    },
+    {
+     "type": "text",
+     "section": "8.4",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p280-7-0",
+       "text": "At the time Maxwell predicted the existence of electromagnetic waves, the only familiar electromagnetic waves were the visible light waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-1",
+       "text": "The existence of ultraviolet and infrared waves was barely established.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-2",
+       "text": "By the end of the nineteenth century, X-rays and gamma rays had also been discovered.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-3",
+       "text": "We now know that, electromagnetic waves include visible light waves, X-rays, gamma rays, radio waves, microwaves, ultraviolet and infrared waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-4",
+       "text": "The classification of em waves according to frequency is the electromagnetic spectrum (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-5",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-6",
+       "text": "5).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-7",
+       "text": "There is no sharp division between one kind of wave and the next.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-8",
+       "text": "The classification is based roughly on how the waves are produced and/or detected.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-9",
+       "text": "FIGURE 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-10",
+       "text": "5 The electromagnetic spectrum, with common names for various part of it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-11",
+       "text": "The various regions do not have sharply defined boundaries.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-12",
+       "text": "Electromagnetic spectrum http://www.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-13",
+       "text": "fnal.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-14",
+       "text": "gov/pub/inquiring/more/light http://imagine.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-15",
+       "text": "gsfc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-16",
+       "text": "nasa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p280-7-17",
+       "text": "gov/docs/science/",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 281,
+   "pdf": 13,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.4",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p281-0-0",
+       "text": "Electromagnetic Waves 281 We briefly describe these different types of electromagnetic waves, in order of decreasing wavelengths.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.1",
+     "text": "Radio waves"
+    },
+    {
+     "type": "text",
+     "section": "8.4.1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p281-2-0",
+       "text": "Radio waves are produced by the accelerated motion of charges in conducting wires.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-1",
+       "text": "They are used in radio and television communication systems.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-2",
+       "text": "They are generally in the frequency range from 500 kHz to about 1000 MHz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-3",
+       "text": "The AM (amplitude modulated) band is from 530 kHz to 1710 kHz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-4",
+       "text": "Higher frequencies upto 54 MHz are used for short wave bands.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-5",
+       "text": "TV waves range from 54 MHz to 890 MHz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-6",
+       "text": "The FM (frequency modulated) radio band extends from 88 MHz to 108 MHz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-7",
+       "text": "Cellular phones use radio waves to transmit voice communication in the ultrahigh frequency (UHF) band.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-2-8",
+       "text": "How these waves are transmitted and received is described in Chapter 15.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.2",
+     "text": "Microwaves"
+    },
+    {
+     "type": "text",
+     "section": "8.4.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p281-4-0",
+       "text": "Microwaves (short-wavelength radio waves), with frequencies in the gigahertz (GHz) range, are produced by special vacuum tubes (called klystrons, magnetrons and Gunn diodes).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-4-1",
+       "text": "Due to their short wavelengths, they are suitable for the radar systems used in aircraft navigation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-4-2",
+       "text": "Radar also provides the basis for the speed guns used to time fast balls, tennis- serves, and automobiles.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-4-3",
+       "text": "Microwave ovens are an interesting domestic application of these waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-4-4",
+       "text": "In such ovens, the frequency of the microwaves is selected to match the resonant frequency of water molecules so that energy from the waves is transferred efficiently to the kinetic energy of the molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-4-5",
+       "text": "This raises the temperature of any food containing water.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.2",
+     "text": "Microwave Oven"
+    },
+    {
+     "type": "text",
+     "section": "8.4.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p281-6-0",
+       "text": "The spectrum of electromagnetic radiation contains a part known as microwaves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-1",
+       "text": "These waves have frequency and energy smaller than visible light and wavelength larger than it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-2",
+       "text": "What is the principle of a microwave oven and how does it work?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-3",
+       "text": "Our objective is to cook food or warm it up.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-4",
+       "text": "All food items such as fruit, vegetables, meat, cereals, etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-5",
+       "text": ", contain water as a constituent.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-6",
+       "text": "Now, what does it mean when we say that a certain object has become warmer?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-7",
+       "text": "When the temperature of a body rises, the energy of the random motion of atoms and molecules increases and the molecules travel or vibrate or rotate with higher energies.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-8",
+       "text": "The frequency of rotation of water molecules is about 300 crore hertz, which is 3 gigahertz (GHz).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-9",
+       "text": "If water receives microwaves of this frequency, its molecules absorb this radiation, which is equivalent to heating up water.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-10",
+       "text": "These molecules share this energy with neighbouring food molecules, heating up the food.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-11",
+       "text": "One should use porcelain vessels and not metal containers in a microwave oven because of the danger of getting a shock from accumulated electric charges.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-12",
+       "text": "Metals may also melt from heating.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-13",
+       "text": "The porcelain container remains unaffected and cool, because its large molecules vibrate and rotate with much smaller frequencies, and thus cannot absorb microwaves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-14",
+       "text": "Hence, they do not get heated up.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-15",
+       "text": "Thus, the basic principle of a microwave oven is to generate microwave radiation of appropriate frequency in the working space of the oven where we keep food.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-16",
+       "text": "This way energy is not wasted in heating up the vessel.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-17",
+       "text": "In the conventional heating method, the vessel on the burner gets heated first, and then the food inside gets heated because of transfer of energy from the vessel.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p281-6-18",
+       "text": "In the microwave oven, on the other hand, energy is directly delivered to water molecules which is shared by the entire food.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 282,
+   "pdf": 14,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.4.2",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p282-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.3",
+     "text": "Infrared waves"
+    },
+    {
+     "type": "text",
+     "section": "8.4.3",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p282-2-0",
+       "text": "Infrared waves are produced by hot bodies and molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-1",
+       "text": "This band lies adjacent to the low-frequency or long-wave length end of the visible spectrum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-2",
+       "text": "Infrared waves are sometimes referred to as heat waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-3",
+       "text": "This is because water molecules present in most materials readily absorb infrared waves (many other molecules, for example, CO2, NH3, also absorb infrared waves).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-4",
+       "text": "After absorption, their thermal motion increases, that is, they heat up and heat their surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-5",
+       "text": "Infrared lamps are used in physical therapy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-6",
+       "text": "Infrared radiation also plays an important role in maintaining the earth’s warmth or average temperature through the greenhouse effect.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-7",
+       "text": "Incoming visible light (which passes relatively easily through the atmosphere) is absorbed by the earth’s surface and re- radiated as infrared (longer wavelength) radiations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-8",
+       "text": "This radiation is trapped by greenhouse gases such as carbon dioxide and water vapour.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-9",
+       "text": "Infrared detectors are used in Earth satellites, both for military purposes and to observe growth of crops.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-2-10",
+       "text": "Electronic devices (for example semiconductor light emitting diodes) also emit infrared and are widely used in the remote switches of household electronic systems such as TV sets, video recorders and hi-fi systems.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.4",
+     "text": "Visible rays"
+    },
+    {
+     "type": "text",
+     "section": "8.4.4",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p282-4-0",
+       "text": "It is the most familiar form of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-1",
+       "text": "It is the part of the spectrum that is detected by the human eye.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-2",
+       "text": "It runs from about 4 × 1014 Hz to about 7 × 1014 Hz or a wavelength range of about 700 – 400 nm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-3",
+       "text": "Visible light emitted or reflected from objects around us provides us information about the world.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-4",
+       "text": "Our eyes are sensitive to this range of wavelengths.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-5",
+       "text": "Different animals are sensitive to different range of wavelengths.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-4-6",
+       "text": "For example, snakes can detect infrared waves, and the ‘visible’ range of many insects extends well into the utraviolet.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.5",
+     "text": "Ultraviolet rays"
+    },
+    {
+     "type": "text",
+     "section": "8.4.5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p282-6-0",
+       "text": "It covers wavelengths ranging from about 4 × 10–7 m (400 nm) down to 6 × 10–10m (0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-1",
+       "text": "6 nm).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-2",
+       "text": "Ultraviolet (UV) radiation is produced by special lamps and very hot bodies.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-3",
+       "text": "The sun is an important source of ultraviolet light.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-4",
+       "text": "But fortunately, most of it is absorbed in the ozone layer in the atmosphere at an altitude of about 40 – 50 km.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-5",
+       "text": "UV light in large quantities has harmful effects on humans.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-6",
+       "text": "Exposure to UV radiation induces the production of more melanin, causing tanning of the skin.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-7",
+       "text": "UV radiation is absorbed by ordinary glass.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-8",
+       "text": "Hence, one cannot get tanned or sunburn through glass windows.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-9",
+       "text": "Welders wear special glass goggles or face masks with glass windows to protect their eyes from large amount of UV produced by welding arcs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-10",
+       "text": "Due to its shorter wavelengths, UV radiations can be focussed into very narrow beams for high precision applications such as LASIK (Laser- assisted in situ keratomileusis) eye surgery.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-11",
+       "text": "UV lamps are used to kill germs in water purifiers.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p282-6-12",
+       "text": "Ozone layer in the atmosphere plays a protective role, and hence its depletion by chlorofluorocarbons (CFCs) gas (such as freon) is a matter of international concern.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 283,
+   "pdf": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.4.5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p283-0-0",
+       "text": "Electromagnetic Waves 283",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.6",
+     "text": "X-rays"
+    },
+    {
+     "type": "text",
+     "section": "8.4.6",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p283-2-0",
+       "text": "Beyond the UV region of the electromagnetic spectrum lies the X-ray region.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-2-1",
+       "text": "We are familiar with X-rays because of its medical applications.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-2-2",
+       "text": "It covers wavelengths from about 10–8 m (10 nm) down to 10–13 m (10–4 nm).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-2-3",
+       "text": "One common way to generate X-rays is to bombard a metal target by high energy electrons.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-2-4",
+       "text": "X-rays are used as a diagnostic tool in medicine and as a treatment for certain forms of cancer.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-2-5",
+       "text": "Because X-rays damage or destroy living tissues and organisms, care must be taken to avoid unnecessary or over exposure.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.7",
+     "text": "Gamma rays"
+    },
+    {
+     "type": "text",
+     "section": "8.4.7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p283-4-0",
+       "text": "They lie in the upper frequency range of the electromagnetic spectrum and have wavelengths of from about 10–10m to less than 10–14m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-4-1",
+       "text": "This high frequency radiation is produced in nuclear reactions and also emitted by radioactive nuclei.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-4-2",
+       "text": "They are used in medicine to destroy cancer cells.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-4-3",
+       "text": "Table 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-4-4",
+       "text": "1 summarises different types of electromagnetic waves, their production and detections.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-4-5",
+       "text": "As mentioned earlier, the demarcation between different region is not sharp and there are over laps.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.7",
+     "text": "Table 8.1 Different Types Of Electromagnetic Waves"
+    },
+    {
+     "type": "text",
+     "section": "8.4.7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p283-6-0",
+       "text": "Type Wavelength range Production Detection Radio > 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-6-1",
+       "text": "1 m Rapid acceleration and Receiver’s aerials decelerations of electrons in aerials Microwave 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p283-6-2",
+       "text": "1m to 1 mm Klystron valve or Point contact diodes magnetron valve Infra-red 1mm to 700 nm Vibration of atoms Thermopiles and molecules Bolometer, Infrared photographic film Light 700 nm to 400 nm Electrons in atoms emit The eye light when they move from Photocells one energy level to a Photographic film lower energy level Ultraviolet 400 nm to 1nm Inner shell electrons in Photocells atoms moving from one Photographic film energy level to a lower level X-rays 1nm to 10–3 nm X-ray tubes or inner shell Photographic film electrons Geiger tubes Ionisation chamber Gamma rays <10–3 nm Radioactive decay of the -do- nucleus",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 284,
+   "pdf": 16,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "8.4.7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p284-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "8.4.7",
+     "text": "Summary"
+    },
+    {
+     "type": "text",
+     "section": "8.4.7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p284-2-0",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-1",
+       "text": "Maxwell found an inconsistency in the Ampere’s law and suggested the existence of an additional current, called displacement current, to remove this inconsistency.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-2",
+       "text": "This displacement current is due to time-varying electric field and is given by 0 d d di t Φε Ε= and acts as a source of magnetic field in exactly the same way as conduction current.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-3",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-4",
+       "text": "An accelerating charge produces electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-5",
+       "text": "An electric charge oscillating harmonically with frequency ν, produces electromagnetic waves of the same frequency ν.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-2-6",
+       "text": "An electric dipole is a basic source of electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "3",
+     "text": "Electromagnetic waves with wavelength of the order of a few metres were"
+    },
+    {
+     "type": "text",
+     "section": "3",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p284-4-0",
+       "text": "first produced and detected in the laboratory by Hertz in 1887.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-1",
+       "text": "He thus verified a basic prediction of Maxwell’s equations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-2",
+       "text": "4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-3",
+       "text": "Electric and magnetic fields oscillate sinusoidally in space and time in an electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-4",
+       "text": "The oscillating electric and magnetic fields, E and B are perpendicular to each other, and to the direction of propagation of the electromagnetic wave.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-5",
+       "text": "For a wave of frequency ν, wavelength λ, propagating along z-direction, we have E = Ex (t) = E0 sin (kz – ω t ) = E0 sin 02sin2zzttE Tνλλ ⎡⎤⎡⎤⎛⎞ ⎛⎞π− = π−⎜⎟ ⎜⎟⎢⎥⎢⎥⎝⎠ ⎝⎠⎣⎦⎣⎦ B = By(t) = B0 sin (kz – ω t) = 00sin 2 sin 2zztBtBTνλλ ⎡⎤⎡⎤⎛⎞ ⎛⎞π− = π−⎜⎟ ⎜⎟⎢⎥⎢⎥⎝⎠ ⎝⎠⎣⎦⎣⎦ They are related by E0/B0 = c.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-6",
+       "text": "5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-7",
+       "text": "The speed c of electromagnetic wave in vacuum is related to μ0 and ε0 (the free space permeability and permittivity constants) as follows: 001/c μ ε= .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-8",
+       "text": "The value of c equals the speed of light obtained from optical measurements.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-9",
+       "text": "Light is an electromagnetic wave; c is, therefore, also the speed of light.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-10",
+       "text": "Electromagnetic waves other than light also have the same velocity c in free space.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-11",
+       "text": "The speed of light, or of electromagnetic waves in a material medium is given by 1/v με= where μ is the permeability of the medium and ε its permittivity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-12",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-13",
+       "text": "Electromagnetic waves carry energy as they travel through space and this energy is shared equally by the electric and magnetic fields.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-14",
+       "text": "Electromagnetic waves transport momentum as well.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-15",
+       "text": "When these waves strike a surface, a pressure is exerted on the surface.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-4-16",
+       "text": "If total energy transferred to a surface in time t is U, total momentum delivered to this surface is p = U/c.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "7",
+     "text": "The spectrum of electromagnetic waves stretches, in principle, over an"
+    },
+    {
+     "type": "text",
+     "section": "7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p284-6-0",
+       "text": "infinite range of wavelengths.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p284-6-1",
+       "text": "Different regions are known by different",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 285,
+   "pdf": 17,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "7",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p285-0-0",
+       "text": "Electromagnetic Waves 285 names; γ-rays, X-rays, ultraviolet rays, visible rays, infrared rays, microwaves and radio waves in order of increasing wavelength from 10–2 Å or 10–12 m to 106 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-0-1",
+       "text": "They interact with matter via their electric and magnetic fields which set in oscillation charges present in all matter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-0-2",
+       "text": "The detailed interaction and so the mechanism of absorption, scattering, etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-0-3",
+       "text": ", depend on the wavelength of the electromagnetic wave, and the nature of the atoms and molecules in the medium.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "7",
+     "text": "Points To Ponder"
+    },
+    {
+     "type": "heading",
+     "section": "1",
+     "text": "The basic difference between various types of electromagnetic waves"
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p285-3-0",
+       "text": "lies in their wavelengths or frequencies since all of them travel through vacuum with the same speed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-1",
+       "text": "Consequently, the waves differ considerably in their mode of interaction with matter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-2",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-3",
+       "text": "Accelerated charged particles radiate electromagnetic waves.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-4",
+       "text": "The wavelength of the electromagnetic wave is often correlated with the characteristic size of the system that radiates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-5",
+       "text": "Thus, gamma radiation, having wavelength of 10–14 m to 10–15 m, typically originate from an atomic nucleus.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-6",
+       "text": "X-rays are emitted from heavy atoms.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-7",
+       "text": "Radio waves are produced by accelerating electrons in a circuit.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-8",
+       "text": "A transmitting antenna can most efficiently radiate waves having a wavelength of about the same size as the antenna.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-9",
+       "text": "Visible radiation emitted by atoms is, however, much longer in wavelength than atomic size.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-10",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-11",
+       "text": "The oscillating fields of an electromagnetic wave can accelerate charges and can produce oscillating currents.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-12",
+       "text": "Therefore, an apparatus designed to detect electromagnetic waves is based on this fact.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-13",
+       "text": "Hertz original ‘receiver’ worked in exactly this way.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-14",
+       "text": "The same basic principle is utilised in practically all modern receiving devices.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-3-15",
+       "text": "High frequency electromagnetic waves are detected by other means based on the physical effects they produce on interacting with matter.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "4",
+     "text": "Infrared waves, with frequencies lower than those of visible light,"
+    },
+    {
+     "type": "text",
+     "section": "4",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p285-5-0",
+       "text": "vibrate not only the electrons, but entire atoms or molecules of a substance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-5-1",
+       "text": "This vibration increases the internal energy and consequently, the temperature of the substance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-5-2",
+       "text": "This is why infrared waves are often called heat waves.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "5",
+     "text": "The centre of sensitivity of our eyes coincides with the centre of the"
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p285-7-0",
+       "text": "wavelength distribution of the sun.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-7-1",
+       "text": "It is because humans have evolved with visions most sensitive to the strongest wavelengths from the sun.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Exercises"
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p285-9-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-1",
+       "text": "1 Figure 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-2",
+       "text": "6 shows a capacitor made of two circular plates each of radius 12 cm, and separated by 5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-3",
+       "text": "0 cm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-4",
+       "text": "The capacitor is being charged by an external source (not shown in the figure).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-5",
+       "text": "The charging current is constant and equal to 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-6",
+       "text": "15A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p285-9-7",
+       "text": "(a) Calculate the capacitance and the rate of charge of potential difference between the plates.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 286,
+   "pdf": 18,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-0-0",
+       "text": "Physics",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-1-0",
+       "text": "(b) Obtain the displacement current across the plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-1-1",
+       "text": "(c) Is Kirchhoff’s first rule (junction rule) valid at each plate of the capacitor?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-1-2",
+       "text": "Explain.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-1-3",
+       "text": "FIGURE 8.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-2-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-1",
+       "text": "2 A parallel plate capacitor (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-2",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-3",
+       "text": "7) made of circular plates each of radius R = 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-4",
+       "text": "0 cm has a capacitance C = 100 pF.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-5",
+       "text": "The capacitor is connected to a 230 V ac supply with a (angular) frequency of 300 rad s–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-6",
+       "text": "(a) What is the rms value of the conduction current?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-7",
+       "text": "(b) Is the conduction current equal to the displacement current?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-8",
+       "text": "(c) Determine the amplitude of B at a point 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-9",
+       "text": "0 cm from the axis between the plates.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-2-10",
+       "text": "FIGURE 8.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-3-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-3-1",
+       "text": "3 What physical quantity is the same for X-rays of wavelength 10–10 m, red light of wavelength 6800 Å and radiowaves of wavelength 500m?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-4-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-4-1",
+       "text": "4 A plane electromagnetic wave travels in vacuum along z-direction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-4-2",
+       "text": "What can you say about the directions of its electric and magnetic field vectors?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-4-3",
+       "text": "If the frequency of the wave is 30 MHz, what is its wavelength?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-5-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-5-1",
+       "text": "5 A radio can tune in to any station in the 7.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-5-2",
+       "text": "5 MHz to 12 MHz band.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-5-3",
+       "text": "What is the corresponding wavelength band?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-6-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-6-1",
+       "text": "6 A charged particle oscillates about its mean equilibrium position with a frequency of 109 Hz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-6-2",
+       "text": "What is the frequency of the electromagnetic waves produced by the oscillator?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-7-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-7-1",
+       "text": "7 The amplitude of the magnetic field part of a harmonic electromagnetic wave in vacuum is B0 = 510 nT.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-7-2",
+       "text": "What is the amplitude of the electric field part of the wave?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-8-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-8-1",
+       "text": "8 Suppose that the electric field amplitude of an electromagnetic wave is E0 = 120 N/C and that its frequency is ν = 50.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-8-2",
+       "text": "0 MHz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-8-3",
+       "text": "(a) Determine, B0,ω, k, and λ.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-8-4",
+       "text": "(b) Find expressions for E and B.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-9-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-9-1",
+       "text": "9 The terminology of different parts of the electromagnetic spectrum is given in the text.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-9-2",
+       "text": "Use the formula E = hν (for energy of a quantum of radiation: photon) and obtain the photon energy in units of eV for different parts of the electromagnetic spectrum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-9-3",
+       "text": "In what way are the different scales of photon energies that you obtain related to the sources of electromagnetic radiation?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p286-10-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-10-1",
+       "text": "10 In a plane electromagnetic wave, the electric field oscillates sinusoidally at a frequency of 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p286-10-2",
+       "text": "0 × 1010 Hz and amplitude 48 V m–1.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 287,
+   "pdf": 19,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-0-0",
+       "text": "Electromagnetic Waves 287 (a) What is the wavelength of the wave?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-0-1",
+       "text": "(b) What is the amplitude of the oscillating magnetic field?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-0-2",
+       "text": "(c) Show that the average energy density of the E field equals the average energy density of the B field.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-0-3",
+       "text": "[c = 3 × 108 m s–1.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Additional Exercises"
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-2-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-1",
+       "text": "11 Suppose that the electric field part of an electromagnetic wave in vacuum is E = {(3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-2",
+       "text": "1 N/C) cos [(1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-3",
+       "text": "8 rad/m) y + (5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-4",
+       "text": "4 × 106 rad/s)t]}ˆi .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-5",
+       "text": "(a) What is the direction of propagation?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-6",
+       "text": "(b) What is the wavelength λ ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-7",
+       "text": "(c) What is the frequency ν ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-8",
+       "text": "(d) What is the amplitude of the magnetic field part of the wave?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-2-9",
+       "text": "(e) Write an expression for the magnetic field part of the wave.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-3-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-3-1",
+       "text": "12 About 5% of the power of a 100 W light bulb is converted to visible radiation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-3-2",
+       "text": "What is the average intensity of visible radiation (a) at a distance of 1m from the bulb?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-3-3",
+       "text": "(b) at a distance of 10 m?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-3-4",
+       "text": "Assume that the radiation is emitted isotropically and neglect reflection.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-4-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-4-1",
+       "text": "13 Use the formula λm T = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-4-2",
+       "text": "29 cmK to obtain the characteristic temperature ranges for different parts of the electromagnetic spectrum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-4-3",
+       "text": "What do the numbers that you obtain tell you?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-5-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-1",
+       "text": "14 Given below are some famous numbers associated with electromagnetic radiations in different contexts in physics.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-2",
+       "text": "State the part of the electromagnetic spectrum to which each belongs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-3",
+       "text": "(a) 21 cm (wavelength emitted by atomic hydrogen in interstellar space).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-4",
+       "text": "(b) 1057 MHz (frequency of radiation arising from two close energy levels in hydrogen; known as Lamb shift).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-5",
+       "text": "(c) 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-6",
+       "text": "7 K [temperature associated with the isotropic radiation filling all space-thought to be a relic of the ‘big-bang’ origin of the universe].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-7",
+       "text": "(d) 5890 Å - 5896 Å [double lines of sodium] (e) 14.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-5-8",
+       "text": "4 keV [energy of a particular transition in 57Fe nucleus associated with a famous high resolution spectroscopic method (Mössbauer spectroscopy)].",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "5",
+     "sentences": [
+      {
+       "id": "phy-electromagnetic-waves-p287-6-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-1",
+       "text": "15 Answer the following questions: (a) Long distance radio broadcasts use short-wave bands.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-2",
+       "text": "Why?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-3",
+       "text": "(b) It is necessary to use satellites for long distance TV transmission.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-4",
+       "text": "Why?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-5",
+       "text": "(c) Optical and radiotelescopes are built on the ground but X-ray astronomy is possible only from satellites orbiting the earth.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-6",
+       "text": "Why?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-7",
+       "text": "(d) The small ozone layer on top of the stratosphere is crucial for human survival.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-8",
+       "text": "Why?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-9",
+       "text": "(e) If the earth did not have an atmosphere, would its average surface temperature be higher or lower than what it is now?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-10",
+       "text": "(f ) Some scientists have predicted that a global nuclear war on the earth would be followed by a severe ‘nuclear winter’ with a devastating effect on life on earth.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-electromagnetic-waves-p287-6-11",
+       "text": "What might be the basis of this prediction?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "no": 1,
+   "text": "Figure 8.6 shows a capacitor made of two circular plates each of radius 12 cm, and separated by 5.0 cm. The capacitor is being charged by an external source (not shown in the figure). The charging current is constant and equal to 0.15A. (a) Calculate the capacitance and the rate of charge of potential difference between the plates. Physics (b) Obtain the displacement current across the plates. (c) Is Kirchhoff’s first rule (junction rule) valid at each plate of the capacitor? Explain. FIGURE 8.6",
+   "page": 285
+  },
+  {
+   "no": 2,
+   "text": "A parallel plate capacitor (Fig. 8.7) made of circular plates each of radius R = 6.0 cm has a capacitance C = 100 pF. The capacitor is connected to a 230 V ac supply with a (angular) frequency of 300 rad s–1. (a) What is the rms value of the conduction current? (b) Is the conduction current equal to the displacement current? (c) Determine the amplitude of B at a point 3.0 cm from the axis between the plates. FIGURE 8.7",
+   "page": 286
+  },
+  {
+   "no": 3,
+   "text": "What physical quantity is the same for X-rays of wavelength 10–10 m, red light of wavelength 6800 Å and radiowaves of wavelength 500m?",
+   "page": 286
+  },
+  {
+   "no": 4,
+   "text": "A plane electromagnetic wave travels in vacuum along z-direction. What can you say about the directions of its electric and magnetic field vectors? If the frequency of the wave is 30 MHz, what is its wavelength?",
+   "page": 286
+  },
+  {
+   "no": 5,
+   "text": "A radio can tune in to any station in the 7.5 MHz to 12 MHz band. What is the corresponding wavelength band?",
+   "page": 286
+  },
+  {
+   "no": 6,
+   "text": "A charged particle oscillates about its mean equilibrium position with a frequency of 109 Hz. What is the frequency of the electromagnetic waves produced by the oscillator?",
+   "page": 286
+  },
+  {
+   "no": 7,
+   "text": "The amplitude of the magnetic field part of a harmonic electromagnetic wave in vacuum is B0 = 510 nT. What is the amplitude of the electric field part of the wave?",
+   "page": 286
+  },
+  {
+   "no": 8,
+   "text": "Suppose that the electric field amplitude of an electromagnetic wave is E0 = 120 N/C and that its frequency is ν = 50.0 MHz. (a) Determine, B0,ω, k, and λ. (b) Find expressions for E and B.",
+   "page": 286
+  },
+  {
+   "no": 9,
+   "text": "The terminology of different parts of the electromagnetic spectrum is given in the text. Use the formula E = hν (for energy of a quantum of radiation: photon) and obtain the photon energy in units of eV for different parts of the electromagnetic spectrum. In what way are the different scales of photon energies that you obtain related to the sources of electromagnetic radiation?",
+   "page": 286
+  },
+  {
+   "no": 10,
+   "text": "In a plane electromagnetic wave, the electric field oscillates sinusoidally at a frequency of 2.0 × 1010 Hz and amplitude 48 V m–1. Electromagnetic Waves 287 (a) What is the wavelength of the wave? (b) What is the amplitude of the oscillating magnetic field? (c) Show that the average energy density of the E field equals the average energy density of the B field. [c = 3 × 108 m s–1.]",
+   "page": 286
+  },
+  {
+   "no": 11,
+   "text": "Suppose that the electric field part of an electromagnetic wave in vacuum is E = {(3.1 N/C) cos [(1.8 rad/m) y + (5.4 × 106 rad/s)t]}ˆi . (a) What is the direction of propagation? (b) What is the wavelength λ ? (c) What is the frequency ν ? (d) What is the amplitude of the magnetic field part of the wave? (e) Write an expression for the magnetic field part of the wave.",
+   "page": 287
+  },
+  {
+   "no": 12,
+   "text": "About 5% of the power of a 100 W light bulb is converted to visible radiation. What is the average intensity of visible radiation (a) at a distance of 1m from the bulb? (b) at a distance of 10 m? Assume that the radiation is emitted isotropically and neglect reflection.",
+   "page": 287
+  },
+  {
+   "no": 13,
+   "text": "Use the formula λm T = 0.29 cmK to obtain the characteristic temperature ranges for different parts of the electromagnetic spectrum. What do the numbers that you obtain tell you?",
+   "page": 287
+  },
+  {
+   "no": 14,
+   "text": "Given below are some famous numbers associated with electromagnetic radiations in different contexts in physics. State the part of the electromagnetic spectrum to which each belongs. (a) 21 cm (wavelength emitted by atomic hydrogen in interstellar space). (b) 1057 MHz (frequency of radiation arising from two close energy levels in hydrogen; known as Lamb shift). (c) 2.7 K [temperature associated with the isotropic radiation filling all space-thought to be a relic of the ‘big-bang’ origin of the universe]. (d) 5890 Å - 5896 Å [double lines of sodium] (e) 14.4 keV [energy of a particular transition in 57Fe nucleus associated with a famous high resolution spectroscopic method (Mössbauer spectroscopy)].",
+   "page": 287
+  },
+  {
+   "no": 15,
+   "text": "Answer the following questions: (a) Long distance radio broadcasts use short-wave bands. Why? (b) It is necessary to use satellites for long distance TV transmission. Why? (c) Optical and radiotelescopes are built on the ground but X-ray astronomy is possible only from satellites orbiting the earth. Why? (d) The small ozone layer on top of the stratosphere is crucial for human survival. Why? (e) If the earth did not have an atmosphere, would its average surface temperature be higher or lower than what it is now? (f ) Some scientists have predicted that a global nuclear war on the earth would be followed by a severe ‘nuclear winter’ with a devastating effect on life on earth. What might be the basis of this prediction?",
+   "page": 287
+  }
+ ]
+}

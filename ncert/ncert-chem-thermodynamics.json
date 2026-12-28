@@ -1,0 +1,6242 @@
+{
+ "schema": 1,
+ "id": "chem-thermodynamics",
+ "book": "NCERT Chemistry Class XI",
+ "chapter": 5,
+ "title": "Thermodynamics",
+ "sourcePdf": "ta20181022154018204911ChemistryNcertChapter6.pdf",
+ "pageOffset": 153,
+ "legend": {
+  "note": "Plain-text extraction; no highlights. See NCERT-EXTRACTION.md."
+ },
+ "counts": {
+  "pages": 31,
+  "sections": 17,
+  "sentences": 835,
+  "highlightedSentences": 0,
+  "exercises": 22
+ },
+ "sections": [
+  {
+   "id": "6.1",
+   "title": "THERMODYNAMIC STATE",
+   "level": 2,
+   "page": 155
+  },
+  {
+   "id": "6.1.1",
+   "title": "The System and the Surroundings",
+   "level": 3,
+   "page": 155
+  },
+  {
+   "id": "6.1.2",
+   "title": "Types of the System",
+   "level": 3,
+   "page": 155
+  },
+  {
+   "id": "1",
+   "title": "Open System",
+   "level": 1,
+   "page": 155
+  },
+  {
+   "id": "2",
+   "title": "Closed System",
+   "level": 1,
+   "page": 155
+  },
+  {
+   "id": "3",
+   "title": "Isolated System",
+   "level": 1,
+   "page": 156
+  },
+  {
+   "id": "6.1.3",
+   "title": "The State of the System",
+   "level": 3,
+   "page": 156
+  },
+  {
+   "id": "6.1.4",
+   "title": "The Internal Energy as a State",
+   "level": 3,
+   "page": 156
+  },
+  {
+   "id": "6.2",
+   "title": "APPLICATIONS",
+   "level": 2,
+   "page": 158
+  },
+  {
+   "id": "6.2.1",
+   "title": "Work",
+   "level": 3,
+   "page": 158
+  },
+  {
+   "id": "6.2.2",
+   "title": "Enthalpy, H",
+   "level": 3,
+   "page": 161
+  },
+  {
+   "id": "1",
+   "title": "The coefficients in a balanced thermo-",
+   "level": 1,
+   "page": 168
+  },
+  {
+   "id": "3",
+   "title": "When a chemical equation is reversed, the",
+   "level": 1,
+   "page": 169
+  },
+  {
+   "id": "6.5",
+   "title": "ENTHALPIES FOR DIFFERENT TYPES",
+   "level": 2,
+   "page": 170
+  },
+  {
+   "id": "6.6",
+   "title": "SPONTANEITY",
+   "level": 2,
+   "page": 174
+  },
+  {
+   "id": "5530",
+   "title": "JK m",
+   "level": 1,
+   "page": 177
+  },
+  {
+   "id": "6.7",
+   "title": "GIBBS",
+   "level": 2,
+   "page": 179
+  }
+ ],
+ "pages": [
+  {
+   "pg": 154,
+   "pdf": 1,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": null,
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p154-1-0",
+       "text": "It is the only physical theory of universal content concerning which I am convinced that, within the framework of the applicability of its basic concepts, it will never be overthrown.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-1-1",
+       "text": "Albert Einstein After studying this Unit, you will be able to • explain the terms : system and surroundings; • discriminate between close, open and isolated systems; • explain internal energy, work and heat; • state first law of thermodynamics and express it mathematically; • calculate energy changes as work and heat contributions in chemical systems; • explain state functions: U, H.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-1-2",
+       "text": "• correlate ΔU and ΔH; • measure experimentally ΔU and ΔH; • define standard states for ΔH; • calculate enthalpy changes for various types of reactions; • state and apply Hess’s law of constant heat summation; • differentiate between extensive and intensive properties; • define spontaneous and non- spontaneous processes; • explain entropy as a thermodynamic state function and apply it for spontaneity; • explain Gibbs energy change",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "(Δg);"
+    },
+    {
+     "type": "text",
+     "section": null,
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p154-3-0",
+       "text": "• establish relationship between ΔG and spontaneity, ΔG and equilibrium constant.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-1",
+       "text": "Chemical energy stored by molecules can be released as heat during chemical reactions when a fuel like methane, cooking gas or coal burns in air.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-2",
+       "text": "The chemical energy may also be used to do mechanical work when a fuel burns in an engine or to provide electrical energy through a galvanic cell like dry cell.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-3",
+       "text": "Thus, various forms of energy are interrelated and under certain conditions, these may be transformed from one form into another.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-4",
+       "text": "The study of these energy transformations forms the subject matter of thermodynamics.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-5",
+       "text": "The laws of thermodynamics deal with energy changes of macroscopic systems involving a large number of molecules rather than microscopic systems containing a few molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-6",
+       "text": "Thermodynamics is not concerned about how and at what rate these energy transformations are carried out, but is based on initial and final states of a system undergoing the change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-7",
+       "text": "Laws of thermodynamics apply only when a system is in equilibrium or moves from one equilibrium state to another equilibrium state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-8",
+       "text": "Macroscopic properties like pressure and temperature do not change with time for a system in equilibrium state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-9",
+       "text": "In this unit, we would like to answer some of the important questions through thermodynamics, like: How do we determine the energy changes involved in a chemical reaction/process?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-10",
+       "text": "Will it occur or not?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-11",
+       "text": "What drives a chemical reaction/process?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p154-3-12",
+       "text": "To what extent do the chemical reactions proceed?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 155,
+   "pdf": 2,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "heading",
+     "section": "6.1",
+     "text": "THERMODYNAMIC STATE"
+    },
+    {
+     "type": "text",
+     "section": "6.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p155-2-0",
+       "text": "We are interested in chemical reactions and the energy changes accompanying them.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-2-1",
+       "text": "In order to quantify these energy changes, we need to separate the system which is under observations, from remaining part of the universe.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.1.1",
+     "text": "The System and the Surroundings"
+    },
+    {
+     "type": "text",
+     "section": "6.1.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p155-4-0",
+       "text": "A system in thermodynamics refers to that part of universe in which observations are made and remaining universe constitutes the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-1",
+       "text": "The surroundings include everything other than the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-2",
+       "text": "System and the surroundings together constitute the universe .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-3",
+       "text": "The universe = The system + The surroundings However, the entire universe other than the system is not affected by the changes taking place in the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-4",
+       "text": "Therefore, for all practical purposes, the surroundings are that portion of the remaining universe which can interact with the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-5",
+       "text": "Usually, the region of space in the neighbourhood of the system constitutes its surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-6",
+       "text": "For example, if we are studying the reaction between two substances A and B kept in a beaker, the beaker containing the reaction mixture is the system and the room where the beaker is kept is the surroundings (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-7",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-8",
+       "text": "1).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-9",
+       "text": "be real or imaginary.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-10",
+       "text": "The wall that separates the system from the surroundings is called boundary.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-4-11",
+       "text": "This is designed to allow us to control and keep track of all movements of matter and energy in or out of the system.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.1.2",
+     "text": "Types of the System"
+    },
+    {
+     "type": "text",
+     "section": "6.1.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p155-6-0",
+       "text": "We, further classify the systems according to the movements of matter and energy in or out of the system.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "1",
+     "text": "Open System"
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p155-8-0",
+       "text": "In an open system, there is exchange of energy and matter between system and surroundings [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-8-1",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-8-2",
+       "text": "2 (a)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-8-3",
+       "text": "The presence of reactants in an open beaker is an example of an open system*.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-8-4",
+       "text": "Here the boundary is an imaginary surface enclosing the beaker and reactants.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "2",
+     "text": "Closed System"
+    },
+    {
+     "type": "text",
+     "section": "2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p155-10-0",
+       "text": "In a closed system, there is no exchange of matter, but exchange of energy is possible between system and the surroundings [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-1",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-2",
+       "text": "2 (b)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-3",
+       "text": "The presence of reactants in a closed vessel made of conducting material e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-4",
+       "text": "g.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-5",
+       "text": ", copper or steel is an example of a closed system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-6",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-7",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-8",
+       "text": "2 Open, closed and isolated systems.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-9",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-10",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-11",
+       "text": "1 System and the surroundings Note that the system may be defined by physical boundaries, like beaker or test tube, or the system may simply be defined by a set of Cartesian coordinates specifying a particular volume in space.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p155-10-12",
+       "text": "It is necessary to think of the system as separated from the surroundings by some sort of wall which may * We could have chosen only the reactants as system then walls of the beakers will act as boundary.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 156,
+   "pdf": 3,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "2",
+     "text": "Chemistry"
+    },
+    {
+     "type": "heading",
+     "section": "3",
+     "text": "Isolated System"
+    },
+    {
+     "type": "text",
+     "section": "3",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p156-2-0",
+       "text": "In an isolated system, there is no exchange of energy or matter between the system and the surroundings [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-2-1",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-2-2",
+       "text": "2 (c)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-2-3",
+       "text": "The presence of reactants in a thermos flask or any other closed insulated vessel is an example of an isolated system.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.1.3",
+     "text": "The State of the System"
+    },
+    {
+     "type": "text",
+     "section": "6.1.3",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p156-4-0",
+       "text": "The system must be described in order to make any useful calculations by specifying quantitatively each of the properties such as its pressure (p), volume (V), and temperature (T ) as well as the composition of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-1",
+       "text": "We need to describe the system by specifying it before and after the change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-2",
+       "text": "You would recall from your Physics course that the state of a system in mechanics is completely specified at a given instant of time, by the position and velocity of each mass point of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-3",
+       "text": "In thermodynamics, a different and much simpler concept of the state of a system is introduced.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-4",
+       "text": "It does not need detailed knowledge of motion of each particle because, we deal with average measurable properties of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-5",
+       "text": "We specify the state of the system by state functions or state variables.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-6",
+       "text": "The state of a thermodynamic system is described by its measurable or macroscopic (bulk) properties.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-7",
+       "text": "We can describe the state of a gas by quoting its pressure (p), volume (V), temperature (T ), amount (n) etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-8",
+       "text": "Variables like p, V, T are called state variables or state functions because their values depend only on the state of the system and not on how it is reached.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-9",
+       "text": "In order to completely define the state of a system it is not necessary to define all the properties of the system; as only a certain number of properties can be varied independently.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-10",
+       "text": "This number depends on the nature of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-11",
+       "text": "Once these minimum number of macroscopic properties are fixed, others automatically have definite values.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-4-12",
+       "text": "The state of the surroundings can never be completely specified; fortunately it is not necessary to do so.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.1.4",
+     "text": "The Internal Energy as a State"
+    },
+    {
+     "type": "text",
+     "section": "6.1.4",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p156-6-0",
+       "text": "Function When we talk about our chemical system losing or gaining energy, we need to introduce a quantity which represents the total energy of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-1",
+       "text": "It may be chemical, electrical, mechanical or any other type of energy you may think of, the sum of all these is the energy of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-2",
+       "text": "In thermodynamics, we call it the internal energy, U of the system, which may change, when • heat passes into or out of the system, • work is done on or by the system, • matter enters or leaves the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-3",
+       "text": "These systems are classified accordingly as you have already studied in section 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-4",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-5",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-6",
+       "text": "(a) Work Let us first examine a change in internal energy by doing work.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-7",
+       "text": "We take a system containing some quantity of water in a thermos flask or in an insulated beaker.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-8",
+       "text": "This would not allow exchange of heat between the system and surroundings through its boundary and we call this type of system as adiabatic.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-9",
+       "text": "The manner in which the state of such a system may be changed will be called adiabatic process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-10",
+       "text": "Adiabatic process is a process in which there is no transfer of heat between the system and surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-11",
+       "text": "Here, the wall separating the system and the surroundings is called the adiabatic wall (Fig 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-12",
+       "text": "3).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-13",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-14",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-15",
+       "text": "3 An adiabatic system which does not permit the transfer of heat through its boundary.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-16",
+       "text": "Let us bring the change in the internal energy of the system by doing some work on it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-17",
+       "text": "Let us call the initial state of the system as state A and its temperature as TA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p156-6-18",
+       "text": "Let the",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 157,
+   "pdf": 4,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.1.4",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.1.4",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p157-1-0",
+       "text": "internal energy of the system in state A be called UA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-1",
+       "text": "We can change the state of the system in two different ways.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-2",
+       "text": "One way: We do some mechanical work, say 1 kJ, by rotating a set of small paddles and thereby churning water.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-3",
+       "text": "Let the new state be called B state and its temperature, as TB.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-4",
+       "text": "It is found that TB > TA and the change in temperature, ΔT = TB–TA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-5",
+       "text": "Let the internal energy of the system in state B be UB and the change in internal energy, ΔU =UB– UA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-6",
+       "text": "Second way: We now do an equal amount (i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-7",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-8",
+       "text": ", 1kJ) electrical work with the help of an immersion rod and note down the temperature change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-9",
+       "text": "We find that the change in temperature is same as in the earlier case, say, TB – TA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-10",
+       "text": "In fact, the experiments in the above manner were done by J.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-11",
+       "text": "P.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-12",
+       "text": "Joule between 1840–50 and he was able to show that a given amount of work done on the system, no matter how it was done (irrespective of path) produced the same change of state, as measured by the change in the temperature of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-13",
+       "text": "So, it seems appropriate to define a quantity, the internal energy U, whose value is characteristic of the state of a system, whereby the adiabatic work, wad required to bring about a change of state is equal to the difference between the value of U in one state and that in another state, ΔU i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-14",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-15",
+       "text": ", 2 1 = = Δ − U U U Therefore, internal energy, U, of the system is a state function.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-16",
+       "text": "The positive sign expresses that wad is positive when work is done on the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-17",
+       "text": "Similarly, if the work is done by the system,wad will be negative.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-18",
+       "text": "Can you name some other familiar state functions?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-19",
+       "text": "Some of other familiar state functions are V, p, and T.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-20",
+       "text": "For example, if we bring a change in temperature of the system from 25°C to 35°C, the change in temperature is 35°C–25°C = +10°C, whether we go straight up to 35°C or we cool the system for a few degrees, then take the system to the final temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-21",
+       "text": "Thus, T is a state function and the change in temperature is independent of the route taken.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-22",
+       "text": "Volume of water in a pond, for example, is a state function, because change in volume of its water is independent of the route by which water is filled in the pond, either by rain or by tubewell or by both, (b) Heat We can also change the internal energy of a system by transfer of heat from the surroundings to the system or vice-versa without expenditure of work.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-23",
+       "text": "This exchange of energy, which is a result of temperature difference is called heat, q.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-24",
+       "text": "Let us consider bringing about the same change in temperature (the same initial and final states as before in section 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-25",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-26",
+       "text": "4 (a) by transfer of heat through thermally conducting walls instead of adiabatic walls (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-27",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-28",
+       "text": "4).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-29",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-30",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-31",
+       "text": "4 A system which allows heat transfer through its boundary.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-32",
+       "text": "We take water at temperature, TA in a container having thermally conducting walls, say made up of copper and enclose it in a huge heat reservoir at temperature, TB.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-33",
+       "text": "The heat absorbed by the system (water), q can be measured in terms of temperature difference , TB – TA.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-34",
+       "text": "In this case change in internal energy, ΔU= q, when no work is done at constant volume.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-35",
+       "text": "The q is positive, when heat is transferred from the surroundings to the system and q is negative when heat is transferred from system to the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p157-1-36",
+       "text": "(c) The general case Let us consider the general case in which a change of state is brought about both by",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 158,
+   "pdf": 5,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.1.4",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.1.4",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p158-1-0",
+       "text": "doing work and by transfer of heat.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-1",
+       "text": "We write change in internal energy for this case as: ΔU = q + w (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-2",
+       "text": "1) For a given change in state, q and w can vary depending on how the change is carried out.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-3",
+       "text": "However, q +w = ΔU will depend only on initial and final state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-4",
+       "text": "It will be independent of the way the change is carried out.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-5",
+       "text": "If there is no transfer of energy as heat or as work (isolated system) i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-6",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-7",
+       "text": ", if w = 0 and q = 0, then Δ U = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-8",
+       "text": "The equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-9",
+       "text": "1 i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-10",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-11",
+       "text": ", ΔU = q + w is mathematical statement of the first law of thermodynamics, which states that The energy of an isolated system is constant.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-12",
+       "text": "It is commonly stated as the law of conservation of energy i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-13",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-14",
+       "text": ", energy can neither be created nor be destroyed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-15",
+       "text": "Note: There is considerable difference between the character of the thermodynamic property energy and that of a mechanical property such as volume.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-16",
+       "text": "We can specify an unambiguous (absolute) value for volume of a system in a particular state, but not the absolute value of the internal energy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-17",
+       "text": "However, we can measure only the changes in the internal energy, ΔU of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-18",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-19",
+       "text": "1 Express the change in internal energy of a system when (i) No heat is absorbed by the system from the surroundings, but work (w) is done on the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-20",
+       "text": "What type of wall does the system have ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-21",
+       "text": "(ii) No work is done on the system, but q amount of heat is taken out from the system and given to the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-22",
+       "text": "What type of wall does the system have?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-23",
+       "text": "(iii) w amount of work is done by the system and q amount of heat is supplied to the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-24",
+       "text": "What type of system would it be?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-1-25",
+       "text": "Solution (i) Δ U = w ad, wall is adiabatic (ii) Δ U = – q, thermally conducting walls (iii)Δ U = q – w, closed system.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2",
+     "text": "APPLICATIONS"
+    },
+    {
+     "type": "text",
+     "section": "6.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p158-3-0",
+       "text": "Many chemical reactions involve the generation of gases capable of doing mechanical work or the generation of heat.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-3-1",
+       "text": "It is important for us to quantify these changes and relate them to the changes in the internal energy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-3-2",
+       "text": "Let us see how!",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.1",
+     "text": "Work"
+    },
+    {
+     "type": "text",
+     "section": "6.2.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p158-5-0",
+       "text": "First of all, let us concentrate on the nature of work a system can do.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-1",
+       "text": "We will consider only mechanical work i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-2",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-3",
+       "text": ", pressure-volume work.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-4",
+       "text": "For understanding pressure-volume work, let us consider a cylinder which contains one mole of an ideal gas fitted with a frictionless piston.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-5",
+       "text": "Total volume of the gas is Vi and pressure of the gas inside is p.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-6",
+       "text": "If external pressure is pex which is greater than p, piston is moved inward till the pressure inside becomes equal to pex.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-7",
+       "text": "Let this change Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-8",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p158-5-9",
+       "text": "5(a) Work done on an ideal gas in a cylinder when it is compressed by a constant external pressure, pex (in single step) is equal to the shaded area.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 159,
+   "pdf": 6,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.1",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.2.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p159-1-0",
+       "text": "be achieved in a single step and the final volume be Vf .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-1",
+       "text": "During this compression, suppose piston moves a distance, l and is cross-sectional area of the piston is A [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-2",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-3",
+       "text": "5(a)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-4",
+       "text": "then, volume change = l × A = ΔV = (Vf – Vi ) We also know, for pressure ar = Therefore, force on the piston = pex .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-5",
+       "text": "A If w is the work done on the system by movement of the piston then w = force × distance = pex .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-6",
+       "text": "A .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-7",
+       "text": "l = pex .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-8",
+       "text": "(–ΔV) = – pex ΔV = – pex (Vf – Vi ) (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-9",
+       "text": "2) The negative sign of this expression is required to obtain conventional sign for w, which will be positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-10",
+       "text": "It indicates that in case of compression work is done on the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-11",
+       "text": "Here (Vf – Vi ) will be negative and negative multiplied by negative will be positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-12",
+       "text": "Hence the sign obtained for the work will be positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-13",
+       "text": "If the pressure is not constant at every stage of compression, but changes in number of finite steps, work done on the gas will be summed over all the steps and will be equal to p V −∑ Δ [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-14",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-15",
+       "text": "5 (b)] If the pressure is not constant but changes during the process such that it is always infinitesimally greater than the pressure of the gas, then, at each stage of compression, the volume decreases by an infinitesimal amount, dV.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-16",
+       "text": "In such a case we can calculate the work done on the gas by the relation w=−∫ f i V ex V p dV ( 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-17",
+       "text": "3) Here, pex at each stage is equal to (pin + dp) in case of compression [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-18",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-19",
+       "text": "5(c)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-20",
+       "text": "In an expansion process under similar conditions, the external pressure is always less than the pressure of the system i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-21",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-22",
+       "text": ", pex = (pin– dp).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-23",
+       "text": "In general case we can write, pex = (pin + dp).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-24",
+       "text": "Such processes are called reversible processes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-25",
+       "text": "A process or change is said to be reversible, if a change is brought out in such a way that the process could, at any moment, be reversed by an infinitesimal change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-26",
+       "text": "A reversible process proceeds infinitely slowly by a series of equilibrium states such that system and the surroundings are always in near equilibrium with each other.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-27",
+       "text": "Processes Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-28",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-29",
+       "text": "5 (c) pV-plot when pressure is not constant and changes in infinite steps (reversible conditions) during compression from initial volume, Vi to final volume, Vf .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-30",
+       "text": "Work done on the gas is represented by the shaded area.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-31",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-32",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-33",
+       "text": "5 (b) pV-plot when pressure is not constant and changes in finite steps during compression from initial volume, Vi to final volume, Vf .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p159-1-34",
+       "text": "Work done on the gas is represented by the shaded area.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 160,
+   "pdf": 7,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.1",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p160-1-0",
+       "text": "other than reversible processes are known as irreversible processes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-1",
+       "text": "In chemistry, we face problems that can be solved if we relate the work term to the internal pressure of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-2",
+       "text": "We can relate work to internal pressure of the system under reversible conditions by writing equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-3",
+       "text": "3 as follows: w = −∫ f i V rev ex V p d Since dp × dV is very small we can write w = −∫ f i V rev in V p dV (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-4",
+       "text": "4) Now, the pressure of the gas (pin which we can write as p now) can be expressed in terms of its volume through gas equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-5",
+       "text": "For n mol of an ideal gas i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-6",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-7",
+       "text": ", pV =nRT R ⇒ = n T p V Therefore, at constant temperature (isothermal process), rev w R = −∫ f i V V n T = – 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-8",
+       "text": "303 nRT log f i V V (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-9",
+       "text": "5) Free expansion: Expansion of a gas in vacuum (pex = 0) is called free expansion.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-10",
+       "text": "No work is done during free expansion of an ideal gas whether the process is reversible or irreversible (equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-11",
+       "text": "2 and 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-12",
+       "text": "3).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-13",
+       "text": "Now, we can write equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-14",
+       "text": "1 in number of ways depending on the type of processes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-15",
+       "text": "Let us substitute w = – pexΔV (eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-16",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-17",
+       "text": "2) in equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-18",
+       "text": "1, and we get Δ = − Δ ex U q p V If a process is carried out at constant volume (ΔV = 0), then ΔU = qV the subscript V in q V denotes that heat is supplied at constant volume.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-19",
+       "text": "Isothermal and free expansion of an ideal gas For isothermal (T = constant) expansion of an ideal gas into vacuum ; w = 0 since pex = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-20",
+       "text": "Also, Joule determined experimentally that q = 0; therefore, ΔU = 0 Equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-21",
+       "text": "1, w Δ = + U q can be expressed for isothermal irreversible and reversible changes as follows: 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-22",
+       "text": "For isothermal irreversible change q = – w = pex (Vf – Vi ) 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-23",
+       "text": "For isothermal reversible change q = – w = nRT ln f i V V = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-24",
+       "text": "303 nRT log f i V V 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-25",
+       "text": "For adiabatic change, q = 0, ΔU = wad Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-26",
+       "text": "2 Two litres of an ideal gas at a pressure of 10 atm expands isothermally into a vacuum until its total volume is 10 litres.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-27",
+       "text": "How much heat is absorbed and how much work is done in the expansion ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-28",
+       "text": "Solution We have q = – w = pex (10 – 2) = 0(8) = 0 No work is done; no heat is absorbed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-29",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-30",
+       "text": "3 Consider the same expansion, but this time against a constant external pressure of 1 atm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-31",
+       "text": "Solution We have q = – w = pex (8) = 8 litre-atm Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-32",
+       "text": "4 Consider the same expansion, to a final volume of 10 litres conducted reversibly.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-33",
+       "text": "Solution We have q = – w = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-1-34",
+       "text": "303 × 10",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "6.2.1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p160-2-0",
+       "text": "= 16.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p160-2-1",
+       "text": "1 litre-atm",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 161,
+   "pdf": 8,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.1",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Enthalpy, H"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p161-2-0",
+       "text": "(a) A useful new state function We know that the heat absorbed at constant volume is equal to change in the internal energy i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-1",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-2",
+       "text": ", ΔU = q V .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-3",
+       "text": "But most of chemical reactions are carried out not at constant volume, but in flasks or test tubes under constant atmospheric pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-4",
+       "text": "We need to define another state function which may be suitable under these conditions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-5",
+       "text": "We may write equation (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-6",
+       "text": "1) as Δ = − Δ p U q p V at constant pressure, where qp is heat absorbed by the system and –pΔV represent expansion work done by the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-7",
+       "text": "Let us represent the initial state by subscript 1 and final state by 2 We can rewrite the above equation as U2–U1 = qp – p (V2 – V1) On rearranging, we get qp = (U2 + pV2) – (U1 + pV1) (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-8",
+       "text": "6) Now we can define another thermodynamic function, the enthalpy H [Greek word enthalpien, to warm or heat content] as : H = U + pV (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-9",
+       "text": "7) so, equation (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-10",
+       "text": "6) becomes qp= H2 – H1 = ΔH Although q is a path dependent function, H is a state function because it depends on U, p and V, all of which are state functions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-11",
+       "text": "Therefore, ΔH is independent of path.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-12",
+       "text": "Hence, qp is also independent of path.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-13",
+       "text": "For finite changes at constant pressure, we can write equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-14",
+       "text": "7 as ΔH = ΔU + ΔpV Since p is constant, we can write ΔH = ΔU + pΔV (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-15",
+       "text": "8) It is important to note that when heat is absorbed by the system at constant pressure, we are actually measuring changes in the enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-16",
+       "text": "Remember ΔH = qp, heat absorbed by the system at constant pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-17",
+       "text": "ΔH is negative for exothermic reactions which evolve heat during the reaction and ΔH is positive for endothermic reactions which absorb heat from the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-18",
+       "text": "At constant volume (ΔV = 0), ΔU = qV, therefore equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-19",
+       "text": "8 becomes ΔH = ΔU = q V The difference between ΔH and ΔU is not usually significant for systems consisting of only solids and / or liquids.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-20",
+       "text": "Solids and liquids do not suffer any significant volume changes upon heating.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-21",
+       "text": "The difference, however, becomes significant when gases are involved.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-22",
+       "text": "Let us consider a reaction involving gases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-23",
+       "text": "If VA is the total volume of the gaseous reactants, VB is the total volume of the gaseous products, nA is the number of moles of gaseous reactants and nB is the number of moles of gaseous products, all at constant pressure and temperature, then using the ideal gas law, we write, pVA = nART and pVB = nBRT Thus, pVB – pVA = nBRT – nART = (nB–nA)RT or p (VB – VA) = (nB – nA) RT or p ΔV = ΔngRT (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-24",
+       "text": "9) Here, Δng refers to the number of moles of gaseous products minus the number of moles of gaseous reactants.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-25",
+       "text": "Substituting the value of pΔV from equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-26",
+       "text": "9 in equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-27",
+       "text": "8, we get ΔH = ΔU + ΔngRT (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-28",
+       "text": "10) The equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-29",
+       "text": "10 is useful for calculating ΔH from ΔU and vice versa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-30",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-31",
+       "text": "5 If water vapour is assumed to be a perfect gas, molar enthalpy change for vapourisation of 1 mol of water at 1bar and 100°C is 41kJ mol–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-32",
+       "text": "Calculate the internal energy change, when (i) 1 mol of water is vaporised at 1 bar pressure and 100°C.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p161-2-33",
+       "text": "(ii) 1 mol of water is converted into ice.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 162,
+   "pdf": 9,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p162-1-0",
+       "text": "Solution (i) The change ( ) → 2 2 H O H l Δ = Δ + Δ H U n or ΔU = ΔH – R Δ g n T , substituting the values, we get 41.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-1-1",
+       "text": "00 kJ",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "8.3 J"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p162-3-0",
+       "text": "Δ = × U = 41.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-1",
+       "text": "00 kJ m = 37.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-2",
+       "text": "904 kJ mol–1 (ii) The change ( ) 2 2 H O H O → l There is negligible change in volume, So, we can put R Δ = Δ g p V n T in this case, Δ ≅Δ H U so, 41.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-3",
+       "text": "Δ = U (b) Extensive and Intensive Properties In thermodynamics, a distinction is made between extensive properties and intensive properties.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-4",
+       "text": "An extensive property is a property whose value depends on the quantity or size of matter present in the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-5",
+       "text": "For example, mass, volume, internal energy, enthalpy, heat capacity, etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-6",
+       "text": "are extensive properties.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-7",
+       "text": "Those properties which do not depend on the quantity or size of matter present are known as intensive properties.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-8",
+       "text": "For example temperature, density, pressure etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-9",
+       "text": "are intensive properties.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-10",
+       "text": "A molar property, χm, is the value of an extensive property χ of the system for 1 mol of the substance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-11",
+       "text": "If n is the amount of matter, m χ χ = n is independent of the amount of matter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-12",
+       "text": "Other examples are molar volume, Vm and molar heat capacity, Cm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-13",
+       "text": "Let us understand the distinction between extensive and intensive properties by considering a gas enclosed in a container of volume V and at temperature T [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-14",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-15",
+       "text": "6(a)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-16",
+       "text": "Let us make a partition such that volume is halved, each part [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-17",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-18",
+       "text": "6 (b)] now has one half of the original volume, 2 V , but the temperature will still remain the same i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-19",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-20",
+       "text": ", T.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-21",
+       "text": "It is clear that volume is an extensive property and temperature is an intensive property.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-22",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-23",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-24",
+       "text": "6(a) A gas at volume V and temperature T Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-25",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-26",
+       "text": "6 (b) Partition, each part having half the volume of the gas (c) Heat Capacity In this sub-section, let us see how to measure heat transferred to a system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-27",
+       "text": "This heat appears as a rise in temperature of the system in case of heat absorbed by the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-28",
+       "text": "The increase of temperature is proportional to the heat transferred = × Δ q coeff T The magnitude of the coefficient depends on the size, composition and nature of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-29",
+       "text": "We can also write it as q = C ΔT The coefficient, C is called the heat capacity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-30",
+       "text": "Thus, we can measure the heat supplied by monitoring the temperature rise, provided we know the heat capacity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-31",
+       "text": "When C is large, a given amount of heat results in only a small temperature rise.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-32",
+       "text": "Water has a large heat capacity i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-33",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-34",
+       "text": ", a lot of energy is needed to raise its temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-35",
+       "text": "C is directly proportional to amount of substance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p162-3-36",
+       "text": "The molar heat capacity of a substance, Cm = ⎛ ⎞ ⎜ ⎟ ⎝ ⎠ C n , is the heat capacity for",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 163,
+   "pdf": 10,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p163-1-0",
+       "text": "one mole of the substance and is the quantity of heat needed to raise the temperature of one mole by one degree celsius (or one kelvin).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-1-1",
+       "text": "Specific heat, also called specific heat capacity is the quantity of heat required to raise the temperature of one unit mass of a substance by one degree celsius (or one kelvin).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-1-2",
+       "text": "For finding out the heat, q, required to raise the temperatures of a sample, we multiply the specific heat of the substance, c, by the mass m, and temperatures change, ΔT as = × × Δ q c m T (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-1-3",
+       "text": "11) (d) The relationship between Cp and CV for an ideal gas At constant volume, the heat capacity, C is denoted by CV and at constant pressure, this is denoted by Cp .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-1-4",
+       "text": "Let us find the relationship between the two.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-1-5",
+       "text": "We can write equation for heat, q at constant volume as qV = Δ = Δ V C T U at constant pressure as qp = Δ = Δ p C T H The difference between Cp and CV can be derived for an ideal gas as: For a mole of an ideal gas, ΔH = ΔU + Δ(pV )",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "= Δu + Δ(Rt )"
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "= Δu + Rδt"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p163-4-0",
+       "text": "R ∴Δ = Δ + H U (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-4-1",
+       "text": "12) On putting the values of ΔH and ΔU, we have Δ = Δ p V C T C T R = + p V C C R − = p V C C (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-4-2",
+       "text": "13)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "6.3 Measurement Of Δu And Δh:"
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Calorimetry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p163-7-0",
+       "text": "We can measure energy changes associated with chemical or physical processes by an experimental technique called calorimetry.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-1",
+       "text": "In calorimetry, the process is carried out in a vessel called calorimeter, which is immersed in a known volume of a liquid.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-2",
+       "text": "Knowing the Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-3",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-4",
+       "text": "7 Bomb calorimeter heat capacity of the liquid in which calorimeter is immersed and the heat capacity of calorimeter, it is possible to determine the heat evolved in the process by measuring temperature changes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-5",
+       "text": "Measurements are made under two different conditions: i) at constant volume, qV ii) at constant pressure, qp (a) ΔU measurements For chemical reactions, heat absorbed at constant volume, is measured in a bomb calorimeter (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-6",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-7",
+       "text": "7).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-8",
+       "text": "Here, a steel vessel (the bomb) is immersed in a water bath.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-9",
+       "text": "The whole device is called calorimeter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-10",
+       "text": "The steel vessel is immersed in water bath to ensure that no heat is lost to the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-11",
+       "text": "A combustible substance is burnt in pure dioxygen supplied in the steel bomb.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-12",
+       "text": "Heat evolved during the reaction is transferred to the water around the bomb and its temperature is monitored.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-13",
+       "text": "Since the bomb calorimeter is sealed, its volume does not change i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-14",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-15",
+       "text": ", the energy changes associated with reactions are measured at constant volume.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p163-7-16",
+       "text": "Under these conditions, no work is",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 164,
+   "pdf": 11,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p164-1-0",
+       "text": "done as the reaction is carried out at constant volume in the bomb calorimeter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-1",
+       "text": "Even for reactions involving gases, there is no work done as ΔV = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-2",
+       "text": "Temperature change of the calorimeter produced by the completed reaction is then converted to qV, by using the known heat capacity of the calorimeter with the help of equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-3",
+       "text": "11.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-4",
+       "text": "(b) ΔH measurements Measurement of heat change at constant pressure (generally under atmospheric pressure) can be done in a calorimeter shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-5",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-6",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-7",
+       "text": "We know that Δ = p H q (at constant p) and, therefore, heat absorbed or evolved, qp at constant pressure is also called the heat of reaction or enthalpy of reaction, ΔrH.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-8",
+       "text": "In an exothermic reaction, heat is evolved, and system loses heat to the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-9",
+       "text": "Therefore, qp will be negative and ΔrH will also be negative.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-10",
+       "text": "Similarly in an endothermic reaction, heat is absorbed, qp is positive and ΔrH will be positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-11",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-12",
+       "text": "6 1g of graphite is burnt in a bomb calorimeter in excess of oxygen at 298 K and 1 atmospheric pressure according to the equation C (graphite) + O2 (g) → CO2 (g) During the reaction, temperature rises from 298 K to 299 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-13",
+       "text": "If the heat capacity of the bomb calorimeter is 20.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-14",
+       "text": "7kJ/K, what is the enthalpy change for the above reaction at 298 K and 1 atm?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-15",
+       "text": "Solution Suppose q is the quantity of heat from the reaction mixture and CV is the heat capacity of the calorimeter, then the quantity of heat absorbed by the calorimeter.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-1-16",
+       "text": "q = CV × ΔT Quantity of heat from the reaction will have the same magnitude but opposite sign because the heat lost by the system (reaction mixture) is equal to the heat gained by the calorimeter.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p164-2-0",
+       "text": "V q C T − × Δ = = − (Here, negative sign indicates the exothermic nature of the reaction) Thus, ΔU for the combustion of the 1g of graphite = – 20.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-2-1",
+       "text": "7 kJK–1 For combustion of 1 mol of graphite, 1 12.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-2-2",
+       "text": "0 g mol = 1 − = – 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-2-3",
+       "text": "48 ×102 kJ mol–1 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-2-4",
+       "text": "4 ENTHALPY CHANGE, ΔrH OF A",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Reaction – Reaction Enthalpy"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p164-4-0",
+       "text": "In a chemical reaction, reactants are converted into products and is represented by, Reactants → Products The enthalpy change accompanying a reaction is called the reaction enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-4-1",
+       "text": "The enthalpy change of a chemical reaction, is given by the symbol ΔrH Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-4-2",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p164-4-3",
+       "text": "8 Calorimeter for measuring heat changes at constant pressure (atmospheric pressure).",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 165,
+   "pdf": 12,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p165-1-0",
+       "text": "ΔrH = (sum of enthalpies of products) – (sum of enthalpies of reactants) ai products i H = ∑ (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-1",
+       "text": "14) (Here symbol ∑ (sigma) is used for summation and ai and bi are the stoichiometric coefficients of the products and reactants respectively in the balanced chemical equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-2",
+       "text": "For example, for the reaction CH4 (g) + 2O2 (g) → CO2 (g) + 2H2O (l) a r i p i H H Δ = ∑ = [Hm (CO2 ,g) + 2Hm (H2O, l)]– [Hm (CH4 , g) + 2Hm (O2, g)] where Hm is the molar enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-3",
+       "text": "Enthalpy change is a very useful quantity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-4",
+       "text": "Knowledge of this quantity is required when one needs to plan the heating or cooling required to maintain an industrial chemical reaction at constant temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-5",
+       "text": "It is also required to calculate temperature dependence of equilibrium constant.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-6",
+       "text": "(a) Standard enthalpy of reactions Enthalpy of a reaction depends on the conditions under which a reaction is carried out.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-7",
+       "text": "It is, therefore, necessary that we must specify some standard conditions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-8",
+       "text": "The standard enthalpy of reaction is the enthalpy change for a reaction when all the participating substances are in their standard states.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-9",
+       "text": "The standard state of a substance at a specified temperature is its pure form at 1 bar.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-10",
+       "text": "For example, the standard state of liquid ethanol at 298 K is pure liquid ethanol at 1 bar; standard state of solid iron at 500 K is pure iron at 1 bar.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-11",
+       "text": "Usually data are taken at 298 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-12",
+       "text": "Standard conditions are denoted by adding the superscriptV to the symbol ΔH, e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-13",
+       "text": "g.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-14",
+       "text": ", H Δ V (b) Enthalpy changes during phase transformations Phase transformations also involve energy changes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-15",
+       "text": "Ice, for example, requires heat for melting.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-16",
+       "text": "Normally this melting takes place at constant pressure (atmospheric pressure) and during phase change, temperature remains constant (at 273 K).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-17",
+       "text": "2 2 H O(s) H O → Here ΔfusH 0 is enthalpy of fusion in standard state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-18",
+       "text": "If water freezes, then process is reversed and equal amount of heat is given off to the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-19",
+       "text": "The enthalpy change that accompanies melting of one mole of a solid substance in standard state is called standard enthalpy of fusion or molar enthalpy of fusion, ΔfusH 0 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-20",
+       "text": "Melting of a solid is endothermic, so all enthalpies of fusion are positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-21",
+       "text": "Water requires heat for evaporation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-22",
+       "text": "At constant temperature of its boiling point Tb and at constant pressure: 2 2 H O(l) H O → ΔvapH 0 is the standard enthalpy of vaporization.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-23",
+       "text": "Amount of heat required to vaporize one mole of a liquid at constant temperature and under standard pressure (1bar) is called its standard enthalpy of vaporization or molar enthalpy of vaporization, ΔvapH 0 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-24",
+       "text": "Sublimation is direct conversion of a solid into its vapour.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-25",
+       "text": "Solid CO2 or ‘dry ice’ sublimes at 195K with ΔsubH 0 =25.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-26",
+       "text": "2 kJ mol–1; naphthalene sublimes slowly and for this 73.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-27",
+       "text": "0 ΔsubH = V .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-28",
+       "text": "Standard enthalpy of sublimation, ΔsubH 0 is the change in enthalpy when one mole of a solid substance sublimes at a constant temperature and under standard pressure (1bar).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-29",
+       "text": "The magnitude of the enthalpy change depends on the strength of the intermolecular interactions in the substance undergoing the phase transfomations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-30",
+       "text": "For example, the strong hydrogen bonds between water molecules hold them tightly in liquid phase.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p165-1-31",
+       "text": "For an organic liquid, such as acetone, the intermolecular",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 166,
+   "pdf": 13,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p166-1-0",
+       "text": "dipole-dipole interactions are significantly weaker.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-1",
+       "text": "Thus, it requires less heat to vaporise 1 mol of acetone than it does to vaporize 1 mol of water.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-2",
+       "text": "Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-3",
+       "text": "1 gives values of standard enthalpy changes of fusion and vaporisation for some substances.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-4",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-5",
+       "text": "7 A swimmer coming out from a pool is covered with a film of water weighing about 18g.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-6",
+       "text": "How much heat must be supplied to evaporate this water at 298 K ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-7",
+       "text": "Calculate the internal energy of vaporisation at 100°C.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-8",
+       "text": "ΔvapHV for water at 373K = 40.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-9",
+       "text": "66 kJ mol–1 Solution We can represent the process of evaporation as v 2 18g H O(l) ⎯⎯ No.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-10",
+       "text": "of moles in 18 g H2O(l) is 1 18g 18g mol− = = Δ = Δ vap vap U H V (assuming steam behaving as an ideal gas).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-1-11",
+       "text": "vap g n R",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "(1)(8.314 J"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p166-3-0",
+       "text": "Δ −Δ − H V 40.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-1",
+       "text": "6 37.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-2",
+       "text": "56 Δ = = vapU V (c) Standard enthalpy of formation The standard enthalpy change for the formation of one mole of a compound from its elements in their most stable states of aggregation (also known as reference states) is called Standard Molar Enthalpy of Formation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-3",
+       "text": "Its symbol is ΔfH 0, where the subscript ‘ f ’ indicates that one mole of the compound in question has been formed in its standard state from its elements in their most stable states of aggregation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-4",
+       "text": "The reference state of an element is its most stable state of aggregation at 25°C and 1 bar pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-5",
+       "text": "For example, the reference state of dihydrogen is H2 gas and those of dioxygen, carbon and sulphur are O2 gas, Cgraphite and Srhombic respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-6",
+       "text": "Some reactions with standard molar enthalpies of formation are given below.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-7",
+       "text": "2 2 H (g) ½O (g 285 + Δ = − f H V C (graphite, s) 2 2H (g) CH + → Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p166-3-8",
+       "text": "1 Standard Enthalpy Changes of Fusion and Vaporisation (Tf and Tb are melting and boiling points, respectively)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 167,
+   "pdf": 14,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p167-1-0",
+       "text": "74.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-1-1",
+       "text": "8 f H Δ = − V ( ) 2C graphite,s It is important to understand that a standard molar enthalpy of formation, ΔfH 0 , is just a special case of ΔrH 0 , where one mole of a compound is formed from its constituent elements, as in the above three equations, where 1 mol of each, water, methane and ethanol is formed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-1-2",
+       "text": "In contrast, the enthalpy change for an exothermic reaction: 2 CaO(s)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Co ("
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": []
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p167-4-0",
+       "text": "178 f H Δ = − V is not an enthalpy of formation of calcium carbonate, since calcium carbonate has been formed from other compounds, and not from its constituent elements.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-1",
+       "text": "Also, for the reaction given below, enthalpy change is not standard enthalpy of formation, ΔfH 0 for HBr(g).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-2",
+       "text": "2 2 H (g) Br ( )l + → Here two moles, instead of one mole of the product is formed from the elements, i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-3",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-4",
+       "text": ", 2 r f H H Δ = Δ V .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-5",
+       "text": "Therefore, by dividing all coefficients in the balanced equation by 2, expression for Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p167-4-6",
+       "text": "2 Standard Molar Enthalpies of Formation (Δf H \u0002 ) at 298K of a Few Selected Substances",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 168,
+   "pdf": 15,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p168-1-0",
+       "text": "enthalpy of formation of HBr (g) is written as 2 2 ½H (g) ½Br + Standard enthalpies of formation of some common substances are given in Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-1",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-2",
+       "text": "By convention, standard enthalpy for formation, ΔfH 0 , of an element in reference state, i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-3",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-4",
+       "text": ", its most stable state of aggregation is taken as zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-5",
+       "text": "Suppose, you are a chemical engineer and want to know how much heat is required to decompose calcium carbonate to lime and carbon dioxide, with all the substances in their standard state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-6",
+       "text": "3 CaCO (s) C → Here, we can make use of standard enthalpy of formation and calculate the enthalpy change for the reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-7",
+       "text": "The following general equation can be used for the enthalpy change calculation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-8",
+       "text": "a r i f i H H Δ = Δ ∑ V V (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-9",
+       "text": "15) where a and b represent the coefficients of the products and reactants in the balanced equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-10",
+       "text": "Let us apply the above equation for decomposition of calcium carbonate.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-11",
+       "text": "Here, coefficients ‘a’ and ‘b’ are 1 each.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-12",
+       "text": "Therefore, = [ Δ Δ r f H H V V =1( 635.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-13",
+       "text": "1 kJ − = 178.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-14",
+       "text": "3 kJ mol–1 Thus, the decomposition of CaCO3 (s) is an endothermic process and you have to heat it for getting the desired products.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-15",
+       "text": "(d) Thermochemical equations A balanced chemical equation together with the value of its ΔrH is called a thermochemical equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-16",
+       "text": "We specify the physical state (alongwith allotropic state) of the substance in an equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-1-17",
+       "text": "For example: 2 5",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.2.2",
+     "text": "C H Oh( )"
+    },
+    {
+     "type": "text",
+     "section": "6.2.2",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p168-3-0",
+       "text": "3 l + The above equation describes the combustion of liquid ethanol at constant temperature and pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-3-1",
+       "text": "The negative sign of enthalpy change indicates that this is an exothermic reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-3-2",
+       "text": "It would be necessary to remember the following conventions regarding thermo- chemical equations.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "1",
+     "text": "The coefficients in a balanced thermo-"
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p168-5-0",
+       "text": "chemical equation refer to the number of moles (never molecules) of reactants and products involved in the reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-5-1",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-5-2",
+       "text": "The numerical value of ΔrH 0 refers to the number of moles of substances specified by an equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-5-3",
+       "text": "Standard enthalpy change ΔrH 0 will have units as kJ mol–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-5-4",
+       "text": "To illustrate the concept, let us consider the calculation of heat of reaction for the following reaction : ( ) 2 3 Fe O s 3H + From the Table (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-5-5",
+       "text": "2) of standard enthalpy of formation (Δf H 0 ), we find : ( ) 2",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "1",
+     "text": "H O,"
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p168-7-0",
+       "text": "f H l Δ V = –285.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-1",
+       "text": "83 kJ mol–1; ( 2 3 Fe O ,s f H Δ V = – 824.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-2",
+       "text": "2 kJ mol–1; Also (Fe (H f f H H Δ Δ V V Then, 1 r H Δ V = 3(–285.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-3",
+       "text": "83 kJ mol–1) – 1(– 824.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-4",
+       "text": "2 kJ mol–1) = (–857.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-5",
+       "text": "5 + 824.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-6",
+       "text": "2) kJ mol–1 = –33.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-7",
+       "text": "3 kJ mol–1 Note that the coefficients used in these calculations are pure numbers, which are equal to the respective stoichiometric coefficients.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p168-7-8",
+       "text": "The unit for ΔrH",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p168-8-0",
+       "text": "is",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 169,
+   "pdf": 16,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "1",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p169-1-0",
+       "text": "kJ mol–1, which means per mole of reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-1-1",
+       "text": "Once we balance the chemical equation in a particular way, as above, this defines the mole of reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-1-2",
+       "text": "If we had balanced the equation differently, for example, ( ) 2 3 1 3 Fe O s 2 2 + then this amount of reaction would be one mole of reaction and ΔrH 0 would be ( 2 3 = 28 2 Δ − rH V",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "1",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p169-2-0",
+       "text": "( 1 824.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-2-1",
+       "text": "2kJ 2 − − = (– 428.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-2-2",
+       "text": "7 + 412.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-2-3",
+       "text": "1) kJ mol–1 = –16.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-2-4",
+       "text": "6 kJ mol–1 = ½ 1 r H Δ V It shows that enthalpy is an extensive quantity.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "3",
+     "text": "When a chemical equation is reversed, the"
+    },
+    {
+     "type": "text",
+     "section": "3",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p169-4-0",
+       "text": "value of ΔrH 0 is reversed in sign.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-1",
+       "text": "For example ( 2 2 N (g) 3H g + 3 2 2NH (g) N → (e) Hess’s Law of Constant Heat Summation We know that enthalpy is a state function, therefore the change in enthalpy is independent of the path between initial state (reactants) and final state (products).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-2",
+       "text": "In other words, enthalpy change for a reaction is the same whether it occurs in one step or in a series of steps.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-3",
+       "text": "This may be stated as follows in the form of Hess’s Law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-4",
+       "text": "If a reaction takes place in several steps then its standard reaction enthalpy is the sum of the standard enthalpies of the intermediate reactions into which the overall reaction may be divided at the same temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-5",
+       "text": "Let us understand the importance of this law with the help of an example.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-6",
+       "text": "Consider the enthalpy change for the reaction ( ) C graphite,s Although CO(g) is the major product, some CO2 gas is always produced in this reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-7",
+       "text": "Therefore, we cannot measure enthalpy change for the above reaction directly.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-8",
+       "text": "However, if we can find some other reactions involving related species, it is possible to calculate the enthalpy change for the above reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-9",
+       "text": "Let us consider the following reactions: ( ) C graphite,s (i) ( ) ( 2 1 CO g O 2 + (ii) We can combine the above two reactions in such a way so as to obtain the desired reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-10",
+       "text": "To get one mole of CO(g) on the right, we reverse equation (ii).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-4-11",
+       "text": "In this, heat is absorbed instead of being released, so we change sign of ΔrH 0 value ( ) 2 CO g CO →",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "3",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p169-5-0",
+       "text": "283.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-5-1",
+       "text": "rH Δ =+ V (iii) Adding equation (i) and (iii), we get the desired equation, ( ) C graphite,s for which ( = 39 rH Δ − V = – 110.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-5-2",
+       "text": "5 kJ mol–1 In general, if enthalpy of an overall reaction A→B along one route is ΔrH and ΔrH1, ΔrH2, ΔrH3.....",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-5-3",
+       "text": "representing enthalpies of reactions leading to same product, B along another route,then we have ΔrH = ΔrH1 + ΔrH2 + ΔrH3 ...",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-5-4",
+       "text": "(6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p169-5-5",
+       "text": "16)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 170,
+   "pdf": 17,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "3",
+     "text": "Chemistry"
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "ENTHALPIES FOR DIFFERENT TYPES"
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "Of Reactions"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p170-3-0",
+       "text": "It is convenient to give name to enthalpies specifying the types of reactions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-1",
+       "text": "(a) Standard enthalpy of combustion (symbol : ΔcH 0) Combustion reactions are exothermic in nature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-2",
+       "text": "These are important in industry, rocketry, and other walks of life.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-3",
+       "text": "Standard enthalpy of combustion is defined as the enthalpy change per mole (or per unit amount) of a substance, when it undergoes combustion and all the reactants and products being in their standard states at the specified temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-4",
+       "text": "Cooking gas in cylinders contains mostly butane (C4H10).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-5",
+       "text": "During complete combustion of one mole of butane, 2658 kJ of heat is released.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-6",
+       "text": "We can write the thermochemical reactions for this as: C 13 H (g) 2 + Similarly, combustion of glucose gives out 2802.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-7",
+       "text": "0 kJ/mol of heat, for which the overall equation is : 6 12 6 C H O (g) 6 + Δ Our body also generates energy from food by the same overall process as combustion, although the final products are produced after a series of complex bio-chemical reactions involving enzymes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-8",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-9",
+       "text": "8 The combustion of one mole of benzene takes place at 298 K and 1 atm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-10",
+       "text": "After combustion, CO2(g) and H2O (1) are produced and 3267.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-11",
+       "text": "0 kJ of heat is liberated.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-12",
+       "text": "Calculate the standard enthalpy of formation, Δf H 0 of benzene.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-13",
+       "text": "Standard enthalpies of formation of CO2(g) and 2 ( ) H O(l) are –393.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-14",
+       "text": "5 kJ mol–1 and – 285.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-15",
+       "text": "83 kJ mol–1 respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-16",
+       "text": "Solution The formation reaction of benezene is given by : 6C graphite The enthalpy of combustion of 1 mol of benzene is : ( ) 6 6 15 C H l O 2 cH + Δ ( ) The enthalpy of formation of 1 mol of CO2(g) : C graphite f H + Δ V The enthalpy of formation of 1 mol of H2O(l) is : ( ) ( 2 2 1 H g O 2 f H + Δ = − V ( ) multiplying eqn.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-17",
+       "text": "(iii) by 6 and eqn.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p170-3-18",
+       "text": "(iv) by 3 we get: 6C graphite Δ ( ) 2 2 3 3H g O 2 + Δ ( ) Summing up the above two equations : 6C graphite + It can be represented as: A B C D ΔrH1 ΔrH2 ΔrH3 ΔrH",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 171,
+   "pdf": 18,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p171-1-0",
+       "text": "(i) Bond dissociation enthalpy (ii) Mean bond enthalpy Let us discuss these terms with reference to diatomic and polyatomic molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-1",
+       "text": "Diatomic Molecules: Consider the following process in which the bonds in one mole of dihydrogen gas (H2) are broken: H2(g) → 2H(g) ; ΔH–HH 0 = 435.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-2",
+       "text": "0 kJ mol –1 The enthalpy change involved in this process is the bond dissociation enthalpy of H–H bond.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-3",
+       "text": "The bond dissociation enthalpy is the change in enthalpy when one mole of covalent bonds of a gaseous covalent compound is broken to form products in the gas phase.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-4",
+       "text": "Note that it is the same as the enthalpy of atomization of dihydrogen.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-5",
+       "text": "This is true for all diatomic molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-6",
+       "text": "For example: Cl2(g) → 2Cl(g) ; ΔC–ClH 0 = 242 kJ mol –1 O2(g) → 2O(g) ; ΔO=OH 0 = 428 kJ mol –1 In the case of polyatomic molecules, bond dissociation enthalpy is different for different bonds within the same molecule.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-7",
+       "text": "Polyatomic Molecules: Let us now consider a polyatomic molecule like methane, CH4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-8",
+       "text": "The overall thermochemical equation for its atomization reaction is given below: 4 CH (g) C(g → Δ In methane, all the four C – H bonds are identical in bond length and energy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-9",
+       "text": "However, the energies required to break the individual C – H bonds in each successive step differ : 4 3 CH (g) CH (g → 3 2 CH (g) CH (g → 2 CH (g) CH(g → CH(g) C(g) → + Therefore, 4 CH (g) C(g) → In such cases we use mean bond enthalpy of C – H bond.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-10",
+       "text": "3218 Δ = − f H V Reversing equation (ii); ( ) 2 2 6CO g 3H f H + Δ V ( ) Adding equations (v) and (vi), we get 6C graphite (b) Enthalpy of atomization (symbol: ΔaH 0) Consider the following example of atomization of dihydrogen H2(g) → 2H(g); ΔaH 0 = 435.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-11",
+       "text": "0 kJ mol –1 You can see that H atoms are formed by breaking H–H bonds in dihydrogen.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-12",
+       "text": "The enthalpy change in this process is known as enthalpy of atomization, ΔaH 0 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-13",
+       "text": "It is the enthalpy change on breaking one mole of bonds completely to obtain atoms in the gas phase.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-14",
+       "text": "In case of diatomic molecules, like dihydrogen (given above), the enthalpy of atomization is also the bond dissociation enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-15",
+       "text": "The other examples of enthalpy of atomization can be CH4(g) → C(g) + 4H(g); ΔaH 0 = 1665 kJ mol –1 Note that the products are only atoms of C and H in gaseous phase.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-16",
+       "text": "Now see the following reaction: Na(s) → Na(g) ; ΔaH 0 = 108.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-17",
+       "text": "4 kJ mol –1 In this case, the enthalpy of atomization is same as the enthalpy of sublimation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-18",
+       "text": "(c) Bond Enthalpy (symbol: ΔbondH 0) Chemical reactions involve the breaking and making of chemical bonds.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-19",
+       "text": "Energy is required to break a bond and energy is released when a bond is formed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-20",
+       "text": "It is possible to relate heat of reaction to changes in energy associated with breaking and making of chemical bonds.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p171-1-21",
+       "text": "With reference to the enthalpy changes associated with chemical bonds, two different terms are used in thermodynamics.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 172,
+   "pdf": 19,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-1-0",
+       "text": "For example in CH4, ΔC–HH 0 is calculated as: C H = ¼ ( − Δ Δ H V = 416 kJ mol–1 We find that mean C–H bond enthalpy in methane is 416 kJ/mol.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-1",
+       "text": "It has been found that mean C–H bond enthalpies differ slightly from compound to compound, as in 3 2 CH CH Cl,CH etc, but it does not differ in a great deal*.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-2",
+       "text": "Using Hess’s law, bond enthalpies can be calculated.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-3",
+       "text": "Bond enthalpy values of some single and multiple bonds are given in Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-4",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-5",
+       "text": "The reaction enthalpies are very important quantities as these arise from the changes that accompany the breaking of old bonds and formation of the new bonds.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-6",
+       "text": "We can predict enthalpy of a reaction in gas phase, if we know different bond enthalpies.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-7",
+       "text": "The standard enthalpy of reaction, ΔrH0 is related to bond enthalpies of the reactants and products in gas phase reactions as: bon b rH Δ = − ∑ ∑ V (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-8",
+       "text": "17)** This relationship is particularly more useful when the required values of Δf H0 are not available.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-9",
+       "text": "The net enthalpy change of a reaction is the amount of energy required to break all the bonds in the reactant molecules minus the amount of energy required to break all the bonds in the product molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-10",
+       "text": "Remember that this relationship is approximate and is valid when all substances (reactants and products) in the reaction are in gaseous state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-11",
+       "text": "(d) Enthalpy of Solution (symbol : ΔsolH 0 ) Enthalpy of solution of a substance is the enthalpy change when one mole of it dissolves ** If we use enthalpy of bond formation, (Δf H bond ), which is the enthalpy change when one mole of a particular type of bond is formed from gaseous atom, then r f bonds H H Δ = Δ ∑ V V 0 H C N O F Si P S Cl Br I 436 414 389 464 569 293 318 339 431 368 297 H 347 293 351 439 289 264 259 330 276 238 C 159 201 272 - 209 - 201 243 - N 138 184 368 351 - 205 - 201 O 159 540 490 327 255 197 - F 176 213 226 360 289 213 Si 213 230 331 272 213 P 213 251 213 - S 243 218 209 Cl 192 180 Br 151 I Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-1-12",
+       "text": "3(a) Some Mean Single Bond Enthalpies in kJ mol –1",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "N = N"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-3-0",
+       "text": "418",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C = C"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-5-0",
+       "text": "611",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "O = O"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-7-0",
+       "text": "498",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "N ≡ N"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-9-0",
+       "text": "946",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C ≡  C"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-11-0",
+       "text": "837",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C = N"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-13-0",
+       "text": "615",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C = O"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-15-0",
+       "text": "741",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C ≡ N"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-17-0",
+       "text": "891",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "C ≡ O"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p172-19-0",
+       "text": "1070 Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p172-19-1",
+       "text": "3(b) Some Mean Multiple Bond Enthalpies in kJ mol –1 * Note that symbol used for bond dissociation enthalpy and mean bond enthalpy is the same.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 173,
+   "pdf": 20,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p173-1-0",
+       "text": "in a specified amount of solvent.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-1",
+       "text": "The enthalpy of solution at infinite dilution is the enthalpy change observed on dissolving the substance in an infinite amount of solvent when the interactions between the ions (or solute molecules) are negligible.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-2",
+       "text": "When an ionic compound dissolves in a solvent, the ions leave their ordered positions on the crystal lattice.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-3",
+       "text": "These are now more free in solution.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-4",
+       "text": "But solvation of these ions (hydration in case solvent is water) also occurs at the same time.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-5",
+       "text": "This is shown diagrammatically, for an ionic compound, AB (s) Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-6",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-7",
+       "text": "9 Enthalpy diagram for lattice enthalpy of NaCl ( ) Na Cl s N + − → Δ Since it is impossible to determine lattice enthalpies directly by experiment, we use an indirect method where we construct an enthalpy diagram called a Born-Haber Cycle (Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-8",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-9",
+       "text": "9).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-10",
+       "text": "Let us now calculate the lattice enthalpy of Na+Cl–(s) by following steps given below : 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-11",
+       "text": "Na(s) Na(g) → , sublimation of sodium metal, 108.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-12",
+       "text": "4 Δ = subHV 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-13",
+       "text": "Na(g) Na (g + → , the ionization of sodium atoms, ionization enthalpy ΔiH0 = 496 kJ mol–1 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-14",
+       "text": "2 1 Cl (g) Cl( 2 → , the dissociation of chlorine, the reaction enthalpy is half the The enthalpy of solution of AB(s), ΔsolH 0 , in water is, therefore, determined by the selective values of the lattice enthalpy,ΔlatticeH 0 and enthalpy of hydration of ions, ΔhydH 0 as = Δ Δ sol lattice H H V For most of the ionic compounds, Δsol H 0 is positive and the dissociation process is endothermic.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-15",
+       "text": "Therefore the solubility of most salts in water increases with rise of temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-16",
+       "text": "If the lattice enthalpy is very high, the dissolution of the compound may not take place at all.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-17",
+       "text": "Why do many fluorides tend to be less soluble than the corresponding chlorides?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-18",
+       "text": "Estimates of the magnitudes of enthalpy changes may be made by using tables of bond energies (enthalpies) and lattice energies (enthalpies).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p173-1-19",
+       "text": "Lattice Enthalpy The lattice enthalpy of an ionic compound is the enthalpy change which occurs when one mole of an ionic compound dissociates into its ions in gaseous state.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 174,
+   "pdf": 21,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.5",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.5",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p174-1-0",
+       "text": "bond dissociation enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-1",
+       "text": "1 12 2 Δ = bondH V .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-2",
+       "text": "4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-3",
+       "text": "1 Cl(g) e (g) − + → electron gained by chlorine atoms.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-4",
+       "text": "The electron gain enthalpy, ΔegH 0 = –348.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-5",
+       "text": "6 kJ mol –1 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-6",
+       "text": "You have learnt about ionization enthalpy and electron gain enthalpy in Unit 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-7",
+       "text": "In fact, these terms have been taken from thermodynamics.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-8",
+       "text": "Earlier terms, ionization energy and electron affinity were in practice in place of the above terms (see the box for justification).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-9",
+       "text": "Internal energy is smaller by 2RT ( because Δng = 2) and is equal to + 783 kJ mol–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-1-10",
+       "text": "Now we use the value of lattice enthalpy to calculate enthalpy of solution from the expression: sol lattic H Δ = Δ V For one mole of NaCl(s), lattice enthalpy = + 788 kJ mol–1 and ΔhydH 0 = – 784 kJ mol –1 ( from the literature) Δsol H 0 = + 788 kJ mol –1 – 784 kJ mol –1 = + 4 kJ mol–1 The dissolution of NaCl(s) is accompanied by very little heat change.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.6",
+     "text": "SPONTANEITY"
+    },
+    {
+     "type": "text",
+     "section": "6.6",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p174-3-0",
+       "text": "The first law of thermodynamics tells us about the relationship between the heat absorbed and the work performed on or by a system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-1",
+       "text": "It puts no restrictions on the direction of heat flow.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-2",
+       "text": "However, the flow of heat is unidirectional from higher temperature to lower temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-3",
+       "text": "In fact, all naturally occurring processes whether chemical or physical will tend to proceed spontaneously in one direction only.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-4",
+       "text": "For example, a gas expanding to fill the available volume, burning carbon in dioxygen giving carbon dioxide.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-5",
+       "text": "But heat will not flow from colder body to warmer body on its own, the gas in a container will not spontaneously contract into one corner or carbon dioxide will not form carbon and dioxygen spontaneously.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-6",
+       "text": "These and many other spontaneously occurring changes show unidirectional change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-7",
+       "text": "We may ask ‘what is the driving force of spontaneously occurring changes ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-8",
+       "text": "What determines the direction of a spontaneous change ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-9",
+       "text": "In this section, we shall establish some criterion for these processes whether these will take place or not.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-10",
+       "text": "Let us first understand what do we mean by spontaneous reaction or change ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-11",
+       "text": "You may think by your common observation that spontaneous reaction is one which occurs immediately when contact is made between the reactants.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-12",
+       "text": "Take the case of combination of hydrogen and oxygen.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-13",
+       "text": "These gases may be mixed at room temperature and left for many Ionization Energy and Electron Affinity Ionization energy and electron affinity are defined at absolute zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-14",
+       "text": "At any other temperature, heat capacities for the reactants and the products have to be taken into account.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-15",
+       "text": "Enthalpies of reactions for M(g) → M+(g) + e– (for ionization) M(g) + e– → M–(g) (for electron gain) at temperature, T is ΔrH0(T ) = ΔrH0(0) + 0 d T r p C T Δ ∫ V The value of Cp for each species in the above reaction is 5/2 R (CV = 3/2R) So, ΔrCp 0 = + 5/2 R (for ionization) ΔrCp 0 = – 5/2 R (for electron gain) Therefore, ΔrH0 (ionization enthalpy) = E0 (ionization energy) + 5/2 RT ΔrH0 (electron gain enthalpy) = – A( electron affinity) – 5/2 RT 5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-16",
+       "text": "Na (g) Cl (g + − + The sequence of steps is shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-17",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-18",
+       "text": "9, and is known as a Born-Haber cycle.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-19",
+       "text": "The importance of the cycle is that, the sum of the enthalpy changes round a cycle is zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p174-3-20",
+       "text": "Applying Hess’s law, we get, 411 Δ = latticeH V 7 latticeH Δ = + V for NaCl(s) Na →",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 175,
+   "pdf": 22,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.6",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.6",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p175-1-0",
+       "text": "years without observing any perceptible change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-1",
+       "text": "Although the reaction is taking place between them, it is at an extremely slow rate.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-2",
+       "text": "It is still called spontaneous reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-3",
+       "text": "So spontaneity means ‘having the potential to proceed without the assistance of external agency’.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-4",
+       "text": "However, it does not tell about the rate of the reaction or process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-5",
+       "text": "Another aspect of spontaneous reaction or process, as we see is that these cannot reverse their direction on their own.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-6",
+       "text": "We may summarise it as follows: A spontaneous process is an irreversible process and may only be reversed by some external agency.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-7",
+       "text": "(a) Is decrease in enthalpy a criterion for spontaneity ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-8",
+       "text": "If we examine the phenomenon like flow of water down hill or fall of a stone on to the ground, we find that there is a net decrease in potential energy in the direction of change.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-9",
+       "text": "By analogy, we may be tempted to state that a chemical reaction is spontaneous in a given direction, because decrease in energy has taken place, as in the case of exothermic reactions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-10",
+       "text": "For example: 1 2 N2(g) + 3 2 H2(g) = NH3(g) ; Δr H 0 = – 46.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-11",
+       "text": "1 kJ mol–1 1 2 H2(g) + 1 2 Cl2(g) = HCl (g) ; Δr H 0 = – 92.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-12",
+       "text": "32 kJ mol–1 H2(g) + 1 2 O2(g) → H2O(l) ; Δr H 0 = –285.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-13",
+       "text": "8 kJ mol–1 The decrease in enthalpy in passing from reactants to products may be shown for any exothermic reaction on an enthalpy diagram as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-14",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-15",
+       "text": "10(a).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-16",
+       "text": "Thus, the postulate that driving force for a chemical reaction may be due to decrease in energy sounds ‘reasonable’ as the basis of evidence so far !",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-17",
+       "text": "Now let us examine the following reactions: 1 2 N2(g) + O2(g) → NO2(g); Δr H 0 = +33.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-18",
+       "text": "2 kJ mol–1 C(graphite, s) + 2 S(l) → CS2(l); Δr H 0 = +128.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-19",
+       "text": "5 kJ mol–1 These reactions though endothermic, are spontaneous.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-20",
+       "text": "The increase in enthalpy may be represented on an enthalpy diagram as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-21",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-22",
+       "text": "10(b).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-23",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-24",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-25",
+       "text": "10 (a) Enthalpy diagram for exothermic reactions Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-26",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-27",
+       "text": "10 (b) Enthalpy diagram for endothermic reactions Therefore, it becomes obvious that while decrease in enthalpy may be a contributory factor for spontaneity, but it is not true for all cases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-28",
+       "text": "(b) Entropy and spontaneity Then, what drives the spontaneous process in a given direction ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-29",
+       "text": "Let us examine such a case in which ΔH = 0 i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-30",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-31",
+       "text": ", there is no change in enthalpy, but still the process is spontaneous.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p175-1-32",
+       "text": "Let us consider diffusion of two gases into each other in a closed container which is",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 176,
+   "pdf": 23,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.6",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.6",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p176-1-0",
+       "text": "isolated from the surroundings as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-1",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-2",
+       "text": "11.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-3",
+       "text": "At this point, we introduce another thermodynamic function, entropy denoted as S.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-4",
+       "text": "The above mentioned disorder is the manifestation of entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-5",
+       "text": "To form a mental picture, one can think of entropy as a measure of the degree of randomness or disorder in the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-6",
+       "text": "The greater the disorder in an isolated system, the higher is the entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-7",
+       "text": "As far as a chemical reaction is concerned, this entropy change can be attributed to rearrangement of atoms or ions from one pattern in the reactants to another (in the products).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-8",
+       "text": "If the structure of the products is very much disordered than that of the reactants, there will be a resultant increase in entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-9",
+       "text": "The change in entropy accompanying a chemical reaction may be estimated qualitatively by a consideration of the structures of the species taking part in the reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-10",
+       "text": "Decrease of regularity in structure would mean increase in entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-11",
+       "text": "For a given substance, the crystalline solid state is the state of lowest entropy (most ordered), The gaseous state is state of highest entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-12",
+       "text": "Now let us try to quantify entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-13",
+       "text": "One way to calculate the degree of disorder or chaotic distribution of energy among molecules would be through statistical method which is beyond the scope of this treatment.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-14",
+       "text": "Other way would be to relate this process to the heat involved in a process which would make entropy a thermodynamic concept.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-15",
+       "text": "Entropy, like any other thermodynamic property such as internal energy U and enthalpy H is a state function and ΔS is independent of path.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-16",
+       "text": "Whenever heat is added to the system, it increases molecular motions causing increased randomness in the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-17",
+       "text": "Thus heat (q) has randomising influence on the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-18",
+       "text": "Can we then equate ΔS with q ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-19",
+       "text": "Wait !",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-20",
+       "text": "Experience suggests us that the distribution of heat also depends on the temperature at which heat is added to the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-21",
+       "text": "A system at higher temperature has greater randomness in it than one at lower temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-22",
+       "text": "Thus, temperature is the measure of average chaotic motion of particles in the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-23",
+       "text": "Heat added to a system at lower temperature causes greater randomness than when the same quantity of heat is added to it at higher Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-24",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-25",
+       "text": "11 Diffusion of two gases The two gases, say, gas A and gas B are represented by black dots and white dots respectively and separated by a movable partition [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-26",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-27",
+       "text": "11 (a)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-28",
+       "text": "When the partition is withdrawn [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-29",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-30",
+       "text": "11( b)], the gases begin to diffuse into each other and after a period of time, diffusion will be complete.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-31",
+       "text": "Let us examine the process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-32",
+       "text": "Before partition, if we were to pick up the gas molecules from left container, we would be sure that these will be molecules of gas A and similarly if we were to pick up the gas molecules from right container, we would be sure that these will be molecules of gas B.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-33",
+       "text": "But, if we were to pick up molecules from container when partition is removed, we are not sure whether the molecules picked are of gas A or gas B.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-34",
+       "text": "We say that the system has become less predictable or more chaotic.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p176-1-35",
+       "text": "We may now formulate another postulate: in an isolated system, there is always a tendency for the systems’ energy to become more disordered or chaotic and this could be a criterion for spontaneous change !",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 177,
+   "pdf": 24,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.6",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "6.6",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p177-1-0",
+       "text": "temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-1-1",
+       "text": "This suggests that the entropy change is inversely proportional to the temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-1-2",
+       "text": "ΔS is related with q and T for a reversible reaction as :",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.6",
+     "text": "Δs ="
+    },
+    {
+     "type": "text",
+     "section": "6.6",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p177-3-0",
+       "text": "rev q T (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-1",
+       "text": "18) The total entropy change ( ΔStotal) for the system and surroundings of a spontaneous process is given by total syste S S Δ = Δ (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-2",
+       "text": "19) When a system is in equilibrium, the entropy is maximum, and the change in entropy, ΔS = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-3",
+       "text": "We can say that entropy for a spontaneous process increases till it reaches maximum and at equilibrium the change in entropy is zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-4",
+       "text": "Since entropy is a state property, we can calculate the change in entropy of a reversible process by ΔSsys = , sys rev q T We find that both for reversible and irreversible expansion for an ideal gas, under isothermal conditions, ΔU = 0, but ΔStotal i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-5",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-6",
+       "text": ", sys surr S S Δ + Δ is not zero for irreversible process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-7",
+       "text": "Thus, ΔU does not discriminate between reversible and irreversible process, whereas ΔS does.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-8",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-9",
+       "text": "9 Predict in which of the following, entropy increases/decreases : (i) A liquid crystallizes into a solid.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-10",
+       "text": "(ii) Temperature of a crystalline solid is raised from 0 K to 115 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-11",
+       "text": "( ) iii 2NaHCO (iv) ( ) ( 2 H g 2H g → Solution (i) After freezing, the molecules attain an ordered state and therefore, entropy decreases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-12",
+       "text": "(ii) At 0 K, the contituent particles are static and entropy is minimum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-13",
+       "text": "If temperature is raised to 115 K, these begin to move and oscillate about their equilibrium positions in the lattice and system becomes more disordered, therefore entropy increases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-14",
+       "text": "(iii) Reactant, NaHCO3 is a solid and it has low entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-15",
+       "text": "Among products there are one solid and two gases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-16",
+       "text": "Therefore, the products represent a condition of higher entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-17",
+       "text": "(iv) Here one molecule gives two atoms i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-18",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-19",
+       "text": ", number of particles increases leading to more disordered state.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-20",
+       "text": "Two moles of H atoms have higher entropy than one mole of dihydrogen molecule.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-21",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-22",
+       "text": "10 For oxidation of iron, ( ) ( 2 4Fe s 3O + entropy change is – 549.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-23",
+       "text": "4 JK–1mol–1at 298 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-24",
+       "text": "Inspite of negative entropy change of this reaction, why is the reaction spontaneous?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-25",
+       "text": "(ΔrH 0 for this reaction is –1648 × 103 J mol–1) Solution One decides the spontaneity of a reaction by considering ( total sys S S Δ Δ + .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-26",
+       "text": "For calculating ΔSsurr, we have to consider the heat absorbed by the surroundings which is equal to – ΔrH 0 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p177-3-27",
+       "text": "At temperature T, entropy change of the surroundings is Δ Δ = − r surr H S T ( 1648 10 298 − × = − 1",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "JK m"
+    },
+    {
+     "type": "text",
+     "section": "5530",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p177-5-0",
+       "text": "− = Thus, total entropy change for this reaction",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 178,
+   "pdf": 25,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "Chemistry"
+    },
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "5530 Jk"
+    },
+    {
+     "type": "text",
+     "section": "5530",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p178-2-0",
+       "text": "r total S Δ =",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "4980.6 Jk −"
+    },
+    {
+     "type": "text",
+     "section": "5530",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p178-4-0",
+       "text": "= This shows that the above reaction is spontaneous.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-4-1",
+       "text": "(c) Gibbs energy and spontaneity We have seen that for a system, it is the total entropy change, ΔStotal which decides the spontaneity of the process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-4-2",
+       "text": "But most of the chemical reactions fall into the category of either closed systems or open systems.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-4-3",
+       "text": "Therefore, for most of the chemical reactions there are changes in both enthalpy and entropy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-4-4",
+       "text": "It is clear from the discussion in previous sections that neither decrease in enthalpy nor increase in entropy alone can determine the direction of spontaneous change for these systems.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-4-5",
+       "text": "For this purpose, we define a new thermodynamic function the Gibbs energy or Gibbs function, G, as",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "G = H – Ts                                         (6.20)"
+    },
+    {
+     "type": "text",
+     "section": "5530",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p178-6-0",
+       "text": "Gibbs function, G is an extensive property and a state function.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-1",
+       "text": "The change in Gibbs energy for the system, ΔGsys can be written as = sys sys G H Δ Δ − At constant temperature, 0 T Δ = = sys sy G H ∴Δ Δ Usually the subscript ‘system’ is dropped and we simply write this equation as G H T S Δ = Δ − Δ (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-2",
+       "text": "21) Thus, Gibbs energy change = enthalpy change – temperature × entropy change, and is referred to as the Gibbs equation, one of the most important equations in chemistry.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-3",
+       "text": "Here, we have considered both terms together for spontaneity: energy (in terms of ΔH) and entropy (ΔS, a measure of disorder) as indicated earlier.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-4",
+       "text": "Dimensionally if we analyse, we find that ΔG has units of energy because, both ΔH and the Δ T S are energy terms, since TΔS = (K) (J/K) = J.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-5",
+       "text": "Now let us consider how G Δ is related to reaction spontaneity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-6",
+       "text": "We know, ΔStotal = ΔSsys + ΔSsurr If the system is in thermal equilibrium with the surrounding, then the temperature of the surrounding is same as that of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-7",
+       "text": "Also, increase in enthalpy of the surrounding is equal to decrease in the enthalpy of the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-8",
+       "text": "Therefore, entropy change of surroundings, = Δ Δ surr surr H S T Δ = Δ total sys S S Rearranging the above equation: TΔStotal = TΔSsys – ΔHsys For spontanious process, 0 Δ > total S , so TΔSsys – ΔHsys 0 > ( ⇒−Δ − sys H T Using equation 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-9",
+       "text": "21, the above equation can be written as 0 −Δ > G Δ = Δ − Δ G H T (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-10",
+       "text": "22) ΔHsys is the enthalpy change of a reaction, TΔSsys is the energy which is not available to do useful work.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-11",
+       "text": "So ΔG is the net energy available to do useful work and is thus a measure of the ‘free energy’.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-12",
+       "text": "For this reason, it is also known as the free energy of the reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-13",
+       "text": "ΔG gives a criteria for spontaneity at constant pressure and temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-14",
+       "text": "(i) If ΔG is negative (< 0), the process is spontaneous.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-15",
+       "text": "(ii) If ΔG is positive (> 0), the process is non spontaneous.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-16",
+       "text": "Note : If a reaction has a positive enthalpy change and positive entropy change, it can be spontaneous when TΔS is large enough to outweigh ΔH.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p178-6-17",
+       "text": "This can happen in two ways;",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 179,
+   "pdf": 26,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "5530",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "text",
+     "section": "5530",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p179-1-0",
+       "text": "(a) The positive entropy change of the system can be ‘small’ in which case T must be large.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-1-1",
+       "text": "(b) The positive entropy change of the system can be ’large’, in which case T may be small.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-1-2",
+       "text": "The former is one of the reasons why reactions are often carried out at high temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-1-3",
+       "text": "Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-1-4",
+       "text": "4 summarises the effect of temperature on spontaneity of reactions.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "GIBBS"
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Energy"
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Change"
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p179-5-0",
+       "text": "AND",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Equilibrium"
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p179-7-0",
+       "text": "We have seen how a knowledge of the sign and magnitude of the free energy change of a chemical reaction allows: (i) Prediction of the spontaneity of the chemical reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-1",
+       "text": "(ii) Prediction of the useful work that could be extracted from it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-2",
+       "text": "So far we have considered free energy changes in irreversible reactions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-3",
+       "text": "Let us now examine the free energy changes in reversible reactions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-4",
+       "text": "‘Reversible’ under strict thermodynamic sense is a special way of carrying out a process such that system is at all times in perfect equilibrium with its surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-5",
+       "text": "When applied to a chemical reaction, the term ‘reversible’ indicates that a given reaction can proceed in either direction simultaneously, so that a dynamic equilibrium is set up.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-6",
+       "text": "This means that the reactions in both the directions should proceed with a decrease in free energy, which seems impossible.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-7",
+       "text": "It is possible only if at equilibrium the free energy of the system is minimum.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-8",
+       "text": "If it is not, the system would spontaneously change to configuration of lower free energy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-9",
+       "text": "So, the criterion for equilibrium A B C D + + ƒ ; is ΔrG = 0 Gibbs energy for a reaction in which all reactants and products are in standard state, ΔrG 0 is related to the equilibrium constant of the reaction as follows: 0 = ΔrG 0 + RT ln K or ΔrG 0 = – RT ln K or ΔrG 0 = – 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-10",
+       "text": "303 RT log K (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-11",
+       "text": "23) We also know that = r r G H Δ Δ − V V (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-12",
+       "text": "24) For strongly endothermic reactions, the value of ΔrH 0 may be large and positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-13",
+       "text": "In such a case, value of K will be much smaller than 1 and the reaction is unlikely to form much product.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-14",
+       "text": "In case of exothermic reactions, ΔrH 0 is large and negative, and ΔrG 0 is likely to be large and negative too.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-15",
+       "text": "In such cases, K will be much larger than 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-16",
+       "text": "We may expect strongly exothermic reactions to have a large K, and hence can go to near completion.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-17",
+       "text": "ΔrG 0 also depends upon ΔrS 0 , if the changes in the entropy of reaction is also taken into account, the value of K or extent of chemical reaction will also be affected, depending upon whether ΔrS 0 is positive or negative.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-18",
+       "text": "ΔrH 0 ΔrS 0 ΔrG 0 Description* – + – Reaction spontaneous at all temperature – – – (at low T ) Reaction spontaneous at low temperature – – + (at high T ) Reaction nonspontaneous at high temperature + + + (at low T ) Reaction nonspontaneous at low temperature + + – (at high T ) Reaction spontaneous at high temperature + – + (at all T ) Reaction nonspontaneous at all temperatures * The term low temperature and high temperature are relative.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-19",
+       "text": "For a particular reaction, high temperature could even mean room temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-20",
+       "text": "Table 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p179-7-21",
+       "text": "4 Effect of Temperature on Spontaneity of Reactions",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 180,
+   "pdf": 27,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Chemistry"
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p180-1-0",
+       "text": "Using equation (6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-1",
+       "text": "24), (i) It is possible to obtain an estimate of ΔG V from the measurement of ΔH V and ΔS V , and then calculate K at any temperature for economic yields of the products.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-2",
+       "text": "(ii) If K is measured directly in the laboratory, value of ΔG 0 at any other temperature can be calculated.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-3",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-4",
+       "text": "11 Calculate ΔrG 0 for conversion of oxygen to ozone, 3/2 O2(g) → O3(g) at 298 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-5",
+       "text": "if Kp for this conversion is 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-6",
+       "text": "47 × 10–29.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-7",
+       "text": "Solution We know ΔrG 0 = – 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-8",
+       "text": "303 RT log Kp and R = 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-9",
+       "text": "314 JK–1 mol–1 Therefore, ΔrG 0 = – 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-10",
+       "text": "303 (8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-11",
+       "text": "314 J K–1 mol–1) × (298 K) (log 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-12",
+       "text": "47 × 10–29) = 163000 J mol–1 = 163 kJ mol–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-13",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-14",
+       "text": "12 Find out the value of equilibrium constant for the following reaction at 298 K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-15",
+       "text": "( ) 3 2NH g CO + .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-16",
+       "text": "Standard Gibbs energy change, ΔrG 0 at the given temperature is –13.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-17",
+       "text": "6 kJ mol–1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-1-18",
+       "text": "Solution We know, log K = –",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "2.303R"
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p180-3-0",
+       "text": "rG T Δ V = ( ( –13.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-1",
+       "text": "6 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-2",
+       "text": "303 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-3",
+       "text": "314 × = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-4",
+       "text": "38 Hence K = antilog 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-5",
+       "text": "38 = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-6",
+       "text": "4 × 102.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-7",
+       "text": "Problem 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-8",
+       "text": "13 At 60°C, dinitrogen tetroxide is fifty percent dissociated.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-9",
+       "text": "Calculate the standard free energy change at this temperature and at one atmosphere.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-10",
+       "text": "Solution N2O4(g) ˆ ˆ ˆ† ‡ ˆ ˆˆ 2NO2(g) If N2O4 is 50% dissociated, the mole fraction of both the substances is given by 2 4 N O x = 1 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-11",
+       "text": "5 1 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-12",
+       "text": "5 − + ; 2 NO x = 2 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-13",
+       "text": "5 1 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-14",
+       "text": "5 × + 2 4 N O p = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-15",
+       "text": "5 1 atm, 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-3-16",
+       "text": "5 ×",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p180-4-0",
+       "text": "2 NO p = 1 1 atm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-1",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-2",
+       "text": "5 × The equilibrium constant Kp is given by Kp = ( ) 2 2 4 2 NO N O (1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-3",
+       "text": "5 = p p = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-4",
+       "text": "33 atm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-5",
+       "text": "Since ΔrG 0 = –RT ln Kp ΔrG 0 = (– 8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-6",
+       "text": "314 JK–1 mol–1) × (333 K) × (2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-7",
+       "text": "303) × (0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-8",
+       "text": "1239) = – 763.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p180-4-9",
+       "text": "8 kJ mol–1",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 181,
+   "pdf": 28,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Thermodynamics"
+    },
+    {
+     "type": "heading",
+     "section": "6.7",
+     "text": "Summary"
+    },
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p181-2-0",
+       "text": "Thermodynamics deals with energy changes in chemical or physical processes and enables us to study these changes quantitatively and to make useful predictions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-1",
+       "text": "For these purposes, we divide the universe into the system and the surroundings.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-2",
+       "text": "Chemical or physical processes lead to evolution or absorption of heat (q), part of which may be converted into work (w).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-3",
+       "text": "These quantities are related through the first law of thermodynamics via ΔU = q + w.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-4",
+       "text": "ΔU, change in internal energy, depends on initial and final states only and is a state function, whereas q and w depend on the path and are not the state functions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-5",
+       "text": "We follow sign conventions of q and w by giving the positive sign to these quantities when these are added to the system.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-6",
+       "text": "We can measure the transfer of heat from one system to another which causes the change in temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-7",
+       "text": "The magnitude of rise in temperature depends on the heat capacity (C) of a substance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-8",
+       "text": "Therefore, heat absorbed or evolved is q = CΔT.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-9",
+       "text": "Work can be measured by w = –pexΔV, in case of expansion of gases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-10",
+       "text": "Under reversible process, we can put pex = p for infinitesimal changes in the volume making wrev = – p dV.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-11",
+       "text": "In this condition, we can use gas equation, pV = nRT.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-12",
+       "text": "At constant volume, w = 0, then ΔU = qV , heat transfer at constant volume.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-13",
+       "text": "But in study of chemical reactions, we usually have constant pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-14",
+       "text": "We define another state function enthalpy.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-15",
+       "text": "Enthalpy change, ΔH = ΔU + ΔngRT, can be found directly from the heat changes at constant pressure, ΔH = qp.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-16",
+       "text": "There are varieties of enthalpy changes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-17",
+       "text": "Changes of phase such as melting, vaporization and sublimation usually occur at constant temperature and can be characterized by enthalpy changes which are always positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-18",
+       "text": "Enthalpy of formation, combustion and other enthalpy changes can be calculated using Hess’s law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-19",
+       "text": "Enthalpy change for chemical reactions can be determined by ( Δ = Δ ∑ r i f f H a H and in gaseous state by ΔrH 0 = Σ bond enthalpies of the reactants – Σ bond enthalpies of the products First law of thermodynamics does not guide us about the direction of chemical reactions i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-20",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-21",
+       "text": ", what is the driving force of a chemical reaction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-22",
+       "text": "For isolated systems, ΔU = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-23",
+       "text": "We define another state function, S, entropy for this purpose.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-24",
+       "text": "Entropy is a measure of disorder or randomness.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-25",
+       "text": "For a spontaneous change, total entropy change is positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-26",
+       "text": "Therefore, for an isolated system, ΔU = 0, ΔS > 0, so entropy change distinguishes a spontaneous change, while energy change does not.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-27",
+       "text": "Entropy changes can be measured by the equation ΔS = rev q T for a reversible process.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-28",
+       "text": "rev q T is independent of path.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-29",
+       "text": "Chemical reactions are generally carried at constant pressure, so we define another state function Gibbs energy, G, which is related to entropy and enthalpy changes of the system by the equation: ΔrG = ΔrH – T ΔrS For a spontaneous change, ΔGsys < 0 and at equilibrium, ΔGsys = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-30",
+       "text": "Standard Gibbs energy change is related to equilibrium constant by ΔrG 0 = – RT ln K.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-31",
+       "text": "K can be calculated from this equation, if we know ΔrG 0 which can be found from r r G H T Δ = Δ − V V .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-32",
+       "text": "Temperature is an important factor in the equation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "chem-thermodynamics-p181-2-33",
+       "text": "Many reactions which are non-spontaneous at low temperature, are made spontaneous at high temperature for systems having positive entropy of reaction.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 182,
+   "pdf": 29,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "6.7",
+     "sentences": [
+      {
+       "id": "chem-thermodynamics-p182-0-0",
+       "text": "CHEMISTRY",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Exercises"
+    }
+   ]
+  },
+  {
+   "pg": 183,
+   "pdf": 30,
+   "blocks": []
+  },
+  {
+   "pg": 184,
+   "pdf": 31,
+   "blocks": []
+  }
+ ],
+ "exercises": [
+  {
+   "no": 1,
+   "text": "Choose the correct answer. A thermodynamic state function is a quantity (i) used to determine heat changes (ii) whose value is independent of path (iii) used to determine pressure volume work (iv) whose value depends on temperature only.",
+   "page": 182
+  },
+  {
+   "no": 2,
+   "text": "For the process to occur under adiabatic conditions, the correct condition is: (i) ΔT = 0 (ii) Δp = 0 (iii) q = 0 (iv) w = 0",
+   "page": 182
+  },
+  {
+   "no": 3,
+   "text": "The enthalpies of all elements in their standard states are: (i) unity (ii) zero (iii) < 0 (iv) different for each element",
+   "page": 182
+  },
+  {
+   "no": 4,
+   "text": "ΔU 0 of combustion of methane is – X kJ mol–1. The value of ΔH 0 is (i) = ΔU 0 (ii) > ΔU 0 (iii) < ΔU 0 (iv) = 0",
+   "page": 182
+  },
+  {
+   "no": 5,
+   "text": "The enthalpy of combustion of methane, graphite and dihydrogen at 298 K are, –890.3 kJ mol–1 –393.5 kJ mol–1, and –285.8 kJ mol–1 respectively. Enthalpy of formation of CH4(g) will be (i) –74.8 kJ mol–1 (ii) –52.27 kJ mol–1 (iii) +74.8 kJ mol–1 (iv) +52.26 kJ mol–1.",
+   "page": 182
+  },
+  {
+   "no": 6,
+   "text": "A reaction, A + B → C + D + q is found to have a positive entropy change. The reaction will be (i) possible at high temperature (ii) possible only at low temperature (iii) not possible at any temperature (v) possible at any temperature",
+   "page": 182
+  },
+  {
+   "no": 7,
+   "text": "In a process, 701 J of heat is absorbed by a system and 394 J of work is done by the system. What is the change in internal energy for the process?",
+   "page": 182
+  },
+  {
+   "no": 8,
+   "text": "The reaction of cyanamide, NH2CN (s), with dioxygen was carried out in a bomb calorimeter, and ΔU was found to be –742.7 kJ mol–1 at 298 K. Calculate enthalpy change for the reaction at 298 K. NH2CN(g) + 3 2 O2(g) → N2(g) + CO2(g) + H2O(l) THERMODYNAMICS",
+   "page": 182
+  },
+  {
+   "no": 9,
+   "text": "Calculate the number of kJ of heat necessary to raise the temperature of 60.0 g of aluminium from 35°C to 55°C. Molar heat capacity of Al is 24 J mol–1 K–1.",
+   "page": 183
+  },
+  {
+   "no": 10,
+   "text": "Calculate the enthalpy change on freezing of 1.0 mol of water at10.0°C to ice at –10.0°C. ΔfusH = 6.03 kJ mol–1 at 0°C. Cp [H2O(l)] = 75.3 J mol–1 K–1 Cp [H2O(s)] = 36.8 J mol–1 K–1",
+   "page": 183
+  },
+  {
+   "no": 11,
+   "text": "Enthalpy of combustion of carbon to CO2 is –393.5 kJ mol–1. Calculate the heat released upon formation of 35.2 g of CO2 from carbon and dioxygen gas.",
+   "page": 183
+  },
+  {
+   "no": 12,
+   "text": "Enthalpies of formation of CO(g), CO2(g), N2O(g) and N2O4(g) are –110, – 393, 81 and 9.7 kJ mol–1 respectively. Find the value of ΔrH for the reaction: N2O4(g) + 3CO(g) → N2O(g) + 3CO2(g)",
+   "page": 183
+  },
+  {
+   "no": 13,
+   "text": "Given N2(g) + 3H2(g) → 2NH3(g) ; ΔrH 0 = –92.4 kJ mol–1 What is the standard enthalpy of formation of NH3 gas?",
+   "page": 183
+  },
+  {
+   "no": 14,
+   "text": "Calculate the standard enthalpy of formation of CH3OH(l) from the following data: CH3OH (l) + 3 2 O2(g) → CO2(g) + 2H2O(l) ; ΔrH 0 = –726 kJ mol–1 C(g) + O2(g) → CO2(g) ; ΔcH 0 = –393 kJ mol–1 H2(g) + 1 2 O2(g) → H2O(l) ; Δf H 0 = –286 kJ mol–1.",
+   "page": 183
+  },
+  {
+   "no": 15,
+   "text": "Calculate the enthalpy change for the process CCl4(g) → C(g) + 4 Cl(g) and calculate bond enthalpy of C – Cl in CCl4(g). ΔvapH 0 (CCl4) = 30.5 kJ mol–1. ΔfH 0 (CCl4) = –135.5 kJ mol–1. ΔaH 0 (C) = 715.0 kJ mol–1 , where ΔaH 0 is enthalpy of atomisation ΔaH 0 (Cl2) = 242 kJ mol–1",
+   "page": 183
+  },
+  {
+   "no": 16,
+   "text": "For an isolated system, ΔU = 0, what will be ΔS ?",
+   "page": 183
+  },
+  {
+   "no": 17,
+   "text": "For the reaction at 298 K, 2A + B → C ΔH = 400 kJ mol–1 and ΔS = 0.2 kJ K–1 mol–1 At what temperature will the reaction become spontaneous considering ΔH and ΔS to be constant over the temperature range.",
+   "page": 183
+  },
+  {
+   "no": 18,
+   "text": "For the reaction, 2 Cl(g) → Cl2(g), what are the signs of ΔH and ΔS ?",
+   "page": 183
+  },
+  {
+   "no": 19,
+   "text": "For the reaction 2 A(g) + B(g) →2D(g) ΔU 0 = –10.5 kJ and ΔS 0 = –44.1 JK–1. Calculate ΔG 0 for the reaction, and predict whether the reaction may occur spontaneously. CHEMISTRY",
+   "page": 183
+  },
+  {
+   "no": 20,
+   "text": "The equilibrium constant for a reaction is 10. What will be the value of ΔG 0 ? R = 8.314 JK–1 mol–1, T = 300 K.",
+   "page": 184
+  },
+  {
+   "no": 21,
+   "text": "Comment on the thermodynamic stability of NO(g), given 1 2 N2(g) + 1 2 O2(g) → NO(g) ; ΔrH 0 = 90 kJ mol–1 NO(g) + 1 2 O2(g) → NO2(g) : ΔrH 0 = –74 kJ mol–1",
+   "page": 184
+  },
+  {
+   "no": 22,
+   "text": "Calculate the entropy change in surroundings when 1.00 mol of H2O(l) is formed under standard conditions. Δf H = –286 kJ mol–1.",
+   "page": 184
+  }
+ ]
+}

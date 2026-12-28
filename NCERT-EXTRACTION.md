@@ -98,3 +98,52 @@ and your device. **Remove import** deletes it.
   chunk 2 is pending regeneration (per-turn speech cap).
 - Regenerate the coverage table anytime:
   `python3 scripts/generate-coverage-report.py`.
+
+## p34 — Full reader coverage (86 of 88 chapters)
+
+Every catalogue chapter that has an obtainable source PDF now ships as a
+reader extract (`ncert/ncert-<id>.json`, indexed in `ncert/ncert-index.json`):
+**86 extracts** (was 3). The catalogue generator sets `reader.available`
+from the index, so the library's Read buttons light up automatically.
+
+Source PDFs used for this batch were the **old (pre-rationalisation) edition**
+English chapter PDFs (sparse checkout of `manisoni28/books`), because the
+rationalised-edition PDFs on NCERT/Aglasem could not be downloaded from the
+build sandbox. Each file's identity was verified against its opening pages
+before extraction — file numbers in that repo are unreliable:
+
+- Class XII Chemistry files are shifted: file 1 = *The Solid State*,
+  file 2 = *Solutions*, file 3 = *Electrochemistry*, file 4 = *Chemical
+  Kinetics*; files 5, 6, 15, 16 are deleted chapters (Surface Chemistry,
+  Isolation of Elements, Polymers, Chemistry in Everyday Life) and are not
+  in the catalogue.
+- Class XI Physics chapter 14's second part-file is actually chapter 15
+  (*Waves*); the standalone chapter-15 file in the repo is a duplicate of
+  *Ray Optics*. Both were SHA-checked; *Waves* uses the part-file.
+- Old numbering maps onto the rationalised catalogue by **title**, not
+  number (see the mapping used in the p34 extraction run).
+
+Six Class XII Biology chapters exist only as scanned-image PDFs
+(Reproduction in Organisms, Sexual Reproduction in Flowering Plants, Human
+Reproduction, Principles of Inheritance and Variation, Evolution, Microbes
+in Human Welfare). They were OCR'd (RapidOCR + pymupdf rendering). Two of
+them (Sexual Reproduction, Principles of Inheritance) are truncated scans
+with no exercise pages; printed-page offsets for the scanned chapters are
+approximate (derived from neighbouring chapters' detected offsets).
+
+Still unavailable (no chapter PDF obtainable; both remain importable
+on-device from the official NCERT PDF via the in-app importer):
+`chem-practical-chemistry` and `phy-basic-maths-vectors`.
+
+Extractor hardening added for this batch: printed-page detection for fused
+headers (`36Chemistry`, `PHYSICS364`, `37 Solutions`), bare exercise-item
+lines (`14.1` alone), page-level Exercises activation (items can precede
+the heading in PDF reading order), forward-jump item sequencing, and no
+double-counting of exercise lines into body paragraphs.
+
+`.gitignore` now tracks the generated extracts intentionally (previously
+developer-machine only) so the reader works offline out of the box.
+
+Known cosmetic issues: exercise segmentation is imperfect in a few chapters
+(merged items); the Waves contents page contributes a few ghost TOC entries;
+OCR chapters may contain recognition errors.

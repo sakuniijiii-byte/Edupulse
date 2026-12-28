@@ -66,6 +66,18 @@ def detect_start_page(pages_text):
         for ln in ne[:3] + ne[-3:]:
             if re.fullmatch(r"\d{1,3}", ln):
                 votes[int(ln) - idx] += 1
+                continue
+            fm = re.match(r"^(\d{1,3})(?=[A-Za-z])", ln)
+            if fm and len(ln) <= 18:
+                votes[int(fm.group(1)) - idx] += 1
+                continue
+            sm = re.match(r"^(\d{1,3})\s+([A-Z][A-Za-z]+)$", ln)
+            if sm and len(ln) <= 22:
+                votes[int(sm.group(1)) - idx] += 1
+                continue
+            tm = re.match(r"^[A-Za-z]{2,}\s*(\d{1,3})$", ln)
+            if tm and len(ln) <= 20:
+                votes[int(tm.group(1)) - idx] += 1
     if not votes:
         return None
     best, count = votes.most_common(1)[0]
@@ -111,9 +123,20 @@ def convert_pages(pages_text, meta):
     current_section = None
     in_exercises = False
     ex_no = None
+    ex_item = 0
+
+    ex_start_page = None
+    for _i, _lines in enumerate(pages_lines):
+        if _i < 0.35 * len(pages_lines):
+            continue
+        if any(ln.strip().upper() in ("EXERCISES", "EXERCISE", "ADDITIONAL EXERCISES") for ln in _lines):
+            ex_start_page = _i
+            break
 
     for pdf_idx, lines in enumerate(pages_lines):
         pg = start + pdf_idx
+        if ex_start_page is not None and pdf_idx == ex_start_page:
+            in_exercises = True
         body_lines = [ln for ln in lines if ln not in repeated]
         # drop standalone page numbers sitting at either edge (after the
         # running-header strip, so a number under the header still goes)
@@ -123,7 +146,7 @@ def convert_pages(pages_text, meta):
                 break
             dropped = False
             for i, ln in (ne[:2] + ne[-2:]):
-                if re.fullmatch(r"\d{1,3}", ln):
+                if re.fullmatch(r"\d{1,3}", ln) or (len(ln) <= 22 and (re.match(r"^\d{1,3}(?=[A-Za-z])", ln) or re.match(r"^\d{1,3}\s+[A-Z][A-Za-z]+$", ln) or re.match(r"^[A-Za-z]{2,}\s*\d{1,3}$", ln))):
                     body_lines[i] = ""
                     dropped = True
             if not dropped:
@@ -156,11 +179,17 @@ def convert_pages(pages_text, meta):
             if not stripped:
                 flush_para()
                 continue
-            if stripped.upper() in ("EXERCISES", "EXERCISE"):
+            if (stripped.upper() in ("EXERCISES", "EXERCISE", "ADDITIONAL EXERCISES")
+                    and pdf_idx >= 0.35 * len(pages_lines)):
                 flush_para()
+                if not in_exercises or not ex_item:
+                    ex_no = None
+                    ex_item = 0
+                    exercises = []
                 in_exercises = True
-                ex_no = None
-                blocks.append({"type": "heading", "section": None, "text": "Exercises"})
+                _ht = stripped.title()
+                if not (blocks and blocks[-1].get("type") == "heading" and blocks[-1].get("text") == _ht):
+                    blocks.append({"type": "heading", "section": None, "text": _ht})
                 continue
             hm = HEADING_RE.match(stripped) if len(stripped) <= 90 else None
             if hm and not in_exercises:
@@ -177,18 +206,43 @@ def convert_pages(pages_text, meta):
                 blocks.append({"type": "heading", "section": current_section, "text": stripped.title()})
                 continue
             if in_exercises:
-                m = re.match(r"^(\d+)\.\s*(.*)$", stripped)
-                if m and int(m.group(1)) == (ex_no or 0) + 1:
+                bd = re.match(r"^(\d+)\.(\d+)$", stripped)
+                if bd and int(bd.group(2)) >= (ex_item or 0) + 1:
                     flush_para()
-                    ex_no = int(m.group(1))
-                    exercises.append({"no": ex_no, "text": m.group(2).strip(), "page": pg})
+                    ex_no = (ex_no or 0) + 1
+                    ex_item = int(bd.group(2))
+                    exercises.append({"no": ex_no, "text": "", "page": pg})
+                    continue
+                bn = re.match(r"^(\d+)\.?$", stripped)
+                if bn and ((ex_no or 0) + 1 <= int(bn.group(1)) <= (ex_no or 0) + 3 or not exercises):
+                    flush_para()
+                    ex_no = int(bn.group(1)); ex_item = 0
+                    exercises.append({"no": ex_no, "text": "", "page": pg})
+                    continue
+                dm = (re.match(r"^(\d+)\.(\d+)\s+(.*)$", stripped)
+                      or re.match(r"^(\d+)\.\s+(\d+)\s+(.*)$", stripped))
+                pm = re.match(r"^(\d+)\.\s*(.*)$", stripped)
+                nxt = None; rest = ""
+                if dm and int(dm.group(2)) >= (ex_item or 0) + 1:
+                    nxt = (ex_no or 0) + 1; rest = dm.group(3); ex_item = int(dm.group(2))
+                elif pm and (int(pm.group(1)) == (ex_no or 0) + 1 or not exercises):
+                    nxt = int(pm.group(1)); rest = pm.group(2); ex_item = 0
+                if nxt is not None:
+                    flush_para()
+                    ex_no = nxt
+                    exercises.append({"no": ex_no, "text": rest.strip(), "page": pg})
                     para_lines.append(stripped)
                     continue
                 if exercises:
                     exercises[-1]["text"] += " " + stripped
+                    continue
             para_lines.append(stripped)
         flush_para()
         pages.append({"pg": pg, "pdf": pdf_idx + 1, "blocks": blocks})
+
+    for e in exercises:
+        e["text"] = re.sub(r"\s+", " ", e["text"]).strip()
+    exercises = [e for e in exercises if len(e["text"]) >= 8]
 
     return {
         "schema": 1,
