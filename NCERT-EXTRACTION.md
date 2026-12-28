@@ -151,3 +151,11 @@ OCR chapters may contain recognition errors.
 Studio narration (voice-00) extended in p34: Plant Kingdom p.24 (complete
 pair), The Living World pp.5-6, Biological Classification p.12 — 23 clips
 total. Remaining pages fall back to device TTS in the reader.
+
+Narration extended (p34c): The Living World pp.7-10 complete (32 clips
+total). Living World p.11 chunk 1 was declined by the speech filter (a
+garbled figure-table fragment in the chunk text); chunk 2 exists and is
+inert until chunk 1 is regenerated — the reader falls back to device TTS
+for that page meanwhile. Remaining queue: Living World p.11-1,
+Biological Classification pp.13-22, Plant Kingdom pp.26-36 (~37 clips;
+Plant Kingdom p.25/p.31 are figure pages and stay on TTS).
