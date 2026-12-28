@@ -147,3 +147,7 @@ developer-machine only) so the reader works offline out of the box.
 Known cosmetic issues: exercise segmentation is imperfect in a few chapters
 (merged items); the Waves contents page contributes a few ghost TOC entries;
 OCR chapters may contain recognition errors.
+
+Studio narration (voice-00) extended in p34: Plant Kingdom p.24 (complete
+pair), The Living World pp.5-6, Biological Classification p.12 — 23 clips
+total. Remaining pages fall back to device TTS in the reader.
