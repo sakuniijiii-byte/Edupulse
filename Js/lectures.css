@@ -523,3 +523,47 @@ html.lw3-fson{overflow:hidden}
 .lw3-diagram{width:min(86%,300px);max-width:86%}
 .lw3-line{font-size:clamp(15px,4.6cqw,20px)}
 }
+
+/* ===== v10 (p54): ONE uniform 16:9 video proportion at EVERY size =====
+   Screen hamesha 16:9 stage — embedded ho, fullscreen ho ya fake-fallback.
+   Board (left) + 2D animation (right) usi stage ke andar merged; saare fonts/sizes
+   stage-width (cqw) se scale hote hain, isliye koi animation screen expand/cut nahi karta. */
+.lw3-screen{container-type:inline-size;display:block;width:100%;height:auto;min-height:0;padding:0;aspect-ratio:16/9;overflow:hidden}
+.lw3-screen:fullscreen{position:absolute;inset:0;width:min(100vw,177.78dvh);height:min(100dvh,56.25vw);margin:auto;aspect-ratio:16/9;overflow:hidden}
+.lw3-screen.lw3-fsfake{width:min(100vw,177.78dvh);height:min(100dvh,56.25vw);margin:auto;aspect-ratio:16/9;box-shadow:0 0 0 100vmax rgba(0,0,0,.97)}
+.lw3-board{position:absolute;inset:0;padding:8.5cqw 4cqw 17cqw}
+.lw3-title{font-size:clamp(11px,3.4cqw,36px);margin-bottom:1.8cqw;padding-right:12cqw}
+.lw3-line{font-size:clamp(8.5px,2.4cqw,24px);line-height:1.4;margin:.7cqw 0}
+#lw3-lines{max-width:56%}
+.lw3-screen.has-dia #lw3-lines{max-width:56%}
+.lw3-diagram{position:absolute;top:15%;right:3%;width:41%;max-width:41%}
+.lw3-facewrap{width:clamp(38px,10cqw,118px);top:clamp(6px,1.8cqw,18px);right:clamp(6px,1.8cqw,18px)}
+.lw3-facename{font-size:clamp(7px,1.3cqw,10px);padding:clamp(2px,.5cqw,3px) clamp(5px,1.2cqw,9px)}
+.lw3-screen-top{height:clamp(26px,5.5cqw,44px);padding:0 2cqw}
+.lw3-top-title{font-size:clamp(9px,1.8cqw,13px)}
+.lw3-top-scene{font-size:clamp(8px,1.5cqw,11.5px);margin-right:12cqw}
+.lw3-caption{bottom:14cqw;font-size:clamp(9px,1.7cqw,16px);padding:clamp(6px,1.4cqw,10px) clamp(8px,1.8cqw,14px);min-height:0}
+.lw3-controls{padding:2.6cqw 2cqw 1.6cqw}
+.lw3-segs{gap:clamp(2px,.5cqw,4px);margin-bottom:clamp(5px,1.1cqw,9px)}
+.lw3-seg{height:clamp(10px,1.8cqw,16px)}
+.lw3-crow{gap:clamp(5px,1cqw,9px)}
+.lw3-cbtn{width:clamp(26px,4.6cqw,44px);height:clamp(26px,4.6cqw,44px)}
+.lw3-play{width:clamp(32px,5.6cqw,54px);height:clamp(32px,5.6cqw,54px);font-size:clamp(12px,2.2cqw,19px)}
+.lw3-pill{min-height:clamp(26px,4cqw,34px);font-size:clamp(9px,1.5cqw,11px);padding:0 clamp(7px,1.6cqw,12px)}
+.lw3-count,.lw3-time{font-size:clamp(9px,1.5cqw,11px)}
+.lw3-bigplay{width:clamp(44px,9cqw,76px);height:clamp(44px,9cqw,76px);font-size:clamp(16px,3cqw,26px)}
+.lw3-flash{width:clamp(48px,10cqw,84px);height:clamp(48px,10cqw,84px);font-size:clamp(18px,3.5cqw,30px)}
+.lw3-poll.lw3-poll-overlay{width:min(520px,92%);right:3%;bottom:15.5cqw;max-height:76%}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{width:min(540px,62%);right:3%;bottom:16cqw;max-height:74%}
+/* portrait fullscreen par bhi wahi merged 16:9 stage (p51/p53 stacked rules override) */
+@media (orientation:portrait){
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{display:block;overflow:hidden}
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:absolute;inset:0}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{position:absolute;top:15%;right:3%;width:41%;max-width:41%;margin:0}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{position:absolute;left:16px;right:16px;bottom:14cqw;transform:none;width:auto;margin:0}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{position:absolute;left:0;right:0;bottom:0;margin:0}
+}
+@media(max-width:480px){
+.lw3-facename{display:none}
+.lw3-top-scene{display:none}
+}
