@@ -567,3 +567,10 @@ html.lw3-fson{overflow:hidden}
 .lw3-facename{display:none}
 .lw3-top-scene{display:none}
 }
+
+/* ===== v11 (p55): controls + caption hamesha stage ke BOTTOM par absolute =====
+   Screenshot bug: p53 ki ≤1024 relative rules jeet rahi thi, isliye kaali control-strip
+   screen ke beech mein aa gayi thi aur play button aadha cut ho raha tha.
+   16:9 stage (p54) par controls/caption absolute bottom hi sahi hai — sab sizes par. */
+.lw3-controls{position:absolute;left:0;right:0;bottom:0}
+.lw3-caption{position:absolute;left:16px;right:16px;bottom:14cqw}
