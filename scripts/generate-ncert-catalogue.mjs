@@ -168,6 +168,10 @@ const VISUALS = {
   "phy-ray-optics": { image: "images/ncert-visuals/ray-optics-3d.jpg", alt: "3D convex lens converging parallel light rays", caption: "A convex lens bends parallel rays together at the focal point." },
   "ecosystem": { image: "images/ncert-visuals/ecosystem-3d.jpg", alt: "3D diorama of a forest ecosystem", caption: "An ecosystem diorama: producers, consumers, decomposers and soil layers working as one system." },
   "cell-cycle-cell-division": { image: "images/ncert-visuals/cell-division-3d.jpg", alt: "3D cell pinching into two daughter cells", caption: "Cell division: one cell pinches in two and becomes two identical daughter cells." },
+  "neural-control": { image: "images/ncert-visuals/neural-3d.jpg", alt: "3D brain with glowing neural pathways and a neuron", caption: "Neural control: billions of neurons firing signals through networks like this one." },
+  "breathing-exchange-gases": { image: "images/ncert-visuals/breathing-3d.jpg", alt: "3D lungs with trachea and branching bronchi", caption: "Breathing: air travels down the trachea and branches through the bronchi into the lungs." },
+  "chem-electrochemical-cells": { image: "images/ncert-visuals/electrochemical-3d.jpg", alt: "3D galvanic cell with electrodes, salt bridge and glowing bulb", caption: "A galvanic cell turns a spontaneous redox reaction into electric current." },
+  "phy-oscillations": { image: "images/ncert-visuals/oscillations-3d.jpg", alt: "3D pendulum and spring showing oscillation", caption: "Oscillations: pendulum and spring-mass systems repeat motion back and forth through equilibrium." },
 };
 
 const flagshipIds = new Set(Object.keys(VISUALS));

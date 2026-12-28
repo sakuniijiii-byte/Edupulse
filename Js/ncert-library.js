@@ -19,6 +19,12 @@ function revisedSet(){
   try{var o=JSON.parse(localStorage.getItem(REV_KEY)||'{}');return new Set(o.revised||[]);}catch(e){return new Set();}
 }
 function saveRevised(set){try{localStorage.setItem(REV_KEY,JSON.stringify({revised:Array.from(set)}));}catch(e){}}
+/* imported chapter PDFs (user-supplied, stored only on this device) */
+function importedIds(){try{return JSON.parse(localStorage.getItem('edupulse_ncert_imported_v1')||'[]')||[];}catch(e){return [];}}
+function setImportedIds(list){try{localStorage.setItem('edupulse_ncert_imported_v1',JSON.stringify(list));}catch(e){}}
+function hasImported(id){return importedIds().indexOf(id)>=0;}
+function removeImported(id){try{localStorage.removeItem('edupulse_ncert_imported_'+id);}catch(e){}setImportedIds(importedIds().filter(function(x){return x!==id;}));}
+var pendingImport=null;
 function readerStore(){
   try{if(window.epNcertStore)return window.epNcertStore();}catch(e){}
   try{return JSON.parse(localStorage.getItem('edupulse_ncert_reader_v2')||'{}')||{};}catch(e){return {};}
@@ -59,11 +65,11 @@ function loadCatalogue(){
 var SUBJ_CLASS={Biology:'bio',Chemistry:'chem',Physics:'phy'};
 var WEIGHT_CLASS={'High':'w-high','Medium':'w-med','Lower':'w-low'};
 function filtered(){
-  var q=state.q.trim().toLowerCase(),rev=revisedSet();
+  var q=state.q.trim().toLowerCase(),rev=revisedSet(),imp=importedIds();
   var list=CAT.chapters.filter(function(c){
     if(state.subj!=='All'&&c.subject!==state.subj)return false;
     if(state.cls!=='All'&&String(c.classLevel)!==String(state.cls))return false;
-    if(state.status==='reader'&&!c.reader.available)return false;
+    if(state.status==='reader'&&!(c.reader.available||imp.indexOf(c.id)>=0))return false;
     if(state.status==='hub'&&c.reader.available)return false;
     if(state.status==='revised'&&!rev.has(c.id))return false;
     if(state.status==='visual'&&!(c.visual&&c.visual.flagship))return false;
@@ -91,7 +97,7 @@ function continueCardHtml(){
     +'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(id)+'"><i class="fa-solid fa-book-open"></i> Resume reading</button></section>';
 }
 function statsHtml(){
-  var rev=revisedSet(),readerN=CAT.chapters.filter(function(c){return c.reader.available;}).length;
+  var rev=revisedSet(),readerN=CAT.chapters.filter(function(c){return c.reader.available||hasImported(c.id);}).length;
   var finished=CAT.chapters.filter(function(c){var p=readerProgress(c.id);return p&&p.done;}).length;
   var mins=readMinutesToday();
   return '<span><b>'+CAT.chapters.length+'</b> NCERT chapters</span>'
@@ -104,12 +110,15 @@ function statsHtml(){
 }
 function cardHtml(c){
   var rev=revisedSet().has(c.id), prog=readerProgress(c.id);
+  var imported=hasImported(c.id), canRead=c.reader.available||imported;
   var firstPractice=c.practiceChapters[0];
   var topicsShown=c.topics.slice(0,3).join(' · ');
   var more=c.topics.length>3?(' <em>+'+(c.topics.length-3)+' more topics</em>'):'';
   var statusLine=c.reader.available
     ? '<span class="ncl-stat ok"><i class="fa-solid fa-book-open"></i> Reader extracts · NCERT pp. '+c.reader.pageRange[0]+'–'+c.reader.pageRange[1]+'</span>'
-    : '<span class="ncl-stat"><i class="fa-solid fa-compass"></i> Chapter hub · topic map + practice</span>';
+    : imported
+      ? '<span class="ncl-stat ok"><i class="fa-solid fa-book-open"></i> Reader extracts · your imported PDF</span>'
+      : '<span class="ncl-stat"><i class="fa-solid fa-compass"></i> Chapter hub · topic map + practice</span>';
   var qLine=firstPractice
     ? '<span class="ncl-stat"><i class="fa-solid fa-bolt"></i> '+c.practiceQuestions.toLocaleString()+' practice questions</span>'
     : '<span class="ncl-stat"><i class="fa-solid fa-bolt"></i> Extracts-only chapter</span>';
@@ -123,7 +132,9 @@ function cardHtml(c){
       : '<p><b>Practice in EduPulse:</b> no bank chapter for this title yet — read the highlighted extracts here, then use the official NCERT book for the rest.</p>';
     var readerNote=c.reader.available
       ? '<p><b>In-app extracts:</b> '+c.reader.sections.length+' sections from the annotated NCERT chapter (yellow = key NEET lines, green = names/examples).</p>'
-      : '<p><b>In-app extracts:</b> not added for this chapter yet. Use the topic map below with the official NCERT textbook, then practise here.</p>';
+      : imported
+        ? '<p><b>In-app extracts:</b> your imported chapter PDF is saved on this device — tap Read extracts.</p>'
+        : '<p><b>In-app extracts:</b> not added for this chapter yet. Use the topic map below with the official NCERT textbook, then practise here.</p>';
     var officialNote=c.officialChapterUrl
       ? '<p><b>Official chapter:</b> <a href="'+esc(c.officialChapterUrl)+'" target="_blank" rel="noopener noreferrer">read/download \u2018'+esc(c.title)+'\u2019 on ncert.nic.in</a> ('+esc(c.pdfFile||'')+')</p>'
       : '<p><b>Official chapter:</b> browse the book on the <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">NCERT textbook index</a>.</p>';
@@ -141,9 +152,11 @@ function cardHtml(c){
     +'<p class="ncl-stats">'+statusLine+qLine+'</p>'
     +progHtml+detail
     +'<div class="ncl-actions">'
-    +(c.reader.available?'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(c.id)+'"><i class="fa-solid fa-book-open"></i> Read extracts</button>':'')
+    +(canRead?'<button type="button" class="ncl-btn primary" data-act="read" data-id="'+esc(c.id)+'"><i class="fa-solid fa-book-open"></i> Read extracts</button>':'')
     +'<button type="button" class="ncl-btn" data-act="hub" data-id="'+esc(c.id)+'"><i class="fa-solid fa-list-ul"></i> '+(state.openId===c.id?'Hide topics':'Chapter hub')+'</button>'
     +(firstPractice&&c.practiceQuestions>0?'<button type="button" class="ncl-btn" data-act="practise" data-id="'+esc(c.id)+'"><i class="fa-solid fa-bolt"></i> Practise</button>':'')
+    +'<button type="button" class="ncl-btn" data-act="importpdf" data-id="'+esc(c.id)+'" title="Open a chapter PDF you downloaded from NCERT and read it here"><i class="fa-solid fa-file-import"></i> Import PDF</button>'
+    +(imported?'<button type="button" class="ncl-btn ghost" data-act="removeimport" data-id="'+esc(c.id)+'" title="Remove the imported copy from this device"><i class="fa-solid fa-trash-can"></i></button>':'')
     +'<a class="ncl-btn ghost" href="'+esc(c.officialChapterUrl||c.officialUrl||'https://ncert.nic.in/textbook.php')+'" target="_blank" rel="noopener noreferrer">'+(c.officialChapterUrl?'Official chapter':'NCERT books')+' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
     +'</div></article>';
 }
@@ -177,6 +190,7 @@ function libraryHtml(){
     +'</section>'
     +'<p class="ncl-count" id="ncl-count" aria-live="polite"></p>'
     +'<section class="ncl-grid" id="ncl-grid">'+gridHtml()+'</section>'
+    +'<input type="file" id="ncl-import-file" accept="application/pdf,.pdf" hidden>'
     +'<p class="ncl-foot">Extracts are selected, highlighted lines from the annotated NCERT PDFs already in EduPulse. Full textbooks: <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">official NCERT site</a>. Weightage pills are indicative.</p>'
     +'</div>';
 }
@@ -217,6 +231,8 @@ function handleAction(act,id,val,el){
     saveRevised(set);refreshGrid();refreshHeaderBits();
   }
   else if(act==='mapopen'){state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:id};renderLib();requestAnimationFrame(function(){var el=document.querySelector('.ncl-chapter[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});}
+  else if(act==='importpdf'){pendingImport=id;var fi=$('ncl-import-file');if(fi)fi.click();}
+  else if(act==='removeimport'){removeImported(id);renderLib();toast('Imported copy removed from this device');}
   else if(act==='model3d'){if(window.epOpenModel3d)window.epOpenModel3d(el.dataset.model,el.dataset.title,el.dataset.img);}
   else if(act==='read'){var c=chapterById(id);if(c&&c.reader.available&&window.epOpenNcert)window.epOpenNcert(id);}
   else if(act==='practise'){
@@ -237,6 +253,7 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
   if(e.target&&e.target.id==='ncl-sort'){state.sort=e.target.value;refreshGrid();}
+  if(e.target&&e.target.id==='ncl-import-file'&&e.target.files&&e.target.files[0]){importChapterPdf(pendingImport,e.target.files[0]);e.target.value='';}
 });
 window.addEventListener('ep-ncert-progress',function(){
   try{if(typeof currentTab!=='undefined'&&currentTab==='ncertlib'){refreshHeaderBits();refreshGrid();}}catch(e){}
@@ -383,4 +400,125 @@ window.epOpenModel3d=function(model,title,img){
     window.addEventListener('resize',resize);
   }).catch(function(){showModelFallback(body,img,'Could not load the 3D viewer (check your connection). Showing the diagram instead.');});
 };
+
+/* ---- import a user-downloaded NCERT chapter PDF (pdf.js, on-device) ---- */
+function detectStartPage(pagesLines){
+  var votes={};
+  pagesLines.forEach(function(lines,idx){
+    var ne=lines.filter(function(l){return l.trim();});
+    ne.slice(0,3).concat(ne.slice(-3)).forEach(function(l){
+      var t=l.trim();if(/^\d{1,3}$/.test(t)){var k=parseInt(t,10)-idx;votes[k]=(votes[k]||0)+1;}
+    });
+  });
+  var best=null,bn=0;
+  Object.keys(votes).forEach(function(k){if(votes[k]>bn){bn=votes[k];best=parseInt(k,10);}});
+  return (best!=null&&best>=1&&bn>=2)?best:1;
+}
+function convertPdfPages(pagesLines,meta){
+  var slug=meta.id,start=meta.startPage||detectStartPage(pagesLines);
+  var hits={};
+  pagesLines.forEach(function(lines){
+    var ne=lines.filter(function(l){return l.trim();});
+    if(ne.length){[ne[0],ne[ne.length-1]].forEach(function(l){hits[l]=(hits[l]||0)+1;});}
+  });
+  var thresh=Math.max(2,Math.ceil(pagesLines.length*0.6)),repeated={};
+  Object.keys(hits).forEach(function(l){if(hits[l]>=thresh&&l.length>2)repeated[l]=true;});
+  var pages=[],sections=[],exercises=[],sentenceTotal=0,currentSection=null,inExercises=false,exNo=null;
+  var headingRe=/^(\d+(?:\.\d+)*)\.?\s+([A-Z][A-Za-z0-9 ,\-']{2,70})$/;
+  pagesLines.forEach(function(rawLines,pdfIdx){
+    var pg=start+pdfIdx;
+    var lines=rawLines.filter(function(l){return !repeated[l.trim()];});
+    var changed=true;
+    while(changed){
+      changed=false;var idxs=[];
+      lines.forEach(function(l,i){if(l.trim())idxs.push(i);});
+      if(!idxs.length)break;
+      [idxs[0],idxs[1],idxs[idxs.length-2],idxs[idxs.length-1]].forEach(function(i){
+        if(i!=null&&/^\d{1,3}$/.test(lines[i].trim())){lines[i]='';changed=true;}
+      });
+    }
+    var blocks=[],para=[];
+    function flush(){
+      if(!para.length)return;
+      var text=para.join(' ').replace(/\s+/g,' ').trim();para=[];
+      if(!text)return;
+      var sentences=(text.match(/[^.!?]+(?:[.!?]+|$)/g)||[]).map(function(s){return s.trim();}).filter(function(s){return s.length>=2;});
+      var list=sentences.map(function(s,si){return {id:slug+'-p'+pg+'-'+blocks.length+'-'+si,text:s,hl:null,marks:[]};});
+      sentenceTotal+=list.length;
+      blocks.push({type:'text',section:currentSection,sentences:list});
+    }
+    lines.forEach(function(raw){
+      var stripped=String(raw||'').trim();
+      if(!stripped){flush();return;}
+      var up=stripped.toUpperCase();
+      if(up==='EXERCISES'||up==='EXERCISE'){flush();inExercises=true;exNo=null;blocks.push({type:'heading',section:null,text:'Exercises'});return;}
+      var hm=!inExercises&&stripped.length<=90?stripped.match(headingRe):null;
+      if(hm){flush();currentSection=hm[1];sections.push({id:hm[1],title:hm[2].trim(),level:hm[1].split('.').length,page:pg});blocks.push({type:'heading',section:hm[1],text:hm[2].trim()});return;}
+      if(!inExercises&&stripped.length>=4&&stripped.length<=70&&stripped.split(/\s+/).length<=12&&stripped===up&&stripped.indexOf('.')<0&&/[A-Z]/.test(stripped)){flush();blocks.push({type:'heading',section:currentSection,text:stripped.charAt(0)+stripped.slice(1).toLowerCase()});return;}
+      if(inExercises){
+        var m=stripped.match(/^(\d+)\.\s*(.*)$/);
+        if(m&&parseInt(m[1],10)===(exNo||0)+1){flush();exNo=parseInt(m[1],10);exercises.push({no:exNo,text:m[2].trim(),page:pg});para.push(stripped);return;}
+        if(exercises.length)exercises[exercises.length-1].text+=' '+stripped;
+      }
+      para.push(stripped);
+    });
+    flush();
+    pages.push({pg:pg,pdf:pdfIdx+1,blocks:blocks});
+  });
+  return {schema:1,id:slug,book:meta.book,chapter:meta.chapter,title:meta.title,sourcePdf:meta.sourcePdf||(slug+'.pdf'),pageOffset:start-1,legend:{note:'Imported PDF (plain text, on this device). Highlights not included.'},counts:{pages:pages.length,sections:sections.length,sentences:sentenceTotal,highlightedSentences:0,exercises:exercises.length},sections:sections,pages:pages,exercises:exercises};
+}
+window.epImportChapterPdfData=function(catId,fileName,pagesLines){
+  var ch=chapterById(catId);if(!ch)throw new Error('Unknown chapter');
+  var meta={id:ch.id,book:'NCERT '+ch.subject+' Class '+(ch.classLevel===11?'XI':'XII'),chapter:ch.chapterNo,title:ch.title,sourcePdf:fileName};
+  var book=convertPdfPages(pagesLines,meta);
+  try{localStorage.setItem('edupulse_ncert_imported_'+ch.id,JSON.stringify(book));}
+  catch(e){throw new Error('Device storage is full — remove an imported chapter or free space.');}
+  var ids=importedIds();if(ids.indexOf(ch.id)<0){ids.push(ch.id);setImportedIds(ids);}
+  return book;
+};
+function loadPdfJs(){
+  if(window.pdfjsLib&&window.pdfjsLib.getDocument)return Promise.resolve();
+  return loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(function(){
+    if(window.pdfjsLib)window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  });
+}
+function importChapterPdf(catId,file){
+  if(!catId||!file){toast('Open a chapter hub first, then tap Import PDF');return;}
+  if(!file.arrayBuffer){toast('This browser cannot read files here');return;}
+  toast('Reading PDF…');
+  loadPdfJs().then(function(){return file.arrayBuffer();})
+  .then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise;})
+  .then(function(pdf){
+    var all=[],chain=Promise.resolve();
+    for(var i=1;i<=pdf.numPages;i++){
+      (function(n){
+        chain=chain.then(function(){
+          return pdf.getPage(n).then(function(pg){return pg.getTextContent();}).then(function(tc){
+            var items=tc.items.slice().sort(function(a,b){
+              var ya=a.transform[5],yb=b.transform[5];
+              if(Math.abs(yb-ya)>2)return yb-ya;
+              return a.transform[4]-b.transform[4];
+            });
+            var lines=[],curY=null,cur='';
+            items.forEach(function(it){
+              var y=it.transform[5];
+              if(curY===null||Math.abs(y-curY)>2){if(cur)lines.push(cur);cur=String(it.str||'');curY=y;}
+              else cur+=' '+it.str;
+            });
+            if(cur)lines.push(cur);
+            all.push(lines.map(function(l){return l.replace(/\s+/g,' ').trim();}).filter(Boolean));
+          }).catch(function(){all.push([]);});
+        });
+      })(i);
+    }
+    return chain.then(function(){return all;});
+  })
+  .then(function(pagesLines){
+    var book=window.epImportChapterPdfData(catId,file.name||'chapter.pdf',pagesLines);
+    toast('Imported “'+book.title+'” — opening reader');
+    renderLib();
+    if(window.epOpenNcert)window.epOpenNcert(catId);
+  })
+  .catch(function(err){toast('Could not import that PDF: '+((err&&err.message)||err));});
+}
 })();

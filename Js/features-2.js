@@ -34,14 +34,19 @@ function flushReadTime(){
   var k=todayKey();store.readSeconds[k]=(store.readSeconds[k]||0)+secs;openSince=Date.now();saveStore();
 }
 /* ---------- data loading (per chapter, lazy) ---------- */
+function importedBook(id){try{var raw=localStorage.getItem('edupulse_ncert_imported_'+id);return raw?JSON.parse(raw):null;}catch(e){return null;}}
+function importedIdsList(){try{return JSON.parse(localStorage.getItem('edupulse_ncert_imported_v1')||'[]')||[];}catch(e){return [];}}
 function loadIndex(){
   if(INDEX)return Promise.resolve(INDEX);
   return fetch('/ncert/ncert-index.json',{cache:'force-cache'}).then(function(r){
     if(!r.ok)throw new Error('Chapter list unavailable');return r.json();
-  }).then(function(ix){INDEX=ix;return ix;});
+  }).then(function(ix){INDEX=ix;
+    try{importedIdsList().forEach(function(id){var exists=INDEX.chapters.some(function(c){return c.id===id;});if(!exists){var b=importedBook(id);if(b)INDEX.chapters.push({id:id,chapter:b.chapter,title:b.title,file:''});}});INDEX.chapters.sort(function(a,b){return ((a.chapter||999)-(b.chapter||999))||String(a.title).localeCompare(String(b.title));});}catch(e){}
+    return ix;});
 }
 function loadBook(id){
   if(BOOKS[id])return Promise.resolve(BOOKS[id]);
+  var imp=importedBook(id);if(imp){BOOKS[id]=imp;return Promise.resolve(imp);}
   var item=(INDEX.chapters||[]).filter(function(c){return c.id===id;})[0];
   if(!item)return Promise.reject(new Error('Unknown chapter'));
   return fetch('/ncert/'+encodeURIComponent(item.file),{cache:'force-cache'}).then(function(r){

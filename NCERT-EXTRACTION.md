@@ -74,3 +74,13 @@ diagrams (`images/ncert-visuals/`). Legacy chapters (removed from the
 rationalised books) link to the NCERT textbook index instead of a
 direct file, since their old-numbered PDFs are no longer published
 under stable URLs.
+
+## In-app PDF import (every chapter readable)
+
+Open any chapter's Library hub → **Import PDF** → choose the official NCERT
+chapter PDF you downloaded. EduPulse converts it entirely on your device
+(pdf.js) into reader pages (headings, sections, exercises detected) and
+stores it in your browser (localStorage `edupulse_ncert_imported_<id>`).
+The chapter card then shows **Read in reader** and the book appears in the
+reader dropdown. Nothing is uploaded or re-hosted — it stays between you
+and your device. **Remove import** deletes it.
