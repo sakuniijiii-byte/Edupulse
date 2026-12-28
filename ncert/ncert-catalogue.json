@@ -157,7 +157,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo101.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo101.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/the-living-world.svg",
+    "alt": "Chapter map for The Living World",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/the-living-world.obj",
+    "modelTitle": "The Living World — 3D model"
+   }
   },
   {
    "id": "biological-classification",
@@ -294,7 +301,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo102.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo102.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/biological-classification.svg",
+    "alt": "Chapter map for Biological Classification",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/biological-classification.obj",
+    "modelTitle": "Biological Classification — 3D model"
+   }
   },
   {
    "id": "plant-kingdom",
@@ -389,7 +403,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo103.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo103.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/plant-kingdom.svg",
+    "alt": "Chapter map for Plant Kingdom",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/plant-kingdom.obj",
+    "modelTitle": "Plant Kingdom — 3D model"
+   }
   },
   {
    "id": "animal-kingdom",
@@ -419,7 +440,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo104.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo104.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/animal-kingdom.svg",
+    "alt": "Chapter map for Animal Kingdom",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/animal-kingdom.obj",
+    "modelTitle": "Animal Kingdom — 3D model"
+   }
   },
   {
    "id": "morphology-flowering-plants",
@@ -449,7 +477,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo105.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo105.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/morphology-flowering-plants.svg",
+    "alt": "Chapter map for Morphology of Flowering Plants",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/morphology-flowering-plants.obj",
+    "modelTitle": "Morphology of Flowering Plants — 3D model"
+   }
   },
   {
    "id": "anatomy-flowering-plants",
@@ -479,7 +514,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo106.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo106.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/anatomy-flowering-plants.svg",
+    "alt": "Chapter map for Anatomy of Flowering Plants",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/anatomy-flowering-plants.obj",
+    "modelTitle": "Anatomy of Flowering Plants — 3D model"
+   }
   },
   {
    "id": "structural-organisation-animals",
@@ -508,7 +550,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo107.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo107.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/structural-organisation-animals.svg",
+    "alt": "Chapter map for Structural Organisation in Animals",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/structural-organisation-animals.obj",
+    "modelTitle": "Structural Organisation in Animals — 3D model"
+   }
   },
   {
    "id": "cell-unit-of-life",
@@ -543,7 +592,8 @@
     "alt": "3D cross-section of a plant cell with organelles",
     "caption": "Inside a plant cell: vacuole, chloroplasts, mitochondria and nucleus.",
     "model": "models/cell.obj",
-    "modelTitle": "Plant cell — 3D model"
+    "modelTitle": "Plant cell — 3D model",
+    "flagship": true
    }
   },
   {
@@ -574,7 +624,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo109.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo109.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/biomolecules.svg",
+    "alt": "Chapter map for Biomolecules",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/biomolecules.obj",
+    "modelTitle": "Biomolecules — 3D model"
+   }
   },
   {
    "id": "cell-cycle-cell-division",
@@ -606,7 +663,10 @@
    "visual": {
     "image": "images/ncert-visuals/cell-division-3d.jpg",
     "alt": "3D cell pinching into two daughter cells",
-    "caption": "Cell division: one cell pinches in two and becomes two identical daughter cells."
+    "caption": "Cell division: one cell pinches in two and becomes two identical daughter cells.",
+    "flagship": true,
+    "model": "models/chapters/cell-cycle-cell-division.obj",
+    "modelTitle": "Cell Cycle and Cell Division — 3D model"
    }
   },
   {
@@ -640,7 +700,10 @@
    "visual": {
     "image": "images/ncert-visuals/photosynthesis-3d.jpg",
     "alt": "3D illustration of photosynthesis in a leaf",
-    "caption": "A leaf in sunlight: carbon dioxide in, oxygen out, chloroplasts at work."
+    "caption": "A leaf in sunlight: carbon dioxide in, oxygen out, chloroplasts at work.",
+    "flagship": true,
+    "model": "models/chapters/photosynthesis.obj",
+    "modelTitle": "Photosynthesis in Higher Plants — 3D model"
    }
   },
   {
@@ -671,7 +734,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo112.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo112.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/respiration-in-plants.svg",
+    "alt": "Chapter map for Respiration in Plants",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/respiration-in-plants.obj",
+    "modelTitle": "Respiration in Plants — 3D model"
+   }
   },
   {
    "id": "plant-growth-development",
@@ -701,7 +771,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo113.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo113.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/plant-growth-development.svg",
+    "alt": "Chapter map for Plant Growth and Development",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/plant-growth-development.obj",
+    "modelTitle": "Plant Growth and Development — 3D model"
+   }
   },
   {
    "id": "breathing-exchange-gases",
@@ -731,7 +808,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo114.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo114.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/breathing-exchange-gases.svg",
+    "alt": "Chapter map for Breathing and Exchange of Gases",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/breathing-exchange-gases.obj",
+    "modelTitle": "Breathing and Exchange of Gases — 3D model"
+   }
   },
   {
    "id": "body-fluids-circulation",
@@ -764,7 +848,10 @@
    "visual": {
     "image": "images/ncert-visuals/heart-3d.jpg",
     "alt": "3D human heart with four chambers",
-    "caption": "The human heart: four chambers, one-way valves, red = oxygen-rich blood."
+    "caption": "The human heart: four chambers, one-way valves, red = oxygen-rich blood.",
+    "flagship": true,
+    "model": "models/chapters/body-fluids-circulation.obj",
+    "modelTitle": "Body Fluids and Circulation — 3D model"
    }
   },
   {
@@ -795,7 +882,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo116.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo116.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/excretory-products.svg",
+    "alt": "Chapter map for Excretory Products and their Elimination",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/excretory-products.obj",
+    "modelTitle": "Excretory Products and their Elimination — 3D model"
+   }
   },
   {
    "id": "locomotion-movement",
@@ -825,7 +919,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo117.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo117.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/locomotion-movement.svg",
+    "alt": "Chapter map for Locomotion and Movement",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/locomotion-movement.obj",
+    "modelTitle": "Locomotion and Movement — 3D model"
+   }
   },
   {
    "id": "neural-control",
@@ -855,7 +956,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo118.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo118.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/neural-control.svg",
+    "alt": "Chapter map for Neural Control and Coordination",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/neural-control.obj",
+    "modelTitle": "Neural Control and Coordination — 3D model"
+   }
   },
   {
    "id": "chemical-coordination",
@@ -885,7 +993,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo119.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo119.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chemical-coordination.svg",
+    "alt": "Chapter map for Chemical Coordination and Integration",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chemical-coordination.obj",
+    "modelTitle": "Chemical Coordination and Integration — 3D model"
+   }
   },
   {
    "id": "transport-in-plants",
@@ -915,7 +1030,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/transport-in-plants.svg",
+    "alt": "Chapter map for Transport in Plants",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/transport-in-plants.obj",
+    "modelTitle": "Transport in Plants — 3D model"
+   }
   },
   {
    "id": "mineral-nutrition",
@@ -945,7 +1067,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/mineral-nutrition.svg",
+    "alt": "Chapter map for Mineral Nutrition",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/mineral-nutrition.obj",
+    "modelTitle": "Mineral Nutrition — 3D model"
+   }
   },
   {
    "id": "digestion-absorption",
@@ -975,7 +1104,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/digestion-absorption.svg",
+    "alt": "Chapter map for Digestion and Absorption",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/digestion-absorption.obj",
+    "modelTitle": "Digestion and Absorption — 3D model"
+   }
   },
   {
    "id": "sexual-reproduction-flowering-plants",
@@ -1005,7 +1141,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo201.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo201.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/sexual-reproduction-flowering-plants.svg",
+    "alt": "Chapter map for Sexual Reproduction in Flowering Plants",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/sexual-reproduction-flowering-plants.obj",
+    "modelTitle": "Sexual Reproduction in Flowering Plants — 3D model"
+   }
   },
   {
    "id": "human-reproduction",
@@ -1035,7 +1178,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo202.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo202.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/human-reproduction.svg",
+    "alt": "Chapter map for Human Reproduction",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/human-reproduction.obj",
+    "modelTitle": "Human Reproduction — 3D model"
+   }
   },
   {
    "id": "reproductive-health",
@@ -1065,7 +1215,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo203.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo203.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/reproductive-health.svg",
+    "alt": "Chapter map for Reproductive Health",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/reproductive-health.obj",
+    "modelTitle": "Reproductive Health — 3D model"
+   }
   },
   {
    "id": "principles-inheritance-variation",
@@ -1095,7 +1252,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo204.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo204.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/principles-inheritance-variation.svg",
+    "alt": "Chapter map for Principles of Inheritance and Variation",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/principles-inheritance-variation.obj",
+    "modelTitle": "Principles of Inheritance and Variation — 3D model"
+   }
   },
   {
    "id": "molecular-basis-inheritance",
@@ -1130,7 +1294,8 @@
     "alt": "3D DNA double helix unwinding at a replication fork",
     "caption": "DNA replication: the double helix unwinds and each strand templates a new one.",
     "model": "models/dna-helix.obj",
-    "modelTitle": "DNA double helix — 3D model"
+    "modelTitle": "DNA double helix — 3D model",
+    "flagship": true
    }
   },
   {
@@ -1161,7 +1326,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo206.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo206.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/evolution.svg",
+    "alt": "Chapter map for Evolution",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/evolution.obj",
+    "modelTitle": "Evolution — 3D model"
+   }
   },
   {
    "id": "human-health-disease",
@@ -1191,7 +1363,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo207.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo207.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/human-health-disease.svg",
+    "alt": "Chapter map for Human Health and Disease",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/human-health-disease.obj",
+    "modelTitle": "Human Health and Disease — 3D model"
+   }
   },
   {
    "id": "microbes-human-welfare",
@@ -1221,7 +1400,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo208.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo208.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/microbes-human-welfare.svg",
+    "alt": "Chapter map for Microbes in Human Welfare",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/microbes-human-welfare.obj",
+    "modelTitle": "Microbes in Human Welfare — 3D model"
+   }
   },
   {
    "id": "biotechnology-principles",
@@ -1251,7 +1437,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo209.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo209.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/biotechnology-principles.svg",
+    "alt": "Chapter map for Biotechnology: Principles and Processes",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/biotechnology-principles.obj",
+    "modelTitle": "Biotechnology: Principles and Processes — 3D model"
+   }
   },
   {
    "id": "biotechnology-applications",
@@ -1281,7 +1474,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo210.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo210.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/biotechnology-applications.svg",
+    "alt": "Chapter map for Biotechnology and Its Applications",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/biotechnology-applications.obj",
+    "modelTitle": "Biotechnology and Its Applications — 3D model"
+   }
   },
   {
    "id": "organisms-populations",
@@ -1311,7 +1511,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo211.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo211.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/organisms-populations.svg",
+    "alt": "Chapter map for Organisms and Populations",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/organisms-populations.obj",
+    "modelTitle": "Organisms and Populations — 3D model"
+   }
   },
   {
    "id": "ecosystem",
@@ -1344,7 +1551,10 @@
    "visual": {
     "image": "images/ncert-visuals/ecosystem-3d.jpg",
     "alt": "3D diorama of a forest ecosystem",
-    "caption": "An ecosystem diorama: producers, consumers, decomposers and soil layers working as one system."
+    "caption": "An ecosystem diorama: producers, consumers, decomposers and soil layers working as one system.",
+    "flagship": true,
+    "model": "models/chapters/ecosystem.obj",
+    "modelTitle": "Ecosystem — 3D model"
    }
   },
   {
@@ -1375,7 +1585,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kebo213.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kebo213.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/biodiversity-conservation.svg",
+    "alt": "Chapter map for Biodiversity and Conservation",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/biodiversity-conservation.obj",
+    "modelTitle": "Biodiversity and Conservation — 3D model"
+   }
   },
   {
    "id": "reproduction-organisms",
@@ -1405,7 +1622,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/reproduction-organisms.svg",
+    "alt": "Chapter map for Reproduction in Organisms",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/reproduction-organisms.obj",
+    "modelTitle": "Reproduction in Organisms — 3D model"
+   }
   },
   {
    "id": "strategies-food-production",
@@ -1435,7 +1659,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/strategies-food-production.svg",
+    "alt": "Chapter map for Strategies for Enhancement in Food Production",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/strategies-food-production.obj",
+    "modelTitle": "Strategies for Enhancement in Food Production — 3D model"
+   }
   },
   {
    "id": "environmental-issues",
@@ -1465,7 +1696,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/environmental-issues.svg",
+    "alt": "Chapter map for Environmental Issues",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/environmental-issues.obj",
+    "modelTitle": "Environmental Issues — 3D model"
+   }
   },
   {
    "id": "chem-basic-concepts",
@@ -1495,7 +1733,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech101.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech101.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-basic-concepts.svg",
+    "alt": "Chapter map for Some Basic Concepts of Chemistry",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-basic-concepts.obj",
+    "modelTitle": "Some Basic Concepts of Chemistry — 3D model"
+   }
   },
   {
    "id": "chem-structure-atom",
@@ -1525,7 +1770,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech102.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech102.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-structure-atom.svg",
+    "alt": "Chapter map for Structure of Atom",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-structure-atom.obj",
+    "modelTitle": "Structure of Atom — 3D model"
+   }
   },
   {
    "id": "chem-classification-periodicity",
@@ -1555,7 +1807,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech103.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech103.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-classification-periodicity.svg",
+    "alt": "Chapter map for Classification of Elements and Periodicity in Properties",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-classification-periodicity.obj",
+    "modelTitle": "Classification of Elements and Periodicity in Properties — 3D model"
+   }
   },
   {
    "id": "chem-chemical-bonding",
@@ -1590,7 +1849,8 @@
     "alt": "3D ball-and-stick molecules showing chemical bonding",
     "caption": "Ball-and-stick models: covalent bonds share electrons; ionic bonds transfer them.",
     "model": "models/water-molecule.obj",
-    "modelTitle": "Water molecule — 3D model"
+    "modelTitle": "Water molecule — 3D model",
+    "flagship": true
    }
   },
   {
@@ -1621,7 +1881,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech105.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech105.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-thermodynamics.svg",
+    "alt": "Chapter map for Thermodynamics",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-thermodynamics.obj",
+    "modelTitle": "Thermodynamics — 3D model"
+   }
   },
   {
    "id": "chem-equilibrium",
@@ -1651,7 +1918,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech106.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech106.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-equilibrium.svg",
+    "alt": "Chapter map for Equilibrium",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-equilibrium.obj",
+    "modelTitle": "Equilibrium — 3D model"
+   }
   },
   {
    "id": "chem-redox",
@@ -1681,7 +1955,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech107.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech107.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-redox.svg",
+    "alt": "Chapter map for Redox Reactions",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-redox.obj",
+    "modelTitle": "Redox Reactions — 3D model"
+   }
   },
   {
    "id": "chem-organic-basic-principles",
@@ -1711,7 +1992,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech108.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech108.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-organic-basic-principles.svg",
+    "alt": "Chapter map for Organic Chemistry – Basic Principles and Techniques",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-organic-basic-principles.obj",
+    "modelTitle": "Organic Chemistry – Basic Principles and Techniques — 3D model"
+   }
   },
   {
    "id": "chem-hydrocarbons",
@@ -1741,7 +2029,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech109.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech109.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-hydrocarbons.svg",
+    "alt": "Chapter map for Hydrocarbons",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-hydrocarbons.obj",
+    "modelTitle": "Hydrocarbons — 3D model"
+   }
   },
   {
    "id": "chem-solutions",
@@ -1771,7 +2066,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech201.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech201.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-solutions.svg",
+    "alt": "Chapter map for Solutions",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-solutions.obj",
+    "modelTitle": "Solutions — 3D model"
+   }
   },
   {
    "id": "chem-electrochemical-cells",
@@ -1801,7 +2103,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech202.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech202.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-electrochemical-cells.svg",
+    "alt": "Chapter map for Electrochemical Cells",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-electrochemical-cells.obj",
+    "modelTitle": "Electrochemical Cells — 3D model"
+   }
   },
   {
    "id": "chem-chemical-kinetics",
@@ -1831,7 +2140,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech203.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech203.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-chemical-kinetics.svg",
+    "alt": "Chapter map for Chemical Kinetics",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-chemical-kinetics.obj",
+    "modelTitle": "Chemical Kinetics — 3D model"
+   }
   },
   {
    "id": "chem-p-block",
@@ -1861,7 +2177,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech204.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech204.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-p-block.svg",
+    "alt": "Chapter map for The p-Block Elements",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-p-block.obj",
+    "modelTitle": "The p-Block Elements — 3D model"
+   }
   },
   {
    "id": "chem-d-f-block",
@@ -1891,7 +2214,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech205.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech205.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-d-f-block.svg",
+    "alt": "Chapter map for The d- and f-Block Elements",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-d-f-block.obj",
+    "modelTitle": "The d- and f-Block Elements — 3D model"
+   }
   },
   {
    "id": "chem-coordination-compounds",
@@ -1921,7 +2251,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech206.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech206.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-coordination-compounds.svg",
+    "alt": "Chapter map for Coordination Compounds",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-coordination-compounds.obj",
+    "modelTitle": "Coordination Compounds — 3D model"
+   }
   },
   {
    "id": "chem-haloalkanes-haloarenes",
@@ -1951,7 +2288,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech207.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech207.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-haloalkanes-haloarenes.svg",
+    "alt": "Chapter map for Haloalkanes and Haloarenes",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-haloalkanes-haloarenes.obj",
+    "modelTitle": "Haloalkanes and Haloarenes — 3D model"
+   }
   },
   {
    "id": "chem-alcohols-phenols-ethers",
@@ -1981,7 +2325,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech208.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech208.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-alcohols-phenols-ethers.svg",
+    "alt": "Chapter map for Alcohols, Phenols and Ethers",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-alcohols-phenols-ethers.obj",
+    "modelTitle": "Alcohols, Phenols and Ethers — 3D model"
+   }
   },
   {
    "id": "chem-aldehydes-ketones-acids",
@@ -2011,7 +2362,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech209.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech209.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-aldehydes-ketones-acids.svg",
+    "alt": "Chapter map for Aldehydes, Ketones and Carboxylic Acids",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-aldehydes-ketones-acids.obj",
+    "modelTitle": "Aldehydes, Ketones and Carboxylic Acids — 3D model"
+   }
   },
   {
    "id": "chem-amines",
@@ -2041,7 +2399,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech210.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech210.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-amines.svg",
+    "alt": "Chapter map for Amines",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-amines.obj",
+    "modelTitle": "Amines — 3D model"
+   }
   },
   {
    "id": "chem-biomolecules",
@@ -2071,7 +2436,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech211.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech211.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-biomolecules.svg",
+    "alt": "Chapter map for Biomolecules",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-biomolecules.obj",
+    "modelTitle": "Biomolecules — 3D model"
+   }
   },
   {
    "id": "chem-practical-chemistry",
@@ -2107,7 +2479,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "kech212.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/kech212.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/chem-practical-chemistry.svg",
+    "alt": "Chapter map for Principles Related to Practical Chemistry",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/chem-practical-chemistry.obj",
+    "modelTitle": "Principles Related to Practical Chemistry — 3D model"
+   }
   },
   {
    "id": "phy-units-measurement",
@@ -2137,7 +2516,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph101.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph101.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-units-measurement.svg",
+    "alt": "Chapter map for Units and Measurement",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-units-measurement.obj",
+    "modelTitle": "Units and Measurement — 3D model"
+   }
   },
   {
    "id": "phy-motion-straight-line",
@@ -2167,7 +2553,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph102.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph102.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-motion-straight-line.svg",
+    "alt": "Chapter map for Motion in a Straight Line",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-motion-straight-line.obj",
+    "modelTitle": "Motion in a Straight Line — 3D model"
+   }
   },
   {
    "id": "phy-motion-plane",
@@ -2197,7 +2590,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph103.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph103.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-motion-plane.svg",
+    "alt": "Chapter map for Motion in a Plane",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-motion-plane.obj",
+    "modelTitle": "Motion in a Plane — 3D model"
+   }
   },
   {
    "id": "phy-laws-motion",
@@ -2227,7 +2627,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph104.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph104.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-laws-motion.svg",
+    "alt": "Chapter map for Laws of Motion",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-laws-motion.obj",
+    "modelTitle": "Laws of Motion — 3D model"
+   }
   },
   {
    "id": "phy-work-energy-power",
@@ -2257,7 +2664,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph105.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph105.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-work-energy-power.svg",
+    "alt": "Chapter map for Work, Energy and Power",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-work-energy-power.obj",
+    "modelTitle": "Work, Energy and Power — 3D model"
+   }
   },
   {
    "id": "phy-rotational-motion",
@@ -2287,7 +2701,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph106.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph106.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-rotational-motion.svg",
+    "alt": "Chapter map for System of Particles and Rotational Motion",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-rotational-motion.obj",
+    "modelTitle": "System of Particles and Rotational Motion — 3D model"
+   }
   },
   {
    "id": "phy-gravitation",
@@ -2317,7 +2738,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph107.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph107.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-gravitation.svg",
+    "alt": "Chapter map for Gravitation",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-gravitation.obj",
+    "modelTitle": "Gravitation — 3D model"
+   }
   },
   {
    "id": "phy-mechanical-properties-solids",
@@ -2347,7 +2775,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph108.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph108.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-mechanical-properties-solids.svg",
+    "alt": "Chapter map for Mechanical Properties of Solids",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-mechanical-properties-solids.obj",
+    "modelTitle": "Mechanical Properties of Solids — 3D model"
+   }
   },
   {
    "id": "phy-mechanical-properties-fluids",
@@ -2377,7 +2812,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph109.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph109.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-mechanical-properties-fluids.svg",
+    "alt": "Chapter map for Mechanical Properties of Fluids",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-mechanical-properties-fluids.obj",
+    "modelTitle": "Mechanical Properties of Fluids — 3D model"
+   }
   },
   {
    "id": "phy-thermal-properties-matter",
@@ -2407,7 +2849,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph110.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph110.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-thermal-properties-matter.svg",
+    "alt": "Chapter map for Thermal Properties of Matter",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-thermal-properties-matter.obj",
+    "modelTitle": "Thermal Properties of Matter — 3D model"
+   }
   },
   {
    "id": "phy-thermodynamics",
@@ -2437,7 +2886,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph111.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph111.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-thermodynamics.svg",
+    "alt": "Chapter map for Thermodynamics",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-thermodynamics.obj",
+    "modelTitle": "Thermodynamics — 3D model"
+   }
   },
   {
    "id": "phy-kinetic-theory",
@@ -2467,7 +2923,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph112.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph112.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-kinetic-theory.svg",
+    "alt": "Chapter map for Kinetic Theory",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-kinetic-theory.obj",
+    "modelTitle": "Kinetic Theory — 3D model"
+   }
   },
   {
    "id": "phy-oscillations",
@@ -2497,7 +2960,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph113.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph113.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-oscillations.svg",
+    "alt": "Chapter map for Oscillations",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-oscillations.obj",
+    "modelTitle": "Oscillations — 3D model"
+   }
   },
   {
    "id": "phy-waves",
@@ -2527,7 +2997,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph114.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph114.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-waves.svg",
+    "alt": "Chapter map for Waves",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-waves.obj",
+    "modelTitle": "Waves — 3D model"
+   }
   },
   {
    "id": "phy-electric-charges-fields",
@@ -2557,7 +3034,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph201.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph201.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-electric-charges-fields.svg",
+    "alt": "Chapter map for Electric Charges and Fields",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-electric-charges-fields.obj",
+    "modelTitle": "Electric Charges and Fields — 3D model"
+   }
   },
   {
    "id": "phy-electrostatic-potential-capacitance",
@@ -2587,7 +3071,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph202.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph202.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-electrostatic-potential-capacitance.svg",
+    "alt": "Chapter map for Electrostatic Potential and Capacitance",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-electrostatic-potential-capacitance.obj",
+    "modelTitle": "Electrostatic Potential and Capacitance — 3D model"
+   }
   },
   {
    "id": "phy-current-electricity",
@@ -2617,7 +3108,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph203.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph203.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-current-electricity.svg",
+    "alt": "Chapter map for Current Electricity",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-current-electricity.obj",
+    "modelTitle": "Current Electricity — 3D model"
+   }
   },
   {
    "id": "phy-moving-charges-magnetism",
@@ -2647,7 +3145,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph204.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph204.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-moving-charges-magnetism.svg",
+    "alt": "Chapter map for Moving Charges and Magnetism",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-moving-charges-magnetism.obj",
+    "modelTitle": "Moving Charges and Magnetism — 3D model"
+   }
   },
   {
    "id": "phy-magnetism-matter",
@@ -2677,7 +3182,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph205.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph205.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-magnetism-matter.svg",
+    "alt": "Chapter map for Magnetism and Matter",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-magnetism-matter.obj",
+    "modelTitle": "Magnetism and Matter — 3D model"
+   }
   },
   {
    "id": "phy-electromagnetic-induction",
@@ -2707,7 +3219,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph206.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph206.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-electromagnetic-induction.svg",
+    "alt": "Chapter map for Electromagnetic Induction",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-electromagnetic-induction.obj",
+    "modelTitle": "Electromagnetic Induction — 3D model"
+   }
   },
   {
    "id": "phy-alternating-current",
@@ -2737,7 +3256,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph207.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph207.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-alternating-current.svg",
+    "alt": "Chapter map for Alternating Current",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-alternating-current.obj",
+    "modelTitle": "Alternating Current — 3D model"
+   }
   },
   {
    "id": "phy-electromagnetic-waves",
@@ -2767,7 +3293,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph208.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph208.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-electromagnetic-waves.svg",
+    "alt": "Chapter map for Electromagnetic Waves",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-electromagnetic-waves.obj",
+    "modelTitle": "Electromagnetic Waves — 3D model"
+   }
   },
   {
    "id": "phy-ray-optics",
@@ -2800,7 +3333,10 @@
    "visual": {
     "image": "images/ncert-visuals/ray-optics-3d.jpg",
     "alt": "3D convex lens converging parallel light rays",
-    "caption": "A convex lens bends parallel rays together at the focal point."
+    "caption": "A convex lens bends parallel rays together at the focal point.",
+    "flagship": true,
+    "model": "models/chapters/phy-ray-optics.obj",
+    "modelTitle": "Ray Optics and Optical Instruments — 3D model"
    }
   },
   {
@@ -2831,7 +3367,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph210.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph210.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-wave-optics.svg",
+    "alt": "Chapter map for Wave Optics",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-wave-optics.obj",
+    "modelTitle": "Wave Optics — 3D model"
+   }
   },
   {
    "id": "phy-dual-nature",
@@ -2861,7 +3404,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph211.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph211.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-dual-nature.svg",
+    "alt": "Chapter map for Dual Nature of Radiation and Matter",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-dual-nature.obj",
+    "modelTitle": "Dual Nature of Radiation and Matter — 3D model"
+   }
   },
   {
    "id": "phy-atoms",
@@ -2891,7 +3441,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph212.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph212.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-atoms.svg",
+    "alt": "Chapter map for Atoms",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-atoms.obj",
+    "modelTitle": "Atoms — 3D model"
+   }
   },
   {
    "id": "phy-nuclei",
@@ -2921,7 +3478,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph213.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph213.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-nuclei.svg",
+    "alt": "Chapter map for Nuclei",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-nuclei.obj",
+    "modelTitle": "Nuclei — 3D model"
+   }
   },
   {
    "id": "phy-semiconductor-electronics",
@@ -2951,7 +3515,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": "keph214.pdf",
    "officialChapterUrl": "https://ncert.nic.in/ncerts/l/keph214.pdf",
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-semiconductor-electronics.svg",
+    "alt": "Chapter map for Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-semiconductor-electronics.obj",
+    "modelTitle": "Semiconductor Electronics: Materials, Devices and Simple Circuits — 3D model"
+   }
   },
   {
    "id": "phy-basic-maths-vectors",
@@ -2981,7 +3552,14 @@
    "officialUrl": "https://ncert.nic.in/textbook.php",
    "pdfFile": null,
    "officialChapterUrl": null,
-   "visual": null
+   "visual": {
+    "image": "images/chapter-maps/phy-basic-maths-vectors.svg",
+    "alt": "Chapter map for Basic Mathematics and Vectors (Maths Toolkit)",
+    "caption": "Chapter map — every topic in this chapter at a glance.",
+    "flagship": false,
+    "model": "models/chapters/phy-basic-maths-vectors.obj",
+    "modelTitle": "Basic Mathematics and Vectors (Maths Toolkit) — 3D model"
+   }
   }
  ]
 }

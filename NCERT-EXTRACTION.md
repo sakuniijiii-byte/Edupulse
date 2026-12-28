@@ -53,3 +53,24 @@ exercises) and updates `ncert/ncert-index.json`. Highlights
 (e.g. Biology XI ch. 4 → `kebo104.pdf`, Physics XII ch. 14 → `keph214.pdf`).
 The catalogue generator derives these per chapter (`officialChapterUrl`)
 for every non-legacy chapter.
+
+## Every chapter: URLs, maps and 3D models
+
+```bash
+# print the official PDF URL for all 81 rationalised chapters
+python scripts/extract-ncert-chapters.py --list-urls
+
+# regenerate every chapter's map diagram + 3D model, then the catalogue
+python scripts/generate-chapter-assets.py
+node scripts/generate-ncert-catalogue.mjs
+```
+
+Every catalogue chapter now has a chapter-map diagram
+(`images/chapter-maps/<id>.svg`, shown in its Library hub and in the
+Chapter maps strip) and a procedural 3D model
+(`models/chapters/<id>.obj`, openable in the in-page 3D viewer).
+Eight flagship chapters additionally have AI-generated 3D-style
+diagrams (`images/ncert-visuals/`). Legacy chapters (removed from the
+rationalised books) link to the NCERT textbook index instead of a
+direct file, since their old-numbered PDFs are no longer published
+under stable URLs.

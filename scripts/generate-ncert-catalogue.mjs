@@ -170,6 +170,10 @@ const VISUALS = {
   "cell-cycle-cell-division": { image: "images/ncert-visuals/cell-division-3d.jpg", alt: "3D cell pinching into two daughter cells", caption: "Cell division: one cell pinches in two and becomes two identical daughter cells." },
 };
 
+const flagshipIds = new Set(Object.keys(VISUALS));
+let MODEL_MANIFEST = {};
+try { MODEL_MANIFEST = JSON.parse(await readFile(path.join(root, "models/manifest.json"), "utf8")); } catch {}
+
 const warnings = [];
 const chapters = CHAPTERS.map((c) => {
   const [id, subject, classLevel, chapterNo, title, practice, weightage, topics, legacy] = c;
@@ -185,6 +189,12 @@ const chapters = CHAPTERS.map((c) => {
     };
   });
   const reader = readerIds.has(id) ? readerSections[id] : null;
+  const manifestModel = MODEL_MANIFEST[id] || null;
+  const visual = flagshipIds.has(id)
+    ? { ...VISUALS[id], flagship: true, ...(VISUALS[id].model || !manifestModel ? {} : { model: manifestModel.model, modelTitle: manifestModel.modelTitle }) }
+    : manifestModel
+      ? { image: `images/chapter-maps/${id}.svg`, alt: `Chapter map for ${title}`, caption: "Chapter map — every topic in this chapter at a glance.", flagship: false, model: manifestModel.model, modelTitle: manifestModel.modelTitle }
+      : null;
   return {
     id,
     subject,
@@ -201,7 +211,7 @@ const chapters = CHAPTERS.map((c) => {
       : { available: false },
     officialUrl: NCERT_OFFICIAL,
     ...officialChapter(subject, classLevel, chapterNo, legacy),
-    visual: VISUALS[id] || null,
+    visual,
   };
 });
 

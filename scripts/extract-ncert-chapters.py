@@ -275,8 +275,25 @@ def main(argv=None):
     ap.add_argument("--start-page", type=int, default=None,
                     help="printed page number of the PDF's first page (auto-detected in batch mode)")
     ap.add_argument("--no-index", action="store_true", help="do not update ncert-index.json")
+    ap.add_argument("--list-urls", action="store_true", help="print every official chapter PDF URL from the catalogue and exit")
+    if argv is None:
+        argv = sys.argv[1:]
+    if '--list-urls' in argv and '--pdf' not in argv and '--dir' not in argv:
+        argv = argv + ['--pdf', '']
     args = ap.parse_args(argv)
+    if args.list_urls and not args.pdf:
+        cat = json.loads((ROOT / "ncert" / "ncert-catalogue.json").read_text(encoding="utf-8"))
+        for ch in cat["chapters"]:
+            if ch.get("officialChapterUrl"):
+                print(ch["officialChapterUrl"])
+        return
     update = not args.no_index
+    if args.list_urls:
+        cat = json.loads((ROOT / "ncert" / "ncert-catalogue.json").read_text(encoding="utf-8"))
+        for ch in cat["chapters"]:
+            if ch.get("officialChapterUrl"):
+                print(ch["officialChapterUrl"])
+        return
 
     if args.pdf:
         missing = [n for n, v in (("--slug", args.slug), ("--title", args.title),

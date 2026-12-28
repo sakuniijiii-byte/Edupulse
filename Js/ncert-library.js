@@ -66,7 +66,7 @@ function filtered(){
     if(state.status==='reader'&&!c.reader.available)return false;
     if(state.status==='hub'&&c.reader.available)return false;
     if(state.status==='revised'&&!rev.has(c.id))return false;
-    if(state.status==='visual'&&!c.visual)return false;
+    if(state.status==='visual'&&!(c.visual&&c.visual.flagship))return false;
     if(q){
       var hay=(c.title+' '+c.subject+' '+c.topics.join(' ')).toLowerCase();
       if(hay.indexOf(q)<0)return false;
@@ -98,7 +98,9 @@ function statsHtml(){
     +'<span><b>'+readerN+'</b> with in-app extracts</span>'
     +'<span><b>'+finished+'</b> chapters finished</span>'
     +'<span><b>'+rev.size+'</b> marked revised</span>'
-    +'<span><b>'+mins+'m</b> reading today</span>';
+    +'<span><b>'+mins+'m</b> reading today</span>'
+    +'<span><b>'+CAT.chapters.filter(function(c){return c.visual;}).length+'</b> chapter visuals</span>'
+    +'<span><b>'+CAT.chapters.filter(function(c){return c.visual&&c.visual.model;}).length+'</b> 3D models</span>';
 }
 function cardHtml(c){
   var rev=revisedSet().has(c.id), prog=readerProgress(c.id);
@@ -153,13 +155,19 @@ function gridHtml(){
 function chip(label,value,active,act){
   return '<button type="button" class="ncl-chip'+(active?' on':'')+'" data-act="'+act+'" data-val="'+esc(value)+'">'+esc(label)+'</button>';
 }
+function mapsHtml(){
+  var thumbs=CAT.chapters.map(function(c){
+    return '<button type="button" class="ncl-map" data-act="mapopen" data-id="'+esc(c.id)+'" title="'+esc(c.title)+'"><img src="images/chapter-maps/'+esc(c.id)+'.svg" alt="" loading="lazy"><span>'+esc(c.title)+'</span></button>';
+  }).join('');
+  return '<section class="ncl-maps"><div class="ncl-maps-h"><h3><i class="fa-solid fa-map"></i> Chapter maps</h3><span>Every chapter has a visual map + 3D model \u2014 tap a map to open its hub</span></div><div class="ncl-maps-row">'+thumbs+'</div></section>';
+}
 function libraryHtml(){
   return '<div class="ncl-wrap">'
     +'<section class="ncl-hero"><span class="ncl-kicker"><i class="fa-solid fa-layer-group"></i> NCERT Library</span>'
     +'<h2>Every NCERT chapter, in one shelf.</h2>'
     +'<p>Biology, Chemistry and Physics for Classes XI &amp; XII. Chapters with in-app extracts open in the reader with NEET-highlighted lines; every chapter hub has the topic map and its linked EduPulse practice questions.</p>'
     +'<div class="ncl-statsrow" id="ncl-stats">'+statsHtml()+'</div></section>'
-    +'<div id="ncl-continue">'+continueCardHtml()+'</div>'
+    +'<div id="ncl-continue">'+continueCardHtml()+'</div>'+mapsHtml()
     +'<section class="ncl-filters">'
     +'<label class="ncl-search"><i class="fa-solid fa-magnifying-glass"></i><input id="ncl-q" type="search" placeholder="Search chapters or topics… e.g. photosynthesis, equilibrium" value="'+esc(state.q)+'" aria-label="Search NCERT chapters"></label>'
     +'<div class="ncl-chiprow" role="group" aria-label="Subject">'+chip('All subjects','All',state.subj==='All','subj')+chip('Biology','Biology',state.subj==='Biology','subj')+chip('Chemistry','Chemistry',state.subj==='Chemistry','subj')+chip('Physics','Physics',state.subj==='Physics','subj')+'</div>'
@@ -208,6 +216,7 @@ function handleAction(act,id,val,el){
     if(set.has(id)){set.delete(id);toast('Removed from revised');}else{set.add(id);toast('Marked revised — nice!');}
     saveRevised(set);refreshGrid();refreshHeaderBits();
   }
+  else if(act==='mapopen'){state={subj:'All',cls:'All',status:'all',q:'',sort:'order',openId:id};renderLib();requestAnimationFrame(function(){var el=document.querySelector('.ncl-chapter[data-id="'+id+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});}
   else if(act==='model3d'){if(window.epOpenModel3d)window.epOpenModel3d(el.dataset.model,el.dataset.title,el.dataset.img);}
   else if(act==='read'){var c=chapterById(id);if(c&&c.reader.available&&window.epOpenNcert)window.epOpenNcert(id);}
   else if(act==='practise'){
@@ -316,7 +325,7 @@ window.addEventListener('load',function(){
 
 /* ---- 3D model viewer (Three.js loaded lazily; diagram fallback) ---- */
 var modelState={raf:0,renderer:null};
-var MODEL_COLORS={membrane:[0x65a30d,0.45],vacuole:[0x7dd3fc,0.6],nucleus:[0x7c3aed,1],nucleolus:[0x4c1d95,1],chloroplast:[0x16a34a,1],mitochondrion:[0xea580c,1],strandA:[0x0d9488,1],strandB:[0xdb2777,1],rungs:[0xf59e0b,1],oxygen:[0xdc2626,1],hydrogen:[0xf1f5f9,1],bond:[0x94a3b8,1]};
+var MODEL_COLORS={membrane:[0x65a30d,0.45],vacuole:[0x7dd3fc,0.6],nucleus:[0x7c3aed,1],nucleolus:[0x4c1d95,1],chloroplast:[0x16a34a,1],mitochondrion:[0xea580c,1],strandA:[0x0d9488,1],strandB:[0xdb2777,1],rungs:[0xf59e0b,1],oxygen:[0xdc2626,1],hydrogen:[0xf1f5f9,1],bond:[0x94a3b8,1],organelle:[0xf59e0b,1],electron:[0x38bdf8,1],orbit:[0x94a3b8,1],atomA:[0x8b5cf6,1],atomB:[0x06b6d4,1],atomC:[0xf97316,1]};
 function loadScriptOnce(src){return new Promise(function(res,rej){if(document.querySelector('script[data-ncl-src="'+src+'"]'))return res();var s=document.createElement('script');s.src=src;s.setAttribute('data-ncl-src',src);s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 function ensureViewerDom(){
   var v=$('ncl-3d');if(v)return v;
