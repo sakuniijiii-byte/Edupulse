@@ -60,14 +60,14 @@ var LECTURES = [{
       points: ['Father of Taxonomy = **Linnaeus**', '**Systematics** = taxonomy + evolutionary relationships', 'Binomial: **Mangifera indica** — Genus capital, species chhota'] },
     { t: 'Hierarchy Ki Seedhi',
       lines: ['Kingdom → Phylum → Class → Order', '→ Family → Genus → **Species**', 'Mnemonic: **K**ing **P**hilip **C**ame **O**ver', '**F**or **G**ood **S**paghetti', 'Hum: genus **Homo**, species **sapiens**', 'Upar = bada group | Neeche = zyada similarities'],
-      points: ['Asc order: **Species → Genus → Family → Order → Class → Phylum → Kingdom**', 'Mnemonic: **King Philip Came Over For Good Spaghetti**', 'Upar = bada group, kam common characters · Neeche = ulta', 'Hum: **Homo sapiens**'] },
+      points: ['Asc order: **Species → Genus → Family → Order → Class → Phylum → Kingdom**', 'Mnemonic: **King Philip Came Over For Good Spaghetti**', 'Upar = bada group, kam common characters · Neeche = ulta', 'Hum: **Homo sapiens**', 'Phylum = animals ke liye · Division = plants ke liye (same level!)'] },
     { t: 'Taxonomical Aids — I',
       images: [{ src: 'images/lectures/herbarium-sheet.jpg', at: 0.08, cap: '🗂️ Herbarium sheet — sookha plant, label ke saath saalon tak record.' }],
       lines: ['**Herbarium:** sookhi plant sheet + label', 'Label = jagah + date + local naam', '**Botanical Garden:** living plants', 'Example: **Kew Garden**, London'],
       points: ['**Herbarium** = pressed/dried plant sheet + label (jagah, date, local naam)', '**Botanical Garden** = living plants ka collection', 'Example: **Kew Garden**, London'] },
     { t: 'Taxonomical Aids — II',
       lines: ['**Zoological Park:** living animals', 'Natural jaise mahol mein study', '**Museum:** preserved specimens', '**Key:** dichotomous — haan / naa steps', 'Key se koi bhi pehchan kar sakta hai'],
-      points: ['**Zoological Park** = living animals, natural mahol', '**Museum** = preserved specimens', '**Key** = dichotomous (haan/naa) — koi bhi pehchan kar sakta hai'] },
+      points: ['**Zoological Park** = living animals, natural mahol', '**Museum** = preserved specimens', '**Key** = dichotomous (haan/naa) — koi bhi pehchan kar sakta hai', 'Flora/manual/monograph/catalogue = plants aur jankari record karne ke aur aids 📚'] },
     { t: 'PYQ — Metabolism Poll', sub: 'Allen PYQ · Live Poll 🗳️', chip: ['poll', '🗳️ Poll'],
       poll: { src: 'Allen Ex-1 · Q5', at: 0.28, pre: 2, ans: 2,
         q: 'Metabolism can be defined as?',
@@ -109,7 +109,7 @@ var LECTURES = [{
       points: ['Herbarium steps: **collect → press → dry → mount+label → file**', 'Label par: jagah + date + local naam + collector', 'Botanical garden ke kaam: **research, education, conservation**', 'Herbarium = sookhi pehchan · Garden = **jeevant** pehchan'] },
     { t: 'Bonus ⭐ — Binomial Nomenclature Rules', sub: 'Bonus deep-dive', chip: ['bonus', '⭐ Bonus'],
       lines: ['Rule 1: Naam **Latin** bhasha mein hota hai', 'Rule 2: Pehla hissa **Genus** — capital letter', 'Rule 3: Dusra hissa **species** — chhota letter', 'Rule 4: Dono naam **italics** (ya underline)', 'Rule 5: Baad mein scientist ka naam', 'Example: **Pisum sativum Linn.**'],
-      points: ['Naam **Latin** mein — duniya bhar mein ek hi naam', '**Genus = Capital** letter · **Species = chhota** letter', 'Dono naam **italics** mein (haath se likho to underline)', 'Baad mein scientist ka naam: Pisum sativum **Linn.**'] },
+      points: ['Naam **Latin** mein — duniya bhar mein ek hi naam', '**Genus = Capital** letter · **Species = chhota** letter', 'Dono naam **italics** mein (haath se likho to underline)', 'Baad mein scientist ka naam: Pisum sativum **Linn.**', 'Codes: **ICBN** = plants ke naam · **ICZN** = animals ke naam 🌍'] },
     { t: 'Bonus ⭐ — Key in Action: Mystery Plant', sub: 'Activity · Tum bhi socho', chip: ['bonus', '⭐ Bonus'],
       lines: ['🔍 Mystery plant ki pehchan karte hain!', 'Step 1: Phool hai? → **Haan**', 'Step 2: Phool bade hain? → **Haan**', 'Step 3: Patte guchhe mein? → **Haan**', 'Step 4: Patto par tendril hai? → **Nahi**', 'End point = **mystery plant ki pehchan** ✓', 'Bina expert ke — sirf haan/naa se pehchan!'],
       points: ['Key = **dichotomous** steps (haan / naa)', 'Har step par **ek character** check karo', 'End point par jo naam likha hai wahi **pehchan**', 'Exam mein bhi yahi pattern aata hai'] },
@@ -252,7 +252,7 @@ function addXP(n, anchorEl, label) {
   var after = levelFor(G.xp);
   renderHUD();
   if (anchorEl) floatXP(anchorEl, label || ('+' + n + ' XP'));
-  if (after > before) { say('🎉 LEVEL UP! Tum ab ho: ' + LEVELS[after][1]); sfx('badge'); spawnConfetti($('lw-hud') || $('lw-board'), 40); }
+  if (after > before) { setExpression('excited'); say('🎉 LEVEL UP! Tum ab ho: ' + LEVELS[after][1]); sfx('badge'); spawnConfetti($('lw-hud') || $('lw-board'), 40); }
 }
 function unlockBadge(id) {
   if (G.badges[id]) return false;
@@ -275,6 +275,97 @@ function startTurbo() {
   }, 100);
 }
 function stopTurbo() { if (S.turboTimer) { clearInterval(S.turboTimer); S.turboTimer = null; } }
+/* ---------------- p41: marker-hand writing + talking face ---------------- */
+var LW_NOTES_URL = 'https://ncert.nic.in/ncerts/l/kebo101.pdf';
+var FACE_SVG = '<svg id="lw-face-svg" class="lw-face-svg expr-neutral" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lw-faceclip"><circle cx="50" cy="50" r="48"></circle></clipPath><linearGradient id="lw-facebg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"></stop><stop offset="1" stop-color="#99f6e4"></stop></linearGradient></defs><g clip-path="url(#lw-faceclip)"><rect width="100" height="100" fill="url(#lw-facebg)"></rect><path d="M16 100 Q20 78 38 73 L62 73 Q80 78 84 100 Z" fill="#0d9488"></path><path d="M41 73 L50 83 L59 73 L63 78 L50 93 L37 78 Z" fill="#0f766e"></path><rect x="43" y="60" width="14" height="15" rx="4" fill="#e8b08a"></rect><circle cx="25" cy="48" r="6" fill="#f2c09a"></circle><circle cx="75" cy="48" r="6" fill="#f2c09a"></circle><ellipse cx="50" cy="47" rx="24" ry="27" fill="#f7c9a3"></ellipse><path d="M25 46 Q22 16 50 15 Q78 16 75 46 Q69 27 50 27 Q31 27 25 46 Z" fill="#5b3a29"></path><circle cx="50" cy="13" r="6.5" fill="#5b3a29"></circle><path class="lw-brow lw-brow-l" d="M34 42 Q39.5 39 45 41" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"></path><path class="lw-brow lw-brow-r" d="M55 41 Q60.5 39 66 42" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"></path><g><ellipse class="lw-eye" cx="40" cy="49" rx="4.6" ry="3.4" fill="#ffffff"></ellipse><ellipse class="lw-eye" cx="60" cy="49" rx="4.6" ry="3.4" fill="#ffffff"></ellipse><g class="lw-pupils"><circle cx="40" cy="49.4" r="2" fill="#26313f"></circle><circle cx="60" cy="49.4" r="2" fill="#26313f"></circle></g></g><g fill="none" stroke="#334155" stroke-width="2"><circle cx="40" cy="49" r="8.5"></circle><circle cx="60" cy="49" r="8.5"></circle><path d="M48.5 48 L51.5 48"></path></g><path d="M50 52 Q52.2 58 49 60.5" stroke="#d99a6c" stroke-width="2.4" fill="none" stroke-linecap="round"></path><ellipse class="lw-cheek" cx="35" cy="60" rx="5" ry="3" fill="#f49ac1" opacity="0"></ellipse><ellipse class="lw-cheek" cx="65" cy="60" rx="5" ry="3" fill="#f49ac1" opacity="0"></ellipse><path id="lw-mouth" d="M38 68 Q50 73 62 68 Q50 70.5 38 68 Z" fill="#8a3324"></path><ellipse id="lw-tongue" cx="50" cy="77" rx="6.5" ry="2.6" fill="#e2746b" opacity="0"></ellipse><path id="lw-teeth" d="M41 66.5 Q50 71 59 66.5 L57.5 71 Q50 73 42.5 71 Z" fill="#ffffff" opacity="0"></path></g></svg>';
+var MARKER_SVG = '<svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(38 30 38)"><rect class="lw-pen-cap" x="26" y="1" width="9" height="9" rx="3" fill="#1e40af"></rect><rect class="lw-pen-body" x="26" y="8" width="9" height="24" rx="3" fill="#2563eb"></rect><path d="M26 32 L35 32 L30.5 44 Z" fill="#fde68a"></path><path d="M29.1 40.5 L31.9 40.5 L30.5 44.5 Z" fill="#111827"></path></g><ellipse cx="35" cy="29" rx="10.5" ry="7" fill="#f7c9a3" transform="rotate(32 35 29)"></ellipse><path d="M28 24 Q35 20 42 25" stroke="#d99a6c" stroke-width="2.4" fill="none" stroke-linecap="round"></path><path d="M30 33 Q36 37 43 33" stroke="#d99a6c" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg>';
+var PEN_COLORS = ['#2563eb', '#111827', '#dc2626', '#059669'];
+var PEN_CAPS = ['#1e40af', '#000000', '#991b1b', '#065f46'];
+var MOUTHS = {
+  closed: 'M38 68 Q50 73 62 68 Q50 70.5 38 68 Z',
+  flat: 'M40 70 Q50 71.5 60 70 Q50 72.5 40 70 Z',
+  grin: 'M36 65 Q50 72 64 65 Q62 78 50 78 Q38 78 36 65 Z',
+  small: 'M40 67 Q50 71 60 67 Q58 76 50 76.5 Q42 76 40 67 Z',
+  wide: 'M37 66 Q50 72 63 66 Q60 83 50 83 Q40 83 37 66 Z',
+  oo: 'M44 66 Q50 62.5 56 66 Q56.5 78 50 79 Q43.5 78 44 66 Z'
+};
+var EXPR_MOUTH = { neutral: 'closed', happy: 'grin', excited: 'wide', surprised: 'oo', thinking: 'flat', encourage: 'closed' };
+function lineWordsHtml(line) {
+  var out = '', segs = line.split(/(\*\*[^*]+\*\*)/), si;
+  for (si = 0; si < segs.length; si++) {
+    var seg = segs[si]; if (!seg) continue;
+    var bold = seg.slice(0, 2) === '**';
+    var inner = bold ? seg.slice(2, -2) : seg;
+    var parts = inner.split(/(\s+)/);
+    for (var pi = 0; pi < parts.length; pi++) {
+      var part = parts[pi]; if (!part) continue;
+      if (/^\s+$/.test(part)) out += ' ';
+      else out += '<span class="lw-word' + (bold ? ' lw-hl' : '') + '">' + esc(part) + '</span>';
+    }
+  }
+  return out;
+}
+function placeMarker(wordEl, lineIdx) {
+  var mk = $('lw-marker'), shell = $('lw-stage');
+  if (!mk || !shell || !wordEl) return;
+  var wr, sr;
+  try { shell = shell.querySelector('.lec-board-shell') || shell; wr = wordEl.getBoundingClientRect(); sr = shell.getBoundingClientRect(); } catch (e) { return; }
+  if (!wr.width && !sr.width) return; /* no layout (jsdom) — stay hidden */
+  mk.style.left = (wr.right - sr.left - 20) + 'px';
+  mk.style.top = (wr.bottom - sr.top - 38) + 'px';
+  var ci = ((lineIdx || 0) % PEN_COLORS.length + PEN_COLORS.length) % PEN_COLORS.length;
+  var body = mk.querySelector('.lw-pen-body'), cap = mk.querySelector('.lw-pen-cap');
+  if (body) body.setAttribute('fill', PEN_COLORS[ci]);
+  if (cap) cap.setAttribute('fill', PEN_CAPS[ci]);
+  mk.classList.add('show');
+}
+function setMouth(shape) {
+  var m = $('lw-mouth'); if (!m) return;
+  var d = MOUTHS[shape] || MOUTHS.closed;
+  if (m.getAttribute('d') !== d) m.setAttribute('d', d);
+  var teeth = $('lw-teeth'), tongue = $('lw-tongue');
+  if (teeth) teeth.setAttribute('opacity', shape === 'grin' ? '1' : '0');
+  if (tongue) tongue.setAttribute('opacity', shape === 'wide' ? '1' : (shape === 'small' ? '0.55' : '0'));
+}
+function faceIdle() {
+  var fw = $('lw-facewrap');
+  if (fw) fw.classList.remove('talking');
+  setMouth(EXPR_MOUTH[S.expr] || 'closed');
+}
+function setExpression(name) {
+  S.expr = name;
+  var fw = $('lw-facewrap'), svg = $('lw-face-svg');
+  if (fw) { fw.setAttribute('data-expr', name); fw.classList.remove('talking'); }
+  if (svg) svg.setAttribute('class', 'lw-face-svg expr-' + name);
+  if (!(S.playing && !S.gatePaused)) setMouth(EXPR_MOUTH[name] || 'closed');
+}
+var faceTimer = null;
+function faceLoopTick() {
+  var sc = S.lec && S.lec.scenes[S.idx];
+  if (!sc) { stopFaceLoop(); return; }
+  var talking = S.playing && !S.gatePaused && !(sc.poll && S.pollGate && !S.pollDone);
+  if (!talking) { stopFaceLoop(); faceIdle(); return; }
+  var sec = currentFrac() * (sc.dur || 45);
+  var slot = Math.floor(sec * 7);
+  var h = Math.abs(Math.sin(slot * 12.9898 + 78.233) * 43758.5453) % 1;
+  setMouth(h < 0.22 ? 'closed' : h < 0.55 ? 'small' : h < 0.82 ? 'wide' : 'oo');
+  var fw = $('lw-facewrap');
+  if (fw) {
+    fw.classList.add('talking');
+    fw.style.transform = 'rotate(' + (Math.sin(sec * 0.9) * 1.6).toFixed(2) + 'deg) translateY(' + (Math.sin(sec * 2.3) * 1.2).toFixed(2) + 'px)';
+  }
+}
+function startFaceLoop() {
+  if (faceTimer) return;
+  faceTimer = setInterval(faceLoopTick, 90);
+  faceLoopTick();
+}
+function stopFaceLoop() {
+  if (faceTimer) { clearInterval(faceTimer); faceTimer = null; }
+  var fw = $('lw-facewrap');
+  if (fw) fw.style.transform = '';
+  faceIdle();
+}
 function audioUrl(i) { return 'audio/lectures/living-world-' + pad2(i + 1) + '.mp3'; }
 function txtUrl(i) { return 'audio/lectures/living-world-' + pad2(i + 1) + '.txt'; }
 function stopTimers() { if (S.timer) { clearInterval(S.timer); S.timer = null; } if (S.endTimer) { clearTimeout(S.endTimer); S.endTimer = null; } }
@@ -304,13 +395,24 @@ function computeStarts(sc) {
 }
 function lineEls() { return D.querySelectorAll('#lw-lines .lw-line'); }
 function pointEls() { return D.querySelectorAll('#lw-points .lw-point'); }
-function revealLinesTo(f) {
-  var sc = S.lec.scenes[S.idx]; if (!sc) return;
-  var els = lineEls(), want = 0, i;
-  for (i = 0; i < els.length; i++) if (f >= S.starts[i] - 0.001) want = i + 1;
-  if (sc.poll && !S.pollDone) want = Math.min(want, sc.pre);
-  while (S.shown < want && S.shown < els.length) { els[S.shown].classList.remove('lw-hide'); S.shown++; }
+function revealWordsTo(f) {
+  var sc = S.lec.scenes[S.idx]; if (!sc || !S.words) return;
+  var cap = (sc.poll && !S.pollDone) ? sc.pre : 999;
+  var last = null;
+  while (S.wordShown < S.words.length) {
+    var wd = S.words[S.wordShown];
+    if (wd.line >= cap) break;
+    if (f < wd.at - 0.001) break;
+    wd.el.classList.add('on'); last = wd; S.wordShown++;
+  }
+  var els = lineEls(), li;
+  for (li = 0; li < els.length; li++) {
+    if (li >= cap) break;
+    if (f >= (S.starts[li] || 0) - 0.001) els[li].classList.remove('lw-hide');
+  }
+  if (last) placeMarker(last.el, last.line);
 }
+function revealLinesTo(f) { revealWordsTo(f); }
 function revealPointsTo(f) {
   var els = pointEls(), n = els.length, i;
   if (!n) return;
@@ -322,7 +424,7 @@ function revealPointsTo(f) {
 function revealAll() {
   var els = lineEls(), i;
   for (i = 0; i < els.length; i++) els[i].classList.remove('lw-hide');
-  S.shown = els.length;
+  if (S.words) { for (i = 0; i < S.words.length; i++) S.words[i].el.classList.add('on'); S.wordShown = S.words.length; if (S.words.length) placeMarker(S.words[S.words.length - 1].el, S.words[S.words.length - 1].line); }
   var ps = pointEls();
   for (i = 0; i < ps.length; i++) ps[i].classList.remove('lw-hide');
   S.shownPts = ps.length;
@@ -387,6 +489,7 @@ function playLecture() {
   var sc = S.lec.scenes[S.idx];
   if (sc && sc.poll && S.pollGate && !S.pollDone) { nudgePoll(); return; }
   S.playing = true; S.wantPlay = true; setPlayIcon();
+  ensureCtx(); startFaceLoop();
   var a = S.audio;
   if (a) {
     var p = null;
@@ -396,17 +499,18 @@ function playLecture() {
   } else startTimed();
 }
 function pauseLecture() {
-  S.playing = false; S.wantPlay = false; stopTimers();
+  S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
 function stopLecture() {
-  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopTurbo();
+  S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopTurbo(); stopFaceLoop();
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
 function resumeAfterGate() {
   S.gatePaused = false;
+  if (S.playing) startFaceLoop();
   if (!S.playing) return;
   if (S.audioOK && S.audio) { var p = null; try { p = S.audio.play(); } catch (e) {} if (p && p.catch) p.catch(function () {}); }
   /* timed mode: interval is still running and gatePaused=false resumes it */
@@ -414,7 +518,7 @@ function resumeAfterGate() {
 }
 function advance() {
   if (!S.lec) return;
-  if (S.idx >= S.lec.scenes.length - 1) { pauseLecture(); setProgress(1); unlockBadge('lecture-hero'); say('🏆 Chapter clear! Tum Living World Legend bante ja rahe ho!'); spawnConfetti($('lw-board'), 60); sfx('badge'); return; }
+  if (S.idx >= S.lec.scenes.length - 1) { pauseLecture(); setProgress(1); unlockBadge('lecture-hero'); setExpression('excited'); say('🏆 Chapter clear! Tum Living World Legend bante ja rahe ho!'); spawnConfetti($('lw-board'), 60); sfx('badge'); return; }
   buildScene(S.idx + 1, S.playing);
 }
 
@@ -452,6 +556,7 @@ function openPollGate() {
   if (st) { st.className = 'lec-poll-status'; st.textContent = '🗳️ Ab tumhari baari! Apna jawab choose karo — audio ruk gaya hai.'; }
   startTurbo();
   say('🗳️ Poll khula hai! Turbo timer chal raha hai — bonus XP ke liye jaldi jawab do! ⚡');
+  stopFaceLoop(); setExpression('excited');
 }
 function nudgePoll() {
   var card = $('lw-poll'); if (!card) return;
@@ -498,8 +603,8 @@ function markPoll(picked, revealOnly) {
     }
     saveG();
     addXP(gained, $('lw-poll'), '+' + gained + ' XP ' + (okPoll ? '🎉' : '💪'));
-    if (okPoll) { spawnConfetti($('lw-poll'), 26); sfx('correct'); say(pick(PRAISE_CORRECT) + (newStreak >= 3 ? ' 🔥 Streak x' + newStreak + ' — COMBO bonus +25 XP!' : '')); }
-    else { sfx('wrong'); say(pick(PRAISE_WRONG)); }
+    if (okPoll) { setExpression('happy'); spawnConfetti($('lw-poll'), 26); sfx('correct'); say(pick(PRAISE_CORRECT) + (newStreak >= 3 ? ' 🔥 Streak x' + newStreak + ' — COMBO bonus +25 XP!' : '')); }
+    else { setExpression('encourage'); sfx('wrong'); say(pick(PRAISE_WRONG)); }
   }
   resumeAfterGate();
 }
@@ -570,8 +675,8 @@ function answerQuiz(picked) {
   if (ok && qStreak >= 3) unlockBadge('hat-trick');
   saveG();
   addXP(qXp, box, '+' + qXp + ' XP 🏁');
-  if (ok) { spawnConfetti(box, 14); sfx('correct'); say(pick(PRAISE_CORRECT) + ' 🏁'); }
-  else { sfx('wrong'); say('😅 Koi nahi! Explanation padho — agla pakka!'); }
+  if (ok) { setExpression('happy'); spawnConfetti(box, 14); sfx('correct'); say(pick(PRAISE_CORRECT) + ' 🏁'); }
+  else { setExpression('encourage'); sfx('wrong'); say('😅 Koi nahi! Explanation padho — agla pakka!'); }
   var why = $('lw-quiz-why');
   if (why) { why.innerHTML = (ok ? '✅ <b>Sahi jawab!</b> ' : '❌ <b>Sahi jawab upar green mein hai.</b> ') + esc(q.note); why.hidden = false; }
   var nb = $('lw-quiz-next-btn'); if (nb) nb.hidden = false;
@@ -615,8 +720,19 @@ function buildScene(i, autoplay) {
   var board = $('lw-board'); if (!board) return;
   board.innerHTML = '<div class=\"lw-title\">' + esc(sc.t) + '</div>' +
     (sc.sub ? '<p class=\"lw-sub\">' + esc(sc.sub) + '</p>' : '') +
-    '<div id=\"lw-lines\">' + sc.lines.map(function (l) { return '<div class=\"lw-line lw-hide\">' + fmtLine(l) + '</div>'; }).join('') + '</div>';
+    '<div id=\"lw-lines\">' + sc.lines.map(function (l) { return '<div class=\"lw-line lw-hide\">' + lineWordsHtml(l) + '</div>'; }).join('') + '</div>';
   /* board ke neeche poll / quiz slots */
+  /* p41: word map for marker-hand writing */
+  S.words = []; S.wordShown = 0;
+  var lwLineEls = board.querySelectorAll('.lw-line'), lwLi;
+  for (lwLi = 0; lwLi < lwLineEls.length; lwLi++) {
+    var lwWEls = lwLineEls[lwLi].querySelectorAll('.lw-word');
+    var lwStart = S.starts[lwLi] || 0;
+    var lwEnd = (lwLi + 1 < S.starts.length ? S.starts[lwLi + 1] : 1);
+    for (var lwWi = 0; lwWi < lwWEls.length; lwWi++) {
+      S.words.push({ el: lwWEls[lwWi], line: lwLi, at: lwStart + (lwEnd - lwStart) * (lwWi / Math.max(1, lwWEls.length)) * 0.85 });
+    }
+  }
   var pollSlot = $('lw-poll-slot'), quizSlot = $('lw-quiz-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollCardHtml(sc) : '';
   if (quizSlot) quizSlot.innerHTML = sc.kind === 'quiz' ? quizCardHtml() : '';
@@ -629,9 +745,12 @@ function buildScene(i, autoplay) {
   if (pts) {
     var list = sc.points && sc.points.length ? sc.points : ['Board par likhe saare points copy mein likho — wahi exam lines hain.'];
     pts.innerHTML = '<div class=\"lec-points-h\">⭐ Exam Points<small>copy mein likho — ye lines NEET mein aati hain</small></div><ul>' +
-      list.map(function (p) { return '<li class=\"lw-point lw-hide\">' + fmtLine(p) + '</li>'; }).join('') + '</ul>';
+      list.map(function (p) { return '<li class=\"lw-point lw-hide\">' + fmtLine(p) + '</li>'; }).join('') + '</ul><div class="lw-noteslink"><a href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT notes — poora chapter PDF ↗</a></div>';
   }
   setCount(); setProgress(i / S.lec.scenes.length); setTime('0:00 / ' + fmtT(sc.dur));
+  stopFaceLoop();
+  setExpression(sc.poll ? 'thinking' : (i === 16 ? 'surprised' : 'neutral'));
+  var lwMk0 = $('lw-marker'); if (lwMk0) lwMk0.classList.remove('show');
   if (S.transOn) loadTranscript(i);
   var a = new Audio(); a.preload = 'metadata'; a.playbackRate = S.speed; a.src = audioUrl(i);
   S.audio = a;
@@ -693,6 +812,8 @@ function renderLectures() {
         '<div class=\"lec-main\">' +
           '<div class=\"lec-board-shell\">' +
             '<div class=\"lec-board\" id=\"lw-board\" aria-live=\"polite\"></div>' +
+          '<div class="lw-facewrap" id="lw-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw-facecircle">' + FACE_SVG + '</div><span class="lw-facename">Marker Sir 🎓</span></div>' +
+          '<div class="lw-marker" id="lw-marker" aria-hidden="true">' + MARKER_SVG + '</div>' +
             '<div class=\"lec-tray\" aria-hidden=\"true\"><span class=\"mk mk-blue\"></span><span class=\"mk mk-black\"></span><span class=\"mk mk-red\"></span><span class=\"mk mk-green\"></span></div>' +
           '</div>' +
           '<div id=\"lw-poll-slot\"></div>' +
