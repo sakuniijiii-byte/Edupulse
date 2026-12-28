@@ -1,0 +1,4380 @@
+{
+ "schema": 1,
+ "id": "phy-mechanical-properties-solids",
+ "book": "NCERT Physics Class XI",
+ "chapter": 8,
+ "title": "Mechanical Properties of Solids",
+ "sourcePdf": "ta20181022154017884111PhysicsNcertChapter9.pdf",
+ "pageOffset": 0,
+ "legend": {
+  "note": "Plain-text extraction; no highlights. See NCERT-EXTRACTION.md."
+ },
+ "counts": {
+  "pages": 15,
+  "sections": 7,
+  "sentences": 658,
+  "highlightedSentences": 0,
+  "exercises": 8
+ },
+ "sections": [
+  {
+   "id": "9.1",
+   "title": "INTRODUCTION",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.1",
+   "title": "Introduction",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.2",
+   "title": "Elastic behaviour of solids",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.3",
+   "title": "Stress and strain",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.5",
+   "title": "Stress-strain curve",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.6",
+   "title": "Elastic moduli",
+   "level": 2,
+   "page": 1
+  },
+  {
+   "id": "9.7",
+   "title": "Applications of elastic",
+   "level": 2,
+   "page": 1
+  }
+ ],
+ "pages": [
+  {
+   "pg": 1,
+   "pdf": 1,
+   "blocks": [
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Chapter Nine"
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Mechanical Properties Of Solids"
+    },
+    {
+     "type": "heading",
+     "section": "9.1",
+     "text": "INTRODUCTION"
+    },
+    {
+     "type": "text",
+     "section": "9.1",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-0",
+       "text": "In Chapter 7, we studied the rotation of the bodies and then realised that the motion of a body depends on how mass is distributed within the body.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-1",
+       "text": "We restricted ourselves to simpler situations of rigid bodies.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-2",
+       "text": "A rigid body generally means a hard solid object having a definite shape and size.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-3",
+       "text": "But in reality, bodies can be stretched, compressed and bent.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-4",
+       "text": "Even the appreciably rigid steel bar can be deformed when a sufficiently large external force is applied on it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-5",
+       "text": "This means that solid bodies are not perfectly rigid.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-6",
+       "text": "A solid has definite shape and size.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-7",
+       "text": "In order to change (or deform) the shape or size of a body, a force is required.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-8",
+       "text": "If you stretch a helical spring by gently pulling its ends, the length of the spring increases slightly.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-9",
+       "text": "When you leave the ends of the spring, it regains its original size and shape.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-10",
+       "text": "The property of a body, by virtue of which it tends to regain its original size and shape when the applied force is removed, is known as elasticity and the deformation caused is known as elastic deformation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-11",
+       "text": "However, if you apply force to a lump of putty or mud, they have no gross tendency to regain their previous shape, and they get permanently deformed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-12",
+       "text": "Such substances are called plastic and this property is called plasticity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-13",
+       "text": "Putty and mud are close to ideal plastics.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-14",
+       "text": "The elastic behaviour of materials plays an important role in engineering design.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-15",
+       "text": "For example, while designing a building, knowledge of elastic properties of materials like steel, concrete etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-16",
+       "text": "is essential.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-17",
+       "text": "The same is true in the design of bridges, automobiles, ropeways etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-18",
+       "text": "One could also ask — Can we design an aeroplane which is very light but sufficiently strong?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-19",
+       "text": "Can we design an artificial limb which is lighter but stronger?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-20",
+       "text": "Why does a railway track have a particular shape like I?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-21",
+       "text": "Why is glass brittle while brass is not?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-22",
+       "text": "Answers to such questions begin with the study of how relatively simple kinds of loads or forces act to deform different solids bodies.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-3-23",
+       "text": "In this chapter, we shall study the",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "9.1",
+     "text": "Introduction"
+    },
+    {
+     "type": "heading",
+     "section": "9.2",
+     "text": "Elastic behaviour of solids"
+    },
+    {
+     "type": "heading",
+     "section": "9.3",
+     "text": "Stress and strain"
+    },
+    {
+     "type": "text",
+     "section": "9.3",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p1-7-0",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p1-7-1",
+       "text": "4 Hooke’s law",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": "9.5",
+     "text": "Stress-strain curve"
+    },
+    {
+     "type": "heading",
+     "section": "9.6",
+     "text": "Elastic moduli"
+    },
+    {
+     "type": "heading",
+     "section": "9.7",
+     "text": "Applications of elastic"
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p1-11-0",
+       "text": "behaviour of materials Summary Points to ponder",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Exercises"
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p1-13-0",
+       "text": "Additional exercises",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 2,
+   "pdf": 2,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-0",
+       "text": "232 PHYSICS elastic behaviour and mechanical properties of solids which would answer many such questions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-1",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-2",
+       "text": "2 ELASTIC BEHAVIOUR OF SOLIDS We know that in a solid, each atom or molecule is surrounded by neighbouring atoms or molecules.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-3",
+       "text": "These are bonded together by interatomic or intermolecular forces and stay in a stable equilibrium position.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-4",
+       "text": "When a solid is deformed, the atoms or molecules are displaced from their equilibrium positions causing a change in the interatomic (or intermolecular) distances.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-5",
+       "text": "When the deforming force is removed, the interatomic forces tend to drive them back to their original positions.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-6",
+       "text": "Thus the body regains its original shape and size.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-7",
+       "text": "The restoring mechanism can be visualised by taking a model of spring-ball system shown in the Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-8",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-9",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-10",
+       "text": "Here the balls represent atoms and springs represent interatomic forces.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-11",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-12",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-13",
+       "text": "1 Spring-ball model for the illustration of elastic behaviour of solids.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-14",
+       "text": "If you try to displace any ball from its equilibrium position, the spring system tries to restore the ball back to its original position.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-15",
+       "text": "Thus elastic behaviour of solids can be explained in terms of microscopic nature of the solid.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-16",
+       "text": "Robert Hooke, an English physicist (1635 - 1703 A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-17",
+       "text": "D) performed experiments on springs and found that the elongation (change in the length) produced in a body is proportional to the applied force or load.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-18",
+       "text": "In 1676, he presented his law of elasticity, now called Hooke’s law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-19",
+       "text": "We shall study about it in Section 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-20",
+       "text": "4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-21",
+       "text": "This law, like Boyle’s law, is one of the earliest quantitative relationships in science.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-22",
+       "text": "It is very important to know the behaviour of the materials under various kinds of load from the context of engineering design.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-23",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-24",
+       "text": "3 STRESS AND STRAIN When a force is applied on body, it is deformed to a small or large extent depending upon the nature of the material of the body and the magnitude of the deforming force.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-25",
+       "text": "The deformation may not be noticeable visually in many materials but it is there.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-26",
+       "text": "When a body is subjected to a deforming force, a restoring force is developed in the body.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-27",
+       "text": "This restoring force is equal in magnitude but opposite in direction to the applied force.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-28",
+       "text": "The restoring force per unit area is known as stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-29",
+       "text": "If F is the force applied and A is the area of cross section of the body, Magnitude of the stress = F/A (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-30",
+       "text": "1) The SI unit of stress is N m–2 or pascal (Pa) and its dimensional formula is [ ML–1T–2 ].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-31",
+       "text": "There are three ways in which a solid may change its dimensions when an external force acts on it.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-32",
+       "text": "These are shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-33",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-34",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-35",
+       "text": "In Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-36",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-37",
+       "text": "2(a), a cylinder is stretched by two equal forces applied normal to its cross-sectional area.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-38",
+       "text": "The restoring force per unit area in this case is called tensile stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-39",
+       "text": "If the cylinder is compressed under the action of applied forces, the restoring force per unit area is known as compressive stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-40",
+       "text": "Tensile or compressive stress can also be termed as longitudinal stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-41",
+       "text": "In both the cases, there is a change in the length of the cylinder.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-42",
+       "text": "The change in the length ΔL to the original length L of the body (cylinder in this case) is known as longitudinal strain.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-43",
+       "text": "Longitudinal strain L L (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-44",
+       "text": "2) However, if two equal and opposite deforming forces are applied parallel to the cross-sectional area of the cylinder, as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-45",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-46",
+       "text": "2(b), there is relative displacement between the opposite faces of the cylinder.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p2-0-47",
+       "text": "The restoring force per unit area developed due to the applied tangential force is known as tangential or shearing stress.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 3,
+   "pdf": 3,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 233 As a result of applied tangential force, there is a relative displacement Δx between opposite faces of the cylinder as shown in the Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-1",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-2",
+       "text": "2(b).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-3",
+       "text": "The strain so produced is known as shearing strain and it is defined as the ratio of relative displacement of the faces Δx to the length of the cylinder L.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-4",
+       "text": "Shearing strain x L = tan θ (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-5",
+       "text": "3) where θ is the angular displacement of the cylinder from the vertical (original position of the cylinder).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-6",
+       "text": "Usually θ is very small, tan θ is nearly equal to angle θ, (if θ = 10°, for example, there is only 1% difference between θ and tan θ).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-7",
+       "text": "It can also be visualised, when a book is pressed with the hand and pushed horizontally, as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-8",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-9",
+       "text": "2 (c).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-10",
+       "text": "Thus, shearing strain = tan θ ≈ θ (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-11",
+       "text": "4) In Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-12",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-13",
+       "text": "2 (d), a solid sphere placed in the fluid under high pressure is compressed uniformly on all sides.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-14",
+       "text": "The force applied by the fluid acts in perpendicular direction at each point of the surface and the body is said to be under hydraulic compression.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-15",
+       "text": "This leads to decrease in its volume without any change of its geometrical shape.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-16",
+       "text": "The body develops internal restoring forces that are equal and opposite to the forces applied by the fluid (the body restores its original shape and size when taken out from the fluid).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-17",
+       "text": "The internal restoring force per unit area in this case Robert Hooke (1635 – 1703 A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-18",
+       "text": "D.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-19",
+       "text": ") Robert Hooke was born on July 18, 1635 in Freshwater, Isle of Wight.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-20",
+       "text": "He was one of the most brilliant and versatile seventeenth century English scientists.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-21",
+       "text": "He attended Oxford University but never graduated.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-22",
+       "text": "Yet he was an extremely talented inventor, instrument-maker and building designer.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-23",
+       "text": "He assisted Robert Boyle in the construction of Boylean air pump.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-24",
+       "text": "In 1662, he was appointed as Curator of Experiments to the newly founded Royal Society.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-25",
+       "text": "In 1665, he became Professor of Geometry in Gresham College where he carried out his astronomi- cal observations.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-26",
+       "text": "He built a Gregorian reflecting telescope; discovered the fifth star in the trapezium and an asterism in the constellation Orion; suggested that Jupiter rotates on its axis; plotted detailed sketches of Mars which were later used in the 19th century to determine the planet’s rate of rotation; stated the inverse square law to describe planetary motion, which Newton modified later etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-27",
+       "text": "He was elected Fellow of Royal Society and also served as the Society’s Secretary from 1667 to 1682.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-28",
+       "text": "In his series of observations presented in Micrographia, he suggested wave theory of light and first used the word ‘cell’ in a biological context as a result of his studies of cork.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-29",
+       "text": "Robert Hooke is best known to physicists for his discovery of law of elasticity: Ut tensio, sic vis (This is a Latin expression and it means as the distortion, so the force).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-30",
+       "text": "This law laid the basis for studies of stress and strain and for understanding the elastic materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-31",
+       "text": "(a) (b) (c) (d) Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-32",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-33",
+       "text": "2 (a) Cylinder subjected to tensile stress stretches it by an amount ΔL.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-34",
+       "text": "(b) A cylinder subjected to shearing (tangential) stress deforms by an angle θ .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p3-0-35",
+       "text": "(c) A book subjected to a shearing stress (d) A solid sphere subjected to a uniform hydraulic stress shrinks in volume by an amount ΔV.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 4,
+   "pdf": 4,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-0",
+       "text": "234 PHYSICS is known as hydraulic stress and in magnitude is equal to the hydraulic pressure (applied force per unit area).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-1",
+       "text": "The strain produced by a hydraulic pressure is called volume strain and is defined as the ratio of change in volume (ΔV) to the original volume (V ).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-2",
+       "text": "Volume strain V V (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-3",
+       "text": "5) Since the strain is a ratio of change in dimension to the original dimension, it has no units or dimensional formula.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-4",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-5",
+       "text": "4 HOOKE’S LAW Stress and strain take different forms in the situations depicted in the Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-6",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-7",
+       "text": "2).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-8",
+       "text": "For small deformations the stress and strain are proportional to each other.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-9",
+       "text": "This is known as Hooke’s law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-10",
+       "text": "Thus, stress ∝ strain stress = k × strain (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-11",
+       "text": "6) where k is the proportionality constant and is known as modulus of elasticity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-12",
+       "text": "Hooke’s law is an empirical law and is found to be valid for most materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-13",
+       "text": "However, there are some materials which do not exhibits this linear relationship.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-14",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-15",
+       "text": "5 STRESS-STRAIN CURVE The relation between the stress and the strain for a given material under tensile stress can be found experimentally.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-16",
+       "text": "In a standard test of tensile properties, a test cylinder or a wire is stretched by an applied force.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-17",
+       "text": "The fractional change in length (the strain) and the applied force needed to cause the strain are recorded.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-18",
+       "text": "The applied force is gradually increased in steps and the change in length is noted.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-19",
+       "text": "A graph is plotted between the stress (which is equal in magnitude to the applied force per unit area) and the strain produced.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-20",
+       "text": "A typical graph for a metal is shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-21",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-22",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-23",
+       "text": "Analogous graphs for compression and shear stress may also be obtained.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-24",
+       "text": "The stress-strain curves vary from material to material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-25",
+       "text": "These curves help us to understand how a given material deforms with increasing loads.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-26",
+       "text": "From the graph, we can see that in the region between O to A, the curve is linear.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-27",
+       "text": "In this region, Hooke’s law is obeyed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-28",
+       "text": "The body regains its original dimensions when the applied force is removed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-29",
+       "text": "In this region, the solid behaves as an elastic body.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-30",
+       "text": "In the region from A to B, stress and strain are not proportional.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-31",
+       "text": "Nevertheless, the body still returns to its original dimension when the load is removed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-32",
+       "text": "The point B in the curve is known as yield point (also known as elastic limit) and the corresponding stress is known as yield strength (Sy) of the material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-33",
+       "text": "If the load is increased further, the stress developed exceeds the yield strength and strain increases rapidly even for a small change in the stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-34",
+       "text": "The portion of the curve between B and D shows this.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-35",
+       "text": "When the load is removed, say at some point C between B and D, the body does not regain its original dimension.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-36",
+       "text": "In this case, even when the stress is zero, the strain is not zero.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-37",
+       "text": "The material is said to have a permanent set.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-38",
+       "text": "The deformation is said to be plastic deformation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-39",
+       "text": "The point D on the graph is the ultimate tensile strength (Su ) of the material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-40",
+       "text": "Beyond this point, additional strain is produced even by a reduced applied force and fracture occurs at point E.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-41",
+       "text": "If the ultimate strength and fracture points D and E are close, the material is said to be brittle.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-42",
+       "text": "If they are far apart, the material is said to be ductile.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-43",
+       "text": "As stated earlier, the stress-strain behaviour varies from material to material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-44",
+       "text": "For example, rubber can be pulled to several times its original length and still returns to its original shape.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-45",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-46",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-47",
+       "text": "4 shows stress-strain curve for the elastic tissue of aorta, present in the heart.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-48",
+       "text": "Note that although elastic region is very large, the material Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-49",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p4-0-50",
+       "text": "3 A typical stress-strain curve for a metal.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 5,
+   "pdf": 5,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 235 does not obey Hooke’s law over most of the region.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-1",
+       "text": "Secondly, there is no well defined plastic region.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-2",
+       "text": "Substances like tissue of aorta, rubber etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-3",
+       "text": "which can be stretched to cause large strains are called elastomers.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-4",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-5",
+       "text": "6 ELASTIC MODULI The proportional region within the elastic limit of the stress-strain curve (region OA in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-6",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-7",
+       "text": "3) is of great importance for structural and manufacturing engineering designs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-8",
+       "text": "The ratio of stress and strain, called modulus of elasticity, is found to be a characteristic of the material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-9",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-10",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-11",
+       "text": "1 Young’s Modulus Experimental observation show that for a given material, the magnitude of the strain produced is same whether the stress is tensile or compressive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-12",
+       "text": "The ratio of tensile (or compressive) stress (σ) to the longitudinal strain (ε) is defined as Young’s modulus and is denoted by the symbol Y.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-0-13",
+       "text": "Y =",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-0",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-1",
+       "text": "7) From Eqs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-2",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-3",
+       "text": "1) and (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-4",
+       "text": "2), we have Y = (F/A)/(ΔL/L) = (F × L) /(A × ΔL) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-5",
+       "text": "8) Since strain is a dimensionless quantity, the unit of Young’s modulus is the same as that of stress i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-6",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-7",
+       "text": ", N m–2 or Pascal (Pa).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-8",
+       "text": "Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-9",
+       "text": "1 gives the values of Young’s moduli and yield strengths of some materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-10",
+       "text": "From the data given in Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-11",
+       "text": "1, it is noticed that for metals Young’s moduli are large.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-12",
+       "text": "Therefore, these materials require a large force to produce small change in length.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-13",
+       "text": "To increase the length of a thin steel wire of 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-14",
+       "text": "1 cm2 cross- sectional area by 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-15",
+       "text": "1%, a force of 2000 N is required.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-16",
+       "text": "The force required to produce the same strain in aluminium, brass and copper wires having the same cross-sectional area are 690 N, 900 N and 1100 N respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-17",
+       "text": "It means that steel is more elastic than copper, brass and aluminium.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-18",
+       "text": "It is for this reason that steel is Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-19",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-20",
+       "text": "4 Stress-strain curve for the elastic tissue of Aorta, the large tube (vessel) carrying blood from the heart.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-21",
+       "text": "Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-22",
+       "text": "1 Young’s moduli and yield strengths of some materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p5-1-23",
+       "text": "# substance tested under compression",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 6,
+   "pdf": 6,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-0",
+       "text": "236 PHYSICS u u preferred in heavy-duty machines and in structural designs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-1",
+       "text": "Wood, bone, concrete and glass have rather small Young’s moduli.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-2",
+       "text": "Example 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-3",
+       "text": "1 A structural steel rod has a radius of 10 mm and a length of 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-4",
+       "text": "0 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-5",
+       "text": "A 100 kN force stretches it along its length.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-6",
+       "text": "Calculate (a) stress, (b) elongation, and (c) strain on the rod.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-7",
+       "text": "Young’s modulus, of structural steel is 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-8",
+       "text": "0 × 1011 N m-2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-9",
+       "text": "Answer We assume that the rod is held by a clamp at one end, and the force F is applied at the other end, parallel to the length of the rod.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-0-10",
+       "text": "Then the stress on the rod is given by Stress F A = = F rπ 2",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p6-1-0",
+       "text": "100 10 N 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-1-1",
+       "text": "14 10 m 3 2 2 = 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-1-2",
+       "text": "18 × 108 N m–2 The elongation, ()F/A LL YΔ= = 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-1-3",
+       "text": "18 10 N m 1m 10 N m 8",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-0",
+       "text": "–2 –22 11 = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-1",
+       "text": "59 × 10–3 m = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-2",
+       "text": "59 mm The strain is given by Strain = ΔL/L = (1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-3",
+       "text": "59 × 10–3 m)/(1m) = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-4",
+       "text": "59 × 10–3 = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-5",
+       "text": "16 % t Example 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-6",
+       "text": "2 A copper wire of length 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-7",
+       "text": "2 m and a steel wire of length 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-8",
+       "text": "6 m, both of diameter 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-9",
+       "text": "0 mm, are connected end to end.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-10",
+       "text": "When stretched by a load, the net elongation is found to be 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-11",
+       "text": "70 mm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-12",
+       "text": "Obtain the load applied.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-13",
+       "text": "Answer The copper and steel wires are under a tensile stress because they have the same tension (equal to the load W) and the same area of cross-section A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-14",
+       "text": "From Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-15",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-16",
+       "text": "7) we have stress = strain × Young’s modulus.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-17",
+       "text": "Therefore W/A = Yc × (ΔLc/Lc) = Ys × (ΔLs/Ls) where the subscripts c and s refer to copper and stainless steel respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-18",
+       "text": "Or, ΔLc/ΔLs = (Ys/Yc) × (Lc/Ls) Given Lc = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-19",
+       "text": "2 m, Ls = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-20",
+       "text": "6 m, From Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-21",
+       "text": "1 Yc = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-22",
+       "text": "1 × 1011 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-23",
+       "text": "m–2, and Ys = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-24",
+       "text": "0 × 1011 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-25",
+       "text": "m–2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-26",
+       "text": "ΔLc/ΔLs = (2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-27",
+       "text": "0 × 1011/1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-28",
+       "text": "1 × 1011) × (2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-29",
+       "text": "2/1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-30",
+       "text": "6) = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-31",
+       "text": "5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-32",
+       "text": "The total elongation is given to be ΔLc + ΔLs = 7.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-33",
+       "text": "0 × 10-4 m Solving the above equations, ΔLc = 5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-34",
+       "text": "0 × 10-4 m, and ΔLs = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-35",
+       "text": "0 × 10-4 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-36",
+       "text": "Therefore W = (A × Yc × ΔLc)/Lc = π (1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-37",
+       "text": "5 × 10-3)2 × [(5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-38",
+       "text": "0 × 10-4 × 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-39",
+       "text": "1 × 1011)/2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-40",
+       "text": "2] = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-41",
+       "text": "8 × 102 N t Example 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-42",
+       "text": "3 In a human pyramid in a circus, the entire weight of the balanced group is supported by the legs of a performer who is lying on his back (as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-43",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-44",
+       "text": "5).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-45",
+       "text": "The combined mass of all the persons performing the act, and the tables, plaques etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-46",
+       "text": "involved is 280 kg.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-47",
+       "text": "The mass of the performer lying on his back at the bottom of the pyramid is 60 kg.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-48",
+       "text": "Each thighbone (femur) of this performer has a length of 50 cm and an effective radius of 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-49",
+       "text": "0 cm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-50",
+       "text": "Determine the amount by which each thighbone gets compressed under the extra load.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-51",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-52",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p6-2-53",
+       "text": "5 Human pyramid in a circus.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 7,
+   "pdf": 7,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 237 Answer Total mass of all the performers, tables, plaques etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-1",
+       "text": "= 280 kg Mass of the performer = 60 kg Mass supported by the legs of the performer at the bottom of the pyramid = 280 – 60 = 220 kg Weight of this supported mass = 220 kg wt.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-2",
+       "text": "= 220 × 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-3",
+       "text": "8 N = 2156 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-4",
+       "text": "Weight supported by each thighbone of the performer = ½ (2156) N = 1078 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-5",
+       "text": "From Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-6",
+       "text": "1, the Young’s modulus for bone is given by Y = 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-7",
+       "text": "4 × 109 N m–2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-8",
+       "text": "Length of each thighbone L = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-9",
+       "text": "5 m the radius of thighbone = 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-10",
+       "text": "0 cm Thus the cross-sectional area of the thighbone A = π × (2 × 10-2)2 m2 = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-11",
+       "text": "26 × 10-3 m2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-12",
+       "text": "Using Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-13",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-14",
+       "text": "8), the compression in each thighbone (ΔL) can be computed as ΔL =[(F × L)/(Y × A)] = [(1078 × 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-15",
+       "text": "5)/(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-16",
+       "text": "4 × 109 × 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-17",
+       "text": "26 × 10-3)] = 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-18",
+       "text": "55 × 10-5 m or 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-19",
+       "text": "55 × 10-3 cm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-20",
+       "text": "This is a very small change!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-21",
+       "text": "The fractional decrease in the thighbone is ΔL/L = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-22",
+       "text": "000091 or 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-23",
+       "text": "0091%.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-24",
+       "text": "t 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-25",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-26",
+       "text": "2 Determination of Young’s Modulus of the Material of a Wire A typical experimental arrangement to determine the Young’s modulus of a material of wire under tension is shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-27",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-28",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-29",
+       "text": "It consists of two long straight wires of same length and equal radius suspended side by side from a fixed rigid support.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-30",
+       "text": "The wire A (called the reference wire) carries a millimetre main scale M and a pan to place a weight.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-31",
+       "text": "The wire B (called the experimental wire) of uniform area of cross- section also carries a pan in which known weights can be placed.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-32",
+       "text": "A vernier scale V is attached to a pointer at the bottom of the experimental wire B, and the main scale M is fixed to the reference wire A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-33",
+       "text": "The weights placed in the pan exert a downward force and stretch the experimental wire under a tensile stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-34",
+       "text": "The elongation of the wire (increase in length) is measured by the vernier arrangement.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-35",
+       "text": "The reference wire is used to compensate for any change in length that may occur due to change in room temperature, since any change in length of the reference wire due to temperature change will be accompanied by an equal change in experimental wire.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-36",
+       "text": "(We shall study these temperature effects in detail in Chapter 11.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-37",
+       "text": ") Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-38",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-39",
+       "text": "6 An arrangement for the determination of Young’s modulus of the material of a wire.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-40",
+       "text": "Both the reference and experimental wires are given an initial small load to keep the wires straight and the vernier reading is noted.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-41",
+       "text": "Now the experimental wire is gradually loaded with more weights to bring it under a tensile stress and the vernier reading is noted again.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-42",
+       "text": "The difference between two vernier readings gives the elongation produced in the wire.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-43",
+       "text": "Let r and L be the initial radius and length of the experimental wire, respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-44",
+       "text": "Then the area of cross-section of the wire would be πr2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-45",
+       "text": "Let M be the mass that produced an elongation ΔL in the wire.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-46",
+       "text": "Thus the applied force is equal to Mg, where g is the acceleration due to gravity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-47",
+       "text": "From Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-48",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-49",
+       "text": "8), the Young’s modulus of the material of the experimental wire is given by Y σ ε= = 2 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-50",
+       "text": "Mg L Lrπ Δ = Mg × L/(πr2 × ΔL) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p7-0-51",
+       "text": "9)",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 8,
+   "pdf": 8,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-0",
+       "text": "238 PHYSICS u 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-1",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-2",
+       "text": "3 Shear Modulus The ratio of shearing stress to the corresponding shearing strain is called the shear modulus of the material and is represented by G.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-3",
+       "text": "It is also called the modulus of rigidity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-4",
+       "text": "G = shearing stress (σs)/shearing strain G = (F/A)/(Δx/L) = (F × L)/(A × Δx) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-5",
+       "text": "10) Similarly, from Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-6",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-7",
+       "text": "4) G = (F/A)/θ = F/(A × θ) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-8",
+       "text": "11) The shearing stress σs can also be expressed as σs = G × θ (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-9",
+       "text": "12) SI unit of shear modulus is N m–2 or Pa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-10",
+       "text": "The shear moduli of a few common materials are given in Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-11",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-12",
+       "text": "It can be seen that shear modulus (or modulus of rigidity) is generally less than Young’s modulus (from Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-13",
+       "text": "1).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-14",
+       "text": "For most materials G ≈ Y/3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-15",
+       "text": "Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-16",
+       "text": "2 Shear moduli (G) of some common materials Material G (109 Nm–2 or GPa) Aluminium 25 Brass 36 Copper 42 Glass 23 Iron 70 Lead 5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-17",
+       "text": "6 Nickel 77 Steel 84 Tungsten 150 Wood 10 Example 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-18",
+       "text": "4 A square lead slab of side 50 cm and thickness 10 cm is subject to a shearing force (on its narrow face) of 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-19",
+       "text": "0 × 104 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-20",
+       "text": "The lower edge is riveted to the floor.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-21",
+       "text": "How much will the upper edge be displaced?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-22",
+       "text": "Answer The lead slab is fixed and the force is applied parallel to the narrow face as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-23",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-24",
+       "text": "7.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-25",
+       "text": "The area of the face parallel to which this force is applied is A = 50 cm × 10 cm = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-26",
+       "text": "5 m × 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-27",
+       "text": "1 m = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-28",
+       "text": "05 m2 Therefore, the stress applied is = (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-29",
+       "text": "4 × 104 N/0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-30",
+       "text": "05 m2) = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-31",
+       "text": "80 × 106 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-32",
+       "text": "m–2 Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-33",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-34",
+       "text": "7 We know that shearing strain = (Δx/L)= Stress /G.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-35",
+       "text": "Therefore the displacement Δx = (Stress × L)/G = (1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-36",
+       "text": "8 × 106 N m–2 × 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-37",
+       "text": "5m)/(5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-38",
+       "text": "6 × 109 N m–2) = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-39",
+       "text": "6 × 10–4 m = 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-40",
+       "text": "16 mm t 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-41",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-42",
+       "text": "4 Bulk Modulus In Section (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-43",
+       "text": "3), we have seen that when a body is submerged in a fluid, it undergoes a hydraulic stress (equal in magnitude to the hydraulic pressure).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-44",
+       "text": "This leads to the decrease in the volume of the body thus producing a strain called volume strain [Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-45",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-46",
+       "text": "5)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-47",
+       "text": "The ratio of hydraulic stress to the corresponding hydraulic strain is called bulk modulus.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-48",
+       "text": "It is denoted by symbol B.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-49",
+       "text": "B = – p/(ΔV/V) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-50",
+       "text": "13) The negative sign indicates the fact that with an increase in pressure, a decrease in volume occurs.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-51",
+       "text": "That is, if p is positive, ΔV is negative.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-52",
+       "text": "Thus for a system in equilibrium, the value of bulk modulus B is always positive.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-53",
+       "text": "SI unit of bulk modulus is the same as that of pressure i.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-54",
+       "text": "e.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-55",
+       "text": ", N m–2 or Pa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-56",
+       "text": "The bulk moduli of a few common materials are given in Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-57",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-58",
+       "text": "The reciprocal of the bulk modulus is called compressibility and is denoted by k.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-59",
+       "text": "It is defined as the fractional change in volume per unit increase in pressure.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-60",
+       "text": "k = (1/B) = – (1/Δp) × (ΔV/V) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-61",
+       "text": "14) It can be seen from the data given in Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-62",
+       "text": "3 that the bulk moduli for solids are much larger than for liquids, which are again much larger than the bulk modulus for gases (air).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p8-0-63",
+       "text": "aaaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaaaa",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 9,
+   "pdf": 9,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 239 u large compressibilities, which vary with pressure and temperature.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-1",
+       "text": "The incompressibility of the solids is primarily due to the tight coupling between the neighbouring atoms.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-2",
+       "text": "The molecules in liquids are also bound with their neighbours but not as strong as in solids.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-3",
+       "text": "Molecules in gases are very poorly coupled to their neighbours.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-4",
+       "text": "Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-5",
+       "text": "4 shows the various types of stress, strain, elastic moduli, and the applicable state of matter at a glance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-6",
+       "text": "Example 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-7",
+       "text": "5 The average depth of Indian Ocean is about 3000 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-8",
+       "text": "Calculate the fractional compression, ΔV/V, of water at the bottom of the ocean, given that the bulk modulus of water is 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-9",
+       "text": "2 ××××× 109 N m–2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-10",
+       "text": "(Take g = 10 m s–2) Answer The pressure exerted by a 3000 m column of water on the bottom layer p = hρ g = 3000 m × 1000 kg m–3 × 10 m s–2 = 3 × 107 kg m–1 s-2 = 3 × 107 N m–2 Fractional compression ΔV/V, is ΔV/V = stress/B= (3 × 107 N m-2)/(2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-11",
+       "text": "2 × 109 N m–2) = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-12",
+       "text": "36 × 10-2 or 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-13",
+       "text": "36 % t Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-14",
+       "text": "3 Bulk moduli (B) of some common Materials Material B (109 N m–2 or GPa) Solids Aluminium 72 Brass 61 Copper 140 Glass 37 Iron 100 Nickel 260 Steel 160 Liquids Water 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-15",
+       "text": "2 Ethanol 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-16",
+       "text": "9 Carbon disulphide 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-17",
+       "text": "56 Glycerine 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-18",
+       "text": "76 Mercury 25 Gases Air (at STP) 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-19",
+       "text": "0 × 10–4 Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-20",
+       "text": "4 Stress, strain and various elastic moduli Type of Stress Strain Change in Elastic Name of State of stress shape volume modulus modulus Mater Tensile Two equal and Elongation or Yes No Y = (F×L)/ Young’s Solid or opposite forces compression (A×ΔL) modulus compressive perpendicular to parallel to force opposite faces direction (ΔL/L) (σ = F/A) (longitudinal strain) Shearing Two equal and Pure shear, θ Yes No G = (F×θ)/A Shear Solid opposite forces modulus parallel to oppoiste surfaces [forces in each case such that total force and total torque on the body vanishes (σs = F/A) Hydraulic Forces perpendicular Volume change No Yes B = –p/(ΔV/V) Bulk Solid, liquid everywhere to the (compression or modulus and gas surface, force per unit elongation area (pressure) same (ΔV/V) everywhere.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-21",
+       "text": "Thus solids are least compressible whereas gases are most compressible.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-22",
+       "text": "Gases are about a million times more compressible than solids!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p9-0-23",
+       "text": "Gases have",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 10,
+   "pdf": 10,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-0",
+       "text": "240 PHYSICS 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-1",
+       "text": "7 APPLICATIONS OF ELASTIC BEHAVIOUR OF MATERIALS The elastic behaviour of materials plays an important role in everyday life.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-2",
+       "text": "All engineering designs require precise knowledge of the elastic behaviour of materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-3",
+       "text": "For example while designing a building, the structural design of the columns, beams and supports require knowledge of strength of materials used.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-4",
+       "text": "Have you ever thought why the beams used in construction of bridges, as supports etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-5",
+       "text": "have a cross-section of the type I?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-6",
+       "text": "Why does a heap of sand or a hill have a pyramidal shape?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-7",
+       "text": "Answers to these questions can be obtained from the study of structural engineering which is based on concepts developed here.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-8",
+       "text": "Cranes used for lifting and moving heavy loads from one place to another have a thick metal rope to which the load is attached.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-9",
+       "text": "The rope is pulled up using pulleys and motors.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-10",
+       "text": "Suppose we want to make a crane, which has a lifting capacity of 10 tonnes or metric tons (1 metric ton = 1000 kg).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-11",
+       "text": "How thick should the steel rope be?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-12",
+       "text": "We obviously want that the load does not deform the rope permanently.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-13",
+       "text": "Therefore, the extension should not exceed the elastic limit.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-14",
+       "text": "From Table 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-15",
+       "text": "1, we find that mild steel has a yield strength (Sy) of about 300 × 106 N m–2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-16",
+       "text": "Thus, the area of cross-section (A) of the rope should at least be A ≥ W/Sy = Mg/Sy (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-17",
+       "text": "15) = (104 kg × 10 m s-2)/(300 × 106 N m-2) = 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-18",
+       "text": "3 × 10-4 m2 corresponding to a radius of about 1 cm for a rope of circular cross-section.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-19",
+       "text": "Generally a large margin of safety (of about a factor of ten in the load) is provided.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-20",
+       "text": "Thus a thicker rope of radius about 3 cm is recommended.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-21",
+       "text": "A single wire of this radius would practically be a rigid rod.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-22",
+       "text": "So the ropes are always made of a number of thin wires braided together, like in pigtails, for ease in manufacture, flexibility and strength.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-23",
+       "text": "A bridge has to be designed such that it can withstand the load of the flowing traffic, the force of winds and its own weight.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-24",
+       "text": "Similarly, in the design of buildings use of beams and columns is very common.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-25",
+       "text": "In both the cases, the overcoming of the problem of bending of beam under a load is of prime importance.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-26",
+       "text": "The beam should not bend too much or break.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-27",
+       "text": "Let us consider the case of a beam loaded at the centre and supported near its ends as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-28",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-29",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-30",
+       "text": "A bar of length l, breadth b, and depth d when loaded at the centre by a load W sags by an amount given by δ = W l3/(4bd3Y) (9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-31",
+       "text": "16) Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-32",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-33",
+       "text": "8 A beam supported at the ends and loaded at the centre.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-34",
+       "text": "This relation can be derived using what you have already learnt and a little calculus.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-35",
+       "text": "From Eq.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-36",
+       "text": "(9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-37",
+       "text": "16), we see that to reduce the bending for a given load, one should use a material with a large Young’s modulus Y.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-38",
+       "text": "For a given material, increasing the depth d rather than the breadth b is more effective in reducing the bending, since δ is proportional to d -3 and only to b-1(of course the length l of the span should be as small as possible).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-39",
+       "text": "But on increasing the depth, unless the load is exactly at the right place (difficult to arrange in a bridge with moving traffic), the deep bar may bend as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-40",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-41",
+       "text": "9(b).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-42",
+       "text": "This is called buckling.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-43",
+       "text": "To avoid this, a common compromise is the cross-sectional shape shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-44",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-45",
+       "text": "9(c).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-46",
+       "text": "This section provides a large load- bearing surface and enough depth to prevent bending.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-47",
+       "text": "This shape reduces the weight of the beam without sacrificing the strength and hence reduces the cost.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-48",
+       "text": "(a) (b) (c) Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-49",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-50",
+       "text": "9 Different cross-sectional shapes of a beam.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p10-0-51",
+       "text": "(a) Rectangular section of a bar; (b) A thin bar and how it can buckle; (c) Commonly used section for a load bearing bar.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 11,
+   "pdf": 11,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 241 Use of pillars or columns is also very common in buildings and bridges.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-1",
+       "text": "A pillar with rounded ends as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-2",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-3",
+       "text": "10(a) supports less load than that with a distributed shape at the ends [Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-4",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-5",
+       "text": "10(b)].",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-6",
+       "text": "The precise design of a bridge or a building has to take into account the conditions under which it will function, the cost and long period, reliability of usable materials etc.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-7",
+       "text": "(a) (b) Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-8",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-9",
+       "text": "10 Pillars or columns: (a) a pillar with rounded ends, (b) Pillar with distributed ends.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-10",
+       "text": "The answer to the question why the maximum height of a mountain on earth is ~10 km can also be provided by considering the elastic properties of rocks.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-11",
+       "text": "A mountain base is not under uniform compression and this provides some shearing stress to the rocks under which they can flow.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-12",
+       "text": "The stress due to all the material on the top should be less than the critical shearing stress at which the rocks flow.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-13",
+       "text": "At the bottom of a mountain of height h, the force per unit area due to the weight of the mountain is hρg where ρ is the density of the material of the mountain and g is the acceleration due to gravity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-14",
+       "text": "The material at the bottom experiences this force in the vertical direction, and the sides of the mountain are free.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-15",
+       "text": "Therefore this is not a case of pressure or bulk compression.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-16",
+       "text": "There is a shear component, approximately hρg itself.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-17",
+       "text": "Now the elastic limit for a typical rock is 30 × 107 N m-2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-18",
+       "text": "Equating this to hρg, with ρ = 3 × 103 kg m-3 gives hρg = 30 × 107 N m-2 .",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-19",
+       "text": "Or h = 30 × 107 N m-2/(3 × 103 kg m-3 × 10 m s-2) = 10 km which is more than the height of Mt.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-20",
+       "text": "Everest!",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-0-21",
+       "text": "SUMMARY",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p11-1-0",
+       "text": "1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-1-1",
+       "text": "Stress is the restoring force per unit area and strain is the fractional change in dimension.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-1-2",
+       "text": "In general there are three types of stresses (a) tensile stress — longitudinal stress (associated with stretching) or compressive stress (associated with compression), (b) shearing stress, and (c) hydraulic stress.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-0",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-1",
+       "text": "For small deformations, stress is directly proportional to the strain for many materials.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-2",
+       "text": "This is known as Hooke’s law.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-3",
+       "text": "The constant of proportionality is called modulus of elasticity.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-4",
+       "text": "Three elastic moduli viz.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-5",
+       "text": ", Young’s modulus, shear modulus and bulk modulus are used to describe the elastic behaviour of objects as they respond to deforming forces that act on them.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-2-6",
+       "text": "A class of solids called elastomers does not obey Hooke’s law.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p11-3-0",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-3-1",
+       "text": "When an object is under tension or compression, the Hooke’s law takes the form F/A = YΔL/L where ΔL/L is the tensile or compressive strain of the object, F is the magnitude of the applied force causing the strain, A is the cross-sectional area over which F is applied (perpendicular to A) and Y is the Young’s modulus for the object.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-3-2",
+       "text": "The stress is F/A.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-0",
+       "text": "4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-1",
+       "text": "A pair of forces when applied parallel to the upper and lower faces, the solid deforms so that the upper face moves sideways with respect to the lower.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-2",
+       "text": "The horizontal displacement ΔL of the upper face is perpendicular to the vertical height L.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-3",
+       "text": "This type of deformation is called shear and the corresponding stress is the shearing stress.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-4",
+       "text": "This type of stress is possible only in solids.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p11-4-5",
+       "text": "In this kind of deformation the Hooke’s law takes the form F/A = G × ΔL/L where ΔL is the displacement of one end of object in the direction of the applied force F, and G is the shear modulus.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 12,
+   "pdf": 12,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-0-0",
+       "text": "242 PHYSICS",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-0",
+       "text": "5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-1",
+       "text": "When an object undergoes hydraulic compression due to a stress exerted by a surrounding fluid, the Hooke’s law takes the form p = B (ΔV/V), where p is the pressure (hydraulic stress) on the object due to the fluid, ΔV/V (the volume strain) is the absolute fractional change in the object’s volume due to that pressure and B is the bulk modulus of the object.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-2",
+       "text": "POINTS TO PONDER 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-3",
+       "text": "In the case of a wire, suspended from celing and stretched under the action of a weight (F) suspended from its other end, the force exerted by the ceiling on it is equal and opposite to the weight.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-4",
+       "text": "However, the tension at any cross-section A of the wire is just F and not 2F.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-5",
+       "text": "Hence, tensile stress which is equal to the tension per unit area is equal to F/A.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-6",
+       "text": "2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-7",
+       "text": "Hooke’s law is valid only in the linear part of stress-strain curve.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-8",
+       "text": "3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-9",
+       "text": "The Young’s modulus and shear modulus are relevant only for solids since only solids have lengths and shapes.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-10",
+       "text": "4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-11",
+       "text": "Bulk modulus is relevant for solids, liquid and gases.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-12",
+       "text": "It refers to the change in volume when every part of the body is under the uniform stress so that the shape of the body remains unchanged.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-13",
+       "text": "5.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-14",
+       "text": "Metals have larger values of Young’s modulus than alloys and elastomers.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-1-15",
+       "text": "A material with large value of Young’s modulus requires a large force to produce small changes in its length.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-2-0",
+       "text": "6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-2-1",
+       "text": "In daily life, we feel that a material which stretches more is more elastic, but it a is misnomer.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-2-2",
+       "text": "In fact material which stretches to a lesser extent for a given load is considered to be more elastic.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-3-0",
+       "text": "7.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-3-1",
+       "text": "In general, a deforming force in one direction can produce strains in other directions also.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-3-2",
+       "text": "The proportionality between stress and strain in such situations cannot be described by just one elastic constant.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-3-3",
+       "text": "For example, for a wire under longitudinal strain, the lateral dimensions (radius of cross section) will undergo a small change, which is described by another elastic constant of the material (called Poisson ratio).",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-4-0",
+       "text": "8.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-4-1",
+       "text": "Stress is not a vector quantity since, unlike a force, the stress cannot be assigned a specific direction.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-4-2",
+       "text": "Force acting on the portion of a body on a specified side of a section has a definite direction.",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    },
+    {
+     "type": "heading",
+     "section": null,
+     "text": "Exercises"
+    },
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-0",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-1",
+       "text": "1 A steel wire of length 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-2",
+       "text": "7 m and cross-sectional area 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-3",
+       "text": "0 × 10-5 m2 stretches by the same amount as a copper wire of length 3.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-4",
+       "text": "5 m and cross-sectional area of 4.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-5",
+       "text": "0 × 10–5 m2 under a given load.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-6",
+       "text": "What is the ratio of the Young’s modulus of steel to that of copper?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-7",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-8",
+       "text": "2 Figure 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-9",
+       "text": "11 shows the strain-stress curve for a given material.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p12-6-10",
+       "text": "What are (a) Young’s modulus and (b) approximate yield strength for this material?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 13,
+   "pdf": 13,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 243 Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-1",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-2",
+       "text": "11 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-3",
+       "text": "3 The stress-strain graphs for materials A and B are shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-4",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-5",
+       "text": "12.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-6",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-7",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-8",
+       "text": "12 The graphs are drawn to the same scale.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-9",
+       "text": "(a) Which of the materials has the greater Young’s modulus?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-10",
+       "text": "(b) Which of the two is the stronger material?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-11",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-12",
+       "text": "4 Read the following two statements below carefully and state, with reasons, if it is true or false.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-13",
+       "text": "(a) The Young’s modulus of rubber is greater than that of steel; (b) The stretching of a coil is determined by its shear modulus.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-14",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-15",
+       "text": "5 Two wires of diameter 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-16",
+       "text": "25 cm, one made of steel and the other made of brass are loaded as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-17",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-18",
+       "text": "13.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-19",
+       "text": "The unloaded length of steel wire is 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-20",
+       "text": "5 m and that of brass wire is 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-21",
+       "text": "0 m.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-22",
+       "text": "Compute the elongations of the steel and the brass wires.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-23",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-24",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p13-0-25",
+       "text": "13",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 14,
+   "pdf": 14,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-0",
+       "text": "244 PHYSICS 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-1",
+       "text": "6 The edge of an aluminium cube is 10 cm long.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-2",
+       "text": "One face of the cube is firmly fixed to a vertical wall.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-3",
+       "text": "A mass of 100 kg is then attached to the opposite face of the cube.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-4",
+       "text": "The shear modulus of aluminium is 25 GPa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-5",
+       "text": "What is the vertical deflection of this face?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-6",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-7",
+       "text": "7 Four identical hollow cylindrical columns of mild steel support a big structure of mass 50,000 kg.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-8",
+       "text": "The inner and outer radii of each column are 30 and 60 cm respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-9",
+       "text": "Assuming the load distribution to be uniform, calculate the compressional strain of each column.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-10",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-11",
+       "text": "8 A piece of copper having a rectangular cross-section of 15.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-12",
+       "text": "2 mm × 19.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-13",
+       "text": "1 mm is pulled in tension with 44,500 N force, producing only elastic deformation.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-14",
+       "text": "Calculate the resulting strain?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-15",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-16",
+       "text": "9 A steel cable with a radius of 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-17",
+       "text": "5 cm supports a chairlift at a ski area.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-18",
+       "text": "If the maximum stress is not to exceed 108 N m–2, what is the maximum load the cable can support ?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-19",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-20",
+       "text": "10 A rigid bar of mass 15 kg is supported symmetrically by three wires each 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-21",
+       "text": "0 m long.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-22",
+       "text": "Those at each end are of copper and the middle one is of iron.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-23",
+       "text": "Determine the ratios of their diameters if each is to have the same tension.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-24",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-25",
+       "text": "11 A 14.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-26",
+       "text": "5 kg mass, fastened to the end of a steel wire of unstretched length 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-27",
+       "text": "0 m, is whirled in a vertical circle with an angular velocity of 2 rev/s at the bottom of the circle.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-28",
+       "text": "The cross-sectional area of the wire is 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-29",
+       "text": "065 cm2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-30",
+       "text": "Calculate the elongation of the wire when the mass is at the lowest point of its path.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-31",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-32",
+       "text": "12 Compute the bulk modulus of water from the following data: Initial volume = 100.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-33",
+       "text": "0 litre, Pressure increase = 100.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-34",
+       "text": "0 atm (1 atm = 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-35",
+       "text": "013 × 105 Pa), Final volume = 100.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-36",
+       "text": "5 litre.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-37",
+       "text": "Compare the bulk modulus of water with that of air (at constant temperature).",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-38",
+       "text": "Explain in simple terms why the ratio is so large.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-39",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-40",
+       "text": "13 What is the density of water at a depth where pressure is 80.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-41",
+       "text": "0 atm, given that its density at the surface is 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-42",
+       "text": "03 × 103 kg m–3?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-43",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-44",
+       "text": "14 Compute the fractional change in volume of a glass slab, when subjected to a hydraulic pressure of 10 atm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-45",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-46",
+       "text": "15 Determine the volume contraction of a solid copper cube, 10 cm on an edge, when subjected to a hydraulic pressure of 7.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-47",
+       "text": "0 × 106 Pa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-48",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-49",
+       "text": "16 How much should the pressure on a litre of water be changed to compress it by 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-50",
+       "text": "10%?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-51",
+       "text": "Additional Exercises 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-52",
+       "text": "17 Anvils made of single crystals of diamond, with the shape as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-53",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-54",
+       "text": "14, are used to investigate behaviour of materials under very high pressures.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-55",
+       "text": "Flat faces at the narrow end of the anvil have a diameter of 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-56",
+       "text": "50 mm, and the wide ends are subjected to a compressional force of 50,000 N.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-57",
+       "text": "What is the pressure at the tip of the anvil?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-58",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-59",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p14-0-60",
+       "text": "14",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pg": 15,
+   "pdf": 15,
+   "blocks": [
+    {
+     "type": "text",
+     "section": "9.7",
+     "sentences": [
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-0",
+       "text": "MECHANICAL PROPERTIES OF SOLIDS 245 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-1",
+       "text": "18 A rod of length 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-2",
+       "text": "05 m having negligible mass is supported at its ends by two wires of steel (wire A) and aluminium (wire B) of equal lengths as shown in Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-3",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-4",
+       "text": "15.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-5",
+       "text": "The cross-sectional areas of wires A and B are 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-6",
+       "text": "0 mm2 and 2.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-7",
+       "text": "0 mm2, respectively.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-8",
+       "text": "At what point along the rod should a mass m be suspended in order to produce (a) equal stresses and (b) equal strains in both steel and aluminium wires.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-9",
+       "text": "Fig.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-10",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-11",
+       "text": "15 9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-12",
+       "text": "19 A mild steel wire of length 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-13",
+       "text": "0 m and cross-sectional area 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-14",
+       "text": "50 × 10-2 cm2 is stretched, well within its elastic limit, horizontally between two pillars.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-15",
+       "text": "A mass of 100 g is suspended from the mid-point of the wire.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-16",
+       "text": "Calculate the depression at the mid- point.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-17",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-18",
+       "text": "20 Two strips of metal are riveted together at their ends by four rivets, each of diameter 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-19",
+       "text": "0 mm.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-20",
+       "text": "What is the maximum tension that can be exerted by the riveted strip if the shearing stress on the rivet is not to exceed 6.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-21",
+       "text": "9 × 107 Pa?",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-22",
+       "text": "Assume that each rivet is to carry one quarter of the load.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-23",
+       "text": "9.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-24",
+       "text": "21 The Marina trench is located in the Pacific Ocean, and at one place it is nearly eleven km beneath the surface of water.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-25",
+       "text": "The water pressure at the bottom of the trench is about 1.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-26",
+       "text": "1 × 108 Pa.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-27",
+       "text": "A steel ball of initial volume 0.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-28",
+       "text": "32 m3 is dropped into the ocean and falls to the bottom of the trench.",
+       "hl": null,
+       "marks": []
+      },
+      {
+       "id": "phy-mechanical-properties-solids-p15-0-29",
+       "text": "What is the change in the volume of the ball when it reaches to the bottom?",
+       "hl": null,
+       "marks": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "no": 1,
+   "text": "Stress is the restoring force per unit area and strain is the fractional change in dimension. In general there are three types of stresses (a) tensile stress — longitudinal stress (associated with stretching) or compressive stress (associated with compression), (b) shearing stress, and (c) hydraulic stress.",
+   "page": 11
+  },
+  {
+   "no": 2,
+   "text": "For small deformations, stress is directly proportional to the strain for many materials. This is known as Hooke’s law. The constant of proportionality is called modulus of elasticity. Three elastic moduli viz., Young’s modulus, shear modulus and bulk modulus are used to describe the elastic behaviour of objects as they respond to deforming forces that act on them. A class of solids called elastomers does not obey Hooke’s law.",
+   "page": 11
+  },
+  {
+   "no": 3,
+   "text": "When an object is under tension or compression, the Hooke’s law takes the form F/A  = YΔL/L where  ΔL/L is the tensile or compressive strain of the object, F is the magnitude of the applied force causing the strain, A is the cross-sectional area over which F is applied (perpendicular to A) and Y is the Young’s modulus for the object. The stress is F/A.",
+   "page": 11
+  },
+  {
+   "no": 4,
+   "text": "A pair of forces when applied parallel to the upper and lower faces, the solid deforms so that the upper face moves sideways with respect to the lower. The horizontal displacement ΔL of the upper face is perpendicular to the vertical height L. This type of deformation is called shear and the corresponding stress is the shearing stress. This type of stress is possible only in solids. In this kind of deformation the Hooke’s law takes the form F/A = G ×  ΔL/L where ΔL is the displacement of one end of object in the direction of the applied force F, and G is the shear modulus. 242 PHYSICS",
+   "page": 11
+  },
+  {
+   "no": 5,
+   "text": "When an object undergoes hydraulic compression due to a stress exerted by a surrounding fluid, the Hooke’s law takes the form p = B (ΔV/V), where p is the pressure (hydraulic stress) on the object due to the fluid, ΔV/V  (the volume strain) is the absolute fractional change in the object’s volume due to that pressure and B is the bulk modulus of the object. POINTS TO PONDER 1. In the case of a wire, suspended from celing and stretched under the action of a weight (F) suspended from its other end, the force exerted by the ceiling on it is  equal and opposite to the weight. However, the tension at any cross-section A of the wire is just F and not 2F. Hence, tensile stress which is equal to the tension per unit area is equal to F/A. 2. Hooke’s law is valid only in the linear part of stress-strain curve. 3. The Young’s modulus and shear modulus are relevant only for solids since only solids have lengths and shapes. 4. Bulk modulus is relevant for solids, liquid and gases.  It refers to the change in volume when every part of the body is under the uniform stress so that the shape of the body remains unchanged. 5. Metals have larger values of Young’s modulus than alloys and elastomers. A material with large value of Young’s modulus requires a large force to produce small changes in its length.",
+   "page": 12
+  },
+  {
+   "no": 6,
+   "text": "In daily life, we feel that a material which stretches more is more elastic, but it a is misnomer. In fact material which stretches to a lesser extent for a given load is considered to be more elastic.",
+   "page": 12
+  },
+  {
+   "no": 7,
+   "text": "In general, a deforming force in one direction can produce strains in other directions also. The proportionality between stress and strain in such situations cannot be described by just one elastic constant.  For example, for a wire under longitudinal strain, the lateral dimensions (radius of cross section) will undergo a small change, which is described by another elastic constant of the material (called Poisson ratio).",
+   "page": 12
+  },
+  {
+   "no": 8,
+   "text": "Stress is not a vector quantity since, unlike a force, the stress cannot be assigned a specific direction. Force acting on the portion of a body on a specified side of a section has a definite direction. 9.1 A steel wire of length 4.7 m and cross-sectional area 3.0 ×  10-5 m2 stretches by the same amount as a copper wire of length 3.5 m and cross-sectional area of 4.0 ×  10–5 m2 under a given load. What is the ratio of the Young’s modulus of steel to that of copper? 9.2 Figure 9.11 shows the strain-stress curve for a given material. What are (a) Young’s modulus and (b) approximate yield strength for this material? MECHANICAL PROPERTIES OF SOLIDS 243 Fig. 9.11 9.3 The stress-strain graphs for materials A and B are shown in Fig. 9.12. Fig. 9.12 The graphs are drawn to the same scale. (a) Which of the materials has the greater Young’s modulus? (b) Which of the two is the stronger material? 9.4 Read the following two statements below carefully and state, with reasons, if it is true or false. (a) The Young’s modulus of rubber is greater than that of steel; (b) The stretching of a coil is determined by its shear modulus. 9.5 Two wires of diameter 0.25 cm, one made of steel and the other made of brass are loaded as shown in Fig. 9.13. The unloaded length of steel wire is 1.5 m and that of brass wire is 1.0 m. Compute the elongations of the steel and the brass wires. Fig. 9.13 244 PHYSICS 9.6 The edge of an aluminium cube is 10 cm long. One face of the cube is firmly fixed to a vertical wall. A mass of 100 kg is then attached to the opposite face of the cube. The shear modulus of aluminium is 25 GPa. What is the vertical deflection of this face? 9.7 Four identical hollow cylindrical columns of mild steel support a big structure of mass 50,000 kg. The inner and outer radii of each column are 30 and 60 cm respectively. Assuming the load distribution to be uniform, calculate the compressional strain of each column. 9.8 A piece of copper having a rectangular cross-section of 15.2 mm ×  19.1 mm is pulled in tension with 44,500 N force, producing only elastic deformation. Calculate the resulting strain? 9.9 A steel cable with a radius of 1.5 cm supports a chairlift at a ski area. If the maximum stress is not to exceed 108 N m–2, what is the maximum load the cable can support ? 9.10 A rigid bar of mass 15 kg is supported symmetrically by three wires each 2.0 m long. Those at each end are of copper and the middle one is of iron. Determine the ratios of their diameters if each is to have the same tension. 9.11 A 14.5 kg mass, fastened to the end of a steel wire of unstretched length 1.0 m, is whirled in a vertical circle with an angular velocity of 2 rev/s at the bottom of the circle. The cross-sectional area of the wire is 0.065 cm2. Calculate the elongation of the wire when the mass is at the lowest point of its path. 9.12 Compute the bulk modulus of water from the following data: Initial volume = 100.0 litre, Pressure increase = 100.0 atm (1 atm = 1.013 ×  105 Pa), Final volume = 100.5 litre. Compare the bulk modulus of water with that of air (at constant temperature). Explain in simple terms why the ratio is so large. 9.13 What is the density of water at a depth where pressure is 80.0 atm, given that its density at the surface is 1.03 ×  103 kg m–3? 9.14 Compute the fractional change in volume of a  glass slab, when subjected to a hydraulic pressure of 10 atm. 9.15 Determine the volume contraction of a solid copper cube, 10 cm on an edge, when subjected to a hydraulic pressure of 7.0 ×  106 Pa. 9.16 How much should the pressure on a litre of water be changed to compress it by 0.10%? Additional Exercises 9.17 Anvils made of single crystals of diamond, with the shape as shown in Fig. 9.14, are used to investigate behaviour of materials under very high pressures. Flat faces at the narrow end of the anvil have a diameter of 0.50 mm, and the wide ends are subjected to a compressional force of 50,000 N. What is the pressure at the tip of the anvil? Fig. 9.14 MECHANICAL PROPERTIES OF SOLIDS 245 9.18 A rod of length 1.05 m having negligible mass is supported at its ends by two wires of steel (wire A) and aluminium (wire B) of equal lengths as shown in Fig. 9.15. The cross-sectional areas of wires A and B are 1.0 mm2 and 2.0 mm2, respectively. At what point along the rod should a mass m be suspended in order to produce (a) equal stresses and (b) equal strains in both steel and aluminium wires. Fig. 9.15 9.19 A mild steel wire of length 1.0 m and cross-sectional area 0.50 ×  10-2 cm2 is stretched, well within its elastic limit, horizontally between two pillars. A mass of 100 g is suspended from the mid-point of the wire. Calculate the depression at the mid- point. 9.20 Two strips of metal are riveted together at their ends by four rivets, each of diameter 6.0 mm. What is the maximum tension that can be exerted by the riveted strip if the shearing stress on the rivet is not to exceed 6.9 ×  107 Pa? Assume that each rivet is to carry one quarter of the load. 9.21 The Marina trench is located in the Pacific Ocean, and at one place it is nearly eleven km beneath the surface of water. The water pressure at the bottom of the trench is about 1.1 ×  108 Pa. A steel ball of initial volume 0.32 m3 is dropped into the ocean and falls to the bottom of the trench. What is the change in the volume of the ball when it reaches to the bottom?",
+   "page": 12
+  }
+ ]
+}
