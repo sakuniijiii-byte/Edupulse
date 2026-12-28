@@ -115,7 +115,7 @@ function diaTaxonomy() {
   });
   s += '<text x="6" y="150" class="ltr fl" style="animation-delay:1.9s" font-size="13" fill="#0f766e">+ Systematics = taxonomy + evolution</text>';
   s += '<text x="6" y="174" class="ltr fl" style="animation-delay:2.1s" font-size="12.5" fill="#475569">Carolus Linnaeus — father of taxonomy</text>';
-  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:2.3s" font-size="12" font-weight="700" fill="#92400e">🧠 Trick: C-I-C-N — Characterise, Identify, Classify, Name!</text>';
+  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:2.3s" font-size="10.5" font-weight="700" fill="#92400e">🧠 Trick: C-I-C-N — Characterise, Identify, Classify, Name!</text>';
   s += '</svg></div>';
   return s;
 }
@@ -287,7 +287,7 @@ function diaAidsGraphic() {
     s += '<text x="' + L[1] + '" y="152.5" class="ltr fl" style="animation-delay:' + (L[5] + .25) + 's" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">' + L[3] + '</text>';
     s += '<text x="' + L[1] + '" y="170" class="ltr fl" style="animation-delay:' + (L[5] + .2) + 's" font-size="10" fill="#475569" text-anchor="middle">' + L[4] + '</text>';
   });
-  s += '<text x="150" y="192" class="ltr fl" style="animation-delay:1.7s" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Golden rule: Herbarium + Museum = P · Garden + Zoo = Living</text>';
+  s += '<text x="150" y="192" class="ltr fl" style="animation-delay:1.7s" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Golden rule: Herbarium+Museum=P · Garden+Zoo=Living</text>';
   return s + '</svg></div>';
 }
 /* ---------------- lecture data (fresh v4) ---------------- */
@@ -1063,11 +1063,27 @@ function toggleFs() {
     var pr = null;
     try { pr = req.call(el, { navigationUI: 'show' }); }
     catch (e1) { pr = req.call(el); }
-    if (pr && typeof pr.catch === 'function') pr.catch(fail);
+    if (pr && typeof pr.then === 'function') pr.then(function () { lw3Orient(true); }, fail);
   } catch (e) { fail(); }
   setTimeout(function () { if (el._fsPending && !D.fullscreenElement && !D.webkitFullscreenElement) fail(); }, 800);
 }
-var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } lw3ChromeShow(); lw3ChromeSched(); };
+function lw3Orient(landscape) {
+  try {
+    if (!screen || !screen.orientation) return;
+    if (landscape) {
+      if (!D.fullscreenElement && !D.webkitFullscreenElement) return;
+      if (!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches)) return;
+      if (!screen.orientation.lock) return;
+      var pr = screen.orientation.lock('landscape');
+      if (pr && pr.catch) pr.catch(function () {});
+    } else if (screen.orientation.unlock) screen.orientation.unlock();
+  } catch (e) {}
+}
+var lw3FsEnter = function () {
+  var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); }
+  lw3ChromeShow(); lw3ChromeSched();
+  if (D.fullscreenElement || D.webkitFullscreenElement) lw3Orient(true); else lw3Orient(false);
+};
 D.addEventListener('fullscreenchange', lw3FsEnter);
 D.addEventListener('webkitfullscreenchange', lw3FsEnter);
 D.addEventListener('mozfullscreenchange', lw3FsEnter);

@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p50-newplayer";</script>
+<script>window.EP_BUILD="2026-12-28.p52-landscape-merged";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -28720,6 +28720,73 @@ html.lw3-fson{overflow:hidden}
 .lw3-poll.lw3-poll-overlay.ready,.lw3-poll.lw3-poll-overlay.nudge,.lw3-live-dot{animation:none!important}
 .lw3-poll-bar i{transition:none}
 }
+
+/* ===== v7 (p51): VERTICAL (portrait) fullscreen + animations screen expand nahi karengi ===== */
+/* --- overflow guards: 2D animation screen ko expand na kare --- */
+.lw3-dia svg{overflow:hidden}
+.lw3-diagram{overflow:hidden;max-width:min(100%,calc(100vw - 16px))}
+.lw3-wrap{overflow-x:hidden;overflow-x:clip}
+.lw3-twrap{overflow-x:auto;max-width:100%}
+.lw3-ttable.tiny th,.lw3-ttable.tiny td{overflow-wrap:anywhere}
+/* --- PORTRAIT fullscreen = VERTICAL stacked layout ---
+   Board upar, diagram/animation neeche (centered), captions, phir controls sabse neeche.
+   p50 ke landscape fs-offsets (diagram right-shift, caption center) portrait par override. */
+@media (orientation: portrait) {
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{display:flex;flex-direction:column;overflow-y:auto}
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:relative;inset:auto;flex:0 1 auto;min-height:0;padding:66px 20px 6px}
+.lw3-screen:fullscreen #lw3-lines,.lw3-screen.lw3-fsfake #lw3-lines{max-width:100%}
+.lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{font-size:clamp(23px,6vw,32px);padding-right:88px}
+.lw3-screen:fullscreen .lw3-line,.lw3-screen.lw3-fsfake .lw3-line{font-size:clamp(17px,4.4vw,21px)}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{position:relative;top:auto;right:auto;width:min(94%,540px);max-width:94%;margin:2px auto 0;flex:0 1 auto}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:auto;margin:8px 14px 0;flex:0 1 auto;font-size:14px}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{position:relative;margin-top:auto;padding:22px 14px 12px}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:74px;top:50px;right:12px}
+.lw3-screen:fullscreen .lw3-play,.lw3-screen.lw3-fsfake .lw3-play{width:48px;height:48px}
+.lw3-screen:fullscreen .lw3-poll.lw3-poll-overlay,.lw3-screen.lw3-fsfake .lw3-poll.lw3-poll-overlay{left:12px;right:12px;width:auto;bottom:128px;max-height:54%}
+}
+
+/* ===== v8 (p52): fullscreen = LANDSCAPE + board & 2D animation MERGED in one uniform-proportion stage =====
+   Ek hi .lw3-screen stage: board (left ~56%) + diagram/animation (right ~41%) same surface par,
+   sab sizes stage-width (cqw) ke proportion mein scale hote hain — screen expand nahi hoti. */
+.lw3-screen{container-type:inline-size}
+.lw3-board{padding:4.5cqw 3.5cqw 13cqw}
+.lw3-title{font-size:clamp(15px,3cqw,34px);padding-right:13cqw}
+#lw3-lines{max-width:56%}
+.lw3-screen.has-dia #lw3-lines{max-width:56%}
+.lw3-line{font-size:clamp(12.5px,2.15cqw,24px)}
+.lw3-diagram{top:16%;right:3%;width:41%;max-width:41%}
+.lw3-facewrap{width:clamp(54px,11cqw,118px)}
+.lw3-caption{font-size:clamp(11px,1.6cqw,16px)}
+.lw3-ttable{font-size:clamp(9px,1.5cqw,13px)}
+.lw3-ttable.small{font-size:clamp(8.5px,1.35cqw,11.5px)}
+.lw3-ttable.tiny{font-size:clamp(7.5px,1.15cqw,10.5px)}
+.lw3-twrap .lw3-dia-t{font-size:clamp(11px,1.9cqw,16px)}
+.lw3-tfoot{font-size:clamp(10px,1.6cqw,13px)}
+.lw3-trickstrip{font-size:clamp(10px,1.55cqw,12.5px)}
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{padding:5.5cqw 4cqw 12cqw}
+.lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{font-size:clamp(18px,3cqw,40px)}
+.lw3-screen:fullscreen .lw3-line,.lw3-screen.lw3-fsfake .lw3-line{font-size:clamp(15px,2.2cqw,28px)}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:41%;max-width:41%;top:15%;right:3%}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(64px,10cqw,124px)}
+/* 641px+ par bhi MERGED stage (purani ≤1024 stacked layout override) — screen kabhi expand nahi karegi */
+@media(min-width:641px){
+.lw3-screen{min-height:0}
+}
+@media(min-width:641px) and (max-width:1024px){
+.lw3-screen{display:block;aspect-ratio:16/9;height:auto;padding-bottom:0}
+.lw3-board{position:absolute;inset:0}
+.lw3-diagram{position:absolute;top:16%;right:3%;width:41%;max-width:41%;margin:0}
+.lw3-caption{position:absolute;left:16px;right:16px;bottom:88px;width:auto;margin:0}
+.lw3-screen.has-dia #lw3-lines{max-width:56%}
+}
+/* Portrait tablet/landscape phone par bhi merged stage; chhote portrait (<641px) par hi p51 vertical stack fallback */
+@media (orientation:portrait) and (min-width:641px){
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{display:block;overflow:hidden}
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:absolute;inset:0}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{position:absolute;top:15%;right:3%;width:41%;max-width:41%;margin:0}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{position:absolute;left:16px;right:16px;bottom:88px;transform:none;width:auto;margin:0}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{position:absolute;left:0;right:0;bottom:0;margin:0}
+}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -29382,7 +29449,7 @@ function diaTaxonomy() {
   });
   s += '<text x="6" y="150" class="ltr fl" style="animation-delay:1.9s" font-size="13" fill="#0f766e">+ Systematics = taxonomy + evolution</text>';
   s += '<text x="6" y="174" class="ltr fl" style="animation-delay:2.1s" font-size="12.5" fill="#475569">Carolus Linnaeus — father of taxonomy</text>';
-  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:2.3s" font-size="12" font-weight="700" fill="#92400e">🧠 Trick: C-I-C-N — Characterise, Identify, Classify, Name!</text>';
+  s += '<text x="6" y="198" class="ltr fl" style="animation-delay:2.3s" font-size="10.5" font-weight="700" fill="#92400e">🧠 Trick: C-I-C-N — Characterise, Identify, Classify, Name!</text>';
   s += '</svg></div>';
   return s;
 }
@@ -29554,7 +29621,7 @@ function diaAidsGraphic() {
     s += '<text x="' + L[1] + '" y="152.5" class="ltr fl" style="animation-delay:' + (L[5] + .25) + 's" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">' + L[3] + '</text>';
     s += '<text x="' + L[1] + '" y="170" class="ltr fl" style="animation-delay:' + (L[5] + .2) + 's" font-size="10" fill="#475569" text-anchor="middle">' + L[4] + '</text>';
   });
-  s += '<text x="150" y="192" class="ltr fl" style="animation-delay:1.7s" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Golden rule: Herbarium + Museum = P · Garden + Zoo = Living</text>';
+  s += '<text x="150" y="192" class="ltr fl" style="animation-delay:1.7s" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Golden rule: Herbarium+Museum=P · Garden+Zoo=Living</text>';
   return s + '</svg></div>';
 }
 /* ---------------- lecture data (fresh v4) ---------------- */
@@ -30330,11 +30397,27 @@ function toggleFs() {
     var pr = null;
     try { pr = req.call(el, { navigationUI: 'show' }); }
     catch (e1) { pr = req.call(el); }
-    if (pr && typeof pr.catch === 'function') pr.catch(fail);
+    if (pr && typeof pr.then === 'function') pr.then(function () { lw3Orient(true); }, fail);
   } catch (e) { fail(); }
   setTimeout(function () { if (el._fsPending && !D.fullscreenElement && !D.webkitFullscreenElement) fail(); }, 800);
 }
-var lw3FsEnter = function () { var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); } lw3ChromeShow(); lw3ChromeSched(); };
+function lw3Orient(landscape) {
+  try {
+    if (!screen || !screen.orientation) return;
+    if (landscape) {
+      if (!D.fullscreenElement && !D.webkitFullscreenElement) return;
+      if (!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches)) return;
+      if (!screen.orientation.lock) return;
+      var pr = screen.orientation.lock('landscape');
+      if (pr && pr.catch) pr.catch(function () {});
+    } else if (screen.orientation.unlock) screen.orientation.unlock();
+  } catch (e) {}
+}
+var lw3FsEnter = function () {
+  var el = $('lw3-screen'); if (el) { el._fsPending = false; lw3FakeOff(el); }
+  lw3ChromeShow(); lw3ChromeSched();
+  if (D.fullscreenElement || D.webkitFullscreenElement) lw3Orient(true); else lw3Orient(false);
+};
 D.addEventListener('fullscreenchange', lw3FsEnter);
 D.addEventListener('webkitfullscreenchange', lw3FsEnter);
 D.addEventListener('mozfullscreenchange', lw3FsEnter);
