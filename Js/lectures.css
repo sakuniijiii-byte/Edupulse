@@ -961,3 +961,27 @@ html.lw3-fson{overflow:hidden}
   .lw3-screen .lw3-diagram{margin:8px 10px 2px}
   .lw3-screen .lw3-caption{margin:10px 10px 0}
 }
+
+/* ===== v31 (p76): portrait fullscreen/fake-FS stacking + screen-top clearance =====
+   User screenshot (Scene 9 diagram table, phone fullscreen): board title/lines
+   drawn OVER the diagram table, and the absolute screen-top bar colliding with
+   the board title. Cause: v8 layers re-assert
+   .lw3-screen:fullscreen .lw3-board{position:absolute;inset:0} AFTER the
+   portrait stacked rules, so in portrait FS the board overlays the in-flow
+   diagram; stacked layouts also had too little board padding-top to clear the
+   36-44px screen-top bar. Fix: portrait FS/fsfake stacks again (board relative
+   on top, diagram below, full-width lines/title), board clears the top bar at
+   <=1024px, and screen-top text ellipsizes instead of colliding. */
+@media (orientation:portrait){
+  .lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{display:flex;flex-direction:column}
+  .lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:relative;inset:auto;flex:none;padding-top:56px}
+  .lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{position:relative;top:auto;right:auto;width:auto;max-width:none;margin:8px 14px 2px;flex:none}
+  .lw3-screen:fullscreen #lw3-lines,.lw3-screen.lw3-fsfake #lw3-lines{max-width:100%}
+  .lw3-screen:fullscreen .lw3-title,.lw3-screen.lw3-fsfake .lw3-title{max-width:100%}
+}
+@media(max-width:1024px){
+  .lw3-screen .lw3-board{padding-top:52px}
+  .lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:relative;inset:auto;flex:none;padding-top:56px}
+  .lw3-screen-top .lw3-top-title{font-size:13px;white-space:nowrap}
+  #lw3-top-scene{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
