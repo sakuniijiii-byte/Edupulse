@@ -1306,7 +1306,7 @@ var GLOSSARY_HI = [
   'पुस्तिका — पहचान के लिए मार्गदर्शिका',
   'एकलवर्णन — एक ही समूह की पूरी जानकारी'
 ];
-function announce(msg) { var el = $('lw3-live'); if (!el) return; el.textContent = ''; setTimeout(function () { try { el.textContent = msg; } catch (e) {} }, 40); }
+function announce(msg) { var el = $('lw3-live'); if (el) { el.textContent = ''; setTimeout(function () { try { el.textContent = msg; } catch (e) {} }, 40); } var st = $('lw3-status'); if (st) { st.textContent = msg; st.classList.remove('lw3-hide'); if (window.__lw3StatusT) clearTimeout(window.__lw3StatusT); window.__lw3StatusT = setTimeout(function () { try { st.classList.add('lw3-hide'); } catch (e) {} }, 3400); } }
 function karaokeHtml(sent, pos) {
   var words = String(sent.text).split(/\s+/).filter(Boolean), off = sent.start, out = '';
   for (var i = 0; i < words.length; i++) {
@@ -1915,7 +1915,7 @@ function openGate() {
   var sc = S.lec.scenes[S.idx];
   if (!sc || !sc.poll || S.pollGate || S.pollDone) return;
   S.pollGate = true; S.gatePaused = true;
-  stopFaceLoop(); setExpression('excited');
+  pauseLecture(); setExpression('excited');
   try { if (window.__t3dReact) window.__t3dReact('surprised', 'present', 1600); } catch (e) {}
   applyFraction(sc.poll.at);
   if (S.audioOK && S.audio) { try { S.audio.pause(); } catch (e) {} }
@@ -2184,6 +2184,7 @@ function renderLectures() {
             '<div class="lw3-quiz" id="lw3-quiz" hidden></div>' +
             '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ ' + esc(lec.title) + '</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
             '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
+            '<div class="lw3-status" id="lw3-status" role="status"></div>' +
             '<div class="lw3-controls">' +
               '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '<div id="lw3-pins"></div><div class="lw3-seek-tip" id="lw3-seek-tip" hidden></div></div>' +
               '<div class="lw3-crow">' +
@@ -2206,9 +2207,11 @@ function renderLectures() {
         '</main>' +
         '<aside class="lw3-side">' +
           '<div class="lw3-pl-head"><b>' + esc(lec.title || 'Lecture playlist') + '</b><small id="lw3-pl-count">0/' + lec.scenes.length + ' scenes done</small><span class="lw3-pl-bar"><i id="lw3-pl-fill"></i></span></div>' +
+          '<div class="lw3-tabs"><button type="button" class="lw3-tab on" id="lw3-tab-ch">🎬 Scenes</button><button type="button" class="lw3-tab" id="lw3-tab-notes">📝 Notes</button></div>' +
           '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
             return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
           }).join('') + '</div>' +
+          '<div class="lw3-notes-panel" id="lw3-notes-panel" hidden><ul class="lw3-notes-list" id="lw3-notes-list"></ul><div class="lw3-notes-sum" id="lw3-notes-sum"></div></div>' +
           '<div class="lw3-pl-foot"><a class="lw3-pl-footbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> NCERT PDF</a><button type="button" class="lw3-pl-footbtn" onclick="window.openLectureHub&&openLectureHub()"><i class="fa-solid fa-list-check"></i> Course Overview</button></div>' +
 '</aside>' +
       '</div>' +

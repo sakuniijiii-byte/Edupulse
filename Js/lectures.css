@@ -1086,3 +1086,12 @@ html.lw3-fson{overflow:hidden}
   .lw3-screen .lw3-facewrap{width:108px!important;left:8px!important;bottom:64px!important}
 }
 .lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(72px,14cqw,190px)!important;left:16px!important;bottom:64px!important}
+
+/* ===== v36 (p83): visible status pill (was missing from template) ===== */
+.lw3-screen .lw3-status{position:absolute;left:50%;transform:translateX(-50%);bottom:152px;z-index:30;max-width:78%;padding:8px 16px;border-radius:999px;background:rgba(10,26,20,.88);color:#eafff3;font-size:13px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;opacity:1;transition:opacity .45s ease}
+.lw3-screen .lw3-status:empty{display:none}
+.lw3-screen .lw3-status.lw3-hide{opacity:0}
+@media (max-width:1024px){.lw3-screen .lw3-status{bottom:118px;font-size:12px;padding:7px 12px;max-width:88%}}
+
+.lw3-screen .lw3-notes-panel{padding:2px 2px 6px}
+.lw3-screen .lw3-notes-sum{margin-top:10px;font-size:12.5px;line-height:1.55;color:#334155}
