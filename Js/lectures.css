@@ -1243,3 +1243,9 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 .lw3-screen.lw3-white .lw3-diagram{background:#ffffff!important;border:1px solid #e5e7eb}
 .lw3-screen.lw3-white .lw3-board-foot{color:#64748b}
 .lw3-screen.lw3-white .lw3-ptag{color:#475569}
+
+/* ===== v44 (p94): whiteboard marker highlight + real NCERT figure images ===== */
+.lw3-screen.lw3-white .lw3-line b{background:linear-gradient(transparent 58%,rgba(250,204,21,.55) 0);color:#0f172a;padding:0 2px;border-radius:3px}
+.lw3-dia.lw3-realfig img{width:100%;height:auto;max-height:50cqw;object-fit:contain;display:block;border-radius:8px;background:#fff}
+.lw3-realcap{font:700 11px system-ui;color:#475569;text-align:center;margin-top:6px}
+.lw3-screen.lw3-white .lw3-realcap{color:#5b6b82}
