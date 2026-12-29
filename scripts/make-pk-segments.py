@@ -5,7 +5,7 @@ DUR = json.load(open('/tmp/pk-dur.json'))
 SRC = 'ppt/Plant-Kingdom-NCERT-Lecture.mp4'
 t = 2.5  # intro card
 for i, d in enumerate(DUR):
-    out = f'audio/lectures/plant-kingdom-video-{i+1:02d}.mp4'
+    out = f'audio/lectures/plant-kingdom-v1-video-{i+1:02d}.mp4'
     cmd = [FF,'-y','-ss',f'{t:.2f}','-t',f'{d:.2f}','-i',SRC,'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-ar','44100',out]
     r = subprocess.run(cmd, capture_output=True, text=True)
     assert r.returncode==0, r.stderr[-400:]
