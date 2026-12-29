@@ -1111,3 +1111,18 @@ html.lw3-fson{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .lw3-screen .lw3-facewrap{top:auto!important}
 }
+
+/* ===== v38 (p85): mobile board fills screen; teacher feet clear of caption bar ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{bottom:156px!important}
+}
+@media (max-width:1024px){
+  .lw3-screen{min-height:520px!important}
+  .lw3-screen .lw3-board{flex:1 1 auto!important;min-height:280px!important}
+  .lw3-screen .lw3-facewrap{width:104px!important;bottom:172px!important}
+}
+@media (max-width:640px){
+  .lw3-screen{min-height:500px!important}
+  .lw3-screen .lw3-facewrap{width:96px!important;bottom:164px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{bottom:150px!important}
