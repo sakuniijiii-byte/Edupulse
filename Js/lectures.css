@@ -1235,3 +1235,58 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 @media (max-width:640px){
   .lw3-screen .lw3-crow{gap:6px}
 }
+
+/* ===== v43 (p91): whiteboard theme (per-lecture, cfg.wb) ===== */
+.lw3-screen.lw3-white{background:#fdfdf6!important}
+.lw3-screen.lw3-white .lw3-board{background-color:transparent!important;color:#26313f}
+.lw3-screen.lw3-white .lw3-line{color:#26313f}
+.lw3-screen.lw3-white .lw3-diagram{background:#ffffff!important;border:1px solid #e5e7eb}
+.lw3-screen.lw3-white .lw3-board-foot{color:#64748b}
+.lw3-screen.lw3-white .lw3-ptag{color:#475569}
+
+/* ===== v44 (p94): whiteboard marker highlight + real NCERT figure images ===== */
+.lw3-screen.lw3-white .lw3-line .lw3-hl{background:linear-gradient(transparent 58%,rgba(250,204,21,.55) 0);color:#0f172a;padding:0 2px;border-radius:3px}
+.lw3-dia.lw3-realfig img{width:100%;height:auto;max-height:50cqw;object-fit:contain;display:block;border-radius:8px;background:#fff}
+.lw3-realcap{font:700 11px system-ui;color:#475569;text-align:center;margin-top:6px}
+.lw3-screen.lw3-white .lw3-realcap{color:#5b6b82}
+
+/* ===== v45 (p95): auto-scroll board + diagrams inline in board flow ===== */
+.lw3-board{display:flex;flex-direction:column}
+#lw3-lines{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;max-width:88%;margin-right:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.45) transparent;overscroll-behavior:contain}
+#lw3-lines::-webkit-scrollbar{width:6px}
+#lw3-lines::-webkit-scrollbar-thumb{background:rgba(100,116,139,.45);border-radius:3px}
+#lw3-lines::-webkit-scrollbar-track{background:transparent}
+.lw3-screen.has-dia #lw3-lines{max-width:88%}
+.lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:88%!important}
+.lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:none!important}
+.lw3-screen.lw3-spot #lw3-lines{filter:none}
+#lw3-lines .lw3-diagram{position:relative;top:auto;right:auto;width:min(680px,100%);max-width:100%;margin:12px auto 16px;flex:none}
+.lw3-board-foot{flex:none}
+@media(max-width:1024px){
+  #lw3-lines{max-height:60dvh}
+  .lw3-screen.lw3-fsfake #lw3-lines{max-height:none}
+}
+
+/* ===== v46 (p98): mobile stage reconcile with p95 inline diagrams + true whiteboard paint ===== */
+.lw3-screen .lw3-board{overflow-y:visible!important}
+#lw3-lines{max-height:none!important}
+.lw3-screen.has-dia #lw3-lines{max-width:88%!important}
+#lw3-lines .lw3-diagram{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:min(680px,100%)!important;max-width:100%!important;margin:12px auto 16px!important}
+.lw3-screen .lw3-board-foot{position:static!important;flex:none;margin-top:8px}
+.lw3-screen.lw3-white .lw3-board{background-color:#fdfdf6!important;background-image:linear-gradient(rgba(20,60,120,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,60,120,.055) 1px,transparent 1px)!important;background-size:26px 26px!important;color:#26313f}
+.lw3-screen.lw3-white .lw3-board .lw3-title{color:#1d4e89;text-shadow:none}
+@media(max-width:640px){
+  .lw3-topbar{flex-wrap:wrap!important}
+  .lw3-progwrap{margin-left:auto}
+}
+.lw3-screen.has-dia .lw3-title{max-width:none!important} /* p98: title full width (was 54% squeeze) */
+
+/* ===== v47 (p99): PPT-first board — active line bright, upcoming/past lines dimmed ===== */
+.lw3-line.lw3-dim{opacity:.38}
+.lw3-line.lw3-active{opacity:1}
+
+/* ===== v48 (p103): PPT video mode — MP4 segment fills stage, captions/controls stay above ===== */
+#lw3-pkvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:3}
+#lw3-pkvideo[hidden]{display:none!important}
+.lw3-screen.lw3-videomode .lw3-facewrap{display:none!important}
+.lw3-screen.lw3-videomode .lw3-diagram{display:none!important}
