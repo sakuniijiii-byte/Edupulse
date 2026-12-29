@@ -1210,3 +1210,28 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
   .lw3-screen .lw3-board{padding-bottom:96px!important}
 }
 .lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(150px,20cqw,290px)!important}
+
+/* ===== v42 (p90): diagram/title no-overlap + controls scroll + top-title contrast + FS vh fallback ===== */
+.lw3-screen.has-dia .lw3-title{max-width:56%}
+@media (min-width:1025px){
+  .lw3-screen.has-dia .lw3-title{max-width:calc(100% - 388px)}
+  .lw3-screen.has-dia #lw3-lines{max-width:calc(100% - 388px)}
+}
+@media (max-width:1024px){
+  .lw3-screen.has-dia .lw3-title{max-width:54%!important}
+}
+.lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:calc(100% - min(40%,460px) - 28px)}
+.lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:calc(100% - min(40%,460px) - 28px)}
+@media (orientation:portrait){
+  .lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:52%!important}
+  .lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:52%!important}
+}
+.lw3-screen-top .lw3-top-title{color:#f1f5f9!important;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{width:min(100vw,177.78vh)!important;width:min(100vw,177.78dvh)!important;height:min(100vh,56.25vw)!important;height:min(100dvh,56.25vw)!important}
+.lw3-crow{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lw3-crow::-webkit-scrollbar{display:none!important}
+.lw3-crow>*{flex:none}
+.lw3-controls{max-width:100%}
+@media (max-width:640px){
+  .lw3-screen .lw3-crow{gap:6px}
+}

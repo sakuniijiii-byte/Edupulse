@@ -2621,17 +2621,17 @@ if (typeof origSwitch === 'function' && !origSwitch.__lec) {
 function diaBcIntro() {
   var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Species count">';
   s += diaTitle('Kitne jeev? Bade numbers');
-  s += '<path class="dr" pathLength="100" style="animation-delay:.4s" d="M70 196 C68 160 70 138 76 112 M78 140 C64 128 52 116 44 100 M80 132 C94 120 104 110 112 96"/>';
-  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.7s" cx="46" cy="84" r="22"/>';
-  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.85s" cx="96" cy="76" r="26"/>';
-  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1s" cx="72" cy="52" r="20"/>';
-  s += '<g class="idle-sway"><ellipse class="flf pp" style="animation-delay:1.2s" cx="40" cy="72" rx="7" ry="4.5" fill="#059669"/><ellipse class="flf pp" style="animation-delay:1.3s" cx="104" cy="68" rx="7" ry="4.5" fill="#34d399"/><ellipse class="flf pp" style="animation-delay:1.4s" cx="72" cy="44" rx="6" ry="4" fill="#059669"/></g>';
+  s += '<path class="dr" pathLength="100" style="animation-delay:.4s" d="M70 196 C68 160 70 140 76 118 M78 142 C64 132 54 122 46 108 M80 134 C94 124 104 116 112 104"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.7s" cx="46" cy="90" r="22"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.85s" cx="96" cy="82" r="26"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1s" cx="72" cy="60" r="20"/>';
+  s += '<g class="idle-sway"><ellipse class="flf pp" style="animation-delay:1.2s" cx="40" cy="78" rx="7" ry="4.5" fill="#059669"/><ellipse class="flf pp" style="animation-delay:1.3s" cx="104" cy="74" rx="7" ry="4.5" fill="#34d399"/><ellipse class="flf pp" style="animation-delay:1.4s" cx="72" cy="52" rx="6" ry="4" fill="#059669"/></g>';
   s += '<path class="dr dr-d" pathLength="100" style="animation-delay:.5s" d="M12 200 Q150 208 290 200"/>';
-  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.1s" d="M170 58 h104 M170 104 h104 M170 150 h104"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.1s" d="M166 58 h12 M166 104 h12 M166 150 h12"/>';
   s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:1.3s" cx="160" cy="58" r="5"/><circle class="dr dr-o" pathLength="100" style="animation-delay:1.45s" cx="160" cy="104" r="5"/><circle class="dr dr-o" pathLength="100" style="animation-delay:1.6s" cx="160" cy="150" r="5"/>';
   s += '<text class="ltr fl" x="182" y="63" style="animation-delay:1.4s">Described: 1.7–1.8M</text>';
-  s += '<text class="ltr fl" x="182" y="109" style="animation-delay:1.55s">Estimate: ~8.7M total</text>';
-  s += '<text class="ltr fl" x="182" y="155" style="animation-delay:1.7s">Naam? Har jagah alag!</text>';
+  s += '<text class="ltr fl" x="182" y="109" style="animation-delay:1.55s">Estimate: ~8.7M</text>';
+  s += '<text class="ltr fl" x="182" y="155" style="animation-delay:1.7s">Naam? Har jagah!</text>';
   s += '</svg></div>';
   return s;
 }
