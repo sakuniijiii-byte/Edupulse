@@ -1284,3 +1284,9 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 /* ===== v47 (p99): PPT-first board — active line bright, upcoming/past lines dimmed ===== */
 .lw3-line.lw3-dim{opacity:.38}
 .lw3-line.lw3-active{opacity:1}
+
+/* ===== v48 (p103): PPT video mode — MP4 segment fills stage, captions/controls stay above ===== */
+#lw3-pkvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:3}
+#lw3-pkvideo[hidden]{display:none!important}
+.lw3-screen.lw3-videomode .lw3-facewrap{display:none!important}
+.lw3-screen.lw3-videomode .lw3-diagram{display:none!important}
