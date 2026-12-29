@@ -381,7 +381,16 @@ try { S.capSize = parseInt(localStorage.getItem('ep_lw4_capv1') || '2', 10) || 2
 try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
 function audioUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.mp3'; }
 function txtUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.txt'; }
-function saveDone() { try { localStorage.setItem(DONE_KEY, JSON.stringify(S.doneSet)); } catch (e) {} }
+function saveDone() {
+  try { localStorage.setItem(DONE_KEY, JSON.stringify(S.doneSet)); } catch (e) {}
+  syncDashBadge();
+  try {
+    if (Object.keys(S.doneSet || {}).length >= 12 && typeof userProgress !== 'undefined' && userProgress && typeof saveToLocalStorage === 'function') {
+      var _ch = 'Diversity in the Living World';
+      if (!userProgress[_ch] || !userProgress[_ch].completed) { userProgress[_ch] = Object.assign({}, userProgress[_ch] || {}, { completed: true, score: Math.max(100, (userProgress[_ch] && userProgress[_ch].score) || 0) }); saveToLocalStorage(); }
+    }
+  } catch (e) {}
+}
 function saveProg3() { try { localStorage.setItem(PROG_KEY3, String(S.idx)); } catch (e) {} }
 function stopTimers() { if (S.timer) { clearInterval(S.timer); S.timer = null; } }
 
@@ -1436,6 +1445,55 @@ function setupMediaSession() {
     navigator.mediaSession.setActionHandler('seekforward', function () { seekBy(10); });
   } catch (e) {}
 }
+
+/* ---------------- p65: dashboard linking + page polish ---------------- */
+function lw4DoneCount() { try { return Object.keys(JSON.parse(localStorage.getItem('ep_lw4_done_v1') || '{}')).length; } catch (e) { return 0; } }
+function lw4Streak() {
+  var days = {}; try { days = JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}'); } catch (e) {}
+  var ok = function (d) { var r = days[d]; return r && (r.scene >= 1 || r.rev >= 3 || r.quiz >= 1 || r.practice >= 1 || r.blitz >= 1); };
+  var fmt = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  var cur = new Date(); if (!ok(fmt(cur))) cur.setDate(cur.getDate() - 1);
+  var n = 0;
+  while (n < 365 && ok(fmt(cur))) { n++; cur.setDate(cur.getDate() - 1); }
+  return n;
+}
+function syncDashBadge() { var b = $('lw-nav-badge'); if (b) { var n = lw4DoneCount(); b.textContent = n > 0 ? n + '/12' : '▶ 12'; } }
+function lectureCardHtml() {
+  var done = lw4DoneCount(), pct = Math.round(done / 12 * 100);
+  var pos = null; try { pos = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); } catch (e) {}
+  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
+  var streak = lw4Streak(), line, cta;
+  if (done >= 12) { line = 'Poora lecture complete 🏆 · Quiz ' + quizOk + '/12 sahi · Dobara revision chalao'; cta = '▶ Dobara dekho'; }
+  else if (done > 0 || (pos && pos.idx > 0)) { line = 'Scene ' + ((pos ? pos.idx : 0) + 1) + ' par ruke the · ' + done + '/12 scenes done' + (streak ? ' · 🔥 ' + streak + '-din streak' : ''); cta = '▶ Wahi se chalao'; }
+  else { line = '12 scenes · ~15 min · Marker Sir ke saath concepts, diagrams aur PYQ poll'; cta = '▶ Lecture shuru karo'; }
+  return '<section class="lw3-dash-card" aria-label="The Living World lecture">'
+    + '<div class="lw3-dash-main"><div class="lw3-dash-ico">🎬</div><div class="lw3-dash-tx"><b>The Living World — Lecture</b><small>' + esc(line) + '</small>'
+    + '<span class="lw3-dash-bar"><i style="width:' + pct + '%"></i></span></div></div>'
+    + '<div class="lw3-dash-cta"><button type="button" class="lw3-dash-go" onclick="window.openLectures&&openLectures()">' + cta + '</button>'
+    + '<button type="button" class="lw3-dash-alt" onclick="typeof switchTab===\'function\'?switchTab(\'learn\'):0">Practice</button></div></section>';
+}
+(function () {
+  try {
+    var _od = window.buildDashboardV2;
+    if (typeof _od === 'function' && !_od.__lw4) {
+      var _wd = function () { var h = _od.apply(this, arguments); try { h = h.replace('</section>', function (m) { return m + lectureCardHtml(); }); } catch (e) {} return h; };
+      _wd.__lw4 = true; window.buildDashboardV2 = _wd;
+    }
+  } catch (e) {}
+  try {
+    var _ol = window.openChapterLecture;
+    if (typeof _ol === 'function' && !_ol.__lw4) {
+      var _wol = function (subj, ch) {
+        if (typeof ch === 'string' && /living\s*world/i.test(ch)) { if (window.openLectures) window.openLectures(); return; }
+        return _ol.apply(this, arguments);
+      };
+      _wol.__lw4 = true; window.openChapterLecture = _wol;
+    }
+  } catch (e) {}
+})();
+window.openLectures = function () { if (typeof window.switchTab === 'function') window.switchTab('lectures'); };
+window.epGoDashboard = function () { try { stopLecture(); } catch (e) {} if (typeof window.switchTab === 'function') window.switchTab('dashboard'); };
+syncDashBadge();
 function renderTranscript() {
   renderPins(); applyCapSettings();
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
@@ -1979,8 +2037,10 @@ function renderLectures() {
   main.innerHTML =
     '<div class="lw3-wrap" id="lw3-wrap">' +
       '<header class="lw3-topbar">' +
-        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small>NCERT · Class XI Biology</small></div></div>' +
+        '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()" aria-label="Dashboard par wapas"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
+        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › Biology › Diversity in the Living World</small></div></div>' +
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
+        '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
       '</header>' +
       '<div class="lw3-layout">' +
@@ -2064,6 +2124,13 @@ function renderLectures() {
           '</div>' +
         '</aside>' +
       '</div>' +
+      '<footer class="lw3-pagefoot">' +
+        '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +
+        '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')"><i class="fa-solid fa-bolt"></i> Practice — Living World</button>' +
+        '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
+        '<a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT PDF ↗</a>' +
+        '<span class="lw3-pagefoot-meta">🎬 Marker Sir · 12 scenes · ~15 min · NCERT Class XI Biology Ch. 1</span>' +
+      '</footer>' +
     '</div>';
   wireControls();
   buildScene(0, false);
@@ -2406,6 +2473,13 @@ function injectNav() {
     b.setAttribute('onclick', "switchTab('lectures')");
     b.innerHTML = '<i class="fa-solid fa-chalkboard-user w-5 text-teal-500"></i> Lectures<span class="lw3-navbadge" id="lw3-navbadge" hidden>0</span>';
     anchor.after(b);
+  } else {
+    var ex = $('nav-lectures');
+    if (ex && !$('lw3-navbadge')) {
+      var sp2 = D.createElement('span'); sp2.className = 'lw3-navbadge'; sp2.id = 'lw3-navbadge'; sp2.hidden = true; sp2.textContent = '0';
+      ex.appendChild(sp2);
+      var _lwb = $('lw-nav-badge'); if (_lwb) _lwb.title = 'Lecture progress';
+    }
   }
   var bn = $('bottom-nav');
   if (bn && !bn.querySelector('[data-tab="lectures"]')) {
