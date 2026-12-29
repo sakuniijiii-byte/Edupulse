@@ -687,3 +687,28 @@ html.lw3-fson{overflow:hidden}
 #lw3-seek-tip .lw3-seektip-c{display:block;margin-top:2px;max-width:230px;white-space:normal;font-weight:600;opacity:.92}
 .lw3-wrap.lw3-mini #lw3-screen{position:fixed!important;right:12px;bottom:12px;width:min(320px,58vw);z-index:70;border-radius:14px;box-shadow:0 24px 50px -12px rgba(0,0,0,.75)}
 @media(max-width:640px){.lw3-wrap.lw3-mini #lw3-screen{width:min(220px,52vw);right:8px;bottom:8px}}
+
+/* ===== v17 (p61): revision engine, weak scenes, nav badge ===== */
+.lw3-rev{position:absolute;inset:0;z-index:27;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,10,18,.5);padding:0 3cqw 15.5cqw;box-sizing:border-box}
+.lw3-rev[hidden]{display:none!important}
+.lw3-rev-card{position:relative;width:min(92%,640px);background:rgba(8,20,32,.97);border:1px solid rgba(245,158,11,.45);border-radius:16px;padding:clamp(10px,2.2cqw,18px);box-shadow:0 24px 50px -18px rgba(0,0,0,.8);color:#e2e8f0}
+.lw3-rev-tag{font:800 clamp(11px,1.8cqw,13px) system-ui;color:#fbbf24}
+.lw3-rev-q{font:700 clamp(14px,2.6cqw,20px)/1.5 system-ui;margin:clamp(6px,1.2cqw,10px) 0;white-space:pre-line}
+.lw3-rev-ret{font:600 clamp(11px,1.8cqw,13px) system-ui;color:#94a3b8;margin-bottom:8px}
+.lw3-rev-back{margin:10px 0;background:rgba(13,148,136,.14);border:1px solid rgba(45,212,191,.35);border-left:4px solid #2dd4bf;color:#d1fae5;font:600 clamp(12px,2cqw,15px)/1.65 system-ui;padding:10px 12px;border-radius:0 12px 12px 0;white-space:pre-line}
+.lw3-rev-back[hidden]{display:none!important}
+.lw3-rev-ta{width:100%;box-sizing:border-box;margin:8px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#e2e8f0;font:600 13px system-ui;padding:9px 10px}
+.lw3-rev-ta[hidden]{display:none!important}
+.lw3-rev-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.lw3-rev-row[hidden]{display:none!important}
+.lw3-rev-sub{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#cbd5e1;font:700 clamp(12px,2cqw,14px) system-ui;border-radius:999px;padding:8px 12px;cursor:pointer}
+.lw3-rev-go{background:#b45309;border:1px solid #f59e0b;color:#fff;font:800 clamp(12px,2cqw,15px) system-ui;border-radius:999px;padding:clamp(8px,1.6cqw,11px) clamp(14px,2.6cqw,20px);cursor:pointer;margin-left:auto}
+.lw3-rev-bad{background:rgba(248,113,113,.15);border:1px solid #f87171;color:#fecaca;font:800 clamp(12px,2cqw,15px) system-ui;border-radius:999px;padding:clamp(8px,1.6cqw,11px) clamp(14px,2.6cqw,20px);cursor:pointer}
+.lw3-rev-good{background:#065f46;border:1px solid #34d399;color:#fff;font:800 clamp(12px,2cqw,15px) system-ui;border-radius:999px;padding:clamp(8px,1.6cqw,11px) clamp(14px,2.6cqw,20px);cursor:pointer;margin-left:auto}
+.lw3-rev-x{position:absolute;top:8px;right:8px;background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;padding:4px 6px}
+.lw3-rev-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.lw3-weak-meta{display:block;font-size:11px;color:#fbbf24;font-weight:700;margin-top:2px}
+#nav-lectures{position:relative}
+.lw3-navbadge{position:absolute;top:2px;right:4px;background:#f59e0b;color:#111827;border-radius:999px;font:800 10px system-ui;padding:1px 5px;line-height:1.4}
+.lw3-navbadge[hidden]{display:none!important}
+@media(max-width:640px){.lw3-rev{padding-bottom:16.5cqw}}

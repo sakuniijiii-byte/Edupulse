@@ -555,6 +555,7 @@ function answerQuiz(i) {
   var why = box.querySelector('.lw3-quiz-why');
   if (why) { why.hidden = false; why.innerHTML = (ok ? '✅ <b>Sahi jawab!</b> ' : '❌ <b>Galat!</b> Sahi jawab hai <b>' + 'ABCD'[qz.ans] + '</b>. ') + esc(qz.why); }
   try { var rec = quizRecord(); rec[idx] = { done: true, ok: ok, t: Date.now() }; localStorage.setItem('ep_lw4_quiz_v1', JSON.stringify(rec)); } catch (e) {}
+  logStudy('quiz');
   if (!ok) addFlag(idx, 0.9, 'Quiz galat — ' + ((S.lec.scenes[idx] && S.lec.scenes[idx].t) || ''));
   else renderFlags();
   var go = box.querySelector('.lw3-quiz-go');
@@ -599,15 +600,17 @@ function renderFlags() {
   var box = $('lw3-flags'); if (!box || !S.lec) return;
   var fl = loadFlags(), rec = quizRecord(), done = 0, ok = 0, qk;
   for (qk in rec) { if (rec[qk] && rec[qk].done) { done++; if (rec[qk].ok) ok++; } }
-  var score = '<div class="lw3-notes-h">❓ Quick-check score: ' + ok + '/' + QUIZZES.length + ' sahi' + (done ? ' · ' + done + ' khele' : '') + '</div>';
+  var score = '<div class="lw3-notes-h">❓ Quick-check score: ' + ok + '/' + QUIZZES.length + ' sahi' + (done ? ' · ' + done + ' khele' : '') + '</div>' +
+    '<div class="lw3-rev-btns"><button type="button" class="lw3-pill" id="lw3-rev-open">🔁 Aaj ka revision (<span id="lw3-rev-due">0</span> due)</button><button type="button" class="lw3-pill" id="lw3-eve-open">⚡ Exam-eve</button></div>';
   if (!fl.length) {
-    box.innerHTML = score + '<div class="lw3-notes-h">🔁 Revision queue (0)</div><div class="lw3-flags-empty">🚩 Abhi koi confusing moment flag nahi — lecture ke beech mein <b>🚩 Flag</b> dabao (key: G), ya quiz galat hone par scene auto-flag ho jayega.</div>';
+    box.innerHTML = score + '<div class="lw3-notes-h">🔁 Revision queue (0)</div><div class="lw3-flags-empty">🚩 Abhi koi confusing moment flag nahi — lecture ke beech mein <b>🚩 Flag</b> dabao (key: G), ya quiz galat hone par scene auto-flag ho jayega.</div>' + weakHtml(); wireRevBtns();
     return;
   }
   box.innerHTML = score + '<div class="lw3-notes-h">🔁 Revision queue (' + fl.length + ')</div>' + fl.map(function (mk, i) {
     var d = S.lec.scenes[mk.idx] ? S.lec.scenes[mk.idx].dur : 0;
     return '<div class="lw3-mark-row lw3-flag-row"><button type="button" class="lw3-mark-go" data-fl="' + i + '">🚩 Scene ' + (mk.idx + 1) + ' · ' + fmtT((mk.f || 0) * d) + ' — ' + esc(mk.t || '') + '</button><button type="button" class="lw3-mark-del" data-fl="' + i + '" aria-label="Flag hatao">✕</button></div>';
   }).join('');
+  box.innerHTML += weakHtml(); wireRevBtns();
   var gos = box.querySelectorAll('.lw3-mark-go'), dels = box.querySelectorAll('.lw3-mark-del');
   for (var i2 = 0; i2 < gos.length; i2++) gos[i2].onclick = (function (k) { return function () { var mm = loadFlags(); if (mm[k]) seekTo(mm[k].idx, mm[k].f, true); }; })(i2);
   for (var j2 = 0; j2 < dels.length; j2++) dels[j2].onclick = (function (k) { return function () { var mm = loadFlags(); mm.splice(k, 1); saveFlags(mm); renderFlags(); updateFlagBtn(); }; })(j2);
@@ -714,6 +717,167 @@ function toggleMini() {
   var on = w.classList.toggle('lw3-mini');
   var b = $('lw3-minibtn'); if (b) b.classList.toggle('on', on);
   var st = $('lw3-status'); if (st) st.textContent = on ? '⤓ Mini player ON — player corner me chipak gaya, baaki app scroll karo' : '⤓ Mini player OFF';
+}
+
+/* ---------------- p61: revision engine (Leitner SRS + weak scenes + exam-eve) ---------------- */
+var MNEMO_CARDS = [
+  { front: 'MRS GREN — har letter ka matlab?', back: 'M = Movement, R = Respiration, S = Sensitivity, G = Growth, R = Reproduction, E = Excretion, N = Nutrition — living organisms ke features.' },
+  { front: '"King Philip Came Over For Good Soup" — hierarchy order?', back: 'Kingdom → Phylum → Class → Order → Family → Genus → Species. Upar se neeche: bada group, chhota group.' },
+  { front: 'Binomial naam ka trick — genus aur species me fark kaise yaad rakhe?', back: '"Bada Raja, Chhota Mantri": Genus Bade (capital) akshar se shuru, Species chhote akshar se. Jaise Homo (genus) sapiens (species).' }
+];
+var PAIR_CARDS = [
+  { front: 'Flora vs Manual — fark?', back: 'Flora = kisi khaas area ki sabhi plants ki soochi. Manual = identification ke liye keys aur guide.' },
+  { front: 'Herbarium vs Museum — fark?', back: 'Herbarium: sookhe, dabaye hue plant specimens sheets par chipkaye. Museum: preserved specimens jars/shows me.' },
+  { front: 'Taxonomy vs Systematics — fark?', back: 'Systematics zyada broad hai: taxonomy (classification) + evolutionary relationships ka study.' },
+  { front: 'In-vivo vs In-vitro metabolism — fark?', back: 'In-vivo = living body ke andar hone wali reactions. In-vitro = test-tube ke andar — wo living ka proof nahi.' }
+];
+function todayKey() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function logStudy(kind) { try { var all = JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}'); var t = todayKey(); all[t] = all[t] || {}; all[t][kind] = (all[t][kind] || 0) + 1; localStorage.setItem('ep_lw4_days_v1', JSON.stringify(all)); } catch (e) {} }
+function durOf(i) { var sc = S.lec && S.lec.scenes[i]; return sc ? sc.dur : (DUR4[i] || 0); }
+var REV_BOX_DAYS = [0, 1, 3, 7, 14, 28];
+function revState() { try { return JSON.parse(localStorage.getItem('ep_lw4_rev_v1') || '{}') || {}; } catch (e) { return {}; } }
+function revEntry(id) { var st = revState(); return st[id] || null; }
+function revGrade(id, good) {
+  var st = revState(), e = st[id] || { box: 0, due: 0, seen: 0, ok: 0, last: 0 };
+  e.box = good ? Math.min(5, (e.box || 0) + 1) : 0;
+  e.due = Date.now() + REV_BOX_DAYS[e.box] * 86400000;
+  e.seen = (e.seen || 0) + 1; if (good) e.ok = (e.ok || 0) + 1; e.last = Date.now();
+  st[id] = e;
+  try { localStorage.setItem('ep_lw4_rev_v1', JSON.stringify(st)); } catch (err) {}
+  return e;
+}
+function retentionPct(e) {
+  if (!e || !e.last) return 100;
+  var days = (Date.now() - e.last) / 86400000;
+  return Math.max(5, Math.round(100 * Math.exp(-days / 9)));
+}
+function revCards() {
+  var out = [];
+  (GLOSSARY_DATA || []).forEach(function (g, gi) { out.push({ id: 'gl' + gi, kind: '📖 Glossary', front: '"' + g[0] + '" ka matlab kya hai?', back: g[1], speak: g[0] }); });
+  MNEMO_CARDS.forEach(function (m, mi) { out.push({ id: 'mn' + mi, kind: '🧠 Mnemonic trick', front: m.front, back: m.back }); });
+  PAIR_CARDS.forEach(function (m, mi) { out.push({ id: 'pr' + mi, kind: '⚖️ Fark samjho', front: m.front, back: m.back }); });
+  loadFlags().forEach(function (f) { out.push({ id: 'fl' + f.idx + '_' + Math.round((f.f || 0) * 100), kind: '🚩 Confusing moment', front: 'Scene ' + (f.idx + 1) + ' @ ' + fmtT((f.f || 0) * durOf(f.idx)) + ' par kya samjhaya gaya tha?', back: f.t || 'Wahi moment dobara dekho — scene par jao button dabao.', seek: { idx: f.idx, f: f.f } }); });
+  var rec = quizRecord();
+  Object.keys(rec).forEach(function (k) {
+    var qz = QUIZZES[+k];
+    if (rec[k] && !rec[k].ok && qz) out.push({ id: 'qz' + k, kind: '❓ Galat quiz', front: qz.q, back: 'ABCD'[qz.ans] + ') ' + qz.opts[qz.ans] + ' — ' + qz.why, seek: { idx: +k, f: 0.85 } });
+  });
+  if (S.lec) S.lec.scenes.forEach(function (sc, si) {
+    var pts = (sc.points || []).map(function (pt) { return String(pt).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').trim(); }).filter(Boolean);
+    for (var pi = 0; pi < pts.length; pi++) {
+      var words = pts[pi].match(/[A-Za-z]{7,}/g);
+      if (!words) continue;
+      var w = words.sort(function (a, b) { return b.length - a.length; })[0];
+      out.push({ id: 'cz' + si, kind: '✍️ Khali jagah bharo', front: pts[pi].replace(w, '______') + '\n\n(Scene ' + (si + 1) + ' ka point)', back: pts[pi] + '\nJawab: ' + w });
+      break;
+    }
+  });
+  return out;
+}
+function dueCards() {
+  var st = revState(), now = Date.now(), out = [];
+  revCards().forEach(function (c) { var e = st[c.id]; if (!e || !e.due || e.due <= now) out.push(c); });
+  return out;
+}
+function updateNavBadge() {
+  var n = 0;
+  try { n = dueCards().length; } catch (e) {}
+  var b = $('lw3-navbadge'); if (b) { b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n); }
+  var d = $('lw3-rev-due'); if (d) d.textContent = n;
+}
+function weakHtml() {
+  if (!S.lec) return '';
+  var rec = quizRecord(), fl = loadFlags(), rows = [];
+  S.lec.scenes.forEach(function (sc, i) {
+    var r = rec[i], nf = 0;
+    fl.forEach(function (f) { if (f.idx === i) nf++; });
+    if (!((r && !r.ok) || nf > 0)) return;
+    var mastery = Math.max(5, Math.min(95, (S.doneSet[i] ? 45 : 0) + (r && r.ok ? 40 : (r ? 15 : 0)) + (nf ? -10 * nf : 0) + 15));
+    rows.push('<div class="lw3-mark-row lw3-weak-row"><button type="button" class="lw3-weak-go" data-weak="' + i + '">🎯 Scene ' + (i + 1) + ' — ' + esc(sc.t) + '<span class="lw3-weak-meta">' + (r && !r.ok ? 'quiz galat' : 'quiz sahi') + (nf ? ' · 🚩×' + nf : '') + ' · mastery ~' + mastery + '%</span></button></div>');
+  });
+  if (!rows.length) return '<div class="lw3-notes-h">🎯 Kamzor scenes</div><div class="lw3-flags-empty">Abhi koi kamzor scene nahi — quiz galat hoga ya moment flag karoge to yahan dikhega.</div>';
+  return '<div class="lw3-notes-h">🎯 Kamzor scenes (' + rows.length + ')</div>' + rows.join('');
+}
+function wireRevBtns() {
+  var rb = $('lw3-rev-open'); if (rb) rb.onclick = function () { openRevision(); };
+  var eb = $('lw3-eve-open'); if (eb) eb.onclick = function () { startEve(); };
+  var wks = D.querySelectorAll('.lw3-weak-go');
+  for (var i = 0; i < wks.length; i++) wks[i].onclick = (function (k) { return function () { seekTo(+wks[k].getAttribute('data-weak'), 0.05, true); }; })(i);
+  updateNavBadge();
+}
+function startEve() {
+  S.eveQueue = [11, 2, 7].filter(function (i) { return S.lec && S.lec.scenes[i]; });
+  if (!S.eveQueue.length) return;
+  var t = S.eveQueue.shift();
+  buildScene(t, true);
+  var st = $('lw3-status'); if (st) st.textContent = '⚡ Exam-eve mode — sirf summary + trap scenes (Scene ' + (t + 1) + ' se shuru)';
+}
+function openRevision() {
+  var box = $('lw3-rev'); if (!box) return;
+  S._revWasPlaying = !!S.playing;
+  pauseLecture();
+  var due = dueCards();
+  for (var i = due.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = due[i]; due[i] = due[j]; due[j] = t; }
+  S._revQueue = due.slice(0, 12); S._revTotal = due.length; S._revDone = 0;
+  box.hidden = false;
+  revShowNext();
+}
+function revShowNext() {
+  var box = $('lw3-rev'); if (!box) return;
+  if (!S._revQueue || !S._revQueue.length) {
+    var st = revState(), nextDue = null, kk;
+    for (kk in st) if (st[kk] && st[kk].due && (!nextDue || st[kk].due < nextDue)) nextDue = st[kk].due;
+    box.innerHTML = '<div class="lw3-rev-card"><div class="lw3-rev-tag">🔁 Revision</div><div class="lw3-rev-q">' + (S._revDone ? '🎉 Aaj ka revision complete! Bahut badhiya.' : 'Abhi koi card due nahi hai — pehle lecture dekho ya quiz khelo!') + '</div>' + (nextDue ? '<div class="lw3-rev-ret">⏰ Agla due: ' + new Date(nextDue).toLocaleDateString('en-IN') + '</div>' : '') + '<div class="lw3-rev-row"><button type="button" class="lw3-rev-go" id="lw3-rev-close">Band karo ✕</button></div></div>';
+    $('lw3-rev-close').onclick = function () { closeRevision(); };
+    updateNavBadge();
+    return;
+  }
+  var c = S._revQueue[0], e = revEntry(c.id);
+  var ret = (e && e.last) ? '<div class="lw3-rev-ret">🧠 Yaad rehne ka andaza: ~' + retentionPct(e) + '% (last review ' + Math.max(0, Math.round((Date.now() - e.last) / 86400000)) + ' din pehle)</div>' : '';
+  box.innerHTML = '<div class="lw3-rev-card">' +
+    '<div class="lw3-rev-tag">🔁 ' + esc(c.kind) + ' · Card ' + (S._revDone + 1) + ' · Aaj ' + S._revQueue.length + ' bache (total due ' + S._revTotal + ')</div>' +
+    '<div class="lw3-rev-q">' + esc(c.front) + '</div>' + ret +
+    '<textarea class="lw3-rev-ta" id="lw3-rev-ta" rows="2" placeholder="✍️ Pehle khud likho (Feynman) — phir jawab dikhao" hidden></textarea>' +
+    '<div class="lw3-rev-back" id="lw3-rev-back" hidden>' + esc(c.back) + '</div>' +
+    '<div class="lw3-rev-row">' +
+    '<button type="button" class="lw3-rev-sub" id="lw3-rev-write">✍️ Khud likho</button>' +
+    '<button type="button" class="lw3-rev-sub" id="lw3-rev-speak">🔊 Sunao</button>' +
+    (c.seek ? '<button type="button" class="lw3-rev-sub" id="lw3-rev-jump">▶ Scene par jao</button>' : '') +
+    '<button type="button" class="lw3-rev-go" id="lw3-rev-reveal">Jawab dikhao 👁</button></div>' +
+    '<div class="lw3-rev-row" id="lw3-rev-grade" hidden>' +
+    '<button type="button" class="lw3-rev-bad" id="lw3-rev-bad">😖 Bhool gaya</button>' +
+    '<button type="button" class="lw3-rev-good" id="lw3-rev-good">😎 Yaad tha</button></div>' +
+    '<button type="button" class="lw3-rev-x" id="lw3-rev-x" aria-label="Band karo">✕</button></div>';
+  $('lw3-rev-x').onclick = function () { closeRevision(); };
+  $('lw3-rev-write').onclick = function () { var t = $('lw3-rev-ta'); if (t) t.hidden = !t.hidden; };
+  $('lw3-rev-speak').onclick = function () { revSpeak(c); };
+  var cj = $('lw3-rev-jump'); if (cj) cj.onclick = function () { closeRevision(true); seekTo(c.seek.idx, c.seek.f, true); };
+  $('lw3-rev-reveal').onclick = function () { $('lw3-rev-back').hidden = false; $('lw3-rev-reveal').hidden = true; $('lw3-rev-grade').hidden = false; };
+  $('lw3-rev-bad').onclick = function () { revGradeUI(false); };
+  $('lw3-rev-good').onclick = function () { revGradeUI(true); };
+}
+function revGradeUI(good) {
+  var c = S._revQueue && S._revQueue[0]; if (!c) return;
+  revGrade(c.id, good);
+  logStudy('rev');
+  S._revQueue.shift(); S._revDone++;
+  revShowNext();
+}
+function revSpeak(c) {
+  try {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(c.front + '. ' + c.back);
+    u.lang = 'hi-IN';
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function closeRevision(silent) {
+  var box = $('lw3-rev'); if (box) { box.hidden = true; box.innerHTML = ''; }
+  S._revQueue = null;
+  if (!silent && S._revWasPlaying) playLecture();
+  S._revWasPlaying = false;
+  updateNavBadge();
 }
 function renderTranscript() {
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
@@ -917,7 +1081,7 @@ function pauseLecture() {
 }
 function stopLecture() {
   S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop(); stopPollTimer(); clearNextCount();
-  tempSpeed(false);
+  tempSpeed(false); S.eveQueue = null; closeRevision(true);
   var _mw = $('lw3-wrap'); if (_mw) { _mw.classList.remove('lw3-mini'); var _mb = $('lw3-minibtn'); if (_mb) _mb.classList.remove('on'); }
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
@@ -964,7 +1128,9 @@ function scheduleNext() {
 function onSceneEnded() {
   var sc = S.lec.scenes[S.idx];
   S.doneSet[S.idx] = 1; saveDone(); updateChapters(); updateTopProgress();
+  logStudy('scene');
   if (S.loop) { buildScene(S.idx, true); return; }
+  if (S.eveQueue && S.eveQueue.length) { buildScene(S.eveQueue.shift(), true); return; }
   var _qr = quizRecord();
   if (quizFor(S.idx) && !(_qr[S.idx] && _qr[S.idx].done)) { showQuiz(S.idx, 'end'); return; }
   if (S.idx >= S.lec.scenes.length - 1) {
@@ -1248,8 +1414,10 @@ function renderLectures() {
             '<tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>A–B loop points set karo</td></tr>' +
             '<tr><td><kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Speed kam / zyada</td></tr>' +
             '<tr><td>Hold <kbd>L</kbd></td><td>2× jab tak dabakar rakho</td></tr>' +
+            '<tr><td><kbd>V</kbd></td><td>Aaj ka revision (due cards)</td></tr>' +
             '</table><p class="lw3-help-note">📱 Touch: screen tap = play/pause · double-tap = fullscreen · timeline drag = scrub · J/L = ±10s</p></div></div>' +
             '<button type="button" class="lw3-nextcount" id="lw3-nextcount" hidden>⏭ Agla scene… <span id="lw3-nextcount-n">3</span> · ruko ✕</button>' +
+            '<div class="lw3-rev" id="lw3-rev" hidden></div>' +
             '<div class="lw3-quiz" id="lw3-quiz" hidden></div>' +
             '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
             '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
@@ -1270,7 +1438,7 @@ function renderLectures() {
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
-          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-flagbtn" title="Confusing moment flag karo (G) — baad mein Revision queue se dobara dekho">🚩 Flag</button><button type="button" class="lw3-pill" id="lw3-quizbtn" title="Is scene ka Quick Check (Q)">❓ Quick Check</button><button type="button" class="lw3-pill" id="lw3-audiobtn" title="Audio-only: board chhupao — sirf awaaz + face + captions" aria-pressed="false">🎧 Audio</button><button type="button" class="lw3-pill" id="lw3-minibtn" title="Mini player: player ko corner me chhota karo">⤓ Mini</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
+          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-flagbtn" title="Confusing moment flag karo (G) — baad mein Revision queue se dobara dekho">🚩 Flag</button><button type="button" class="lw3-pill" id="lw3-quizbtn" title="Is scene ka Quick Check (Q)">❓ Quick Check</button><button type="button" class="lw3-pill" id="lw3-audiobtn" title="Audio-only: board chhupao — sirf awaaz + face + captions" aria-pressed="false">🎧 Audio</button><button type="button" class="lw3-pill" id="lw3-minibtn" title="Mini player: player ko corner me chhota karo">⤓ Mini</button><button type="button" class="lw3-pill" id="lw3-revbtn" title="Aaj ka revision — due cards (V)">🔁 Revision</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen · B Bookmark · ? Shortcuts</p>' +
         '</main>' +
         '<aside class="lw3-side">' +
@@ -1311,7 +1479,7 @@ function renderLectures() {
 function wireControls() {
   var play = $('lw3-play'), prev = $('lw3-prev'), next = $('lw3-next'), replay = $('lw3-replay'),
     speed = $('lw3-speed'), autoB = $('lw3-auto'), capB = $('lw3-cap'), fsB = $('lw3-fs'),
-    big = $('lw3-bigplay'), copyB = $('lw3-copy'), markB = $('lw3-mark'), loopB = $('lw3-loop'), theatreB = $('lw3-theatre'), capSizeB = $('lw3-capsize'), helpB = $('lw3-helpbtn'), abB = $('lw3-abloop'), flagB = $('lw3-flagbtn'), quizB = $('lw3-quizbtn'), copyAllB = $('lw3-copy-all'), dlNotesB = $('lw3-dl-notes'), audioB = $('lw3-audiobtn'), miniB = $('lw3-minibtn');
+    big = $('lw3-bigplay'), copyB = $('lw3-copy'), markB = $('lw3-mark'), loopB = $('lw3-loop'), theatreB = $('lw3-theatre'), capSizeB = $('lw3-capsize'), helpB = $('lw3-helpbtn'), abB = $('lw3-abloop'), flagB = $('lw3-flagbtn'), quizB = $('lw3-quizbtn'), copyAllB = $('lw3-copy-all'), dlNotesB = $('lw3-dl-notes'), audioB = $('lw3-audiobtn'), miniB = $('lw3-minibtn'), revB = $('lw3-revbtn');
   var togglePlay = function () { if (S.playing && !S.gatePaused) pauseLecture(); else playLecture(); };
   if (play) play.onclick = togglePlay;
   if (big) big.onclick = function () { playLecture(); };
@@ -1353,6 +1521,7 @@ function wireControls() {
   if (dlNotesB) dlNotesB.onclick = function () { downloadNotes(); };
   if (audioB) audioB.onclick = function () { toggleAudioOnly(); };
   if (miniB) miniB.onclick = function () { toggleMini(); };
+  if (revB) revB.onclick = function () { openRevision(); };
   try { S.audioOnly = localStorage.getItem('ep_lw4_audioonly_v1') === '1'; } catch (e) {}
   applyAudioOnly();
   updateFlagBtn();
@@ -1418,7 +1587,7 @@ function wireControls() {
     screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
     screenEl.addEventListener('click', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz, .lw3-rev')) return;
       if (S.scrubbing) return;
       if (S._swipeAt && Date.now() - S._swipeAt < 350) return;
       if (S._holdAt && Date.now() - S._holdAt < 450) return;
@@ -1427,7 +1596,7 @@ function wireControls() {
     });
     screenEl.addEventListener('dblclick', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz, .lw3-rev')) return;
       if (t && t.closest && t.closest('#lw3-facewrap')) { toggleAudioOnly(); return; }
       var r = screenEl.getBoundingClientRect();
       var fx = r.width ? (ev.clientX - r.left) / r.width : 0.5;
@@ -1438,7 +1607,7 @@ function wireControls() {
     var swX = null, swY = null, swT = 0;
     screenEl.addEventListener('pointerdown', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-help, .lw3-quiz')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-help, .lw3-quiz, .lw3-rev')) return;
       swX = ev.clientX; swY = ev.clientY; swT = Date.now();
       if (S._holdT) { clearTimeout(S._holdT); S._holdT = null; }
       var _hr = screenEl.getBoundingClientRect();
@@ -1565,6 +1734,7 @@ D.addEventListener('keydown', function (e) {
   else if (k === 'b' || k === 'B') { addBookmark(); }
   else if (k === 'q' || k === 'Q') { showQuiz(S.idx, 'manual'); }
   else if (k === 'g' || k === 'G') { toggleFlag(); }
+  else if (k === 'v' || k === 'V') { openRevision(); }
   else if (k === '?') { if (W._lw3ToggleHelp) W._lw3ToggleHelp(); }
   else if (k >= '0' && k <= '9') { seekTo(S.idx, (k.charCodeAt(0) - 48) / 10); }
   else if (k === '[' || k === ']') { setAbPoint(); }
@@ -1586,7 +1756,7 @@ function injectNav() {
   if (anchor && !$('nav-lectures')) {
     var b = D.createElement('button'); b.id = 'nav-lectures';
     b.setAttribute('onclick', "switchTab('lectures')");
-    b.innerHTML = '<i class="fa-solid fa-chalkboard-user w-5 text-teal-500"></i> Lectures';
+    b.innerHTML = '<i class="fa-solid fa-chalkboard-user w-5 text-teal-500"></i> Lectures<span class="lw3-navbadge" id="lw3-navbadge" hidden>0</span>';
     anchor.after(b);
   }
   var bn = $('bottom-nav');
