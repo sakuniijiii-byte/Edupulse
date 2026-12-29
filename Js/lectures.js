@@ -21,7 +21,7 @@ function fmtLine(s) {
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
 /* ---------------- teacher face (redrawn from generated reference) ---------------- */
-var FACE_SVG = '<svg id="lw3-face-svg" class="lw-face-svg lw-teacher expr-neutral" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="195" rx="60" ry="4.5" fill="rgba(10,18,14,.28)"/><path d="M42 200 L48 134 Q100 116 152 134 L158 200 Z" fill="#26583e"/><path d="M100 122 Q132 126 152 134 L158 200 L120 200 Q112 158 100 122 Z" fill="rgba(0,0,0,.10)"/><ellipse cx="74" cy="170" rx="24" ry="28" fill="rgba(255,255,255,.06)"/><path d="M89 94 L111 94 L112 122 Q100 128 88 122 Z" fill="#e89a5e"/><ellipse cx="100" cy="112" rx="9" ry="4" fill="#d98a4e" opacity=".5"/><path d="M83 116 L100 138 L117 116 L112 110 L100 122 L88 110 Z" fill="#f2ede0"/><path d="M83 116 L100 138 L95 143 L79 121 Z" fill="#e3dac6"/><path d="M117 116 L100 138 L105 143 L121 121 Z" fill="#e3dac6"/><g class="lw-arm-wave"><path d="M56 130 Q38 120 29 97 L44 88 Q52 105 63 117 Z" fill="#26583e"/><path d="M44 88 L29 97 L26 89 L41 80 Z" fill="#1d4630"/><ellipse cx="34" cy="79" rx="8" ry="9" fill="#f0aa73" transform="rotate(-10 34 79)"/><ellipse cx="26.5" cy="68" rx="2.7" ry="6.8" fill="#f0aa73" transform="rotate(-18 26.5 68)"/><ellipse cx="32.5" cy="63.5" rx="2.7" ry="7.2" fill="#f0aa73" transform="rotate(-6 32.5 63.5)"/><ellipse cx="38.5" cy="63.5" rx="2.7" ry="7.2" fill="#f0aa73" transform="rotate(6 38.5 63.5)"/><ellipse cx="44" cy="67" rx="2.7" ry="6.8" fill="#f0aa73" transform="rotate(17 44 67)"/><ellipse cx="23.5" cy="81" rx="2.5" ry="5.2" fill="#f0aa73" transform="rotate(-40 23.5 81)"/></g><g class="lw-arm-stick"><path d="M144 130 Q162 120 171 99 L156 90 Q148 106 137 117 Z" fill="#26583e"/><path d="M156 90 L171 99 L174 91 L159 82 Z" fill="#1d4630"/><line x1="169" y1="97" x2="197" y2="22" stroke="#c99a63" stroke-width="5" stroke-linecap="round"/><line x1="167" y1="93" x2="192" y2="30" stroke="#dcb183" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><circle cx="167" cy="92" r="8.5" fill="#f0aa73"/><path d="M160 88 Q167 84 173 89" stroke="#cf8550" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(33,2) scale(1.34)"><g class="lw-teacher-head"><ellipse cx="23" cy="50" rx="5" ry="7" fill="#eda76f"/><ellipse cx="77" cy="50" rx="5" ry="7" fill="#eda76f"/><path d="M23 47 Q22 50 23 53.5" stroke="#cf8550" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M77 47 Q78 50 77 53.5" stroke="#cf8550" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="47" rx="26" ry="27.5" fill="#f0aa73"/><path class="lw-beard" d="M24 46 Q25 76 50 80.5 Q75 76 76 46 Q73 63 66 69 Q58 75 50 75 Q42 75 34 69 Q27 63 24 46 Z" fill="#38281b"/><ellipse class="lw-soulpatch" cx="50" cy="74.8" rx="3.8" ry="2.2" fill="#38281b"/><path class="lw-moustache" d="M38 62.5 Q44 59.5 50 61.5 Q56 59.5 62 62.5 Q57 66 50 65 Q43 66 38 62.5 Z" fill="#38281b"/><path d="M41 66.5 Q50 70.5 59 66.5 Q50 68.4 41 66.5 Z" id="lw3-mouth" fill="#9c3d2e"/><ellipse id="lw3-tongue" cx="50" cy="70.5" rx="5" ry="2" fill="#e2746b" opacity="0"/><path id="lw3-teeth" d="M43.5 66.8 Q50 69.6 56.5 66.8 L55.5 69.6 Q50 71.4 44.5 69.6 Z" fill="#ffffff" opacity="0"/><path d="M22 54 Q17 20 40 10 Q56 3 69 11 Q82 19 79 50 Q77 30 65 23 Q50 15 35 24 Q25 31 22 54 Z" fill="#39291a"/><path d="M30 35 Q42 22 59 22" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M28 45 Q41 31 61 30" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M64 17 Q72 27 73 40" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path class="lw-brow lw-brow-l" d="M32 40.5 Q39 37 46.5 39.5" stroke="#2a1d12" stroke-width="3.8" fill="none" stroke-linecap="round"/><path class="lw-brow lw-brow-r" d="M53.5 39.5 Q61 37 68 40.5" stroke="#2a1d12" stroke-width="3.8" fill="none" stroke-linecap="round"/><ellipse class="lw-eye" cx="39.5" cy="48" rx="5" ry="4.2" fill="#ffffff"/><ellipse class="lw-eye" cx="60.5" cy="48" rx="5" ry="4.2" fill="#ffffff"/><g class="lw-pupils"><circle cx="39.5" cy="48.3" r="2.4" fill="#2b2119"/><circle cx="60.5" cy="48.3" r="2.4" fill="#2b2119"/><circle cx="40.4" cy="47.3" r="0.9" fill="#ffffff" opacity=".9"/><circle cx="61.4" cy="47.3" r="0.9" fill="#ffffff" opacity=".9"/></g><g fill="none" stroke="#191919" stroke-width="2.6"><circle cx="39.5" cy="48" r="9.4"/><circle cx="60.5" cy="48" r="9.4"/><path d="M48.9 46.5 L51.1 46.5"/><path d="M30.1 45 L23.5 43.5"/><path d="M69.9 45 L76.5 43.5"/></g><path d="M50 52 Q52.5 58 49 60.5" stroke="#cf8550" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="lw-cheek" cx="33.5" cy="59.5" rx="4.8" ry="2.9" fill="#e88ca0" opacity="0"/><ellipse class="lw-cheek" cx="66.5" cy="59.5" rx="4.8" ry="2.9" fill="#e88ca0" opacity="0"/></g></g></svg>';
+var FACE_SVG = '<svg id="lw3-face-svg" class="lw-face-svg lw-teacher expr-neutral" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="100" cy="195" rx="60" ry="4.5" fill="rgba(10,18,14,.28)"/><path d="M42 200 L48 134 Q100 116 152 134 L158 200 Z" fill="#26583e"/><path d="M100 122 Q132 126 152 134 L158 200 L120 200 Q112 158 100 122 Z" fill="rgba(0,0,0,.10)"/><ellipse cx="74" cy="170" rx="24" ry="28" fill="rgba(255,255,255,.06)"/><path d="M89 94 L111 94 L112 122 Q100 128 88 122 Z" fill="#e89a5e"/><ellipse cx="100" cy="112" rx="9" ry="4" fill="#d98a4e" opacity=".5"/><path d="M83 116 L100 138 L117 116 L112 110 L100 122 L88 110 Z" fill="#f2ede0"/><path d="M83 116 L100 138 L95 143 L79 121 Z" fill="#e3dac6"/><path d="M117 116 L100 138 L105 143 L121 121 Z" fill="#e3dac6"/><g class="lw-arm-wave"><path d="M56 130 Q38 120 29 97 L44 88 Q52 105 63 117 Z" fill="#26583e"/><path d="M44 88 L29 97 L26 89 L41 80 Z" fill="#1d4630"/><ellipse cx="34" cy="79" rx="8" ry="9" fill="#f0aa73" transform="rotate(-10 34 79)"/><ellipse cx="26.5" cy="68" rx="2.7" ry="6.8" fill="#f0aa73" transform="rotate(-18 26.5 68)"/><ellipse cx="32.5" cy="63.5" rx="2.7" ry="7.2" fill="#f0aa73" transform="rotate(-6 32.5 63.5)"/><ellipse cx="38.5" cy="63.5" rx="2.7" ry="7.2" fill="#f0aa73" transform="rotate(6 38.5 63.5)"/><ellipse cx="44" cy="67" rx="2.7" ry="6.8" fill="#f0aa73" transform="rotate(17 44 67)"/><ellipse cx="23.5" cy="81" rx="2.5" ry="5.2" fill="#f0aa73" transform="rotate(-40 23.5 81)"/></g><g class="lw-arm-stick"><path d="M144 130 Q162 120 171 99 L156 90 Q148 106 137 117 Z" fill="#26583e"/><path d="M156 90 L171 99 L174 91 L159 82 Z" fill="#1d4630"/><line x1="169" y1="97" x2="197" y2="22" stroke="#c99a63" stroke-width="5" stroke-linecap="round"/><line x1="167" y1="93" x2="192" y2="30" stroke="#dcb183" stroke-width="1.6" stroke-linecap="round" opacity=".75"/><circle cx="167" cy="92" r="8.5" fill="#f0aa73"/><path d="M160 88 Q167 84 173 89" stroke="#cf8550" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><g transform="translate(33,2) scale(1.34)"><g class="lw-teacher-head"><ellipse cx="23" cy="50" rx="5" ry="7" fill="#eda76f"/><ellipse cx="77" cy="50" rx="5" ry="7" fill="#eda76f"/><path d="M23 47 Q22 50 23 53.5" stroke="#cf8550" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M77 47 Q78 50 77 53.5" stroke="#cf8550" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="47" rx="26" ry="27.5" fill="#f0aa73"/><path class="lw-beard" d="M24 46 Q25 76 50 80.5 Q75 76 76 46 Q73 63 66 69 Q58 75 50 75 Q42 75 34 69 Q27 63 24 46 Z" fill="#38281b"/><ellipse class="lw-soulpatch" cx="50" cy="74.8" rx="3.8" ry="2.2" fill="#38281b"/><path class="lw-moustache" d="M38 62.5 Q44 59.5 50 61.5 Q56 59.5 62 62.5 Q57 66 50 65 Q43 66 38 62.5 Z" fill="#38281b"/><path d="M41 66.5 Q50 70.5 59 66.5 Q50 68.4 41 66.5 Z" id="lw3-mouth" fill="#9c3d2e"/><ellipse id="lw3-tongue" cx="50" cy="70.5" rx="5" ry="2" fill="#e2746b" opacity="0"/><path id="lw3-teeth" d="M43.5 66.8 Q50 69.6 56.5 66.8 L55.5 69.6 Q50 71.4 44.5 69.6 Z" fill="#ffffff" opacity="0"/><path d="M22 54 Q17 20 40 10 Q56 3 69 11 Q82 19 79 50 Q77 30 65 23 Q50 15 35 24 Q25 31 22 54 Z" fill="#39291a"/><path d="M30 35 Q42 22 59 22" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/><path d="M28 45 Q41 31 61 30" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path d="M64 17 Q72 27 73 40" stroke="#5a4230" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/><path class="lw-brow lw-brow-l" d="M32 40.5 Q39 37 46.5 39.5" stroke="#2a1d12" stroke-width="3.8" fill="none" stroke-linecap="round"/><path class="lw-brow lw-brow-r" d="M53.5 39.5 Q61 37 68 40.5" stroke="#2a1d12" stroke-width="3.8" fill="none" stroke-linecap="round"/><ellipse class="lw-eye" cx="39.5" cy="48" rx="5" ry="4.2" fill="#ffffff"/><ellipse class="lw-eye" cx="60.5" cy="48" rx="5" ry="4.2" fill="#ffffff"/><g class="lw-pupils"><circle cx="39.5" cy="48.3" r="2.4" fill="#2b2119"/><circle cx="60.5" cy="48.3" r="2.4" fill="#2b2119"/><circle cx="40.4" cy="47.3" r="0.9" fill="#ffffff" opacity=".9"/><circle cx="61.4" cy="47.3" r="0.9" fill="#ffffff" opacity=".9"/></g><g fill="none" stroke="#191919" stroke-width="2.6"><circle cx="39.5" cy="48" r="9.4"/><circle cx="60.5" cy="48" r="9.4"/><path d="M48.9 46.5 L51.1 46.5"/><path d="M30.1 45 L23.5 43.5"/><path d="M69.9 45 L76.5 43.5"/></g><path d="M50 52 Q52.5 58 49 60.5" stroke="#cf8550" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="lw-cheek" cx="33.5" cy="59.5" rx="4.8" ry="2.9" fill="#e88ca0" opacity="0"/><ellipse class="lw-cheek" cx="66.5" cy="59.5" rx="4.8" ry="2.9" fill="#e88ca0" opacity="0"/></g></g></svg>';
 var MOUTHS = {
   closed: 'M41 66.5 Q50 70.5 59 66.5 Q50 68.4 41 66.5 Z',
   flat: 'M43 68.5 Q50 69.6 57 68.5 Q50 70.6 43 68.5 Z',
@@ -3019,15 +3019,24 @@ function loadCfg(cfg) {
 /* ---------------- p80: 3D clay teacher (bundled animated character, lazy) ---------------- */
 var __t3d = { ready:false, loading:false, raf:0, MOD:null, THREE:null, renderer:null, scene:null, camera:null, ch:null, canvas:null, container:null, fw:null, expr:'neutral', waveUntil:0, lastT:0, reduced:false, ro:null,
   gesture:'idle', gestureStart:0, blendStart:-10, from:null, curPose:null, face:null, talkAmount:0, nextBlink:1.6, blinkStart:-1, saccade:null, saccadeTarget:null, nextSaccade:1, time:0, headExtra:null, react:{expr:'',gesture:'',until:0} };
+function t3dReady(MOD) {
+  if (!MOD || !MOD.THREE || !MOD.Character) return false;
+  __t3d.MOD = MOD; __t3d.THREE = MOD.THREE; __t3d.ready = true; __t3d.loading = false;
+  try { __t3d.reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  t3dMount();
+  return true;
+}
 function t3dEnsure() {
   if (__t3d.ready) { t3dMount(); return; }
+  if (window.EduTeacher3D && t3dReady(window.EduTeacher3D)) return;
   if (__t3d.loading) return;
   __t3d.loading = true;
-  import('./Js/vendor/teacher3d.bundle.js').then(function (MOD) {
-    __t3d.MOD = MOD; __t3d.THREE = MOD.THREE; __t3d.ready = true; __t3d.loading = false;
-    try { __t3d.reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-    t3dMount();
-  }).catch(function () { __t3d.loading = false; });
+  var sc = document.createElement('script');
+  sc.src = './Js/vendor/teacher3d.bundle.js?v=87';
+  sc.async = true;
+  sc.onload = function () { if (!t3dReady(window.EduTeacher3D)) { __t3d.loading = false; try { window.__t3dErr = 'bundle loaded but EduTeacher3D missing'; } catch (e) {} } };
+  sc.onerror = function () { __t3d.loading = false; try { window.__t3dErr = 'bundle script load failed'; } catch (e) {} };
+  (document.head || document.documentElement).appendChild(sc);
 }
 window.__t3dWave = function () { __t3d.waveUntil = performance.now() + 2300; };
 window.__t3dExpr = function (n) { __t3d.expr = n || 'neutral'; };
@@ -3049,6 +3058,7 @@ function t3dMount() {
     if (__t3d.reduced) { t3dFrame(0, 0.016); }
     else if (!__t3d.raf) { __t3d.lastT = performance.now(); __t3d.raf = requestAnimationFrame(t3dLoop); }
   } catch (e) {
+    try { window.__t3dErr = 'mount: ' + (e && e.message || e); } catch (e3) {}
     try { fw.classList.remove('has3d'); } catch (e2) {}
     if (__t3d.raf) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; }
   }
@@ -3060,8 +3070,8 @@ function t3dResize() {
   __t3d.renderer.setSize(w, h, false);
   var cam = __t3d.camera, aspect = w / h;
   var tan = Math.tan(T.MathUtils.degToRad(24 / 2));
-  var dist = Math.max(6.8 / 2 / tan, 8.0 / 2 / (tan * aspect));
-  var tx = 0.6, ty = -1.2, el = 0.03;
+  var dist = Math.max(13.2 / 2 / tan, 8.2 / 2 / (tan * aspect));
+  var tx = 0.6, ty = -1.83, el = 0.03;
   cam.aspect = aspect;
   cam.position.set(tx, ty + Math.sin(el) * dist, Math.cos(el) * dist);
   cam.lookAt(tx, ty, 0);
@@ -3072,7 +3082,7 @@ function t3dLoop(now) {
   var fw = __t3d.fw;
   if (!fw || !fw.isConnected) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; return; }
   var dt = Math.min(0.05, (now - __t3d.lastT) / 1000 || 0.016); __t3d.lastT = now;
-  try { t3dFrame(now, dt); } catch (e) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; try { fw.classList.remove('has3d'); } catch (e2) {} }
+  try { t3dFrame(now, dt); } catch (e) { try { window.__t3dErr = 'frame: ' + (e && e.message || e); } catch (e3) {} cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; try { fw.classList.remove('has3d'); } catch (e2) {} }
 }
 function t3dBuild() {
   var MOD = __t3d.MOD, T = MOD.THREE;
@@ -3105,6 +3115,13 @@ function t3dBuild() {
   ch.setLook('chestnut');
   scene.add(ch.root);
   __t3d.ch = ch;
+  try {
+    var blob = new T.Mesh(new T.CircleGeometry(1.9, 40), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.16, depthWrite: false }));
+    blob.rotation.x = -Math.PI / 2;
+    blob.position.set(0, -8.0, 0.15);
+    blob.scale.set(1.35, 0.6, 1);
+    scene.add(blob);
+  } catch (e) {}
   __t3d.face = MOD.cloneFace(MOD.EXPRESSIONS.friendly.face);
   __t3d.saccade = new T.Vector2(); __t3d.saccadeTarget = new T.Vector2();
   __t3d.headExtra = new T.Vector2();
@@ -3179,6 +3196,15 @@ function t3dFrame(now, dt) {
   if (ch.root && ch.root.position) { ch.root.position.y = Math.sin(t * 1.9) * 0.02; ch.root.position.x = Math.sin(t * 0.4) * 0.03; }
   ch.apply(pose, face, t, __t3d.headExtra);
   __t3d.renderer.render(__t3d.scene, __t3d.camera);
+  if (!__t3d.checked) {
+    __t3d.checked = true;
+    try {
+      var gl = __t3d.renderer.getContext();
+      var W2 = gl.drawingBufferWidth, H2 = gl.drawingBufferHeight, hit = 0, px = new Uint8Array(4), gx, gy;
+      for (gx = 1; gx <= 5 && !hit; gx++) for (gy = 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
+      if (!hit) throw new Error('blank 3D frame');
+    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
+  }
 }
 
 W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };

@@ -1095,3 +1095,72 @@ html.lw3-fson{overflow:hidden}
 
 .lw3-screen .lw3-notes-panel{padding:2px 2px 6px}
 .lw3-screen .lw3-notes-sum{margin-top:10px;font-size:12.5px;line-height:1.55;color:#334155}
+
+/* ===== v37 (p84): FULL-BODY teacher, board bottom-left corner (mockup ref) ===== */
+/* tall box for full figure; SVG fallback letterboxes inside */
+.lw3-screen .lw3-facecircle{aspect-ratio:62/100!important}
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:clamp(150px,19cqw,215px)!important;left:12px!important;bottom:84px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 178px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:96px!important;left:8px!important;right:auto!important;bottom:80px!important}
+  .lw3-screen .lw3-board{padding-left:112px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{top:auto!important;width:clamp(120px,16cqw,230px)!important;left:16px!important;right:auto!important;bottom:88px!important}
+@media (prefers-reduced-motion:reduce){
+  .lw3-screen .lw3-facewrap{top:auto!important}
+}
+
+/* ===== v38 (p85): mobile board fills screen; teacher feet clear of caption bar ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{bottom:156px!important}
+}
+@media (max-width:1024px){
+  .lw3-screen{min-height:520px!important}
+  .lw3-screen .lw3-board{flex:1 1 auto!important;min-height:280px!important}
+  .lw3-screen .lw3-facewrap{width:104px!important;bottom:172px!important}
+}
+@media (max-width:640px){
+  .lw3-screen{min-height:500px!important}
+  .lw3-screen .lw3-facewrap{width:96px!important;bottom:164px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{bottom:150px!important}
+
+/* ===== v39 (p86): standard 16:9 stage everywhere (YouTube-style) ===== */
+/* ---- portrait/tablet inline: 16:9 stage at top, sidebar flows below ---- */
+@media (max-width:1024px){
+  .lw3-screen{aspect-ratio:16/9!important;min-height:0!important;height:auto!important;display:block!important;padding-bottom:0!important}
+  .lw3-screen .lw3-board{position:absolute!important;inset:0!important;overflow-y:auto!important;scrollbar-width:none;padding:54px 16px 104px calc(13.5cqw + 20px)!important}
+  .lw3-screen .lw3-board::-webkit-scrollbar{display:none}
+  .lw3-screen .lw3-diagram{position:absolute!important;top:52px!important;right:10px!important;width:min(44%,300px)!important;margin:0!important}
+  .lw3-screen.has-dia #lw3-lines{max-width:54%!important}
+  .lw3-screen .lw3-caption{position:absolute!important;left:calc(13.5cqw + 22px)!important;right:12px!important;bottom:76px!important;margin:0!important}
+  .lw3-screen .lw3-facewrap{width:13.5cqw!important;bottom:78px!important}
+  .lw3-screen .lw3-poll-overlay,.lw3-screen .lw3-quiz{overflow-y:auto!important}
+}
+@media (max-width:640px){
+  .lw3-screen .lw3-title{font-size:20px!important}
+  .lw3-screen .lw3-line{font-size:15.5px!important;line-height:1.45!important}
+  .lw3-screen .lw3-board{padding-bottom:96px!important}
+}
+/* ---- fullscreen (real + fake): centered 16:9 stage, black bars (YouTube) ---- */
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{position:fixed!important;inset:0!important;margin:auto!important;width:min(100vw,177.78dvh)!important;height:min(100dvh,56.25vw)!important;border-radius:0!important;background:#000!important;z-index:9999}
+.lw3-screen:fullscreen .lw3-board,.lw3-screen.lw3-fsfake .lw3-board{position:absolute!important;inset:0!important}
+.lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{position:absolute!important;top:14px!important;right:14px!important;width:min(40%,460px)!important;margin:0!important}
+.lw3-screen:fullscreen .lw3-caption,.lw3-screen.lw3-fsfake .lw3-caption{position:absolute!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(92%,920px)!important;bottom:104px!important;margin:0!important}
+.lw3-screen:fullscreen .lw3-controls,.lw3-screen.lw3-fsfake .lw3-controls{position:absolute!important;left:0!important;right:0!important;bottom:0!important}
+/* ---- minimized: compact 16:9 mini-player (YouTube-style) ---- */
+.lw3-wrap.lw3-mini .lw3-screen{width:min(340px,62vw)!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;bottom:16px!important;right:16px!important}
+.lw3-wrap.lw3-mini .lw3-board{position:absolute!important;inset:0!important;padding:10px 12px 54px!important;overflow:hidden!important}
+.lw3-wrap.lw3-mini .lw3-title{font-size:16px!important}
+.lw3-wrap.lw3-mini .lw3-line{font-size:13px!important;line-height:1.4!important}
+.lw3-wrap.lw3-mini .lw3-facewrap,.lw3-wrap.lw3-mini .lw3-diagram,.lw3-wrap.lw3-mini .lw3-caption,.lw3-wrap.lw3-mini .lw3-status,.lw3-wrap.lw3-mini .lw3-screen-top,.lw3-wrap.lw3-mini .lw3-nextcount{display:none!important}
+.lw3-wrap.lw3-mini #lw3-replay,.lw3-wrap.lw3-mini .lw3-count,.lw3-wrap.lw3-mini .lw3-time,.lw3-wrap.lw3-mini #lw3-auto,.lw3-wrap.lw3-mini #lw3-cap{display:none!important}
+.lw3-wrap.lw3-mini .lw3-cbtn{width:32px!important;height:32px!important}
+.lw3-wrap.lw3-mini .lw3-play{width:40px!important;height:40px!important}
+.lw3-wrap.lw3-mini .lw3-pill{font-size:11px!important;padding:5px 8px!important}
+.lw3-wrap.lw3-mini .lw3-bigplay{transform:translate(-50%,-50%) scale(.72)}
+@media (max-width:640px){
+  .lw3-wrap.lw3-mini .lw3-screen{width:min(224px,54vw)!important;bottom:76px!important;right:10px!important}
+}
