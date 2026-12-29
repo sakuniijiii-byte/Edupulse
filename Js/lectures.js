@@ -596,6 +596,8 @@ function answerQuiz(i) {
   try { var rec = quizRecord(); rec[idx] = { done: true, ok: ok, t: Date.now(), n: ((rec[idx] || {}).n || 0) + 1, conf: S._quizConf || 'guess' }; localStorage.setItem(LSP+'quiz_v1', JSON.stringify(rec)); } catch (e) {}
   logStudy('quiz');
   announce(ok ? 'Sahi jawab!' : 'Galat jawab. Sahi hai option ' + 'ABCD'[qz.ans]);
+  setExpression(ok ? 'happy' : 'encourage');
+  try { if (window.__t3dReact) window.__t3dReact(ok ? 'laughing' : 'confused', ok ? 'celebrate' : 'shake', ok ? 1800 : 1500); } catch (e) {}
   try { updateNavBadge(); } catch (e) {}
   if (!ok) addFlag(idx, 0.9, 'Quiz galat — ' + ((S.lec.scenes[idx] && S.lec.scenes[idx].t) || ''));
   else renderFlags();
@@ -608,6 +610,7 @@ function closeQuiz() {
   if (S._quizMode === 'end') {
     if (S.idx >= S.lec.scenes.length - 1) {
       pauseLecture(); setExpression('excited');
+      try { if (window.__t3dReact) window.__t3dReact('laughing', 'celebrate', 2800); } catch (e) {}
       var st = $('lw3-status'); if (st) st.textContent = '🏆 Lecture complete! Quick-check score side panel mein hai — galat wale scenes Revision queue se dobara dekho.'; announce('🏆 Lecture complete! Quick-check score side panel mein hai — galat wale scenes Revision queue se dobara dekho.');
     } else scheduleNext();
   } else if (S._quizWasPlaying) playLecture();
@@ -1860,6 +1863,7 @@ function onSceneEnded() {
   if (quizFor(S.idx) && !(_qr[S.idx] && _qr[S.idx].done)) { showQuiz(S.idx, 'end'); return; }
   if (S.idx >= S.lec.scenes.length - 1) {
     pauseLecture(); setExpression('excited');
+      try { if (window.__t3dReact) window.__t3dReact('laughing', 'celebrate', 2800); } catch (e) {}
     var st = $('lw3-status'); if (st) st.textContent = '🏆 Lecture complete! Ab practice set lagao — NCERT line hi PYQ line hai.'; announce('🏆 Lecture complete! Ab practice set lagao — NCERT line hi PYQ line hai.');
     return;
   }
@@ -1912,6 +1916,7 @@ function openGate() {
   if (!sc || !sc.poll || S.pollGate || S.pollDone) return;
   S.pollGate = true; S.gatePaused = true;
   stopFaceLoop(); setExpression('excited');
+  try { if (window.__t3dReact) window.__t3dReact('surprised', 'present', 1600); } catch (e) {}
   applyFraction(sc.poll.at);
   if (S.audioOK && S.audio) { try { S.audio.pause(); } catch (e) {} }
   var card = $('lw3-poll');
@@ -1961,6 +1966,7 @@ function markPoll(picked, revealOnly, isTimeout) {
     st.textContent = isTimeout ? '⏰ Time up! Sahi jawab green mein hai — neeche explanation padho.' : (revealOnly ? '👀 Sahi jawab green mein hai — explanation padh ke Continue dabao.' : (okP ? '✅ Bilkul sahi! Neeche explanation padho, phir Continue karo.' : '❌ Galat — sahi jawab green mein hai. Explanation padho!'));
   }
   setExpression(okP ? 'happy' : 'encourage');
+  try { if (window.__t3dReact) window.__t3dReact(okP ? (S.idx % 2 ? 'wink' : 'laughing') : 'confused', okP ? (S.idx % 2 ? 'thumbsup' : 'celebrate') : 'shake', okP ? 1700 : 1500); } catch (e) {}
   applyFraction(currentFrac());
   /* Audio auto-resume NAHI hoga — Continue button (ya Play press) explanation band karke aage badhayega */
 }
@@ -2091,6 +2097,7 @@ function buildScene(i, autoplay) {
   loadCaptionText(i);
   stopFaceLoop();
   setExpression(sc.poll ? 'thinking' : (i === 1 ? 'surprised' : 'neutral'));
+  if (i !== S._builtIdx) { S._builtIdx = i; try { if (window.__t3dReact) window.__t3dReact(i === 1 ? 'surprised' : (sc.poll ? '' : null), i === 1 ? 'present' : (sc.poll ? '' : 'nod'), i === 1 ? 1500 : 900); } catch (e) {} }
   updateChapters(); updateTopProgress(); updateSegments(0);
   setTime('0:00 / ' + fmtT(sc.dur));
   /* audio */
@@ -3008,7 +3015,7 @@ function loadCfg(cfg) {
 
 /* ---------------- p80: 3D clay teacher (bundled animated character, lazy) ---------------- */
 var __t3d = { ready:false, loading:false, raf:0, MOD:null, THREE:null, renderer:null, scene:null, camera:null, ch:null, canvas:null, container:null, fw:null, expr:'neutral', waveUntil:0, lastT:0, reduced:false, ro:null,
-  gesture:'idle', gestureStart:0, blendStart:-10, from:null, curPose:null, face:null, talkAmount:0, nextBlink:1.6, blinkStart:-1, saccade:null, saccadeTarget:null, nextSaccade:1, time:0, headExtra:null };
+  gesture:'idle', gestureStart:0, blendStart:-10, from:null, curPose:null, face:null, talkAmount:0, nextBlink:1.6, blinkStart:-1, saccade:null, saccadeTarget:null, nextSaccade:1, time:0, headExtra:null, react:{expr:'',gesture:'',until:0} };
 function t3dEnsure() {
   if (__t3d.ready) { t3dMount(); return; }
   if (__t3d.loading) return;
@@ -3022,6 +3029,7 @@ function t3dEnsure() {
 window.__t3dWave = function () { __t3d.waveUntil = performance.now() + 2300; };
 window.__t3dExpr = function (n) { __t3d.expr = n || 'neutral'; };
 window.__t3dStop = function () { if (__t3d.raf) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; } };
+window.__t3dReact = function (expr, gesture, ms) { __t3d.react.expr = expr || ''; __t3d.react.gesture = gesture || ''; __t3d.react.until = performance.now() + (ms || 1500); };
 function t3dMount() {
   var fw = $('lw3-facewrap'); if (!fw) return;
   var box = fw.querySelector('.lw3-teacher3d'); if (!box || !__t3d.MOD) return;
@@ -3099,7 +3107,7 @@ function t3dBuild() {
   __t3d.headExtra = new T.Vector2();
   window.addEventListener('resize', function () { if (__t3d.ready) t3dResize(); });
 }
-var T3D_EXPRMAP = { neutral:'friendly', happy:'friendly', excited:'excited', surprised:'surprised', thinking:'thinking', encourage:'friendly' };
+var T3D_EXPRMAP = { neutral:'friendly', happy:'excited', excited:'excited', surprised:'surprised', thinking:'thinking', encourage:'friendly' };
 function t3dFrame(now, dt) {
   var MOD = __t3d.MOD, T = __t3d.THREE, ch = __t3d.ch; if (!ch) return;
   var fw = __t3d.fw;
@@ -3108,8 +3116,10 @@ function t3dFrame(now, dt) {
   var talking = !!(fw && fw.classList.contains('talking'));
   var pointing = !!(fw && fw.classList.contains('pointing'));
   var expr = __t3d.expr || 'neutral';
+  var reactOn = __t3d.react && __t3d.react.until > performance.now() && __t3d.react.gesture && MOD.GESTURES[__t3d.react.gesture];
   var g = 'idle';
-  if (__t3d.waveUntil > performance.now()) g = 'wave';
+  if (reactOn) g = __t3d.react.gesture;
+  else if (__t3d.waveUntil > performance.now()) g = 'wave';
   else if (pointing) g = 'point';
   else if (expr === 'thinking') g = 'think';
   else if (talking) g = 'explain';
@@ -3121,7 +3131,8 @@ function t3dFrame(now, dt) {
   if (w >= 1) __t3d.from = null;
   __t3d.curPose = pose;
   var damp = T.MathUtils.damp, clamp = T.MathUtils.clamp, lerp = T.MathUtils.lerp;
-  var goal = MOD.EXPRESSIONS[T3D_EXPRMAP[expr] || 'friendly'].face;
+  var goalKey = (__t3d.react && __t3d.react.until > performance.now() && __t3d.react.expr && MOD.EXPRESSIONS[__t3d.react.expr]) ? __t3d.react.expr : (T3D_EXPRMAP[expr] || 'friendly');
+  var goal = MOD.EXPRESSIONS[goalKey].face;
   var f = __t3d.face, k = 13;
   var pairs = ['browRaise', 'browInner', 'browOuter', 'lidUp', 'lidLow', 'look'];
   for (var pi = 0; pi < pairs.length; pi++) { var pk = pairs[pi]; f[pk][0] = damp(f[pk][0], goal[pk][0], k, dt); f[pk][1] = damp(f[pk][1], goal[pk][1], k, dt); }
@@ -3162,7 +3173,7 @@ function t3dFrame(now, dt) {
   face.look[1] = clamp(face.look[1] + pose.look.y + __t3d.saccade.y, -1, 1);
   var lookScale = pointing ? 0.25 : 1;
   __t3d.headExtra.set(Math.sin(t * 0.45) * 0.12 * lookScale, Math.sin(t * 0.62 + 1.2) * 0.05 * lookScale);
-  if (ch.root && ch.root.position) ch.root.position.y = Math.sin(t * 1.9) * 0.02;
+  if (ch.root && ch.root.position) { ch.root.position.y = Math.sin(t * 1.9) * 0.02; ch.root.position.x = Math.sin(t * 0.4) * 0.03; }
   ch.apply(pose, face, t, __t3d.headExtra);
   __t3d.renderer.render(__t3d.scene, __t3d.camera);
 }
