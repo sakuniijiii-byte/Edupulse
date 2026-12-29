@@ -504,6 +504,167 @@ function renderGlossary() {
     };
   })(i);
 }
+
+/* ---------------- quick-check quiz + revision queue (p59) ---------------- */
+var QUIZZES = [
+  { q: 'Earth par ab tak discover hui species lagbhag kitni hain?', opts: ['1.7–1.8 million', '8.7 million', '108 crore se zyada', 'Sirf 5000'], ans: 0, why: 'Discover ho chuki hain sirf 1.7–1.8 million. 8.7 million to estimated total hai — wo species abhi mili hi nahi hain!' },
+  { q: 'Metabolism "in vivo" matlab kya hota hai?', opts: ['Test-tube ke andar hone wali reactions', 'Living body ke andar hone wali chemical reactions', 'Sirf ped-paudhon mein hone wali reactions', 'Marne ke baad hone wali reactions'], ans: 1, why: 'Body ke andar jo chemical reactions chalti hain wahi in-vivo metabolism hai. Marne ke baad metabolism ruk jata hai — isiliye mare hue jeev mein ye nahi hota.' },
+  { q: 'Reproduction ko living organism ka defining feature kyun NAHI mana jata?', opts: ['Kyunki ped-paudhe reproduce nahi karte', 'Kyunki mule aur worker honeybees jaise living jeev reproduce nahi karte', 'Kyunki bacteria sirf clone banate hain', 'Kyunki reproduction bahut slow hota hai'], ans: 1, why: 'Mule (khachchar) aur worker honeybees kabhi reproduce nahi karti, phir bhi wo living hain — isiliye reproduction ko defining feature nahi mana gaya.' },
+  { q: 'NCERT ke hisaab se living world ka sabse zyada defining feature kaun sa hai?', opts: ['Growth (badna)', 'Reproduction', 'Metabolism', 'Consciousness (chetna)'], ans: 3, why: 'Humans mein self-consciousness sabse saaf dikhti hai — isiliye consciousness ko sabse zyada defining mana gaya hai.' },
+  { q: 'Taxonomy ke chaar steps ka sahi order kaun sa hai?', opts: ['Classification → Identification → Nomenclature → Characterization', 'Characterization → Identification → Nomenclature → Classification', 'Identification → Classification → Characterization → Nomenclature', 'Nomenclature → Identification → Classification → Characterization'], ans: 1, why: 'Pehle features note karo (characterization), phir pehchano (identification), naam do (nomenclature), aur aakhir mein group karo (classification).' },
+  { q: 'Homo sapiens ki hierarchy mein Species ke turant upar ka rank kaun sa hai?', opts: ['Family', 'Genus', 'Order', 'Class'], ans: 1, why: 'Species → Genus (Homo) → Family (Hominidae) → Order (Primates) → Class (Mammalia) → Phylum → Kingdom.' },
+  { q: '"Mangifera indica" mein "indica" kya darshata hai?', opts: ['Genus', 'Family', 'Specific epithet', 'Kingdom'], ans: 2, why: 'Pehla word genus hai (Mangifera = aam ka genus), dusra word species ka specific epithet hai (indica).' },
+  { q: '"Taxon" shabd ka matlab kya hai?', opts: ['Koi bhi ek species', 'Kisi bhi rank ka taxonomic group', 'Sirf Kingdom', 'Sirf Genus'], ans: 1, why: 'Taxon = kisi bhi rank par rakha gaya taxonomic group. Species bhi taxon hai, genus bhi, family bhi, kingdom bhi.' },
+  { q: 'Kaunsa taxonomic aid living specimens ko jiyant avastha mein rakhta hai?', opts: ['Herbarium sheet', 'Botanical garden / Zoological park', 'Museum mein rakha preserved specimen', 'Photograph'], ans: 1, why: 'Herbarium aur museum mein sookhe/preserved specimens hote hain; botanical garden aur zoo mein living (jiyant) specimens rakhe jate hain.' },
+  { q: 'Kisi khaas area ki sabhi paudha-species ki soochi ko kya kehte hain?', opts: ['Monograph', 'Manual', 'Flora', 'Catalogue'], ans: 2, why: 'Flora = ek area ki plants ki list. Manual identification ke liye keys deta hai, aur Monograph ek hi group ki poori jankari hota hai.' },
+  { q: 'Binomial naam likhne ka sahi tareeka kaun sa hai?', opts: ['indica Mangifera', 'Mangifera indica', 'Mangifera Indica', 'MANGIFERA INDICA'], ans: 1, why: 'Genus hamesha capital letter se shuru hota hai, species (specific epithet) chhote letter se — aur dono naam italic ya underlined hote hain.' },
+  { q: 'Virus ko living kyun nahi mana jata?', opts: ['Kyunki wo bahut chhota hota hai', 'Kyunki host ke bahar usme koi metabolism nahi hota', 'Kyunki usme nucleus nahi hota', 'Kyunki wo bacteria jaisa dikhta hai'], ans: 1, why: 'Host ke bahar virus bilkul inert hota hai — na metabolism, na growth. Host cell ke andar jaakar hi wo replicate karta hai, isiliye wo living aur non-living ke beech borderline case hai.' }
+];
+function quizRecord() { try { return JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}') || {}; } catch (e) { return {}; } }
+function quizFor(idx) { return QUIZZES[idx] || null; }
+function showQuiz(idx, mode) {
+  if (!S.lec) return;
+  var qz = quizFor(idx); if (!qz) return;
+  var sc = S.lec.scenes[idx];
+  if (sc && sc.poll && S.pollGate && !S.pollDone) { var st0 = $('lw3-status'); if (st0) st0.textContent = '🤔 Pehle is scene ka poll solve karo, phir Quick Check!'; return; }
+  var box = $('lw3-quiz'); if (!box) return;
+  S._quizIdx = idx; S._quizMode = mode || 'manual'; S._quizWasPlaying = !!S.playing;
+  pauseLecture();
+  box.innerHTML = '<div class="lw3-quiz-card">' +
+    '<div class="lw3-quiz-tag">❓ Quick Check · Scene ' + (idx + 1) + (sc ? ' — ' + esc(sc.t || '') : '') + '</div>' +
+    '<div class="lw3-quiz-q">' + esc(qz.q) + '</div>' +
+    '<div class="lw3-quiz-opts">' + qz.opts.map(function (o, i) { return '<button type="button" class="lw3-quiz-opt" data-qi="' + i + '"><span class="lw3-quiz-badge">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+    '<div class="lw3-quiz-why" hidden></div>' +
+    '<div class="lw3-quiz-row"><button type="button" class="lw3-quiz-skip">Skip ⏭</button><button type="button" class="lw3-quiz-go" hidden>' + (mode === 'end' ? 'Aage badho ▶' : 'Wapas lecture ▶') + '</button></div></div>';
+  box.hidden = false;
+  var opts = box.querySelectorAll('.lw3-quiz-opt');
+  for (var i = 0; i < opts.length; i++) opts[i].onclick = (function (k) { return function () { answerQuiz(k); }; })(i);
+  var sk = box.querySelector('.lw3-quiz-skip'); if (sk) sk.onclick = function () { closeQuiz(); };
+}
+function answerQuiz(i) {
+  var idx = S._quizIdx, qz = quizFor(idx), box = $('lw3-quiz');
+  if (!qz || !box || box.hidden) return;
+  var ok = (i === qz.ans);
+  var opts = box.querySelectorAll('.lw3-quiz-opt');
+  for (var b = 0; b < opts.length; b++) {
+    opts[b].disabled = true;
+    if (b === qz.ans) opts[b].classList.add('lw3-quiz-correct');
+    else if (b === i) opts[b].classList.add('lw3-quiz-wrong');
+    else opts[b].classList.add('lw3-quiz-dim');
+  }
+  var why = box.querySelector('.lw3-quiz-why');
+  if (why) { why.hidden = false; why.innerHTML = (ok ? '✅ <b>Sahi jawab!</b> ' : '❌ <b>Galat!</b> Sahi jawab hai <b>' + 'ABCD'[qz.ans] + '</b>. ') + esc(qz.why); }
+  try { var rec = quizRecord(); rec[idx] = { done: true, ok: ok, t: Date.now() }; localStorage.setItem('ep_lw4_quiz_v1', JSON.stringify(rec)); } catch (e) {}
+  if (!ok) addFlag(idx, 0.9, 'Quiz galat — ' + ((S.lec.scenes[idx] && S.lec.scenes[idx].t) || ''));
+  else renderFlags();
+  var go = box.querySelector('.lw3-quiz-go');
+  if (go) { go.hidden = false; go.onclick = function () { closeQuiz(); }; }
+  var sk = box.querySelector('.lw3-quiz-skip'); if (sk) sk.hidden = true;
+}
+function closeQuiz() {
+  var box = $('lw3-quiz'); if (box) { box.hidden = true; box.innerHTML = ''; }
+  if (S._quizMode === 'end') {
+    if (S.idx >= S.lec.scenes.length - 1) {
+      pauseLecture(); setExpression('excited');
+      var st = $('lw3-status'); if (st) st.textContent = '🏆 Lecture complete! Quick-check score side panel mein hai — galat wale scenes Revision queue se dobara dekho.';
+    } else scheduleNext();
+  } else if (S._quizWasPlaying) playLecture();
+  S._quizMode = null;
+}
+function loadFlags() { try { return JSON.parse(localStorage.getItem('ep_lw4_flags_v1') || '[]') || []; } catch (e) { return []; } }
+function saveFlags(fl) { try { localStorage.setItem('ep_lw4_flags_v1', JSON.stringify(fl.slice(0, 50))); } catch (e) {} }
+function updateFlagBtn() {
+  var b = $('lw3-flagbtn'); if (!b) return;
+  var fl = loadFlags(), cf = currentFrac(), here = false;
+  for (var i = 0; i < fl.length; i++) if (fl[i].idx === S.idx && Math.abs((fl[i].f || 0) - cf) < 0.03) here = true;
+  b.textContent = fl.length ? ('🚩 Flag · ' + fl.length) : '🚩 Flag';
+  b.classList.toggle('on', here);
+}
+function addFlag(idx, f, label) {
+  var fl = loadFlags(), i, removed = false;
+  for (i = 0; i < fl.length; i++) { if (fl[i].idx === idx && Math.abs((fl[i].f || 0) - f) < 0.03) { fl.splice(i, 1); removed = true; break; } }
+  if (!removed) fl.unshift({ idx: idx, f: f, t: label || '' });
+  if (fl.length > 50) fl = fl.slice(0, 50);
+  saveFlags(fl); renderFlags(); updateFlagBtn();
+  var st = $('lw3-status');
+  if (st) st.textContent = removed ? '🚩 Flag hata diya — revision queue saaf!' : '🚩 Flag save! Ye moment Revision queue mein add ho gaya — side panel dekho.';
+  return !removed;
+}
+function toggleFlag() {
+  if (!S.lec) return;
+  var sc = S.lec.scenes[S.idx]; if (!sc) return;
+  addFlag(S.idx, Math.round(currentFrac() * 1000) / 1000, sc.t);
+}
+function renderFlags() {
+  var box = $('lw3-flags'); if (!box || !S.lec) return;
+  var fl = loadFlags(), rec = quizRecord(), done = 0, ok = 0, qk;
+  for (qk in rec) { if (rec[qk] && rec[qk].done) { done++; if (rec[qk].ok) ok++; } }
+  var score = '<div class="lw3-notes-h">❓ Quick-check score: ' + ok + '/' + QUIZZES.length + ' sahi' + (done ? ' · ' + done + ' khele' : '') + '</div>';
+  if (!fl.length) {
+    box.innerHTML = score + '<div class="lw3-notes-h">🔁 Revision queue (0)</div><div class="lw3-flags-empty">🚩 Abhi koi confusing moment flag nahi — lecture ke beech mein <b>🚩 Flag</b> dabao (key: G), ya quiz galat hone par scene auto-flag ho jayega.</div>';
+    return;
+  }
+  box.innerHTML = score + '<div class="lw3-notes-h">🔁 Revision queue (' + fl.length + ')</div>' + fl.map(function (mk, i) {
+    var d = S.lec.scenes[mk.idx] ? S.lec.scenes[mk.idx].dur : 0;
+    return '<div class="lw3-mark-row lw3-flag-row"><button type="button" class="lw3-mark-go" data-fl="' + i + '">🚩 Scene ' + (mk.idx + 1) + ' · ' + fmtT((mk.f || 0) * d) + ' — ' + esc(mk.t || '') + '</button><button type="button" class="lw3-mark-del" data-fl="' + i + '" aria-label="Flag hatao">✕</button></div>';
+  }).join('');
+  var gos = box.querySelectorAll('.lw3-mark-go'), dels = box.querySelectorAll('.lw3-mark-del');
+  for (var i2 = 0; i2 < gos.length; i2++) gos[i2].onclick = (function (k) { return function () { var mm = loadFlags(); if (mm[k]) seekTo(mm[k].idx, mm[k].f, true); }; })(i2);
+  for (var j2 = 0; j2 < dels.length; j2++) dels[j2].onclick = (function (k) { return function () { var mm = loadFlags(); mm.splice(k, 1); saveFlags(mm); renderFlags(); updateFlagBtn(); }; })(j2);
+}
+function buildNotesText() {
+  var out = ['📚 EduPulse Lecture Notes — The Living World (Class XI Biology, Ch. 1)', 'NCERT + Popular PDFs + Allen PYQ · ' + (S.lec ? S.lec.scenes.length : 12) + ' scenes', ''];
+  if (S.lec) S.lec.scenes.forEach(function (sc, i) {
+    out.push('▶ Scene ' + (i + 1) + ': ' + (sc.t || ''));
+    var pts = (sc.points && sc.points.length) ? sc.points : (sc.lines || []).map(function (l) { return String(l).replace(/<[^>]+>/g, '').replace(/\*\*/g, ''); });
+    pts.forEach(function (p2) { out.push('  • ' + String(p2).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').trim()); });
+    var qz = quizFor(i);
+    if (qz) out.push('  ❓ Quick-check: ' + qz.q + '  →  Sahi jawab: ' + 'ABCD'[qz.ans] + ') ' + qz.opts[qz.ans]);
+    out.push('');
+  });
+  var fl = loadFlags();
+  if (fl.length) {
+    out.push('🔁 REVISION QUEUE — ye confusing moments dobara dekho:');
+    fl.forEach(function (m) { var sc2 = S.lec && S.lec.scenes[m.idx]; out.push('  • Scene ' + (m.idx + 1) + ' @ ' + fmtT((m.f || 0) * (sc2 ? sc2.dur : 0)) + ' — ' + (m.t || '')); });
+    out.push('');
+  }
+  var mk = loadMarks();
+  if (mk.length) {
+    out.push('🔖 BOOKMARKS:');
+    mk.forEach(function (m) { var sc2 = S.lec && S.lec.scenes[m.idx]; out.push('  • Scene ' + (m.idx + 1) + ' @ ' + fmtT((m.f || 0) * (sc2 ? sc2.dur : 0)) + ' — ' + (m.t || '')); });
+    out.push('');
+  }
+  var rec = quizRecord(), ok = 0, kk;
+  for (kk in rec) if (rec[kk] && rec[kk].ok) ok++;
+  out.push('❓ Quick-check score: ' + ok + '/' + QUIZZES.length);
+  return out.join('\n');
+}
+function fallbackCopy(txt) {
+  try {
+    var ta = D.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    D.body.appendChild(ta); ta.select();
+    if (D.execCommand) D.execCommand('copy');
+    ta.remove();
+  } catch (e) {}
+}
+function copyAllNotes() {
+  var txt = buildNotesText(), done = function () { var st = $('lw3-status'); if (st) st.textContent = '📋 Poore notes copy ho gaye — kahin bhi paste kar do ✍️'; setExpression('happy'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+    else { fallbackCopy(txt); done(); }
+  } catch (e) { fallbackCopy(txt); done(); }
+}
+function downloadNotes() {
+  try {
+    if (!URL.createObjectURL) return;
+    var blob = new Blob([buildNotesText()], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = D.createElement('a'); a.href = url; a.download = 'living-world-lecture-notes.txt';
+    D.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    var st = $('lw3-status'); if (st) st.textContent = '⬇ Notes file download ho gayi!';
+  } catch (e) {}
+}
 function renderTranscript() {
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
   var sc = S.lec.scenes[S.idx]; if (!sc) return;
@@ -752,6 +913,8 @@ function onSceneEnded() {
   var sc = S.lec.scenes[S.idx];
   S.doneSet[S.idx] = 1; saveDone(); updateChapters(); updateTopProgress();
   if (S.loop) { buildScene(S.idx, true); return; }
+  var _qr = quizRecord();
+  if (quizFor(S.idx) && !(_qr[S.idx] && _qr[S.idx].done)) { showQuiz(S.idx, 'end'); return; }
   if (S.idx >= S.lec.scenes.length - 1) {
     pauseLecture(); setExpression('excited');
     var st = $('lw3-status'); if (st) st.textContent = '🏆 Lecture complete! Ab practice set lagao — NCERT line hi PYQ line hai.';
@@ -950,7 +1113,7 @@ function buildScene(i, autoplay) {
   var capT = $('lw3-notes-cap');
   if (capT) capT.textContent = sc.diagram ? sc.diagram.cap : 'Board ke saare points dhyaan se likho ✍️';
   var txl = $('lw3-transcript-list'); if (txl) txl.innerHTML = '<li class="lw3-tx-empty">🎧 Transcript load ho raha hai…</li>';
-  renderMarks();
+  renderMarks(); renderFlags(); updateFlagBtn();
   S.ab = { a: null, b: null, on: false }; updateAbBtn();
   var st = $('lw3-status');
   if (st) st.textContent = 'Scene ' + (i + 1) + ' — ' + sc.t;
@@ -1027,8 +1190,13 @@ function renderLectures() {
             '<tr><td><kbd>F</kbd></td><td>Fullscreen (landscape)</td></tr>' +
             '<tr><td><kbd>B</kbd></td><td>Is moment ko bookmark karo</td></tr>' +
             '<tr><td><kbd>?</kbd></td><td>Ye shortcuts help</td></tr>' +
+            '<tr><td><kbd>Q</kbd></td><td>Quick Check quiz (is scene ka)</td></tr>' +
+            '<tr><td><kbd>G</kbd></td><td>Confusing moment flag karo</td></tr>' +
+            '<tr><td><kbd>0</kbd>–<kbd>9</kbd></td><td>Scene ke % par seek</td></tr>' +
+            '<tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>A–B loop points set karo</td></tr>' +
             '</table><p class="lw3-help-note">📱 Touch: screen tap = play/pause · double-tap = fullscreen · timeline drag = scrub · J/L = ±10s</p></div></div>' +
             '<button type="button" class="lw3-nextcount" id="lw3-nextcount" hidden>⏭ Agla scene… <span id="lw3-nextcount-n">3</span> · ruko ✕</button>' +
+            '<div class="lw3-quiz" id="lw3-quiz" hidden></div>' +
             '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
             '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
             '<div class="lw3-controls">' +
@@ -1048,7 +1216,7 @@ function renderLectures() {
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
-          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
+          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-flagbtn" title="Confusing moment flag karo (G) — baad mein Revision queue se dobara dekho">🚩 Flag</button><button type="button" class="lw3-pill" id="lw3-quizbtn" title="Is scene ka Quick Check (Q)">❓ Quick Check</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen · B Bookmark · ? Shortcuts</p>' +
         '</main>' +
         '<aside class="lw3-side">' +
@@ -1056,7 +1224,7 @@ function renderLectures() {
           '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
             return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
           }).join('') + '</div>' +
-          '<div id="lw3-marks" class="lw3-marks"></div>' +
+          '<div id="lw3-marks" class="lw3-marks"></div><div id="lw3-flags" class="lw3-marks"></div>' +
           '<div class="lw3-notes" id="lw3-notes-panel" hidden>' +
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
@@ -1064,7 +1232,7 @@ function renderLectures() {
             '<div class="lw3-transcript"><div class="lw3-notes-h">🎧 Transcript — click karo, wahi moment chalega</div>' +
             '<input id="lw3-transcript-q" class="lw3-tx-q" type="text" placeholder="🔎 Transcript me khojo… (e.g. homeostasis)" aria-label="Transcript search">' +
             '<ul class="lw3-tx-list" id="lw3-transcript-list"><li class="lw3-tx-empty">🎧 Transcript load ho raha hai…</li></ul></div>' +
-            '<div class="lw3-glossary"><div class="lw3-notes-h">📖 Glossary — term par tap karo</div><div class="lw3-gloss-chips" id="lw3-glossary-chips"></div><div class="lw3-gloss-def" id="lw3-glossary-def" hidden></div></div>' +
+            '<div class="lw3-glossary"><div class="lw3-notes-h">📖 Glossary — term par tap karo</div><div class="lw3-gloss-chips" id="lw3-glossary-chips"></div><div class="lw3-gloss-def" id="lw3-glossary-def" hidden></div></div><div class="lw3-notes-btns"><button type="button" class="lw3-pill" id="lw3-copy-all">📋 Poore notes copy karo</button><button type="button" class="lw3-pill" id="lw3-dl-notes">⬇ .txt download</button></div>' +
             '<a class="lw3-pdfbtn lw3-notes-pdf" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Poora chapter notes (NCERT PDF)</a>' +
           '</div>' +
         '</aside>' +
@@ -1082,14 +1250,14 @@ function renderLectures() {
       if (_rst) _rst.textContent = '↩ Pichli position se resume — Scene ' + (_rp.idx + 1) + ' · ' + fmtT(_rp.f * S.lec.scenes[_rp.idx].dur) + ' · Play dabao!';
     }
   } catch (e) {}
-  renderMarks();
+  renderMarks(); renderFlags(); updateFlagBtn();
   updateTopProgress();
   var st = $('main-container'); if (st) st.scrollTop = 0;
 }
 function wireControls() {
   var play = $('lw3-play'), prev = $('lw3-prev'), next = $('lw3-next'), replay = $('lw3-replay'),
     speed = $('lw3-speed'), autoB = $('lw3-auto'), capB = $('lw3-cap'), fsB = $('lw3-fs'),
-    big = $('lw3-bigplay'), copyB = $('lw3-copy'), markB = $('lw3-mark'), loopB = $('lw3-loop'), theatreB = $('lw3-theatre'), capSizeB = $('lw3-capsize'), helpB = $('lw3-helpbtn'), abB = $('lw3-abloop');
+    big = $('lw3-bigplay'), copyB = $('lw3-copy'), markB = $('lw3-mark'), loopB = $('lw3-loop'), theatreB = $('lw3-theatre'), capSizeB = $('lw3-capsize'), helpB = $('lw3-helpbtn'), abB = $('lw3-abloop'), flagB = $('lw3-flagbtn'), quizB = $('lw3-quizbtn'), copyAllB = $('lw3-copy-all'), dlNotesB = $('lw3-dl-notes');
   var togglePlay = function () { if (S.playing && !S.gatePaused) pauseLecture(); else playLecture(); };
   if (play) play.onclick = togglePlay;
   if (big) big.onclick = function () { playLecture(); };
@@ -1128,6 +1296,11 @@ function wireControls() {
     theatreB.classList.toggle('on', on); theatreB.setAttribute('aria-pressed', on);
   };
   if (abB) abB.onclick = function () { if (S.ab && S.ab.on) clearAb(); else setAbPoint(); };
+  if (flagB) flagB.onclick = function () { toggleFlag(); };
+  if (quizB) quizB.onclick = function () { showQuiz(S.idx, 'manual'); };
+  if (copyAllB) copyAllB.onclick = function () { copyAllNotes(); };
+  if (dlNotesB) dlNotesB.onclick = function () { downloadNotes(); };
+  updateFlagBtn();
   updateAbBtn();
   var nc = $('lw3-nextcount');
   if (nc) nc.onclick = function (ev) { ev.stopPropagation(); clearNextCount(); pauseLecture(); };
@@ -1190,7 +1363,7 @@ function wireControls() {
     screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
     screenEl.addEventListener('click', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz')) return;
       if (S.scrubbing) return;
       if (S._swipeAt && Date.now() - S._swipeAt < 350) return;
       flashPlayIcon();
@@ -1198,7 +1371,7 @@ function wireControls() {
     });
     screenEl.addEventListener('dblclick', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help, .lw3-quiz')) return;
       var r = screenEl.getBoundingClientRect();
       var fx = r.width ? (ev.clientX - r.left) / r.width : 0.5;
       if (fx < 0.35) { seekBy(-10); flashText('−10s'); }
@@ -1208,7 +1381,7 @@ function wireControls() {
     var swX = null, swY = null, swT = 0;
     screenEl.addEventListener('pointerdown', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-help')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-help, .lw3-quiz')) return;
       swX = ev.clientX; swY = ev.clientY; swT = Date.now();
     });
     screenEl.addEventListener('pointerup', function (ev) {
@@ -1325,6 +1498,8 @@ D.addEventListener('keydown', function (e) {
   else if (k === 'r' || k === 'R') { buildScene(S.idx, true); }
   else if (k === 'c' || k === 'C') { toggleCaptions(); }
   else if (k === 'b' || k === 'B') { addBookmark(); }
+  else if (k === 'q' || k === 'Q') { showQuiz(S.idx, 'manual'); }
+  else if (k === 'g' || k === 'G') { toggleFlag(); }
   else if (k === '?') { if (W._lw3ToggleHelp) W._lw3ToggleHelp(); }
   else if (k >= '0' && k <= '9') { seekTo(S.idx, (k.charCodeAt(0) - 48) / 10); }
   else if (k === '[' || k === ']') { setAbPoint(); }
