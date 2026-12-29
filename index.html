@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-29.p103-pkvideo";</script>
+<script>window.EP_BUILD="2026-12-29.p104-pptframe";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -35852,6 +35852,42 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 #lw3-pkvideo[hidden]{display:none!important}
 .lw3-screen.lw3-videomode .lw3-facewrap{display:none!important}
 .lw3-screen.lw3-videomode .lw3-diagram{display:none!important}
+
+/* ===== v49 (p104): PPT-frame slide on whiteboard stage — blue title bar, bullets left, framed SVG diagram right, slide footer (PK cfg.pptframe) ===== */
+.lw3-screen.lw3-pptframe{background:#22354e!important}
+.lw3-screen.lw3-pptframe .lw3-board{background:#fffef9!important;background-image:none!important;border:1px solid #cfdce9;border-radius:16px;box-shadow:0 26px 60px -18px rgba(2,12,27,.55);overflow:hidden!important;padding:0!important;font-family:system-ui,'Segoe UI',Roboto,sans-serif;color:#243447}
+@media(min-width:1025px){.lw3-screen.lw3-pptframe .lw3-board{inset:18px}}
+@media(max-width:1024px){.lw3-screen.lw3-pptframe .lw3-board{margin:12px}}
+@media(max-width:640px){.lw3-screen.lw3-pptframe .lw3-board{inset:10px;margin:0}}
+.lw3-screen.lw3-pptframe .lw3-slidehead{display:flex!important;align-items:center;justify-content:space-between;gap:16px;flex:none;background:#1d4e89;color:#fff;padding:14px 24px;margin:0!important;max-width:none!important}
+.lw3-screen.lw3-pptframe .lw3-slidehead:after{display:none!important}
+.lw3-screen.lw3-pptframe .lw3-slidehead-t{font:700 clamp(17px,2vw,25px)/1.25 system-ui,'Segoe UI',sans-serif;letter-spacing:.2px}
+.lw3-screen.lw3-pptframe .lw3-slidehead-n{font:700 12.5px system-ui,sans-serif;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;white-space:nowrap;letter-spacing:.08em}
+.lw3-screen.lw3-pptframe .lw3-slidebody{display:flex;flex:1 1 auto;min-height:0;background-color:#fffef9;background-image:linear-gradient(rgba(20,60,120,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,60,120,.05) 1px,transparent 1px);background-size:26px 26px}
+.lw3-screen.lw3-pptframe #lw3-lines{flex:1.55 1 0;min-width:0;max-width:none!important;margin:0;padding:20px 12px 20px 28px}
+.lw3-screen.lw3-pptframe .lw3-line{position:relative;font-family:system-ui,'Segoe UI',sans-serif;font-size:clamp(15.5px,1.65vw,21px);line-height:1.5;color:#243447;padding:8px 12px 8px 32px;margin:6px 0;border-radius:8px}
+.lw3-screen.lw3-pptframe .lw3-line:before{content:'▸';position:absolute;left:11px;top:8px;color:#1d4e89;font-weight:800}
+.lw3-screen.lw3-pptframe .lw3-line.lw3-active{background:rgba(250,204,21,.28);box-shadow:inset 3px 0 0 #1d4e89}
+.lw3-screen.lw3-pptframe .lw3-line.lw3-dim{opacity:.45}
+.lw3-screen.lw3-pptframe .lw3-diapanel{display:none;flex:1 1 0;min-width:0;min-height:0;flex-direction:column;gap:14px;padding:18px 24px 18px 8px;overflow-y:auto;scrollbar-width:thin}
+.lw3-screen.lw3-pptframe .lw3-diapanel.lw3-diapanel-on{display:flex}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;max-width:100%!important;flex:1 1 0;min-height:120px;margin:0!important;display:flex;align-items:center;justify-content:center;border:2px solid #dbe4f0;border-radius:12px;background:#fff;padding:12px;overflow:hidden}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram[hidden]{display:none!important}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram>*{flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram svg{width:100%;height:100%;max-width:100%;max-height:100%}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram .lw3-realfig{display:flex;flex-direction:column}
+.lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram .lw3-realfig img{flex:1 1 auto;min-height:0;height:auto!important}
+.lw3-screen.lw3-pptframe .lw3-board-foot{flex:none;background:#f4f7fb;border-top:1px solid #dbe4f0;color:#5b6b82;font:600 11.5px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:9px 24px;margin:0!important}
+@media(max-width:1024px){.lw3-screen.lw3-pptframe .lw3-slidebody{max-height:64dvh}}
+@media(max-width:760px){
+  .lw3-screen.lw3-pptframe .lw3-slidebody{flex-direction:column;max-height:none}
+  .lw3-screen.lw3-pptframe #lw3-lines{flex:none;max-height:44dvh;padding:14px 14px 10px 20px}
+  .lw3-screen.lw3-pptframe .lw3-diapanel{flex:none;width:100%;max-height:40dvh;padding:10px 14px 14px}
+  .lw3-screen.lw3-pptframe .lw3-diapanel .lw3-diagram{min-height:180px;flex:none;height:100%}
+  .lw3-screen.lw3-pptframe .lw3-slidehead{padding:11px 16px}
+  .lw3-screen.lw3-pptframe .lw3-board-foot{padding:8px 16px}
+}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -38209,6 +38245,7 @@ function applyFraction(f) {
       }
     }
   }
+  var _dp = $('lw3-diapanel'); if (_dp) _dp.classList.toggle('lw3-diapanel-on', anyShow);
   var _fwP = $('lw3-facewrap'); if (_fwP) _fwP.classList.toggle('pointing', anyShow);
   var scrSpot = $('lw3-screen'); if (scrSpot) scrSpot.classList.toggle('lw3-spot', spotD2);
   lw3ScrollBoardToCurrent(false);
@@ -38542,11 +38579,23 @@ function buildScene(i, autoplay) {
   var board = $('lw3-board'); if (!board) return;
   var _lineParts = sc.lines.map(function (l) { return '<div class="lw3-line lw3-hide">' + lineWordsHtml(l) + '</div>'; });
   var _i2 = sc.diagram2 ? lw3DiaSlotIdx(sc, sc.diagram2.at) : -1;
-  if (sc.diagram2) _lineParts.splice(_i2, 0, '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>');
-  if (sc.diagram) { var _i1 = lw3DiaSlotIdx(sc, sc.diagram.at); if (_i2 >= 0 && _i2 <= _i1) _i1++; _lineParts.splice(_i1, 0, '<div class="lw3-diagram" id="lw3-diagram" hidden></div>'); }
-  board.innerHTML = '<div class="lw3-title">' + esc(sc.t) + '</div>' +
-    '<div id="lw3-lines">' + _lineParts.join('') + '</div>' +
-    '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  if (!LW3_PPTFR) {
+    if (sc.diagram2) _lineParts.splice(_i2, 0, '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>');
+    if (sc.diagram) { var _i1 = lw3DiaSlotIdx(sc, sc.diagram.at); if (_i2 >= 0 && _i2 <= _i1) _i1++; _lineParts.splice(_i1, 0, '<div class="lw3-diagram" id="lw3-diagram" hidden></div>'); }
+  }
+  if (LW3_PPTFR) {
+    board.innerHTML = '<div class="lw3-title lw3-slidehead"><span class="lw3-slidehead-t">' + esc(sc.t) + '</span><span class="lw3-slidehead-n">' + pad2(i + 1) + ' / ' + pad2(S.lec.scenes.length) + '</span></div>' +
+      '<div class="lw3-slidebody"><div id="lw3-lines">' + _lineParts.join('') + '</div>' +
+      '<div class="lw3-diapanel" id="lw3-diapanel">' +
+      (sc.diagram ? '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' : '') +
+      (sc.diagram2 ? '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>' : '') +
+      '</div></div>' +
+      '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  } else {
+    board.innerHTML = '<div class="lw3-title">' + esc(sc.t) + '</div>' +
+      '<div id="lw3-lines">' + _lineParts.join('') + '</div>' +
+      '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  }
   S._scrollKey = -1; S._holdScroll = false; S._userScrollT = 0;
   lw3WireBoardScroll();
   /* word map with cue timings */
@@ -38572,6 +38621,7 @@ function buildScene(i, autoplay) {
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
   if (scrEl) scrEl.classList.toggle('lw3-white', !!LW3_WB);
+  if (scrEl) scrEl.classList.toggle('lw3-pptframe', !!LW3_PPTFR);
   var pollSlot = $('lw3-poll-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollHtml(sc) : '';
   if (sc.poll) wirePoll();
@@ -39852,12 +39902,13 @@ var NEXTLINK_PK = {"1": "Algae ki reproduction yahan — Bryophyta mein paani ki
 var PRIO_PK = {"0": 2, "1": 2, "2": 3, "3": 2, "4": 2, "5": 3, "6": 3, "7": 2, "8": 3, "9": 3, "10": 3, "11": 3};
 var TRAPS_PK = ["❌ Trap: Cyanobacteria (blue-green algae) ab Plantae/algae nahi mane jate — Whittaker ke baad woh Monera mein gaye!", "❌ Trap: Isogamous matlab gametes same size — Spirogyra non-motile, Ulothrix motile. Uljhan mat karo!", "❌ Trap: Agar red algae se (Gelidium, Gracilaria); algin brown se, carrageen red se — teeno mix mat karna!", "❌ Trap: Green algae ki wall = cellulose + pectose. Algin sirf brown algae ki bahari coating hai!", "❌ Trap: Brown algae ka stored food starch nahi — laminarin/mannitol. Table 3.1 NEET favourite hai!", "❌ Trap: Red algae mein flagella bilkul absent hain — chahe gamete ho ya spore!", "❌ Trap: Bryophyte ka sporophyte free-living NAHI hai — gametophyte par dependent hai. Ye pteridophytes se ulta hai!", "❌ Trap: Protonema haploid hai (spore se banta hai) — leafy gametophyte bhi haploid. 2n sirf sporophyte cells hain!", "❌ Trap: Pteridophyte gametophyte (prothallus) ko bhi paani chahiye fertilisation ke liye — isiliye spread limited hai!", "❌ Trap: Heterosporous pteridophytes sirf Selaginella aur Salvinia hain — ferns zyadatar homosporous!", "❌ Trap: Gymnosperm endosperm fertilisation SE PEHLE banta hai — haploid female gametophyte hi hai. Angiosperm jaisa triploid nahi!", "❌ Trap: Angiosperms mein archegonia NAHI hote — archegonia sirf bryophytes, pteridophytes aur gymnosperms mein!"];
 var BANK_KW_PK = [["artificial", "natural classification", "phylogenetic", "linnaeus", "bentham"], ["algae are", "thalloid", "isogamous", "anisogamous", "oogamous", "zoospores"], ["economic importance", "agar", "algin", "carrageen", "chlorella", "hydrocolloids"], ["chlorophyceae", "pyrenoids", "green algae", "chlorophyll"], ["phaeophyceae", "fucoxanthin", "laminarin", "mannitol", "kelp", "holdfast"], ["rhodophyceae", "phycoerythrin", "floridean", "red algae"], ["bryophytes", "amphibians", "archegonium", "antheridium", "gametophyte"], ["mosses", "protonema", "sphagnum", "peat", "funaria"], ["pteridophytes", "prothallus", "sporophyll", "microphylls", "macrophylls"], ["heterosporous", "homosporous", "selaginella", "salvinia", "seed habit"], ["gymnosperms", "naked", "coralloid", "mycorrhiza", "sequoia", "cones"], ["angiosperms", "wolffia", "eucalyptus", "dicotyledons", "monocotyledons", "haplontic", "diplontic"]];
-var PK4 = { lec: LECTURE_PK, dur: DUR_PK, quizzes: QUIZZES_PK, meta: QUIZ_META_PK, hooks: HOOKS_PK, predicts: PREDICTS_PK, nextlink: NEXTLINK_PK, prio: PRIO_PK, traps: TRAPS_PK, bankKw: BANK_KW_PK, bankFiles: { ex1: 'data/biology-plant-kingdom-ex1.json' }, lsp: 'ep_pk_', ap: 'plant-kingdom-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo103.pdf', progChapter: 'Plant Kingdom', wb: 1, vseg: 1 };
+var PK4 = { lec: LECTURE_PK, dur: DUR_PK, quizzes: QUIZZES_PK, meta: QUIZ_META_PK, hooks: HOOKS_PK, predicts: PREDICTS_PK, nextlink: NEXTLINK_PK, prio: PRIO_PK, traps: TRAPS_PK, bankKw: BANK_KW_PK, bankFiles: { ex1: 'data/biology-plant-kingdom-ex1.json' }, lsp: 'ep_pk_', ap: 'plant-kingdom-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo103.pdf', progChapter: 'Plant Kingdom', wb: 1, pptframe: 1 };
 var BC4 = { lec: LECTURE_BC, dur: DUR_BC, quizzes: QUIZZES_BC, meta: QUIZ_META_BC, hooks: HOOKS_BC, predicts: PREDICTS_BC, nextlink: NEXTLINK_BC, prio: PRIO_BC, traps: TRAPS_BC, bankKw: BANK_KW_BC, bankFiles: { ex1: 'data/biology-biological-classification-ex1.json' }, lsp: 'ep_bc_', ap: 'biological-classification-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo102.pdf', progChapter: 'Biological Classification' };
 
 var LW4 = { lec: LECTURE, dur: DUR4, quizzes: QUIZZES, meta: QUIZ_META, hooks: HOOKS, predicts: PREDICTS, nextlink: NEXTLINK, prio: PRIO, traps: TRAPS, bankKw: BANK_KW, bankFiles: BANK_FILES, lsp: 'ep_lw4_', ap: 'living-world-v4', notes: LW_NOTES_URL, progChapter: 'Diversity in the Living World' };
 var LW3_WB = false;
 var LW3_VSEG = false;
+var LW3_PPTFR = false;
 function loadCfg(cfg) {
   if (!cfg) cfg = LW4;
   LECTURE = cfg.lec; DUR4 = cfg.dur; QUIZZES = cfg.quizzes; QUIZ_META = cfg.meta;
@@ -39868,6 +39919,7 @@ function loadCfg(cfg) {
   LW_NOTES_URL = cfg.notes;
   LW3_WB = !!cfg.wb;
   LW3_VSEG = !!cfg.vseg;
+  LW3_PPTFR = !!cfg.pptframe;
   try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
   try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
   try { var _sp2 = parseFloat(localStorage.getItem(LSP + 'speed_v1')); S.speed = (_sp2 >= 0.5 && _sp2 <= 2) ? _sp2 : 1; } catch (e) {}

@@ -1810,6 +1810,7 @@ function applyFraction(f) {
       }
     }
   }
+  var _dp = $('lw3-diapanel'); if (_dp) _dp.classList.toggle('lw3-diapanel-on', anyShow);
   var _fwP = $('lw3-facewrap'); if (_fwP) _fwP.classList.toggle('pointing', anyShow);
   var scrSpot = $('lw3-screen'); if (scrSpot) scrSpot.classList.toggle('lw3-spot', spotD2);
   lw3ScrollBoardToCurrent(false);
@@ -2143,11 +2144,23 @@ function buildScene(i, autoplay) {
   var board = $('lw3-board'); if (!board) return;
   var _lineParts = sc.lines.map(function (l) { return '<div class="lw3-line lw3-hide">' + lineWordsHtml(l) + '</div>'; });
   var _i2 = sc.diagram2 ? lw3DiaSlotIdx(sc, sc.diagram2.at) : -1;
-  if (sc.diagram2) _lineParts.splice(_i2, 0, '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>');
-  if (sc.diagram) { var _i1 = lw3DiaSlotIdx(sc, sc.diagram.at); if (_i2 >= 0 && _i2 <= _i1) _i1++; _lineParts.splice(_i1, 0, '<div class="lw3-diagram" id="lw3-diagram" hidden></div>'); }
-  board.innerHTML = '<div class="lw3-title">' + esc(sc.t) + '</div>' +
-    '<div id="lw3-lines">' + _lineParts.join('') + '</div>' +
-    '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  if (!LW3_PPTFR) {
+    if (sc.diagram2) _lineParts.splice(_i2, 0, '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>');
+    if (sc.diagram) { var _i1 = lw3DiaSlotIdx(sc, sc.diagram.at); if (_i2 >= 0 && _i2 <= _i1) _i1++; _lineParts.splice(_i1, 0, '<div class="lw3-diagram" id="lw3-diagram" hidden></div>'); }
+  }
+  if (LW3_PPTFR) {
+    board.innerHTML = '<div class="lw3-title lw3-slidehead"><span class="lw3-slidehead-t">' + esc(sc.t) + '</span><span class="lw3-slidehead-n">' + pad2(i + 1) + ' / ' + pad2(S.lec.scenes.length) + '</span></div>' +
+      '<div class="lw3-slidebody"><div id="lw3-lines">' + _lineParts.join('') + '</div>' +
+      '<div class="lw3-diapanel" id="lw3-diapanel">' +
+      (sc.diagram ? '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' : '') +
+      (sc.diagram2 ? '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>' : '') +
+      '</div></div>' +
+      '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  } else {
+    board.innerHTML = '<div class="lw3-title">' + esc(sc.t) + '</div>' +
+      '<div id="lw3-lines">' + _lineParts.join('') + '</div>' +
+      '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  }
   S._scrollKey = -1; S._holdScroll = false; S._userScrollT = 0;
   lw3WireBoardScroll();
   /* word map with cue timings */
@@ -2173,6 +2186,7 @@ function buildScene(i, autoplay) {
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
   if (scrEl) scrEl.classList.toggle('lw3-white', !!LW3_WB);
+  if (scrEl) scrEl.classList.toggle('lw3-pptframe', !!LW3_PPTFR);
   var pollSlot = $('lw3-poll-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollHtml(sc) : '';
   if (sc.poll) wirePoll();
@@ -3453,12 +3467,13 @@ var NEXTLINK_PK = {"1": "Algae ki reproduction yahan — Bryophyta mein paani ki
 var PRIO_PK = {"0": 2, "1": 2, "2": 3, "3": 2, "4": 2, "5": 3, "6": 3, "7": 2, "8": 3, "9": 3, "10": 3, "11": 3};
 var TRAPS_PK = ["❌ Trap: Cyanobacteria (blue-green algae) ab Plantae/algae nahi mane jate — Whittaker ke baad woh Monera mein gaye!", "❌ Trap: Isogamous matlab gametes same size — Spirogyra non-motile, Ulothrix motile. Uljhan mat karo!", "❌ Trap: Agar red algae se (Gelidium, Gracilaria); algin brown se, carrageen red se — teeno mix mat karna!", "❌ Trap: Green algae ki wall = cellulose + pectose. Algin sirf brown algae ki bahari coating hai!", "❌ Trap: Brown algae ka stored food starch nahi — laminarin/mannitol. Table 3.1 NEET favourite hai!", "❌ Trap: Red algae mein flagella bilkul absent hain — chahe gamete ho ya spore!", "❌ Trap: Bryophyte ka sporophyte free-living NAHI hai — gametophyte par dependent hai. Ye pteridophytes se ulta hai!", "❌ Trap: Protonema haploid hai (spore se banta hai) — leafy gametophyte bhi haploid. 2n sirf sporophyte cells hain!", "❌ Trap: Pteridophyte gametophyte (prothallus) ko bhi paani chahiye fertilisation ke liye — isiliye spread limited hai!", "❌ Trap: Heterosporous pteridophytes sirf Selaginella aur Salvinia hain — ferns zyadatar homosporous!", "❌ Trap: Gymnosperm endosperm fertilisation SE PEHLE banta hai — haploid female gametophyte hi hai. Angiosperm jaisa triploid nahi!", "❌ Trap: Angiosperms mein archegonia NAHI hote — archegonia sirf bryophytes, pteridophytes aur gymnosperms mein!"];
 var BANK_KW_PK = [["artificial", "natural classification", "phylogenetic", "linnaeus", "bentham"], ["algae are", "thalloid", "isogamous", "anisogamous", "oogamous", "zoospores"], ["economic importance", "agar", "algin", "carrageen", "chlorella", "hydrocolloids"], ["chlorophyceae", "pyrenoids", "green algae", "chlorophyll"], ["phaeophyceae", "fucoxanthin", "laminarin", "mannitol", "kelp", "holdfast"], ["rhodophyceae", "phycoerythrin", "floridean", "red algae"], ["bryophytes", "amphibians", "archegonium", "antheridium", "gametophyte"], ["mosses", "protonema", "sphagnum", "peat", "funaria"], ["pteridophytes", "prothallus", "sporophyll", "microphylls", "macrophylls"], ["heterosporous", "homosporous", "selaginella", "salvinia", "seed habit"], ["gymnosperms", "naked", "coralloid", "mycorrhiza", "sequoia", "cones"], ["angiosperms", "wolffia", "eucalyptus", "dicotyledons", "monocotyledons", "haplontic", "diplontic"]];
-var PK4 = { lec: LECTURE_PK, dur: DUR_PK, quizzes: QUIZZES_PK, meta: QUIZ_META_PK, hooks: HOOKS_PK, predicts: PREDICTS_PK, nextlink: NEXTLINK_PK, prio: PRIO_PK, traps: TRAPS_PK, bankKw: BANK_KW_PK, bankFiles: { ex1: 'data/biology-plant-kingdom-ex1.json' }, lsp: 'ep_pk_', ap: 'plant-kingdom-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo103.pdf', progChapter: 'Plant Kingdom', wb: 1, vseg: 1 };
+var PK4 = { lec: LECTURE_PK, dur: DUR_PK, quizzes: QUIZZES_PK, meta: QUIZ_META_PK, hooks: HOOKS_PK, predicts: PREDICTS_PK, nextlink: NEXTLINK_PK, prio: PRIO_PK, traps: TRAPS_PK, bankKw: BANK_KW_PK, bankFiles: { ex1: 'data/biology-plant-kingdom-ex1.json' }, lsp: 'ep_pk_', ap: 'plant-kingdom-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo103.pdf', progChapter: 'Plant Kingdom', wb: 1, pptframe: 1 };
 var BC4 = { lec: LECTURE_BC, dur: DUR_BC, quizzes: QUIZZES_BC, meta: QUIZ_META_BC, hooks: HOOKS_BC, predicts: PREDICTS_BC, nextlink: NEXTLINK_BC, prio: PRIO_BC, traps: TRAPS_BC, bankKw: BANK_KW_BC, bankFiles: { ex1: 'data/biology-biological-classification-ex1.json' }, lsp: 'ep_bc_', ap: 'biological-classification-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo102.pdf', progChapter: 'Biological Classification' };
 
 var LW4 = { lec: LECTURE, dur: DUR4, quizzes: QUIZZES, meta: QUIZ_META, hooks: HOOKS, predicts: PREDICTS, nextlink: NEXTLINK, prio: PRIO, traps: TRAPS, bankKw: BANK_KW, bankFiles: BANK_FILES, lsp: 'ep_lw4_', ap: 'living-world-v4', notes: LW_NOTES_URL, progChapter: 'Diversity in the Living World' };
 var LW3_WB = false;
 var LW3_VSEG = false;
+var LW3_PPTFR = false;
 function loadCfg(cfg) {
   if (!cfg) cfg = LW4;
   LECTURE = cfg.lec; DUR4 = cfg.dur; QUIZZES = cfg.quizzes; QUIZ_META = cfg.meta;
@@ -3469,6 +3484,7 @@ function loadCfg(cfg) {
   LW_NOTES_URL = cfg.notes;
   LW3_WB = !!cfg.wb;
   LW3_VSEG = !!cfg.vseg;
+  LW3_PPTFR = !!cfg.pptframe;
   try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
   try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
   try { var _sp2 = parseFloat(localStorage.getItem(LSP + 'speed_v1')); S.speed = (_sp2 >= 0.5 && _sp2 <= 2) ? _sp2 : 1; } catch (e) {}
