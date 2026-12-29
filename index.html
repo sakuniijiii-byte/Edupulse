@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p67-page";</script>
+<script>window.EP_BUILD="2026-12-28.p68-hub";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -29284,6 +29284,55 @@ html.lw3-fson{overflow:hidden}
 .dark .lw3-tx-line.on,.dark .lw3-tx-line.act{background:#0b2f2a;color:#5eead4}
 .dark .lw3-gloss-def{color:#cbd5e1}
 .dark .lw3-tx-q{background:#1e293b;border-color:#334155;color:#e2e8f0}
+
+/* ===== p68 lectures hub tab (v24) ===== */
+.lw3-hub-head{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.lw3-hub-headtx h1{margin:2px 0 0;font-size:clamp(28px,4.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#111827}
+.lw3-hub-headtx p{margin:7px 0 0;font-size:14px;font-weight:600;color:#8a94a6;max-width:560px}
+.lw3-hub-feat{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid #e7e9ee;border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(15,23,42,.35)}
+@media (min-width:820px){.lw3-hub-feat{grid-template-columns:320px 1fr}}
+.lw3-hub-cover{background:linear-gradient(150deg,#0b2e27,#115e59 58%,#0d9488);color:#e6fff9;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:150px}
+.lw3-hub-cover-ico{font-size:42px;line-height:1;margin-bottom:6px}
+.lw3-hub-cover b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.lw3-hub-cover small{color:#99f6e4;font-size:12.5px;font-weight:600}
+.lw3-hub-cover-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lw3-hub-cover-chips i{font-style:normal;font:700 11px system-ui;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px}
+.lw3-hub-body{padding:24px 26px}
+.lw3-hub-kicker{font:800 11px system-ui;letter-spacing:.1em;color:#0d9488}
+.lw3-hub-body h2{margin:6px 0 0;font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.02em;color:#111827}
+.lw3-hub-desc{margin:9px 0 0;font-size:14px;font-weight:500;line-height:1.65;color:#64748b;max-width:560px}
+.lw3-hub-prog{margin-top:16px}
+.lw3-hub-prog small{display:block;margin-top:7px;font-size:12.5px;font-weight:600;color:#64748b}
+.lw3-hub-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.lw3-hub-go{font:800 14px system-ui;color:#fff;background:linear-gradient(135deg,#0d9488,#059669);border:none;border-radius:999px;padding:12px 22px;cursor:pointer;box-shadow:0 10px 22px -10px rgba(13,148,136,.8)}
+.lw3-hub-go:hover{filter:brightness(1.08)}
+.lw3-hub-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media (min-width:760px){.lw3-hub-stats{grid-template-columns:repeat(4,1fr)}}
+.lw3-hub-stat{background:#fff;border:1px solid #e7e9ee;border-radius:18px;padding:16px 18px}
+.lw3-hub-stat b{display:block;font-size:19px;font-weight:800;color:#111827}
+.lw3-hub-stat small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#98a2b3}
+.lw3-hub-soon{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media (min-width:680px){.lw3-hub-soon{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.lw3-hub-soon{grid-template-columns:repeat(3,1fr)}}
+.lw3-hub-sooncard{background:#fff;border:1px solid #e7e9ee;border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lw3-hub-soon-ico{font-size:24px;line-height:1;margin-bottom:4px}
+.lw3-hub-sooncard b{font-size:15px;font-weight:800;color:#1c2430}
+.lw3-hub-sooncard small{font-size:12px;font-weight:600;color:#98a2b3}
+.lw3-hub-soon-tag{font:800 10.5px system-ui;letter-spacing:.04em;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 9px;margin:8px 0 10px}
+/* dark mode */
+.dark .lw3-hub-headtx h1{color:#f1f5f9}
+.dark .lw3-hub-headtx p{color:#94a3b8}
+.dark .lw3-hub-feat{background:#0f172a;border-color:#1e293b}
+.dark .lw3-hub-body h2{color:#f1f5f9}
+.dark .lw3-hub-desc{color:#94a3b8}
+.dark .lw3-hub-prog small{color:#94a3b8}
+.dark .lw3-hub-stat{background:#0f172a;border-color:#1e293b}
+.dark .lw3-hub-stat b{color:#f1f5f9}
+.dark .lw3-hub-stat small{color:#94a3b8}
+.dark .lw3-hub-sooncard{background:#0f172a;border-color:#1e293b}
+.dark .lw3-hub-sooncard b{color:#e2e8f0}
+.dark .lw3-hub-sooncard small{color:#94a3b8}
+.dark .lw3-hub-soon-tag{background:#0b2f2a;border-color:#115e59;color:#5eead4}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -31322,9 +31371,68 @@ function lectureCardHtml() {
     }
   } catch (e) {}
 })();
-window.openLectures = function () { if (typeof window.switchTab === 'function') window.switchTab('lectures'); };
+var _lwCoreSwitch = null; try { _lwCoreSwitch = window.switchTab; } catch (e) {}
+window.openLectures = function () {
+  try { if (_lwCoreSwitch && _lwCoreSwitch !== window.switchTab) _lwCoreSwitch('lectures'); else if (typeof window.switchTab === 'function') window.switchTab('lectures'); } catch (e) {}
+  try { renderLectures(); } catch (e) {}
+};
+window.openLectureHub = function () { if (typeof window.switchTab === 'function') window.switchTab('lectures'); };
 window.epGoDashboard = function () { try { stopLecture(); } catch (e) {} if (typeof window.switchTab === 'function') window.switchTab('dashboard'); };
 syncDashBadge();
+
+/* ---------------- p68: lectures hub tab page ---------------- */
+function hubStats() {
+  var xp = 0, lvl = '', badGot = 0, badTot = 6;
+  try { xp = computeXP(); lvl = xpLevel(xp).name; } catch (e) {}
+  try { var _pl = S.lec; S.lec = LECTURE; var bb = computeBadges(lw4Streak()); badTot = bb.length; badGot = bb.filter(function (b) { return b.got; }).length; S.lec = _pl; } catch (e) {}
+  return { xp: xp, lvl: lvl, badGot: badGot, badTot: badTot };
+}
+function renderLectureHub() {
+  try { stopLecture(); } catch (e) {}
+  var main = $('main-container'); if (!main) return;
+  var done = lw4DoneCount(), pct = Math.round(done / 12 * 100);
+  var pos = null; try { pos = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); } catch (e) {}
+  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
+  var streak = lw4Streak(), st = hubStats();
+  var cta = done >= 12 ? '▶ Dobara dekho' : (done > 0 || (pos && pos.idx > 0)) ? '▶ Wahi se chalao' : '▶ Lecture shuru karo';
+  var resumeLine = done >= 12 ? 'Poora lecture complete 🏆 — revision ke liye dobara chalao' : (pos && (done > 0 || pos.idx > 0) ? 'Scene ' + (pos.idx + 1) + ' par ruke the · ' + done + '/12 scenes done' : 'Abhi shuru nahi kiya — pehla scene sirf ~1.5 minute ka hai');
+  var soon = ['Animal Kingdom', 'Cell: The Unit of Life', 'Biomolecules', 'Cell Cycle and Cell Division', 'Photosynthesis in Plants', 'Human Reproduction'];
+  main.innerHTML =
+    '<div class="lw3-wrap" id="lw3-hub">' +
+      '<div class="lw3-hub-head">' +
+        '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
+        '<div class="lw3-hub-headtx"><h1>Lectures</h1><p>Marker Sir ke saath NCERT concepts — board, diagrams, quizzes aur PYQ polls</p></div>' +
+      '</div>' +
+      '<section class="lw3-hub-feat">' +
+        '<div class="lw3-hub-cover"><span class="lw3-hub-cover-ico">🎬</span><b>The Living World</b><small>Class XI Biology · Chapter 1</small><span class="lw3-hub-cover-chips"><i>12 scenes</i><i>~15 min</i><i>Hinglish</i></span></div>' +
+        '<div class="lw3-hub-body">' +
+          '<div class="lw3-hub-kicker">FEATURED LECTURE</div>' +
+          '<h2>Diversity in the Living World</h2>' +
+          '<p class="lw3-hub-desc">Species ginati se binomial naam tak — poora chapter board par, saath mein Allen practice, rapid-fire blitz aur exam-eve revision.</p>' +
+          '<div class="lw3-hub-prog"><span class="lw3-pl-bar"><i style="width:' + pct + '%"></i></span><small>' + esc(resumeLine) + '</small></div>' +
+          '<div class="lw3-hub-btns">' +
+            '<button type="button" class="lw3-hub-go" onclick="window.openLectures&&openLectures()">' + cta + '</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')">⚡ Practice</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0">📖 NCERT Reader</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="lw3-hub-stats">' +
+        '<div class="lw3-hub-stat"><b>🔥 ' + streak + ' din</b><small>Study streak</small></div>' +
+        '<div class="lw3-hub-stat"><b>⭐ ' + st.xp + ' XP</b><small>' + esc(st.lvl) + '</small></div>' +
+        '<div class="lw3-hub-stat"><b>🎯 ' + quizOk + '/12</b><small>Scene quizzes sahi</small></div>' +
+        '<div class="lw3-hub-stat"><b>🏅 ' + st.badGot + '/' + st.badTot + '</b><small>Badges earned</small></div>' +
+      '</section>' +
+      '<div class="lw3-sec-h">Aur lectures jald aa rahe hain</div>' +
+      '<section class="lw3-hub-soon">' +
+        soon.map(function (ch) {
+          return '<div class="lw3-hub-sooncard"><span class="lw3-hub-soon-ico">🎬</span><b>' + esc(ch) + '</b><small>Class XI Biology</small><span class="lw3-hub-soon-tag">Jald aa raha hai</span><button type="button" class="lw3-pill" onclick="typeof openChapterLecture===\'function\'&&openChapterLecture(\'Biology\',\'' + esc(ch).replace(/'/g, "\\'") + '\')">▶ One-shot dekho</button></div>';
+        }).join('') +
+      '</section>' +
+      '<footer class="lw3-pagefoot"><button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button><span class="lw3-pagefoot-meta">🎬 EduPulse Lectures · NCERT Class XI Biology</span></footer>' +
+    '</div>';
+  syncDashBadge();
+}
 function renderTranscript() {
   renderPins(); applyCapSettings();
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
@@ -31872,7 +31980,7 @@ function renderLectures() {
     '<div class="lw3-wrap" id="lw3-wrap">' +
       '<header class="lw3-topbar">' +
         '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()" aria-label="Dashboard par wapas"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
-        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › Biology › Diversity in the Living World</small></div></div>' +
+        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Diversity in the Living World</small></div></div>' +
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
         '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
@@ -31968,6 +32076,7 @@ function renderLectures() {
       '</div>' +
       '<footer class="lw3-pagefoot">' +
         '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +
+        '<button type="button" class="lw3-pill" onclick="window.openLectureHub&&openLectureHub()">🎬 All lectures</button>' +
         '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')"><i class="fa-solid fa-bolt"></i> Practice — Living World</button>' +
         '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT PDF ↗</a>' +
@@ -32339,7 +32448,7 @@ if (typeof origSwitch === 'function' && !origSwitch.__lec) {
   var lecWrap = function (tab) {
     if (tab !== 'lectures') stopLecture();
     var r = origSwitch.apply(this, arguments);
-    if (tab === 'lectures') renderLectures();
+    if (tab === 'lectures') renderLectureHub();
     return r;
   };
   lecWrap.__lec = 1; W.switchTab = lecWrap;

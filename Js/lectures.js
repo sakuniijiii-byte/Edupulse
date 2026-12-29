@@ -1491,9 +1491,68 @@ function lectureCardHtml() {
     }
   } catch (e) {}
 })();
-window.openLectures = function () { if (typeof window.switchTab === 'function') window.switchTab('lectures'); };
+var _lwCoreSwitch = null; try { _lwCoreSwitch = window.switchTab; } catch (e) {}
+window.openLectures = function () {
+  try { if (_lwCoreSwitch && _lwCoreSwitch !== window.switchTab) _lwCoreSwitch('lectures'); else if (typeof window.switchTab === 'function') window.switchTab('lectures'); } catch (e) {}
+  try { renderLectures(); } catch (e) {}
+};
+window.openLectureHub = function () { if (typeof window.switchTab === 'function') window.switchTab('lectures'); };
 window.epGoDashboard = function () { try { stopLecture(); } catch (e) {} if (typeof window.switchTab === 'function') window.switchTab('dashboard'); };
 syncDashBadge();
+
+/* ---------------- p68: lectures hub tab page ---------------- */
+function hubStats() {
+  var xp = 0, lvl = '', badGot = 0, badTot = 6;
+  try { xp = computeXP(); lvl = xpLevel(xp).name; } catch (e) {}
+  try { var _pl = S.lec; S.lec = LECTURE; var bb = computeBadges(lw4Streak()); badTot = bb.length; badGot = bb.filter(function (b) { return b.got; }).length; S.lec = _pl; } catch (e) {}
+  return { xp: xp, lvl: lvl, badGot: badGot, badTot: badTot };
+}
+function renderLectureHub() {
+  try { stopLecture(); } catch (e) {}
+  var main = $('main-container'); if (!main) return;
+  var done = lw4DoneCount(), pct = Math.round(done / 12 * 100);
+  var pos = null; try { pos = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); } catch (e) {}
+  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
+  var streak = lw4Streak(), st = hubStats();
+  var cta = done >= 12 ? '▶ Dobara dekho' : (done > 0 || (pos && pos.idx > 0)) ? '▶ Wahi se chalao' : '▶ Lecture shuru karo';
+  var resumeLine = done >= 12 ? 'Poora lecture complete 🏆 — revision ke liye dobara chalao' : (pos && (done > 0 || pos.idx > 0) ? 'Scene ' + (pos.idx + 1) + ' par ruke the · ' + done + '/12 scenes done' : 'Abhi shuru nahi kiya — pehla scene sirf ~1.5 minute ka hai');
+  var soon = ['Animal Kingdom', 'Cell: The Unit of Life', 'Biomolecules', 'Cell Cycle and Cell Division', 'Photosynthesis in Plants', 'Human Reproduction'];
+  main.innerHTML =
+    '<div class="lw3-wrap" id="lw3-hub">' +
+      '<div class="lw3-hub-head">' +
+        '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
+        '<div class="lw3-hub-headtx"><h1>Lectures</h1><p>Marker Sir ke saath NCERT concepts — board, diagrams, quizzes aur PYQ polls</p></div>' +
+      '</div>' +
+      '<section class="lw3-hub-feat">' +
+        '<div class="lw3-hub-cover"><span class="lw3-hub-cover-ico">🎬</span><b>The Living World</b><small>Class XI Biology · Chapter 1</small><span class="lw3-hub-cover-chips"><i>12 scenes</i><i>~15 min</i><i>Hinglish</i></span></div>' +
+        '<div class="lw3-hub-body">' +
+          '<div class="lw3-hub-kicker">FEATURED LECTURE</div>' +
+          '<h2>Diversity in the Living World</h2>' +
+          '<p class="lw3-hub-desc">Species ginati se binomial naam tak — poora chapter board par, saath mein Allen practice, rapid-fire blitz aur exam-eve revision.</p>' +
+          '<div class="lw3-hub-prog"><span class="lw3-pl-bar"><i style="width:' + pct + '%"></i></span><small>' + esc(resumeLine) + '</small></div>' +
+          '<div class="lw3-hub-btns">' +
+            '<button type="button" class="lw3-hub-go" onclick="window.openLectures&&openLectures()">' + cta + '</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')">⚡ Practice</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0">📖 NCERT Reader</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="lw3-hub-stats">' +
+        '<div class="lw3-hub-stat"><b>🔥 ' + streak + ' din</b><small>Study streak</small></div>' +
+        '<div class="lw3-hub-stat"><b>⭐ ' + st.xp + ' XP</b><small>' + esc(st.lvl) + '</small></div>' +
+        '<div class="lw3-hub-stat"><b>🎯 ' + quizOk + '/12</b><small>Scene quizzes sahi</small></div>' +
+        '<div class="lw3-hub-stat"><b>🏅 ' + st.badGot + '/' + st.badTot + '</b><small>Badges earned</small></div>' +
+      '</section>' +
+      '<div class="lw3-sec-h">Aur lectures jald aa rahe hain</div>' +
+      '<section class="lw3-hub-soon">' +
+        soon.map(function (ch) {
+          return '<div class="lw3-hub-sooncard"><span class="lw3-hub-soon-ico">🎬</span><b>' + esc(ch) + '</b><small>Class XI Biology</small><span class="lw3-hub-soon-tag">Jald aa raha hai</span><button type="button" class="lw3-pill" onclick="typeof openChapterLecture===\'function\'&&openChapterLecture(\'Biology\',\'' + esc(ch).replace(/'/g, "\\'") + '\')">▶ One-shot dekho</button></div>';
+        }).join('') +
+      '</section>' +
+      '<footer class="lw3-pagefoot"><button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button><span class="lw3-pagefoot-meta">🎬 EduPulse Lectures · NCERT Class XI Biology</span></footer>' +
+    '</div>';
+  syncDashBadge();
+}
 function renderTranscript() {
   renderPins(); applyCapSettings();
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
@@ -2041,7 +2100,7 @@ function renderLectures() {
     '<div class="lw3-wrap" id="lw3-wrap">' +
       '<header class="lw3-topbar">' +
         '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()" aria-label="Dashboard par wapas"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
-        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › Biology › Diversity in the Living World</small></div></div>' +
+        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Diversity in the Living World</small></div></div>' +
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
         '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
@@ -2137,6 +2196,7 @@ function renderLectures() {
       '</div>' +
       '<footer class="lw3-pagefoot">' +
         '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +
+        '<button type="button" class="lw3-pill" onclick="window.openLectureHub&&openLectureHub()">🎬 All lectures</button>' +
         '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')"><i class="fa-solid fa-bolt"></i> Practice — Living World</button>' +
         '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT PDF ↗</a>' +
@@ -2508,7 +2568,7 @@ if (typeof origSwitch === 'function' && !origSwitch.__lec) {
   var lecWrap = function (tab) {
     if (tab !== 'lectures') stopLecture();
     var r = origSwitch.apply(this, arguments);
-    if (tab === 'lectures') renderLectures();
+    if (tab === 'lectures') renderLectureHub();
     return r;
   };
   lecWrap.__lec = 1; W.switchTab = lecWrap;
