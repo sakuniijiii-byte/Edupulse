@@ -1062,3 +1062,17 @@ html.lw3-fson{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .lw3-screen .lw3-facewrap .lw-arm-wave,.lw3-screen .lw3-facewrap .lw-arm-stick{animation:none!important}
 }
+
+/* ===== v34 (p80): 3D clay teacher — bigger, canvas host, SVG fallback ===== */
+.lw3-screen .lw3-facecircle{position:relative;aspect-ratio:1/1}
+.lw3-screen .lw3-teacher3d{position:absolute;inset:0;display:none;pointer-events:none}
+.lw3-screen .lw3-teacher3d canvas{display:block;width:100%!important;height:100%!important}
+.lw3-screen .lw3-facewrap.has3d .lw3-teacher3d{display:block}
+.lw3-screen .lw3-facewrap.has3d #lw3-face-svg{display:none}
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(150px,20cqw,212px)!important;bottom:44px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 172px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:88px!important}
+}

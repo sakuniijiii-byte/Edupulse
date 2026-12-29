@@ -413,6 +413,7 @@ function setExpression(name) {
   var fw = $('lw3-facewrap'), svg = $('lw3-face-svg');
   if (fw) { fw.setAttribute('data-expr', name); fw.classList.remove('talking'); }
   if (svg) svg.setAttribute('class', 'lw-face-svg lw-teacher expr-' + name);
+  try { if (window.__t3dExpr) window.__t3dExpr(name); } catch (e) {}
   if (!(S.playing && !S.gatePaused)) setMouth(EXPR_MOUTH[name] || 'closed');
 }
 var faceTimer = null;
@@ -1803,6 +1804,7 @@ function pauseLecture() {
   setPlayIcon();
 }
 function stopLecture() {
+  try { if (window.__t3dStop) window.__t3dStop(); } catch (e) {}
   S.playing = false; S.wantPlay = false; S.gatePaused = false; stopTimers(); stopFaceLoop(); stopPollTimer(); clearNextCount();
   tempSpeed(false); S.eveQueue = null; closeRevision(true); closePractice(true); closeBlitz(true);
   var _mw = $('lw3-wrap'); if (_mw) { _mw.classList.remove('lw3-mini'); var _mb = $('lw3-minibtn'); if (_mb) _mb.classList.remove('on'); }
@@ -2024,6 +2026,7 @@ function updateTopProgress() {
   var pf = $('lw3-pl-fill'); if (pf) pf.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
 }
 function buildScene(i, autoplay) {
+  try { if (window.__t3dWave) window.__t3dWave(); } catch (e) {}
   stopTimers(); stopFaceLoop(); stopPollTimer(); clearNextCount();
   if (S.audio) { try { S.audio.pause(); S.audio.src = ''; } catch (e) {} S.audio = null; }
   S.idx = i; S.audioOK = false; S.pollGate = false; S.pollDone = false; S.gatePaused = false;
@@ -2139,7 +2142,7 @@ function renderLectures() {
           '<section class="lw3-screen" id="lw3-screen">' +
             '<div class="lw3-board" id="lw3-board"></div>' +
             '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' +
-            '<div class="lw3-facewrap" id="lw3-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw3-facecircle">' + FACE_SVG + '</div><span class="lw3-facename">Marker Sir 🎓</span></div>' +
+            '<div class="lw3-facewrap" id="lw3-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw3-facecircle"><div class="lw3-teacher3d" aria-hidden="true"></div>' + FACE_SVG + '</div><span class="lw3-facename">Marker Sir 🎓</span></div>' +
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
@@ -2187,6 +2190,8 @@ function renderLectures() {
                 '<button type="button" class="lw3-pill on" id="lw3-cap" aria-pressed="true" title="Captions (C)">CC</button>' +
                 '<button type="button" class="lw3-pill" id="lw3-speed" aria-label="Playback speed">1×</button>' +
                 '<button type="button" class="lw3-cbtn" id="lw3-fs" title="Fullscreen (F)" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>' +
+                '<button type="button" class="lw3-cbtn" id="lw3-audiobtn" aria-pressed="false" title="Audio-only mode" aria-label="Audio only"><i class="fa-solid fa-headphones"></i></button>' +
+                '<button type="button" class="lw3-cbtn" id="lw3-minibtn" aria-pressed="false" title="Mini player" aria-label="Mini player"><i class="fa-solid fa-window-minimize"></i></button>' +
               '</div>' +
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
@@ -2202,6 +2207,7 @@ function renderLectures() {
       '</div>' +
     '</div>';
   wireControls();
+  try { t3dEnsure(); } catch (e) {}
   buildScene(0, false);
   try {
     var _rp = JSON.parse(localStorage.getItem(LSP+'pos_v1') || 'null');
@@ -2999,5 +3005,164 @@ function loadCfg(cfg) {
   try { S.capSize = parseInt(localStorage.getItem(LSP + 'capv1') || '2', 10) || 2; if (S.capSize < 1 || S.capSize > 3) S.capSize = 2; } catch (e) {}
   S.transCache = {}; S.captionText = null; S.captionSents = []; S.capIdx = -1;
 }
+
+/* ---------------- p80: 3D clay teacher (bundled animated character, lazy) ---------------- */
+var __t3d = { ready:false, loading:false, raf:0, MOD:null, THREE:null, renderer:null, scene:null, camera:null, ch:null, canvas:null, container:null, fw:null, expr:'neutral', waveUntil:0, lastT:0, reduced:false, ro:null,
+  gesture:'idle', gestureStart:0, blendStart:-10, from:null, curPose:null, face:null, talkAmount:0, nextBlink:1.6, blinkStart:-1, saccade:null, saccadeTarget:null, nextSaccade:1, time:0, headExtra:null };
+function t3dEnsure() {
+  if (__t3d.ready) { t3dMount(); return; }
+  if (__t3d.loading) return;
+  __t3d.loading = true;
+  import('./Js/vendor/teacher3d.bundle.js').then(function (MOD) {
+    __t3d.MOD = MOD; __t3d.THREE = MOD.THREE; __t3d.ready = true; __t3d.loading = false;
+    try { __t3d.reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    t3dMount();
+  }).catch(function () { __t3d.loading = false; });
+}
+window.__t3dWave = function () { __t3d.waveUntil = performance.now() + 2300; };
+window.__t3dExpr = function (n) { __t3d.expr = n || 'neutral'; };
+window.__t3dStop = function () { if (__t3d.raf) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; } };
+function t3dMount() {
+  var fw = $('lw3-facewrap'); if (!fw) return;
+  var box = fw.querySelector('.lw3-teacher3d'); if (!box || !__t3d.MOD) return;
+  try {
+    if (!__t3d.scene) t3dBuild();
+    __t3d.container = box; __t3d.fw = fw;
+    if (__t3d.canvas.parentNode !== box) box.appendChild(__t3d.canvas);
+    fw.classList.add('has3d');
+    try {
+      if (__t3d.ro) __t3d.ro.disconnect();
+      if (typeof ResizeObserver === 'function') { __t3d.ro = new ResizeObserver(function () { t3dResize(); }); __t3d.ro.observe(box); }
+    } catch (e) {}
+    t3dResize();
+    if (__t3d.reduced) { t3dFrame(0, 0.016); }
+    else if (!__t3d.raf) { __t3d.lastT = performance.now(); __t3d.raf = requestAnimationFrame(t3dLoop); }
+  } catch (e) {
+    try { fw.classList.remove('has3d'); } catch (e2) {}
+    if (__t3d.raf) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; }
+  }
+}
+function t3dResize() {
+  var box = __t3d.container, T = __t3d.THREE;
+  if (!box || !__t3d.renderer || !T) return;
+  var w = box.clientWidth || 200, h = box.clientHeight || 200;
+  __t3d.renderer.setSize(w, h, false);
+  var cam = __t3d.camera, aspect = w / h;
+  var tan = Math.tan(T.MathUtils.degToRad(24 / 2));
+  var dist = Math.max(6.8 / 2 / tan, 8.0 / 2 / (tan * aspect));
+  var tx = 0.6, ty = -1.2, el = 0.03;
+  cam.aspect = aspect;
+  cam.position.set(tx, ty + Math.sin(el) * dist, Math.cos(el) * dist);
+  cam.lookAt(tx, ty, 0);
+  cam.updateProjectionMatrix();
+}
+function t3dLoop(now) {
+  __t3d.raf = requestAnimationFrame(t3dLoop);
+  var fw = __t3d.fw;
+  if (!fw || !fw.isConnected) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; return; }
+  var dt = Math.min(0.05, (now - __t3d.lastT) / 1000 || 0.016); __t3d.lastT = now;
+  try { t3dFrame(now, dt); } catch (e) { cancelAnimationFrame(__t3d.raf); __t3d.raf = 0; try { fw.classList.remove('has3d'); } catch (e2) {} }
+}
+function t3dBuild() {
+  var MOD = __t3d.MOD, T = MOD.THREE;
+  var renderer = new T.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.toneMapping = T.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  __t3d.renderer = renderer; __t3d.canvas = renderer.domElement;
+  var scene = new T.Scene(); __t3d.scene = scene;
+  __t3d.camera = new T.PerspectiveCamera(24, 1, 0.5, 200);
+  try {
+    var pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new MOD.RoomEnvironment(), 0.04).texture;
+    if ('environmentIntensity' in scene) scene.environmentIntensity = 0.5;
+  } catch (e) {}
+  scene.add(new T.HemisphereLight(0xfff6e8, 0x33473c, 0.5));
+  var key = new T.DirectionalLight(0xffe9c4, 2.0);
+  key.position.set(-5, 7, 9); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, { left:-7, right:7, top:6, bottom:-8, near:1, far:40 });
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias = -0.0004; key.shadow.radius = 4;
+  scene.add(key);
+  var rim = new T.DirectionalLight(0xbfe0ff, 1.1); rim.position.set(6, 5, -6); scene.add(rim);
+  var rim2 = new T.DirectionalLight(0xffffff, 0.6); rim2.position.set(-7, 2, -5); scene.add(rim2);
+  var fill = new T.DirectionalLight(0xffffff, 0.7); fill.position.set(7, -0.5, 6); scene.add(fill);
+  var ch = new MOD.Character();
+  ch.setLook('chestnut');
+  scene.add(ch.root);
+  __t3d.ch = ch;
+  __t3d.face = MOD.cloneFace(MOD.EXPRESSIONS.friendly.face);
+  __t3d.saccade = new T.Vector2(); __t3d.saccadeTarget = new T.Vector2();
+  __t3d.headExtra = new T.Vector2();
+  window.addEventListener('resize', function () { if (__t3d.ready) t3dResize(); });
+}
+var T3D_EXPRMAP = { neutral:'friendly', happy:'friendly', excited:'excited', surprised:'surprised', thinking:'thinking', encourage:'friendly' };
+function t3dFrame(now, dt) {
+  var MOD = __t3d.MOD, T = __t3d.THREE, ch = __t3d.ch; if (!ch) return;
+  var fw = __t3d.fw;
+  __t3d.time += dt;
+  var t = __t3d.time;
+  var talking = !!(fw && fw.classList.contains('talking'));
+  var pointing = !!(fw && fw.classList.contains('pointing'));
+  var expr = __t3d.expr || 'neutral';
+  var g = 'idle';
+  if (__t3d.waveUntil > performance.now()) g = 'wave';
+  else if (pointing) g = 'point';
+  else if (expr === 'thinking') g = 'think';
+  else if (talking) g = 'explain';
+  else if (expr === 'encourage' || expr === 'excited') g = 'present';
+  if (g !== __t3d.gesture) { __t3d.from = __t3d.curPose || null; __t3d.gesture = g; __t3d.gestureStart = t; __t3d.blendStart = t; }
+  var target = MOD.resolvePose(MOD.GESTURES[g].pose(t - __t3d.gestureStart));
+  var w = Math.max(0, Math.min(1, (t - __t3d.blendStart) / 0.6));
+  var pose = (__t3d.from && w < 1) ? MOD.blendPose(__t3d.from, target, w) : target;
+  if (w >= 1) __t3d.from = null;
+  __t3d.curPose = pose;
+  var damp = T.MathUtils.damp, clamp = T.MathUtils.clamp, lerp = T.MathUtils.lerp;
+  var goal = MOD.EXPRESSIONS[T3D_EXPRMAP[expr] || 'friendly'].face;
+  var f = __t3d.face, k = 13;
+  var pairs = ['browRaise', 'browInner', 'browOuter', 'lidUp', 'lidLow', 'look'];
+  for (var pi = 0; pi < pairs.length; pi++) { var pk = pairs[pi]; f[pk][0] = damp(f[pk][0], goal[pk][0], k, dt); f[pk][1] = damp(f[pk][1], goal[pk][1], k, dt); }
+  var singles = ['browArch', 'lidRoll', 'pupil', 'blush'];
+  for (var si = 0; si < singles.length; si++) { var sk = singles[si]; f[sk] = damp(f[sk], goal[sk], k, dt); }
+  var mk = Object.keys(f.mouth);
+  for (var mi = 0; mi < mk.length; mi++) { var mv = damp(f.mouth[mk[mi]], goal.mouth[mk[mi]], k, dt); f.mouth[mk[mi]] = Math.abs(mv - goal.mouth[mk[mi]]) < 0.002 ? goal.mouth[mk[mi]] : mv; }
+  f.tear = goal.tear; f.emote = goal.emote;
+  var face = MOD.cloneFace(f);
+  __t3d.talkAmount = damp(__t3d.talkAmount, talking ? 1 : 0, 14, dt);
+  if (__t3d.talkAmount > 0.01) {
+    var syllable = clamp(Math.abs(Math.sin(t * 9.4)) * (0.64 + 0.36 * Math.sin(t * 3.3 + 1)) + 0.16 * Math.sin(t * 22.7), 0, 1);
+    var round = Math.max(0, Math.sin(t * 4.7)) * 0.42;
+    var a = __t3d.talkAmount, m = face.mouth;
+    m.open = lerp(m.open, 0.05 + syllable * 0.75, a);
+    m.round = lerp(m.round, round, a);
+    m.width = lerp(m.width, 0.45 - round * 0.12, a);
+    m.smile = lerp(m.smile, m.smile * 0.75, a);
+    m.grit = lerp(m.grit, 0, a);
+    m.teeth = lerp(m.teeth, 0.8, a);
+  }
+  if (t > __t3d.nextBlink) { __t3d.blinkStart = t; __t3d.nextBlink = t + 2 + Math.random() * 3.2; }
+  var b = (t - __t3d.blinkStart) / 0.18;
+  if (b >= 0 && b < 1) {
+    var bk = Math.sin(Math.PI * b);
+    for (var bi = 0; bi < 2; bi++) {
+      if (face.lidUp[bi] - face.lidLow[bi] < 6) continue;
+      face.lidUp[bi] = lerp(face.lidUp[bi], -10, bk);
+      face.lidLow[bi] = lerp(face.lidLow[bi], Math.max(face.lidLow[bi], -10), bk);
+    }
+  }
+  if (t > __t3d.nextSaccade) {
+    __t3d.saccadeTarget.set((Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.16);
+    __t3d.nextSaccade = t + 0.8 + Math.random() * 2.2;
+  }
+  __t3d.saccade.lerp(__t3d.saccadeTarget, 1 - Math.exp(-28 * dt));
+  face.look[0] = clamp(face.look[0] + pose.look.x + __t3d.saccade.x, -1, 1);
+  face.look[1] = clamp(face.look[1] + pose.look.y + __t3d.saccade.y, -1, 1);
+  ch.apply(pose, face, t, __t3d.headExtra);
+  __t3d.renderer.render(__t3d.scene, __t3d.camera);
+}
+
 W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
 })();
