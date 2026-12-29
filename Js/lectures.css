@@ -1045,3 +1045,20 @@ html.lw3-fson{overflow:hidden}
 .dark .lw3-ch-row.cur{background:#052e2b;border-color:#134e4a}
 .dark .lw3-pl-foot{border-top-color:#1e293b}
 .dark .lw3-pl-footbtn{background:#111827;color:#cbd5e1;border-color:#1e293b}
+
+/* ===== v33 (p79): mockup-style bust teacher — big head, wave left, stick right ===== */
+.lw3-screen .lw3-facewrap .lw-arm-wave{transform-origin:54px 124px!important;animation:lwWave2 2.6s ease-in-out infinite!important}
+.lw3-screen .lw3-facewrap .lw-arm-stick{transform-origin:146px 124px!important;animation:lwSway2 3.4s ease-in-out infinite!important}
+.lw3-screen .lw3-facewrap.pointing .lw-arm-stick{transform:rotate(-16deg)!important;animation:none!important}
+@keyframes lwWave2{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+@keyframes lwSway2{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.5deg)}}
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(104px,15cqw,150px)!important;bottom:56px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 116px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:72px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .lw3-screen .lw3-facewrap .lw-arm-wave,.lw3-screen .lw3-facewrap .lw-arm-stick{animation:none!important}
+}
