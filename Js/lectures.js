@@ -369,24 +369,25 @@ var LECTURE = {
 
 
 /* ---------------- state ---------------- */
+var LSP = 'ep_lw4_', AP = 'living-world-v4', NSC = 12, CURCH = 'Diversity in the Living World';
 var S = { lec: null, idx: 0, playing: false, wantPlay: false, audio: null, audioOK: false,
   timer: null, words: [], wordShown: 0, speed: 1, capOn: true, autoplay: true, loop: false, capSize: 2, ab: null,
   pollGate: false, pollDone: false, gatePaused: false, timedElapsed: 0, timedBase: 0, timedT0: null,
   captionText: null, captionSents: [], capIdx: -1, transCache: {}, pendingSeek: null, doneSet: {}, expr: 'neutral' };
-var CAP_KEY = 'ep_lw4_cap_v1', DONE_KEY = 'ep_lw4_done_v1', PROG_KEY3 = 'ep_lw4_progress_v1';
+var CAP_KEY = LSP+'cap_v1', DONE_KEY = LSP+'done_v1', PROG_KEY3 = LSP+'progress_v1';
 try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
-try { var _sp = parseFloat(localStorage.getItem('ep_lw4_speed_v1')); if (_sp >= 0.5 && _sp <= 2) S.speed = _sp; } catch (e) {}
-try { S.loop = localStorage.getItem('ep_lw4_loop_v1') === '1'; } catch (e) {}
-try { S.capSize = parseInt(localStorage.getItem('ep_lw4_capv1') || '2', 10) || 2; if (S.capSize < 1 || S.capSize > 3) S.capSize = 2; } catch (e) {}
+try { var _sp = parseFloat(localStorage.getItem(LSP+'speed_v1')); if (_sp >= 0.5 && _sp <= 2) S.speed = _sp; } catch (e) {}
+try { S.loop = localStorage.getItem(LSP+'loop_v1') === '1'; } catch (e) {}
+try { S.capSize = parseInt(localStorage.getItem(LSP+'capv1') || '2', 10) || 2; if (S.capSize < 1 || S.capSize > 3) S.capSize = 2; } catch (e) {}
 try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
-function audioUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.mp3'; }
-function txtUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.txt'; }
+function audioUrl(i) { return 'audio/lectures/' + AP + '-' + pad2(i + 1) + '.mp3'; }
+function txtUrl(i) { return 'audio/lectures/' + AP + '-' + pad2(i + 1) + '.txt'; }
 function saveDone() {
   try { localStorage.setItem(DONE_KEY, JSON.stringify(S.doneSet)); } catch (e) {}
   syncDashBadge();
   try {
-    if (Object.keys(S.doneSet || {}).length >= 12 && typeof userProgress !== 'undefined' && userProgress && typeof saveToLocalStorage === 'function') {
-      var _ch = 'Diversity in the Living World';
+    if (Object.keys(S.doneSet || {}).length >= NSC && typeof userProgress !== 'undefined' && userProgress && typeof saveToLocalStorage === 'function') {
+      var _ch = CURCH;
       if (!userProgress[_ch] || !userProgress[_ch].completed) { userProgress[_ch] = Object.assign({}, userProgress[_ch] || {}, { completed: true, score: Math.max(100, (userProgress[_ch] && userProgress[_ch].score) || 0) }); saveToLocalStorage(); }
     }
   } catch (e) {}
@@ -541,7 +542,7 @@ var QUIZZES = [
   { q: 'Binomial naam likhne ka sahi tareeka kaun sa hai?', opts: ['indica Mangifera', 'Mangifera indica', 'Mangifera Indica', 'MANGIFERA INDICA'], ans: 1, why: 'Genus hamesha capital letter se shuru hota hai, species (specific epithet) chhote letter se — aur dono naam italic ya underlined hote hain.' },
   { q: 'Virus ko living kyun nahi mana jata?', opts: ['Kyunki wo bahut chhota hota hai', 'Kyunki host ke bahar usme koi metabolism nahi hota', 'Kyunki usme nucleus nahi hota', 'Kyunki wo bacteria jaisa dikhta hai'], ans: 1, why: 'Host ke bahar virus bilkul inert hota hai — na metabolism, na growth. Host cell ke andar jaakar hi wo replicate karta hai, isiliye wo living aur non-living ke beech borderline case hai.' }
 ];
-function quizRecord() { try { return JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}') || {}; } catch (e) { return {}; } }
+function quizRecord() { try { return JSON.parse(localStorage.getItem(LSP+'quiz_v1') || '{}') || {}; } catch (e) { return {}; } }
 function quizFor(idx) {
   var q = QUIZZES[idx]; if (!q) return null;
   var m = QUIZ_META[idx] || {};
@@ -591,7 +592,7 @@ function answerQuiz(i) {
   }
   var why = box.querySelector('.lw3-quiz-why');
   if (why) { why.hidden = false; why.innerHTML = (ok ? '✅ <b>Sahi jawab!</b> ' : '❌ <b>Galat!</b> Sahi jawab hai <b>' + 'ABCD'[qz.ans] + '</b>. ') + esc(qz.why) + (!ok ? ' <button type="button" class="lw3-quiz-rejump">▶ Wahan se dobara dekho</button>' : ''); var rj = why.querySelector('.lw3-quiz-rejump'); if (rj) rj.onclick = function () { var ri = idx, ra = (qz.at != null ? qz.at : 0.5); clearNextCount(); S._quizMode = 'manual'; S._quizWasPlaying = true; closeQuiz(); seekTo(ri, ra, true); }; }
-  try { var rec = quizRecord(); rec[idx] = { done: true, ok: ok, t: Date.now(), n: ((rec[idx] || {}).n || 0) + 1, conf: S._quizConf || 'guess' }; localStorage.setItem('ep_lw4_quiz_v1', JSON.stringify(rec)); } catch (e) {}
+  try { var rec = quizRecord(); rec[idx] = { done: true, ok: ok, t: Date.now(), n: ((rec[idx] || {}).n || 0) + 1, conf: S._quizConf || 'guess' }; localStorage.setItem(LSP+'quiz_v1', JSON.stringify(rec)); } catch (e) {}
   logStudy('quiz');
   announce(ok ? 'Sahi jawab!' : 'Galat jawab. Sahi hai option ' + 'ABCD'[qz.ans]);
   try { updateNavBadge(); } catch (e) {}
@@ -611,8 +612,8 @@ function closeQuiz() {
   } else if (S._quizWasPlaying) playLecture();
   S._quizMode = null;
 }
-function loadFlags() { try { return JSON.parse(localStorage.getItem('ep_lw4_flags_v1') || '[]') || []; } catch (e) { return []; } }
-function saveFlags(fl) { try { localStorage.setItem('ep_lw4_flags_v1', JSON.stringify(fl.slice(0, 50))); } catch (e) {} }
+function loadFlags() { try { return JSON.parse(localStorage.getItem(LSP+'flags_v1') || '[]') || []; } catch (e) { return []; } }
+function saveFlags(fl) { try { localStorage.setItem(LSP+'flags_v1', JSON.stringify(fl.slice(0, 50))); } catch (e) {} }
 function updateFlagBtn() {
   var b = $('lw3-flagbtn'); if (!b) return;
   var fl = loadFlags(), cf = currentFrac(), here = false;
@@ -655,7 +656,7 @@ function renderFlags() {
   for (var j2 = 0; j2 < dels.length; j2++) dels[j2].onclick = (function (k) { return function () { var mm = loadFlags(); mm.splice(k, 1); saveFlags(mm); renderFlags(); updateFlagBtn(); }; })(j2);
 }
 function buildNotesText() {
-  var out = ['📚 EduPulse Lecture Notes — The Living World (Class XI Biology, Ch. 1)', 'NCERT + Popular PDFs + Allen PYQ · ' + (S.lec ? S.lec.scenes.length : 12) + ' scenes', ''];
+  var out = ['📚 EduPulse Lecture Notes — ' + (S.lec ? S.lec.title : 'Lecture') + ' (Class XI Biology)', 'NCERT + Popular PDFs + Allen PYQ · ' + (S.lec ? S.lec.scenes.length : 12) + ' scenes', ''];
   if (S.lec) S.lec.scenes.forEach(function (sc, i) {
     out.push('▶ Scene ' + (i + 1) + ': ' + (sc.t || ''));
     var pts = (sc.points && sc.points.length) ? sc.points : (sc.lines || []).map(function (l) { return String(l).replace(/<[^>]+>/g, '').replace(/\*\*/g, ''); });
@@ -701,7 +702,7 @@ function downloadNotes() {
     if (!URL.createObjectURL) return;
     var blob = new Blob([buildNotesText()], { type: 'text/plain;charset=utf-8' });
     var url = URL.createObjectURL(blob);
-    var a = D.createElement('a'); a.href = url; a.download = 'living-world-lecture-notes.txt';
+    var a = D.createElement('a'); a.href = url; a.download = (LSP === 'ep_bc_' ? 'biological-classification-notes.txt' : 'living-world-lecture-notes.txt');
     D.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
     var st = $('lw3-status'); if (st) st.textContent = '⬇ Notes file download ho gayi!'; announce('⬇ Notes file download ho gayi!');
@@ -719,8 +720,8 @@ function setSpeedVal(v, persist) {
   S.speed = v;
   var b = $('lw3-speed'); if (b) b.textContent = v + '×';
   if (S.audio) S.audio.playbackRate = v;
-  if (persist) { try { localStorage.setItem('ep_lw4_speed_v1', String(v)); } catch (e) {} }
-  if (persist && S.lec) { try { var _sm = JSON.parse(localStorage.getItem('ep_lw4_speeds_v1') || '{}'); _sm[S.idx] = v; localStorage.setItem('ep_lw4_speeds_v1', JSON.stringify(_sm)); } catch (e) {} }
+  if (persist) { try { localStorage.setItem(LSP+'speed_v1', String(v)); } catch (e) {} }
+  if (persist && S.lec) { try { var _sm = JSON.parse(localStorage.getItem(LSP+'speeds_v1') || '{}'); _sm[S.idx] = v; localStorage.setItem(LSP+'speeds_v1', JSON.stringify(_sm)); } catch (e) {} }
   S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
 }
 function cycleSpeedDir(dir) {
@@ -748,7 +749,7 @@ function applyAudioOnly() {
 }
 function toggleAudioOnly() {
   S.audioOnly = !S.audioOnly;
-  try { localStorage.setItem('ep_lw4_audioonly_v1', S.audioOnly ? '1' : '0'); } catch (e) {}
+  try { localStorage.setItem(LSP+'audioonly_v1', S.audioOnly ? '1' : '0'); } catch (e) {}
   applyAudioOnly();
   var st = $('lw3-status'); if (st) st.textContent = S.audioOnly ? '🎧 Audio-only ON — board chhupa hai, sirf awaaz + face + captions' : '🎧 Audio-only OFF — board wapas aa gaya'; announce(S.audioOnly ? '🎧 Audio-only ON — board chhupa hai, sirf awaaz + face + captions' : '🎧 Audio-only OFF — board wapas aa gaya');
 }
@@ -772,10 +773,10 @@ var PAIR_CARDS = [
   { front: 'In-vivo vs In-vitro metabolism — fark?', back: 'In-vivo = living body ke andar hone wali reactions. In-vitro = test-tube ke andar — wo living ka proof nahi.' }
 ];
 function todayKey() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-function logStudy(kind) { try { var all = JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}'); var t = todayKey(); all[t] = all[t] || {}; all[t][kind] = (all[t][kind] || 0) + 1; localStorage.setItem('ep_lw4_days_v1', JSON.stringify(all)); } catch (e) {} }
+function logStudy(kind) { try { var all = JSON.parse(localStorage.getItem(LSP+'days_v1') || '{}'); var t = todayKey(); all[t] = all[t] || {}; all[t][kind] = (all[t][kind] || 0) + 1; localStorage.setItem(LSP+'days_v1', JSON.stringify(all)); } catch (e) {} }
 function durOf(i) { var sc = S.lec && S.lec.scenes[i]; return sc ? sc.dur : (DUR4[i] || 0); }
 var REV_BOX_DAYS = [0, 1, 3, 7, 14, 28];
-function revState() { try { return JSON.parse(localStorage.getItem('ep_lw4_rev_v1') || '{}') || {}; } catch (e) { return {}; } }
+function revState() { try { return JSON.parse(localStorage.getItem(LSP+'rev_v1') || '{}') || {}; } catch (e) { return {}; } }
 function revEntry(id) { var st = revState(); return st[id] || null; }
 function revGrade(id, good) {
   var st = revState(), e = st[id] || { box: 0, due: 0, seen: 0, ok: 0, last: 0 };
@@ -783,7 +784,7 @@ function revGrade(id, good) {
   e.due = Date.now() + REV_BOX_DAYS[e.box] * 86400000;
   e.seen = (e.seen || 0) + 1; if (good) e.ok = (e.ok || 0) + 1; e.last = Date.now();
   st[id] = e;
-  try { localStorage.setItem('ep_lw4_rev_v1', JSON.stringify(st)); } catch (err) {}
+  try { localStorage.setItem(LSP+'rev_v1', JSON.stringify(st)); } catch (err) {}
   return e;
 }
 function retentionPct(e) {
@@ -860,7 +861,7 @@ function openRevision() {
   pauseLecture();
   var due = dueCards();
   for (var i = due.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = due[i]; due[i] = due[j]; due[j] = t; }
-  S._revQueue = due.slice(0, 12); S._revTotal = due.length; S._revDone = 0;
+  S._revQueue = due.slice(0, NSC); S._revTotal = due.length; S._revDone = 0;
   box.hidden = false;
   revShowNext();
 }
@@ -955,7 +956,7 @@ var BANK_FILES = { ex1: 'data/biology-diversity-in-the-living-world-allen-ex1.js
 var BANK_CACHE = {};
 function loadBank(sec) {
   if (BANK_CACHE[sec]) return Promise.resolve(BANK_CACHE[sec]);
-  return fetch(BANK_FILES[sec]).then(function (r) { if (!r.ok) throw new Error('nf'); return r.json(); }).then(function (j) { BANK_CACHE[sec] = (j && j.qs) || []; return BANK_CACHE[sec]; }).catch(function () { BANK_CACHE[sec] = []; return []; });
+  return fetch(BANK_FILES[sec]).then(function (r) { if (!r.ok) throw new Error('nf'); return r.json(); }).then(function (j) { var _qs = (j && j.qs) || []; if (!_qs.length && j && j.questions) _qs = j.questions.map(function (q) { return { q: q.q, o: q.o, a: q.a, s: q.s }; }); BANK_CACHE[sec] = _qs; return BANK_CACHE[sec]; }).catch(function () { BANK_CACHE[sec] = []; return []; });
 }
 function cleanWhy(s) { return String(s || '').replace(/\*\*/g, '').trim().slice(0, 280); }
 function quizPool(idx) {
@@ -971,7 +972,7 @@ function quizPool(idx) {
   }
   return base.concat(hits);
 }
-function practiceBest() { try { return JSON.parse(localStorage.getItem('ep_lw4_practice_v1') || '{}') || {}; } catch (e) { return {}; } }
+function practiceBest() { try { return JSON.parse(localStorage.getItem(LSP+'practice_v1') || '{}') || {}; } catch (e) { return {}; } }
 function openPracticePicker() {
   var box = $('lw3-practice'); if (!box) return;
   S._pracWasPlaying = !!S.playing;
@@ -979,10 +980,10 @@ function openPracticePicker() {
   var best = practiceBest();
   box.hidden = false;
   box.innerHTML = '<div class="lw3-prac-card"><button type="button" class="lw3-rev-x" id="lw3-prac-x" aria-label="Band karo">✕</button>' +
-    '<div class="lw3-rev-tag">📝 Allen Practice — Diversity in the Living World</div>' +
+    '<div class="lw3-rev-tag">📝 ' + (LSP === 'ep_bc_' ? 'Practice — Biological Classification' : 'Allen Practice — Diversity in the Living World') + '</div>' +
     '<div class="lw3-rev-q">Section chuno — 20 sawal ka set, turant feedback ke saath.</div>' +
     '<div class="lw3-prac-opts">' +
-    [['ex1', 'Ex-1 · 245 sawal'], ['ex2', 'Ex-2 · 121 sawal'], ['ex3', 'Ex-3 · 60 sawal']].map(function (s) { return '<button type="button" class="lw3-prac-sec" data-sec="' + s[0] + '">' + s[1] + (best[s[0]] ? ' <span class="lw3-prac-best">best: ' + best[s[0]].best + '/' + best[s[0]].of + '</span>' : '') + '</button>'; }).join('') +
+    (LSP === 'ep_bc_' ? [['ex1', 'Ex-1 · 14 sawal']] : [['ex1', 'Ex-1 · 245 sawal'], ['ex2', 'Ex-2 · 121 sawal'], ['ex3', 'Ex-3 · 60 sawal']]).map(function (s) { return '<button type="button" class="lw3-prac-sec" data-sec="' + s[0] + '">' + s[1] + (best[s[0]] ? ' <span class="lw3-prac-best">best: ' + best[s[0]].best + '/' + best[s[0]].of + '</span>' : '') + '</button>'; }).join('') +
     '</div></div>';
   $('lw3-prac-x').onclick = function () { closePractice(); };
   var secs = box.querySelectorAll('.lw3-prac-sec');
@@ -1026,7 +1027,7 @@ function pracAnswer(i) {
 function pracFinish() {
   var P = S._prac, box = $('lw3-practice'); if (!box || !P) return;
   var total = P.qs.length;
-  try { var all = practiceBest(); var cur = all[P.sec] || { best: 0, of: total }; cur.best = Math.max(cur.best || 0, P.score); cur.of = total; cur.last = P.score; all[P.sec] = cur; localStorage.setItem('ep_lw4_practice_v1', JSON.stringify(all)); } catch (e) {}
+  try { var all = practiceBest(); var cur = all[P.sec] || { best: 0, of: total }; cur.best = Math.max(cur.best || 0, P.score); cur.of = total; cur.last = P.score; all[P.sec] = cur; localStorage.setItem(LSP+'practice_v1', JSON.stringify(all)); } catch (e) {}
   logStudy('practice');
   var msg = P.score === total ? '🏆 Perfect! Sab sahi!' : (P.score >= total * 0.7 ? '🎉 Bahut badhiya!' : '💪 Practice jaari rakho — galat wale dobara khelo.');
   box.innerHTML = '<div class="lw3-prac-card"><div class="lw3-rev-tag">📝 Practice result · ' + esc(P.sec.toUpperCase()) + '</div>' +
@@ -1085,7 +1086,7 @@ function blitzFinish() {
   var box = $('lw3-blitz'); if (!box) return;
   clearInterval(S._blitzInt); S._blitzInt = null;
   var B = S._blitz || { score: 0, pos: 0 };
-  box.innerHTML = '<div class="lw3-prac-card"><div class="lw3-rev-tag">⚡ Rapid-fire result</div><div class="lw3-rev-q">Score: ' + B.score + ' · Khele: ' + Math.min(B.pos, 12) + '/12</div><div class="lw3-rev-ret">' + (B.score >= 9 ? '🏆 Blitz champion!' : '💪 Ek aur round?') + '</div><div class="lw3-rev-row"><button type="button" class="lw3-rev-go" id="lw3-blitz-again">Phir khelo 🔁</button><button type="button" class="lw3-rev-sub" id="lw3-blitz-close">Band karo ✕</button></div></div>';
+  box.innerHTML = '<div class="lw3-prac-card"><div class="lw3-rev-tag">⚡ Rapid-fire result</div><div class="lw3-rev-q">Score: ' + B.score + ' · Khele: ' + Math.min(B.pos, NSC) + '/' + NSC + '</div><div class="lw3-rev-ret">' + (B.score >= 9 ? '🏆 Blitz champion!' : '💪 Ek aur round?') + '</div><div class="lw3-rev-row"><button type="button" class="lw3-rev-go" id="lw3-blitz-again">Phir khelo 🔁</button><button type="button" class="lw3-rev-sub" id="lw3-blitz-close">Band karo ✕</button></div></div>';
   S._blitz = null;
   $('lw3-blitz-again').onclick = function () { openBlitz(); };
   $('lw3-blitz-close').onclick = function () { closeBlitz(); };
@@ -1100,7 +1101,7 @@ function closeBlitz(silent) {
 var PREDICTS = { 1: 'Reproduction hamesha hota hai kya? Socho...', 3: 'Sabse zyada defining feature kaun sa hoga?', 6: 'Mangifera indica — "indica" kya hai?', 10: 'Linnaeus kaun si nayi cheez laaye?' };
 
 /* ---------------- p63: habits & analytics (streak, XP, badges, heatmap, hotspots) ---------------- */
-function loadDays() { try { return JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}') || {}; } catch (e) { return {}; } }
+function loadDays() { try { return JSON.parse(localStorage.getItem(LSP+'days_v1') || '{}') || {}; } catch (e) { return {}; } }
 function dayOK(d) { return !!(d && (d.scene >= 1 || d.rev >= 3 || d.quiz >= 1 || d.practice >= 1 || d.blitz >= 1)); }
 function dayAct(d) { if (!d) return 0; return (d.scene || 0) + (d.quiz || 0) + (d.rev || 0) + (d.practice || 0) * 2 + (d.blitz || 0); }
 function computeStreak() {
@@ -1138,24 +1139,24 @@ function computeBadges(streak) {
     { icon: '🏁', name: 'Pehla scene complete', got: done >= 1 },
     { icon: '📖', name: 'Poora lecture khatam', got: S.lec ? done >= S.lec.scenes.length : false },
     { icon: '🔥', name: '3-day streak', got: streak >= 3 },
-    { icon: '🎯', name: 'Quiz perfect 12/12', got: perfect },
+    { icon: '🎯', name: 'Quiz perfect ' + NSC + '/' + NSC, got: perfect },
     { icon: '🔁', name: '50 revision cards', got: revSeen >= 50 },
     { icon: '📝', name: 'Practice me 15+', got: !!(prac.ex1 && prac.ex1.best >= 15) }
   ];
 }
 function bumpHot(idx, frac, kind) {
   try {
-    var all = JSON.parse(localStorage.getItem('ep_lw4_hot_v1') || '{}');
+    var all = JSON.parse(localStorage.getItem(LSP+'hot_v1') || '{}');
     var b = Math.min(11, Math.floor(Math.max(0, Math.min(1, frac || 0)) * 12));
     var key = idx + ':' + b + (kind === 'pause' ? ':p' : '');
     all[key] = (all[key] || 0) + 1;
     if (Object.keys(all).length > 400) return;
-    localStorage.setItem('ep_lw4_hot_v1', JSON.stringify(all));
+    localStorage.setItem(LSP+'hot_v1', JSON.stringify(all));
   } catch (e) {}
 }
 function topHotspot() {
   try {
-    var all = JSON.parse(localStorage.getItem('ep_lw4_hot_v1') || '{}');
+    var all = JSON.parse(localStorage.getItem(LSP+'hot_v1') || '{}');
     var best = null, bestN = 0, k;
     for (k in all) if (all[k] > bestN) { bestN = all[k]; best = k; }
     if (!best || bestN < 2) return null;
@@ -1176,7 +1177,7 @@ function renderHabits() {
   var ds = loadDays();
   var st = computeStreak(), streak = st.streak;
   var goal = 7;
-  try { goal = parseInt(localStorage.getItem('ep_lw4_goal_v1') || '7', 10) || 7; } catch (e) {}
+  try { goal = parseInt(localStorage.getItem(LSP+'goal_v1') || '7', 10) || 7; } catch (e) {}
   var weekScenes = 0, summary = { scene: 0, quiz: 0, rev: 0, practice: 0, blitz: 0 };
   var d7 = new Date(); d7.setHours(0, 0, 0, 0);
   for (var w = 0; w < 7; w++) {
@@ -1199,15 +1200,15 @@ function renderHabits() {
   for (var s2 = 0; s2 < 14; s2++) { var sk2 = sd.getFullYear() + '-' + pad2(sd.getMonth() + 1) + '-' + pad2(sd.getDate()); var av = dayAct(ds[sk2]); if (av > mx) mx = av; pts.push(av); sd.setDate(sd.getDate() + 1); }
   var sp = '<svg class="lw3-spark" viewBox="0 0 140 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2dd4bf" stroke-width="2" points="' + pts.map(function (v, i) { return (i * 10 + 2) + ',' + (33 - (v / mx) * 29); }).join(' ') + '"/></svg>';
   var hot = topHotspot();
-  var hotLine = hot ? '<div class="lw3-hab-line">🔁 Sabse zyada confuse: Scene ' + (hot.idx + 1) + ' @ ' + fmtT((hot.bucket + 0.5) / 12 * durOf(hot.idx)) + ' (' + hot.n + '× ' + (hot.pause ? 'pause' : 'rewind') + ')</div>' : '';
+  var hotLine = hot ? '<div class="lw3-hab-line">🔁 Sabse zyada confuse: Scene ' + (hot.idx + 1) + ' @ ' + fmtT((hot.bucket + 0.5) / NSC * durOf(hot.idx)) + ' (' + hot.n + '× ' + (hot.pause ? 'pause' : 'rewind') + ')</div>' : '';
   var posLine = '';
   try {
-    var rp = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null');
+    var rp = JSON.parse(localStorage.getItem(LSP+'pos_v1') || 'null');
     if (rp && S.lec.scenes[rp.idx]) posLine = '<div class="lw3-hab-line">↩ Pichla session: Scene ' + (rp.idx + 1) + ' — ' + esc(S.lec.scenes[rp.idx].t) + ' @ ' + fmtT(rp.f * durOf(rp.idx)) + ' <button type="button" class="lw3-pill" id="lw3-hab-resume">▶ Wahi se chalao</button></div>';
   } catch (e) {}
   var examLine = '';
   try {
-    var ex = localStorage.getItem('ep_lw4_exam_v1');
+    var ex = localStorage.getItem(LSP+'exam_v1');
     if (ex) { var daysLeft = Math.ceil((new Date(ex + 'T00:00:00') - Date.now()) / 86400000); examLine = '<div class="lw3-hab-line">🎯 Exam me ' + Math.max(0, daysLeft) + ' din bache · Is lecture ka progress: ' + Math.round(Object.keys(S.doneSet || {}).length / Math.max(1, S.lec.scenes.length) * 100) + '%</div>'; }
   } catch (e) {}
   var doneN = Object.keys(S.doneSet || {}).length;
@@ -1225,23 +1226,23 @@ function renderHabits() {
     '<div class="lw3-notes-h">🗓️ Pichle 70 din</div><div class="lw3-heat">' + heat + '</div>' +
     hotLine + examLine + restart +
     '<div class="lw3-rev-btns"><button type="button" class="lw3-pill" id="lw3-hab-exam">📅 Exam date</button><button type="button" class="lw3-pill" id="lw3-hab-export">⬇ Progress JSON</button><button type="button" class="lw3-pill" id="lw3-hab-share">↗ Progress share</button><button type="button" class="lw3-pill" id="lw3-hab-remind">🔔 Yaad dilao</button></div>';
-  var rb2 = $('lw3-hab-resume'); if (rb2) rb2.onclick = function () { try { var rp2 = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); if (rp2) seekTo(rp2.idx, rp2.f, true); } catch (e) {} };
+  var rb2 = $('lw3-hab-resume'); if (rb2) rb2.onclick = function () { try { var rp2 = JSON.parse(localStorage.getItem(LSP+'pos_v1') || 'null'); if (rp2) seekTo(rp2.idx, rp2.f, true); } catch (e) {} };
   var gb = $('lw3-hab-goal'); if (gb) gb.onclick = function () {
     var seq = [3, 5, 7, 10], cur = 7;
-    try { cur = parseInt(localStorage.getItem('ep_lw4_goal_v1') || '7', 10) || 7; } catch (e) {}
+    try { cur = parseInt(localStorage.getItem(LSP+'goal_v1') || '7', 10) || 7; } catch (e) {}
     var nx = seq[(seq.indexOf(cur) + 1) % seq.length] || 3;
-    try { localStorage.setItem('ep_lw4_goal_v1', String(nx)); } catch (e) {}
+    try { localStorage.setItem(LSP+'goal_v1', String(nx)); } catch (e) {}
     renderHabits();
   };
   var eb2 = $('lw3-hab-exam'); if (eb2) eb2.onclick = function () {
-    var cur2 = ''; try { cur2 = localStorage.getItem('ep_lw4_exam_v1') || ''; } catch (e) {}
+    var cur2 = ''; try { cur2 = localStorage.getItem(LSP+'exam_v1') || ''; } catch (e) {}
     var v = null;
     try { v = prompt('Exam ki date likho (YYYY-MM-DD):', cur2); } catch (e) {}
-    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { try { localStorage.setItem('ep_lw4_exam_v1', v.trim()); } catch (e) {} renderHabits(); }
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { try { localStorage.setItem(LSP+'exam_v1', v.trim()); } catch (e) {} renderHabits(); }
   };
   var xb = $('lw3-hab-export'); if (xb) xb.onclick = function () {
     var dump = {}, i2;
-    for (i2 = 0; i2 < localStorage.length; i2++) { var lk = localStorage.key(i2); if (lk && lk.indexOf('ep_lw4_') === 0) { try { dump[lk] = JSON.parse(localStorage.getItem(lk)); } catch (e) { dump[lk] = localStorage.getItem(lk); } } }
+    for (i2 = 0; i2 < localStorage.length; i2++) { var lk = localStorage.key(i2); if (lk && (lk.indexOf('ep_lw4_') === 0 || lk.indexOf('ep_bc_') === 0)) { try { dump[lk] = JSON.parse(localStorage.getItem(lk)); } catch (e) { dump[lk] = localStorage.getItem(lk); } } }
     copyAllText(JSON.stringify(dump, null, 1), '⬇ Progress JSON copy ho gaya — backup ke liye save karo');
   };
   var sb = $('lw3-hab-share'); if (sb) sb.onclick = function () {
@@ -1314,15 +1315,15 @@ function applyCapSettings() {
   var scr = $('lw3-screen'), wrap = $('lw3-wrap');
   var get = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
   if (scr) {
-    scr.classList.toggle('lw3-cappos-top', get('ep_lw4_cappos_v1', 'bottom') === 'top');
-    var th = get('ep_lw4_captheme_v1', '0');
+    scr.classList.toggle('lw3-cappos-top', get(LSP+'cappos_v1', 'bottom') === 'top');
+    var th = get(LSP+'captheme_v1', '0');
     scr.classList.toggle('lw3-capth1', th === '1'); scr.classList.toggle('lw3-capth2', th === '2');
-    scr.classList.toggle('lw3-dys', get('ep_lw4_dys_v1', '0') === '1');
-    var bd = get('ep_lw4_board_v1', 'chalk');
+    scr.classList.toggle('lw3-dys', get(LSP+'dys_v1', '0') === '1');
+    var bd = get(LSP+'board_v1', 'chalk');
     scr.classList.toggle('lw3-board-light', bd === 'light'); scr.classList.toggle('lw3-board-contrast', bd === 'contrast');
   }
-  if (wrap) wrap.classList.toggle('lw3-xl', get('ep_lw4_xl_v1', '0') === '1');
-  try { S.capOffSec = parseFloat(get('ep_lw4_capoff_v1', '0')) || 0; } catch (e) { S.capOffSec = 0; }
+  if (wrap) wrap.classList.toggle('lw3-xl', get(LSP+'xl_v1', '0') === '1');
+  try { S.capOffSec = parseFloat(get(LSP+'capoff_v1', '0')) || 0; } catch (e) { S.capOffSec = 0; }
   var offEl = $('lw3-set-capoff-v'); if (offEl) offEl.textContent = (S.capOffSec > 0 ? '+' : '') + S.capOffSec.toFixed(1) + 's';
 }
 function capSettingToggle(key, vals) {
@@ -1348,7 +1349,7 @@ function renderPins() {
   }
 }
 function buildNotesMd() {
-  var lines = ['# 📚 The Living World — Lecture Notes (EduPulse)', ''];
+  var lines = ['# 📚 ' + (S.lec ? S.lec.title : 'Lecture') + ' — Lecture Notes (EduPulse)', ''];
   if (S.lec) S.lec.scenes.forEach(function (sc, i) {
     lines.push('## Scene ' + (i + 1) + ': ' + (sc.t || ''));
     var pts = (sc.points && sc.points.length) ? sc.points : (sc.lines || []);
@@ -1368,11 +1369,11 @@ function shareMoment() {
 }
 function downloadSheet() {
   try {
-    var html = '<!doctype html><meta charset="utf-8"><title>Living World — Revision Sheet</title><style>body{font-family:Georgia,serif;max-width:760px;margin:32px auto;padding:0 18px;color:#1f2937;line-height:1.65}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}</style><h1>📚 The Living World — Revision Sheet</h1><pre>' + esc(buildNotesText()) + '</pre>';
+    var html = '<!doctype html><meta charset="utf-8"><title>' + (S.lec ? S.lec.title : 'Lecture') + ' — Revision Sheet</title><style>body{font-family:Georgia,serif;max-width:760px;margin:32px auto;padding:0 18px;color:#1f2937;line-height:1.65}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}</style><h1>📚 ' + (S.lec ? S.lec.title : 'Lecture') + ' — Revision Sheet</h1><pre>' + esc(buildNotesText()) + '</pre>';
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var w = null; try { w = window.open(url, '_blank'); } catch (e) {}
-    if (!w) { var a = D.createElement('a'); a.href = url; a.download = 'living-world-revision-sheet.html'; D.body.appendChild(a); a.click(); a.remove(); }
+    if (!w) { var a = D.createElement('a'); a.href = url; a.download = (LSP === 'ep_bc_' ? 'biological-classification-revision-sheet.html' : 'living-world-revision-sheet.html'); D.body.appendChild(a); a.click(); a.remove(); }
     setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
     var st = $('lw3-status'); if (st) st.textContent = '🖨 Revision sheet khul gayi — wahan se print/PDF kar lo'; announce('🖨 Revision sheet khul gayi — wahan se print/PDF kar lo');
   } catch (e) {}
@@ -1437,7 +1438,7 @@ function setupMediaSession() {
   try {
     if (!('mediaSession' in navigator)) return;
     var sc = S.lec && S.lec.scenes[S.idx];
-    navigator.mediaSession.metadata = new MediaMetadata({ title: sc ? ('Scene ' + (S.idx + 1) + ' — ' + sc.t) : 'EduPulse Lecture', artist: 'Marker Sir · The Living World', album: 'EduPulse NCERT Lectures' });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: sc ? ('Scene ' + (S.idx + 1) + ' — ' + sc.t) : 'EduPulse Lecture', artist: 'Marker Sir · ' + (S.lec ? S.lec.title : 'EduPulse'), album: 'EduPulse NCERT Lectures' });
     navigator.mediaSession.setActionHandler('play', function () { playLecture(); });
     navigator.mediaSession.setActionHandler('pause', function () { pauseLecture(); });
     navigator.mediaSession.setActionHandler('previoustrack', function () { advanceManual(-1); });
@@ -1448,9 +1449,9 @@ function setupMediaSession() {
 }
 
 /* ---------------- p65: dashboard linking + page polish ---------------- */
-function lw4DoneCount() { try { return Object.keys(JSON.parse(localStorage.getItem('ep_lw4_done_v1') || '{}')).length; } catch (e) { return 0; } }
+function lw4DoneCount() { try { return Object.keys(JSON.parse(localStorage.getItem(LSP+'done_v1') || '{}')).length; } catch (e) { return 0; } }
 function lw4Streak() {
-  var days = {}; try { days = JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}'); } catch (e) {}
+  var days = {}; try { days = JSON.parse(localStorage.getItem(LSP+'days_v1') || '{}'); } catch (e) {}
   var ok = function (d) { var r = days[d]; return r && (r.scene >= 1 || r.rev >= 3 || r.quiz >= 1 || r.practice >= 1 || r.blitz >= 1); };
   var fmt = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   var cur = new Date(); if (!ok(fmt(cur))) cur.setDate(cur.getDate() - 1);
@@ -1458,26 +1459,28 @@ function lw4Streak() {
   while (n < 365 && ok(fmt(cur))) { n++; cur.setDate(cur.getDate() - 1); }
   return n;
 }
-function syncDashBadge() { var b = $('lw-nav-badge'); if (b) { var n = lw4DoneCount(); b.textContent = n > 0 ? n + '/12' : '▶ 12'; } }
-function lectureCardHtml() {
-  var done = lw4DoneCount(), pct = Math.round(done / 12 * 100);
-  var pos = null; try { pos = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); } catch (e) {}
-  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
+function syncDashBadge() { var b = $('lw-nav-badge'); if (b) { var n = lw4DoneCount(); b.textContent = n > 0 ? n + '/' + NSC : '▶ ' + NSC; } }
+function lectureCardHtml(_bc) {
+  var _svLsp = LSP; LSP = _bc ? 'ep_bc_' : 'ep_lw4_';
+  var done = lw4DoneCount(), pct = Math.round(done / NSC * 100);
+  var pos = null; try { pos = JSON.parse(localStorage.getItem(LSP+'pos_v1') || 'null'); } catch (e) {}
+  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem(LSP+'quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
   var streak = lw4Streak(), line, cta;
-  if (done >= 12) { line = 'Poora lecture complete 🏆 · Quiz ' + quizOk + '/12 sahi · Dobara revision chalao'; cta = '▶ Dobara dekho'; }
-  else if (done > 0 || (pos && pos.idx > 0)) { line = 'Scene ' + ((pos ? pos.idx : 0) + 1) + ' par ruke the · ' + done + '/12 scenes done' + (streak ? ' · 🔥 ' + streak + '-din streak' : ''); cta = '▶ Wahi se chalao'; }
-  else { line = '12 scenes · ~15 min · Marker Sir ke saath concepts, diagrams aur PYQ poll'; cta = '▶ Lecture shuru karo'; }
-  return '<section class="lw3-dash-card" aria-label="The Living World lecture">'
-    + '<div class="lw3-dash-main"><div class="lw3-dash-ico">🎬</div><div class="lw3-dash-tx"><b>The Living World — Lecture</b><small>' + esc(line) + '</small>'
+  if (done >= NSC) { line = 'Poora lecture complete 🏆 · Quiz ' + quizOk + '/' + NSC + ' sahi · Dobara revision chalao'; cta = '▶ Dobara dekho'; }
+  else if (done > 0 || (pos && pos.idx > 0)) { line = 'Scene ' + ((pos ? pos.idx : 0) + 1) + ' par ruke the · ' + done + '/' + NSC + ' scenes done' + (streak ? ' · 🔥 ' + streak + '-din streak' : ''); cta = '▶ Wahi se chalao'; }
+  else { line = NSC + ' scenes · ~' + (_bc ? '19' : '15') + ' min · Marker Sir ke saath concepts, diagrams aur PYQ poll'; cta = '▶ Lecture shuru karo'; }
+  LSP = _svLsp;
+  return '<section class="lw3-dash-card" aria-label="' + (_bc ? 'Biological Classification lecture' : 'The Living World lecture') + '">'
+    + '<div class="lw3-dash-main"><div class="lw3-dash-ico">🎬</div><div class="lw3-dash-tx"><b>' + (_bc ? 'Biological Classification — Lecture' : 'The Living World — Lecture') + '</b><small>' + esc(line) + '</small>'
     + '<span class="lw3-dash-bar"><i style="width:' + pct + '%"></i></span></div></div>'
-    + '<div class="lw3-dash-cta"><button type="button" class="lw3-dash-go" onclick="window.openLectures&&openLectures()">' + cta + '</button>'
+    + '<div class="lw3-dash-cta"><button type="button" class="lw3-dash-go" onclick="window.openLectures&&openLectures(' + (_bc ? "'bc'" : "") + ')">' + cta + '</button>'
     + '<button type="button" class="lw3-dash-alt" onclick="typeof switchTab===\'function\'?switchTab(\'learn\'):0">Practice</button></div></section>';
 }
 (function () {
   try {
     var _od = window.buildDashboardV2;
     if (typeof _od === 'function' && !_od.__lw4) {
-      var _wd = function () { var h = _od.apply(this, arguments); try { h = h.replace('</section>', function (m) { return m + lectureCardHtml(); }); } catch (e) {} return h; };
+      var _wd = function () { var h = _od.apply(this, arguments); try { h = h.replace('</section>', function (m) { return m + lectureCardHtml() + lectureCardHtml(true); }); } catch (e) {} return h; };
       _wd.__lw4 = true; window.buildDashboardV2 = _wd;
     }
   } catch (e) {}
@@ -1486,6 +1489,7 @@ function lectureCardHtml() {
     if (typeof _ol === 'function' && !_ol.__lw4) {
       var _wol = function (subj, ch) {
         if (typeof ch === 'string' && /living\s*world/i.test(ch)) { if (window.openLectures) window.openLectures(); return; }
+        if (typeof ch === 'string' && /biological\s*classification/i.test(ch)) { if (window.openLectures) window.openLectures('bc'); return; }
         return _ol.apply(this, arguments);
       };
       _wol.__lw4 = true; window.openChapterLecture = _wol;
@@ -1493,7 +1497,8 @@ function lectureCardHtml() {
   } catch (e) {}
 })();
 var _lwCoreSwitch = null; try { _lwCoreSwitch = window.switchTab; } catch (e) {}
-window.openLectures = function () {
+window.openLectures = function (_lecId) {
+  loadCfg(_lecId === 'bc' ? BC4 : LW4);
   try { if (_lwCoreSwitch && _lwCoreSwitch !== window.switchTab) _lwCoreSwitch('lectures'); else if (typeof window.switchTab === 'function') window.switchTab('lectures'); } catch (e) {}
   try { renderLectures(); } catch (e) {}
 };
@@ -1511,12 +1516,20 @@ function hubStats() {
 function renderLectureHub() {
   try { stopLecture(); } catch (e) {}
   var main = $('main-container'); if (!main) return;
-  var done = lw4DoneCount(), pct = Math.round(done / 12 * 100);
-  var pos = null; try { pos = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); } catch (e) {}
-  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem('ep_lw4_quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
+  var _svLSP2 = LSP, _svLec2 = LECTURE; LSP = 'ep_lw4_'; NSC = 12; LECTURE = LW4.lec;
+  var done = lw4DoneCount(), pct = Math.round(done / NSC * 100);
+  var pos = null; try { pos = JSON.parse(localStorage.getItem(LSP + 'pos_v1') || 'null'); } catch (e) {}
+  var quizOk = 0; try { var qz = JSON.parse(localStorage.getItem(LSP + 'quiz_v1') || '{}'); for (var k in qz) if (qz[k] && qz[k].ok) quizOk++; } catch (e) {}
   var streak = lw4Streak(), st = hubStats();
-  var cta = done >= 12 ? '▶ Dobara dekho' : (done > 0 || (pos && pos.idx > 0)) ? '▶ Wahi se chalao' : '▶ Lecture shuru karo';
-  var resumeLine = done >= 12 ? 'Poora lecture complete 🏆 — revision ke liye dobara chalao' : (pos && (done > 0 || pos.idx > 0) ? 'Scene ' + (pos.idx + 1) + ' par ruke the · ' + done + '/12 scenes done' : 'Abhi shuru nahi kiya — pehla scene sirf ~1.5 minute ka hai');
+  var cta = done >= NSC ? '▶ Dobara dekho' : (done > 0 || (pos && pos.idx > 0)) ? '▶ Wahi se chalao' : '▶ Lecture shuru karo';
+  var resumeLine = done >= NSC ? 'Poora lecture complete 🏆 — revision ke liye dobara chalao' : (pos && (done > 0 || pos.idx > 0) ? 'Scene ' + (pos.idx + 1) + ' par ruke the · ' + done + '/' + NSC + ' scenes done' : 'Abhi shuru nahi kiya — pehla scene sirf ~1.5 minute ka hai');
+  LSP = 'ep_bc_';
+  var doneBC = lw4DoneCount(), pctBC = Math.round(doneBC / NSC * 100);
+  var posBC = null; try { posBC = JSON.parse(localStorage.getItem(LSP + 'pos_v1') || 'null'); } catch (e) {}
+  var quizBC = 0; try { var qzB = JSON.parse(localStorage.getItem(LSP + 'quiz_v1') || '{}'); for (var kB in qzB) if (qzB[kB] && qzB[kB].ok) quizBC++; } catch (e) {}
+  var ctaBC = doneBC >= NSC ? '▶ Dobara dekho' : (doneBC > 0 || (posBC && posBC.idx > 0)) ? '▶ Wahi se chalao' : '▶ Lecture shuru karo';
+  var resumeBC = doneBC >= NSC ? 'Poora lecture complete 🏆 — revision ke liye dobara chalao' : (posBC && (doneBC > 0 || posBC.idx > 0) ? 'Scene ' + (posBC.idx + 1) + ' par ruke the · ' + doneBC + '/' + NSC + ' scenes done' : 'Abhi shuru nahi kiya — pehla scene sirf ~1.5 minute ka hai');
+  LSP = _svLSP2; LECTURE = _svLec2;
   var soon = ['Animal Kingdom', 'Cell: The Unit of Life', 'Biomolecules', 'Cell Cycle and Cell Division', 'Photosynthesis in Plants', 'Human Reproduction'];
   main.innerHTML =
     '<div class="lw3-wrap" id="lw3-hub">' +
@@ -1525,7 +1538,7 @@ function renderLectureHub() {
         '<div class="lw3-hub-headtx"><h1>Lectures</h1><p>Marker Sir ke saath NCERT concepts — board, diagrams, quizzes aur PYQ polls</p></div>' +
       '</div>' +
       '<section class="lw3-hub-feat">' +
-        '<div class="lw3-hub-cover"><span class="lw3-hub-cover-ico">🎬</span><b>The Living World</b><small>Class XI Biology · Chapter 1</small><span class="lw3-hub-cover-chips"><i>12 scenes</i><i>~15 min</i><i>Hinglish</i></span></div>' +
+        '<div class="lw3-hub-cover"><span class="lw3-hub-cover-ico">🎬</span><b>The Living World</b><small>Class XI Biology · Chapter 1</small><span class="lw3-hub-cover-chips"><i>' + NSC + ' scenes</i><i>~15 min</i><i>Hinglish</i></span></div>' +
         '<div class="lw3-hub-body">' +
           '<div class="lw3-hub-kicker">FEATURED LECTURE</div>' +
           '<h2>Diversity in the Living World</h2>' +
@@ -1538,10 +1551,24 @@ function renderLectureHub() {
           '</div>' +
         '</div>' +
       '</section>' +
+      '<section class="lw3-hub-feat">' +
+        '<div class="lw3-hub-cover"><span class="lw3-hub-cover-ico">🦠</span><b>Biological Classification</b><small>Class XI Biology · Chapter 2</small><span class="lw3-hub-cover-chips"><i>' + NSC + ' scenes</i><i>~19 min</i><i>Hinglish</i></span></div>' +
+        '<div class="lw3-hub-body">' +
+          '<div class="lw3-hub-kicker">NEW LECTURE</div>' +
+          '<h2>Biological Classification</h2>' +
+          '<p class="lw3-hub-desc">Aristotle se Whittaker tak — paanch kingdoms, bacteria ki chaar shapes, fungi ke chaar classes, aur viruses se lichens tak poora chapter board par.</p>' +
+          '<div class="lw3-hub-prog"><span class="lw3-pl-bar"><i style="width:' + pctBC + '%"></i></span><small>' + esc(resumeBC) + '</small></div>' +
+          '<div class="lw3-hub-btns">' +
+            '<button type="button" class="lw3-hub-go" onclick="window.openLectures&&openLectures(\'bc\')">' + ctaBC + '</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Biological Classification\')">⚡ Practice</button>' +
+            '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0">📖 NCERT Reader</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
       '<section class="lw3-hub-stats">' +
         '<div class="lw3-hub-stat"><b>🔥 ' + streak + ' din</b><small>Study streak</small></div>' +
         '<div class="lw3-hub-stat"><b>⭐ ' + st.xp + ' XP</b><small>' + esc(st.lvl) + '</small></div>' +
-        '<div class="lw3-hub-stat"><b>🎯 ' + quizOk + '/12</b><small>Scene quizzes sahi</small></div>' +
+        '<div class="lw3-hub-stat"><b>🎯 ' + quizOk + '/' + NSC + '</b><small>Scene quizzes sahi</small></div>' +
         '<div class="lw3-hub-stat"><b>🏅 ' + st.badGot + '/' + st.badTot + '</b><small>Badges earned</small></div>' +
       '</section>' +
       '<div class="lw3-sec-h">Aur lectures jald aa rahe hain</div>' +
@@ -1566,8 +1593,8 @@ function renderTranscript() {
   for (var i = 0; i < btns.length; i++) btns[i].onclick = (function (k) { return function () { seekTo(S.idx, parseFloat(btns[k].getAttribute('data-frac')) || 0, true); }; })(i);
   var q = $('lw3-transcript-q'); if (q) q.value = '';
 }
-function loadMarks() { try { return JSON.parse(localStorage.getItem('ep_lw4_marks_v1') || '[]') || []; } catch (e) { return []; } }
-function saveMarks(m) { try { localStorage.setItem('ep_lw4_marks_v1', JSON.stringify(m)); } catch (e) {} }
+function loadMarks() { try { return JSON.parse(localStorage.getItem(LSP+'marks_v1') || '[]') || []; } catch (e) { return []; } }
+function saveMarks(m) { try { localStorage.setItem(LSP+'marks_v1', JSON.stringify(m)); } catch (e) {} }
 function renderMarks() {
   var box = $('lw3-marks'); if (!box || !S.lec) return;
   var m = loadMarks();
@@ -1694,7 +1721,7 @@ function applyFraction(f) {
   var _si2 = $('lw3-skipintro'); if (_si2 && f > 0.085) _si2.hidden = true;
   setTime(fmtT(f * sc.dur) + ' / ' + fmtT(sc.dur));
   var _pct = Math.round(f * 100);
-  if (S._posPct !== _pct && f > 0 && f < 1) { S._posPct = _pct; try { localStorage.setItem('ep_lw4_pos_v1', JSON.stringify({ idx: S.idx, f: f })); } catch (e) {} }
+  if (S._posPct !== _pct && f > 0 && f < 1) { S._posPct = _pct; try { localStorage.setItem(LSP+'pos_v1', JSON.stringify({ idx: S.idx, f: f })); } catch (e) {} }
   if (S.ab && S.ab.on && !S.gatePaused && !S.scrubbing && S.playing && f >= S.ab.b) { seekTo(S.idx, S.ab.a, true); return; }
   if (sc.poll && !S.pollDone && !S.pollGate && f >= sc.poll.at) openGate();
 }
@@ -1770,7 +1797,7 @@ function playLecture() {
 function pauseLecture() {
   S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop(); lw3ChromeShow();
   wakeLock(false);
-  try { localStorage.setItem('ep_lw4_pos_v1', JSON.stringify({ idx: S.idx, f: currentFrac() })); } catch (e) {}
+  try { localStorage.setItem(LSP+'pos_v1', JSON.stringify({ idx: S.idx, f: currentFrac() })); } catch (e) {}
   try { bumpHot(S.idx, currentFrac(), 'pause'); } catch (e) {}
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
@@ -2064,7 +2091,7 @@ function buildScene(i, autoplay) {
   updateChapters(); updateTopProgress(); updateSegments(0);
   setTime('0:00 / ' + fmtT(sc.dur));
   /* audio */
-  try { var _sv = JSON.parse(localStorage.getItem('ep_lw4_speeds_v1') || '{}'); if (_sv[i] && _sv[i] !== S.speed) setSpeedVal(_sv[i], false); } catch (e) {}
+  try { var _sv = JSON.parse(localStorage.getItem(LSP+'speeds_v1') || '{}'); if (_sv[i] && _sv[i] !== S.speed) setSpeedVal(_sv[i], false); } catch (e) {}
   var a = new Audio(); a.preload = 'metadata'; a.playbackRate = S.speed; a.src = audioUrl(i);
   S.audio = a;
   a.addEventListener('loadedmetadata', function () {
@@ -2104,7 +2131,7 @@ function renderLectures() {
     '<div class="lw3-wrap" id="lw3-wrap">' +
       '<header class="lw3-topbar">' +
         '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()" aria-label="Dashboard par wapas"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
-        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b class="lw3-top-title">The Living World</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Class XI Biology</small></div></div>' +
+        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b class="lw3-top-title">' + esc(lec.title) + '</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Class XI Biology</small></div></div>' +
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span></div>' +
       '</header>' +
       '<div class="lw3-layout">' +
@@ -2145,7 +2172,7 @@ function renderLectures() {
             '<div class="lw3-palette" id="lw3-palette" hidden role="dialog" aria-label="Quick jump palette"><div class="lw3-pal-card"><div class="lw3-pal-h"><span>⌘ Jump — scene, shabd ya bookmark</span><input id="lw3-pal-q" class="lw3-pal-input" type="text" placeholder="Type karo… (Esc band)" aria-label="Palette search"><button type="button" class="lw3-pill" id="lw3-pal-close">✕</button></div><div class="lw3-pal-list" id="lw3-pal-list"></div></div></div>' +
             '<div class="lw3-rev" id="lw3-rev" hidden></div>' +
             '<div class="lw3-quiz" id="lw3-quiz" hidden></div>' +
-            '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
+            '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ ' + esc(lec.title) + '</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
             '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
             '<div class="lw3-controls">' +
               '<div class="lw3-segs" id="lw3-segs">' + lec.scenes.map(function (sc, si) { return '<button type="button" class="lw3-seg" data-scene="' + si + '" title="' + esc(sc.t) + '"><i><em></em></i></button>'; }).join('') + '<div id="lw3-pins"></div><div class="lw3-seek-tip" id="lw3-seek-tip" hidden></div></div>' +
@@ -2166,7 +2193,7 @@ function renderLectures() {
           '</section>' +
         '</main>' +
         '<aside class="lw3-side">' +
-          '<div class="lw3-pl-head"><b>' + esc(lec.title || 'Lecture playlist') + '</b><small id="lw3-pl-count">0/12 scenes done</small><span class="lw3-pl-bar"><i id="lw3-pl-fill"></i></span></div>' +
+          '<div class="lw3-pl-head"><b>' + esc(lec.title || 'Lecture playlist') + '</b><small id="lw3-pl-count">0/' + lec.scenes.length + ' scenes done</small><span class="lw3-pl-bar"><i id="lw3-pl-fill"></i></span></div>' +
           '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
             return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
           }).join('') + '</div>' +
@@ -2177,7 +2204,7 @@ function renderLectures() {
   wireControls();
   buildScene(0, false);
   try {
-    var _rp = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null');
+    var _rp = JSON.parse(localStorage.getItem(LSP+'pos_v1') || 'null');
     if (_rp && S.lec.scenes[_rp.idx] && (_rp.f || 0) > 0.04 && (_rp.f || 0) < 0.98) {
       if (_rp.idx !== 0) buildScene(_rp.idx, false);
       S.timedElapsed = _rp.f * S.lec.scenes[_rp.idx].dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
@@ -2218,7 +2245,7 @@ function wireControls() {
     loopB.classList.toggle('on', !!S.loop); loopB.setAttribute('aria-pressed', !!S.loop);
     loopB.onclick = function () {
       S.loop = !S.loop;
-      try { localStorage.setItem('ep_lw4_loop_v1', S.loop ? '1' : '0'); } catch (e) {}
+      try { localStorage.setItem(LSP+'loop_v1', S.loop ? '1' : '0'); } catch (e) {}
       loopB.classList.toggle('on', S.loop); loopB.setAttribute('aria-pressed', S.loop);
       var st3 = $('lw3-status'); if (st3) st3.textContent = S.loop ? '🔁 Loop ON — ye scene baar-baar chalega' : '🔁 Loop OFF'; announce(S.loop ? '🔁 Loop ON — ye scene baar-baar chalega' : '🔁 Loop OFF');
     };
@@ -2257,14 +2284,14 @@ function wireControls() {
       for (var hi3 = 0; hi3 < hb2.length; hi3++) hb2[hi3].onclick = (function (hh) { return function () { seekTo(hh.idx, hh.f, true); }; })(hits[hi3]);
     }, 200);
   };
-  var setPosB = $('lw3-set-cappos'); if (setPosB) setPosB.onclick = function () { capSettingToggle('ep_lw4_cappos_v1', ['bottom', 'top']); };
-  var setThB = $('lw3-set-capth'); if (setThB) setThB.onclick = function () { capSettingToggle('ep_lw4_captheme_v1', ['0', '1', '2']); };
-  var setDysB = $('lw3-set-dys'); if (setDysB) setDysB.onclick = function () { capSettingToggle('ep_lw4_dys_v1', ['0', '1']); };
-  var setBdB = $('lw3-set-board'); if (setBdB) setBdB.onclick = function () { capSettingToggle('ep_lw4_board_v1', ['chalk', 'light', 'contrast']); };
-  var setXlB = $('lw3-set-xl'); if (setXlB) setXlB.onclick = function () { capSettingToggle('ep_lw4_xl_v1', ['0', '1']); };
+  var setPosB = $('lw3-set-cappos'); if (setPosB) setPosB.onclick = function () { capSettingToggle(LSP+'cappos_v1', ['bottom', 'top']); };
+  var setThB = $('lw3-set-capth'); if (setThB) setThB.onclick = function () { capSettingToggle(LSP+'captheme_v1', ['0', '1', '2']); };
+  var setDysB = $('lw3-set-dys'); if (setDysB) setDysB.onclick = function () { capSettingToggle(LSP+'dys_v1', ['0', '1']); };
+  var setBdB = $('lw3-set-board'); if (setBdB) setBdB.onclick = function () { capSettingToggle(LSP+'board_v1', ['chalk', 'light', 'contrast']); };
+  var setXlB = $('lw3-set-xl'); if (setXlB) setXlB.onclick = function () { capSettingToggle(LSP+'xl_v1', ['0', '1']); };
   var offMB = $('lw3-set-capoff-m'), offPB = $('lw3-set-capoff-p');
-  if (offMB) offMB.onclick = function () { S.capOffSec = Math.max(-2, (S.capOffSec || 0) - 0.5); try { localStorage.setItem('ep_lw4_capoff_v1', String(S.capOffSec)); } catch (e) {} applyCapSettings(); };
-  if (offPB) offPB.onclick = function () { S.capOffSec = Math.min(2, (S.capOffSec || 0) + 0.5); try { localStorage.setItem('ep_lw4_capoff_v1', String(S.capOffSec)); } catch (e) {} applyCapSettings(); };
+  if (offMB) offMB.onclick = function () { S.capOffSec = Math.max(-2, (S.capOffSec || 0) - 0.5); try { localStorage.setItem(LSP+'capoff_v1', String(S.capOffSec)); } catch (e) {} applyCapSettings(); };
+  if (offPB) offPB.onclick = function () { S.capOffSec = Math.min(2, (S.capOffSec || 0) + 0.5); try { localStorage.setItem(LSP+'capoff_v1', String(S.capOffSec)); } catch (e) {} applyCapSettings(); };
   applyCapSettings();
   if (clozeB) clozeB.onclick = function () {
     var scr = $('lw3-screen'); if (!scr) return;
@@ -2272,7 +2299,7 @@ function wireControls() {
     clozeB.classList.toggle('on', on); clozeB.setAttribute('aria-pressed', on ? 'true' : 'false');
     var st4 = $('lw3-status'); if (st4) st4.textContent = on ? '✍️ Cloze mode ON — lambe shabd gayab hain, tap karke reveal karo!' : '✍️ Cloze mode OFF'; announce(on ? '✍️ Cloze mode ON — lambe shabd gayab hain, tap karke reveal karo!' : '✍️ Cloze mode OFF');
   };
-  try { S.audioOnly = localStorage.getItem('ep_lw4_audioonly_v1') === '1'; } catch (e) {}
+  try { S.audioOnly = localStorage.getItem(LSP+'audioonly_v1') === '1'; } catch (e) {}
   applyAudioOnly();
   updateFlagBtn();
   updateAbBtn();
@@ -2282,7 +2309,7 @@ function wireControls() {
     applyCapSize();
     capSizeB.onclick = function () {
       S.capSize = S.capSize >= 3 ? 1 : S.capSize + 1;
-      try { localStorage.setItem('ep_lw4_capv1', String(S.capSize)); } catch (e) {}
+      try { localStorage.setItem(LSP+'capv1', String(S.capSize)); } catch (e) {}
       applyCapSize();
     };
   }
@@ -2543,6 +2570,434 @@ if (typeof origSwitch === 'function' && !origSwitch.__lec) {
     return r;
   };
   lecWrap.__lec = 1; W.switchTab = lecWrap;
+}
+
+/* ---------------- p78: Biological Classification lecture ---------------- */
+
+function diaBcIntro() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Species count">';
+  s += diaTitle('Kitne jeev? Bade numbers');
+  s += '<path class="dr" pathLength="100" style="animation-delay:.4s" d="M70 196 C68 160 70 138 76 112 M78 140 C64 128 52 116 44 100 M80 132 C94 120 104 110 112 96"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.7s" cx="46" cy="84" r="22"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.85s" cx="96" cy="76" r="26"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1s" cx="72" cy="52" r="20"/>';
+  s += '<g class="idle-sway"><ellipse class="flf pp" style="animation-delay:1.2s" cx="40" cy="72" rx="7" ry="4.5" fill="#059669"/><ellipse class="flf pp" style="animation-delay:1.3s" cx="104" cy="68" rx="7" ry="4.5" fill="#34d399"/><ellipse class="flf pp" style="animation-delay:1.4s" cx="72" cy="44" rx="6" ry="4" fill="#059669"/></g>';
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:.5s" d="M12 200 Q150 208 290 200"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.1s" d="M170 58 h104 M170 104 h104 M170 150 h104"/>';
+  s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:1.3s" cx="160" cy="58" r="5"/><circle class="dr dr-o" pathLength="100" style="animation-delay:1.45s" cx="160" cy="104" r="5"/><circle class="dr dr-o" pathLength="100" style="animation-delay:1.6s" cx="160" cy="150" r="5"/>';
+  s += '<text class="ltr fl" x="182" y="63" style="animation-delay:1.4s">Described: 1.7–1.8M</text>';
+  s += '<text class="ltr fl" x="182" y="109" style="animation-delay:1.55s">Estimate: ~8.7M total</text>';
+  s += '<text class="ltr fl" x="182" y="155" style="animation-delay:1.7s">Naam? Har jagah alag!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcTimeline() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Classification timeline">';
+  s += diaTitle('Classification ki kahani');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.3s" d="M16 118 Q150 132 288 112"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.5s" cx="34" cy="116" r="10"/>';
+  s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:.8s" cx="108" cy="122" r="10"/>';
+  s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:1.1s" cx="184" cy="120" r="10"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1.4s" cx="262" cy="114" r="12"/>';
+  s += '<g class="bob"><path class="dr dr-d thin" pathLength="100" style="animation-delay:1.6s" d="M262 92v-8 M252 96l-5-6 M272 96l5-6"/></g>';
+  s += '<text class="ltr fl" x="16" y="152" style="animation-delay:.7s">Aristotle</text>';
+  s += '<text class="ltr fl" x="16" y="168" font-size="10" style="animation-delay:.7s">384 BCE · trees·shrubs·herbs</text>';
+  s += '<text class="ltr fl" x="86" y="152" style="animation-delay:1s">Linnaeus</text>';
+  s += '<text class="ltr fl" x="86" y="168" font-size="10" style="animation-delay:1s">1707–78 · 2 kingdoms</text>';
+  s += '<text class="ltr fl" x="162" y="152" style="animation-delay:1.3s">Haeckel 1866</text>';
+  s += '<text class="ltr fl" x="162" y="168" style="animation-delay:1.3s">+ Protista</text>';
+  s += '<text class="ltr fl" x="228" y="152" style="animation-delay:1.6s">Whittaker 1969</text>';
+  s += '<text class="ltr fl" x="228" y="168" style="animation-delay:1.6s">5 kingdoms!</text>';
+  s += '<text class="ltr fl" x="86" y="96" style="animation-delay:1s">Plantae | Animalia</text>';
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:1.9s" d="M20 196 Q150 206 284 194"/>';
+  s += '<text class="ltr fl" x="70" y="190" style="animation-delay:2s">Copeland 1956: Monera alag</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcFive() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Five kingdoms">';
+  s += diaTitle('Whittaker (1969) — 5 Kingdoms');
+  var names = [['Monera','bacteria'],['Protista','ek-cell eukaryote'],['Fungi','chitin wall'],['Plantae','cellulose wall'],['Animalia','no wall · holozoic']];
+  for (var i = 0; i < 5; i++) {
+    var x = 8 + i * 59, dl = (0.4 + i * 0.22).toFixed(2);
+    s += '<rect class="dr ' + (i % 2 ? 'dr-o' : 'dr-t') + '" pathLength="100" style="animation-delay:' + dl + 's" x="' + x + '" y="52" width="52" height="64" rx="8"/>';
+    s += '<text class="ltr fl" x="' + (x + 26) + '" y="76" text-anchor="middle" style="animation-delay:' + (+dl + .25) + 's">' + names[i][0] + '</text>';
+    var words = names[i][1].split(' ');
+    for (var w = 0; w < words.length; w++) s += '<text class="ltr fl" x="' + (x + 26) + '" y="' + (94 + w * 13) + '" text-anchor="middle" font-size="10" style="animation-delay:' + (+dl + .4 + w * .12) + 's">' + words[w] + '</text>';
+  }
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:1.8s" cx="37" cy="140" r="9"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.9s" d="M96 148 q10-10 20 0 q10 10 20 0 M106 140 q4-6 10-6"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:2s" d="M172 132 q-4 18 8 26 q14 8 24-2 q10-10 2-24 q-14-14-34 0z M189 158 v10"/>';
+  s += '<ellipse class="flf pp" style="animation-delay:2.2s" cx="238" cy="146" rx="12" ry="7" fill="#059669"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:2.3s" d="M280 138 l4 8 9 1 -6 6 1 9 -8-4 -8 4 1-9 -6-6 9-1z"/>';
+  s += '<text class="ltr fl" x="14" y="196" style="animation-delay:2.4s">NCERT Table 2.1 — ratta pakka rakho!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcCriteria() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Whittaker criteria">';
+  s += diaTitle('Whittaker ke 5 criteria');
+  var items = ['Cell structure','Body organisation','Mode of nutrition','Reproduction','Phylogenetic relationships'];
+  for (var i = 0; i < 5; i++) {
+    var y = 62 + i * 30, dl = (0.4 + i * 0.25).toFixed(2);
+    s += '<path class="dr dr-o" pathLength="100" style="animation-delay:' + dl + 's" d="M22 ' + (y - 4) + ' l6 7 l12-14"/>';
+    s += '<text class="ltr fl" x="52" y="' + y + '" style="animation-delay:' + (+dl + .3) + 's">' + items[i] + '</text>';
+    s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:' + (+dl + .15) + 's" d="M52 ' + (y + 8) + ' H' + (52 + items[i].length * 6.4) + '"/>';
+  }
+  s += '<text class="ltr fl" x="16" y="202" style="animation-delay:2s">Dikhna hi nahi — vansh (evolution) bhi dekho!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcShapes() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Bacteria shapes">';
+  s += diaTitle('Bacteria ki 4 shapes');
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.4s" cx="48" cy="86" r="17"/><circle class="dr dr-t thin" pathLength="100" style="animation-delay:.55s" cx="66" cy="70" r="10"/><circle class="dr dr-t thin" pathLength="100" style="animation-delay:.65s" cx="34" cy="66" r="8"/>';
+  s += '<rect class="dr dr-o" pathLength="100" style="animation-delay:.8s" x="108" y="74" width="58" height="24" rx="12"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1s" d="M216 66 q26 6 20 28 q-5 18 -24 14 q14 -4 10 -16 q-3 -9 -14 -8"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.2s" d="M248 116 q30 -18 34 2 q3 16 -16 22 q-20 6 -28 -8 q-6 -12 10 -20"/>';
+  s += '<text class="ltr fl" x="48" y="132" text-anchor="middle" style="animation-delay:.9s">Coccus</text>';
+  s += '<text class="ltr fl" x="48" y="148" text-anchor="middle" font-size="10" style="animation-delay:.9s">gola</text>';
+  s += '<text class="ltr fl" x="137" y="116" text-anchor="middle" style="animation-delay:1.3s">Bacillus</text>';
+  s += '<text class="ltr fl" x="137" y="132" text-anchor="middle" font-size="10" style="animation-delay:1.3s">rod / dandi</text>';
+  s += '<text class="ltr fl" x="224" y="132" text-anchor="middle" style="animation-delay:1.5s">Vibrium</text>';
+  s += '<text class="ltr fl" x="224" y="148" text-anchor="middle" font-size="10" style="animation-delay:1.5s">comma</text>';
+  s += '<text class="ltr fl" x="262" y="172" text-anchor="middle" style="animation-delay:1.7s">Spirillum</text>';
+  s += '<text class="ltr fl" x="262" y="188" text-anchor="middle" font-size="10" style="animation-delay:1.7s">spiral / coil</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcBacterium() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Bacterium cell">';
+  s += diaTitle('Ek bacterium — andar kya hai?');
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.4s" x="60" y="62" width="150" height="66" rx="33"/>';
+  s += '<rect class="dr dr-d thin" pathLength="100" style="animation-delay:.6s" x="70" y="72" width="130" height="46" rx="23"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.9s" d="M96 96 q14-12 26 0 q10 10 22 2 q12-8 20 2"/>';
+  s += '<g class="bob"><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.1s" cx="104" cy="112" r="3"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.2s" cx="132" cy="82" r="3"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.3s" cx="168" cy="110" r="3"/></g>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1s" d="M210 95 q40 -6 56 12 q-24 4 -30 14 q-6 12 -26 4"/>';
+  s += '<text class="ltr fl" x="224" y="70" style="animation-delay:1.4s">Cell wall</text>';
+  s += '<text class="ltr fl" x="224" y="98" style="animation-delay:1.5s">Membrane</text>';
+  s += '<text class="ltr fl" x="36" y="150" style="animation-delay:1.6s">DNA — nucleus nahi!</text>';
+  s += '<text class="ltr fl" x="120" y="150" style="animation-delay:1.7s">Cytoplasm</text>';
+  s += '<text class="ltr fl" x="212" y="140" style="animation-delay:1.8s">Flagellum</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcExtreme() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Archaebacteria habitats">';
+  s += diaTitle('Extreme ghar — phir bhi khush!');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M38 70 l12 14 -12 14 -12-14z M66 58 l10 12 -10 12 -10-12z M62 96 l9 11 -9 11 -9-11z"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.8s" d="M120 116 q10-14 20 0 q10 14 20 0 q10-14 20 0 M120 132 q10-14 20 0 q10 14 20 0 q10-14 20 0"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1s" d="M214 84 v34 M204 92 q10 -8 20 0 M204 106 q10 -8 20 0 M236 92 v26 M228 100 q8 -6 16 0"/>';
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:1.2s" d="M196 124 q10 22 44 22 q34 0 44-22"/>';
+  s += '<g class="bob"><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.4s" cx="222" cy="138" r="4"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.55s" cx="244" cy="142" r="3"/></g>';
+  s += '<text class="ltr fl" x="52" y="136" text-anchor="middle" style="animation-delay:1.3s">Halophiles</text>';
+  s += '<text class="ltr fl" x="52" y="152" text-anchor="middle" font-size="10" style="animation-delay:1.3s">khaara = namak</text>';
+  s += '<text class="ltr fl" x="150" y="152" text-anchor="middle" style="animation-delay:1.5s">Thermoacidophiles</text>';
+  s += '<text class="ltr fl" x="150" y="168" text-anchor="middle" font-size="10" style="animation-delay:1.5s">garam paani</text>';
+  s += '<text class="ltr fl" x="240" y="164" text-anchor="middle" style="animation-delay:1.7s">Methanogens</text>';
+  s += '<text class="ltr fl" x="240" y="180" text-anchor="middle" font-size="10" style="animation-delay:1.7s">keechad + gut</text>';
+  s += '<text class="ltr fl" x="16" y="206" style="animation-delay:1.9s">Secret = alag cell wall structure!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcCyano() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Cyanobacteria filament">';
+  s += diaTitle('Cyanobacteria — neeli-hari algae');
+  for (var i = 0; i < 7; i++) {
+    var cx = 44 + i * 24, big = (i === 4);
+    s += '<circle class="dr ' + (big ? 'dr-o' : 'dr-t') + '" pathLength="100" style="animation-delay:' + (0.4 + i * 0.15).toFixed(2) + 's" cx="' + cx + '" cy="96" r="' + (big ? 16 : 11) + '"/>';
+    if (big) s += '<circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.5s" cx="' + cx + '" cy="96" r="8"/>';
+  }
+  s += '<path class="dr dr-d" pathLength="100" style="animation-delay:1.2s" d="M28 76 q120 -26 216 -4"/>';
+  s += '<text class="ltr fl" x="28" y="66" style="animation-delay:1.5s">gelatinous sheath</text>';
+  s += '<text class="ltr fl" x="132" y="140" style="animation-delay:1.7s">Heterocyst = N₂ fix!</text>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.8s" d="M140 118 v18 M134 128 h12"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.4s" d="M24 168 q16-12 32 0 q16 12 32 0 M104 168 q16-12 32 0 q16 12 32 0 M208 168 q16-12 32 0 q16 12 32 0"/>';
+  s += '<text class="ltr fl" x="16" y="200" style="animation-delay:2s">Chlorophyll a · polluted water me blooms!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcFission() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Bacteria reproduction">';
+  s += diaTitle('Bacteria reproduction');
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.4s" x="18" y="80" width="64" height="28" rx="14"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.7s" d="M92 94 h18 M104 87 l8 7 -8 7"/>';
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.9s" x="122" y="80" width="64" height="28" rx="14"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:1.1s" d="M154 82 v24"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.3s" d="M196 94 h18 M208 87 l8 7 -8 7"/>';
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:1.5s" x="226" y="86" width="30" height="16" rx="8"/><rect class="dr dr-t" pathLength="100" style="animation-delay:1.6s" x="226" y="104" width="30" height="16" rx="8"/>';
+  s += '<text class="ltr fl" x="50" y="134" text-anchor="middle" style="animation-delay:1s">Fission (main tareeka)</text>';
+  s += '<text class="ltr fl" x="154" y="134" text-anchor="middle" style="animation-delay:1.5s">beech se pinch</text>';
+  s += '<text class="ltr fl" x="241" y="146" text-anchor="middle" style="animation-delay:1.9s">do bacche!</text>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:2s" d="M30 176 q30 -16 60 0 q30 16 60 0 q30 -16 60 0"/>';
+  s += '<text class="ltr fl" x="16" y="202" style="animation-delay:2.2s">Bad time: spores · primitive DNA transfer bhi!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcDiatom() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Diatom soap box">';
+  s += diaTitle('Diatom — silica soap-box');
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.4s" x="70" y="60" width="160" height="74" rx="6"/>';
+  s += '<rect class="dr dr-d" pathLength="100" style="animation-delay:.7s" x="82" y="72" width="136" height="50" rx="4"/>';
+  s += '<g class="bob"><path class="dr dr-o thin" pathLength="100" style="animation-delay:1s" d="M96 84 h10 M120 84 h10 M144 84 h10 M96 110 h10 M120 110 h10 M144 110 h10"/></g>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.2s" d="M70 60 L56 46 M230 60 L244 46 M70 134 L56 148 M230 134 L244 148"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.4s" d="M110 176 q20 -14 40 0 q20 14 40 0 q16 -10 30 -2"/>';
+  s += '<text class="ltr fl" x="150" y="96" text-anchor="middle" style="animation-delay:1.5s">2 overlapping shells</text>';
+  s += '<text class="ltr fl" x="150" y="200" text-anchor="middle" style="animation-delay:1.7s">Silica wall indestructible → diatomaceous earth</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcProtistaGroups() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Protista groups">';
+  s += diaTitle('Protista ke 5 groups');
+  var g = ['Chrysophytes — diatoms','Dinoflagellates','Euglenoids','Slime moulds','Protozoans'];
+  for (var i = 0; i < 5; i++) {
+    var y = 60 + i * 28, dl = (0.4 + i * 0.22).toFixed(2);
+    s += '<rect class="dr ' + (i % 2 ? 'dr-o' : 'dr-t') + '" pathLength="100" style="animation-delay:' + dl + 's" x="30" y="' + (y - 14) + '" width="206" height="22" rx="11"/>';
+    s += '<circle class="dr dr-o thin" pathLength="100" style="animation-delay:' + (+dl + .2) + 's" cx="46" cy="' + (y - 3) + '" r="5"/>';
+    s += '<text class="ltr fl" x="62" y="' + y + '" style="animation-delay:' + (+dl + .3) + 's">' + g[i] + '</text>';
+  }
+  s += '<text class="ltr fl" x="16" y="206" style="animation-delay:1.9s">Link kingdom: plants–animals–fungi!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcDino() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Dinoflagellate">';
+  s += diaTitle('Dinoflagellate — kavach wala');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M150 44 q44 6 48 44 q3 30 -22 48 q-26 16 -52 4 q-26 -12 -28 -44 q-2 -34 54-52z"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M110 76 q20 -14 40 -12 M104 104 q22 -12 44 -10 M120 132 q22 -8 40 -2"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.9s" d="M198 92 q34 10 30 38 q-2 16 -18 22"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.1s" d="M122 138 q-18 26 -6 44"/>';
+  s += '<g class="bob"><circle class="flf pp" style="animation-delay:1.3s" cx="66" cy="168" r="6" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.45s" cx="96" cy="178" r="5" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.6s" cx="210" cy="176" r="6" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.75s" cx="238" cy="166" r="5" fill="#dc2626"/></g>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.2s" d="M30 196 q30 -12 60 0 q30 12 60 0 q30 -12 60 0 q30 12 60 0"/>';
+  s += '<text class="ltr fl" x="16" y="66" style="animation-delay:1.5s">cellulose plates</text>';
+  s += '<text class="ltr fl" x="196" y="80" style="animation-delay:1.6s">2 flagella</text>';
+  s += '<text class="ltr fl" x="90" y="216" style="animation-delay:1.9s" font-size="12">Gonyaulax → RED TIDE!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcEuglena() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Euglena">';
+  s += diaTitle('Euglena — dono duniyaon ka ustaad');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M56 118 q26 -44 84 -40 q70 4 96 34 q-24 40 -84 42 q-66 2 -96-36z"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M78 104 q60 -26 116 -14 M82 130 q58 20 116 4"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.9s" d="M66 96 q-26 -20 -44 -12"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1.05s" d="M74 86 q-16 -28 -36 -30"/>';
+  s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:1.2s" cx="108" cy="98" r="7"/>';
+  s += '<circle class="flf pp" style="animation-delay:1.4s" cx="108" cy="98" r="3.5" fill="#dc2626"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.3s" d="M196 116 q18 -26 40 -20 q-12 14 -8 30"/>';
+  s += '<text class="ltr fl" x="16" y="64" style="animation-delay:1.5s">pellicle = protein layer</text>';
+  s += '<text class="ltr fl" x="206" y="170" style="animation-delay:1.7s">Roshni: photosynthesis</text>';
+  s += '<text class="ltr fl" x="16" y="196" style="animation-delay:1.9s">Andhera: shikaar (heterotroph)!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcProto() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Protozoan groups">';
+  s += diaTitle('Protozoans — 4 shikari groups');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M44 66 q4 -18 20 -14 q16 -8 24 4 q16 2 16 16 q10 10 2 20 q-6 12 -22 8 q-18 8 -28 -2 q-16 -4 -14 -18 q-6 -6 2 -14z"/>';
+  s += '<text class="ltr fl" x="74" y="136" text-anchor="middle" style="animation-delay:.8s">Amoeboid</text>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.7s" d="M150 58 q22 -6 32 12 q8 16 -2 30 q-12 14 -30 10 q-18 -4 -18 -24 q0 -18 18 -28z"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.9s" d="M136 66 l-6 -8 M150 60 v-10 M166 64 l4 -9 M180 78 l8 -6 M182 96 l9 2 M172 110 l7 7"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.1s" d="M156 92 q6 8 14 6"/>';
+  s += '<text class="ltr fl" x="158" y="136" text-anchor="middle" style="animation-delay:1.3s">Ciliated</text>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.2s" d="M226 62 q16 14 8 32 q-6 14 -22 16 q-18 -2 -22 -18 q-2 -14 8 -24 q14 -12 28 -6z M206 86 q-14 4 -20 16"/>';
+  s += '<text class="ltr fl" x="210" y="136" text-anchor="middle" style="animation-delay:1.6s">Flagellated</text>';
+  s += '<circle class="dr dr-o" pathLength="100" style="animation-delay:1.4s" cx="74" cy="176" r="14"/>';
+  s += '<text class="ltr fl" x="100" y="182" style="animation-delay:1.8s">Sporozoan — Plasmodium (malaria!)</text>';
+  s += '<text class="ltr fl" x="150" y="206" style="animation-delay:2s">Sab heterotrophs — predator ya parasite</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcSlime() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Slime mould plasmodium">';
+  s += diaTitle('Slime mould — failne wala jaal');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M20 176 q60 -14 120 -6 q70 8 140 -4"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.7s" d="M40 160 q30 -30 80 -26 q50 4 84 22 q30 16 66 10 q-20 26 -70 28 q-70 3 -118 -12 q-30 -10 -42 -22z"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:1s" d="M70 156 q30 -12 60 -4 M130 150 q30 10 66 4 M90 176 q40 10 90 2"/>';
+  s += '<path class="dr dr-t thin" pathLength="100" style="animation-delay:1.2s" d="M170 150 v-24 M166 126 h8 M200 156 v-22 M196 134 h8 M230 152 v-20 M226 132 h8"/>';
+  s += '<g class="bob"><circle class="flf pp" style="animation-delay:1.5s" cx="170" cy="122" r="4" fill="#059669"/><circle class="flf pp" style="animation-delay:1.65s" cx="200" cy="130" r="4" fill="#059669"/><circle class="flf pp" style="animation-delay:1.8s" cx="230" cy="128" r="4" fill="#059669"/></g>';
+  s += '<text class="ltr fl" x="16" y="72" style="animation-delay:1.6s">Plasmodium — feet tak failta hai!</text>';
+  s += '<text class="ltr fl" x="150" y="206" style="animation-delay:1.9s">Bad time → fruiting bodies + resistant spores</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcFungiA() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Hyphae and mycelium">';
+  s += diaTitle('Fungi body — hyphae ka jaal');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.3s" d="M150 200 q6 -50 -6 -84 q-10 -28 -34 -44 M150 200 q-4 -44 14 -76 q14 -24 36 -34 M144 116 q-26 -8 -44 -26 M158 124 q24 -6 40 -24"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M136 160 l10 4 M142 136 l10 2 M164 150 l8 -6 M128 96 l9 5"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.9s" d="M110 72 q-22 -16 -44 -10 M200 90 q24 -12 42 -4"/>';
+  s += '<g class="bob"><ellipse class="flf pp" style="animation-delay:1.1s" cx="62" cy="58" rx="8" ry="5" fill="#059669"/><ellipse class="flf pp" style="animation-delay:1.25s" cx="246" cy="82" rx="8" ry="5" fill="#059669"/></g>';
+  s += '<text class="ltr fl" x="16" y="52" style="animation-delay:1.3s">Hyphae (dhadhe)</text>';
+  s += '<text class="ltr fl" x="16" y="216" style="animation-delay:1.5s" font-size="12">Jaal = mycelium · wall = chitin!</text>';
+  s += '<text class="ltr fl" x="196" y="140" style="animation-delay:1.4s">septa = cross walls</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcPhycoAsco() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Mucor and ascus">';
+  s += diaTitle('Phyco vs Asco — ek jhalak');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M56 178 q-4 -52 4 -88"/>';
+  s += '<circle class="dr dr-t" pathLength="100" style="animation-delay:.7s" cx="64" cy="72" r="22"/>';
+  s += '<g class="bob"><circle class="flf pp" style="animation-delay:1s" cx="56" cy="64" r="3.5" fill="#059669"/><circle class="flf pp" style="animation-delay:1.1s" cx="72" cy="72" r="3.5" fill="#059669"/><circle class="flf pp" style="animation-delay:1.2s" cx="62" cy="82" r="3.5" fill="#059669"/></g>';
+  s += '<text class="ltr fl" x="64" y="132" text-anchor="middle" style="animation-delay:1.3s">Mucor (phyco)</text>';
+  s += '<text class="ltr fl" x="64" y="148" text-anchor="middle" font-size="10" style="animation-delay:1.3s">sporangium + spores</text>';
+  s += '<ellipse class="dr dr-o" pathLength="100" style="animation-delay:1s" cx="212" cy="96" rx="30" ry="44"/>';
+  s += '<g class="bob"><circle class="flf pp" style="animation-delay:1.4s" cx="200" cy="76" r="4" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.5s" cx="224" cy="76" r="4" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.6s" cx="200" cy="98" r="4" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.7s" cx="224" cy="98" r="4" fill="#dc2626"/><circle class="flf pp" style="animation-delay:1.8s" cx="212" cy="118" r="4" fill="#dc2626"/></g>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.3s" d="M212 140 q-2 22 -8 36"/>';
+  s += '<text class="ltr fl" x="212" y="196" text-anchor="middle" style="animation-delay:1.9s">Ascus (asco) — andar ascospores</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcFungiB() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Mushroom and basidium">';
+  s += diaTitle('Basidiomycetes — mushroom duniya');
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.4s" d="M60 96 q44 -44 92 0 q-46 12 -92 0z"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M106 100 v30 M84 102 q6 16 4 28 M128 102 q-6 16 -4 28"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:.6s" d="M98 128 q8 30 0 52 M114 128 q-8 30 0 52 M98 180 h16"/>';
+  s += '<text class="ltr fl" x="106" y="200" text-anchor="middle" style="animation-delay:1.2s">Agaricus (mushroom)</text>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.9s" d="M224 84 q16 2 18 20 q1 16 -10 26 l-4 22 M242 104 q14 -2 18 12"/>';
+  s += '<g class="bob"><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.3s" cx="220" cy="74" r="5"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.45s" cx="242" cy="70" r="5"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.6s" cx="256" cy="82" r="5"/><circle class="dr dr-o thin" pathLength="100" style="animation-delay:1.75s" cx="212" cy="88" r="5"/></g>';
+  s += '<path class="dr dr-t thin" pathLength="100" style="animation-delay:1.2s" d="M224 82 l-4 -8 M244 80 l-2 -10 M256 90 l4 -8 M216 94 l-6 -5"/>';
+  s += '<text class="ltr fl" x="234" y="172" text-anchor="middle" style="animation-delay:1.9s">Basidium → 4 spores</text>';
+  s += '<text class="ltr fl" x="234" y="188" text-anchor="middle" font-size="10" style="animation-delay:2s">(bahar bante hain!)</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcFungiTable() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Fungal classes recap">';
+  s += diaTitle('Fungi classes — quick recap');
+  var rows = [['Phycomycetes','Mucor · Rhizopus'],['Ascomycetes','Penicillium · Neurospora'],['Basidiomycetes','Agaricus · Puccinia'],['Deuteromycetes','Trichoderma · Alternaria']];
+  for (var i = 0; i < 4; i++) {
+    var y = 56 + i * 38, dl = (0.35 + i * 0.25).toFixed(2);
+    s += '<rect class="dr ' + (i % 2 ? 'dr-o' : 'dr-t') + '" pathLength="100" style="animation-delay:' + dl + 's" x="18" y="' + y + '" width="264" height="30" rx="8"/>';
+    s += '<text class="ltr fl" x="30" y="' + (y + 20) + '" style="animation-delay:' + (+dl + .25) + 's">' + rows[i][0] + '</text>';
+    s += '<text class="ltr fl" x="276" y="' + (y + 20) + '" text-anchor="end" font-size="11" style="animation-delay:' + (+dl + .35) + 's">' + rows[i][1] + '</text>';
+  }
+  s += '</svg></div>';
+  return s;
+}
+function diaBcVirus() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Virus structures">';
+  s += diaTitle('Virus — bina cell ke!');
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.4s" x="26" y="76" width="150" height="30" rx="15"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:.7s" d="M40 91 h122 M52 79 v24 M76 79 v24 M100 79 v24 M124 79 v24 M148 79 v24"/>';
+  s += '<text class="ltr fl" x="100" y="130" text-anchor="middle" style="animation-delay:1s">TMV — capsid (capsomeres)</text>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:.8s" d="M232 52 l22 12 22 -12 v28 l-22 12 -22 -12z"/>';
+  s += '<path class="dr dr-o" pathLength="100" style="animation-delay:1s" d="M246 92 v34 M258 92 v34 M240 126 h36 M246 126 l-6 16 M270 126 l6 16 M258 126 v18"/>';
+  s += '<text class="ltr fl" x="252" y="168" text-anchor="middle" style="animation-delay:1.4s">Bacteriophage</text>';
+  s += '<text class="ltr fl" x="252" y="184" text-anchor="middle" font-size="10" style="animation-delay:1.5s">dsDNA virus</text>';
+  s += '<text class="ltr fl" x="16" y="206" style="animation-delay:1.7s">RNA ya DNA — dono kabhi nahi!</text>';
+  s += '</svg></div>';
+  return s;
+}
+function diaBcLichen() {
+  var s = '<div class="lw3-dia"><svg viewBox="0 0 300 216" role="img" aria-label="Lichen symbiosis">';
+  s += diaTitle('Lichen — do jeev, ek ghar');
+  s += '<rect class="dr dr-t" pathLength="100" style="animation-delay:.4s" x="50" y="66" width="200" height="34" rx="10"/>';
+  s += '<g class="bob"><ellipse class="flf pp" style="animation-delay:.8s" cx="86" cy="83" rx="9" ry="6" fill="#059669"/><ellipse class="flf pp" style="animation-delay:.95s" cx="130" cy="83" rx="9" ry="6" fill="#34d399"/><ellipse class="flf pp" style="animation-delay:1.1s" cx="174" cy="83" rx="9" ry="6" fill="#059669"/><ellipse class="flf pp" style="animation-delay:1.25s" cx="218" cy="83" rx="9" ry="6" fill="#34d399"/></g>';
+  s += '<rect class="dr dr-o" pathLength="100" style="animation-delay:1s" x="50" y="112" width="200" height="34" rx="10"/>';
+  s += '<path class="dr dr-d thin" pathLength="100" style="animation-delay:1.3s" d="M66 130 q30 -14 60 0 q30 14 60 0 q26 -12 48 -2 M80 118 q24 18 48 6 M170 120 q28 12 52 -2"/>';
+  s += '<path class="dr dr-t" pathLength="100" style="animation-delay:1.5s" d="M132 100 v8 M168 100 v8 M150 146 v-8"/>';
+  s += '<text class="ltr fl" x="258" y="88" style="animation-delay:1.6s">Algae (phycobiont)</text>';
+  s += '<text class="ltr fl" x="252" y="134" style="animation-delay:1.7s">Fungi (mycobiont)</text>';
+  s += '<text class="ltr fl" x="16" y="186" style="animation-delay:1.9s">Khana algae deta, shelter fungi!</text>';
+  s += '<text class="ltr fl" x="16" y="204" style="animation-delay:2.1s">Pollution indicator — saaf hawa ka dost</text>';
+  s += '</svg></div>';
+  return s;
+}
+
+var DUR_BC = [80.5, 86.0, 95.7, 89.0, 71.2, 91.5, 78.0, 78.9, 92.2, 96.1, 133.5, 158.0];
+var LECTURE_BC = {
+  id: 'biological-classification-v1', title: 'Biological Classification', sub: 'Biology · Class XI · Chapter 2 · NCERT + Whittaker + NEET PYQ',
+  scenes: [
+    { t: "Itne Saare Jeev — Pehchan Kaise Hogi?", dur: DUR_BC[0], cues: [0.0, 0.22, 0.341, 0.473, 0.612, 0.752, 0.87],
+      lines: ["**1.7–1.8 million** species ab tak describe ho chuki", "Total estimate ≈ **8.7 million** — baaki abhi mila hi nahi", "**Classification** = similar characters par grouping", "Local naam har jagah alag — **confusion pakka!**", "Purane zamane me grouping = **use** — khana, ghar, kapda", "Aaj ki kahani: **Aristotle se Whittaker tak**", "Monera · Protista · Fungi · Plantae · Animalia"],
+      diagram: { at: 0.18, html: diaBcIntro(), cap: "Diversity ke numbers — NCERT ke hisaab se" },
+      points: ["Chapter 2: Biological Classification — Class XI Biology", "Ab tak described species: **1.7–1.8 million** (NCERT)", "Total estimated species ≈ **8.7 million**", "Itne saare jeevon ki pehchan classification se hi hogi", "Classification = similar characters par convenient grouping", "Local naam jagah-jagah badalte hain — confusion ka root", "Sabse purani grouping = use-based (food, timber, fibre)", "Aage ki journey: Aristotle → Linnaeus → Whittaker", "Whittaker ke 5 kingdoms: Monera, Protista, Fungi, Plantae, Animalia", "Is chapter me Monera, Protista, Fungi detail me; Plantae-Animalia brief", "End me acellular jeev: viruses, viroids, prions + lichens"] },
+    { t: "Aristotle Aur Linnaeus — Pehle Do Kingdoms", dur: DUR_BC[1], cues: [0.0, 0.143, 0.248, 0.355, 0.509, 0.623, 0.763, 0.882],
+      lines: ["**Aristotle (384 BCE)** = biology ke father — dikhne par grouping", "Plants: **trees, shrubs, herbs** (morphology)", "Animals: **red blood** wale / bina red blood ke", "**Linnaeus (1707–1778)** ka Two Kingdom system: Plantae + Animalia", "Problem 1: prokaryote + eukaryote **ek saath**", "Problem 2: unicellular + multicellular **ek saath**", "Problem 3: fungi (non-photo) **plants me** fas gaye", "Fark ye tha: fungi wall = **chitin**, plants = **cellulose**"],
+      diagram: { at: 0.15, html: diaBcTimeline(), cap: "Aristotle → Linnaeus → Whittaker ki journey" },
+      points: ["**Aristotle (384–322 BCE)** — biology ke father; pehla scientific attempt", "Plants ki grouping: trees, shrubs, herbs (morphology)", "Animals ki grouping: red blood wale / bina red blood ke", "**Carolus Linnaeus (1707–1778)** — Two Kingdom system: Plantae + Animalia", "Galti 1: eukaryotes + prokaryotes ek hi kingdom me", "Galti 2: unicellular + multicellular ek hi kingdom me", "Galti 3: photosynthetic plants + non-photosynthetic fungi ek saath", "Asli fark baad me samjha: chitin wall (fungi) vs cellulose wall (plants)", "Classification systems time ke saath badalte rahenge", "Naye characters: cell structure, wall nature, nutrition, habitat, reproduction, evolution"] },
+    { t: "Whittaker 1969 — Paanch Kingdom Ka System", dur: DUR_BC[2], cues: [0.0, 0.174, 0.262, 0.36, 0.475, 0.588, 0.721, 0.848],
+      lines: ["**R. H. Whittaker (1969)** — Five Kingdom Classification", "Kingdoms: **Monera · Protista · Fungi · Plantae · Animalia**", "5 criteria: cell structure, body organisation", "nutrition, reproduction, **phylogeny**", "Fungi alag kyun? **chitin wall** vs cellulose wall", "**Protista** = unicellular eukaryotes — naya ghar!", "Chlamydomonas + Paramecium **ek saath** ab", "Aur ek baat: **six kingdom** system bhi propose hua"],
+      diagram: { at: 0.14, html: diaBcFive(), cap: "Whittaker ke paanch kingdoms" },
+      diagram2: { at: 0.74, html: diaBcCriteria(), cap: "Whittaker ke 5 criteria" },
+      poll: { at: 0.52, pre: 2, ans: 2, src: "NCERT Table 2.1 · Concept check", q: "Fungi ko plants se alag kingdom kyun banaya gaya?", opts: ["A) Fungi paudho se bade hote hain", "B) Fungi me nucleus nahi hota", "C) Cell wall: fungi = chitin, plants = cellulose", "D) Fungi saans nahi lete"], why: "<b>Sahi jawab: C.</b> Fungi ki cell wall <b>chitin</b> ki bani hoti hai, plants ki <b>cellulose</b> ki. Yehi ek bada character change hua aur fungi ko alag Kingdom Fungi me rakha gaya." },
+      points: ["**R. H. Whittaker (1969)** — Five Kingdom Classification", "Pehle ke steps: **Haeckel (1866)** → Protista · **Copeland (1956)** → Monera alag", "Kingdoms: Monera, Protista, Fungi, Plantae, Animalia", "5 criteria: cell structure, body organisation, mode of nutrition, reproduction, phylogenetic relationships", "**Monera** = saare prokaryotic organisms (bacteria)", "**Protista** = saare unicellular eukaryotic organisms", "Fungi separate kyun? Cell wall — chitin (fungi) vs cellulose (plants)", "Protista ne misfit jeevon ko joda: Chlamydomonas + Chlorella (pehle algae/plants), Paramecium + Amoeba (pehle animals)", "Three-domain system: Monera 2 domains me, bachi eukaryotic kingdoms 1 domain me → six kingdom idea", "Plantae + Animalia detail me Chapter 3 aur 4 me padhenge", "NCERT Table 2.1 — five kingdoms ke characteristic ki table yaad kar lo"] },
+    { t: "Kingdom Monera — Har Jagah Bacteria!", dur: DUR_BC[3], cues: [0.0, 0.115, 0.234, 0.367, 0.486, 0.613, 0.72, 0.847],
+      lines: ["Monera ke **sole members = Bacteria**", "Sabse zyada abundant microorganisms", "Hot spring, desert, snow, deep ocean — **har jagah!**", "4 shapes: **coccus** (gola), **bacillus** (rod)", "**vibrium** (comma), **spirillum** (spiral)", "Structure simple, behaviour **bahut complex**", "Metabolic diversity — sabse **extensive** group", "Autotrophs bhi, **heterotrophs bhi** (zyada yahi)"],
+      diagram: { at: 0.16, html: diaBcShapes(), cap: "Bacteria ki chaar shapes (NCERT Fig 2.1)" },
+      diagram2: { at: 0.76, html: diaBcBacterium(), cap: "Ek typical bacterium ke hisse" },
+      points: ["Kingdom Monera ke **sole members = Bacteria**", "Bacteria = most abundant microorganisms; handful of soil me saikdon bacteria", "Extreme habitats me bhi rehte hain: hot springs, deserts, snow, deep oceans", "Kai bacteria dusre organisms par/in me parasites ki tarah rehte hain", "4 shapes: **Coccus** (spherical), **Bacillus** (rod), **Vibrium** (comma), **Spirillum** (spiral)", "Structure simple, behaviour complex", "**Most extensive metabolic diversity** — poore jeev-jagat me bacteria group ka record", "Autotrophic bacteria: photosynthetic ya chemosynthetic", "Vishal majority = heterotrophs (dusron/mare organic matter par dependent)"] },
+    { t: "Archaebacteria — Sabse Pakke Jeev", dur: DUR_BC[4], cues: [0.0, 0.129, 0.268, 0.401, 0.513, 0.646, 0.756, 0.874],
+      lines: ["Archaebacteria = **extreme habitat** specialists", "**Halophiles** — extreme salty areas", "**Thermoacidophiles** — hot springs", "**Methanogens** — marshy areas", "Secret: **alag cell wall structure**", "Isi liye harsh conditions **survive** karte hain", "Methanogens:cow–buffalo **gut** me rehte hain", "Dung se **methane (biogas)** yahi banate hain"],
+      diagram: { at: 0.18, html: diaBcExtreme(), cap: "Archaebacteria ke teen special groups" },
+      points: ["Archaebacteria — harsh/extreme habitats ke bacteria", "**Halophiles** = extreme salty areas", "**Thermoacidophiles** = hot springs", "**Methanogens** = marshy areas", "Dusre bacteria se fark: **different cell wall structure**", "Yehi feature extreme conditions me survival karata hai", "Methanogens ruminant animals (cow, buffalo) ki **gut** me milte hain", "Dung se **methane (biogas)** production ke responsible yahi hain", "Name-trick: halo = salt, thermo = heat, methano = methane"] },
+    { t: "Eubacteria — Asli Bacteria Ke Karnama", dur: DUR_BC[5], cues: [0.0, 0.109, 0.204, 0.326, 0.474, 0.595, 0.726, 0.876],
+      lines: ["Eubacteria = **true bacteria** — rigid cell wall", "Motile ho toh **flagellum** pakka", "**Cyanobacteria** = blue-green algae (chl a)", "Polluted water me **blooms** banate hain", "**Heterocyst** (Nostoc, Anabaena) — nitrogen fix", "Chemosynthetic: nitrates/nitrites/ammonia → **ATP**", "Kaam: **curd, antibiotics, nitrogen fixing**", "Bimaariyaan: cholera, typhoid, tetanus, citrus canker"],
+      diagram: { at: 0.14, html: diaBcCyano(), cap: "Cyanobacteria filament + heterocyst" },
+      diagram2: { at: 0.78, html: diaBcFission(), cap: "Bacteria reproduction ke tareeke" },
+      points: ["Eubacteria = true bacteria — **rigid cell wall**, motile ho toh flagellum", "**Cyanobacteria** (blue-green algae): chlorophyll a, photosynthetic autotrophs", "Unicellular / colonial / filamentous; freshwater, marine, terrestrial", "Colonies par gelatinous sheath; polluted water me **blooms**", "**Heterocysts** = nitrogen-fixing specialised cells (Nostoc, Anabaena)", "Chemosynthetic autotrophs: nitrates, nitrites, ammonia oxidise karke ATP banate hain", "Nutrient recycling me bada role: nitrogen, phosphorus, iron, sulphur", "Heterotrophs sabse abundant; majority important decomposers", "Faayde: curd banana, antibiotics, legume roots me nitrogen fixation", "Bimaariyaan: **cholera, typhoid, tetanus, citrus canker**", "Reproduction: mainly **fission**; unfavourable me spores; primitive DNA-transfer sexual reproduction", "**Mycoplasma**: completely no cell wall, smallest living cells, bina oxygen survive karte hain"] },
+    { t: "Kingdom Protista — Ek-Cell Wale Eukaryotes", dur: DUR_BC[6], cues: [0.0, 0.119, 0.263, 0.386, 0.531, 0.649, 0.751, 0.872],
+      lines: ["Protista = saare **single-celled eukaryotes**", "Boundaries **well-defined nahi** hain", "Well-defined **nucleus** + membrane organelles", "Kuch me **flagella/cilia** bhi hote hain", "Reproduction: asexual + **sexual (fusion, zygote)**", "Plants-animals-fungi ko **jodne wala link** kingdom", "5 groups: chrysophytes, dinoflagellates…", "euglenoids, slime moulds, protozoans"],
+      diagram: { at: 0.55, html: diaBcDiatom(), cap: "Diatom ki silica soap-box wall" },
+      diagram2: { at: 0.16, html: diaBcProtistaGroups(), cap: "Protista ke paanch groups" },
+      points: ["**Protista** = all single-celled eukaryotes", "Boundaries well-defined nahi — ek ko protistan, dusre ko plant lag sakta hai", "Members primarily aquatic; plants/animals/fungi se link jodne wala kingdom", "Well-defined nucleus + membrane-bound organelles (Monera se aage)", "Kuch me flagella ya cilia", "Reproduction: asexual + sexual (cell fusion + zygote formation)", "NCERT ke 5 groups: Chrysophytes, Dinoflagellates, Euglenoids, Slime moulds, Protozoans", "**Chrysophytes**: diatoms + golden algae (desmids); freshwater + marine; microscopic plankton; mostly photosynthetic", "Diatoms: cell walls = **two thin overlapping silica shells** (soap-box fit), walls indestructible", "Diatom cell-wall deposits = **diatomaceous earth** (billions of years se जमा)", "Diatomaceous earth ke uses: polishing, filtration of oils and syrups", "Diatoms = oceans ke **chief producers**"] },
+    { t: "Dinoflagellates Aur Euglenoids — Rang-Birange Protists", dur: DUR_BC[7], cues: [0.0, 0.108, 0.233, 0.347, 0.459, 0.587, 0.708, 0.849],
+      lines: ["Dinoflagellates: mostly **marine**, photosynthetic", "Rang: yellow, green, brown, blue, **red**!", "Cellulose plates ka **armour** (stiff plates)", "2 flagella: **longitudinal + transverse**", "**Gonyaulax** → samundar **laal! Red tide**", "Toxins se **machhliyaan mar** sakti hain", "Euglenoids: **pellicle** (protein layer), no wall", "Light me photosynthesis, andhere me **shikari!**"],
+      diagram: { at: 0.14, html: diaBcDino(), cap: "Dinoflagellate — plates aur flagella" },
+      diagram2: { at: 0.72, html: diaBcEuglena(), cap: "Euglena — pellicle aur do flagella" },
+      points: ["**Dinoflagellates**: mostly marine + photosynthetic", "Pigments ke hisaab se rang: yellow, green, brown, blue, red", "Cell wall par **stiff cellulose plates** (outer surface)", "2 flagella: ek longitudinal, ek transverse (furrow me)", "**Red dinoflagellates (Gonyaulax)** ki rapid multiplication → **red tides**", "Toxins badi sankhya me machhliyon jaise marine animals ko maar sakte hain", "**Euglenoids**: mostly freshwater, stagnant water", "Cell wall nahi — protein-rich **pellicle** layer body ko flexible banati hai", "2 flagella: ek short, ek long", "Sunlight me photosynthetic; deprived ho toh heterotroph (chhote organisms ka shikaar)", "Euglenoids ke pigments higher plants ke identical hain"] },
+    { t: "Slime Moulds Aur Protozoans — Shikari Protists", dur: DUR_BC[8], cues: [0.0, 0.101, 0.222, 0.308, 0.43, 0.546, 0.678, 0.858],
+      lines: ["Slime moulds = **saprophytic protists**", "Sadi hui tehni-pattiyon par **organic material** khaate", "Aggregation = **plasmodium** — feet tak fail sakta!", "Bad time → **fruiting bodies**, resistant spores", "Protozoans: sab **heterotrophs** — predator/parasite", "Amoeboid (Amoeba) · Flagellated (sleeping sickness)", "Ciliated (**Paramecium**) — hazaron cilia", "Sporozoans (**Plasmodium**) — **malaria!**"],
+      diagram: { at: 0.5, html: diaBcProto(), cap: "Protozoans ke chaar groups" },
+      diagram2: { at: 0.16, html: diaBcSlime(), cap: "Slime mould ka plasmodium failaav" },
+      points: ["**Slime moulds** = saprophytic protists", "Decaying twigs/leaves par organic material engulf karte hain", "Suitable conditions: aggregation = **plasmodium**, several feet tak grow/spread", "Unfavourable: plasmodium → fruiting bodies (spore tips par)", "Spores par true walls — extremely resistant, saalon survive; air currents se spread", "**Protozoans**: sab heterotrophs; predators ya parasites; animals ke primitive relatives", "**Amoeboid**: pseudopodia (false feet) — Amoeba; marine forms silica shells; Entamoeba parasite", "**Flagellated**: flagella; parasitic forms → sleeping sickness", "**Ciliated**: hazaron cilia + gullet cavity — Paramecium; coordinated cilia food ko gullet me steer karte hain", "**Sporozoans**: infectious spore-like stage; sabse notorious **Plasmodium (malarial parasite)** — malaria"] },
+    { t: "Kingdom Fungi — Chitin Wali Duniya", dur: DUR_BC[9], cues: [0.0, 0.09, 0.216, 0.384, 0.525, 0.633, 0.736, 0.829],
+      lines: ["Fungi = unique **heterotrophic** kingdom", "Moist bread, rotten fruit, **mushroom, yeast**", "Yeast → **bread aur beer**; Penicillium → antibiotic", "Puccinia → **wheat rust** (gehoon ka rog)", "Body = **hyphae** ka network = **mycelium**", "Coenocytic (bina septa) vs **septate** hyphae", "Cell wall = **chitin** + polysaccharides", "Saprophyte · Parasite · Symbiont (lichen, mycorrhiza)"],
+      diagram: { at: 0.2, html: diaBcFungiA(), cap: "Hyphae aur mycelium ka jaal" },
+      diagram2: { at: 0.68, html: diaBcPhycoAsco(), cap: "Mucor ka sporangium · Ascus me ascospores" },
+      points: ["**Fungi** = unique heterotrophic kingdom; huge diversity (morphology + habitat)", "Examples roz dekhe: moist bread, rotten fruits, mushroom, toadstool; mustard leaves par white spots = parasitic fungus", "Yeast (unicellular) → bread + beer; **Penicillium** → antibiotics (**Fleming, 1928** — penicillin); **Puccinia** → wheat rust", "Cosmopolitan: air, water, soil, animals, plants; warm + humid pasand (isliye fridge!)", "Yeast chhod fungi filamentous: **hyphae** (thread-like) → network = **mycelium**", "**Coenocytic hyphae** = continuous tubes, multinucleated cytoplasm | Dusre septate (cross walls)", "Cell wall = **chitin + polysaccharides**", "Nutrition: saprophytes (dead substrates se absorb), parasites (living par), symbionts", "Symbionts: algae ke saath **lichens**, higher plant roots ke saath **mycorrhiza**", "Reproduction: vegetative (fragmentation, fission, budding); asexual spores — conidia/sporangiospores/zoospores; sexual — oospores/ascospores/basidiospores", "Sexual cycle 3 steps: **plasmogamy → karyogamy → meiosis** in zygote", "Ascomycetes + Basidiomycetes me beech me **dikaryon (n+n)** stage"] },
+    { t: "Phycomycetes, Asco, Basidio, Deutero — Chaar Classes", dur: DUR_BC[10], cues: [0.0, 0.076, 0.156, 0.255, 0.35, 0.457, 0.54, 0.661, 0.777, 0.881],
+      lines: ["**Phycomycetes**: aseptate, coenocytic mycelium", "Mucor · Rhizopus (bread mould) · Albugo", "**Ascomycetes** = sac-fungi; ascus me ascospores", "Conidia **bahar**, ascospores **andar** (asci me)", "Neurospora = genetic lab rat; morels-truffles delicacy", "Sex organs **nahi** — plasmogamy somatic cells se", "**Basidiomycetes**: basidium par **4 basidiospores**", "Agaricus · Puccinia (rust) · Ustilago (smut)", "**Deuteromycetes** = imperfect fungi (sirf asexual)", "Trichoderma — **biocontrol** star"],
+      diagram: { at: 0.14, html: diaBcFungiB(), cap: "Mushroom aur basidium ke chaar spores" },
+      diagram2: { at: 0.8, html: diaBcFungiTable(), cap: "Fungi ke chaar classes ek nazar me" },
+      poll: { at: 0.8, pre: 2, ans: 1, src: "NCERT · Deuteromycetes", q: "Deuteromycetes ko \"imperfect fungi\" kyun kehte hain?", opts: ["A) Ye aadhe mare hue hote hain", "B) Inka sirf asexual phase jaana jaata hai", "C) Ye pedon par nahi ugte", "D) Inme cell wall nahi hoti"], why: "<b>Sahi jawab: B.</b> Deuteromycetes me keval <b>asexual/vegetative phase</b> hi known tha. Jab sexual stage discover hua, inhe sahi classes (ascomycetes/basidiomycetes) me bhej diya gaya." },
+      points: ["Classes ka basis: mycelium morphology + spore formation + fruiting bodies", "**Phycomycetes**: aquatic/decaying wood/moist places ya obligate plant parasites; mycelium aseptate + coenocytic", "Phycomycetes asexual: zoospores (motile) / aplanospores (non-motile), sporangium me endogenous; sexual: zygospore (isogamous/anisogamous/oogamous)", "Examples: **Mucor, Rhizopus (bread mould), Albugo** (mustard parasite)", "**Ascomycetes** (sac-fungi): mostly multicellular (Penicillium), rarely unicellular (yeast); saprophytic/decomposer/parasitic/coprophilous; mycelium branched + septate", "Ascomycetes: asexual conidia exogenous (conidiophores par); sexual ascospores endogenous in **asci**; asci → **ascocarps**", "Examples: Aspergillus, Claviceps, **Neurospora** (genetic/biochemical work); morels + truffles edible delicacies", "**Basidiomycetes**: mushrooms, bracket fungi, puffballs; soil/logs/stumps ya parasites (rusts, smuts); mycelium branched + septate", "Basidiomycetes: asexual spores generally absent; fragmentation common; sex organs absent — plasmogamy somatic cells se; basidium me karyogamy + meiosis → **4 basidiospores exogenous**; basidia → **basidiocarps**", "Examples: **Agaricus** (mushroom), **Ustilago** (smut), **Puccinia** (rust)", "**Deuteromycetes** (imperfect fungi): sirf asexual/vegetative phase known; sexual stage mila toh sahi class me shift", "Deuteromycetes: sirf asexual **conidia**; mycelium septate + branched; examples Alternaria, Colletotrichum, **Trichoderma** (decomposer, mineral cycling)"] },
+    { t: "Viruses Se Lichens Tak — Kingdom Se Bahar", dur: DUR_BC[11], cues: [0.0, 0.064, 0.134, 0.223, 0.336, 0.414, 0.498, 0.569, 0.649, 0.743, 0.85],
+      lines: ["Whittaker me **n**ahi: viruses, viroids, prions, lichens", "Virus = acellular — **truly living nahi**", "Andar ghuskar **host hijack** karke replication!", "Ivanowsky 1892 · Beijerinek 1898 · Stanley 1935", "Sirf **RNA ya DNA** — dono kabhi nahi!", "Plant virus = **ssRNA** · Phage = **dsDNA**", "Capsid = **capsomeres** (helical/polyhedral)", "Diseases: mumps, smallpox, herpes, influenza, AIDS", "Viroid: sirf **free RNA**, protein coat nahi", "Prion = galat-fold **protein** (mad cow!)", "**Lichen** = algae + fungi — **pollution indicator**"],
+      diagram: { at: 0.2, html: diaBcVirus(), cap: "TMV aur bacteriophage" },
+      diagram2: { at: 0.82, html: diaBcLichen(), cap: "Lichen — algae + fungi ka saath" },
+      points: ["Five kingdom system me lichens + acellular organisms (viruses, viroids, prions) ka zikr nahi", "Virus = venom/poisonous fluid; truly living nahi (no cell structure); non-cellular", "Living cell ke bahar **inert crystalline** structure; andar ghuskar host machinery hijack, host ko maar deta hai", "Timeline: **Dmitri Ivanowsky 1892** (tobacco mosaic, bacteria-proof filter pass) · **Martinus Beijerinck 1898** (Contagium vivum fluidum) · **Wendell M. Stanley 1935** (crystallised, mostly protein)", "Viruses = **obligate parasites**; nucleoprotein; genetic material infectious", "Sirf **RNA ya DNA** (dono nahi!) — plant viruses ssRNA; animal viruses ssRNA/dsRNA/dsDNA; bacteriophage dsDNA", "**Capsid** = capsomeres subunits, helical/polyhedral arrangement", "Viral diseases: **mumps, small pox, herpes, influenza, AIDS**; plant symptoms — mosaic, leaf rolling/curling, yellowing/vein clearing, dwarfing", "**Viroids**: Theodor O. Diener, 1971; potato spindle tuber; free RNA, **no protein coat**, low molecular weight", "**Prions**: abnormally folded protein; cattle me **mad cow disease (BSE)**, humans me **CJD**", "**Lichens**: algae + fungi symbiosis; algae = **phycobiont** (autotrophic, khana banata hai); fungi = **mycobiont** (heterotrophic, shelter + minerals + water)", "Lichens = **pollution indicators** — polluted areas me nahi ugte", "Plantae brief: eukaryotic chlorophyll wale; insectivorous plants (Bladderwort, Venus flytrap), parasite Cuscuta; alternation of generation — Ch 3", "Animalia brief: heterotrophic eukaryotic multicellular, no cell wall, holozoic; glycogen/fat storage — Ch 4"] }
+  ]
+};
+var QUIZZES_BC = [{"q": "Ab tak earth par describe ho chuki species ki sankhya lagbhag kitni hai?", "opts": ["1.7–1.8 million", "8.7 million", "Sirf 5000", "108 crore se zyada"], "ans": 0, "why": "Describe ho chuki hain sirf 1.7–1.8 million. 8.7 million toh estimated total hai — wo species abhi mili hi nahi hain!"}, {"q": "Aristotle ne plants ko kin characters ke basis par baanta tha?", "opts": ["Cell structure", "Simple morphological characters (trees, shrubs, herbs)", "DNA sequence", "Mode of nutrition"], "ans": 1, "why": "Aristotle ne simple morphological characters use kiye — trees, shrubs aur herbs. Animals ko red blood ke basis par baanta tha. (Aristotle: 384 BCE; Linnaeus ka Two Kingdom system uske lagbhag 2 hazaar saal baad aaya.)"}, {"q": "Whittaker ke five-kingdom system me fungi ko alag kingdom kyun kiya gaya?", "opts": ["Fungi me nucleus nahi hota", "Fungi photosynthetic hain", "Fungi ki wall chitin ki, plants ki cellulose ki", "Fungi multicellular nahi hote"], "ans": 2, "why": "Cell wall ka fark decisive tha — fungi: chitin, plants: cellulose. Isi liye fungi ko separate Kingdom Fungi banaya gaya."}, {"q": "Bacillus bacteria ki shape kaisi hoti hai?", "opts": ["Spherical (gola)", "Comma-shaped", "Rod-shaped (dandi jaisi)", "Spiral (coil jaisi)"], "ans": 2, "why": "Bacillus = rod-shaped. Coccus gola, vibrium comma, spirillum spiral — chaar shapes NCERT Fig 2.1 me di hain."}, {"q": "Methanogens kahan rehte hain, aur inka mashhoor kaam kya hai?", "opts": ["Hot springs me; geothermal energy banate hain", "Ruminant animals ki gut me; dung se methane (biogas) banate hain", "Samundar ki gehrai me; namak banate hain", "Barf me; paani ko thanda rakhte hain"], "ans": 1, "why": "Methanogens gaay-bhains jaise ruminants ki gut me rehte hain aur dung se methane — biogas — production ke responsible hain."}, {"q": "Nostoc aur Anabaena me atmospheric nitrogen fixation kin cells me hoti hai?", "opts": ["Flagella me", "Heterocysts me", "Capsomeres me", "Spores me"], "ans": 1, "why": "Cyanobacteria ki specialised heterocyst cells nitrogen fix karti hain. Nostoc aur Anabaena iske classic examples hain."}, {"q": "Diatomaceous earth kis cheez ke deposits se banta hai?", "opts": ["Diatoms ki silica cell walls (indestructible, billions saal जमा)", "Samundari ret", "Jwalamukhi raakh", "Fungi ke spores"], "ans": 0, "why": "Diatom ki silica-embedded walls indestructible hoti hain. Unke deposits billions saalon me जमा hokar diatomaceous earth banta hai — polishing aur filtration me use hota hai."}, {"q": "Euglenoids me cell wall ki jagah body ko kya flexible banata hai?", "opts": ["Silica shell", "Cellulose plates", "Protein-rich pellicle layer", "Chitin ki wall"], "ans": 2, "why": "Euglenoids me cell wall nahi hoti — protein-rich pellicle body ko flexible banati hai. Ye light me photosynthetic aur andhere me heterotroph hain."}, {"q": "Malarial parasite Plasmodium protozoans ke kis group me aata hai?", "opts": ["Amoeboid", "Flagellated", "Ciliated", "Sporozoans"], "ans": 3, "why": "Plasmodium sporozoan hai — is group ki life cycle me infectious spore-like stage hoti hai. Yehi malaria failata hai."}, {"q": "Ascomycetes me sexual spores (ascospores) kahan bante hain?", "opts": ["Conidiophores par bahar", "Sac-like asci ke andar (endogenous)", "Basidium par chaar", "Zygospore me"], "ans": 1, "why": "Ascospores sac-like asci ke andar endogenous bante hain — isliye naam sac-fungi. Jabki asexual conidia conidiophores par exogenous bante hain."}, {"q": "Basidiomycetes ke basidium se kitne basidiospores bante hain, aur kahan?", "opts": ["8, asci ke andar", "4, basidium par exogenous", "2, zygospore me", "Anant, hawa me"], "ans": 1, "why": "Karyogamy aur meiosis ke baad basidium 4 haploid basidiospores deta hai — ye exogenous bante hain, basidiocarps me arranged basidia par."}, {"q": "Viroid, virus se kis baat me alag hai?", "opts": ["Viroid DNA se banta hai", "Viroid me protein coat nahi — sirf free RNA hai", "Viroid cell wall wala hai", "Viroid hamesha bada hota hai"], "ans": 1, "why": "Viroid (Diener, 1971) sirf low-molecular-weight free RNA hai — protein coat bilkul nahi. Isi liye naam viroid, potato spindle tuber disease failata hai."}];
+var QUIZ_META_BC = [{"hint": "Million me socho — \"discovered\" aur \"estimated total\" ka fark yaad karo.", "recall": "Ab tak describe hui species (million me) bina dekhe yaad karo.", "at": 0.3}, {"hint": "Aristotle = dikhna. Morphology matlab?", "recall": "Trees, shrubs, herbs — teenon groups ke naam yaad karo.", "at": 0.3}, {"hint": "Wall wala fark — chitin ya cellulose?", "recall": "Fungi aur plants ki cell wall ke material yaad karo.", "at": 0.35}, {"hint": "Chaaron shapes socho — gola, rod, comma, spiral.", "recall": "Bacillus ki shape ek shabd me yaad karo.", "at": 0.3}, {"hint": "Gaay-bhains ke pet se...", "recall": "Methanogen ka habitat aur uska gas-product yaad karo.", "at": 0.4}, {"hint": "Nitrogen fix karne wali super-special cell ka naam?", "recall": "Nostoc-Anabaena ki nitrogen-fixing cell ka naam yaad karo.", "at": 0.35}, {"hint": "Soap-box wali wall kis cheez ki bani thi?", "recall": "Diatomaceous earth kin walls ke deposits se banta hai?", "at": 0.6}, {"hint": "Wall hai hi nahi... toh body flexible kaise?", "recall": "Euglena ki protein layer ka naam yaad karo.", "at": 0.75}, {"hint": "Malaria wala parasite? Uska group \"spore\" se shuru hota hai.", "recall": "Plasmodium kis protozoan group me hai — ek shabd me.", "at": 0.85}, {"hint": "Sac-fungi — sac ka naam kya hai?", "recall": "Ascospores kahan aur kaise bante hain — ek line me.", "at": 0.5}, {"hint": "Basidium par kitne? Ginti yaad karo...", "recall": "Basidiospores ki sankhya aur position (endo/exo) yaad karo.", "at": 0.65}, {"hint": "Bina coat ke sirf...", "recall": "Viroid me kya hota hai aur kya nahi — dono yaad karo.", "at": 0.8}];
+var HOOKS_BC = ["Earth par jeev kitne hain — pehchan ki kahani yahan se shuru.", "Pehle scientist ne jeevon ko dikhne par baanta — galtiyan bhi hui!", "1969 me ek scientist ne poora system palat diya. Kaise?", "Ek handful mitti me saikdon jeev — bacteria ki duniya!", "Barf, namak aur garam paani me bhi jeev? Sach me!", "Asli bacteria ke karnama — curd se bimaari tak sab kuch.", "Ek-cell wala jeev jiske paas proper nucleus hai — Protista!", "Samundar laal kyun ho jata hai kabhi-kabhi? Rang ki kahani.", "Pedon par rengne wala aur malaria failane wala — dono isi scene me.", "Chitin wali wall — fungi ki pehchan yahi se pakdo.", "Mushroom se lekar imperfect fungi tak — chaar classes, chaar mazedaar kahaniyan.", "Bina cell ke jeev? Virus, viroid, prion — aur do jeevon wala lichen."];
+var PREDICTS_BC = {"2": "Fungi ko plants se alag kyun kiya hoga? Socho...", "4": "Barf aur garam paani me bhi jeev kaise zinda rehte hain?", "7": "Samundar achanak laal kyun ho jata hai?", "10": "\"Imperfect fungi\" matlab kya? Perfect matlab kaisa hota hai?"};
+var NEXTLINK_BC = {"1": "Ye two-kingdom problems hi aage Whittaker system ki neev bani.", "2": "NCERT Table 2.1 NEET me seedha poocha jata hai — ratta pakka rakho.", "8": "Protozoans ke examples — Animal Kingdom chapter me wapas judenge.", "11": "Lichens ka symbiosis — Ecosystem chapter me phir milega."};
+var PRIO_BC = {"0": 2, "1": 2, "2": 3, "3": 2, "4": 2, "5": 3, "6": 3, "7": 2, "8": 3, "9": 3, "10": 3, "11": 3};
+var TRAPS_BC = ["❌ Trap: Two-kingdom me fungi plants me the — cell wall dekh kar. Asli fark baad me samjha: chitin vs cellulose!", "❌ Trap: 1.7–1.8 million \"discovered\" hain, 8.7 million sirf estimated total hai — mix mat karna!", "❌ Trap: Archaebacteria bhi Bacteria hi hain Whittaker me (Monera). Domain system alag kahani hai.", "❌ Trap: Euglena plant nahi hai — Protista hai. Andhere me heterotroph ban jata hai!", "❌ Trap: \"Imperfect fungi\" kharab nahi hote — unka sexual stage bas unknown tha.", "❌ Trap: Mycoplasma sabse chhote living cells hain — no cell wall, bina oxygen bhi survive!", "❌ Trap: Red tide khoon nahi hota — Gonyaulax ki rapid multiplication hai!", "❌ Trap: Virus me DNA aur RNA dono nahi hote — sirf ek hi nucleic acid, hamesha!", "❌ Trap: Lichen ek organism nahi — algae (phycobiont) + fungi (mycobiont) do jeev saath-saath!", "❌ Trap: Halophile = namak wala, thermoacidophile = garam paani wala, methanogen = methane wala — naam hi hint hai!", "❌ Trap: Ascospores ANDAR (asci me), basidiospores BAHAR (basidium par) — endo/exo mix mat karna!", "❌ Trap: Diatom ki wall silica ki hoti hai — isliye indestructible, aur diatomaceous earth banta hai."];
+var BANK_KW_BC = [["million", "describe", "species"], ["aristotle", "linnaeus", "two kingdom", "kingdom system"], ["whittaker", "five-kingdom", "five kingdom", "criterion"], ["bacteria belong", "monera", "shape", "bacillus", "coccus"], ["halophiles", "methanogen", "archaebacteria", "thermoacidophiles"], ["mycoplasma", "heterocyst", "nostoc", "anabaena", "nitrosomonas", "cyanobacteria"], ["protists are distinguished", "membrane-bound", "diatom", "protista"], ["gonyaulax", "red tide", "dinoflagellate", "euglena", "euglenoid"], ["plasmodium", "slime", "protozoan", "amoeba", "paramecium"], ["ascospores", "asci", "penicillium", "neurospora", "ascomycetes"], ["basidiospore", "basidium", "deuteromycetes", "trichoderma", "puccinia"], ["viroid", "spindle tuber", "lichen", "phycobiont", "mycobiont", "virion", "prion"]];
+var BC4 = { lec: LECTURE_BC, dur: DUR_BC, quizzes: QUIZZES_BC, meta: QUIZ_META_BC, hooks: HOOKS_BC, predicts: PREDICTS_BC, nextlink: NEXTLINK_BC, prio: PRIO_BC, traps: TRAPS_BC, bankKw: BANK_KW_BC, bankFiles: { ex1: 'data/biology-biological-classification-ex1.json' }, lsp: 'ep_bc_', ap: 'biological-classification-v1', notes: 'https://ncert.nic.in/ncerts/l/kebo102.pdf', progChapter: 'Biological Classification' };
+
+var LW4 = { lec: LECTURE, dur: DUR4, quizzes: QUIZZES, meta: QUIZ_META, hooks: HOOKS, predicts: PREDICTS, nextlink: NEXTLINK, prio: PRIO, traps: TRAPS, bankKw: BANK_KW, bankFiles: BANK_FILES, lsp: 'ep_lw4_', ap: 'living-world-v4', notes: LW_NOTES_URL, progChapter: 'Diversity in the Living World' };
+function loadCfg(cfg) {
+  if (!cfg) cfg = LW4;
+  LECTURE = cfg.lec; DUR4 = cfg.dur; QUIZZES = cfg.quizzes; QUIZ_META = cfg.meta;
+  HOOKS = cfg.hooks; PREDICTS = cfg.predicts; NEXTLINK = cfg.nextlink; PRIO = cfg.prio; TRAPS = cfg.traps;
+  BANK_KW = cfg.bankKw; BANK_FILES = cfg.bankFiles; BANK_CACHE = {};
+  LSP = cfg.lsp; AP = cfg.ap; NSC = cfg.lec.scenes.length; CURCH = cfg.progChapter;
+  CAP_KEY = LSP + 'cap_v1'; DONE_KEY = LSP + 'done_v1'; PROG_KEY3 = LSP + 'progress_v1';
+  LW_NOTES_URL = cfg.notes;
+  try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
+  try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
+  try { var _sp2 = parseFloat(localStorage.getItem(LSP + 'speed_v1')); S.speed = (_sp2 >= 0.5 && _sp2 <= 2) ? _sp2 : 1; } catch (e) {}
+  try { S.loop = localStorage.getItem(LSP + 'loop_v1') === '1'; } catch (e) {}
+  try { S.capSize = parseInt(localStorage.getItem(LSP + 'capv1') || '2', 10) || 2; if (S.capSize < 1 || S.capSize > 3) S.capSize = 2; } catch (e) {}
+  S.transCache = {}; S.captionText = null; S.captionSents = []; S.capIdx = -1;
 }
 W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
 })();
