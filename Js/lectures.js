@@ -1074,6 +1074,165 @@ function closeBlitz(silent) {
   S._blitzWasPlaying = false;
 }
 var PREDICTS = { 1: 'Reproduction hamesha hota hai kya? Socho...', 3: 'Sabse zyada defining feature kaun sa hoga?', 6: 'Mangifera indica — "indica" kya hai?', 10: 'Linnaeus kaun si nayi cheez laaye?' };
+
+/* ---------------- p63: habits & analytics (streak, XP, badges, heatmap, hotspots) ---------------- */
+function loadDays() { try { return JSON.parse(localStorage.getItem('ep_lw4_days_v1') || '{}') || {}; } catch (e) { return {}; } }
+function dayOK(d) { return !!(d && (d.scene >= 1 || d.rev >= 3 || d.quiz >= 1 || d.practice >= 1 || d.blitz >= 1)); }
+function dayAct(d) { if (!d) return 0; return (d.scene || 0) + (d.quiz || 0) + (d.rev || 0) + (d.practice || 0) * 2 + (d.blitz || 0); }
+function computeStreak() {
+  var ds = loadDays(), streak = 0, freezes = 0;
+  var day = new Date(); day.setHours(0, 0, 0, 0);
+  if (!dayOK(ds[todayKey()])) day.setDate(day.getDate() - 1);
+  for (var guard = 0; guard < 400; guard++) {
+    var k = day.getFullYear() + '-' + pad2(day.getMonth() + 1) + '-' + pad2(day.getDate());
+    if (dayOK(ds[k])) streak++;
+    else if (freezes < 1) freezes++;
+    else break;
+    day.setDate(day.getDate() - 1);
+  }
+  return { streak: streak, freezeUsed: freezes };
+}
+function computeXP() {
+  var ds = loadDays(), xp = 0, k;
+  for (k in ds) { var d = ds[k]; xp += (d.scene || 0) * 10 + (d.quiz || 0) * 5 + (d.rev || 0) * 3 + (d.practice || 0) * 20 + (d.blitz || 0) * 15; }
+  var rec = quizRecord(); for (k in rec) if (rec[k] && rec[k].ok) xp += 10;
+  return xp;
+}
+function xpLevel(xp) {
+  var LV = [[0, '🌱 Beginner'], [100, '📚 Learner'], [300, '🎓 Scholar'], [700, '🏅 Achiever'], [1500, '🏆 Master']];
+  var cur = LV[0], next = null;
+  for (var i = 0; i < LV.length; i++) if (xp >= LV[i][0]) { cur = LV[i]; next = LV[i + 1] || null; }
+  return { name: cur[1], curAt: cur[0], nextAt: next ? next[0] : null };
+}
+function computeBadges(streak) {
+  var rec = quizRecord(), done = 0, k3;
+  for (k3 in (S.doneSet || {})) done++;
+  var perfect = QUIZZES.every(function (_, i) { return rec[i] && rec[i].ok; });
+  var revSeen = 0, rs = revState(); for (k3 in rs) if (rs[k3].seen) revSeen++;
+  var prac = practiceBest();
+  return [
+    { icon: '🏁', name: 'Pehla scene complete', got: done >= 1 },
+    { icon: '📖', name: 'Poora lecture khatam', got: S.lec ? done >= S.lec.scenes.length : false },
+    { icon: '🔥', name: '3-day streak', got: streak >= 3 },
+    { icon: '🎯', name: 'Quiz perfect 12/12', got: perfect },
+    { icon: '🔁', name: '50 revision cards', got: revSeen >= 50 },
+    { icon: '📝', name: 'Practice me 15+', got: !!(prac.ex1 && prac.ex1.best >= 15) }
+  ];
+}
+function bumpHot(idx, frac, kind) {
+  try {
+    var all = JSON.parse(localStorage.getItem('ep_lw4_hot_v1') || '{}');
+    var b = Math.min(11, Math.floor(Math.max(0, Math.min(1, frac || 0)) * 12));
+    var key = idx + ':' + b + (kind === 'pause' ? ':p' : '');
+    all[key] = (all[key] || 0) + 1;
+    if (Object.keys(all).length > 400) return;
+    localStorage.setItem('ep_lw4_hot_v1', JSON.stringify(all));
+  } catch (e) {}
+}
+function topHotspot() {
+  try {
+    var all = JSON.parse(localStorage.getItem('ep_lw4_hot_v1') || '{}');
+    var best = null, bestN = 0, k;
+    for (k in all) if (all[k] > bestN) { bestN = all[k]; best = k; }
+    if (!best || bestN < 2) return null;
+    var parts = best.split(':');
+    return { idx: +parts[0], bucket: +parts[1], pause: parts[2] === 'p', n: bestN };
+  } catch (e) { return null; }
+}
+function heatLevel(a) { return a <= 0 ? 0 : a <= 2 ? 1 : a <= 5 ? 2 : a <= 9 ? 3 : 4; }
+function copyAllText(txt, msg) {
+  var done = function () { var st = $('lw3-status'); if (st) st.textContent = msg; };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt); done(); });
+    else { fallbackCopy(txt); done(); }
+  } catch (e) { fallbackCopy(txt); done(); }
+}
+function renderHabits() {
+  var box = $('lw3-habits'); if (!box || !S.lec) return;
+  var ds = loadDays();
+  var st = computeStreak(), streak = st.streak;
+  var goal = 7;
+  try { goal = parseInt(localStorage.getItem('ep_lw4_goal_v1') || '7', 10) || 7; } catch (e) {}
+  var weekScenes = 0, summary = { scene: 0, quiz: 0, rev: 0, practice: 0, blitz: 0 };
+  var d7 = new Date(); d7.setHours(0, 0, 0, 0);
+  for (var w = 0; w < 7; w++) {
+    var wk = d7.getFullYear() + '-' + pad2(d7.getMonth() + 1) + '-' + pad2(d7.getDate());
+    var wd = ds[wk];
+    if (wd) { weekScenes += (wd.scene || 0); for (var kk in summary) summary[kk] += (wd[kk] || 0); }
+    d7.setDate(d7.getDate() - 1);
+  }
+  var xp = computeXP(), lv = xpLevel(xp);
+  var xpPct = lv.nextAt ? Math.min(100, Math.round((xp - lv.curAt) / (lv.nextAt - lv.curAt) * 100)) : 100;
+  var badges = computeBadges(streak).map(function (b) { return '<span class="lw3-badge' + (b.got ? ' got' : '') + '" title="' + esc(b.name) + '">' + b.icon + (b.got ? '' : ' 🔒') + '</span>'; }).join('');
+  var heat = '', hd = new Date(); hd.setHours(0, 0, 0, 0); hd.setDate(hd.getDate() - 69);
+  for (var h = 0; h < 70; h++) {
+    var hk = hd.getFullYear() + '-' + pad2(hd.getMonth() + 1) + '-' + pad2(hd.getDate());
+    heat += '<i class="lw3-heat-c lv' + heatLevel(dayAct(ds[hk])) + '" title="' + hk + '"></i>';
+    hd.setDate(hd.getDate() + 1);
+  }
+  var mx = 1, sd = new Date(); sd.setHours(0, 0, 0, 0); sd.setDate(sd.getDate() - 13);
+  var pts = [];
+  for (var s2 = 0; s2 < 14; s2++) { var sk2 = sd.getFullYear() + '-' + pad2(sd.getMonth() + 1) + '-' + pad2(sd.getDate()); var av = dayAct(ds[sk2]); if (av > mx) mx = av; pts.push(av); sd.setDate(sd.getDate() + 1); }
+  var sp = '<svg class="lw3-spark" viewBox="0 0 140 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2dd4bf" stroke-width="2" points="' + pts.map(function (v, i) { return (i * 10 + 2) + ',' + (33 - (v / mx) * 29); }).join(' ') + '"/></svg>';
+  var hot = topHotspot();
+  var hotLine = hot ? '<div class="lw3-hab-line">🔁 Sabse zyada confuse: Scene ' + (hot.idx + 1) + ' @ ' + fmtT((hot.bucket + 0.5) / 12 * durOf(hot.idx)) + ' (' + hot.n + '× ' + (hot.pause ? 'pause' : 'rewind') + ')</div>' : '';
+  var posLine = '';
+  try {
+    var rp = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null');
+    if (rp && S.lec.scenes[rp.idx]) posLine = '<div class="lw3-hab-line">↩ Pichla session: Scene ' + (rp.idx + 1) + ' — ' + esc(S.lec.scenes[rp.idx].t) + ' @ ' + fmtT(rp.f * durOf(rp.idx)) + ' <button type="button" class="lw3-pill" id="lw3-hab-resume">▶ Wahi se chalao</button></div>';
+  } catch (e) {}
+  var examLine = '';
+  try {
+    var ex = localStorage.getItem('ep_lw4_exam_v1');
+    if (ex) { var daysLeft = Math.ceil((new Date(ex + 'T00:00:00') - Date.now()) / 86400000); examLine = '<div class="lw3-hab-line">🎯 Exam me ' + Math.max(0, daysLeft) + ' din bache · Is lecture ka progress: ' + Math.round(Object.keys(S.doneSet || {}).length / Math.max(1, S.lec.scenes.length) * 100) + '%</div>'; }
+  } catch (e) {}
+  var doneN = Object.keys(S.doneSet || {}).length;
+  var restart = (streak === 0 && Object.keys(ds).length) ? '<div class="lw3-hab-line">🌅 Nayi shuruaat karo — aaj sirf 1 scene kaafi hai!</div>' : '';
+  box.innerHTML =
+    '<div class="lw3-notes-h">🔥 Meri progress</div>' + posLine +
+    '<div class="lw3-hab-top"><div class="lw3-hab-streak">🔥 ' + streak + ' din<span class="lw3-hab-sub">streak' + (st.freezeUsed ? ' · ek din freeze se bacha' : '') + '</span></div>' +
+    '<div class="lw3-ring" style="background:conic-gradient(#f59e0b ' + Math.min(100, Math.round(weekScenes / goal * 100)) + '%, rgba(255,255,255,.12) 0)"><span>' + weekScenes + '/' + goal + '</span></div>' +
+    '<div class="lw3-hab-week">Is hafte<br>scenes <button type="button" class="lw3-pill lw3-hab-goalbtn" id="lw3-hab-goal" title="Weekly goal badlo">🎯 ' + goal + '/hafta</button></div></div>' +
+    '<div class="lw3-hab-xp">⭐ ' + xp + ' XP · ' + esc(lv.name) + (lv.nextAt ? ' <span class="lw3-hab-sub">(agla level ' + lv.nextAt + ' XP)</span>' : '') + '</div>' +
+    '<div class="lw3-xpbar"><i style="width:' + xpPct + '%"></i></div>' +
+    '<div class="lw3-badges">' + badges + '</div>' +
+    '<div class="lw3-hab-line">📅 Is hafte: ' + summary.scene + ' scenes · ' + summary.quiz + ' quiz · ' + summary.rev + ' revision' + (summary.practice ? ' · ' + summary.practice + ' practice' : '') + '</div>' +
+    sp +
+    '<div class="lw3-notes-h">🗓️ Pichle 70 din</div><div class="lw3-heat">' + heat + '</div>' +
+    hotLine + examLine + restart +
+    '<div class="lw3-rev-btns"><button type="button" class="lw3-pill" id="lw3-hab-exam">📅 Exam date</button><button type="button" class="lw3-pill" id="lw3-hab-export">⬇ Progress JSON</button><button type="button" class="lw3-pill" id="lw3-hab-share">↗ Progress share</button><button type="button" class="lw3-pill" id="lw3-hab-remind">🔔 Yaad dilao</button></div>';
+  var rb2 = $('lw3-hab-resume'); if (rb2) rb2.onclick = function () { try { var rp2 = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null'); if (rp2) seekTo(rp2.idx, rp2.f, true); } catch (e) {} };
+  var gb = $('lw3-hab-goal'); if (gb) gb.onclick = function () {
+    var seq = [3, 5, 7, 10], cur = 7;
+    try { cur = parseInt(localStorage.getItem('ep_lw4_goal_v1') || '7', 10) || 7; } catch (e) {}
+    var nx = seq[(seq.indexOf(cur) + 1) % seq.length] || 3;
+    try { localStorage.setItem('ep_lw4_goal_v1', String(nx)); } catch (e) {}
+    renderHabits();
+  };
+  var eb2 = $('lw3-hab-exam'); if (eb2) eb2.onclick = function () {
+    var cur2 = ''; try { cur2 = localStorage.getItem('ep_lw4_exam_v1') || ''; } catch (e) {}
+    var v = null;
+    try { v = prompt('Exam ki date likho (YYYY-MM-DD):', cur2); } catch (e) {}
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.trim())) { try { localStorage.setItem('ep_lw4_exam_v1', v.trim()); } catch (e) {} renderHabits(); }
+  };
+  var xb = $('lw3-hab-export'); if (xb) xb.onclick = function () {
+    var dump = {}, i2;
+    for (i2 = 0; i2 < localStorage.length; i2++) { var lk = localStorage.key(i2); if (lk && lk.indexOf('ep_lw4_') === 0) { try { dump[lk] = JSON.parse(localStorage.getItem(lk)); } catch (e) { dump[lk] = localStorage.getItem(lk); } } }
+    copyAllText(JSON.stringify(dump, null, 1), '⬇ Progress JSON copy ho gaya — backup ke liye save karo');
+  };
+  var sb = $('lw3-hab-share'); if (sb) sb.onclick = function () {
+    var rec = quizRecord(), ok = 0, kk; for (kk in rec) if (rec[kk] && rec[kk].ok) ok++;
+    var txt = '🔥 EduPulse progress — ' + streak + '-din streak · ⭐ ' + xp + ' XP (' + lv.name + ') · ❓ Quiz ' + ok + '/' + QUIZZES.length + ' sahi · 📖 ' + doneN + '/' + (S.lec ? S.lec.scenes.length : 12) + ' scenes\n"Consciousness is the defining feature of living organisms." — aaj ka lecture wala line!';
+    copyAllText(txt, '↗ Progress card copy ho gaya — doston ko bhejo!');
+  };
+  var rmb = $('lw3-hab-remind'); if (rmb) rmb.onclick = function () {
+    var st5 = $('lw3-status');
+    try {
+      if (typeof Notification === 'undefined') { if (st5) st5.textContent = '🔔 Is browser par notifications nahi hain — roz aakar streak bacha lo!'; return; }
+      Notification.requestPermission().then(function (pm) { if (st5) st5.textContent = pm === 'granted' ? '🔔 Reminder on! Ab app roz yaad dilayega.' : '🔔 Reminder band hai — koi baat nahi, streak card yahin dikhega.'; });
+    } catch (e) { if (st5) st5.textContent = '🔔 Reminder is device par available nahi.'; }
+  };
+}
 function renderTranscript() {
   var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
   var sc = S.lec.scenes[S.idx]; if (!sc) return;
@@ -1271,6 +1430,7 @@ function pauseLecture() {
   S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop(); lw3ChromeShow();
   wakeLock(false);
   try { localStorage.setItem('ep_lw4_pos_v1', JSON.stringify({ idx: S.idx, f: currentFrac() })); } catch (e) {}
+  try { bumpHot(S.idx, currentFrac(), 'pause'); } catch (e) {}
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
@@ -1345,6 +1505,7 @@ function seekTo(idx, frac, resume) {
   var sc0 = S.lec && S.lec.scenes[idx]; if (!sc0) return;
   frac = Math.min(0.999, Math.max(0, frac || 0));
   var was = (resume === undefined || resume === null) ? (S.playing && !S.gatePaused) : !!resume;
+  try { var _cf0 = currentFrac(); if (idx === S.idx && frac < _cf0 - 0.02) bumpHot(idx, frac); } catch (e) {}
   if (idx !== S.idx) buildScene(idx, false);
   var sc = S.lec.scenes[idx];
   if (S.pollDone) closePollOverlay();
@@ -1529,7 +1690,7 @@ function buildScene(i, autoplay) {
   var capT = $('lw3-notes-cap');
   if (capT) capT.textContent = sc.diagram ? sc.diagram.cap : 'Board ke saare points dhyaan se likho ✍️';
   var txl = $('lw3-transcript-list'); if (txl) txl.innerHTML = '<li class="lw3-tx-empty">🎧 Transcript load ho raha hai…</li>';
-  renderMarks(); renderFlags(); updateFlagBtn();
+  renderMarks(); renderFlags(); updateFlagBtn(); renderHabits();
   S.ab = { a: null, b: null, on: false }; updateAbBtn();
   var st = $('lw3-status');
   if (st) st.textContent = 'Scene ' + (i + 1) + ' — ' + sc.t;
@@ -1648,7 +1809,7 @@ function renderLectures() {
           '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
             return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
           }).join('') + '</div>' +
-          '<div id="lw3-marks" class="lw3-marks"></div><div id="lw3-flags" class="lw3-marks"></div>' +
+          '<div id="lw3-marks" class="lw3-marks"></div><div id="lw3-habits" class="lw3-marks"></div><div id="lw3-flags" class="lw3-marks"></div>' +
           '<div class="lw3-notes" id="lw3-notes-panel" hidden>' +
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
@@ -1674,7 +1835,7 @@ function renderLectures() {
       if (_rst) _rst.textContent = '↩ Pichli position se resume — Scene ' + (_rp.idx + 1) + ' · ' + fmtT(_rp.f * S.lec.scenes[_rp.idx].dur) + ' · Play dabao!';
     }
   } catch (e) {}
-  renderMarks(); renderFlags(); updateFlagBtn();
+  renderMarks(); renderFlags(); updateFlagBtn(); renderHabits();
   updateTopProgress();
   var st = $('main-container'); if (st) st.scrollTop = 0;
 }

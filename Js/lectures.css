@@ -741,3 +741,23 @@ html.lw3-fson{overflow:hidden}
 .lw3-screen.lw3-cloze .lw3-keyw.lw3-shown{opacity:1;filter:none}
 .lw3-keyw{transition:opacity .25s ease,filter .25s ease}
 @media(max-width:640px){.lw3-practice,.lw3-blitz{padding-bottom:16.5cqw}}
+
+/* ===== v19 (p63): habits — streak, XP, badges, heatmap, sparkline ===== */
+.lw3-hab-top{display:flex;align-items:center;gap:14px;margin:8px 0}
+.lw3-hab-streak{font:800 26px system-ui;color:#fbbf24;line-height:1}
+.lw3-hab-sub{display:block;font:700 11px system-ui;color:#94a3b8;margin-top:3px}
+.lw3-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.lw3-ring span{background:#0b1220;color:#fde68a;font:800 13px system-ui;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.lw3-hab-week{font:700 12px system-ui;color:#cbd5e1}
+.lw3-hab-goalbtn{margin-top:4px}
+.lw3-hab-xp{font:800 14px system-ui;color:#e2e8f0;margin-top:6px}
+.lw3-xpbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 10px}
+.lw3-xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px}
+.lw3-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lw3-badge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 9px;font-size:14px;opacity:.55}
+.lw3-badge.got{background:rgba(245,158,11,.18);border-color:#f59e0b;opacity:1}
+.lw3-hab-line{font:600 12.5px/1.65 system-ui;color:#cbd5e1;margin:6px 0}
+.lw3-heat{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 12px}
+.lw3-heat-c{aspect-ratio:1;border-radius:3px;background:#1e293b}
+.lw3-heat-c.lv1{background:#134e4a}.lw3-heat-c.lv2{background:#0f766e}.lw3-heat-c.lv3{background:#14b8a6}.lw3-heat-c.lv4{background:#5eead4}
+.lw3-spark{width:100%;height:36px;display:block;margin:4px 0 8px}
