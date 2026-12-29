@@ -1249,3 +1249,20 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 .lw3-dia.lw3-realfig img{width:100%;height:auto;max-height:50cqw;object-fit:contain;display:block;border-radius:8px;background:#fff}
 .lw3-realcap{font:700 11px system-ui;color:#475569;text-align:center;margin-top:6px}
 .lw3-screen.lw3-white .lw3-realcap{color:#5b6b82}
+
+/* ===== v45 (p95): auto-scroll board + diagrams inline in board flow ===== */
+.lw3-board{display:flex;flex-direction:column}
+#lw3-lines{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;max-width:88%;margin-right:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.45) transparent;overscroll-behavior:contain}
+#lw3-lines::-webkit-scrollbar{width:6px}
+#lw3-lines::-webkit-scrollbar-thumb{background:rgba(100,116,139,.45);border-radius:3px}
+#lw3-lines::-webkit-scrollbar-track{background:transparent}
+.lw3-screen.has-dia #lw3-lines{max-width:88%}
+.lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:88%!important}
+.lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:none!important}
+.lw3-screen.lw3-spot #lw3-lines{filter:none}
+#lw3-lines .lw3-diagram{position:relative;top:auto;right:auto;width:min(680px,100%);max-width:100%;margin:12px auto 16px;flex:none}
+.lw3-board-foot{flex:none}
+@media(max-width:1024px){
+  #lw3-lines{max-height:60dvh}
+  .lw3-screen.lw3-fsfake #lw3-lines{max-height:none}
+}

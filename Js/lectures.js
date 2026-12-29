@@ -1715,6 +1715,35 @@ function diaJustShown(dia) {
     })(els[i]);
   }
 }
+function lw3DiaSlotIdx(sc, at) { var n = 0; for (var i = 0; i < (sc.cues || []).length; i++) if (sc.cues[i] <= at + 0.001) n = i + 1; return n; }
+function lw3ScrollBoardToCurrent(force) {
+  var box = $('lw3-lines'); if (!box) return;
+  var blocks = box.querySelectorAll('.lw3-line,.lw3-diagram');
+  var target = null, key = -1;
+  for (var i = 0; i < blocks.length; i++) { var b = blocks[i]; if (!b.classList.contains('lw3-hide') && !b.hidden) { target = b; key = i; } }
+  if (!target) return;
+  if (!force && S._scrollKey === key) return;
+  S._scrollKey = key;
+  if (S._holdScroll && !force) return;
+  if (box.scrollHeight <= box.clientHeight + 4) return;
+  var top = Math.max(0, target.offsetTop - box.clientHeight * 0.32);
+  var dist = Math.abs(top - box.scrollTop);
+  var reduced = false; try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  try { box.scrollTo({ top: top, behavior: (!reduced && dist < box.clientHeight * 1.6) ? 'smooth' : 'auto' }); } catch (e) { box.scrollTop = top; }
+}
+function lw3WireBoardScroll() {
+  var box = $('lw3-lines'); if (!box || box._lw3wired) return; box._lw3wired = true;
+  var markUser = function () { S._userScrollT = Date.now(); };
+  box.addEventListener('wheel', markUser, { passive: true });
+  box.addEventListener('touchstart', markUser, { passive: true });
+  box.addEventListener('touchmove', markUser, { passive: true });
+  box.addEventListener('scroll', function () {
+    var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight <= 90;
+    var wasHold = S._holdScroll;
+    if (Date.now() - (S._userScrollT || 0) < 250) S._holdScroll = !nearBottom;
+    if (wasHold && !S._holdScroll) lw3ScrollBoardToCurrent(true);
+  }, { passive: true });
+}
 function applyFraction(f) {
   var sc = S.lec && S.lec.scenes[S.idx]; if (!sc) return;
   f = Math.min(1, Math.max(0, f));
@@ -1739,35 +1768,28 @@ function applyFraction(f) {
     var th = pts.length === 1 ? 0.35 : 0.25 + 0.6 * (i / (pts.length - 1));
     pts[i].classList.toggle('lw3-hide', f < th);
   }
-  var dia = $('lw3-diagram');
-  if (dia) {
-    var want = null;
-    if (sc.diagram && f >= sc.diagram.at - 0.001) want = 'd1';
-    if (sc.diagram2 && f >= sc.diagram2.at - 0.001 && (!sc.poll || S.pollDone)) want = 'd2';
-    var showD = !!want;
-    if (showD && dia.dataset.mode !== want) {
-      dia.innerHTML = want === 'd2' ? sc.diagram2.html : sc.diagram.html;
-      dia.dataset.mode = want;
-      dia.dataset.shown = '';
-    }
-    if (showD && dia.dataset.shown !== '1') {
-      dia.dataset.shown = '1';
-      dia.classList.remove('show'); void dia.offsetWidth;
-      diaJustShown(dia);
-    } else if (!showD && dia.dataset.shown === '1') dia.dataset.shown = '';
+  var diaSlots = [{ el: $('lw3-diagram'), d: sc.diagram, mode: 'd1' }, { el: $('lw3-diagram2'), d: sc.diagram2, mode: 'd2' }];
+  var anyShow = false, spotD2 = false;
+  for (var _ds = 0; _ds < diaSlots.length; _ds++) {
+    var _slot = diaSlots[_ds], dia = _slot.el; if (!dia) continue;
+    var showD = !!_slot.d && f >= _slot.d.at - 0.001 && (_slot.mode === 'd1' || !sc.poll || S.pollDone);
+    if (showD && dia.dataset.mode !== _slot.mode) { dia.innerHTML = _slot.d.html; dia.dataset.mode = _slot.mode; dia.dataset.shown = ''; }
+    if (showD && dia.dataset.shown !== '1') { dia.dataset.shown = '1'; dia.classList.remove('show'); void dia.offsetWidth; diaJustShown(dia); }
+    else if (!showD && dia.dataset.shown === '1') dia.dataset.shown = '';
     dia.hidden = !showD;
     dia.classList.toggle('show', !!showD);
-    var _fwP = $('lw3-facewrap'); if (_fwP) _fwP.classList.toggle('pointing', !!showD);
-    var scrSpot = $('lw3-screen'); if (scrSpot) scrSpot.classList.toggle('lw3-spot', !!(showD && want === 'd2'));
-    if (showD && dia.dataset.mode) {
-      var _st0 = want === 'd2' && sc.diagram2 ? sc.diagram2.at : (sc.diagram ? sc.diagram.at : 0);
-      var _kids = dia.children;
-      if (_kids.length) {
-        var _ki3 = Math.min(_kids.length - 1, Math.max(0, Math.floor(((f - _st0) / Math.max(0.05, 1 - _st0)) * _kids.length)));
-        for (var _kj = 0; _kj < _kids.length; _kj++) _kids[_kj].classList.toggle('lw3-cue-on', _kj === _ki3);
+    if (showD) {
+      anyShow = true; if (_slot.mode === 'd2') spotD2 = true;
+      var _kids2 = dia.children;
+      if (_kids2.length) {
+        var _ki4 = Math.min(_kids2.length - 1, Math.max(0, Math.floor(((f - _slot.d.at) / Math.max(0.05, 1 - _slot.d.at)) * _kids2.length)));
+        for (var _kj2 = 0; _kj2 < _kids2.length; _kj2++) _kids2[_kj2].classList.toggle('lw3-cue-on', _kj2 === _ki4);
       }
     }
   }
+  var _fwP = $('lw3-facewrap'); if (_fwP) _fwP.classList.toggle('pointing', anyShow);
+  var scrSpot = $('lw3-screen'); if (scrSpot) scrSpot.classList.toggle('lw3-spot', spotD2);
+  lw3ScrollBoardToCurrent(false);
   renderCaptions(f);
   updateSegments(f);
   var _si2 = $('lw3-skipintro'); if (_si2 && f > 0.085) _si2.hidden = true;
@@ -2094,9 +2116,15 @@ function buildScene(i, autoplay) {
   var sc = S.lec.scenes[i];
   saveProg3();
   var board = $('lw3-board'); if (!board) return;
+  var _lineParts = sc.lines.map(function (l) { return '<div class="lw3-line lw3-hide">' + lineWordsHtml(l) + '</div>'; });
+  var _i2 = sc.diagram2 ? lw3DiaSlotIdx(sc, sc.diagram2.at) : -1;
+  if (sc.diagram2) _lineParts.splice(_i2, 0, '<div class="lw3-diagram" id="lw3-diagram2" hidden></div>');
+  if (sc.diagram) { var _i1 = lw3DiaSlotIdx(sc, sc.diagram.at); if (_i2 >= 0 && _i2 <= _i1) _i1++; _lineParts.splice(_i1, 0, '<div class="lw3-diagram" id="lw3-diagram" hidden></div>'); }
   board.innerHTML = '<div class="lw3-title">' + esc(sc.t) + '</div>' +
-    '<div id="lw3-lines">' + sc.lines.map(function (l) { return '<div class="lw3-line lw3-hide">' + lineWordsHtml(l) + '</div>'; }).join('') + '</div>' +
+    '<div id="lw3-lines">' + _lineParts.join('') + '</div>' +
     '<div class="lw3-board-foot">NCERT Class XI · ' + esc(S.lec.title || 'Lecture') + '</div>';
+  S._scrollKey = -1; S._holdScroll = false; S._userScrollT = 0;
+  lw3WireBoardScroll();
   /* word map with cue timings */
   S.words = [];
   var lineElsNow = board.querySelectorAll('.lw3-line'), li;
@@ -2111,8 +2139,8 @@ function buildScene(i, autoplay) {
     for (var wi2 = 0; wi2 < wEls.length; wi2++) { var _wt = (wEls[wi2].textContent || '').trim(); if (_wt.length > _bl) { _bl = _wt.length; _bw = wEls[wi2]; } }
     if (_bw && _bl >= 7) _bw.classList.add('lw3-keyw');
   }
-  var dia = $('lw3-diagram');
-  if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); dia.dataset.shown = ''; dia.dataset.mode = ''; }
+  var _dSlot1 = $('lw3-diagram'); if (_dSlot1 && sc.diagram) { _dSlot1.innerHTML = sc.diagram.html; _dSlot1.dataset.mode = 'd1'; }
+  var _dSlot2 = $('lw3-diagram2'); if (_dSlot2 && sc.diagram2) { _dSlot2.innerHTML = sc.diagram2.html; _dSlot2.dataset.mode = 'd2'; }
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
   if (scrEl) scrEl.classList.toggle('lw3-white', !!LW3_WB);
@@ -2204,7 +2232,6 @@ function renderLectures() {
         '<main class="lw3-main">' +
           '<section class="lw3-screen" id="lw3-screen">' +
             '<div class="lw3-board" id="lw3-board"></div>' +
-            '<div class="lw3-diagram" id="lw3-diagram" hidden></div>' +
             '<div class="lw3-facewrap" id="lw3-facewrap" data-expr="neutral" aria-hidden="true"><div class="lw3-facecircle"><div class="lw3-teacher3d" aria-hidden="true"></div>' + FACE_SVG + '</div><span class="lw3-facename">Marker Sir 🎓</span></div>' +
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
