@@ -3160,6 +3160,9 @@ function t3dFrame(now, dt) {
   __t3d.saccade.lerp(__t3d.saccadeTarget, 1 - Math.exp(-28 * dt));
   face.look[0] = clamp(face.look[0] + pose.look.x + __t3d.saccade.x, -1, 1);
   face.look[1] = clamp(face.look[1] + pose.look.y + __t3d.saccade.y, -1, 1);
+  var lookScale = pointing ? 0.25 : 1;
+  __t3d.headExtra.set(Math.sin(t * 0.45) * 0.12 * lookScale, Math.sin(t * 0.62 + 1.2) * 0.05 * lookScale);
+  if (ch.root && ch.root.position) ch.root.position.y = Math.sin(t * 1.9) * 0.02;
   ch.apply(pose, face, t, __t3d.headExtra);
   __t3d.renderer.render(__t3d.scene, __t3d.camera);
 }

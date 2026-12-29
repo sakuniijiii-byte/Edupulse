@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-29.p80-3d";</script>
+<script>window.EP_BUILD="2026-12-29.p81-big";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -35638,6 +35638,16 @@ html.lw3-fson{overflow:hidden}
 @media (max-width:1024px){
   .lw3-screen .lw3-facewrap{width:88px!important}
 }
+
+/* ===== v35 (p81): bigger teacher anchored at board bottom-left corner (mockup ref) ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(190px,24cqw,272px)!important;left:12px!important;bottom:72px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 226px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:108px!important;left:8px!important;bottom:64px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(72px,14cqw,190px)!important;left:16px!important;bottom:64px!important}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -39345,6 +39355,9 @@ function t3dFrame(now, dt) {
   __t3d.saccade.lerp(__t3d.saccadeTarget, 1 - Math.exp(-28 * dt));
   face.look[0] = clamp(face.look[0] + pose.look.x + __t3d.saccade.x, -1, 1);
   face.look[1] = clamp(face.look[1] + pose.look.y + __t3d.saccade.y, -1, 1);
+  var lookScale = pointing ? 0.25 : 1;
+  __t3d.headExtra.set(Math.sin(t * 0.45) * 0.12 * lookScale, Math.sin(t * 0.62 + 1.2) * 0.05 * lookScale);
+  if (ch.root && ch.root.position) ch.root.position.y = Math.sin(t * 1.9) * 0.02;
   ch.apply(pose, face, t, __t3d.headExtra);
   __t3d.renderer.render(__t3d.scene, __t3d.camera);
 }

@@ -1076,3 +1076,13 @@ html.lw3-fson{overflow:hidden}
 @media (max-width:1024px){
   .lw3-screen .lw3-facewrap{width:88px!important}
 }
+
+/* ===== v35 (p81): bigger teacher anchored at board bottom-left corner (mockup ref) ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(190px,24cqw,272px)!important;left:12px!important;bottom:72px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 226px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:108px!important;left:8px!important;bottom:64px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(72px,14cqw,190px)!important;left:16px!important;bottom:64px!important}
