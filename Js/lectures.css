@@ -1235,3 +1235,11 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 @media (max-width:640px){
   .lw3-screen .lw3-crow{gap:6px}
 }
+
+/* ===== v43 (p91): whiteboard theme (per-lecture, cfg.wb) ===== */
+.lw3-screen.lw3-white{background:#fdfdf6!important}
+.lw3-screen.lw3-white .lw3-board{background-color:transparent!important;color:#26313f}
+.lw3-screen.lw3-white .lw3-line{color:#26313f}
+.lw3-screen.lw3-white .lw3-diagram{background:#ffffff!important;border:1px solid #e5e7eb}
+.lw3-screen.lw3-white .lw3-board-foot{color:#64748b}
+.lw3-screen.lw3-white .lw3-ptag{color:#475569}

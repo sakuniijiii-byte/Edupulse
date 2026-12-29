@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-29.p90-diagram";</script>
+<script>window.EP_BUILD="2026-12-29.p91-whiteboard";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -35797,6 +35797,14 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 @media (max-width:640px){
   .lw3-screen .lw3-crow{gap:6px}
 }
+
+/* ===== v43 (p91): whiteboard theme (per-lecture, cfg.wb) ===== */
+.lw3-screen.lw3-white{background:#fdfdf6!important}
+.lw3-screen.lw3-white .lw3-board{background-color:transparent!important;color:#26313f}
+.lw3-screen.lw3-white .lw3-line{color:#26313f}
+.lw3-screen.lw3-white .lw3-diagram{background:#ffffff!important;border:1px solid #e5e7eb}
+.lw3-screen.lw3-white .lw3-board-foot{color:#64748b}
+.lw3-screen.lw3-white .lw3-ptag{color:#475569}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -38423,6 +38431,7 @@ function buildScene(i, autoplay) {
   if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); dia.dataset.shown = ''; dia.dataset.mode = ''; }
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
+  if (scrEl) scrEl.classList.toggle('lw3-white', !!LW3_WB);
   var pollSlot = $('lw3-poll-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollHtml(sc) : '';
   if (sc.poll) wirePoll();
@@ -39380,6 +39389,7 @@ function loadCfg(cfg) {
   LSP = cfg.lsp; AP = cfg.ap; NSC = cfg.lec.scenes.length; CURCH = cfg.progChapter;
   CAP_KEY = LSP + 'cap_v1'; DONE_KEY = LSP + 'done_v1'; PROG_KEY3 = LSP + 'progress_v1';
   LW_NOTES_URL = cfg.notes;
+  LW3_WB = !!cfg.wb;
   try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
   try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
   try { var _sp2 = parseFloat(localStorage.getItem(LSP + 'speed_v1')); S.speed = (_sp2 >= 0.5 && _sp2 <= 2) ? _sp2 : 1; } catch (e) {}

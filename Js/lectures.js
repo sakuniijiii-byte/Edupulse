@@ -2079,6 +2079,7 @@ function buildScene(i, autoplay) {
   if (dia) { dia.innerHTML = sc.diagram ? sc.diagram.html : (sc.diagram2 ? sc.diagram2.html : ''); dia.hidden = true; dia.classList.remove('show'); dia.dataset.shown = ''; dia.dataset.mode = ''; }
   var scrEl = $('lw3-screen');
   if (scrEl) scrEl.classList.toggle('has-dia', !!(sc.diagram || sc.diagram2));
+  if (scrEl) scrEl.classList.toggle('lw3-white', !!LW3_WB);
   var pollSlot = $('lw3-poll-slot');
   if (pollSlot) pollSlot.innerHTML = sc.poll ? pollHtml(sc) : '';
   if (sc.poll) wirePoll();
@@ -3036,6 +3037,7 @@ function loadCfg(cfg) {
   LSP = cfg.lsp; AP = cfg.ap; NSC = cfg.lec.scenes.length; CURCH = cfg.progChapter;
   CAP_KEY = LSP + 'cap_v1'; DONE_KEY = LSP + 'done_v1'; PROG_KEY3 = LSP + 'progress_v1';
   LW_NOTES_URL = cfg.notes;
+  LW3_WB = !!cfg.wb;
   try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
   try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
   try { var _sp2 = parseFloat(localStorage.getItem(LSP + 'speed_v1')); S.speed = (_sp2 >= 0.5 && _sp2 <= 2) ? _sp2 : 1; } catch (e) {}
