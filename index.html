@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-29.p83-fix";</script>
+<script>window.EP_BUILD="2026-12-29.p84-full";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -35657,6 +35657,22 @@ html.lw3-fson{overflow:hidden}
 
 .lw3-screen .lw3-notes-panel{padding:2px 2px 6px}
 .lw3-screen .lw3-notes-sum{margin-top:10px;font-size:12.5px;line-height:1.55;color:#334155}
+
+/* ===== v37 (p84): FULL-BODY teacher, board bottom-left corner (mockup ref) ===== */
+/* tall box for full figure; SVG fallback letterboxes inside */
+.lw3-screen .lw3-facecircle{aspect-ratio:62/100!important}
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:clamp(150px,19cqw,215px)!important;left:12px!important;bottom:84px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 178px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:96px!important;left:8px!important;right:auto!important;bottom:80px!important}
+  .lw3-screen .lw3-board{padding-left:112px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{top:auto!important;width:clamp(120px,16cqw,230px)!important;left:16px!important;right:auto!important;bottom:88px!important}
+@media (prefers-reduced-motion:reduce){
+  .lw3-screen .lw3-facewrap{top:auto!important}
+}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -39264,8 +39280,8 @@ function t3dResize() {
   __t3d.renderer.setSize(w, h, false);
   var cam = __t3d.camera, aspect = w / h;
   var tan = Math.tan(T.MathUtils.degToRad(24 / 2));
-  var dist = Math.max(6.8 / 2 / tan, 8.0 / 2 / (tan * aspect));
-  var tx = 0.6, ty = -1.2, el = 0.03;
+  var dist = Math.max(12.2 / 2 / tan, 8.4 / 2 / (tan * aspect));
+  var tx = 0.5, ty = -2.75, el = 0.03;
   cam.aspect = aspect;
   cam.position.set(tx, ty + Math.sin(el) * dist, Math.cos(el) * dist);
   cam.lookAt(tx, ty, 0);

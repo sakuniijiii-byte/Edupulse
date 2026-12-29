@@ -1095,3 +1095,19 @@ html.lw3-fson{overflow:hidden}
 
 .lw3-screen .lw3-notes-panel{padding:2px 2px 6px}
 .lw3-screen .lw3-notes-sum{margin-top:10px;font-size:12.5px;line-height:1.55;color:#334155}
+
+/* ===== v37 (p84): FULL-BODY teacher, board bottom-left corner (mockup ref) ===== */
+/* tall box for full figure; SVG fallback letterboxes inside */
+.lw3-screen .lw3-facecircle{aspect-ratio:62/100!important}
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:clamp(150px,19cqw,215px)!important;left:12px!important;bottom:84px!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 178px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{top:auto!important;width:96px!important;left:8px!important;right:auto!important;bottom:80px!important}
+  .lw3-screen .lw3-board{padding-left:112px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{top:auto!important;width:clamp(120px,16cqw,230px)!important;left:16px!important;right:auto!important;bottom:88px!important}
+@media (prefers-reduced-motion:reduce){
+  .lw3-screen .lw3-facewrap{top:auto!important}
+}

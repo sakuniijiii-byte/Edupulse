@@ -3060,8 +3060,8 @@ function t3dResize() {
   __t3d.renderer.setSize(w, h, false);
   var cam = __t3d.camera, aspect = w / h;
   var tan = Math.tan(T.MathUtils.degToRad(24 / 2));
-  var dist = Math.max(6.8 / 2 / tan, 8.0 / 2 / (tan * aspect));
-  var tx = 0.6, ty = -1.2, el = 0.03;
+  var dist = Math.max(12.2 / 2 / tan, 8.4 / 2 / (tan * aspect));
+  var tx = 0.5, ty = -2.75, el = 0.03;
   cam.aspect = aspect;
   cam.position.set(tx, ty + Math.sin(el) * dist, Math.cos(el) * dist);
   cam.lookAt(tx, ty, 0);
