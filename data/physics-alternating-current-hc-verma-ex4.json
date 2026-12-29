@@ -1,0 +1,226 @@
+{
+ "sourceId": "hc-verma",
+ "sourceLabel": "HC Verma Vol 2",
+ "exercise": "ex4",
+ "exerciseLabel": "Short Answer",
+ "chapter": "Alternating Current",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "hcv39-sa-1",
+   "q": "What is the reactance of a capacitor connected to a constant DC source?",
+   "o": [
+    "Infinite",
+    "Zero",
+    "C",
+    "1/C"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q1",
+   "s": "Reactance 1/ωC with ω = 0 is infinite.",
+   "no": 1
+  },
+  {
+   "id": "hcv39-sa-2",
+   "q": "The voltage and current in a series AC circuit are V = V0 cos ωt and i = i0 sin ωt. What is the average power dissipated?",
+   "o": [
+    "V0 i0/2",
+    "V0 i0/√2",
+    "V0 i0",
+    "Zero"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q2",
+   "s": "The phase difference is 90°.",
+   "no": 2
+  },
+  {
+   "id": "hcv39-sa-3",
+   "q": "Two alternating currents are i1 = i0 sin ωt and i2 = i0 sin(ωt + π/2). Will their rms values be equal or different?",
+   "o": [
+    "Different",
+    "The first is larger",
+    "The second is larger",
+    "Equal"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q3",
+   "s": "The rms value depends only on the amplitude.",
+   "no": 3
+  },
+  {
+   "id": "hcv39-sa-4",
+   "q": "Can the peak voltage across the inductor be greater than the peak voltage of the source in an LCR circuit?",
+   "o": [
+    "Yes",
+    "Only in a DC circuit",
+    "Only if R = 0 and ω = 0",
+    "No, never"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q4",
+   "s": "At or near resonance the voltage across L (or C) can exceed the source voltage.",
+   "no": 4
+  },
+  {
+   "id": "hcv39-sa-5",
+   "q": "In a circuit containing a capacitor and an AC source, the current is zero at the instant the source voltage is maximum. Is this consistent with Ohm's law?",
+   "o": [
+    "No, because the capacitor is ideal",
+    "Yes, because the capacitor has zero resistance",
+    "No, it violates Ohm's law",
+    "Yes, because the current and the voltage are 90° out of phase in a capacitor"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q5",
+   "s": "Ohm's law applies to peak or rms values with the reactance, not instant by instant.",
+   "no": 5
+  },
+  {
+   "id": "hcv39-sa-6",
+   "q": "An AC source is connected to a capacitor. Will the rms current increase, decrease or remain constant if a dielectric slab is inserted?",
+   "o": [
+    "Remain constant",
+    "Decrease",
+    "Increase",
+    "Become zero"
+   ],
+   "a": 3,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q6",
+   "s": "C increases, so the reactance 1/ωC decreases.",
+   "no": 6
+  },
+  {
+   "id": "hcv39-sa-7",
+   "q": "At resonance in an LCR circuit the reactance of the circuit is zero. Does it mean there is no current through the inductor or capacitor?",
+   "o": [
+    "Only the capacitor has current",
+    "Only the inductor has current",
+    "No, the individual currents are not zero; their reactances are equal and opposite",
+    "Yes, there is no current"
+   ],
+   "a": 3,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q7",
+   "s": "XL = XC cancel in the total, not in each element.",
+   "no": 7
+  },
+  {
+   "id": "hcv39-sa-8",
+   "q": "An AC source is connected to a capacitor and there is a steady-state current. Do the charges jump from one plate to the other?",
+   "o": [
+    "Yes, through the dielectric",
+    "No, the charge flows onto and out of the plates through the circuit",
+    "Yes, but only at high frequency",
+    "Yes, they jump across the gap"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q8",
+   "s": "The plates alternately charge and discharge.",
+   "no": 8
+  },
+  {
+   "id": "hcv39-sa-10",
+   "q": "Is energy produced when a transformer steps up the voltage?",
+   "o": [
+    "Yes, in proportion to the turns ratio",
+    "No, the current is reduced correspondingly and the power output cannot exceed the input",
+    "Yes, by induction",
+    "Yes, the energy increases"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q10",
+   "s": "Energy is conserved.",
+   "no": 9
+  },
+  {
+   "id": "hcv39-sa-11",
+   "q": "A transformer designed to convert 220 V AC to 12 V AC usually burns if its input is connected to a 220 V DC supply. Why?",
+   "o": [
+    "The DC voltage is too low",
+    "DC cannot flow in a coil",
+    "The core is demagnetized",
+    "With DC there is no back emf (no flux change), so a large current flows in the primary"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q11",
+   "s": "The impedance of the coil is only its small resistance for DC.",
+   "no": 10
+  },
+  {
+   "id": "hcv39-sa-12",
+   "q": "Can there be an AC series circuit with a phase difference of (a) 180° or (b) 120° between the emf and the current?",
+   "o": [
+    "Neither is possible, as the phase difference of a passive RLC circuit lies between −90° and +90°",
+    "Both are possible",
+    "Only 180° is possible",
+    "Only 120° is possible"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q12",
+   "s": "tanφ = (XL − XC)/R, which gives |φ| ≤ 90°.",
+   "no": 11
+  },
+  {
+   "id": "hcv39-sa-14",
+   "q": "Can a hot-wire ammeter be used to measure a direct current having a constant value? Do the graduations have to be changed?",
+   "o": [
+    "No, it works only for DC of a varying value",
+    "Yes, but the graduations must be changed",
+    "Yes, it can be used and the graduations need not be changed",
+    "No, it works only for AC"
+   ],
+   "a": 3,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 39 · Questions for Short Answer Q14",
+   "s": "It reads the rms value, which equals the DC value for a constant current.",
+   "no": 12
+  }
+ ]
+}

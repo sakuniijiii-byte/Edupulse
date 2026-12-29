@@ -1,0 +1,592 @@
+{
+ "sourceId": "hc-verma",
+ "sourceLabel": "HC Verma Vol 2",
+ "exercise": "ex2",
+ "exerciseLabel": "Exercises",
+ "chapter": "Semiconductor Electronics",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "hcv45-ex-1",
+   "q": "Calculate the number of states per cubic metre of sodium in 3s band. The density of sodium is 1013 $kgm^{–3}.$ How many of them are empty ?",
+   "o": [
+    "$5.3\\times10^{28}$, $2.65\\times10^{28}$",
+    "$5.3\\times10^{26}$, $2.65\\times10^{28}$",
+    "$5.3\\times10^{28}$, $2.65\\times10^{29}$",
+    "$5.3\\times10^{28}$, $2.65\\times10^{30}$"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q1",
+   "s": "f = 1013 kg/m , V = 1 m\nm = fV = 1013  1 = 1013 kg\n1013  103  6  1023 26\nNo.of atoms = = 264.26  10 .\n23\n26 28 26\na) Total no.of states = 2 N = 2  264.26  10 = 528.52 = 5.3  10  10\n26\nb) Total no.of unoccupied states = 2.65  10 .",
+   "no": 1
+  },
+  {
+   "id": "hcv45-ex-2",
+   "q": "In a pure semiconductor, the number of conduction electrons is $6\\times10^{19}$ per cubic metre. How many holes are there in a sample of size 1 cm × 1 cm × 1 mm ?",
+   "o": [
+    "$6\\times10^{13}$",
+    "$30\\times10^{12}$",
+    "$6\\times10^{12}$",
+    "$18\\times10^{12}$"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q2",
+   "s": "In a pure semiconductor, the no.of conduction electrons = no.of holes\nGiven volume = 1 cm  1 cm  1 mm\n–2 –2 –3 –7 3\n= 1  10  1  10  1  10 = 10 m\n19 –7 12\nNo.of electrons = 6  10  10 = 6  10 .\n12\nHence no.of holes = 6  10 .",
+   "no": 2
+  },
+  {
+   "id": "hcv45-ex-3",
+   "q": "Indium antimonide has a band gap of 0.23 eV between the valence and the conduction band. Find the temperature at which kT equals the band gap.",
+   "o": [
+    "2670 K",
+    "267 K",
+    "4005 K",
+    "8010 K"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q3",
+   "s": "E = 0.23 eV, K = 1.38  10\nKT = E\n–23 –19\n 1.38  10  T = 0.23  1.6  10\n0.23  1.6  10 19\n0.23  1.6  10 4\n4\nT= 23\n = 0.2676  10 = 2670.\n1.38  10 1.38",
+   "no": 3
+  },
+  {
+   "id": "hcv45-ex-4",
+   "q": "The band gap for silicon is 1.1 eV. (a) Find the ratio of the band gap to kT for silicon at room temperature 300 K. (b) At what temperature does this ratio become one tenth of the value at 300 K ? (Silicon will not retain its structure at these high temperatures.)",
+   "o": [
+    "(a) 129 (b) 9000 K",
+    "(a) 43 (b) 30000 K",
+    "(a) 43 (b) 3000 K",
+    "(a) 43 (b) 6000 K"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q4",
+   "s": "Bandgap = 1.1 eV, T = 300 K\n1.1 1.1\na) Ratio =  = 42.53= 43\nKT 8.62  10 5  3  102\n1.1 1.1 105\nb) 4.253 = or T =\n= 3000.47 K.\n8.62  105  T 4.253  8.62",
+   "no": 4
+  },
+  {
+   "id": "hcv45-ex-5",
+   "q": "When a semiconducting material is doped with an impurity, new acceptor levels are created. In a particular thermal collision, a valence electron receives an energy equal to 2kT and just reaches one of the acceptor levels. Assuming that the energy of the electron was at the top edge of the valence band and that the temperature T is equal to 300 K, find the energy of the acceptor levels above the valence band.",
+   "o": [
+    "5 meV",
+    "500 meV",
+    "50 meV",
+    "150 meV"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q5",
+   "s": "2KT = Energy gap between acceptor band and valency band\n 2  1.38  10  300\n–21 6  1.38 10 21  6  1.38  2\n E = (2  1.38  3)  10 J=  19 eV     10 eV\n1.6 10  1.6 \n= 5.175  10 eV = 51.75 meV = 50 meV.",
+   "no": 5
+  },
+  {
+   "id": "hcv45-ex-6",
+   "q": "The band gap between the valence and the conduction bands in zinc oxide (ZnO) is 3.2 eV. Suppose an electron in the conduction band combines with a hole in the valence band and the excess energy is released in the form of electromagnetic radiation. Find the maximum wavelength that can be emitted in this process.",
+   "o": [
+    "1170 nm",
+    "585 nm",
+    "390 nm",
+    "3900 nm"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q6",
+   "no": 6
+  },
+  {
+   "id": "hcv45-ex-7",
+   "q": "Suppose the energy liberated in the recombination of a hole–electron pair is converted into electromagnetic radiation. If the maximum wavelength emitted is 820 nm, what is the band gap ?",
+   "o": [
+    "15.0 eV",
+    "0.2 eV",
+    "4.5 eV",
+    "1.5 eV"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q7",
+   "s": " = 820 nm\nE = hc /  = 1242/820 = 1.5 eV",
+   "no": 7
+  },
+  {
+   "id": "hcv45-ex-8",
+   "q": "Find the maximum wavelength of electromagnetic radiation which can create a hole–electron pair in germanium. The band gap in germanium is 0.65 eV.",
+   "o": [
+    "$1.9\\times10^{-6}$ m",
+    "$7.6\\times10^{-6}$ m",
+    "$9.5\\times10^{-6}$ m",
+    "$3.8\\times10^{-6}$ m"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q8",
+   "s": "Band Gap = 0.65 eV,  =?\nE = hc /  = 1242 / 0.65 = 1910.7  10 m = 1.9  10 m.\n–9 –5",
+   "no": 8
+  },
+  {
+   "id": "hcv45-ex-9",
+   "q": "In a photodiode, the conductivity increases when the material is exposed to light. It is found that the conductivity changes only if the wavelength is less than 620 nm. What is the band gap ?",
+   "o": [
+    "10.0 eV",
+    "2.0 eV",
+    "3.0 eV",
+    "4.0 eV"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q9",
+   "s": "Band gap = Energy need to over come the gap\nhc 1242eV  nm\n = 2.0 eV.\n 620nm",
+   "no": 9
+  },
+  {
+   "id": "hcv45-ex-10",
+   "q": "Let ΔE denote the energy gap between the valence band and the conduction band. The population of conduction electrons (and of the holes) is roughly proportional to $e^{-\\Delta E/2kT}.$ Find the ratio of the concentration of conduction electrons in diamond to that in silicon at room temperature 300 K. ΔE for silicon is 1.1 eV and for diamond is 6.0 eV. How many conduction electrons are likely to be in one cubic metre of diamond ?",
+   "o": [
+    "$2.3\\times10^{-33}$, almost zero",
+    "$11.5\\times10^{-33}$, almost zero",
+    "$2.3\\times10^{-31}$, almost zero",
+    "$2.3\\times10^{-32}$, almost zero"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q10",
+   "no": 10
+  },
+  {
+   "id": "hcv45-ex-11",
+   "q": "The conductivity of a pure semiconductor is roughly proportional to $T^{3/2}$ $e^{-\\Delta E/2kT}$ where ΔE is the band gap. The band gap for germanium is 0.74 eV at 4 K and 0.67 eV at 300 K. By what factor does the conductivity of pure germanium increase as the temperature is raised from 4 K to 300 K ?",
+   "o": [
+    "approximately $20^{46}$",
+    "approximately $30^{46}$",
+    "approximately $1^{46}$",
+    "approximately $10^{46}$"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q11",
+   "no": 11
+  },
+  {
+   "id": "hcv45-ex-12",
+   "q": "Estimate the proportion of boron impurity which will increase the conductivity of a pure silicon sample by a factor of 100. Assume that each boron atom creates a hole and the concentration of holes in pure silicon at the same temperature is $7\\times10^{15}$ holes per cubic metre. Density of silicon is $5\\times10^{28}$ atoms per cubic metre.",
+   "o": [
+    "4 in about $14.0\\times10^{10}$",
+    "0.1 in about $3.5\\times10^{11}$",
+    "1 in about $3.5\\times10^{11}$",
+    "1 in about $3.5\\times10^{10}$"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q12",
+   "s": "Total no.of charge carriers initially = 2  7  10 = 14  10 /Cubic meter\n17 3\nFinally the total no.of charge carriers = 14  10 / m\nWe know :\nThe product of the concentrations of holes and conduction electrons remains, almost the same.\nLet x be the no.of holes.\n15 15 17\nSo, (7  10 )  (7  10 ) = x  (14  10 – x)\n17 2 30\n 14x  10 – x = 79  10\n2 17 30\n x – 14x  10 – 49  10 = 0\n14  1017  142  1034  4  49  1030 17\nx= = 14.00035  10 .\n2\n= Increased in no.of holes or the no.of atoms of Boron added.\n5  1028\n–3 13 10\n 1 atom of Boron is added per = 3.607  10  10 = 3.607  10 .\n1386.035  1015",
+   "no": 12
+  },
+  {
+   "id": "hcv45-ex-13",
+   "q": "The product of the hole concentration and the conduction electron concentration turns out to be independent of the amount of any impurity doped. The concentration of conduction electrons in germanium is $6\\times10^{19}$ per cubic metre. When some phosphorus impurity is doped into a germanium sample, the concentration of conduction electrons increases to $2\\times10^{23}$ per cubic metre. Find the concentration of the holes in the doped germanium.",
+   "o": [
+    "$0.4\\times10^{16}$ per cubic metre",
+    "$1.8\\times10^{18}$ per cubic metre",
+    "$1.8\\times10^{15}$ per cubic metre",
+    "$1.8\\times10^{16}$ per cubic metre"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q13",
+   "s": "(No. of holes) (No.of conduction electrons) = constant.\nAt first :\n19\nNo. of conduction electrons = 6  10\n19\nNo.of holes = 6  10\nAfter doping\n23\nNo.of conduction electrons = 2  10\nNo. of holes = x.\n19 19 23\n(6  10 ) (6  10 ) = (2  10 )x\n6  6  1019 19\n =x\n2  1023\n15 16\n x = 18  10 = 1.8  10 .",
+   "no": 13
+  },
+  {
+   "id": "hcv45-ex-14",
+   "q": "The conductivity of an intrinsic semiconductor depends on temperature as σ = $\\sigma _{0}$ $e^{-\\Delta E/2kT},$ where $\\sigma _{0}$ is a constant. Find the temperature at which the conductivity of an intrinsic germanium semiconductor will be double of its value at T = 300 K. Assume that the gap for germanium is 0.650 eV and remains constant as the temperature is increased.",
+   "o": [
+    "31.8 K",
+    "318 K",
+    "79.5 K",
+    "636 K"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q14",
+   "s": " = 0 eE / 2KT\nE = 0.650 eV, T = 300 K\nAccording to question, K = 8.62  10 eV\n0 eE / 2KT  2  0 e 2K300\n0.65\n5 –5\n e 28.6210 T = 6.96561  10\nTaking in on both sides,\n0.65\nWe get, = –11.874525\n2  8.62  10 5  T '\n1 11.574525  2  8.62  10 5\n \nT' 0.65\n T’ = 317.51178 = 318 K.\n2\nSemiconductor devices",
+   "no": 14
+  },
+  {
+   "id": "hcv45-ex-15",
+   "q": "A semiconducting material has a band gap of 1 eV. Acceptor impurities are doped into it which create acceptor levels 1 meV above the valence band. Assume that the transition from one energy level to the other is almost forbidden if kT is less than 1/50 of the energy gap. Also, if kT is more than twice the gap, the upper levels have maximum population. The temperature of the semiconductor is increased from 0 K. The concentration of the holes increases with temperature and after a certain temperature it becomes approximately constant. As the temperature is further increased, the hole concentration again starts increasing at a certain temperature. Find the order of the temperature range in which the hole concentration remains approximately constant.",
+   "o": [
+    "2 to 23 K",
+    "20 to 230 K",
+    "20 to 2300 K",
+    "60 to 690 K"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q15",
+   "s": "Given band gap = 1 eV\nNet band gap after doping = (1 – 10 )eV = 0.999 eV\nAccording to the question, KT1 = 0.999/50\n T1 = 231.78 = 231.8\nFor the maximum limit KT2 = 2  0.999\n2  1 10 3 2\n T2 = 5\n  102  23.2 .\n8.62  10 8.62\nTemperature range is (23.2 – 231.8).",
+   "no": 15
+  },
+  {
+   "id": "hcv45-ex-16",
+   "q": "In a p-n junction, the depletion region is 400 nm wide and an electric field of $5\\times10^{5}$ V $m^{-1}$ exists in it. (a) Find the height of the potential barrier. (b) What should be the minimum kinetic energy of a conduction electron which can diffuse from the n-side to the p-side ?",
+   "o": [
+    "(a) 0.3 V (b) 0.2 eV",
+    "(a) 0.2 V (b) 0.2 eV",
+    "(a) 1.0 V (b) 0.2 eV",
+    "(a) 2.0 V (b) 0.2 eV"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q16",
+   "s": "Depletion region ‘d’ = 400 nm = 4  10 m\n5\nElectric field E = 5  10 V/m\na) Potential barrier V = E  d = 0.2 V\nb) Kinetic energy required = Potential barrier  e = 0.2 eV [Where e = Charge of electron]",
+   "no": 16
+  },
+  {
+   "id": "hcv45-ex-17",
+   "q": "The potential barrier existing across an unbiased p-n junction is 0.2 volt. What minimum kinetic energy a hole should have to diffuse from the p-side to the n-side if (a) the junction is unbiased, (b) the junction is forward- biased at 0.1 volt and (c) the junction is reverse-biased at 0.1 volt ?",
+   "o": [
+    "(a) 0.2 eV (b) 0.1 eV (c) 0.3 eV",
+    "(a) 0.2 eV (b) 0.1 eV (c) 1.5 eV",
+    "(a) 0.2 eV (b) 0.1 eV (c) 0.1 eV",
+    "(a) 0.04 eV (b) 0.1 eV (c) 0.3 eV"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q17",
+   "s": "Potential barrier = 0.2 Volt\na) K.E. = (Potential difference)  e = 0.2 eV (in unbiased cond )\nb) In forward biasing\nKE + Ve = 0.2e\n KE = 0.2e – 0.1e = 0.1e.\nc) In reverse biasing\nKE – Ve = 0.2 e\n KE = 0.2e + 0.1e = 0.3e.",
+   "no": 17
+  },
+  {
+   "id": "hcv45-ex-18",
+   "q": "In a p-n junction, a potential barrier of 250 meV exists across the junction. A hole with a kinetic energy of 300 meV approaches the junction. Find the kinetic energy of the hole when it crosses the junction if the hole approached the junction (a) from the p-side and (b) from the n-side.",
+   "o": [
+    "(a) 50 meV (b) 5500 meV",
+    "(a) 5 meV (b) 550 meV",
+    "(a) 50 meV (b) 1650 meV",
+    "(a) 50 meV (b) 550 meV"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q18",
+   "s": "Potential barrier ‘d’ = 250 meV\nInitial KE of hole = 300 meV\nWe know : KE of the hole decreases when the junction is forward biased and increases when reverse\nblased in the given ‘Pn’ diode.\na) Final KE = (300 – 250) meV = 50 meV\nb) Initial KE = (300 + 250) meV = 550 meV",
+   "no": 18
+  },
+  {
+   "id": "hcv45-ex-19",
+   "q": "When a p-n junction is reverse-biased, the current becomes almost constant at 25 μA. When it is forward- biased at 200 mV, a current of 75 μA is obtained. Find the magnitude of diffusion current when the diode is (a) unbiased, (b) reverse-biased at 200 mV and (c) forward-biased at 200 mV.",
+   "o": [
+    "(a) 2.5 μA (b) zero (c) 10 μA",
+    "(a) 25 μA (b) zero (c) 100 μA",
+    "(a) 250 μA (b) zero (c) 100 μA",
+    "(a) 50 μA (b) zero (c) 100 μA"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q19",
+   "s": "i1 = 25 A, V = 200 mV, i2 = 75 A\na) When in unbiased condition drift current = diffusion current\n Diffusion current = 25 A.\nb) On reverse biasing the diffusion current becomes ‘O’.\nc) On forward biasing the actual current be x.\nx – Drift current = Forward biasing current\n x – 25 A = 75 A\n x = (75 + 25) A = 100 A.",
+   "no": 19
+  },
+  {
+   "id": "hcv45-ex-20",
+   "q": "The drift current in a p-n junction is 20.0 μA. Estimate the number of electrons crossing a cross section per second in the depletion region.",
+   "o": [
+    "$12.4\\times10^{13}$",
+    "$9.3\\times10^{13}$",
+    "$3.1\\times10^{13}$",
+    "$3.1\\times10^{15}$"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q20",
+   "s": "Drift current = 20 A = 20  10 A.\nBoth holes and electrons are moving\n20  106 13\nSo, no.of electrons = = 6.25  10 .\n2  1.6  10 19\naV/KT",
+   "no": 20
+  },
+  {
+   "id": "hcv45-ex-21",
+   "q": "The current-voltage characteristic of an ideal $p$-$n$ junction diode is given by $i=i_0\\left(e^{eV/kT}-1\\right)$ where the drift current $i_0$ equals $10\\ \\mu$A. Take the temperature $T$ to be 300 K. (a) Find the voltage $V_0$ for which $e^{eV/kT}=100$. One can neglect the term 1 for voltages greater than this value. (b) Find an expression for the dynamic resistance of the diode as a function of $V$ for $V>V_0$. (c) Find the voltage for which the dynamic resistance is $0.2\\ \\Omega$.",
+   "o": [
+    "(a) 0.18 V (b) $\\frac{kT}{ei_0}e^{-eV/kT}$ (c) 0.25 V",
+    "(a) 0.60 V (b) $\\frac{kT}{ei_0}e^{-eV/kT}$ (c) 1.25 V",
+    "(a) 0.48 V (b) $\\frac{kT}{ei_0}e^{-eV/kT}$ (c) 0.25 V",
+    "(a) 0.12 V (b) $\\frac{kT}{ei_0}e^{-eV/kT}$ (c) 0.25 V"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q21",
+   "no": 21
+  },
+  {
+   "id": "hcv45-ex-22",
+   "q": "Consider a p-n junction diode having the characteristic i = $i_{0}(e^{eV/kT}$ − 1) where $i_{0}$ = 20 μA. The diode is operated at T = 300 K. (a) Find the current through the diode when a voltage of 300 mV is applied across it in forward bias. (b) At what voltage does the current double ?",
+   "o": [
+    "(a) 2 A (b) 318 mV",
+    "(a) 2 A (b) 636 mV",
+    "(a) 2 A (b) 79.5 mV",
+    "(a) 8 A (b) 318 mV"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q22",
+   "s": "a) i0 = 20  10 A, T = 300 K, V = 300 mV\nev 100\ni = i0 e KT = 20  10 6 (e 8.62  1) = 2.18 A = 2 A.\nV V 103\n4  106\n6 2\nb) 4 = 20  10 (e 8.62310  1)  e 3  1 \n8.62\n20\nV 103\nV 103\n e 3  200001  8.623  12.2060\n8.62\n V = 315 mV = 318 mV.\n5",
+   "no": 22
+  },
+  {
+   "id": "hcv45-ex-23",
+   "q": "Calculate the current through the circuit and the potential difference across the diode shown in figure (45-E1). The drift current for the diode is 20 μA.",
+   "o": [
+    "20 μA, 0.999 V ≅ 5 V",
+    "100 μA, 24.980 V ≅ 25 V",
+    "20 μA, 19.984 V ≅ 5 V",
+    "20 μA, 4.996 V ≅ 5 V"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q23",
+   "no": 23,
+   "img": "semiconductor-electronics-hc-verma-ex2-q23",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-24",
+   "q": "Each of the resistances shown in figure (45-E2) has a value of 20 Ω. Find the equivalent resistance between A and B. Does it depend on whether the point A or B is at higher potential ? In problems 25 to 30, assume that the resistance of each diode is zero in forward bias and is infinity in reverse bias.",
+   "o": [
+    "20 Ω",
+    "2 Ω",
+    "10 Ω",
+    "5 Ω"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q24",
+   "s": "From the figure : 20 20\nAccording to wheat stone bridge principle, there is no current through the\ndiode. A 20 B\n20\n40\nHence net resistance of the circuit is = 20 .\n2",
+   "no": 24,
+   "img": "semiconductor-electronics-hc-verma-ex2-q24",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-25",
+   "q": "Find the currents through the resistances in the circuits shown in figure (45-E3).",
+   "o": [
+    "(a) 1 A (b) zero (c) 1 A (d) 1 A",
+    "(a) 1 A (b) zero (c) 1 A (d) 1.5 A",
+    "(a) 1 A (b) zero (c) 1 A (d) 5 A",
+    "(a) 1 A (b) zero (c) 1 A (d) 2 A"
+   ],
+   "a": 1,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q25",
+   "no": 25,
+   "img": "semiconductor-electronics-hc-verma-ex2-q25",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-26",
+   "q": "What are the readings of the ammeters $A_{1}$ and $A_{2}$ shown in figure (45-E4). Neglect the resistances of the meters.",
+   "o": [
+    "zero, 0.4 A",
+    "zero, 0.8 A",
+    "zero, 0.04 A",
+    "zero, 0.2 A"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q26",
+   "s": "The diode is reverse biased. Hence the resistance is infinite. So, current through A1\nA1 is zero.\n2V\n2\nFor A2, current = = 0.2 Amp.\n10\n10\n4\nSemiconductor devices",
+   "no": 26,
+   "img": "semiconductor-electronics-hc-verma-ex2-q26",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-27",
+   "q": "Find the current through the battery in each of the circuits shown in figure (45-E5).",
+   "o": [
+    "(a) 1A (b) 5.0 A",
+    "(a) 1A (b) 2.0 A",
+    "(a) 1A (b) 0.1 A",
+    "(a) 1A (b) 0.5 A"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q27",
+   "s": "Both diodes are forward biased. Thus the net diode resistance is 0. i 10\n5 5\n = 1 A. i\n(10  10) /10.10 5\n10\n5V\nOne diode is forward biased and other is reverse biased.\ni 10\nCurrent passes through the forward biased diode only.\nV 5\ni= = 1/2 = 0.5 A. 10\nRnet 10  0 5V",
+   "no": 27,
+   "img": "semiconductor-electronics-hc-verma-ex2-q27",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-28",
+   "q": "Find the current through the resistance R in figure (45-E6) if (a) R = 12 Ω (b) R = 48 Ω.",
+   "o": [
+    "(a) 0.63 A, 0.20 A",
+    "(a) 0.42 A, 0.13 A",
+    "(a) 0.84 A, 0.13 A",
+    "(a) 2.10 A, 0.65 A"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q28",
+   "no": 28,
+   "img": "semiconductor-electronics-hc-verma-ex2-q28",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-30",
+   "q": "Find the equivalent resistance of the network shown in figure (45-E8) between the points A and B.",
+   "o": [
+    "5 Ω if $V_{A}$ > $V_{B}$ and 50 Ω if $V_{A}$ < $V_{B}$",
+    "5 Ω if $V_{A}$ > $V_{B}$ and 10 Ω if $V_{A}$ < $V_{B}$",
+    "15 Ω if $V_{A}$ > $V_{B}$ and 10 Ω if $V_{A}$ < $V_{B}$",
+    "2.5 Ω if $V_{A}$ > $V_{B}$ and 10 Ω if $V_{A}$ < $V_{B}$"
+   ],
+   "a": 2,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q30",
+   "s": "Let the potentials at A and B be VA and VB respectively.\ni) If VA > VB\nA B\nThen current flows from A to B and the diode is in forward biased.\nEq. Resistance = 10/2 = 5 .\nii) If VA < VB\n Then current flows from B to A and the diode is reverse biased.\nHence Eq.Resistance = 10 .",
+   "no": 29,
+   "img": "semiconductor-electronics-hc-verma-ex2-q29",
+   "needsImage": true
+  },
+  {
+   "id": "hcv45-ex-31",
+   "q": "When the base current in a transistor is changed from 30 μA to 80 μA, the collector current is changed from 1.0 mA to 3.5 mA. Find the current gain β.",
+   "o": [
+    "200",
+    "150",
+    "50",
+    "250"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q31",
+   "s": "Ib = 80 A – 30 A = 50 A = 50  10 A\nIc = 3.5 mA – 1 mA = –2.5 mA = 2.5  10 A\n I \n =  c  Vce = constant\n Ib \n2.5  10 3\n2500\n = 50.\n50  10 50\nCurrent gain = 50.\n5\nSemiconductor devices",
+   "no": 30
+  },
+  {
+   "id": "hcv45-ex-32",
+   "q": "A load resistor of 2 kΩ is connected in the collector branch of an amplifier circuit using a transistor in common-emitter mode. The current gain β = 50. The input resistance of the transistor is 0.50 kΩ. If the input current is changed by 50 μA, (a) by what amount does the output voltage change, (b) by what amount does the input voltage change and (c) what is the power gain ?",
+   "o": [
+    "(a) 50.0 V (b) 25 mV (c) $10^{4}$",
+    "(a) 0.5 V (b) 2.5 mV (c) $1^{4}$",
+    "(a) 50.0 V (b) 250 mV (c) $100^{4}$",
+    "(a) 5.0 V (b) 25 mV (c) $10^{4}$"
+   ],
+   "a": 4,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q32",
+   "s": " = 50, Ib = 50 A,\nV0 =   RG = 50  2/0.5 = 200. C\nV V0 200 2K\na) VG = V0/V1 = 0   = 8000 V. P\nVi Ib  Ri 50  106  5  102\n-6 2 N\nb) Vi = Ib  Ri = 50  10  5  10 = 0.00025 V = 25 mV. R1=0.5K \nR 2 e\n2 4\nc) Power gain =   RG = 2  0  2500  = 10 .\nRi 0.5",
+   "no": 31
+  },
+  {
+   "id": "hcv45-ex-33",
+   "q": "Let X = ABC + BCA + CAB. Evaluate X for (a) A = 1, B = 0, C = 1, (b) A = B = C = 1, and (c) A = B = C = 0.",
+   "o": [
+    "(a) 0.25 (b) 0 (c) 0",
+    "(a) 4 (b) 0 (c) 0",
+    "(a) 1 (b) 0 (c) 0",
+    "(a) 10 (b) 0 (c) 0"
+   ],
+   "a": 3,
+   "c": "Semiconductor Electronics",
+   "topic": "HC Verma Ch 45 · Semiconductors",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 45 · Exercises Q33",
+   "no": 32
+  }
+ ]
+}
