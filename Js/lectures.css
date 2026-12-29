@@ -1164,3 +1164,74 @@ html.lw3-fson{overflow:hidden}
 @media (max-width:640px){
   .lw3-wrap.lw3-mini .lw3-screen{width:min(224px,54vw)!important;bottom:76px!important;right:10px!important}
 }
+
+/* ===== v40 (p88): audit fixes — chrome collisions, contrast, ergonomics ===== */
+body:has(#lw3-wrap) #ai-chatbot-widget,
+body:has(#lw3-wrap) #ai-chat-toggle-btn,
+body:has(#lw3-wrap) #ep-ai-fab-drag,
+body:has(#lw3-wrap) .bottom-nav{display:none!important}
+.bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
+.lw3-screen .lw3-controls{padding-bottom:env(safe-area-inset-bottom)}
+.lw3-screen .lw3-board,.lw3-screen .lw3-diagram{transition:filter .3s ease}
+.lw3-screen.lw3-paused .lw3-board,.lw3-screen.lw3-paused .lw3-diagram{filter:saturate(.82) brightness(.93)}
+.lw3-screen .lw3-bigplay{box-shadow:0 20px 44px -12px rgba(0,0,0,.55),0 0 0 6px rgba(13,148,136,.18)}
+.lw3-screen .lw3-diagram{background:rgba(255,253,245,.97);border-radius:14px;padding:10px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.lw3-screen .lw3-board{padding-right:max(30px,4cqw)}
+@media (max-width:1024px){.lw3-screen .lw3-board{padding-right:16px}}
+.lw3-screen .lw3-board-foot{position:absolute;right:16px;bottom:138px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,246,223,.55);pointer-events:none;font-family:system-ui,sans-serif}
+@media (max-width:1024px){.lw3-screen .lw3-board-foot{bottom:148px}}
+.lw3-wrap .lw3-tab{background:transparent!important;border:none!important;border-bottom:3px solid transparent!important;border-radius:0!important;color:#64748b!important}
+.lw3-wrap .lw3-tab.on{background:transparent!important;color:#0f766e!important;border-bottom-color:#0d9488!important}
+.lw3-ch-tx small{color:#475569;font-weight:600}
+.lw3-ch-thumb .lw3-ch-num{font:800 12px system-ui,sans-serif;color:#475569}
+.lw3-ch-row.cur .lw3-ch-thumb .lw3-ch-num{display:none}
+.lw3-time,.lw3-count,.lw3-pl-count{font-variant-numeric:tabular-nums}
+.lw3-wrap :focus-visible{outline:2px solid #14b8a6;outline-offset:2px}
+@media (pointer:coarse){
+  .lw3-screen .lw3-cbtn{min-width:44px;min-height:44px}
+  .lw3-screen .lw3-pill{min-height:44px}
+}
+@media (max-width:640px){
+  .lw3-screen #lw3-replay,.lw3-screen .lw3-count{display:none!important}
+}
+
+/* ===== v41 (p89): bigger teacher everywhere (user feedback) ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(185px,23.5cqw,268px)!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 240px)!important}
+  .lw3-screen .lw3-caption{left:calc(3.5cqw + 252px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:17cqw!important}
+  .lw3-screen .lw3-board{padding:54px 16px 104px calc(17cqw + 20px)!important}
+  .lw3-screen .lw3-caption{left:calc(17cqw + 22px)!important}
+}
+@media (max-width:640px){
+  .lw3-screen .lw3-board{padding-bottom:96px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(150px,20cqw,290px)!important}
+
+/* ===== v42 (p90): diagram/title no-overlap + controls scroll + top-title contrast + FS vh fallback ===== */
+.lw3-screen.has-dia .lw3-title{max-width:56%}
+@media (min-width:1025px){
+  .lw3-screen.has-dia .lw3-title{max-width:calc(100% - 388px)}
+  .lw3-screen.has-dia #lw3-lines{max-width:calc(100% - 388px)}
+}
+@media (max-width:1024px){
+  .lw3-screen.has-dia .lw3-title{max-width:54%!important}
+}
+.lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:calc(100% - min(40%,460px) - 28px)}
+.lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:calc(100% - min(40%,460px) - 28px)}
+@media (orientation:portrait){
+  .lw3-screen:fullscreen.has-dia .lw3-title,.lw3-screen.lw3-fsfake.has-dia .lw3-title{max-width:52%!important}
+  .lw3-screen:fullscreen.has-dia #lw3-lines,.lw3-screen.lw3-fsfake.has-dia #lw3-lines{max-width:52%!important}
+}
+.lw3-screen-top .lw3-top-title{color:#f1f5f9!important;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.lw3-screen:fullscreen,.lw3-screen.lw3-fsfake{width:min(100vw,177.78vh)!important;width:min(100vw,177.78dvh)!important;height:min(100vh,56.25vw)!important;height:min(100dvh,56.25vw)!important}
+.lw3-crow{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lw3-crow::-webkit-scrollbar{display:none!important}
+.lw3-crow>*{flex:none}
+.lw3-controls{max-width:100%}
+@media (max-width:640px){
+  .lw3-screen .lw3-crow{gap:6px}
+}
