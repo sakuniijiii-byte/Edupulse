@@ -712,3 +712,32 @@ html.lw3-fson{overflow:hidden}
 .lw3-navbadge{position:absolute;top:2px;right:4px;background:#f59e0b;color:#111827;border-radius:999px;font:800 10px system-ui;padding:1px 5px;line-height:1.4}
 .lw3-navbadge[hidden]{display:none!important}
 @media(max-width:640px){.lw3-rev{padding-bottom:16.5cqw}}
+
+/* ===== v18 (p62): quiz recall/confidence/hint, practice, blitz, cloze ===== */
+.lw3-quiz-recall{background:rgba(245,158,11,.12);border:1px dashed rgba(245,158,11,.5);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.lw3-quiz-recall[hidden]{display:none!important}
+.lw3-quiz-recall-t{font:700 clamp(12px,2cqw,15px)/1.55 system-ui;color:#fde68a;margin-bottom:8px}
+.lw3-quiz-showopts{background:#b45309;border:1px solid #f59e0b;color:#fff;font:800 clamp(12px,2cqw,14px) system-ui;border-radius:999px;padding:8px 14px;cursor:pointer}
+.lw3-quiz-conf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font:700 clamp(11px,1.8cqw,13px) system-ui;color:#94a3b8}
+.lw3-quiz-conf-b{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);color:#cbd5e1;font:700 clamp(11px,1.8cqw,13px) system-ui;border-radius:999px;padding:6px 10px;cursor:pointer}
+.lw3-quiz-conf-b.on{background:#155e75;border-color:#22d3ee;color:#fff}
+.lw3-quiz-hint{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:8px 11px;font:600 clamp(12px,2cqw,14px)/1.55 system-ui;color:#cffafe;margin-bottom:10px}
+.lw3-quiz-hint[hidden]{display:none!important}
+.lw3-quiz-hintb{background:none;border:none;color:#67e8f9;font:700 clamp(12px,2cqw,14px) system-ui;cursor:pointer;padding:6px 4px}
+.lw3-quiz-rejump{background:#0d9488;border:1px solid #2dd4bf;color:#fff;font:800 12px system-ui;border-radius:999px;padding:6px 12px;cursor:pointer;margin-left:8px}
+.lw3-practice,.lw3-blitz{position:absolute;inset:0;z-index:28;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,10,18,.5);padding:0 3cqw 15.5cqw;box-sizing:border-box}
+.lw3-practice[hidden],.lw3-blitz[hidden]{display:none!important}
+.lw3-prac-card{position:relative;width:min(92%,640px);background:rgba(8,20,32,.97);border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:clamp(10px,2.2cqw,18px);box-shadow:0 24px 50px -18px rgba(0,0,0,.8);color:#e2e8f0}
+.lw3-prac-q{font:700 clamp(13px,2.4cqw,18px)/1.5 system-ui;margin:clamp(6px,1.2cqw,10px) 0}
+.lw3-prac-opts{display:grid;gap:8px}
+.lw3-prac-sec{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;border-radius:12px;padding:12px 14px;font:700 clamp(13px,2.2cqw,16px) system-ui;cursor:pointer;text-align:left}
+.lw3-prac-sec:hover{border-color:#38bdf8}
+.lw3-prac-best{color:#7dd3fc;font-size:12px;font-weight:700}
+.lw3-blitz-top{display:flex;justify-content:space-between;align-items:center}
+.lw3-blitz-time{font:800 clamp(13px,2.2cqw,17px) system-ui;color:#fbbf24}
+.lw3-blitz-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 4px}
+.lw3-blitz-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#f97316);transition:width .25s linear}
+.lw3-screen.lw3-cloze .lw3-keyw{opacity:.07;filter:blur(3.5px);cursor:pointer}
+.lw3-screen.lw3-cloze .lw3-keyw.lw3-shown{opacity:1;filter:none}
+.lw3-keyw{transition:opacity .25s ease,filter .25s ease}
+@media(max-width:640px){.lw3-practice,.lw3-blitz{padding-bottom:16.5cqw}}
