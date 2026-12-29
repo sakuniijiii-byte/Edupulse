@@ -676,3 +676,14 @@ html.lw3-fson{overflow:hidden}
 .lw3-flags-empty{color:#94a3b8;font:600 12px/1.6 system-ui;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .lw3-notes-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 @media(max-width:640px){.lw3-quiz{padding-bottom:16.5cqw}.lw3-quiz-card{border-radius:14px}}
+
+/* ===== v16 (p60): audio-only fade, mini-dock, scrub caption preview ===== */
+#lw3-lines{transition:filter .4s ease,opacity .35s ease}
+.lw3-screen.lw3-audioonly #lw3-lines,
+.lw3-screen.lw3-audioonly .lw3-title,
+.lw3-screen.lw3-audioonly .lw3-diagram{opacity:0;pointer-events:none}
+.lw3-title,.lw3-diagram{transition:opacity .35s ease}
+#lw3-seek-tip .lw3-seektip-t{display:block;font-weight:800;white-space:nowrap}
+#lw3-seek-tip .lw3-seektip-c{display:block;margin-top:2px;max-width:230px;white-space:normal;font-weight:600;opacity:.92}
+.lw3-wrap.lw3-mini #lw3-screen{position:fixed!important;right:12px;bottom:12px;width:min(320px,58vw);z-index:70;border-radius:14px;box-shadow:0 24px 50px -12px rgba(0,0,0,.75)}
+@media(max-width:640px){.lw3-wrap.lw3-mini #lw3-screen{width:min(220px,52vw);right:8px;bottom:8px}}
