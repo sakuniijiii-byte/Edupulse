@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-29.p88-audit";</script>
+<script>window.EP_BUILD="2026-12-29.p89-bigteacher";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -35756,6 +35756,22 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 @media (max-width:640px){
   .lw3-screen #lw3-replay,.lw3-screen .lw3-count{display:none!important}
 }
+
+/* ===== v41 (p89): bigger teacher everywhere (user feedback) ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(185px,23.5cqw,268px)!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 240px)!important}
+  .lw3-screen .lw3-caption{left:calc(3.5cqw + 252px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:17cqw!important}
+  .lw3-screen .lw3-board{padding:54px 16px 104px calc(17cqw + 20px)!important}
+  .lw3-screen .lw3-caption{left:calc(17cqw + 22px)!important}
+}
+@media (max-width:640px){
+  .lw3-screen .lw3-board{padding-bottom:96px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(150px,20cqw,290px)!important}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.

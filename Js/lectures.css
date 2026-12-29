@@ -1194,3 +1194,19 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
 @media (max-width:640px){
   .lw3-screen #lw3-replay,.lw3-screen .lw3-count{display:none!important}
 }
+
+/* ===== v41 (p89): bigger teacher everywhere (user feedback) ===== */
+@media (min-width:1025px){
+  .lw3-screen .lw3-facewrap{width:clamp(185px,23.5cqw,268px)!important}
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 240px)!important}
+  .lw3-screen .lw3-caption{left:calc(3.5cqw + 252px)!important}
+}
+@media (max-width:1024px){
+  .lw3-screen .lw3-facewrap{width:17cqw!important}
+  .lw3-screen .lw3-board{padding:54px 16px 104px calc(17cqw + 20px)!important}
+  .lw3-screen .lw3-caption{left:calc(17cqw + 22px)!important}
+}
+@media (max-width:640px){
+  .lw3-screen .lw3-board{padding-bottom:96px!important}
+}
+.lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{width:clamp(150px,20cqw,290px)!important}
