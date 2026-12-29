@@ -761,3 +761,46 @@ html.lw3-fson{overflow:hidden}
 .lw3-heat-c{aspect-ratio:1;border-radius:3px;background:#1e293b}
 .lw3-heat-c.lv1{background:#134e4a}.lw3-heat-c.lv2{background:#0f766e}.lw3-heat-c.lv3{background:#14b8a6}.lw3-heat-c.lv4{background:#5eead4}
 .lw3-spark{width:100%;height:36px;display:block;margin:4px 0 8px}
+
+/* ===== p64 polish/a11y (v20): pins, palette, caption settings, karaoke, boards ===== */
+#lw3-pins{position:absolute;inset:0;pointer-events:none;z-index:3}
+.lw3-pin{position:absolute;top:50%;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50% 50% 50% 2px;background:#f59e0b;border:1.5px solid #fff;transform:rotate(45deg);cursor:pointer;pointer-events:auto;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.lw3-pin:hover{background:#f97316}
+.lw3-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lw3-skipintro{position:absolute;top:10px;right:12px;z-index:8;font:800 12px system-ui;color:#04211d;background:#5eead4;border:none;border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.lw3-skipintro:hover{background:#2dd4bf}
+.lw3-notes-sum{font:600 12.5px/1.6 system-ui;color:#5b6b82;margin:8px 2px 0}
+.lw3-capset{margin-top:12px;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 12px;background:#f8fafc}
+.lw3-capset-h{font:800 12px system-ui;color:#334155;letter-spacing:.04em;margin-bottom:8px}
+.lw3-capset-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.lw3-capoff-l{font:700 12px system-ui;color:#475569}
+.lw3-capoff-v{font:800 12px system-ui;color:#0f766e;min-width:38px;text-align:center}
+.lw3-find{margin-top:10px}
+.lw3-find-hit{display:block;width:100%;text-align:left;margin-top:6px;font:600 12.5px/1.5 system-ui;color:#0f2e2a;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;cursor:pointer}
+.lw3-find-hit:hover{background:#d1fae5}
+.lw3-find-none{font:600 12px system-ui;color:#64748b;padding:8px 2px}
+.lw3-palette{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center;background:rgba(2,6,23,.55);padding:9% 14px 14px}
+.lw3-palette[hidden]{display:none}
+.lw3-pal-card{width:min(560px,94%);background:#fff;border-radius:16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);overflow:hidden}
+.lw3-pal-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e2e8f0;font:800 13px system-ui;color:#0f2e2a}
+.lw3-pal-input{flex:1;font:600 13px system-ui;border:1.5px solid #99f6e4;border-radius:10px;padding:8px 10px;outline:none;min-width:0}
+.lw3-pal-input:focus{border-color:#0d9488}
+.lw3-pal-list{max-height:46vh;overflow:auto;padding:8px}
+.lw3-pal-item{display:block;width:100%;text-align:left;font:600 13px system-ui;color:#1e293b;background:transparent;border:none;border-radius:10px;padding:9px 10px;cursor:pointer}
+.lw3-pal-item:hover,.lw3-pal-item:focus{background:#ecfdf5}
+.lw3-screen.lw3-cappos-top .lw3-caption{top:70px;bottom:auto}
+.lw3-screen.lw3-capth1 .lw3-caption{background:#fef9c3;color:#713f12}
+.lw3-screen.lw3-capth2 .lw3-caption{background:rgba(255,255,255,.94);color:#0f172a}
+.lw3-screen.lw3-capth1 .lw3-cap-cur,.lw3-screen.lw3-capth2 .lw3-cap-cur{color:inherit}
+.lw3-capw.on{color:#fde047;background:rgba(250,204,21,.22);border-radius:4px;padding:0 2px}
+.lw3-screen.lw3-capth1 .lw3-capw.on,.lw3-screen.lw3-capth2 .lw3-capw.on{color:#b45309;background:rgba(245,158,11,.25)}
+.lw3-screen.lw3-dys .lw3-caption,.lw3-screen.lw3-dys .lw3-point,.lw3-screen.lw3-dys .lw3-line{font-family:Verdana,'Comic Sans MS',system-ui;letter-spacing:.03em;line-height:1.85}
+.lw3-screen.lw3-board-light{background:#ffffff}
+.lw3-screen.lw3-board-contrast{background:#0a0f1e}
+.lw3-wrap.lw3-xl .lw3-pill{padding:10px 16px;font-size:14px}
+.lw3-cue-on{outline:2px solid #facc15;outline-offset:2px;border-radius:8px;box-shadow:0 0 14px rgba(250,204,21,.55)}
+.lw3-tc-genus{color:#818cf8;font-weight:800}
+.lw3-tc-epithet{color:#f472b6;font-style:italic}
+.lw3-tc-species{color:#2dd4bf;font-weight:800;border-bottom:1.5px dotted #2dd4bf}
+.lw3-gloss-hi{display:block;margin-top:5px;font:600 12px/1.55 system-ui;color:#0f766e}
+.lw3-nextlink{margin:10px 2px 0;font:700 12.5px/1.6 system-ui;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px}
