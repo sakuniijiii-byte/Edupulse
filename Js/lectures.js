@@ -3032,7 +3032,7 @@ function t3dEnsure() {
   if (__t3d.loading) return;
   __t3d.loading = true;
   var sc = document.createElement('script');
-  sc.src = './Js/vendor/teacher3d.bundle.js';
+  sc.src = './Js/vendor/teacher3d.bundle.js?v=87';
   sc.async = true;
   sc.onload = function () { if (!t3dReady(window.EduTeacher3D)) { __t3d.loading = false; try { window.__t3dErr = 'bundle loaded but EduTeacher3D missing'; } catch (e) {} } };
   sc.onerror = function () { __t3d.loading = false; try { window.__t3dErr = 'bundle script load failed'; } catch (e) {} };
@@ -3070,8 +3070,8 @@ function t3dResize() {
   __t3d.renderer.setSize(w, h, false);
   var cam = __t3d.camera, aspect = w / h;
   var tan = Math.tan(T.MathUtils.degToRad(24 / 2));
-  var dist = Math.max(12.2 / 2 / tan, 8.4 / 2 / (tan * aspect));
-  var tx = 0.5, ty = -2.75, el = 0.03;
+  var dist = Math.max(13.2 / 2 / tan, 8.2 / 2 / (tan * aspect));
+  var tx = 0.6, ty = -1.83, el = 0.03;
   cam.aspect = aspect;
   cam.position.set(tx, ty + Math.sin(el) * dist, Math.cos(el) * dist);
   cam.lookAt(tx, ty, 0);
@@ -3115,6 +3115,13 @@ function t3dBuild() {
   ch.setLook('chestnut');
   scene.add(ch.root);
   __t3d.ch = ch;
+  try {
+    var blob = new T.Mesh(new T.CircleGeometry(1.9, 40), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.16, depthWrite: false }));
+    blob.rotation.x = -Math.PI / 2;
+    blob.position.set(0, -8.0, 0.15);
+    blob.scale.set(1.35, 0.6, 1);
+    scene.add(blob);
+  } catch (e) {}
   __t3d.face = MOD.cloneFace(MOD.EXPRESSIONS.friendly.face);
   __t3d.saccade = new T.Vector2(); __t3d.saccadeTarget = new T.Vector2();
   __t3d.headExtra = new T.Vector2();
@@ -3189,6 +3196,15 @@ function t3dFrame(now, dt) {
   if (ch.root && ch.root.position) { ch.root.position.y = Math.sin(t * 1.9) * 0.02; ch.root.position.x = Math.sin(t * 0.4) * 0.03; }
   ch.apply(pose, face, t, __t3d.headExtra);
   __t3d.renderer.render(__t3d.scene, __t3d.camera);
+  if (!__t3d.checked) {
+    __t3d.checked = true;
+    try {
+      var gl = __t3d.renderer.getContext();
+      var W2 = gl.drawingBufferWidth, H2 = gl.drawingBufferHeight, hit = 0, px = new Uint8Array(4), gx, gy;
+      for (gx = 1; gx <= 5 && !hit; gx++) for (gy = 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
+      if (!hit) throw new Error('blank 3D frame');
+    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
+  }
 }
 
 W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
