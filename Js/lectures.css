@@ -1266,3 +1266,17 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
   #lw3-lines{max-height:60dvh}
   .lw3-screen.lw3-fsfake #lw3-lines{max-height:none}
 }
+
+/* ===== v46 (p98): mobile stage reconcile with p95 inline diagrams + true whiteboard paint ===== */
+.lw3-screen .lw3-board{overflow-y:visible!important}
+#lw3-lines{max-height:none!important}
+.lw3-screen.has-dia #lw3-lines{max-width:88%!important}
+#lw3-lines .lw3-diagram{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:min(680px,100%)!important;max-width:100%!important;margin:12px auto 16px!important}
+.lw3-screen .lw3-board-foot{position:static!important;flex:none;margin-top:8px}
+.lw3-screen.lw3-white .lw3-board{background-color:#fdfdf6!important;background-image:linear-gradient(rgba(20,60,120,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,60,120,.055) 1px,transparent 1px)!important;background-size:26px 26px!important;color:#26313f}
+.lw3-screen.lw3-white .lw3-board .lw3-title{color:#1d4e89;text-shadow:none}
+@media(max-width:640px){
+  .lw3-topbar{flex-wrap:wrap!important}
+  .lw3-progwrap{margin-left:auto}
+}
+.lw3-screen.has-dia .lw3-title{max-width:none!important} /* p98: title full width (was 54% squeeze) */
