@@ -68,17 +68,26 @@ def add_slide(title, bullets=None, images=None, notes=None, title_size=28):
             p.font.size = Pt(16); p.font.color.rgb = DARK; p.font.name = "Calibri"
             p.space_after = Pt(9); p.line_spacing = 1.12
             p.level = 0
-    # images right side
+    # images right side (fit into box, never overflow slide)
     if images:
+        from PIL import Image as _PILImage
+        def _fit(path, max_w, max_h):
+            with _PILImage.open(path) as _im:
+                iw, ih = _im.size
+            sc = min(max_w / iw, max_h / ih)
+            return iw * sc, ih * sc
         if len(images) == 1:
-            s.shapes.add_picture(images[0], Inches(8.35), Inches(1.3), height=Inches(5.5))
+            _w, _h = _fit(images[0], 4.55, 5.5)
+            s.shapes.add_picture(images[0], Inches(8.35 + (4.55 - _w) / 2), Inches(1.3 + (5.5 - _h) / 2), width=Inches(_w), height=Inches(_h))
         else:
-            s.shapes.add_picture(images[0], Inches(9.2), Inches(1.25), height=Inches(2.95))
-            s.shapes.add_picture(images[1], Inches(9.2), Inches(4.35), height=Inches(2.55))
+            _w1, _h1 = _fit(images[0], 4.55, 2.95)
+            s.shapes.add_picture(images[0], Inches(8.35 + (4.55 - _w1) / 2), Inches(1.25), width=Inches(_w1), height=Inches(_h1))
+            _w2, _h2 = _fit(images[1], 4.55, 2.55)
+            s.shapes.add_picture(images[1], Inches(8.35 + (4.55 - _w2) / 2), Inches(4.35), width=Inches(_w2), height=Inches(_h2))
     # footer
     ft = s.shapes.add_textbox(Inches(0.55), Inches(7.08), Inches(9), Inches(0.3))
     fp = ft.text_frame.paragraphs[0]
-    fp.text = f"EduPulse · Plant Kingdom · NCERT Class XI Biology Ch.3 · Slide {SLIDE_N[0] + 1}"
+    fp.text = f"EduPulse · Plant Kingdom · NCERT Class XI Biology Ch.3 · Slide {SLIDE_N[0]}"
     fp.font.size = Pt(10); fp.font.color.rgb = GRAY; fp.font.name = "Calibri"
     if notes:
         s.notes_slide.placeholders[1].text = notes
@@ -114,7 +123,7 @@ def add_table_slide(title, headers, rows, notes=None, col_w=None):
                 c.fill.solid(); c.fill.fore_color.rgb = RGBColor(0xEF, 0xF6, 0xFF)
     ft = s.shapes.add_textbox(Inches(0.55), Inches(7.08), Inches(9), Inches(0.3))
     fp = ft.text_frame.paragraphs[0]
-    fp.text = f"EduPulse · Plant Kingdom · NCERT Class XI Biology Ch.3 · Slide {SLIDE_N[0] + 1}"
+    fp.text = f"EduPulse · Plant Kingdom · NCERT Class XI Biology Ch.3 · Slide {SLIDE_N[0]}"
     fp.font.size = Pt(10); fp.font.color.rgb = GRAY; fp.font.name = "Calibri"
     if notes:
         s.notes_slide.placeholders[1].text = notes
