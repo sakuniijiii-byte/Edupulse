@@ -1,0 +1,136 @@
+{
+ "sourceId": "hc-verma",
+ "sourceLabel": "HC Verma Vol 2",
+ "exercise": "ex2",
+ "exerciseLabel": "Exercises",
+ "chapter": "Electromagnetic Waves",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "hcv40-ex-2",
+   "q": "A point charge is moving along a straight line with a constant velocity $v$. Consider a small area $A$ perpendicular to the direction of motion of the charge (figure 40-E1). Calculate the displacement current through the area when the charge is at a distance $x$ from it. The value of $x$ is not large so that the electric field at any instant is essentially given by Coulomb's law.",
+   "o": [
+    "$\\frac{qAv}{2\\pi x^3}$",
+    "$\\frac{qAv}{4\\pi x^3}$",
+    "$\\frac{qA}{2\\pi x^3}$",
+    "$\\frac{qAv}{2\\pi x^2}$"
+   ],
+   "a": 1,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q2",
+   "no": 1,
+   "img": "electromagnetic-waves-hc-verma-ex2-q1",
+   "needsImage": true
+  },
+  {
+   "id": "hcv40-ex-3",
+   "q": "A parallel-plate capacitor having plate-area $A$ and plate separation $d$ is joined to a battery of emf $\\mathcal{E}$ and internal resistance $R$ at $t=0$. Consider a plane surface of area $A/2$, parallel to the plates and situated symmetrically between them. Find the displacement current through this surface as a function of time.",
+   "o": [
+    "$\\frac{\\mathcal{E}}{R}e^{-\\frac{td}{\\varepsilon_0AR}}$",
+    "$\\frac{\\mathcal{E}}{2R}\\left(1-e^{-\\frac{td}{\\varepsilon_0AR}}\\right)$",
+    "$\\frac{\\mathcal{E}}{2R}e^{-\\frac{td}{\\varepsilon_0AR}}$",
+    "$\\frac{\\mathcal{E}}{2R}e^{-\\frac{t\\varepsilon_0A}{dR}}$"
+   ],
+   "a": 3,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q3",
+   "no": 2
+  },
+  {
+   "id": "hcv40-ex-5",
+   "q": "Using B = $µ_{0}$ H find the ratio $E_{0}/H_{0}$ for a plane electromagnetic wave propagating through vacuum. Show that it has the dimensions of electric resistance. This ratio is a universal constant called the impedance of free space.",
+   "o": [
+    "75.4 Ω",
+    "566 Ω",
+    "377 Ω",
+    "3770 Ω"
+   ],
+   "a": 3,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q5",
+   "s": "B = 0H\n H=\nE0 B0 /(0 0 C) 1\n \nH0 B0 /  0 0 C\n1\n= = 376.6 = 377 .\n8.85  10  3  108\n1 1 1\n  1 2 3 2 = M1L2T–3A–2 = [R].\nDimension 1 1 3 4 2\n0 C [LT ][M L T A ] M L T A",
+   "no": 3
+  },
+  {
+   "id": "hcv40-ex-6",
+   "q": "The sunlight reaching the earth has maximum electric field of 810 V $m^{-1}.$ What is the maximum magnetic field in this light ?",
+   "o": [
+    "0.5 µT",
+    "8.1 µT",
+    "1.4 µT",
+    "2.7 µT"
+   ],
+   "a": 4,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q6",
+   "s": "E0 = 810 V/m, B0 = ?\nWe know, B0 = 0 0 C E0\nPutting the values,\n–7 –12 8\nB0 = 4  10  8.85  10  3  10  810\n–10 –6\n= 27010.9  10 = 2.7  10 T = 2.7 T.\n40.1\nElectromagnetic Waves\n15 –1",
+   "no": 4
+  },
+  {
+   "id": "hcv40-ex-7",
+   "q": "The magnetic field in a plane electromagnetic wave is given by B = (200 µT) sin [($4.0\\times10^{15}$ $s^{-1})$ (t − x/c)]. Find the maximum electric field and the average energy density corresponding to the electric field.",
+   "o": [
+    "$6\\times10^{3}$ N $C^{ -1},$ 0.002 J $m^{-3}$",
+    "$6\\times10^{4}$ N $C^{ -1},$ 0.024 J $m^{-3}$",
+    "$6\\times10^{6}$ N $C^{ -1},$ 0.016 J $m^{-3}$",
+    "$6\\times10^{4}$ N $C^{ -1},$ 0.016 J $m^{-3}$"
+   ],
+   "a": 4,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q7",
+   "s": "B = (200 T) Sin [(4  10 5 ) (t – x/C)]\na) B0 = 200 T\n–6 8 4\nE0 = C  B0 = 200  10  3  10 = 6  10\n1 2 (200  10 6 )2 4  10 8 1\nb) Average energy density = B0  =  = 0.0159 = 0.016.\n20 2  4   10 7\n8  10 7 20\n14 2",
+   "no": 5
+  },
+  {
+   "id": "hcv40-ex-8",
+   "q": "A laser beam has intensity $2.5\\times10^{14}$ W $m^{–2}.$ Find the amplitudes of electric and magnetic fields in the beam.",
+   "o": [
+    "$4.3\\times10^{6}$ N $C^{ -1},$ 0.29 T",
+    "$4.3\\times10^{6}$ N $C^{ -1},$ 2.16 T",
+    "$4.3\\times10^{7}$ N $C^{ -1},$ 0.14 T",
+    "$4.3\\times10^{8}$ N $C^{ -1},$ 1.44 T"
+   ],
+   "a": 4,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q8",
+   "s": "I = 2.5  10 W/m\n1\nWe know, I = 0 E02 C\n2\n2I 2I\n E02 = or E0 =\n0 C 0 C\n2  2.5  1014 9 8\nE0 = = 0.4339  10 = 4.33  10 N/c.\n8.85  10 12  3  108\nB0 = 0 0 C E0\n–7 –12 8 8\n= 4  3.14  10  8.854  10  3  10  4.33  10 = 1.44 T.\n1",
+   "no": 6
+  },
+  {
+   "id": "hcv40-ex-9",
+   "q": "The intensity of the sunlight reaching the earth is 1380 W $m^{–2}.$ Assume this light to be a plane, monochromatic wave. Find the amplitudes of electric and magnetic fields in this wave.",
+   "o": [
+    "$0.20\\times10^{3}$ N $C^{ -1},$ $3.40\\times10^{-8}$ T",
+    "$1.02\\times10^{3}$ N $C^{ -1},$ $3.40\\times10^{-6}$ T",
+    "$1.02\\times10^{5}$ N $C^{ -1},$ $3.40\\times10^{-7}$ T",
+    "$1.02\\times10^{4}$ N $C^{ -1},$ $3.40\\times10^{-6}$ T"
+   ],
+   "a": 2,
+   "c": "Electromagnetic Waves",
+   "topic": "HC Verma Ch 40 · Electromagnetic Waves",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 40 · Exercises Q9",
+   "s": "Intensity of wave = 0 E02 C\n2\n–12 8 2\n0 = 8.85  10 ; E0 = ? ; C = 3  10 , I = 1380 W/m\n–12 8\n1380 = 1/2  8.85  10  E02  3  10\n2  1380 4\n E02 = = 103.95  10\n8.85  3  10 4\n2 3\n E0 = 10.195  10 = 1.02  10\nE0 = B0C\n1.02  103 –5 –5\n B0 = E0/C = = 3.398  10 = 3.4  10 T.\n3  108\n40.2\nELECTRIC CURRENT THROUGH GASES",
+   "no": 7
+  }
+ ]
+}

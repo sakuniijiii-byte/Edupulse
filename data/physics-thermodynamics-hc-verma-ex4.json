@@ -1,0 +1,424 @@
+{
+ "sourceId": "hc-verma",
+ "sourceLabel": "HC Verma Vol 2",
+ "exercise": "ex4",
+ "exerciseLabel": "Short Answer",
+ "chapter": "Thermodynamics",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "hcv26-sa-1",
+   "q": "Should the internal energy of a system necessarily increase if heat is added to it?",
+   "o": [
+    "Yes, unless the gas is ideal",
+    "No, the system may do an equal amount of work (for example in an isothermal expansion)",
+    "No, because heat never changes internal energy",
+    "Yes, always"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q1",
+   "s": "By the first law, ΔU = ΔQ − ΔW.",
+   "no": 1
+  },
+  {
+   "id": "hcv26-sa-3",
+   "q": "A cylinder containing a gas is lifted from the first floor to the second floor. Is the internal energy of the gas increased?",
+   "o": [
+    "Yes, because its potential energy increases",
+    "Yes, because the temperature increases",
+    "No",
+    "Yes, because work is done on the gas"
+   ],
+   "a": 3,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q3",
+   "s": "Lifting changes the potential energy of the cylinder as a whole, not the molecular energy of the gas.",
+   "no": 2
+  },
+  {
+   "id": "hcv26-sa-4",
+   "q": "A force F is applied on a block of mass M and the block is displaced through a distance d in the direction of the force. Does the internal energy of the block change because of this work?",
+   "o": [
+    "Yes, because the block warms up",
+    "Yes, by half of Fd",
+    "Yes, by Fd",
+    "No, the work goes into the kinetic energy of the block as a whole"
+   ],
+   "a": 4,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q4",
+   "s": "No friction or deformation is involved, so internal energy is unchanged.",
+   "no": 3
+  },
+  {
+   "id": "hcv26-sa-5",
+   "q": "The outer surface of a cylinder containing a gas is rubbed vigorously by a polishing machine and the gas becomes warm. Is the energy transferred to the gas heat or work?",
+   "o": [
+    "Neither heat nor work",
+    "Both heat and work equally",
+    "Heat, because it flows through the cylinder wall because of a temperature difference",
+    "Work done on the gas by the polishing machine"
+   ],
+   "a": 3,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q5",
+   "s": "The gas does not move; energy reaches it by conduction.",
+   "no": 4
+  },
+  {
+   "id": "hcv26-sa-6",
+   "q": "When we rub our hands they become warm. Have we supplied heat to the hands?",
+   "o": [
+    "Yes, heat has been supplied",
+    "Neither work nor heat",
+    "No, work has been done against friction",
+    "Yes, from the surroundings"
+   ],
+   "a": 3,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q6",
+   "s": "Energy is transferred by mechanical work, not by a temperature difference.",
+   "no": 5
+  },
+  {
+   "id": "hcv26-sa-7",
+   "q": "A closed bottle of liquid is shaken vigorously for 5 minutes and the liquid's temperature rises. Is heat transferred to the liquid?",
+   "o": [
+    "No, and no work is done either",
+    "Yes, heat is transferred",
+    "Yes, and no work is done",
+    "No, work is done on the liquid"
+   ],
+   "a": 4,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q7",
+   "s": "Shaking is mechanical work; there is no temperature difference driving heat flow.",
+   "no": 6
+  },
+  {
+   "id": "hcv26-sa-8",
+   "q": "The final volume of a system equals its initial volume in a certain process. Is the work done by the system necessarily zero?",
+   "o": [
+    "Yes, always zero",
+    "No, it need not be zero (for example in a cyclic process)",
+    "No, and it is necessarily non-zero",
+    "Yes, because dV = 0"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q8",
+   "s": "Work is ∫p dV along the path, which can be nonzero even if the end volumes are equal.",
+   "no": 7
+  },
+  {
+   "id": "hcv26-sa-9",
+   "q": "Can work be done by a system without changing its volume?",
+   "o": [
+    "Yes, for example by stirring or by electrical work",
+    "No, except for solids",
+    "No, work always needs a volume change",
+    "Yes, but only for a gas"
+   ],
+   "a": 1,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q9",
+   "s": "Non-pV work (shaft work, electrical work) does not change the volume.",
+   "no": 8
+  },
+  {
+   "id": "hcv26-sa-10",
+   "q": "An ideal gas is pumped into a rigid container having diathermic walls so the temperature stays constant, and the pressure in the container doubles. Does the internal energy of the contents also double?",
+   "o": [
+    "No, it stays the same",
+    "Yes",
+    "No, it becomes four times",
+    "No, it decreases"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q10",
+   "s": "At constant temperature the internal energy of an ideal gas is proportional to the amount of gas.",
+   "no": 9
+  },
+  {
+   "id": "hcv26-sa-11",
+   "q": "When a tyre bursts, why is the air coming out cooler than the surrounding air?",
+   "o": [
+    "The tyre rubber is a good refrigerant",
+    "The air expands rapidly (adiabatically) doing work at the expense of its internal energy",
+    "The air is compressed as it comes out",
+    "The air absorbs heat from the tyre"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q11",
+   "s": "Rapid expansion leaves no time for heat exchange, so the gas cools.",
+   "no": 10
+  },
+  {
+   "id": "hcv26-sa-12",
+   "q": "When an object is heated it expands. Is the heat given to the object equal to the increase in its internal energy?",
+   "o": [
+    "No, because some of the heat is used to do work in expansion",
+    "No, because heat is destroyed",
+    "Yes, because expansion needs no energy",
+    "Yes, always"
+   ],
+   "a": 1,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q12",
+   "s": "By the first law ΔQ = ΔU + ΔW, and ΔW is not zero.",
+   "no": 11
+  },
+  {
+   "id": "hcv26-sa-13",
+   "q": "When a liquid is stirred vigorously it becomes warm. Is this a reversible process?",
+   "o": [
+    "Yes, if the liquid is ideal",
+    "No",
+    "Yes",
+    "Yes, if the stirring is slow"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q13",
+   "s": "Work cannot be recovered completely by cooling the liquid; the process is irreversible.",
+   "no": 12
+  },
+  {
+   "id": "hcv26-sa-14",
+   "q": "What should be the condition for the efficiency of a Carnot engine to be equal to 1?",
+   "o": [
+    "The two temperatures should be equal",
+    "The temperature of the sink should be 273 K",
+    "The temperature of the sink should be 0 K",
+    "The temperature of the source should be 0 K"
+   ],
+   "a": 3,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q14",
+   "s": "η = 1 − T2/T1 equals 1 only if T2 = 0 K (or T1 → ∞).",
+   "no": 13
+  },
+  {
+   "id": "hcv26-sa-15",
+   "q": "When an object cools down its entropy decreases. Is this a violation of the second law?",
+   "o": [
+    "No, because the entropy of the surroundings increases by a greater amount, so total entropy increases",
+    "Yes, entropy can never decrease",
+    "Yes, unless the object is ideal",
+    "No, because entropy of a cooling object never decreases"
+   ],
+   "a": 1,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 26 · Laws of Thermodynamics",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 26 · Questions for Short Answer Q15",
+   "s": "The second law applies to the total entropy of the system plus surroundings.",
+   "no": 14
+  },
+  {
+   "id": "hcv27-sa-1",
+   "q": "Does a gas have just two specific heat capacities, or more than two?",
+   "o": [
+    "More than two; in fact infinitely many, as it depends on the process, so they are not countable",
+    "Exactly two (Cp and CV)",
+    "Exactly three",
+    "Exactly four"
+   ],
+   "a": 1,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q1",
+   "s": "The heat needed for a given temperature rise depends on the process followed.",
+   "no": 15
+  },
+  {
+   "id": "hcv27-sa-2",
+   "q": "What is the specific heat capacity of a gas in an isothermal process?",
+   "o": [
+    "Equal to CV",
+    "Infinite",
+    "Equal to Cp",
+    "Zero"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q2",
+   "s": "Heat is exchanged with ΔT = 0, so C = ΔQ/(nΔT) is infinite.",
+   "no": 16
+  },
+  {
+   "id": "hcv27-sa-3",
+   "q": "What is the specific heat capacity of a gas in an adiabatic process?",
+   "o": [
+    "Infinite",
+    "Equal to Cp",
+    "Equal to CV",
+    "Zero"
+   ],
+   "a": 4,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q3",
+   "s": "ΔQ = 0 while the temperature changes.",
+   "no": 17
+  },
+  {
+   "id": "hcv27-sa-4",
+   "q": "For a solid, is Cp − CV equal to R?",
+   "o": [
+    "No, it is much larger than R",
+    "Yes, as for an ideal gas",
+    "No, Cp is smaller than CV",
+    "No, it is much smaller than R, because solids expand very little"
+   ],
+   "a": 4,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q4",
+   "s": "The work done in expansion is very small for a solid.",
+   "no": 18
+  },
+  {
+   "id": "hcv27-sa-5",
+   "q": "For a real gas (whose internal energy increases when it expands isothermally), is Cp − CV more than R, less than R or equal to R?",
+   "o": [
+    "Less than R",
+    "More than R",
+    "Zero",
+    "Equal to R"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q5",
+   "s": "Extra heat is needed to do work against intermolecular attraction during expansion.",
+   "no": 19
+  },
+  {
+   "id": "hcv27-sa-6",
+   "q": "Can a process on an ideal gas be both adiabatic and isothermal?",
+   "o": [
+    "Yes, if the gas is monatomic",
+    "No",
+    "Yes, if it is a slow process",
+    "Yes, always"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q6",
+   "s": "Adiabatic needs ΔQ = 0, isothermal with a volume change needs heat exchange, so both cannot hold (except for no change).",
+   "no": 20
+  },
+  {
+   "id": "hcv27-sa-8",
+   "q": "Is a slow process always isothermal, and is a quick process always adiabatic?",
+   "o": [
+    "No to the first, yes to the second",
+    "Yes to both",
+    "Yes to the first, no to the second",
+    "No to both"
+   ],
+   "a": 4,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q8",
+   "s": "Isothermal needs good thermal contact with a reservoir, and adiabatic needs insulation; speed alone does not decide.",
+   "no": 21
+  },
+  {
+   "id": "hcv27-sa-9",
+   "q": "Can two states of an ideal gas be connected by an isothermal process as well as an adiabatic process?",
+   "o": [
+    "Yes, if the volumes are equal",
+    "Yes, always",
+    "No",
+    "Yes, if the pressures are equal"
+   ],
+   "a": 3,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q9",
+   "s": "Isothermal states have the same temperature and adiabatic states have different temperatures (for different volumes).",
+   "no": 22
+  },
+  {
+   "id": "hcv27-sa-10",
+   "q": "The ratio Cp/CV for a gas is 1.29. How many degrees of freedom do its molecules have?",
+   "o": [
+    "3",
+    "7",
+    "5",
+    "9"
+   ],
+   "a": 2,
+   "c": "Thermodynamics",
+   "topic": "HC Verma Ch 27 · Specific Heat Capacities of Gases",
+   "source": "hc-verma",
+   "section": "ex4",
+   "note": "HC Verma Ch 27 · Questions for Short Answer Q10",
+   "s": "γ = 1 + 2/f gives f = 2/0.29 ≈ 7.",
+   "no": 23
+  }
+ ]
+}

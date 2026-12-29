@@ -1,0 +1,350 @@
+{
+ "sourceId": "hc-verma",
+ "sourceLabel": "HC Verma Vol 2",
+ "exercise": "ex2",
+ "exerciseLabel": "Exercises",
+ "chapter": "Alternating Current",
+ "subject": "Physics",
+ "questions": [
+  {
+   "id": "hcv39-ex-1",
+   "q": "Find the time required for a 50 Hz alternating current to change its value from zero to the rms value.",
+   "o": [
+    "0.6 ms",
+    "0.5 ms",
+    "2.5 ms",
+    "12.5 ms"
+   ],
+   "a": 3,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q1",
+   "s": " = 50 Hz\n = 0 Sin Wt\nPeak value  =\n2\n= 0 Sin Wt\n2\n1 \n = Sin Wt = Sin\n2 4\n   1 1\n = Wt. or, t = = = = = 0.0025 s = 2.5 ms\n4 400 4  2  8 8  50",
+   "no": 1
+  },
+  {
+   "id": "hcv39-ex-2",
+   "q": "The household supply of electricity is at 220 V (rms value) and 50 Hz. Find the peak voltage and the least possible time in which the voltage can change from the rms value to zero.",
+   "o": [
+    "311 V, 2.5 ms",
+    "77.8 V, 2.5 ms",
+    "311 V, 7.5 ms",
+    "77.8 V, 0.6 ms"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q2",
+   "s": "Erms = 220 V\nFrequency = 50 Hz\n(a) Erms = 0\n2\n E0 = Erms 2 = 2 × 220 = 1.414 × 220 = 311.08 V = 311 V\n(b) Time taken for the current to reach the peak value = Time taken to reach the 0 value from r.m.s\n \n = 0  0 = 0 Sin t\n2 2\n t =\n4\n  \n1\nt= = = = = 2.5 ms\n4 4  2f 850 400",
+   "no": 2
+  },
+  {
+   "id": "hcv39-ex-3",
+   "q": "A bulb rated 60 W at 220 V is connected across a household supply of alternating voltage of 220 V. Calculate the maximum instantaneous current through the filament.",
+   "o": [
+    "0.39 A",
+    "1.95 A",
+    "0.78 A",
+    "0.20 A"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q3",
+   "s": "P = 60 W V = 220 V = E\nv2 220  220\nR= = = 806.67\nP 60\n0 = 2 E = 1.414 × 220 = 311.08\n0 806.67\n0 = = = 0.385 ≈ 0.39 A\nR 311.08",
+   "no": 3
+  },
+  {
+   "id": "hcv39-ex-4",
+   "q": "An electric bulb is designed to operate at 12 volts DC. If this bulb is connected to an AC source and gives normal brightness, what would be the peak voltage of the source ?",
+   "o": [
+    "17 volts",
+    "8.5 volts",
+    "51 volts",
+    "68 volts"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q4",
+   "s": "E = 12 volts\ni2 Rt = i2rms RT\n2\nE2 E 2 rmsE0 2\n 2\nE =\nR R 2\n2 2 2 2\n E0 = 2E  E0 = 2 × 12 = 2 × 144\n E0 = 2  144 = 16.97 ≈ 17 V",
+   "no": 4
+  },
+  {
+   "id": "hcv39-ex-5",
+   "q": "The peak power consumed by a resistive coil when connected to an AC source is 80 W. Find the energy consumed by the coil in 100 seconds which is many times larger than the time period of the source.",
+   "o": [
+    "4.0 kJ",
+    "0.4 kJ",
+    "1.0 kJ",
+    "12.0 kJ"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q5",
+   "s": "P0 = 80 W (given)\nPrms = 0 = 40 W\n2\nEnergy consumed = P × t = 40 × 100 = 4000 J = 4.0 KJ\n6 2",
+   "no": 5
+  },
+  {
+   "id": "hcv39-ex-6",
+   "q": "The dielectric strength of air is $3.0\\times10^{6}$ V/m. A parallel-plate air-capacitor has area $20\\ \\mathrm{cm^2}$ and plate separation 0.10 mm. Find the maximum rms voltage of an AC source which can be safely connected to this capacitor.",
+   "o": [
+    "210 V",
+    "630 V",
+    "840 V",
+    "420 V"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q6",
+   "s": "E = 3 × 10 V/m, A = 20 cm , d = 0.1 mm\nPotential diff. across the capacitor = Ed = 3 × 106 × 0.1 × 10–3 = 300 V\nV 300\nMax. rms Voltage = = = 212 V\n2 2\n39.1\nAlternating Current",
+   "no": 6
+  },
+  {
+   "id": "hcv39-ex-7",
+   "q": "The current in a discharging $LR$ circuit is given by $i=i_0e^{-t/\\tau}$ where $\\tau$ is the time constant of the circuit. Calculate the rms current for the period $t=0$ to $t=\\tau$.",
+   "o": [
+    "$\\frac{i_0}{e}\\sqrt{\\frac{e^2+1}{2}}$",
+    "$i_0\\sqrt{\\frac{e^2-1}{2}}$",
+    "$\\frac{i_0}{e}\\sqrt{e^2-1}$",
+    "$\\frac{i_0}{e}\\sqrt{\\frac{e^2-1}{2}}$"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q7",
+   "no": 7
+  },
+  {
+   "id": "hcv39-ex-8",
+   "q": "A capacitor of capacitance 10 μF is connected to an oscillator giving an output voltage E = (10 V)sin ωt. Find the peak currents in the circuit for ω = 10 $s^{– 1},$ 100 $s^{– 1},$ 1. 500 $s^{– 1},$ 1000 $s^{– }$",
+   "o": [
+    "$1.0\\times10^{-3}$ A, 0.01 A, 0.01 A, 0.1 A",
+    "$1.0\\times10^{-3}$ A, 0.01 A, 0.05 A, 0.1 A",
+    "$1.0\\times10^{-4}$ A, 0.01 A, 0.05 A, 0.1 A",
+    "$1.0\\times10^{-3}$ A, 0.01 A, 0.08 A, 0.1 A"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q8",
+   "s": "C = 10 F = 10 × 10 F = 10 F\nE = (10 V) Sin t\nE E0 10 –3\na)  = 0 = = = 1 × 10 A\nXc  1   1 \n   \n C   10  10 5 \nb)  = 100 s–1\nE0 10 –2\n= = = 1 × 10 A = 0.01 A\n 1   1 \n   \n C   100  10 5 \nc)  = 500 s–1\nE0 10 –2\n= = = 5 × 10 A = 0.05 A\n 1   1 \n   \n C   500  10 5 \nd)  = 1000 s–1\nE0 10 –1\n = = 1 × 10 A = 0.1 A\n 1   1 \n   \n C   1000  10 5 ",
+   "no": 8
+  },
+  {
+   "id": "hcv39-ex-9",
+   "q": "A coil of inductance 5.0 mH and negligible resistance is connected to the oscillator of the previous problem. Find the peak currents in the circuit for ω = 100 $s^{– 1},$ 1. 500 $s^{– 1},$ 1000 $s^{– }$",
+   "o": [
+    "20 A, 4.0 A, 0.20 A",
+    "20 A, 12.0 A, 0.20 A",
+    "20 A, 1.0 A, 0.20 A",
+    "60 A, 12.0 A, 0.60 A"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q9",
+   "no": 9
+  },
+  {
+   "id": "hcv39-ex-10",
+   "q": "A coil has a resistance of $10\\ \\Omega$ and an inductance of 0.4 henry. It is connected to an AC source of 6.5 V, $\\frac{30}{\\pi}$ Hz. Find the average power consumed in the circuit.",
+   "o": [
+    "$\\frac{5}{24}$ W",
+    "$\\frac{5}{8}$ W",
+    "$\\frac{10}{8}$ W",
+    "$\\frac{10}{16}$ W"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q10",
+   "no": 10
+  },
+  {
+   "id": "hcv39-ex-11",
+   "q": "A resistor of resistance 100 Ω is connected to an AC source E = (12 V) sin (250 π $s^{– 1})t.$ Find the energy dissipated as heat during t = 0 to t = 1.0 ms.",
+   "o": [
+    "$13.05\\times10^{-4}$ J",
+    "$2.61\\times10^{-4}$ J",
+    "$0.52\\times10^{-4}$ J",
+    "$2.61\\times10^{-2}$ J"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q11",
+   "s": "H = T, E0 = 12 V,  = 250 , R = 100 Ω\n2\nH E 0 Sin 2 t 144  1  cos 2t \nH=  0\ndH =  R\ndt =\n100 \nsin 2 t dt = 1.44   2\n dt\n1.44  10\n10 3    Sin2t  103 \n= \n2 0\ndt  \n0\nCos2t dt  = 0.72 10  3  \n  2  0\n \n 1 1  (   2) –4\n= 0.72    =  0.72 = 0.0002614 = 2.61 × 10 J\n1000 500   1000 ",
+   "no": 11
+  },
+  {
+   "id": "hcv39-ex-12",
+   "q": "In a series RC circuit with an AC source, R = 300 Ω, C = 25 μF, $E_{0}$ = 50 V and ν = 50/π Hz. Find the peak current and the average power dissipated in the circuit.",
+   "o": [
+    "0.05 A, 1.5 W",
+    "0.50 A, 7.5 W",
+    "0.03 A, 0.4 W",
+    "0.10 A, 1.5 W"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q12",
+   "s": "R = 300Ω, C = 25 F = 25 × 10 F, 0 = 50 V,  = 50 Hz\n1 1 10 4\nXc = = =\nc 50 25\n 2  25  10  6\n2\n 10 4 \nZ= 2\nR  Xc 2\n= (300)  \n2  = (300)2  ( 400 )2 = 500\n 25 \n \nE0 50\n(a) Peak current = = = 0.1 A\nZ 500\n(b) Average Power dissipitated, = Erms rms Cos \nE0 E0 R E 2 50  50  300 3\n=   = 02 = = = 1.5 .\n2 2Z Z 2Z 2  500  500 2\nV2 110  110",
+   "no": 12
+  },
+  {
+   "id": "hcv39-ex-13",
+   "q": "An electric bulb is designed to consume 55 W when operated at 110 volts. It is connected to a 220 V, 50 Hz line through a choke coil in series. What should be the inductance of the coil for which the bulb gets correct voltage ?",
+   "o": [
+    "1.2 H",
+    "2.4 H",
+    "1.8 H",
+    "4.8 H"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q13",
+   "s": "Power = 55 W, Voltage = 110 V, Resistance = = = 220 Ω\nP 55\nfrequency () = 50 Hz, = 2 = 2 × 50 = 100 \nR L\nV V\nCurrent in the circuit = =\nZ R 2  ( L ) 2\n110 V\nVoltage drop across the resistor = ir = –\nR 2  ( L ) 2 220 V\n220  220\n= = 110\n(220 )2  (100 L )2\n2 2 2\n 220 × 2 = (220)2  (100 L)2  (220) + (100L) = (440)\n4 2 2 4 2 2\n 48400 + 10  L = 193600  10  L = 193600 – 48400\n142500\n2\nL = 2 = 1.4726  L = 1.2135 ≈ 1.2 Hz \n  10 4",
+   "no": 13
+  },
+  {
+   "id": "hcv39-ex-14",
+   "q": "In a series LCR circuit with an AC source, R = 300 Ω, C = 20 μF, L = 1.0 henry, $E_{rms}$ = 50 V and ν = 50/π Hz. Find (a) the rms current in the circuit and (b) the rms potential differences across the capacitor, the resistor and the inductor. Note that the sum of the rms potential differences across the three elements is greater than the rms voltage of the source.",
+   "o": [
+    "(a) 0.10 A (b) 100 V, 30 V, 10 V",
+    "(a) 0.10 A (b) 5 V, 30 V, 10 V",
+    "(a) 0.10 A (b) 50 V, 30 V, 5 V",
+    "(a) 0.10 A (b) 50 V, 30 V, 10 V"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q14",
+   "s": "R = 300 Ω, C = 20 F = 20 × 10 F\n50\nL = 1 Henry, E = 50 V V= Hz\n(a) 0 = 0 ,\n2\n 1 \nR 2  ( X c  XL ) 2 = (300)2  \nZ=  2L \n 2  C \n2\n \n 1 50   10 4 \n2\n= (300 )2    2   1 = (300 )  \n2\n 100  = 500\n 50  \n 20 \n 2   20  10  6 \n  \nE0 50\n0 = = = 0.1 A\nZ 500\n39.3\nAlternating Current\n(b) Potential across the capacitor = i0 × Xc = 0.1 × 500 = 50 V\nPotential difference across the resistor = i0 × R = 0.1 × 300 = 30 V\nPotential difference across the inductor = i0 × XL = 0.1 × 100 = 10 V\nRms. potential = 50 V\nNet sum of all potential drops = 50 V + 30 V + 10 V = 90 V\nSum or potential drops > R.M.S potential applied.",
+   "no": 14
+  },
+  {
+   "id": "hcv39-ex-15",
+   "q": "Consider the situation of the previous problem. Find the average electric field energy stored in the capacitor and the average magnetic field energy stored in the coil.",
+   "o": [
+    "25 mJ, 10 mJ",
+    "25 mJ, 5 mJ",
+    "25 mJ, 0.5 mJ",
+    "250 mJ, 50 mJ"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q15",
+   "s": "R = 300 Ω\nC = 20 F = 20 × 10 F\nL = 1H, Z = 500 (from 14)\nE 50\n0 = 50 V, 0 = 0 = = 0.1 A\nZ 500\n2 –6 –3\nElectric Energy stored in Capacitor = (1/2) CV = (1/2) × 20 × 10 × 50 × 50 = 25 × 10 J = 25 mJ\n2 2 –3\nMagnetic field energy stored in the coil = (1/2) L 0 = (1/2) × 1 × (0.1) = 5 × 10 J = 5 mJ",
+   "no": 15
+  },
+  {
+   "id": "hcv39-ex-16",
+   "q": "An inductance of 2.0 H, a capacitance of 18 μF and a resistance of 10 kΩ are connected to an AC source of 20 V with adjustable frequency. (a) What frequency should be chosen to maximise the current in the circuit ? (b) What is the value of this maximum current ?",
+   "o": [
+    "(a) 27 Hz (b) 2 mA",
+    "(a) 27 Hz (b) 0.5 mA",
+    "(a) 13.5 Hz (b) 1 mA",
+    "(a) 27 Hz (b) 6 mA"
+   ],
+   "a": 1,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q16",
+   "s": "(a)For current to be maximum in a circuit\nXl = Xc (Resonant Condition)\n1\n WL =\n2 1 1 10 6\nW = = =\nLC 2  18  10  6 36\n10 3 10 3\nW=  2 =\n6 6\n1000\n= = 26.537 Hz ≈ 27 Hz\n6  2\n(b) Maximum Current = (in resonance and)\n20 2\n= 3\n= A = 2 mA\n10  10 10 3",
+   "no": 16
+  },
+  {
+   "id": "hcv39-ex-17",
+   "q": "An inductor-coil, a capacitor and an AC source of rms voltage 24 V are connected in series. When the frequency of the source is varied, a maximum rms current of 6.0 A is observed. If this inductor coil is connected to a battery of emf 12 V and internal resistance 4.0 Ω, what will be the current ?",
+   "o": [
+    "0.2 A",
+    "1.5 A",
+    "4.5 A",
+    "0.8 A"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q17",
+   "s": "Erms = 24 V\nr = 4 Ω, rms = 6 A\nE 24\nR= = =4Ω\n 6\nInternal Resistance = 4 Ω\nHence net resistance = 4 + 4 = 8 Ω\n12\n Current = = 1.5 A\n8 10 Ω",
+   "no": 17
+  },
+  {
+   "id": "hcv39-ex-18",
+   "q": "Figure (39-E1) shows a typical circuit for low-pass filter. An AC input $V_{i}$ = 10 mV is applied at the left end and the output $V_{0}$ is received at the right end. Find the output voltages for ν = 10 kHz, 100kHz, 1.0 MHz and 10.0 MHz. Note that as the frequency is increased the output decreases and hence the name low-pass filter.",
+   "o": [
+    "8.5 mV, 0.8 mV, 0.08 mV, 16 μV",
+    "8.5 mV, 1.6 mV, 0.32 mV, 16 μV",
+    "8.5 mV, 1.6 mV, 0.16 mV, 24 μV",
+    "8.5 mV, 1.6 mV, 0.16 mV, 16 μV"
+   ],
+   "a": 4,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q18",
+   "s": "V1 = 10 × 10 V\n3 V1\nR = 1 × 10 Ω 10 nF V0\nC = 10 × 10 F\n1 1 1 1 10 4 5000\n(a) Xc = = = 9\n= 4\n= =\nWC 2  C 3\n2  10  10  10  10 2  10 2  \n1 10    5000\n2 2\n3 2   5000 \nZ= R 2  Xc 2 = 6\n = 10   \n    \nE0 V 10  10 3\n0 = = 1 =\nZ Z\n2\n 5000 \n10 6   \n  \n39.4\nAlternating Current\n1 1 1 1 10 3 500\n(b) Xc = = = \n= \n= =\nWC 2  C 5\n2  10  10  10 9\n2  10 3 2 \n10    500\n2 2\n3 2   500 \nZ= R 2  Xc 2 =  = 10    6\n    \nE0 V 10  10 3\n0 = = 1 =\nZ Z 2\n 500 \n10 6   \n  \n10  10 3 500\nV0 = 0 Xc =  = 1.6124 V ≈ 1.6 mV\n2 \n 500 \n10 6   \n  \n6\n(c)  = 1 MHz = 10 Hz\n1 1 1 1 10 2 50\nXc = = = = = =\nWC 2  C 6  9  2 2 \n2  10  10  10 2  10\n10    50  = 10   50 \n2 2\n3 2\nZ= R 2  Xc 2 = 6\nE0 V 10  10 3\n0 = = 1 =\nZ Z 2\n 50 \n10 6   \n  \n10  10 3 50\nV0 = 0 Xc =  ≈ 0.16 mV\n2 \n 50 \n10 6   \n  \n7\n(d)  = 10 MHz = 10 Hz\n1 1 1 1 10 5\nXc = = = \n= \n= =\nWC 2  C 7\n2  10  10  10 9\n2  10 1 2 \n10    5  = 10   5 \n2 2\n3 2\nZ= R 2  Xc 2 = 6\nE0 V 10  10 3\n0 = = 1 =\nZ Z 2\n10 6   \n10  10 3 5\nV0 = 0 Xc =  ≈ 16 V\n2 \n10 6   ",
+   "no": 18,
+   "img": "alternating-current-hc-verma-ex2-q18",
+   "needsImage": true
+  },
+  {
+   "id": "hcv39-ex-19",
+   "q": "A transformer has 50 turns in the primary and 100 in the secondary. If the primary is connected to a 220 V DC supply, what will be the voltage across the secondary ?",
+   "o": [
+    "110 V",
+    "zero",
+    "220 V",
+    "440 V"
+   ],
+   "a": 2,
+   "c": "Alternating Current",
+   "topic": "HC Verma Ch 39 · Alternating Current",
+   "source": "hc-verma",
+   "section": "ex2",
+   "note": "HC Verma Ch 39 · Exercises Q19",
+   "no": 19
+  }
+ ]
+}
