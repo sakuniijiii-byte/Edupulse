@@ -1930,6 +1930,9 @@ function updateTopProgress() {
   var d = Object.keys(S.doneSet).length;
   el.textContent = d + ' / ' + S.lec.scenes.length + ' scenes done';
   var bar = $('lw3-prog-fill'); if (bar) bar.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
+  var hp = $('lw3-hero-prog'); if (hp) hp.textContent = d + '/' + S.lec.scenes.length + ' done';
+  var pc = $('lw3-pl-count'); if (pc) pc.textContent = d + '/' + S.lec.scenes.length + ' scenes done';
+  var pf = $('lw3-pl-fill'); if (pf) pf.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
 }
 function buildScene(i, autoplay) {
   stopTimers(); stopFaceLoop(); stopPollTimer(); clearNextCount();
@@ -2042,6 +2045,7 @@ function renderLectures() {
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
         '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
+        '<div class="lw3-hero"><h1 class="lw3-hero-title">The Living World</h1><p class="lw3-hero-sub">NCERT Class XI Biology · Chapter 1 — Marker Sir ke saath board, diagrams aur PYQ poll</p><div class="lw3-hero-chips"><span class="lw3-chip">🎬 12 scenes</span><span class="lw3-chip">⏱ ~15 min</span><span class="lw3-chip">🌐 Hinglish</span><span class="lw3-chip lw3-chip-prog" id="lw3-hero-prog">0/12 done</span></div></div>' +
       '</header>' +
       '<div class="lw3-layout">' +
         '<main class="lw3-main">' +
@@ -2102,14 +2106,15 @@ function renderLectures() {
           '</section>' +
           '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-flagbtn" title="Confusing moment flag karo (G) — baad mein Revision queue se dobara dekho">🚩 Flag</button><button type="button" class="lw3-pill" id="lw3-quizbtn" title="Is scene ka Quick Check (Q)">❓ Quick Check</button><button type="button" class="lw3-pill" id="lw3-audiobtn" title="Audio-only: board chhupao — sirf awaaz + face + captions" aria-pressed="false">🎧 Audio</button><button type="button" class="lw3-pill" id="lw3-minibtn" title="Mini player: player ko corner me chhota karo">⤓ Mini</button><button type="button" class="lw3-pill" id="lw3-revbtn" title="Aaj ka revision — due cards (V)">🔁 Revision</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><button type="button" class="lw3-pill" id="lw3-md-open" title="Poore lecture ke notes Markdown me copy karo">⬇ .md</button><button type="button" class="lw3-pill" id="lw3-sheet-open" title="Print-ready revision sheet kholo">🖨 Sheet</button><button type="button" class="lw3-pill" id="lw3-share-open" title="Is scene ka link share karo">↗ Share</button><button type="button" class="lw3-pill" id="lw3-palette-open" title="Quick jump palette (Ctrl+K ya /)">⌘ Jump</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen · B Bookmark · ? Shortcuts</p>' +
-        '</main>' +
-        '<aside class="lw3-side">' +
-          '<div class="lw3-tabs"><button type="button" class="lw3-tab on" id="lw3-tab-ch">Chapters</button><button type="button" class="lw3-tab" id="lw3-tab-notes">Notes ✍️</button></div>' +
-          '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
-            return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
-          }).join('') + '</div>' +
-          '<div id="lw3-marks" class="lw3-marks"></div><div id="lw3-habits" class="lw3-marks"></div><div id="lw3-flags" class="lw3-marks"></div>' +
-          '<div class="lw3-notes" id="lw3-notes-panel" hidden>' +
+          '<div class="lw3-strip">' +
+            '<div id="lw3-habits" class="lw3-marks"></div>' +
+            '<div class="lw3-strip-row">' +
+              '<div id="lw3-marks" class="lw3-marks"></div>' +
+              '<div id="lw3-flags" class="lw3-marks"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lw3-sec-h">📝 Scene notes · Transcript · Glossary</div>' +
+          '<div class="lw3-notes" id="lw3-notes-panel">' +
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
             '<p class="lw3-notes-cap" id="lw3-notes-cap"></p>' +
@@ -2122,7 +2127,13 @@ function renderLectures() {
             '<div class="lw3-glossary"><div class="lw3-notes-h">📖 Glossary — term par tap karo</div><div class="lw3-gloss-chips" id="lw3-glossary-chips"></div><div class="lw3-gloss-def" id="lw3-glossary-def" hidden></div></div><div class="lw3-notes-btns"><button type="button" class="lw3-pill" id="lw3-copy-all">📋 Poore notes copy karo</button><button type="button" class="lw3-pill" id="lw3-dl-notes">⬇ .txt download</button><button type="button" class="lw3-pill" id="lw3-cloze-btn" aria-pressed="false">✍️ Cloze mode</button></div>' +
             '<a class="lw3-pdfbtn lw3-notes-pdf" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Poora chapter notes (NCERT PDF)</a>' +
           '</div>' +
-        '</aside>' +
+        '</main>' +
+        '<aside class="lw3-side">' +
+          '<div class="lw3-pl-head"><b>Lecture playlist</b><small id="lw3-pl-count">0/12 scenes done</small><span class="lw3-pl-bar"><i id="lw3-pl-fill"></i></span></div>' +
+          '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
+            return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
+          }).join('') + '</div>' +
+'</aside>' +
       '</div>' +
       '<footer class="lw3-pagefoot">' +
         '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +

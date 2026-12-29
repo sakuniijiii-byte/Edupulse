@@ -358,7 +358,7 @@ W.prototype=N.prototype;W.__ep=1;window.MutationObserver=W;})();
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>EduPulse — NEET Study Workspace</title>
-<script>window.EP_BUILD="2026-12-28.p66-minimal";</script>
+<script>window.EP_BUILD="2026-12-28.p67-page";</script>
 <script id="ep-cloud-store">
 /* Progress lives in Supabase (table ep_progress), not on the device. Signed in: progress keys are served from memory and written through, one row per changed key. Signed out: unchanged localStorage behaviour. */
 (function(){
@@ -29226,6 +29226,64 @@ html.lw3-fson{overflow:hidden}
 .dark #lw3-scene-title{color:#f1f5f9}
 .dark #lw3-status{color:#94a3b8}
 .dark .lw3-pagefoot{background:#0f172a;border-color:#1e293b}
+
+/* ===== p67 whole-page layout redesign (v23) ===== */
+/* hero band inside topbar */
+.lw3-hero{flex:1 1 100%;padding:16px 2px 6px}
+.lw3-hero-title{margin:0;font-size:clamp(28px,4.2vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#111827}
+.lw3-hero-sub{margin:7px 0 0;font-size:14px;font-weight:600;color:#8a94a6;max-width:640px}
+.lw3-hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.lw3-chip{font:700 12px system-ui;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 12px}
+.lw3-chip-prog{background:#ecfdf5;border-color:#a7f3d0;color:#0f766e}
+/* desktop layout: wider stage column + roomier sidebar (media-gated so mobile rules keep winning) */
+@media (min-width:1025px){.lw3-layout{grid-template-columns:minmax(0,1fr) 360px;gap:24px}}
+/* playlist head (sidebar card top, reference style) */
+.lw3-pl-head{padding:2px 2px 13px;border-bottom:1px solid #eef1f5;margin-bottom:12px}
+.lw3-pl-head b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;color:#111827}
+.lw3-pl-head small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#98a2b3}
+.lw3-pl-bar{display:block;height:6px;border-radius:99px;background:#e7ebf0;overflow:hidden;margin-top:10px}
+.lw3-pl-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0d9488,#34d399);transition:width .4s ease}
+/* progress strip under the stage: habits band + bookmarks/flags cards */
+.lw3-strip{display:grid;gap:14px;margin-top:20px;color:#334155}
+.lw3-strip .lw3-marks{background:#fff;border:1px solid #e7e9ee;border-radius:20px;padding:16px 18px;box-shadow:0 14px 34px -26px rgba(15,23,42,.35)}
+.lw3-strip-row{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.lw3-strip-row{grid-template-columns:1fr 1fr}}
+.lw3-mark-row{background:#f8fafc;border:1px solid #eef1f5}
+.lw3-mark-go,.lw3-weak-go{color:#2b3648}
+/* notes section under the stage (always visible card) */
+.lw3-sec-h{margin:28px 2px 0;font:800 12px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#98a2b3}
+.lw3-main .lw3-notes{background:#fff;border:1px solid #e7e9ee;border-radius:22px;padding:20px 22px;margin-top:12px;color:#334155;box-shadow:0 18px 40px -28px rgba(15,23,42,.3)}
+.lw3-main .lw3-transcript,.lw3-main .lw3-glossary{border-top:1px solid #eef1f5;margin-top:18px;padding-top:16px}
+.lw3-main .lw3-capset{border-top:1px solid #eef1f5;margin-top:16px;padding-top:14px}
+#lw3-notes-list .lw3-point{color:#2b3648}
+.lw3-tx-line{color:#475569}
+.lw3-tx-line.on,.lw3-tx-line.act{background:#ecfdf5;color:#0f766e}
+.lw3-gloss-def{color:#334155}
+.lw3-notes-cap{color:#98a2b3}
+/* mini/theatre: keep the page focus on the stage */
+.lw3-wrap.lw3-mini .lw3-strip,.lw3-wrap.lw3-mini .lw3-main .lw3-notes,.lw3-wrap.lw3-mini .lw3-hero{display:none!important}
+.lw3-wrap.lw3-theatre .lw3-strip{display:none!important}
+/* dark mode */
+.dark .lw3-hero-title{color:#f1f5f9}
+.dark .lw3-hero-sub{color:#94a3b8}
+.dark .lw3-chip{background:#1e293b;border-color:#334155;color:#cbd5e1}
+.dark .lw3-chip-prog{background:#0b2f2a;border-color:#115e59;color:#5eead4}
+.dark .lw3-pl-head{border-bottom-color:#1e293b}
+.dark .lw3-pl-head b{color:#f1f5f9}
+.dark .lw3-pl-head small{color:#94a3b8}
+.dark .lw3-pl-bar{background:#1e293b}
+.dark .lw3-strip{color:#cbd5e1}
+.dark .lw3-strip .lw3-marks{background:#0f172a;border-color:#1e293b}
+.dark .lw3-mark-row{background:#111827;border-color:#1e293b}
+.dark .lw3-mark-go,.dark .lw3-weak-go{color:#e2e8f0}
+.dark .lw3-sec-h{color:#94a3b8}
+.dark .lw3-main .lw3-notes{background:#0f172a;border-color:#1e293b;color:#cbd5e1}
+.dark .lw3-main .lw3-transcript,.dark .lw3-main .lw3-glossary,.dark .lw3-main .lw3-capset{border-top-color:#1e293b}
+.dark #lw3-notes-list .lw3-point{color:#e2e8f0}
+.dark .lw3-tx-line{color:#cbd5e1}
+.dark .lw3-tx-line.on,.dark .lw3-tx-line.act{background:#0b2f2a;color:#5eead4}
+.dark .lw3-gloss-def{color:#cbd5e1}
+.dark .lw3-tx-q{background:#1e293b;border-color:#334155;color:#e2e8f0}
 </style>
 <script id="ep-ncertlib-js">
 /* EduPulse NCERT Library — source of the #ep-ncertlib-js block in index.html.
@@ -31703,6 +31761,9 @@ function updateTopProgress() {
   var d = Object.keys(S.doneSet).length;
   el.textContent = d + ' / ' + S.lec.scenes.length + ' scenes done';
   var bar = $('lw3-prog-fill'); if (bar) bar.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
+  var hp = $('lw3-hero-prog'); if (hp) hp.textContent = d + '/' + S.lec.scenes.length + ' done';
+  var pc = $('lw3-pl-count'); if (pc) pc.textContent = d + '/' + S.lec.scenes.length + ' scenes done';
+  var pf = $('lw3-pl-fill'); if (pf) pf.style.width = Math.round(d / S.lec.scenes.length * 100) + '%';
 }
 function buildScene(i, autoplay) {
   stopTimers(); stopFaceLoop(); stopPollTimer(); clearNextCount();
@@ -31815,6 +31876,7 @@ function renderLectures() {
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
         '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
+        '<div class="lw3-hero"><h1 class="lw3-hero-title">The Living World</h1><p class="lw3-hero-sub">NCERT Class XI Biology · Chapter 1 — Marker Sir ke saath board, diagrams aur PYQ poll</p><div class="lw3-hero-chips"><span class="lw3-chip">🎬 12 scenes</span><span class="lw3-chip">⏱ ~15 min</span><span class="lw3-chip">🌐 Hinglish</span><span class="lw3-chip lw3-chip-prog" id="lw3-hero-prog">0/12 done</span></div></div>' +
       '</header>' +
       '<div class="lw3-layout">' +
         '<main class="lw3-main">' +
@@ -31875,14 +31937,15 @@ function renderLectures() {
           '</section>' +
           '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-abloop" title="A-B loop: tap A point, tap phir B point, ESC/\\ se clear">AB Loop</button><button type="button" class="lw3-pill" id="lw3-flagbtn" title="Confusing moment flag karo (G) — baad mein Revision queue se dobara dekho">🚩 Flag</button><button type="button" class="lw3-pill" id="lw3-quizbtn" title="Is scene ka Quick Check (Q)">❓ Quick Check</button><button type="button" class="lw3-pill" id="lw3-audiobtn" title="Audio-only: board chhupao — sirf awaaz + face + captions" aria-pressed="false">🎧 Audio</button><button type="button" class="lw3-pill" id="lw3-minibtn" title="Mini player: player ko corner me chhota karo">⤓ Mini</button><button type="button" class="lw3-pill" id="lw3-revbtn" title="Aaj ka revision — due cards (V)">🔁 Revision</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><button type="button" class="lw3-pill" id="lw3-md-open" title="Poore lecture ke notes Markdown me copy karo">⬇ .md</button><button type="button" class="lw3-pill" id="lw3-sheet-open" title="Print-ready revision sheet kholo">🖨 Sheet</button><button type="button" class="lw3-pill" id="lw3-share-open" title="Is scene ka link share karo">↗ Share</button><button type="button" class="lw3-pill" id="lw3-palette-open" title="Quick jump palette (Ctrl+K ya /)">⌘ Jump</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
           '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen · B Bookmark · ? Shortcuts</p>' +
-        '</main>' +
-        '<aside class="lw3-side">' +
-          '<div class="lw3-tabs"><button type="button" class="lw3-tab on" id="lw3-tab-ch">Chapters</button><button type="button" class="lw3-tab" id="lw3-tab-notes">Notes ✍️</button></div>' +
-          '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
-            return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
-          }).join('') + '</div>' +
-          '<div id="lw3-marks" class="lw3-marks"></div><div id="lw3-habits" class="lw3-marks"></div><div id="lw3-flags" class="lw3-marks"></div>' +
-          '<div class="lw3-notes" id="lw3-notes-panel" hidden>' +
+          '<div class="lw3-strip">' +
+            '<div id="lw3-habits" class="lw3-marks"></div>' +
+            '<div class="lw3-strip-row">' +
+              '<div id="lw3-marks" class="lw3-marks"></div>' +
+              '<div id="lw3-flags" class="lw3-marks"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lw3-sec-h">📝 Scene notes · Transcript · Glossary</div>' +
+          '<div class="lw3-notes" id="lw3-notes-panel">' +
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
             '<p class="lw3-notes-cap" id="lw3-notes-cap"></p>' +
@@ -31895,7 +31958,13 @@ function renderLectures() {
             '<div class="lw3-glossary"><div class="lw3-notes-h">📖 Glossary — term par tap karo</div><div class="lw3-gloss-chips" id="lw3-glossary-chips"></div><div class="lw3-gloss-def" id="lw3-glossary-def" hidden></div></div><div class="lw3-notes-btns"><button type="button" class="lw3-pill" id="lw3-copy-all">📋 Poore notes copy karo</button><button type="button" class="lw3-pill" id="lw3-dl-notes">⬇ .txt download</button><button type="button" class="lw3-pill" id="lw3-cloze-btn" aria-pressed="false">✍️ Cloze mode</button></div>' +
             '<a class="lw3-pdfbtn lw3-notes-pdf" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Poora chapter notes (NCERT PDF)</a>' +
           '</div>' +
-        '</aside>' +
+        '</main>' +
+        '<aside class="lw3-side">' +
+          '<div class="lw3-pl-head"><b>Lecture playlist</b><small id="lw3-pl-count">0/12 scenes done</small><span class="lw3-pl-bar"><i id="lw3-pl-fill"></i></span></div>' +
+          '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
+            return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
+          }).join('') + '</div>' +
+'</aside>' +
       '</div>' +
       '<footer class="lw3-pagefoot">' +
         '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +
