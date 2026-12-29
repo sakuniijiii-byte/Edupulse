@@ -985,3 +985,63 @@ html.lw3-fson{overflow:hidden}
   .lw3-screen-top .lw3-top-title{font-size:13px;white-space:nowrap}
   #lw3-top-scene{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* ===== v32 (p77): EduHub-format redesign — chalkboard stage, animated 2D teacher, mockup playlist =====
+   Reference: user mockup (dark green chalkboard, teacher bottom-left with pointer,
+   dark player pill, white playlist card with status rows) + generated teacher
+   references (design-assets/teacher-marker-sir-*.png).
+   - Board: dark green chalkboard w/ faint chalk grid; chalk-white text; yellow chalk highlights.
+   - Teacher: full-body animated SVG (wave idle, stick sway, point gesture while a
+     diagram is on screen, talk bob while playing, blink loop) — bottom-left on
+     desktop, compact top-right on small screens.
+   - Playlist: mockup status rows (counter number / teal check / teal current) + footer links. */
+.lw3-screen{border-width:3px;border-color:#e8e6dc;border-radius:22px}
+.lw3-board{background-color:#1d4a35;background-image:radial-gradient(1100px 640px at 28% 10%,rgba(72,150,110,.5),rgba(29,74,53,0) 62%),linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:auto,26px 26px,26px 26px;color:#f3efe0}
+.lw3-screen.lw3-board-light .lw3-board{background-color:#ffffff;background-image:linear-gradient(rgba(20,60,120,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(20,60,120,.055) 1px,transparent 1px);color:#26313f}
+.lw3-screen.lw3-board-contrast .lw3-board{background-color:#0a0f1e;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);color:#e8edf7}
+.lw3-board .lw3-title{color:#fdf6df;text-shadow:0 1px 0 rgba(0,0,0,.28)}
+.lw3-screen.lw3-board-light .lw3-board .lw3-title{color:#1d4e89;text-shadow:none}
+.lw3-screen .lw3-hl{background:linear-gradient(transparent 55%,rgba(250,204,21,.34) 55%);color:#fde68a}
+.lw3-screen.lw3-board-light .lw3-hl{color:inherit;background:linear-gradient(transparent 52%,rgba(250,204,21,.5) 52%)}
+.lw3-screen.lw3-board-contrast .lw3-hl{color:#fde68a}
+@media print{.lw3-board{background:#fff!important;color:#111!important}.lw3-board .lw3-title{color:#111!important;text-shadow:none}}
+/* teacher: animated full-body Marker Sir (references: teacher-marker-sir-*.png) */
+.lw3-facewrap{top:auto;bottom:64px;left:12px;right:auto;width:clamp(96px,13.5cqw,138px);z-index:8}
+.lw3-facecircle{border:none;border-radius:0;box-shadow:none;background:none;overflow:visible}
+.lw-teacher .lw-arm-wave{transform-box:view-box;transform-origin:134px 104px;animation:lw3TeachWave 2.6s ease-in-out infinite}
+.lw-teacher .lw-arm-stick{transform-box:view-box;transform-origin:68px 104px;animation:lw3TeachSway 3.4s ease-in-out infinite}
+.lw-teacher-head{transform-box:view-box;transform-origin:100px 84px;animation:lw3TeachIdle 3.4s ease-in-out infinite}
+.lw3-facewrap.talking .lw-teacher-head{animation:lw3TeachTalk .42s ease-in-out infinite}
+.lw3-facewrap.pointing .lw-arm-stick{animation:lw3TeachPoint .55s cubic-bezier(.2,.9,.3,1.15) forwards}
+.lw3-facewrap.pointing .lw-teacher-head{animation:lw3TeachLook .5s ease forwards}
+.lw-teacher .lw-eye{transform-box:fill-box;transform-origin:center;animation:lw3TeachBlink 4.8s infinite}
+.lw-teacher .lw-pupils circle{transform-box:fill-box;transform-origin:center;animation:lw3TeachBlink 4.8s infinite}
+@keyframes lw3TeachWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(7deg)}}
+@keyframes lw3TeachSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-3deg)}}
+@keyframes lw3TeachPoint{from{transform:rotate(0deg)}to{transform:rotate(92deg)}}
+@keyframes lw3TeachIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2px)}}
+@keyframes lw3TeachTalk{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(.7deg)}}
+@keyframes lw3TeachLook{from{transform:rotate(0deg)}to{transform:translateX(2px) rotate(3.5deg)}}
+@keyframes lw3TeachBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.lw-teacher .lw-arm-wave,.lw-teacher .lw-arm-stick,.lw-teacher-head,.lw-teacher .lw-eye,.lw-teacher .lw-pupils circle{animation:none!important}}
+@media(min-width:1025px){
+  .lw3-screen .lw3-board{padding-left:calc(3.5cqw + 104px)}
+  .lw3-screen:fullscreen .lw3-facewrap,.lw3-screen.lw3-fsfake .lw3-facewrap{bottom:54px;z-index:12}
+}
+@media(max-width:1024px){
+  .lw3-facewrap{top:8px;bottom:auto;left:auto;right:8px;width:66px}
+}
+/* playlist: mockup status rows + footer */
+.lw3-chapters .lw3-ch-row.cur .lw3-ch-thumb i{display:block}
+.lw3-chapters .lw3-ch-row.cur .lw3-ch-thumb::after{content:none}
+.lw3-ch-row.cur{background:#f0fdf9;border-color:#a7f3d0;box-shadow:inset 3px 0 0 #0d9488}
+.lw3-ch-row.cur .lw3-ch-thumb{background:#0d9488;border-color:#0d9488;color:#fff}
+.lw3-ch-row.cur .lw3-ch-tx b{color:#0d9488}
+.lw3-ch-row .lw3-ch-state{color:#c3ccd6;opacity:.55}
+.lw3-ch-row.done .lw3-ch-state{color:#0d9488;opacity:1}
+.lw3-pl-foot{display:flex;gap:8px;border-top:1px solid #eef1f5;margin-top:12px;padding-top:12px}
+.lw3-pl-footbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 11.5px system-ui;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 6px;text-decoration:none;cursor:pointer}
+.lw3-pl-footbtn:hover{background:#ecfdf5;color:#0f766e;border-color:#a7f3d0}
+.dark .lw3-ch-row.cur{background:#052e2b;border-color:#134e4a}
+.dark .lw3-pl-foot{border-top-color:#1e293b}
+.dark .lw3-pl-footbtn{background:#111827;color:#cbd5e1;border-color:#1e293b}
