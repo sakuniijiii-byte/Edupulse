@@ -1720,7 +1720,21 @@ function lw3ScrollBoardToCurrent(force) {
   var box = $('lw3-lines'); if (!box) return;
   var blocks = box.querySelectorAll('.lw3-line,.lw3-diagram');
   var target = null, key = -1;
-  for (var i = 0; i < blocks.length; i++) { var b = blocks[i]; if (!b.classList.contains('lw3-hide') && !b.hidden) { target = b; key = i; } }
+  if (S._pptMode) {
+    var _lines = box.querySelectorAll('.lw3-line');
+    var _ai2 = Math.min(S._activeLine || 0, _lines.length - 1);
+    target = _lines[_ai2] || null; key = 'L' + _ai2;
+    if (target) {
+      var _bi = -1, _bj;
+      for (var _bk = 0; _bk < blocks.length; _bk++) if (blocks[_bk] === target) { _bi = _bk; break; }
+      for (_bj = _bi + 1; _bj >= 0 && _bj < blocks.length; _bj++) {
+        if (blocks[_bj].classList.contains('lw3-line')) break;
+        if (!blocks[_bj].hidden) { target = blocks[_bj]; key = 'D' + _bj; break; }
+      }
+    }
+  } else {
+    for (var i = 0; i < blocks.length; i++) { var b = blocks[i]; if (!b.classList.contains('lw3-hide') && !b.hidden) { target = b; key = i; } }
+  }
   if (!target) return;
   if (!force && S._scrollKey === key) return;
   S._scrollKey = key;
@@ -1748,11 +1762,15 @@ function applyFraction(f) {
   var sc = S.lec && S.lec.scenes[S.idx]; if (!sc) return;
   f = Math.min(1, Math.max(0, f));
   var cap = (sc.poll && !S.pollDone) ? sc.poll.pre : 999;
+  var pptAll = !sc.poll || S.pollDone;
+  var activeLine = 0, _ai;
+  for (_ai = 0; _ai < sc.cues.length; _ai++) if (f >= (sc.cues[_ai] || 0) - 0.001) activeLine = _ai;
+  S._pptMode = pptAll; S._activeLine = activeLine;
   var last = null, i;
   if (S.words) {
     for (i = 0; i < S.words.length; i++) {
       var wd = S.words[i];
-      var on = wd.at <= f + 0.001 && wd.line < cap;
+      var on = wd.at <= f + 0.001 && wd.line < cap && (!pptAll || wd.line === activeLine);
       wd.el.classList.toggle('on', on);
       if (on) last = wd;
     }
@@ -1762,7 +1780,12 @@ function applyFraction(f) {
     S._wcur = last ? last.el : null;
   }
   var els = D.querySelectorAll('#lw3-lines .lw3-line');
-  for (i = 0; i < els.length; i++) els[i].classList.toggle('lw3-hide', !(f >= (sc.cues[i] || 0) - 0.001 && i < cap));
+  for (i = 0; i < els.length; i++) {
+    var _vis = pptAll || (f >= (sc.cues[i] || 0) - 0.001 && i < cap);
+    els[i].classList.toggle('lw3-hide', !_vis);
+    els[i].classList.toggle('lw3-active', pptAll && _vis && i === activeLine);
+    els[i].classList.toggle('lw3-dim', pptAll && _vis && i !== activeLine);
+  }
   var pts = D.querySelectorAll('#lw3-notes-list .lw3-point');
   for (i = 0; i < pts.length; i++) {
     var th = pts.length === 1 ? 0.35 : 0.25 + 0.6 * (i / (pts.length - 1));
@@ -2132,8 +2155,12 @@ function buildScene(i, autoplay) {
     var wEls = lineElsNow[li].querySelectorAll('.lw3-word');
     var wStart = sc.cues[li] || 0;
     var wEnd = (li + 1 < sc.cues.length ? sc.cues[li + 1] : 1);
-    for (var wi = 0; wi < wEls.length; wi++) {
-      S.words.push({ el: wEls[wi], line: li, at: wStart + (wEnd - wStart) * (wi / Math.max(1, wEls.length)) * 0.88 });
+    var _totW = 0, _wts = [];
+    for (var wi = 0; wi < wEls.length; wi++) { var _wl = (wEls[wi].textContent || '').trim().length + 1; _wts.push(_wl); _totW += _wl; }
+    var _cum = 0;
+    for (var wi2 = 0; wi2 < wEls.length; wi2++) {
+      S.words.push({ el: wEls[wi2], line: li, at: wStart + (wEnd - wStart) * (_cum / Math.max(1, _totW)) * 0.98 });
+      _cum += _wts[wi2];
     }
     var _bw = null, _bl = 0;
     for (var wi2 = 0; wi2 < wEls.length; wi2++) { var _wt = (wEls[wi2].textContent || '').trim(); if (_wt.length > _bl) { _bl = _wt.length; _bw = wEls[wi2]; } }

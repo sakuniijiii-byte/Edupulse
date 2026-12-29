@@ -1280,3 +1280,7 @@ body:has(#lw3-wrap) .bottom-nav{display:none!important}
   .lw3-progwrap{margin-left:auto}
 }
 .lw3-screen.has-dia .lw3-title{max-width:none!important} /* p98: title full width (was 54% squeeze) */
+
+/* ===== v47 (p99): PPT-first board — active line bright, upcoming/past lines dimmed ===== */
+.lw3-line.lw3-dim{opacity:.38}
+.lw3-line.lw3-active{opacity:1}
