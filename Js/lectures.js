@@ -364,11 +364,14 @@ var LECTURE = {
 
 /* ---------------- state ---------------- */
 var S = { lec: null, idx: 0, playing: false, wantPlay: false, audio: null, audioOK: false,
-  timer: null, words: [], wordShown: 0, speed: 1, capOn: true, autoplay: true,
+  timer: null, words: [], wordShown: 0, speed: 1, capOn: true, autoplay: true, loop: false, capSize: 2,
   pollGate: false, pollDone: false, gatePaused: false, timedElapsed: 0, timedBase: 0, timedT0: null,
   captionText: null, captionSents: [], capIdx: -1, transCache: {}, pendingSeek: null, doneSet: {}, expr: 'neutral' };
 var CAP_KEY = 'ep_lw4_cap_v1', DONE_KEY = 'ep_lw4_done_v1', PROG_KEY3 = 'ep_lw4_progress_v1';
 try { S.capOn = localStorage.getItem(CAP_KEY) !== '0'; } catch (e) {}
+try { var _sp = parseFloat(localStorage.getItem('ep_lw4_speed_v1')); if (_sp >= 0.5 && _sp <= 2) S.speed = _sp; } catch (e) {}
+try { S.loop = localStorage.getItem('ep_lw4_loop_v1') === '1'; } catch (e) {}
+try { S.capSize = parseInt(localStorage.getItem('ep_lw4_capv1') || '2', 10) || 2; if (S.capSize < 1 || S.capSize > 3) S.capSize = 2; } catch (e) {}
 try { S.doneSet = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) { S.doneSet = {}; }
 function audioUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.mp3'; }
 function txtUrl(i) { return 'audio/lectures/living-world-v4-' + pad2(i + 1) + '.txt'; }
@@ -448,7 +451,7 @@ function loadCaptionText(i) {
   var apply = function (txt) {
     if (S.idx !== i) return;
     S.captionText = txt; S.captionSents = splitSents(txt); S.capIdx = -1;
-    renderCaptions(currentFrac());
+    renderCaptions(currentFrac()); renderTranscript();
   };
   if (S.transCache[url]) { apply(S.transCache[url]); return; }
   fetch(url).then(function (r) { if (!r.ok) throw new Error('nf'); return r.text(); }).then(function (txt) { S.transCache[url] = txt; apply(txt); }).catch(function () { S.captionText = ''; S.captionSents = []; });
@@ -467,6 +470,54 @@ function renderCaptions(f) {
   }
   var fill = $('lw3-cap-fill'), cur2 = S.captionSents[idx];
   if (fill && cur2) fill.style.width = Math.min(100, Math.max(0, (pos - cur2.start) / Math.max(1, cur2.end - cur2.start) * 100)) + '%';
+}
+function renderTranscript() {
+  var ul = $('lw3-transcript-list'); if (!ul || !S.lec) return;
+  var sc = S.lec.scenes[S.idx]; if (!sc) return;
+  ul.innerHTML = (S.captionSents || []).map(function (sn) {
+    var fr = S.captionText ? sn.start / S.captionText.length : 0;
+    return '<li><button type="button" class="lw3-tx-line" data-frac="' + fr.toFixed(4) + '"><span>' + fmtT(fr * sc.dur) + '</span>' + esc(sn.text) + '</button></li>';
+  }).join('') || '<li class="lw3-tx-empty">Transcript is scene ke liye load nahi hua</li>';
+  var btns = ul.querySelectorAll('.lw3-tx-line');
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = (function (k) { return function () { seekTo(S.idx, parseFloat(btns[k].getAttribute('data-frac')) || 0, true); }; })(i);
+  var q = $('lw3-transcript-q'); if (q) q.value = '';
+}
+function loadMarks() { try { return JSON.parse(localStorage.getItem('ep_lw4_marks_v1') || '[]') || []; } catch (e) { return []; } }
+function saveMarks(m) { try { localStorage.setItem('ep_lw4_marks_v1', JSON.stringify(m)); } catch (e) {} }
+function renderMarks() {
+  var box = $('lw3-marks'); if (!box || !S.lec) return;
+  var m = loadMarks();
+  if (!m.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="lw3-notes-h">🔖 Mere bookmarks (' + m.length + ')</div>' + m.map(function (mk, i) {
+    var d = S.lec.scenes[mk.idx] ? S.lec.scenes[mk.idx].dur : 0;
+    return '<div class="lw3-mark-row"><button type="button" class="lw3-mark-go" data-mk="' + i + '">🔖 Scene ' + (mk.idx + 1) + ' · ' + fmtT((mk.f || 0) * d) + ' — ' + esc(mk.t || '') + '</button><button type="button" class="lw3-mark-del" data-mk="' + i + '" aria-label="Bookmark hatao">✕</button></div>';
+  }).join('');
+  var gos = box.querySelectorAll('.lw3-mark-go'), dels = box.querySelectorAll('.lw3-mark-del');
+  for (var i = 0; i < gos.length; i++) gos[i].onclick = (function (k) { return function () { var mm = loadMarks(); if (mm[k]) seekTo(mm[k].idx, mm[k].f, true); }; })(i);
+  for (var j = 0; j < dels.length; j++) dels[j].onclick = (function (k) { return function () { var mm = loadMarks(); mm.splice(k, 1); saveMarks(mm); renderMarks(); }; })(j);
+}
+function addBookmark() {
+  if (!S.lec) return;
+  var sc = S.lec.scenes[S.idx]; if (!sc) return;
+  var f = currentFrac(), m = loadMarks(), i;
+  for (i = 0; i < m.length; i++) {
+    if (m[i].idx === S.idx && Math.abs((m[i].f || 0) - f) < 0.02) {
+      var st0 = $('lw3-status'); if (st0) st0.textContent = '🔖 Ye moment pehle se bookmarked hai!';
+      return;
+    }
+  }
+  m.push({ idx: S.idx, f: Math.round(f * 1000) / 1000, t: sc.t });
+  if (m.length > 50) m = m.slice(m.length - 50);
+  saveMarks(m); renderMarks();
+  var st = $('lw3-status');
+  if (st) st.textContent = '🔖 Bookmark save! Scene ' + (S.idx + 1) + ' · ' + fmtT(f * sc.dur) + ' — side panel me milega.';
+  setExpression('happy');
+}
+function applyCapSize() {
+  var scr = $('lw3-screen'); if (!scr) return;
+  scr.classList.remove('lw3-capv1', 'lw3-capv2', 'lw3-capv3');
+  scr.classList.add('lw3-capv' + (S.capSize || 2));
+  var b = $('lw3-capsize'); if (b) b.textContent = (S.capSize === 1 ? 'A−' : (S.capSize === 3 ? 'A+' : 'A'));
 }
 function toggleCaptions() {
   S.capOn = !S.capOn;
@@ -543,6 +594,8 @@ function applyFraction(f) {
   renderCaptions(f);
   updateSegments(f);
   setTime(fmtT(f * sc.dur) + ' / ' + fmtT(sc.dur));
+  var _pct = Math.round(f * 100);
+  if (S._posPct !== _pct && f > 0 && f < 1) { S._posPct = _pct; try { localStorage.setItem('ep_lw4_pos_v1', JSON.stringify({ idx: S.idx, f: f })); } catch (e) {} }
   if (sc.poll && !S.pollDone && !S.pollGate && f >= sc.poll.at) openGate();
 }
 function updateSegments(f) {
@@ -606,6 +659,7 @@ function playLecture() {
 }
 function pauseLecture() {
   S.playing = false; S.wantPlay = false; stopTimers(); stopFaceLoop(); lw3ChromeShow();
+  try { localStorage.setItem('ep_lw4_pos_v1', JSON.stringify({ idx: S.idx, f: currentFrac() })); } catch (e) {}
   if (S.audio) { try { S.audio.pause(); } catch (e) {} }
   setPlayIcon();
 }
@@ -617,6 +671,7 @@ function stopLecture() {
 function onSceneEnded() {
   var sc = S.lec.scenes[S.idx];
   S.doneSet[S.idx] = 1; saveDone(); updateChapters(); updateTopProgress();
+  if (S.loop) { buildScene(S.idx, true); return; }
   if (S.idx >= S.lec.scenes.length - 1) {
     pauseLecture(); setExpression('excited');
     var st = $('lw3-status'); if (st) st.textContent = '🏆 Lecture complete! Ab practice set lagao — NCERT line hi PYQ line hai.';
@@ -814,6 +869,8 @@ function buildScene(i, autoplay) {
   }
   var capT = $('lw3-notes-cap');
   if (capT) capT.textContent = sc.diagram ? sc.diagram.cap : 'Board ke saare points dhyaan se likho ✍️';
+  var txl = $('lw3-transcript-list'); if (txl) txl.innerHTML = '<li class="lw3-tx-empty">🎧 Transcript load ho raha hai…</li>';
+  renderMarks();
   var st = $('lw3-status');
   if (st) st.textContent = 'Scene ' + (i + 1) + ' — ' + sc.t;
   var ttl = $('lw3-scene-title'); if (ttl) ttl.textContent = sc.t;
@@ -880,6 +937,16 @@ function renderLectures() {
             '<button type="button" class="lw3-bigplay" id="lw3-bigplay" aria-label="Play"><i class="fa-solid fa-play"></i></button>' +
             '<div class="lw3-flash" id="lw3-flash" aria-hidden="true"></div>' +
             '<div class="lw3-caption" id="lw3-caption" aria-hidden="true">🎧 Captions load ho rahe hain…</div>' +
+            '<div class="lw3-help" id="lw3-help" hidden><div class="lw3-help-card"><div class="lw3-help-h">⌨️ Keyboard Shortcuts <button type="button" id="lw3-help-close" aria-label="Band karo">✕</button></div><table class="lw3-help-t">' +
+            '<tr><td><kbd>Space</kbd> / <kbd>K</kbd></td><td>Play / Pause</td></tr>' +
+            '<tr><td><kbd>J</kbd> / <kbd>L</kbd></td><td>−10s / +10s seek</td></tr>' +
+            '<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Pichhla / agla scene</td></tr>' +
+            '<tr><td><kbd>R</kbd></td><td>Scene replay</td></tr>' +
+            '<tr><td><kbd>C</kbd></td><td>Captions on/off</td></tr>' +
+            '<tr><td><kbd>F</kbd></td><td>Fullscreen (landscape)</td></tr>' +
+            '<tr><td><kbd>B</kbd></td><td>Is moment ko bookmark karo</td></tr>' +
+            '<tr><td><kbd>?</kbd></td><td>Ye shortcuts help</td></tr>' +
+            '</table><p class="lw3-help-note">📱 Touch: screen tap = play/pause · double-tap = fullscreen · timeline drag = scrub · J/L = ±10s</p></div></div>' +
             '<div class="lw3-screen-top" id="lw3-screen-top"><span class="lw3-live-dot"></span><span class="lw3-top-title">▶ The Living World</span><span class="lw3-top-scene" id="lw3-top-scene"></span></div>' +
             '<div id="lw3-poll-slot" class="lw3-poll-slot"></div>' +
             '<div class="lw3-controls">' +
@@ -899,18 +966,22 @@ function renderLectures() {
             '</div>' +
             '<div class="lw3-minibar" id="lw3-minibar"><i id="lw3-minibar-fill"></i></div>' +
           '</section>' +
-          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
-          '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen</p>' +
+          '<div class="lw3-underbar"><div><h3 id="lw3-scene-title"></h3><p id="lw3-status"></p></div><div class="lw3-actions"><button type="button" class="lw3-pill" id="lw3-mark" title="Is moment ko bookmark karo (B)">🔖 Bookmark</button><button type="button" class="lw3-pill" id="lw3-loop" title="Ye scene loop chalao" aria-pressed="false">🔁 Loop</button><button type="button" class="lw3-pill" id="lw3-theatre" title="Focus mode — sidebar hide karke bada player" aria-pressed="false">⛶ Wide</button><button type="button" class="lw3-pill" id="lw3-capsize" title="Caption size badlo">A</button><button type="button" class="lw3-pill" id="lw3-helpbtn" title="Keyboard shortcuts (?)">?</button><button type="button" class="lw3-pill" id="lw3-copy">📋 Copy points</button><a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener">📖 NCERT PDF ↗</a></div></div>' +
+          '<p class="lw3-keys">⌨️ Space/K Play · J/L −10s/+10s · ← → Scene · R Replay · C Captions · F/Double-click Fullscreen · B Bookmark · ? Shortcuts</p>' +
         '</main>' +
         '<aside class="lw3-side">' +
           '<div class="lw3-tabs"><button type="button" class="lw3-tab on" id="lw3-tab-ch">Chapters</button><button type="button" class="lw3-tab" id="lw3-tab-notes">Notes ✍️</button></div>' +
           '<div class="lw3-chapters" id="lw3-chapters">' + lec.scenes.map(function (sc, si) {
             return '<button type="button" class="lw3-ch-row" data-scene="' + si + '"><span class="lw3-ch-thumb"><i class="fa-solid fa-play"></i></span><span class="lw3-ch-tx"><b>' + esc(sc.t) + '</b><small>' + fmtT(sc.dur) + ' · Scene ' + (si + 1) + '</small></span><span class="lw3-ch-state"><i class="fa-solid fa-circle-check"></i></span></button>';
           }).join('') + '</div>' +
+          '<div id="lw3-marks" class="lw3-marks"></div>' +
           '<div class="lw3-notes" id="lw3-notes-panel" hidden>' +
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
             '<p class="lw3-notes-cap" id="lw3-notes-cap"></p>' +
+            '<div class="lw3-transcript"><div class="lw3-notes-h">🎧 Transcript — click karo, wahi moment chalega</div>' +
+            '<input id="lw3-transcript-q" class="lw3-tx-q" type="text" placeholder="🔎 Transcript me khojo… (e.g. homeostasis)" aria-label="Transcript search">' +
+            '<ul class="lw3-tx-list" id="lw3-transcript-list"><li class="lw3-tx-empty">🎧 Transcript load ho raha hai…</li></ul></div>' +
             '<a class="lw3-pdfbtn lw3-notes-pdf" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Poora chapter notes (NCERT PDF)</a>' +
           '</div>' +
         '</aside>' +
@@ -918,13 +989,24 @@ function renderLectures() {
     '</div>';
   wireControls();
   buildScene(0, false);
+  try {
+    var _rp = JSON.parse(localStorage.getItem('ep_lw4_pos_v1') || 'null');
+    if (_rp && S.lec.scenes[_rp.idx] && (_rp.f || 0) > 0.04 && (_rp.f || 0) < 0.98) {
+      if (_rp.idx !== 0) buildScene(_rp.idx, false);
+      S.timedElapsed = _rp.f * S.lec.scenes[_rp.idx].dur; S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
+      S.pendingSeek = _rp.f; applyFraction(_rp.f);
+      var _rst = $('lw3-status');
+      if (_rst) _rst.textContent = '↩ Pichli position se resume — Scene ' + (_rp.idx + 1) + ' · ' + fmtT(_rp.f * S.lec.scenes[_rp.idx].dur) + ' · Play dabao!';
+    }
+  } catch (e) {}
+  renderMarks();
   updateTopProgress();
   var st = $('main-container'); if (st) st.scrollTop = 0;
 }
 function wireControls() {
   var play = $('lw3-play'), prev = $('lw3-prev'), next = $('lw3-next'), replay = $('lw3-replay'),
     speed = $('lw3-speed'), autoB = $('lw3-auto'), capB = $('lw3-cap'), fsB = $('lw3-fs'),
-    big = $('lw3-bigplay'), copyB = $('lw3-copy');
+    big = $('lw3-bigplay'), copyB = $('lw3-copy'), markB = $('lw3-mark'), loopB = $('lw3-loop'), theatreB = $('lw3-theatre'), capSizeB = $('lw3-capsize'), helpB = $('lw3-helpbtn');
   var togglePlay = function () { if (S.playing && !S.gatePaused) pauseLecture(); else playLecture(); };
   if (play) play.onclick = togglePlay;
   if (big) big.onclick = function () { playLecture(); };
@@ -934,7 +1016,7 @@ function wireControls() {
   if (speed) speed.onclick = function () {
     var seq = [1, 1.25, 1.5, 0.75], k = seq.indexOf(S.speed);
     S.speed = seq[(k + 1) % seq.length];
-    speed.textContent = S.speed + '×';
+    speed.textContent = S.speed + '×'; try { localStorage.setItem('ep_lw4_speed_v1', String(S.speed)); } catch (e) {}
     if (S.audio) S.audio.playbackRate = S.speed;
     S.timedBase = S.timedElapsed; S.timedT0 = Date.now();
   };
@@ -944,8 +1026,44 @@ function wireControls() {
     autoB.setAttribute('aria-pressed', S.autoplay ? 'true' : 'false');
   };
   autoB.classList.toggle('on', S.autoplay !== false);
+  if (speed) speed.textContent = S.speed + '×';
   if (capB) { capB.classList.toggle('on', !!S.capOn); capB.setAttribute('aria-pressed', S.capOn ? 'true' : 'false'); capB.onclick = function () { toggleCaptions(); }; }
   if (fsB) fsB.onclick = toggleFs;
+  if (markB) markB.onclick = function () { addBookmark(); };
+  if (loopB) {
+    loopB.classList.toggle('on', !!S.loop); loopB.setAttribute('aria-pressed', !!S.loop);
+    loopB.onclick = function () {
+      S.loop = !S.loop;
+      try { localStorage.setItem('ep_lw4_loop_v1', S.loop ? '1' : '0'); } catch (e) {}
+      loopB.classList.toggle('on', S.loop); loopB.setAttribute('aria-pressed', S.loop);
+      var st3 = $('lw3-status'); if (st3) st3.textContent = S.loop ? '🔁 Loop ON — ye scene baar-baar chalega' : '🔁 Loop OFF';
+    };
+  }
+  if (theatreB) theatreB.onclick = function () {
+    var wpx = $('lw3-wrap'); if (!wpx) return;
+    var on = wpx.classList.toggle('lw3-theatre');
+    theatreB.classList.toggle('on', on); theatreB.setAttribute('aria-pressed', on);
+  };
+  if (capSizeB) {
+    applyCapSize();
+    capSizeB.onclick = function () {
+      S.capSize = S.capSize >= 3 ? 1 : S.capSize + 1;
+      try { localStorage.setItem('ep_lw4_capv1', String(S.capSize)); } catch (e) {}
+      applyCapSize();
+    };
+  }
+  var helpEl = $('lw3-help'), helpClose = $('lw3-help-close');
+  var toggleHelp = function (force) { if (!helpEl) return; helpEl.hidden = (force !== undefined ? force : !helpEl.hidden); if (!helpEl.hidden) lw3ChromeShow(); };
+  if (helpB) helpB.onclick = function () { toggleHelp(); };
+  if (helpClose) helpClose.onclick = function () { toggleHelp(true); };
+  if (helpEl) helpEl.addEventListener('click', function (ev) { if (ev.target === helpEl) toggleHelp(true); });
+  W._lw3ToggleHelp = toggleHelp;
+  var txq = $('lw3-transcript-q');
+  if (txq) txq.addEventListener('input', function () {
+    var qv = (txq.value || '').toLowerCase();
+    var lis = D.querySelectorAll('#lw3-transcript-list li');
+    for (var i = 0; i < lis.length; i++) lis[i].style.display = (!qv || lis[i].textContent.toLowerCase().indexOf(qv) > -1) ? '' : 'none';
+  });
   if (copyB) copyB.onclick = function () {
     var sc = S.lec.scenes[S.idx];
     var txt = sc.t + '\n' + (sc.points || []).join('\n');
@@ -984,14 +1102,14 @@ function wireControls() {
     screenEl.addEventListener('pointerdown', function () { lw3ChromeShow(); });
     screenEl.addEventListener('click', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help')) return;
       if (S.scrubbing) return;
       flashPlayIcon();
       togglePlay();
     });
     screenEl.addEventListener('dblclick', function (ev) {
       var t = ev.target;
-      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top')) return;
+      if (t && t.closest && t.closest('button, a, .lw3-controls, .lw3-diagram, .lw3-caption, .lw3-poll, .lw3-screen-top, .lw3-help')) return;
       toggleFs();
     });
   }
@@ -1098,12 +1216,15 @@ D.addEventListener('keydown', function (e) {
   else if (k === 'ArrowLeft') { advanceManual(-1); }
   else if (k === 'r' || k === 'R') { buildScene(S.idx, true); }
   else if (k === 'c' || k === 'C') { toggleCaptions(); }
+  else if (k === 'b' || k === 'B') { addBookmark(); }
+  else if (k === '?') { if (W._lw3ToggleHelp) W._lw3ToggleHelp(); }
   else if (k === 'f' || k === 'F') { toggleFs(); }
   else if (k === 'j' || k === 'J') { seekBy(-10); }
   else if (k === 'l' || k === 'L') { seekBy(10); }
   else if (k === 'k' || k === 'K') { flashPlayIcon(); if (S.playing && !S.gatePaused) pauseLecture(); else playLecture(); }
   else if (k === 'Escape') { var fsx = $('lw3-screen'); if (fsx) lw3FakeOff(fsx); }
 });
+D.addEventListener('visibilitychange', function () { if (D.hidden && S.playing && !S.gatePaused) pauseLecture(); });
 
 /* ---------------- nav + tab wiring ---------------- */
 function injectNav() {

@@ -598,3 +598,36 @@ html.lw3-fson{overflow:hidden}
 @media (orientation:portrait){
 .lw3-screen:fullscreen .lw3-diagram,.lw3-screen.lw3-fsfake .lw3-diagram{width:40%;right:2.5%;top:calc(18% + 3cqw);max-height:calc(100% - 18% - 13cqw)}
 }
+
+/* ===== v13 (p57): experience enhancements — help, caption sizes, theatre, bookmarks, transcript ===== */
+.lw3-help{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(2,6,23,.55);backdrop-filter:blur(3px)}
+.lw3-help[hidden]{display:none!important}
+.lw3-help-card{width:min(480px,92%);max-height:88%;overflow-y:auto;background:linear-gradient(160deg,rgba(13,34,52,.97),rgba(6,22,36,.98));border:1px solid rgba(94,234,212,.35);border-radius:18px;padding:18px;color:#eaf6f3;box-shadow:0 28px 54px -18px rgba(0,0,0,.7)}
+.lw3-help-h{font:900 15px system-ui;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#fff}
+.lw3-help-h button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:13px}
+.lw3-help-t{width:100%;border-collapse:collapse;font:600 13px system-ui}
+.lw3-help-t td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.08);color:#cbd5e1}
+.lw3-help-t td:first-child{width:38%;color:#5eead4;white-space:nowrap}
+.lw3-help-t kbd{background:rgba(94,234,212,.14);border:1px solid rgba(94,234,212,.35);border-radius:6px;padding:1px 7px;font:700 11.5px system-ui;color:#a7f3ea}
+.lw3-help-note{font:600 12px system-ui;color:#94a3b8;margin:12px 0 0;line-height:1.6}
+.lw3-screen.lw3-capv1 .lw3-caption{font-size:clamp(8px,1.35cqw,13px)}
+.lw3-screen.lw3-capv3 .lw3-caption{font-size:clamp(11px,2.1cqw,20px)}
+.lw3-wrap.lw3-theatre .lw3-layout{grid-template-columns:1fr}
+.lw3-wrap.lw3-theatre .lw3-side{display:none}
+.lw3-wrap.lw3-theatre .lw3-main{max-width:1180px;width:100%;margin:0 auto}
+.lw3-actions .lw3-pill.on{background:#0d9488;border-color:#0d9488;color:#fff}
+.lw3-marks{margin-top:14px}
+.lw3-marks:empty{display:none}
+.lw3-mark-row{display:flex;gap:6px;margin-bottom:7px}
+.lw3-mark-go{flex:1;text-align:left;background:rgba(13,148,136,.14);border:1px solid rgba(45,212,191,.35);color:#a7f3ea;font:700 12px system-ui;padding:9px 11px;border-radius:11px;cursor:pointer;line-height:1.45}
+.lw3-mark-go:hover{background:rgba(13,148,136,.28)}
+.lw3-mark-del{flex:none;background:transparent;border:1px solid rgba(255,255,255,.18);color:#94a3b8;border-radius:11px;width:34px;cursor:pointer}
+.lw3-transcript{margin-top:16px}
+.lw3-tx-q{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:11px;color:#e2e8f0;font:600 12.5px system-ui;padding:9px 11px;margin-bottom:10px;outline:none}
+.lw3-tx-q:focus{border-color:#2dd4bf}
+.lw3-tx-list{margin:0;padding:0;list-style:none;display:grid;gap:4px;max-height:420px;overflow-y:auto}
+.lw3-tx-line{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;color:#cbd5e1;font:600 12.5px/1.6 system-ui;padding:7px 9px;cursor:pointer;display:block}
+.lw3-tx-line:hover{background:rgba(45,212,191,.12);color:#fff}
+.lw3-tx-line span{color:#5eead4;font-weight:800;margin-right:8px;font-variant-numeric:tabular-nums}
+.lw3-tx-empty{font:600 12px system-ui;color:#94a3b8;padding:8px 4px}
+@media(prefers-reduced-motion:reduce){.lw3-help-card{animation:none!important}}
