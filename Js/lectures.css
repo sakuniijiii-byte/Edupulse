@@ -1122,3 +1122,23 @@ details.lw3-capset{background:transparent;border:none;border-top:1px solid #eef1
 .dark details.lw3-capset{border-top-color:#1e293b;background:transparent}
 .dark .lw3-glossary-d{border-top-color:#1e293b}
 .dark .lw3-capset-h::after,.dark .lw3-glossary-d summary::after{color:#64748b}
+
+/* ===== p71 ultra-minimal (v27): single-line header, flat cards, hidden empty marks ===== */
+.lw3-keys{display:none}
+.lw3-spark{display:none}
+.lw3-top-title{font-size:17px}
+.lw3-topbar{padding:10px 2px 12px}
+.lw3-wrap{gap:14px}
+.lw3-strip{margin-top:14px}
+.lw3-strip .lw3-marks{border-radius:18px;padding:14px 16px;box-shadow:none}
+.lw3-main .lw3-notes{border-radius:20px;padding:18px 20px;box-shadow:none}
+.lw3-hub-feat,.lw3-hub-stat,.lw3-hub-sooncard{box-shadow:none}
+.lw3-sec-h{margin-top:20px}
+.lw3-strip .lw3-marks.lw3-is-hidden{display:none}
+.lw3-strip-row:has(> .lw3-marks.lw3-is-hidden){grid-template-columns:1fr}
+.lw3-notes-btns .lw3-pill{background:transparent;border-color:transparent;box-shadow:none;color:#64748b}
+.lw3-notes-btns .lw3-pill:hover{border-color:#5eead4;color:#0f766e;background:#fff}
+.lw3-notes-btns .lw3-pill.on{background:#ecfdf5;color:#0f766e;border-color:#a7f3d0}
+.dark .lw3-notes-btns .lw3-pill{background:transparent;border-color:transparent;color:#94a3b8}
+.dark .lw3-notes-btns .lw3-pill:hover{border-color:#115e59;color:#5eead4;background:#0f172a}
+.dark .lw3-notes-btns .lw3-pill.on{background:#0b2f2a;color:#5eead4;border-color:#115e59}

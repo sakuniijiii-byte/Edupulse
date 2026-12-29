@@ -1570,6 +1570,7 @@ function saveMarks(m) { try { localStorage.setItem('ep_lw4_marks_v1', JSON.strin
 function renderMarks() {
   var box = $('lw3-marks'); if (!box || !S.lec) return;
   var m = loadMarks();
+  box.classList.toggle('lw3-is-hidden', !m.length);
   if (!m.length) { box.innerHTML = ''; return; }
   box.innerHTML = '<div class="lw3-notes-h">🔖 Mere bookmarks (' + m.length + ')</div>' + m.map(function (mk, i) {
     var d = S.lec.scenes[mk.idx] ? S.lec.scenes[mk.idx].dur : 0;
@@ -2100,11 +2101,10 @@ function renderLectures() {
     '<div class="lw3-wrap" id="lw3-wrap">' +
       '<header class="lw3-topbar">' +
         '<button type="button" class="lw3-backbtn" onclick="window.epGoDashboard&&epGoDashboard()" aria-label="Dashboard par wapas"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>' +
-        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>EduPulse Lectures</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Diversity in the Living World</small></div></div>' +
+        '<div class="lw3-brand"><span class="lw3-logo"><i class="fa-solid fa-chalkboard-user"></i></span><div><b class="lw3-top-title">The Living World</b><small><button type="button" class="lw3-crumb" onclick="window.epGoDashboard&&epGoDashboard()">Dashboard</button> › <button type="button" class="lw3-crumb" onclick="window.openLectureHub&&openLectureHub()">Lectures</button> › Class XI Biology</small></div></div>' +
         '<div class="lw3-top-right"><span class="lw3-progwrap"><span class="lw3-progbar"><i id="lw3-prog-fill"></i></span><span id="lw3-prog-text">0 / ' + lec.scenes.length + ' scenes done</span></span>' +
         '<button type="button" class="lw3-pdfbtn lw3-readerbtn" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
         '<a class="lw3-pdfbtn" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT Notes PDF</a></div>' +
-        '<div class="lw3-hero"><h1 class="lw3-hero-title">The Living World</h1><p class="lw3-hero-sub">NCERT Class XI Biology · Chapter 1 — Marker Sir ke saath board, diagrams aur PYQ poll</p><div class="lw3-hero-chips"><span class="lw3-chip">🎬 12 scenes</span><span class="lw3-chip">⏱ ~15 min</span><span class="lw3-chip">🌐 Hinglish</span><span class="lw3-chip lw3-chip-prog" id="lw3-hero-prog">0/12 done</span></div></div>' +
       '</header>' +
       '<div class="lw3-layout">' +
         '<main class="lw3-main">' +
@@ -2177,7 +2177,6 @@ function renderLectures() {
             '<div class="lw3-notes-h">⭐ Is scene ke saare important points</div>' +
             '<ul class="lw3-notes-list" id="lw3-notes-list"></ul>' +
             '<p class="lw3-notes-cap" id="lw3-notes-cap"></p>' +
-            '<p class="lw3-notes-sum" id="lw3-notes-sum"></p>' +
             '<p class="lw3-nextlink" id="lw3-nextlink" hidden></p>' +
             '<details class="lw3-capset"><summary class="lw3-capset-h">⚙️ Captions &amp; Board</summary><div class="lw3-capset-row"><button type="button" class="lw3-pill" id="lw3-set-cappos" title="Caption upar ya neeche">↕ Caption jagah</button><button type="button" class="lw3-pill" id="lw3-set-capth" title="Caption theme badlo">🎨 Theme</button><button type="button" class="lw3-pill" id="lw3-set-dys" title="Dyslexia-friendly font on/off">Aa Font</button><button type="button" class="lw3-pill" id="lw3-set-board" title="Board ka rang">🖍 Board</button><button type="button" class="lw3-pill" id="lw3-set-xl" title="Saare buttons bade karo">🔠 Bade button</button></div><div class="lw3-capset-row"><span class="lw3-capoff-l">Caption delay:</span><button type="button" class="lw3-pill" id="lw3-set-capoff-m">−0.5s</button><span class="lw3-capoff-v" id="lw3-set-capoff-v">0s</span><button type="button" class="lw3-pill" id="lw3-set-capoff-p">+0.5s</button></div></details>' +
             '<div class="lw3-transcript"><div class="lw3-notes-h">🎧 Transcript — click karo, wahi moment chalega</div>' +
@@ -2197,9 +2196,6 @@ function renderLectures() {
       '<footer class="lw3-pagefoot">' +
         '<button type="button" class="lw3-pill" onclick="window.epGoDashboard&&epGoDashboard()"><i class="fa-solid fa-house"></i> Dashboard</button>' +
         '<button type="button" class="lw3-pill" onclick="window.openLectureHub&&openLectureHub()">🎬 All lectures</button>' +
-        '<button type="button" class="lw3-pill" onclick="typeof openPracticeSetup===\'function\'&&openPracticeSetup(\'Biology\',\'Diversity in the Living World\')"><i class="fa-solid fa-bolt"></i> Practice — Living World</button>' +
-        '<button type="button" class="lw3-pill" onclick="typeof epOpenNcert===\'function\'?epOpenNcert():0"><i class="fa-solid fa-book-open"></i> NCERT Reader</button>' +
-        '<a class="lw3-pill lw3-pdf2" href="' + LW_NOTES_URL + '" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> NCERT PDF ↗</a>' +
         '<span class="lw3-pagefoot-meta">🎬 Marker Sir · 12 scenes · ~15 min · NCERT Class XI Biology Ch. 1</span>' +
       '</footer>' +
     '</div>';
