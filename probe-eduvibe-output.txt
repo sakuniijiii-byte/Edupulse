@@ -1,47 +1,16 @@
 
-=== auth-main bytes=257204
-  getRandomValues: 0
-  subtle: 0
-  digest: 0
-  sign(: 1
-  HMAC: 0
-  pbkdf2: 0
-  x-device-fp: 0
-  device-fp: 0
-  z() imports context (2500 before):
-    -=208;var f=q(),m=f[l];if(void 0===B.qWSTLl){var h=function(l){for(var d,f,m="",h="",p=0,S=0;f=l.charAt(S++);~f&&(d=p%4?64*d+f:f,p++%4)&&(m+=String.fromCharCode(255&d>>(-2*p&6))))f="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=".indexOf(f);for(var k=0,y=m.length;k<y;k++)h+="%"+("00"+m.charCodeAt(k).toString(16)).slice(-2);return decodeURIComponent(h)};B.FevFMN=function(l,d){var f,m,p=[],S=0,k="";for(l=h(l),f=0;f<256;f++)p[f]=f;for(f=0;f<256;f++)S=(S+p[f]+d.charCodeAt(f%d.length))%256,m=p[f],p[f]=p[S],p[S]=m;f=0,S=0;for(var y=0;y<l.length;y++)S=(S+p[f=(f+1)%256])%256,m=p[f],p[f]=p[S],p[S]=m,k+=String.fromCharCode(l.charCodeAt(y)^p[(p[f]+p[S])%256]);return k},B.igIaYK={},B.qWSTLl=!0}var p=f[0];B.dJgpOw!==p&&(B.igIaYK={},B.dJgpOw=p);var S=B.igIaYK[l];return void 0===S?(void 0===B.GGNhIQ&&(B.GGNhIQ=!0),m=B.FevFMN(m,d),B.igIaYK[l]=m):m=S,m}var X=function(l){var d={OKBlX:function(l,d){return l>d},IThEs:function(l,d,f){return l(d,f)},szYcr:function(l,d,f,m){return l(d,f,m)},VFNdH:m("eGyq",581),Hpngb:m("HHfe",567),hwyyE:m("0!EK",587)+"r"};function f(l,h){var p,S=d[k(594,"0nZk")](arguments[k(426,"HHfe")],2)&&void 0!==arguments[2]?arguments[2]:null;function k(l,d){return m(d,l-289)}return d[k(241,"#lOW")](O,this,f),p=d[k(502,"wPoN")](b,this,f,[h]),d[k(375,"IYmf")](E,p,d[k(399,"Mf3M")],void 0),E(p,d[k(615,"l]Ta")],void 0),p[k(595,"R@#z")]=d[k(560,"W%X3")],p[k(857,"Niwd")]=l,p[k(326,"#lOW")]=S,p}function m(l,d){return D(l,d- -509)}return d[m("R97i",56)](I,f,l),f}(Q(Error)),Z=function(l){return(l||h._[D("Mf3M",782)+"rl"])[D("uLhz",663)]()[D("%zW@",1079)](/\/+$/,"")};
+=== impersonate=chrome124 ===
+GET /count -> 403 keys=['error']
+POST /bypass -> 403 keys=['error']
+  body: {"error":"Request signature missing or invalid."}
 
-=== auth-remote bytes=257747
-  getRandomValues: 0
-  subtle: 0
-  digest: 0
-  sign(: 1
-  HMAC: 0
-  pbkdf2: 0
-  x-device-fp: 0
-  device-fp: 0
-  z() imports context (2500 before):
-    ]);R=!0){var P=H(b[S(920,l)],2),E=P[0],I=P[1];this[S(1435,"r8nw")](E,I)}}catch(l){v=!0,C=l}finally{try{!R&&f[S(1440,"EF]2")](O[S(910,")SVF")],null)&&O[S(1412,"9x&L")]()}finally{if(v)throw C}}}else{var T=!0,q=!1,G=void 0;try{for(var x,F=Object[S(908,"C)vH")](p)[Symbol[S(1144,"9x&L")]]();!(T=(x=F[S(1029,"TqN0")]())[S(953,"1rPd")]);T=!0){var Q=H(x[S(1130,"1)jM")],2),_=Q[0],A=Q[1];void 0!==A&&this[S(1178,"tj7R")](_,String(A))}}catch(l){q=!0,G=l}finally{try{T||null==F[S(1158,"C)vH")]||F[S(1432,"*JnD")]()}finally{if(q)throw G}}}continue}break}}function h(l,d){return A(l,d-514)}return function(l,d){d&&({TNLhi:function(l,d,f){return l(d,f)}})[q(686,"h1fi")](I,l[q(611,"r8nw")+"e"],d)}(m,[{key:f[h("RkL1",662)],value:function(l){return this[h("Gv5v",579)+"ap"][h("80i@",367)](l[h("Y3XA",682)+h("RkL1",582)]())}},{key:f[h("1nbF",807)],value:function(l){var d,m;return null!==(d=f[h("80i@",266)](m=this[h("vU(P",522)+"ap"][h("80i@",599)](l[h("Y3XA",682)+h("Gv5v",353)]()),null)||void 0===m?void 0:m[h("RkL1",572)])&&f[h("1)jM",382)](d,void 0)?d:null}},{key:f[h("*t7K",816)],value:function(l,d){this[h("Gv5v",579)+"ap"][h("kKP1",782)](l[h("E9jw",274)+h("fhTd",762)](),{name:l,value:d})}},{key:h("3(Y)",624),value:function(){var l={},d=!0,f=!1,m=void 0;try{for(var p,S=this[R(146,"3(Y)")+"ap"][R(320,"h1fi")]()[Symbol[R(181,"Y3XA")]]();!(d=(p=S[R(157,"hPs4")]())[R(90,"vU(P")]);d=!0){var k=p[R(211,"YFqW")],y=k[R(139,"MeLO")],g=k[R(288,"I)Iq")];l[y]=g}}catch(l){f=!0,m=l}finally{try{d||null==S[R(256,"m1LH")]||S[R(256,"m1LH")]()}finally{if(f)throw m}}function R(l,d){return h(d,l- -112)}return l}}]),m}();
+=== impersonate=chrome120 ===
+GET /count -> 403 keys=['error']
+POST /bypass -> 403 keys=['error']
+  body: {"error":"Request signature missing or invalid."}
 
-=== host-index bytes=1888280
-  getRandomValues: 7
-  subtle: 39
-  digest: 45
-  sign(: 4
-  HMAC: 4
-  pbkdf2: 0
-  x-device-fp: 0
-  device-fp: 0
-  ctx subtle: imeEpochMutableDigestV2g97k : 2846823961) ^ (typeof eDurableProviderCtx842mq === "string" ? (eDurableProviderCtx842mq.length & 1023) << 8 : typeof eDurableProviderCtx842mq === "number" ? (eDurableProviderCtx842mq & 255) << 8 : 0)) >>> 0;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(1707);   if ((Math.imul(_frameSeedProbeU6f7 ^ 120, _frameSeedProbeU6f7 ^ 120) & 7) === 0 || Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 2970245451) >>> 25 !== 10) {     _normalizeLocaleBundleRouterMgrXj6u(180, 2) ^ _synchronizeHsmKeySlotManifestCtxJh3v(138, 2);   }   const r = await crypto.subtle.importKey("raw", vdPendingLedgerG0j(t), {     name: "AES-CBC"   }, !1, ["decrypt"]);   return crypto.subtle.decrypt({     name: "AES-CBC",     iv: n   }, r, eDurableProviderCtx842mq); } function zrFrozenScopeV8xgc(eClaimForSparseRw0) {   const _frameSeedSegmentTycg = ((typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3539611673) ^ (typeof eClaimForSparseRw0 === "string" ? (eClaimForSparseRw0.length & 1023) << 8 : typeof eClaimForSparseRw0 === "number" ? (eClaimForSparseRw0 & 255) << 8 : 0)) >>> 0;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(3981);   if ((Math.imul(_frameSeedSegmentTycg 
-  ctx subtle: rCtx842mq.length & 1023) << 8 : typeof eDurableProviderCtx842mq === "number" ? (eDurableProviderCtx842mq & 255) << 8 : 0)) >>> 0;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(1707);   if ((Math.imul(_frameSeedProbeU6f7 ^ 120, _frameSeedProbeU6f7 ^ 120) & 7) === 0 || Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 2970245451) >>> 25 !== 10) {     _normalizeLocaleBundleRouterMgrXj6u(180, 2) ^ _synchronizeHsmKeySlotManifestCtxJh3v(138, 2);   }   const r = await crypto.subtle.importKey("raw", vdPendingLedgerG0j(t), {     name: "AES-CBC"   }, !1, ["decrypt"]);   return crypto.subtle.decrypt({     name: "AES-CBC",     iv: n   }, r, eDurableProviderCtx842mq); } function zrFrozenScopeV8xgc(eClaimForSparseRw0) {   const _frameSeedSegmentTycg = ((typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3539611673) ^ (typeof eClaimForSparseRw0 === "string" ? (eClaimForSparseRw0.length & 1023) << 8 : typeof eClaimForSparseRw0 === "number" ? (eClaimForSparseRw0 & 255) << 8 : 0)) >>> 0;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(3981);   if ((Math.imul(_frameSeedSegmentTycg ^ 100, _frameSeedSegmentTycg ^ 100) & 7) === 0 || Math.imul(typeof runtimeEpochMutableDigestV2g97k === "numb
-  ctx getRandomValues: edChannelOps526vr(886);   if ((Math.imul(_frameSeedTokenYxpv ^ 100, _frameSeedTokenYxpv ^ 100) & 7) === 0 || Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 985152889) >>> 26 !== 46) {     verifyInlineChannelWc9(218, 2) ^ normalizeRegistryForDeferredK22(35, 2);   }   if ((Math.imul(_frameSeedTokenYxpv ^ 40, _frameSeedTokenYxpv ^ 40) & 7) === 1 && Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 205783557) >>> 26 === 33) {     if (typeof crypto < "u") {       if (typeof crypto.randomUUID == "function") return crypto.randomUUID().replace(/-/g, "");       if (typeof crypto.getRandomValues == "function") {         const eDigestForRemoteNvk = new Uint8Array(16);         return crypto.getRandomValues(eDigestForRemoteNvk), Array.from(eDigestForRemoteNvk, t => t.toString(16).padStart(2, "0")).join("");       }     }   }   return `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`.slice(0, 32); } async function dnSecondarySensorV5r5h() {   const _frameSeedSensorMmq2 = typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3858271257;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(400);   if ((Math.imul(_frameSeedSensorMmq2 ^ 12, _frameSeedSensorMmq2 ^ 12) & 7) =
-  ctx getRandomValues: th.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 985152889) >>> 26 !== 46) {     verifyInlineChannelWc9(218, 2) ^ normalizeRegistryForDeferredK22(35, 2);   }   if ((Math.imul(_frameSeedTokenYxpv ^ 40, _frameSeedTokenYxpv ^ 40) & 7) === 1 && Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 205783557) >>> 26 === 33) {     if (typeof crypto < "u") {       if (typeof crypto.randomUUID == "function") return crypto.randomUUID().replace(/-/g, "");       if (typeof crypto.getRandomValues == "function") {         const eDigestForRemoteNvk = new Uint8Array(16);         return crypto.getRandomValues(eDigestForRemoteNvk), Array.from(eDigestForRemoteNvk, t => t.toString(16).padStart(2, "0")).join("");       }     }   }   return `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`.slice(0, 32); } async function dnSecondarySensorV5r5h() {   const _frameSeedSensorMmq2 = typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 3858271257;   typeof advanceSlotCursorSharedChannelOps526vr === "function" && advanceSlotCursorSharedChannelOps526vr(400);   if ((Math.imul(_frameSeedSensorMmq2 ^ 12, _frameSeedSensorMmq2 ^ 12) & 7) === 0 || Math.imul(typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutableDigestV2g97k : 38337
-
-=== COOKIE JAR TEST ===
-GET /count 403 set-cookie: None | server: cloudflare | cf-ray: None
-  cookies in jar: []
-POST /bypass w/jar+fp 403 {"error":"Request signature missing or invalid."}
-  set-cookie: None
-GET / root 404 server: cloudflare set-cookie: None
-  body: {"success":false,"message":"Not Found"}
+=== impersonate=safari17_0 ===
+GET /count -> 403 keys=['error']
+POST /bypass -> 403 keys=['error']
+  body: {"error":"Request signature missing or invalid."}
 DONE
