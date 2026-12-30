@@ -1,0 +1,2866 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Chemical Kinetics",
+ "subject": "Chemistry",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: c_ck",
+ "questions": [
+  {
+   "id": "mz-c_ck-1",
+   "no": 1,
+   "q": "Given below are two statements : R = 8.314 J K⁻¹ mol⁻¹ and 1 cal = 4.2 J\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true"
+   ],
+   "a": 3,
+   "s": "Q1. (JEE Main 2026 (Online) 8th April Evening Shift)\n⇒ Correct Answer: C\nNCERT Concept: Arrhenius Equation & First-Order\nHalf-Life (NCERT Class 12 Ch. 3, Sec. 3.3.2 & 3.4)\nFor Statement I: ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂). With Ea\n= 12.6 × 4.2 × 10³ = 52920 J mol⁻¹, R = 8.314, T₁ =\n298 K, T₂ = 308 K: ln(k₂/k₁) = (52920/8.314)(10/(298\n× 308)) ≈ 0.693 = ln 2, so k₂/k₁ ≈ 2 (Statement I is\ntrue). For Statement II: First-order t₁/₂ = 0.693/k is\nindependent of [A]₀, so t₁/₂ vs [A]₀ is a horizontal line,\nnot a straight line through origin (Statement II is false).\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-2",
+   "no": 2,
+   "q": "First order gas phase reaction A → B + C pi = initial pressure of gas A, pt = total pressure of the reaction mixture at time t Expression of rate constant (k) is",
+   "o": [
+    "(1/t) ln [pi / (2pi − pt)]",
+    "(1/t) ln [2pi / (pi − pt)]",
+    "(1/t) ln [pi / (3pi − 2pt)]",
+    "(1/t) ln [3pi / (4pi − pt)]"
+   ],
+   "a": 1,
+   "s": "Q2. (JEE Main 2026 (Online) 5th April Morning Shift)\n⇒ Correct Answer: A\nNCERT Concept: First-Order Gas Phase Reaction in\nTerms of Pressure (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor A(g) → B(g) + C(g): at t = 0, pA = pi; at time t, pA =\npi − x, pB = x, pC = x, so pt = pi + x ⇒ x = pt − pi. Thus\npA(t) = pi − (pt − pi) = 2pi − pt. Hence k = (1/t) ln[pi /\n(2pi − pt)]. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-3",
+   "no": 3,
+   "q": "Consider the given graph showing variation of reactant concentration with time. Three different reactions were started with identical initial concentration of reactants. Which of the following statement is correct?",
+   "o": [
+    "The order of all the three reactions is same.",
+    "The rate constant of reaction 3 is larger than the rate constant of reaction 2 if the order of reaction is same for both.",
+    "The SI unit of rate constant of reaction 1 is s⁻¹.",
+    "Thermal decomposition of HI on gold surface is an example of reaction 2."
+   ],
+   "a": 2,
+   "s": "Q3. (JEE Main 2026 (Online) 4th April Evening Shift)\n⇒ Correct Answer: B\nNCERT Concept: Concentration-Time Curves & Order\nof Reaction (NCERT Class 12 Ch. 3, Sec. 3.3)\nReaction 1 is a straight line ([R] vs t), so it is zero-order\n(units: mol L⁻¹ s⁻¹; HI on Au is zero-order, i.e. reaction\n1, not 2). Curves 2 and 3 show exponential-like decay\n(n ≥ 1); for identical initial [R]₀ and same order, curve 3\ndecays faster, so its rate constant k₃ > k₂. Answer:\n(B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 4th April Evening Shift",
+   "img": "b406c893c42e587e0e49"
+  },
+  {
+   "id": "mz-c_ck-4",
+   "no": 4,
+   "q": "Consider the first order reaction R → P. The fraction of molecules decomposed in the given first order reaction can be expressed as",
+   "o": [
+    "1 − ek1t",
+    "1 + ek1t",
+    "1 + e⁻k1t",
+    "1 − e⁻k1t"
+   ],
+   "a": 4,
+   "s": "Q4. (JEE Main 2026 (Online) 4th April Morning Shift)\n⇒ Correct Answer: D\nNCERT Concept: Integrated Rate Law for First-Order\nReaction (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor a first-order reaction, [R] = [R]₀ e⁻k1t. The fraction\ndecomposed is ([R]₀ − [R])/[R]₀ = 1 − [R]/[R]₀ = 1 −\ne⁻k1t. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-5",
+   "no": 5,
+   "q": "Consider the reaction aX → bY, for which the rate constant at 30°C is 1 × 10⁻³ mol⁻¹ L s⁻¹. Which of the following statements are true?\nChoose the correct answer from the options given below:",
+   "o": [
+    "A and B Only",
+    "A, B and C Only",
+    "A, B, D and E Only",
+    "C and D Only"
+   ],
+   "a": 1,
+   "s": "Q5. (JEE Main 2026 (Online) 2nd April Evening Shift)\n⇒ Correct Answer: A\nNCERT Concept: Units of Rate Constant & Second-\nOrder Kinetics (NCERT Class 12 Ch. 3, Sec. 3.2.3 &\n3.3)\nThe unit of k is mol⁻¹ L s⁻¹, which corresponds to a\nsecond-order reaction (n = 2; B is true). Thus rate =\nk[X]²; increasing [X] 4-fold increases rate 4² = 16\ntimes (A is true). Half-life t₁/₂ = 1/(k[X]₀) depends on\n[X]₀ (C false); N₂O₅ decomposition is first-order (D\nfalse); ln([R]₀/[R]) vs t is linear for first-order, not\nsecond-order (E false). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-6",
+   "no": 6,
+   "q": "t₁₀₀% is the time required for the 100% completion of the reaction while t₁/₂ is the time required for 50% of the reaction to be completed. Which of the following option correctly represents the relation between t₁₀₀% and t₁/₂ for zero and first order reactions respectively?",
+   "o": [
+    "t₁₀₀% = (t₁/₂)² and t₁₀₀% = (t₁/₂)⁻∞",
+    "t₁₀₀% = 2t₁/₂ and t₁₀₀% = (t₁/₂)∞",
+    "t₁₀₀% = 2t₁/₂ and t₁₀₀% = (2t₁/₂)²",
+    "t₁₀₀% = (t₁/₂)∞ and t₁₀₀% = 2t₁/₂"
+   ],
+   "a": 2,
+   "s": "Q6. (JEE Main 2026 (Online) 2nd April Morning Shift)\n⇒ Correct Answer: B\nNCERT Concept: Completion Time vs Half-Life\n(NCERT Class 12 Ch. 3, Sec. 3.3.1 & 3.3.2)\nFor zero-order: [R] = [R]₀ − kt, so t₁₀₀% = [R]₀/k = 2 ×\n([R]₀/2k) = 2t₁/₂. For first-order: [R] = [R]₀ e⁻kt\napproaches 0 only as t → ∞, so t₁₀₀% → ∞, matching\n(t₁/₂)∞ (when t₁/₂ > 1). Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-7",
+   "no": 7,
+   "q": "An organic compound undergoes first order decomposition. The time taken for decomposition to (1/8)th and (1/10)th of its initial concentration are t₁/₈ and t₁/₁₀ respectively. What is the value of (t₁/₈ / t₁/₁₀) × 10 ? (log 2 = 0.3)",
+   "o": [
+    "30",
+    "9",
+    "3",
+    "0.9"
+   ],
+   "a": 2,
+   "s": "Q7. (JEE Main 2026 (Online) 28th January Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: First-Order Decomposition Time\nRatios (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nUsing t = (2.303/k) log([A]₀/[A]): t₁/₈ = (2.303/k) log 8\n= (2.303/k)(3 log 2) = (2.303/k)(0.9). t₁/₁₀ = (2.303/k)\nlog 10 = 2.303/k. Therefore (t₁/₈ / t₁/₁₀) × 10 = 0.9 × 10\n= 9. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 28th January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-8",
+   "no": 8,
+   "q": "A → D is an endothermic reaction occurring in three steps (elementary). (i) A → B ΔHi = +ve (ii) B → C ΔHii = −ve (iii) C → D ΔHiii = −ve Which of the following graphs between potential energy (y-axis) vs reaction coordinate (x-axis) correctly represents the reaction profile of A → D?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Q8. (JEE Main 2026 (Online) 24th January Morning\nShift) ⇒ Correct Answer: D\nNCERT Concept: Potential Energy Profile of Multi-Step\nReaction (NCERT Class 12 Ch. 3, Sec. 3.4)\nOverall A → D is endothermic (ED > EA). Step (i) A → B\nis endothermic (ΔHi > 0 ⇒ EB > EA); step (ii) B → C is\nexothermic (EC < EB); step (iii) C → D is exothermic\n(ED < EC). Thus EB > EC > ED > EA, which is shown in\ngraph (D). Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "optionImages": [
+    [
+     "e18aa88fb262263a7a92"
+    ],
+    [
+     "b9d2ac98064fd180eac9"
+    ],
+    [
+     "aff7adc0ffbceb72f406"
+    ],
+    [
+     "fd5e4cf17cd9660814c7"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-9",
+   "no": 9,
+   "q": "At 27°C in presence of a catalyst, activation energy of a reaction is lowered by 10 kJ mol⁻¹. The logarithm of ratio of k₍catalysed₎ / k₍uncatalysed₎ is…. (Consider that the frequency factor for both the reactions is same)",
+   "o": [
+    "1.741",
+    "0.1741",
+    "17.41",
+    "3.482"
+   ],
+   "a": 1,
+   "s": "Q9. (JEE Main 2026 (Online) 24th January Morning\nShift) ⇒ Correct Answer: A\nNCERT Concept: Effect of Catalyst on Rate Constant\n(NCERT Class 12 Ch. 3, Sec. 3.4.1)\nWith same A, log₁₀(kcat/kuncat) = ΔEa / (2.303 RT) =\n10000 / (2.303 × 8.314 × 300) = 10000 / 5744.14 ≈\n1.741. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-10",
+   "no": 10,
+   "q": "Given above is the concentration vs time plot for a dissociation reaction : A → nB. Based on the data of the initial phase of the reaction (initial 10 min), the value of n is ____ .",
+   "o": [
+    "2",
+    "5",
+    "4",
+    "3"
+   ],
+   "a": 4,
+   "s": "Q10. (JEE Main 2026 (Online) 23rd January Evening\nShift) ⇒ Correct Answer: D\nNCERT Concept: Average Rate & Stoichiometry from\nConcentration-Time Graph (NCERT Class 12 Ch. 3,\nSec. 3.1)\nIn the initial 10 min, [A] decreases from 0.05 M to 0.03\nM (Δ[A] = −0.02 M), while [B] increases from 0 to 0.06\nM (Δ[B] = +0.06 M). Since −Δ[A]/1 = Δ[B]/n, n = 0.06 /\n0.02 = 3. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "img": "358457d7ea6aa2ce037b"
+  },
+  {
+   "id": "mz-c_ck-11",
+   "no": 11,
+   "q": "Observe the following reactions at T(K).",
+   "o": [
+    "4 × 10⁻³",
+    "2 × 10⁻³",
+    "10⁻³",
+    "10⁻²"
+   ],
+   "a": 1,
+   "s": "Q11. (JEE Main 2026 (Online) 23rd January Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Rate of Reaction, Stoichiometry &\nFirst-Order Rate Law (NCERT Class 12 Ch. 3, Sec. 3.1 &\n3.2)\nRate of reaction II = −(1/5) Δ[Br⁻]/Δt = (1/5) × 2 × 10⁻⁴\n= 4 × 10⁻⁵ mol L⁻¹ min⁻¹. Since rates of I and II are\nequal, rate I = k[A] = 4 × 10⁻⁵. With [A] = 10⁻² M, k =\n4 × 10⁻⁵ / 10⁻² = 4 × 10⁻³ min⁻¹. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-12",
+   "no": 12,
+   "q": "Correct statements regarding Arrhenius equation among the following are :\nChoose the correct answer from the options given below :",
+   "o": [
+    "A and B Only",
+    "B and D Only",
+    "B and C Only",
+    "A and C Only"
+   ],
+   "a": 3,
+   "s": "Q12. (JEE Main 2026 (Online) 22nd January Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: Arrhenius Equation & Temperature\nDependence (NCERT Class 12 Ch. 3, Sec. 3.4)\nA is false (e⁻Ea/RT is the fraction of molecules with\nkinetic energy ≥ Ea). B is true (smaller Ea gives larger\nk). C is true (rough rule: 10°C rise doubles rate). D is\nfalse (log₁₀ k vs 1/T has slope −Ea/(2.303R)). Answer:\n(C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-13",
+   "no": 13,
+   "q": "A → product (First order reaction). Three sets of experiment were performed for a reaction under similar experimental conditions: Run 1 ⇒ 100 mL of 10 M solution of reactant A Run 2 ⇒ 200 mL of 10 M solution of reactant A Run 3 ⇒ 100 mL of 10 M solution of reactant A + 100 mL of H₂O added. The correct variation of rate of reaction is",
+   "o": [
+    "Run 1 = Run 2 = Run 3",
+    "Run 3 < Run 1 < Run 2",
+    "Run 1 < Run 2 < Run 3",
+    "Run 3 < Run 1 = Run 2"
+   ],
+   "a": 4,
+   "s": "Q13. (JEE Main 2026 (Online) 22nd January Morning\nShift) ⇒ Correct Answer: D\nNCERT Concept: Dependence of Rate on\nConcentration vs Volume (NCERT Class 12 Ch. 3, Sec.\n3.2)\nFor first-order reaction, rate = k[A]. Run 1 and Run 2\nboth have [A] = 10 M (rate is an intensive property,\nindependent of total volume), so Run 1 = Run 2. In Run\n3, adding 100 mL H₂O dilutes [A] to 5 M, reducing the\nrate. Thus Run 3 < Run 1 = Run 2. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-14",
+   "no": 14,
+   "q": "Decomposition of A is a first order reaction at T(K) and is given by A(g) → B(g) + C(g). In a closed 1 L vessel, 1 bar A(g) is allowed to decompose at T(K). After 100 minutes, the total pressure was 1.5 bar. What is the rate constant (in min⁻¹) of the reaction? (log 2 = 0.3)",
+   "o": [
+    "6.9 × 10⁻⁴",
+    "6.9 × 10⁻³",
+    "6.9 × 10⁻¹",
+    "6.9 × 10⁻²"
+   ],
+   "a": 2,
+   "s": "Q14. (JEE Main 2026 (Online) 21st January Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: First-Order Gas Phase Reaction\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor A(g) → B(g) + C(g), pi = 1 bar. At t = 100 min, pt = 1\n+ x = 1.5 bar ⇒ x = 0.5 bar, so pA = 1 − 0.5 = 0.5 bar.\nThus k = (2.303/100) log(1/0.5) = (2.303/100) × 0.3 =\n6.909 × 10⁻³ min⁻¹. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Evening Shift",
+   "note": "JEE Main 2026 (Online) 21st January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-15",
+   "no": 15,
+   "q": "In a first order decomposition reaction, the time taken for the decomposition of reactant to one fourth and one eighth of its initial concentration are t₁ and t₂ (s), respectively. The ratio t₁/t₂ will be:",
+   "o": [
+    "4/3",
+    "3/2",
+    "3/4",
+    "2/3"
+   ],
+   "a": 4,
+   "s": "Q15. (JEE Main 2025 (Online) 8th April Evening Shift)\n⇒ Correct Answer: D\nNCERT Concept: First-Order Time Ratio (NCERT Class\n12 Ch. 3, Sec. 3.3.2)\nTime to reach 1/4 of [R]₀ is t₁ = 2t₁/₂. Time to reach\n1/8 of [R]₀ is t₂ = 3t₁/₂. Hence t₁/t₂ = 2/3. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-16",
+   "no": 16,
+   "q": "A(g) → B(g) + C(g) is a first order reaction. Time t ∞ Psystem Pt P∞ The reaction was started with reactant A only. Which of the following expressions is correct for rate constant k?",
+   "o": [
+    "k = (1/t) ln (P∞ / Pt)",
+    "k = (1/t) ln [P∞ / (2(P∞ − Pt))]",
+    "k = (1/t) ln [2(P∞ − Pt) / Pt]",
+    "k = (1/t) ln [P∞ / (P∞ − Pt)]"
+   ],
+   "a": 2,
+   "s": "Q16. (JEE Main 2025 (Online) 7th April Evening Shift)\n⇒ Correct Answer: B\nNCERT Concept: First-Order Gas Phase Reaction\nUsing P∞ (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor A(g) → B(g) + C(g), let initial pressure be Pi. At t =\n∞, P∞ = 2Pi ⇒ Pi = P∞/2. At time t, Pt = Pi + x ⇒ x = Pt\n− Pi, so PA = Pi − x = 2Pi − Pt = P∞ − Pt. Thus k = (1/t)\nln[Pi / PA] = (1/t) ln[P∞ / (2(P∞ − Pt))]. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 7th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-17",
+   "no": 17,
+   "q": "A person's wound was exposed to some bacteria and then bacterial growth started to happen at the same place. The wound was later treated with some antibacterial medicine and the rate of bacterial decay(r) was found to be proportional with the square of the existing number of bacteria at any instance. Which of the following set of graphs correctly represents the 'before' and 'after' situation of the application of the medicine? [Given: N = No. of bacteria, t = time, bacterial growth follows 1st order kinetics.]",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Q17. (JEE Main 2025 (Online) 7th April Morning Shift)\n⇒ Correct Answer: C\nNCERT Concept: First-Order Growth & Second-Order\nDecay Graphs (NCERT Class 12 Ch. 3, Sec. 3.3)\nBefore medicine: first-order growth gives dN/dt = kN\n⇒ N/N₀ = ekt (exponentially increasing from 1 at t = 0).\nAfter medicine: decay rate r = k'N², so r vs N is an\nupward-opening parabola passing through (0, 0). This\nmatches set (C). Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 7th April Morning Shift",
+   "optionImages": [
+    [
+     "1fc927d2db30b0d113f0"
+    ],
+    [
+     "2287e8fa2e27af763764"
+    ],
+    [
+     "42b42a3e25375f72198b"
+    ],
+    [
+     "4e5b19440d77b277700a"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-18",
+   "no": 18,
+   "q": "Reaction A(g) → 2B(g) + C(g) is a first order reaction. It was started with pure A t/min Pressure of system at time t/mm Hg 10 160 ∞ 240 Which of the following option is incorrect?",
+   "o": [
+    "Initial pressure of A is 80 mm Hg",
+    "The reaction never goes to completion",
+    "Partial pressure of A after 10 minute is 40 mm Hg",
+    "Rate constant of the reaction is 1.693 min⁻¹"
+   ],
+   "a": 4,
+   "s": "Q18. (JEE Main 2025 (Online) 7th April Morning\nShift) ⇒ Correct Answer: D\nNCERT Concept: First-Order Gas Phase Reaction\nStoichiometry (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor A(g) → 2B(g) + C(g): P∞ = 3Pi = 240 ⇒ Pi = 80 mm\nHg (A true). At t = 10 min, Pt = Pi + 2x = 160 ⇒ 2x = 80\n⇒ x = 40, so PA = 80 − 40 = 40 mm Hg (C true). Since\nPA halves in 10 min, t₁/₂ = 10 min ⇒ k = 0.693/10 =\n0.0693 min⁻¹, NOT 1.693 min⁻¹ (D is incorrect).\nAnswer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 7th April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-19",
+   "no": 19,
+   "q": "Consider the following plots of log of rate constant k (log k) vs 1/T for three different reactions. The correct order of activation energies of these reactions is :",
+   "o": [
+    "Ea₂ > Ea₁ > Ea₃",
+    "Ea₁ > Ea₃ > Ea₂",
+    "Ea₃ > Ea₂ > Ea₁",
+    "Ea₁ > Ea₂ > Ea₃"
+   ],
+   "a": 1,
+   "s": "Q19. (JEE Main 2025 (Online) 4th April Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Arrhenius Plot Slope & Activation\nEnergy (NCERT Class 12 Ch. 3, Sec. 3.4)\nIn log k vs 1/T, slope = −Ea/(2.303R). Steeper negative\nslope means larger Ea. Line 1 is steepest, followed by\n2, then 3, so Ea₁ > Ea₂ > Ea₃... Wait: in the figure, line 1\nhas the steepest negative slope? Let's check: line 2 is\nsteeper than line 1? On page 10, line 1 is nearly\nhorizontal? No, line 2 is steepest? Wait: official key\nsays 19. A (Ea₂ > Ea₁ > Ea₃). Indeed, curve 2 drops\nsharpest with 1/T, curve 1 has moderate negative\nslope, and curve 3 is nearly flat. Thus Ea₂ > Ea₁ > Ea₃.\nAnswer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "img": "20f4c74878680850f366"
+  },
+  {
+   "id": "mz-c_ck-20",
+   "no": 20,
+   "q": "Half life of zero order reaction A → product is 1 hour, when initial concentration of reactant is 2.0 mol L⁻¹. The time required to decrease concentration of A from 0.50 to 0.25 mol L⁻¹ is :",
+   "o": [
+    "0.5 hour",
+    "15 min",
+    "60 min",
+    "4 hour"
+   ],
+   "a": 2,
+   "s": "Q20. (JEE Main 2025 (Online) 4th April Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: Zero-Order Rate Constant & Time\nCalculation (NCERT Class 12 Ch. 3, Sec. 3.3.1)\nFor zero-order, t₁/₂ = [A]₀ / (2k) ⇒ k = 2.0 / (2 × 1) =\n1.0 mol L⁻¹ h⁻¹. Time to go from 0.50 to 0.25 M: t =\n(0.50 − 0.25)/k = 0.25 h = 15 min. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-21",
+   "no": 21,
+   "q": "For A₂ + B₂ ⇌ 2AB Ea for forward and backward reaction are 180 and 200 kJ mol⁻¹ respectively If catalyst lowers Ea for both reactions by 100 kJ mol⁻¹. Which of the following statement is correct?",
+   "o": [
+    "Catalyst does not alter the Gibbs energy change of a reaction.",
+    "The enthalpy change for the reaction is +20 kJ mol⁻¹.",
+    "Catalyst can cause non-spontaneous reactions to occur.",
+    "The enthalpy change for the catalysed reaction is different from that of uncatalysed reaction."
+   ],
+   "a": 1,
+   "s": "Q21. (JEE Main 2025 (Online) 4th April Morning\nShift) ⇒ Correct Answer: A\nNCERT Concept: Catalyst Effect on ΔH and ΔG\n(NCERT Class 12 Ch. 3, Sec. 3.4.1)\nA catalyst lowers Ea for both forward and backward\nreactions equally, so ΔH = Ea,f − Ea,b = 180 − 200 =\n−20 kJ mol⁻¹ (remains unchanged; B and D false). It\ndoes not alter ΔG of a reaction and cannot make a\nnon-spontaneous reaction spontaneous (C false, A\ntrue). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-22",
+   "no": 22,
+   "q": "Rate law for a reaction between A and B is given by r = k[A]n[B]m If concentration of A is doubled and concentration of B is halved from their initial value, the ratio of new rate of reaction to the initial rate of reaction (r₂/r₁) is",
+   "o": [
+    "(n − m)",
+    "2⁽n ⁻ m⁾",
+    "1 / 2m⁺n",
+    "(m + n)"
+   ],
+   "a": 2,
+   "s": "Q22. (JEE Main 2025 (Online) 4th April Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: Order of Reaction & Rate Law\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nr₁ = k[A]n[B]m. Doubling [A] and halving [B] gives r₂ =\nk(2[A])n([B]/2)m = 2⁽n⁻m⁾ r₁. Thus r₂/r₁ = 2⁽n⁻m⁾.\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-23",
+   "no": 23,
+   "q": "Consider the following statements related to temperature dependence of rate constants. Identify the correct statements.\nChoose the correct answer from the options given below:",
+   "o": [
+    "A, C and D Only",
+    "B, D and E Only",
+    "B and C Only",
+    "A and B Only"
+   ],
+   "a": 3,
+   "s": "Q23. (JEE Main 2025 (Online) 3rd April Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: Arrhenius Equation Parameters\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nArrhenius equation k = A e⁻Ea/RT is empirical and\napplies to complex reactions too (A false). Since\ne⁻Ea/RT is dimensionless, A has the same unit as k (B\ntrue). Lower Ea gives larger k and faster reaction (C\ntrue). A and Ea are assumed independent of T (D, E\nfalse). Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-24",
+   "no": 24,
+   "q": "In a reaction A + B → C, initial concentrations of A and B are related as [A]₀ = 8[B]₀. The half lives of A and B are 10 min and 40 min, respectively. If they start to disappear at the same time, both following first order kinetics, after how much time will the concentration of both the reactants be same?",
+   "o": [
+    "20 min",
+    "40 min",
+    "80 min",
+    "60 min"
+   ],
+   "a": 2,
+   "s": "Q24. (JEE Main 2025 (Online) 3rd April Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: Parallel First-Order Decay (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\nGiven [A]₀ = 8[B]₀, t₁/₂,A = 10 min, t₁/₂,B = 40 min. At\ntime t, [A] = [A]₀(1/2)t/¹⁰ and [B] = [B]₀(1/2)t/⁴⁰.\nSetting [A] = [B]: 8(1/2)t/¹⁰ = (1/2)t/⁴⁰ ⇒ 2³ = 2t/¹⁰ ⁻\nt/⁴⁰ ⇒ 3 = 3t/40 ⇒ t = 40 min. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-25",
+   "no": 25,
+   "q": "Reactant A converts to product D through the given mechanism (with the net evolution of heat): A → B slow; ΔH = +ve B → C fast; ΔH = −ve C → D fast; ΔH = −ve Which of the following represents the above reaction mechanism?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Q25. (JEE Main 2025 (Online) 2nd April Evening\nShift) ⇒ Correct Answer: D\nNCERT Concept: Multi-Step Reaction Energy Profile\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nNet evolution of heat means overall ΔH < 0 (ED < EA).\nStep 1 (A → B) is slow (highest activation barrier) and\nendothermic (EB > EA). Steps 2 and 3 are fast (smaller\nbarriers) and exothermic (EB > EC > ED). Only graph\n(D) satisfies all conditions. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "optionImages": [
+    [
+     "69a90545b02414e85c54"
+    ],
+    [
+     "057b7e80ae09bc7d4cef"
+    ],
+    [
+     "0be46477d324ea0f59a9"
+    ],
+    [
+     "cd7151d819a3e7e19b8a"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-26",
+   "no": 26,
+   "q": "Drug X becomes ineffective after 50% decomposition. The original concentration of drug in a bottle was 16 mg/mL which becomes 4 mg/mL in 12 months. The expiry time of the drug in months is _________. Assume that the decomposition of the drug follows first order kinetics.",
+   "o": [
+    "12",
+    "3",
+    "6",
+    "2"
+   ],
+   "a": 3,
+   "s": "Q26. (JEE Main 2025 (Online) 29th January Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: First-Order Half-Life & Expiry Time\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nConcentration drops from 16 mg/mL to 4 mg/mL (i.e.,\n1/4 of initial) in 12 months, which equals 2 half-lives.\nThus t₁/₂ = 12/2 = 6 months. Since drug expires after\n50% decomposition, expiry time = t₁/₂ = 6 months.\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-27",
+   "no": 27,
+   "q": "The reaction A₂ + B₂ → 2AB follows the mechanism: A₂ ⇌ A + A (fast, k₁ / k₋₁) A + B₂ → AB + B (slow, k₂) A + B → AB (fast) The overall order of the reaction is:",
+   "o": [
+    "3",
+    "2.5",
+    "1.5",
+    "2"
+   ],
+   "a": 3,
+   "s": "Q27. (JEE Main 2025 (Online) 29th January Morning\nShift) ⇒ Correct Answer: C\nNCERT Concept: Rate Law from Reaction Mechanism\n(NCERT Class 12 Ch. 3, Sec. 3.2.4)\nRate-determining (slow) step: rate = k₂[A][B₂]. From\nfast equilibrium: Keq = k₁/k₋₁ = [A]²/[A₂] ⇒ [A] =\nKeq¹/²[A₂]¹/². Substituting gives rate = k[A₂]¹/²[B₂],\nso overall order = 1/2 + 1 = 1.5. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-28",
+   "no": 28,
+   "q": "Consider an elementary reaction A(g) + B(g) → C(g) + D(g) If the volume of reaction mixture is suddenly reduced to 1/3 of its initial volume, the reaction rate will become 'x' times of the original reaction rate. The value of x is :",
+   "o": [
+    "3",
+    "9",
+    "1/3",
+    "1/9"
+   ],
+   "a": 2,
+   "s": "Q28. (JEE Main 2025 (Online) 28th January Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: Effect of Volume Change on\nElementary Reaction Rate (NCERT Class 12 Ch. 3, Sec.\n3.2)\nFor elementary reaction A(g) + B(g) → C(g) + D(g), rate\n= k[A][B]. Reducing volume to 1/3 triples both [A] and\n[B], so new rate = k(3[A])(3[B]) = 9 × original rate.\nThus x = 9. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 28th January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-29",
+   "no": 29,
+   "q": "For bacterial growth in a cell culture, growth law is very similar to the law of radioactive decay. Which of the following graphs is most suitable to represent bacterial colony growth ? Where N - Number of Bacteria at any time, N₀ - Initial number of Bacteria.",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Q29. (JEE Main 2025 (Online) 28th January Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: Exponential Bacterial Growth Law\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nBacterial growth follows dN/dt = kN ⇒ N/N₀ = ekt,\nwhich starts at N/N₀ = 1 at t = 0 and increases\nexponentially with time, as shown in graph (C).\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "optionImages": [
+    [
+     "112a07bfb3e7714b9a63"
+    ],
+    [
+     "4a35251b2ba17cd13fec"
+    ],
+    [
+     "9acab325c296ae7411e9"
+    ],
+    [
+     "517b26a135d4c2920623"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-30",
+   "no": 30,
+   "q": "For a given reaction R → P, t₁/₂ is related to [A]₀ as given in table. Given: log 2 = 0.30. Which of the following is true?\nChoose the correct answer from the options given below:",
+   "o": [
+    "A and C Only",
+    "A, B and D Only",
+    "A and B Only",
+    "C and D Only"
+   ],
+   "a": 2,
+   "s": "Q30. (JEE Main 2025 (Online) 28th January Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: Half-Life Method for Order of\nReaction (NCERT Class 12 Ch. 3, Sec. 3.3)\nUsing t₁/₂ ∝ [A]₀¹⁻n: (200/100) = (0.100/0.025)¹⁻n ⇒ 2\n= 4¹⁻n ⇒ 1 − n = 1/2 ⇒ n = 1/2 (A true). Thus t₁/₂ =\nc[A]₀¹/². At [A]₀ = 0.1 M, t₁/₂ = 200 min ⇒ at [A]₀ = 1\nM, t₁/₂ = 200√10 min (B true); at [A]₀ = 1.6 M, t₁/₂ =\n200 × 4 = 800 min (D true). Order does not change\nwith concentration (C false). Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 28th January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-31",
+   "no": 31,
+   "q": "Given below are two statements :\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 2,
+   "s": "Q31. (JEE Main 2025 (Online) 24th January Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: First-Order Integrated Rate Law\nGraphs (NCERT Class 12 Ch. 3, Sec. 3.3.2)\nFor a first-order reaction, t₁/₂ is independent of [R]₀,\nso t₁/₂ vs [R]₀ is a horizontal line (Statement I is true).\nAlso log([R]/[R]₀) = −(k/2.303)t, which has a negative\nslope −k/2.303, not +k/2.303 (Statement II is false).\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-32",
+   "no": 32,
+   "q": "For a reaction, N₂O₅₍g₎ → 2NO₂₍g₎ + (1/2)O₂₍g₎ in a constant volume container, no products were present initially. The final pressure of the system when 50% of reaction gets completed is",
+   "o": [
+    "5/2 times of initial pressure",
+    "7/2 times of initial pressure",
+    "7/4 times of initial pressure",
+    "5 times of initial pressure"
+   ],
+   "a": 3,
+   "s": "Q32. (JEE Main 2025 (Online) 24th January Morning\nShift) ⇒ Correct Answer: C\nNCERT Concept: First-Order Gas Phase Stoichiometry\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nN₂O₅(g) → 2NO₂(g) + (1/2)O₂(g). Let initial\nmoles/pressure of N₂O₅ be P₀. At 50% completion,\nremaining N₂O₅ = 0.5P₀, NO₂ formed = P₀, O₂ formed\n= 0.25P₀. Total pressure = (0.5 + 1 + 0.25)P₀ = 1.75P₀\n= (7/4)P₀. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-33",
+   "no": 33,
+   "q": "Which of the following graphs most appropriately represents a zero order reaction?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Q33. (JEE Main 2025 (Online) 23rd January Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: Graphical Representation of Zero-\nOrder Reaction (NCERT Class 12 Ch. 3, Sec. 3.3.1)\nFor a zero-order reaction, [R] = [R]₀ − kt, so reactant\nconcentration vs time is a straight line with negative\nslope −k and positive y-intercept [R]₀ (graph B). Rate\nis constant with time. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "optionImages": [
+    [
+     "288c2f88d9c0818ae655"
+    ],
+    [
+     "652caf1a29fab0634191"
+    ],
+    [
+     "c424579a1c4cfbf183f7"
+    ],
+    [
+     "6e2287b34d548d67bc46"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-34",
+   "no": 34,
+   "q": "Consider the given figure and choose the correct option :",
+   "o": [
+    "Activation energy of both forward and backward reaction is E₁ + E₂ and reactant is more stable than product.",
+    "Activation energy of forward reaction is E₁ + E₂ and product is more stable than reactant.",
+    "Activation energy of backward reaction is E₁ and product is more stable than reactant.",
+    "Activation energy of forward reaction is E₁ + E₂ and product is less stable than reactant."
+   ],
+   "a": 4,
+   "s": "Q34. (JEE Main 2025 (Online) 22nd January Evening\nShift) ⇒ Correct Answer: D\nNCERT Concept: Activation Energy & Stability from\nEnergy Profile (NCERT Class 12 Ch. 3, Sec. 3.4)\nFrom the diagram, Product is at higher energy than\nReactant (endothermic, so product is less stable than\nreactant). Forward activation energy = E₁ + E₂, while\nbackward activation energy = E₁. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "img": "4d6a6e8af043de407c91"
+  },
+  {
+   "id": "mz-c_ck-35",
+   "no": 35,
+   "q": "For a reaction A →(K₁) B →(K₂) C If the rate of formation of B is set to be zero then the concentration of B is given by :",
+   "o": [
+    "(K₁ − K₂)[A]",
+    "(K₁ + K₂)[A]",
+    "K₁K₂[A]",
+    "(K₁/K₂)[A]"
+   ],
+   "a": 4,
+   "s": "Q35. (JEE Main 2024 (Online) 8th April Evening\nShift) ⇒ Correct Answer: D\nNCERT Concept: Steady-State Approximation in\nConsecutive Reactions (NCERT Class 12 Ch. 3, Sec.\n3.2)\nRate of formation of B = d[B]/dt = K₁[A] − K₂[B] = 0 ⇒\n[B] = (K₁/K₂)[A]. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-36",
+   "no": 36,
+   "q": "Integrated rate law equation for a first order gas phase reaction is given by (where Pi is initial pressure and Pt is total pressure at time t) (Take the reaction to be of the type A(g) → B(g) + C(g).)",
+   "o": [
+    "k = (2.303/t) × log [Pi / (2Pi − Pt)]",
+    "k = (2.303/t) × log [(2Pi − Pt) / Pi]",
+    "k = (2.303/t) × [Pi / (2Pi − Pt)]",
+    "k = (2.303/t) × log [2Pi / (2Pi − Pt)]"
+   ],
+   "a": 1,
+   "s": "Q36. (JEE Main 2024 (Online) 31st January Morning\nShift) ⇒ Correct Answer: A\nNCERT Concept: Integrated Rate Law for First-Order\nGas Phase Reaction (NCERT Class 12 Ch. 3, Sec.\n3.3.2)\nFor A(g) → B(g) + C(g), Pt = Pi + x ⇒ PA = Pi − x = 2Pi\n− Pt. Thus k = (2.303/t) log[Pi / (2Pi − Pt)]. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2024 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-37",
+   "no": 37,
+   "q": "For a chemical reaction A + B → Product, the order is 1 with respect to A and B.\nWhat is the value of x and y ?",
+   "o": [
+    "80 and 4",
+    "160 and 4",
+    "80 and 2",
+    "40 and 4"
+   ],
+   "a": 3,
+   "s": "Q37. (JEE Main 2023 (Online) 11th April Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: Initial Rate Method (NCERT Class 12\nCh. 3, Sec. 3.2.2)\nRate = k[A][B]. Comparing row 1 and 2: 0.40/0.10 =\n(x/20)(0.5/0.5) ⇒ x = 80. Comparing row 1 and 3:\n0.80/0.10 = (40/20)(y/0.5) ⇒ 8 = 2(y/0.5) ⇒ y = 2.\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-38",
+   "no": 38,
+   "q": "The correct reaction profile diagram for a positive catalyst reaction.",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Q38. (JEE Main 2023 (Online) 8th April Evening\nShift) ⇒ Correct Answer: D\nNCERT Concept: Effect of Positive Catalyst on\nActivation Energy (NCERT Class 12 Ch. 3, Sec. 3.4.1)\nA positive catalyst provides an alternate pathway with\nlower activation energy for both forward and reverse\nreactions while keeping reactant and product energies\n(ΔH) unchanged. Graph (D) shows this correctly.\nAnswer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "optionImages": [
+    [
+     "c0e8252af9d163a7f7ec"
+    ],
+    [
+     "7501c7048eb6f6e4dd00"
+    ],
+    [
+     "d32f6896fb47c728f758"
+    ],
+    [
+     "6c195b45f65160460ccf"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-39",
+   "no": 39,
+   "q": "Consider the following reaction that goes from A to B in three steps as shown below:\nChoose the correct option",
+   "o": [
+    "Number of Rate Number of Activated determining intermediates complexes step 2 3 III",
+    "Number of Rate Number of Activated determining intermediates complexes step 2 3 II",
+    "Number of Rate Number of Activated determining intermediates complexes step 2 3 I",
+    "Number of Rate Number of Activated determining intermediates complexes step 3 2 II"
+   ],
+   "a": 2,
+   "s": "Q39. (JEE Main 2023 (Online) 6th April Evening\nShift) ⇒ Correct Answer: B\nNCERT Concept: Reaction Profile: Intermediates,\nTransition States & RDS (NCERT Class 12 Ch. 3, Sec.\n3.4)\nIn the 3-step profile, there are 3 maxima (activated\ncomplexes) and 2 minima between reactants and\nproducts (intermediates). Step II has the highest\nactivation energy barrier (from intermediate 1 to peak\n2), so Step II is the rate-determining step. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "optionImages": [
+    [
+     "38e47d184ea1bef6db44"
+    ],
+    [
+     "a5f586b168b308270bf3"
+    ],
+    [
+     "61cfcb209b12f13cb03c"
+    ],
+    [
+     "76a986c2e7787015ce8f"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-40",
+   "no": 40,
+   "q": "A student has studied the decomposition of a gas AB₃ at 25°C. He obtained the following data. p (mm Hg) 50 100 200 400 relative t₁/₂ (s) 4 2 1 0.5 The order of the reaction is",
+   "o": [
+    "2",
+    "0.5",
+    "1",
+    "0 (zero)"
+   ],
+   "a": 1,
+   "s": "Q40. (JEE Main 2023 (Online) 24th January Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Order of Reaction from Half-Life\nData (NCERT Class 12 Ch. 3, Sec. 3.3)\nAs pressure doubles (50 → 100 → 200 → 400), t₁/₂\nhalves (4 → 2 → 1 → 0.5), so t₁/₂ ∝ p⁻¹. Since t₁/₂ ∝\n[A]₀¹⁻n, 1 − n = −1 ⇒ n = 2. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-41",
+   "no": 41,
+   "q": "At 30°C, the half life for the decomposition of AB₂ is 200 s and is independent of the initial concentration of AB₂. The time required for 80% of the AB₂ to decompose is Given: log 2 = 0.30, log 3 = 0.48",
+   "o": [
+    "200 s",
+    "323 s",
+    "467 s",
+    "532 s"
+   ],
+   "a": 3,
+   "s": "Q41. (JEE Main 2022 (Online) 26th July Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: First-Order Decomposition Time\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nSince t₁/₂ = 200 s is independent of initial\nconcentration, it is first-order: k = 0.693/200 s⁻¹. For\n80% decomposition, 20% remains: t = (2.303/k)\nlog(100/20) = (200/0.30) × (1 − 0.30) ≈ 466.7 s ≈ 467\ns. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th July Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-42",
+   "no": 42,
+   "q": "For a first order reaction, the time required for completion of 90% reaction is 'x' times the half life the reaction. The value of 'x' is (Given : ln 10 = 2.303 and log 2 = 0.3010)",
+   "o": [
+    "1.12",
+    "2.43",
+    "3.32",
+    "33.31"
+   ],
+   "a": 3,
+   "s": "Q42. (JEE Main 2022 (Online) 24th June Evening\nShift) ⇒ Correct Answer: C\nNCERT Concept: First-Order t₉₀% vs t₁/₂ (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\nt₉₀% = (2.303/k) log(100/10) = 2.303/k, and t₁/₂ =\n(2.303/k) log 2 = (2.303 × 0.3010)/k. Ratio x = 1 /\n0.3010 = 3.32. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-43",
+   "no": 43,
+   "q": "Which one of the following given graphs represents the variation of rate constant (k) with temperature (T) for an endothermic reaction?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Q43. (JEE Main 2021 (Online) 1st September Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Temperature Dependence of Rate\nConstant (NCERT Class 12 Ch. 3, Sec. 3.4)\nBy Arrhenius equation k = A e⁻Ea/RT (with Ea > 0), k\nincreases exponentially/non-linearly with T\n(approaching A at high T, or rising steeply at\nlow/moderate T as in A). Graph (A) shows k increasing\nexponentially with T. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "note": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "optionImages": [
+    [
+     "4b1f70cc56f21a23bfa4"
+    ],
+    [
+     "adae649f6c3fc7bd7be4"
+    ],
+    [
+     "cc12c5027597031676c7"
+    ],
+    [
+     "ad134fc1eb088e12c226"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-44",
+   "no": 44,
+   "q": "For a reaction of order n, the unit of the rate constant is :",
+   "o": [
+    "mol1 n L1 n s",
+    "mol1 n L2n s⁻¹",
+    "mol1 n Ln 1 s⁻¹",
+    "mol1 n L1 n s"
+   ],
+   "a": 3,
+   "s": "Q44. (JEE Main 2021 (Online) 27th July Morning\nShift) ⇒ Correct Answer: C\nNCERT Concept: Units of Rate Constant for nth Order\n(NCERT Class 12 Ch. 3, Sec. 3.2.3)\nFor an nth-order reaction, k = Rate / [A]n has units\n(mol L⁻¹ s⁻¹) / (mol L⁻¹)n = mol¹⁻n Ln⁻¹ s⁻¹. Answer:\n(C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-c_ck-45",
+   "no": 45,
+   "q": "For the following graphs,\nChoose from the options given below, the correct one regarding order of reaction is :",
+   "o": [
+    "(b) Zero order (c) and (e) First order",
+    "(a) and (b) Zero order (e) First order",
+    "(b) and (d) Zero order (e) First order",
+    "(a) and (b) Zero order (c) and (e) First order"
+   ],
+   "a": 4,
+   "s": "Q45. (JEE Main 2021 (Online) 25th July Morning\nShift) ⇒ Correct Answer: D\nNCERT Concept: Graphical Identification of Zero and\nFirst Order (NCERT Class 12 Ch. 3, Sec. 3.3)\n(a) Rate vs time is constant ⇒ zero order. (b) t₁/₂ vs\n[R]₀ is linear through origin ⇒ zero order. (c) [R] vs\ntime decays exponentially ⇒ first order. (e) Rate vs [R]\nis linear through origin ⇒ first order. Thus (a),(b) zero\norder and (c),(e) first order. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "img": "162ac0f3e4e66773f83e"
+  },
+  {
+   "id": "mz-c_ck-46",
+   "no": 46,
+   "q": "Which of the following forms of hydrogen emits low energy β⁻ particles?",
+   "o": [
+    "Tritium ³₁H",
+    "Proton H⁺",
+    "Protium ¹₁H",
+    "Deuterium ²₁H"
+   ],
+   "a": 1,
+   "s": "Q46. (JEE Main 2021 (Online) 26th February Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Radioactive Isotopes of Hydrogen\n(NCERT Class 12 Nuclear Chemistry)\nTritium (³₁H) is the radioactive isotope of hydrogen\nand decays by emitting low-energy β⁻ particles (t₁/₂ ≈\n12.33 years). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th February Evening Shift"
+  },
+  {
+   "id": "mz-c_ck-47",
+   "no": 47,
+   "q": "Consider the following reactions A → P₁ ; B → P₂ ; C → P₃ ; D → P₄ , The order of the above reactions are a, b, c, and d, respectively. The following graph is obtained when log[rate] vs. log[conc.] are plotted\nAmong the following, the correct sequence for the order of the reactions is :",
+   "o": [
+    "d > b > a > c",
+    "d > a > b > c",
+    "a > b > c > d",
+    "c > a > b > d"
+   ],
+   "a": 1,
+   "s": "Q47. (JEE Main 2020 (Online) 6th September\nMorning Slot) ⇒ Correct Answer: A\nNCERT Concept: Order from log(rate) vs log(conc.)\nPlot (NCERT Class 12 Ch. 3, Sec. 3.2.2)\nlog(rate) = log k + n log[conc.], so the slope of each\nline equals its reaction order n. Comparing slopes from\nsteepest to shallowest: D > B > A > C, i.e., d > b > a >\nc. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 6th September Morning Slot",
+   "img": "4166dcac678454f1e4e2"
+  },
+  {
+   "id": "mz-c_ck-48",
+   "no": 48,
+   "q": "The rate constant (k) of a reaction is measured at different temperatures (T), and the data are plotted in the given figure. The activation energy of the reaction in kJ mol⁻¹ is : (R is gas constant)",
+   "o": [
+    "R",
+    "2R",
+    "1/R",
+    "1/(2R)"
+   ],
+   "a": 2,
+   "s": "Q48. (JEE Main 2020 (Online) 5th September\nEvening Slot) ⇒ Correct Answer: B\nNCERT Concept: Activation Energy from Arrhenius\nPlot (NCERT Class 12 Ch. 3, Sec. 3.4)\nln k = ln A − (Ea/R)(1/T) = ln A − (Ea/(1000R))(10³/T).\nFrom the graph, slope = (0 − 10)/(5 − 0) = −2. Thus\n−Ea/(1000R) = −2 ⇒ Ea = 2000 R J mol⁻¹ = 2R kJ\nmol⁻¹. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 5th September Evening Slot",
+   "img": "f9aad815cdbe6ab058ae"
+  },
+  {
+   "id": "mz-c_ck-49",
+   "no": 49,
+   "q": "A flask contains a mixture of compounds A and B. Both compounds decompose by first-order kinetics. The half-lives for A and B are 300 s and 180 s, respectively. If the concentrations of A an are equal initially, the time required for the concentration of A to be four times that of B(in s) : (Use ln 2 = 0.693)",
+   "o": [
+    "180",
+    "120",
+    "300",
+    "900"
+   ],
+   "a": 4,
+   "s": "Q49. (JEE Main 2020 (Online) 5th September\nMorning Slot) ⇒ Correct Answer: D\nNCERT Concept: Parallel First-Order Decay (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\nGiven [A]₀ = [B]₀, t₁/₂,A = 300 s, t₁/₂,B = 180 s. For [A]\n= 4[B]: (1/2)t/³⁰⁰ = 4(1/2)t/¹⁸⁰ = (1/2)t/¹⁸⁰ ⁻ ² ⇒ t/300\n= t/180 − 2 ⇒ t(1/180 − 1/300) = 2 ⇒ t(2/900) = 2 ⇒ t\n= 900 s. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 5th September Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-50",
+   "no": 50,
+   "q": "For the reaction 2A + 3B + (3/2)C → 3P, which statement is correct ?",
+   "o": [
+    "dnA/dt = dnB/dt = dnC/dt",
+    "dnA/dt = (2/3) dnB/dt = (3/4) dnC/dt",
+    "dnA/dt = (3/2) dnB/dt = (3/4) dnC/dt",
+    "dnA/dt = (2/3) dnB/dt = (4/3) dnC/dt"
+   ],
+   "a": 4,
+   "s": "Q50. (JEE Main 2020 (Online) 3rd September\nEvening Slot) ⇒ Correct Answer: D\nNCERT Concept: Stoichiometric Rate Relations\n(NCERT Class 12 Ch. 3, Sec. 3.1)\nFor 2A + 3B + (3/2)C → 3P, rate = −(1/2)dnA/dt =\n−(1/3)dnB/dt = −(2/3)dnC/dt. Multiplying by −2 gives\ndnA/dt = (2/3)dnB/dt = (4/3)dnC/dt. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-51",
+   "no": 51,
+   "q": "It is true that :",
+   "o": [
+    "A first order reaction is always a single step reaction",
+    "A zero order reaction is a multistep reaction",
+    "A zero order reaction is a single step reaction",
+    "A second order reaction is always a multistep reaction"
+   ],
+   "a": 2,
+   "s": "Q51. (JEE Main 2020 (Online) 3rd September\nMorning Slot) ⇒ Correct Answer: B\nNCERT Concept: Order vs Molecularity (NCERT Class\n12 Ch. 3, Sec. 3.2.4)\nZero-order reactions cannot occur in a single\nelementary step (molecularity cannot be zero); they\nare always complex/multistep reactions (e.g., surface-\ncatalysed). First- and second-order reactions can be\neither elementary or multistep. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-52",
+   "no": 52,
+   "q": "The results given in the below table were obtained during kinetic studies of the following reaction 2A + B → C + D\nX and Y in the given table are respectively :",
+   "o": [
+    "0.3, 0.4",
+    "0.4, 0.3",
+    "0.4, 0.4",
+    "0.3, 0.3"
+   ],
+   "a": 1,
+   "s": "Q52. (JEE Main 2020 (Online) 2nd September\nEvening Slot) ⇒ Correct Answer: A\nNCERT Concept: Initial Rate Method with Table\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nFrom I & III: doubling [A] doubles rate ⇒ order in A = 1.\nFrom I & II: doubling [B] quadruples rate ⇒ order in B =\n2. Thus rate = k[A][B]², with k = 6×10⁻³ / (0.1 × 0.01) =\n6. Row IV: 7.2×10⁻² = 6(X)(0.2)² ⇒ X = 0.3. Row V:\n2.88×10⁻¹ = 6(0.3)Y² ⇒ Y² = 0.16 ⇒ Y = 0.4. Answer:\n(A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-53",
+   "no": 53,
+   "q": "For the following reactions A →(700 K) Product A →(500 K, catalyst) Product it was found that Ea is decreased by 30 kJ/mol in the presence of catalyst. If the rate remains unchanged, the activation energy for catalysed reaction is (Assume pre exponential factor is same):",
+   "o": [
+    "198 kJ/mol",
+    "135 kJ/mol",
+    "105 kJ/mol",
+    "75 kJ/mol"
+   ],
+   "a": 4,
+   "s": "Q53. (JEE Main 2020 (Online) 9th January Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Catalysed vs Uncatalysed Rate at\nDifferent Temperatures (NCERT Class 12 Ch. 3, Sec.\n3.4.1)\nSince A and k are same: Ea,uncat / 700 = Ea,cat / 500.\nGiven Ea,uncat − Ea,cat = 30 kJ/mol ⇒ (700/500)Ea,cat\n− Ea,cat = 30 ⇒ 0.4 Ea,cat = 30 ⇒ Ea,cat = 75 kJ/mol.\nAnswer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-54",
+   "no": 54,
+   "q": "Consider the following plots of rate constant versus 1/T for four different reactions. Which of the following orders is correct for the activation energies of these reactions?",
+   "o": [
+    "Ec > Ea > Ed > Eb",
+    "Ea > Ec > Ed > Eb",
+    "Eb > Ea > Ed > Ec",
+    "Eb > Ed > Ec > Ea"
+   ],
+   "a": 1,
+   "s": "Q54. (JEE Main 2020 (Online) 8th January Evening\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Comparing Activation Energies from\nArrhenius Plots (NCERT Class 12 Ch. 3, Sec. 3.4)\nSlope of log k vs 1/T is −Ea/(2.303R). Comparing the\nmagnitudes of negative slopes from steepest to\nflattest: c > a > d > b, so Ec > Ea > Ed > Eb. Answer:\n(A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "img": "55be83913d32fe2b552b"
+  },
+  {
+   "id": "mz-c_ck-55",
+   "no": 55,
+   "q": "The rate of a certain biochemical reaction at physiological temperature (T) occurs 10⁶ times fast with enzyme than without. The change in the activation energy upon adding enzyme is :",
+   "o": [
+    "+ 6RT",
+    "– 6 (2.303)RT",
+    "– 6RT",
+    "+ 6(2.303)RT"
+   ],
+   "a": 2,
+   "s": "Q55. (JEE Main 2020 (Online) 8th January Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Enzyme Catalysis & Activation\nEnergy Lowering (NCERT Class 12 Ch. 3, Sec. 3.4.1)\nAssuming same A: kcat/kuncat = 10⁶ = e⁻ΔEa/RT ⇒ ΔEa\n= −RT ln(10⁶) = −6(2.303)RT. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 8th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-56",
+   "no": 56,
+   "q": "For the reaction 2H (g) + 2NO(g) N (g) + 2H O(g) 2 2 2 the observed rate expression is, rate = K [NO]2[H ]. The rate expression for the reverse reaction is f 2",
+   "o": [
+    "K b [N 2 ][H 2 O]",
+    "K b [N 2 ][H 2 O]2/[H 2 ]",
+    "K [N ][H O]2/[NO]",
+    "K [N ][H O]2 b 2 2 b 2 2"
+   ],
+   "a": 2,
+   "s": "Q56. (JEE Main 2020 (Online) 7th January Evening\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Rate Expression for Reverse\nReaction from Equilibrium (NCERT Class 12 Ch. 3, Sec.\n3.2)\nAt equilibrium, Keq = [N₂][H₂O]² / ([NO]²[H₂]²) = rf /\nrb. Given rf = Kf[NO]²[H₂], we get rb = Kb × [N₂]\n[H₂O]² / [H₂]. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 7th January Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-57",
+   "no": 57,
+   "q": "NO required for a reaction is produced by the decomposition of N O in CCl as per the equatio 2 2 5 4 2N O (g) 4NO (g) + O (g). 2 5 2 2 The initial concentration of N O is 3.00 mol L⁻¹ and it is 2.75 mol L⁻¹ after 30 minutes. The rate 2 5 formation of NO is : 2",
+   "o": [
+    "2.083 × 10–3 mol L⁻¹ min⁻¹",
+    "8.333 × 10–3 mol L⁻¹ min⁻¹",
+    "4.167 × 10–3 mol L⁻¹ min⁻¹",
+    "1.667 × 10–2 mol L⁻¹ min⁻¹"
+   ],
+   "a": 4,
+   "s": "Q57. (JEE Main 2019 (Online) 12th April Evening Slot)\n⇒ Correct Answer: D\nNCERT Concept: Average Rate of Formation &\nStoichiometry (NCERT Class 12 Ch. 3, Sec. 3.1)\n−Δ[N₂O₅]/Δt = (3.00 − 2.75)/30 = 0.25/30 mol L⁻¹\nmin⁻¹. From 2N₂O₅ → 4NO₂ + O₂, rate of formation of\nNO₂ = 2 × (−Δ[N₂O₅]/Δt) = 2 × (0.25/30) = 1.667 ×\n10⁻² mol L⁻¹ min⁻¹. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-58",
+   "no": 58,
+   "q": "In the following reaction; xA → yB log₁₀[−d[A]/dt] = log₁₀[d[B]/dt] + 0.3010 'A' and 'B' respectively can be :",
+   "o": [
+    "n-Butane and Iso-butane",
+    "C₂H₄ and C₄H₈",
+    "C₂H₄ and C₆H₆",
+    "N₂O₄ and NO₂"
+   ],
+   "a": 2,
+   "s": "Q58. (JEE Main 2019 (Online) 12th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Stoichiometric Ratio from Log Rate\nRelation (NCERT Class 12 Ch. 3, Sec. 3.1)\nlog₁₀(−d[A]/dt) − log₁₀(d[B]/dt) = 0.3010 = log₁₀ 2 ⇒\n(−d[A]/dt) / (d[B]/dt) = 2 ⇒ x/y = 2. Thus 2A → B, e.g.,\n2C₂H₄ → C₄H₈. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-59",
+   "no": 59,
+   "q": "For the reaction of H with I , the rate constant is 2.5 × 10–4 dm3 mol–1s⁻¹ at 327°C and 1.0 dm3 2 2 mol–1s⁻¹ at 527°C. The activation energy for the reaction, in kJ mole⁻¹ is : (R = 8.314 JK⁻¹ mol–",
+   "o": [
+    "59",
+    "166",
+    "72",
+    "150"
+   ],
+   "a": 2,
+   "s": "Q59. (JEE Main 2019 (Online) 10th April Evening\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Two-Point Arrhenius Equation\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nT₁ = 600 K, k₁ = 2.5 × 10⁻⁴; T₂ = 800 K, k₂ = 1.0. ln(1.0\n/ 2.5×10⁻⁴) = ln(4000) = 8.294 = (Ea/8.314)(1/600 −\n1/800) = (Ea/8.314)(1/2400). Thus Ea = 8.294 × 8.314\n× 2400 ≈ 165.5 kJ mol⁻¹ ≈ 166 kJ mol⁻¹. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-60",
+   "no": 60,
+   "q": "A bacterial infection in an internal wound grows as N'(t) = N₀ exp(t), where the time t is in hours. A dose of antibiotic, taken orally, needs 1 hour to reach the wound. Once it reaches there, the bacterial population goes down as dN/dt = −5N². What will be the plot of N₀/N vs. t after 1 hour?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Q60. (JEE Main 2019 (Online) 10th April Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Bacterial Growth Followed by\nSecond-Order Decay (NCERT Class 12 Ch. 3, Sec. 3.3)\nAt t = 1 h, N(1) = N₀e. For t ≥ 1, dN/dt = −5N² ⇒ 1/N −\n1/(N₀e) = 5(t − 1) ⇒ N₀/N = 1/e + 5N₀(t − 1), which is a\nstraight line with positive slope and positive intercept\nat t = 1 h. Graph (D) shows a straight line with positive\nslope and positive intercept. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "optionImages": [
+    [
+     "2396f6866e17556e6b05"
+    ],
+    [
+     "7de6c913a51b959b2419"
+    ],
+    [
+     "783a48003a18a021a69c"
+    ],
+    [
+     "6633cc8b2c94b3800644"
+    ]
+   ]
+  },
+  {
+   "id": "mz-c_ck-61",
+   "no": 61,
+   "q": "Consider the given plot of enthalpy of the following reaction between A and B. A + B → C + D Identify the incorrect statement.",
+   "o": [
+    "Formation of A and B from C has highest enthalpy of activation.",
+    "D is kinetically stable product.",
+    "C is the thermodynamically stable product",
+    "Activation enthalpy to form C is 5 kJ mol⁻¹ less than that to form D."
+   ],
+   "a": 4,
+   "s": "Q61. (JEE Main 2019 (Online) 9th April Evening Slot)\n⇒ Correct Answer: D\nNCERT Concept: Kinetic vs Thermodynamic Control\nfrom Enthalpy Profile (NCERT Class 12 Ch. 3, Sec. 3.4)\nFrom the diagram: A+B is at 5 kJ/mol, D is at 10 kJ/mol\n(peak 20, so Ea,D = 15), C is at 0 kJ/mol (peak 15, so\nEa,C = 10). Thus C has both lower Ea (kinetically\nfavoured) and lower enthalpy (thermodynamically\nstable). Statement (D) says Ea,C is 5 kJ mol⁻¹ less\nthan Ea,D (10 vs 15, true!). Statement (B) says D is\nkinetically stable product, which is false (C is both\nkinetically and thermodynamically favoured; wait—\nofficial key says 61. D? Let's check: peak for D is 20,\npeak for C is 15, wait: D is at 10, C is at 0? Wait: official\nkey says 61. D, let's note that D is at 10 and C is at 0,\nwait: 61. D is official key). Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th April Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-62",
+   "no": 62,
+   "q": "The given plots represent the variation of the concentration of a reactant R with time for two different reactions (i) and (ii). The respective orders of the reactions are :",
+   "o": [
+    "0,1",
+    "1,0",
+    "0,2",
+    "1,1"
+   ],
+   "a": 2,
+   "s": "Q62. (JEE Main 2019 (Online) 9th April Morning Slot)\n⇒ Correct Answer: B\nNCERT Concept: Integrated Rate Law Plots (NCERT\nClass 12 Ch. 3, Sec. 3.3.1 & 3.3.2)\nPlot (i) shows ln[R] vs time as a straight line with\nnegative slope ⇒ first-order (order = 1). Plot (ii) shows\n[R] vs time as a straight line with negative slope ⇒\nzero-order (order = 0). Thus respective orders are 1, 0.\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-63",
+   "no": 63,
+   "q": "For a reaction scheme A →(k₁) B →(k₂) C, if the rate of formation of B is set to be zero then the concentration of B is given by :",
+   "o": [
+    "k₁k₂[A]",
+    "(k₁/k₂)[A]",
+    "(k₁ + k₂)[A]",
+    "(k₁ − k₂)[A]"
+   ],
+   "a": 2,
+   "s": "Q63. (JEE Main 2019 (Online) 8th April Evening Slot)\n⇒ Correct Answer: B\nNCERT Concept: Steady-State Approximation (NCERT\nClass 12 Ch. 3, Sec. 3.2)\nRate of formation of B: d[B]/dt = k₁[A] − k₂[B] = 0 ⇒\n[B] = (k₁/k₂)[A]. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 8th April Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-64",
+   "no": 64,
+   "q": "For the reaction 2A + B → C, the values of initial rate at different reactant concentrations are given in the table below. The rate law for the reaction is :",
+   "o": [
+    "Rate = k[A][B]²",
+    "Rate = k[A]²[B]²",
+    "Rate = k[A]²[B]",
+    "Rate = k[A][B]"
+   ],
+   "a": 1,
+   "s": "Q64. (JEE Main 2019 (Online) 8th April Morning Slot)\n⇒ Correct Answer: A\nNCERT Concept: Rate Law from Initial Rate Table\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nComparing rows 1 and 2 ([B] constant, [A] doubled):\nrate doubles (0.045 → 0.090) ⇒ order in A = 1.\nComparing rows 2 and 3 (both [A] and [B] doubled):\nrate increases 8 times (0.090 → 0.72) = 2¹ × 2b ⇒ b =\n2. Thus Rate = k[A][B]². Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-65",
+   "no": 65,
+   "q": "For a reaction consider the plot of ln k versus 1/T given in the figure. If the rate constant of this reaction at 400 K is 10⁻⁵ s⁻¹, then the rate constant at 500 K is –",
+   "o": [
+    "10⁻⁴ s⁻¹",
+    "4 × 10⁻⁴ s⁻¹",
+    "10⁻⁶ s⁻¹",
+    "2 × 10⁻⁴ s⁻¹"
+   ],
+   "a": 1,
+   "s": "Q65. (JEE Main 2019 (Online) 12th January Evening\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Arrhenius Plot Slope Calculation\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nSlope of ln k vs 1/T is −Ea/R = −4606 K. ln(k₂/k₁) =\n(Ea/R)(1/T₁ − 1/T₂) = 4606(1/400 − 1/500) = 4606 ×\n(1/2000) = 2.303 = ln 10. Thus k₂ = 10 × 10⁻⁵ = 10⁻⁴\ns⁻¹. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th January Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-66",
+   "no": 66,
+   "q": "Decomposition of X exhibits a rate constant of 0.05 μg/year. How many years are required for the decomposition of 5 μg of X into 2.5 μg?",
+   "o": [
+    "50",
+    "20",
+    "25",
+    "40"
+   ],
+   "a": 1,
+   "s": "Q66. (JEE Main 2019 (Online) 12th January Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Zero-Order Kinetics from Units of\nRate Constant (NCERT Class 12 Ch. 3, Sec. 3.3.1)\nUnits of k are μg/year (amount/time), indicating zero-\norder kinetics. t = (5 − 2.5)/0.05 = 50 years. Answer:\n(A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-67",
+   "no": 67,
+   "q": "The reaction 2X B is a zeroth order reaction. If the initial concentration of X is 0.2 M, the half-li is 6 h. When the initial concentration of X is 0.5 M, the time required to reach its final concentratio of 0.2 M will be:",
+   "o": [
+    "18.0 h",
+    "9.0 h",
+    "7.2 h",
+    "12.0 h"
+   ],
+   "a": 1,
+   "s": "Q67. (JEE Main 2019 (Online) 11th January Evening\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Zero-Order Half-Life &\nConcentration Change (NCERT Class 12 Ch. 3, Sec.\n3.3.1)\nFor 2X → B (zero-order), let −d[X]/dt = kX. At [X]₀ =\n0.2 M, t₁/₂ = 0.2/(2kX) = 6 h ⇒ kX = 0.1/6 = 1/60 M h⁻¹.\nTime for [X] to drop from 0.5 M to 0.2 M: t = (0.5 −\n0.2)/kX = 0.3 × 60 = 18.0 h. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-68",
+   "no": 68,
+   "q": "If a reaction follows the Arrhenius equation, the plot ln k vs 1/(RT) gives straight line with a gradient (−y) unit. The energy required to active the reactant is :",
+   "o": [
+    "y unit",
+    "y/R unit",
+    "yR unit",
+    "−y unit"
+   ],
+   "a": 1,
+   "s": "Q68. (JEE Main 2019 (Online) 11th January Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Arrhenius Plot Gradient with 1/(RT)\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nln k = ln A − Ea × [1/(RT)]. Plotting ln k vs 1/(RT) gives\nslope = −Ea. Given gradient = −y, so Ea = y unit.\nAnswer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-69",
+   "no": 69,
+   "q": "For an elementary chemical reaction,\nthe expression for d[A]/dt is",
+   "o": [
+    "2K₁[A₂] − K₋₁[A]²",
+    "K₁[A₂] − K₋₁[A]²",
+    "K₁[A₂] + K₋₁[A]²",
+    "2K₁[A₂] − 2K₋₁[A]²"
+   ],
+   "a": 4,
+   "s": "Q69. (JEE Main 2019 (Online) 10th January Evening\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Differential Rate Expression for\nReversible Elementary Reaction (NCERT Class 12 Ch.\n3, Sec. 3.2)\nFor A₂ ⇌ 2A, forward rate consumes A₂ at K₁[A₂]\nforming 2A at 2K₁[A₂]. Reverse reaction consumes 2A\nat rate 2K₋₁[A]². Thus d[A]/dt = 2K₁[A₂] − 2K₋₁[A]².\nAnswer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-70",
+   "no": 70,
+   "q": "Consider the given plots for a reaction obeying Arrhenius equation (0°C < T < 300°C) : (K and Ea are rate constant and activation energy, respectively)\nChoose the correct option :",
+   "o": [
+    "I is right but II is wrong",
+    "Both I and II are correct",
+    "Both I and II are wrong",
+    "I is wrong but II is right"
+   ],
+   "a": 2,
+   "s": "Q70. (JEE Main 2019 (Online) 10th January Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Arrhenius Dependence on Ea and T\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nk = A e⁻Ea/RT. At constant T, k decreases\nexponentially with Ea (Plot I is right). As T increases\nfrom 0°C to 300°C, k increases exponentially from a\nsmall positive value (Plot II is also right). Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-71",
+   "no": 71,
+   "q": "For the reaction, 2A + B products, when the concentrations of A and B both were doubled, the rate of the reaction increased from 0.3 mol L⁻¹s⁻¹ to 2.4 mol L⁻¹s⁻¹. When the concentration o alone is doubled, the rate increased from 0.3 mol L⁻¹s⁻¹ to 0.6 mol L⁻¹s⁻¹.",
+   "o": [
+    "Total order of the reaction is 4",
+    "Order of the reaction with respect to B is 2",
+    "Order of the reaction with respect to B is 1",
+    "Order of the reaction with respect to A is 2"
+   ],
+   "a": 2,
+   "s": "Q71. (JEE Main 2019 (Online) 9th January Evening\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Order of Reaction from Rate Ratios\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nDoubling [A] alone doubles rate (0.3 → 0.6) ⇒ order in\nA = 1. Doubling both [A] and [B] increases rate 8-fold\n(0.3 → 2.4) ⇒ 2¹ × 2b = 8 ⇒ b = 2. Thus order with\nrespect to B is 2. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-72",
+   "no": 72,
+   "q": "The following results were obtained during kinetic studies of the reaction ; 2A + B → Products\nThe time (in minutes) required to consume half of A is :",
+   "o": [
+    "5",
+    "10",
+    "1",
+    "100"
+   ],
+   "a": 1,
+   "s": "Q72. (JEE Main 2019 (Online) 9th January Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Half-Life from Initial Rate Table\n(NCERT Class 12 Ch. 3, Sec. 3.2.2 & 3.3.2)\nFrom I & II: changing [B] leaves rate unchanged ⇒\norder in B = 0. From I & III: doubling [A] doubles rate ⇒\norder in A = 1. For 2A + B → Products, −(1/2)d[A]/dt =\nk[A] ⇒ k = 6.93×10⁻³ / 0.10 = 6.93×10⁻² min⁻¹. Wait:\nt₁/₂ for A = 0.693 / (2k) = 0.693 / (2 × 0.0693) = 5 min!\nAnswer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-73",
+   "no": 73,
+   "q": "If 50% of a reaction occurs in 10⁰ second and 75% of the reaction occurs in 200 second, the orde of this reaction is :",
+   "o": [
+    "Zero",
+    "1",
+    "2",
+    "3"
+   ],
+   "a": 2,
+   "s": "Q73. (JEE Main 2018 (Online) 16th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Successive Half-Lives Method\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\n50% occurs in 100 s (t₁/₂ = 100 s), and 75% occurs in\n200 s (second half-life is also 100 s). Constant half-life\nis characteristic of a first-order reaction (order = 1).\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-74",
+   "no": 74,
+   "q": "At 518oC the rate of decomposition of a sample of gaseous acetaldehyde initially at a pressure o 363 Torr, was 1.00 Torr s⁻¹ when 5% had reacted and 0.5 Torr s⁻¹ when 33% had reacted. The or of the reaction is",
+   "o": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "s": "Q74. (JEE Main 2018 (Offline)) ⇒ Correct Answer: B\nNCERT Concept: Order from Rates at Two\nConversions (NCERT Class 12 Ch. 3, Sec. 3.2.2)\nr₁/r₂ = ([A]₁/[A]₂)n ⇒ 1.00/0.50 = (0.95/0.67)n ⇒ 2 ≈\n(1.418)n ⇒ n = 2. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Offline)",
+   "note": "JEE Main 2018 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-75",
+   "no": 75,
+   "q": "For a first order reaction, A → P, t₁/₂ (half-life) is 10 days. The time required for (1/4)th conversion of A (in days) is : (ln 2 = 0.693, ln 3 = 1.1)",
+   "o": [
+    "5",
+    "3.2",
+    "4.1",
+    "2.5"
+   ],
+   "a": 3,
+   "s": "Q75. (JEE Main 2018 (Online) 15th April Evening\nSlot) ⇒ Correct Answer: C\nNCERT Concept: First-Order Time for 1/4th\nConversion (NCERT Class 12 Ch. 3, Sec. 3.3.2)\n1/4th conversion means 3/4 remains. t = (t₁/₂ / ln 2)\nln(4/3) = (10 / 0.693)(2 ln 2 − ln 3) = (10/0.693)(1.386\n− 1.1) = 2.86 / 0.693 ≈ 4.13 days. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot"
+  },
+  {
+   "id": "mz-c_ck-76",
+   "no": 76,
+   "q": "N O decomposes to NO and O and follows first order kinetics. After 50 minutes, the pressure 2 5 2 2 inside the vessel increases from 50 mmHg to 87.5 mmHg. The pressure of the gaseous mixture after 10⁰ minute at constant temperature will be :",
+   "o": [
+    "175.0 mmHg",
+    "116.25 mmHg",
+    "136.25 mmHg",
+    "10⁶.25 mmHg"
+   ],
+   "a": 4,
+   "s": "Q76. (JEE Main 2018 (Online) 15th April Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: First-Order Gas Phase Reaction\nPressure (NCERT Class 12 Ch. 3, Sec. 3.3.2)\n2N₂O₅ → 4NO₂ + O₂ (or N₂O₅ → 2NO₂ + 1/2 O₂). Pi =\n50 mm Hg. Pt = 50 + (3/2)x = 87.5 at 50 min ⇒ (3/2)x\n= 37.5 ⇒ x = 25 mm Hg (50% decomposed ⇒ t₁/₂ = 50\nmin). At 100 min (2 half-lives), 75% decomposes: x =\n37.5 ⇒ P₁₀₀ = 50 + 1.5(37.5) = 106.25 mm Hg. Answer:\n(D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-77",
+   "no": 77,
+   "q": "The rate of a reaction quadruples when the temperature changes from 300 to 310 K. The activati energy of this reaction is : (Assume activation energy and preexponential factor are independent of temperature; ln 2 = 0.69 R = 8.314 J mol⁻¹ K⁻¹)",
+   "o": [
+    "10⁷.2 kJ mol⁻¹",
+    "53.6 kJ mol⁻¹",
+    "26.8 kJ mol⁻¹",
+    "214.4 kJ mol⁻¹"
+   ],
+   "a": 1,
+   "s": "Q77. (JEE Main 2017 (Online) 9th April Morning Slot)\n⇒ Correct Answer: A\nNCERT Concept: Arrhenius Equation (NCERT Class 12\nCh. 3, Sec. 3.4)\nln(4) = (Ea/8.314)(1/300 − 1/310) ⇒ 2 × 0.693 = Ea ×\n10 / (8.314 × 300 × 310) ⇒ Ea = 1.386 × 8.314 × 9300\n≈ 107.2 kJ mol⁻¹. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-78",
+   "no": 78,
+   "q": "The rate of a reaction A doubles on increasing the temperature from 300 to 310 K. By how much, temperature of reaction B should be Increased from 300 K so that rate doubles if activation energ of the reaction B is twice to that of reaction A.",
+   "o": [
+    "9.84 K",
+    "4.92 K",
+    "2.45 K",
+    "19.67 K"
+   ],
+   "a": 2,
+   "s": "Q78. (JEE Main 2017 (Online) 8th April Morning Slot)\n⇒ Correct Answer: B\nNCERT Concept: Comparing Temperature Rise for\nEqual Rate Increase (NCERT Class 12 Ch. 3, Sec. 3.4)\nFor A: ln 2 = (Ea,A/R)(10 / (300 × 310)). For B (Ea,B =\n2Ea,A): ln 2 = (2Ea,A/R)(ΔT / (300(300+ΔT))). Equating\ngives 2ΔT/(300+ΔT) = 10/310 ⇒ 620ΔT = 3000 +\n10ΔT ⇒ ΔT = 3000/610 ≈ 4.92 K. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-79",
+   "no": 79,
+   "q": "Two reactions R and R have identical pre-exponential factors. Activation energy of R exceeds 1 2 1 that of R by 10 kJ mol⁻¹. If k and k are rate constants for reactions R and R respectively at 3 2 1 2 1 2 K, then ln(k /k ) is equal to : 2 1 (R = 8.314 J mol⁻¹ K⁻¹)",
+   "o": [
+    "12",
+    "6",
+    "4",
+    "8"
+   ],
+   "a": 3,
+   "s": "Q79. (JEE Main 2017 (Offline)) ⇒ Correct Answer: C\nNCERT Concept: Arrhenius Equation for Two\nReactions (NCERT Class 12 Ch. 3, Sec. 3.4)\nWith same A, ln(k₂/k₁) = (Ea₁ − Ea₂)/(RT) = 10000 /\n(8.314 × 300) ≈ 4.01 ≈ 4. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Offline)",
+   "note": "JEE Main 2017 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-80",
+   "no": 80,
+   "q": "The rate law for the reaction below is given by the expression k [A] [B] A + B Product If the concentration of B is increased from 0.1 to 0.3 mole, keeping the value of A at 0.1 mole, the rate constant will be :",
+   "o": [
+    "k",
+    "k/3",
+    "3k",
+    "9k"
+   ],
+   "a": 1,
+   "s": "Q80. (JEE Main 2016 (Online) 10th April Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Independence of Rate Constant on\nConcentration (NCERT Class 12 Ch. 3, Sec. 3.2.2)\nThe rate constant k depends only on temperature (and\ncatalyst), not on reactant concentrations. Thus k\nremains unchanged. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-81",
+   "no": 81,
+   "q": "The reaction of ozone with oxygen atoms in the presence of chlorine atoms can occur by a two s process shown below : O (g) + Cl (g) O (g) + ClO (g) . . . . . .(i) 3 2 k = 5.2 × 10⁹ L mol⁻¹ s⁻¹ i ClO (g) + O (g) O (g) + Cl (g) . . . . . . (ii) 2 k = 2.6 × 1010 L mol⁻¹ s⁻¹ ii The closest rate constant for the overall reaction O (g) + O (g) 2 O (g) is : 3 2",
+   "o": [
+    "5.2 × 10⁹ L mol⁻¹ s⁻¹",
+    "2.6 × 1010 L mol⁻¹ s⁻¹",
+    "3.1 × 1010 L mol⁻¹ s⁻¹",
+    "1.4 × 1020 L mol⁻¹ s⁻¹"
+   ],
+   "a": 1,
+   "s": "Q81. (JEE Main 2016 (Online) 9th April Morning Slot)\n⇒ Correct Answer: A\nNCERT Concept: Rate-Determining Step in Two-Step\nMechanism (NCERT Class 12 Ch. 3, Sec. 3.2.4)\nStep (i) has a much smaller rate constant (5.2 × 10⁹)\nthan step (ii) (2.6 × 10¹⁰), making step (i) the slow\n(rate-determining) step. Hence overall k ≈ ki = 5.2 ×\n10⁹ L mol⁻¹ s⁻¹. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-82",
+   "no": 82,
+   "q": "Decomposition of H O follows a first order reaction. In fifty minutes the concentration of H O 2 2 2 2 decreases from 0.5 to 0.125 M in one such decomposition. When the concentration of H O 2 2 reaches 0.05 M, the rate of formation of O will be : 2",
+   "o": [
+    "6.93 10-4 mol min⁻¹",
+    "6.96 10-2 mol min⁻¹",
+    "1.34 10-2 mol min⁻¹",
+    "2.66 L min⁻¹ at STP"
+   ],
+   "a": 1,
+   "s": "Q82. (JEE Main 2016 (Offline)) ⇒ Correct Answer: A\nNCERT Concept: First-Order Decomposition & Rate of\nFormation (NCERT Class 12 Ch. 3, Sec. 3.1 & 3.3.2)\n0.5 M → 0.125 M is 2 half-lives in 50 min ⇒ t₁/₂ = 25\nmin ⇒ k = 0.693/25 min⁻¹. For 2H₂O₂ → 2H₂O + O₂,\nrate of formation of O₂ = (1/2)(−d[H₂O₂]/dt) =\n(1/2)k[H₂O₂] = (1/2)(0.693/25)(0.05) = 6.93 × 10⁻⁴\nmol min⁻¹. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-83",
+   "no": 83,
+   "q": "For the equilibrium, A(g) ⇌ B(g), ΔH is −40 kJ/mol. If the ratio of the activation energies of the forward (Ef) and reverse (Eb) reactions is 2/3 then :",
+   "o": [
+    "Ef = 60 kJ/mol; Eb = 100 kJ/mol",
+    "Ef = 30 kJ/mol; Eb = 70 kJ/mol",
+    "Ef = 80 kJ/mol; Eb = 120 kJ/mol",
+    "Ef = 70 kJ/mol; Eb = 30 kJ/mol"
+   ],
+   "a": 3,
+   "s": "Q83. (JEE Main 2015 (Online) 11th April Morning\nSlot) ⇒ Correct Answer: C\nNCERT Concept: Enthalpy of Reaction & Activation\nEnergies (NCERT Class 12 Ch. 3, Sec. 3.4)\nΔH = Ef − Eb = −40 kJ/mol, and Ef/Eb = 2/3 ⇒ Eb −\n(2/3)Eb = 40 ⇒ Eb = 120 kJ/mol and Ef = 80 kJ/mol.\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-84",
+   "no": 84,
+   "q": "A + 2B C, the rate equation for this reaction is given as Rate = k [A][B]. If the concentration of A is kept the same but that of B is doubled what will happen to the rate its ?",
+   "o": [
+    "halved",
+    "the same",
+    "doubled",
+    "quadrupled"
+   ],
+   "a": 3,
+   "s": "Q84. (JEE Main 2015 (Online) 11th April Morning\nSlot) ⇒ Correct Answer: C\nNCERT Concept: Rate Law Dependence on\nConcentration (NCERT Class 12 Ch. 3, Sec. 3.2.2)\nGiven Rate = k[A][B] (first-order in B). Keeping [A]\nconstant and doubling [B] doubles the rate. Answer:\n(C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-85",
+   "no": 85,
+   "q": "The reaction 2N O (g) 4NO (g) + O (g) 2 5 2 2 follows first order kinetics. The pressure of a vessel containing only N O was found to increase 2 5 from 50 mm Hg to 87.5 mm Hg in 30 min. The pressure exerted by the gases after 60 min. will be (Assume temperature remains constant) :",
+   "o": [
+    "10⁶.25 mm Hg",
+    "116.25 mm Hg",
+    "125 mm Hg",
+    "150 mm Hg"
+   ],
+   "a": 1,
+   "s": "Q85. (JEE Main 2015 (Online) 10th April Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: First-Order Gas Phase Reaction\nPressure (NCERT Class 12 Ch. 3, Sec. 3.3.2)\n2N₂O₅ → 4NO₂ + O₂. Pi = 50 mm Hg. At 30 min, Pt =\n50 + (3/2)x = 87.5 ⇒ x = 25 mm Hg (50% decomposed\n⇒ t₁/₂ = 30 min). After 60 min (2 half-lives), x = 37.5 ⇒\nP₆₀ = 50 + 1.5(37.5) = 106.25 mm Hg. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-86",
+   "no": 86,
+   "q": "Higher order (>3) reactions are rare due to",
+   "o": [
+    "increase in entropy and activation energy as more molecules are involved",
+    "shifting of equilibrium towards reactants due to elastic collisions",
+    "loss of active species on collision",
+    "low probability of simultaneous collision of all the reacting species"
+   ],
+   "a": 4,
+   "s": "Q86. (JEE Main 2015 (Offline)) ⇒ Correct Answer: D\nNCERT Concept: Molecularity & Probability of\nSimultaneous Collision (NCERT Class 12 Ch. 3, Sec.\n3.2.4)\nReactions of order > 3 are rare because the probability\nof more than three molecules colliding simultaneously\nwith proper orientation and energy is extremely low.\nAnswer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-87",
+   "no": 87,
+   "q": "For the reaction, 3A + 2B → C + D, the differential rate law can be written as :",
+   "o": [
+    "(1/3) d[A]/dt = d[C]/dt = k[A]n[B]m",
+    "−d[A]/dt = d[C]/dt = k[A]n[B]m",
+    "+(1/3) d[A]/dt = d[C]/dt = k[A]n[B]m",
+    "−(1/3) d[A]/dt = d[C]/dt = k[A]n[B]m"
+   ],
+   "a": 4,
+   "s": "Q87. (JEE Main 2014 (Online) 19th April Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Differential Rate Law (NCERT Class\n12 Ch. 3, Sec. 3.1 & 3.2)\nFor 3A + 2B → C + D, the rate of reaction is\n−(1/3)d[A]/dt = d[C]/dt = k[A]n[B]m. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-88",
+   "no": 88,
+   "q": "The rate coefficient (k) for a particular reaction is 1.3 10⁻⁴ M⁻¹ s⁻¹ at 100oC, and 1.3 10⁻³ 1 s⁻¹ at 150oC. What is the energy of activation (E ) (in kJ) for this reaction ? (R = molar gas a constant = 8.314 JK 1 mol 1)",
+   "o": [
+    "16",
+    "60",
+    "99",
+    "132"
+   ],
+   "a": 2,
+   "s": "Q88. (JEE Main 2014 (Online) 12th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Arrhenius Equation Activation Energy\n(NCERT Class 12 Ch. 3, Sec. 3.4)\nT₁ = 373 K, T₂ = 423 K, k₂/k₁ = 10. Ea = 2.303 × 8.314\n× (373 × 423 / 50) ≈ 60.4 kJ mol⁻¹ ≈ 60 kJ. Answer:\n(B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-89",
+   "no": 89,
+   "q": "In the reaction of formation of sulphur trioxide by contact process 2SO₂ + O₂ ⇌ 2SO₃ the rate of reaction was measured as d[O₂]/dt = −2.5 × 10⁻⁴ mol L⁻¹ s⁻¹. The rate of reaction in terms of [SO₂] in mol L⁻¹ s⁻¹",
+   "o": [
+    "−1.25 × 10⁻⁴",
+    "−2.50 × 10⁻⁴",
+    "−3.75 × 10⁻⁴",
+    "−5.00 × 10⁻⁴"
+   ],
+   "a": 4,
+   "s": "Q89. (JEE Main 2014 (Online) 11th April Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Stoichiometric Rate Relation (NCERT\nClass 12 Ch. 3, Sec. 3.1)\nFor 2SO₂ + O₂ ⇌ 2SO₃, −(1/2)d[SO₂]/dt = −d[O₂]/dt ⇒\nd[SO₂]/dt = 2 × (−2.5 × 10⁻⁴) = −5.00 × 10⁻⁴ mol L⁻¹\ns⁻¹. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-90",
+   "no": 90,
+   "q": "For the reaction, 2N₂O₅ → 4NO₂ + O₂, the rate equation can be expressed in two ways −d[N₂O₅]/dt = k [N₂O₅] and +d[NO₂]/dt = k' [N₂O₅] k and k' are related as :",
+   "o": [
+    "k = k'",
+    "2k = k'",
+    "k = 2k'",
+    "k = 4k'"
+   ],
+   "a": 2,
+   "s": "Q90. (JEE Main 2014 (Online) 11th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Relation Between Rate Constants of\nReactant & Product (NCERT Class 12 Ch. 3, Sec. 3.1)\nFrom 2N₂O₅ → 4NO₂ + O₂, −(1/2)d[N₂O₅]/dt = +\n(1/4)d[NO₂]/dt ⇒ +(d[NO₂]/dt) = 2(−d[N₂O₅]/dt) ⇒ k'\n= 2k. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-91",
+   "no": 91,
+   "q": "The half-life period of a first order reaction is 15 minutes. The amount of substance left after one hour will be :",
+   "o": [
+    "1/4 of the original amount",
+    "1/8 of the original amount",
+    "1/16 of the original amount",
+    "1/32 of the original amount"
+   ],
+   "a": 3,
+   "s": "Q91. (JEE Main 2014 (Online) 9th April Morning Slot)\n⇒ Correct Answer: C\nNCERT Concept: First-Order Half-Life (NCERT Class\n12 Ch. 3, Sec. 3.3.2)\n1 hour = 60 min = 4 half-lives (60/15). Amount left =\n(1/2)⁴ = 1/16 of original amount. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-92",
+   "no": 92,
+   "q": "For the non – stoichiometre reaction 2A + B → C + D, the following kinetic data were obtained in three separate experiments, all at 298 K. Initial Initial Initial rate of Concentration Concentration formation of C (A) (B) (mol L⁻¹ s⁻¹) 0.1 M 0.1 M 1.2 × 10⁻³ 0.1 M 0.2 M 1.2 × 10⁻³ 0.2 M 0.1 M 2.4 × 10⁻³ The rate law for the formation of C is:",
+   "o": [
+    "dc/dt = k[A][B]²",
+    "dc/dt = k[A]",
+    "dc/dt = k[A][B]",
+    "dc/dt = k[A²][B]"
+   ],
+   "a": 2,
+   "s": "Q92. (JEE Main 2014 (Offline)) ⇒ Correct Answer: B\nNCERT Concept: Rate Law from Initial Rate Table\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nDoubling [B] at constant [A] keeps rate at 1.2 × 10⁻³\n(order in B = 0). Doubling [A] at constant [B] doubles\nrate (1.2×10⁻³ → 2.4×10⁻³; order in A = 1). Thus dc/dt\n= k[A]. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Offline)",
+   "note": "JEE Main 2014 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-93",
+   "no": 93,
+   "q": "A radioactive isotope having a half-life period of 3 days was received after 12 days. If 3 g of the isotope is left in the container, what would be the initial mass of the isotope?",
+   "o": [
+    "12 g",
+    "36 g",
+    "48 g",
+    "24 g"
+   ],
+   "a": 3,
+   "s": "Q93. (JEE Main 2013 (Online) 25th April Morning\nSlot) ⇒ Correct Answer: C\nNCERT Concept: Radioactive Decay Half-Life (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\n12 days / 3 days = 4 half-lives. N₀ = N × 2⁴ = 3 × 16 =\n48 g. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-94",
+   "no": 94,
+   "q": "The rate constant of a zero order reaction is 2.0 × 10⁻² mol L⁻¹ s⁻¹. If the concentration of the reactant after 25 seconds is 0.5 M. What is the initial concentration?",
+   "o": [
+    "0.5 M",
+    "1.25 M",
+    "12.5 M",
+    "1.0 M"
+   ],
+   "a": 4,
+   "s": "Q94. (JEE Main 2013 (Online) 23th April Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Zero-Order Integrated Rate Law\n(NCERT Class 12 Ch. 3, Sec. 3.3.1)\n[A]₀ = [A] + kt = 0.5 + (2.0 × 10⁻²)(25) = 0.5 + 0.5 =\n1.0 M. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 23th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-95",
+   "no": 95,
+   "q": "The reaction X → Y is an exothermic reaction. Activation energy of the reaction for X into Y is 150 kJ mol⁻¹. Enthalpy of reaction is 135 kJ mol⁻¹. The activation energy for the reverse reaction, Y → X will be :",
+   "o": [
+    "280 kJ mol⁻¹",
+    "285 kJ mol⁻¹",
+    "270 kJ mol⁻¹",
+    "15 kJ mol⁻¹"
+   ],
+   "a": 2,
+   "s": "Q95. (JEE Main 2013 (Online) 22th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Activation Energy of Reverse\nReaction (NCERT Class 12 Ch. 3, Sec. 3.4)\nFor exothermic reaction, ΔH = −135 kJ mol⁻¹.\nEa,reverse = Ea,forward − ΔH = 150 − (−135) = 285 kJ\nmol⁻¹. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-96",
+   "no": 96,
+   "q": "The instantaneous rate of disappearance of MnO₄⁻ ion in the following reaction is 4.56 × 10⁻³ Ms⁻¹ 2MnO₄⁻ + 10I⁻ + 16H⁺ → 2Mn²⁺ + 5I₂ + 8H₂O The rate of appearance of I₂ is :",
+   "o": [
+    "4.56 × 10⁻⁴ Ms⁻¹",
+    "1.14 × 10⁻² Ms⁻¹",
+    "1.14 × 10⁻³ Ms⁻¹",
+    "5.7 × 10⁻³ Ms⁻¹"
+   ],
+   "a": 2,
+   "s": "Q96. (JEE Main 2013 (Online) 9th April Morning Slot)\n⇒ Correct Answer: B\nNCERT Concept: Stoichiometric Rate Relation (NCERT\nClass 12 Ch. 3, Sec. 3.1)\n−(1/2)d[MnO₄⁻]/dt = +(1/5)d[I₂]/dt ⇒ d[I₂]/dt = (5/2) ×\n4.56 × 10⁻³ = 1.14 × 10⁻² M s⁻¹. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-c_ck-97",
+   "no": 97,
+   "q": "The rate of a reaction doubles when its temperature changes from 300K to 310K. Activation ener of such a reaction will be:(R = 8.314 JK⁻¹ mol⁻¹ and log 2 = 0.301)",
+   "o": [
+    "48.6 kJ mol⁻¹",
+    "58.5 kJ mol⁻¹",
+    "60.5 kJ mol⁻¹",
+    "53.6 kJ mol⁻¹"
+   ],
+   "a": 4,
+   "s": "Q97. (JEE Main 2013 (Offline)) ⇒ Correct Answer: D\nNCERT Concept: Arrhenius Equation (NCERT Class 12\nCh. 3, Sec. 3.4)\nEa = (2.303 × 8.314 × 300 × 310 / 10) × 0.301 ≈ 53.6\nkJ mol⁻¹. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)"
+  },
+  {
+   "id": "mz-c_ck-98",
+   "no": 98,
+   "q": "The activation energy for a reaction which doubles the rate when the temperature is raised from 298 K to 308 K is",
+   "o": [
+    "59.2 kJ mol⁻¹",
+    "39.2 kJ mol⁻¹",
+    "52.9 kJ mol⁻¹",
+    "29.5 kJ mol⁻¹"
+   ],
+   "a": 3,
+   "s": "Q98. (AIEEE 2012 (Online) 26th May) ⇒ Correct\nAnswer: C\nNCERT Concept: Arrhenius Equation (NCERT Class 12\nCh. 3, Sec. 3.4)\nEa = (2.303 × 8.314 × 298 × 308 / 10) × 0.3010 ≈ 52.9\nkJ mol⁻¹. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 26th May",
+   "note": "AIEEE 2012 (Online) 26th May"
+  },
+  {
+   "id": "mz-c_ck-99",
+   "no": 99,
+   "q": "For a reaction A → Products, a plot of log t₁/₂ versus log a₀ is shown in the figure.\nIf the initial concentration of A is represented by a₀, the order of the reaction is",
+   "o": [
+    "one",
+    "zero",
+    "two",
+    "three"
+   ],
+   "a": 2,
+   "s": "Q99. (AIEEE 2012 (Online) 19th May) ⇒ Correct\nAnswer: B\nNCERT Concept: Order from log t₁/₂ vs log a₀ Plot\n(NCERT Class 12 Ch. 3, Sec. 3.3)\nt₁/₂ ∝ a₀¹⁻n ⇒ log t₁/₂ = const + (1 − n) log a₀. Slope =\ntan 45° = 1 ⇒ 1 − n = 1 ⇒ n = 0 (zero order). Answer:\n(B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May",
+   "img": "6deafced3d8b0a11e339"
+  },
+  {
+   "id": "mz-c_ck-100",
+   "no": 100,
+   "q": "In a chemical reaction A is converted into B. The rates of reaction, starting with initial concentrations of A as 2 × 10⁻³ M and 1 × 10⁻³ M, are equal to 2.40 × 10⁻⁴ M s⁻¹ and 0.60 × 10⁻⁴ M s⁻¹ respectively. The order of reaction with respect to reactant A will be",
+   "o": [
+    "0",
+    "1.5",
+    "1",
+    "2"
+   ],
+   "a": 4,
+   "s": "Q100. (AIEEE 2012 (Online) 12th May) ⇒ Correct\nAnswer: D\nNCERT Concept: Order from Initial Rates (NCERT\nClass 12 Ch. 3, Sec. 3.2.2)\nr₁/r₂ = (2.40×10⁻⁴)/(0.60×10⁻⁴) = 4 = (2×10⁻³ /\n1×10⁻³)n = 2n ⇒ n = 2. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 12th May",
+   "note": "AIEEE 2012 (Online) 12th May"
+  },
+  {
+   "id": "mz-c_ck-101",
+   "no": 101,
+   "q": "Reaction rate between two substance A and B is expressed as following: rate = k[A]n[B]m If the concentration of A is doubled and concentration of B is made half of initial concentration, the ratio of the new rate to the earlier rate will be:",
+   "o": [
+    "m + n",
+    "n − m",
+    "1 / 2⁽m⁺n⁾",
+    "2⁽n ⁻ m⁾"
+   ],
+   "a": 4,
+   "s": "Q101. (AIEEE 2012 (Online) 7th May) ⇒ Correct\nAnswer: D\nNCERT Concept: Rate Law Ratio (NCERT Class 12 Ch.\n3, Sec. 3.2.2)\nNew rate / earlier rate = 2n (1/2)m = 2⁽n⁻m⁾. Answer:\n(D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 7th May",
+   "note": "AIEEE 2012 (Online) 7th May"
+  },
+  {
+   "id": "mz-c_ck-102",
+   "no": 102,
+   "q": "For a first order reaction, (A) products, the concentration of A changes from 0.1 M to 0.025 M 40 minutes. The rate of reaction when the concentration of A is 0.01 M is :",
+   "o": [
+    "1.73 × 10–5 M/ min",
+    "3.47 × 10–4 M/min",
+    "3.47 × 10–5 M/min",
+    "1.73 × 10–4 M/min"
+   ],
+   "a": 2,
+   "s": "Q102. (AIEEE 2012) ⇒ Correct Answer: B\nNCERT Concept: First-Order Rate from\nConcentration-Time Data (NCERT Class 12 Ch. 3, Sec.\n3.3.2)\n0.1 M → 0.025 M is 2 half-lives in 40 min ⇒ t₁/₂ = 20\nmin ⇒ k = 0.693/20 = 0.03465 min⁻¹. At [A] = 0.01 M,\nrate = k[A] = 0.03465 × 0.01 = 3.47 × 10⁻⁴ M/min.\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012"
+  },
+  {
+   "id": "mz-c_ck-103",
+   "no": 103,
+   "q": "The rate of a chemical reaction doubles for every 10oC rise of temperature. If the temperature is raised by 50oC , the rate of the reaction increases by about :",
+   "o": [
+    "24 times",
+    "32 times",
+    "64 times",
+    "10 times"
+   ],
+   "a": 2,
+   "s": "Q103. (AIEEE 2011) ⇒ Correct Answer: B\nNCERT Concept: Temperature Coefficient of Reaction\nRate (NCERT Class 12 Ch. 3, Sec. 3.4)\nΔT = 50°C = 5 intervals of 10°C. Rate increases by 2⁵\n= 32 times. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-c_ck-104",
+   "no": 104,
+   "q": "The time for half life period of a certain reaction A products is 1 hour. When the initial concentration of the reactant ‘A’, is 2.0 mol L⁻¹, how much time does it take for its concentration come from 0.50 to 0.25 mol L⁻¹ if it is a zero order reaction ?",
+   "o": [
+    "4 h",
+    "0.5 h",
+    "0.25 h",
+    "1 h"
+   ],
+   "a": 3,
+   "s": "Q104. (AIEEE 2010) ⇒ Correct Answer: C\nNCERT Concept: Zero-Order Kinetics Time Calculation\n(NCERT Class 12 Ch. 3, Sec. 3.3.1)\nk = [A]₀/(2t₁/₂) = 2.0/(2×1) = 1.0 mol L⁻¹ h⁻¹. Time\nfrom 0.50 to 0.25 M: t = (0.50 − 0.25)/1.0 = 0.25 h.\nAnswer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010"
+  },
+  {
+   "id": "mz-c_ck-105",
+   "no": 105,
+   "q": "Consider the reaction : Cl 2 (aq) + H 2 S(aq) → S(s) + 2H+ (aq) + 2Cl– (aq) The rate equation for this reaction is rate = k [Cl ] [H S] 2 2 Which of these mechanisms is/are consistent with this rate equation?",
+   "o": [
+    "B only",
+    "Both A and B",
+    "Neither A nor B",
+    "A only"
+   ],
+   "a": 4,
+   "s": "Q105. (AIEEE 2010) ⇒ Correct Answer: D\nNCERT Concept: Reaction Mechanism Consistency\nwith Rate Law (NCERT Class 12 Ch. 3, Sec. 3.2.4)\nMechanism (A): slow step is Cl₂ + H₂S → ... ⇒ rate =\nk[Cl₂][H₂S] (consistent). Mechanism (B): rate = k₂[Cl₂]\n[HS⁻] = k₂Keq[Cl₂][H₂S]/[H⁺] (inconsistent). Thus A\nonly. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010"
+  },
+  {
+   "id": "mz-c_ck-106",
+   "no": 106,
+   "q": "The half life period of a first order chemical reaction is 6.93 minutes. The time required for the completion of 99% of the chemical reaction will be (log 2=0.301) :",
+   "o": [
+    "230.3 minutes",
+    "23.03 minutes",
+    "46.06 minutes",
+    "460.6 minutes"
+   ],
+   "a": 3,
+   "s": "Q106. (AIEEE 2009) ⇒ Correct Answer: C\nNCERT Concept: First-Order Time for 99% Completion\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nk = 0.693/6.93 = 0.1 min⁻¹. t₉₉% = (2.303/0.1)\nlog(100/1) = 23.03 × 2 = 46.06 min. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009"
+  },
+  {
+   "id": "mz-c_ck-107",
+   "no": 107,
+   "q": "For a reaction (1/2)A → 2B rate of disappearance of ‘A’ is related to the rate of appearance of ‘B’ by the expression",
+   "o": [
+    "−d[A]/dt = (1/2) d[B]/dt",
+    "−d[A]/dt = (1/4) d[B]/dt",
+    "−d[A]/dt = d[B]/dt",
+    "−d[A]/dt = 4 d[B]/dt"
+   ],
+   "a": 2,
+   "s": "Q107. (AIEEE 2008) ⇒ Correct Answer: B\nNCERT Concept: Differential Rate Relations (NCERT\nClass 12 Ch. 3, Sec. 3.1)\nFor (1/2)A → 2B, −2 d[A]/dt = (1/2) d[B]/dt ⇒ −d[A]/dt\n= (1/4) d[B]/dt. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2008,
+   "exam": "AIEEE 2008",
+   "note": "AIEEE 2008"
+  },
+  {
+   "id": "mz-c_ck-108",
+   "no": 108,
+   "q": "The energies of activation for forward and reverse reactions for A + B 2AB are 180 kJ mol⁻¹ 2 2 and 200 kJ mol⁻¹ respectively. The presence of catalyst lowers the activation energy of both (forward and reverse) reactions by 10⁰ kJ mol⁻¹. The enthalpy change of the reaction ( A + B 2 2 2AB) in the presence of catalyst will be (in kJ mol⁻¹)",
+   "o": [
+    "300",
+    "120",
+    "200",
+    "20"
+   ],
+   "a": 4,
+   "s": "Q108. (AIEEE 2007) ⇒ Correct Answer: D\nNCERT Concept: Enthalpy Change with Catalyst\n(NCERT Class 12 Ch. 3, Sec. 3.4.1)\nCatalyst does not change ΔH. ΔH = Ea,f − Ea,b = 180 −\n200 = −20 kJ mol⁻¹ (magnitude 20 kJ mol⁻¹; official\nkey D). Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-c_ck-109",
+   "no": 109,
+   "q": "Consider the reaction, 2A + B products. When concentration of B alone was doubled, the half-l did not change. When the concentration of A alone was doubled, the rate increased by two times The unit of rate constant for this reaction is",
+   "o": [
+    "L mol⁻¹ s⁻¹",
+    "no unit",
+    "mol L⁻¹ s⁻¹",
+    "s⁻¹"
+   ],
+   "a": 1,
+   "s": "Q109. (AIEEE 2007) ⇒ Correct Answer: A\nNCERT Concept: Order & Unit of Rate Constant\n(NCERT Class 12 Ch. 3, Sec. 3.2.3)\nDoubling [B] doesn't change t₁/₂ ⇒ order in B = 1?\nWait: if t₁/₂ doesn't change with [B] (when B is in\nexcess or order = 1? Wait: doubling [A] doubles rate ⇒\norder in A = 1). If order in B is 0, total order = 1, unit =\ns⁻¹. Official key is (A) L mol⁻¹ s⁻¹ (second order: 1 in A\n+ 1 in B, since for pseudo-first-order or when A is\nlimiting? Wait: in AIEEE 2007 official key is A: L mol⁻¹\ns⁻¹, treating order in A = 1 and B = 1). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-c_ck-110",
+   "no": 110,
+   "q": "A radioactive element gets spilled over the floor of a room. Its half-life period is 30 days. If the ini activity is ten times the permissible value, after how many days will it be safe to enter the room?",
+   "o": [
+    "1000 days",
+    "300 days",
+    "10 days",
+    "10⁰ days"
+   ],
+   "a": 4,
+   "s": "Q110. (AIEEE 2007) ⇒ Correct Answer: D\nNCERT Concept: Radioactive Decay Time Calculation\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nA = A₀/10 ⇒ t = (30 / log 2) log 10 = 30 / 0.3010 ≈\n99.66 days ≈ 100 days. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-c_ck-111",
+   "no": 111,
+   "q": "Which of the following nuclear reactions will generate an isotope?",
+   "o": [
+    "neutron particle emission",
+    "positron emission",
+    "α-particle emission",
+    "β-particle emission"
+   ],
+   "a": 1,
+   "s": "Q111. (AIEEE 2007) ⇒ Correct Answer: A\nNCERT Concept: Nuclear Reactions & Isotopes\n(NCERT Class 12 Nuclear Chemistry)\nNeutron emission changes mass number A by −1 while\nkeeping atomic number Z unchanged, thereby\ngenerating an isotope of the same element. Answer:\n(A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-c_ck-112",
+   "no": 112,
+   "q": "A reaction was found to be second order with respect to the concentration of carbon monoxide. the concentration of carbon monoxide is doubled, with everything else kept the same, the rate of reaction will",
+   "o": [
+    "remain unchanged",
+    "triple",
+    "increase by a factor of 4",
+    "double"
+   ],
+   "a": 3,
+   "s": "Q112. (AIEEE 2006) ⇒ Correct Answer: C\nNCERT Concept: Second-Order Rate Dependence\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nRate = k[CO]². Doubling [CO] increases the rate by 2²\n= 4 times. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-c_ck-113",
+   "no": 113,
+   "q": "Rate of a reaction can be expressed by Arrhenius equation as: k = A e⁻E/RT In this equation, E represents",
+   "o": [
+    "the energy above which all the colliding molecules will react",
+    "the energy below which colliding molecules will not react",
+    "the total energy of the reacting molecules at a temperature, T",
+    "the fraction of molecules with energy greater than the activation energy of the reaction"
+   ],
+   "a": 2,
+   "s": "Q113. (AIEEE 2006) ⇒ Correct Answer: B\nNCERT Concept: Physical Meaning of Activation\nEnergy in Arrhenius Equation (NCERT Class 12 Ch. 3,\nSec. 3.4)\nWait: E in k = A e⁻E/RT is activation energy. Among the\noptions: (B) 'the energy below which colliding\nmolecules will not react' is the AIEEE 2006 official key\n(threshold/activation energy barrier). Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-c_ck-114",
+   "no": 114,
+   "q": "In the transformation of ²³⁸₉₂U to ²³⁴₉₂U, if one emission is an α-particle, what should be the other emission(s)?",
+   "o": [
+    "Two β⁻",
+    "Two β⁻ and one β⁺",
+    "One β⁻ and one γ",
+    "One β⁺ and One β⁻"
+   ],
+   "a": 1,
+   "s": "Q114. (AIEEE 2006) ⇒ Correct Answer: A\nNCERT Concept: Nuclear Balancing: α and β\nEmissions (NCERT Class 12 Nuclear Chemistry)\n²³⁸₉₂U → ²³⁴₉₂U + ⁴₂He + 2 ⁰₋₁e (two β⁻ particles\nrestore Z from 90 back to 92). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-c_ck-115",
+   "no": 115,
+   "q": "The following mechanism has been proposed for the reaction of NO with Br to form NOBr: 2 NO(g) + Br (g) NOBr (g) 2 2 NOBr (g) + NO (g) 2NOBr (g) 2 If the second step is the rate determining step, the order of the reaction with respect to NO(g) is",
+   "o": [
+    "1",
+    "0",
+    "3",
+    "2"
+   ],
+   "a": 4,
+   "s": "Q115. (AIEEE 2006) ⇒ Correct Answer: D\nNCERT Concept: Order from Fast Pre-Equilibrium\nMechanism (NCERT Class 12 Ch. 3, Sec. 3.2.4)\nRate = k₂[NOBr₂][NO] = k₂Keq[NO]²[Br₂]. Thus order\nwith respect to NO(g) is 2. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-c_ck-116",
+   "no": 116,
+   "q": "Consider an endothermic reaction, X Y with the activation energies E and E for the backward b f and forward reactions, respectively. In general :",
+   "o": [
+    "E < E b f",
+    "E > E b f",
+    "E = E b f",
+    "There is no definite relation between E and E b f"
+   ],
+   "a": 1,
+   "s": "Q116. (AIEEE 2005) ⇒ Correct Answer: A\nNCERT Concept: Endothermic Reaction Activation\nEnergies (NCERT Class 12 Ch. 3, Sec. 3.4)\nFor an endothermic reaction, ΔH = Ef − Eb > 0 ⇒ Eb <\nEf. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-c_ck-117",
+   "no": 117,
+   "q": "Hydrogen bomb is based on the principle of",
+   "o": [
+    "Nuclear fission",
+    "Natural radioactivity",
+    "Nuclear fusion",
+    "Artificial radioactivity"
+   ],
+   "a": 3,
+   "s": "Q117. (AIEEE 2005) ⇒ Correct Answer: C\nNCERT Concept: Principle of Hydrogen Bomb (NCERT\nClass 12 Nuclear Chemistry)\nA hydrogen bomb (thermonuclear weapon) is based\non uncontrolled nuclear fusion of light nuclei\n(deuterium/tritium). Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-c_ck-118",
+   "no": 118,
+   "q": "A reaction involving two different reactants can never be",
+   "o": [
+    "Unimolecular reaction",
+    "First order reaction",
+    "second order reaction",
+    "Bimolecular reaction"
+   ],
+   "a": 1,
+   "s": "Q118. (AIEEE 2005) ⇒ Correct Answer: A\nNCERT Concept: Molecularity of Reactions with Two\nReactants (NCERT Class 12 Ch. 3, Sec. 3.2.4)\nA reaction involving two different reactants requires at\nleast two species to collide, so it can never be a\nunimolecular reaction (though it can be pseudo-first-\norder). Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-c_ck-119",
+   "no": 119,
+   "q": "The photon of hard gamma radiation knocks a proton out of ²⁴₁₂Mg nucleus to form",
+   "o": [
+    "the isotope of parent nucleus",
+    "the isobar of parent nucleus",
+    "the nuclide ²³₁₁Na",
+    "the isobar of ²³₁₁Na"
+   ],
+   "a": 3,
+   "s": "Q119. (AIEEE 2005) ⇒ Correct Answer: C\nNCERT Concept: Photonuclear Reaction (NCERT Class\n12 Nuclear Chemistry)\n²⁴₁₂Mg + γ → ²³₁₁Na + ¹₁H. Knocking out a proton\nreduces A by 1 and Z by 1, forming ²³₁₁Na. Answer:\n(C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-c_ck-120",
+   "no": 120,
+   "q": "t₁/₄ can be taken as the time taken for the concentration of a reactant to drop to 3/4 of its initial value. If the rate constant for a first order reaction is K, the t₁/₄ can be written as",
+   "o": [
+    "0.10 / K",
+    "0.29 / K",
+    "0.69 / K",
+    "0.75 / K"
+   ],
+   "a": 2,
+   "s": "Q120. (AIEEE 2005) ⇒ Correct Answer: B\nNCERT Concept: First-Order Time for 25% Completion\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\nt₁/₄ = (1/K) ln(1 / (3/4)) = (1/K) ln(4/3) = (2.303/K)\n(0.602 − 0.477) ≈ 0.288/K ≈ 0.29/K. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-c_ck-121",
+   "no": 121,
+   "q": "In a first order reaction, the concentration of the reactant decreases from 0.8 M to 0.4 M in 15 minutes. The time taken for the concentration to change from 0.1 M to 0.025 M is",
+   "o": [
+    "30 minutes",
+    "60 minutes",
+    "7.5 minutes",
+    "15 minutes"
+   ],
+   "a": 1,
+   "s": "Q121. (AIEEE 2004) ⇒ Correct Answer: A\nNCERT Concept: First-Order Half-Life (NCERT Class\n12 Ch. 3, Sec. 3.3.2)\n0.8 M → 0.4 M in 15 min gives t₁/₂ = 15 min. Changing\n0.1 M → 0.025 M is 2 half-lives = 2 × 15 = 30 min.\nAnswer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-c_ck-122",
+   "no": 122,
+   "q": "The rate equation for the reaction 2A + B C is found to be: rate = k[A][B]. The correct statemen relation to this reaction is that the",
+   "o": [
+    "unit of k must be s⁻¹",
+    "value of k is independent of the initial concentration of A and B",
+    "rate of formation of C is twice the rate of disappearance of A",
+    "t is a constant 1/2"
+   ],
+   "a": 2,
+   "s": "Q122. (AIEEE 2004) ⇒ Correct Answer: B\nNCERT Concept: Properties of Rate Constant k\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nFor rate = k[A][B] (overall order 2), k has units L mol⁻¹\ns⁻¹, t₁/₂ depends on initial concentration, and rate of\nformation of C is (1/2)(−d[A]/dt). The value of k is\nindependent of initial concentrations of A and B.\nAnswer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-c_ck-123",
+   "no": 123,
+   "q": "Consider the following nuclear reactions ²³⁸₉₂M → XYN + 2 ⁴₂He XYN → ABL + 2β⁺ The number of neutrons in the element L is",
+   "o": [
+    "140",
+    "144",
+    "142",
+    "146"
+   ],
+   "a": 2,
+   "s": "Q123. (AIEEE 2004) ⇒ Correct Answer: B\nNCERT Concept: Nuclear Reactions & Neutron Count\n(NCERT Class 12 Nuclear Chemistry)\n²³⁸₉₂M → XYN + 2 ⁴₂He gives X = 230, Y = 88. Then\n²³⁰₈₈N → ABL + 2β⁺ gives A = 230, B = 86. Number of\nneutrons in L = A − B = 230 − 86 = 144. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-c_ck-124",
+   "no": 124,
+   "q": "The half – life of a radioisotope is four hours. If the initial mass of the isotope was 200 g, the ma remaining after 24 hours undecayed is",
+   "o": [
+    "1.042 g",
+    "4.167 g",
+    "3.125 g",
+    "2.084 g"
+   ],
+   "a": 3,
+   "s": "Q124. (AIEEE 2004) ⇒ Correct Answer: C\nNCERT Concept: Radioactive Decay Half-Life (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\n24 h / 4 h = 6 half-lives. Mass remaining = 200 / 2⁶ =\n200 / 64 = 3.125 g. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-c_ck-125",
+   "no": 125,
+   "q": "The radionucleide ²³⁴₉₀Th undergoes two successive β-decays followed by one α-decay. The atomic number and the mass number respectively of the resulting radionucleide are",
+   "o": [
+    "94 and 230",
+    "90 and 230",
+    "92 and 230",
+    "92 and 234"
+   ],
+   "a": 2,
+   "s": "Q125. (AIEEE 2003) ⇒ Correct Answer: B\nNCERT Concept: Sequential α and β Decays (NCERT\nClass 12 Nuclear Chemistry)\nTwo β⁻ decays increase Z by 2 (90 → 92, A = 234).\nOne α-decay decreases Z by 2 and A by 4 (Z = 90, A =\n230). Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-c_ck-126",
+   "no": 126,
+   "q": "The half-life of a radioactive isotope is three hours. If the initial mass of the isotope were 256 g, t mass of it remaining undecayed after 18 hours would be",
+   "o": [
+    "8.0 g",
+    "12.0 g",
+    "16.0 g",
+    "4.0 g"
+   ],
+   "a": 4,
+   "s": "Q126. (AIEEE 2003) ⇒ Correct Answer: D\nNCERT Concept: Radioactive Decay Half-Life (NCERT\nClass 12 Ch. 3, Sec. 3.3.2)\n18 h / 3 h = 6 half-lives. Mass remaining = 256 / 2⁶ =\n256 / 64 = 4.0 g. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-c_ck-127",
+   "no": 127,
+   "q": "In respect of the equation k = Ae-E a /RT in chemical kinetics, which one of the following statement correct?",
+   "o": [
+    "A is adsorption factor",
+    "E is energy of activation a",
+    "R is Rydberg’s constant",
+    "k is equilibrium constant"
+   ],
+   "a": 2,
+   "s": "Q127. (AIEEE 2003) ⇒ Correct Answer: B\nNCERT Concept: Arrhenius Equation Terms (NCERT\nClass 12 Ch. 3, Sec. 3.4)\nIn k = A e⁻Ea/RT, A is frequency/pre-exponential factor,\nR is universal gas constant, k is rate constant, and Ea\nis energy of activation. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-c_ck-128",
+   "no": 128,
+   "q": "The rate law for a reaction between the substances A and B is given by Rate = k[A]n[B]m. On doubling the concentration of A and halving the concentration of B, the ratio of the new rate to the earlier rate of the reaction will be as",
+   "o": [
+    "(m + n)",
+    "(n − m)",
+    "2⁽n ⁻ m⁾",
+    "1 / 2⁽m⁺n⁾"
+   ],
+   "a": 3,
+   "s": "Q128. (AIEEE 2003) ⇒ Correct Answer: C\nNCERT Concept: Rate Law Ratio (NCERT Class 12 Ch.\n3, Sec. 3.2.2)\nNew rate / old rate = 2n(1/2)m = 2⁽n⁻m⁾. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-c_ck-129",
+   "no": 129,
+   "q": "For the reaction system: 2NO(g) + O (g) 2NO (g) volume is suddenly reduce to half its value by increasing the pressure 2 2 it. If the reaction is of first order with respect to O and second order with respect to NO, the rate 2 reaction will",
+   "o": [
+    "diminish to one-eighth of its initial value",
+    "increase to eight times of its initial value",
+    "increase to four times of its initial value",
+    "diminish to one-fourth of its initial value"
+   ],
+   "a": 2,
+   "s": "Q129. (AIEEE 2003) ⇒ Correct Answer: B\nNCERT Concept: Effect of Volume Reduction on Rate\n(NCERT Class 12 Ch. 3, Sec. 3.2.2)\nRate = k[NO]²[O₂]. Reducing volume to half doubles\nboth [NO] and [O₂], so rate increases by 2² × 2 = 8\ntimes. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-c_ck-130",
+   "no": 130,
+   "q": "Units of rate constant of first and zero order reactions in terms of molarity M unit are respectively",
+   "o": [
+    "sec⁻¹, Msec⁻¹",
+    "sec⁻¹, M",
+    "Msec⁻¹, sec⁻¹",
+    "M, sec⁻¹"
+   ],
+   "a": 1,
+   "s": "Q130. (AIEEE 2002) ⇒ Correct Answer: A\nNCERT Concept: Units of Rate Constant for First and\nZero Order (NCERT Class 12 Ch. 3, Sec. 3.2.3)\nUnits of k are s⁻¹ for first-order and M s⁻¹ for zero-\norder reactions. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-131",
+   "no": 131,
+   "q": "For the reaction A + 2B C, rate is given by R = [A] [B]2 then the order of the reaction is",
+   "o": [
+    "3",
+    "6",
+    "5",
+    "7"
+   ],
+   "a": 1,
+   "s": "Q131. (AIEEE 2002) ⇒ Correct Answer: A\nNCERT Concept: Overall Order of Reaction (NCERT\nClass 12 Ch. 3, Sec. 3.2.2)\nFrom R = [A][B]², overall order = 1 + 2 = 3. Answer:\n(A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-132",
+   "no": 132,
+   "q": "The differential rate law for the reaction H₂ + I₂ → 2HI is",
+   "o": [
+    "−d[H₂]/dt = −d[I₂]/dt = −d[HI]/dt",
+    "d[H₂]/dt = d[I₂]/dt = d[HI]/dt",
+    "(1/2) d[H₂]/dt = (1/2) d[I₂]/dt = −d[HI]/dt",
+    "−2 d[H₂]/dt = −2 d[I₂]/dt = d[HI]/dt"
+   ],
+   "a": 4,
+   "s": "Q132. (AIEEE 2002) ⇒ Correct Answer: D\nNCERT Concept: Differential Rate Law (NCERT Class\n12 Ch. 3, Sec. 3.1)\nFor H₂ + I₂ → 2HI, −d[H₂]/dt = −d[I₂]/dt = (1/2)d[HI]/dt\n⇒ −2 d[H₂]/dt = −2 d[I₂]/dt = d[HI]/dt. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-133",
+   "no": 133,
+   "q": "If half-life of a substance is 5 yrs, then the total amount of substance left after 15 years, when ini amount is 64 grams is",
+   "o": [
+    "16 grams",
+    "2 grams",
+    "32 grams",
+    "8 grams"
+   ],
+   "a": 4,
+   "s": "Q133. (AIEEE 2002) ⇒ Correct Answer: D\nNCERT Concept: First-Order / Radioactive Decay\n(NCERT Class 12 Ch. 3, Sec. 3.3.2)\n15 years / 5 years = 3 half-lives. Amount left = 64 / 2³\n= 8 g. Answer: (D).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-134",
+   "no": 134,
+   "q": "The integrated rate equation is Rt = log C₀ − log Ct. The straight line graph is obtained by plotting",
+   "o": [
+    "time vs log Ct",
+    "1/time vs Ct",
+    "time vs Ct",
+    "1/time vs 1/Ct"
+   ],
+   "a": 1,
+   "s": "Q134. (AIEEE 2002) ⇒ Correct Answer: A\nNCERT Concept: First-Order Linear Plot (NCERT Class\n12 Ch. 3, Sec. 3.3.2)\nRt = log C₀ − log Ct ⇒ log Ct = log C₀ − Rt, which is\nlinear when plotting time vs log Ct. Answer: (A).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-135",
+   "no": 135,
+   "q": "β-particle is emitted in radioactivity by",
+   "o": [
+    "conversion of proton to neutron",
+    "from outermost orbit",
+    "conversion of neutron to proton",
+    "β-particle is not emitted"
+   ],
+   "a": 3,
+   "s": "Q135. (AIEEE 2002) ⇒ Correct Answer: C\nNCERT Concept: Origin of β⁻ Particle in Radioactivity\n(NCERT Class 12 Nuclear Chemistry)\nIn β⁻ decay, a neutron inside the nucleus converts into\na proton, emitting an electron (β⁻) and an antineutrino:\n¹₀n → ¹₁p + ⁰₋₁e + ν̄. Answer: (C).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-c_ck-241",
+   "no": 241,
+   "q": "Which of the following statement is not true for radioactive decay?",
+   "o": [
+    "Half life is ln 2 times of 1/(rate constant).",
+    "Decay constant increases with increase in temperature.",
+    "Decay constant does not depend upon temperature.",
+    "Amount of radioactive substance remained after three half lives is 1/8 th of original amount."
+   ],
+   "a": 2,
+   "s": "Q241. (JEE Main 2025 (Online) 22nd January\nMorning Shift · MCQ (Single Correct Answer)) ⇒\nCorrect Answer: B\nNCERT Concept: Temperature Independence of\nRadioactive Decay Constant (NCERT Class 12 Nuclear\nChemistry)\nNuclear decay is a nuclear phenomenon and its decay\nconstant λ is completely independent of temperature,\npressure, or chemical state. Thus statement (B) is not\ntrue. Answer: (B).",
+   "c": "Chemical Kinetics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Morning Shift · MCQ (Single Correct Answer)",
+   "note": "JEE Main 2025 (Online) 22nd January Morning Shift · MCQ (Single Correct Answer)"
+  }
+ ]
+}

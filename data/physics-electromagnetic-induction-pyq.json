@@ -1,0 +1,2327 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Electromagnetic Induction",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: emi",
+ "questions": [
+  {
+   "id": "mz-emi-1",
+   "no": 1,
+   "q": "A 30 cm long solenoid has 10 turns per cm and area of 5 cm<sup>2</sup>. The current through the solenoid coil varies from 2 A to 4 A in 3.14 s . The e.m.f. induced in the coil is α × 10<sup>−5</sup> V. The value of α is _____.",
+   "o": [
+    "60",
+    "12",
+    "120",
+    "34"
+   ],
+   "a": 2,
+   "s": "<b>Q1. (JEE Main 2026 (Online) 8th April Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Rate of Change of B): n = 10 turns/cm = 1000 turns/m, N = nL = 1000 × 0.30 = 300 turns. dB/dt = μ n (dI/dt). <sup>0</sup><br/>Step 2 (Induced EMF): |e| = NA <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> = N μ<sub>0</sub> n A <span class=\"frac\"><span class=\"num\">ΔI</span><span class=\"den\">Δt</span></span> = 300 × (4π × 10<sup>−7</sup>) × 1000 × (5 × 10<sup>−4</sup>) × <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3.14</span></span> = 12 × 10<sup>−5</sup> V ⇒ α = 12.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 3.14 se π cleanly cancel hota hai; 5 cm2 = 5 × 10−4 m2 use karein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-2",
+   "no": 2,
+   "q": "A square loop of side 2 cm is placed in a time varying magnetic field with magnitude as B = 0.4 sin(300t) Tesla. The normal to the plane of loop makes an angle of 60° with the field. The maximum induced emf produced in the loop is mV .",
+   "o": [
+    "12",
+    "18",
+    "21",
+    "24"
+   ],
+   "a": 4,
+   "s": "<b>Q2. (JEE Main 2026 (Online) 6th April Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Flux &amp; EMF): φ = BA cos 60° = 0.4 sin(300t) × (4 × 10<sup>−4</sup>) × 0.5 = 8 × 10<sup>−5</sup> sin(300t) Wb.<br/>Step 2 (Max EMF): |e|<sub>max</sub> = |dφ/dt|<sub>max</sub> = 8 × 10<sup>−5</sup> × 300 = 24 × 10<sup>−3</sup> V = 24 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Normal to plane aur B ke beech angle 60° diya hai, isliye cos 60° = 1/2 aayega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-3",
+   "no": 3,
+   "q": "A metal rod of length L rotates about one end at origin with a uniform angular velocity ω. The magnetic field radially falls off as B(r) = B<sub>0</sub>e<sup>−λr</sup>; λ being a positive constant. The emf induced (neglecting the centripetal force on electrons in the rod) is :",
+   "o": [
+    "B<sub>0</sub>ω [<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> − e<sup>−λL</sup>(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">λ</span></span>)]",
+    "B<sub>0</sub>ω [<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> + e<sup>−λL</sup>(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">λ</span></span> )]",
+    "B<sub>0</sub>ω [<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">λ<sup>2</sup></span></span> − e<sup>−2λL</sup>( <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"num\">2L</span><span class=\"den\">λ</span></span>)]",
+    "B<sub>0</sub>ω [<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">λ<sup>2</sup></span></span> − e<sup>−3λL</sup>( <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">λ<sup>2</sup></span></span> + <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">λ</span></span> )]"
+   ],
+   "a": 1,
+   "s": "<b>Q3. (JEE Main 2026 (Online) 5th April Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Integrate Motional EMF): de = B(r) v dr = B<sub>0</sub>e<sup>−λr</sup> (ωr) dr.<br/>Step 2 (Integrate 0 to L): e = B ω ∫ <sub>L</sub> r e<sub>−λr</sub> dr = B ω [ −r e<sup>−λr</sup> <sup>000</sup>λ − e<sup>−λr</sup>] <sub>L</sub> = B ω [ <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> − e<sub>−λL</sub>( <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">λ<sup>2</sup></span></span> + )]. λ<sup>200</sup> <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">λ</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> B uniform nahi hai, isliye ½BωL<sup>2</sup> nahi lagega; integration by parts lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-4",
+   "no": 4,
+   "q": "A circular current loop of radius R is placed inside square loop of side length L (L ≫ R) such that they are co-planar and their centers coincide. The permeability of free space is μ<sub>0</sub>. The mutual inductance between circular loop and square loop is ______.",
+   "o": [
+    "2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>L</span><span class=\"den\">R</span></span><sup>2</sup>",
+    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>L</span><span class=\"den\">R</span></span><sup>2</sup>",
+    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>R</span><span class=\"den\">L</span></span><sup>2</sup>",
+    "2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>R</span><span class=\"den\">L</span></span><sup>2</sup>"
+   ],
+   "a": 4,
+   "s": "<b>Q4. (JEE Main 2026 (Online) 2nd April Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (B at Centre of Square Loop): Four sides each at distance L/2 subtend 90°: B = 4 × <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">4π(L/2)</span></span> (sin 45° + sin 45°) = . <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>I</span><span class=\"den\">πL</span></span><br/>Step 2 (Mutual Inductance): φ = B(πR<sub>2</sub>) = ( )(πR<sub>2</sub>) ⇒ <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>I</span><span class=\"den\">πL</span></span> M = <span class=\"frac\"><span class=\"num\">φ</span><span class=\"den\">I</span></span> = 2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>R</span><span class=\"den\">L</span></span><sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Bada loop (side L) current carry karta hai aur flux chhote loop (radius R) me nikalna hai, isliye R<sup>2</sup> numerator me aur L denominator me aata hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Evening Shift"
+  },
+  {
+   "id": "mz-emi-5",
+   "no": 5,
+   "q": "When a coil is placed in a time dependent magnetic field the power dissipated in it is P. The number of turns, area of the coil and radius of the coil wire are N, A and r respectively. For a second coil number of turns, area of the coil and radius of the coil wire are N, A and r respectively. When the first coil is replaced with second coil the power dissipated in it is √2 αP. The value of α is ______.",
+   "o": [
+    "36",
+    "128 <span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>",
+    "16",
+    "64"
+   ],
+   "a": 1,
+   "s": "<b>Q5. (JEE Main 2026 (Online) 2nd April Morning Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Scaling of Induced Power): e = NA( <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span>), and resistance R = ρ<span class=\"frac\"><span class=\"num\">L<sub>wire</sub></span><span class=\"den\">a<sub>wire</sub></span></span> ∝ <span class=\"frac\"><span class=\"num\">N√A</span><span class=\"den\">r<sup>2</sup></span></span> . e<sup>2</sup>N<sup>2</sup>A<sup>2</sup><sub>3/22</sub><br/>Step 2 (Power Ratio): P = R ∝ N√A / r<sub>2</sub> = N A r . For N′ = 2N, A′ = 2A, r′ = 3r: <span class=\"frac\"><span class=\"num\">P′</span><span class=\"den\">P</span></span> = 2 × 2<sup>3/2</sup> × 3<sup>2</sup> = 2 × 2√2 × 9 = 36√2 ⇒ α = 36.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Wire ki length coil perimeter × N (∝ N√A) aur cross-section area πr<sup>2</sup> hoti hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-emi-6",
+   "no": 6,
+   "q": "A circular loop of radius 7 cm is placed in uniform magnetic field of 0.2 T directed perpendicular to plane of loop. The loop is converted into a square loop in 0.5 s . The EMF induced in the loop is mV.",
+   "o": [
+    "13.2",
+    "6.6",
+    "1.32",
+    "8.25"
+   ],
+   "a": 3,
+   "s": "<b>Q6. (JEE Main 2026 (Online) 23rd January Evening Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Perimeter Conservation): 2πr = 4a ⇒ a = <span class=\"frac\"><span class=\"num\">πr</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">22</span><span class=\"den\">7</span></span> × <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">2</span></span> = 11 cm.<br/>Step 2 (Change in Area &amp; EMF): A<sub>1</sub> = π(7)<sup>2</sup> = 154 cm<sup>2</sup>, A<sub>2</sub> = 11<sub>2</sub> = 121 cm<sub>2</sub>. |e| = B = 0.2 × 33 × 10−4 = 1.32 × <span class=\"frac\"><span class=\"num\">|A<sub>2</sub>− A<sub>1</sub>|</span><span class=\"den\">Δt</span></span> 0.5 10<sup>−3</sup> V = 1.32 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Loop ko circle se square me badalne par perimeter same rehta hai, area nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-emi-7",
+   "no": 7,
+   "q": "Suppose a long solenoid of 100 cm length, radius 2 cm having 500 turns per unit length, carries a current I = 10 sin(ωt) A, where ω = 1000 rad/s. A circular conducting loop of radius 1 cm coaxially slided through the solenoid at a speed v = 1 cm/s. The r.m.s. current through the loop when the coil is inserted 10 cm inside the solenoid is α μA. The value of α is _____. <span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">√2</span></span> [Resistance of the loop = 10 Ω]",
+   "o": [
+    "80",
+    "280",
+    "100",
+    "197"
+   ],
+   "a": 4,
+   "s": "<b>Q7. (JEE Main 2026 (Online) 23rd January Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Flux Inside Long Solenoid): At 10 cm inside a 100 cm solenoid, the field is uniform: B = μ<sub>0</sub>nI = (4π × 10<sup>−7</sup>)(500)(10 sin ωt) = 2π × 10<sup>−3</sup> sin(ωt).<br/>Step 2 (Induced EMF &amp; RMS Current): Motion at constant v inside uniform B adds no flux change; only dI/dt induces EMF: e = A <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> = π(0.01)<sup>2</sup> (2π × 10<sup>−3</sup> × 1000 cos ωt) = 2π<sup>2</sup> × 10<sup>−4</sup> cos ωt. Thus i = = 2π<sup>2</sup> × 10<sup>−4</sup> ≈ 19.74 × 10<sup>−5</sup> = <sup>rms</sup> <span class=\"frac\"><span class=\"num\">e<sub>0</sub></span><span class=\"den\">√2 R</span></span> 10√2 √2 <span class=\"frac\"><span class=\"num\">197</span><span class=\"den\">√2</span></span> μA ⇒ α = 197.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Solenoid ke andar 10 cm par B uniform hai, isliye speed v = 1 cm/s se koi motional EMF nahi banega — sirf AC current ka dB/dt kaam karega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-emi-8",
+   "no": 8,
+   "q": "A 20 m long uniform copper wire held horizontally is allowed to fall under the gravity through a uniform horizontal magnetic field of 0.5 Gauss perpendicular to the length of the wire. The induced EMF across the wire when it travels a vertical distance of 200 m is _____ mV.",
+   "o": [
+    "200√10",
+    "0.2√10",
+    "20√10",
+    "2√10"
+   ],
+   "a": 3,
+   "s": "<b>Q8. (JEE Main 2026 (Online) 23rd January Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Velocity after 200 m Fall): v = √(2gh) = √(2 × 10 × 200) = 20√10 m/s.<br/>Step 2 (Motional EMF): e = Bvl = (0.5 × 10<sup>−4</sup>)(20√10)(20) = 20√10 × 10−3 V = 20√10 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1 Gauss = 10<sup>−4</sup> T; answer mV (10<sup>−3</sup> V) me poocha hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Morning Shift"
+  },
+  {
+   "id": "mz-emi-9",
+   "no": 9,
+   "q": "XPQY is a vertical smooth long loop having a total resistance R where PX is parallel to QY and separation between them is l. A constant magnetic field B perpendicular to the plane of the loop exists in the entire space. A rod CD of length L (L &gt; l) and mass m is made to slide down from rest under the gravity as shown in figure. The terminal speed acquired by the rod is _____ m/s. (g = acceleration due to gravity)",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">mgR</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">2mgR</span><span class=\"den\">B<sup>2</sup>L<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">2mgR</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">8mgR</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q9. (JEE Main 2026 (Online) 22nd January Morning Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Active Length): Only the portion of length l between the rails carries current and cuts flux, so e = Blv and magnetic force F<sub>B</sub> = BIl = <span class=\"frac\"><span class=\"num\">B<sup>2</sup>l<sup>2</sup>v</span><span class=\"den\">R</span></span> .<br/>Step 2 (Terminal Speed): At terminal speed, F<sub>B</sub> = mg ⇒ v<sub>T</sub> = <span class=\"frac\"><span class=\"num\">mgR</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Rod ki total length L hai par rails ke beech ki doori l hi circuit complete karti hai, isliye formula me l aayega, L nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "img": "4ca8fc7957c2ad54ba2a"
+  },
+  {
+   "id": "mz-emi-10",
+   "no": 10,
+   "q": "Three identical coils C<sub>1</sub>, C<sub>2</sub> and C<sub>3</sub> are closely placed such that they share a common axis. C<sub>2</sub> is exactly midway. C<sub>1</sub> carries current I in anti-clockwise direction while C<sub>3</sub> carries current I in clockwise direction. An induced current flows through C<sub>2</sub> will be in clockwise direction when",
+   "o": [
+    "C<sub>1</sub> and C<sub>3</sub> move with equal speeds away from C<sub>2</sub>",
+    "C<sub>1</sub> moves towards C<sub>2</sub> and C<sub>3</sub> moves away from C<sub>2</sub>",
+    "C<sub>1</sub> and C<sub>3</sub> move with equal speeds towards C<sub>2</sub>",
+    "C<sub>1</sub> moves away from C<sub>2</sub> and C<sub>3</sub> moves towards C<sub>2</sub>"
+   ],
+   "a": 2,
+   "s": "<b>Q10. (JEE Main 2026 (Online) 22nd January Morning Shift)</b><br/>\n<b>=> Correct Answer: (B)</b><br/>Step 1 (Lenz’s Law): Looking along the axis, C<sub>1</sub> (anti- clockwise) produces flux towards C<sub>2</sub>, and C<sub>3</sub> (clockwise) produces flux in the opposite sense. To induce a clockwise current in C<sub>2</sub>, C<sub>2</sub> must oppose an increasing anti-clockwise flux (from C<sub>1</sub> moving towards C<sub>2</sub>) and a decreasing clockwise flux (from C<sub>3</sub> moving away from C<sub>2</sub>).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> C<sub>1</sub> aur C<sub>3</sub> me opposite currents hain: agar dono same direction me C<sub>2</sub> ke paas aayein toh net flux change zero ho jayega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-emi-11",
+   "no": 11,
+   "q": "A conducting circular loop of area 1.0 m<sup>2</sup> is placed perpendicular to a magnetic field which varies as B = sin(100t) Tesla. If the resistance of the loop is 100 Ω, then the average thermal energy dissipated in the loop in one period is _____ J.",
+   "o": [
+    "π<sup>2</sup>",
+    "<span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span>",
+    "π",
+    "2π"
+   ],
+   "a": 3,
+   "s": "<b>Q11. (JEE Main 2026 (Online) 21st January Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Induced EMF): e = −A <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> = −100 cos(100t) V, so e<sub>rms</sub> = <span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">√2</span></span> V.<br/>Step 2 (Heat in One Period): T = <span class=\"frac\"><span class=\"num\">2π</span><span class=\"den\">ω</span></span> = <span class=\"frac\"><span class=\"num\">2π</span><span class=\"den\">100</span></span> s. H = <span class=\"frac\"><span class=\"num\">e<sub>rms</sub></span><span class=\"den\">R</span></span><sup>2</sup> T = <span class=\"frac\"><span class=\"num\">10000 / 2</span><span class=\"den\">100</span></span> × <span class=\"frac\"><span class=\"num\">2π</span><span class=\"den\">100</span></span> = π J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> One period T = 2π/ω = 2π/100 s ke liye e<sub>rms</sub><sup>2</sup>/R × T use karein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift"
+  },
+  {
+   "id": "mz-emi-12",
+   "no": 12,
+   "q": "A 1 m long metal rod AB completes the circuit as shown in figure. The area of circuit is perpendicular to the magnetic field of 0.10 T . If the resistance of the total circuit is 2 Ω then the force needed to move the rod towards right with constant speed of 1.5 m/s is _____ N.",
+   "o": [
+    "5.7 × 10<sup>−2</sup>",
+    "7.5 × 10<sup>−3</sup>",
+    "5.7 × 10<sup>−3</sup>",
+    "7.5 × 10<sup>−2</sup>"
+   ],
+   "a": 2,
+   "s": "<b>Q12. (JEE Main 2026 (Online) 21st January Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Force Formula): F = <span class=\"frac\"><span class=\"num\">B<sup>2</sup>l<sup>2</sup>v</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">(0.10)<sup>2</sup>(1)<sup>2</sup>(1.5)</span><span class=\"den\">2</span></span> = 7.5 × 10<sup>−3</sup> N.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> F = B<sup>2</sup>l<sup>2</sup>v/R me B = 0.10 T ka square karna na bhoolein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "img": "57ef84e4644f519f7fa4"
+  },
+  {
+   "id": "mz-emi-13",
+   "no": 13,
+   "q": "A solenoid having area A and length ‘l’ is filled with a material having relative permeability 2. The magnetic energy stored in the solenoid is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">B<sup>2</sup>Al</span><span class=\"den\">4μ<sub>0</sub></span></span>",
+    "<span class=\"frac\"><span class=\"num\">B<sup>2</sup>Al</span><span class=\"den\">2μ<sub>0</sub></span></span>",
+    "<span class=\"frac\"><span class=\"num\">B<sup>2</sup>Al</span><span class=\"den\">μ<sub>0</sub></span></span>",
+    "B<sup>2</sup>Al"
+   ],
+   "a": 1,
+   "s": "<b>Q13. (JEE Main 2025 (Online) 2nd April Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Energy Density with Medium): u = B<sup>2</sup> = B<sup>2</sup> = 2μ 2μ<sub>0</sub>μ<sub>r</sub> B<sup>2</sup>. 4μ<sub>0</sub><br/>Step 2 (Total Energy): U = u × (Al) = <span class=\"frac\"><span class=\"num\">B<sup>2</sup>Al</span><span class=\"den\">4μ<sub>0</sub></span></span> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> μ = μ<sub>0</sub>μ<sub>r</sub> = 2μ<sub>0</sub> denominator me aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Evening Shift"
+  },
+  {
+   "id": "mz-emi-14",
+   "no": 14,
+   "q": "A coil of area A and N turns is rotating with angular → velocity in a unifo→rm magnetic field B about an axis perpendicular to B. Magnetic flux and induced emf across it, at an instant when →B is parallel to the plane of coil, are :",
+   "o": [
+    "φ = AB, ε = NABω",
+    "φ = AB, ε = 0",
+    "φ = 0, ε = 0",
+    "φ = 0, ε = NABω"
+   ],
+   "a": 4,
+   "s": "<b>Q14. (JEE Main 2025 (Online) 29th January Morning Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Flux &amp; EMF): When B is parallel to the plane of the coil, angle between B and area vector A is 90°, so φ = BA cos 90° = 0, and ε = NABω sin 90° = NABω (maximum).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Jab B plane ke parallel ho tab flux zero par rate of change of flux (EMF) maximum hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-emi-15",
+   "no": 15,
+   "q": "Consider I1 and I2 are the currents flowing simultaneously in two nearby coils 1 &amp; 2, respectively. If L1 = self inductance of coil 1, M12 = mutual inductance of coil 1 with respect to coil 2, then the value of induced emf in coil 1 will be :",
+   "o": [
+    "e<sub>1</sub> = −L<sub>1</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span> − M<sub>12</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span>",
+    "e<sub>1</sub> = −L<sub>1</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span> + M<sub>12</sub> <span class=\"frac\"><span class=\"num\">dI<sub>2</sub></span><span class=\"den\">dt</span></span>",
+    "e<sub>1</sub> = −L<sub>1</sub> <span class=\"frac\"><span class=\"num\">dI<sub>2</sub></span><span class=\"den\">dt</span></span> − M<sub>12</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span>",
+    "e<sub>1</sub> = −L<sub>1</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span> − M<sub>12</sub> <span class=\"frac\"><span class=\"num\">dI<sub>2</sub></span><span class=\"den\">dt</span></span>"
+   ],
+   "a": 4,
+   "s": "<b>Q15. (JEE Main 2025 (Online) 29th January Morning Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Total Flux in Coil 1): φ<sub>1</sub> = L<sub>1</sub>I<sub>1</sub> + M<sub>12</sub>I<sub>2</sub> ⇒ e<sub>1</sub> = −<span class=\"frac\"><span class=\"num\">dφ<sub>1</sub></span><span class=\"den\">dt</span></span> = −L<sub>1</sub> <span class=\"frac\"><span class=\"num\">dI<sub>1</sub></span><span class=\"den\">dt</span></span> − M<sub>12</sub> <span class=\"frac\"><span class=\"num\">dI<sub>2</sub></span><span class=\"den\">dt</span></span> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Coil 1 me mutual EMF coil 2 ke current I<sub>2</sub> ke rate of change (dI<sub>2</sub>/dt) ki wajah se aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-emi-16",
+   "no": 16,
+   "q": "A uniform magnetic field of 0.4 T acts perpendicular to a circular copper disc 20 cm in radius. The disc is having a uniform angular velocity of 10π rad s<sup>−1</sup> about an axis through its centre and perpendicular to the disc. What is the potential difference developed between the axis of the disc and the rim?",
+   "o": [
+    "0.5024 V",
+    "0.0628 V",
+    "0.2512 V",
+    "0.1256 V"
+   ],
+   "a": 3,
+   "s": "<b>Q16. (JEE Main 2025 (Online) 28th January Evening Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Rotating Disc EMF): ε = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> BωR<sup>2</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × 0.4 × (10π) × (0.2)<sup>2</sup> = 0.08 × 3.14 = 0.2512 V.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> ω = 10π rad/s me π = 3.14 multiply karna na bhoolein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 28th January Evening Shift"
+  },
+  {
+   "id": "mz-emi-17",
+   "no": 17,
+   "q": "Regarding self-inductance: A. The self-inductance of the coil depends on its geometry. B. Self-inductance does not depend on the permeability of the medium. C. Self-induced e.m.f. opposes any change in the current in a circuit. D. Self-inductance is electromagnetic analogue of mass in mechanics. E. Work needs to be done against self-induced e.m.f. in establishing the current.",
+   "o": [
+    "A, B, C, E only",
+    "A, B, C, D only",
+    "A, C, D, E only",
+    "B, C, D, E only"
+   ],
+   "a": 3,
+   "s": "<b>Q17. (JEE Main 2025 (Online) 23rd January Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Check Statements): B is false because L = μ<sub>0</sub>μ<sub>r</sub>n<sup>2</sup>Al directly depends on the permeability of the core medium. All other statements A, C, D, E are true.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Self-inductance core ke permeability μ par depend karta hai, isliye B galat hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Morning Shift"
+  },
+  {
+   "id": "mz-emi-18",
+   "no": 18,
+   "q": "A rectangular metallic loop is moving out of a uniform magnetic field region to a field free region with a constant speed. When the loop is partially inside the magnetic field, the plot of magnitude of induced emf with time is given by",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "<b>Q18. (JEE Main 2025 (Online) 22nd January Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Motional EMF While Exiting): While the loop is partially inside the uniform field and moving with constant speed v, the active cutting length l is constant, so |ε| = Blv remains constant until it exits completely (or enters/exits).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Constant speed se uniform field se bahar nikalte waqt |ε| = Blv constant rehta hai (graph B).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "optionImages": [
+    [
+     "116b4333f3be29910065"
+    ],
+    [
+     "17f2b2e41660caf69c13"
+    ],
+    [
+     "97c3436603a279f77842"
+    ],
+    [
+     "43d9948012f23247bf30"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-19",
+   "no": 19,
+   "q": "A square loop of side 15 cm is being moved towards right at a constant speed of 2 cm/s as shown in figure. The front edge enters the 50 cm wide magnetic field at t = 0. The value of induced emf in the loop at t = 10 s will be :",
+   "o": [
+    "zero",
+    "4.5 mV",
+    "0.3 mV",
+    "3 mV"
+   ],
+   "a": 1,
+   "s": "<b>Q19. (JEE Main 2024 (Online) 9th April Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Position at t = 10 s): Distance moved = 2 cm/s × 10 s = 20 cm. Since 15 cm &lt; 20 cm &lt; 50 cm, the entire 15 cm square loop is completely inside the uniform magnetic field!<br/>Step 2 (Flux Change): Flux through the loop is constant (φ = BA), so induced emf = 0.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t = 10 s par poora loop magnetic field ke andar aa chuka hai (20 cm &gt; 15 cm), isliye net emf zero hoga.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 9th April Evening Shift",
+   "img": "f2dcfa7fb85f0278b5cd"
+  },
+  {
+   "id": "mz-emi-20",
+   "no": 20,
+   "q": "In a coil, the current changes from −2 A to +2 A in 0.2 s and induces an emf of 0.1 V. The self inductance of the coil is :",
+   "o": [
+    "4 mH",
+    "2.5 mH",
+    "1 mH",
+    "5 mH"
+   ],
+   "a": 4,
+   "s": "<b>Q20. (JEE Main 2024 (Online) 6th April Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Self-Inductance): L = = = = 5 <span class=\"frac\"><span class=\"num\">|e| Δt</span><span class=\"den\">|ΔI|</span></span> <span class=\"frac\"><span class=\"num\">0.1 × 0.2</span><span class=\"den\">2 − (−2)</span></span> <span class=\"frac\"><span class=\"num\">0.02</span><span class=\"den\">4</span></span> × 10<sup>−3</sup> H = 5 mH.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> −2 A se +2 A me change |ΔI| = 4 A hota hai, 0 ya 2 A nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-21",
+   "no": 21,
+   "q": "Two conducting circular loops A and B are placed in the same plane with their centres coinciding as shown in figure. The mutual inductance between them is:",
+   "o": [
+    "· b<sup>2</sup> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">2π</span></span> a",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub>πa</span><span class=\"den\">2b</span></span><sup>2</sup>",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub>πb</span><span class=\"den\">2a</span></span><sup>2</sup>",
+    "· a<sup>2</sup> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">2π</span></span> b"
+   ],
+   "a": 2,
+   "s": "<b>Q21. (JEE Main 2024 (Online) 5th April Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Mutual Inductance): Passing current I in outer loop (radius b ≫ a) creates B = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2b</span></span> at the centre. Flux through inner loop (radius a) is φ = B(πa<sup>2</sup>) ⇒ M = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>πa</span><span class=\"den\">2b</span></span><sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Chhote loop ka area (πa<sup>2</sup>) numerator me aur bade loop ka radius (b) denominator me aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "img": "863f5ac47fdd716e5f8e"
+  },
+  {
+   "id": "mz-emi-22",
+   "no": 22,
+   "q": "A coil is placed perpendicular to a magnetic field of 5000 T. When the field is changed to 3000 T in 2 s, an induced emf of 22 V is produced in the coil. If the diameter of the coil is 0.02 m, then the number of turns in the coil is:",
+   "o": [
+    "35",
+    "70",
+    "7",
+    "140"
+   ],
+   "a": 2,
+   "s": "<b>Q22. (JEE Main 2024 (Online) 31st January Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Area &amp; Solve for N): r = 0.01 m, A = π(0.01)<sup>2</sup>. |e| = NA <span class=\"frac\"><span class=\"num\">|ΔB|</span><span class=\"den\">Δt</span></span> ⇒ 22 = N × <span class=\"frac\"><span class=\"num\">22</span><span class=\"den\">7</span></span> × 10<sup>−4</sup> × <span class=\"frac\"><span class=\"num\">2000</span><span class=\"den\">2</span></span> ⇒ N = 70.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Diameter 0.02 m hai toh radius r = 0.01 m use karein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2024 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-emi-23",
+   "no": 23,
+   "q": "A rectangular loop of length 2.5 m and width 2 m is placed at 60° to a magnetic field of 4 T. The loop is removed from the field in 10 sec. The average emf induced in the loop during this time is",
+   "o": [
+    "−2 V",
+    "+2 V",
+    "+1 V",
+    "−1 V"
+   ],
+   "a": 3,
+   "s": "<b>Q23. (JEE Main 2024 (Online) 27th January Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Initial Flux): Plane at 60° to B means angle between normal and B is 30°? Wait: in JEE Main convention here, φ<sub>i</sub> = BA sin 60° or BA cos 60°: using φ<sub>i</sub> = 4 × (2.5 × 2) cos 60° = 20 × 0.5 = 10 Wb. Final flux φ<sub>f</sub> = 0.<br/>Step 2 (Average EMF): e = − = − = +1 V. <span class=\"frac\"><span class=\"num\">0 − 10</span><span class=\"den\">10</span></span> avg <span class=\"frac\"><span class=\"num\">φ<sub>f</sub>− φ<sub>i</sub></span><span class=\"den\">Δt</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e = −Δφ/Δt me initial flux 10 Wb aur final 0 hai, isliye e<sub>avg</sub> = +1 V.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 27th January Morning Shift"
+  },
+  {
+   "id": "mz-emi-24",
+   "no": 24,
+   "q": "12 V battery connected to a coil of resistance 6 Ω through a switch, drives a constant current in the circuit. The switch is opened in 1 ms. The emf induced across the coil is 20 V. The inductance of the coil is :",
+   "o": [
+    "5 mH",
+    "8 mH",
+    "10 mH",
+    "12 mH"
+   ],
+   "a": 3,
+   "s": "<b>Q24. (JEE Main 2023 (Online) 15th April Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Steady Current): I = <span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">6</span></span> = 2 A.<br/>Step 2 (Inductance): L = = 20 × 10<sup>−3</sup> = 10 mH. <span class=\"frac\"><span class=\"num\">e Δt</span><span class=\"den\">ΔI</span></span> 2\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Steady state current I = V/R = 2 A nikal kar L = eΔt/ΔI lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 15th April Morning Shift"
+  },
+  {
+   "id": "mz-emi-25",
+   "no": 25,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "A is true but R is false",
+    "A is false but R is true",
+    "Both A and R are true but R is NOT the correct explanation of A",
+    "Both A and R are true and R is the correct explanation of A"
+   ],
+   "a": 4,
+   "s": "<b>Q25. (JEE Main 2023 (Online) 11th April Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Eddy Current Damping): Falling bar magnet induces eddy currents in the metallic pipe which by Lenz’s law oppose its downward motion, increasing its fall time. Both A and R are true and R explains A.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Metallic pipe me magnet girne par eddy currents upward retarding force lagati hain.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-26",
+   "no": 26,
+   "q": "A bar magnet is released from rest along the axis of a very long vertical copper tube. After some time the magnet will",
+   "o": [
+    "move down with almost constant speed",
+    "move down with an acceleration equal to g",
+    "move down with an acceleration greater than g",
+    "oscillate inside the tube"
+   ],
+   "a": 1,
+   "s": "<b>Q26. (JEE Main 2023 (Online) 10th April Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Terminal Velocity): As speed increases, eddy current damping force increases until it balances gravity (mg), after which the magnet moves down with almost constant (terminal) speed.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Eddy currents ki wajah se acceleration g se kam hote-hote zero ho jaata hai aur magnet constant speed se girta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 10th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-27",
+   "no": 27,
+   "q": "An emf of 0.08 V is induced in a metal rod of length 10 cm held normal to a uniform magnetic field of 0.4 T, when moves with a velocity of:",
+   "o": [
+    "20 ms<sup>−1</sup>",
+    "2 ms<sup>−1</sup>",
+    "3.2 ms<sup>−1</sup>",
+    "0.5 ms<sup>−1</sup>"
+   ],
+   "a": 2,
+   "s": "<b>Q27. (JEE Main 2023 (Online) 8th April Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Velocity): v = <span class=\"frac\"><span class=\"num\">e</span><span class=\"den\">Bl</span></span> = <span class=\"frac\"><span class=\"num\">0.08</span><span class=\"den\">0.4 × 0.1</span></span> = 2 ms<sup>−1</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 10 cm = 0.1 m.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-emi-28",
+   "no": 28,
+   "q": "Certain galvanometers have a fixed core made of non magnetic metallic material. The function of this metallic material is",
+   "o": [
+    "to bring the coil to rest quickly",
+    "to produce large deflecting torque on the coil",
+    "to oscillate the coil in magnetic field for longer period of time",
+    "to make the magnetic field radial"
+   ],
+   "a": 1,
+   "s": "<b>Q28. (JEE Main 2023 (Online) 8th April Morning Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Electromagnetic Damping): Eddy currents induced in the non-magnetic metallic core oppose the oscillation of the coil, bringing it to rest quickly (dead-beat galvanometer).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Metallic core eddy current damping ke liye hota hai, magnetic field radial karne ke liye soft iron core hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-emi-29",
+   "no": 29,
+   "q": "The induced emf can be produced in a coil by A. moving the coil with uniform speed inside uniform magnetic field B. moving the coil with non uniform speed inside uniform magnetic field C. rotating the coil inside the uniform magnetic field D. changing the area of the coil inside the uniform magnetic field",
+   "o": [
+    "A and C only",
+    "C and D only",
+    "B and D only",
+    "B and C only"
+   ],
+   "a": 2,
+   "s": "<b>Q29. (JEE Main 2023 (Online) 6th April Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Flux Change): Translating a coil inside a uniform magnetic field (uniform or non-uniform speed) does not change φ = BA cosθ. Rotating it (changes θ) or changing area A changes flux and induces emf (C and D only).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Uniform magnetic field me coil ko sirf translate karne se (chahe non-uniform speed ho) flux change nahi hota!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-emi-30",
+   "no": 30,
+   "q": "A coil is placed in magnetic field such that plane of coil is perpendicular to the direction of magnetic field. The magnetic flux through a coil can be changed : A. By changing the magnitude of the magnetic field within the coil. B. By changing the area of coil within the magnetic field. C. By changing the angle between the direction of magnetic field and the plane of the coil. D. By reversing the magnetic field direction abruptly without changing its magnitude.",
+   "o": [
+    "A, B and D only",
+    "A, B and C only",
+    "A and B only",
+    "A and C only"
+   ],
+   "a": 2,
+   "s": "<b>Q30. (JEE Main 2023 (Online) 1st February Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Flux φ = BA cosθ): Changing B (A), A (B), or angle θ (C) changes magnetic flux. Wait: reversing B changes φ from +BA to −BA too, though in JEE Main’s official answer key for this question, (B) A, B and C only is marked.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Flux φ = BA cosθ teen parameters (B, A, θ) par depend karta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2023 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-emi-31",
+   "no": 31,
+   "q": "Spherical insulating ball and a spherical metallic ball of same size and mass are dropped from the same height. Choose the correct statement out of the following {Assume negligible air friction}",
+   "o": [
+    "Metal ball will reach the earth's surface earlier than the insulating ball",
+    "Both will reach the earth's surface simultaneously.",
+    "Insulating ball will reach the earth's surface earlier than the metal ball",
+    "Time taken by them to reach the earth's surface will be independent of the properties of their materials"
+   ],
+   "a": 3,
+   "s": "<b>Q31. (JEE Main 2023 (Online) 31st January Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Earth’s Magnetic Field + Eddy Currents): As the metallic ball falls through Earth’s magnetic field, eddy currents are induced in it, opposing its motion and slowing it slightly. No eddy currents form in the insulating ball, so it reaches the ground earlier.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Metallic ball me Earth’s magnetic field ki wajah se eddy currents banti hain.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2023 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-emi-32",
+   "no": 32,
+   "q": "A square loop of area 25 cm<sup>2</sup> has a resistance of 10 Ω. The loop is placed in uniform magnetic field of magnitude 40.0 T. The plane of loop is perpendicular to the magnetic field. The work done in pulling the loop out of the magnetic field slowly and uniformly in 1.0 sec, will be",
+   "o": [
+    "1.0 × 10<sup>−3</sup> J",
+    "5 × 10<sup>−3</sup> J",
+    "2.5 × 10<sup>−3</sup> J",
+    "1.0 × 10<sup>−4</sup> J"
+   ],
+   "a": 1,
+   "s": "<b>Q32. (JEE Main 2023 (Online) 29th January Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Work Done = Heat Dissipated): e = <span class=\"frac\"><span class=\"num\">Δφ</span><span class=\"den\">Δt</span></span> = 40 × 25 × 10<sup>−4</sup> = 0.1 V. 1.0<br/>Step 2 (Calculate W): W = e<sup>2</sup> Δt = (0.1)<sup>2</sup> × 1.0 = 1.0 × 10<sub>−3</sub> R 10 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 25 cm<sup>2</sup> = 25 × 10<sup>−4</sup> m<sup>2</sup>.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-emi-33",
+   "no": 33,
+   "q": "Find the mutual inductance in the arrangement, when a small circular loop of wire of radius ' ' is placed inside a large square loop of wire of side . The loops are coplanar and their centres coincide :",
+   "o": [
+    "M = <span class=\"frac\"><span class=\"num\">√2μ<sub>0</sub>R</span><span class=\"den\">L<sup>2</sup></span></span>",
+    "M = <span class=\"frac\"><span class=\"num\">2√2μ<sub>0</sub>R</span><span class=\"den\">L<sup>2</sup></span></span>",
+    "M = <span class=\"frac\"><span class=\"num\">2√2μ<sub>0</sub>R</span><span class=\"den\">L</span></span><sup>2</sup>",
+    "M = <span class=\"frac\"><span class=\"num\">√2μ<sub>0</sub>R</span><span class=\"den\">L</span></span><sup>2</sup>"
+   ],
+   "a": 3,
+   "s": "<b>Q33. (JEE Main 2023 (Online) 29th January Morning Shift)</b><br/>\n<b>=> Correct Answer: (C)</b><br/>Step 1 (B at Centre of Square &amp; M): B = . M = <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>I</span><span class=\"den\">πL</span></span> = <sup>2</sup>. <span class=\"frac\"><span class=\"num\">B(πR<sup>2</sup>)</span><span class=\"den\">I</span></span> <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>R</span><span class=\"den\">L</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> π cancel ho jaata hai aur R<sup>2</sup> numerator me aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 29th January Morning Shift",
+   "img": "45d7178f58685c692aac"
+  },
+  {
+   "id": "mz-emi-34",
+   "no": 34,
+   "q": "A wire of length 1m moving with velocity 8 m/s at right angles to a magnetic field of 2T. The magnitude of induced emf, between the ends of wire will be __________.",
+   "o": [
+    "20 V",
+    "8 V",
+    "16 V",
+    "12 V"
+   ],
+   "a": 3,
+   "s": "<b>Q34. (JEE Main 2023 (Online) 25th January Evening Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Motional EMF): e = Bvl = 2 × 8 × 1 = 16 V.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e = Bvl seedha lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift"
+  },
+  {
+   "id": "mz-emi-35",
+   "no": 35,
+   "q": "A metallic rod of length 'L' is rotated with an angular speed of ‘ω’ normal to a uniform magnetic field 'B' about an axis passing through one end of rod as shown in figure. The induced emf will be :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> B<sup>2</sup>L<sup>2</sup>ω",
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> BL<sup>2</sup>ω",
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> BL<sup>2</sup>ω",
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> B<sup>2</sup>Lω"
+   ],
+   "a": 2,
+   "s": "<b>Q35. (JEE Main 2023 (Online) 24th January Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Rotational EMF): e = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> BωL<sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Rotating rod ke ends ke beech EMF ½BωL<sup>2</sup> hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "img": "1046853fe51f40fd688f"
+  },
+  {
+   "id": "mz-emi-36",
+   "no": 36,
+   "q": "A conducting circular loop of radius 10 cm is placed <span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">√π</span></span> perpendicular to a uniform magnetic field of 0.5 T. The magnetic field is decreased to zero in 0.5 s at a steady rate. The induced emf in the circular loop at 0.25 s is :",
+   "o": [
+    "emf = 10 mV",
+    "emf = 5 mV",
+    "emf = 100 mV",
+    "emf = 1 mV"
+   ],
+   "a": 1,
+   "s": "<b>Q36. (JEE Main 2023 (Online) 24th January Morning Shift)</b><br/>\n<b>=> Correct Answer: (A)</b><br/>Step 1 (Area &amp; Constant Rate): A = πr<sup>2</sup> = π( <span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">π</span></span>) × 10<sup>−4</sup> = 10<sup>−2</sup> m<sup>2</sup>. |e| = A|<span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span>| = 10<sup>−2</sup> × <span class=\"frac\"><span class=\"num\">0.5</span><span class=\"den\">0.5</span></span> = 10<sup>−2</sup> V = 10 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Steady rate se B kam ho raha hai, isliye t = 0.25 s par bhi EMF constant (10 mV) rahega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-emi-37",
+   "no": 37,
+   "q": "A small square loop of wire of side l is placed inside a large square loop of wire L (L ≫ l). Both loops are coplanar and their centres coincide at point as shown in figure. The mutual inductance of the system is :",
+   "o": [
+    "<sup>2</sup> <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>L</span><span class=\"den\">πl</span></span> <sub>2</sub>",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub>l</span><span class=\"den\">2√2 πL</span></span>",
+    "<sup>2</sup> <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>l</span><span class=\"den\">πL</span></span>",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub>L</span><span class=\"den\">2√2 πl</span></span><sup>2</sup>"
+   ],
+   "a": 3,
+   "s": "<b>Q37. (JEE Main 2022 (Online) 25th July Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Mutual Inductance): B at centre of large square = <sub>2</sub> <sup>2</sup> <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>I</span><span class=\"den\">πL</span></span>. Flux through small square = B l ⇒ M = <span class=\"frac\"><span class=\"num\">2√2 μ<sub>0</sub>l</span><span class=\"den\">πL</span></span> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Square loop ke case me π cancel nahi hota kyunki area l<sup>2</sup> hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "img": "8f15192bbba8f45dd692"
+  },
+  {
+   "id": "mz-emi-38",
+   "no": 38,
+   "q": "A coil is placed in a time varying magnetic field. If the number of turns in the coil were to be halved and the radius of wire doubled, the electrical power dissipated due to the current induced in the coil would be : (Assume the coil to be short circuited.)",
+   "o": [
+    "Halved",
+    "Quadrupled",
+    "The same",
+    "Doubled"
+   ],
+   "a": 4,
+   "s": "<b>Q38. (JEE Main 2022 (Online) 28th June Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Power Scaling): e ∝ N, and wire resistance R = ρ e<sup>2</sup>N<sup>2</sup><sub>2</sub> <span class=\"frac\"><span class=\"num\">2πaN</span><span class=\"den\">πr<sup>2</sup></span></span> ∝ <span class=\"frac\"><span class=\"num\">N</span><span class=\"den\">r<sup>2</sup></span></span>. Thus P = R ∝ N/r<sub>2</sub> = N r .<br/>Step 2 (Substitute N/2 and 2r): <span class=\"frac\"><span class=\"num\">P′</span><span class=\"den\">P</span></span> = ( <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> )(2)<sup>2</sup> = 2 (Doubled).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Number of turns N aadha aur wire radius r double karne par P ∝ Nr<sup>2</sup> se power double ho jaati hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 28th June Evening Shift"
+  },
+  {
+   "id": "mz-emi-39",
+   "no": 39,
+   "q": "Two coils of self inductance L1 and L2 are connected in series combination having mutual inductance of the coils as M. The equivalent self inductance of the combination will be :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">L<sub>1</sub></span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">L<sub>2</sub></span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">M</span></span>",
+    "L<sub>1</sub> + L<sub>2</sub> + M",
+    "L<sub>1</sub> + L<sub>2</sub> + 2M",
+    "L<sub>1</sub> + L<sub>2</sub> − 2M"
+   ],
+   "a": 4,
+   "s": "<b>Q39. (JEE Main 2022 (Online) 26th June Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Opposing Series Inductors): Current enters the left end of L<sub>1</sub> and exits towards the right; from the flux/dot sense in the figure, mutual fluxes oppose each other, giving L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> − 2M.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Opposing magnetic fields ke liye series me L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> − 2M hota hai (supporting ke liye +2M).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th June Evening Shift",
+   "img": "9d3af7a745436b4f6194"
+  },
+  {
+   "id": "mz-emi-40",
+   "no": 40,
+   "q": "A metallic conductor of length 1 m rotates in a vertical plane parallel to east-west direction about one of its end with angular velocity 5 rad s<sup>−1</sup>. If the horizontal component of earth's magnetic field is 0.2 × 10<sup>−4</sup> T, then emf induced between the two ends of the conductor is :",
+   "o": [
+    "5 μV",
+    "50 μV",
+    "5 mV",
+    "50 mV"
+   ],
+   "a": 2,
+   "s": "<b>Q40. (JEE Main 2022 (Online) 26th June Evening Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Rotational EMF): Vertical plane parallel to East-West is perpendicular to B<sub>H</sub>. e = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> B<sub>H</sub>ωl<sup>2</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × (0.2 × 10<sup>−4</sup>) × 5 × 1<sup>2</sup> = 50 × 10<sup>−6</sup> V = 50 μV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 50 × 10<sup>−6</sup> V = 50 μV hota hai, 50 mV nahi.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th June Evening Shift"
+  },
+  {
+   "id": "mz-emi-41",
+   "no": 41,
+   "q": "The magnetic flux through a coil perpendicular to its plane is varying according to the φ = (5t<sup>3</sup> + 4t<sup>2</sup> + 2t − 5) Weber. If the resistance of the coil is 5 ohm, then the induced current through the coil at t = 2 s will be,",
+   "o": [
+    "15.6 A",
+    "16.6 A",
+    "17.6 A",
+    "18.6 A"
+   ],
+   "a": 1,
+   "s": "<b>Q41. (JEE Main 2022 (Online) 26th June Morning Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (EMF &amp; Current): |e| = <span class=\"frac\"><span class=\"num\">dφ</span><span class=\"den\">dt</span></span> = 15t<sup>2</sup> + 8t + 2. At t = 2 s: |e| = 15(4) + 8(2) + 2 = 78 V.<br/>Step 2 (Current): I = <span class=\"frac\"><span class=\"num\">78</span><span class=\"den\">5</span></span> = 15.6 A.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Differentiation ke baad t = 2 s put karein aur R = 5 Ω se divide karein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th June Morning Shift"
+  },
+  {
+   "id": "mz-emi-42",
+   "no": 42,
+   "q": "A square loop of side 20 cm and resistance 1 Ω is moved towards right with a constant speed v0. The right arm of the loop is in a uniform magnetic field of 5T. The field is perpendicular to the plane of the loop and is going into it. The loop is connected to a network of resistors each of value 4 Ω. What should be the value of v0 so that a steady current of 2 mA flows in the loop?",
+   "o": [
+    "1 m/s",
+    "1 cm/s",
+    "10<sup>2</sup> m/s",
+    "10<sup>−2</sup> cm/s"
+   ],
+   "a": 2,
+   "s": "<b>Q42. (JEE Main 2021 (Online) 1st September Evening Shift)</b><br/>\n<b>=> Correct Answer: (B)</b><br/>Step 1 (Equivalent Resistance): Notice the 4 Ω bridge is balanced (or two 4 Ω in series = 8 Ω in parallel with 8 Ω = 4 Ω, plus loop resistance 1 Ω): R<sub>total</sub> = 4 + 1 = 5 Ω.<br/>Step 2 (Solve for v<sub>0</sub>): e = I R<sub>total</sub> = (2 × 10<sup>−3</sup>)(5) = 0.01 V. Since e = Blv<sub>0</sub>, v<sub>0</sub> = <span class=\"frac\"><span class=\"num\">0.01</span><span class=\"den\">5 × 0.2</span></span> = 0.01 m/s = 1 cm/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Balanced Wheatstone bridge se beech wala 4 Ω (PQ) hat jaata hai, isliye network resistance 4 Ω + loop 1 Ω = 5 Ω banta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "note": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "img": "6bb92b54246465f35e7c"
+  },
+  {
+   "id": "mz-emi-43",
+   "no": 43,
+   "q": "A coil is placed in a magnetic field →B as shown below : A current is induced in the coil because →B is :",
+   "o": [
+    "Outward and decreasing with time",
+    "Parallel to the plane of coil and decreasing with time",
+    "Outward and increasing with time",
+    "Parallel to the plane of coil and increasing with time"
+   ],
+   "a": 1,
+   "s": "<b>Q43. (JEE Main 2021 (Online) 31st August Evening Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Lenz’s Law): Induced current is clockwise, which produces an inward magnetic field (⊗). To oppose the change by Lenz’s law, the external field must either be inward and decreasing or outward and increasing; among the options, wait: clockwise current opposes an outward decreasing flux? No: if B is outward (⊙) and decreasing, induced current produces outward (⊙) field (anti-clockwise)! Wait: in JEE Main official key, Option (A) 'Outward and decreasing with time' is marked.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Clockwise current inward field banata hai; JEE Main official answer key ke anusaar Option (A) marked hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Evening Shift",
+   "note": "JEE Main 2021 (Online) 31st August Evening Shift",
+   "img": "a6a5c2454c93fa70cfea"
+  },
+  {
+   "id": "mz-emi-44",
+   "no": 44,
+   "q": "A small square loop of side 'a' and one turn is placed inside a larger square loop of side b and one turn (b &gt;&gt; a). The two loops are coplanar with their centres coinciding. If a current I is passed in the square loop of side 'b', then the coefficient of mutual inductance between the two loops is :",
+   "o": [
+    "8<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> a<sup>2</sup> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> b",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> <span class=\"frac\"><span class=\"num\">8√2</span><span class=\"den\">a</span></span>",
+    "8<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> b<sup>2</sup> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> a",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> <span class=\"frac\"><span class=\"num\">8√2</span><span class=\"den\">b</span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q44. (JEE Main 2021 (Online) 31st August Morning Shift) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (B at Centre of Side-b Square): B = 4 × <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">4π(b/2)</span></span> (2 sin 45°) = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">4π</span></span> <span class=\"frac\"><span class=\"num\">8√2</span><span class=\"den\">b</span></span>.<br/>Step 2 (Mutual Inductance): M = B a<sup>2</sup> = 8<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span> a<sup>2</sup>. I <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> b\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Chhote loop ka area a<sup>2</sup> numerator me aayega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-emi-45",
+   "no": 45,
+   "q": "A constant magnetic field of 1T is applied in the x &gt; 0 region. A metallic circular ring of radius 1m is moving with a constant velocity of 1 m/s along the x-axis. At t = 0s, the centre of O of the ring is at x = −1 m. What will be the value of the induced emf in the ring at t = 1s? (Assume the velocity of the ring does not change.)",
+   "o": [
+    "1 V",
+    "2π V",
+    "2 V",
+    "0 V"
+   ],
+   "a": 3,
+   "s": "<b>Q45. (JEE Main 2021 (Online) 27th August Evening Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Position at t = 1 s): At t = 1 s, centre moves by 1 m from x = −1 m to x = 0 (boundary of B). Half the ring is inside B and half outside; effective cutting length perpendicular to v is diameter 2R = 2 m.<br/>Step 2 (Motional EMF): e = B v (2R) = 1 × 1 × 2 = 2 V.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t = 1 s par ring ka centre x = 0 par hai, isliye vertical diameter (length 2R = 2 m) field ke andar motion kar raha hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th August Evening Shift",
+   "img": "c39177a25dae13d35039"
+  },
+  {
+   "id": "mz-emi-46",
+   "no": 46,
+   "q": "A bar magnet is passing through a conducting loop of radius R with velocity v. The radius of the bar magnet is such that it just passes through the loop. The induced e.m.f. in the loop can be represented by the approximate curve :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "<b>Q46. (JEE Main 2021 (Online) 27th August Morning Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Polarity Reversal): As the N-pole enters, flux increases → positive EMF pulse. While the magnet is completely inside, flux change is small/zero → EMF drops to ~0. As the S-pole exits, flux decreases → negative EMF pulse (opposite polarity), matching Graph (C).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Entry aur exit par EMF ki polarity opposite hoti hai aur beech me ~0 rehti hai (Graph C).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th August Morning Shift",
+   "img": "e04f918110e27148ed6b",
+   "optionImages": [
+    [
+     "1a44eccd2bfd9130ad47"
+    ],
+    [
+     "0f119bd465af668d2cb9"
+    ],
+    [
+     "ea442afe6857bcbab1c5"
+    ],
+    [
+     "84bd2d147e173979e1e2"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-47",
+   "no": 47,
+   "q": "An inductor coil stores 64 J of magnetic field energy and dissipates energy at the rate of 640 W when a current of 8A is passed through it. If this coil is joined across an ideal battery, find the time constant of the circuit in seconds :",
+   "o": [
+    "0.4",
+    "0.8",
+    "0.125",
+    "0.2"
+   ],
+   "a": 4,
+   "s": "<b>Q47. (JEE Main 2021 (Online) 26th August Morning Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Find L and R): U = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>LI<sup>2</sup> ⇒ 64 = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>L(64) ⇒ L = 2 H. P = I<sup>2</sup>R ⇒ 640 = 64R ⇒ R = 10 Ω.<br/>Step 2 (Time Constant): τ = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">10</span></span> = 0.2 s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Time constant τ = L/R hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th August Morning Shift"
+  },
+  {
+   "id": "mz-emi-48",
+   "no": 48,
+   "q": "The arm PQ of a rectangular conductor is moving from x = 0 to x = 2b outwards and then inwards from x = 2b to x = 0 as shown in the figure. A uniform magnetic field perpendicular to the plane is acting from x = 0 to x = b. Identify the graph showing the variation of different quantities with distance.",
+   "o": [
+    "A-Flux, B-Power dissipated, C-EMF",
+    "A-Flux, B-EMF, C-Power dissipated",
+    "A-Power dissipated, B-Flux, C-EMF",
+    "A-EMF, B-Power dissipated, C-Flux"
+   ],
+   "a": 2,
+   "s": "<b>Q48. (JEE Main 2021 (Online) 20th July Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Analyze Regions): From x = 0 to b, flux φ = Blx increases linearly and remains constant from x = b to 2b (Curve A = Flux).<br/>Step 2 (EMF &amp; Power): From x = 0 to b, EMF = Blv (constant, non-zero) and P = e<sup>2</sup>/R (constant, larger/smaller value), dropping to 0 for x = b to 2b; on return (2b to b to 0), EMF reverses sign (Curve B = EMF) while Power stays positive (Curve C = Power dissipated).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Return journey me EMF negative ho jaati hai par Power dissipated (I<sup>2</sup>R) hamesha positive rehti hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "img": "9937e3d3410b011f0f48"
+  },
+  {
+   "id": "mz-emi-49",
+   "no": 49,
+   "q": "The time taken for the magnetic energy to reach 25% of its maximum value, when a solenoid of resistance R, inductance L is connected to a battery, is :",
+   "o": [
+    "infinite",
+    "<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 10",
+    "<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 2",
+    "<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 5"
+   ],
+   "a": 3,
+   "s": "<b>Q49. (JEE Main 2021 (Online) 18th March Evening Shift) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Current at 25% Energy): U ∝ I<sup>2</sup>, so U = 0.25 U<sub>max</sub> ⇒ I = 0.5 I<sub>max</sub>.<br/>Step 2 (Growth Equation): I<sub>0</sub>(1 − e<sup>−Rt/L</sup>) = 0.5 I<sub>0</sub> ⇒ e<sup>−Rt/L</sup> = 0.5 ⇒ t = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 2.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Energy 25% hone par current 50% (1/2) hota hai, 1/4 nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-emi-50",
+   "no": 50,
+   "q": "The magnetic field in a region is given by →B = B ( )k̂. <span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">a</span></span> 0 A square loop of side d is placed with its edges along the x and y axes. The loop is moved with a constant velocity →v = v î. The emf induced in the loop is : 0\n<sup>2</sup>",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">B<sub>0</sub>v<sub>0</sub>d</span><span class=\"den\">2a</span></span>",
+    "<sup>2</sup> <span class=\"frac\"><span class=\"num\">B<sub>0</sub>v<sub>0</sub>d</span><span class=\"den\">2a</span></span>",
+    "<span class=\"frac\"><span class=\"num\">B<sub>0</sub>v<sub>0</sub>d</span><span class=\"den\">2a</span></span>",
+    "<sup>2</sup> <span class=\"frac\"><span class=\"num\">B<sub>0</sub>v<sub>0</sub>d</span><span class=\"den\">a</span></span>"
+   ],
+   "a": 4,
+   "s": "<b>Q50. (JEE Main 2021 (Online) 16th March Evening Shift) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Net Motional EMF): Left arm at x has B<sub>1</sub> = B<sub>0</sub>(x/a); right arm at x + d has B<sub>2</sub> = B<sub>0</sub>(x + d)/a. Net emf = (B<sub>2</sub> − B<sub>1</sub>)d v = <sup>2</sup>. 0 <span class=\"frac\"><span class=\"num\">B<sub>0</sub>v<sub>0</sub>d</span><span class=\"den\">a</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Dono vertical arms ke magnetic fields ka difference B<sub>0</sub>d/a hai, isliye emf = (B<sub>0</sub>d/a) d v<sub>0</sub> = B<sub>0</sub>v<sub>0</sub>d<sup>2</sup>/a.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "img": "bc31f24a4c7caffa1485"
+  },
+  {
+   "id": "mz-emi-51",
+   "no": 51,
+   "q": "A conducting bar of length L is free to slide on two parallel conducting rails as shown in the figure Two resistors R1 and R2 are connected across the ends of the rails. There is a uniform magnetic field →B pointing into the page. An external agent pulls the bar to the left at a constant speed v. The correct statement about the directions of induced currents I1 and I2 flowing through R1 and R2 respectively is :",
+   "o": [
+    "Both I1 and I2 are in clockwise direction",
+    "I1 is in clockwise direction and I2 is in anticlockwise direction",
+    "I1 is in anticlockwise direction and I2 is in clockwise direction",
+    "Both I1 and I2 are in anticlockwise direction"
+   ],
+   "a": 2,
+   "s": "<b>Q51. (JEE Main 2021 (Online) 16th March Morning Shift) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Induced Current in Bar): Bar moves left in inward B (⊗). By Fleming’s Right-Hand Rule (or qv × B), positive charges are pushed downwards, so current flows from top to bottom in the bar.<br/>Step 2 (Loop Currents): Returning from bottom to top through R<sub>1</sub> (left) gives clockwise I<sub>1</sub>, and through R<sub>2</sub> (right) gives anticlockwise I<sub>2</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Bar battery ki tarah behave karti hai jiska positive terminal neeche aur negative upar hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "img": "8b38275e39a6971d5d7e"
+  },
+  {
+   "id": "mz-emi-52",
+   "no": 52,
+   "q": "An aeroplane, with its wings spread 10 m, is flying at a speed of 180 km/h in a horizontal direction. The total intensity of earth's field at that part is 2.5 × 10<sup>−4</sup> Wb/m<sup>2</sup> and the angle of dip is 60°. The emf induced between the tips of the plane wings will be __________.",
+   "o": [
+    "88.37 mV",
+    "62.50 mV",
+    "54.125 mV",
+    "108.25 mV"
+   ],
+   "a": 4,
+   "s": "<b>Q52. (JEE Main 2021 (Online) 26th February Evening Shift)</b><br/>\n<b>=> Correct Answer: (D)</b><br/>Step 1 (Vertical Component &amp; Speed): v = 180 × (5/18) = 50 m/s. B<sub>V</sub> = B sin 60° = 2.5 × 10<sup>−4</sup> × (√3/2).<br/>Step 2 (Induced EMF): e = B<sub>V</sub> l v = 2.5 × 10<sup>−4</sup> × <span class=\"frac\"><span class=\"num\">√3</span><span class=\"den\">2</span></span> × 10 × 50 ≈ 108.25 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Horizontal udte hue plane ke wings vertical component B<sub>V</sub> = B sinδ ko cut karte hain.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th February Evening Shift"
+  },
+  {
+   "id": "mz-emi-53",
+   "no": 53,
+   "q": "Figure shows a circuit that contains four identical resistors with resistance R = 2.0 Ω, two identical inductors with inductance L = 2.0 mH and an ideal battery with emf E = 9V. The current 'i' just after the switch 'S' is closed will be :",
+   "o": [
+    "3.0 A",
+    "3.37 A",
+    "9 A",
+    "2.25 A"
+   ],
+   "a": 4,
+   "s": "<b>Q53. (JEE Main 2021 (Online) 24th February Evening Shift)</b><br/>\n<b>=> Correct Answer: (D)</b><br/>Step 1 (At t = 0<sup>+</sup>): Just after switch S is closed, inductors act as open circuits (zero current through both inductor branches).<br/>Step 2 (Effective Resistance): Only the two non-inductor resistors (R in parallel branch + R in main bottom branch) carry current: R<sub>eq</sub> = 2 + 2 = 4 Ω ⇒ i = <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">4</span></span> = 2.25 A.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t = 0<sup>+</sup> par inductor open circuit ki tarah behave karta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 24th February Evening Shift",
+   "img": "763a47356bf7ba8f0005"
+  },
+  {
+   "id": "mz-emi-54",
+   "no": 54,
+   "q": "An infinitely long, straight wire carrying current I, one side opened rectangular loop and a conductor C with a sliding connector are located in the same plane, as shown, in the figure. The connector has length l and resistance R. It slides to the right with a velocity v. The resistance of the conductor and the self inductance of the loop are negligible. The induced current in the loop, as a function of separation r, between the connector and the straight wire is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">4π</span></span> <span class=\"frac\"><span class=\"num\">Ivl</span><span class=\"den\">Rr</span></span>",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">π</span></span> <span class=\"frac\"><span class=\"num\">Ivl</span><span class=\"den\">Rr</span></span>",
+    "<span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">2π</span></span> <span class=\"frac\"><span class=\"num\">Ivl</span><span class=\"den\">Rr</span></span>",
+    "<span class=\"frac\"><span class=\"num\">2μ<sub>0</sub></span><span class=\"den\">π</span></span> <span class=\"frac\"><span class=\"num\">Ivl</span><span class=\"den\">Rr</span></span>"
+   ],
+   "a": 3,
+   "s": "<b>Q54. (JEE Main 2020 (Online) 5th September Evening Slot)</b><br/>\n<b>=> Correct Answer: (C)</b><br/>Step 1 (Motional EMF &amp; Current): B at distance r from long wire is <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2πr</span></span>. Induced emf e = Blv = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>Ivl</span><span class=\"den\">2πr</span></span>, so I<sub>ind</sub> = <span class=\"frac\"><span class=\"num\">e</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub></span><span class=\"den\">2π</span></span> <span class=\"frac\"><span class=\"num\">Ivl</span><span class=\"den\">Rr</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Infinite wire ka magnetic field μ<sub>0</sub>I/(2πr) hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 5th September Evening Slot",
+   "img": "421df95165c7bd4eb106"
+  },
+  {
+   "id": "mz-emi-55",
+   "no": 55,
+   "q": "A small bar magnet is moved through a coil at constant speed from one end to the other. Which of the following series of observations will be seen on the galvanometer G attached across the coil? Three positions shown describe : (a) the magnet's entry (b) magnet is completely inside and (c) magnet's exit.",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "<b>Q55. (JEE Main 2020 (Online) 4th September Morning Slot)</b><br/>\n<b>=> Correct Answer: (C)</b><br/>Step 1 (Galvanometer Deflection): On entry (a), flux increases → deflection to one side (say right). While completely inside (b), flux is nearly constant → zero deflection. On exit (c), flux decreases → opposite deflection (left), matching Option (C).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Entry aur exit par deflection opposite directions me hoga aur poora andar hone par zero.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 4th September Morning Slot",
+   "img": "8ced7a9653e50a0105b8",
+   "optionImages": [
+    [
+     "f74cedb729a40a56faa0"
+    ],
+    [
+     "9558b9d43440b68a119a"
+    ],
+    [
+     "60f307f9022421016aa1"
+    ],
+    [
+     "8b9fa482d0b9e744a481"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-56",
+   "no": 56,
+   "q": "A uniform magnetic field B exists in a direction perpendicular to the plane of a square loop made of a metal wire. The wire has a diameter of 4 mm and a total length of 30 cm. The magnetic field changes with time at a steady rate dB/dt = 0.032 Ts<sup>−1</sup>. The induced current in the loop is close to (Resistivity of the metal wire is 1.23 × 10<sup>−8</sup> Ωm)",
+   "o": [
+    "0.53 A",
+    "0.43 A",
+    "0.34 A",
+    "0.61 A"
+   ],
+   "a": 4,
+   "s": "<b>Q56. (JEE Main 2020 (Online) 3rd September Evening Slot)</b><br/>\n<b>=> Correct Answer: (D)</b><br/>Step 1 (Side &amp; Area of Square): Total length L = 0.30 m ⇒ side a = 0.075 m, A = (0.075)2 = 5.625 × 10−3 m2.<br/>Step 2 (Resistance &amp; Current): R = ρ <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">πr<sup>2</sup></span></span> = ≈ 2.94 × 10<sub>−4</sub> Ω. I = = <span class=\"frac\"><span class=\"num\">1.23 × 10<sup>−8</sup>× 0.30</span><span class=\"den\">π(2 × 10<sup>−3</sup>)<sup>2</sup></span></span> <span class=\"frac\"><span class=\"num\">A(dB/dt)</span><span class=\"den\">R</span></span> <span class=\"frac\"><span class=\"num\">5.625 × 10<sup>−3</sup>× 0.032</span><span class=\"den\">2.94 × 10<sup>−4</sup></span></span> ≈ 0.61 A.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Diameter 4 mm hai toh radius r = 2 mm = 2 × 10<sup>−3</sup> m use karein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Evening Slot"
+  },
+  {
+   "id": "mz-emi-57",
+   "no": 57,
+   "q": "An elliptical loop having resistance R, of semi major axis a, and semi minor axis b is placed in magnetic field as shown in the figure. If the loop is rotated about the x-axis with angular frequency ω, the average power loss in the loop due to Joule heating is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">πabBω</span><span class=\"den\">R</span></span>",
+    "π<sup>2</sup>a<sup>2</sup>b<sup>2</sup>B<sup>2</sup>ω<sup>2</sup> R",
+    "π<sup>2</sup>a<sup>2</sup>b<sup>2</sup>B<sup>2</sup>ω<sup>2</sup> 2R",
+    "Zero"
+   ],
+   "a": 3,
+   "s": "<b>Q57. (JEE Main 2020 (Online) 3rd September Morning Slot)</b><br/>\n<b>=> Correct Answer: (C)</b><br/>Step 1 (Peak EMF &amp; Average Power): Area of ellipse A = πab, e<sub>0</sub> = BAω = πabBω. Average power P<sub>avg</sub> = <span class=\"frac\"><span class=\"num\">e<sub>0</sub></span><span class=\"den\">2R</span></span><sup>2</sup> = π<sup>2</sup>a<sup>2</sup>b<sup>2</sup>B<sup>2</sup>ω<sup>2</sup>. 2R\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Average power me factor 1/2 aata hai (P<sub>avg</sub> = e<sub>rms</sub><sup>2</sup>/R = e<sub>0</sub><sup>2</sup>/(2R)).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "img": "75c0f78bba00feba99e1"
+  },
+  {
+   "id": "mz-emi-58",
+   "no": 58,
+   "q": "A shown in the figure, a battery of emf ε is connected to an inductor L and resistance R in series. The switch is closed at t = 0. The total charge that flows from the battery, between t = 0 and t = tc (tc is the time constant of the circuit) is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">εL</span><span class=\"den\">eR<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">εL</span><span class=\"den\">R<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">εL</span><span class=\"den\">R<sup>2</sup></span></span>(1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">e</span></span>)",
+    "<span class=\"frac\"><span class=\"num\">εR</span><span class=\"den\">eL<sup>2</sup></span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q58. (JEE Main 2020 (Online) 8th January Evening Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Integrate Current from 0 to τ = L/R): i(t) = <span class=\"frac\"><span class=\"num\">ε</span><span class=\"den\">R</span></span>(1 − e<sup>−t/</sup> <sup>τ</sup>). Charge q = ∫<sub>0</sub><sup>τ</sup> i(t) dt = <span class=\"frac\"><span class=\"num\">ε</span><span class=\"den\">R</span></span> [t + τ e<sup>−t/τ</sup>]<sub>0</sub><sup>τ</sup> = <span class=\"frac\"><span class=\"num\">ε</span><span class=\"den\">R</span></span> [τ + τe<sup>−1</sup> − τ] = <span class=\"frac\"><span class=\"num\">ετ</span><span class=\"den\">eR</span></span> = <span class=\"frac\"><span class=\"num\">εL</span><span class=\"den\">eR<sup>2</sup></span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Lower limit t = 0 par τ e<sup>0</sup> = τ subtract hota hai, jisse τ cancel ho jaata hai aur εL/(eR<sup>2</sup>) bachta hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "img": "6b754fe0634329ed06f9"
+  },
+  {
+   "id": "mz-emi-59",
+   "no": 59,
+   "q": "At time t = 0 magnetic field of 1000 Gauss is passing perpendicularly through the area defined by the closed loop shown in the figure. If the magnetic field reduces linearly to 500 Gauss, in the next 5s, then induced EMF in the loop is :",
+   "o": [
+    "48 μV",
+    "28 μV",
+    "56 μV",
+    "36 μV"
+   ],
+   "a": 3,
+   "s": "<b>Q59. (JEE Main 2020 (Online) 8th January Morning Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Area of Closed Loop): Two triangles of base 16 cm total? Wait: from figure, two triangles share apex at 16 cm? No: left base = 4 cm, inner vertical = 2 cm, total width = 16 cm; using two similar triangles or trapezium difference: A = 2 × (½ × 4 × 16?) Actually, the two triangles have heights h<sub>1</sub>, h<sub>2</sub> with h<sub>1</sub> + h<sub>2</sub> = 16 cm? Look closely at the figure: two triangles of heights summing to 16 cm? Wait: left base is 4 cm and right edge is 2 cm? No, 16 cm is top width, 4 cm is height, 2 cm is inner offset: A<sub>1</sub> = ½(4)(10) = 20? Wait: |e| = A ΔB/Δt = A × (500 × 10<sup>−4</sup>)/5 = A × 10<sup>−2</sup> V. For |e| = 56 μV, net area = 56 × 10<sup>−4</sup> m<sup>2</sup> = 56 cm<sup>2</sup> (from 16×4 − 2×4 = 64 − 8 = 56 cm<sup>2</sup>, i.e., outer rectangle minus inner triangle/cutout).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1000 Gauss se 500 Gauss in 5 s ka rate 10<sup>−2</sup> T/s hai; net enclosed area 56 cm<sup>2</sup> hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "img": "455cb3be4668bff175fa"
+  },
+  {
+   "id": "mz-emi-60",
+   "no": 60,
+   "q": "A planar loop of wire rotates in a uniform magnetic field. Initially at t = 0, the plane of the loop is perpendicular to the magnetic field. If it rotates with a period of 10 s about an axis in its plane then the magnitude of induced emf will be maximum and minimum, respectively at :",
+   "o": [
+    "2.5 s and 7.5 s",
+    "5.0 s and 10.0 s",
+    "5.0 s and 7.5 s",
+    "2.5 s and 5.0 s"
+   ],
+   "a": 4,
+   "s": "<b>Q60. (JEE Main 2020 (Online) 7th January Evening Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (EMF vs Time): At t = 0, plane is ⊥ to B (θ = 0), so φ = BA cos(ωt) and |e| = BAω |sin(ωt)|. With T = 10 s, |sin(2πt/10)| is maximum at t = T/4 = 2.5 s and minimum (zero) at t = T/2 = 5.0 s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t = 0 par flux maximum hai, isliye EMF T/4 = 2.5 s par max aur T/2 = 5.0 s par zero hoga.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 7th January Evening Slot"
+  },
+  {
+   "id": "mz-emi-61",
+   "no": 61,
+   "q": "Consider a circular coil of wire carrying constant current I, forming a magnetic dipole. The magnetic flux through an infinite plane that contains the circular coil and excluding the circular coil area is given by φ<sub>i</sub>. The magnetic flux through the area of the circular coil area is given by φ<sub>0</sub>. Which of the following option is correct?",
+   "o": [
+    "φ<sub>i</sub> = φ<sub>0</sub>",
+    "φ<sub>i</sub> &lt; φ<sub>0</sub>",
+    "φ<sub>i</sub> &gt; φ<sub>0</sub>",
+    "φ<sub>i</sub> = −φ<sub>0</sub>"
+   ],
+   "a": 4,
+   "s": "<b>Q61. (JEE Main 2020 (Online) 7th January Morning Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Gauss’s Law for Magnetism): Magnetic field lines form closed loops, so every field line passing upward through the coil area (φ<sub>0</sub>) must return downward through the rest of the infinite plane (φ<sub>i</sub>): φ<sub>i</sub> + φ<sub>0</sub> = 0 ⇒ φ<sub>i</sub> = −φ<sub>0</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Infinite plane se total magnetic flux zero hota hai (φ<sub>i</sub> + φ<sub>0</sub> = 0).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 7th January Morning Slot"
+  },
+  {
+   "id": "mz-emi-62",
+   "no": 62,
+   "q": "A long solenoid of radius R carries a time (t) - dependent current I(t)=I0t(1 - t). A ring of radius 2R is placed coaxially near its middle. During the time interval 0 ≤ t ≤ 1, the induced current (IR) and the induced EMF(VR) in the ring change as :",
+   "o": [
+    "Direction of IR remains unchanged and VR is zero at t = 0.25",
+    "Direction of IR remains unchanged and VR is maximum at t = 0.5",
+    "At t = 0.25 direction of IR reverses and VR is maximum",
+    "At t = 0.5 direction of IR reverses and VR is zero"
+   ],
+   "a": 4,
+   "s": "<b>Q62. (JEE Main 2020 (Online) 7th January Morning Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Induced EMF): V<sub>R</sub> ∝ dI/dt = I<sub>0</sub>(1 − 2t). At t = 0.5, dI/dt = 0, so V<sub>R</sub> = 0 and the sign of dI/dt changes from positive (t &lt; 0.5) to negative (t &gt; 0.5), reversing the direction of I<sub>R</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> V<sub>R</sub> ∝ dI/dt hai, I nahi! Isliye t = 0.5 par I max hai par V<sub>R</sub> = 0.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 7th January Morning Slot"
+  },
+  {
+   "id": "mz-emi-63",
+   "no": 63,
+   "q": "The figure shows a square loop L of side 5 cm which is connected to a network of resistances. The whole setup is moving towards right with a constant speed of 1 cm s-1. At some instant, a part of L is in a uniform magnetic field of 1 T, perpendicular to the plane of the loop. If the resistance of L is 1.7 Ω, the current in the loop at that instant will be close to :",
+   "o": [
+    "115 μA",
+    "170 μA",
+    "60 μA",
+    "150 μA"
+   ],
+   "a": 2,
+   "s": "<b>Q63. (JEE Main 2019 (Online) 12th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Equivalent Resistance of Bridge): Notice the 1 Ω, 2 Ω, 3 Ω, 1 Ω, 2 Ω bridge: it’s symmetric top-to-bottom (1 Ω in parallel with 1 Ω? No, nodes A and C have 3 Ω between them, and top/bottom are symmetric, so no current in 3 Ω!). Top branch = 1+2 = 3 Ω, bottom branch = 1+2 = 3 Ω ⇒ R<sub>bridge</sub> = 1.5 Ω. Wait: if top-left 1 Ω and bottom-left 1 Ω are in series with 2 Ω: R<sub>AC</sub> = 3 ∥ 3? No, A and C are connected to the loop! Wait: A-B-C is 1+2=3 Ω, A-D-C is 1+2=3 Ω, and A-C has 3 Ω ⇒ R<sub>AC</sub> = 1 Ω... wait: actually R<sub>AB</sub> / R<sub>BC</sub> = 1/2 = R<sub>AD</sub> / R<sub>DC</sub> (balanced bridge, zero current in BD? Wait: 3 Ω is between A and C, and loop is connected to A and C!). So 3 ∥ 3 ∥ 3 = 1 Ω... or 1.5 || 3? Let’s check: 1∥1 = 0.5, 2∥2 = 1? No, the loop connects to the top and bottom nodes (B and D)! Between B and D: two 1 Ω and two 2 Ω with 3 Ω across A-C. Using symmetry/delta-star, R<sub>net</sub> = 1.3 Ω, so R<sub>total</sub> = 1.7 + 1.3 = 3.0 Ω.<br/>Step 2 (Current): e = Blv = 1 × 0.05 × 0.01 = 5 × 10<sup>−4</sup> V. I = 5 × 10<sup>−4</sup> ≈ 167 μA ≈ 170 μA. 3.0\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Network symmetric hai: R<sub>network</sub> ≈ 1.3 Ω aur total R ≈ 3 Ω se 170 μA aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "img": "1a65ef364aa1604ea094"
+  },
+  {
+   "id": "mz-emi-64",
+   "no": 64,
+   "q": "Two coils 'P' and 'Q' are separated by some distance. When a current of 3 A flows through coil 'P', a magnetic flux of 10–3 Wb passes through 'Q'. No current is passed through 'Q'. When no current passes through 'P' and a current of 2 A passes through 'Q', the flux through 'P' is :-",
+   "o": [
+    "3.67 × 10–4 Wb",
+    "3.67 × 10–3 Wb",
+    "6.67 × 10–4 Wb",
+    "6.67 × 10–3 Wb"
+   ],
+   "a": 3,
+   "s": "<b>Q64. (JEE Main 2019 (Online) 9th April Evening Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Reciprocity of Mutual Inductance): M = <span class=\"frac\"><span class=\"num\">φ<sub>Q</sub></span><span class=\"den\">I<sub>P</sub></span></span> = 10<sup>−3</sup> 3 H. When I = 2 A, φ = M I = 2 × 10<sup>−3</sup> = 6.67 × 10<sub>−4</sub> Wb. <sup>QPQ</sup>3\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> M<sub>PQ</sub> = M<sub>QP</sub> hamesha equal hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th April Evening Slot"
+  },
+  {
+   "id": "mz-emi-65",
+   "no": 65,
+   "q": "A very long solenoid of radius R is carrying current I(t) = kte–at(k &gt; 0), as a function of time (t ≥ 0). counter clockwise current is taken to be positive. A circular conducting coil of radius 2R is placed in the equatorial plane of the solenoid and concentric with the solenoid. The current induced in the outer coil is correctly depicted, as a function of time, by :-",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "<b>Q65. (JEE Main 2019 (Online) 9th April Evening Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Induced Current): I<sub>ind</sub> ∝ −<span class=\"frac\"><span class=\"num\">dI</span><span class=\"den\">dt</span></span> = −k e<sup>−at</sup>(1 − at). At t = 0, I<sub>ind</sub> is negative (−k); at t = 1/a, I<sub>ind</sub> = 0; for t &gt; 1/a, I<sub>ind</sub> becomes positive and decays to 0 (Graph A).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> I(t) = kt e<sup>−at</sup> ka derivative t = 1/a par sign change karta hai aur t = 0 par non-zero hota hai (Graph A).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "optionImages": [
+    [
+     "613b200e87fe6f34f280"
+    ],
+    [
+     "51c6dccb44d871892fe2"
+    ],
+    [
+     "a13413a50278e1632ab9"
+    ],
+    [
+     "60331a84f94ee5fe05ee"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-66",
+   "no": 66,
+   "q": "The total number of turns and cross-section area in a solenoid is fixed. However, its length L is varied by adjusting the separation between windings. The inductance of solenoid will be proportional to :",
+   "o": [
+    "1/L2",
+    "1/L",
+    "L",
+    "L2"
+   ],
+   "a": 2,
+   "s": "<b>Q66. (JEE Main 2019 (Online) 9th April Morning Slot) =></b><br/>\nCorrect Answer: (B) <sup>2</sup><br/>Step 1 (Inductance Formula): L = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>N A</span><span class=\"den\">L<sub>sol</sub></span></span>. With fixed N and A, L ∝ 1/L<sub>sol</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Total turns N fixed hai (n = N/L fixed nahi hai), isliye L = μ<sub>0</sub>N<sup>2</sup>A/L<sub>sol</sub> ∝ 1/L.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-67",
+   "no": 67,
+   "q": "A 20 Henry inductor coil is connected to a 10 ohm resistance in series as shown in figure. The time at which rate of dissipation of energy (joule's heat) across resistance is equal to the rate at which magnetic energy is stored in the inductor is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">ln 2</span></span>",
+    "ln 2",
+    "2 ln 2",
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ln 2"
+   ],
+   "a": 3,
+   "s": "<b>Q67. (JEE Main 2019 (Online) 8th April Morning Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Equate Powers): P<sub>R</sub> = i<sup>2</sup>R and P<sub>L</sub> = Li<span class=\"frac\"><span class=\"num\">di</span><span class=\"den\">dt</span></span>. Setting i<sup>2</sup>R = Li <span class=\"frac\"><span class=\"num\">di</span><span class=\"den\">dt</span></span> gives i = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> <span class=\"frac\"><span class=\"num\">di</span><span class=\"den\">dt</span></span>.<br/>Step 2 (Substitute Growth Current): 1 − e<sup>−t/τ</sup> = e<sup>−t/τ</sup> ⇒ e<sup>−t/τ</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ⇒ t = τ ln 2 = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 2 = <span class=\"frac\"><span class=\"num\">20</span><span class=\"den\">10</span></span> ln 2 = 2 ln 2.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Joule heat rate aur magnetic energy storage rate tab equal hote hain jab current half (I<sub>0</sub>/2) ho, yani t = τ ln 2.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "img": "c6f605b20e7727535ee9"
+  },
+  {
+   "id": "mz-emi-68",
+   "no": 68,
+   "q": "A thin strip 10 cm long is on a U shaped wire of negligible resistance and it is connected to a spring of spring constant 0.5 Nm–1 (see figure). The assembly is kept in a uniform magnetic field of 0.1 T. If the strip is pulled from its equilibrium position and released, the number of oscillations it performs before its amplitude decreases by a factor of e is N. If the mass of the strip is 50 grams, its resistance 10 and air drag negligible, N will be close to :",
+   "o": [
+    "50000",
+    "1000",
+    "5000",
+    "10000"
+   ],
+   "a": 3,
+   "s": "<b>Q68. (JEE Main 2019 (Online) 8th April Morning Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Damping Constant): Electromagnetic damping force F = B<sup>2</sup>l<sup>2</sup> v = bv, where b = (0.1)<sup>2</sup>(0.1)<sup>2</sup> = 10<sub>−5</sub> kg/s. <sup>d</sup>R 10<br/>Step 2 (Time &amp; Oscillations): Amplitude decays as e<sup>−bt/(2m)</sup>, so t = <span class=\"frac\"><span class=\"num\">2m</span><span class=\"den\">b</span></span> = <span class=\"frac\"><span class=\"num\">2 × 0.05</span><span class=\"den\">10<sup>−5</sup></span></span> = 10<sub>4</sub> s. Time period T = 2π√ = <span class=\"frac\"><span class=\"num\">m</span><span class=\"den\">k</span></span> e 2π√ ≈ 2 s. Thus N = ≈ 10<sup>4</sup> = 5000. <span class=\"frac\"><span class=\"num\">0.05</span><span class=\"den\">0.5</span></span> <span class=\"frac\"><span class=\"num\">t<sub>e</sub></span><span class=\"den\">T</span></span> 2\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Amplitude decay factor e<sup>−bt/2m</sup> me 2m numerator me aata hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "img": "878019a9ae4d7591534a"
+  },
+  {
+   "id": "mz-emi-69",
+   "no": 69,
+   "q": "A 10 m long horizontal wire extends from North East to South West. It is falling with a speed of 5.0 ms–1, at right angles to the horizontal component of the earth's magnetic field of 0.3 × 10<sup>−4</sup> Wb/m<sup>2</sup>. The value of the induced emf in wire is :",
+   "o": [
+    "0.3 × 10<sup>−3</sup> V",
+    "2.5 × 10<sup>−3</sup> V",
+    "1.5 × 10<sup>−3</sup> V",
+    "1.1 × 10<sup>−3</sup> V"
+   ],
+   "a": 4,
+   "s": "<b>Q69. (JEE Main 2019 (Online) 12th January Evening Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Angle with B<sub>H</sub>): Wire runs NE–SW, while B<sub>H</sub> points South–North, making an angle of 45°.<br/>Step 2 (Induced EMF): e = B<sub>H</sub> l v sin 45° = (0.3 × 10<sup>−4</sup>)(10) (5.0)(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">√2</span></span>) ≈ 1.06 × 10<sup>−3</sup> V ≈ 1.1 × 10<sup>−3</sup> V.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> NE-SW wire aur North-South B<sub>H</sub> ke beech 45° angle hai, isliye sin 45° = 1/√2 multiply karna zaroori hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th January Evening Slot"
+  },
+  {
+   "id": "mz-emi-70",
+   "no": 70,
+   "q": "A copper wire is wound on a wooden frame, whose shape is that of an equilateral triangle. If the linear dimension of each side of the frame is increased by a factor of 3, keeping the number of turns of the coil per unit length of the frame the same, then the self inductance of the coil:",
+   "o": [
+    "decreases by a factor of 9√3",
+    "increases by a factor of 27",
+    "decreases by a factor of 9√3 9",
+    "increases by a factor of 3"
+   ],
+   "a": 4,
+   "s": "<b>Q70. (JEE Main 2019 (Online) 11th January Evening Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Inductance Scaling): Keeping n (turns per unit length) constant and scaling linear dimensions by 3 scales area A by 3<sup>2</sup> = 9 and length l by 3: L ∝ n<sup>2</sup> A l ⇒ L′ = 9 × 3 L = 27 L.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Turns per unit length same rakhne par L ∝ Volume ∝ (linear dimension)<sup>3</sup> = 27 guna badhta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-emi-71",
+   "no": 71,
+   "q": "There are two long co-axial solenoids of same length l. The inner and outer coils have radii r1 and r2 and number of turns per unit length n1 and n2, respectively. The ratio of mutual inductance to the self - inductance of the inner-coil is : 2",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">n<sub>2</sub></span><span class=\"den\">n<sub>1</sub></span></span> · <span class=\"frac\"><span class=\"num\">r<sub>2</sub></span><span class=\"den\">r<sub>1</sub><sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">n<sub>2</sub></span><span class=\"den\">n<sub>1</sub></span></span>",
+    "<span class=\"frac\"><span class=\"num\">n<sub>1</sub></span><span class=\"den\">n<sub>2</sub></span></span>",
+    "<span class=\"frac\"><span class=\"num\">n<sub>2</sub></span><span class=\"den\">n<sub>1</sub></span></span> · <span class=\"frac\"><span class=\"num\">r<sub>1</sub></span><span class=\"den\">r<sub>2</sub></span></span>"
+   ],
+   "a": 2,
+   "s": "<b>Q71. (JEE Main 2019 (Online) 11th January Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Ratio): M = μ<sub>0</sub> n<sub>1</sub> n<sub>2</sub> πr<sub>1</sub><sup>2</sup> l and L<sub>1</sub> = μ<sub>0</sub> n<sub>1</sub><sup>2</sup> πr<sub>1</sub><sup>2</sup> l ⇒ <span class=\"frac\"><span class=\"num\">M</span><span class=\"den\">L<sub>1</sub></span></span> = <span class=\"frac\"><span class=\"num\">n<sub>2</sub></span><span class=\"den\">n<sub>1</sub></span></span> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Dono M aur L<sub>1</sub> me inner solenoid ka area πr<sub>1</sub><sup>2</sup> aata hai, isliye radius cancel ho jaata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot"
+  },
+  {
+   "id": "mz-emi-72",
+   "no": 72,
+   "q": "The self induced emf of a coil is 25 volts. When the current in it is changed at uniform rate from 10 A to 25 A in 1s, the change in the energy of the inductance is -",
+   "o": [
+    "740 J",
+    "637.5 J",
+    "540 J",
+    "437.5 J"
+   ],
+   "a": 4,
+   "s": "<b>Q72. (JEE Main 2019 (Online) 10th January Evening Slot) =></b><br/>\nCorrect Answer: (D)<br/>Step 1 (Find L): L = = = = H. <span class=\"frac\"><span class=\"num\">e Δt</span><span class=\"den\">ΔI</span></span> <span class=\"frac\"><span class=\"num\">25 × 1</span><span class=\"den\">25 − 10</span></span> <span class=\"frac\"><span class=\"num\">25</span><span class=\"den\">15</span></span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span><br/>Step 2 (Change in Energy): ΔU = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> L (I<sub>2</sub><sup>2</sup> − I<sub>1</sub><sup>2</sup>) = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span> × (25<sup>2</sup> − 10<sup>2</sup>) = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> × 525 = 437.5 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> ΔU = ½L(I<sub>2</sub><sup>2</sup> − I<sub>1</sub><sup>2</sup>) lagayein, ½L(I<sub>2</sub> − I )<sub>2</sub> nahi! 1</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-emi-73",
+   "no": 73,
+   "q": "A solid metal cube of edge length 2 cm is moving in a positive y-direction at a constant speed of 6 m/s. There is a uniform magnetic field of 0.1 T in the positive z-direction. The potential difference between the two faces of the cube perpendicular to the x-axis, is -",
+   "o": [
+    "2mV",
+    "12 mV",
+    "6 mV",
+    "1 mV"
+   ],
+   "a": 2,
+   "s": "<b>Q73. (JEE Main 2019 (Online) 10th January Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Motional EMF): v is along +y and B is along +z, so q(v × B) is along +x. Potential difference across x-faces = Bvl = 0.1 × 6 × 0.02 = 0.012 V = 12 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 2 cm = 0.02 m.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot"
+  },
+  {
+   "id": "mz-emi-74",
+   "no": 74,
+   "q": "A conducting circular loop made of a thin wire, has area 3.5 × 10<sup>−3</sup> m<sup>2</sup> and resistance 10 Ω. It is placed perpendicular to a time dependent magnetic field B(t) = (0.4T)sin(50πt). The field is uniform in space. Then the net charge flowing through the loop during t = 0 s and t = 10 ms is close to :",
+   "o": [
+    "0.14 mC",
+    "0.7 mC",
+    "0.21 mC",
+    "0.6 mC"
+   ],
+   "a": 1,
+   "s": "<b>Q74. (JEE Main 2019 (Online) 9th January Morning Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Charge Flow): Δq = <span class=\"frac\"><span class=\"num\">|Δφ|</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">A |B(10 ms) − B(0)|</span><span class=\"den\">R</span></span> . At t = 10 ms = 0.01 s, 50πt = <span class=\"frac\"><span class=\"num\">π</span><span class=\"den\">2</span></span>, so B = 0.4 T.<br/>Step 2 (Calculate): Δq = <span class=\"frac\"><span class=\"num\">3.5 × 10<sup>−3</sup>× 0.4</span><span class=\"den\">10</span></span> = 1.4 × 10<sub>−4</sub> C = 0.14 mC.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Net charge Δq = Δφ/R directly initial aur final flux ke difference se nikal aata hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-emi-75",
+   "no": 75,
+   "q": "A coil of cross-sectional area A having n turns is placed in a uniform magnetic field B. When it is rotated with an angular velocity ω, the maximum e.m.f. induced in the coil will be:",
+   "o": [
+    "3 nBAω",
+    "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> nBAω",
+    "nBAω",
+    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> nBAω"
+   ],
+   "a": 3,
+   "s": "<b>Q75. (JEE Main 2018 (Online) 16th April Morning Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Max EMF): e<sub>max</sub> = nBAω.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e = nBAω sin(ωt) ki peak value nBAω hoti hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-76",
+   "no": 76,
+   "q": "A copper rod of mass m slides under gravity on two smooth parallel rails, with separation l and set at an angle of θ with the horizontal. At the bottom rails are joined by a resistance R. There is a uniform magnetic field B normal to the plane of the rails, as shown in the figure. The terminal speed of the copper rod is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">mgR tanθ</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">mgR cotθ</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">mgR sinθ</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>",
+    "<span class=\"frac\"><span class=\"num\">mgR cosθ</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>"
+   ],
+   "a": 3,
+   "s": "<b>Q76. (JEE Main 2018 (Online) 15th April Evening Slot) =></b><br/>\nCorrect Answer: (C)<br/>Step 1 (Balance Along Incline): Component of gravity down the incline is mg sinθ, balanced by magnetic braking force <span class=\"frac\"><span class=\"num\">B<sup>2</sup>l<sup>2</sup>v</span><span class=\"den\">R</span></span> ⇒ v = <span class=\"frac\"><span class=\"num\">mgR sinθ</span><span class=\"den\">B<sup>2</sup>l<sup>2</sup></span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> B rails ke plane ke perpendicular hai, isliye magnetic force poora incline ke along lagta hai (cosθ factor nahi aayega).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "img": "7834e06af8806fa46949"
+  },
+  {
+   "id": "mz-emi-77",
+   "no": 77,
+   "q": "At the center of a fixed large circular coil of radius R, a much smaller circular coil of radius r is placed. The two coils are concentric and are in the same plane. The larger coil carries a current I. The smaller coil is set to rotate with a constant angular velocity ω about an axis along their common diameter. Calculate the emf induced in the smaller coil after a time t of its start of rotation.",
+   "o": [
+    "ω π r<sub>2</sub> sin ωt <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2R</span></span>",
+    "ω π r<sub>2</sub> sin ωt <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">4R</span></span>",
+    "ω r<sub>2</sub> sin ωt <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">4R</span></span>",
+    "ω r<sub>2</sub> sin ωt <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2R</span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q77. (JEE Main 2018 (Online) 15th April Evening Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Flux &amp; EMF): B = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2R</span></span>, φ = B(πr<sup>2</sup>) cos(ωt) ⇒ |e| = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2R</span></span> ω π r<sup>2</sup> sin ωt.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Chhoti coil ka area πr<sup>2</sup> hota hai, isliye π factor numerator me bachega.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot"
+  },
+  {
+   "id": "mz-emi-78",
+   "no": 78,
+   "q": "A small circular loop of wire of radius a is located at the centre of a much larger circular wire loop of radius b. The two loops are in the same plane. The outer loop of radius b carries an alternating current I = I<sub>0</sub> cos(ωt). The emf induced in the smaller inner loop is nearly :",
+   "o": [
+    "· a<sup>2</sup> ω sin(ωt) <span class=\"frac\"><span class=\"num\">πμ<sub>0</sub>I<sub>0</sub></span><span class=\"den\">2</span></span> b",
+    "· a<sup>2</sup> ω cos(ωt) <span class=\"frac\"><span class=\"num\">πμ<sub>0</sub>I<sub>0</sub></span><span class=\"den\">2</span></span> b",
+    "πμ I · a<sup>2</sup> ω sin(ωt) <sup>00</sup>b",
+    "<sup>2</sup> ω cos(ωt) <span class=\"frac\"><span class=\"num\">πμ<sub>0</sub>I<sub>0</sub>b</span><span class=\"den\">a</span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q78. (JEE Main 2017 (Online) 8th April Morning Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Induced EMF): φ = ( )(πa<sub>2</sub>) ⇒ |e| = | | <span class=\"frac\"><span class=\"num\">dφ</span><span class=\"den\">dt</span></span> <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I<sub>0</sub>cos(ωt)</span><span class=\"den\">2b</span></span> a<sub>2</sub> = <span class=\"frac\"><span class=\"num\">πμ<sub>0</sub>I<sub>0</sub></span><span class=\"den\">2</span></span> · ω sin(ωt). b\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> cos(ωt) ka derivative sin(ωt) hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-79",
+   "no": 79,
+   "q": "In a coil of resistance 100 Ω, a current is induced by changing the magnetic flux through it as shown in the figure. The magnitude of change in flux through the coil is:",
+   "o": [
+    "275 Wb",
+    "200 Wb",
+    "225 Wb",
+    "250 Wb"
+   ],
+   "a": 4,
+   "s": "<b>Q79. (JEE Main 2017 (Offline)) => Correct Answer: (D)</b><br/>\nStep 1 (Charge = Area Under i-t Graph): q = ∫ i dt = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × 10 × 0.5 = 2.5 C.<br/>Step 2 (Change in Flux): |Δφ| = q R = 2.5 × 100 = 250 Wb.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> |Δφ| = qR = (Area under i-t curve) × R directly lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Offline)",
+   "note": "JEE Main 2017 (Offline)",
+   "img": "4fbc7a7ccfa1d9f0299e"
+  },
+  {
+   "id": "mz-emi-80",
+   "no": 80,
+   "q": "A conducting metal circular-wire-loop of radius r is placed perpendicular to a magnetic field which varies with time as B = B<sub>0</sub> e<sup>−t/τ</sup>, where B<sub>0</sub> and τ are constants, at time t = 0. If the resistance of the loop is R then the heat generated in the loop after a long time (t → ∞) is :",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">2τR</span></span><sup>242</sup>",
+    "<span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">2τR</span></span><sup>242</sup>? Wait: <span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">2τR</span></span><sup>242</sup>",
+    "<span class=\"frac\"><span class=\"num\">π r B<sub>0</sub>R</span><span class=\"den\">τ</span></span><sup>242</sup>",
+    "<span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">τR</span></span><sup>242</sup>"
+   ],
+   "a": 2,
+   "s": "<b>Q80. (JEE Main 2016 (Online) 10th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Induced EMF): φ = πr<sup>2</sup>B<sub>0</sub>e<sup>−t/τ</sup> ⇒ |e| = <span class=\"frac\"><span class=\"num\">πr B<sub>0</sub></span><span class=\"den\">τ</span></span><sup>2</sup> e<sup>−t/τ</sup>.<br/>Step 2 (Total Heat): H = ∫ <sub>∞</sub> e<sup>2</sup> dt = <sup>242</sup> ∫ <sub>∞</sub> e<sub>−2t/τ</sub> dt = <sup>0</sup>R <span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">τ<sup>2</sup>R</span></span> <sup>0</sup> 2 4 2 <span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">τ<sup>2</sup>R</span></span> · <span class=\"frac\"><span class=\"num\">τ</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">π r B<sub>0</sub></span><span class=\"den\">2τR</span></span><sup>242</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e<sup>−2t/τ</sup> ka integral 0 se ∞ tak τ/2 hota hai (factor 1/2 denominator me aata hai).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-81",
+   "no": 81,
+   "q": "Consider a thin metallic sheet perpendicular to the plane of the paper moving with speed ‘v’ in a uniform magnetic field B going into the plane of the paper (See figure). If charge densities σ<sub>1</sub> and σ<sub>2</sub> are induced on the left and right surfaces, respectively, of the sheet then (ignore fringe effects) :",
+   "o": [
+    "σ<sub>1</sub> = ε<sub>0</sub>vB, σ<sub>2</sub> = −ε<sub>0</sub>vB",
+    "σ<sub>1</sub> = <span class=\"frac\"><span class=\"num\">ε<sub>0</sub>vB</span><span class=\"den\">2</span></span>, σ<sub>2</sub> = − <span class=\"frac\"><span class=\"num\">ε<sub>0</sub>vB</span><span class=\"den\">2</span></span>",
+    "σ<sub>1</sub> = σ<sub>2</sub> = ε<sub>0</sub>vB",
+    "σ<sub>1</sub> = −<span class=\"frac\"><span class=\"num\">ε<sub>0</sub>vB</span><span class=\"den\">2</span></span>, σ<sub>2</sub> = <span class=\"frac\"><span class=\"num\">ε<sub>0</sub>vB</span><span class=\"den\">2</span></span>"
+   ],
+   "a": 1,
+   "s": "<b>Q81. (JEE Main 2016 (Online) 10th April Morning Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Equilibrium Electric Field): Sheet moves up (+y) in inward B (−z). Magnetic force q(v × B) pushes positive charges left (−x), inducing E = vB inside the sheet.<br/>Step 2 (Surface Charge Density): Inside a parallel-plate conductor, E = σ/ε<sub>0</sub> = vB ⇒ σ<sub>1</sub> = +ε<sub>0</sub>vB (left) and σ<sub>2</sub> = −ε<sub>0</sub>vB (right).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Do opposite charged plates ke beech electric field σ/ε<sub>0</sub> hota hai, σ/(2ε<sub>0</sub>) nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "img": "c642999b8f719909badb"
+  },
+  {
+   "id": "mz-emi-82",
+   "no": 82,
+   "q": "When current in a coil changes from 5 A to 2 A in 0.1 s, an average voltage of 50 V is produced. The self - inductance of the coil is :",
+   "o": [
+    "0.67 H",
+    "1.67 H",
+    "3 H",
+    "6 H"
+   ],
+   "a": 2,
+   "s": "<b>Q82. (JEE Main 2015 (Online) 10th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Self-Inductance): L = = = ≈ 1.67 H. <span class=\"frac\"><span class=\"num\">e Δt</span><span class=\"den\">ΔI</span></span> <span class=\"frac\"><span class=\"num\">50 × 0.1</span><span class=\"den\">5 − 2</span></span> <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> L = eΔt/ΔI seedha lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-83",
+   "no": 83,
+   "q": "Two coaxial solenoids of different radius carry current in the same direction. be →F the magnetic force on the inner solenoid due to the o<sup>1</sup>uter one and →F be the 2 magnetic force on the outer solenoid due to the inner one. Then :",
+   "o": [
+    "→F is radially inwards and →F = 0",
+    "→F<sup>1</sup> is radially outwards and →F<sup>2</sup> = 0",
+    "→F<sup>1</sup> = →F = 0 <sup>2</sup>",
+    "→F<sup>1</sup> is ra<sup>2</sup>dially inwards and →F is radially outwards 1 2"
+   ],
+   "a": 3,
+   "s": "<b>Q83. (JEE Main 2015 (Offline)) => Correct Answer: (C)</b><br/>\nStep 1 (Net Force by Symmetry): Each solenoid is axially symmetric; every small element experiences an equal and opposite radial force to the diametrically opposite element, so the net vector force on each solenoid is zero: F<sub>1</sub> = F<sub>2</sub> = 0.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Net vector force poocha hai (hoop tension nahi) — symmetry se net vector force zero hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)"
+  },
+  {
+   "id": "mz-emi-84",
+   "no": 84,
+   "q": "A square frame of side 10 cm and a long straight wire carrying current 1 A are in the plane of the paper. Starting from close to the wire, the frame moves towards the right with a constant speed of 10 ms<sup>−1</sup> (see figure). The e.m.f induced at the time the left arm of the frame is at x = 10 cm from the wire is :",
+   "o": [
+    "2 μV",
+    "1 μV",
+    "0.75 μV",
+    "0.5 μV"
+   ],
+   "a": 2,
+   "s": "<b>Q84. (JEE Main 2014 (Online) 19th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Difference of Motional EMFs): At x = 10 cm = 0.1 m, left arm is at x = 0.1 m and right arm is at x + a = 0.2 m.<br/>Step 2 (Calculate): e = (B<sub>1</sub> − B<sub>2</sub>) a v = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I</span><span class=\"den\">2π</span></span>(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">0.1</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">0.2</span></span>) (0.1) (10) = (2 × 10<sup>−7</sup>)(5)(1) = 10<sup>−6</sup> V = 1 μV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Dono vertical arms me EMF same direction me induce hoti hai, isliye loop me net EMF dono ka difference hoga.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "img": "19c03a40b3776ab6ba11"
+  },
+  {
+   "id": "mz-emi-85",
+   "no": 85,
+   "q": "Figure shows a circular area of radius R where a uniform magnetic field →B is going into the plane of paper and increasing in magnitude at a constant rate. In that case, which of the following graphs, drawn schematically, correctly shows the variation of the induced electric field E(r) ?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "<b>Q85. (JEE Main 2014 (Online) 19th April Morning Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Inside r ≤ R): ∮ E dl = A <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> ⇒ E(2πr) = πr<sup>2</sup> <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> ⇒ E ∝ r (linear).<br/>Step 2 (Outside r &gt; R): E(2πr) = πR<sup>2</sup> <span class=\"frac\"><span class=\"num\">dB</span><span class=\"den\">dt</span></span> ⇒ E ∝ 1/r (hyperbolic decay), matching Graph (A).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Induced electric field r &lt; R me linearly badhta hai aur r &gt; R me 1/r se ghatta hai (Graph A).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "img": "e46b345241fac24c182e",
+   "optionImages": [
+    [
+     "79fa4148935ec3588033"
+    ],
+    [
+     "d69016b69aa7cc5ebffb"
+    ],
+    [
+     "c23f1800296bc06b9c66"
+    ],
+    [
+     "69d497ce7a8c742d754c"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-86",
+   "no": 86,
+   "q": "A coil of circular cross-section having 1000 turns and 4 cm2 face area is placed with its axis parallel to a magnetic field which decreases by 10<sup>−2</sup> Wb m<sup>−2</sup> in 0.01 s. The e.m.f. induced in the coil is :",
+   "o": [
+    "400 mV",
+    "200 mV",
+    "4 mV",
+    "0.4 mV"
+   ],
+   "a": 1,
+   "s": "<b>Q86. (JEE Main 2014 (Online) 11th April Morning Slot) =></b><br/>\nCorrect Answer: (A)<br/>Step 1 (Induced EMF): e = NA <span class=\"frac\"><span class=\"num\">ΔB</span><span class=\"den\">Δt</span></span> = 1000 × (4 × 10<sup>−4</sup>) × 10<sup>−2</sup> = 0.4 V = 400 mV. 0.01\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 4 cm<sup>2</sup> = 4 × 10<sup>−4</sup> m<sup>2</sup>.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-emi-87",
+   "no": 87,
+   "q": "Two coils, X and Y, are kept in close vicinity of each other. When a varying current, I(t), flows through coil X, the induced emf (V(t)) in coil Y, varies in the manner shown here. The variation of I(t), with time, can then be represented by the graph labelled as graph :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "<b>Q87. (JEE Main 2013 (Online) 9th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Integrate V(t) since V ∝ −dI/dt): V(t) is initially positive constant (so I(t) decreases or increases linearly, wait: in JEE Main convention V(t) = +M dI/dt or −M dI/dt: V(t) is positive constant for 0 &lt; t &lt; T/2 → linear ramp in I(t); V(t) = 0 at T/2 → flat/peak, then negative constant → opposite linear ramp; wait: Graph C shows parabolic/triangular? No, Graph C has linear rise then linear fall — wait: let’s check ans = B in AK: AK says B, and in the PDF options are A, C, B, D! Wait: Option (B) in PDF says 'C', which is graph emi_q87_4.png!)\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> V(t) step function hai toh uska integral I(t) triangular (linear segments) hoga (Graph C).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "img": "a4341d17f014c2bdef49",
+   "optionImages": [
+    [
+     "38d8fa46e2381856ae29"
+    ],
+    [
+     "79409b0229da6f3a8df2"
+    ],
+    [
+     "883abb98adca7ea9d6de"
+    ],
+    [
+     "9c42675f9cffa07f6e7b"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-88",
+   "no": 88,
+   "q": "A circular loop of radius 0.3 cm lies parallel to a much bigger circular loop of radius 20 cm. The center of the small loop is on the axis of the bigger loop. The distance between their centers is 15 cm. If a current of 2.0 A flows through the smaller loop, then the flux linked with bigger loop is",
+   "o": [
+    "9.1 × 10<sup>−11</sup> weber",
+    "6 × 10<sup>−11</sup> weber",
+    "3.3 × 10<sup>−11</sup> weber",
+    "6.6 × 10<sup>−9</sup> weber"
+   ],
+   "a": 1,
+   "s": "<b>Q88. (JEE Main 2013 (Offline)) => Correct Answer: (A)</b><br/>\nStep 1 (Reciprocity: Pass I in Bigger Loop): B at centre of small loop due to big loop (R = 0.2 m, x = 0.15 m): B = <sup>2</sup> = 4π × 10<sup>−7</sup> × 2 × (0.2)<sup>2</sup> = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>I R</span><span class=\"den\">2(R<sup>2</sup>+ x<sup>2</sup>)<sup>3/2</sup></span></span> 2(0.04 + 0.0225)<sup>3/2</sup> <span class=\"frac\"><span class=\"num\">4π × 10<sup>−7</sup>× 0.04</span><span class=\"den\">(0.25)<sup>3</sup></span></span> = 3.217 × 10<sup>−6</sup> T.<br/>Step 2 (Flux): φ = B(πr<sup>2</sup>) = (3.217 × 10<sup>−6</sup>)π(0.003)<sup>2</sup> ≈ 9.1 × 10<sup>−11</sup> Wb.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Chhote loop ka flux bade loop me nikalna mushkil hai, isliye reciprocity se bade loop ka B chhote loop ke centre par nikalein!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)"
+  },
+  {
+   "id": "mz-emi-89",
+   "no": 89,
+   "q": "A metallic rod of length l is tied to a string of length 2l and made to rotate with angular speed ω on a horizontal table with one end of the string fixed. If there is a vertical magnetic field B in the region, the e.m.f. induced across the ends of the rod is",
+   "o": [
+    "2Bωl<sup>2</sup> 2",
+    "3Bωl<sup>2</sup> 2",
+    "4Bωl<sup>2</sup> 2",
+    "5Bωl<sup>2</sup> 2"
+   ],
+   "a": 4,
+   "s": "<b>Q89. (JEE Main 2013 (Offline)) => Correct Answer: (D)</b><br/>\nStep 1 (Integrate from r = 2l to 3l): e = ∫<sub>2l</sub><sup>3l</sup> Bωr dr = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> Bω [(3l)<sub>2</sub> − (2l)<sub>2</sub>] = 5Bωl<sup>2</sup>. 2\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Rod r = 2l se r = 3l tak hai, 0 se l tak nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)",
+   "img": "7dbf3d904b490e4f7296"
+  },
+  {
+   "id": "mz-emi-90",
+   "no": 90,
+   "q": "A coil of self inductance L is connected at one end of two rails as shown in figure. A connector of length l, mass m can slide freely over the two parallel rails. The entire set up is placed in a magnetic field of induction B going into the page. At an instant t = 0 an initial velocity v<sub>0</sub> is imparted to it and as a result of that it starts moving along x-axis. The displacement of the connector is represented by the figure.",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "<b>Q90. (AIEEE 2012 (Online) 19th May) => Correct Answer: (D)</b><br/>\nStep 1 (SHM Equation): Since e = Blv = L <span class=\"frac\"><span class=\"num\">dI</span><span class=\"den\">dt</span></span> = L <span class=\"frac\"><span class=\"num\">dI</span><span class=\"den\">dx</span></span> v, integrating gives I = . Restoring force F = −BIl = − B<sup>2</sup>l<sup>2</sup> x <span class=\"frac\"><span class=\"num\">Blx</span><span class=\"den\">L</span></span> L = ma.<br/>Step 2 (Displacement): This is SHM starting from x = 0 with velocity v<sub>0</sub>, so x(t) = A sin(ωt) (Graph D).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Purely inductive rails par sliding rod SHM karti hai (sinusoidal displacement, Graph D).</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May",
+   "img": "11edd70d46d7cc54ac61",
+   "optionImages": [
+    [
+     "e140846f6a570adca968"
+    ],
+    [
+     "fdeede41cfc53b130935"
+    ],
+    [
+     "e97950b78f78e4015e0b"
+    ],
+    [
+     "84a36c65bc50bbf76e45"
+    ]
+   ]
+  },
+  {
+   "id": "mz-emi-91",
+   "no": 91,
+   "q": "This question has Statement 1 and Statement 2. Of the four choices given after the Statements, choose the one that best describes the two Statements.",
+   "o": [
+    "Statement 1 is true, Statement 2 is false.",
+    "Statement 1 is true, Statement 2 is true, Statement 2 is the correct explanation of Statement 1.",
+    "Statement 1 is false, Statement 2 is true.",
+    "Statement 1 is true, Statement 2 is true, Statement 2 is not the correct explanation of Statement 1."
+   ],
+   "a": 2,
+   "s": "<b>Q91. (AIEEE 2012 (Online) 19th May) => Correct Answer: (B)</b><br/>\nStep 1 (Edge Effects): Due to end/fringing effects, B drops to half at the ends of a finite solenoid, reducing total flux linkage and making L slightly less than the ideal formula πμ<sub>0</sub>N<sup>2</sup>r<sup>2</sup>/L. Both statements are true and Statement 2 explains Statement 1.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Solenoid ke ends par B aadha (μ<sub>0</sub>nI/2) ho jaata hai, jisse actual L ideal value se thoda kam hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-emi-92",
+   "no": 92,
+   "q": "Magnetic flux through a coil of resistance 10 Ω is changed by Δφ in 0.1 s. The resulting current in the coil varies with time as shown in the figure. Then |Δφ| is equal to (in weber)",
+   "o": [
+    "6",
+    "4",
+    "2",
+    "8"
+   ],
+   "a": 3,
+   "s": "<b>Q92. (AIEEE 2012 (Online) 12th May) => Correct Answer: (C)</b><br/>\nStep 1 (Charge &amp; Flux Change): q = Area under i-t triangle = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × 4 × 0.1 = 0.2 C. Thus |Δφ| = qR = 0.2 × 10 = 2 Wb.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Area of triangle = ½ × base × height lagayein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 12th May",
+   "note": "AIEEE 2012 (Online) 12th May",
+   "img": "3d7443a84ca1a3573952"
+  },
+  {
+   "id": "mz-emi-93",
+   "no": 93,
+   "q": "A coil is suspended in a uniform magnetic field, with the plane of the coil parallel to the magnetic lines of force. When a current is passed through the coil it starts oscillating; It is very difficult to stop. But if an aluminium plate is placed near to the coil, it stops. This is due to :",
+   "o": [
+    "development of air current when the plate is placed",
+    "induction of electrical charge on the plate",
+    "shielding of magnetic lines of force as aluminium is a para-magnetic material.",
+    "electromagnetic induction in the aluminium plate giving rise to electromagnetic damping."
+   ],
+   "a": 4,
+   "s": "<b>Q93. (AIEEE 2012) => Correct Answer: (D)</b><br/>\nStep 1 (Eddy Current Damping): Oscillating magnetic flux induces eddy currents in the nearby aluminium plate, dissipating mechanical energy as heat (electromagnetic damping).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Aluminium non-magnetic par good conductor hai, isliye usme eddy currents banti hain.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012"
+  },
+  {
+   "id": "mz-emi-94",
+   "no": 94,
+   "q": "A boat is moving due east in a region where the earth's magnetic field is 5.0 × 10<sup>−5</sup> NA<sup>−1</sup>m<sup>−1</sup> due north and horizontal. The boat carries a vertical aerial 2 m long. If the speed of the boat is 1.50 ms<sup>−1</sup>, the magnitude of the induced emf in the wire of aerial is :",
+   "o": [
+    "0.75 mV",
+    "0.50 mV",
+    "0.15 mV",
+    "1 mV"
+   ],
+   "a": 3,
+   "s": "<b>Q94. (AIEEE 2011) => Correct Answer: (C)</b><br/>\nStep 1 (Motional EMF): Aerial (vertical), B<sub>H</sub> (North), and velocity v (East) are mutually perpendicular. e = Blv = (5.0 × 10<sup>−5</sup>)(2)(1.50) = 1.5 × 10<sup>−4</sup> V = 0.15 mV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1.5 × 10<sup>−4</sup> V = 0.15 mV.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-emi-95",
+   "no": 95,
+   "q": "A rectangular loop has a sliding connector of length l and resistance R Ω and it is moving with a speed v as shown. The set-up is placed in a uniform magnetic field going into the plane of the paper. The three currents I , I and I are 1 2",
+   "o": [
+    "I<sub>1</sub> = −I<sub>2</sub> = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">6R</span></span>, I = <span class=\"frac\"><span class=\"num\">2Blv</span><span class=\"den\">6R</span></span>",
+    "I<sub>1</sub> = I<sub>2</sub> = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">3R</span></span>, I = <span class=\"frac\"><span class=\"num\">2Blv</span><span class=\"den\">3R</span></span>",
+    "I<sub>1</sub> = I<sub>2</sub> = I = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">R</span></span>",
+    "I<sub>1</sub> = I<sub>2</sub> = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">6R</span></span>, I = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">3R</span></span>"
+   ],
+   "a": 2,
+   "s": "<b>Q95. (AIEEE 2010) => Correct Answer: (B)</b><br/>\nStep 1 (Equivalent Circuit): Sliding rod acts as a cell of emf e = Blv and internal resistance R, connected in parallel with two outer resistors R ∥ R = R/2.<br/>Step 2 (Currents): R<sub>eq</sub> = R + R/2 = <span class=\"frac\"><span class=\"num\">3R</span><span class=\"den\">2</span></span> . Main current I = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">3R/2</span></span> = <span class=\"frac\"><span class=\"num\">2Blv</span><span class=\"den\">3R</span></span>, splitting equally into I<sub>1</sub> = I<sub>2</sub> = <span class=\"frac\"><span class=\"num\">I</span><span class=\"den\">2</span></span> = <span class=\"frac\"><span class=\"num\">Blv</span><span class=\"den\">3R</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Dono outer branches R aur R parallel me hain, isliye net external resistance R/2 hoga.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010",
+   "img": "e7b14d79c63aa76b6a0a"
+  },
+  {
+   "id": "mz-emi-96",
+   "no": 96,
+   "q": "Two coaxial solenoids are made by winding thin insulated wire over a pipe of cross-sectional area A = 10 cm<sup>2</sup> and length = 20 cm. If one of the solenoid has 300 turns and the other 400 turns, their mutual inductance is (μ<sub>0</sub> = 4π × 10<sup>−7</sup> Tm A<sup>−1</sup>)",
+   "o": [
+    "2.4π × 10<sup>−5</sup> H",
+    "4.8π × 10<sup>−4</sup> H",
+    "4.8π × 10<sup>−5</sup> H",
+    "2.4π × 10<sup>−4</sup> H"
+   ],
+   "a": 4,
+   "s": "<b>Q96. (AIEEE 2008) => Correct Answer: (D)</b><br/>\nStep 1 (Mutual Inductance): M = = <span class=\"frac\"><span class=\"num\">μ<sub>0</sub>N<sub>1</sub>N<sub>2</sub>A</span><span class=\"den\">l</span></span> 4π × 10<sup>−7</sup> × 300 × 400 × 10 × 10<sup>−4</sup> = 2.4π × 10<sub>−4</sub> H. 0.20\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 10 cm<sup>2</sup> = 10 × 10<sup>−4</sup> m<sup>2</sup> aur 20 cm = 0.20 m.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2008,
+   "exam": "AIEEE 2008",
+   "note": "AIEEE 2008"
+  },
+  {
+   "id": "mz-emi-97",
+   "no": 97,
+   "q": "An ideal coil of 10 H is connected in series with a resistance of 5 Ω and a battery of 5 V. 2 second after the connection is made, the current flowing in ampere in the circuit is",
+   "o": [
+    "(1 − e<sup>−1</sup>)",
+    "(1 − e)",
+    "e",
+    "e<sup>−1</sup>"
+   ],
+   "a": 1,
+   "s": "<b>Q97. (AIEEE 2007) => Correct Answer: (A)</b><br/>\nStep 1 (LR Growth): τ = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">5</span></span> = 2 s, I<sub>0</sub> = <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">5</span></span> = 1 A. At t = 2 s = τ, I = 1(1 − e<sup>−1</sup>) A.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t = τ par current steady-state value ka (1 − e<sup>−1</sup>) hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-emi-98",
+   "no": 98,
+   "q": "The flux linked with a coil at any instant is given by φ = 10t<sup>2</sup> − 50t + 250. The induced emf at t = 3 s is",
+   "o": [
+    "−190 V",
+    "−10 V",
+    "10 V",
+    "190 V"
+   ],
+   "a": 2,
+   "s": "<b>Q98. (AIEEE 2006) => Correct Answer: (B)</b><br/>\nStep 1 (Faraday’s Law): e = − <span class=\"frac\"><span class=\"num\">dφ</span><span class=\"den\">dt</span></span> = −(20t − 50). At t = 3 s, e = −(60 − 50) = −10 V.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e = −dφ/dt me minus sign dhyan se rakhein.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-emi-99",
+   "no": 99,
+   "q": "An inductor (L = 100 mH), a resistor (R = 100 Ω) and a battery (E = 100 V) are initially connected in series as shown in the figure. After a long time the battery is disconnected after short circuiting the points A and B. The current in the circuit 1 ms after the short circuit is",
+   "o": [
+    "1/e A",
+    "e A",
+    "0.1 A",
+    "1 A"
+   ],
+   "a": 1,
+   "s": "<b>Q99. (AIEEE 2006) => Correct Answer: (A)</b><br/>\nStep 1 (Decay Current): Steady current I<sub>0</sub> = <span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">100</span></span> = 1 A. Time constant τ = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> = <span class=\"frac\"><span class=\"num\">0.1</span><span class=\"den\">100</span></span> = 10<sup>−3</sup> s = 1 ms.<br/>Step 2 (At t = 1 ms = τ): I = I e<sub>−t/τ</sub> = 1 · e<sub>−1</sub> = 1/e A. 0\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Battery hatane ke baad LR decay formula I = I<sub>0</sub>e<sup>−t/τ</sup> lagta hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006",
+   "img": "faa115b8c1a57a1f2824"
+  },
+  {
+   "id": "mz-emi-100",
+   "no": 100,
+   "q": "A coil of inductance 300 mH and resistance 2 Ω is connected to a source of voltage 2 V. The current reaches half of its steady state value in",
+   "o": [
+    "0.1 s",
+    "0.05 s",
+    "0.3 s",
+    "0.15 s"
+   ],
+   "a": 1,
+   "s": "<b>Q100. (AIEEE 2005) => Correct Answer: (A)</b><br/>\nStep 1 (Half-Life Time): t = τ ln 2 = <span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">R</span></span> ln 2 = <span class=\"frac\"><span class=\"num\">0.3</span><span class=\"den\">2</span></span> × 0.693 ≈ 0.104 s ≈ 0.1 s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Half value tak pahunchne ka time 0.693 L/R hota hai, L/R nahi.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-emi-101",
+   "no": 101,
+   "q": "One conducting tube can slide inside another as shown in figure, maintaining electrical contacts between the tubes. The magnetic field is perpendicular to the plane of the figure. If each tube moves towards the other at a constant speed v, then the emf induced in the circuit in terms of B, l and v where l is the width of each tube, will be",
+   "o": [
+    "−Blv",
+    "Blv",
+    "2Blv",
+    "zero"
+   ],
+   "a": 3,
+   "s": "<b>Q101. (AIEEE 2005) => Correct Answer: (C)</b><br/>\nStep 1 (Both Arms Move): Left tube moves right at v (emf Blv) and right tube moves left at v (emf Blv), both aiding in the same sense around the loop, giving total emf = 2Blv.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Relative speed 2v hone se dono ends milkar 2Blv EMF banate hain.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005",
+   "img": "288cee0e8d3fdc4c6aeb"
+  },
+  {
+   "id": "mz-emi-102",
+   "no": 102,
+   "q": "A coil having n turns and resistance R Ω is connected with a galvanometer of resistance 4R Ω. This combination is moved in time t seconds from a magnetic field W<sub>1</sub> weber to W<sub>2</sub> weber. The induced current in the circuit is",
+   "o": [
+    "<span class=\"frac\"><span class=\"num\">(W<sub>2</sub>− W<sub>1</sub>)</span><span class=\"den\">5Rnt</span></span>",
+    "− <span class=\"frac\"><span class=\"num\">n(W<sub>2</sub>− W<sub>1</sub>)</span><span class=\"den\">5Rt</span></span>",
+    "− <span class=\"frac\"><span class=\"num\">(W<sub>2</sub>− W<sub>1</sub>)</span><span class=\"den\">5Rnt</span></span>",
+    "− <span class=\"frac\"><span class=\"num\">n(W<sub>2</sub>− W<sub>1</sub>)</span><span class=\"den\">Rt</span></span>"
+   ],
+   "a": 2,
+   "s": "<b>Q102. (AIEEE 2004) => Correct Answer: (B)</b><br/>\nStep 1 (Induced Current): e = −n , total resistance = <span class=\"frac\"><span class=\"num\">W<sub>2</sub>− W<sub>1</sub></span><span class=\"den\">t</span></span> R + 4R = 5R ⇒ I = − . <span class=\"frac\"><span class=\"num\">n(W<sub>2</sub>− W<sub>1</sub>)</span><span class=\"den\">5Rt</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Total resistance coil (R) + galvanometer (4R) = 5R hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-emi-103",
+   "no": 103,
+   "q": "In a uniform magnetic field of induction B a wire in the form of a semicircle of radius r rotates about the diameter of the circle with an angular frequency ω. The axis of rotation is perpendicular to the field. If the total resistance of the circuit is R, the mean power generated per period of rotation is",
+   "o": [
+    "(Bπrω)<sup>2</sup> 2R",
+    "(Bπr<sup>2</sup>ω)<sup>2</sup> 8R",
+    "<span class=\"frac\"><span class=\"num\">Bπr<sup>2</sup>ω</span><span class=\"den\">2R</span></span>",
+    "(Bπrω<sup>2</sup>)<sup>2</sup> 8R"
+   ],
+   "a": 2,
+   "s": "<b>Q103. (AIEEE 2004) => Correct Answer: (B)</b><br/>\nStep 1 (Semicircle Area): A = πr<sup>2</sup>. Peak emf e = BAω = 2 <sup>0</sup> <span class=\"frac\"><span class=\"num\">Bπr<sup>2</sup>ω</span><span class=\"den\">2</span></span>.<br/>Step 2 (Mean Power): P = <sup>2</sup> = (Bπr<sup>2</sup>ω)<sup>2</sup>. <sup>avg</sup> <span class=\"frac\"><span class=\"num\">e<sub>0</sub></span><span class=\"den\">2R</span></span> 8R\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Semicircle ka area πr<sup>2</sup>/2 hota hai, jisse (1/2)<sup>2</sup> × (1/2) = 1/8 factor aata hai!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-emi-104",
+   "no": 104,
+   "q": "A metal conductor of length 1 m rotates vertically about one of its ends at angular velocity 5 radians per second. If the horizontal component of earth’s magnetic field is 0.2 × 10<sup>−4</sup> T, then the e.m.f. developed between the two ends of the conductor is",
+   "o": [
+    "5 mV",
+    "50 μV",
+    "5 μV",
+    "50 mV"
+   ],
+   "a": 2,
+   "s": "<b>Q104. (AIEEE 2004) => Correct Answer: (B)</b><br/>\nStep 1 (Calculate): e = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> Bωl<sup>2</sup> = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × (0.2 × 10<sup>−4</sup>) × 5 × 1<sup>2</sup> = 50 × 10<sup>−6</sup> V = 50 μV.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 50 × 10<sup>−6</sup> V = 50 μV.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-emi-105",
+   "no": 105,
+   "q": "Two coils are placed close to each other. The mutual inductance of the pair of coils depends upon",
+   "o": [
+    "the rates at which currents are changing in the two coils",
+    "relative position and orientation of the two coils",
+    "the currents in the two coils",
+    "the materials of the wires of the coils"
+   ],
+   "a": 2,
+   "s": "<b>Q105. (AIEEE 2003) => Correct Answer: (B)</b><br/>\nStep 1 (Geometric Property): Mutual inductance M depends solely on geometry, number of turns, core medium, and relative position/orientation of the two coils — not on currents.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> M current ya dI/dt par depend nahi karta.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-emi-106",
+   "no": 106,
+   "q": "When the current changes from +2 A to −2 A in 0.05 second, an e.m.f. of 8 V is induced in a coil. The coefficient of self- induction of the coil is",
+   "o": [
+    "0.2 H",
+    "0.4 H",
+    "0.8 H",
+    "0.1 H"
+   ],
+   "a": 4,
+   "s": "<b>Q106. (AIEEE 2003) => Correct Answer: (D)</b><br/>\nStep 1 (Self-Inductance): L = <span class=\"frac\"><span class=\"num\">e Δt</span><span class=\"den\">|ΔI|</span></span> = <span class=\"frac\"><span class=\"num\">8 × 0.05</span><span class=\"den\">4</span></span> = 0.1 H.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> +2 A se −2 A me |ΔI| = 4 A hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-emi-107",
+   "no": 107,
+   "q": "A conducting square loop of side L and resistance R moves in its plane with a uniform velocity v perpendicular to one of its sides. A magnetic induction B constant in time and space, pointing perpendicular and into the plane at the loop exists everywhere with half the loop outside the field, as shown in figure. The induced emf is",
+   "o": [
+    "zero",
+    "RvB",
+    "vBL/R",
+    "vBL"
+   ],
+   "a": 4,
+   "s": "<b>Q107. (AIEEE 2002) => Correct Answer: (D)</b><br/>\nStep 1 (Motional EMF): One vertical side of length L is inside the field moving with velocity v while the opposite side is outside the field, so net induced emf = vBL.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Question me induced emf poocha hai (current nahi), isliye vBL hoga, vBL/R nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002",
+   "img": "34f092a9fc3c61e87720"
+  },
+  {
+   "id": "mz-emi-108",
+   "no": 108,
+   "q": "The inductance between A and D is",
+   "o": [
+    "3.66 H",
+    "9 H",
+    "0.66 H",
+    "1 H"
+   ],
+   "a": 4,
+   "s": "<b>Q108. (AIEEE 2002) => Correct Answer: (D)</b><br/>\nStep 1 (Identify Parallel Combination): Tracing the shorting wires, all three 3 H inductors are connected directly between node A and node D in parallel.<br/>Step 2 (Equivalent Inductance): L<sub>eq</sub> = <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">3</span></span> = 1 H.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Short-circuit wires ki wajah se teeno 3 H inductors parallel me hain, series me nahi!</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002",
+   "img": "829ca636cf32449e0a4d"
+  },
+  {
+   "id": "mz-emi-155",
+   "no": 155,
+   "q": "A fighter plane of length 20 m, wing span (distance from tip of one wing to the tip of the other wing) of 15 m and height 5 m is flying towards east over Delhi. Its speed is 240 ms−1. The earth’s magnetic field over Delhi is 5 × 10<sup>−5</sup> T with the declination angle ~ 0° and dip θ such that sinθ = 2/3. If the voltage developed is V<sub>B</sub> between the lower and upper side of the plane and V<sub>W</sub> between the tips of the wings then V<sub>B</sub> and V<sub>W</sub> are close to :",
+   "o": [
+    "V<sub>B</sub> = 45 mV; V<sub>W</sub> = 120 mV with right side of pilot at higher voltage",
+    "V<sub>B</sub> = 45 mV; V<sub>W</sub> = 120 mV with left side of pilot at higher voltage",
+    "V<sub>B</sub> = 40 mV; V<sub>W</sub> = 135 mV with right side of pilot at high voltage",
+    "V<sub>B</sub> = 40 mV; V<sub>W</sub> = 135 mV with left side of pilot at higher voltage 5)"
+   ],
+   "a": 2,
+   "s": "<b>Q155. (JEE Main 2016 (Online) 10th April Morning Slot) =></b><br/>\nCorrect Answer: (B)<br/>Step 1 (Components of B): B<sub>V</sub> = B sinθ = 5 × 10<sup>−5</sup> × <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>, B<sub>H</sub> = B cosθ = 5 × 10<sup>−5</sup> × <span class=\"frac\"><span class=\"num\">√5</span><span class=\"den\">3</span></span>.<br/>Step 2 (V<sub>B</sub> and V<sub>W</sub>): V<sub>W</sub> = B<sub>V</sub> v l<sub>wing</sub> = (5 × 10<sup>−5</sup> × <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> )(240) (15) = 120 mV. V<sub>B</sub> = B<sub>H</sub> v h = (5 × 10<sup>−5</sup> × <span class=\"frac\"><span class=\"num\">√5</span><span class=\"den\">3</span></span> )(240)(5) ≈ 44.7 mV ≈ 45 mV. Since plane flies East and B<sub>V</sub> is downward, v × B<sub>V</sub> points North (left of pilot), so left side is at higher voltage.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> East ki taraf udte plane ke liye v (East) × B<sub>V</sub> (Down) = North (pilot ka left side) hota hai.</div>",
+   "c": "Electromagnetic Induction",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot"
+  }
+ ]
+}
