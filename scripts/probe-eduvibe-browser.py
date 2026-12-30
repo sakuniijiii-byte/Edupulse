@@ -113,33 +113,50 @@ def try_click(page, pattern, label, timeout=6000):
         return False
 
 
+hit_count = [0]
+
+
 def proxy_route(route):
-    req = route.request
-    url = req.url
-    path = urllib.parse.urlparse(url).path
-    headers = {k: v for k, v in req.headers.items() if k.lower() not in ("host", "content-length", "connection")}
-    data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
-    r = urllib.request.Request(url, data=data, headers=headers, method=req.method)
     try:
-        with urllib.request.urlopen(r, timeout=40) as resp:
-            body = resp.read()
-            status = resp.status
-            rh = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "transfer-encoding", "connection")}
-    except urllib.error.HTTPError as e:
-        body = e.read()
-        status = e.code
-        rh = {k: v for k, v in (e.headers.items() if e.headers else []) if k.lower() not in ("content-length", "transfer-encoding", "connection")}
-    except Exception as e:
-        print(f"PROXY-ERR {req.method} {path}: {e!r}")
+        req = route.request
+        url = req.url
+        path = urllib.parse.urlparse(url).path
+        if "penpencil" not in url:
+            hit_count[0] += 1
+            if hit_count[0] <= 15:
+                print(f"ROUTE-HIT {req.method} {urllib.parse.urlparse(url).netloc}{path}")
+                sys.stdout.flush()
+            route.continue_()
+            return
+        print(f"ROUTE-HIT-PENPENCIL {req.method} {path}")
         sys.stdout.flush()
-        route.abort()
-        return
-    print(f"PROXY {req.method} {status} {path} bytes={len(body)}")
-    sys.stdout.flush()
-    try:
+        headers = {k: v for k, v in req.headers.items() if k.lower() not in ("host", "content-length", "connection")}
+        data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
+        r = urllib.request.Request(url, data=data, headers=headers, method=req.method)
+        try:
+            with urllib.request.urlopen(r, timeout=40) as resp:
+                body = resp.read()
+                status = resp.status
+                rh = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "transfer-encoding", "connection")}
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            status = e.code
+            rh = {k: v for k, v in (e.headers.items() if e.headers else []) if k.lower() not in ("content-length", "transfer-encoding", "connection")}
+        except Exception as e:
+            print(f"PROXY-ERR {req.method} {path}: {e!r}")
+            sys.stdout.flush()
+            route.abort()
+            return
+        print(f"PROXY {req.method} {status} {path} bytes={len(body)}")
+        sys.stdout.flush()
         route.fulfill(status=status, headers=rh, body=body)
     except Exception as e:
-        print("PROXY-FULFILL-ERR", repr(e)[:200]); sys.stdout.flush()
+        print("ROUTE-HANDLER-EXC", repr(e)[:400])
+        sys.stdout.flush()
+        try:
+            route.continue_()
+        except Exception:
+            pass
 
 
 with sync_playwright() as p:
@@ -161,7 +178,7 @@ with sync_playwright() as p:
         print("stealth applied")
     except Exception as e:
         print("stealth unavailable:", repr(e)[:200])
-    page.route("**api.penpencil.cc.cd**", proxy_route)
+    ctx.route("**/*", proxy_route)
     page.on("response", on_response)
     page.on("request", on_request)
     page.on("requestfailed", lambda r: print(f"REQFAILED {r.method} {urllib.parse.urlparse(r.url).path} err={r.failure}") or sys.stdout.flush())
