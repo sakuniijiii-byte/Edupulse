@@ -276,16 +276,25 @@ function pwToText(raw, imgs, label) {
 // ----------------------------- capture parsing -----------------------------
 
 const RE = {
-  subjects: /infinitePractice\/subjects/i,
-  chapters: /infinitePractice\/chapters/i,
-  startTest: /infinitePractice\/v2\/start-test/i,
-  submitTest: /infinitePractice\/submit-test/i,
-  submitQ: /infinitePractice\/submit-question/i,
+  // Path shapes: legacy PW API /v3/batches|test-service/{id}/infinitePractice/*
+  // and the EduVibe infinite-practice MFE /infinite-practice/* (query-string ids).
+  subjects: /infinite-?practice\/(?:v\d+\/)?subjects/i,
+  chapters: /infinite-?practice\/(?:v\d+\/)?chapters/i,
+  startTest: /infinite-?practice\/(?:v\d+\/)?start-test/i,
+  submitTest: /infinite-?practice\/(?:v\d+\/)?submit-test/i,
+  submitQ: /infinite-?practice\/(?:v\d+\/)?submit-question/i,
   solution: /infinitePractice\/test-solution/i,
   batchId: /\/v3\/(?:batches|test-service)\/([0-9a-zA-Z]{8,40})\//i,
+  batchIdQ: /[?&]batchId=([0-9a-zA-Z]{8,40})/,
   pageBatch: /[?&]batchId=([0-9a-zA-Z]+)/,
   pageSubject: /[?&]epsubj=([^&]+)/,
   pageChapter: /[?&]epch=(\d+)/,
+};
+const batchOf = url => {
+  const m = RE.batchId.exec(url || '');
+  if (m) return m[1];
+  const q = RE.batchIdQ.exec(url || '');
+  return q ? q[1] : '';
 };
 
 function loadCapture(file) {
@@ -428,15 +437,21 @@ function pwQuestionRecord(q) {
   if (!q || typeof q !== 'object') return null;
   const qid = q.questionId || q._id || q.id;
   if (!qid) return null;
+  const imgIdUrl = im => (im && typeof im === 'object' && im.baseUrl) ? String(im.baseUrl) + String(im.key || '') : (typeof im === 'string' ? im : '');
   const options = Array.isArray(q.options) ? q.options.map(o => ({
     text: (o && typeof o === 'object') ? (o.text ?? o.content ?? o.value ?? o.title ?? '') : String(o ?? ''),
-    img: (o && typeof o === 'object') ? (o.imageUrl || o.image || o.img || '') : '',
+    img: (o && typeof o === 'object') ? (o.imageUrl || o.image || o.img || imgIdUrl(o.imageId) || '') : '',
   })) : [];
+  const stemImgs = [
+    imgIdUrl(q.imageId),
+    ...(Array.isArray(q.imageIds) ? q.imageIds.map(imgIdUrl) : []),
+  ].filter(Boolean);
   const passage = q.passageText || q.passage || (q.comprehension && (q.comprehension.text || q.comprehension.content)) || q.comprehensionText || '';
   return {
     qid: String(qid),
     content: q.content ?? q.question ?? q.questionText ?? '',
     plain: q.plainQuestionText ?? q.plainText ?? '',
+    stemImgs,
     passage: String(passage || ''),
     type: q.type,
     typeTitle: q.typeTitle || '',
@@ -468,6 +483,17 @@ function collectSolutionEntry(q, bucket) {
       if (vid && !entry.video) entry.video = String(vid);
     }
   }
+  // EduVibe MFE submit-question rows carry `solution` (string | [{text, otherSolution, videoUrl, videoSolution}])
+  if (typeof q.solution === 'string' && q.solution) uniquePush(entry.solutions, q.solution);
+  if (Array.isArray(q.solution)) {
+    for (const sol of q.solution) {
+      if (!sol) continue;
+      const txt = typeof sol === 'string' ? sol : (sol.text || sol.otherSolution || '');
+      if (txt) uniquePush(entry.solutions, String(txt));
+      const vid = sol.videoSolution && sol.videoSolution.url;
+      if (vid && !entry.video) entry.video = String(vid);
+    }
+  }
   if (!entry.content && (q.content ?? q.question)) entry.content = q.content ?? q.question;
   if (!entry.plain && q.plainQuestionText) entry.plain = q.plainQuestionText;
   if (!entry.chapterId && q.chapterId) entry.chapterId = q.chapterId;
@@ -490,7 +516,7 @@ async function runImport(opts) {
   if (!startTests.length) throw Error('No start-test payloads found in the capture. Start a practice set on the EduVibe page while the recorder is on, then re-run.');
 
   // batch selection
-  const batches = [...new Set(startTests.map(x => (RE.batchId.exec(x.call.url) || [])[1]).filter(Boolean))];
+  const batches = [...new Set(startTests.map(x => batchOf(x.call.url)).filter(Boolean))];
   const pageBatch = (RE.pageBatch.exec(pageUrl) || [])[1] || '';
   let batchId = batchFilter || (pageBatch && batches.includes(pageBatch) ? pageBatch : batches.length === 1 ? batches[0] : batches[0]);
   if (!batchId) throw Error(`Could not determine the batchId (found: ${batches.join(', ') || 'none'}). Pass --batch=<id>.`);
@@ -507,7 +533,7 @@ async function runImport(opts) {
   }
   const chapterMeta = new Map(); // chapterId -> meta (for the chosen batch)
   for (const { call, json } of chapterCalls) {
-    const bid = (RE.batchId.exec(call.url) || [])[1];
+    const bid = batchOf(call.url);
     if (bid && bid !== batchId) continue;
     const rows = Array.isArray(json?.data) ? json.data : [];
     for (const ch of rows) {
@@ -520,7 +546,7 @@ async function runImport(opts) {
   const questions = new Map(); // qid -> pwQuestionRecord
   const sessions = [];
   for (const { call, json } of startTests) {
-    const bid = (RE.batchId.exec(call.url) || [])[1];
+    const bid = batchOf(call.url);
     if (bid && bid !== batchId) continue;
     const data = json && json.data;
     if (!data || !Array.isArray(data.questions) || !data.questions.length) { warn(`start-test ${call.url} returned no questions (status ${call.status})`); continue; }
@@ -614,7 +640,7 @@ async function runImport(opts) {
     for (const qid of info.qids) {
       const rec = questions.get(qid);
       const sol = solBucket.get(qid) || {};
-      const stemImgs = [];
+      const stemImgs = Array.isArray(rec.stemImgs) ? rec.stemImgs.slice() : [];
       const stem = pwToText(rec.content || rec.plain, stemImgs, `${pwChapterName} #${qid}`);
       const passageText = rec.passage ? pwToText(rec.passage, stemImgs, `${pwChapterName} #${qid} passage`) : '';
       const fullStem = passageText && !stem.includes(passageText.slice(0, 60)) ? `${passageText}\n${stem}`.trim() : stem;
