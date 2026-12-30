@@ -188,6 +188,15 @@ client) — no unsigned client can call it from any network. The userscript
 v1.5 logs whether the page's `fetch` is app-wrapped (signed) or plain; if
 plain, the crawl reports the signature error instead of silently failing.
 
+**The batch's practice bank does not need the PW API (checked 2026-12-30):**
+`scripts/map-pw-batch-chapters.mjs` maps the batch's 22 Botany chapters onto
+EduPulse's existing practice banks (Allen / DR Ali / NK Sharma / Pikachu) —
+all 22 map, ~25,608 questions are already in the app (e.g. Biological
+Classification 953, Cell: The Unit of Life 1530, Molecular Basis of
+Inheritance 1992, Morphology+Anatomy 2189, Diversity in the Living World
+6071, Photosynthesis in Plants 1389). Output:
+`data/pw-infinite-practice/678b4cf5a3a368218a2b16e7-bank.json`.
+
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless
 Chromium from a GitHub runner (see `scripts/pw-practice-capture.mjs`,
