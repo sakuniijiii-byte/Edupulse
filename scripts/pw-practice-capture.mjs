@@ -62,6 +62,17 @@ const page = await context.newPage();
 
 const calls = [];
 const failedLoads = [];
+const allCalls = [];
+const consoleErrors = [];
+page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 300)); });
+page.on('response', resp => {
+  try {
+    const u = resp.url();
+    if (/eduvibe/.test(u) && !/fonts\.|google-analytics|googletagmanager/.test(u)) {
+      allCalls.push({ url: u.slice(0, 300), status: resp.status(), method: resp.request().method() });
+    }
+  } catch { /* ignore */ }
+});
 page.on('response', async resp => {
   try {
     const url = resp.url();
@@ -106,6 +117,9 @@ const writeSummary = () => {
   summary.callsCount = calls.length;
   summary.failedLoadsCount = failedLoads.length;
   summary.callUrls = calls.slice(0, 40).map(c => ({ url: c.url.slice(0, 300), status: c.status, bytes: (c.body || '').length }));
+  summary.allCalls = allCalls.slice(0, 80);
+  summary.failedLoads = failedLoads.slice(0, 40);
+  summary.consoleErrors = consoleErrors.slice(0, 20);
   writeFileSync(resolve(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
 };
 const grabInteractive = async () => {
