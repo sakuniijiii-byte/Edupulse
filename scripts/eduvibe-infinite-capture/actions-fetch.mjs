@@ -350,17 +350,32 @@ async function collect() {
   }
   if (!token) log('   (no token — continuing without auth; practice endpoints require one, so capture will fail unless CI provides EDUVIBE_TOKEN)');
 
-  // 2. Subjects.
-  const authHeaders = { ...PW_HEADERS, ...(token ? { authorization: `Bearer ${token}` } : {}) };
-  let subjects = null, subjectsOrigin = null;
-  for (const base of API_BASES) {
-    log(`\n== GET ${base}/v3/batches/${BATCH}/infinitePractice/subjects`);
-    const e = await timedHttp({ url: `${base}/v3/batches/${BATCH}/infinitePractice/subjects`, headers: authHeaders, gate });
-    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 200))}`);
+  // 2. Subjects: try a matrix of (origin, auth style) and use the first one
+  //    that returns 200 with a subjects array for the rest of the walk.
+  const subjectPath = `/v3/batches/${BATCH}/infinitePractice/subjects`;
+  const candidates = [
+    { label: 'cc.cd + raw token', base: API_BASES[0], headers: { ...PW_HEADERS, ...(token ? { authorization: token } : {}) } },
+    { label: 'cc.cd + Bearer token', base: API_BASES[0], headers: { ...PW_HEADERS, ...(token ? { authorization: `Bearer ${token}` } : {}) } },
+    { label: 'penpencil.xyz no-auth', base: 'https://api.penpencil.xyz', headers: { ...PW_HEADERS } },
+    { label: 'penpencil.co raw token', base: API_BASES[1], headers: { ...PW_HEADERS, ...(token ? { authorization: token } : {}) } },
+    { label: 'co no-auth', base: API_BASES[1], headers: { ...PW_HEADERS } },
+    { label: 'pwsecure worker proxy no-auth', base: 'https://pwsecure.gourav23032009.workers.dev/api/pw', headers: { ...PW_HEADERS } },
+  ];
+  let subjects = null, subjectsOrigin = null, subjectsAuth = null;
+  for (const cand of candidates) {
+    log(`\n== GET subjects [${cand.label}]`);
+    const e = await timedHttp({ url: `${cand.base}${subjectPath}`, headers: cand.headers, gate });
+    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 220))}`);
     let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
-    if (e.status === 200 && j?.data?.subjects?.length) { subjects = j.data.subjects; subjectsOrigin = base; break; }
+    if (e.status === 200 && j?.data?.subjects?.length) {
+      subjects = j.data.subjects; subjectsOrigin = cand.base; subjectsAuth = cand.headers;
+      log(`   SUCCESS via ${cand.label}`);
+      break;
+    }
+    await sleepLog(400);
   }
-  if (!subjects) die(4, 'subjects unavailable on all API origins — see eduvibe-actions-capture.json / eduvibe-recon/collect-debug.json');
+  if (!subjects) die(4, 'subjects unavailable on all origins/auth styles — see eduvibe-actions-capture.json / eduvibe-recon/collect-debug.json');
+  const authHeaders = subjectsAuth;
   const subject = subjects.find(s => (s.englishName || '').toLowerCase() === SUBJECT.toLowerCase())
     || subjects.find(s => /botany|zoology|biolog/i.test(s.englishName || '')) || subjects[0];
   log(`Subject: ${subject.englishName} (${subject.subjectId})`);
