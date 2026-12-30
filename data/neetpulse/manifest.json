@@ -1,0 +1,28 @@
+{
+  "format": "edupulse-neetpulse-local-v1",
+  "source": "neetpulse-raw",
+  "importedAt": "2026-12-30T19:56:52.318654+00:00",
+  "routes": {
+    "/api/batches": "batches.json",
+    "/api/revision-subjects": "subjects.json",
+    "/api/tests": "tests/{batch}.json",
+    "/api/test": "test/{batch}/{test}.json",
+    "/api/revision-chapters": "revision-chapters/{subject}.json",
+    "/api/revision-chapter": "revision-chapter/{chapter}.json",
+    "/api/syllabus": "syllabus/{batch}/{test}",
+    "/api/revision-media": "media/{file}"
+  },
+  "counts": {
+    "batches": 11,
+    "tests": 318,
+    "questions": 51982,
+    "subjects": 4,
+    "chapters": 82,
+    "materials": 915
+  },
+  "warnings": [],
+  "import": {
+    "source": "neetpulse-corpus-52827411968.zip",
+    "importedAt": "2026-12-30T20:13:22.490645+00:00"
+  }
+}
