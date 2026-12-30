@@ -1,19 +1,42 @@
 stealth applied
+STEP0 pre-visit auth.penpencil.cc.cd/count
+REQ GET /count headers=['accept', 'accept-language', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'upgrade-insecure-requests', 'user-agent']
+PROXY GET 403 /count bytes=5216 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+RESP GET 403 /count :: 
+REQ GET /cdn-cgi/styles/cf.errors.css headers=['accept', 'accept-language', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 200 /cdn-cgi/styles/cf.errors.css bytes=24051 ct=text/css
+RESP GET 200 /cdn-cgi/styles/cf.errors.css :: 
+REQ GET /cdn-cgi/challenge-platform/scripts/precursor/main.js headers=['accept', 'accept-language', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 200 /cdn-cgi/challenge-platform/scripts/precursor/main.js bytes=67947 ct=application/javascript; charset=UTF-8
+REQ GET /cdn-cgi/images/browser-bar.png headers=['accept', 'accept-language', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 200 /cdn-cgi/images/browser-bar.png bytes=715 ct=image/png
+REQ GET /cdn-cgi/images/cf-no-screenshot-error.png headers=['accept', 'accept-language', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 200 /cdn-cgi/images/cf-no-screenshot-error.png bytes=3213 ct=image/png
+RESP GET 200 /cdn-cgi/challenge-platform/scripts/precursor/main.js :: 
+REQ POST /cdn-cgi/challenge-platform/h/g/precursor/17ee31ac63b7/0.7472357878173084:1798636229:BBe-ULzuymU-j53YFs9wya3x-5GSrz7Pm8932yHxPR4/a72166f6aff76635 headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY POST 200 /cdn-cgi/challenge-platform/h/g/precursor/17ee31ac63b7/0.7472357878173084:1798636229:BBe-ULzuymU-j53YFs9wya3x-5GSrz7Pm8932yHxPR4/a72166f6aff76635 bytes=18 ct=application/json; charset=UTF-8
+RESP GET 200 /cdn-cgi/images/browser-bar.png :: 
+RESP GET 200 /cdn-cgi/images/cf-no-screenshot-error.png :: 
+RESP POST 200 /cdn-cgi/challenge-platform/h/g/precursor/17ee31ac63b7/0.7472357878173084:1798636229:BBe-ULzuymU-j53YFs9wya3x-5GSrz7Pm8932yHxPR4/a72166f6aff76635 :: ['i', 'n']
+auth pre-visit poll0 title='Attention Required! | Cloudflare' text='Sorry, you have been blocked\nYou are unable to access penpencil.cc.cd\nWhy have I been blocked?\n\nThis website is using a '
+[after auth pre-visit] penpencil cookies: [('__cf_ob', 807), ('cf_clearance', 1083)]
 STEP1 goto homepage https://pw.eduvibe.cc.cd/
 REQFAILED GET fonts.googleapis.com/css2 err=net::ERR_FAILED
-REQFAILED GET static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
 REQFAILED GET static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+REQFAILED GET static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
 REQFAILED GET www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-PROXY GET 403 /count bytes=5215 ct=text/html; charset=UTF-8
-PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+PROXY GET 403 /count bytes=5967 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" 
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-PROXY GET 403 /google/start bytes=5215 ct=text/html; charset=UTF-8
-PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+PROXY GET 403 /google/start bytes=7069 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" 
 RESP GET 403 /count :: 
 RESP GET 403 /google/start :: 
 REQFAILED GET www.googletagmanager.com/gtag/js err=net::ERR_FAILED
 [home] poll0 challenge=False len=1594 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
+[after homepage] penpencil cookies: [('__cf_ob', 819), ('cf_clearance', 1083)]
 
 ===== DUMP homepage url=https://pw.eduvibe.cc.cd/
 TEXT: Bharat's #1 Learning Platform
@@ -42,12 +65,12 @@ mmMwWLliI0fiflO&1
 mmMwWLliI0fiflO&1
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 790), ('cf_clearance', '.eduvibe.cc.cd', 1016)]
+COOKIES: [('__cf_ob', 'auth.penpencil.cc.cd', 819), ('__cf_ob', 'pw.eduvibe.cc.cd', 788), ('cf_clearance', '.penpencil.cc.cd', 1083), ('cf_clearance', '.eduvibe.cc.cd', 1018)]
 STEP2 click Guest Access
 REQ POST /bypass headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent', 'x-device-fp']
 FP captured len=64
-PROXY POST 403 /bypass bytes=5215 ct=text/html; charset=UTF-8
-PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+PROXY POST 403 /bypass bytes=6137 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" 
 clicked guest by role
 RESP POST 403 /bypass :: 
 post-guest-on-home poll0 lsKeys=[]
@@ -89,21 +112,21 @@ mmMwWLliI0fiflO&1
 mmMwWLliI0fiflO&1
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 1357), ('cf_clearance', '.eduvibe.cc.cd', 1016)]
+COOKIES: [('__cf_ob', 'auth.penpencil.cc.cd', 819), ('__cf_ob', 'pw.eduvibe.cc.cd', 1333), ('cf_clearance', '.penpencil.cc.cd', 1083), ('cf_clearance', '.eduvibe.cc.cd', 1018)]
 STEP3 goto infinite practice https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 RESP GET 200 /infinite-practice :: 
 REQFAILED POST status.eduvibe.us.ci/status err=net::ERR_ABORTED
 REQFAILED GET fonts.googleapis.com/css2 err=net::ERR_FAILED
-REQFAILED GET static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
 REQFAILED GET static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+REQFAILED GET static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
 REQFAILED GET www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
 REQFAILED GET www.googletagmanager.com/gtag/js err=net::ERR_FAILED
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-PROXY GET 403 /count bytes=5215 ct=text/html; charset=UTF-8
-PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+PROXY GET 403 /count bytes=5967 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" 
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-PROXY GET 403 /google/start bytes=5215 ct=text/html; charset=UTF-8
-PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+PROXY GET 403 /google/start bytes=7083 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" 
 RESP GET 403 /count :: 
 RESP GET 403 /google/start :: 
 
@@ -126,9 +149,15 @@ Need help signing in?
 © 2026 EduVibe • All Rights Reserved
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 836), ('cf_clearance', '.eduvibe.cc.cd', 1023)]
+COOKIES: [('__cf_ob', 'auth.penpencil.cc.cd', 819), ('__cf_ob', 'pw.eduvibe.cc.cd', 822), ('cf_clearance', '.penpencil.cc.cd', 1083), ('cf_clearance', '.eduvibe.cc.cd', 1024)]
 
 ===== CAPTURE SUMMARY =====
+GET 403 /count file=
+GET 200 /cdn-cgi/styles/cf.errors.css file=
+GET 200 /cdn-cgi/challenge-platform/scripts/precursor/main.js file=
+GET 200 /cdn-cgi/images/browser-bar.png file=
+GET 200 /cdn-cgi/images/cf-no-screenshot-error.png file=
+POST 200 /cdn-cgi/challenge-platform/h/g/precursor/17ee31ac63b7/0.7472357878173084:1798636229:BBe-ULzuymU-j53YFs9wya3x-5GSrz7Pm8932yHxPR4/a72166f6aff76635 file=
 GET 403 /count file=
 GET 403 /google/start file=
 POST 403 /bypass file=
