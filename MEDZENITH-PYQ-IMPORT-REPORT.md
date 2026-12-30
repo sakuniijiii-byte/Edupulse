@@ -1,6 +1,6 @@
 # MedZenith JEE Main PYQ import report
 
-Generated: 2026-12-30T06:36:26.282Z · Source: https://medzenithjeepyq.pages.dev (Team MEDZENITH JEE Main PYQ Portal, JEE Main PYQs 2002–2026)
+Generated: 2026-12-30T06:38:07.094Z · Source: https://medzenithjeepyq.pages.dev (Team MEDZENITH JEE Main PYQ Portal, JEE Main PYQs 2002–2026)
 
 > Written by scripts/import-medzenith-pyq.mjs. Banks: data/<subject>-<chapter>-pyq.json (source `pyq`).
 
@@ -30,12 +30,12 @@ Generated: 2026-12-30T06:36:26.282Z · Source: https://medzenithjeepyq.pages.dev
 
 ### Samples: empty-option-no-image
 
-- `motion_plane` id=334 on=9 s=A yr=2025 ans="A" t=JEE Main 2025 (Online) 7th April Morning Shift — {"blocks":[{"type":"text","content":"Two projectiles are fired from ground with same initial speeds from same point at angles (45° + α) and (45° − α) with horiz
-  opts: {"A":{"text":"<span class=\"frac\"><span class=\"num\">1 + tan α</span><span class=\"den\">11+−stainn2αα</span></span>","imgs":[]},"B":{"text":"1 − sin 2α","imgs":[]},"C":{"text":"<span class=\"frac\"><span class=\"num\"
-- `motion_plane` id=404 on=79 s=A yr=2005 ans="C" t=AIEEE 2005 — {"blocks":[{"type":"text","content":"A particle is moving eastwards with a velocity of 5 m/s. In 10 seconds the velocity changes to 5 m/s northwards. The averag
-  opts: {"A":{"text":"<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">21</span></span>ms<sup>−2</sup> towards north","imgs":[]},"B":{"text":"ms<sup>−2</sup> towards north-east <span class=\"radic\"><span cla
 - `units` id=213 on=213 s=A yr=2018 ans="A" t=JEE Main 2018 (Online) 15th April Morning Slot — {"blocks":[{"type":"text","content":"The relative error in the determination of the surface area of sphere is α. Then the relative error in the determination of
   opts: {"A":{"text":"<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">22</span></span>α","imgs":[]},"B":{"text":"α 3","imgs":[]},"C":{"text":"<span class=\"frac\"><span class=\"num\">5</span><span class=\"de
+- `units` id=228 on=228 s=A yr=2014 ans="B" t=JEE Main 2014 (Online) 12th April Morning Slot — {"blocks":[{"type":"text","content":"From the following combinations of physical constant (expressed through their usual symbols) the only combination, that wou
+  opts: {"A":{"text":"","imgs":[]},"B":{"text":"<span class=\"frac\"><span class=\"num\">e<sup>2</sup></span><span class=\"den\">2π ε<sub>0</sub> G m<sub>e</sub><sup>2</sup></span></span>(m = mass of electron) <sup>e</sup> <span
+- `units` id=233 on=233 s=A yr=2013 ans="C" t=JEE Main 2013 (Online) 23th April Morning Slot — {"blocks":[{"type":"text","content":"If the time period t of the oscillation of a drop of liquid of density d, radius r, vibrating under surface tension s is gi
+  opts: {"A":{"text":"<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">√43</span></span>","imgs":[]},"B":{"text":"","imgs":[]},"C":{"text":"<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\"
 
 ### Samples: numerical-answer-out-of-range
 
@@ -48,11 +48,11 @@ Generated: 2026-12-30T06:36:26.282Z · Source: https://medzenithjeepyq.pages.dev
 
 ### Samples: missing-options
 
-- `solids` id=1422 on=18 s=A yr=2024 ans="D" t=JEE Main 2024 (Online) 30th January Morning Shift — {"blocks":[{"type":"text","content":"Young's modulus of material of a wire of length ' ' and cross-sectional area is . If the length of the wire is doubled and 
+- `grav` id=1191 on=5 s=A yr=2026 ans="B" t=JEE Main 2026 (Online) 2nd April Morning Shift — {"blocks":[{"type":"text","content":"A planet (P<sub>1</sub>) is moving around the star of mass 2M in the orbit of radius R. Another planet (P<sub>2</sub>) is m
   opts: {}
-- `solids` id=1426 on=22 s=A yr=2023 ans="C" t=JEE Main 2023 (Online) 13th April Morning Shift — {"blocks":[{"type":"text","content":"Under isothermal condition, the pressure of a gas is given by , where is a constant and is the volume of the gas. The bulk 
+- `grav` id=1206 on=20 s=A yr=2024 ans="A" t=JEE Main 2024 (Online) 8th April Evening Shift — {"blocks":[{"type":"text","content":"Two satellite A and B go round a planet in circular orbits having radii 4R and R respectively. If the speed of is , the spe
   opts: {}
-- `solids` id=1440 on=36 s=A yr=2022 ans="C" t=JEE Main 2022 (Online) 29th June Morning Shift — {"blocks":[{"type":"text","content":"A wire of length L is hanging from a fixed support. The length changes to L1 and L2 when masses 1 kg and 2 kg are suspended
+- `grav` id=1222 on=36 s=A yr=2024 ans="C" t=JEE Main 2024 (Online) 29th January Morning Shift — {"blocks":[{"type":"text","content":"At what distance above and below the surface of the earth a body will have same weight. (take radius of earth as .) (A)<spa
   opts: {}
 
 ### Samples: answer-not-in-options
@@ -73,7 +73,7 @@ Generated: 2026-12-30T06:36:26.282Z · Source: https://medzenithjeepyq.pages.dev
 - Stem kinds: {"blocks":10566,"match_table":210}
 - Stem block types: {"text":13308,"stmt_box":959,"img":2169,"table":79}
 - Option counts: {"0":2536,"4":8240}
-- Answer forms: {"letter":8421,"numeric":2247,"bonus":7,"other":69,"multi-letter":32}
+- Answer forms: {"letter":8421,"numeric":2247,"multi-letter":32,"bonus":7,"other":69}
 - multi flag: 32; multi-letter answers: 38
 - Match tables: 210; stem images: 2169; option images: 3010
 - Missing/empty solutions: 0
@@ -88,19 +88,19 @@ Table-block samples:
 
 Missing-options question samples (full source shape, data URIs scrubbed):
 
-- `{"id":1422,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":18,"s":"A","t":"JEE Main 2024 (Online) 30th January Morning Shift","yr":2024,"stem":{"blocks":[{"type":"text","content":"Young's modulus of material of a wire of length ' ' and cross-sectional area is . If the length of the wire is doubled and cross-sectional area is halved then Young's modulus will be : (A) 4 Y (B) 2 Y (C)<span class=\"frac\"><span class=\"num\">Y</span><span class=\"den\">Y4</span></span> (D)"}]},"opts":{},"ans":"D","exp":"Q18. (JEE Main 2024 (Online) 30th January Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Material Constant): Y is an intrinsic property\nof material and does not depend`
-- `{"id":1426,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":22,"s":"A","t":"JEE Main 2023 (Online) 13th April Morning Shift","yr":2023,"stem":{"blocks":[{"type":"text","content":"Under isothermal condition, the pressure of a gas is given by , where is a constant and is the volume of the gas. The bulk modulus at constant temperature is equal to (A)<span class=\"frac\"><span class=\"num\">P</span><span class=\"den\">22P</span></span> (B) (C) 3 P (D) P"}]},"opts":{},"ans":"C","exp":"Q22. (JEE Main 2023 (Online) 13th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Bulk Modulus): P V<sup>3</sup> = a ⇒ dP V<sup>3</sup> + 3P V<sup>2</sup> dV =\n0 ⇒ B = −V<span class=\`
-- `{"id":1440,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":36,"s":"A","t":"JEE Main 2022 (Online) 29th June Morning Shift","yr":2022,"stem":{"blocks":[{"type":"text","content":"A wire of length L is hanging from a fixed support. The length changes to L1 and L2 when masses 1 kg and 2 kg are suspended respectively from its free end. Then the value of L is equal to : (A)<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">L<sub>1</sub>L<sub>2</sub></span></span> <span class=\"frac\"><span class=\"num\">L<sub>1</sub> + L<sub>2</sub></span><span class=\"den\">2L 2− L</span></span> (B) (C) <sub>1</sub> <sub>2</sub> (D) 3L<sub>1</sub> − 2L<sub>2</sub`
-- `{"id":1447,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":43,"s":"A","t":"JEE Main 2021 (Online) 20th July Morning Shift","yr":2021,"stem":{"blocks":[{"type":"text","content":"The value of tension in a long thin metal wire has been changed from T1 to T2. The lengths of the metal wire at two different values of tension T1 and T2 are l1 and l2 respectively. The actual length of the metal wire is : (A)<span class=\"frac\"><span class=\"num\">l<sub>1</sub> + l<sub>2</sub></span><span class=\"den\">√T2T l</span></span> (B)<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><sub>1 21</sub>l<sub>2</sub></span></span> <span class=\"frac\"><span clas`
-- `{"id":1469,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":65,"s":"A","t":"JEE Main 2017 (Offline)","yr":2017,"stem":{"blocks":[{"type":"text","content":"A man grows into a giant such that his linear dimensions increase by a factor of 9. Assuming that his density remains same, the stress in the leg will change by a factor of : (A)<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">981</span></span> (B) (C)<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">891</span></span> (D)"}]},"opts":{},"ans":"B","exp":"Q65. (JEE Main 2017 (Offline)) &rArr; Correct Answer: (B)\nStep 1 (Scaling): Weight ∝ L<sup>3</sup>, Area ∝ L<sup>2</sup> ⇒ Stress`
+- `{"id":1191,"cid":"grav","cn":"Gravitation","cs":"GRAV","on":5,"s":"A","t":"JEE Main 2026 (Online) 2nd April Morning Shift","yr":2026,"stem":{"blocks":[{"type":"text","content":"A planet (P<sub>1</sub>) is moving around the star of mass 2M in the orbit of radius R. Another planet (P<sub>2</sub>) is moving around another star of mass 4M in an orbit of radius 2R. Ratio of time periods of revolution of P<sub>2</sub> and P<sub>1</sub> is ____ . (A)<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">22</span></span> (B) (C) 4 (D)<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>"}]},"opts":{},"ans":"B","exp":"Q5. (JEE Main 2026 (Online) 2nd April `
+- `{"id":1206,"cid":"grav","cn":"Gravitation","cs":"GRAV","on":20,"s":"A","t":"JEE Main 2024 (Online) 8th April Evening Shift","yr":2024,"stem":{"blocks":[{"type":"text","content":"Two satellite A and B go round a planet in circular orbits having radii 4R and R respectively. If the speed of is , the speed of will be : (A) 6v (B)<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">33v</span></span>v (C) (D) 12v"}]},"opts":{},"ans":"A","exp":"Q20. (JEE Main 2024 (Online) 8th April Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Orbital Speed): v ∝<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">√r</span></span>⇒ v<sub>B</sub> = 3v<span class=\"radic\"><span`
+- `{"id":1222,"cid":"grav","cn":"Gravitation","cs":"GRAV","on":36,"s":"A","t":"JEE Main 2024 (Online) 29th January Morning Shift","yr":2024,"stem":{"blocks":[{"type":"text","content":"At what distance above and below the surface of the earth a body will have same weight. (take radius of earth as .) (A)<span class=\"frac\"><span class=\"num\">√3R − R</span><span class=\"den\">R 2</span></span> (B) 2 (C)<span class=\"frac\"><span class=\"num\">√5R − R</span><span class=\"den\">√5R2− R</span></span> (D)"}]},"opts":{},"ans":"C","exp":"Q36. (JEE Main 2024 (Online) 29th January Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Equate g<sub>h</sub> = g<sub>d</sub>):<span class=\"frac\"><span class=\`
+- `{"id":1233,"cid":"grav","cn":"Gravitation","cs":"GRAV","on":47,"s":"A","t":"JEE Main 2023 (Online) 11th April Evening Shift","yr":2023,"stem":{"blocks":[{"type":"text","content":"If is the gravitational potential due to sphere of uniform density on its surface, then its value at the center of sphere will be:- (A)<span class=\"frac\"><span class=\"num\">3V</span><span class=\"den\">V2</span></span> (B) 2 (C)<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">V3</span></span>V (D)"}]},"opts":{},"ans":"A","exp":"Q47. (JEE Main 2023 (Online) 11th April Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Potential at Centre): V<sub>centre</sub> =<span class=\"frac\"><span class=\`
+- `{"id":1276,"cid":"grav","cn":"Gravitation","cs":"GRAV","on":90,"s":"A","t":"JEE Main 2022 (Online) 28th June Evening Shift","yr":2022,"stem":{"blocks":[{"type":"text","content":"Two objects of equal masses placed at certain distance from each other attracts each other with a force of F. If one-third mass of one object is transferred to the other object, then the new force will be : (A)<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">196</span></span>F (B) F 9 (C)<span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">F9</span></span>F (D)"}]},"opts":{},"ans":"C","exp":"Q90. (JEE Main 2022 (Online) 28th June Evening\nShift) &rArr; Correct Answer: (C)\nStep 1 (`
 
 Inline-options recovery: tried 2536, recovered 239.
 
 Inline-options samples:
 
-- stem tail: `ment θ of the rod axis from its original position would be : (shear moduli, G = 10¹⁰ N/m²)` | options: ["$\\frac{1}{1160π}$","2π","$\\frac{1}{4π1}$","40π"]
-- stem tail: `el and copper wires is : ( Given, Young's modulus of steel and Young's modulus of copper )` | options: ["$\\frac{3}{45}$","5","$\\frac{4}{33}$","4"]
-- stem tail: ` tension in it is T1 and is l2 when the tension is T2. The natural length of the wire is :` | options: ["√l₁l₂","$\\frac{l_{1}T_{2} − l_{2}T_{1}}{T_{2} − T_{1}}$","$\\frac{l_{1}T_{2} + l_{2}T_{1}}{T_{2} + T_{1}}$","$\\frac{l_{1} + l_{2}}{2}$"]
+- stem tail: `se in potential energy will be . ( is acceleration due to gravity at the surface of earth)` | options: ["$\\frac{1}{32}$mgRₑ","mgR 4 ᵉ","$\\frac{1}{24}$mgRₑ","mgR 3 ᵉ"]
+- stem tail: `ecomes$\frac{g}{u9rf}$, where g is acceleration due to gravity on earth's s ace, is ____ .` | options: ["√3R","2√2R","2 R","$\\frac{4}{9}$R"]
+- stem tail: ` it does not return to earth is : (Assume mass of earth, Universal gravitational constant)` | options: ["√$\\frac{3GM}{R}$","√$\\frac{2GM}{R}$","√$\\frac{GM}{2R}$","√$\\frac{GM}{R}$"]
 
 ## Figures
 
