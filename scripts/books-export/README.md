@@ -59,20 +59,30 @@ bookmarklet (it executes in the current page).
 - **EduVibe:** tap **EV Rec** (alert “recorder ON”), browse (cohort filter,
   open a book, open the reader, scroll), then tap **EV Save**.
 
-If tapping a bookmarklet does nothing on your device, say so — there's a
-Termux-based fallback for the EduVibe catalog.
+⚠️ **Android Chrome cannot run these bookmarklets** — tapping one opens the
+Bookmarks tab separately, so the `javascript:` code never executes inside
+the target page (confirmed on-device). The bookmarklets remain useful on
+desktop Chrome only. On Android, use the userscript route instead:
 
-Notes:
+### Android route that works: Firefox + Tampermonkey
 
-- Bookmarklets only run when tapped **while on the target site's tab**
-  (⋮ → Bookmarks → tap). Tapping them from the Bookmarks page does nothing.
-- [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt) replaces v1:
-  it shows a green progress bar and a start alert (v1 ran silently for
-  minutes). Edit the existing `PK Export` bookmark's URL with the v2 line.
-- **Userscript fallback** ([`books-capture.user.js`](./books-capture.user.js)):
-  if Chrome refuses to run the bookmarklets even from a site tab, install
-  Tampermonkey in Kiwi Browser (or Firefox Android), create a new script,
-  paste this file, save — buttons then appear on both sites automatically.
+1. Install **Firefox** from the Play Store (your Chrome stays untouched;
+   Firefox is only for this one-time export).
+2. In Firefox: menu ☰ → **Add-ons** → search **Tampermonkey** → **Add** (+).
+3. Open the raw script URL in Firefox:
+   <https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/scripts/books-export/books-capture.user.js>
+   Tampermonkey intercepts it — tap **Install**.
+4. **Pikachu:** open <https://pikachu-books.vercel.app/> in Firefox, sign in
+   with Google, tap the red **⬇ Export Pikachu questions** button
+   (bottom-right). Progress shows on the button; downloads
+   `pikachu-export.json`.
+5. **EduVibe:** open <https://books.eduvibe.cc.cd/> in Firefox and just
+   browse (change a filter / open a book / open the reader) — the amber
+   **⬇ Save capture (N)** button (bottom-right) counts recorded API calls.
+   When done, tap it to download `eduvibe-capture.json`.
+
+(The script source is [`books-capture.user.js`](./books-capture.user.js);
+v2 progress bookmarklet: [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt).)
 
 ## After upload
 
