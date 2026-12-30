@@ -1,4 +1,4 @@
-import json, os, re, sys, urllib.parse
+import json, os, re, sys, urllib.parse, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 
 URL = "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7"
@@ -113,6 +113,35 @@ def try_click(page, pattern, label, timeout=6000):
         return False
 
 
+def proxy_route(route):
+    req = route.request
+    url = req.url
+    path = urllib.parse.urlparse(url).path
+    headers = {k: v for k, v in req.headers.items() if k.lower() not in ("host", "content-length", "connection")}
+    data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
+    r = urllib.request.Request(url, data=data, headers=headers, method=req.method)
+    try:
+        with urllib.request.urlopen(r, timeout=40) as resp:
+            body = resp.read()
+            status = resp.status
+            rh = {k: v for k, v in resp.headers.items() if k.lower() not in ("content-length", "transfer-encoding", "connection")}
+    except urllib.error.HTTPError as e:
+        body = e.read()
+        status = e.code
+        rh = {k: v for k, v in (e.headers.items() if e.headers else []) if k.lower() not in ("content-length", "transfer-encoding", "connection")}
+    except Exception as e:
+        print(f"PROXY-ERR {req.method} {path}: {e!r}")
+        sys.stdout.flush()
+        route.abort()
+        return
+    print(f"PROXY {req.method} {status} {path} bytes={len(body)}")
+    sys.stdout.flush()
+    try:
+        route.fulfill(status=status, headers=rh, body=body)
+    except Exception as e:
+        print("PROXY-FULFILL-ERR", repr(e)[:200]); sys.stdout.flush()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(
         headless=False,
@@ -132,8 +161,11 @@ with sync_playwright() as p:
         print("stealth applied")
     except Exception as e:
         print("stealth unavailable:", repr(e)[:200])
+    page.route(re.compile(r"api\.penpencil\.cc\.cd"), proxy_route)
     page.on("response", on_response)
     page.on("request", on_request)
+    page.on("requestfailed", lambda r: print(f"REQFAILED {r.method} {urllib.parse.urlparse(r.url).path} err={r.failure}") or sys.stdout.flush())
+    page.on("console", lambda m: print(f"CONSOLE {m.type}: {m.text[:250]}") or sys.stdout.flush())
     page.on("pageerror", lambda e: print("PAGEERROR:", str(e)[:300]))
     print("goto", URL)
     page.goto(URL, timeout=90000, wait_until="domcontentloaded")
