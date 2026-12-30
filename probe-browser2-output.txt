@@ -1,34 +1,9 @@
-=== browser v4: penpencil-only routing, no SW, css diagnostics ===
-urllib 429css -> 200 ct=text/css; charset=utf-8 len=35089 head=b'@import "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800'
-goto homepage
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/index-DSxII53J.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://auth.pw.eduvibe.cc.cd/343.0351c913.chunk.css
-PEN GET /count sig={}
-home poll0 ls=[] text="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n5k"
-waiting 10s for fp precompute
-PEN POST /bypass sig={}
-  fulfill fabricated bypass/refresh
-clicked by role /guest/
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/PwaInstallPopup-C21I3Z4n.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/TelegramPopup-BvxuL8L_.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://home.pw.eduvibe.cc.cd/438.74aca967.chunk.css
-PEN GET /me sig={}
-post-guest poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3
-[post-guest] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Enroll Batch', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
-home text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode | Study | 0 | 0 | You haven't enrolled in any batch yet |  | Explore courses and enroll in a batch to unlock live classes, recorded lectures, test series, and study material. |  | Enroll Batch | My Study Zone | My Batches |  | View list of batches in which you are enrolled. |  | Library |  | Access all your free material here |  | PDF Bank |  | Download your Study PDFs from here |  | Padhlo chahe kahi se Manzil milegi yahi se! |  | From PhysicsWallah |  | Join us on Telegram |  | Batch updates, class notes & direct support — free, no login required. |  | PW Notifications | @EduVibe_PW | Join | Discussion Group | @EduVibe_PW_Group | Join | Direct Contact | Message us on Telegram | Message | eduvibe.cc.cd ↗ | Maybe later
-goto infinite directly: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
-CSSRESP 200 ct=text/css; charset=utf-8 https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/index-DSxII53J.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/PwaInstallPopup-C21I3Z4n.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://pw.eduvibe.cc.cd/assets/TelegramPopup-BvxuL8L_.css
-CSSRESP 200 ct=text/css; charset=utf-8 https://infinite-practice.pw.eduvibe.cc.cd/429.7f09884c.chunk.css
-CSSRESP 200 ct=application/javascript https://infinite-practice.pw.eduvibe.cc.cd/429.2e988389.chunk.js
-PEN GET /infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 sig={'x-puzzle-nonce': '26', 'x-request-signature': '92df4c32dcaf9fa42135464c4173227d5b1d00bca9e35a703a0c7409247dafa5', 'x-request-timestamp': '1798641139700'}
-inf poll0 pen=4 subjReq=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Pract'
-[infinite] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Return Home', 'Try Again', '✕', 'Not now', 'Install', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
-page text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode | PRACTICE | Infinite Practice | Start New Practice | 1 | Subject | 2 | Chapter | 3 | Preference | Select Your Subject | Unable to Load Subjects |  | Failed to reach practice subjects: Failed to fetch |  | Return Home | Try Again | ✕ | Physics Wallah |  | Add to Home Screen for quick access |  | Not now | Install | Join us on Telegram |  | Batch updates, class notes & direct support — free, no login required. |  | PW Notifications | @EduVibe_PW | Join | Discussion Group | @EduVibe_PW_Group | Join | Direct Contact | Message us on Telegram | Message | eduvibe.cc.cd ↗ | Maybe later
-penpencil requests: {'penpencil': 4, 'subjects': 1}
+=== proxy scan rounds (need egress for penpencil zone) ===
+unique proxies: 7337
+round 0 counts={'ERR': 668, 'CFBLOCK': 32} winners=[]
+round 1 counts={'ERR': 655, 'CFBLOCK': 45} winners=[]
+round 2 counts={'ERR': 594, 'CFBLOCK': 106} winners=[]
+round 3 counts={'ERR': 618, 'CFBLOCK': 82} winners=[]
+round 4 counts={'ERR': 606, 'CFBLOCK': 94} winners=[]
+NO WINNERS
 DONE
