@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.6
+// @version      1.7
 // @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -306,7 +306,9 @@
   // Clicks the site's own guest-access button (if the gate is showing), waits
   // for the practice page, then starts the crawl with defaults
   // (1 test x 10 questions per chapter, all subjects) and auto-downloads.
-  if (new URLSearchParams(location.search).get('epauto')) {
+  const autoVal = new URLSearchParams(location.search).get('epauto');
+  const AUTO_SUBJ = { botany: 1, chemistry: 2, zoology: 3, physics: 4 };
+  if (autoVal) {
     const startAuto = async () => {
       try {
         for (let i = 0; i < 30; i++) { await sleep(1000); if (document.body && document.body.innerText.trim().length > 50) break; }
@@ -318,8 +320,9 @@
         for (let i = 0; i < 40; i++) { await sleep(1000); if (!/please enter your mobile number|sign in to access all batches/i.test(txt())) break; }
         await sleep(3000);
         if (window.__pwCrawlRunning) return;
-        console.log('[pw-auto] starting crawl (1 test x 10 questions, all subjects)');
-        await window.__pwCrawl({ testsPerChapter: 1, questionsPerTest: 10, onlySubject: 0 });
+        const only = AUTO_SUBJ[String(autoVal).toLowerCase()] || 0;
+        console.log('[pw-auto] starting crawl (1 test x 10 questions, subject:', only || 'all', ')');
+        await window.__pwCrawl({ testsPerChapter: 1, questionsPerTest: 10, onlySubject: only });
       } catch (e) { console.log('[pw-auto] failed:', e && e.message); }
     };
     setTimeout(startAuto, 1500);
