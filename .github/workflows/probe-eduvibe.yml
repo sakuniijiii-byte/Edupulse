@@ -7,7 +7,7 @@ on:
       - .github/workflows/probe-eduvibe.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Fetch page and JS assets, extract API/guest hints
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' > /tmp/probe-out.txt 2>&1
           import re, urllib.request, urllib.parse
 
           UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"}
@@ -84,10 +84,13 @@ jobs:
               if n == 0:
                   print("(none)")
           PY
+          cat /tmp/probe-out.txt
       - name: Probe candidate practice APIs for this batch
         if: always()
         run: |
           BID=678b4cf5a3a368218a2b16e7
+          {
+          echo "===== CANDIDATE API PROBES ====="
           for BASE in \
             "https://pwsecure.gourav23032009.workers.dev/api/pw/v3" \
             "https://pw.eduvibe.cc.cd/api" \
@@ -102,3 +105,14 @@ jobs:
               echo
             done
           done
+          } >> /tmp/probe-out.txt 2>&1
+          cat /tmp/probe-out.txt
+      - name: Commit probe output
+        if: always()
+        run: |
+          cp /tmp/probe-out.txt probe-eduvibe-output.txt || echo "no probe output" > probe-eduvibe-output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-eduvibe-output.txt
+          git commit -m "EduVibe probe output [bot]" || echo "nothing to commit"
+          git push
