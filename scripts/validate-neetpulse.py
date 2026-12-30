@@ -89,8 +89,10 @@ def main() -> int:
         if not isinstance(rows, list):
             fail(f"invalid test catalog {batch_id}")
             continue
-        if integer(batch.get("testCount")) != len(rows):
-            mismatches.append(f"{batch_id}: batch testCount={integer(batch.get('testCount'))}, catalog rows={len(rows)}")
+        source_rows = catalog.get("sourceRows") if isinstance(catalog.get("sourceRows"), list) else rows
+        source_test_count = integer(catalog.get("sourceTestCount") or len(source_rows))
+        if integer(batch.get("testCount")) != source_test_count:
+            mismatches.append(f"{batch_id}: batch testCount={integer(batch.get('testCount'))}, source catalog rows={source_test_count}")
         seen_slugs: set[str] = set()
         for row in rows:
             if not isinstance(row, dict):

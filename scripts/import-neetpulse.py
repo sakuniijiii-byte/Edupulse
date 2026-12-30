@@ -10,6 +10,7 @@ NEET Pulse proxy.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import shutil
@@ -258,6 +259,17 @@ def merge_chapter_documents(documents: list[dict[str, Any]]) -> dict[str, Any]:
     return merged
 
 
+def prepare_output(output: Path) -> dict[str, Any]:
+    """Run the sibling metadata preparer for both archive and raw imports."""
+    script = Path(__file__).with_name("prepare_neetpulse.py")
+    spec = importlib.util.spec_from_file_location("edupulse_prepare_neetpulse", script)
+    if spec is None or spec.loader is None:
+        raise ExportError(f"Cannot load metadata preparer: {script}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.prepare_snapshot(output)
+
+
 def copy_canonical_archive(source_root: Path, output: Path) -> bool:
     manifests = []
     for path in source_root.rglob("manifest.json"):
@@ -322,7 +334,7 @@ def import_snapshot(source: Path, output: Path, force: bool = False) -> dict[str
                     "importedAt": datetime.now(timezone.utc).isoformat(),
                 }
                 write_json(output / "manifest.json", manifest)
-                return manifest
+                return prepare_output(output)
 
         batches: dict[str, dict[str, Any]] = {}
         subjects: dict[str, dict[str, Any]] = {}
@@ -532,7 +544,7 @@ def import_snapshot(source: Path, output: Path, force: bool = False) -> dict[str
             "warnings": warnings + ([f"Incomplete test question counts: {', '.join(incomplete)}"] if incomplete else []),
         }
         write_json(output / "manifest.json", manifest)
-        return manifest
+        return prepare_output(output)
 
 
 def main() -> int:

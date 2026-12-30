@@ -16,6 +16,8 @@
   const LOCAL_ROOT = '/data/neetpulse';
   const LOCAL_FORMAT = 'edupulse-neetpulse-local-v1';
   const localData = { manifest: null, promise: null };
+  const contentAssets = { archives: {}, resolved: {} };
+  const CONTENT_PLACEHOLDER = `${LOCAL_ROOT}/assets/content/unavailable.svg`;
   let serial = 0;
   let initialized = false;
 
@@ -119,6 +121,128 @@
     return `${LOCAL_ROOT}/${relative}`;
   }
 
+  function contentArchiveUrl(kind, batchId) {
+    if (!localData.manifest) return '';
+    const route = kind === 'notes' ? '/api/content-notes' : '/api/content-tests';
+    return localRoute(route, kind === 'notes' ? {} : { batch: batchId });
+  }
+
+  function contentFilename(source) {
+    const raw = String(source || '').trim();
+    if (!raw || /^(?:data:|https?:|\/\/|\/data\/neetpulse\/)/i.test(raw) || raw.includes('\\') || raw.includes(':')) return '';
+    const name = raw.split('/').pop() || '';
+    if (!/^[A-Za-z0-9._-]+\.(?:png|jpe?g|gif|webp|svg|avif)$/i.test(name)) return '';
+    if (/^[a-f0-9-]{36}\.(?:webp|png|jpe?g|gif)$/i.test(name)) return '';
+    return name;
+  }
+
+  function collectContentFilenames(value, output = new Set()) {
+    if (Array.isArray(value)) {
+      value.forEach((item) => collectContentFilenames(item, output));
+      return output;
+    }
+    if (value && typeof value === 'object') {
+      Object.values(value).forEach((item) => collectContentFilenames(item, output));
+      return output;
+    }
+    if (typeof value !== 'string') return output;
+    const decoded = decodeText(value).replace(/\\+(?=["'])/g, '');
+    const image = /<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/gi;
+    let match;
+    while ((match = image.exec(decoded))) {
+      const name = contentFilename(match[2]);
+      if (name) output.add(name);
+    }
+    const direct = contentFilename(decoded.trim());
+    if (direct) output.add(direct);
+    return output;
+  }
+
+  function parseContentZip(buffer) {
+    const bytes = new Uint8Array(buffer), view = new DataView(buffer);
+    if (bytes.length < 22 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) return null;
+    let end = bytes.length - 22;
+    while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end -= 1;
+    if (end < 0) return null;
+    const count = view.getUint16(end + 10, true);
+    let cursor = view.getUint32(end + 16, true);
+    const decoder = new TextDecoder(), files = new Map();
+    for (let index = 0; index < count && cursor + 46 <= bytes.length; index += 1) {
+      if (view.getUint32(cursor, true) !== 0x02014b50) break;
+      const method = view.getUint16(cursor + 10, true), compressedSize = view.getUint32(cursor + 20, true);
+      const nameLength = view.getUint16(cursor + 28, true), extraLength = view.getUint16(cursor + 30, true);
+      const commentLength = view.getUint16(cursor + 32, true), offset = view.getUint32(cursor + 42, true);
+      const name = decoder.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength));
+      cursor += 46 + nameLength + extraLength + commentLength;
+      const filename = name.split('/').pop();
+      if (!contentFilename(filename) || files.has(filename)) continue;
+      files.set(filename, { method, compressedSize, offset });
+    }
+    return { bytes, view, files };
+  }
+
+  async function contentZipBlob(archive, filename) {
+    const file = archive.files.get(filename);
+    if (!file) return '';
+    const { bytes, view } = archive;
+    const offset = file.offset;
+    if (offset + 30 > bytes.length) return '';
+    const start = offset + 30 + view.getUint16(offset + 26, true) + view.getUint16(offset + 28, true);
+    let data = bytes.subarray(start, start + file.compressedSize);
+    if (file.method === 8) {
+      if (typeof DecompressionStream === 'undefined') return '';
+      try {
+        data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      } catch (_) { return ''; }
+    } else if (file.method !== 0) return '';
+    const extension = filename.split('.').pop().toLowerCase();
+    const type = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', avif: 'image/avif' }[extension] || 'application/octet-stream';
+    return URL.createObjectURL(new Blob([data], { type }));
+  }
+
+  async function getContentArchive(key, url) {
+    if (!url) return null;
+    if (contentAssets.resolved[key]) return contentAssets.resolved[key];
+    if (!contentAssets.archives[key]) {
+      contentAssets.archives[key] = (async () => {
+        try {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) return null;
+          const zip = parseContentZip(await response.arrayBuffer());
+          const resolved = { zip, urls: new Map(), preparing: null };
+          contentAssets.resolved[key] = resolved;
+          return resolved;
+        } catch (_) { return null; }
+      })();
+    }
+    return contentAssets.archives[key];
+  }
+
+  async function prepareContentAssets(key, url, value) {
+    if (!url) return;
+    const needed = collectContentFilenames(value);
+    if (!needed.size) return;
+    const archive = await getContentArchive(key, url);
+    if (!archive?.zip) return;
+    if (archive.preparing) return archive.preparing;
+    archive.preparing = (async () => {
+      const missing = [...needed].filter((name) => archive.zip.files.has(name) && !archive.urls.has(name));
+      // Keep decompression work bounded on mobile devices.
+      for (let start = 0; start < missing.length; start += 8) {
+        await Promise.all(missing.slice(start, start + 8).map(async (name) => {
+          const blob = await contentZipBlob(archive.zip, name);
+          if (blob) archive.urls.set(name, blob);
+        }));
+      }
+    })();
+    return archive.preparing;
+  }
+
+  function zippedContentUrl(source, key) {
+    const name = contentFilename(source);
+    return name && key ? contentAssets.resolved[key]?.urls.get(name) || '' : '';
+  }
+
   async function readLocalManifest() {
     if (localData.promise) return localData.promise;
     localData.promise = (async () => {
@@ -203,7 +327,14 @@
     try {
       const data = await api('/api/tests', { batch: batchId });
       if (!Array.isArray(data.tests)) throw new Error('This batch has no readable test catalog.');
-      const tests = data.tests.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { numeric: true, sensitivity: 'base' }));
+      const sourceTests = data.tests.slice();
+      // Some source catalogs contain multiple attempts under one slug. The
+      // static route addresses one document by (batch, slug), so show it once
+      // while retaining sourceRows in the catalog for auditing.
+      const uniqueTests = localData.manifest
+        ? [...new Map(sourceTests.map((test) => [test.slug || test.id, test])).values()]
+        : sourceTests;
+      const tests = uniqueTests.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { numeric: true, sensitivity: 'base' }));
       cache.tests[batchId] = tests;
       return tests;
     } catch (error) {
@@ -234,6 +365,7 @@
     if (cache.chapterDetails[chapterId]) return cache.chapterDetails[chapterId];
     const data = await api('/api/revision-chapter', { chapter: chapterId });
     if (!data || !data.chapter || !Array.isArray(data.materials)) throw new Error('This chapter has no readable revision materials.');
+    if (localData.manifest) await prepareContentAssets('notes', contentArchiveUrl('notes'), data.materials);
     cache.chapterDetails[chapterId] = data;
     return data;
   }
@@ -279,23 +411,57 @@
     return raw;
   }
 
-  function imageUrlFrom(value) {
-    const rawValue = value && typeof value === 'object' ? value.imageUrl || value.image || value.url || value.text : value;
-    const direct = localAssetUrl(rawValue) || safeExternalUrl(rawValue);
-    if (direct) return direct;
-    const raw = decodeText(value && typeof value === 'object' ? value.imageUrl || value.image || value.url || value.text || value.content : value);
-    if (typeof DOMParser !== 'function') return '';
-    const doc = new DOMParser().parseFromString(raw, 'text/html');
-    const source = doc.querySelector('img')?.getAttribute('src') || '';
+  function imageUrlFrom(value, assetKey = '') {
+    const rawValue = value && typeof value === 'object' ? value.imageUrl || value.image || value.url || value.text || value.content : value;
+    const directLocal = localAssetUrl(rawValue);
+    if (directLocal) return directLocal;
+    const raw = decodeText(rawValue);
+    let source = String(rawValue || '').trim();
+    if (typeof DOMParser === 'function') {
+      const doc = new DOMParser().parseFromString(raw, 'text/html');
+      source = doc.querySelector('img')?.getAttribute('src') || source;
+    } else {
+      const match = raw.match(/<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/i);
+      if (match) source = match[2];
+    }
     const localSource = localAssetUrl(source);
     if (localSource) return localSource;
+    if (localData.manifest) {
+      // A local snapshot must never silently contact an expired signed URL or
+      // the public content host. ZIP entries are resolved before normalization;
+      // everything else gets an explicit local placeholder.
+      const zipped = zippedContentUrl(source, assetKey);
+      if (zipped) return zipped;
+      if (contentFilename(source) || /^(?:https?:|\/\/)/i.test(source)) return CONTENT_PLACEHOLDER;
+      return '';
+    }
     const absolute = safeExternalUrl(source);
     if (absolute) return absolute;
-    // NEET Pulse exports sometimes contain only a content filename. Resolve
-    // that filename to the same public content host used by the reference.
+    // Live fallback for snapshots which do not include a local manifest.
     const filename = source.replace(/^[/\\]+/, '').split(/[/\\]/).pop();
     if (!filename || filename === '.' || filename === '..' || !/^[A-Za-z0-9._-]+$/.test(filename)) return '';
     return `https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/${encodeURIComponent(filename)}`;
+  }
+
+  function imagesFrom(value, assetKey = '') {
+    const values = value && typeof value === 'object'
+      ? [value.imageUrl, value.image, value.url, value.text, value.content].filter((item) => typeof item === 'string')
+      : [value];
+    const sources = [];
+    values.forEach((item) => {
+      const raw = decodeText(item);
+      if (typeof DOMParser === 'function') {
+        const doc = new DOMParser().parseFromString(raw, 'text/html');
+        doc.querySelectorAll('img').forEach((image) => sources.push(image.getAttribute('src') || ''));
+      } else {
+        const image = /<img\b[^>]*?\bsrc\s*=\s*(["'])(.*?)\1/gi;
+        let match;
+        while ((match = image.exec(raw))) sources.push(match[2]);
+      }
+      if (!sources.length && contentFilename(item)) sources.push(String(item).trim());
+      if (!sources.length && /^(?:https?:|\/\/|\/data\/neetpulse\/)/i.test(String(item || '').trim())) sources.push(String(item).trim());
+    });
+    return [...new Set(sources.map((source) => imageUrlFrom(source, assetKey)).filter(Boolean))];
   }
 
   function decodeText(value) {
@@ -336,31 +502,56 @@
     return name.charAt(0).toUpperCase() + name.slice(1);
   }
 
-  function normaliseTestQuestion(question, index, test) {
+  function testQuestionParts(question) {
+    const content = question && typeof question.content === 'object' && question.content ? question.content : question;
+    const options = content && Array.isArray(content.options) ? content.options : question && Array.isArray(question.options) ? question.options : [];
+    return { content, options, answer: content?.answer ?? question?.answer };
+  }
+
+  function testAnswerInfo(question) {
+    const { options, answer: rawAnswer } = testQuestionParts(question);
+    if (rawAnswer == null && Number.isInteger(question?.correct)) return { correct: question.correct, kind: 'index' };
+    const answer = decodeText(rawAnswer ?? '').trim();
+    if (answer === '[]') return { skipped: true, reason: 'empty-answer' };
+    if (answer.startsWith('[[')) {
+      try {
+        const value = JSON.parse(answer);
+        const flags = Array.isArray(value) && value.length === 1 && Array.isArray(value[0]) ? value[0] : null;
+        if (!flags || flags.length !== options.length) return { skipped: true, reason: 'invalid-answer' };
+        const correct = flags.map((flag) => String(flag).toLowerCase() === 'true').reduce((indices, flag, index) => flag ? [...indices, index] : indices, []);
+        if (correct.length === 1) return { correct: correct[0], kind: 'boolean-single' };
+        return { skipped: true, reason: correct.length ? 'multi-answer' : 'empty-answer' };
+      } catch (_) { return { skipped: true, reason: 'invalid-answer' }; }
+    }
+    const bracket = answer.match(/^\[(\d+)\]$/);
+    if (bracket) return { correct: Number(bracket[1]), kind: 'index' };
+    if (/^\[\d+(?:\s*,\s*\d+)+\]$/.test(answer)) return { skipped: true, reason: 'multi-answer' };
+    const number = answer.match(/\d+/);
+    if (number) return { correct: Number(number[0]) > 0 ? Number(number[0]) - 1 : 0, kind: 'number' };
+    const textIndex = options.findIndex((option) => {
+      const text = option && typeof option === 'object' ? option.text ?? option.content ?? option.value : option;
+      return plainText(text) === answer;
+    });
+    return textIndex >= 0 ? { correct: textIndex, kind: 'text' } : { skipped: true, reason: 'invalid-answer' };
+  }
+
+  function normaliseTestQuestion(question, index, test, assetKey = '') {
     if (!question || typeof question !== 'object') return null;
-    const content = question.content && typeof question.content === 'object' ? question.content : question;
+    const { content, options: rawOptions } = testQuestionParts(question);
     const rawStem = content.qns_content?.text || content.text || question.question || question.prompt || '';
     const stem = plainText(rawStem);
-    const stemImage = imageUrlFrom(content.imageUrl || content.image || rawStem);
-    const rawOptions = Array.isArray(content.options) ? content.options : Array.isArray(question.options) ? question.options : [];
-    const optionImages = rawOptions.map((option) => imageUrlFrom(option));
+    const stemImages = imagesFrom(content.imageUrl || content.image || rawStem, assetKey);
+    const optionImages = rawOptions.map((option) => imagesFrom(option, assetKey));
     const options = rawOptions.map((option, optionIndex) => {
       const text = plainText(option && typeof option === 'object' ? option.text ?? option.content ?? option.value : option);
-      return text || (optionImages[optionIndex] ? `Option ${String.fromCharCode(65 + optionIndex)} (diagram)` : `Option ${String.fromCharCode(65 + optionIndex)} (image unavailable)`);
+      const images = optionImages[optionIndex] || [];
+      const unavailable = images.length > 0 && images.every((source) => source === CONTENT_PLACEHOLDER);
+      return text || (images.length && !unavailable ? `Option ${String.fromCharCode(65 + optionIndex)} (diagram)` : `Option ${String.fromCharCode(65 + optionIndex)} (image unavailable)`);
     });
-    const rawAnswer = content.answer ?? question.answer;
-    const answer = decodeText(rawAnswer ?? '');
-    let correct = rawAnswer == null && Number.isInteger(question.correct) ? question.correct : -1;
-    if (correct < 0) {
-      const bracket = answer.match(/^\[(\d+)\]$/);
-      if (bracket) correct = Number(bracket[1]);
-      else {
-        const number = answer.match(/\d+/);
-        if (number) correct = Number(number[0]) > 0 ? Number(number[0]) - 1 : 0;
-        else correct = options.findIndex((option) => option === answer.trim());
-      }
-    }
-    if ((!stem && !stemImage) || options.length < 2 || correct < 0 || correct >= options.length) return null;
+    const answer = testAnswerInfo(question);
+    if (answer.skipped) return null;
+    const correct = answer.correct;
+    if ((!stem && !stemImages.length) || options.length < 2 || !Number.isInteger(correct) || correct < 0 || correct >= options.length) return null;
     const solutions = question.solution?.text_solutions;
     const solution = Array.isArray(solutions) ? solutions.find((item) => item.language === 'ENGLISH') || solutions[0] : solutions;
     return {
@@ -369,10 +560,10 @@
       acceptedCorrect: [correct], explanation: plainText(solution?.text || question.explanation || ''),
       note: '', topic: question.topic || question.sub_topic || test.name || 'NEET Pulse',
       difficulty: question.difficulty || 'Medium', year: '', exam: '', sourceChapter: question.topic || test.name || 'NEET Pulse',
-      section: '', source: 'NEET Pulse', alsoIn: [], no: index + 1, img: stemImage,
+      section: '', source: 'NEET Pulse', alsoIn: [], no: index + 1, img: stemImages.length === 1 ? stemImages[0] : stemImages,
       figureLabels: [], imgAuto: '', needsImage: false, table: null, lockOrder: false,
       sourcePdf: '', sourcePage: 0, pdfReviewComplete: false, hint: '', why: [], ncert: null,
-      optionImages, subject: subjectName(question.subject_name), type: question.type || 'mcq'
+      optionImages: optionImages.map((images) => images.length === 1 ? images[0] : images), subject: subjectName(question.subject_name), type: question.type || 'mcq'
     };
   }
 
@@ -401,9 +592,19 @@
       }
     }
     const test = first.test || { id: slug, name: slug, batchId, slug };
-    const questions = rows.map((question, index) => normaliseTestQuestion(question, index, test)).filter(Boolean);
+    const assetKey = `test:${batchId}`;
+    await prepareContentAssets(assetKey, contentArchiveUrl('tests', batchId), rows);
+    const skippedReasons = {};
+    const questions = [];
+    rows.forEach((question, index) => {
+      const answer = question && typeof question === 'object' ? testAnswerInfo(question) : { skipped: true, reason: 'unreadable' };
+      if (answer.skipped) skippedReasons[answer.reason] = (skippedReasons[answer.reason] || 0) + 1;
+      const normalized = normaliseTestQuestion(question, index, test, assetKey);
+      if (normalized) questions.push(normalized);
+      else if (!answer.skipped) skippedReasons.unreadable = (skippedReasons.unreadable || 0) + 1;
+    });
     if (!questions.length) throw new Error('This test does not contain readable questions.');
-    return { meta: test, questions, skipped: rows.length - questions.length };
+    return { meta: test, questions, skipped: rows.length - questions.length, skippedReasons };
   }
 
   function pageHeader(eyebrow, title, description, backAction, backLabel, extra) {
@@ -549,8 +750,9 @@
     const hasMediaFile = /^[a-f0-9-]{36}\.(?:webp|png|jpe?g|gif)$/i.test(String(block.mediaFile || ''));
     const local = hasMediaFile ? localRoute('/api/revision-media', { file: block.mediaFile }) : '';
     const live = hasMediaFile && !localData.manifest ? proxyUrl('/api/revision-media', { file: block.mediaFile }) : '';
-    const localAsset = typeof block.imageUrl === 'string' && block.imageUrl.startsWith(`${LOCAL_ROOT}/`) ? block.imageUrl : '';
-    const source = local || localAsset || live || safeExternalUrl(block.imageUrl);
+    const localAsset = localAssetUrl(block.imageUrl);
+    const resolved = imageUrlFrom(block.imageUrl || '', 'notes');
+    const source = local || localAsset || resolved || live || (!localData.manifest ? safeExternalUrl(block.imageUrl) : '');
     if (!source) return `<div class="ep-lib-media-missing">${icon('fa-image')}Diagram preview is unavailable in this export.</div>`;
     return `<figure class="ep-lib-figure"><img src="${esc(source)}" alt="${esc(block.title || 'Revision diagram')}" loading="lazy" data-ep-note-image><figcaption>${esc(block.title || (block.kind === 'model' ? '3D visual preview' : 'Diagram'))}</figcaption></figure>`;
   }
@@ -766,7 +968,10 @@
       launchTestSession('Mixed', `${result.meta.batchName || state.batches.find((item) => item.id === batchId)?.name || batchId} — ${result.meta.name || test.name}`, result.questions, duration);
       if (typeof quizState !== 'undefined') quizState.libraryTest = { batchId, slug: test.slug, testId: result.meta.id || test.id, name: result.meta.name || test.name };
       saveAttempt(batchId, test.slug, { submitted: false, startedAt: Date.now(), questions: count });
-      if (result.skipped) notify(`${result.skipped} unreadable question(s) were skipped.`, 'warning');
+      if (result.skipped) {
+        const reasons = Object.entries(result.skippedReasons || {}).map(([reason, count]) => `${count} ${reason.replaceAll('-', ' ')}`).join(', ');
+        notify(`${result.skipped} question(s) were skipped${reasons ? ` (${reasons})` : ''}. See the snapshot validation report.`, 'warning');
+      }
     } catch (error) {
       notify(error.message || 'Could not prepare this test.', 'error');
       refresh();
@@ -892,7 +1097,8 @@
     init, openTests, openNotes, showClassicTests, onTab, renderTests, renderNotes,
     recordTestAttempt, proxyUrl, localRoute,
     // Exposed for lightweight local verification and future catalog tooling.
-    _state: state, _catalog: catalog, _localData: localData
+    _state: state, _catalog: catalog, _localData: localData, _contentAssets: contentAssets,
+    _loadTest: loadTest, _normaliseTestQuestion: normaliseTestQuestion
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

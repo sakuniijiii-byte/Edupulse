@@ -3381,7 +3381,7 @@ function epImgCands(stems) {
   stems = (Array.isArray(stems) ? stems : [stems]).map(s => String(s || '').trim()).filter(Boolean);
   const out = [];
   stems.forEach(s => {
-    if (/^(https?:|data:|blob:)/i.test(s)) { out.push(s); return; }
+    if (/^(https?:|data:|blob:|\/data\/neetpulse\/)/i.test(s)) { out.push(s); return; }
     const name = s.replace(/^\.?\/?(images|img)\//i, '').replace(/^\/+/, '');
     const m = name.match(/^(.*)\.(png|jpe?g|webp|gif|svg)$/i);
     const stem = m ? m[1] : name;

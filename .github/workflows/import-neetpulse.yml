@@ -144,6 +144,40 @@ jobs:
             --notes "Temporary transfer asset for run 52827411968. Delete after local import."
           gh release view neetpulse-snapshot-52827411968 --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
 
+  # One-time recovery of public content images into a small number of local
+  # archives. Failed downloads stay documented and use the offline placeholder.
+  recover-content:
+    if: contains(github.event.head_commit.message, '[neetpulse-recover-content]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 720
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover content images into local archives
+        run: python3 scripts/recover_neetpulse_content.py --root data/neetpulse --work "$RUNNER_TEMP/neetpulse-content" --workers 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neetpulse-content-recovery-report
+          path: data/neetpulse/content-assets.json
+          retention-days: 7
+      - name: Commit recovered offline assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/neetpulse
+          git diff --cached --quiet && exit 0
+          git commit -m "Recover NEET Pulse content images [bot]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
   # Temporary read-only diagnostic for source-specific duplicate IDs and
   # private-bucket image variants. No repository data is changed by this job.
   diagnose:

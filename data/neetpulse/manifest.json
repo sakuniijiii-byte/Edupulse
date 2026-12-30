@@ -14,8 +14,11 @@
   },
   "counts": {
     "batches": 11,
-    "tests": 318,
+    "tests": 312,
+    "testCatalogRows": 318,
     "questions": 51982,
+    "catalogSavedQuestionEntries": 52447,
+    "sourceCatalogQuestionCount": 52462,
     "subjects": 4,
     "chapters": 82,
     "materials": 915
@@ -24,5 +27,80 @@
   "import": {
     "source": "neetpulse-corpus-52827411968.zip",
     "importedAt": "2026-12-30T20:13:22.490645+00:00"
+  },
+  "catalogAudit": {
+    "duplicateGroups": [
+      {
+        "batch": "leader-2026",
+        "slug": "major-test-2",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          180,
+          180
+        ],
+        "savedQuestions": 180
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-3",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          60
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-4",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          90
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-6",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          60,
+          60
+        ],
+        "savedQuestions": 60
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-7",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          45
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-8",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          90,
+          45
+        ],
+        "savedQuestions": 90
+      }
+    ],
+    "note": "sourceRows retains duplicate API catalog rows; tests contains one row per addressable slug. catalogSavedQuestionEntries counts the saved document once per source row, while questions counts each saved document once."
+  },
+  "answerFormats": {
+    "boolean_multi": 55,
+    "boolean_single": 171,
+    "empty": 47,
+    "indexed": 51709
+  },
+  "offlineAssets": {
+    "placeholder": "/data/neetpulse/assets/content/unavailable.svg",
+    "contentReport": "content-assets.json"
   }
 }
