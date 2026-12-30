@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/probe-scan.yml
       - scripts/ev-probe17.py
+      - scripts/ev-probe18.py
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
       - name: Install deps and scan
         run: |
           pip install requests PySocks
-          python3 scripts/ev-probe17.py > /tmp/probe-out.txt 2>&1 || true
+          python3 scripts/ev-probe18.py > /tmp/probe-out.txt 2>&1 || true
           cat /tmp/probe-out.txt
       - name: Commit output
         if: always()
