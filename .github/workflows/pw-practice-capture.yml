@@ -43,6 +43,23 @@ jobs:
           .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
       - name: Load practice page and capture responses
         run: node scripts/pw-practice-capture.mjs
+      - name: Research how the page signs its API requests (read-only JS inspection)
+        if: always()
+        run: |
+          mkdir -p pw-capture-out/js
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          curl -sS -m 30 -A "$UA" 'https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7' -o pw-capture-out/page.html || true
+          grep -oE '(https?://[^"'"'"' ]+\.js|/[A-Za-z0-9_./-]+\.js)' pw-capture-out/page.html | sort -u > pw-capture-out/scripts.txt || true
+          echo "scripts referenced by the page:"; cat pw-capture-out/scripts.txt
+          while read -r s; do
+            case "$s" in http*) u="$s";; /*) u="https://pw.eduvibe.cc.cd$s";; *) continue;; esac
+            f="pw-capture-out/js/$(echo "$u" | sed 's#https\?://##; s#[/?=&]#_#g')"
+            curl -sS -m 30 -A "$UA" "$u" -o "$f" || true
+          done < pw-capture-out/scripts.txt
+          echo; echo "downloaded bundles:"; ls -la pw-capture-out/js | head -30
+          echo; echo "files mentioning signature/puzzle:"; grep -liE 'x-request-signature|x-request-timestamp|x-puzzle-nonce|puzzle|signature' pw-capture-out/js/* 2>/dev/null | head -20
+          echo; echo "context snippets:"; grep -ohiE '.{100}(x-request-signature|x-request-timestamp|x-puzzle-nonce).{160}' pw-capture-out/js/* 2>/dev/null | head -20
+          echo; echo "fetch-wrapper hints:"; grep -ohiE '.{60}(window\.fetch|globalThis\.fetch|XMLHttpRequest\.prototype|axios interceptors|interceptors\.request).{100}' pw-capture-out/js/* 2>/dev/null | head -20
       - name: Probe practice API from headless Chromium (browser engine, no session)
         if: always()
         run: node scripts/pw-api-probe-browser.mjs
