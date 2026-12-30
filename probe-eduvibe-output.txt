@@ -1,74 +1,58 @@
-decoder extracted: True True
-candidate keys: 371
-tries 593971 unique printable 1480
- 
-total strings: 1480
+stealth unavailable: ImportError("cannot import name 'stealth_sync' from 'playwright_stealth' (/home/runner/.local/lib/python3.14/site-packages/playwright_stealth/__init__.py)")
+goto https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+RESP GET 200 /infinite-practice :: 
+REQ GET /count headers=['accept-language', 'content-type', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+REQ GET /google/start headers=['accept-language', 'content-type', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+poll0 challenge=False textlen=467 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
 
-=== KEYWORD STRINGS ===
-'-fp'
-'/bypass'
-'Auth Ref'
-'Auth Tok'
-'AuthErro'
-'Authoriz'
-'FPl'
-'TOKEN'
-'attachFp'
-'auth:log'
-'auth:tok'
-'authApiU'
-'authUrl'
-'auth_ref'
-'eAuthUrl'
-'headers'
-'iX-:3'
-'lex-I'
-'t+FPlN'
-'token'
-'x-device'
+===== DUMP initial (post-challenge) url=https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+TEXT: Bharat's #1 Learning Platform
+★★★★★ 4.9/5
+Learning That's Smart,
+Simple & 100% Free!
+“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
+2k+ students already learning!
+★★★★★
+Welcome to PW
+“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
+Sign in to access all batches, DPPs & lectures for FREE
+Continue with Google
+OR INSTANT ACCESS
+Guest Access (Bypass)
+By continuing, you agree to our Terms of Service
+Need help signing in?
+© 2026 EduVibe • All Rights Reserved
+BTN: {'t': 'Continue with Google', 'c': 'UuX2l2'}
+BTN: {'t': 'Guest Access (Bypass)', 'c': 'uBTNeD'}
+BTN: {'t': 'Terms of Service', 'c': 'rGE00F'}
+BTN: {'t': 'Need help signing in?', 'c': 'r4x3EI'}
+LOCALSTORAGE KEYS: []
+--- try_click guest/instant pattern='instant\\s*access|guest|continue as guest|bypass'
+clicked guest/instant
 
-=== STRINGS WITH / (paths) ===
-')EP/|'
-'/YO'
-'/aCsQ'
-'/bypass'
-'/count'
-'/dqG'
-'/google/'
-'/kEzs'
-'/logout'
-'/me'
-'/refresh'
-'/yFTN'
-'/zXew0\\5'
-'1/Ai'
-';Gx";/'
-'=/`:%hg@'
-'=Mv/'
-'Ch9\\/'
-'EcB6x/^'
-'G2/rY'
-'Jac/q'
-'Jh[/c'
-'Kjm/P'
-'Mg/^'
-'VL/pn'
-'VeN/'
-'Vo/G'
-'ZiR#/'
-'`m/Zf'
-'aa/'
-'hxg/X'
-'i-/tA'
-'ion/json'
-'j/fi'
-'m/~bG'
-'rjup/'
-'uj^/'
-'|/mnP'
+===== DUMP after guest click url=https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+TEXT: Bharat's #1 Learning Platform
+★★★★★ 4.9/5
+Learning That's Smart,
+Simple & 100% Free!
+“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
+2k+ students already learning!
+★★★★★
+Welcome to PW
+“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
+Sign in to access all batches, DPPs & lectures for FREE
+Continue with Google
+OR INSTANT ACCESS
+Guest Access (Bypass)
+By continuing, you agree to our Terms of Service
+Need help signing in?
+© 2026 EduVibe • All Rights Reserved
+BTN: {'t': 'Continue with Google', 'c': 'UuX2l2'}
+BTN: {'t': 'Guest Access (Bypass)', 'c': 'uBTNeD'}
+BTN: {'t': 'Terms of Service', 'c': 'rGE00F'}
+BTN: {'t': 'Need help signing in?', 'c': 'r4x3EI'}
+LOCALSTORAGE KEYS: []
 
-=== BYPASS WITH x-device-fp guesses ===
-hex32 -> 403 {"error":"Request signature missing or invalid."}
-hex64 -> 403 {"error":"Request signature missing or invalid."}
-hex16 -> 403 {"error":"Request signature missing or invalid."}
+===== CAPTURE SUMMARY =====
+GET 200 /infinite-practice file=
 DONE
