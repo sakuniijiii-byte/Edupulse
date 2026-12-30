@@ -98,6 +98,40 @@ jobs:
             fi
             rm -f "$OUT/probe-body.tmp"
           done
+          log "== round 2: Firestore REST chapters (unauthenticated, public apiKey) =="
+          PID="dr-nk-sharma-masterclass-d9ae4"
+          AKEY="AIzaSyB5szpeGq2rbJhZdRemA57SpaKkk-Wbzx0"
+          FSURL="https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents/chapters?key=$AKEY"
+          code=$(curl -sL -A "$UA" --max-time 120 "$FSURL" -o "$OUT/firestore-chapters.json" -w "%{http_code}" || echo ERR)
+          sz=$(stat -c%s "$OUT/firestore-chapters.json" 2>/dev/null || echo 0)
+          log "GET chapters list http=$code bytes=$sz"
+          python3 - "$OUT/firestore-chapters.json" <<'PYEOF' | tee -a "$OUT/probe.log"
+          import json,sys
+          try:
+              d=json.load(open(sys.argv[1]))
+              docs=d.get('documents') or []
+              print('docs:', len(docs))
+              for doc in docs:
+                  f=doc.get('fields',{})
+                  def v(k):
+                      x=f.get(k,{})
+                      return x.get('stringValue', x.get('integerValue', x.get('booleanValue','')))
+                  print(doc.get('name','').split('/')[-1], '| class=',v('class'),'chNum=',v('chNum'),'published=',v('isPublished'),'htmlLen=',len(str(f.get('htmlContent',{}).get('stringValue',''))))
+              if docs:
+                  print('field names:', sorted(docs[0].get('fields',{}).keys()))
+          except Exception as e:
+              print('parse error:', e)
+              print(open(sys.argv[1]).read()[:500])
+          PYEOF
+
+          log "== admin-login page (quiz template may reveal question schema) =="
+          for page in admin-login admin-login.html admin.html; do
+            code=$(curl -sL -A "$UA" --max-time 30 "$BASE/$page" -o "$OUT/site/page-$page" -w "%{http_code} %{size_download}" || echo ERR)
+            log "page $page -> $code"
+          done
+          grep -rhoE '(href|src)="[^"]+"' "$OUT/site/page-admin-login"* 2>/dev/null | sed -E 's/(href|src)="//; s/"$//' | sort -u | tee "$OUT/admin-links.txt" | head -30
+          grep -riE 'htmlContent|collection\(|questions|options|correctAnswer' "$OUT/site/page-admin-login"* 2>/dev/null | head -20 | tee "$OUT/admin-markers.txt"
+
           log "== done =="
       - name: Upload probe output artifact
         if: always()
