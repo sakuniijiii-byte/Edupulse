@@ -1,35 +1,65 @@
 {
-  "generatedAt": "2026-12-30T19:11:53.577Z",
+  "generatedAt": "2026-12-30T19:15:08.213Z",
   "site": "https://pw.eduvibe.cc.cd",
+  "dns": {
+    "pw.eduvibe.cc.cd": {
+      "ips": [
+        "172.67.210.26",
+        "104.21.34.243"
+      ],
+      "via": "system-A"
+    },
+    "api.penpencil.cc.cd": {
+      "ips": [
+        "104.21.0.180",
+        "172.67.128.44"
+      ],
+      "via": "system-A"
+    },
+    "auth.penpencil.cc.cd": {
+      "ips": [
+        "172.67.128.44",
+        "104.21.0.180"
+      ],
+      "via": "system-A"
+    }
+  },
   "pages": [
     {
       "url": "https://pw.eduvibe.cc.cd/",
       "status": 403,
-      "bytes": 5206,
+      "bytes": 5165,
       "note": "cloudflare challenge"
     },
     {
       "url": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3",
       "status": 403,
-      "bytes": 5622,
+      "bytes": 5582,
       "note": "cloudflare challenge"
     }
   ],
   "bundles": [],
   "probes": [
     {
-      "label": "subjects-noauth",
-      "method": "GET",
       "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
-      "headers": {
-        "client-id": "5eb393ee95fab7468a79d189",
-        "client-type": "WEB",
-        "client-version": "300"
-      },
       "status": 403,
       "cfMitigated": "challenge",
-      "bodyHead": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-xmQCASo4j1eLPmeq9SbCIV&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges",
+      "bodyHead": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-U3fr8LV5nlXni2FmV5CjZi&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges",
       "error": null
     }
-  ]
+  ],
+  "curl": {
+    "site": {
+      "ok": true,
+      "code": null,
+      "head": "HTTP/2 103  | link: <https://fonts.googleapis.com>; rel=preconnect |  | HTTP/2 200  | date: Wed, 30 Dec 2026 19:15:09 GMT | content-type: text/html; charset=utf-8 | x-content-type-options: nosniff | report-to: {\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=x4iD49LMcDRBaFAgSugoiFP%2FTqX1uhrDpm5BolzSbrV%2FwC%2BJ29z3yPfQTz0MIXLVzv%2BDgD50rQ1GUWR8kM%2FqneasfvS6Z7qoIlg0NlYF0PGw6FSAAkLBceW%2BlD1TiQaY32eF\"}]}",
+      "stderr": ""
+    },
+    "api": {
+      "ok": true,
+      "code": null,
+      "head": "HTTP/2 403  | date: Wed, 30 Dec 2026 19:15:10 GMT | content-type: application/json; charset=utf-8 | content-length: 49 | server: cloudflare | access-control-allow-origin: * | access-control-allow-methods: GET, HEAD, PUT, PATCH, POST, DELETE, OPTIONS | access-control-allow-headers: *",
+      "stderr": ""
+    }
+  }
 }
