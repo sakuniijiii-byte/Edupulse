@@ -157,30 +157,49 @@ summary.loginGateSeen = isLoginGate;
 log('login gate visible:', isLoginGate);
 
 if (isLoginGate) {
-  // The site's own public guest flow: click "instant access" if it is a real
-  // button/link on the page. Nothing else is attempted.
-  const guest = page.getByText(/instant access/i).first();
+  // The site's own public guest flow: click its "Guest Access" button if it is
+  // a real button on the page. Nothing else is attempted.
   let clicked = false;
   try {
-    if (await guest.count()) {
+    const guestBtn = page.locator('button', { hasText: /guest access/i }).first();
+    if (await guestBtn.count()) {
       summary.instantAccessFound = true;
-      log('clicking site-provided "instant access"');
-      await Promise.race([guest.click({ timeout: 8000 }), sleep(8000)]);
+      log('clicking site-provided guest access button');
+      await Promise.race([guestBtn.click({ timeout: 8000 }), sleep(8000)]);
       clicked = true;
       summary.instantAccessClicked = true;
-      await sleep(8000);
+      await sleep(10000);
     } else {
-      summary.instantAccessFound = false;
-      log('"instant access" text not found as a clickable element');
+      const guest = page.getByText(/instant access/i).first();
+      if (await guest.count()) {
+        summary.instantAccessFound = true;
+        log('no guest button; trying "instant access" element');
+        await Promise.race([guest.click({ timeout: 8000 }), sleep(8000)]);
+        clicked = true;
+        summary.instantAccessClicked = true;
+        await sleep(10000);
+      } else {
+        summary.instantAccessFound = false;
+        log('no guest/instant-access element found');
+      }
     }
-  } catch (e) { log('instant-access click failed:', e.message); }
-  log('after instant access, url =', page.url());
-  text = await snapshot('02-after-instant-access');
+  } catch (e) { log('guest-access click failed:', e.message); }
+  log('after guest access, url =', page.url());
+  let text2 = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
+  const stillGate = /please enter your mobile number|sign in to access all batches|welcome to pw/i.test(text2);
+  if (!stillGate && !page.url().includes('infinite-practice')) {
+    // Guest session established but the app navigated elsewhere — go back to the batch page.
+    log('guest session established, returning to the practice URL');
+    await page.goto(URL_TO_LOAD, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => log('goto error:', e.message));
+    await sleep(8000);
+    text2 = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
+  }
+  text = await snapshot('02-after-guest-access');
   summary.textSnippet = text.slice(0, 3000);
   await grabInteractive();
   log('text length:', text.length, '| first 400 chars:', JSON.stringify(text.slice(0, 400)));
   if (/please enter your mobile number|sign in to access all batches/i.test(text)) {
-    log('STILL gated after "instant access" (mobile-number sign-in required). Stopping — no further attempts.');
+    log('STILL gated after guest access (mobile-number sign-in required). Stopping — no further attempts.');
     summary.result = 'GATED';
     writeSummary();
     writeFileSync(resolve(OUT, 'RESULT.txt'), `GATED\nurl=${page.url()}\nclicked=${clicked}\n`);
