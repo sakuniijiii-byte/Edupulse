@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=75748177-978a-4d11-821e-63a50b6d0980
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — DR. NK SHARMA MASTERCLASS</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="firebase-config.js"></script>
+
+  <style>
+    :root {
+      --bg: #FAF7F2; --white: #FFFFFF; --brown-deep: #2A1709; --brown-rich: #422513;
+      --border: #D5C2AF; --lime: #7EB81B; --lime-glow: rgba(126, 184, 27, 0.3);
+      --lime-dark: #5C8712; --bad: #b91c1c; --bad-bg: #fdeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg); color: var(--brown-deep); min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .top-strip { background: #1C0F05; color: #F3ECE1; text-align: center; padding: 9px; font-size: 0.8rem; font-weight: 700; border-bottom: 2px solid var(--lime); letter-spacing: 0.12em; }
+    .auth-box { max-width: 440px; width: 90%; margin: 40px auto; background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; padding: 35px 30px; box-shadow: 0 18px 40px rgba(42, 23, 9, 0.12); position: relative; }
+    .auth-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--brown-deep), var(--lime), var(--brown-deep)); border-radius: 24px 24px 0 0; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; text-align: center; font-weight: 900; margin-top: 6px; }
+    .brand-sub { text-align: center; font-size: 0.82rem; color: #8E6A51; font-weight: 600; margin-bottom: 24px; }
+    .tab-switch { display: flex; background: #FAF7F2; border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
+    .tab-btn { flex: 1; background: none; border: 0; padding: 9px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; color: var(--brown-rich); cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: var(--brown-deep); color: #FFF; box-shadow: 0 4px 10px rgba(42, 23, 9, 0.15); }
+    .group { margin-bottom: 15px; }
+    .group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    .group input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.95rem; outline: none; background: #FAF7F2; transition: all 0.2s; }
+    .group input:focus { border-color: var(--lime); box-shadow: 0 0 0 4px var(--lime-glow); background: #FFF; }
+    .forgot-link { display: inline-block; color: var(--lime-dark); font-size: 0.8rem; font-weight: 700; text-decoration: none; margin-top: 6px; }
+    .forgot-link:hover { text-decoration: underline; }
+    .btn-submit { width: 100%; background: var(--brown-deep); color: #FFF; border: 0; padding: 13px; border-radius: 999px; font-weight: 800; cursor: pointer; margin-top: 14px; font-size: 0.95rem; transition: all 0.2s; }
+    .btn-submit:hover { background: var(--lime); color: #1C0F05; transform: translateY(-1px); }
+    .alert { display: none; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; text-align: center; }
+    .alert.bad { background: var(--bad-bg); border: 1px solid var(--bad); color: var(--bad); }
+    .alert.good { background: #e7f6ec; border: 1px solid #15803d; color: #15803d; }
+    footer { background: #1C0F05; color: #D5C2AF; border-top: 3px solid var(--lime); padding: 22px; text-align: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.16em; }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">DR. NK SHARMA MASTERCLASS • STUDENT ACCESS PORTAL</div>
+
+  <div class="auth-box">
+    <div style="text-align:center;">
+      <span style="font-size:0.75rem; font-weight:800; color:var(--lime); background:rgba(126,184,27,0.12); padding:4px 12px; border-radius:999px;">
+        NEET BIOLOGY ACCESS
+      </span>
+    </div>
+
+    <h1 class="brand-title">DR. NK SHARMA MASTERCLASS</h1>
+    <p class="brand-sub">NCERT-Based MCQ Practice Platform</p>
+
+    <!-- Tab Buttons -->
+    <div class="tab-switch" id="tabBar">
+      <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">New Student? Register</button>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <!-- 1. LOGIN FORM -->
+    <form id="loginForm">
+      <div class="group">
+        <label>Student Email</label>
+        <input type="email" id="loginEmail" placeholder="student@gmail.com" required>
+      </div>
+
+      <div class="group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+        <div style="text-align: right;">
+          <a href="#" class="forgot-link" onclick="showForgotView(event)">Forgot Password?</a>
+        </div>
+      </div>
+
+      <button type="submit" id="loginBtn" class="btn-submit">Login & Access Quizzes &rarr;</button>
+    </form>
+
+    <!-- 2. REGISTER FORM -->
+    <form id="registerForm" style="display: none;">
+      <div class="group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Rahul Sharma" required>
+      </div>
+
+      <div class="group">
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="student@gmail.com" required>
+      </div>
+
+      <div class="group">
+        <label>Create Password (Min 6 Characters)</label>
+        <input type="password" id="regPassword" placeholder="••••••••" minlength="6" required>
+      </div>
+
+      <button type="submit" id="regBtn" class="btn-submit">Create Account & Enter &rarr;</button>
+    </form>
+
+    <!-- 3. FORGOT PASSWORD FORM -->
+    <form id="forgotForm" style="display: none;">
+      <div style="background:#FAF7F2; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px; font-size:0.82rem; color:#8E6A51; line-height:1.4;">
+        🔑 Apna registered email daaliye. Hum aapke email par password reset karne ka link bhejenge.
+      </div>
+
+      <div class="group">
+        <label>Registered Email Address</label>
+        <input type="email" id="forgotEmail" placeholder="student@gmail.com" required>
+      </div>
+
+      <button type="submit" id="forgotBtn" class="btn-submit">Send Password Reset Link &rarr;</button>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <a href="#" onclick="switchTab('login')" style="color: var(--brown-rich); font-size: 0.85rem; font-weight: 700; text-decoration: none;">&larr; Back to Login</a>
+      </div>
+    </form>
+  </div>
+
+  <footer>MADE BY TEAM MEDZENITH</footer>
+
+  <script>
+    auth.onAuthStateChanged(user => {
+      if (user) window.location.replace('index.html');
+    });
+
+    const alertBox = document.getElementById('alertBox');
+    function showAlert(msg, type) {
+      alertBox.className = 'alert ' + type;
+      alertBox.textContent = msg;
+      alertBox.style.display = 'block';
+    }
+
+    function switchTab(mode) {
+      alertBox.style.display = 'none';
+      document.getElementById('tabBar').style.display = 'flex';
+      document.getElementById('forgotForm').style.display = 'none';
+
+      if (mode === 'login') {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabRegister').classList.remove('active');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+      } else {
+        document.getElementById('tabRegister').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        document.getElementById('registerForm').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'none';
+      }
+    }
+
+    function showForgotView(e) {
+      if (e) e.preventDefault();
+      alertBox.style.display = 'none';
+      document.getElementById('tabBar').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('forgotForm').style.display = 'block';
+      document.getElementById('forgotEmail').value = document.getElementById('loginEmail').value;
+    }
+
+    // 1. STUDENT LOGIN
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      alertBox.style.display = 'none';
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'Logging in...';
+
+      try {
+        const cred = await auth.signInWithEmailAndPassword(
+          document.getElementById('loginEmail').value.trim(),
+          document.getElementById('loginPassword').value
+        );
+
+        if (typeof db !== 'undefined') {
+          await db.collection('students').doc(cred.user.uid).set({
+            email: cred.user.email,
+            name: cred.user.displayName || 'Student',
+            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        }
+
+        window.location.replace('index.html');
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Login & Access Quizzes →';
+        showAlert('Invalid email or password.', 'bad');
+      }
+    };
+
+    // 2. STUDENT REGISTRATION
+    document.getElementById('registerForm').onsubmit = async (e) => {
+      e.preventDefault();
+      alertBox.style.display = 'none';
+      const btn = document.getElementById('regBtn');
+      btn.disabled = true; btn.textContent = 'Creating Account...';
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        await cred.user.updateProfile({ displayName: name });
+
+        if (typeof db !== 'undefined') {
+          await db.collection('students').doc(cred.user.uid).set({
+            name: name,
+            email: email,
+            registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
+            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        }
+
+        window.location.replace('index.html');
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Create Account & Enter →';
+        if (err.code === 'auth/email-already-in-use') {
+          showAlert('Yeh email pehle se registered hai. Sign In karein.', 'bad');
+        } else {
+          showAlert(err.message, 'bad');
+        }
+      }
+    };
+
+    // 3. FORGOT PASSWORD (Google Firebase Reset Link)
+    document.getElementById('forgotForm').onsubmit = async (e) => {
+      e.preventDefault();
+      alertBox.style.display = 'none';
+      const btn = document.getElementById('forgotBtn');
+      const email = document.getElementById('forgotEmail').value.trim();
+
+      btn.disabled = true; btn.textContent = 'Sending Link...';
+
+      try {
+        await auth.sendPasswordResetEmail(email);
+        btn.disabled = false; btn.textContent = 'Send Password Reset Link →';
+        showAlert('✅ Password reset link aapke email par bhej diya gaya hai! Kripya apna email check karein.', 'good');
+      } catch (err) {
+        btn.disabled = false; btn.textContent = 'Send Password Reset Link →';
+        if (err.code === 'auth/user-not-found') {
+          showAlert('Yeh email registered nahi hai.', 'bad');
+        } else {
+          showAlert(err.message, 'bad');
+        }
+      }
+    };
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="75748177-978a-4d11-821e-63a50b6d0980" data-app-host="app.netlify.com" data-account-tier="free"></script>
