@@ -1,0 +1,35 @@
+=== S1 static JS recon ===
+homepage -> 200 len 17898
+js urls: ['https://auth.pw.eduvibe.cc.cd/remoteEntry.js', 'https://pw.eduvibe.cc.cd/assets/index-DJNTPB7B.js', 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092', 'https://auth.pw.eduvibe.cc.cd/remoteEntry.js', 'https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js']
+--- https://auth.pw.eduvibe.cc.cd/remoteEntry.js -> 200 len=257747
+  key 'signature' count=1
+  key 'signat' count=1
+  key 'bearer' count=7
+  key 'x-request' count=2
+  CTX[signature@71344]: ...eturn[4,Promise[R(-536,"u@o]")](h)];case 2:for(S=g[R(-408,"tMy*")](),k=0;k<f;k++)if(new Uint8Array(S[k])[0]<16)return[2,m+k];return m+=f,[3,1];case 3:return[2]}})})())];case 3:return b=h[G("qp6(",1188)](),[2,{"x-request-signature":P[G("8HQ8",1113)](O,v),"x-request-timestamp":S,"x-puzzle-nonce":b[G("d(t2",1265)]()}]}})})()},l:O})},2277(l,d,f){"use strict";f.r(d);var m,h=f(3557),p=f(3948),S=f(4872),k=f(1408),y=f(2630);function g(){var l=["kCkXoIeG","W4yvgq","WO8LDSkiW7y","WQDQW54","hsBc...
+--- https://pw.eduvibe.cc.cd/assets/index-DJNTPB7B.js -> 200 len=1888280
+  key 'x-device' count=5
+  key 'signature' count=1
+  key 'signat' count=1
+  key 'Authorization' count=2
+  key 'bearer' count=2
+  key 'importKey' count=7
+  key 'HMAC' count=44
+  key 'subtle' count=39
+  CTX[signature@51190]: ...ideoId", "childId", "scheduleId", "id"],       batchId: ["batchId", "parentId"],       subjectId: ["subjectId", "secondaryParentId"],       type: ["type", "urlType", "tap"]     },     signedUrl: {       authParamKeys: ["signature", "policy", "key-pair-id", "expires", "token", "hdnts", "__token__", "auth", "sig", "st", "e", "verify", "md5"],       authParamPrefixes: ["x-amz-"],       playlistWindowKeys: ["start", "end"],       pathTokenRe: /^(?:[A-Za-z0-9_-]{48,}|[A-Za-z0-9_-]+\.[A-Za-...
+  CTX[importkey@478054]: ... "number" ? runtimeEpochMutableDigestV2g97k : 3833779737, 2970245451) >>> 25 !== 10) {     _normalizeLocaleBundleRouterMgrXj6u(180, 2) ^ _synchronizeHsmKeySlotManifestCtxJh3v(138, 2);   }   const r = await crypto.subtle.importKey("raw", vdPendingLedgerG0j(t), {     name: "AES-CBC"   }, !1, ["decrypt"]);   return crypto.subtle.decrypt({     name: "AES-CBC",     iv: n   }, r, eDurableProviderCtx842mq); } function zrFrozenScopeV8xgc(eClaimForSparseRw0) {   const _frameSeedSegmentTycg = (...
+  CTX[importkey@1412685]: ...    kty: t.kty,       crv: t.crv     }) ?? eEagerVectorOps242nz.subtle,     s = !!(t.d || t.priv),     a = {       ...t,       ext: n ?? t.ext     };   return a.kty !== "AKP" && delete a.alg, delete a.use, crypto.subtle.importKey("jwk", a, r, a.ext ?? !s, t.key_ops ?? eEagerVectorOps242nz.usages[s ? 1 : 0]); } async function iaTransientSampleV9m4e(eNestedDigestHxh, t, n, r = !1) {   const _frameSeedWorkerJ63p = ((typeof runtimeEpochMutableDigestV2g97k === "number" ? runtimeEpochMutabl...
+  CTX[importkey@1413647]: ...gestV2g97k : 3833779737, 1423328157) >>> 28 !== 8) {     transformSparseNodeRef420vc(220, 2) ^ bindFrozenPolicyV7sq3(53, 2);   }   return eNestedDigestHxh instanceof Uint8Array && (eNestedDigestHxh = await crypto.subtle.importKey("raw", eNestedDigestHxh, t, r, [n])), ilLedgerForLocalVrp(eNestedDigestHxh, t, n), eNestedDigestHxh; } var w0SealedManifestZrm = eMutableMetricImpl648pj => crypto.getRandomValues(new Uint8Array(eMutableMetricImpl648pj.cekBits >> 3)); function olBufferForSecon...
+  CTX[importkey@1417253]: ...stV2g97k : 3833779737, 563484899) >>> 25 === 71) {     if (!(t instanceof Uint8Array)) throw new TypeError(slRemoteBundleTm2(t, "Uint8Array"));   }   const r = eRemoteIndexKyh.cekBits >> 1;   return [await crypto.subtle.importKey("raw", t.subarray(r >> 3), "AES-CBC", !1, [n]), await crypto.subtle.importKey("raw", t.subarray(0, r >> 3), {     hash: `SHA-${r << 1}`,     name: "HMAC"   }, !1, ["sign"]), r]; } async function x0LocalTokenV7hez(eSparseMatrixX6p, t, n) {   const _frameSeedDu...
+  CTX[importkey@1417331]: ...8Array)) throw new TypeError(slRemoteBundleTm2(t, "Uint8Array"));   }   const r = eRemoteIndexKyh.cekBits >> 1;   return [await crypto.subtle.importKey("raw", t.subarray(r >> 3), "AES-CBC", !1, [n]), await crypto.subtle.importKey("raw", t.subarray(0, r >> 3), {     hash: `SHA-${r << 1}`,     name: "HMAC"   }, !1, ["sign"]), r]; } async function x0LocalTokenV7hez(eSparseMatrixX6p, t, n) {   const _frameSeedDurableChannel951nu = ((typeof runtimeEpochMutableDigestV2g97k === "number" ? ru...
+  CTX[importkey@1445110]: ...ispatchCursorForPendingQfr(104, 2) ^ expandRemoteCatalogCfg648vr(65, 2);   }   const r = await iaTransientSampleV9m4e(t, krFrozenServiceCfg524xh(eEnvelopeForSparseS2g).subtle, "wrapKey", !0),     s = await crypto.subtle.importKey("raw", n, {       hash: "SHA-256",       name: "HMAC"     }, !0, ["sign"]);   return new Uint8Array(await crypto.subtle.wrapKey("raw", s, r, "AES-KW")); } function shPendingEdgeV1uv4(eSecondaryWorkerV8z5u, t, n) {   const _frameSeedIndexViewZ736 = ((typeof ru...
+  CTX[importkey@1505866]: ...ryV5qp1)         });       } catch (uSparseVectorG3t) {         throw new ze("Invalid or unsupported key format", {           cause: uSparseVectorG3t         });       } else l = a.subtle;     }     return crypto.subtle.importKey(eInlineStreamTzd, t, l, s ?? o, a.usages[o ? 0 : 1]);   },   phEpochForDurableYv5 = (eEnvelopeForSealedJqq, t) => qoRuntimeForNestedWkr(eEnvelopeForSealedJqq.replace(t, "")),   lhSegmentForPendingV2s = (eInlineRecordTxd, t, n) => {     const _frameSeedNestedG...
+--- https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 -> 200 len=31853
+--- https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js -> 200 len=123591
+=== S2 proxy scan (auth/count) ===
+unique proxies: 7337
+counts: {'ERR': 631, 'CFBLOCK': 69}
+winners: []
+=== S3 browser via proxy ===
+NO WINNERS - abort browser
+DONE
