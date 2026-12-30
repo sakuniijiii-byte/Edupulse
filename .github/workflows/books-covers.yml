@@ -1,0 +1,34 @@
+name: books-covers
+
+on:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/books-covers.yml
+      - scripts/download-book-covers.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install sharp
+        run: |
+          if [ ! -f package.json ]; then npm init -y >/dev/null; fi
+          npm i --no-save sharp
+      - name: Download + convert covers
+        run: node scripts/download-book-covers.mjs
+      - name: Commit covers
+        run: |
+          git config user.name 'arena-probe-bot'
+          git config user.email 'arena-probe-bot@users.noreply.github.com'
+          git add images/books
+          git commit -m 'Self-host EduVibe book covers (images/books) [skip ci]' || true
+          git push origin HEAD:arena/fed6a605-edupulse
