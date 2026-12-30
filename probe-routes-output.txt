@@ -1,62 +1,48 @@
-=== A: api.penpencil.co variants (direct) ===
-https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/details origin=https://pw.live -> 200 :: CFBLOCK keys=['success', 'data'] dataKeys=['isVPClubbingEnabled', 'enableCommunityWeb', '_id', 'createdBy', 'updatedBy', 'name', 'byName', 'description', 'batchCode', 'faqCat', 'batchCategoryId', 'batchCategoryIds', 'attachTestCat', 'testCats']
-https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/details origin=https://pw.eduvibe.cc.cd -> 200 :: CFBLOCK keys=['success', 'data'] dataKeys=['_id', 'appleInAppPurchase', 'attachTestCat', 'batchCategoryId', 'batchCategoryIds', 'batchCategoryType', 'batchCode', 'batchName', 'batchPdf', 'batchPdfUrl', 'byName', 'class', 'classEndDate', 'cohortId']
-https://api.penpencil.co/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 origin=https://pw.live -> 404 :: JSON-OTHER keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom']
-   body: {"statusCode":null,"_metadata":null,"errors":null,"message":"Not Found","success":false,"error":{"message":"Not Found","status":404},"errorFrom":"MONGOOSE_UPGRADE_ERROR"}
-https://api.penpencil.co/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 origin=https://pw.eduvibe.cc.cd -> 403 :: JSON-OTHER keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom']
-   body: {"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","status":
-https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects origin=https://pw.live -> 401 :: JSON-OTHER keys=['success', 'error', 'message', 'code']
-   body: {"success":false,"error":{"code":"AUTH_1003","message":"Unauthorised Access","status":401},"message":"Unauthorised Access","code":401}
-https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects origin=https://pw.eduvibe.cc.cd -> 401 :: JSON-OTHER keys=['code', 'message', 'success', 'error']
-   body: {"code":401,"message":"Unauthorised Access","success":false,"error":{"code":"AUTH_1003","message":"Unauthorised Access","status":401}}
-https://api.penpencil.co/count origin=https://pw.live -> 404 :: JSON-OTHER keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom']
-   body: {"statusCode":null,"_metadata":null,"errors":null,"message":"Not Found","success":false,"error":{"message":"Not Found","status":404},"errorFrom":"MONGOOSE_UPGRADE_ERROR"}
-https://api.penpencil.co/count origin=https://pw.eduvibe.cc.cd -> 403 :: JSON-OTHER keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom']
-   body: {"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","status":
-=== B: baseline + CORS proxies GET /count ===
-direct api.penpencil.cc.cd/count -> 403 :: REACHED(origin JSON)
-direct auth.penpencil.cc.cd/count -> 403 :: CFBLOCK nonjson len=5218 head='<!DOCTYPE html>\n<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->\n<!--[if IE 7]>    <html class'
-GET /count via codetabs -> 521 :: CFBLOCK keys=['type', 'title', 'status', 'detail', 'instance', 'error_code', 'error_name', 'error_category', 'ray_id', 'timestamp', 'zone', 'cloudflare_error']
-GET /count via corsproxy.io -> 401 :: JSON-OTHER keys=['error']
-GET /count via allorigins -> 522 :: CFBLOCK keys=['type', 'title', 'status', 'detail', 'instance', 'error_code', 'error_name', 'error_category', 'ray_id', 'timestamp', 'zone', 'cloudflare_error']
-GET /count via cors.lol -> 401 :: JSON-OTHER keys=['error', 'message']
-=== B2: CORS proxies POST bypass ===
-  bypass via codetabs -> 521 :: CFBLOCK keys=['type', 'title', 'status', 'detail', 'instance', 'error_code', 'error_name', 'error_category', 'ray_id', 'timestamp', 'zone', 'cloudflare_error']
-    body: {"type":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/","title":"Error 521: Web server is down","status":521,"detail":"Cloudflare attempted to connect to the
-  bypass via corsproxy.io -> 401 :: JSON-OTHER keys=['error']
-    body: {"error":"A valid API key is required. Get one at https://console.corsproxy.io/"}
-  bypass via cors.lol -> 401 :: JSON-OTHER keys=['error', 'message']
-    body: {"error":"api_key_required","message":"API key is required. Register and activate a Pro plan at https://cors.lol/register to get an API key."} 
-=== C: public HTTP proxy rotation ===
-list TheSpeedX -> 200 lines=2244
+=== A: save batch details from .co (metadata) ===
+batch details -> 200 len=36406
+  name: Yakeen NEET 2.0 2026 code: YAK255231814
+=== B: bypass guesses on api.penpencil.co ===
+POST /bypass -> 403 :: keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom'] body='{"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduv'
+POST /v3/bypass -> 404 :: keys=['code', 'success', 'message', 'error'] body='{"code":404,"success":false,"message":"Not Found","error":{"message":"Not Found","status":404}}'
+POST /auth/bypass -> 403 :: keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom'] body='{"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduv'
+POST /v3/oauth/bypass -> 404 :: keys=['message', 'success', 'code', 'error'] body='{"message":"Not Found","success":false,"code":404,"error":{"message":"Not Found","status":404}}'
+=== C: proxy scan against AUTH host /count ===
 list monosans -> 200 lines=1389
 list proxifly -> 200 lines=5698
+list speedx -> 200 lines=2244
 unique proxies: 7420
-WINNER proxy http://157.20.35.40:9090 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://195.5.168.195:8080 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://102.0.44.32:8080 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://38.58.116.17:3125 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://187.108.238.122:8080 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://45.198.10.27:8282 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://200.59.191.146:999 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://210.4.73.190:8585 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-WINNER proxy http://36.50.92.164:8080 -> 403 :: REACHED(origin JSON) head='{"error":"Request signature missing or invalid."}'
-proxy test counts: {'OTHER': 231, 'REACHED(origin JSON)': 9} winners: ['http://157.20.35.40:9090', 'http://195.5.168.195:8080', 'http://102.0.44.32:8080', 'http://38.58.116.17:3125', 'http://187.108.238.122:8080', 'http://45.198.10.27:8282', 'http://200.59.191.146:999', 'http://210.4.73.190:8585', 'http://36.50.92.164:8080']
-Trying chain via proxy http://157.20.35.40:9090
-  bypass via proxy -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
-    body: URLError(TimeoutError('timed out'))
-Trying chain via proxy http://195.5.168.195:8080
-  bypass via proxy -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
-    body: URLError(TimeoutError('timed out'))
-Trying chain via proxy http://102.0.44.32:8080
-  bypass via proxy -> -1 :: OTHER nonjson len=63 head="URLError(ConnectionResetError(104, 'Connection reset by peer'))"
-    body: URLError(ConnectionResetError(104, 'Connection reset by peer'))
-Trying chain via proxy http://38.58.116.17:3125
-  bypass via proxy -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
-    body: URLError(TimeoutError('timed out'))
-=== D: crt.sh penpencil.cc.cd subdomains ===
-crt.sh -> 200 len 311
-  host: penpencil.cc.cd
-=== E: CORS proxies POST bypass (retry, allorigins GET bypass not possible) counts ===
-reached transports so far: [('corsproxy.io', None), ('cors.lol', None)]
+testing 700 proxies against auth/count ...
+WINNER(auth) http://103.60.136.41:8080 -> 200 :: JSON-OTHER 6.0s
+WINNER(auth) http://103.153.250.1:83 -> 200 :: JSON-OTHER 6.0s
+WINNER(auth) http://157.20.229.225:8080 -> 200 :: JSON-OTHER 3.1s
+auth proxy counts: {'OTHER': 612, 'CFBLOCK': 84, 'JSON-OTHER': 3, 'ERR': 1}
+winners: ['http://157.20.229.225:8080', 'http://103.153.250.1:83', 'http://103.60.136.41:8080']
+=== D: bypass attempts via winning proxies ===
+proxy http://157.20.229.225:8080 (3.1s)
+  bypass -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
+  token field /Auth Token len=375
+  token field /Auth Refresh Token len=64
+  TOKEN OK via proxy http://157.20.229.225:8080
+CHAIN via proxy http://157.20.229.225:8080
+  subjects(.cc.cd) -> 403 :: keys=['error']
+  subjects(.co pw) -> 403 :: nonjson len=919 head='<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META'
+   body: {"error":"Request signature missing or invalid."}
+   body2: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size="1px"> Request blocked. We can't connect to the server for t
+proxy http://103.153.250.1:83 (6.0s)
+  bypass -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
+proxy http://103.60.136.41:8080 (6.0s)
+  bypass -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
+  token field /Auth Token len=375
+  token field /Auth Refresh Token len=64
+  TOKEN OK via proxy http://103.60.136.41:8080
+CHAIN via proxy http://103.60.136.41:8080
+  subjects(.cc.cd) -> -1 :: nonjson len=35 head="URLError(TimeoutError('timed out'))"
+  subjects(.co pw) -> 403 :: nonjson len=919 head='<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META'
+   body: URLError(TimeoutError('timed out'))
+   body2: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size="1px"> Request blocked. We can't connect to the server for t
+=== E: s2nli infinite-practice.vercel.app recon ===
+/practice.js -> 402 len=78
+/app.js -> 402 len=78
+/data.json -> 402 len=78
+/batches.json -> 402 len=78
 DONE
