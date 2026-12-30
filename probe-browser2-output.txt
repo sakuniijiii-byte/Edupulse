@@ -1,8 +1,24 @@
-=== proxy scan rounds ===
-unique proxies: 7337
-round 0 counts={'ERR': 617, 'CFBLOCK': 83} winners=[]
-round 1 counts={'ERR': 595, 'CFBLOCK': 105} winners=[]
-round 2 counts={'ERR': 634, 'CFBLOCK': 66} winners=[]
-round 3 counts={'ERR': 649, 'CFBLOCK': 51} winners=[]
-NO WINNERS after rounds
+=== fabricated-token browser: capture signed request samples ===
+goto homepage
+PEN GET /count sig={}
+home poll0 ls=[] text="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n5k+ students already l"
+[homepage] buttons/links: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?', 'Get OTP']
+PEN POST /bypass sig={}
+  fulfill fabricated bypass/refresh
+clicked by role /guest/
+PEN GET /me sig={}
+post-guest poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3
+[post-guest] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Enroll Batch']
+goto infinite: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+inf poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll1 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll2 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll3 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll4 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll5 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll6 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+inf poll7 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
+[infinite] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Open Downloads', 'Try Again', 'Go Home', '✕', 'Not now', 'Install', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
+page text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode | Something went wrong |  | The application encountered an unexpected issue while rendering this page. |  | Loading css chunk 429 failed. | (error: undefined) | Open Downloads | Try Again | Go Home | ✕ | Physics Wallah |  | Add to Home Screen for quick access |  | Not now | Install | Join us on Telegram |  | Batch updates, class notes & direct support — free, no login required. |  | PW Notifications | @EduVibe_PW | Join | Discussion Group | @EduVibe_PW_Group | Join | Direct Contact | Message us on Telegram | Message | eduvibe.cc.cd ↗ | Maybe later
+penpencil requests: {'penpencil': 3, 'subjects': 0}
 DONE
