@@ -2,9 +2,10 @@
 
 - Exported at: 2026-12-30T10:12:08.727Z
 - Books in export: 200
-- Questions converted (bank entries after dedupe): 80246
-- Bank files written: 103
-- New chapters created: 21
+- Questions converted (bank entries after dedupe): 78138
+- Bank files written: 82
+- New chapters created: 0
+- Deleted after import (user request): 21 chapters / 2108 questions
 
 ## Skipped reasons (question level)
 
@@ -63,27 +64,7 @@
 
 ## New chapters
 
-- Biology | How Do Organisms Reproduce?
-- Biology | Life Processes
-- Biology | Natural Resources
-- Biology | Sustainable Management of Natural
-- Chemistry | Acids, Bases and Salts
-- Chemistry | Carbon and its Compounds
-- Chemistry | Chemical Reactions and Equations
-- Chemistry | Chemistry in Everyday Life
-- Chemistry | Environmental Chemistry
-- Chemistry | General Principles and Processes of Isolation of Metals
-- Chemistry | Heating Effects
-- Chemistry | Hydrogen
-- Chemistry | Is Matter Around us Pure?
-- Chemistry | Matter in Our Surroundings
-- Chemistry | Metals and Non-metals
-- Chemistry | Nuclear Chemistry
-- Chemistry | Polymers
-- Chemistry | S-block Elements
-- Chemistry | States of Matter
-- Chemistry | Surface Chemistry
-- Chemistry | The Solid State
+- None (deleted at user request; see above)
 
 ## Banks
 

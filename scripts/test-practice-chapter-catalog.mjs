@@ -19,7 +19,7 @@ assert.equal(catalog.chapterCounts['Physics|Rotational Motion'], 1870);
 assert.equal(catalog.chapterCounts['Physics|Dual Nature of Radiation and Matter'], 1507);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Solids'], 722);
 assert.equal(catalog.chapterCounts['Physics|Mechanical Properties of Fluids'], 1117);
-assert.equal(Object.keys(catalog.chapterCounts).length, 108);
+assert.equal(Object.keys(catalog.chapterCounts).length, 87);
 assert.equal(catalog.chapterCounts['Biology|Transport in Plants'], 219);
 assert.equal(catalog.chapterCounts['Biology|Mineral Nutrition'], 167);
 assert.equal(catalog.chapterCounts['Biology|Photosynthesis in Plants'], 1389);
@@ -118,10 +118,10 @@ for (const name of ['index.html', 'Js/core.js']) {
     assert.equal(vm.runInContext('qBank("Chemistry", "Hydrocarbons")', context), 1827);
     assert.equal(vm.runInContext('qBank("Chemistry", "Biomolecules")', context), 1432);
     assert.equal(vm.runInContext('qBank("Chemistry", "Principles Related to Practical Chemistry")', context), 1008);
-    assert.equal(downloads, useCatalog ? 0 : 37, `${name}: ${useCatalog ? 'catalog must avoid bank downloads' : 'old catalog fallback must load real banks'}`);
+    assert.equal(downloads, useCatalog ? 0 : 20, `${name}: ${useCatalog ? 'catalog must avoid bank downloads' : 'old catalog fallback must load real banks'}`);
     assert.equal(renders, 1, `${name}: render once, after all counts are available`);
     await vm.runInContext('refreshQuestionCounts("Chemistry")', context);
-    assert.equal(downloads, useCatalog ? 0 : 37, `${name}: already-scanned chapter list must not rescan`);
+    assert.equal(downloads, useCatalog ? 0 : 20, `${name}: already-scanned chapter list must not rescan`);
   }
 }
-console.log('PASS 108 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
+console.log('PASS 87 chapter counts including Physics Gravitation 133, Atoms 42, Nuclei 82, Motion in a Plane 198, Motion in a Straight Line 140, Work/Energy 105 and Biology Ecology 293 split across three topics (25 held); instant list without bank downloads, fallback preserved in both app copies');
