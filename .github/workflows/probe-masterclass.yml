@@ -1,0 +1,117 @@
+name: Probe Masterclass NK Sharma site
+
+# One-off discovery probe: fetches masterclassdrnksharmamedzenith.netlify.app
+# from a GH runner, maps its pages/scripts/data files, and greps for the
+# question-data endpoints. Triggered by a commit message containing
+# [probe-masterclass] on any branch.
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/probe-masterclass.yml
+    branches:
+      - "**"
+
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[probe-masterclass]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe site structure
+        run: |
+          set -u
+          BASE="https://masterclassdrnksharmamedzenith.netlify.app"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          OUT=probe-mc-out
+          mkdir -p "$OUT/site"
+          : > "$OUT/probe.log"
+          log(){ echo "$@" | tee -a "$OUT/probe.log"; }
+          san(){ echo "$1" | sed 's|https\?://||; s|/|__|g; s|[^A-Za-z0-9_.-]|_|g'; }
+
+          log "== homepage (follow redirects) =="
+          final=$(curl -sL -A "$UA" --max-time 30 "$BASE/" -o "$OUT/site/00-home.html" -w "%{url_effective} %{http_code} %{size_download}")
+          log "home: $final"
+
+          for page in student-login.html index.html home.html login.html dashboard.html student-dashboard.html tests.html test.html; do
+            code=$(curl -sL -A "$UA" --max-time 20 "$BASE/$page" -o "$OUT/site/page-$page" -w "%{http_code} %{size_download}" || echo ERR)
+            sz=$(stat -c%s "$OUT/site/page-$page" 2>/dev/null || echo 0)
+            log "page $page -> $code (saved $sz bytes)"
+            # drop SPA-fallback dupes later by size hash
+            md5sum "$OUT/site/page-$page" 2>/dev/null | tee -a "$OUT/page-md5.txt"
+          done
+
+          log "== links/srcs from home + login =="
+          grep -rhoE '(href|src)="[^"]+"' "$OUT/site/00-home.html" "$OUT/site/page-student-login.html" 2>/dev/null | sed -E 's/(href|src)="//; s/"$//' | sort -u | tee "$OUT/links1.txt"
+
+          log "== fetch linked assets (html/js/json/css, same-origin) =="
+          grep -E '^(/|\./|https://masterclass)' "$OUT/links1.txt" 2>/dev/null | while read -r p; do
+            case "$p" in https://*) url="$p";; /*) url="$BASE$p";; ./*) url="$BASE/${p#./}";; *) continue;; esac
+            case "$url" in *.png|*.jpg|*.jpeg|*.svg|*.ico|*.woff*|*.mp4) continue;; esac
+            fn=$(san "$url")
+            code=$(curl -sL -A "$UA" --max-time 40 "$url" -o "$OUT/site/$fn" -w "%{http_code} %{size_download}" || echo ERR)
+            log "asset $url -> $code"
+          done
+
+          log "== second-level links from fetched html =="
+          grep -rhoE '(href|src)="[^"]+"' "$OUT/site" --include='*.html' 2>/dev/null | sed -E 's/(href|src)="//; s/"$//; s/\?.*$//' | sort -u > "$OUT/links2-all.txt"
+          grep -E '^[A-Za-z0-9_./-]+\.(html|js|json)$|^/' "$OUT/links2-all.txt" | sort -u | tee "$OUT/links2.txt" | head -60
+
+          log "== fetch second-level html/js/json not yet fetched =="
+          while read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in http*) url="$p";; /*) url="$BASE$p";; *) url="$BASE/$p";; esac
+            fn=$(san "$url")
+            [ -f "$OUT/site/$fn" ] && continue
+            case "$url" in *.png|*.jpg|*.jpeg|*.svg|*.ico) continue;; esac
+            code=$(curl -sL -A "$UA" --max-time 40 "$url" -o "$OUT/site/$fn" -w "%{http_code} %{size_download}" || echo ERR)
+            log "asset2 $url -> $code"
+          done < "$OUT/links2.txt"
+
+          log "== file inventory =="
+          ls -la "$OUT/site" | tee "$OUT/inventory.txt"
+
+          log "== fetch( call contexts =="
+          grep -rhoE '.{0,40}fetch\(.{0,120}' "$OUT/site" 2>/dev/null | sort -u | tee "$OUT/fetch-calls.txt" | head -60
+
+          log "== .json string refs =="
+          grep -rhoE '"[^"]*\.json[^"]*"|'\''[^'\'']*\.json[^'\'']*'\''' "$OUT/site" 2>/dev/null | sort -u | tee "$OUT/json-refs.txt" | head -40
+
+          log "== firebase / auth / storage markers =="
+          grep -rhoiE '(firebase|apiKey|authDomain|projectId|identitytoolkit|signIn|localStorage\.(get|set)Item\([^)]{0,60}\)|accessCode|access_code)' "$OUT/site" 2>/dev/null | sort | uniq -c | sort -rn | tee "$OUT/auth-markers.txt" | head -30
+
+          log "== 'question' density per file =="
+          grep -rcI 'question' "$OUT/site" 2>/dev/null | grep -v ':0$' | sort -t: -k2 -rn | head -20 | tee "$OUT/question-density.txt"
+
+          log "== guessed data endpoints =="
+          for p in data/questions.json questions.json data/tests.json tests.json data/mcqs.json mcqs.json data/index.json data.json api/questions api/tests api/catalog api/health data/bio.json biology.json data/biology.json; do
+            code=$(curl -sL -A "$UA" --max-time 20 -o "$OUT/probe-body.tmp" -w "%{http_code}" "$BASE/$p" || echo ERR)
+            sz=$(stat -c%s "$OUT/probe-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) /$p"
+            if [ "$code" = "200" ] && [ "$sz" -gt 50 ]; then
+              head -c 250 "$OUT/probe-body.tmp"; echo
+              cp "$OUT/probe-body.tmp" "$OUT/site/guess-$(san "$p")"
+            fi
+            rm -f "$OUT/probe-body.tmp"
+          done
+          log "== done =="
+      - name: Upload probe output artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-mc-out
+          path: probe-mc-out
+          if-no-files-found: warn
+      - name: Commit probe output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-mc-out
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "Masterclass probe output [probe-masterclass]"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
