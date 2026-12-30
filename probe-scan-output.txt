@@ -3,33 +3,30 @@
   proxyscrape/free-proxy-list -> -1 +0
   proxmint/free-proxy-list -> 200 +527
   proxmint/free-proxy-list -> 200 +160
-  litportnet/free-proxy-list -> 200 +1146
-  stormsia/proxy-list -> 200 +268
-  Thordata/awesome-free-proxy-list -> 200 +162
-  monosans/proxy-list -> 200 +738
-  proxifly/free-proxy-list -> 200 +4279
-  TheSpeedX/PROXY-List -> 200 +966
-total unique pool: 8246
-http: 7978 socks5: 268
+  litportnet/free-proxy-list -> 200 +1067
+  stormsia/proxy-list -> 200 +249
+  Thordata/awesome-free-proxy-list -> 200 +161
+  monosans/proxy-list -> 200 +750
+  proxifly/free-proxy-list -> 200 +4323
+  TheSpeedX/PROXY-List -> 200 +970
+total unique pool: 8207
+http: 7958 socks5: 249
 === Phase 2: auth /count scan (cap 4000, 8s) ===
-auth winners: 11 in 225.0s :: ['http://202.62.67.89:53281', 'http://111.125.242.34:80', 'http://121.241.64.115:8080', 'http://103.177.235.207:84', 'http://103.51.21.138:83', 'http://43.249.227.186:84', 'http://45.112.52.26:8080', 'http://202.160.174.83:8080', 'http://122.252.225.148:8080', 'http://203.192.217.6:8080', 'http://161.248.176.17:8080']
+auth winners: 7 in 141.2s :: ['http://183.82.122.219:8080', 'http://121.241.64.115:8080', 'http://103.130.106.169:84', 'http://103.135.189.6:84', 'http://103.169.154.4:82', 'http://161.248.176.17:8080', 'http://202.160.174.83:8080']
 === Phase 3: mint bypass + test API subjects egress ===
-  bypass FAIL http://161.248.176.17:8080
-  API http://121.241.64.115:8080 -> 403 REACHED 10.84s b'{"error":"Request signature missing or invalid."}'
-  API http://202.160.174.83:8080 -> 403 REACHED 3.25s b'{"error":"Request signature missing or invalid."}'
-  bypass FAIL http://202.62.67.89:53281
-  bypass FAIL http://111.125.242.34:80
-  bypass FAIL http://103.177.235.207:84
-  bypass FAIL http://103.51.21.138:83
-  API http://43.249.227.186:84 -> -1 OTHER 10.01s b"URLError(TimeoutError('timed out'))"
-  bypass FAIL http://45.112.52.26:8080
-  bypass FAIL http://122.252.225.148:8080
-  bypass FAIL http://203.192.217.6:8080
-VERIFIED API PROXIES: ['http://202.160.174.83:8080', 'http://121.241.64.115:8080']
-=== Phase 4: Chromium with context-level proxy (zero skew) ===
---- launching browser via proxy http://202.160.174.83:8080 ---
-  browser proxy http://202.160.174.83:8080 error: TimeoutError('Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to "https://pw.eduvibe.cc.cd/", waiting until "load"\n')
---- launching browser via proxy http://121.241.64.115:8080 ---
-  browser proxy http://121.241.64.115:8080 error: TimeoutError('Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to "https://pw.eduvibe.cc.cd/", waiting until "load"\n')
-final saved: {'n': 0, 'ok': 0} sigs: 0
+  API http://161.248.176.17:8080 -> -1 OTHER 10.01s b"URLError(TimeoutError('timed out'))"
+  API http://121.241.64.115:8080 -> 403 REACHED 10.14s b'{"error":"Request signature missing or invalid."}'
+  API http://202.160.174.83:8080 -> 403 REACHED 2.23s b'{"error":"Request signature missing or invalid."}'
+  API http://183.82.122.219:8080 -> 403 REACHED 1.15s b'{"error":"Request signature missing or invalid."}'
+  API http://103.130.106.169:84 -> 403 REACHED 13.33s b'{"error":"Request signature missing or invalid."}'
+  bypass FAIL http://103.135.189.6:84
+  bypass FAIL http://103.169.154.4:82
+VERIFIED API PROXIES: ['http://183.82.122.219:8080', 'http://202.160.174.83:8080', 'http://121.241.64.115:8080', 'http://103.130.106.169:84']
+=== Phase 4: Chromium direct, in-process forward via verified API proxy ===
+OUTER EXCEPTION: ModuleNotFoundError("No module named 'playwright_stealth'")
+Traceback (most recent call last):
+  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe24.py", line 272, in <module>
+    from playwright_stealth import Stealth
+ModuleNotFoundError: No module named 'playwright_stealth'
+final counts: {'penpencil': 0, 'subjects': 0, 'chapters': 0, 'start': 0, 'submitq': 0, 'submit': 0, 'solution': 0} saved: {'n': 0, 'ok': 0} sigs: 0
 DONE
