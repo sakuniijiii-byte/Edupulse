@@ -68,6 +68,16 @@ page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text().
 page.on('response', resp => {
   try {
     const u = resp.url();
+    if (/penpencil|auth\./.test(u) && /count|bypass|guest|session|login|otp/i.test(u)) {
+      const h = resp.headers();
+      summary.penpencilResponses = summary.penpencilResponses || [];
+      summary.penpencilResponses.push({ url: u.slice(0, 200), status: resp.status(), acao: h['access-control-allow-origin'] || null, server: h['server'] || null, cfRay: h['cf-ray'] || null });
+    }
+  } catch { /* ignore */ }
+});
+page.on('response', resp => {
+  try {
+    const u = resp.url();
     if (/eduvibe/.test(u) && !/fonts\.|google-analytics|googletagmanager/.test(u)) {
       allCalls.push({ url: u.slice(0, 300), status: resp.status(), method: resp.request().method() });
     }
@@ -171,48 +181,76 @@ summary.loginGateSeen = isLoginGate;
 log('login gate visible:', isLoginGate);
 
 if (isLoginGate) {
-  // The site's own public guest flow: click its "Guest Access" button if it is
-  // a real button on the page. Nothing else is attempted.
-  let clicked = false;
-  try {
+  // The site's own public guest flow: click its "Guest Access" button (and
+  // retry once after a reload, in case the first attempt races hydration).
+  // Nothing else is attempted.
+  const gateText = () => page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
+  const waitForGuest = async (ms) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+      const txt = await gateText();
+      if (!/please enter your mobile number|sign in to access all batches/i.test(txt)) return true;
+      if (!page.url().includes('infinite-practice')) return true;
+      await sleep(2000);
+    }
+    return false;
+  };
+  const clickGuest = async () => {
     const guestBtn = page.locator('button', { hasText: /guest access/i }).first();
     if (await guestBtn.count()) {
-      summary.instantAccessFound = true;
       log('clicking site-provided guest access button');
       await Promise.race([guestBtn.click({ timeout: 8000 }), sleep(8000)]);
-      clicked = true;
+      return true;
+    }
+    const guest = page.getByText(/instant access/i).first();
+    if (await guest.count()) {
+      log('no guest button; trying "instant access" element');
+      await Promise.race([guest.click({ timeout: 8000 }), sleep(8000)]);
+      return true;
+    }
+    return false;
+  };
+
+  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+  await sleep(3000);
+  let clicked = false;
+  let guestOk = false;
+  try {
+    clicked = await clickGuest();
+    summary.instantAccessFound = clicked;
+    if (clicked) {
       summary.instantAccessClicked = true;
-      await sleep(10000);
-    } else {
-      const guest = page.getByText(/instant access/i).first();
-      if (await guest.count()) {
-        summary.instantAccessFound = true;
-        log('no guest button; trying "instant access" element');
-        await Promise.race([guest.click({ timeout: 8000 }), sleep(8000)]);
-        clicked = true;
-        summary.instantAccessClicked = true;
-        await sleep(10000);
-      } else {
-        summary.instantAccessFound = false;
-        log('no guest/instant-access element found');
-      }
+      guestOk = await waitForGuest(18000);
+    }
+    if (!guestOk && clicked) {
+      log('guest attempt 1 did not clear the gate — reloading and retrying once');
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => log('reload error:', e.message));
+      await sleep(6000);
+      clicked = await clickGuest();
+      guestOk = await waitForGuest(18000);
     }
   } catch (e) { log('guest-access click failed:', e.message); }
-  log('after guest access, url =', page.url());
-  let text2 = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
-  const stillGate = /please enter your mobile number|sign in to access all batches|welcome to pw/i.test(text2);
-  if (!stillGate && !page.url().includes('infinite-practice')) {
-    // Guest session established but the app navigated elsewhere — go back to the batch page.
+
+  // Did a session appear at all? (cookie NAMES only — never values)
+  try {
+    summary.cookieNames = (await context.cookies()).map(c => c.name + '@' + c.domain);
+  } catch { /* ignore */ }
+  try {
+    summary.localStorageKeys = await page.evaluate(() => Object.keys(localStorage || {}));
+  } catch { /* ignore */ }
+
+  log('guest session established:', guestOk, '| url =', page.url());
+  let text = '';
+  if (guestOk && !page.url().includes('infinite-practice')) {
     log('guest session established, returning to the practice URL');
     await page.goto(URL_TO_LOAD, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => log('goto error:', e.message));
     await sleep(8000);
-    text2 = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
   }
   text = await snapshot('02-after-guest-access');
   summary.textSnippet = text.slice(0, 3000);
   await grabInteractive();
   log('text length:', text.length, '| first 400 chars:', JSON.stringify(text.slice(0, 400)));
-  if (/please enter your mobile number|sign in to access all batches/i.test(text)) {
+  if (!guestOk || /please enter your mobile number|sign in to access all batches/i.test(text)) {
     log('STILL gated after guest access (mobile-number sign-in required). Stopping — no further attempts.');
     summary.result = 'GATED';
     writeSummary();
@@ -221,6 +259,7 @@ if (isLoginGate) {
     await browser.close();
     process.exit(2);
   }
+  summary.guestOk = true;
 }
 
 // Let practice content load; scroll to trigger lazy sections.
