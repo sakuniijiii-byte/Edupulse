@@ -1,0 +1,32 @@
+name: Probe auth penpencil bypass
+
+on:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/probe-authpen.yml
+      - scripts/ev-probe8.py
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auth penpencil bypass then practice extract
+        run: |
+          python3 scripts/ev-probe8.py > /tmp/probe-out.txt 2>&1 || true
+          cat /tmp/probe-out.txt
+      - name: Commit output and captures
+        if: always()
+        run: |
+          cp /tmp/probe-out.txt probe-authpen-output.txt || echo "no output" > probe-authpen-output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-authpen-output.txt
+          if [ -d eduvibe-capture ]; then git add eduvibe-capture; fi
+          git commit -m "auth penpencil probe output [bot]" || echo "nothing to commit"
+          git push
