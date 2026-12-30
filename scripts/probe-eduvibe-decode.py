@@ -57,12 +57,40 @@ if not q_code or not b_code:
     print("FAILED to extract decoder")
     raise SystemExit(0)
 
+# rotation IIFE right after q() definition: (function(l,d){...while...})(q,NUM);
+qi = txt.find("function q(")
+q_end = qi + len(q_code)
+print("context before q:", txt[max(0, qi - 400):qi].replace("\n", " ")[-400:])
+rot_code = ""
+j = txt.find("(function", q_end, q_end + 6000)
+if j >= 0:
+    # balanced-paren scan from j
+    depth = 0; i = j; in_s = None; esc = False
+    while i < len(txt):
+        ch = txt[i]
+        if in_s:
+            if esc: esc = False
+            elif ch == "\\": esc = True
+            elif ch == in_s: in_s = None
+        else:
+            if ch in ("'", '"', "`"): in_s = ch
+            elif ch == "(": depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    i += 1; break
+        i += 1
+    rot_code = txt[j:i] + ";"
+    print("rotation code head:", rot_code[:400].replace("\n", " "))
+else:
+    print("no rotation IIFE found after q; context after q:", txt[q_end:q_end + 600].replace("\n", " "))
+
 pairs = {}
 for m in re.finditer(r'D\("((?:[^"\\]|\\.)*)",\s*(-?\d+)\)', txt):
     pairs[(m.group(1), int(m.group(2)))] = True
-# also B(...) direct calls if any
-for m in re.finditer(r'B\("((?:[^"\\]|\\.)*)",\s*(-?\d+)\)', txt):
-    pairs[("B:" + m.group(1), int(m.group(2)))] = True
+# B(num, "key") direct calls -> equivalent D(key, num+210)
+for m in re.finditer(r'B\(\s*(-?\d+)\s*,\s*"((?:[^"\\]|\\.)*)"\)', txt):
+    pairs[(m.group(2), int(m.group(1)) + 210)] = True
 pair_list = [{"k": k, "n": n} for (k, n) in sorted(pairs)]
 print("direct D pairs:", len(pair_list))
 
@@ -73,6 +101,7 @@ login_calls += [("Mf3M", 782), ("uLhz", 663), ("%zW@", 1079)]
 
 node_script = """
 const fs = require("fs");
+%s
 %s
 %s
 function D(l, d) { return B(d - 210, l); }
@@ -86,7 +115,7 @@ console.log("=== LOGIN CALLS DECODED ===");
 for (const [k, n] of login) { try { console.log(k, n, "=>", JSON.stringify(D(k, n))); } catch (e) { console.log(k, n, "ERR", e.message); } }
 fs.writeFileSync("/tmp/decoded.json", JSON.stringify(out, null, 1));
 console.log("decoded total:", Object.keys(out).length);
-""" % (q_code, b_code, json.dumps(login_calls))
+""" % (q_code, rot_code, b_code, json.dumps(login_calls))
 
 with open("/tmp/pairs.json", "w") as f:
     json.dump(pair_list, f)
@@ -120,4 +149,13 @@ for v in sorted(vals.keys()):
             print("... truncated at 500")
             break
 print("unique decoded strings:", len(vals))
+print("\n=== ALL PRINTABLE DECODED STRINGS ===")
+n_all = 0
+for v in sorted(vals.keys()):
+    if len(v) >= 3 and all(32 <= ord(c) < 127 for c in v):
+        print(repr(v))
+        n_all += 1
+        if n_all >= 700:
+            print("... truncated")
+            break
 print("DONE")
