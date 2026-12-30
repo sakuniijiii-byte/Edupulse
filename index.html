@@ -40499,16 +40499,3 @@ W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { i
 
 </body>
 </html>
-= 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
-      if (!hit) throw new Error('blank 3D frame');
-    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
-  }
-}
-
-W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
-})();
-</script>
-
-
-</body>
-</html>

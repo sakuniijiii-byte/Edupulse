@@ -190,6 +190,16 @@ def main():
   _b=json.loads((R/'data'/_f).read_text()); _ch=f"{_b['subject']}|{_b['chapter']}"
   historical['files'].remove(_f); historical['chapterCounts'][_ch]-=_pyq_delta[_ch]
   if historical['chapterCounts'][_ch]==0:del historical['chapterCounts'][_ch]
+ # NK Sharma Masterclass banks (all 32 chapters), HC Verma banks and two
+ # legacy Biology ex1 banks postdate the frozen snapshot too: remove them
+ # and subtract their net chapter-count contributions (recon minus frozen).
+ _post_delta={ 'Biology|Animal Kingdom': 159, 'Biology|Biodiversity and Conservation': 96, 'Biology|Biological Classification': 157, 'Biology|Biomolecules': 120, 'Biology|Biotechnology and its Applications': 66, 'Biology|Biotechnology: Principles and Processes': 95, 'Biology|Body Fluids and Circulation': 155, 'Biology|Breathing and Exchange of Gases': 114, 'Biology|Cell Cycle and Cell Division': 105, 'Biology|Cell: The Unit of Life': 115, 'Biology|Chemical Coordination and Integration': 123, 'Biology|Diversity in the Living World': 41, 'Biology|Ecosystem': 76, 'Biology|Evolution': 124, 'Biology|Excretory Products and their Elimination': 131, 'Biology|Human Health and Disease': 155, 'Biology|Human Reproduction': 121, 'Biology|Locomotion and Movement': 113, 'Biology|Microbes in Human Welfare': 78, 'Biology|Molecular Basis of Inheritance': 227, 'Biology|Morphology and Anatomy of Flowering Plants': 211, 'Biology|Neural Control and Coordination': 72, 'Biology|Organisms and Populations': 101, 'Biology|Photosynthesis in Plants': 132, 'Biology|Plant Growth and Development': 93, 'Biology|Plant Kingdom': 130, 'Biology|Principles of Inheritance and Variation': 96, 'Biology|Reproductive Health': 84, 'Biology|Respiration in Plants': 101, 'Biology|Sexual Reproduction in Flowering Plants': 149, 'Biology|Structural Organisation in Animals': 192, 'Physics|Alternating Current': 57, 'Physics|Atoms': 85, 'Physics|Current Electricity': 189, 'Physics|Dual Nature of Radiation and Matter': 190, 'Physics|Electric Charges and Fields': 157, 'Physics|Electromagnetic Induction': 141, 'Physics|Electromagnetic Waves': 32, 'Physics|Electrostatic Potential and Capacitance': 97, 'Physics|Kinetic Theory of Gases': 109, 'Physics|Magnetism and Matter': 93, 'Physics|Moving Charges and Magnetism': 170, 'Physics|Nuclei': 100, 'Physics|Relativity': 52, 'Physics|Semiconductor Electronics': 69, 'Physics|Thermal Properties of Matter': 201, 'Physics|Thermodynamics': 128 }
+ _post_files=[x for x in historical['files'] if x.endswith('-nksharma.json') or '-hc-verma-' in x or x in ('biology-biological-classification-ex1.json','biology-plant-kingdom-ex1.json')]
+ assert len(_post_files)==97
+ for _f in _post_files: historical['files'].remove(_f)
+ for _ch,_d in _post_delta.items():
+  historical['chapterCounts'][_ch]-=_d
+  if historical['chapterCounts'][_ch]==0:del historical['chapterCounts'][_ch]
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']

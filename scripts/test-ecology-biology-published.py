@@ -23,7 +23,16 @@ def main(base=None):
     # additionally includes source-reviewed Dr. Ali Organisms and Ecosystem
     # cards. Their own guards pin the cards and numbered, unscored holds.
     ali_additions={'Organisms and Populations':136,'Ecosystem':166,'Biodiversity and Conservation':71}
-    assert all(catalog['chapterCounts']['Biology|'+ch]==count+ali_additions.get(ch,0)
+    # NK Sharma Masterclass banks also join these live routes (their own
+    # import report pins the cards); assert their exact sizes here.
+    nk_additions={}
+    for ch,f in [('Organisms and Populations','biology-organisms-and-populations-nksharma.json'),
+                 ('Ecosystem','biology-ecosystem-nksharma.json'),
+                 ('Biodiversity and Conservation','biology-biodiversity-and-conservation-nksharma.json')]:
+        bank=json.loads((data/f).read_text()); assert bank['chapter']==ch
+        nk_additions[ch]=len(bank['questions'])
+    assert nk_additions=={'Organisms and Populations':101,'Ecosystem':76,'Biodiversity and Conservation':96}
+    assert all(catalog['chapterCounts']['Biology|'+ch]==count+ali_additions.get(ch,0)+nk_additions.get(ch,0)
                for ch,count in CHAPTERS.items())
     assert manifest['source_sha256']==review['source_sha256']==routing['source_sha256']
     assert manifest['source_pdf']==review['source_pdf']==routing['source_pdf']
