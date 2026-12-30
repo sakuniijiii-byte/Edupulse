@@ -76,10 +76,16 @@ desktop Chrome only. On Android, use the userscript route instead:
    with Google, tap the red **⬇ Export Pikachu questions** button
    (bottom-right). Progress shows on the button; downloads
    `pikachu-export.json`.
-5. **EduVibe:** open <https://books.eduvibe.cc.cd/> in Firefox and just
-   browse (change a filter / open a book / open the reader) — the amber
-   **⬇ Save capture (N)** button (bottom-right) counts recorded API calls.
-   When done, tap it to download `eduvibe-capture.json`.
+5. **EduVibe:** open <https://books.eduvibe.cc.cd/> in Firefox and tap the
+   purple **⬇ Export FULL catalog + details** button (bottom-right). It
+   walks every class×exam list page and fetches each book's detail
+   in-browser (server-side fetches are Cloudflare-blocked; only a real
+   browser session passes). Keep the tab open ~2 minutes while the button
+   shows progress, then it downloads `eduvibe-full-capture.json`.
+   In the same session, also manually open **one** book (e.g. *Botany Med
+   Easy*) and its reader once — the recorder captures those real calls too;
+   tap the amber **⬇ Save capture (N)** afterwards and upload both files
+   if both were downloaded.
 
 (The script source is [`books-capture.user.js`](./books-capture.user.js);
 v2 progress bookmarklet: [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt).)

@@ -99,12 +99,62 @@
     const MAX = 2000000;
     const saveBtn = btn('⬇ Save capture (0)', '#b45309');
     const recBtn = btn('● REC', '#15803d');
-    mount.els.push(recBtn, saveBtn);
+    const crawlBtn = btn('⬇ Export FULL catalog + details', '#7c3aed');
+    mount.els.push(recBtn, saveBtn, crawlBtn);
     recBtn.onclick = () => alert('Recording every API response now. Browse (change a filter / open a book / open the reader), then tap Save capture.');
     saveBtn.onclick = () => {
       R.stoppedAt = new Date().toISOString();
       dl('eduvibe-capture.json', R);
       saveBtn.textContent = '✓ Downloaded (' + R.calls.length + ' calls)';
+    };
+    // One-tap full walk: every cohort list page (deduped), then a detail
+    // fetch per book (+ chapter/reader guesses for the first 15). All
+    // responses are recorded by the fetch wrapper above, so a single
+    // download (eduvibe-full-capture.json) contains everything.
+    crawlBtn.onclick = async () => {
+      const api = 'https://api-books.eduvibe.cc.cd';
+      const get = async (u) => {
+        try { await window.fetch(u); } catch (e) { /* wrapper records outcomes */ }
+        const last = R.calls[R.calls.length - 1];
+        if (last && last.url === u && last.body) {
+          try { return JSON.parse(last.body); } catch (e) { return null; }
+        }
+        return null;
+      };
+      crawlBtn.textContent = 'Catalog: starting…';
+      const seen = new Set();
+      const ids = [];
+      const combos = [];
+      for (const c of ['9', '10', '11', '12', '12+'])
+        for (const e of ['IIT-JEE', 'NEET', 'SCHOOL_PREPARATION', 'UPSC']) combos.push([c, e]);
+      for (const [c, e] of combos) {
+        let page = 1, totalPages = 1;
+        while (page <= totalPages) {
+          const u = api + '/books?classes=' + encodeURIComponent(c) + '&exams=' + encodeURIComponent(e) + '&page=' + page + '&limit=50';
+          const j = await get(u);
+          if (!j || !Array.isArray(j.data)) break;
+          if (j.paginate && j.paginate.totalPages) totalPages = j.paginate.totalPages;
+          for (const b of j.data)
+            if (b._id && !seen.has(b._id)) { seen.add(b._id); ids.push(b._id); }
+          crawlBtn.textContent = 'Catalog ' + c + '/' + e + ' p' + page + ' · ' + ids.length + ' books so far';
+          page++;
+          await sleep(120);
+        }
+      }
+      let i = 0;
+      for (const id of ids) {
+        i++;
+        await get(api + '/books/' + id);
+        if (i <= 15) {
+          await get(api + '/books/' + id + '/chapters');
+          await get(api + '/books/' + id + '/reader');
+        }
+        crawlBtn.textContent = 'Details ' + i + '/' + ids.length + ' · keep this tab open';
+        await sleep(100);
+      }
+      R.stoppedAt = new Date().toISOString();
+      dl('eduvibe-full-capture.json', R);
+      crawlBtn.textContent = '✓ Downloaded eduvibe-full-capture.json';
     };
     const note = () => { saveBtn.textContent = '⬇ Save capture (' + R.calls.length + ')'; };
 
