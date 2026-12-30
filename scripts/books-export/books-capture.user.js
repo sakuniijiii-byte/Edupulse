@@ -100,7 +100,8 @@
     const saveBtn = btn('⬇ Save capture (0)', '#b45309');
     const recBtn = btn('● REC', '#15803d');
     const crawlBtn = btn('⬇ Export FULL catalog + details', '#7c3aed');
-    mount.els.push(recBtn, saveBtn, crawlBtn);
+    const detailsBtn = btn('⬇ Fetch ALL chapter lists', '#0f766e');
+    mount.els.push(recBtn, saveBtn, crawlBtn, detailsBtn);
     recBtn.onclick = () => alert('Recording every API response now. Browse (change a filter / open a book / open the reader), then tap Save capture.');
     saveBtn.onclick = () => {
       R.stoppedAt = new Date().toISOString();
@@ -156,6 +157,75 @@
       dl('eduvibe-full-capture.json', R);
       crawlBtn.textContent = '✓ Downloaded eduvibe-full-capture.json';
     };
+    // Fetch /books/details for every book (chapter lists). Captured app
+    // traffic shows no query string, i.e. bookId travels in a POST body.
+    // Probe a few request shapes on the first book, then reuse the one
+    // that returns chapterDetails for all remaining books.
+    detailsBtn.onclick = async () => {
+      const api = 'https://api-books.eduvibe.cc.cd';
+      const lastJson = (u) => {
+        const last = R.calls[R.calls.length - 1];
+        if (last && last.url === u && last.body) {
+          try { return JSON.parse(last.body); } catch (e) { return null; }
+        }
+        return null;
+      };
+      const call = async (url, opts) => {
+        try { await window.fetch(url, opts); } catch (e) { /* wrapper records outcomes */ }
+        return lastJson(url);
+      };
+      detailsBtn.textContent = 'Chapter lists: collecting book ids…';
+      const ids = [];
+      const seen = new Set();
+      const combos = [];
+      for (const c of ['9', '10', '11', '12', '12+'])
+        for (const e of ['IIT-JEE', 'NEET', 'SCHOOL_PREPARATION', 'UPSC']) combos.push([c, e]);
+      for (const [c, e] of combos) {
+        let page = 1, totalPages = 1;
+        while (page <= totalPages) {
+          const u = api + '/books?classes=' + encodeURIComponent(c) + '&exams=' + encodeURIComponent(e) + '&page=' + page + '&limit=50';
+          const j = await call(u);
+          if (!j || !Array.isArray(j.data)) break;
+          if (j.paginate && j.paginate.totalPages) totalPages = j.paginate.totalPages;
+          for (const b of j.data)
+            if (b._id && !seen.has(b._id)) { seen.add(b._id); ids.push(b._id); }
+          page++;
+          await sleep(100);
+        }
+      }
+      if (!ids.length) { detailsBtn.textContent = '⚠ No books found - reload the page and retry'; return; }
+      detailsBtn.textContent = 'Chapter lists: ' + ids.length + ' books, probing format…';
+      const jsonPost = (obj) => ({ method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+      const variants = [
+        id => [api + '/books/details', jsonPost({ bookId: id })],
+        id => [api + '/books/details', jsonPost({ id })],
+        id => [api + '/books/details?bookId=' + encodeURIComponent(id), { credentials: 'include' }],
+      ];
+      let working = null;
+      for (const v of variants) {
+        const [u, o] = v(ids[0]);
+        const j = await call(u, o);
+        if (j && j.data && Array.isArray(j.data.chapterDetails)) { working = v; break; }
+        await sleep(150);
+      }
+      if (!working) {
+        detailsBtn.textContent = '⚠ Format not recognized - saving what was recorded';
+        R.stoppedAt = new Date().toISOString();
+        dl('eduvibe-details-capture.json', R);
+        return;
+      }
+      let i = 1; // first book fetched by the probe
+      for (let k = 1; k < ids.length; k++) {
+        const [u, o] = working(ids[k]);
+        await call(u, o);
+        i++;
+        detailsBtn.textContent = 'Chapter lists ' + i + '/' + ids.length + ' · keep tab open';
+        await sleep(110);
+      }
+      R.stoppedAt = new Date().toISOString();
+      dl('eduvibe-details-capture.json', R);
+      detailsBtn.textContent = '✓ Downloaded eduvibe-details-capture.json';
+    };
     const note = () => { saveBtn.textContent = '⬇ Save capture (' + R.calls.length + ')'; };
 
     const of = window.fetch.bind(window);
@@ -180,13 +250,16 @@
     };
 
     const xo = XMLHttpRequest.prototype.open, xs = XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; return xo.apply(this, arguments); };
-    XMLHttpRequest.prototype.send = function () {
+    XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; this.__m = m; return xo.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function (body) {
+      this.__body = body ? String(body).slice(0, 2000) : null;
       this.addEventListener('load', () => {
         try {
           R.calls.push({
             via: 'xhr',
             url: String(this.__u),
+            method: this.__m || 'GET',
+            reqBody: this.__body,
             status: this.status,
             contentType: this.getResponseHeader('content-type'),
             body: typeof this.responseText === 'string' ? this.responseText.slice(0, MAX) : null,

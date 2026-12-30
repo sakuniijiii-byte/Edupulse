@@ -86,6 +86,11 @@ desktop Chrome only. On Android, use the userscript route instead:
    Easy*) and its reader once — the recorder captures those real calls too;
    tap the amber **⬇ Save capture (N)** afterwards and upload both files
    if both were downloaded.
+6. **Chapter lists (run once):** tap the teal **⬇ Fetch ALL chapter
+   lists** button — it re-collects the book ids, auto-detects the working
+   `/books/details` request format on the first book, then fetches every
+   book's chapter list (~2–3 min, keep the tab open) and downloads
+   `eduvibe-details-capture.json`. Upload that file too.
 
 (The script source is [`books-capture.user.js`](./books-capture.user.js);
 v2 progress bookmarklet: [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt).)
