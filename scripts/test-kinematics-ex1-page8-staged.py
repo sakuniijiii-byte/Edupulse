@@ -22,7 +22,7 @@ def main():
  assert a['chapter_assignments']==CHAPTERS and a['held_source_questions']==HELD
  assert a['figures']==[] and a['bank_files']==FILES and a['all_scientific_answers_independently_verified']
  assert sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS]
- assert old['chapterCounts']['Physics|Motion in a Plane']==279 and old['chapterCounts']['Physics|Motion in a Straight Line']==140
+ assert old['chapterCounts']['Physics|Motion in a Plane']==1471 and old['chapterCounts']['Physics|Motion in a Straight Line']==1134
  assert len(old['files'])==233 and len(idx['files'])==235
  assert [idx['chapterCounts']['Physics|'+ch] for ch in FILES]==[100,66]
  assert [(v['width'],v['height'],v['rendered'],v['decodedFigures']) for v in b['viewports']]==[(1280,900,11,0),(390,844,11,0)]

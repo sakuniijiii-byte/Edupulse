@@ -57,5 +57,5 @@ assert holds==set(range(1,196))-{q['no'] for q in qs} and len(holds)==57
 key_render=R/'source-pdfs/dr-ali-review/volume-2-review-247-253/pdf-page-0252.jpg'
 if key_render.exists():assert sha(key_render.read_bytes())==key_hash
 index=json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology: Principles and Processes']==462
+assert index['files'].count(name)==1 and index['chapterCounts']['Biology|Biotechnology: Principles and Processes']==1373
 print('PASS Dr. Ali Biotechnology Principles Q1–Q195: 138 source/key-reviewed cards, 57 numbered holds; complete chapter numbering')

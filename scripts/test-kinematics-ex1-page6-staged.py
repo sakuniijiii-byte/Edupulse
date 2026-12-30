@@ -20,9 +20,9 @@ def main():
  assert a['chapter_assignments']=={'Motion in a Straight Line':NUMBERS} and a['held_source_questions']==HELD
  assert a['figures']==[] and a['bank_files']==[FILE] and a['all_scientific_answers_independently_verified']
  assert sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS]
- assert old['chapterCounts']['Physics|Motion in a Plane']==279 and old['chapterCounts']['Physics|Motion in a Straight Line']==140
+ assert old['chapterCounts']['Physics|Motion in a Plane']==1471 and old['chapterCounts']['Physics|Motion in a Straight Line']==1134
  assert len(old['files'])==231 and len(idx['files'])==232
- assert idx['chapterCounts']['Physics|Motion in a Plane']==279 and idx['chapterCounts']['Physics|Motion in a Straight Line']==140
+ assert idx['chapterCounts']['Physics|Motion in a Plane']==1471 and idx['chapterCounts']['Physics|Motion in a Straight Line']==1134
  assert FILE not in old['files'] and not (D/FILE).exists() and FILE in idx['files']
  assert b['status'].startswith('UNPUBLISHED') and b['errors']==[]
  assert [(v['width'],v['height'],v['rendered'],v['decodedFigures']) for v in b['viewports']]==[(1280,900,13,0),(390,844,13,0)]

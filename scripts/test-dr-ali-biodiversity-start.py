@@ -51,7 +51,7 @@ for page, digest in a['source_page_render_sha256'].items():
 keyrender = R / 'source-pdfs/dr-ali-review/volume-2-review-331-345/pdf-page-0331.jpg'
 if keyrender.exists(): assert sha(keyrender.read_bytes()) == a['printed_key_render_sha256']
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Biodiversity and Conservation'] == 256
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Biodiversity and Conservation'] == 899
 b = json.loads((R / 'review-data/biology-biodiversity-dr-ali-v2-q26-40.json').read_text())
 assert b['status'] == a['status'] and b['chapter'] == a['chapter'] and b['bank_file'] == name
 assert b['source_pdf'] == source and b['source_sha256'] == a['source_sha256']

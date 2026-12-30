@@ -25,7 +25,7 @@ def verify(staged=False,origin=None):
  assert a['figures']==[] and a['all_scientific_answers_independently_verified']
  assert sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS] and not a['production_verified']
  if staged:
-  assert idx['chapterCounts']['Physics|Motion in a Plane']==279 and idx['chapterCounts']['Physics|Motion in a Straight Line']==140
+  assert idx['chapterCounts']['Physics|Motion in a Plane']==1471 and idx['chapterCounts']['Physics|Motion in a Straight Line']==1134
  else:
   assert idx['chapterCounts']['Physics|Motion in a Plane']>=97 and idx['chapterCounts']['Physics|Motion in a Straight Line']>=24
  assert FILE in idx['files']
@@ -56,7 +56,7 @@ def verify(staged=False,origin=None):
   assert [(v['width'],v['height'],v['rendered'],v['decodedFigures']) for v in b['viewports']]==[(1280,900,12,0),(390,844,12,0)]
   old=json.loads((D/'practice-bank-index.json').read_text())
   assert len(old['files'])==228 and FILE not in old['files']
-  assert old['chapterCounts']['Physics|Motion in a Straight Line']==140
+  assert old['chapterCounts']['Physics|Motion in a Straight Line']==1134
  else:
   m=json.loads((D/'pdf-kinematics-ex1-page4-chapter-manifest.json').read_text())
   assert a['local_published'] and m['source_pdf']==PDF and m['source_sha256']==PDF_SHA

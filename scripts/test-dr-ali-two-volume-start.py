@@ -22,7 +22,7 @@ SOURCE = {
         'manifest': 'f9babb402c19113f32352ae2d86fdf4b6992fc37',
         'page': 98, 'keypage': 120, 'keys': 'cbdacdaabdd',
         'published': [1, 2, 3, 4, 5, 7, 9, 10, 11], 'held': [6, 8],
-        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 876,
+        'id_prefix': 'mfp-dr-ali-v1', 'total_chapter_count': 2189,
         'total_published': 207, 'second_audit': 'biology-morphology-dr-ali-v1-q12-24.json',
         'second_keys': 'baccccddbadba', 'second_published': list(range(12,25)), 'second_held': [],
         'third_audit': 'biology-morphology-dr-ali-v1-q25-37.json',
@@ -116,7 +116,7 @@ SOURCE = {
 
 def main():
     catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
-    assert len(catalog['chapterCounts']) == 87
+    assert len(catalog['chapterCounts']) == 108
     for name in ('index.html', 'Js/core.js'):
         app = (ROOT / name).read_text()
         assert "'Chemical Coordination and Integration','Reproduction in Organisms','Sexual Reproduction in Flowering Plants'" in app

@@ -27,7 +27,7 @@ def main(base=None):
     index=json.loads((DATA/'practice-bank-index.json').read_text())
     fixture=runpy.run_path(str(ROOT/'scripts/test-practical-chemistry-source-keys.py'))['PRINTED']
     assert report['source_sha256']==intake['class_12_sha256']==SHA
-    assert report['total_questions']==intake['published']==192 and index['chapterCounts'][report['chapter']]==347
+    assert report['total_questions']==intake['published']==192 and index['chapterCounts'][report['chapter']]==1008
     assert intake['independently_source_reviewed']==192 and intake['unreviewed']==0
     assert report['section_counts']=={'physical':47,'inorganic':90,'organic':55}
     assert report['unique_figures']==35 and report['stem_panel_assignments']==17

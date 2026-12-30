@@ -100,7 +100,7 @@ if key_render.exists():
     assert sha(key_render.read_bytes()) == key_sha
 catalog = json.loads((ROOT / 'data/practice-bank-index.json').read_text())
 assert catalog['files'].count(name) == 1
-assert catalog['chapterCounts']['Biology|Reproductive Health'] == 238
+assert catalog['chapterCounts']['Biology|Reproductive Health'] == 972
 report = (ROOT / 'DR-ALI-TWO-VOLUME-PRACTICE-STATUS.md').read_text()
 assert 'Chapter 4 Reproductive Health Q1–Q90: 63' in report
 print('PASS Dr. Ali Reproductive Health Q1–Q90: 63 source-reviewed cards, 27 numbered holds; held cells excluded')

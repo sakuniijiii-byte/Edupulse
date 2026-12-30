@@ -32,7 +32,15 @@ def main(base=None):
         bank=json.loads((data/f).read_text()); assert bank['chapter']==ch
         nk_additions[ch]=len(bank['questions'])
     assert nk_additions=={'Organisms and Populations':101,'Ecosystem':76,'Biodiversity and Conservation':96}
-    assert all(catalog['chapterCounts']['Biology|'+ch]==count+ali_additions.get(ch,0)+nk_additions.get(ch,0)
+    # Pikachu Books (PW) banks join the same live routes.
+    pk_additions={}
+    for ch,f in [('Organisms and Populations','biology-organisms-and-populations-pikachu.json'),
+                 ('Ecosystem','biology-ecosystem-pikachu.json'),
+                 ('Biodiversity and Conservation','biology-biodiversity-and-conservation-pikachu.json')]:
+        bank=json.loads((data/f).read_text()); assert bank['chapter']==ch
+        pk_additions[ch]=len(bank['questions'])
+    assert pk_additions=={'Organisms and Populations':620,'Ecosystem':541,'Biodiversity and Conservation':643}
+    assert all(catalog['chapterCounts']['Biology|'+ch]==count+ali_additions.get(ch,0)+nk_additions.get(ch,0)+pk_additions.get(ch,0)
                for ch,count in CHAPTERS.items())
     assert manifest['source_sha256']==review['source_sha256']==routing['source_sha256']
     assert manifest['source_pdf']==review['source_pdf']==routing['source_pdf']
