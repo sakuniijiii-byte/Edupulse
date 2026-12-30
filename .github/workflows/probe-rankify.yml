@@ -50,11 +50,24 @@ jobs:
             curl -sL -A "$UA" --max-time 60 "$BASE$p" -o "$OUT/asset-$i-$(basename "$p")" -w "asset $p http=%{http_code} size=%{size_download}\n" | tee -a "$OUT/probe.log"
           done < "$OUT/asset-paths.txt"
 
-          log "== /api/ strings in bundles =="
-          grep -rhoE '/api/[A-Za-z0-9_/${}.-]+' "$OUT"/asset-* 2>/dev/null | sort -u | tee "$OUT/api-routes.txt" | head -100
+          log "== explicit bundle fetch (index uses ?v=24 query strings) =="
+          mkdir -p "$OUT/bundles"
+          for p in "/assets/app.js?v=24" "/assets/ui.js?v=24" "/assets/legal.js?v=24" "/assets/styles.css?v=24" "/assets/app.js" "/config.js"; do
+            fn=$(echo "$p" | tr '/?=.' '____')
+            curl -sL -A "$UA" --max-time 60 "$BASE$p" -o "$OUT/bundles/$fn" -w "bundle $p http=%{http_code} size=%{size_download}\n" | tee -a "$OUT/probe.log"
+          done
 
-          log "== template-literal fetch calls =="
-          grep -rhoE "(fetch\(|api\(|\`)[^\"'\`]{0,80}/api/[^\"'\`]{0,80}" "$OUT"/asset-* 2>/dev/null | sort -u | tee "$OUT/fetch-calls.txt" | head -60
+          log "== /api/ strings in bundles =="
+          grep -rhoE '/api/[A-Za-z0-9_/${}.-]+' "$OUT"/asset-* "$OUT"/bundles/* 2>/dev/null | sort -u | tee "$OUT/api-routes.txt" | head -100
+          grep -rhoE 'api/[A-Za-z0-9_/-]+' "$OUT"/bundles/* 2>/dev/null | sort -u | tee "$OUT/api-routes2.txt" | head -100
+
+          log "== fetch( call contexts =="
+          grep -rhoE '.{0,30}fetch\(.{0,110}' "$OUT"/bundles/* 2>/dev/null | sort -u | tee "$OUT/fetch-calls.txt" | head -80
+
+          log "== firestore / netlify-function access patterns =="
+          grep -rhoE '(collection|doc)\([^)]{0,80}\)' "$OUT"/bundles/* 2>/dev/null | sort -u | tee "$OUT/firestore-calls.txt" | head -60
+          grep -rhoE '\.netlify/functions/[A-Za-z0-9_/-]+' "$OUT"/bundles/* 2>/dev/null | sort -u | tee "$OUT/functions.txt" | head -40
+          grep -rhoiE '(firestore|getDoc|getDocs|onSnapshot)[A-Za-z]*' "$OUT"/bundles/* 2>/dev/null | sort | uniq -c | tee "$OUT/firestore-words.txt" | head -20
 
           FREE="74644803fea7d0f2996c71e4"      # Allen Achiever Minor Test-01 (free)
           FREE_VER="bba9cef66fdea009e7de77df"  # its catalog version hash
