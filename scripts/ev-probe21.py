@@ -40,7 +40,9 @@ def http_call(proxy, method, url, headers=None, body=None, timeout=20):
 
 
 def classify(b):
-    if "Request signature" in b:
+    if isinstance(b, str):
+        b = b.encode("utf-8", "ignore")
+    if b"Request signature" in b:
         return "REACHED"
     if b.strip().startswith(b"{"):
         return "JSON-OTHER"
