@@ -4,8 +4,16 @@ index http=200 size=2432
 catalog http=200 size=23076
 == fetch JS/CSS assets from index ==
 asset /config.js http=200 size=500
+== explicit bundle fetch (index uses ?v=24 query strings) ==
+bundle /assets/app.js?v=24 http=200 size=72656
+bundle /assets/ui.js?v=24 http=200 size=14324
+bundle /assets/legal.js?v=24 http=200 size=2149
+bundle /assets/styles.css?v=24 http=200 size=73396
+bundle /assets/app.js http=200 size=72656
+bundle /config.js http=200 size=500
 == /api/ strings in bundles ==
-== template-literal fetch calls ==
+== fetch( call contexts ==
+== firestore / netlify-function access patterns ==
 == candidate paper endpoints for free test 74644803fea7d0f2996c71e4 ==
 [404] (21 bytes) https://rankify-academy.netlify.app/api/test/74644803fea7d0f2996c71e4
 [404] (21 bytes) https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4

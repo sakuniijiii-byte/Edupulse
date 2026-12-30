@@ -1,0 +1,651 @@
+import { h, btn, guard, toast, rich, figs, connect, svg, modal, typeset, loadMath, prefetch, imgUrls, cleanOpts } from './ui.js?v=24';
+import { LEGAL } from './legal.js?v=24';
+
+const app = document.getElementById('app');
+const KINDS = { chapter: 'Chapter-wise', minor: 'Unit / Minor', part: 'Part syllabus', major: 'Full / Major', subject: 'Subject-wise', other: 'Other' };
+let fb, cat, user = null, me = null, exam = null, authReady = false, meFresh = false; // meFresh: the account was confirmed with the server this visit
+const money = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const day = (ms) => new Date(ms).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const mins = (s) => `${Math.floor(s / 60)}m ${s % 60}s`;
+const S = () => cat.settings;
+const sInst = (id) => S().institutes.find((i) => i.id === id) || { id, name: String(id), logo: '' };
+const seriesOf = (id) => cat.series.find((s) => s.id === id);
+const ownsSeries = (s) => !!(me && s && (me.user.active || (me.user.ent || []).some((e) => e.until > Date.now() && ((e.series || []).includes(s.id) || (e.insts || []).includes(s.inst)))));
+const unlocked = (t) => t.free || ownsSeries(seriesOf(t.seriesId));
+const livePlans = () => (S().plans || []).filter((p) => p.active && Date.parse(p.validTill + 'T23:59:59+05:30') > Date.now()).sort((a, b) => (a.order || 0) - (b.order || 0));
+const planCovers = (p, s) => p.all || (p.insts || []).includes(s.inst) || (p.series || []).includes(s.id);
+const plansFor = (s) => livePlans().filter((p) => planCovers(p, s)).sort((a, b) => a.price - b.price);
+const ptype = (p) => (p.all ? 'all' : p.insts.length === 1 && !p.series.length ? 'inst' : !p.insts.length && p.series.length === 1 ? 'series' : 'combo');
+const planScope = (p) => { const ss = cat.series.filter((s) => planCovers(p, s)), ids = new Set(ss.map((s) => s.id)); return [ss.length, cat.tests.filter((t) => ids.has(t.seriesId)).length]; };
+const planOwned = (p) => !!me && (me.user.active || (!p.all && (me.user.ent || []).some((e) => e.plan === p.id && e.until > Date.now())));
+const pct = (n, d) => (d ? Math.round((100 * n) / d) : 0);
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const theme = { get: () => { try { return localStorage.getItem('rk-theme'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('rk-theme', v); } catch {} document.documentElement.dataset.theme = v; } };
+if (theme.get()) document.documentElement.dataset.theme = theme.get();
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+const go = (hash) => { if (location.hash === hash) render(); else location.hash = hash; };
+
+const ICONS = { moon: ['M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'], sun: ['circle:12,12,4', 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'], home: ['M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], series: ['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'], pricing: ['M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z', 'M7.5 7.5h.01'],
+  dash: ['M5 21V10M12 21V3M19 21v-7'], search: ['M21 21l-4.3-4.3', 'circle:11,11,7'], bolt: ['M13 2 4 14h7l-1 8 9-12h-7z'], reset: ['M3 12a9 9 0 1 0 3-6.7L3 8', 'M3 3v5h5'], check: ['M20 6 9 17l-5-5'], back: ['M15 18l-6-6 6-6'], rupee: ['M6 4h12M6 9h12M9 4c6 0 6 9 0 9H6l8 7'] };
+function icon(name, size = 20) {
+  return svg('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+    ICONS[name].map((d) => (d.startsWith('circle:') ? svg('circle', { cx: d.slice(7).split(',')[0], cy: d.slice(7).split(',')[1], r: d.slice(7).split(',')[2] }) : svg('path', { d }))));
+}
+const back = (href, label) => h('a.back', { href }, icon('back', 18), label);
+function footer() {
+  const short = { terms: 'Terms', privacy: 'Privacy', refund: 'Refunds', contact: 'Contact' };
+  const links = [['Test series', '#/series'], ['Pricing', '#/pricing'], ['Dashboard', '#/dashboard'], ...Object.entries(LEGAL).map(([k, l]) => [short[k] || l[0], '#/' + k])];
+  return h('footer', {}, h('div.wrap.fbar', {},
+    h('div.fbrand', {}, h('a.brand', { href: '#/' }, h('img', { src: '/logo.png', alt: '' }), 'Rankify'), h('p.muted', {}, 'NEET mock tests, institute by institute.')),
+    h('nav.flinks', { 'aria-label': 'Footer' }, links.map(([l, href]) => h('a', { href }, l)), S().support && h('span', {}, S().support)),
+    h('p.muted.copy', {}, '© ' + new Date().getFullYear() + ' Rankify')));
+}
+async function openAccount() {
+  const v = await modal({ title: 'Your account', body: h('div.cand.acctbox', {}, h('span.avatar', {}, (user?.displayName || user?.email || 'R').trim()[0].toUpperCase()), h('div', {}, h('b', {}, user?.displayName || 'Student'), h('span.muted', {}, user?.email || ''))),
+    actions: [{ label: 'Dashboard', value: 'dash', cls: 'ghost' }, { label: 'Sign out', value: 'out', cls: 'ghost dng' }] });
+  if (v === 'dash') go('#/dashboard'); if (v === 'out') { busyOn('Signing you out', 'See you soon.'); try { await fb.logout(); } finally { busyOff(); } }
+}
+function page(active, ...kids) {
+  app.className = '';
+  const tabs = [['home', 'Home', '#/', 'home'], ['series', 'Test series', '#/series', 'series'], ['pricing', 'Pricing', '#/pricing', 'pricing'], ['dash', 'Dashboard', '#/dashboard', 'dash']];
+  const initial = (user?.displayName || user?.email || 'R').trim()[0].toUpperCase();
+  app.replaceChildren(
+    h('header.float', {}, h('div.pill-bar', {}, h('a.brand', { href: '#/' }, h('img', { src: '/logo.png', alt: '' }), 'Rankify'),
+      h('nav', { 'aria-label': 'Main' }, tabs.map(([k, l, href]) => h('a' + (k === active ? '.on' : ''), { href }, l))),
+      h('div.pill-r', {}, h('button.themebtn', { type: 'button', 'aria-label': 'Switch light or dark theme', onclick: (e) => { theme.set(isDark() ? 'light' : 'dark'); e.currentTarget.replaceChildren(icon(isDark() ? 'sun' : 'moon', 17)); } }, icon(isDark() ? 'sun' : 'moon', 17)), h('button.srch', { type: 'button', 'aria-label': 'Search', onclick: openSearch }, icon('search', 17), h('span', {}, 'Search'), h('kbd', {}, '/')),
+        user ? [h('button.avatar.acct', { type: 'button', 'aria-label': 'Account', title: 'Account', onclick: openAccount }, initial), btn('Sign out', () => fb.logout(), 'ghost sm outbtn')] : btn('Sign in', () => fb.login(), 'sm')))),
+    h('main', {}, S().announcement && h('div.notice', {}, S().announcement), kids), ...(active === 'home' ? [footer()] : []),
+    h('nav.dock', { 'aria-label': 'Main' }, tabs.map(([k, l, href, ic]) => h('a' + (k === active ? '.on' : ''), { href }, icon(ic, 20), l))));
+}
+const refreshMe = async () => { me = user ? await fb.api('me') : null; saveUser(); };
+// saved copy of the catalogue and the account, so the app opens instantly and refreshes in the background
+const cache = { get(k) { try { return JSON.parse(localStorage.getItem('rk:' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('rk:' + k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem('rk:' + k); } catch {} } };
+const saveUser = () => { if (user && me) cache.set('u', { u: { uid: user.uid, displayName: user.displayName || null, name: user.name || null, email: user.email || null, photoURL: user.photoURL || null }, me }); else cache.del('u'); };
+addEventListener('pagehide', saveUser); let saveT; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(saveUser, 400); };
+const noWrap = (n) => n.querySelectorAll?.('.q td,.q th,.ot td,.ot th,.rt td,.rt th').forEach((c) => { if (c.dataset.nw) return; c.dataset.nw = 1; if (c.textContent.replace(/\s+/g, '').length <= 7) c.style.whiteSpace = 'nowrap'; });
+new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && noWrap(n)))).observe(document.getElementById('app'), { childList: true, subtree: true });
+
+// ---------- browse ----------
+function resumeCards() {
+  return (me?.drafts || []).filter((d) => cat.tests.some((t) => t.id === d.testId)).sort((x, y) => (y.savedAt || 0) - (x.savedAt || 0)).slice(0, 1).map((d) => h('div.resume', {},
+    h('div', {}, h('span.tag', {}, 'Continue where you left off'), h('h3', {}, d.title), h('p.muted', {}, `${Object.keys(d.answers).length} answered · ${mins(d.used)} used`)),
+    btn('Resume', () => goResume(d.testId))));
+}
+const bestOf = (id) => { const a = (me?.attempts || []).filter((x) => x.testId === id); return a.length ? a.reduce((m, x) => (x.score > m.score ? x : m)) : null; };
+const pctOf = (a) => (a.max ? Math.max(0, Math.round((100 * a.score) / a.max)) : 0);
+
+// ---- search ----
+function openSearch() {
+  if (document.getElementById('search') || !cat) return;
+  const input = h('input', { type: 'search', placeholder: 'Search institutes, series and papers', autocomplete: 'off', 'aria-label': 'Search' }), list = h('div.results');
+  const iname = (id) => S().institutes.find((i) => i.id === id)?.name || '';
+  const index = [...S().institutes.map((i) => ({ g: 'Institutes', t: i.name, sub: cat.series.filter((x) => x.inst === i.id).length + ' series', href: '#/institute/' + i.id, i })),
+    ...cat.series.map((x) => ({ g: 'Series', t: x.title, sub: iname(x.inst), href: '#/series/' + x.id })),
+    ...cat.tests.map((t) => ({ g: 'Papers', t: t.title, sub: (cat.series.find((x) => x.id === t.seriesId)?.title || '') + ' · ' + (KINDS[t.kind] || ''), href: '#/series/' + t.seriesId }))];
+  let shown = [], at = 0;
+  const box = h('div.overlay', { id: 'search', onclick: (e) => { if (e.target === box) close(); } }, h('div.panel', { role: 'dialog', 'aria-label': 'Search' }, input, list));
+  const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
+  const open = (x) => { close(); location.hash = x.href; };
+  function draw() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    shown = index.filter((x) => words.every((w) => (x.t + ' ' + x.sub).toLowerCase().includes(w)));
+    if (!words.length) shown = index.filter((x) => x.g === 'Institutes');
+    shown = ['Institutes', 'Series', 'Papers'].flatMap((g) => shown.filter((x) => x.g === g).slice(0, 6)); at = 0;
+    const kids = []; let last = '';
+    shown.forEach((x, n) => { if (x.g !== last) { kids.push(h('h4', {}, x.g)); last = x.g; }
+      kids.push(h('div.res' + (n === at ? '.on' : ''), { onclick: () => open(x), onmouseenter: () => { at = n; mark(); } }, x.i ? logo(x.i, 'sm') : null, h('div', {}, h('b', {}, x.t), h('small', {}, x.sub)))); });
+    list.replaceChildren(...(kids.length ? kids : [h('p.muted', { style: 'padding:16px' }, 'Nothing found.')]));
+  }
+  const mark = () => [...list.querySelectorAll('.res')].forEach((el, n) => el.classList.toggle('on', n === at));
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); at = Math.min(shown.length - 1, at + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); at = Math.max(0, at - 1); mark(); }
+    else if (e.key === 'Enter' && shown[at]) open(shown[at]);
+  }
+  input.oninput = draw; document.addEventListener('keydown', onKey); document.body.append(box); draw(); input.focus();
+}
+addEventListener('keydown', (e) => { if (e.key === '/' && !exam && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { e.preventDefault(); openSearch(); } });
+
+// ---- landing ----
+const SAMPLE = [['The SI unit of force is', ['Joule', 'Newton', 'Watt', 'Pascal'], 1], ['Which organelle is the main site of aerobic respiration?', ['Ribosome', 'Mitochondrion', 'Golgi body', 'Lysosome'], 1], ['Which of these is an alkali metal?', ['Calcium', 'Sodium', 'Iron', 'Chlorine'], 1]];
+function faq() {
+  const s = S(), items = [
+    ['Can I try a test for free?', 'Yes. Tests marked Free open with just a Google sign-in. No payment needed.'],
+    ['What if I leave a test halfway?', 'Your answers and timer are saved. Open the test again and press Resume, on any device.'],
+    ['How long does access last?', `Complete access is valid until ${day(s.validTill + 'T12:00:00')}.`],
+    ['How do I pay?', 'Payments are handled securely by Razorpay. Access unlocks right after payment.'],
+    ['Can I get a refund?', 'Please read the Refund Policy, linked under the plans on the Pricing page.'],
+    ['Who do I contact for help?', `Message ${s.support} on Telegram.`]];
+  return h('div.faq', {}, items.map(([q, a]) => h('details', {}, h('summary', {}, q), h('p', {}, a))));
+}
+function featCard(p, best) {
+  const [ns, nt] = planScope(p), owned = planOwned(p), off = p.mrp > p.price ? pct(p.mrp - p.price, p.mrp) : 0;
+  return h('div.fcard' + (best ? '.best' : ''), {}, h('div.fhd', {}, h('h3', {}, p.name), (p.badge || best) && h('span.flag', {}, p.badge || 'Best value')),
+    h('p.muted', {}, p.desc || ''),
+    h('div.price', {}, money(p.price), p.mrp > p.price && h('s', {}, money(p.mrp)), off > 0 && h('em', {}, off + '% off')),
+    h('p.fmeta', {}, nt ? (p.all ? 'Every series' : `${ns} series`) + ` · ${nt} ${nt === 1 ? 'test' : 'tests'}` : 'Papers coming soon', ' · Unlimited attempts · Full analysis'),
+    h('p.muted', {}, 'Valid till ' + day(p.validTill + 'T12:00:00')),
+    owned ? h('b.ok', {}, 'You have this ✓') : !nt ? h('span.btn.ghost.off', {}, 'Coming soon') : btn(user ? 'Buy for ' + money(p.price) : 'Sign in to buy', () => (user ? pay(p.id) : fb.login()), best ? '' : 'ghost'));
+}
+function planRow(p) {
+  const [ns, nt] = planScope(p), owned = planOwned(p), inst = ptype(p) === 'inst' ? sInst(p.insts[0]) : null;
+  return h('div.prow', {}, inst ? logo(inst, 'sm') : h('div.logo.sm', {}, icon('series', 16)),
+    h('div.pmain', {}, h('b', {}, p.name), h('span.muted', {}, `${nt} ${nt === 1 ? 'test' : 'tests'}` + (ns > 1 ? ` · ${ns} series` : ''))),
+    h('div.pprice', {}, h('b', {}, money(p.price)), p.mrp > p.price && h('s', {}, money(p.mrp))),
+    owned ? h('b.ok', {}, 'Owned') : btn(user ? 'Buy' : 'Sign in', () => (user ? pay(p.id) : fb.login()), 'ghost sm'));
+}
+function plans() {
+  const all = livePlans(), feat = all.filter((p) => ['all', 'combo'].includes(ptype(p))), show = (feat.length ? feat : all).slice(0, 2);
+  return h('div', {}, h('div.fplans', {}, show.map((p) => featCard(p, p.all))), all.length > show.length && h('p.center', { style: 'margin:14px 0 0' }, h('a.more', { href: '#/pricing' }, 'See all plans →')));
+}
+const skeleton = (n = 3) => h('div.skgrid', { 'aria-busy': 'true', 'aria-label': 'Loading' }, Array.from({ length: n }, () => h('div.sk')));
+const logo = (i, size = '') => h('div.logo' + (size ? '.' + size : ''), {}, i.logo ? h('img', { src: i.logo, alt: i.name + ' logo' }) : initials(i.name));
+// ---- install as an app (PWA) ----
+let installEv = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEv = e; });
+addEventListener('appinstalled', () => { installEv = null; document.querySelectorAll('.install').forEach((x) => x.remove()); toast('Rankify is installed. Open it from your home screen.'); });
+async function installApp() {
+  if (installEv) { const e = installEv; installEv = null; e.prompt(); await e.userChoice.catch(() => {}); return; }
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), inapp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(ua), phone = /android|iphone|ipad|ipod/i.test(ua);
+  const steps = inapp ? ['This app’s browser cannot install apps.', 'Tap the menu and choose Open in browser (Chrome).', 'Then tap Install app here again.']
+    : ios ? ['Tap the Share button at the bottom of Safari.', 'Scroll down and tap Add to Home Screen.', 'Tap Add. Rankify now opens like an app.']
+    : phone ? ['Tap the ⋮ menu at the top right of Chrome.', 'Tap Install app (or Add to Home screen).', 'Tap Install. Rankify now opens like an app.']
+    : ['Click the install icon at the right end of the address bar,', 'or open the ⋮ menu and choose Install Rankify.', 'Rankify then opens in its own window.'];
+  await modal({ title: 'Install Rankify', body: h('ol.steps', {}, steps.map((x) => h('li', {}, x))), actions: [{ label: 'Got it', value: true, cls: 'accent' }] });
+}
+const installSection = () => standalone() ? null : h('section.sec.install', {}, h('div.instcard', {}, h('img', { src: '/icons/icon-192.png', alt: '' }), h('div.insttxt', {}, h('b', {}, 'Get the Rankify app'), h('span', {}, 'One tap from your home screen. Opens full screen and loads faster.')), btn('Install app', installApp, 'accent')));
+function home() {
+  page('home',
+    h('section.hero3', {}, h('span.tag', {}, 'NEET test series'), h('h1', {}, S().heroTitle), h('p.lead', {}, S().heroSub),
+      h('div.row.cen', {}, h('a.btn.lg', { href: '#/series' }, 'Explore test series'), h('a.btn.lg.ghost', { href: '#/pricing' }, 'See pricing'))),
+    resumeCards(),
+    h('section.insts', {}, h('p.lab', {}, 'Test series from'), h('div.instrow', {}, S().institutes.map((i) => h('a.instchip', { href: '#/institute/' + i.id }, logo(i, 'sm'), i.name)))),
+    h('section.sec', {}, h('div.feats', {}, [['bolt', 'The real exam screen', 'Timer, question palette, Save & Next and Mark for Review, laid out like the NTA screen.'], ['reset', 'Resume anywhere', 'Leave any time. Your answers and timer are saved to your account.'], ['dash', 'Clear analysis', 'Rank, subject-wise accuracy and time per question after every test.']].map(([i, t, d]) => h('div.feat', {}, h('div.ico', {}, icon(i)), h('h3', {}, t), h('p.muted', {}, d))))),
+    h('section.sec.center', {}, h('h2', {}, 'Simple pricing'), h('p.muted', { style: 'margin:0 auto' }, 'Start free. Pay only for the series you need, or get everything.'), plans()),
+    installSection(),
+    h('section.sec', {}, h('h2', {}, 'Questions'), faq()));
+}
+
+// ---- institutes, series ----
+const hueOf = (id) => { let n = 0; for (const c of String(id)) n = (n * 31 + c.charCodeAt(0)) % 360; return n; };
+function cover(s, cls = '', bare = false) {
+  const i = sInst(s.inst);
+  if (s.thumb) return h('div.cover' + cls, {}, h('img', { src: s.thumb, alt: '', loading: 'lazy' }));
+  return h('div.cover.gen' + cls, { style: `--h:${hueOf(s.inst)}` }, h('div.cv-top', {}, logo(i, 'xs'), h('span', {}, i.name)), !bare && h('div.cv-title', {}, s.title));
+}
+function sCard(s) {
+  const ts = cat.tests.filter((t) => t.seriesId === s.id), qn = ts.reduce((n, t) => n + t.qCount, 0), free = ts.filter((t) => t.free).length, owned = ownsSeries(s), best = plansFor(s)[0];
+  return h('a.scard', { href: '#/series/' + s.id }, h('div.cvwrap', {}, cover(s), owned ? h('span.cvtag.ok', {}, 'Unlocked') : free ? h('span.cvtag', {}, free + ' free') : null),
+    h('div.sbody', {}, h('h3', {}, s.title), h('div.smeta', {}, ts.length ? `${ts.length} ${ts.length === 1 ? 'test' : 'tests'}, ${qn.toLocaleString('en-IN')} ${qn === 1 ? 'question' : 'questions'}` : 'Papers coming soon'),
+      h('div.sfoot', {}, owned ? h('b.ok', {}, 'Full access') : best ? h('span', {}, 'From ', h('b', {}, money(best.price))) : h('span.muted', {}, 'Free tests only'), h('span.open', {}, 'Open'))));
+}
+function institutes(pre = '') {
+  const st = { inst: pre }, grid = h('div.sgrid'), chips = h('div.chips.xscroll.slim');
+  function draw() {
+    const list = cat.series.filter((s) => !st.inst || s.inst === st.inst);
+    grid.replaceChildren(...(list.length ? list.map(sCard) : [h('p.muted.center', { style: 'grid-column:1/-1;padding:30px 0' }, cat.series.length ? 'No test series from this institute yet.' : 'Test series are coming soon.')]));
+    const used = S().institutes.filter((i) => cat.series.some((s) => s.inst === i.id));
+    chips.replaceChildren(h('button.chip' + (!st.inst ? '.on' : ''), { type: 'button', onclick: () => { st.inst = ''; draw(); } }, 'All'),
+      ...used.map((i) => h('button.chip' + (st.inst === i.id ? '.on' : ''), { type: 'button', onclick: () => { st.inst = i.id; draw(); } }, i.name)));
+  }
+  draw();
+  page('series', h('h1.ptitle', {}, 'Test series'), chips, grid);
+}
+const institute = (id) => institutes(id);
+function sheet(title, build) {
+  let el;
+  const close = () => { el.remove(); document.removeEventListener('keydown', esc); document.body.classList.remove('noscroll'); }, esc = (e) => e.key === 'Escape' && close();
+  el = h('div.sheet', { role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onclick: (e) => e.target === el && close() },
+    h('div.sheetbox', {}, h('div.sheethd', {}, h('h3', {}, title), h('button.x', { type: 'button', 'aria-label': 'Close', onclick: close }, '×')), h('div.sheetbd', {}, ...build(close))));
+  document.addEventListener('keydown', esc); document.body.append(el); document.body.classList.add('noscroll');
+}
+function unlockSheet(s) {
+  if (!user) return fb.login();
+  const opts = plansFor(s).slice(0, 4);
+  sheet('Unlock ' + s.title, (close) => (opts.length ? [...opts.map((p, n) => { const [ns, nt] = planScope(p); return h('div.uopt' + (n === 0 ? '.first' : ''), {}, h('div', {}, h('b', {}, p.name), h('span.muted', {}, ns > 1 ? `${ns} series · ${nt} tests` : `${nt} ${nt === 1 ? 'test' : 'tests'}`)),
+    h('div.uright', {}, h('b', {}, money(p.price)), p.mrp > p.price && h('s', {}, money(p.mrp)), btn('Buy', () => { close(); return pay(p.id); }, n === 0 ? 'accent sm' : 'ghost sm'))); }), h('a.more', { href: '#/pricing', onclick: () => close() }, 'See all plans →')] : [h('p.muted', {}, 'No plan covers this series yet.')]));
+}
+const validOf = (s) => { if (me?.user.active) return day(me.user.paidUntil); const e = (me?.user.ent || []).filter((x) => x.until > Date.now() && ((x.series || []).includes(s.id) || (x.insts || []).includes(s.inst))).sort((a, b) => b.until - a.until)[0]; if (e) return day(e.until); const all = livePlans().find((p) => p.all); return all ? day(all.validTill + 'T12:00:00') : day(S().validTill + 'T12:00:00'); };
+function paper(t, s) {
+  const draft = me?.drafts.some((d) => d.testId === t.id) || (!!user && localDraft(t.id)), last = me?.attempts.find((a) => a.testId === t.id), locked = !unlocked(t);
+  return h('div.pcard', {}, h('div.phead', {}, h('div', {}, h('h3', {}, t.title), h('p.muted', {}, t.subject || KINDS[t.kind])), t.free ? h('span.pill.free', {}, 'Free') : locked ? h('span.pill', {}, 'Paid') : h('span.pill.ok', {}, 'Unlocked')),
+    h('div.pstats', {}, [[t.qCount, 'Questions'], [t.qCount * t.marksCorrect, 'Marks'], [t.duration + 'm', 'Time']].map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('span', {}, l)))),
+    last && h('a.plast', { href: '#/result/' + last.id }, `Last score ${pctOf(last)}% · View analysis →`),
+    h('div.pfoot' + (t.date ? '' : '.nodate'), {}, t.date && h('div.pvalid', {}, 'Test date', h('b', {}, day(t.date + 'T12:00:00'))),
+      h('div.pbtns', {}, btn('Syllabus', () => sheet(t.title, () => [h('p.syltext', {}, t.syllabus || 'The syllabus for this paper has not been added yet.')]), 'ghost'),
+        btn(locked ? 'Unlock' : draft ? 'Resume' : last ? 'Retake' : 'Start', () => { if (!user) return fb.login(); if (locked) return unlockSheet(s); if (draft) return goResume(t.id); go('#/start/' + t.id); }, locked ? 'ghost' : ''))));
+}
+function seriesPage(id) {
+  const s = seriesOf(id); if (!s) return go('#/series');
+  const tests = cat.tests.filter((t) => t.seriesId === id), inst = sInst(s.inst), st = { kind: 'all', q: '' };
+  const list = h('div.pgrid'), chips = h('div.chips.xscroll');
+  const search = tests.length > 8 ? h('div.toolbar', {}, h('input', { type: 'search', placeholder: 'Search papers', 'aria-label': 'Search papers', oninput: (e) => { st.q = e.target.value.toLowerCase(); draw(); } })) : null;
+  function draw() {
+    const rows = tests.filter((t) => (st.kind === 'all' || t.kind === st.kind) && (!st.q || (t.title + ' ' + t.subject).toLowerCase().includes(st.q)));
+    list.replaceChildren(...(rows.length ? rows.map((t) => paper(t, s)) : [h('div.center', { style: 'padding:28px' }, h('p.muted', {}, tests.length ? 'No papers match.' : 'Papers are coming soon.'))]));
+    const present = Object.keys(KINDS).filter((k) => tests.some((t) => t.kind === k));
+    chips.replaceChildren(...(present.length > 1 ? [['all', 'All'], ...present.map((k) => [k, KINDS[k]])] : []).map(([k, l]) => h('button.chip' + (k === st.kind ? '.on' : ''), { type: 'button', onclick: () => { st.kind = k; draw(); } }, l)));
+  }
+  draw();
+  const opts = plansFor(s), from = opts.length ? Math.min(...opts.map((p) => p.price)) : 0;
+  page('series', back('#/institute/' + s.inst, inst.name),
+    h('div.shead', {}, h('h1', {}, s.title), !ownsSeries(s) && opts.length > 0 && btn(`Unlock from ${money(from)}`, () => unlockSheet(s), 'accent sm')),
+    chips, search, list);
+}
+
+function pricing() {
+  recoverPay();
+  const all = livePlans(), grp = (k) => all.filter((p) => ptype(p) === k), feat = [...grp('all'), ...grp('combo')], has = (p) => planScope(p)[1] > 0;
+  const kinds = [['inst', 'Institute passes'], ['series', 'Single series']].filter(([k]) => grp(k).length), st = { tab: (kinds[0] || [])[0] };
+  const rows = h('div.prows'), tabs = h('div.tabs2', { role: 'tablist' });
+  function draw() {
+    const ps = grp(st.tab), on = ps.filter(has), soon = ps.filter((p) => !has(p)).map((p) => p.name.replace(/ pass$/, '')), shownSoon = soon.slice(0, 4);
+    rows.replaceChildren(...[...on.map(planRow), soon.length > 0 && h('p.muted.soonline', {}, 'Coming soon: ' + shownSoon.join(', ') + (soon.length > 4 ? ` and ${soon.length - 4} more` : ''))].filter(Boolean));
+    tabs.replaceChildren(...kinds.map(([k, l]) => h('button' + (k === st.tab ? '.on' : ''), { type: 'button', role: 'tab', 'aria-selected': String(k === st.tab), onclick: () => { st.tab = k; draw(); } }, l)));
+  }
+  if (kinds.length) draw();
+  page('pricing', h('h1.ptitle', {}, 'Pricing'), h('p.muted', { style: 'margin:0 0 16px' }, 'Pay once for what you need. No subscription. Tests marked Free open with just a sign-in.'),
+    !all.length && h('div.card.center', {}, h('p.muted', {}, 'Plans will appear here soon.')),
+    feat.length > 0 && h('div.fplans', {}, feat.slice(0, 4).map((p, n) => featCard(p, p.all || (n === 0 && !feat.some((x) => x.all))))),
+    kinds.length > 0 && h('section.sec', {}, h('h2', {}, 'Choose only what you need'), kinds.length > 1 ? tabs : null, rows),
+    h('p.muted.center', { style: 'margin-top:18px' }, 'Payments are processed by Razorpay. ', h('a', { href: '#/refund', style: 'text-decoration:underline' }, 'Refund policy'), ' · ', h('a', { href: '#/terms', style: 'text-decoration:underline' }, 'Terms'), ' · ', h('a', { href: '#/privacy', style: 'text-decoration:underline' }, 'Privacy')),
+    h('section.sec', {}, h('h2', {}, 'Questions'), faq()));
+}
+let paying = false, rzpLoad = null, warmed = false, recovered = false;
+// once per visit: unlock any plan that was paid for but not yet shown (closed page, bad network, failed confirm)
+const recoverPay = async () => { if (recovered || !user) return; recovered = true; try { const v = await fb.api('pay/recover', { method: 'POST', body: {} }); if (v.unlocked) { me = v.me; toast('Your payment is confirmed. Your tests are unlocked.'); render(); } } catch {} };
+const loadRzp = () => (window.Razorpay ? Promise.resolve() : (rzpLoad ??= new Promise((ok, no) => document.head.append(h('script', { src: 'https://checkout.razorpay.com/v1/checkout.js', async: true, onload: ok, onerror: () => { rzpLoad = null; no(new Error('Could not load the payment window. Check your internet and try again.')); } })))));
+// get the payment window and the server ready before the student taps Buy
+const warmPay = () => { if (warmed) return; warmed = true; loadRzp().catch(() => {}); fetch('/api/health').catch(() => {}); };
+async function pay(planId = 'all') {
+  if (paying) return; paying = true; busyOn('Opening secure checkout', 'Just a moment…');
+  let o;
+  try { [o] = await Promise.all([fb.api('pay/order', { method: 'POST', body: { planId } }), loadRzp()]); } catch (e) { busyOff(); paying = false; throw e; }
+  busyOff();
+  try {
+    new window.Razorpay({ key: o.keyId, order_id: o.orderId, amount: o.amount, currency: 'INR', name: 'Rankify', description: o.plan || 'Rankify plan', prefill: { email: o.email, name: o.name }, theme: { color: '#4f46e5' },
+      modal: { ondismiss: () => { paying = false; } },
+      handler: guard(async (r) => {
+        busyOn('Confirming your payment', 'Please keep this page open.');
+        try { const v = await fb.api('pay/verify', { method: 'POST', body: r }); if (v.me) me = v.me; else await refreshMe(); busyOff(); toast('Payment successful. Your tests are unlocked.'); render(); }
+        catch (e) {
+          // the money may have been taken: ask the server to check Razorpay and unlock the plan
+          try { const v = await fb.api('pay/recover', { method: 'POST', body: {} }); if (v.unlocked) { me = v.me; busyOff(); toast('Payment successful. Your tests are unlocked.'); render(); return; } } catch {}
+          busyOff(); throw new Error(e.message + ' If money was deducted, open this page again in a minute and your plan will unlock.');
+        }
+        finally { paying = false; }
+      }) }).open();
+  } catch (e) { paying = false; throw e; }
+}
+
+// ---------- instructions and exam ----------
+const legend = (labels) => [['', 'Not visited'], ['na', 'Not answered'], ['ans', 'Answered'], ['mr', 'Marked for review'], ['am', 'Answered and marked (will be evaluated)']].map(([c, l], i) => h('div.legend', {}, h('span.n' + (c ? '.' + c : '')), labels ? `${l}: ${labels[i]}` : l));
+const proc = () => ({ fullscreen: true, max: 3, ...(S().proctor || {}) });
+const fsOK = () => !!(document.documentElement.requestFullscreen && document.fullscreenEnabled !== false);
+const inFS = () => !!document.fullscreenElement;
+const enterFS = async () => { if (!proc().fullscreen || !fsOK() || inFS()) return; try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch {} };
+const exitFS = () => { if (inFS()) document.exitFullscreen?.().catch(() => {}); };
+const localDraft = (id) => { try { const d = JSON.parse(localStorage.getItem(`rk2:${user.uid}:${id}`)); return !!d && (Object.keys(d.answers || {}).length > 0 || d.used > 0); } catch { return false; } };
+const goResume = async (id) => { await enterFS(); go('#/test/' + id); };
+function instructions(id) {
+  const t = cat.tests.find((x) => x.id === id); if (!t) return go('#/series');
+  const P = proc(), proceed = btn('Start test', async () => { await enterFS(); go('#/test/' + id); }); proceed.disabled = true;
+  page('series', back('#/series/' + t.seriesId, 'Back'), h('div.card.instr', {}, h('h2', {}, 'Before you start'), h('p.muted', {}, t.title),
+    h('div.pstats', {}, [[t.qCount, 'Questions'], [t.qCount * t.marksCorrect, 'Marks'], [t.duration + 'm', 'Time']].map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('span', {}, l)))),
+    t.syllabus && h('details.syl', {}, h('summary', {}, 'Syllabus'), h('p', {}, t.syllabus)),
+    h('ol', {},
+      h('li', {}, `You have ${t.duration} minutes. The test submits itself when time ends.`),
+      h('li', {}, `Marking: +${t.marksCorrect} for a correct answer, −${t.marksWrong} for a wrong one, 0 if not answered.`),
+      h('li', {}, 'Choose an option and press Save & Next. Clear removes your answer.'),
+      h('li', {}, 'You can leave any time. Your answers are saved and the timer stops, so you can resume later.'),
+      (P.fullscreen || P.max > 0) && h('li', {}, `The test runs in full screen. Leaving it or switching apps shows a warning${P.max > 0 ? `, and after ${P.max} warnings the test is submitted automatically` : ''}. Copy and right-click are switched off.`),
+      h('li', {}, 'Question palette:', legend())),
+    h('label.c', {}, h('input', { type: 'checkbox', onchange: (e) => (proceed.disabled = !e.target.checked) }), 'I have read and understood the instructions.'), h('p'), proceed));
+}
+const loaderView = (title, sub) => h('div.xload', {}, h('img', { src: '/logo.png', alt: '' }), h('div.spin'), h('h2', {}, title), h('p.muted', { id: 'xlsub' }, sub), h('div.xlbar', {}, h('i', { id: 'xlfill' })));
+const loaderSet = (sub, f) => { const a = document.getElementById('xlsub'), b = document.getElementById('xlfill'); if (a) a.textContent = sub; if (b) b.style.width = Math.round(f * 100) + '%'; };
+async function startExam(id) {
+  app.className = 'exam-page';
+  app.replaceChildren(loaderView('Getting your test ready', 'Loading questions…'));
+  const [r] = await Promise.all([fb.api(`tests/${id}/start`, { method: 'POST' }), loadMath()]);
+  if (location.hash !== '#/test/' + id) return;
+  const urls = imgUrls(r.questions);
+  if (urls.length) { loaderSet(`Loading diagrams 0 of ${urls.length}`, 0.1); await Promise.race([prefetch(urls, 6, (d, t) => loaderSet(`Loading diagrams ${d} of ${t}`, 0.1 + 0.9 * d / t)), new Promise((ok) => setTimeout(ok, 15000))]); }
+  if (location.hash !== '#/test/' + id) return;
+  const key = `rk2:${user.uid}:${id}`;
+  let local = null; try { local = JSON.parse(localStorage.getItem(key)); } catch {}
+  const d = local && local.version === r.test.version && local.used > r.draft.used ? local : r.draft; // newer copy on this phone wins
+  const qs = r.questions.map((q) => ({ ...q, options: cleanOpts(q.options) }));
+  exam = { id, key, t: r.test, qs, answers: { ...d.answers }, marked: new Set(d.marked), used: d.used, times: Array.from({ length: qs.length }, (_, n) => (d.times || [])[n] || 0), i: 0, pick: null, visited: new Set(), dirty: false, ticks: 0, viol: Number(d.viol) || 0, lastV: 0, last: Date.now(), palSub: null };
+  if (history.state?.rkexam !== id) history.pushState({ rkexam: id }, ''); // Android back button asks first
+  exam.guards = armGuards();
+  show(0);
+  await fsGate();
+  if (!exam || exam.id !== id) return;
+  exam.last = Date.now(); exam.timer = setInterval(tick, 1000);
+}
+
+async function fsGate() {
+  if (!proc().fullscreen || !fsOK() || inFS()) return;
+  const v = await modal({ title: 'Start in full screen', body: h('p', {}, 'For a fair, distraction-free test, Rankify runs in full screen. Tap the button to continue.'), dismissible: false, actions: [{ label: 'Leave test', value: 'leave', cls: 'ghost' }, { label: 'Enter full screen', value: 'go' }] });
+  if (v === 'leave') return void (await saveAndExit());
+  await enterFS();
+}
+const snapshot = () => ({ version: exam.t.version, answers: exam.answers, marked: [...exam.marked], used: exam.used, times: exam.times, viol: exam.viol });
+const flushPick = () => { if (exam?.pick) exam.answers[exam.i] = exam.pick; };
+function persist() { try { localStorage.setItem(exam.key, JSON.stringify(snapshot())); } catch {} }
+function sync(force) { if (!exam || exam.busy || !(force || exam.dirty)) return; exam.dirty = false; const e = exam; fb.api(`tests/${e.id}/save`, { method: 'POST', body: snapshot() }).catch(() => { e.dirty = true; }); }
+function tick() {
+  if (!exam || exam.busy) return;
+  const now = Date.now(), dt = Math.max(1, Math.round((now - exam.last) / 1000)); exam.last = now; // wall clock: a locked phone cannot pause the test
+  exam.used += dt; exam.times[exam.i] += dt; exam.ticks++;
+  if (exam.ticks % 15 === 0) persist();
+  if (exam.ticks % 60 === 0) sync();
+  paint();
+}
+function paint() {
+  const left = Math.max(0, exam.t.duration * 60 - exam.used), el = document.getElementById('clock');
+  if (el) { el.textContent = [left / 3600, (left / 60) % 60, left % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':'); el.classList.toggle('low', left < 300); }
+  if (!left && !exam.busy) { toast('Time is up. Submitting your test.'); submit().catch((e) => toast(e.message)); }
+}
+const state = (i) => (exam.answers[i] ? (exam.marked.has(i) ? 'am' : 'ans') : exam.marked.has(i) ? 'mr' : exam.visited.has(i) ? 'na' : '');
+function show(i) { if (!exam) return; exam.i = i; exam.visited.add(i); exam.pick = exam.answers[i] || null; exam.palSub = null; draw(); scrollTo(0, 0); }
+function commit(mark) {
+  if (!exam || exam.busy) return;
+  const i = exam.i; if (exam.pick) exam.answers[i] = exam.pick;
+  mark ? exam.marked.add(i) : exam.marked.delete(i);
+  exam.dirty = true; persist(); if (i < exam.qs.length - 1) show(i + 1); else { draw(); askSubmit(); } // the last question opens the submit summary, it never jumps back to Question 1
+  if (exam && exam.ticks > 0 && Date.now() - (exam.lastSync || 0) > 20000) { exam.lastSync = Date.now(); sync(); }
+}
+const countsNow = () => { const { qs, i } = exam, ans = new Set(Object.keys(exam.answers).map(Number)); if (exam.pick) ans.add(i); return { ans: ans.size, mr: exam.marked.size, left: qs.length - ans.size }; };
+const wmUrl = () => { const t = String(user?.email || user?.displayName || 'Rankify').replace(/[<>&"']/g, ''), s = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="150"><text x="20" y="90" transform="rotate(-24 130 75)" font-family="sans-serif" font-size="15" fill="#808080" fill-opacity=".16">${t}</text></svg>`; return `url("data:image/svg+xml,${encodeURIComponent(s)}")`; };
+const subjOf = (q) => q.subject || '';
+function draw() {
+  if (!exam) return;
+  const { qs, i, t } = exam, q = qs[i], subjects = [...new Set(qs.map(subjOf).filter(Boolean))], c = countsNow();
+  const L = 'ABCD', optsBox = h('div.xopts', { role: 'group', 'aria-label': 'Options' });
+  optsBox.append(...q.options.map((o, n) => h('button.xopt' + (exam.pick === n + 1 ? '.sel' : ''), { type: 'button', 'aria-pressed': String(exam.pick === n + 1), onclick: () => {
+    if (!exam) return; exam.pick = exam.pick === n + 1 ? null : n + 1;
+    optsBox.querySelectorAll('.xopt').forEach((x, m) => { x.classList.toggle('sel', exam.pick === m + 1); x.setAttribute('aria-pressed', String(exam.pick === m + 1)); });
+  } }, h('span.ol', {}, L[n] || String(n + 1)), h('div.ot', {}, rich(o)))));
+  const counts = ['', 'na', 'ans', 'mr', 'am'].map((k) => qs.filter((_, n) => state(n) === k).length);
+  const subStat = (sname) => { const idx = qs.map((x, n) => (subjOf(x) === sname ? n : -1)).filter((n) => n >= 0); return { idx, done: idx.filter((n) => exam.answers[n] || (n === i && exam.pick)).length }; };
+  const palBlock = (pick, after) => {
+    const cur = exam.palSub ?? (subjects.includes(subjOf(q)) ? subjOf(q) : subjects[0]), idx = subjects.length > 1 ? subStat(cur).idx : qs.map((_, n) => n);
+    return h('div.palblock', {}, subjects.length > 1 && h('div.palsubs', {}, subjects.map((sn) => { const st = subStat(sn); return h('button.psub' + (sn === cur ? '.on' : ''), { type: 'button', onclick: () => { exam.palSub = sn; after ? after() : draw(); } }, h('b', {}, sn), h('span', {}, `${st.done}/${st.idx.length}`)); })),
+      h('div.xpal', {}, idx.map((n) => h(['button.n', state(n), n === i ? 'cur' : ''].filter(Boolean).join('.'), { type: 'button', 'aria-label': `Question ${n + 1}`, onclick: () => pick(n) }, String(n + 1)))));
+  };
+  const who = () => h('div.cand', {}, h('span.avatar', {}, (user?.displayName || user?.email || 'R').trim()[0].toUpperCase()), h('div', {}, h('b', {}, user?.displayName || 'Student'), h('span.muted', {}, user?.email || '')));
+  const openPal = async () => {
+    const box = h('div.paldlg', {}), close = (v) => document.querySelector('.mdl')?.close?.(v);
+    const fill = () => box.replaceChildren(who(),
+      h('div.ov3', {}, [['Answered', c.ans], ['Not answered', c.left], ['Marked', c.mr]].map(([l, v]) => h('div', {}, h('b', {}, String(v)), h('span', {}, l)))),
+      palBlock((n) => { close(true); show(n); }, fill), h('div.legends', {}, legend(counts)));
+    fill();
+    const v = await modal({ title: 'Question palette', wide: true, body: box, actions: [{ label: 'Submit test', value: 'submit', cls: 'ghost dng' }, { label: 'Close', value: true, cls: 'ghost' }] });
+    if (v === 'submit') askSubmit();
+  };
+  const marked = exam.marked.has(i);
+  app.className = 'exam-page';
+  app.replaceChildren(h('div.xwm', { 'aria-hidden': 'true', style: `background-image:${wmUrl()}` }),
+    h('header.xhd', {}, h('div.xrow', {},
+      h('div.xtitle', {}, h('b', {}, t.title), h('span', {}, `${c.ans} of ${qs.length} answered`)),
+      h('span.timer', { id: 'clock', role: 'timer' }),
+      h('button.xpalbtn', { type: 'button', 'aria-label': 'Question palette', onclick: openPal }, svg('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, svg('path', { d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }))),
+      h('button.xend', { type: 'button', onclick: exitModal }, 'End test')),
+      subjects.length > 1 && h('nav.xsubs', { 'aria-label': 'Subjects' }, subjects.map((sn) => { const st = subStat(sn); return h('button.xsub' + (sn === subjOf(q) ? '.on' : ''), { type: 'button', onclick: () => show(st.idx[0]) }, sn, h('small', {}, `${st.done}/${st.idx.length}`)); }))),
+    h('main.xmain', {},
+      h('section.xq', {}, h('div.xqhead', {}, h('b', {}, `Question ${i + 1}`), h('span.muted', {}, `of ${qs.length}`), h('span.xmk', {}, `+${t.marksCorrect} / −${t.marksWrong}`),
+        h('button.xbm' + (marked ? '.on' : ''), { type: 'button', 'aria-label': marked ? 'Remove review mark' : 'Mark for review', 'aria-pressed': String(marked), onclick: () => { if (!exam) return; flushPick(); marked ? exam.marked.delete(i) : exam.marked.add(i); exam.dirty = true; persist(); draw(); } }, svg('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: marked ? 'currentColor' : 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg('path', { d: 'M6 3h12v18l-6-4-6 4z' })))),
+        h('div.q', {}, rich(q.question), figs(q.images)), optsBox),
+      h('aside.xside', {}, who(), palBlock(show), h('div.legends', {}, legend(counts)), btn('Submit test', askSubmit, 'ghost'))),
+    h('footer.xbar', {}, h('div.xbr1', {}, btn('Mark for review', () => commit(true), 'purple'), btn('Clear', () => { if (!exam) return; delete exam.answers[i]; exam.pick = null; exam.marked.delete(i); exam.dirty = true; persist(); draw(); }, 'ghost')),
+      h('div.xbr2', {}, btn('Back', () => show(Math.max(0, i - 1)), 'ghost'), btn(i === qs.length - 1 ? 'Save & submit' : 'Save & next', () => commit(false), 'accent'))));
+  paint(); typeset(app);
+}
+async function exitModal() {
+  if (!exam || exam.busy || exam.asking) return; exam.asking = true;
+  const v = await modal({ title: 'Leave the test?', body: h('p', {}, 'Your answers are saved. The timer stops while you are away, and you can resume this test any time.'), actions: [{ label: 'Resume test', value: 'resume' }, { label: 'Save and exit', value: 'exit', cls: 'ghost' }, { label: 'Submit test', value: 'submit', cls: 'ghost dng' }] });
+  if (exam) exam.asking = false;
+  if (v === 'exit') return saveAndExit();
+  if (v === 'submit') return askSubmit();
+}
+async function saveAndExit() {
+  const e = exam; if (!e || e.busy) return; e.leaving = true; e.busy = true; flushPick(); persist(); busyOn('Saving your progress', 'Your answers are being saved. Please keep this screen open.');
+  let ok = true; try { await fb.api(`tests/${e.id}/save`, { method: 'POST', body: snapshot() }); } catch { ok = false; }
+  const sid = e.t.seriesId; busyOn('Progress saved', 'Taking you back…'); leave(); await refreshMe().catch(() => {}); // so Resume shows at once
+  toast(ok ? 'Saved. Tap Resume to continue.' : 'Saved on this phone. Tap Resume to continue.');
+  location.replace('#/series/' + sid); setTimeout(busyOff, 700);
+}
+async function askSubmit() {
+  if (!exam || exam.busy || exam.asking) return; exam.asking = true;
+  const c = countsNow(), left = Math.max(0, exam.t.duration * 60 - exam.used), row = (l, v) => h('div.sumrow', {}, h('span', {}, l), h('b', {}, String(v)));
+  const ok = await modal({ title: 'Submit test?', body: h('div.sumbox', {}, row('Attempted', c.ans), row('Not attempted', c.left), row('Marked for review', c.mr), row('Time left', fmtT(left))), actions: [{ label: 'Keep going', value: false, cls: 'ghost' }, { label: 'Submit test', value: true }] });
+  if (exam) exam.asking = false;
+  if (ok === true) await submit();
+}
+const busyOn = (title, sub) => { document.getElementById('xbusy')?.remove(); document.body.append(h('div.xbusy', { id: 'xbusy', role: 'alert', 'aria-live': 'assertive' }, h('div.xbcard', {}, h('div.spin'), h('h3', {}, title), h('p.muted', {}, sub)))); app.inert = true; };
+const busyOff = () => { document.getElementById('xbusy')?.remove(); app.inert = false; };
+async function submit() {
+  if (!exam || exam.busy) return; flushPick(); exam.busy = true;
+  const e = exam; busyOn('Submitting your test', 'Checking your answers. Please keep this screen open.');
+  try {
+    const a = await fb.api(`tests/${e.id}/submit`, { method: 'POST', body: snapshot() });
+    try { localStorage.removeItem(e.key); } catch {}
+    busyOn('Preparing your result', 'Almost done…');
+    leave(); refreshMe().catch(() => {}); location.replace('#/result/' + a.id);
+    setTimeout(busyOff, 700);
+  } catch (err) { e.busy = false; busyOff(); persist(); throw new Error(err.message + ' Your answers are safe. Tap Submit again.'); }
+}
+function leave() { if (!exam) return; clearInterval(exam.timer); exam.busy = true; (exam.guards || []).forEach((f) => f()); exam = null; exitFS(); }
+// ---------- exam security: warnings, no copying ----------
+function armGuards() {
+  const on = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); return () => t.removeEventListener(ev, fn, o); }, block = (e) => { if (exam) e.preventDefault(); };
+  return [...['contextmenu', 'copy', 'cut', 'paste', 'dragstart', 'selectstart'].map((ev) => on(document, ev, block)),
+    on(document, 'keydown', (e) => { if (!exam) return; const k = String(e.key).toLowerCase(), c = e.ctrlKey || e.metaKey; if (k === 'f12' || k === 'printscreen' || (c && e.shiftKey && 'ijc'.includes(k)) || (c && k.length === 1 && 'cvxuspa'.includes(k))) e.preventDefault(); }, true),
+    on(document, 'fullscreenchange', () => { if (exam && proc().fullscreen && fsOK() && !inFS() && !exam.leaving && !exam.busy) flag(); }),
+    on(document, 'visibilitychange', () => { if (!exam) return; if (document.hidden) { persist(); sync(true); flag(); } else if (exam.pendingWarn) warn(); })];
+}
+function flag() {
+  const e = exam; if (!e || e.busy || e.leaving) return;
+  const now = Date.now(); if (now - e.lastV < 2000) return; e.lastV = now; e.viol++; persist();
+  const max = proc().max;
+  if (max > 0 && e.viol >= max) { toast('The test was submitted because you left the test screen too many times.'); return void submit().catch((er) => toast(er.message)); }
+  if (document.hidden) e.pendingWarn = true; else warn();
+}
+async function warn() {
+  const e = exam; if (!e || e.warning) return; e.warning = true; e.pendingWarn = false;
+  const max = proc().max;
+  await modal({ title: `Warning ${e.viol}${max ? ' of ' + max : ''}`, body: h('p', {}, `You left the test screen. ${max ? `After ${max} warnings the test is submitted automatically.` : 'This was recorded.'}`), dismissible: false, actions: [{ label: 'Return to test', value: true }] });
+  e.warning = false; if (exam === e) await enterFS();
+}
+addEventListener('popstate', () => { if (exam && !exam.leaving && !exam.busy) { history.pushState({ rkexam: exam.id }, ''); exitModal(); } });
+
+// ---------- results ----------
+const acc = (a) => (a.correct + a.wrong ? Math.round((100 * a.correct) / (a.correct + a.wrong)) + '%' : '—');
+const tile = (l, v, sub) => h('div.tile', {}, h('span', {}, l), h('b', {}, String(v)), sub && h('small', {}, sub));
+const fmtT = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m` : s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
+function ring(p, label) {
+  const r = 44, c = 2 * Math.PI * r;
+  return h('div.ring', {}, svg('svg', { viewBox: '0 0 100 100', role: 'img', 'aria-label': `${label}: ${p}%` }, svg('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 9 }),
+    svg('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: 'var(--ac)', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': `${(c * Math.max(0, Math.min(100, p))) / 100} ${c}`, transform: 'rotate(-90 50 50)' })), h('div.rl', {}, h('b', {}, p + '%'), h('span', {}, label)));
+}
+const accBar = (g) => { const a = g.c + g.w ? (100 * g.c) / (g.c + g.w) : 0; return h('div.seg', { role: 'img', 'aria-label': Math.round(a) + '% accuracy' }, a > 0 && h('i.c', { style: `width:${a}%` })); };
+const seg = (g) => { const n = g.c + g.w + g.s || 1; return h('div.seg', { role: 'img', 'aria-label': `${g.c} correct, ${g.w} wrong, ${g.s} skipped` }, h('i.c', { style: `width:${(100 * g.c) / n}%` }), h('i.w', { style: `width:${(100 * g.w) / n}%` }), h('i.s', { style: `width:${(100 * g.s) / n}%` })); };
+function analyse(a, qs) {
+  const rows = qs.map((q, i) => { const ans = a.answers[i]; return { i, q, st: !ans ? 's' : ans === q.answer ? 'c' : 'w', t: (a.times || [])[i] || 0, mark: (a.marked || []).includes(i) }; });
+  const group = (key) => { const g = new Map(); for (const r of rows) { const k = key(r.q); if (!k) continue; const x = g.get(k) || { name: k, c: 0, w: 0, s: 0, t: 0 }; x[r.st]++; x.t += r.t; g.set(k, x); } return [...g.values()]; };
+  return { rows, subj: group((q) => q.subject || 'General'), chap: group((q) => q.chapter) };
+}
+function insights(a, an, t) {
+  const n = a.correct + a.wrong + a.skipped, mc = a.max / (n || 1), mw = t?.marksWrong ?? 1, out = [], hasT = an.rows.some((r) => r.t > 0), avg = hasT ? Math.round(an.rows.reduce((x, r) => x + r.t, 0) / n) : 0;
+  const attempted = a.correct + a.wrong;
+  if (a.wrong) out.push(['warn', `${a.wrong} wrong ${a.wrong === 1 ? 'answer cost' : 'answers cost'} you ${a.wrong * (mc + mw)} marks (${a.wrong * mw} lost to negative marking plus ${a.wrong * mc} you could have earned).`]);
+  if (a.skipped) out.push(['info', `You left ${a.skipped} ${a.skipped === 1 ? 'question' : 'questions'} (${pct(a.skipped, n)}%) unanswered. Open them in Solutions and note the concept behind each.`]);
+  if (attempted >= 5 && a.correct / attempted < 0.6) out.push(['warn', `Accuracy was ${pct(a.correct, attempted)}%. With a −${mw} penalty, answer only when you can rule out at least two options.`]);
+  if (attempted >= 5 && a.correct / attempted >= 0.85) out.push(['good', `Excellent accuracy: ${pct(a.correct, attempted)}% of your attempted questions were right. You can afford to attempt a few more.`]);
+  const ranked = an.subj.filter((g) => g.c + g.w >= 3).map((g) => ({ ...g, acc: pct(g.c, g.c + g.w) })).sort((x, y) => y.acc - x.acc);
+  if (ranked.length > 1) out.push(['good', `Strongest subject: ${ranked[0].name} (${ranked[0].acc}% accuracy).`], ['warn', `Needs work: ${ranked.at(-1).name} (${ranked.at(-1).acc}% accuracy).`]);
+  const weakCh = an.chap.filter((g) => g.c + g.w + g.s >= 2).map((g) => ({ ...g, acc: pct(g.c, g.c + g.w + g.s) })).sort((x, y) => x.acc - y.acc).slice(0, 3).filter((g) => g.acc < 60);
+  if (weakCh.length) out.push(['warn', `Revise these chapters first: ${weakCh.map((g) => `${g.name} (${g.acc}%)`).join(', ')}.`]);
+  if (hasT) {
+    const slow = [...an.rows].sort((x, y) => y.t - x.t)[0], fastWrong = an.rows.filter((r) => r.st === 'w' && r.t > 0 && r.t < avg * 0.4).length;
+    out.push(['info', `You spent ${fmtT(avg)} per question on average. The slowest was Q${slow.i + 1} at ${fmtT(slow.t)}.`]);
+    if (fastWrong >= 2) out.push(['warn', `${fastWrong} wrong answers were given very quickly. Slow down on the first read to avoid careless mistakes.`]);
+  }
+  return out;
+}
+const barChart = (rows, max) => {
+  const W = 720, H = 130, n = rows.length, bw = W / n, bwid = Math.min(bw * 0.76, 14);
+  return svg('svg', { class: 'tchart', viewBox: `0 0 ${W} ${H + 4}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': 'Time spent on each question' },
+    rows.map((r, i) => { const hh = Math.max(2, (H * r.t) / (max || 1)); return svg('rect', { class: 't' + r.st, x: i * bw + (bw - bwid) / 2, y: H - hh, width: bwid, height: hh, rx: 1.5 }, svg('title', {}, `Q${i + 1}: ${fmtT(r.t)}`)); }));
+};
+async function result(id) {
+  page('dash', skeleton(3));
+  const { attempt: a, questions, stats } = await fb.api('attempts/' + id);
+  if (location.hash !== '#/result/' + id) return;
+  const t = cat.tests.find((x) => x.id === a.testId), n = a.correct + a.wrong + a.skipped, p = pctOf(a), an = questions ? analyse(a, questions) : null;
+  const subj = an ? an.subj : Object.entries(a.subj || {}).map(([name, x]) => ({ name, c: x.c, w: x.w, s: x.s, t: x.t }));
+  const body = h('div.rbody'), tabs = h('div.chips'), tabNames = [['overview', 'Overview'], ['subjects', 'Subjects and chapters'], ['time', 'Time'], ['solutions', 'Solutions']];
+  let tab = 'overview';
+  const subjRow = (g) => h('div.grow', {}, h('div.gname', {}, h('b', {}, g.name), h('span.muted', {}, `${g.c + g.w + g.s} Qs`)), seg(g), h('div.gnum', {}, h('b', {}, g.c + g.w ? pct(g.c, g.c + g.w) + '%' : '—'), h('span', {}, 'accuracy')), h('div.gnum', {}, h('b', {}, fmtT(g.t)), h('span', {}, 'time')));
+  const views = {
+    overview: () => [h('div.tiles6', {}, tile('Correct', a.correct, `+${a.correct * (a.max / (n || 1))}`), tile('Wrong', a.wrong, `−${a.wrong * (t?.marksWrong ?? 1)}`), tile('Skipped', a.skipped), tile('Accuracy', acc(a)), tile('Attempted', pct(a.correct + a.wrong, n) + '%'), tile('Time taken', fmtT(a.timeSec), t ? `of ${t.duration} min` : '')),
+      an && h('div.card', {}, h('h3', {}, 'What to do next'), h('ul.insights', {}, insights(a, an, t).map(([k, x]) => h('li.' + k, {}, x)))),
+      !an && h('p.muted', {}, 'This test was updated after your attempt, so question-level analysis is no longer available.'),
+      subj.length > 1 && h('div.card', {}, h('h3', {}, 'By subject'), subj.map(subjRow))],
+    subjects: () => [h('div.card', {}, h('h3', {}, 'Subjects'), subj.length ? subj.map(subjRow) : h('p.muted', {}, 'No subject tags in this test.')),
+      an?.chap.length > 0 && h('div.card', {}, h('h3', {}, 'Chapters, weakest first'), h('p.muted', {}, 'Accuracy is correct answers out of all questions in that chapter.'), [...an.chap].sort((x, y) => pct(x.c, x.c + x.w + x.s) - pct(y.c, y.c + y.w + y.s)).map((g) => h('div.grow', {}, h('div.gname', {}, h('b', {}, g.name), h('span.muted', {}, `${g.c + g.w + g.s} Qs`)), seg(g), h('div.gnum', {}, h('b', {}, pct(g.c, g.c + g.w + g.s) + '%'), h('span', {}, 'score')), h('div.gnum', {}, h('b', {}, fmtT(g.t)), h('span', {}, 'time')))))],
+    time: () => { if (!an || !an.rows.some((r) => r.t > 0)) return h('div.card.center', {}, h('p.muted', {}, 'Question timing is recorded for tests attempted after this update.'));
+      const tot = an.rows.reduce((x, r) => x + r.t, 0), avgOf = (st) => { const r = an.rows.filter((x) => x.st === st); return r.length ? fmtT(Math.round(r.reduce((x, y) => x + y.t, 0) / r.length)) : '—'; }, top = [...an.rows].sort((x, y) => y.t - x.t).slice(0, 5);
+      return [h('div.tiles6', {}, tile('Total on questions', fmtT(tot)), tile('Average per question', fmtT(Math.round(tot / n))), tile('On correct', avgOf('c'), 'average'), tile('On wrong', avgOf('w'), 'average'), tile('On skipped', avgOf('s'), 'average')),
+        h('div.card', {}, h('h3', {}, 'Time on each question'), barChart(an.rows, Math.max(...an.rows.map((r) => r.t))), h('div.legendrow', {}, h('span.lgd.c', {}, 'Correct'), h('span.lgd.w', {}, 'Wrong'), h('span.lgd.s', {}, 'Skipped'))),
+        h('div.card', {}, h('h3', {}, 'Five slowest questions'), top.map((r) => h('div.arow', {}, h('div', {}, h('b', {}, `Q${r.i + 1}`), h('span.muted', {}, ' · ' + (r.q.subject || '') + (r.q.chapter ? ' · ' + r.q.chapter : ''))), h('span.pill' + (r.st === 'c' ? '.ok' : r.st === 'w' ? '.bad' : ''), {}, r.st === 'c' ? 'Correct' : r.st === 'w' ? 'Wrong' : 'Skipped'), h('b', {}, fmtT(r.t)))))]; },
+    solutions: () => { if (!an) return h('p.muted', {}, 'This test was updated after your attempt, so solutions are no longer available.');
+      const f = { k: 'all', pos: 0 }, label = { c: 'Correct', w: 'Wrong', s: 'Skipped' }, rev = h('div.rev'), fc = h('div.chips.xscroll');
+      const SEC = /(?:^|\n)[ \t]*\**[ \t]*(Question Explanation|Explanation|Concepts? Used|Concepts?|Formulas? Used|Formulas?|Step[- ]by[- ]step Solution|Solution|Final Answer|Answer|Key Points?|Shortcut|Trick)[ \t]*\**[ \t]*[:：\-–—][ \t]*\**/gi;
+      const secs = (txt) => { const s = String(txt || ''), re = new RegExp(SEC.source, 'gi'), mk = []; let m; while ((m = re.exec(s))) mk.push({ title: m[1], at: m.index, end: re.lastIndex });
+        if (!mk.length) return s.trim() ? [{ title: 'Solution', body: s.trim() }] : []; const out = [], pre = s.slice(0, mk[0].at).trim(); if (pre) out.push({ title: 'Explanation', body: pre });
+        mk.forEach((k, n) => out.push({ title: k.title.replace(/^./, (c) => c.toUpperCase()), body: s.slice(k.end, mk[n + 1] ? mk[n + 1].at : s.length).trim() })); return out.filter((x) => x.body); };
+      const rowsNow = () => an.rows.filter((r) => f.k === 'all' || (f.k === 'm' ? r.mark : r.st === f.k));
+      const go2 = (n, scroll) => { f.pos = n; drawRev(scroll); };
+      function drawRev(scroll) {
+        const rows = rowsNow(); if (f.pos >= rows.length) f.pos = Math.max(0, rows.length - 1);
+        const r = rows[f.pos]; if (!r) return rev.replaceChildren(fc, h('div.card.center', {}, h('p.muted', {}, 'No questions here.')));
+        const q = r.q, yours = a.answers[r.i], last = rows.length - 1, parts = secs(q.solution);
+        const step = (d) => () => go2(Math.min(last, Math.max(0, f.pos + d)), true);
+        const nav = () => h('div.rnav', {}, btn('← Previous', step(-1), 'ghost sm'), h('span.muted', {}, `${f.pos + 1} of ${rows.length}`), btn('Next →', step(1), 'ghost sm'));
+        const strip = h('div.rstrip', {}, rows.map((x, n) => h('button.n.' + (x.st === 'c' ? 'ans' : x.st === 'w' ? 'wr' : 'na') + (n === f.pos ? '.cur' : ''), { type: 'button', 'aria-label': `Question ${x.i + 1}`, onclick: () => go2(n, false) }, String(x.i + 1))));
+        const arrow = (d, t) => h('button.rarrow', { type: 'button', 'aria-label': d < 0 ? 'Previous question' : 'Next question', disabled: d < 0 ? f.pos === 0 : f.pos === last, onclick: step(d) }, t);
+        rev.replaceChildren(h('div.rbar', {}, fc, h('div.rstrip-row', {}, arrow(-1, '‹'), strip, arrow(1, '›'))), h('div.card.rq', {},
+          h('div.rqhead', {}, h('b', {}, `Question ${r.i + 1}`), q.subject && h('span.muted', {}, q.subject), h('span.pill' + (r.st === 'c' ? '.ok' : r.st === 'w' ? '.bad' : ''), {}, label[r.st]), r.t > 0 && h('span.pill', {}, fmtT(r.t))),
+          h('div.q', {}, rich(q.question), figs(q.images)),
+          h('div.ropts', {}, cleanOpts(q.options).map((o, n) => h('div.ropt' + (q.answer === n + 1 ? '.right' : yours === n + 1 ? '.wrong' : ''), {}, h('span.ol', {}, 'ABCD'[n] || String(n + 1)), h('div.ot', {}, rich(o)),
+            (q.answer === n + 1 || yours === n + 1) && h('span.rtag', {}, q.answer === n + 1 ? (yours === n + 1 ? 'Your answer · Correct' : 'Correct answer') : 'Your answer')))),
+          !yours && h('p.muted.skipnote', {}, 'You skipped this question.'),
+          (parts.length > 0 || (q.solutionImages || []).length > 0) && h('div.rsol', {}, parts.map((x) => h('div.rsec' + (/final|^answer/i.test(x.title) ? '.fin' : ''), {}, h('span.rlab', {}, x.title), h('div.rt', {}, rich(x.body)))), figs(q.solutionImages)),
+          nav()));
+        const cur = strip.querySelector('.cur'); if (cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2 + cur.offsetWidth / 2; // keep the open question in view
+        typeset(rev); if (scroll) { const top = rev.getBoundingClientRect().top + scrollY - (document.querySelector('header.float')?.offsetHeight || 0) - 4; if (top < scrollY) scrollTo({ top, behavior: 'smooth' }); }
+      }
+      const drawChips = () => fc.replaceChildren(...[['all', 'All'], ['c', 'Correct'], ['w', 'Wrong'], ['s', 'Skipped'], ['m', 'Marked']].filter(([k]) => k !== 'm' || an.rows.some((r) => r.mark)).map(([k, l]) => h('button.chip' + (f.k === k ? '.on' : ''), { type: 'button', onclick: () => { f.k = k; f.pos = 0; drawChips(); drawRev(); } }, l, h('small', {}, String(an.rows.filter((r) => k === 'all' || (k === 'm' ? r.mark : r.st === k)).length)))));
+      const onKey = (e) => { if (!rev.isConnected) return removeEventListener('keydown', onKey); if (document.body.classList.contains('has-modal') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const n = rowsNow().length; if (e.key === 'ArrowRight') go2(Math.min(n - 1, f.pos + 1), true); if (e.key === 'ArrowLeft') go2(Math.max(0, f.pos - 1), true); };
+      let sx = 0, sy = 0; let sx0 = false; rev.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; sx0 = !!e.target.closest('.rq') && !e.target.closest('.rbar, table, .katex-display, .rsec'); }, { passive: true }); // only a swipe on the question itself changes question
+      rev.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, n = rowsNow().length; if (sx0 && Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2) go2(Math.min(n - 1, Math.max(0, f.pos + (dx < 0 ? 1 : -1))), true); }, { passive: true });
+      addEventListener('keydown', onKey); drawChips(); drawRev(); return [rev]; },
+  };
+  const show = () => { tabs.replaceChildren(...tabNames.map(([k, l]) => h('button.chip' + (k === tab ? '.on' : ''), { type: 'button', onclick: () => { tab = k; show(); } }, l))); body.replaceChildren(...[].concat(views[tab]()).filter(Boolean)); };
+  show();
+  const sub = [t && cat.series.find((s) => s.id === t.seriesId)?.title, day(a.at)].filter(Boolean).join(' · ');
+  page('dash', back('#/dashboard', 'Dashboard'),
+    h('section.rhero', {}, ring(p, 'of full marks'), h('div.rmid', {}, h('span.tag', {}, 'RESULT'), h('h1', {}, a.title), h('p.muted', {}, sub), h('div.bigscore', {}, h('b', {}, String(a.score)), h('span', {}, `/ ${a.max} marks`))),
+      h('div.rcmp', {}, stats && stats.n > 1 ? [h('div', {}, h('b', {}, '#' + stats.rank), h('span', {}, `of ${stats.n} students`)), stats.n >= 3 && h('div', {}, h('b', {}, stats.percentile + '%'), h('span', {}, 'percentile')), h('div', {}, h('b', {}, String(stats.avg)), h('span', {}, 'average score')), h('div', {}, h('b', {}, String(stats.top)), h('span', {}, 'top score'))] : h('p.muted', {}, 'Rank appears once more students attempt this test.'))),
+    h('div.row', { style: 'margin:14px 0' }, t && h('a.btn.ghost.sm', { href: '#/start/' + t.id }, 'Retake this test'), h('a.btn.ghost.sm', { href: '#/series/' + (a.seriesId || '') }, 'More papers')), tabs, body);
+}
+function trend(vals) {
+  const W = 600, H = 170, n = vals.length, x = (i) => (n === 1 ? W / 2 : 20 + (i * (W - 40)) / (n - 1)), y = (v) => H - 20 - (v / 100) * (H - 40), pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  return svg('svg', { class: 'trend', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Score trend over your last ${n} tests` }, [0, 25, 50, 75, 100].map((g) => svg('g', {}, svg('line', { x1: 20, x2: W - 10, y1: y(g), y2: y(g), stroke: 'var(--line)', 'stroke-width': 1 }), svg('text', { x: 0, y: y(g) + 4, fill: 'var(--soft)', 'font-size': 10 }, String(g)))),
+    svg('polygon', { points: `${x(0)},${H - 20} ${pts} ${x(n - 1)},${H - 20}`, fill: 'var(--ac)', opacity: '.1' }), svg('polyline', { points: pts, fill: 'none', stroke: 'var(--ac)', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+    vals.map((v, i) => svg('circle', { cx: x(i), cy: y(v), r: 4, fill: 'var(--card)', stroke: 'var(--ac)', 'stroke-width': 2 }, svg('title', {}, `Test ${i + 1}: ${v}%`))));
+}
+const dkey = (d) => new Date(d).toLocaleDateString('en-CA');
+function heat(A) {
+  const cnt = {}; A.forEach((a) => { const k = dkey(a.at); cnt[k] = (cnt[k] || 0) + 1; });
+  const today = new Date(); today.setHours(12, 0, 0, 0); const mon = new Date(today); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) - 77);
+  const cells = Array.from({ length: 84 }, (_, i) => { const d = new Date(mon); d.setDate(d.getDate() + i); const c = d > today ? -1 : cnt[dkey(d)] || 0; return h('i' + (c < 0 ? '.f' : c > 2 ? '.l3' : c > 1 ? '.l2' : c ? '.l1' : ''), { title: c < 0 ? '' : `${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: ${c} ${c === 1 ? 'test' : 'tests'}` }); });
+  return h('div.heat', { role: 'img', 'aria-label': 'Tests attempted in the last 12 weeks' }, cells);
+}
+function streakOf(A) {
+  const days = new Set(A.map((a) => dkey(a.at))), d = new Date(); let n = 0; if (!days.has(dkey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dkey(d))) { n++; d.setDate(d.getDate() - 1); } return n;
+}
+function dashboard() {
+  recoverPay();
+  if (!user) return page('dash', h('div.card.center', {}, h('h3', {}, 'Sign in to see your dashboard'), h('p.muted', {}, 'Your attempts, analysis and saved progress live here.'), btn('Sign in with Google', () => fb.login())));
+  const A = me.attempts, p = A.map(pctOf), ent = (me.user.ent || []).filter((e) => e.until > Date.now());
+  const totalQ = A.reduce((n, a) => n + a.correct + a.wrong, 0), corr = A.reduce((n, a) => n + a.correct, 0), secs = A.reduce((n, a) => n + (a.timeSec || 0), 0);
+  const subjAgg = {}; A.forEach((a) => Object.entries(a.subj || {}).forEach(([k, x]) => { const g = (subjAgg[k] ||= { name: k, c: 0, w: 0, s: 0, t: 0 }); g.c += x.c; g.w += x.w; g.s += x.s; g.t += x.t; }));
+  const subjects = Object.values(subjAgg).sort((x, y) => y.c + y.w + y.s - (x.c + x.w + x.s));
+  const myS = cat.series.filter((s) => ownsSeries(s) || cat.tests.some((t) => t.seriesId === s.id && A.some((a) => a.testId === t.id)));
+  const list = h('div'), q = h('input', { type: 'search', placeholder: 'Search your results', 'aria-label': 'Search results' }); let all = false;
+  const drawList = () => { const rows = A.filter((a) => a.title.toLowerCase().includes(q.value.toLowerCase())); list.replaceChildren(...[...rows.slice(0, all ? 500 : 8).map((a) => h('div.arow', {}, h('div.ainfo', {}, h('b', {}, a.title), h('div.muted', {}, [cat.series.find((s) => s.id === a.seriesId)?.title, String(day(a.at)).replace(/ /g, '\u00a0')].filter(Boolean).join(' · '))),
+    h('div.ascore', {}, h('b', {}, `${a.score}/${a.max}`), h('span.pill' + (pctOf(a) >= 60 ? '.ok' : pctOf(a) < 35 ? '.bad' : ''), {}, pctOf(a) + '%')), h('a.btn.ghost.sm', { href: '#/result/' + a.id }, 'Analysis'))), !rows.length && h('p.muted', {}, 'No results yet.'), !all && rows.length > 8 && btn(`Show all ${rows.length}`, () => { all = true; drawList(); }, 'ghost sm')].filter(Boolean)); };
+  q.oninput = drawList; drawList();
+  page('dash', h('div.dhead', {}, h('div', {}, h('h1', {}, 'Hi ' + (me.user.name || 'there').split(' ')[0]), h('p.muted', {}, 'Pick up where you left off.')), h('div.row', {}, h('a.btn.sm', { href: '#/series' }, 'Browse series'))),
+    h('div.card.access', {}, h('div', {}, h('h4', {}, 'Your access'), me.user.active ? h('b', {}, `Complete access until ${day(me.user.paidUntil)}`) : ent.length ? h('div.row', {}, ent.map((e) => h('span.pill.ok', {}, e.name))) : h('b', {}, 'Free account')),
+      !me.user.active && h('a.btn.ghost.sm', { href: '#/pricing' }, ent.length ? 'Add more' : 'See plans')),
+    resumeCards(),
+    h('div.tiles6', {}, tile('Tests taken', A.length), tile('Average score', A.length ? Math.round(p.reduce((x, y) => x + y, 0) / A.length) + '%' : '—'), tile('Best score', A.length ? Math.max(...p) + '%' : '—'), tile('Accuracy', totalQ ? pct(corr, totalQ) + '%' : '—', `${totalQ} answered`), tile('Practice time', fmtT(secs)), tile('Day streak', streakOf(A), 'days in a row')),
+    h('div.dgrid', {}, h('div.card', {}, h('h3', {}, 'Score trend'), A.length > 1 ? [h('p.muted', {}, `Your last ${Math.min(20, A.length)} tests, as a percentage of full marks`), trend(A.slice(0, 20).reverse().map(pctOf))] : h('p.muted', {}, 'Take two tests to see your trend.')),
+      h('div.card', {}, h('h3', {}, 'Subject strength'), subjects.length ? subjects.slice(0, 6).map((g) => h('div.grow.compact', {}, h('div.gname', {}, h('b', {}, g.name)), accBar(g), h('div.gnum', {}, h('b', {}, g.c + g.w ? pct(g.c, g.c + g.w) + '%' : '—')))) : h('p.muted', {}, 'Appears after your next test.'))),
+    h('div.dgrid', {}, h('div.card', {}, h('h3', {}, 'Activity'), h('p.muted', {}, 'Last 12 weeks'), heat(A)),
+      h('div.card', {}, h('h3', {}, 'Series progress'), myS.length ? myS.slice(0, 6).map((s) => { const ts = cat.tests.filter((t) => t.seriesId === s.id), d = ts.filter((t) => A.some((a) => a.testId === t.id)).length; return h('a.sprog', { href: '#/series/' + s.id }, h('div', {}, h('b', {}, s.title), h('span.muted', {}, ` ${d}/${ts.length}`)), h('div.prog', { 'aria-hidden': 'true' }, h('i', { style: `width:${pct(d, ts.length)}%` }))); }) : h('p.muted', {}, 'Open a series to start tracking progress.'))),
+    h('div.card', {}, h('div.row', { style: 'justify-content:space-between' }, h('h3', {}, 'Your results'), q), A.length ? list : h('div.center', {}, h('p.muted', {}, 'No results yet. Take your first test.'), h('a.btn', { href: '#/series' }, 'Start a test'))));
+}
+
+const render = guard(async () => {
+  if (!cat) return;
+  const [name = '', id] = location.hash.replace(/^#\/?/, '').split('/');
+  if (exam) { if (name === 'test' && id === exam.id) return; persist(); sync(true); leave(); }
+  scrollTo(0, 0); saveSoon();
+  const needsUser = ['test', 'start', 'result'].includes(name);
+  if (needsUser && !meFresh) return; // tests and results wait for the confirmed account, never the saved copy
+  if (needsUser && !user) return page('series', h('div.card', {}, h('p', {}, 'Sign in to continue.'), btn('Sign in with Google', () => fb.login())));
+  if (name === 'series') return id ? seriesPage(id) : institutes();
+  if (name === 'institute') return institute(id);
+  if (name === 'pricing') return pricing();
+  if (name === 'dashboard') return user && !me ? null : dashboard();
+  if (name === 'start') return instructions(id);
+  if (name === 'test') return startExam(id).catch((e) => { toast(e.message); go(e.status === 402 ? '#/pricing' : '#/series'); });
+  if (name === 'result') return result(id);
+  if (LEGAL[name]) return page('', h('div.card', {}, h('h1', {}, LEGAL[name][0]), LEGAL[name].slice(1).map(([a, b]) => [h('h3', {}, a), h('p', {}, b)])));
+  home();
+});
+addEventListener('hashchange', render);
+addEventListener('hashchange', () => { if (/^#\/(pricing|series)/.test(location.hash) && user) (window.requestIdleCallback || setTimeout)(warmPay); });
+
+const getCat = async () => {
+  const early = await window.__cat; window.__cat = null; if (early && early.series) return early; // started while the page was loading
+  const r = await fetch('/api/catalog'), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Server error (' + r.status + ')'); return j;
+};
+const hideBoot = () => { const b = document.getElementById('boot'); if (!b) return; setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 600); }, Math.max(0, 500 - performance.now())); };
+const inTest = () => /^#\/test\//.test(location.hash); // a test that is loading or running must not be redrawn by the background refresh
+(async () => {
+  const fbp = connect(); fbp.catch(() => {});
+  fb = new Proxy({}, { get: (_, k) => (...a) => fbp.then((f) => f[k](...a)) }); // usable at once; waits for Firebase only when it is really needed
+  const cc = cache.get('cat'), cu = cache.get('u'); let painted = false;
+  if (cc && cc.series) { cat = cc; if (cu && cu.me) { user = cu.u; me = cu.me; } authReady = true; painted = true; render(); hideBoot(); setTimeout(() => loadMath(), 1500); }
+  else app.replaceChildren(h('main', {}, skeleton(3)));
+  let fresh;
+  try { [fresh] = await Promise.all([getCat(), fbp]); }
+  catch (e) { if (painted) return; hideBoot(); return app.replaceChildren(h('main', {}, h('div.card.center', {}, h('p', {}, 'Could not load Rankify. ' + e.message), btn('Try again', () => location.reload(), 'accent')))); }
+  cat = fresh; cache.set('cat', fresh);
+  if (!painted) { render(); hideBoot(); setTimeout(() => loadMath(), 1500); } else if (!exam && !inTest()) render();
+  fb.onUser(guard(async (u) => {
+    const same = !!(user && u && user.uid === u.uid); user = u; if (!same) leave();
+    try { await refreshMe(); } finally { authReady = true; meFresh = true; if (!me) user = null; saveUser(); if (!(same && exam)) render(); }
+  }));
+})();
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
