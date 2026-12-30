@@ -26,6 +26,8 @@ bundle /config.js http=200 size=500
 == round 4: anonymous Firebase token -> free start/submit/attempt (token never logged) ==
 apiKey present: yes
 anon signUp http=400 tokenLen=0 error=ADMIN_ONLY_OPERATION
+== round 5: is email/password sign-in enabled? (dummy sign-in, creates nothing) ==
+signInWithPassword(dummy) http=400 error=INVALID_LOGIN_CREDENTIALS  (EMAIL_NOT_FOUND => provider enabled; OPERATION_NOT_ALLOWED => disabled)
 == candidate paper endpoints for free test 74644803fea7d0f2996c71e4 ==
 [404] (21 bytes) https://rankify-academy.netlify.app/api/test/74644803fea7d0f2996c71e4
 [404] (21 bytes) https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4
