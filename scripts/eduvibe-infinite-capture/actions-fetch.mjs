@@ -367,10 +367,19 @@ async function collect() {
       for (const m of txt.matchAll(/"(https:\/\/[a-z0-9.-]+\/[^"]{1,160}\.js)"/gi)) chunkUrls.add(m[1]);
     };
     scanForChunks(mfeE.body);
+    // webpack chunk map: <id>:"<hash>" pairs followed by +".chunk.js" — the MFE
+    // app chunks (488 = __federation_expose_InfinitePractice).
+    const mfeOrigin = new URL(mfeEntry).origin;
+    const hashMapRe = /\{([0-9]{1,4}:"[a-f0-9]{8}"(?:,[0-9]{1,4}:"[a-f0-9]{8}")*)\}\[e\]\+"\.chunk\.js"/;
+    const hm = hashMapRe.exec(mfeE.body || '');
+    if (hm) {
+      for (const [id, hash] of hm[1].split(',').map(p => p.split(':').map(x => x.replace(/"/g, '')))) {
+        const name = id === '488' ? '__federation_expose_InfinitePractice' : id;
+        chunkUrls.add(`${mfeOrigin}/${name}.${hash}.chunk.js`);
+      }
+    }
     for (const u of [...chunkUrls].slice(0, 10)) log(`   chunk ref: ${u}`);
-    // shell practice chunk too
-    const shellChunks = ['https://pw.eduvibe.cc.cd/assets/practice-B8Yy9hwd.js'];
-    const fetchTargets = [...shellChunks, ...[...chunkUrls].map(u => (u.startsWith('http') ? u : `https://infinite-practice.pw.eduvibe.cc.cd/${u.replace(/^\/+/, '')}`))].slice(0, 8);
+    const fetchTargets = [...chunkUrls].map(u => (u.startsWith('http') ? u : `${mfeOrigin}/${u.replace(/^\/+/, '')}`)).slice(0, 8);
     for (const u of fetchTargets) {
       const e = await timedHttp({ url: u, headers: { ...PW_HEADERS } });
       const name = u.split('/').pop().replace(/[^A-Za-z0-9._-]/g, '_') || 'chunk.js';
