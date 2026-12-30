@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=75748177-978a-4d11-821e-63a50b6d0980
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — DR. NK SHARMA MASTERCLASS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="firebase-config.js"></script>
+  <style>
+    :root {
+      --bg: #FAF7F2; --white: #FFF; --brown-deep: #2A1709; --brown-rich: #422513;
+      --border: #D5C2AF; --lime: #7EB81B; --lime-glow: rgba(126, 184, 27, 0.25);
+      --bad: #b91c1c; --bad-bg: #fdeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--brown-deep); min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .top-strip { background: #1C0F05; color: #F3ECE1; text-align: center; padding: 9px; font-size: 0.8rem; font-weight: 700; border-bottom: 2px solid var(--lime); letter-spacing: 0.12em; }
+    .login-box { max-width: 420px; width: 90%; margin: 50px auto; background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 35px 28px; box-shadow: 0 15px 35px rgba(42,23,9,0.1); position: relative; }
+    .login-box::before { content:''; position: absolute; top:0; left:0; right:0; height: 5px; background: linear-gradient(90deg, var(--brown-deep), var(--lime), var(--brown-deep)); border-radius: 20px 20px 0 0; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; text-align: center; font-weight: 900; margin-top: 6px; }
+    .brand-sub { text-align: center; font-size: 0.82rem; color: #8E6A51; font-weight: 600; margin-bottom: 24px; }
+    .group { margin-bottom: 16px; }
+    .group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    .group input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.95rem; outline: none; background: #FAF7F2; }
+    .group input:focus { border-color: var(--lime); box-shadow: 0 0 0 4px var(--lime-glow); background: #FFF; }
+    .btn { width: 100%; background: var(--brown-deep); color: #FFF; border: 0; padding: 13px; border-radius: 999px; font-weight: 800; cursor: pointer; margin-top: 8px; font-size: 0.95rem; }
+    .btn:hover { background: var(--lime); color: #1C0F05; }
+    .alert { display: none; background: var(--bad-bg); border: 1px solid var(--bad); color: var(--bad); padding: 10px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; text-align: center; }
+    .back { text-align: center; margin-top: 20px; font-size: 0.85rem; }
+    .back a { color: var(--brown-rich); text-decoration: none; font-weight: 700; }
+    footer { background: #1C0F05; color: #D5C2AF; border-top: 3px solid var(--lime); padding: 20px; text-align: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.16em; }
+  </style>
+</head>
+<body>
+  <div class="top-strip">Authorized Personnel Only • Masterclass System</div>
+  <div class="login-box">
+    <div style="text-align:center;"><span style="font-size:0.75rem; font-weight:800; color:var(--lime); background:rgba(126,184,27,0.12); padding:4px 12px; border-radius:999px;">SECURE ACCESS</span></div>
+    <h1 class="brand-title">DR. NK SHARMA MASTERCLASS</h1>
+    <p class="brand-sub">Admin Login Portal</p>
+    <div id="alertBox" class="alert"></div>
+    <form id="loginForm">
+      <div class="group">
+        <label>Admin Email</label>
+        <input type="email" id="email" placeholder="admin@medzenith.com" required>
+      </div>
+      <div class="group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" id="btn" class="btn">Sign In to Dashboard &rarr;</button>
+    </form>
+    <div class="back"><a href='/'>&larr; Return to Student Website</a></div>
+  </div>
+  <footer>MADE BY TEAM MEDZENITH</footer>
+  <script>
+    auth.onAuthStateChanged(user => {
+      if (user && user.email.toLowerCase() === AUTHORIZED_ADMIN_EMAIL.toLowerCase()) {
+        window.location.replace('admin-dashboard.html');
+      }
+    });
+    document.getElementById('loginForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const em = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      const ab = document.getElementById('alertBox');
+      const bt = document.getElementById('btn');
+      ab.style.display = 'none';
+      if (em.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL.toLowerCase()) {
+        ab.textContent = 'Access Denied: Unauthorized admin email.';
+        ab.style.display = 'block';
+        return;
+      }
+      bt.disabled = true; bt.textContent = 'Checking...';
+      try {
+        await auth.signInWithEmailAndPassword(em, pw);
+        window.location.replace('admin-dashboard.html');
+      } catch (err) {
+        ab.textContent = 'Invalid email or password.';
+        ab.style.display = 'block';
+        bt.disabled = false; bt.textContent = 'Sign In to Dashboard →';
+      }
+    };
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="75748177-978a-4d11-821e-63a50b6d0980" data-app-host="app.netlify.com" data-account-tier="free"></script>

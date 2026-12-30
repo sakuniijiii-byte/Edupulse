@@ -13,8 +13,6 @@ page test.html -> 404 3984 (saved 3984 bytes)
 asset https://masterclassdrnksharmamedzenith.netlify.app/.netlify/scripts/hud?variant=public -> 200 36372
 == second-level links from fetched html ==
 == fetch second-level html/js/json not yet fetched ==
-asset2 https://masterclassdrnksharmamedzenith.netlify.app/.netlify/scripts/hud -> 200 36372
-asset2 https://masterclassdrnksharmamedzenith.netlify.app/firebase-config.js -> 200 646
 == file inventory ==
 == fetch( call contexts ==
 == .json string refs ==
@@ -36,4 +34,19 @@ asset2 https://masterclassdrnksharmamedzenith.netlify.app/firebase-config.js -> 
 [404] (3984 bytes) /data/bio.json
 [404] (3984 bytes) /biology.json
 [404] (3984 bytes) /data/biology.json
+== round 2: Firestore REST chapters (unauthenticated, public apiKey) ==
+GET chapters list http=200 bytes=1933465
+docs: 7
+5VFDwCrHcYMC6CKyXkmF | class= 11 chNum= 06 published= True htmlLen= 511294
+7OZy5zcPcRf3WjVrU0rg | class= 11 chNum= 02 published= True htmlLen= 0
+89T3J39xNAhrjetLDmCQ | class= 11 chNum= 10 published= True htmlLen= 325530
+89XB6v1K6GjfXgPzRDTT | class= 12 chNum= 04 published= True htmlLen= 83146
+8Nln332h9J1HftnBqnhb | class= 12 chNum= 07 published= True htmlLen= 369486
+CGfmuxIQFGs3ZHGo6MUQ | class= 11 chNum= 19 published= True htmlLen= 101635
+Dp3tjWb463aEeRpc4O2o | class= 12 chNum= 06 published= True htmlLen= 343783
+field names: ['chNum', 'class', 'createdAt', 'htmlContent', 'isPublished', 'title', 'unit']
+== admin-login page (quiz template may reveal question schema) ==
+page admin-login -> 200 6246
+page admin-login.html -> 200 6246
+page admin.html -> 404 3984
 == done ==
