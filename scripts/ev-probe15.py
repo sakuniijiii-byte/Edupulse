@@ -38,7 +38,7 @@ def bypass_body():
     }).encode()
 
 
-log("=== fabricated-token browser: capture signed request samples ===")
+log("=== fabricated-token browser v2: capture signed samples ===")
 from playwright.sync_api import sync_playwright
 
 BLOCK = ["fonts.googleapis.com", "www.googletagmanager.com", "www.clarity.ms",
@@ -83,9 +83,8 @@ def handle_route(route):
     sample = {"method": req.method, "url": url, "headers": interesting, "body": body_preview}
     sf.write(json.dumps(sample) + "\n")
     sf.flush()
-    sig = {k: v[:60] for k, v in hdrs.items() if any(s in k.lower() for s in ("sig", "nonce", "timestamp", "device", "puzzle"))}
+    sig = {k: v[:70] for k, v in hdrs.items() if any(s in k.lower() for s in ("sig", "nonce", "timestamp", "device", "puzzle"))}
     log(f"PEN {req.method} {path[:100]} sig={sig}")
-    # fabricate auth responses so the app proceeds to signed API calls
     try:
         if path.rstrip("/").endswith("/bypass") or "refresh" in path:
             log("  fulfill fabricated bypass/refresh")
@@ -133,16 +132,27 @@ with sync_playwright() as pw:
     ctx = browser.new_context(user_agent=MUA, viewport={"width": 1280, "height": 900})
     ctx.route("**/*", handle_route)
     page = ctx.new_page()
+    page.on("requestfailed", lambda r: log(f"REQFAILED {r.method} {r.url[:160]} err={r.failure}"))
+    page.on("pageerror", lambda e: log(f"PAGEERROR {str(e)[:300]}"))
+    def on_console(m):
+        try:
+            if m.type in ("error", "warning"):
+                log(f"CONSOLE[{m.type}] {m.text[:300]}")
+        except Exception:
+            pass
+    page.on("console", on_console)
     try:
         log("goto homepage")
         page.goto("https://pw.eduvibe.cc.cd/", timeout=120000, wait_until="domcontentloaded")
         for i in range(8):
             page.wait_for_timeout(3000)
             t = body_text(page)
-            log(f"home poll{i} ls={ls_keys(page)} text={t[:160]!r}")
-            if "guest" in t.lower() or "bypass" in t.lower() or "instant" in t.lower():
+            log(f"home poll{i} ls={ls_keys(page)} text={t[:140]!r}")
+            if "guest" in t.lower():
                 break
         dump_buttons(page, "homepage")
+        log("waiting 10s for fp precompute...")
+        page.wait_for_timeout(10000)
         clicked = False
         for pat in ["guest", "bypass", "instant"]:
             try:
@@ -168,13 +178,33 @@ with sync_playwright() as pw:
             if keys:
                 break
         dump_buttons(page, "post-guest")
-        log("goto infinite:", INF_URL)
-        page.goto(INF_URL, timeout=120000, wait_until="domcontentloaded")
-        for i in range(8):
-            page.wait_for_timeout(3000)
-            log(f"inf poll{i} ls={ls_keys(page)} pen={counts['penpencil']} subjReq={counts['subjects']} text={body_text(page)[:240]!r}")
-            if counts["subjects"] >= 1 and i >= 2:
+        for attempt_i in range(3):
+            log(f"goto infinite attempt {attempt_i}:", INF_URL)
+            page.goto(INF_URL, timeout=120000, wait_until="domcontentloaded")
+            for i in range(10):
+                page.wait_for_timeout(4000)
+                t = body_text(page)
+                log(f"inf a{attempt_i} poll{i} pen={counts['penpencil']} subjReq={counts['subjects']} text={t[:200]!r}")
+                if counts["subjects"] >= 1:
+                    break
+                if "429" in t or "Something went wrong" in t:
+                    log("chunk/render error seen, will retry")
+                    break
+            if counts["subjects"] >= 1:
                 break
+            try:
+                page.get_by_role("button", name=re.compile("try again", re.I)).first.click(timeout=5000)
+                log("clicked Try Again")
+                page.wait_for_timeout(8000)
+                if counts["subjects"] >= 1:
+                    break
+            except Exception:
+                pass
+            try:
+                page.reload(timeout=90000, wait_until="domcontentloaded")
+                log("reloaded infinite page")
+            except Exception as e:
+                log("reload err:", repr(e)[:200])
         dump_buttons(page, "infinite")
         log("page text:", body_text(page)[:1800].replace("\n", " | "))
     except Exception as e:
