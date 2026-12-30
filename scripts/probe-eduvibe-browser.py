@@ -5,7 +5,7 @@ URL = "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16
 CAPDIR = "eduvibe-capture"
 os.makedirs(CAPDIR, exist_ok=True)
 
-captures = []  # {method,url,path,status,json}
+captures = []
 seq = [0]
 
 
@@ -35,7 +35,7 @@ def on_response(resp):
     try:
         url = resp.url
         path = urllib.parse.urlparse(url).path
-        if "penpencil" not in url and "infinite-practice" not in path and "/auth" not in path and "login" not in path:
+        if "penpencil" not in url and "infinite-practice" not in path and "/auth" not in path and "login" not in path and "bypass" not in path:
             return
         method = resp.request.method
         entry = {"method": method, "path": path, "status": resp.status, "json": None}
@@ -52,7 +52,6 @@ def on_response(resp):
                     entry["json"] = j
                     entry["file"] = fn
                 else:
-                    # auth/token endpoints: keys only, NEVER values
                     entry["json_keys_only"] = list(j.keys())[:20] if isinstance(j, dict) else type(j).__name__
                     if isinstance(j, dict) and isinstance(j.get("data"), dict):
                         entry["json_keys_only"] += ["data:" + k for k in list(j["data"].keys())[:20]]
@@ -65,13 +64,28 @@ def on_response(resp):
         print("RESP-HANDLER-ERR", repr(e)[:160]); sys.stdout.flush()
 
 
+def on_request(req):
+    try:
+        url = req.url
+        if "penpencil" in url:
+            path = urllib.parse.urlparse(url).path
+            print(f"REQ {req.method} {path} headers={sorted([h.lower() for h in req.headers.keys()])}")
+            sys.stdout.flush()
+    except Exception:
+        pass
+
+
+def body_text(page):
+    try:
+        return page.evaluate("() => document.body ? document.body.innerText : ''") or ""
+    except Exception:
+        return ""
+
+
 def dump(page, label):
     print(f"\n===== DUMP {label} url={page.url}")
-    try:
-        txt = page.evaluate("() => document.body ? document.body.innerText : ''")
-        print("TEXT:", (txt or "")[:3500].replace("\n\n", "\n"))
-    except Exception as e:
-        print("TEXT-ERR", repr(e)[:200])
+    txt = body_text(page)
+    print("TEXT:", txt[:3500].replace("\n\n", "\n"))
     try:
         btns = page.evaluate("""() => Array.from(document.querySelectorAll('button,a,[role=button]')).slice(0,80).map(e => ({t:(e.innerText||e.textContent||'').trim().slice(0,90), c:(e.className||'').toString().slice(0,70)}))""")
         for b in btns:
@@ -87,7 +101,7 @@ def dump(page, label):
     sys.stdout.flush()
 
 
-def try_click(page, pattern, label, timeout=4000):
+def try_click(page, pattern, label, timeout=6000):
     print(f"--- try_click {label} pattern={pattern!r}")
     try:
         loc = page.get_by_text(re.compile(pattern, re.I)).first
@@ -100,22 +114,45 @@ def try_click(page, pattern, label, timeout=4000):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
-    page = browser.new_page(viewport={"width": 420, "height": 900})
+    browser = p.chromium.launch(
+        headless=False,
+        args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
+    )
+    ctx = browser.new_context(
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        viewport={"width": 1366, "height": 768},
+        locale="en-IN",
+        timezone_id="Asia/Kolkata",
+    )
+    ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+    page = ctx.new_page()
+    try:
+        from playwright_stealth import stealth_sync
+        stealth_sync(page)
+        print("stealth applied")
+    except Exception as e:
+        print("stealth unavailable:", repr(e)[:200])
     page.on("response", on_response)
+    page.on("request", on_request)
     page.on("pageerror", lambda e: print("PAGEERROR:", str(e)[:300]))
     print("goto", URL)
-    page.goto(URL, timeout=60000, wait_until="domcontentloaded")
-    page.wait_for_timeout(7000)
-    dump(page, "initial")
+    page.goto(URL, timeout=90000, wait_until="domcontentloaded")
+    # wait out Cloudflare challenge if present
+    for i in range(18):
+        page.wait_for_timeout(5000)
+        t = body_text(page)
+        print(f"poll{i} challenge={'security verification' in t.lower()} textlen={len(t)} title={page.title()}")
+        sys.stdout.flush()
+        if t and "security verification" not in t.lower():
+            break
+    dump(page, "initial (post-challenge)")
 
     clicked = try_click(page, r"instant\s*access|guest|continue as guest|bypass", "guest/instant")
     if not clicked:
         try_click(page, r"sign in|login|continue", "signin fallback")
-    page.wait_for_timeout(9000)
+    page.wait_for_timeout(10000)
     dump(page, "after guest click")
 
-    # subjects from captured response (in-memory only)
     subjects = []
     for c in captures:
         j = c.get("json") or {}
@@ -128,7 +165,7 @@ with sync_playwright() as p:
         print("CLICK SUBJECT:", name, first.get("subjectId"))
         if name:
             try_click(page, "^" + re.escape(name) + "$", "subject exact")
-            page.wait_for_timeout(7000)
+            page.wait_for_timeout(8000)
             dump(page, "after subject click")
             for c in captures:
                 j = c.get("json") or {}
