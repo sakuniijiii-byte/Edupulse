@@ -5,6 +5,9 @@ name: Probe Rankify API
 # and probes candidate paper endpoints for one FREE test.
 # Triggered by a commit whose message contains [probe-rankify] on any branch.
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
