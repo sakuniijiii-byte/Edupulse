@@ -43,14 +43,30 @@ jobs:
           .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
       - name: Load practice page and capture responses
         run: node scripts/pw-practice-capture.mjs
+      - name: Diagnose auth host from this runner (plain GET, no session)
+        if: always()
+        run: |
+          mkdir -p pw-capture-out
+          {
+            echo "== auth.penpencil.cc.cd/count (with browser Origin header) =="
+            curl -sS -m 20 -D - -o /dev/null -H 'Origin: https://pw.eduvibe.cc.cd' -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' https://auth.penpencil.cc.cd/count 2>&1 | head -30
+            echo
+            echo "== auth.penpencil.cc.cd/count (no Origin header) =="
+            curl -sS -m 20 -D - -o /dev/null https://auth.penpencil.cc.cd/count 2>&1 | head -30
+            echo
+            echo "== auth.penpencil.cc.cd/ (root) =="
+            curl -sS -m 20 -D - -o /dev/null https://auth.penpencil.cc.cd/ 2>&1 | head -30
+          } > pw-capture-out/curl-diag.txt 2>&1 || true
+          cat pw-capture-out/curl-diag.txt
       - name: Publish summary to the branch (this sandbox cannot read Actions logs/artifacts)
         if: always()
         run: |
           if [ ! -f pw-capture-out/summary.json ]; then echo 'No summary produced.'; exit 0; fi
           cp pw-capture-out/summary.json pw-practice-capture-summary.json
+          [ -f pw-capture-out/curl-diag.txt ] && cp pw-capture-out/curl-diag.txt pw-practice-capture-curl-diag.txt
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
-          git add pw-practice-capture-summary.json
+          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt
           if git diff --cached --quiet; then echo 'No summary changes to commit.'; exit 0; fi
           git commit -m 'PW EduVibe practice capture summary [skip ci]'
           git push origin HEAD:${{ github.ref_name }}
