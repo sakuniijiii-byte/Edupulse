@@ -7,6 +7,7 @@ on:
       - .github/workflows/probe-browser2.yml
       - scripts/ev-probe13.py
       - scripts/ev-probe15.py
+      - scripts/ev-probe16.py
 
 permissions:
   contents: write
@@ -23,7 +24,7 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Static recon plus browser via proxy
         run: |
-          xvfb-run -a python3 scripts/ev-probe15.py > /tmp/probe-out.txt 2>&1 || true
+          xvfb-run -a python3 scripts/ev-probe16.py > /tmp/probe-out.txt 2>&1 || true
           cat /tmp/probe-out.txt
       - name: Commit output and captures
         if: always()
