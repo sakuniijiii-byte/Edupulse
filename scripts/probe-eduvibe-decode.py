@@ -98,16 +98,31 @@ const fs = require("fs");
 %s
 function D(l, d) { return B(d - 210, l); }
 const pairs = JSON.parse(fs.readFileSync("/tmp/pairs.json", "utf8"));
-const out = {};
-for (const p of pairs) {
-  try { out[p.k + "|" + p.n] = D(p.k, p.n); } catch (e) { out[p.k + "|" + p.n] = "ERR:" + e.message; }
+const baseArr = q().slice();
+console.log("array len:", baseArr.length);
+function decodeAll(shift) {
+  const rot = baseArr.slice(shift).concat(baseArr.slice(0, shift));
+  q = function () { return rot; };
+  B.igIaYK = {}; B.dJgpOw = undefined; delete B.GGNhIQ;
+  let score = 0; const out = {};
+  for (const p of pairs) {
+    try { const v = D(p.k, p.n); out[p.k + "|" + p.n] = v; if (/^[\x20-\x7e]+$/.test(v)) score++; } catch (e) {}
+  }
+  return { score, out };
 }
+let best = { score: -1, shift: 0, out: null };
+for (let s = 0; s < baseArr.length; s++) {
+  const r = decodeAll(s);
+  if (r.score > best.score) best = { score: r.score, shift: s, out: r.out };
+}
+console.log("BEST SHIFT:", best.shift, "score:", best.score, "/", pairs.length);
+decodeAll(best.shift);
 const login = %s;
-console.log("=== LOGIN CALLS DECODED ===");
+console.log("=== LOGIN CALLS DECODED (best shift) ===");
 for (const [k, n] of login) { try { console.log(k, n, "=>", JSON.stringify(D(k, n))); } catch (e) { console.log(k, n, "ERR", e.message); } }
-fs.writeFileSync("/tmp/decoded.json", JSON.stringify(out, null, 1));
-console.log("decoded total:", Object.keys(out).length);
-""" % (q_code, rot_code, b_code, json.dumps(login_calls))
+fs.writeFileSync("/tmp/decoded.json", JSON.stringify(best.out, null, 1));
+console.log("decoded total:", Object.keys(best.out).length);
+""" % (q_code, "", b_code, json.dumps(login_calls))
 
 with open("/tmp/pairs.json", "w") as f:
     json.dump(pair_list, f)
