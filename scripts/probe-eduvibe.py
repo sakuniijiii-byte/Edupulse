@@ -1,104 +1,106 @@
-import re, urllib.request, urllib.parse, sys
+import re, urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"}
-BATCH = "678b4cf5a3a368218a2b16e7"
+BASE = "https://infinite-practice.pw.eduvibe.cc.cd/"
 
 
-def get(url, headers=None, timeout=30):
-    h = dict(UA); h.update(headers or {})
-    req = urllib.request.Request(url, headers=h)
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read()
 
 
-def snippets(blob, kw, ctx=240, maxn=8):
+def snippets(blob, kw, ctx=300, maxn=10):
     out = []
     for m in re.finditer(re.escape(kw), blob, re.I):
         s = max(0, m.start() - ctx); e = min(len(blob), m.end() + ctx)
-        out.append(blob[s:e].replace("\n", " ")[:2 * ctx + len(kw) + 40])
+        out.append(blob[s:e].replace("\n", " "))
         if len(out) >= maxn:
             break
     return out
 
 
-def analyze(label, texts):
-    blob = "\n".join(t for _, t in texts)
-    print(f"##### {label}: {len(texts)} JS files, {len(blob)} chars")
-    for u, t in texts:
-        print(f"  file {len(t)} chars  {u}")
-    urls = set()
-    for m in re.finditer(r"https?://[^\s\"'`<>\\]+", blob):
-        urls.add(m.group(0).rstrip("),;]}")[:300])
-    apiish = sorted(u for u in urls if re.search(r"api|worker|penpencil|pw\.live|eduvibe", u, re.I))
-    print(f"--- api-ish urls ({len(apiish)})")
-    for u in apiish[:120]:
-        print("URL:", u)
-    paths = set()
-    for m in re.finditer(r"[\"'`]([^\"'`\s]{2,160})[\"'`]", blob):
-        s = m.group(1)
-        if re.search(r"infinitePractice|start-test|submit-test|test-solution|test-service|/auth/|login|guest|bypass|device|refresh|/v[123]/", s, re.I):
-            paths.add(s)
-    print(f"--- interesting path strings ({len(paths)})")
-    for p in sorted(paths)[:160]:
-        print("PATH:", p)
-    for kw in ["infinitePractice", "start-test", "test-service", "submit-test", "test-solution",
-               "Bypass", "guest", "deviceId", "penpencil", "Authorization", "localStorage"]:
-        sn = snippets(blob, kw)
-        print(f"--- snippets {kw!r}: {len(sn)}")
-        for s in sn:
-            print("SNIP:", s)
-    return blob
-
-
-def probe_root(root):
-    print(f"\n========== ROOT {root} ==========")
+files = ["main.20dd9d8a.js", "remoteEntry.js"]
+texts = []
+for f in files:
     try:
-        st, raw = get(root + "/")
+        st, data = get(BASE + f)
+        txt = data.decode("utf-8", "ignore")
+        texts.append((f, txt))
+        print("fetched", st, len(data), f)
     except Exception as e:
-        print("root fetch failed:", repr(e)); return
-    html = raw.decode("utf-8", "ignore")
-    print("root status", st, "bytes", len(raw))
-    assets = re.findall(r'(?:src|href)="([^"]+)"', html)
-    print("HTML assets:", assets)
-    js_urls = []
-    for a in assets:
-        if ".js" in a and "beacon" not in a:
-            js_urls.append(urllib.parse.urljoin(root + "/", a))
-    # always include remoteEntry.js
-    re_url = root + "/remoteEntry.js"
-    if re_url not in js_urls:
-        js_urls.append(re_url)
-    texts = []
-    seen = set()
-    queue = list(js_urls)
-    while queue:
-        url = queue.pop(0)
-        if url in seen:
-            continue
-        seen.add(url)
-        try:
-            st, data = get(url)
-            txt = data.decode("utf-8", "ignore")
-            texts.append((url, txt))
-            print("JS", st, len(data), url)
-        except Exception as e:
-            print("JS failed", url, repr(e)); continue
-        if len(texts) >= 40:
-            print("... chunk cap reached")
-            break
-        # discover more chunk references inside this file
-        for m in re.finditer(r"[\"']([\w./-]+\.js)[\"']", txt):
-            cand = m.group(1)
-            full = urllib.parse.urljoin(root + "/", cand)
-            if full not in seen and full not in queue and "beacon" not in full:
-                queue.append(full)
-    analyze(root, texts)
+        print("FAILED", f, repr(e))
 
+head_blob = "\n".join(t for _, t in texts)
+# enumerate webpack chunk map: id -> hash
+chunkmap = {}
+for m in re.finditer(r'(\d+):"([0-9a-f]{6,10})"', head_blob):
+    chunkmap[m.group(1)] = m.group(2)
+for m in re.finditer(r'"([\w.-]+)":\s*(?:\{[^}]*\}|"([0-9a-f]{6,10})")', head_blob):
+    pass
+print("CHUNK MAP from main/remoteEntry:", chunkmap)
 
-for root in ["https://infinite-practice.pw.eduvibe.cc.cd", "https://auth.pw.eduvibe.cc.cd"]:
+# snippets around chunk id 379 references
+for s in snippets(head_blob, "379", ctx=160, maxn=6):
+    print("SNIP379:", s[:420])
+
+candidates = set()
+for cid, h in chunkmap.items():
+    if cid == "488":
+        candidates.add("__federation_expose_InfinitePractice." + h + ".chunk.js")
+    candidates.add(f"{cid}.{h}.chunk.js")
+# known from earlier probe
+candidates.update([
+    "130.74a7ef1b.chunk.js", "237.2633955c.chunk.js", "311.370310bc.chunk.js",
+    "429.2e988389.chunk.js", "433.28f55ff6.chunk.js", "717.06f41bf3.chunk.js",
+    "98.2dbdbb87.chunk.js", "__federation_expose_InfinitePractice.abdd2907.chunk.js",
+])
+print("CANDIDATE CHUNKS:", sorted(candidates))
+
+all_texts = list(texts)
+for f in sorted(candidates):
     try:
-        probe_root(root)
+        st, data = get(BASE + f)
+        txt = data.decode("utf-8", "ignore")
+        all_texts.append((f, txt))
+        print("chunk fetched", st, len(data), f)
     except Exception as e:
-        print("ROOT ERROR", root, repr(e))
+        print("chunk FAILED", f, repr(e))
 
-print("\n========== DONE ==========")
+blob = "\n".join(t for _, t in all_texts)
+print("TOTAL chars:", len(blob))
+
+urls = set()
+for m in re.finditer(r"https?://[^\s\"'`<>\\]+", blob):
+    urls.add(m.group(0).rstrip("),;]}")[:300])
+print("--- absolute urls")
+for u in sorted(urls)[:120]:
+    print("URL:", u)
+
+segs = set()
+for m in re.finditer(r"[\"'`]([^\"'`\s]{2,180})[\"'`]", blob):
+    s = m.group(1)
+    if re.search(r"infinitePractice|test-service|start-test|submit-test|test-solution|/v3/|batches|subjects|chapters|difficulty", s, re.I):
+        segs.add(s)
+print(f"--- interesting strings ({len(segs)})")
+for s in sorted(segs)[:200]:
+    print("STR:", s)
+
+# template-literal-ish path fragments
+frags = set()
+for m in re.finditer(r"/[A-Za-z0-9_.\-/${}]{3,140}", blob):
+    s = m.group(0)
+    if re.search(r"infinitePractice|test-service|start-test|submit-test|test-solution|subjects|chapters|v3", s):
+        frags.add(s[:180])
+print(f"--- path fragments ({len(frags)})")
+for s in sorted(frags)[:200]:
+    print("FRAG:", s)
+
+for kw in ["infinitePractice", "start-test", "test-service", "difficultyLevel", "questionsCount",
+           "examCategory", "isReattempt", "testMode", "Authorization", "Bearer", "penpencil", "apiUrl"]:
+    sn = snippets(blob, kw)
+    print(f"--- snippets {kw!r}: {len(sn)}")
+    for s in sn:
+        print("SNIP:", s[:760])
+
+print("DONE")
