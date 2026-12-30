@@ -7,6 +7,7 @@ on:
       - .github/workflows/probe-eduvibe.yml
       - scripts/probe-eduvibe.py
       - scripts/probe-eduvibe-browser.py
+      - scripts/probe-eduvibe-decode.py
 
 permissions:
   contents: write
@@ -17,13 +18,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install Playwright chromium
+      - name: Decode EduVibe auth bypass (static + Node dynamic)
         run: |
-          pip install playwright
-          python3 -m playwright install --with-deps chromium
-      - name: Browser probe of EduVibe guest flow
-        run: |
-          python3 scripts/probe-eduvibe-browser.py > /tmp/probe-out.txt 2>&1 || true
+          python3 scripts/probe-eduvibe-decode.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
           head -c 200000 /tmp/probe-out.txt
       - name: Commit probe output and captures
