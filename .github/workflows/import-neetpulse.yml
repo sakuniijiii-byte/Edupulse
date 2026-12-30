@@ -175,6 +175,9 @@ jobs:
           public = 'https://lmm-bucket-public.allen-live.in/' + uuid + suffix
           private = 'https://lmm-bucket-private.allen-live.in/' + uuid + suffix
           urls = [
+              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/1652952507282096841.png',
+              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/1652952561954992649.png',
+              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/17522137751379238598php90Avd3image.png',
               source, private, public,
               public.rsplit('.', 1)[0] + '.JPG',
               'https://www.neetpulse.online/api/revision-media?file=' + uuid + '.webp',
