@@ -70,6 +70,14 @@ def on_request(req):
         if "penpencil" in url:
             path = urllib.parse.urlparse(url).path
             print(f"REQ {req.method} {path} headers={sorted([h.lower() for h in req.headers.keys()])}")
+            fp = req.headers.get("x-device-fp") or req.headers.get("X-Device-Fp")
+            if fp:
+                segs = fp.split(".")
+                meta = []
+                for sg in segs:
+                    kind = "hex" if re.fullmatch(r"[0-9a-fA-F]+", sg or "x") else "b64/other"
+                    meta.append(f"len={len(sg)},{kind}")
+                print(f"FP-META totalLen={len(fp)} segments={meta}")
             sys.stdout.flush()
     except Exception:
         pass
@@ -98,6 +106,11 @@ def dump(page, label):
         print("LOCALSTORAGE KEYS:", keys)
     except Exception as e:
         print("LS-ERR", repr(e)[:200])
+    try:
+        skeys = page.evaluate("() => Object.keys(sessionStorage)")
+        print("SESSIONSTORAGE KEYS:", skeys)
+    except Exception as e:
+        print("SS-ERR", repr(e)[:200])
     sys.stdout.flush()
 
 
@@ -123,16 +136,17 @@ def proxy_route(route):
         path = urllib.parse.urlparse(url).path
         if "penpencil" not in url:
             hit_count[0] += 1
-            if hit_count[0] <= 15:
+            if hit_count[0] <= 250:
                 print(f"ROUTE-HIT {req.method} {urllib.parse.urlparse(url).netloc}{path}")
                 sys.stdout.flush()
             route.continue_()
             return
         print(f"ROUTE-HIT-PENPENCIL {req.method} {path}")
         sys.stdout.flush()
-        keep = ("origin", "referer", "content-type", "authorization", "x-device-fp", "accept", "accept-language")
+        keep = ("origin", "content-type", "authorization", "x-device-fp")
         headers = {k: v for k, v in req.headers.items() if k.lower() in keep}
         headers["User-Agent"] = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+        headers["Referer"] = "https://pw.eduvibe.cc.cd/"
         data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
         r = urllib.request.Request(url, data=data, headers=headers, method=req.method)
         try:
@@ -243,6 +257,30 @@ with sync_playwright() as p:
                     print("CHAPTERS sample:", json.dumps(j["data"][:3])[:2500])
     page.wait_for_timeout(2000)
     browser.close()
+
+print("\n===== DIRECT PYTHON MATRIX (post-browser) =====")
+def direct(method, url, body=None, extra=None):
+    h = {"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+         "Origin": "https://pw.eduvibe.cc.cd", "Referer": "https://pw.eduvibe.cc.cd/"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode(); h["Content-Type"] = "application/json"
+    if extra: h.update(extra)
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=30) as resp:
+            return resp.status, resp.read().decode("utf-8", "ignore")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "ignore")
+    except Exception as e:
+        return -1, repr(e)
+
+for label, method, url, body in [
+    ("bypass-nofp", "POST", "https://api.penpencil.cc.cd/bypass", {}),
+    ("count", "GET", "https://api.penpencil.cc.cd/count", None),
+]:
+    st, b = direct(method, url, body)
+    print(label, st, b[:220].replace("\n", " "))
 
 print("\n===== CAPTURE SUMMARY =====")
 for c in captures:
