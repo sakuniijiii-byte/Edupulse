@@ -14596,7 +14596,7 @@ html.dark .ep-ncert-btn{color:#6ee7b7}
 </footer>
 </div></div>
 <style id="ep-books-css">
-#ep-books{position:fixed;inset:0;z-index:100000;display:none;background:rgba(8,12,20,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+#ep-books{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(8,12,20,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
 #ep-books.on{display:block}
 #ep-books .epb-shell{position:absolute;inset:10px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#0b1120;color:#e2e8f0;border:1px solid rgba(148,163,184,.28);box-shadow:0 24px 80px rgba(0,0,0,.55)}
 #ep-books *{box-sizing:border-box}
@@ -15175,16 +15175,50 @@ function subjectList(bookSubject){
   if(COMBO_SUBJECTS[s])return COMBO_SUBJECTS[s].slice();
   return s.split(',').map(function(x){return x.trim();}).filter(Boolean);
 }
+function fetchJSONChain(urls){
+  var chain=Promise.reject(new Error('no urls'));
+  urls.forEach(function(u){
+    chain=chain.catch(function(){
+      return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' for '+u);return r.json();});
+    });
+  });
+  return chain;
+}
+var DETAILS=null,detPromise=null;
 function loadCatalog(){
-  if(!catPromise)catPromise=fetch('data/books-catalog.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+  if(!catPromise)catPromise=fetchJSONChain([
+    '/data/books-index.json',
+    'data/books-index.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-index.json',
+    '/data/books-catalog.json',
+    'data/books-catalog.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-catalog.json'
+  ]).then(function(d){
     CATALOG=d;
     (d.books||[]).forEach(function(b){b._hay=norm(b.title+' '+(b.subject||'')+' '+((b.chapters||[]).map(function(c){return c.title;}).join(' ')));});
     return d;
   }).catch(function(e){catPromise=null;throw e;});
   return catPromise;
 }
+function loadDetails(){
+  if(DETAILS)return Promise.resolve(DETAILS);
+  if(!detPromise)detPromise=fetchJSONChain([
+    '/data/books-details.json',
+    'data/books-details.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-details.json'
+  ]).then(function(d){
+    DETAILS=d;
+    if(CATALOG)(CATALOG.books||[]).forEach(function(b){
+      var det=d[b.id];
+      if(det){if(det.totalPages!=null)b.totalPages=det.totalPages;if(det.chapters)b.chapters=det.chapters;}
+      b._hay=norm(b.title+' '+(b.subject||'')+' '+((b.chapters||[]).map(function(c){return c.title;}).join(' ')));
+    });
+    return d;
+  }).catch(function(e){detPromise=null;throw e;});
+  return detPromise;
+}
 function loadBanks(){
-  if(!bankPromise)bankPromise=fetch('data/practice-bank-index.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+  if(!bankPromise)bankPromise=fetch('/data/practice-bank-index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
     BANKS={};
     var cc=d.chapterCounts||{};
     Object.keys(cc).forEach(function(k){
@@ -15303,7 +15337,7 @@ function renderDetail(b){
     +'<p>'+esc(metaBits)+'</p><p>'+statsBits+'</p>'
     +'<div class="epb-detail-actions"><a class="epb-btn epb-btn-read" href="'+esc(b.readerUrl)+'" target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read book</a>'
     +'<a class="epb-btn epb-btn-ghost" href="'+esc(b.bookUrl)+'" target="_blank" rel="noopener">EduVibe page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div></div>'
-    +'<div class="epb-chlist"><p class="epb-chhead">Chapters ('+chapters.length+')</p>'+(rows||'<p class="epb-chhead">Chapter list not available yet.</p>')+'</div>';
+    +'<div class="epb-chlist"><p class="epb-chhead">Chapters ('+chapters.length+')</p>'+(rows||(b.chapters?'<p class="epb-chhead">Chapter list not available yet.</p>':'<p class="epb-chhead"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading chapters…</p>'))+'</div>';
 }
 function showGrid(){
   state.view='grid';state.book=null;
@@ -15321,6 +15355,7 @@ function openBook(id){
   $('epb-grid').hidden=true;$('epb-filters').style.display='none';$('epb-detail').hidden=false;
   $('epb-back').hidden=false;$('epb-title-text').textContent=b.title;$('epb-count').textContent='';
   setStatus('');renderDetail(b);
+  if(!b.chapters)loadDetails().then(function(){if(state.book===b)renderDetail(b);}).catch(function(){if(state.book===b)setStatus('<p>Chapter list could not be loaded. <button type="button" class="epb-btn epb-btn-ghost" onclick="window.epOpenBooks(\''+b.id+'\')">Retry</button></p>');});
   var m=$('epb-main');if(m)m.scrollTop=0;
   history.replaceState(null,'',location.pathname+location.search+'#/books/'+b.id);
 }
@@ -15356,7 +15391,7 @@ function bindBooks(){
   var si=$('epb-search'),deb=null;
   si.addEventListener('input',function(){
     if(deb)clearTimeout(deb);
-    deb=setTimeout(function(){state.q=si.value;if(state.view==='grid'&&CATALOG)renderGrid();},160);
+    deb=setTimeout(function(){state.q=si.value;if(state.view==='grid'&&CATALOG){renderGrid();if(state.q&&!DETAILS)loadDetails().then(function(){if(state.view==='grid')renderGrid();}).catch(function(){});}},160);
   });
   ['epb-ch-class','epb-ch-exam','epb-ch-subject'].forEach(function(id){
     $(id).addEventListener('click',function(e){

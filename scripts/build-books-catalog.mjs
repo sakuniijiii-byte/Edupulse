@@ -97,7 +97,13 @@ for (const [bid, det] of details) {
   }
 }
 
-const list = [...books.values()].sort((a, b) =>
+const list = [...books.values()].map(b => {
+  // Prefer the self-hosted cover (images/books/<id>.jpg, fetched by
+  // scripts/download-book-covers.mjs in GitHub Actions) over the PW CDN.
+  const local = `images/books/${b.id}.jpg`;
+  if (b.coverImage && fs.existsSync(local)) { b.coverRemote = b.coverImage; b.coverImage = local; }
+  return b;
+}).sort((a, b) =>
   a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
 
 const bySubject = {};
@@ -126,6 +132,21 @@ const dest = 'data/books-catalog.json';
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, JSON.stringify(out, null, 1));
 console.log('\nwrote', dest);
+
+// Split outputs for fast first load: a light index (grid) + a details map
+// (chapter lists, fetched on demand when a book is opened / searched).
+const indexOut = {
+  generatedAt: out.generatedAt,
+  source: out.source,
+  categories: out.categories,
+  stats: out.stats,
+  books: list.map(b => { const { chapters, ...rest } = b; return rest; }),
+};
+fs.writeFileSync('data/books-index.json', JSON.stringify(indexOut, null, 1));
+const detailsOut = {};
+for (const b of list) detailsOut[b.id] = { totalPages: b.totalPages, chapters: b.chapters || [] };
+fs.writeFileSync('data/books-details.json', JSON.stringify(detailsOut, null, 1));
+console.log('wrote data/books-index.json (' + Math.round(fs.statSync('data/books-index.json').size / 1024) + ' KB) + data/books-details.json (' + Math.round(fs.statSync('data/books-details.json').size / 1024) + ' KB)');
 console.log('books:', list.length, '| with chapter lists:', withChapters);
 console.log('bySubject:', JSON.stringify(bySubject));
 console.log('byClass:', JSON.stringify(byClass));
