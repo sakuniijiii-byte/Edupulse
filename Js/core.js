@@ -4947,18 +4947,18 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
   <div class="dv2 dx animate-fadeIn">
     ${hero}
     ${stats}
-    ${recommendations}
-    <div class="study-section-head"><div><span class="study-overline">YOUR PREPARATION</span><h3>Subject performance</h3></div><span>Based on practice history</span></div>
-    <section class="study-subject-grid" aria-label="Subject performance">${subjectCards}</section>
-    <div class="study-section-head study-plan-heading"><div><span class="study-overline">A LITTLE EVERY DAY</span><h3>Today&apos;s study plan</h3></div><span>${planState.done.length}/${planCandidates.length} complete</span></div>
-    <div class="study-plan-progress" role="progressbar" aria-label="Daily study plan progress" aria-valuemin="0" aria-valuemax="${planCandidates.length}" aria-valuenow="${planState.done.length}"><i style="width:${Math.round(planState.done.length / planCandidates.length * 100)}%"></i></div>
-    <section class="study-plan-card" aria-label="Today's study plan">${plan}</section>
     ${actions}
     ${window.epCampusDashHtml ? window.epCampusDashHtml() : ''}
     <div class="dv2-grid">
       <div class="dv2-col">${saved}${activity}</div>
       <div class="dv2-col">${weakCard}</div>
     </div>
+    ${recommendations}
+    <div class="study-section-head"><div><span class="study-overline">YOUR PREPARATION</span><h3>Subject performance</h3></div><span>Based on practice history</span></div>
+    <section class="study-subject-grid" aria-label="Subject performance">${subjectCards}</section>
+    <div class="study-section-head study-plan-heading"><div><span class="study-overline">A LITTLE EVERY DAY</span><h3>Today&apos;s study plan</h3></div><span>${planState.done.length}/${planCandidates.length} complete</span></div>
+    <div class="study-plan-progress" role="progressbar" aria-label="Daily study plan progress" aria-valuemin="0" aria-valuemax="${planCandidates.length}" aria-valuenow="${planState.done.length}"><i style="width:${Math.round(planState.done.length / planCandidates.length * 100)}%"></i></div>
+    <section class="study-plan-card" aria-label="Today's study plan">${plan}</section>
     ${subjects}
   </div>`;
 }
