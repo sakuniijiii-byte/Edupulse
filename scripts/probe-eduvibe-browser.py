@@ -11,6 +11,7 @@ os.makedirs(CAPDIR, exist_ok=True)
 captures = []
 seq = [0]
 captured_fp = {}
+cookie_holder = {}
 session = creq.Session(impersonate="chrome124")
 
 
@@ -93,6 +94,8 @@ def route_handler(route):
             for k in ("authorization", "content-type", "x-device-fp", "origin", "referer"):
                 if k in req.headers:
                     headers[k] = req.headers[k]
+            if cookie_holder.get("s"):
+                headers["cookie"] = cookie_holder["s"]
             data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
             try:
                 r = session.request(req.method, url, data=data, headers=headers, timeout=40)
@@ -189,10 +192,36 @@ with sync_playwright() as p:
     page.on("requestfailed", lambda r: print(f"REQFAILED {r.method} {urllib.parse.urlparse(r.url).netloc}{urllib.parse.urlparse(r.url).path} err={r.failure}") or sys.stdout.flush())
     page.on("pageerror", lambda e: print("PAGEERROR:", str(e)[:250]))
 
+    def refresh_pen_cookies(label):
+        try:
+            cks = page.context.cookies()
+            pen = [c for c in cks if "penpencil.cc.cd" in (c.get("domain") or "")]
+            cookie_holder["s"] = "; ".join(f"{c['name']}={c['value']}" for c in pen)
+            print(f"[{label}] penpencil cookies: {[(c['name'], len(c.get('value') or '')) for c in pen]}")
+        except Exception as e:
+            print("cookie refresh err:", repr(e)[:200])
+        sys.stdout.flush()
+
+    # STEP 0: visit auth host directly so Cloudflare can issue clearance cookies
+    print("STEP0 pre-visit auth.penpencil.cc.cd/count")
+    try:
+        page.goto("https://auth.penpencil.cc.cd/count", timeout=60000, wait_until="domcontentloaded")
+        for i in range(6):
+            page.wait_for_timeout(5000)
+            t = body_text(page)
+            print(f"auth pre-visit poll{i} title={page.title()!r} text={t[:120]!r}")
+            sys.stdout.flush()
+            if "just a moment" not in t.lower() and "security verification" not in t.lower():
+                break
+    except Exception as e:
+        print("auth pre-visit failed:", repr(e)[:250])
+    refresh_pen_cookies("after auth pre-visit")
+
     # STEP 1: homepage
     print("STEP1 goto homepage", HOME)
     page.goto(HOME, timeout=90000, wait_until="domcontentloaded")
     wait_cf(page, "home")
+    refresh_pen_cookies("after homepage")
     dump(page, "homepage")
 
     # STEP 2: guest mode
