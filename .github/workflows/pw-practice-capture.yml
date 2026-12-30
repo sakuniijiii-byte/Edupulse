@@ -67,6 +67,10 @@ jobs:
           done
           echo; echo "=== deeper: how requests are sent (fetch/XMLHttpRequest usage) ==="
           grep -ohiE '.{80}fetch\(|.{60}XMLHttpRequest.{120}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | head -25
+          echo; echo "=== does the app patch window.fetch? ==="
+          grep -ohiE '.{80}window\.fetch.{160}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | head -20
+          echo "--- assignments ---"
+          grep -ohiE '.{40}(window\.fetch\s*=|fetch\s*=\s*function|fetch\s*=\s*async|\.fetch\s*=).{100}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | head -10
           echo; echo "=== deeper: global exposure of api/request helpers ==="
           grep -ohiE '.{40}(window|globalThis)\.[A-Za-z_$][A-Za-z0-9_$]*\s*=\s*.{80}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | grep -iE 'api|request|fetch|http|client' | head -20
           } > pw-capture-out/signing-research.txt 2>&1
