@@ -1,0 +1,53 @@
+name: Capture PW EduVibe infinite-practice page
+
+# Loads https://pw.eduvibe.cc.cd/infinite-practice?batchId=... in headless
+# Chromium (Playwright) from a GitHub Actions runner and saves whatever the
+# site legitimately serves to an anonymous browser session.
+#
+# Guardrails in scripts/pw-practice-capture.mjs: no request signing, no
+# forged headers, no proxies, no Cloudflare challenge solving. The only
+# interaction is clicking the site's own public "instant access" button if
+# present; if the mobile-number gate or a bot challenge remains, the run
+# stops and uploads what it saw (RESULT.txt says GATED / BOT_CHALLENGE).
+#
+# GitHub only lists workflow_dispatch workflows from the default branch, so
+# on this feature branch the run is started by a push whose head commit
+# message contains [capture-pw-practice]. The artifacts (not a commit) carry
+# the capture out, so nothing is pushed back to the repo.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/0cb12981-edupulse]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pw-practice-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[capture-pw-practice]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install headless Chromium for the capture
+        run: |
+          npm install --prefix .cache/pdf-browser --no-package-lock --no-save playwright-core@1.66.0
+          .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
+      - name: Load practice page and capture responses
+        run: node scripts/pw-practice-capture.mjs
+      - name: Upload capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pw-infinite-practice-capture
+          path: pw-capture-out/
+          if-no-files-found: warn
+          retention-days: 7

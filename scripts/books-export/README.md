@@ -101,3 +101,27 @@ The importer turns `eduvibe-capture.json` into `data/books-catalog.json`
 (Books page library) and `pikachu-export.json` into Practice banks
 (`data/<subject>-<chapter>-pikachu.json`), then the Books page links books
 ↔ chapters ↔ practice.
+
+## 3. PW EduVibe Infinite Practice → `pw-infinite-practice-capture.json`
+
+`pw.eduvibe.cc.cd` (the PW clone portal) renders every route — including
+`/infinite-practice?batchId=…` — behind a mobile-number sign-in gate, and its
+API signs requests (`x-request-signature`, `x-request-timestamp`,
+`x-puzzle-nonce`) with a client-side key. Server-side fetching is therefore
+not possible, and we do **not** forge those headers or route around them.
+Instead the page's own responses are captured from a real browser session:
+
+- **Console route (desktop):** open
+  <https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7>
+  signed in (or via the gate's "instant access" if it unlocks the batch),
+  paste [`pw-practice-recorder.js`](./pw-practice-recorder.js) into DevTools
+  Console, let the questions load (scroll, answer one, open a solution),
+  then run `__evSave()` → downloads `pw-infinite-practice-capture.json`.
+- **Userscript route (Firefox + Tampermonkey, works on Android too):** install
+  [`pw-practice-capture.user.js`](./pw-practice-capture.user.js), open the
+  same URL, and tap **⬇ Save capture (N)** bottom-right. It also records
+  failed resource loads (the lazy-chunk 429 that killed the page in an
+  earlier attempt) and has a **⧉ Copy page text** fallback.
+
+The recorder reads only responses the tab legitimately receives: no signing,
+no header forging, no proxies, no replay.
