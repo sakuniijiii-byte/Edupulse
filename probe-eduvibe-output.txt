@@ -1,14 +1,13 @@
 stealth applied
 goto https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 RESP GET 200 /infinite-practice :: 
-CONSOLE warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-CONSOLE error: Access to fetch at 'https://auth.penpencil.cc.cd/google/start?redirect_uri=https%3A%2F%2Fauth.pw.eduvibe.cc.cd%2Foauth-callback.html%3Fopener%3Dhttps%253A%252F%252Fpw.eduvibe.cc.cd&format=json&session_id=e30b293074e7fadf0e4bbeefab8cea65&poll_challeng
-REQFAILED GET /google/start err=net::ERR_FAILED
-CONSOLE error: Failed to load resource: net::ERR_FAILED
 CONSOLE error: Access to fetch at 'https://auth.penpencil.cc.cd/count' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 REQFAILED GET /count err=net::ERR_FAILED
+CONSOLE error: Failed to load resource: net::ERR_FAILED
+CONSOLE error: Access to fetch at 'https://auth.penpencil.cc.cd/google/start?redirect_uri=https%3A%2F%2Fauth.pw.eduvibe.cc.cd%2Foauth-callback.html%3Fopener%3Dhttps%253A%252F%252Fpw.eduvibe.cc.cd&format=json&session_id=512128170cb9dedf076167c190d1dd25&poll_challeng
+REQFAILED GET /google/start err=net::ERR_FAILED
 CONSOLE error: Failed to load resource: net::ERR_FAILED
 poll0 challenge=False textlen=1594 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
 
