@@ -48,7 +48,30 @@ const UA = 'EduPulse-Importer/1.0 (JEE PYQ import; https://github.com/sakuniijii
 // rules below; extend from MEDZENITH-PYQ-IMPORT-REPORT.md after each run.
 const CHAPTER_OVERRIDES = {
   vectors: ['Physics', 'Basic Mathematics and Vectors'],
+  com: ['Physics', 'Rotational Motion'],
+  shm: ['Physics', 'Oscillations'],
+  electro: ['Physics', 'Electric Charges and Fields'],
+  cap: ['Physics', 'Electrostatic Potential and Capacitance'],
+  mec: ['Physics', 'Moving Charges and Magnetism'],
+  mpm: ['Physics', 'Magnetism and Matter'],
+  geo_opt: ['Physics', 'Ray Optics and Optical Instruments'],
+  semi: ['Physics', 'Semiconductor Electronics'],
+  c_per: ['Chemistry', 'Classification of Elements and Periodicity'],
+  c_goc: ['Chemistry', 'General Organic Chemistry'],
+  c_salt: ['Chemistry', 'Principles Related to Practical Chemistry'],
+  c_poc: ['Chemistry', 'Principles Related to Practical Chemistry'],
+  c_ape: ['Chemistry', 'Oxygen-Containing Compounds'],
+  c_akc: ['Chemistry', 'Oxygen-Containing Compounds'],
 };
+
+// The source chapter "Atoms and Nuclei" is split per question: strong nuclei
+// signals go to Nuclei, everything else (Bohr model, spectra, Rutherford
+// scattering, ...) stays in Atoms. Counts/samples land in the report.
+const NUCLEI_RE = /(binding energy|radioactiv|half[\s-]?life|alpha decay|beta decay|gamma decay|nuclear fission|nuclear fusion|decay constant|disintegration|mass defect|isotopes?|isotones?|isobars?)/i;
+function classifyAtoms(mzq) {
+  const blob = `${JSON.stringify(mzq.stem || '')} ${Object.values(mzq.opts || {}).map(o => (o && typeof o === 'object' ? o.text || '' : o || '')).join(' ')}`;
+  return NUCLEI_RE.test(blob) ? 'Nuclei' : 'Atoms';
+}
 
 const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const STOP = new Set(['and', 'of', 'the', 'in', 'a', 'an']);
@@ -96,6 +119,7 @@ export function resolveChapter(mzch, registry) {
     if (s === subject && chapters.includes(c)) return { status: 'mapped', subject, chapter: c, via: 'override' };
     return { status: 'unmapped', reason: `override target ${s}/${c} not in registry` };
   }
+  if (mzch.id === 'atoms') return { status: 'mapped', subject: 'Physics', chapter: 'Atoms', via: 'atoms-split' };
   const key = tokenKey(mzch.name);
   const exact = chapters.filter(c => tokenKey(c) === key);
   if (exact.length === 1) return { status: 'mapped', subject, chapter: exact[0], via: 'token-match' };
@@ -184,15 +208,105 @@ function stripSolutionHeader(exp) {
   return stripped.replace(/,\s*MISTAKE ALERTS\s*&?\s*SHORT TRICKS\s*$/i, '').trim();
 }
 
+// ---------- Source HTML -> EduPulse text conventions ----------
+// EduPulse practice rendering escapes raw HTML in plain segments and renders
+// $...$ via KaTeX, so source markup must be converted, not passed through:
+//   <span class="frac"><span class="num">..</span><span class="den">..</span></span> -> $\frac{..}{..}$
+//   <sub>x</sub>/<sup>x</sup> -> Unicode sub/superscripts when mappable, else _{x}/^{x}
+//   entities (&rArr; &nbsp; &#945; ...) -> decoded characters
+//   <br> -> newline; any other tag -> stripped (inner text kept)
+const SUB_MAP = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', 'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'j': 'ⱼ', 'k': 'ₖ', 'l': 'ₗ', 'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ', 'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ', '+': '₊', '-': '₋', '−': '₋', '=': '₌', '(': '₍', ')': '₎' };
+const SUP_MAP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ', 'i': 'ⁱ', 'x': 'ˣ', 'p': 'ᵖ', 'b': 'ᵇ', 'd': 'ᵈ', 'e': 'ᵉ', 'g': 'ᵍ', 'h': 'ʰ', 'j': 'ʲ', 'k': 'ᵏ', 'l': 'ˡ', 'm': 'ᵐ', 'o': 'ᵒ', 'r': 'ʳ', 's': 'ˢ', 't': 'ᵗ', 'u': 'ᵘ', 'v': 'ᵛ', 'w': 'ʷ', 'y': 'ʸ', 'z': 'ᶻ', 'c': 'ᶜ', 'f': 'ᶠ' };
+const NAMED_ENTITIES = {
+  amp: '&', lt: '__LT__', gt: '__GT__', quot: '"', apos: "'", nbsp: ' ',
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigmaf: 'ς', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Epsilon: 'Ε', Zeta: 'Ζ', Eta: 'Η', Theta: 'Θ', Iota: 'Ι', Kappa: 'Κ', Lambda: 'Λ', Mu: 'Μ', Nu: 'Ν', Xi: 'Ξ', Omicron: 'Ο', Pi: 'Π', Rho: 'Ρ', Sigma: 'Σ', Tau: 'Τ', Upsilon: 'Υ', Phi: 'Φ', Chi: 'Χ', Psi: 'Ψ', Omega: 'Ω',
+  rArr: '⇒', lArr: '⇐', hArr: '⇔', uarr: '↑', darr: '↓', rarr: '→', larr: '←', harr: '↔', hellip: '…', middot: '·', deg: '°', plusmn: '±', times: '×', divide: '÷', minus: '−', infin: '∞', ne: '≠', le: '≤', ge: '≥', asymp: '≈', prop: '∝', radic: '√', cap: '∩', cup: '∪', sub: '⊂', sup: '⊃', oplus: '⊕', otimes: '⊗', perp: '⊥', prime: '′', Prime: '″', ohm: 'Ω', micro: 'µ', ang: '∠', triangle: '△', therefore: '∴', because: '∵', sim: '∼', cong: '≅', sum: '∑', prod: '∏', int: '∫', part: '∂', nabla: '∇', euro: '€', pound: '£', yen: '¥', cent: '¢', copy: '©', reg: '®', trade: '™',
+};
+function decodeEntities(s, stats) {
+  return String(s ?? '')
+    .replace(/&#(\d+);/g, (m, n) => { stats && stats.entities++; try { return String.fromCodePoint(Number(n)); } catch { return m; } })
+    .replace(/&#x([0-9a-fA-F]+);/g, (m, n) => { stats && stats.entities++; try { return String.fromCodePoint(parseInt(n, 16)); } catch { return m; } })
+    .replace(/&([A-Za-z][A-Za-z0-9]+);/g, (m, name) => {
+      if (stats) stats.entities++;
+      if (Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, name)) return NAMED_ENTITIES[name];
+      if (stats) { stats.unknownEntities[name] = (stats.unknownEntities[name] || 0) + 1; }
+      return '';
+    });
+}
+function findSpanOpen(s, from, cls) {
+  const re = new RegExp(`<span[^>]*\\bclass\\s*=\\s*(["'])${cls}\\1[^>]*>`, 'i');
+  const m = re.exec(s.slice(from));
+  return m ? { start: from + m.index, end: from + m.index + m[0].length } : null;
+}
+function parseSpanInner(s, contentStart) {
+  let depth = 1;
+  const re = /<\/?span[^>]*>/gi;
+  re.lastIndex = contentStart;
+  let m;
+  while ((m = re.exec(s))) {
+    if (m[0][1] === '/') { depth--; if (!depth) return { inner: s.slice(contentStart, m.index), end: m.index + m[0].length }; }
+    else depth++;
+  }
+  return null;
+}
+function extractFracs(s, stats, inFrac) {
+  let out = '', pos = 0;
+  for (;;) {
+    const open = findSpanOpen(s, pos, 'frac');
+    if (!open) { out += s.slice(pos); break; }
+    out += s.slice(pos, open.start);
+    const body = parseSpanInner(s, open.end);
+    if (!body) { out += s.slice(open.start); break; }
+    if (stats) stats.frac++;
+    const numOpen = findSpanOpen(body.inner, 0, 'num');
+    const denOpen = findSpanOpen(body.inner, 0, 'den');
+    let replacement = null;
+    if (numOpen && denOpen) {
+      const num = parseSpanInner(body.inner, numOpen.end);
+      const den = parseSpanInner(body.inner, denOpen.end);
+      if (num && den) {
+        const n = cleanText(num.inner, stats, true);
+        const d = cleanText(den.inner, stats, true);
+        replacement = inFrac ? `\\frac{${n}}{${d}}` : `$\\frac{${n}}{${d}}$`;
+      }
+    }
+    out += replacement ?? cleanText(body.inner, stats, inFrac);
+    pos = body.end;
+  }
+  return out;
+}
+function cleanText(s, stats, inFrac = false) {
+  let t = extractFracs(String(s ?? ''), stats, inFrac);
+  t = t.replace(/<br\s*\/?>/gi, () => { if (stats) stats.br++; return '\n'; });
+  const conv = (kind, map) => (m, inner) => {
+    if (stats) stats[kind]++;
+    const content = decodeEntities(inner, stats).trim();
+    // Inside $rac{...}$ proper LaTeX braces render best; in plain text prefer
+    // Unicode super/subscripts (the practice renderer shows braced forms literally).
+    if (!inFrac && content && [...content].every(ch => Object.prototype.hasOwnProperty.call(map, ch))) return [...content].map(ch => map[ch]).join('');
+    return kind === 'sub' ? `_{${content}}` : `^{${content}}`;
+  };
+  t = t.replace(/<sub[^>]*>([^<]*)<\/sub>/gi, conv('sub', SUB_MAP));
+  t = t.replace(/<sup[^>]*>([^<]*)<\/sup>/gi, conv('sup', SUP_MAP));
+  t = t.replace(/<[^>]+>/g, () => { if (stats) stats.tagsStripped++; return ''; });
+  t = decodeEntities(t, stats);
+  t = t.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (!inFrac) t = t.replace(/__LT__/g, '<').replace(/__GT__/g, '>');
+  return t;
+}
+
 const newShapeStats = () => ({
   stemKinds: {}, blockTypes: {}, optionCounts: {}, ansForms: {}, sections: {},
   multiFlag: 0, multiLetter: 0, missingExp: 0, stemImages: 0, optionImages: 0, matchTables: 0,
+  html: { frac: 0, sub: 0, sup: 0, br: 0, entities: 0, tagsStripped: 0, unknownEntities: {} },
+  bonus: 0, tableBlockSamples: [], unknownBlockSamples: [],
 });
 function bump(obj, k) { obj[k] = (obj[k] || 0) + 1; }
 
 async function convertQuestion(mzq, ctx) {
   const { images, shape, mergedNames } = ctx;
-  const skip = reason => ({ skip: reason, sample: { id: mzq.id, cid: mzq.cid, on: mzq.on, s: mzq.s, yr: mzq.yr, ans: mzq.ans, t: mzq.t, stem: JSON.stringify(mzq.stem || '').slice(0, 200) } });
+  const skip = reason => ({ skip: reason, sample: { id: mzq.id, cid: mzq.cid, on: mzq.on, s: mzq.s, yr: mzq.yr, ans: mzq.ans, t: mzq.t, stem: JSON.stringify(mzq.stem || '').slice(0, 200), opts: JSON.stringify(mzq.opts || '').slice(0, 250) } });
   bump(shape.sections, String(mzq.s ?? '?'));
   if (mzq.multi) shape.multiFlag++;
 
@@ -213,25 +327,41 @@ async function convertQuestion(mzq, ctx) {
     const hasBlocks = Array.isArray(stem.blocks);
     const hasMatch = !!(stem.match_table || stem.matchTable);
     bump(shape.stemKinds, hasBlocks && hasMatch ? 'blocks+match_table' : hasBlocks ? 'blocks' : hasMatch ? 'match_table' : Object.keys(stem).sort().join('+') || 'empty-object');
-    if (hasBlocks) {
-      for (const b of stem.blocks) {
-        const type = String(b?.type || 'text');
+    const walkBlocks = async blocks => {
+      for (const b of blocks || []) {
+        if (typeof b === 'string') { textParts.push(b); continue; }
+        if (!b || typeof b !== 'object') continue;
+        const type = String(b.type || 'text');
         bump(shape.blockTypes, type);
-        if (type === 'img') { shape.stemImages++; await handleImg(b.src || b.url || b.image || ''); }
-        else textParts.push(String(b?.content ?? b?.text ?? b?.html ?? ''));
+        if (type === 'img') { shape.stemImages++; await handleImg(b.src || b.url || b.image || ''); continue; }
+        if (type === 'stmt_box') { await walkBlocks(Array.isArray(b.items) ? b.items : []); continue; }
+        if (type === 'table') {
+          if (shape.tableBlockSamples.length < 3) shape.tableBlockSamples.push(JSON.stringify(b).slice(0, 300));
+          const bh = b.headers || b.h || b.table?.headers;
+          const br = b.rows || b.r || b.table?.rows;
+          if ((bh || br) && !table) table = { headers: (bh || []).map(x => cleanText(x, shape.html)), rows: (br || []).map(r => (Array.isArray(r) ? r : [r]).map(x => cleanText(x, shape.html))) };
+          else if (b.content ?? b.text ?? b.html) textParts.push(String(b.content ?? b.text ?? b.html));
+          else if (br) textParts.push(br.map(r => (Array.isArray(r) ? r : [r]).map(x => cleanText(x, shape.html)).join(' | ')).join('\n'));
+          continue;
+        }
+        const txt = b.content ?? b.text ?? b.html;
+        if (txt != null) textParts.push(String(txt));
+        if (Array.isArray(b.items)) await walkBlocks(b.items);
+        if (txt == null && !Array.isArray(b.items) && shape.unknownBlockSamples.length < 3) shape.unknownBlockSamples.push(JSON.stringify(b).slice(0, 300));
       }
-    }
+    };
+    if (hasBlocks) await walkBlocks(stem.blocks);
     const mt = stem.match_table || stem.matchTable;
     if (mt) {
       shape.matchTables++;
       const rows = Array.isArray(mt.rows) ? mt.rows : [];
       table = {
-        headers: [String(mt.h1 ?? 'List I'), String(mt.h2 ?? 'List II')],
+        headers: [cleanText(mt.h1 ?? 'List I', shape.html), cleanText(mt.h2 ?? 'List II', shape.html)],
         rows: rows.map(r => {
-          if (Array.isArray(r)) return r.map(x => String(x ?? '').trim());
+          if (Array.isArray(r)) return r.map(x => cleanText(x, shape.html));
           return [
-            `${r?.l_label ?? ''} ${r?.l_text ?? ''}`.trim(),
-            `${r?.r_label ?? ''} ${r?.r_text ?? ''}`.trim(),
+            cleanText(`${r?.l_label ?? ''} ${r?.l_text ?? ''}`, shape.html),
+            cleanText(`${r?.r_label ?? ''} ${r?.r_text ?? ''}`, shape.html),
           ];
         }),
       };
@@ -241,7 +371,7 @@ async function convertQuestion(mzq, ctx) {
     if (stem.intro && !hasMatch) textParts.unshift(String(stem.intro));
     if (stem.outro && !hasMatch) textParts.push(String(stem.outro));
   }
-  const stemText = textParts.map(x => String(x || '').trim()).filter(Boolean).join('\n').trim();
+  const stemText = textParts.map(x => cleanText(x, shape.html)).filter(Boolean).join('\n').trim();
 
   // --- options ---
   const rawOpts = mzq.opts || mzq.options || {};
@@ -253,7 +383,7 @@ async function convertQuestion(mzq, ctx) {
   let anyOptImg = false;
   for (let i = 0; i < optKeys.length; i++) {
     const v = Array.isArray(rawOpts) ? rawOpts[i] : rawOpts[optKeys[i]];
-    const text = typeof v === 'string' ? v.trim() : String(v?.text ?? '').trim();
+    const text = cleanText(typeof v === 'string' ? v : String(v?.text ?? ''), shape.html);
     const imgs = (v && typeof v === 'object' && Array.isArray(v.imgs)) ? v.imgs : [];
     const refs = [];
     for (const src of imgs) { shape.optionImages++; const r = await images.store(src); if (r) refs.push(r); }
@@ -273,7 +403,10 @@ async function convertQuestion(mzq, ctx) {
   } else if (typeof rawAns === 'string' && rawAns.trim()) {
     const letters = rawAns.toUpperCase().match(/[A-Z]/g) || [];
     const looksNumeric = /^-?\d+(?:\.\d+)?$/.test(rawAns.trim());
-    if (letters.length && optKeys.length) {
+    if (options.length && /bonus/i.test(rawAns)) {
+      // Officially dropped/bonus question: any answer is accepted.
+      indices = options.map((_, i) => i); ansForm = 'bonus'; shape.bonus++;
+    } else if (letters.length && optKeys.length) {
       ansForm = letters.length > 1 ? 'multi-letter' : 'letter';
       const idx = letters.map(L => optKeys.indexOf(L));
       if (idx.every(x => x >= 0)) indices = uniqueInts(idx);
@@ -289,7 +422,7 @@ async function convertQuestion(mzq, ctx) {
   // --- validation (mirrors normalizeQuestion fatals) ---
   if (!stemText) return skip('empty-stem');
   if (stemText.length > 4000) return skip('stem-too-long');
-  if (options.length < 2) return skip(options.length < 2 ? 'missing-options' : 'missing-options');
+  if (options.length < 2) return skip((mzq.s === 'B' || ansForm === 'numeric') ? 'numerical-no-options' : 'missing-options');
   if (options.some((o, j) => !o && !optionImages[j].length)) return skip('empty-option-no-image');
   if (options.length > 8) return skip('too-many-options');
   if (!indices) {
@@ -299,7 +432,7 @@ async function convertQuestion(mzq, ctx) {
     return skip('answer-not-in-options');
   }
 
-  const exp = stripSolutionHeader(mzq.exp || mzq.explanation || '');
+  const exp = stripSolutionHeader(cleanText(mzq.exp || mzq.explanation || '', shape.html));
   if (!exp) shape.missingExp++;
   const examLabel = String(mzq.t || '').trim();
   const note = mergedNames ? `${mzq.cn || ''} · ${examLabel}`.replace(/^ · | · $/g, '') : examLabel;
@@ -363,7 +496,7 @@ async function importAll({ only } = {}) {
   await pool(selected, async ch => {
     const r = resolved.get(ch.id);
     const row = { id: ch.id, name: ch.name, subj: ch.subj, cls: ch.cls, status: r.status, via: r.via || '', sourceCount: 0, converted: 0, skipped: {} };
-    if (r.status === 'mapped') { row.subject = r.subject; row.chapter = r.chapter; row.file = `${slugify(r.subject)}-${slugify(r.chapter)}-pyq.json`; }
+    if (r.status === 'mapped') { row.subject = r.subject; row.chapter = r.chapter; row.file = `${slugify(r.subject)}-${slugify(r.chapter)}-pyq.json`; if (ch.id === 'atoms') row.file += ' + physics-nuclei-pyq.json (split)'; }
     if (r.status === 'unmapped') { row.reason = r.reason; row.suggestions = (r.suggestions || []).map(s => `${s.c} (${s.score})`); report.unmapped.push(row); }
     if (r.status === 'ambiguous') { row.candidates = r.candidates; report.unmapped.push(row); }
     report.chapters.push(row);
@@ -379,13 +512,22 @@ async function importAll({ only } = {}) {
     }
     row.sourceCount = list.length;
     report.totals.sourceQuestions += list.length;
-    const file = row.file;
-    if (!bankQuestions.has(file)) { bankQuestions.set(file, []); bankMeta.set(file, { subject: r.subject, chapter: r.chapter, sourceChapters: [] }); }
-    bankMeta.get(file).sourceChapters.push(ch.id);
-    const merged = byFile.get(file).length > 1;
+    const isAtoms = ch.id === 'atoms';
+    const ensureBank = (file, chapter) => {
+      if (!bankQuestions.has(file)) { bankQuestions.set(file, []); bankMeta.set(file, { subject: r.subject, chapter, sourceChapters: [] }); }
+      if (!bankMeta.get(file).sourceChapters.includes(ch.id)) bankMeta.get(file).sourceChapters.push(ch.id);
+    };
+    ensureBank(row.file.split(' ')[0], r.chapter);
+    const merged = isAtoms ? true : (byFile.get(row.file.split(' ')[0])?.length || 0) > 1;
     for (const mzq of list) {
-      const { q, skip, sample } = await convertQuestion(mzq, { images, shape, targetChapter: r.chapter, mergedNames: merged });
-      if (q) { bankQuestions.get(file).push(q); row.converted++; report.totals.converted++; }
+      const target = isAtoms ? classifyAtoms(mzq) : r.chapter;
+      const file = isAtoms ? `${slugify(r.subject)}-${slugify(target)}-pyq.json` : row.file;
+      ensureBank(file, target);
+      const { q, skip, sample } = await convertQuestion(mzq, { images, shape, targetChapter: target, mergedNames: merged });
+      if (q) {
+        bankQuestions.get(file).push(q); row.converted++; report.totals.converted++;
+        if (isAtoms) { row.split ||= {}; row.split[target] = (row.split[target] || 0) + 1; }
+      }
       else {
         row.skipped[skip] = (row.skipped[skip] || 0) + 1;
         report.totals.skipped++;
@@ -431,7 +573,7 @@ function renderReport(r) {
     lines.push('');
     for (const [reason, samples] of Object.entries(r.skipSamples)) {
       lines.push(`### Samples: ${reason}`, '');
-      for (const s of samples) lines.push(`- \`${s.chapter}\` id=${s.id} on=${s.on} s=${s.s} yr=${s.yr} ans=${JSON.stringify(s.ans)} t=${s.t} — ${String(s.stem).slice(0, 160)}`);
+      for (const s of samples) lines.push(`- \`${s.chapter}\` id=${s.id} on=${s.on} s=${s.s} yr=${s.yr} ans=${JSON.stringify(s.ans)} t=${s.t} — ${String(s.stem).slice(0, 160)}${s.opts ? `\n  opts: ${String(s.opts).slice(0, 220)}` : ''}`);
       lines.push('');
     }
   }
@@ -444,7 +586,11 @@ function renderReport(r) {
     `- Answer forms: ${JSON.stringify(sh.ansForms)}`,
     `- multi flag: ${sh.multiFlag}; multi-letter answers: ${sh.multiLetter}`,
     `- Match tables: ${sh.matchTables}; stem images: ${sh.stemImages}; option images: ${sh.optionImages}`,
-    `- Missing/empty solutions: ${sh.missingExp}`, '');
+    `- Missing/empty solutions: ${sh.missingExp}`,
+    `- HTML conversions: frac=${sh.html.frac} sub=${sh.html.sub} sup=${sh.html.sup} br=${sh.html.br} entities=${sh.html.entities} tagsStripped=${sh.html.tagsStripped} unknownEntities=${JSON.stringify(sh.html.unknownEntities)}`,
+    `- Bonus-answer questions converted (any option accepted): ${sh.bonus}`, '');
+  if (sh.tableBlockSamples?.length) lines.push(`Table-block samples:\n\n${sh.tableBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
+  if (sh.unknownBlockSamples?.length) lines.push(`Unknown-block samples:\n\n${sh.unknownBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
   lines.push('## Figures', '',
     `- data-URI images stored: ${r.images.dataUri}; downloaded: ${r.images.downloaded}; failed: ${r.images.failed}`,
     `- Unique files in images/medzenith-pyq/: ${r.images.uniqueFiles} (${(r.images.bytes / 1048576).toFixed(2)} MB)`, '');
@@ -465,7 +611,7 @@ function renderReport(r) {
   lines.push('## Per-chapter results', '', '| Source id | Name | Target | Source n | Converted | Skipped |', '|---|---|---|---:|---:|---|');
   for (const c of [...r.chapters].sort((a, b) => a.subj.localeCompare(b.subj) || a.name.localeCompare(b.name))) {
     const skipTxt = Object.entries(c.skipped).map(([k, v]) => `${k}:${v}`).join(', ');
-    lines.push(`| ${c.id} | ${c.name} | ${c.file || `**${c.status}**`} | ${c.sourceCount} | ${c.converted} | ${skipTxt}${c.error ? ` error: ${c.error}` : ''} |`);
+    lines.push(`| ${c.id} | ${c.name} | ${c.file || `**${c.status}**`} | ${c.sourceCount} | ${c.converted}${c.split ? ` (split: ${Object.entries(c.split).map(([k, v]) => `${k}=${v}`).join(', ')})` : ''} | ${skipTxt}${c.error ? ` error: ${c.error}` : ''} |`);
   }
   lines.push('');
   return lines.join('\n');
@@ -528,7 +674,28 @@ async function selfTest() {
     stem: { blocks: [{ type: 'text', content: 'Find the value of x.' }] },
     opts: {}, ans: '7', exp: 'Q100. (JEE Main 2024)\n⇒ Correct Answer: (7)\nStep 1: x=7.', multi: false,
   }, ctx);
-  assert(q5.skip === 'missing-options', `Q5 numeric skipped (got ${q5.skip})`);
+  assert(q5.skip === 'numerical-no-options', `Q5 numeric skipped (got ${q5.skip})`);
+
+  // Fixture 6: frac spans + sup/sub + entity in solution header (&rArr;)
+  const q6 = await convertQuestion({
+    id: 2, cid: 'units', cn: 'Units and Measurements', on: 2, s: 'A', t: 'JEE Main 2026 (Online) 8th April Evening Shift', yr: 2026,
+    stem: { blocks: [{ type: 'text', content: 'Consider H =<span class="frac"><span class="num">x<sup>p</sup> ε<sup>q</sup></span><span class="den">t<sup>s</sup></span></span> and k<sub>B</sub> &amp; m<sub>1</sub>.' }] },
+    opts: { A: { text: '1', imgs: [] }, B: { text: '2', imgs: [] } },
+    ans: 'A', exp: 'Q2. (JEE Main 2026 (Online) 8th April Evening Shift)\n&rArr; Correct Answer: (A)\nStep 1: done.', multi: false,
+  }, ctx);
+  assert(q6.q && q6.q.q.includes('$\\frac{x^{p} ε^{q}}{t^{s}}$'), `Q6 frac converted (got: ${q6.q?.q})`);
+  assert(!q6.q.q.includes('<span') && q6.q.q.includes('k_{B}') && q6.q.q.includes('m₁') && q6.q.q.includes('&'), 'Q6 sub/entity cleaned');
+  assert(q6.q.s.startsWith('Step 1'), 'Q6 entity-header stripped');
+
+  // Fixture 7: stmt_box + bonus answer
+  const q7 = await convertQuestion({
+    id: 7, cid: 'units', cn: 'Units and Measurements', on: 7, s: 'A', t: 'JEE Main 2020', yr: 2020,
+    stem: { blocks: [{ type: 'stmt_box', items: [{ type: 'text', content: 'Assertion : X is true.' }, { type: 'text', content: 'Reason : Y is true.' }] }, { type: 'text', content: 'Choose the correct option:' }] },
+    opts: { A: { text: 'Both correct', imgs: [] }, B: { text: 'A correct', imgs: [] } },
+    ans: 'Bonus', exp: 'Step 1: bonus question.', multi: false,
+  }, ctx);
+  assert(q7.q && q7.q.q.includes('Assertion : X is true.') && q7.q.q.includes('Reason : Y is true.'), 'Q7 stmt_box text kept');
+  assert(q7.q.acceptedCorrect?.length === 2 && q7.q.a === 1, 'Q7 bonus accepts any option');
 
   console.log('PASS import-medzenith-pyq self-test');
 }
