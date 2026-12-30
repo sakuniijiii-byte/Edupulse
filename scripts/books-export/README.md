@@ -134,9 +134,23 @@ no header forging, no proxies, no replay.
   `maxChapter: 106`, `multiLangEnabled: true`, `pyqEnabled: false`.
 - Parse a capture with `node scripts/pw-practice-capture-parse.mjs <file>`
   → writes `data/pw-infinite-practice/<batchId>.json`.
-- Next capture must go deeper: tap a **subject** → wait for chapters → tap a
-  **chapter** → let the questions load → save. The recorder keeps every call
-  in the session, so the new file will contain the subjects call too.
+- **Second capture** (`pw-infinite-practice-capture-2.json`, 2026-12-30):
+  - `GET /infinite-practice/chapters?batchId=&subjectId=734chcfe…` → 22
+    Botany chapters, each with `chapterId`, `classId`, `questionCount`
+    (+ easy/medium/hard/PYQ split), `englishName`.
+  - `POST /infinite-practice/start-test` → `{ _id: testId, questions: [10] }`;
+    each question: `questionId`, `content` (HTML), `plainQuestionText`,
+    `type`, `difficulty`, `typeTitle`, `chapterId/Name`, `subjectId/Name`,
+    `options: [{text}]`.
+  - `POST /infinite-practice/submit-question?testId=` → per-question answer:
+    `options[].isCorrect`, `solution[].videoSolution.url`, `otherSolution`,
+    `questionStatus`, `correctAnswerPercentage`.
+  - The recorder logs response bodies only — the **request payloads** of
+    `start-test` / `submit-question` were not captured, so the recorder
+    (userscript v1.1 / console script) now also stores `reqBody`.
+  - To build the batch bank, capture once more: guest → Botany → tap a
+    chapter → start test → answer one question → save. That reveals the
+    payload shape needed for a crawl walker.
 
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless

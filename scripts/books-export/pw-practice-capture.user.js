@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.0
+// @version      1.1
 // @description  Records every JSON/text response the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, then downloads pw-infinite-practice-capture.json for import into EduPulse. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -36,6 +36,11 @@
       if (interesting(url) && !skip(url)) {
         const ct = (r.headers && r.headers.get && r.headers.get('content-type')) || '';
         const entry = { via: 'fetch', url, method: (args[1] && args[1].method) || 'GET', status: r.status, contentType: ct };
+        try {
+          const b = args[1] && args[1].body;
+          if (typeof b === 'string') entry.reqBody = b.slice(0, 20000);
+          else if (b && typeof b.toString === 'function' && !(typeof Blob !== 'undefined' && b instanceof Blob)) entry.reqBody = String(b).slice(0, 20000);
+        } catch (e) { /* ignore */ }
         if (ct.includes('json') || ct.includes('text') || ct === '') {
           const t = await r.clone().text();
           entry.body = t.length > MAX ? t.slice(0, MAX) : t;
@@ -52,13 +57,14 @@
 
   const xo = XMLHttpRequest.prototype.open, xs = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; this.__m = m; return xo.apply(this, arguments); };
-  XMLHttpRequest.prototype.send = function () {
+  XMLHttpRequest.prototype.send = function (payload) {
+    this.__reqBody = typeof payload === 'string' ? payload : (payload ? String(payload) : null);
     this.addEventListener('load', () => {
       try {
         const url = String(this.__u || '');
         if (interesting(url) && !skip(url)) {
           const body = typeof this.responseText === 'string' ? this.responseText.slice(0, MAX) : null;
-          R.calls.push({ via: 'xhr', url, method: this.__m, status: this.status, contentType: this.getResponseHeader('content-type'), body });
+          R.calls.push({ via: 'xhr', url, method: this.__m, status: this.status, contentType: this.getResponseHeader('content-type'), reqBody: this.__reqBody ? this.__reqBody.slice(0, 20000) : null, body });
           console.log('[PW-REC-xhr]', this.status, url.slice(0, 140));
         }
       } catch (e) {}

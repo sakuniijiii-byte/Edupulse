@@ -31,6 +31,11 @@
       if (interesting(url) && !url.includes('analytics.google.com') && !url.includes('/cdn-cgi/')) {
         const ct = (r.headers && r.headers.get && r.headers.get('content-type')) || '';
         const entry = { via: 'fetch', url, method: (args[1] && args[1].method) || 'GET', status: r.status, contentType: ct };
+        try {
+          const b = args[1] && args[1].body;
+          if (typeof b === 'string') entry.reqBody = b.slice(0, 20000);
+          else if (b && typeof b.toString === 'function' && !(typeof Blob !== 'undefined' && b instanceof Blob)) entry.reqBody = String(b).slice(0, 20000);
+        } catch (e) { /* ignore */ }
         if (ct.includes('json') || ct.includes('text') || ct === '') {
           const t = await r.clone().text();
           entry.body = t.length > MAX ? t.slice(0, MAX) : t;
@@ -47,13 +52,14 @@
 
   const xo = XMLHttpRequest.prototype.open, xs = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; this.__m = m; return xo.apply(this, arguments); };
-  XMLHttpRequest.prototype.send = function () {
+  XMLHttpRequest.prototype.send = function (payload) {
+    this.__reqBody = typeof payload === 'string' ? payload : (payload ? String(payload) : null);
     this.addEventListener('load', () => {
       try {
         const url = String(this.__u || '');
         if (interesting(url)) {
           const body = typeof this.responseText === 'string' ? this.responseText.slice(0, MAX) : null;
-          rec.calls.push({ via: 'xhr', url, method: this.__m, status: this.status, contentType: this.getResponseHeader('content-type'), body });
+          rec.calls.push({ via: 'xhr', url, method: this.__m, status: this.status, contentType: this.getResponseHeader('content-type'), reqBody: this.__reqBody ? this.__reqBody.slice(0, 20000) : null, body });
           console.log('[REC-xhr]', this.status, url.slice(0, 140));
         }
       } catch (e) {}

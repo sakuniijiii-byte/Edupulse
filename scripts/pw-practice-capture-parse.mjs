@@ -47,19 +47,60 @@ for (const c of apiCalls) {
       pyqEnabled: d.pyqEnabled ?? null,
     };
   }
-  if (d && Array.isArray(d.chapters)) {
-    out.chapters = d.chapters.map(ch => ({ name: ch.englishName || ch.name || ch.title, id: ch.chapterId || ch.id, subjectId: ch.subjectId || null }));
+  if (Array.isArray(d)) {
+    // /infinite-practice/chapters → array of chapters for a subject
+    out.chapters = d.map(ch => ({
+      name: ch.englishName || ch.name || ch.title,
+      id: ch.chapterId || ch.id,
+      subjectId: ch.subjectId || null,
+      classId: ch.classId || null,
+      questionCount: ch.questionCount != null ? Number(ch.questionCount) : null,
+      easy: ch.questionCountEasy != null ? Number(ch.questionCountEasy) : null,
+      medium: ch.questionCountMedium != null ? Number(ch.questionCountMedium) : null,
+      hard: ch.questionCountHard != null ? Number(ch.questionCountHard) : null,
+      pyq: ch.questionCountPYQ != null ? Number(ch.questionCountPYQ) : null,
+    }));
   }
-  if (d && (Array.isArray(d.questions) || Array.isArray(d.sections) || Array.isArray(d.questionList))) {
-    const qs = d.questions || d.questionList || [];
-    const sections = d.sections || [];
-    out.questions = qs.length || sections.reduce((n, s) => n + (s.questions ? s.questions.length : 0), 0);
+  if (d && Array.isArray(d.questions)) {
+    // /infinite-practice/start-test → { _id: testId, questions: [...] }
+    out.tests = out.tests || [];
+    out.tests.push({
+      testId: d._id || null,
+      subjectName: d.questions[0] && d.questions[0].subjectName || null,
+      chapterName: d.questions[0] && d.questions[0].chapterName || null,
+      chapterId: d.questions[0] && d.questions[0].chapterId || null,
+      subjectId: d.questions[0] && d.questions[0].subjectId || null,
+      questions: d.questions.map(q => ({
+        id: q.questionId,
+        type: q.typeTitle || null,
+        difficulty: q.difficulty ?? null,
+        text: q.plainQuestionText || q.content || '',
+        content: q.content || '',
+        options: (q.options || []).map(o => (typeof o === 'string' ? o : o.text)),
+      })),
+    });
+    out.questions = (out.questions || 0) + d.questions.length;
+  }
+  if (d && (d.options || d.solution || d.questionStatus)) {
+    // /infinite-practice/submit-question → correct option + solution for one question
+    out.submissions = out.submissions || [];
+    out.submissions.push({
+      questionStatus: d.questionStatus || null,
+      correctAnswerPercentage: d.correctAnswerPercentage ?? null,
+      markedSolution: d.markedSolution || null,
+      correct: (d.options || []).filter(o => o.isCorrect).map(o => o.text),
+      videoSolution: (d.solution || []).map(s => s.videoSolution && s.videoSolution.url).filter(Boolean),
+      otherSolution: (d.solution || []).map(s => s.otherSolution).filter(Boolean),
+    });
   }
 }
 
 if (!out.subjects.length && !out.chapters.length && !out.questions) {
   out.notes.push('No practice data yet — open a subject, then a chapter, then let the questions load before saving the capture.');
 }
+if (!out.notes.length && !out.tests) out.notes.push('No start-test capture yet — tap a chapter and start a test, then answer one question.');
+if (!out.notes.length && out.tests && !out.submissions) out.notes.push('start-test captured but no submit-question answer yet — answer one question in the test.');
+out.questions = out.questions || 0;
 
 console.log(`capture: ${out.sourceCapture}`);
 console.log(`batchId: ${out.batchId}`);
@@ -68,7 +109,9 @@ console.log(`api calls: ${out.apiCalls.length}`);
 for (const a of out.apiCalls) console.log(`  ${a.status} ${a.method} ${a.path}${a.query.batchId ? '?batchId=' + a.query.batchId : ''}${a.query.subjectId ? '&subjectId=' + a.query.subjectId : ''} (${a.bytes} bytes)`);
 console.log(`subjects (${out.subjects.length}): ${out.subjects.map(s => s.name).join(', ') || '-'}`);
 if (out.chapters.length) console.log(`chapters (${out.chapters.length}): ${out.chapters.slice(0, 10).map(c => c.name).join(', ')}${out.chapters.length > 10 ? ' …' : ''}`);
-if (out.questions) console.log(`questions: ${out.questions}`);
+if (out.questions) console.log(`questions captured: ${out.questions}`);
+if (out.tests) console.log(`tests: ${out.tests.length} (${out.tests.map(t => t.testId + ': ' + t.questions.length + 'q').join(', ')})`);
+if (out.submissions) console.log(`submissions/answers: ${out.submissions.length}`);
 for (const n of out.notes) console.log('note:', n);
 
 if (out.batchId) {
