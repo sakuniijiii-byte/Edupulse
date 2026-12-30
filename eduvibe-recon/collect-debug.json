@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T19:51:55.211Z",
+ "at": "2026-12-30T19:55:27.731Z",
  "calls": [
   {
    "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -11,9 +11,26 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "x-request-signature": "5749c08d5b1530288f4b4d10e55893d87d695ed8cda0ae1bf5ad469325811818",
-    "x-request-timestamp": "1798660312687",
-    "x-puzzle-nonce": "26"
+    "x-request-signature": "1f2e61ab4e527d509e6d4c32059bfcdee63e2b24f300cade3ca738b858b3e355",
+    "x-request-timestamp": "1798660520139",
+    "x-puzzle-nonce": "10"
+   },
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "authorization": "eyJhbGciOi…44kp6w",
+    "x-request-signature": "a7847e567a9275ecfb0bc1ccda639379331c24af2758c3fafb9a2d2cfeff7ba9",
+    "x-request-timestamp": "1798660521583",
+    "x-puzzle-nonce": "5"
    },
    "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
   },
@@ -28,11 +45,27 @@
     "client-type": "WEB",
     "client-version": "300",
     "authorization": "Bearer eyJhbGciOi…44kp6w",
-    "x-request-signature": "6986d8ce13522de8728a5c4d026ba1b0674e37ded06785c7cd922b21712693d4",
-    "x-request-timestamp": "1798660314129",
-    "x-puzzle-nonce": "5"
+    "x-request-signature": "f570d9b5b25e9ccd5bbda7125e499e95e8e83a3f0aeeba57f3af7fb688b08a02",
+    "x-request-timestamp": "1798660522279",
+    "x-puzzle-nonce": "38"
    },
    "bodyHead": "{\"success\":false,\"message\":\"Not Found\"}"
+  },
+  {
+   "url": "https://api.penpencil.xyz/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "6c16b4530fff004d12e83259ac1424616c19aab4d1fcbf37660e37997f67fc5f",
+    "x-request-timestamp": "1798660523045",
+    "x-puzzle-nonce": "6"
+   },
+   "bodyHead": "{\"message\":\"Unauthorised Access\",\"code\":401,\"success\":false,\"error\":{\"message\":\"Unauthorised Access\",\"code\":\"AUTH_1003\",\"status\":401}}"
   },
   {
    "url": "https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -44,12 +77,44 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "authorization": "Bearer eyJhbGciOi…44kp6w",
-    "x-request-signature": "84398767a7c9a1fd255dd604262d5df16ee13ea688a0e79840684f2cb88bfae6",
-    "x-request-timestamp": "1798660314458",
-    "x-puzzle-nonce": "10"
+    "authorization": "eyJhbGciOi…44kp6w",
+    "x-request-signature": "84de0e604956eddcc3039e19259403818d295a36f9ae5e0758effd60bf4babb1",
+    "x-request-timestamp": "1798660524747",
+    "x-puzzle-nonce": "0"
    },
-   "bodyHead": "{\"code\":401,\"error\":{\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\",\"status\":401},\"success\":false,\"message\":\"Unauthorised Access\"}"
+   "bodyHead": "{\"message\":\"Unauthorised Access\",\"code\":401,\"success\":false,\"error\":{\"status\":401,\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\"}}"
+  },
+  {
+   "url": "https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "db5e39646cd85816b37679a89e8f80ff36f1ca0c1fab7bb326bdb1cb7da43243",
+    "x-request-timestamp": "1798660525956",
+    "x-puzzle-nonce": "24"
+   },
+   "bodyHead": "{\"success\":false,\"code\":401,\"error\":{\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\",\"status\":401},\"message\":\"Unauthorised Access\"}"
+  },
+  {
+   "url": "https://pwsecure.gourav23032009.workers.dev/api/pw/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 403,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "cd664359a5befd13f47873bdde8bede1716953a6748e5680df2574d581a6c155",
+    "x-request-timestamp": "1798660527135",
+    "x-puzzle-nonce": "7"
+   },
+   "bodyHead": "{\"error\":\"Forbidden\"}"
   }
  ]
 }
