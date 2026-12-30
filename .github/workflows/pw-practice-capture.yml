@@ -47,6 +47,7 @@ jobs:
         if: always()
         run: |
           mkdir -p pw-capture-out/js
+          {
           UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
           curl -sS -m 30 -A "$UA" 'https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7' -o pw-capture-out/page.html || true
           grep -oE '(https?://[^"'"'"' ]+\.js|/[A-Za-z0-9_./-]+\.js)' pw-capture-out/page.html | sort -u > pw-capture-out/scripts.txt || true
@@ -60,6 +61,8 @@ jobs:
           echo; echo "files mentioning signature/puzzle:"; grep -liE 'x-request-signature|x-request-timestamp|x-puzzle-nonce|puzzle|signature' pw-capture-out/js/* 2>/dev/null | head -20
           echo; echo "context snippets:"; grep -ohiE '.{100}(x-request-signature|x-request-timestamp|x-puzzle-nonce).{160}' pw-capture-out/js/* 2>/dev/null | head -20
           echo; echo "fetch-wrapper hints:"; grep -ohiE '.{60}(window\.fetch|globalThis\.fetch|XMLHttpRequest\.prototype|axios interceptors|interceptors\.request).{100}' pw-capture-out/js/* 2>/dev/null | head -20
+          } > pw-capture-out/signing-research.txt 2>&1
+          cat pw-capture-out/signing-research.txt
       - name: Probe practice API from headless Chromium (browser engine, no session)
         if: always()
         run: node scripts/pw-api-probe-browser.mjs
@@ -98,9 +101,10 @@ jobs:
           [ -f pw-capture-out/curl-diag.txt ] && cp pw-capture-out/curl-diag.txt pw-practice-capture-curl-diag.txt
           [ -f pw-capture-out/api-probe.txt ] && cp pw-capture-out/api-probe.txt pw-practice-api-probe.txt
           [ -f pw-capture-out/browser-probe.json ] && cp pw-capture-out/browser-probe.json pw-practice-browser-probe.json
+          [ -f pw-capture-out/signing-research.txt ] && cp pw-capture-out/signing-research.txt pw-practice-signing-research.txt
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
-          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt pw-practice-api-probe.txt pw-practice-browser-probe.json
+          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt pw-practice-api-probe.txt pw-practice-browser-probe.json pw-practice-signing-research.txt
           if git diff --cached --quiet; then echo 'No summary changes to commit.'; exit 0; fi
           git commit -m 'PW EduVibe practice capture summary [skip ci]'
           git push origin HEAD:${{ github.ref_name }}
