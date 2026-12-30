@@ -130,7 +130,9 @@ def proxy_route(route):
             return
         print(f"ROUTE-HIT-PENPENCIL {req.method} {path}")
         sys.stdout.flush()
-        headers = {k: v for k, v in req.headers.items() if k.lower() not in ("host", "content-length", "connection")}
+        keep = ("origin", "referer", "content-type", "authorization", "x-device-fp", "accept", "accept-language")
+        headers = {k: v for k, v in req.headers.items() if k.lower() in keep}
+        headers["User-Agent"] = "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
         data = req.post_data_buffer if req.method not in ("GET", "HEAD") else None
         r = urllib.request.Request(url, data=data, headers=headers, method=req.method)
         try:
@@ -148,6 +150,8 @@ def proxy_route(route):
             route.abort()
             return
         print(f"PROXY {req.method} {status} {path} bytes={len(body)}")
+        if status >= 400:
+            print("PROXY-ERRBODY:", body[:300].decode("utf-8", "ignore").replace("\n", " "))
         sys.stdout.flush()
         route.fulfill(status=status, headers=rh, body=body)
     except Exception as e:
