@@ -1,0 +1,36 @@
+name: Probe penpencil via browser through proxy
+
+on:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/probe-browser2.yml
+      - scripts/ev-probe13.py
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser deps
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Static recon plus browser via proxy
+        run: |
+          xvfb-run -a python3 scripts/ev-probe13.py > /tmp/probe-out.txt 2>&1 || true
+          cat /tmp/probe-out.txt
+      - name: Commit output and captures
+        if: always()
+        run: |
+          cp /tmp/probe-out.txt probe-browser2-output.txt || echo "no output" > probe-browser2-output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-browser2-output.txt
+          if [ -d eduvibe-capture ]; then git add eduvibe-capture; fi
+          git commit -m "browser via proxy probe output [bot]" || echo "nothing to commit"
+          git push
