@@ -43,6 +43,9 @@ jobs:
           .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
       - name: Load practice page and capture responses
         run: node scripts/pw-practice-capture.mjs
+      - name: Probe practice API from headless Chromium (browser engine, no session)
+        if: always()
+        run: node scripts/pw-api-probe-browser.mjs
       - name: Diagnose auth host from this runner (plain GET, no session)
         if: always()
         run: |
@@ -77,9 +80,10 @@ jobs:
           cp pw-capture-out/summary.json pw-practice-capture-summary.json
           [ -f pw-capture-out/curl-diag.txt ] && cp pw-capture-out/curl-diag.txt pw-practice-capture-curl-diag.txt
           [ -f pw-capture-out/api-probe.txt ] && cp pw-capture-out/api-probe.txt pw-practice-api-probe.txt
+          [ -f pw-capture-out/browser-probe.json ] && cp pw-capture-out/browser-probe.json pw-practice-browser-probe.json
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
-          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt pw-practice-api-probe.txt
+          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt pw-practice-api-probe.txt pw-practice-browser-probe.json
           if git diff --cached --quiet; then echo 'No summary changes to commit.'; exit 0; fi
           git commit -m 'PW EduVibe practice capture summary [skip ci]'
           git push origin HEAD:${{ github.ref_name }}
