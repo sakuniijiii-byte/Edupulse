@@ -221,6 +221,7 @@ const NAMED_ENTITIES = {
   amp: '&', lt: '__LT__', gt: '__GT__', quot: '"', apos: "'", nbsp: ' ',
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', omicron: 'ο', pi: 'π', rho: 'ρ', sigmaf: 'ς', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
   Alpha: 'Α', Beta: 'Β', Gamma: 'Γ', Delta: 'Δ', Epsilon: 'Ε', Zeta: 'Ζ', Eta: 'Η', Theta: 'Θ', Iota: 'Ι', Kappa: 'Κ', Lambda: 'Λ', Mu: 'Μ', Nu: 'Ν', Xi: 'Ξ', Omicron: 'Ο', Pi: 'Π', Rho: 'Ρ', Sigma: 'Σ', Tau: 'Τ', Upsilon: 'Υ', Phi: 'Φ', Chi: 'Χ', Psi: 'Ψ', Omega: 'Ω',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', sbquo: '‚', bdquo: '„', ndash: '–', mdash: '—',
   rArr: '⇒', lArr: '⇐', hArr: '⇔', uarr: '↑', darr: '↓', rarr: '→', larr: '←', harr: '↔', hellip: '…', middot: '·', deg: '°', plusmn: '±', times: '×', divide: '÷', minus: '−', infin: '∞', ne: '≠', le: '≤', ge: '≥', asymp: '≈', prop: '∝', radic: '√', cap: '∩', cup: '∪', sub: '⊂', sup: '⊃', oplus: '⊕', otimes: '⊗', perp: '⊥', prime: '′', Prime: '″', ohm: 'Ω', micro: 'µ', ang: '∠', triangle: '△', therefore: '∴', because: '∵', sim: '∼', cong: '≅', sum: '∑', prod: '∏', int: '∫', part: '∂', nabla: '∇', euro: '€', pound: '£', yen: '¥', cent: '¢', copy: '©', reg: '®', trade: '™',
 };
 function decodeEntities(s, stats) {
@@ -300,7 +301,7 @@ const newShapeStats = () => ({
   stemKinds: {}, blockTypes: {}, optionCounts: {}, ansForms: {}, sections: {},
   multiFlag: 0, multiLetter: 0, missingExp: 0, stemImages: 0, optionImages: 0, matchTables: 0,
   html: { frac: 0, sub: 0, sup: 0, br: 0, entities: 0, tagsStripped: 0, unknownEntities: {} },
-  bonus: 0, tableBlockSamples: [], unknownBlockSamples: [],
+  bonus: 0, tableBlockSamples: [], unknownBlockSamples: [], missingOptSamples: [],
 });
 function bump(obj, k) { obj[k] = (obj[k] || 0) + 1; }
 
@@ -422,7 +423,12 @@ async function convertQuestion(mzq, ctx) {
   // --- validation (mirrors normalizeQuestion fatals) ---
   if (!stemText) return skip('empty-stem');
   if (stemText.length > 4000) return skip('stem-too-long');
-  if (options.length < 2) return skip((mzq.s === 'B' || ansForm === 'numeric') ? 'numerical-no-options' : 'missing-options');
+  if (options.length < 2) {
+    if (mzq.s !== 'B' && ansForm !== 'numeric' && shape.missingOptSamples.length < 5) {
+      shape.missingOptSamples.push(JSON.stringify(mzq).replace(/data:[^"']{20,}/g, 'data:...').slice(0, 700));
+    }
+    return skip((mzq.s === 'B' || ansForm === 'numeric') ? 'numerical-no-options' : 'missing-options');
+  }
   if (options.some((o, j) => !o && !optionImages[j].length)) return skip('empty-option-no-image');
   if (options.length > 8) return skip('too-many-options');
   if (!indices) {
@@ -591,6 +597,7 @@ function renderReport(r) {
     `- Bonus-answer questions converted (any option accepted): ${sh.bonus}`, '');
   if (sh.tableBlockSamples?.length) lines.push(`Table-block samples:\n\n${sh.tableBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
   if (sh.unknownBlockSamples?.length) lines.push(`Unknown-block samples:\n\n${sh.unknownBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
+  if (sh.missingOptSamples?.length) lines.push(`Missing-options question samples (full source shape, data URIs scrubbed):\n\n${sh.missingOptSamples.map(s => `- \`${s}\``).join('\n')}\n`);
   lines.push('## Figures', '',
     `- data-URI images stored: ${r.images.dataUri}; downloaded: ${r.images.downloaded}; failed: ${r.images.failed}`,
     `- Unique files in images/medzenith-pyq/: ${r.images.uniqueFiles} (${(r.images.bytes / 1048576).toFixed(2)} MB)`, '');
