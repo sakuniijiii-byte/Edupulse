@@ -1,0 +1,103 @@
+name: Probe Books sources
+
+# One-off discovery probe: fetches both pikachu-books.vercel.app and
+# books.eduvibe.cc.cd from a GH runner, maps their HTML/JS assets, greps
+# for API/data/PDF references, and tries candidate data endpoints.
+# Triggered by a commit message containing [probe-books].
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/probe-books.yml
+    branches:
+      - "**"
+
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[probe-books]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe both sites
+        run: |
+          set -u
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          OUT=probe-books-out
+          mkdir -p "$OUT"
+          : > "$OUT/probe.log"
+          log(){ echo "$@" | tee -a "$OUT/probe.log"; }
+          san(){ echo "$1" | sed 's|https\?://||; s|/|__|g; s|[^A-Za-z0-9_.-]|_|g'; }
+
+          probe_resp(){
+            label="$1"; url="$2"
+            code=$(curl -sL -A "$UA" --max-time 25 -o "$OUT/$label-body.tmp" -w "%{http_code}" "$url" || echo ERR)
+            sz=$(stat -c%s "$OUT/$label-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $url"
+            if [ "$code" = "200" ] && [ "$sz" -gt 40 ]; then
+              name=$(san "$url")
+              cp "$OUT/$label-body.tmp" "$OUT/$label-hit-$name"
+              head -c 350 "$OUT/$label-body.tmp"; echo
+            elif [ "$code" != "404" ]; then
+              head -c 250 "$OUT/$label-body.tmp"; echo
+            fi
+            rm -f "$OUT/$label-body.tmp"
+          }
+
+          probe_site(){
+            label="$1"; base="$2"; shift 2
+            out="$OUT/$label"; mkdir -p "$out/site" "$out/bundles"
+            log "===== $label $base ====="
+            final=$(curl -sL -A "$UA" --max-time 30 "$base/" -o "$out/site/index.html" -w "%{url_effective} %{http_code} %{size_download}")
+            log "home: $final"
+            grep -oE '(src|href)="[^"]+"' "$out/site/index.html" | sed -E 's/(src|href)="//; s/"$//' | sort -u | tee "$out/links.txt" | head -40
+            # fetch same-origin JS/CSS assets (allow ?v= queries and relative paths)
+            grep -E '\.(js|css)(\?|$)' "$out/links.txt" | while read -r p; do
+              case "$p" in
+                https://*) case "$p" in "$base"*) url="$p";; *) continue;; esac;;
+                /*) url="$base$p";;
+                *) url="$base/$p";;
+              esac
+              fn=$(san "$url")
+              code=$(curl -sL -A "$UA" --max-time 60 "$url" -o "$out/bundles/$fn" -w "%{http_code} %{size_download}" || echo ERR)
+              log "bundle $p -> $code"
+            done
+            log "-- /api/ routes in bundles --"
+            grep -rhoE '/api/[A-Za-z0-9_/${}.-]+' "$out/bundles" "$out/site/index.html" 2>/dev/null | sort -u | tee "$out/api-routes.txt" | head -50
+            log "-- fetch( contexts --"
+            grep -rhoE '.{0,30}fetch\(.{0,110}' "$out/bundles" "$out/site/index.html" 2>/dev/null | sort -u | tee "$out/fetch-calls.txt" | head -40
+            log "-- .json / .pdf refs --"
+            grep -rhoE '"[^"]*\.(json|pdf)[^"]*"' "$out/bundles" "$out/site/index.html" 2>/dev/null | sort -u | tee "$out/file-refs.txt" | head -40
+            log "-- candidate endpoints --"
+            for cand in "$@"; do probe_resp "$label" "$base$cand"; done
+          }
+
+          probe_site pikachu "https://pikachu-books.vercel.app" \
+            /api/books /api/questions /api/practice /api/chapters /api/subjects \
+            /api/auth/me /api/auth/session /api/me /api/user \
+            /data/questions.json /questions.json /data/books.json /books.json /api/catalog
+
+          probe_site eduvibe "https://books.eduvibe.cc.cd" \
+            /api/books /books.json /data/books.json /api/catalog /catalog.json \
+            /data/index.json /index.json /api/data /books/index.json /manifest.json
+
+          log "== done =="
+      - name: Upload probe output artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-books-out
+          path: probe-books-out
+          if-no-files-found: warn
+      - name: Commit probe output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-books-out
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "Books sources probe output [probe-books]"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
