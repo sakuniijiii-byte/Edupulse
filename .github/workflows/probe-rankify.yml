@@ -95,6 +95,75 @@ jobs:
           probe_req free-save-empty POST "$BASE/api/tests/$FREE/save" '{}'
           probe_req health GET "$BASE/api/health" ""
           probe_req img-logo GET "$BASE/api/img/6d961b521a384a65b760fd2d63e56056" ""
+
+          log "== round 4: anonymous Firebase token -> free start/submit/attempt (token never logged) =="
+          KEY=$(grep -oE "apiKey: '[^']+'" "$OUT/bundles/_config_js" 2>/dev/null | sed "s/.*'\\([^']*\\)'.*/\\1/" | head -1)
+          [ -z "$KEY" ] && KEY=$(curl -sL -A "$UA" --max-time 20 "$BASE/config.js" | grep -oE "apiKey: '[^']+'" | sed "s/.*'\\([^']*\\)'.*/\\1/" | head -1)
+          log "apiKey present: $([ -n "$KEY" ] && echo yes || echo no)"
+          TOK=""
+          if [ -n "$KEY" ]; then
+            resp=$(curl -s -A "$UA" --max-time 25 -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$KEY" -H 'Content-Type: application/json' -d '{"returnSecureToken":true}' -w '\n%{http_code}')
+            code=$(echo "$resp" | tail -1)
+            body=$(echo "$resp" | sed '$d')
+            TOK=$(echo "$body" | python3 -c "import sys,json; print(json.load(sys.stdin).get('idToken',''))" 2>/dev/null || true)
+            err=$(echo "$body" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('error',{}).get('message',''))" 2>/dev/null || true)
+            log "anon signUp http=$code tokenLen=${#TOK} error=$err"
+          fi
+          if [ -n "$TOK" ]; then
+            code=$(curl -sL -A "$UA" --max-time 25 -H "Authorization: Bearer $TOK" -o "$OUT/round4-me.out" -w "%{http_code}" "$BASE/api/me" || echo ERR)
+            log "GET /api/me http=$code"; head -c 300 "$OUT/round4-me.out"; echo
+            code=$(curl -sL -A "$UA" --max-time 60 -X POST -H "Authorization: Bearer $TOK" -o "$OUT/round4-free-start.json" -w "%{http_code}" "$BASE/api/tests/$FREE/start" || echo ERR)
+            sz=$(stat -c%s "$OUT/round4-free-start.json" 2>/dev/null || echo 0)
+            log "POST free start http=$code bytes=$sz"
+            python3 - "$OUT/round4-free-start.json" <<'PYEOF' | tee -a "$OUT/probe.log"
+          import json,sys
+          try:
+              d=json.load(open(sys.argv[1]))
+              qs=d.get('questions') or []
+              print('start keys:', list(d.keys()))
+              print('test keys:', list((d.get('test') or {}).keys()))
+              print('questions:', len(qs))
+              if qs:
+                  q=qs[0]
+                  print('q0 keys:', list(q.keys()))
+                  print('q0 has answer:', 'answer' in q, '| has solution:', 'solution' in q)
+                  print('q0:', json.dumps(q)[:700])
+                  print('subjects:', sorted({x.get('subject') for x in qs}))
+                  print('chapters sample:', sorted({x.get('chapter') for x in qs})[:8])
+                  print('with images:', sum(1 for x in qs if x.get('images')), '| solImages:', sum(1 for x in qs if x.get('solutionImages')))
+          except Exception as e:
+              print('start parse error:', e)
+          PYEOF
+            VER=$(python3 -c "import json; print((json.load(open('$OUT/round4-free-start.json')).get('test') or {}).get('version',''))" 2>/dev/null || true)
+            log "test version from start: $VER"
+            python3 -c "import json; print(json.dumps({'version':'$VER','answers':{},'marked':[],'used':0,'times':[0]*180,'viol':0}))" > "$OUT/round4-snapshot.json"
+            code=$(curl -sL -A "$UA" --max-time 30 -X POST -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' --data @"$OUT/round4-snapshot.json" -o "$OUT/round4-submit.out" -w "%{http_code}" "$BASE/api/tests/$FREE/submit" || echo ERR)
+            log "POST free submit http=$code"; head -c 400 "$OUT/round4-submit.out"; echo
+            AID=$(python3 -c "import json; print(json.load(open('$OUT/round4-submit.out')).get('id',''))" 2>/dev/null || true)
+            log "attempt id present: $([ -n "$AID" ] && echo yes || echo no)"
+            if [ -n "$AID" ]; then
+              code=$(curl -sL -A "$UA" --max-time 60 -H "Authorization: Bearer $TOK" -o "$OUT/round4-free-attempt.json" -w "%{http_code}" "$BASE/api/attempts/$AID" || echo ERR)
+              sz=$(stat -c%s "$OUT/round4-free-attempt.json" 2>/dev/null || echo 0)
+              log "GET attempt http=$code bytes=$sz"
+              python3 - "$OUT/round4-free-attempt.json" <<'PYEOF' | tee -a "$OUT/probe.log"
+          import json,sys
+          try:
+              d=json.load(open(sys.argv[1]))
+              qs=d.get('questions') or []
+              print('attempt keys:', list(d.keys()))
+              print('attempt questions:', len(qs))
+              if qs:
+                  q=qs[0]
+                  print('aq0 keys:', list(q.keys()))
+                  print('aq0 answer:', q.get('answer'), '| solution len:', len(q.get('solution') or ''))
+                  print('aq0:', json.dumps(q)[:900])
+          except Exception as e:
+              print('attempt parse error:', e)
+          PYEOF
+            fi
+            code=$(curl -sL -A "$UA" --max-time 25 -X POST -H "Authorization: Bearer $TOK" -o "$OUT/round4-paid-start.out" -w "%{http_code}" "$BASE/api/tests/$PAID/start" || echo ERR)
+            log "POST paid start (fresh account) http=$code"; head -c 300 "$OUT/round4-paid-start.out"; echo
+          fi
           log "== candidate paper endpoints for free test $FREE =="
           probe_one(){
             url="$1"
