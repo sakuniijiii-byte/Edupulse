@@ -7,6 +7,7 @@ on:
       - .github/workflows/probe-routes.yml
       - scripts/ev-probe10.py
       - scripts/ev-probe11.py
+      - scripts/ev-probe12.py
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Alternate routes probe
         run: |
-          python3 scripts/ev-probe11.py > /tmp/probe-out.txt 2>&1 || true
+          python3 scripts/ev-probe12.py > /tmp/probe-out.txt 2>&1 || true
           cat /tmp/probe-out.txt
       - name: Commit output and captures
         if: always()
