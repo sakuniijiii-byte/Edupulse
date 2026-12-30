@@ -42,4 +42,23 @@ bundle /theme-init.js -> 200 602
 [200] (8379 bytes) https://books.eduvibe.cc.cd/api/data
 [200] (8379 bytes) https://books.eduvibe.cc.cd/books/index.json
 [200] (869 bytes) https://books.eduvibe.cc.cd/manifest.json
+===== round 2: EduVibe catalog API + sitemap =====
+[200] (15 bytes) https://api-books.eduvibe.cc.cd/
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/books
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/books?limit=5
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/catalog
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/api/books
+[200] (15 bytes) https://api-books.eduvibe.cc.cd/health
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/books?limit=2&page=1
+sitemap: ERR
+sitemap parse error: [Errno 2] No such file or directory: 'probe-books-out/eduvibe-sitemap.xml'
+== .well-known/search sample ==
+search sample: 200 22659
+===== round 2: Pikachu ?path= variants (unauthenticated) =====
+[401] (27 bytes) https://pikachu-books.vercel.app/api/books?path=books
+[401] (27 bytes) https://pikachu-books.vercel.app/api/books?path=books/test
+[401] (27 bytes) https://pikachu-books.vercel.app/api/books?path=exercises/test
+[401] (27 bytes) https://pikachu-books.vercel.app/api/reader-books?path=books
+[401] (27 bytes) https://pikachu-books.vercel.app/api/reader-books?path=books/test
+[401] (27 bytes) https://pikachu-books.vercel.app/api/auth/session
 == done ==
