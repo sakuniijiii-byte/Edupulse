@@ -103,3 +103,43 @@ jobs:
       - name: Fail without hiding the diagnostic artifact
         if: always() && (steps.preflight.outputs.ok != 'true' || steps.download.outcome != 'success' || steps.convert.outcome != 'success')
         run: exit 1
+
+  # A separate, data-free transfer job reuses the completed run's artifact.
+  # The special commit marker prevents the snapshot job from crawling again.
+  release:
+    if: contains(github.event.head_commit.message, '[import-neetpulse-release]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Reuse completed corpus artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: neetpulse-corpus
+          run-id: 52827411968
+          path: ${{ runner.temp }}/neetpulse-artifact
+          github-token: ${{ github.token }}
+      - name: Create temporary release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CORPUS_ZIP: ${{ runner.temp }}/neetpulse-corpus-52827411968.zip
+        run: |
+          python3 - <<'PY'
+          import os
+          import zipfile
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'neetpulse-artifact'
+          output = Path(os.environ['CORPUS_ZIP'])
+          with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+              for path in sorted(root.rglob('*')):
+                  if path.is_file():
+                      archive.write(path, path.relative_to(root).as_posix())
+          print(f'Created {output} ({output.stat().st_size} bytes)')
+          PY
+          gh release create neetpulse-snapshot-52827411968 "$CORPUS_ZIP" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Temporary NEET Pulse corpus transfer" \
+            --notes "Temporary transfer asset for run 52827411968. Delete after local import."
+          gh release view neetpulse-snapshot-52827411968 --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
