@@ -1,22 +1,30 @@
 // Pikachu Books export — run in DevTools Console while signed in on
 // https://pikachu-books.vercel.app/ (see README.md in this folder).
-// FAST walk: 8 requests in flight, no artificial delays, per-request
-// timeouts, exercises deduped across books, periodic safety saves.
-// Downloads pikachu-export.json (final) and pikachu-export-partial.json
-// snapshots during the run. Raw payloads are preserved verbatim.
+// FAST walk (v1.3, same logic as the Firefox userscript): 16 requests in
+// flight, no artificial delays, retry-with-backoff on 429/5xx/network,
+// chapters-only per book, exercises deduped across books, safety
+// snapshots every 500 exercises. Downloads pikachu-export.json (final).
 (async () => {
-  const CONC = 8;
+  const CONC = 16;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
   async function apiRaw(base, path) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 30000);
-    try {
-      const res = await fetch(`${base}?path=${encodeURIComponent(path)}`, { credentials: 'same-origin', signal: ctrl.signal });
-      const text = await res.text();
-      let json = null; try { json = JSON.parse(text); } catch {}
-      return { status: res.status, json, text: json ? undefined : text.slice(0, 500) };
-    } catch (e) {
-      return { status: 0, json: null, text: 'ERR ' + (e && e.message || e) };
-    } finally { clearTimeout(timer); }
+    let last = { status: 0, json: null, text: 'ERR unknown' };
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 30000);
+      try {
+        const res = await fetch(`${base}?path=${encodeURIComponent(path)}`, { credentials: 'same-origin', signal: ctrl.signal });
+        const text = await res.text();
+        let json = null; try { json = JSON.parse(text); } catch {}
+        last = { status: res.status, json, text: json ? undefined : text.slice(0, 500) };
+      } catch (e) {
+        last = { status: 0, json: null, text: 'ERR ' + (e && e.message || e) };
+      } finally { clearTimeout(timer); }
+      const retryable = last.status === 0 || last.status === 429 || (last.status >= 500 && last.status <= 504);
+      if (!retryable || attempt === 2) return last;
+      await sleep(400 * Math.pow(2, attempt) + Math.floor(Math.random() * 250));
+    }
+    return last;
   }
   async function pool(items, worker, onDone) {
     let idx = 0, done = 0;
@@ -51,19 +59,12 @@
   console.log('Books found:', books.length);
   books.forEach(b => { out.books[b.id] = { catalogEntry: b, detail: null, chapters: null, readerManifest: null, exercises: {} }; });
 
-  // Phase 1 (parallel): detail + chapters + reader manifest per book
+  // Phase 1 (parallel): chapter lists only (exercise ids live there)
   await pool(books, async (bk) => {
-    const rec = out.books[bk.id];
-    for (const [key, base, path] of [
-      ['detail', '/api/books', `books/${bk.id}`],
-      ['chapters', '/api/books', `books/${bk.id}/chapters`],
-      ['readerManifest', '/api/reader-books', `books/${bk.id}`],
-    ]) {
-      const r = await apiRaw(base, path);
-      rec[key] = r.json || { status: r.status, body: r.text };
-      if (r.status !== 200) out.errors.push({ book: bk.id, step: key, status: r.status, body: r.text });
-    }
-  }, (d, t) => console.log(`Phase 1 (book meta): ${d}/${t}`));
+    const r = await apiRaw('/api/books', `books/${bk.id}/chapters`);
+    out.books[bk.id].chapters = r.json || { status: r.status, body: r.text };
+    if (r.status !== 200) out.errors.push({ book: bk.id, step: 'chapters', status: r.status, body: r.text });
+  }, (d, t) => console.log(`Phase 1 (book chapters): ${d}/${t}`));
 
   // Phase 2 (parallel): every exercise once, shared across books
   const exBooks = {};
@@ -83,7 +84,7 @@
     if (r.status !== 200) out.errors.push({ exercise: exId, status: r.status, body: r.text });
   }, (d, t) => {
     console.log(`Phase 2 (exercises): ${d}/${t}`);
-    if (d - lastSave >= 150 && d < t) { lastSave = d; save('pikachu-export-partial.json'); console.log('Saved safety snapshot pikachu-export-partial.json'); }
+    if (d - lastSave >= 500 && d < t) { lastSave = d; save('pikachu-export-partial.json'); console.log('Saved safety snapshot pikachu-export-partial.json'); }
   });
 
   save('pikachu-export.json');
