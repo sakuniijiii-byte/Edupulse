@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.2
+// @version      1.3
 // @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -203,6 +203,8 @@
       alert('Crawl stopped: ' + (e.message || e) + '\nPartial bank saved in memory — tap “⬇ Save bank”.');
     }
     window.__pwCrawlRunning = false;
+    // Auto-download whatever was collected (partial or complete) — no extra tap.
+    try { window.__pwSaveBank(); console.log('[pw-bank] downloaded', bank.questions.length, 'questions,', bank.errors.length, 'errors'); } catch (e) {}
     return bank;
   };
 

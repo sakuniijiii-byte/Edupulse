@@ -161,7 +161,9 @@ no header forging, no proxies, no replay.
   subject (0 = all, 1-4 = Botany/Chemistry/Zoology/Physics), then walks
   subjects → chapters → start-test → submit-question one at a time (~250 ms
   pauses, retries on 5xx/429, stops on 401/403). **⬇ Save bank** downloads
-  `pw-infinite-practice-bank.json` (partial or complete).
+  `pw-infinite-practice-bank.json` (partial or complete). The userscript
+  v1.3 auto-downloads the bank when the crawl ends (and on error), so the
+  only manual steps are: tap **⬇ Crawl bank**, wait, upload the file.
 
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless
