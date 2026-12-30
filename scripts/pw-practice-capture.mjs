@@ -86,6 +86,39 @@ page.on('requestfailed', req => {
 const log = (...a) => console.log('[pw-capture]', ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+const summary = {
+  startedAt: new Date().toISOString(),
+  url: URL_TO_LOAD,
+  finalUrl: null,
+  result: 'RUNNING',
+  loginGateSeen: null,
+  instantAccessFound: null,
+  instantAccessClicked: null,
+  botWall: false,
+  interactive: [],
+  textSnippet: '',
+  callsCount: 0,
+  failedLoadsCount: 0,
+  callUrls: [],
+};
+const writeSummary = () => {
+  summary.finalUrl = page.url();
+  summary.callsCount = calls.length;
+  summary.failedLoadsCount = failedLoads.length;
+  summary.callUrls = calls.slice(0, 40).map(c => ({ url: c.url.slice(0, 300), status: c.status, bytes: (c.body || '').length }));
+  writeFileSync(resolve(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
+};
+const grabInteractive = async () => {
+  try {
+    summary.interactive = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('button,a,[role="button"],input[type="submit"]'))
+        .map(e => ({ tag: e.tagName, text: (e.innerText || e.value || '').trim().replace(/\s+/g, ' ').slice(0, 80), href: e.getAttribute('href') || '' }))
+        .filter(x => x.text || x.href)
+        .slice(0, 80)
+    );
+  } catch { /* ignore */ }
+};
+
 async function snapshot(tag) {
   const text = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
   const html = await page.content().catch(() => '');
@@ -95,22 +128,32 @@ async function snapshot(tag) {
   return text;
 }
 
+process.on('uncaughtException', e => { summary.result = 'ERROR'; summary.error = String((e && e.message) || e); writeSummary(); writeFileSync(resolve(OUT, 'RESULT.txt'), 'ERROR\n' + summary.error + '\n'); console.error('[pw-capture] uncaught:', summary.error); process.exit(1); });
+process.on('unhandledRejection', e => { summary.result = 'ERROR'; summary.error = String((e && e.message) || e); writeSummary(); writeFileSync(resolve(OUT, 'RESULT.txt'), 'ERROR\n' + summary.error + '\n'); console.error('[pw-capture] unhandled:', summary.error); process.exit(1); });
+
 log('goto', URL_TO_LOAD);
 await page.goto(URL_TO_LOAD, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => log('goto error:', e.message));
 await sleep(6000);
 let text = await snapshot('01-loaded');
+summary.textSnippet = text.slice(0, 3000);
+await grabInteractive();
 log('title:', await page.title().catch(() => '?'));
 log('text length:', text.length, '| first 400 chars:', JSON.stringify(text.slice(0, 400)));
 
 const isBotWall = /just a moment|cf-challenge|checking your browser|attention required|access denied/i.test(text) || /just a moment/i.test(await page.title().catch(() => ''));
+summary.botWall = isBotWall;
 if (isBotWall) {
   log('BOT CHALLENGE detected — stopping without attempting to bypass.');
+  summary.result = 'BOT_CHALLENGE';
+  writeSummary();
   writeFileSync(resolve(OUT, 'RESULT.txt'), 'BOT_CHALLENGE\n');
+  writeFileSync(resolve(OUT, 'capture.json'), JSON.stringify({ startedAt: summary.startedAt, url: URL_TO_LOAD, finalUrl: page.url(), calls, failedLoads }, null, 1));
   await browser.close();
   process.exit(3);
 }
 
 const isLoginGate = /please enter your mobile number|sign in to access all batches|welcome to pw/i.test(text);
+summary.loginGateSeen = isLoginGate;
 log('login gate visible:', isLoginGate);
 
 if (isLoginGate) {
@@ -120,19 +163,28 @@ if (isLoginGate) {
   let clicked = false;
   try {
     if (await guest.count()) {
+      summary.instantAccessFound = true;
       log('clicking site-provided "instant access"');
       await Promise.race([guest.click({ timeout: 8000 }), sleep(8000)]);
       clicked = true;
+      summary.instantAccessClicked = true;
       await sleep(8000);
+    } else {
+      summary.instantAccessFound = false;
+      log('"instant access" text not found as a clickable element');
     }
   } catch (e) { log('instant-access click failed:', e.message); }
   log('after instant access, url =', page.url());
   text = await snapshot('02-after-instant-access');
+  summary.textSnippet = text.slice(0, 3000);
+  await grabInteractive();
   log('text length:', text.length, '| first 400 chars:', JSON.stringify(text.slice(0, 400)));
   if (/please enter your mobile number|sign in to access all batches/i.test(text)) {
     log('STILL gated after "instant access" (mobile-number sign-in required). Stopping — no further attempts.');
+    summary.result = 'GATED';
+    writeSummary();
     writeFileSync(resolve(OUT, 'RESULT.txt'), `GATED\nurl=${page.url()}\nclicked=${clicked}\n`);
-    writeFileSync(resolve(OUT, 'capture.json'), JSON.stringify({ startedAt: new Date().toISOString(), url: URL_TO_LOAD, finalUrl: page.url(), guestClicked: clicked, calls, failedLoads }, null, 1));
+    writeFileSync(resolve(OUT, 'capture.json'), JSON.stringify({ startedAt: summary.startedAt, url: URL_TO_LOAD, finalUrl: page.url(), guestClicked: clicked, calls, failedLoads }, null, 1));
     await browser.close();
     process.exit(2);
   }
@@ -144,9 +196,13 @@ for (let i = 0; i < 6; i++) {
   await sleep(1500);
 }
 text = await snapshot('03-practice-loaded');
+summary.textSnippet = text.slice(0, 3000);
+await grabInteractive();
 log('final text length:', text.length, '| first 600 chars:', JSON.stringify(text.slice(0, 600)));
 log('captured calls:', calls.length, '| failed loads:', failedLoads.length);
 
-writeFileSync(resolve(OUT, 'capture.json'), JSON.stringify({ startedAt: new Date().toISOString(), url: URL_TO_LOAD, finalUrl: page.url(), calls, failedLoads }, null, 1));
+summary.result = 'OK';
+writeSummary();
+writeFileSync(resolve(OUT, 'capture.json'), JSON.stringify({ startedAt: summary.startedAt, url: URL_TO_LOAD, finalUrl: page.url(), calls, failedLoads }, null, 1));
 writeFileSync(resolve(OUT, 'RESULT.txt'), `OK\nurl=${page.url()}\ncalls=${calls.length}\nfailedLoads=${failedLoads.length}\n`);
 await browser.close();

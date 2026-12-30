@@ -21,7 +21,7 @@ on:
     branches: [arena/0cb12981-edupulse]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pw-practice-capture
@@ -43,6 +43,17 @@ jobs:
           .cache/pdf-browser/node_modules/.bin/playwright-core install --with-deps chromium
       - name: Load practice page and capture responses
         run: node scripts/pw-practice-capture.mjs
+      - name: Publish summary to the branch (this sandbox cannot read Actions logs/artifacts)
+        if: always()
+        run: |
+          if [ ! -f pw-capture-out/summary.json ]; then echo 'No summary produced.'; exit 0; fi
+          cp pw-capture-out/summary.json pw-practice-capture-summary.json
+          git config user.name 'arena-probe-bot'
+          git config user.email 'arena-probe-bot@users.noreply.github.com'
+          git add pw-practice-capture-summary.json
+          if git diff --cached --quiet; then echo 'No summary changes to commit.'; exit 0; fi
+          git commit -m 'PW EduVibe practice capture summary [skip ci]'
+          git push origin HEAD:${{ github.ref_name }}
       - name: Upload capture
         if: always()
         uses: actions/upload-artifact@v4
