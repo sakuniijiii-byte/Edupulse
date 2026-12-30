@@ -1,22 +1,39 @@
-list main -> 200 lines=861
-list protocols -> 200 lines=5698
-list PROXY-List -> 200 lines=2244
-list protocols -> 200 lines=593
-http pool: 7760
-list main -> 200 lines=214
-list protocols -> 200 lines=7957
-socks5 pool: 8171
-=== R1 http 700 full-headers ===
-WINNER(http) http://45.127.223.181:8080 -> 200 JSON-OTHER 4.5s
-WINNER(http) http://103.135.189.2:83 -> 200 JSON-OTHER 10.7s
-R1 counts={'OTHER': 659, 'CFBLOCK': 39, 'JSON-OTHER': 2} winners=['http://45.127.223.181:8080', 'http://103.135.189.2:83']
---- transport http http://45.127.223.181:8080 ---
-  bypass -> -1 :: OTHER "URLError(TimeoutError('timed out'))"
-  subjects(unsigned) -> -1 :: OTHER "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)'))"
---- transport http http://103.135.189.2:83 ---
-  bypass -> 200 :: JSON-OTHER '{"success":true,"message":"Login Bypass successful","Auth Token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6LTEsIm5hbWUiOiJCeXBhc3MgU3R1ZGVudCIsImVtYWlsIjpudWxsLCJ0diI6MSwianRpI'
-  TOKEN len=257
-  subjects(unsigned) -> -1 :: OTHER "URLError(TimeoutError('timed out'))"
-=== R2 socks5 500 ===
-R2 counts={'ERR': 498, 'CFBLOCK': 2} winners=[]
-DONE
+=== R1 full 7000+ http pool (fp header) ===
+pool: 7760
+WINNER http://161.248.176.17:8080 -> 200 JSON-OTHER 4.2s '{"total":4751}'
+WINNER http://103.209.88.96:8080 -> 200 JSON-OTHER 14.8s '{"total":4751}'
+WINNER http://103.135.189.193:83 -> 200 JSON-OTHER 7.1s '{"total":4751}'
+WINNER http://103.48.68.126:83 -> 200 JSON-OTHER 4.5s '{"total":4751}'
+WINNER http://103.97.46.10:8080 -> 200 JSON-OTHER 4.7s '{"total":4751}'
+WINNER http://182.78.36.218:84 -> 200 JSON-OTHER 9.0s '{"total":4751}'
+WINNER http://103.48.70.200:82 -> 200 JSON-OTHER 2.4s '{"total":4751}'
+WINNER http://122.252.225.148:8080 -> 200 JSON-OTHER 13.7s '{"total":4751}'
+WINNER http://103.102.85.1:8080 -> 200 JSON-OTHER 5.1s '{"total":4751}'
+WINNER http://103.172.254.145:80 -> 200 JSON-OTHER 13.4s '{"total":4751}'
+WINNER http://103.171.55.34:82 -> 200 JSON-OTHER 13.1s '{"total":4751}'
+WINNER http://103.48.71.30:83 -> 200 JSON-OTHER 9.2s '{"total":4751}'
+WINNER http://103.151.17.201:8080 -> 200 JSON-OTHER 14.1s '{"total":4751}'
+WINNER http://103.48.68.107:83 -> 200 JSON-OTHER 14.8s '{"total":4751}'
+WINNER http://202.160.174.83:8080 -> 200 JSON-OTHER 12.5s '{"total":4751}'
+WINNER http://103.122.60.241:8080 -> 200 JSON-OTHER 1.8s '{"total":4751}'
+WINNER http://103.255.222.1:80 -> 200 JSON-OTHER 5.1s '{"total":4751}'
+R1 counts={'OTHER': 6884, 'CFBLOCK': 859, 'JSON-OTHER': 17} winners=['http://103.122.60.241:8080', 'http://103.48.70.200:82', 'http://161.248.176.17:8080', 'http://103.48.68.126:83', 'http://103.97.46.10:8080', 'http://103.102.85.1:8080', 'http://103.255.222.1:80', 'http://103.135.189.193:83', 'http://182.78.36.218:84', 'http://103.48.71.30:83', 'http://202.160.174.83:8080', 'http://103.171.55.34:82']
+=== mint bypass + verify subjects egress across winners ===
+bypass http://103.122.60.241:8080 try1 -> 200 JSON-OTHER tok=True
+subjects(unsigned) http://103.122.60.241:8080 -> -1 OTHER "URLError(TimeoutError('timed out'))"
+bypass http://103.48.70.200:82 try1 -> -1 OTHER tok=False
+bypass http://103.48.70.200:82 try2 -> 200 JSON-OTHER tok=True
+subjects(unsigned) http://103.48.70.200:82 -> -1 OTHER "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+bypass http://161.248.176.17:8080 try1 -> 200 JSON-OTHER tok=True
+subjects(unsigned) http://161.248.176.17:8080 -> 403 REACHED '{"error":"Request signature missing or invalid."}'
+GOOD TRANSPORT: http://161.248.176.17:8080
+bypass http://103.48.68.126:83 try1 -> 200 JSON-OTHER tok=True
+subjects(unsigned) http://103.48.68.126:83 -> -1 OTHER "URLError(TimeoutError('timed out'))"
+bypass http://103.97.46.10:8080 try1 -> -1 OTHER tok=False
+bypass http://103.97.46.10:8080 try2 -> 200 JSON-OTHER tok=True
+subjects(unsigned) http://103.97.46.10:8080 -> 403 REACHED '{"error":"Request signature missing or invalid."}'
+GOOD TRANSPORT: http://103.97.46.10:8080
+bypass http://103.102.85.1:8080 try1 -> -1 OTHER tok=False
+bypass http://103.102.85.1:8080 try2 -> -1 OTHER tok=False
+bypass http://103.255.222.1:80 try1 -> -1 OTHER tok=False
+bypass http://103.255.222.1:80 try2 -> -1 OTHER tok=False
