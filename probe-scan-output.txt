@@ -1,9 +1,7 @@
-=== Phase 1: fresh proxy scan (auth /count) ===
-pool: 7760
-scan counts: {'OTHER': 7164, 'CFBLOCK': 581, 'JSON-OTHER': 15} winners: 15
-=== Phase 2: mint token + fast egress check on each ===
-  SUBJ http://45.119.113.65:83 -> -1 OTHER 12.01s b"URLError(TimeoutError('timed out'))"
-  SUBJ http://121.241.64.115:8080 -> 403 REACHED 13.57s b'{"error":"Request signature missing or invalid."}'
-  SUBJ http://103.48.71.170:83 -> -1 OTHER 12.01s b"URLError(TimeoutError('timed out'))"
-  SUBJ http://202.160.174.83:8080 -> 403 REACHED 4.05s b'{"error":"Request signature missing or invalid."}'
-  SUBJ http://103.150.152.27:83 -> -1 OTHER 13.13s b"URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+=== Phase 1: fast proxy scan (limited 2500, 8s timeout) ===
+pool: 7206
+Traceback (most recent call last):
+  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe22.py", line 75, in <module>
+    random.Random(int(time.time()) % 9999).shuffle(pool)
+    ^^^^^^
+NameError: name 'random' is not defined. Did you forget to import 'random'?
