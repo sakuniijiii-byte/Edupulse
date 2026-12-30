@@ -84,6 +84,57 @@ jobs:
             /api/books /books.json /data/books.json /api/catalog /catalog.json \
             /data/index.json /index.json /api/data /books/index.json /manifest.json
 
+          log "===== round 2: EduVibe catalog API + sitemap ====="
+          API="https://api-books.eduvibe.cc.cd"
+          for cand in "/" "/books" "/books?limit=5" "/catalog" "/api/books" "/health" "/books?limit=2&page=1"; do
+            code=$(curl -sL -A "$UA" --max-time 30 -D "$OUT/eduvibe-api-headers.tmp" -o "$OUT/eduvibe-api-body.tmp" -w "%{http_code}" "$API$cand" || echo ERR)
+            sz=$(stat -c%s "$OUT/eduvibe-api-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $API$cand"
+            head -c 350 "$OUT/eduvibe-api-body.tmp"; echo
+            grep -i "^access-control" "$OUT/eduvibe-api-headers.tmp" | head -3
+            if [ "$code" = "200" ] && [ "$sz" -gt 40 ]; then
+              name=$(san "$API$cand"); cp "$OUT/eduvibe-api-body.tmp" "$OUT/eduvibe-$name"
+            fi
+            rm -f "$OUT/eduvibe-api-body.tmp" "$OUT/eduvibe-api-headers.tmp"
+          done
+
+          code=$(curl -sL -A "$UA" --max-time 60 -o "$OUT/eduvibe-sitemap.xml" -w "%{http_code} %{size_download}" || echo ERR)
+          log "sitemap: $code"
+          python3 - "$OUT/eduvibe-sitemap.xml" <<'PYEOF' | tee -a "$OUT/probe.log"
+          import sys,re
+          try:
+              s=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+              locs=re.findall(r'<loc>([^<]+)</loc>',s)
+              print('sitemap locs:',len(locs))
+              from collections import Counter
+              kinds=Counter()
+              for u in locs:
+                  if 'bookId=' in u: kinds['bookId']+=1
+                  elif 'search=' in u: kinds['search']+=1
+                  elif 'classes=' in u: kinds['cohort']+=1
+                  elif '/reader' in u: kinds['reader']+=1
+                  else: kinds['other']+=1
+              print('kinds:',dict(kinds))
+              print('sample bookId urls:',[u for u in locs if 'bookId=' in u][:5])
+              print('sample other:',[u for u in locs if 'bookId=' not in u and 'search=' not in u][:5])
+          except Exception as e:
+              print('sitemap parse error:',e)
+          PYEOF
+
+          log "== .well-known/search sample =="
+          code=$(curl -sL -A "$UA" --max-time 30 -o "$OUT/eduvibe-search-sample.txt" -w "%{http_code} %{size_download}" "https://books.eduvibe.cc.cd/.well-known/search?q=physics" || echo ERR)
+          log "search sample: $code"; head -c 600 "$OUT/eduvibe-search-sample.txt" 2>/dev/null; echo; rm -f "$OUT/eduvibe-search-sample.txt"
+
+          log "===== round 2: Pikachu ?path= variants (unauthenticated) ====="
+          PK="https://pikachu-books.vercel.app"
+          for u in "/api/books?path=books" "/api/books?path=books/test" "/api/books?path=exercises/test" "/api/reader-books?path=books" "/api/reader-books?path=books/test" "/api/auth/session"; do
+            code=$(curl -sL -A "$UA" --max-time 20 -o "$OUT/pk-body.tmp" -w "%{http_code}" "$PK$u" || echo ERR)
+            sz=$(stat -c%s "$OUT/pk-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $PK$u"
+            head -c 250 "$OUT/pk-body.tmp"; echo
+            rm -f "$OUT/pk-body.tmp"
+          done
+
           log "== done =="
       - name: Upload probe output artifact
         if: always()
