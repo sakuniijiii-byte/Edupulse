@@ -1,0 +1,36 @@
+name: Probe Pikachu export 2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/probe-pikachu2.yml
+      - scripts/probe-pikachu2.py
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pikachu
+          gh release download Pikachu --repo ${{ github.repository }} --pattern pikachu-export.json --dir /tmp/pikachu
+          ls -la /tmp/pikachu
+      - name: Deep probe
+        run: python3 scripts/probe-pikachu2.py /tmp/pikachu/pikachu-export.json
+      - name: Commit probe output
+        run: |
+          ls -la probe-pikachu-out2
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-pikachu-out2
+          git commit -m "probe2: pikachu deep stats [bot]" || echo "nothing to commit"
+          git push
