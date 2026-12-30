@@ -163,6 +163,7 @@ jobs:
           name: neetpulse-content-recovery-report
           run-id: 52833590857
           path: ${{ runner.temp }}/neetpulse-recovery-report
+          github-token: ${{ github.token }}
       - name: Save recovery report
         run: |
           mkdir -p data/neetpulse
