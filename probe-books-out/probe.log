@@ -61,4 +61,20 @@ search sample: 200 22659
 [401] (27 bytes) https://pikachu-books.vercel.app/api/reader-books?path=books
 [401] (27 bytes) https://pikachu-books.vercel.app/api/reader-books?path=books/test
 [401] (27 bytes) https://pikachu-books.vercel.app/api/auth/session
+===== round 3: EduVibe API with browser headers =====
+[403] (5216 bytes) plain
+[403] (5216 bytes) origin
+[403] (5216 bytes) browser
+[403] (5216 bytes) acceptjson
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/v1/books?limit=3
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/books/list
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/search?q=physics
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/trending
+[403] (5216 bytes) https://api-books.eduvibe.cc.cd/collections
+-- root body --
+-- sitemap retry --
+sitemap retry: 200 35240
+sitemap locs: 177
+kinds: {'other': 1, 'search': 164, 'cohort': 12}
+bookId samples: []
 == done ==
