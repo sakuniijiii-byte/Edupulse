@@ -692,6 +692,6 @@ for page,digest in sixteenth['source_page_render_sha256'].items():
 assert sorted({q['no'] for q in bank['questions']} | held | {32,56} | held4 | held5 | held6 | held7 | held8 | held9 | held10 | {184} | held12 | held14 | held15 | held16)==list(range(1,311))
 assert len(bank['questions'])==261
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==528
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==1236
 assert name in idx['files']
 print('PASS Volume 1 Cell Cycle Q1–Q310: 261 cards, forty-nine numbered holds; chapter reviewed, whole PDF incomplete')

@@ -45,7 +45,7 @@ def main():
         matched+=len(keys)
     assert counts==[92,25,26] and matched==143
     index=json.loads((ROOT/'data/practice-bank-index.json').read_text())
-    assert index['chapterCounts']['Physics|Electromagnetic Induction']==393
+    assert index['chapterCounts']['Physics|Electromagnetic Induction']==1131
     assert all(f'physics-electromagnetic-induction-allen-ex{ex}.json' in index['files'] for ex in MAPPING.values())
     print('PASS: standalone EMI source 92/25/26 maps to existing ex1/ex3/ex2; 143/143 candidate keys already published; do not duplicate')
 if __name__=='__main__':main()

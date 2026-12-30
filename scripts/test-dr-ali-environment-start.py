@@ -97,5 +97,5 @@ for (start, end), keys, pages, approved_count, hold_count, digest, holds_digest 
 assert [q['no'] for q in qs] == [n for n in range(1, 132) if n not in all_holds]
 assert len(all_holds) == 56 and len(all_figures) == 3
 idx = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Environmental Issues'] == 75
+assert idx['files'].count(name) == 1 and idx['chapterCounts']['Biology|Environmental Issues'] == 115
 print('PASS Dr. Ali Environmental Issues Q1–Q131: 75 cards, 56 numbered holds, three source figures and p.345 key')

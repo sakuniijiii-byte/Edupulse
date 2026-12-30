@@ -22,7 +22,7 @@ def main(base_url=None):
     index=json.loads((DATA/'practice-bank-index.json').read_text())
     assert manifest['source_sha256']==audit['source_sha256']
     assert manifest['chapter_counts']=={'Physics|Nuclei':82} and manifest['total_questions']==82
-    assert index['chapterCounts']['Physics|Nuclei']==256
+    assert index['chapterCounts']['Physics|Nuclei']==989
     assert manifest['printed_key_cells_independently_read']==audit['independently_read_printed_key_cells']==82
     assert audit['section_counts']==[53,11,18] and len(audit['page_glyphs'])==9
     assert audit['local_published'] and manifest['local_preview_passed']

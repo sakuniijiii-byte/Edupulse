@@ -23,7 +23,7 @@ def main(origin):
     dashed_exists=(data/'pdf-work-energy-ex1-dashed-interval-chapter-manifest.json').exists()
     power_exists=(data/'pdf-work-energy-ex1-power-chapter-manifest.json').exists()
     conservative_exists=(data/'pdf-work-energy-ex1-conservative-chapter-manifest.json').exists()
-    assert index['chapterCounts']['Physics|Work, Energy and Power']==int((ROOT/'data/physics-work-energy-and-power-allen-pdf-thermal-ex2z01.json').exists())+(222 if graph_match_exists else 221 if dashed_exists else 220 if power_exists else 194 if conservative_exists else 180 if graphs_exists else 170 if kinetic_exists else 163 if next_exists else 154 if ex1_exists else 147)
+    assert index['chapterCounts']['Physics|Work, Energy and Power']==int((ROOT/'data/physics-work-energy-and-power-allen-pdf-thermal-ex2z01.json').exists())+len(json.loads((ROOT/'data/physics-work-energy-and-power-pikachu.json').read_text())['questions'])+(222 if graph_match_exists else 221 if dashed_exists else 220 if power_exists else 194 if conservative_exists else 180 if graphs_exists else 170 if kinetic_exists else 163 if next_exists else 154 if ex1_exists else 147)
     assert manifest['source_sha256']==audit['source_sha256']
     source=ROOT/'source-pdfs'/audit['source_pdf']
     if source.exists():assert sha(source.read_bytes())==audit['source_sha256']

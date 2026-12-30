@@ -15,7 +15,7 @@ def main(origin):
  prior=json.loads((DATA/'pdf-work-energy-ex1-power-chapter-manifest.json').read_text())
  assert manifest['chapter_counts']['Physics|Work, Energy and Power']==103
  graph_match=(DATA/'pdf-work-energy-ex1-graph-match-chapter-manifest.json').exists()
- assert index['chapterCounts']['Physics|Work, Energy and Power']==int((ROOT/'data/physics-work-energy-and-power-allen-pdf-thermal-ex2z01.json').exists())+(222 if graph_match else 221)
+ assert index['chapterCounts']['Physics|Work, Energy and Power']==int((ROOT/'data/physics-work-energy-and-power-allen-pdf-thermal-ex2z01.json').exists())+len(json.loads((ROOT/'data/physics-work-energy-and-power-pikachu.json').read_text())['questions'])+(222 if graph_match else 221)
  assert manifest['source_sha256']==audit['source_sha256']==prior['source_sha256']
  src=ROOT/'source-pdfs'/audit['source_pdf']
  if src.exists():assert sha(src.read_bytes())==audit['source_sha256']

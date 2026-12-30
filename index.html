@@ -2430,6 +2430,87 @@ html body #normal-practice-toolkit details>.tk-group,html body #normal-practice-
 .ep-ai-off button{min-height:40px;padding:0 14px;border-radius:12px;background:var(--teal,#0d9488);color:#fff;font-size:13px;font-weight:800}
 .ep-ai-off a{font-size:12px;font-weight:700;text-decoration:underline;color:var(--teal,#0d9488);min-height:40px;display:inline-flex;align-items:center}
 </style>
+<style id="ep-dv3">
+/* ===== Dashboard / home redesign (dv3): clean surfaces, frosted hero, soft motion ===== */
+html body .dv2{gap:20px}
+html body .dv2>*{animation:dv3rise .55s cubic-bezier(.2,.7,.3,1) both}
+html body .dv2>*:nth-child(2){animation-delay:.05s}
+html body .dv2>*:nth-child(3){animation-delay:.1s}
+html body .dv2>*:nth-child(4){animation-delay:.15s}
+html body .dv2>*:nth-child(5){animation-delay:.2s}
+html body .dv2>*:nth-child(6){animation-delay:.25s}
+html body .dv2>*:nth-child(7){animation-delay:.3s}
+html body .dv2>*:nth-child(n+8){animation-delay:.35s}
+@keyframes dv3rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* hero */
+html body .dv2 .dv2-hero{padding:34px 38px;border-radius:28px;border:1px solid rgba(255,255,255,.18);background:radial-gradient(720px 320px at 88% -40%,rgba(129,140,248,.45),transparent 60%),radial-gradient(640px 300px at -10% 120%,rgba(45,212,191,.35),transparent 55%),linear-gradient(120deg,#0f766e 0%,#0e7490 52%,#4f46e5 115%);box-shadow:0 24px 48px -24px rgba(13,84,80,.55)}
+html body .dv2 .dv2-hero::before{opacity:.45}
+html body .dv2 .dv2-kicker{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#ecfdf5}
+html body .dv2 .dv2-hero h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.02em;margin:14px 0 8px}
+html body .dv2 .dv2-sub{font-size:14px;line-height:1.6;color:rgba(255,255,255,.9);max-width:560px}
+html body .dv2 .dv2-btn-main{background:#fff;color:#0f766e;border-radius:999px;padding:12px 20px;font-weight:800;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s}
+html body .dv2 .dv2-btn-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:12px 18px;font-weight:700;backdrop-filter:blur(6px);transition:transform .18s,background .18s}
+html body .dv2 .dv2-btn-main:hover,html body .dv2 .dv2-btn-ghost:hover{transform:translateY(-1px)}
+html body .dv2 .dv2-qtotal{border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+html body .dv2 .dv2-ring{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);box-shadow:0 16px 32px -18px rgba(0,0,0,.5)}
+html body .dv2 .dv2-ring-bg{stroke:rgba(255,255,255,.28)}
+html body .dv2 .dv2-ring-fg{stroke:#5eead4}
+html body .dv2 .ep-ecg{opacity:.16;height:60px;bottom:2px}
+/* stat cards */
+html body .dv2 .dv2-stat{border-radius:20px;padding:18px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 2px 10px -6px rgba(15,23,42,.12);transition:transform .18s,border-color .18s}
+html body .dv2 .dv2-stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--teal) 45%,var(--border-color))}
+html body .dv2 .dv2-stat-ic{width:44px;height:44px;border-radius:14px;flex:none}
+html body .dv2 .dv2-green .dv2-stat-ic{background:rgba(16,185,129,.13);color:#059669}
+html body .dv2 .dv2-teal .dv2-stat-ic{background:rgba(13,148,136,.13);color:#0d9488}
+html body .dv2 .dv2-violet .dv2-stat-ic{background:rgba(139,92,246,.13);color:#7c3aed}
+html body .dv2 .dv2-amber .dv2-stat-ic{background:rgba(245,158,11,.15);color:#d97706}
+html body .dv2 .dv2-stat small{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+html body .dv2 .dv2-stat b{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+html body .dv2 .dv2-stat em{font-size:11.5px;font-style:normal;color:var(--text-muted)}
+/* section headings */
+html body .dv2 .dv2-h h3{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+html body .dv2 .study-overline{color:var(--teal)}
+/* quick-start tiles */
+html body .dv2 .dv2-act{border-radius:18px;padding:16px 10px;background:var(--card-bg);border:1px solid var(--border-color);font-weight:700;transition:transform .18s,border-color .18s,box-shadow .18s}
+html body .dv2 .dv2-act:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(15,23,42,.3)}
+html body .dv2 .dv2-act span{border-radius:14px}
+/* cards, saved sets, activity */
+html body .dv2 .dv2-card{border-radius:22px;padding:20px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .dv2 .dv2-saved{border-radius:16px}
+html body .dv2 .dv2-saved b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+html body .dv2 .dv2-bar>div{border-radius:12px;background:color-mix(in srgb,var(--text-muted) 14%,transparent)}
+html body .dv2 .dv2-bar i{background:linear-gradient(180deg,#2dd4bf,#6366f1);border-radius:12px}
+html body .dv2 .dv2-bar.on i{box-shadow:0 0 0 3px rgba(20,184,166,.18)}
+html body .dv2 .dv2-weak{border-radius:16px;transition:background .15s,transform .15s}
+html body .dv2 .dv2-weak:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}
+/* NCERT subject cards */
+html body .dv2 .dv2-subj{border-radius:20px;background:var(--card-bg);border:1px solid var(--border-color);transition:transform .18s,border-color .18s}
+html body .dv2 .dv2-subj:hover{transform:translateY(-2px)}
+html body .dv2 .dv2-subj-bar{border-radius:999px}
+html body .dv2 .dv2-subj-bar i{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+/* study blocks */
+html body .dv2 .study-recommendation{border-radius:22px;border:1px solid color-mix(in srgb,var(--teal) 30%,var(--border-color));background:linear-gradient(120deg,color-mix(in srgb,var(--teal) 10%,var(--card-bg)),var(--card-bg) 72%);box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .dv2 .study-subject{border-radius:20px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 2px 10px -6px rgba(15,23,42,.12)}
+html body .dv2 .study-plan-card{border-radius:22px;border:1px solid var(--border-color);background:var(--card-bg);box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .dv2 .study-plan-row{border-radius:14px;transition:background .15s}
+html body .dv2 .study-plan-row:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}
+html body .dv2 .study-plan-progress{border-radius:999px}
+html body .dv2 .study-plan-progress i{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+/* injected today card (bz) */
+html body .dv2 .bz-today{border-radius:22px;border:1px solid var(--border-color);background:var(--card-bg);padding:20px;box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .dv2 .bz-box{border-radius:16px;border:1px solid var(--border-color)}
+html body .dv2 .bz-btn{border-radius:999px}
+@media (max-width:760px){
+  html body .dv2 .dv2-stats{grid-template-columns:repeat(2,1fr)}
+  html body .dv2 .dv2-hero{padding:24px 22px;border-radius:24px}
+  html body .dv2 .dv2-hero h2{font-size:26px}
+  html body .dv2 .dv2-ring{width:92px;height:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .dv2>*{animation:none}
+  html body .dv2 .dv2-stat:hover,html body .dv2 .dv2-act:hover,html body .dv2 .dv2-subj:hover,html body .dv2 .dv2-btn-main:hover,html body .dv2 .dv2-btn-ghost:hover{transform:none}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ep-g" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#6366f1"/></linearGradient><symbol id="ep-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#ep-g)"/><path d="M76 300H150L190 232L232 356L274 276L306 306L402 164" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><circle cx="402" cy="164" r="48" fill="#fff" fill-opacity=".22"/><circle cx="402" cy="164" r="32" fill="#a3e635"/></symbol><symbol id="ep-ai" viewBox="0 0 56 56"><path d="M16 10h20c6.6 0 12 5.4 12 12v10c0 6.6-5.4 12-12 12H27l-9 8v-8h-2C9.4 44 4 38.6 4 32V22c0-6.6 5.4-12 12-12z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 28h6l4-9 5 17 4-12 3 4h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 1c1 5 3.5 7.5 8.5 8.5-5 1-7.5 3.5-8.5 8.5-1-5-3.5-7.5-8.5-8.5C41.5 8.5 44 6 45 1z" fill="#a3e635"/></symbol></defs></svg>
@@ -4669,6 +4750,7 @@ function epSetScore(list) {
   return .45 * ex / n + .25 * Math.min(py / n / .5, 1) + .2 * Math.min(Math.log(n) / Math.log(1500), 1) + (lv.size >= 2 ? .1 : 0);
 }
 const EP_EXERCISE_LABELS = Object.create(null); // only labels explicitly supplied by source JSON
+const EP_BOOK_LABELS = Object.create(null); // book/source name from bank metadata, shown beside the set name
 const epSrcLabel = id => { id = String(id || ''); if (EP_SOURCE_LABELS[id]) return EP_SOURCE_LABELS[id]; let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return 'Set ' + String.fromCharCode(74 + (h % 12)); };
 // Public repository shown in the EduPulse GitHub project. Change these only if the
 // repository is moved or renamed. GitHub Pages itself cannot list a directory.
@@ -4762,6 +4844,7 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const exerciseLabel = raw?.exerciseLabel || raw?.exerciseName || meta?.exerciseLabel || meta?.exerciseName || '';
     if (src && exId && epClean(exerciseLabel)) EP_EXERCISE_LABELS[`${src}~${exId}`] = epClean(exerciseLabel);
     const label = raw?.sourceLabel || raw?.sourceName || meta?.sourceLabel || meta?.sourceName || (typeof meta?.source === 'string' ? meta.source : '');
+    if (src && label && !EP_BOOK_LABELS[src]) EP_BOOK_LABELS[src] = String(label).trim();
     if (src && label) {
       const lk = String(label).trim().toLowerCase();
       const clash = Object.keys(EP_SOURCE_LABELS).some(id => id !== src && String(EP_SOURCE_LABELS[id]).trim().toLowerCase() === lk);
@@ -6073,7 +6156,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
   let correct = typeof a === 'number' ? a - 1 : options.findIndex(o => o === String(a).trim());
   if (correct < 0 && /^\d+$/.test(String(a).trim())) correct = Number(a) - 1;
   const fatal = [];
-  if (!stem) fatal.push('empty question');
+  if (!stem && !(q.img || q.image)) fatal.push('empty question'); // image-stem questions (e.g. Pikachu) carry no text stem
   if (options.length < 2 || options.some((o, j) => !o && !(Array.isArray(q.optionImages?.[j]) ? q.optionImages[j].length : q.optionImages?.[j]))) fatal.push('missing/empty options');
   if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) fatal.push('answer out of range');
   if (options.length > 8) fatal.push('too many options');
@@ -6557,6 +6640,41 @@ async function preloadChapter(subj, chapterName) {
   }
   return questions;
 }
+/* Hero question-total pill: animated count-up, value refreshed from the live Practice index */
+(function () {
+  var TARGET = null, raf = null;
+  function fmt(n) { try { return Number(n).toLocaleString('en-IN'); } catch (e) { return String(n); } }
+  function animate(el) {
+    if (el.dataset.epQBusy === '1') return;
+    var end = TARGET || parseInt(el.getAttribute('data-ep-qtotal') || '0', 10) || 0;
+    if (!end || el.textContent === fmt(end)) return;
+    el.dataset.epQBusy = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { el.textContent = fmt(end); el.dataset.epQBusy = ''; return; }
+    var t0 = performance.now(), dur = 1700;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) { raf = requestAnimationFrame(step); }
+      else { el.textContent = fmt(end); el.dataset.epQBusy = ''; el.classList.remove('ep-qtotal-pop'); void el.offsetWidth; el.classList.add('ep-qtotal-pop'); }
+    };
+    el.textContent = '0'; raf = requestAnimationFrame(step);
+  }
+  function scan() { document.querySelectorAll('[data-ep-qtotal]').forEach(animate); }
+  try {
+    fetch('/data/practice-bank-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.chapterCounts) {
+        var t = Object.values(d.chapterCounts).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+        if (t > 0) { TARGET = t; document.querySelectorAll('[data-ep-qtotal]').forEach(function (el) { el.setAttribute('data-ep-qtotal', String(t)); }); scan(); }
+      }
+    }).catch(function () {});
+  } catch (e) {}
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // ===== Practice scope: exercises and topics =====
 const EP_SCOPE = { ex: new Set(), srcs: new Set(), topics: new Set(), key: '', qs: [] };
 const epExKey = q => (q.source || '') + '~' + (q.section || 'other');
@@ -6594,7 +6712,7 @@ function epPaintScope() {
   EP_SCOPE.topics.forEach(t => { if (!tops.includes(t)) EP_SCOPE.topics.delete(t); });
   const picked = base.filter(q => !EP_SCOPE.topics.size || EP_SCOPE.topics.has(top(q)));
   box.innerHTML =
-    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => chip('ex', x, epExLabel(x), qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x))).join('')}</div></div>` : '') +
+    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => { const ss = [...new Set(qs.filter(q => sec(q) === x).map(q => q.source).filter(Boolean))]; const bl = ss.length === 1 ? (EP_BOOK_LABELS[ss[0]] || epSrcLabel(ss[0])) : ''; const el = epExLabel(x, ss.length === 1 ? ss[0] : ''); const both = bl && el && bl !== el && !(bl.toLowerCase().includes(el.toLowerCase()) || el.toLowerCase().includes(bl.toLowerCase())); return chip('ex', x, both ? el + ' \u00b7 ' + bl : el, qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x)); }).join('')}</div></div>` : '') +
     (tops.length ? `<div><div class="text-xs font-black mb-2">Topic</div><div class="flex flex-wrap gap-2" style="max-height:34vh;overflow-y:auto">${chip('topic', '', 'All topics', base.length, !EP_SCOPE.topics.size)}${tops.map(t => chip('topic', t, t, base.filter(q => top(q) === t).length, EP_SCOPE.topics.has(t))).join('')}</div></div>` : '') +
     `<p class="text-[11px] font-bold text-teal-600">${picked.length} question${picked.length === 1 ? '' : 's'} selected</p>`;
 }
@@ -7766,6 +7884,7 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
       <div class="dv2-hero-actions">
         ${primary}
         <button type="button" onclick="openAdaptiveAiConfigModal()" class="dv2-btn dv2-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> AI adaptive drill</button>
+        <span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span>
       </div>
     </div>
     <button type="button" class="dv2-ring" onclick="cycleDailyGoal()" aria-label="Daily goal ${today} of ${goal}. Tap to change goal">
@@ -7899,18 +8018,18 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
   <div class="dv2 dx animate-fadeIn">
     ${hero}
     ${stats}
-    ${recommendations}
-    <div class="study-section-head"><div><span class="study-overline">YOUR PREPARATION</span><h3>Subject performance</h3></div><span>Based on practice history</span></div>
-    <section class="study-subject-grid" aria-label="Subject performance">${subjectCards}</section>
-    <div class="study-section-head study-plan-heading"><div><span class="study-overline">A LITTLE EVERY DAY</span><h3>Today&apos;s study plan</h3></div><span>${planState.done.length}/${planCandidates.length} complete</span></div>
-    <div class="study-plan-progress" role="progressbar" aria-label="Daily study plan progress" aria-valuemin="0" aria-valuemax="${planCandidates.length}" aria-valuenow="${planState.done.length}"><i style="width:${Math.round(planState.done.length / planCandidates.length * 100)}%"></i></div>
-    <section class="study-plan-card" aria-label="Today's study plan">${plan}</section>
     ${actions}
     ${window.epCampusDashHtml ? window.epCampusDashHtml() : ''}
     <div class="dv2-grid">
       <div class="dv2-col">${saved}${activity}</div>
       <div class="dv2-col">${weakCard}</div>
     </div>
+    ${recommendations}
+    <div class="study-section-head"><div><span class="study-overline">YOUR PREPARATION</span><h3>Subject performance</h3></div><span>Based on practice history</span></div>
+    <section class="study-subject-grid" aria-label="Subject performance">${subjectCards}</section>
+    <div class="study-section-head study-plan-heading"><div><span class="study-overline">A LITTLE EVERY DAY</span><h3>Today&apos;s study plan</h3></div><span>${planState.done.length}/${planCandidates.length} complete</span></div>
+    <div class="study-plan-progress" role="progressbar" aria-label="Daily study plan progress" aria-valuemin="0" aria-valuemax="${planCandidates.length}" aria-valuenow="${planState.done.length}"><i style="width:${Math.round(planState.done.length / planCandidates.length * 100)}%"></i></div>
+    <section class="study-plan-card" aria-label="Today's study plan">${plan}</section>
     ${subjects}
   </div>`;
 }
@@ -9260,6 +9379,15 @@ body.dark .pal-dot.pal-current{border-color:#f8fafc}
 .dv2-sub{margin:10px 0 0;max-width:46ch;font-size:13px;line-height:1.6;color:#ccfbf1;font-weight:500}
 .dv2-sub b{color:#fff}
 .dv2-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dv2-qtotal{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700;overflow:hidden}
+.dv2-qtotal b{font-size:16px;font-weight:900;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.dv2-qtotal:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:ep-qshine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes ep-qshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.dv2-qtotal-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#a3e635;box-shadow:0 0 0 0 rgba(163,230,53,.7);animation:ep-qpulse 1.8s ease-out infinite}
+@keyframes ep-qpulse{70%{box-shadow:0 0 0 8px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+.ep-qtotal-pop{animation:ep-qpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ep-qpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dv2-qtotal:before,.dv2-qtotal-dot,.ep-qtotal-pop{animation:none}}
 .dv2-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800}
 .dv2-btn-main{background:#fff;color:#0f766e;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .dv2-btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
@@ -12400,7 +12528,7 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
     if(qs&&n){
       qs.forEach(function(q){epQSrcs(q).forEach(function(x){if(srcIds.indexOf(x)<0)srcIds.push(x);});});
       gmeta={};
-      qs.forEach(function(q){var k=gk(q.source);(gmeta[k]=gmeta[k]||{key:k,slug:q.source||'',label:q.source?epSrcLabel(q.source):'Other',n:0}).n++;});
+      qs.forEach(function(q){var k=gk(q.source);(gmeta[k]=gmeta[k]||{key:k,slug:q.source||'',label:(q.source&&EP_BOOK_LABELS[q.source])||(q.source?epSrcLabel(q.source):'Other'),n:0}).n++;});
       gkeys=Object.keys(gmeta);
       multi=gkeys.length>1;
       S.srcs.forEach(function(x){if(!gmeta[x])S.srcs.delete(x);});
@@ -12490,8 +12618,10 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
       var seen=0,cor=0,att=0;
       list.forEach(function(q){var st=stats[q.qKey];if(st&&st.seen){seen++;att+=st.seen;cor+=st.correct||0;}});
       var acc=att?Math.round(Math.min(cor,att)/att*100):null,pct=list.length?Math.round(seen/list.length*100):0,on=S.ex.has(id);
+      var bk=(cs&&EP_BOOK_LABELS[cs])||(cs?epSrcLabel(cs):'');
+      var bkShow=bk&&nm&&bk!==nm&&!(bk.toLowerCase().indexOf(nm.toLowerCase())>-1||nm.toLowerCase().indexOf(bk.toLowerCase())>-1);
       return '<button type="button" class="eps-r" aria-pressed="'+on+'" data-v="'+esc(id)+'" onclick="epEx(this)"><span class="eps-r-c"><i class="fa-solid fa-check"></i></span>'+
-        '<span class="eps-r-t"><b>'+esc(nm)+'</b><small>'+fmtN(list.length)+' questions'+(seen?' · '+seen+' tried':'')+(acc!==null?' · '+acc+'% right':'')+'</small></span>'+
+        '<span class="eps-r-t"><b>'+esc(nm)+(bkShow?' <span class="eps-r-book">'+esc(bk)+'</span>':'')+'</b><small>'+fmtN(list.length)+' questions'+(seen?' · '+seen+' tried':'')+(acc!==null?' · '+acc+'% right':'')+'</small></span>'+
         '<span class="eps-r-bar"><i style="width:'+pct+'%"></i></span></button>';
     };
     var browse='';
@@ -12500,7 +12630,7 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
       var groups=[],gmap={};
       secs.forEach(function(k){
         var g=gk(epKeySrc(k));
-        if(!gmap[g]){gmap[g]={key:g,slug:epKeySrc(k),label:epKeySrc(k)?epSrcLabel(epKeySrc(k)):'Other',ids:[]};groups.push(gmap[g]);}
+        if(!gmap[g]){gmap[g]={key:g,slug:epKeySrc(k),label:(epKeySrc(k)&&EP_BOOK_LABELS[epKeySrc(k)])||(epKeySrc(k)?epSrcLabel(epKeySrc(k)):'Other'),ids:[]};groups.push(gmap[g]);}
         gmap[g].ids.push(k);
       });
       var body='';
@@ -20080,6 +20210,7 @@ async function fetchExerciseFile(name, attempt = 0) {
 const LEGACY_SOURCE = 'allen';
 const EP_SOURCE_LABELS = { allen: 'ALLEN', ncert: 'NCERT', pw: 'PW', aakash: 'Aakash', mtg: 'MTG', pyq: 'PYQ', seep: 'Seep Pahuja', 'hc-verma': 'HC Verma Vol 2' };
 const EP_EXERCISE_LABELS = Object.create(null); // only labels explicitly supplied by source JSON
+const EP_BOOK_LABELS = Object.create(null); // book/source name from bank metadata, shown beside the set name
 const epSrcLabel = id => EP_SOURCE_LABELS[id] || String(id || '').replace(/(^|-)([a-z0-9])/g, (m, a, b) => (a ? ' ' : '') + b.toUpperCase());
 // Public repository shown in the EduPulse GitHub project. Change these only if the
 // repository is moved or renamed. GitHub Pages itself cannot list a directory.
@@ -20173,6 +20304,7 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const exerciseLabel = raw?.exerciseLabel || raw?.exerciseName || meta?.exerciseLabel || meta?.exerciseName || '';
     if (src && exId && String(exerciseLabel).trim()) EP_EXERCISE_LABELS[`${src}~${exId}`] = String(exerciseLabel).trim();
     const label = raw?.sourceLabel || raw?.sourceName || meta?.sourceLabel || meta?.sourceName || (typeof meta?.source === 'string' ? meta.source : '');
+    if (src && label && !EP_BOOK_LABELS[src]) EP_BOOK_LABELS[src] = String(label).trim();
     if (src && label) {
       const lk = String(label).trim().toLowerCase();
       const clash = Object.keys(EP_SOURCE_LABELS).some(id => id !== src && String(EP_SOURCE_LABELS[id]).trim().toLowerCase() === lk);
@@ -21368,7 +21500,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
   let correct = typeof a === 'number' ? a - 1 : options.findIndex(o => o === String(a).trim());
   if (correct < 0 && /^\d+$/.test(String(a).trim())) correct = Number(a) - 1;
   const fatal = [];
-  if (!stem) fatal.push('empty question');
+  if (!stem && !(q.img || q.image)) fatal.push('empty question'); // image-stem questions (e.g. Pikachu) carry no text stem
   if (options.length < 2 || options.some((o, j) => !o && !(Array.isArray(q.optionImages?.[j]) ? q.optionImages[j].length : q.optionImages?.[j]))) fatal.push('missing/empty options');
   if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) fatal.push('answer out of range');
   if (options.length > 8) fatal.push('too many options');
@@ -21597,6 +21729,41 @@ async function preloadChapter(subj, chapterName) {
   }
   return questions;
 }
+/* Hero question-total pill: animated count-up, value refreshed from the live Practice index */
+(function () {
+  var TARGET = null, raf = null;
+  function fmt(n) { try { return Number(n).toLocaleString('en-IN'); } catch (e) { return String(n); } }
+  function animate(el) {
+    if (el.dataset.epQBusy === '1') return;
+    var end = TARGET || parseInt(el.getAttribute('data-ep-qtotal') || '0', 10) || 0;
+    if (!end || el.textContent === fmt(end)) return;
+    el.dataset.epQBusy = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { el.textContent = fmt(end); el.dataset.epQBusy = ''; return; }
+    var t0 = performance.now(), dur = 1700;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) { raf = requestAnimationFrame(step); }
+      else { el.textContent = fmt(end); el.dataset.epQBusy = ''; el.classList.remove('ep-qtotal-pop'); void el.offsetWidth; el.classList.add('ep-qtotal-pop'); }
+    };
+    el.textContent = '0'; raf = requestAnimationFrame(step);
+  }
+  function scan() { document.querySelectorAll('[data-ep-qtotal]').forEach(animate); }
+  try {
+    fetch('/data/practice-bank-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.chapterCounts) {
+        var t = Object.values(d.chapterCounts).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+        if (t > 0) { TARGET = t; document.querySelectorAll('[data-ep-qtotal]').forEach(function (el) { el.setAttribute('data-ep-qtotal', String(t)); }); scan(); }
+      }
+    }).catch(function () {});
+  } catch (e) {}
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // ===== Practice scope: exercises and topics =====
 const EP_SCOPE = { ex: new Set(), srcs: new Set(), topics: new Set(), key: '', qs: [] };
 const epExKey = q => (q.source || '') + '~' + (q.section || 'other');
@@ -21634,7 +21801,7 @@ function epPaintScope() {
   EP_SCOPE.topics.forEach(t => { if (!tops.includes(t)) EP_SCOPE.topics.delete(t); });
   const picked = base.filter(q => !EP_SCOPE.topics.size || EP_SCOPE.topics.has(top(q)));
   box.innerHTML =
-    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => chip('ex', x, epExLabel(x), qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x))).join('')}</div></div>` : '') +
+    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => { const ss = [...new Set(qs.filter(q => sec(q) === x).map(q => q.source).filter(Boolean))]; const bl = ss.length === 1 ? (EP_BOOK_LABELS[ss[0]] || epSrcLabel(ss[0])) : ''; const el = epExLabel(x, ss.length === 1 ? ss[0] : ''); const both = bl && el && bl !== el && !(bl.toLowerCase().includes(el.toLowerCase()) || el.toLowerCase().includes(bl.toLowerCase())); return chip('ex', x, both ? el + ' \u00b7 ' + bl : el, qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x)); }).join('')}</div></div>` : '') +
     (tops.length ? `<div><div class="text-xs font-black mb-2">Topic</div><div class="flex flex-wrap gap-2" style="max-height:34vh;overflow-y:auto">${chip('topic', '', 'All topics', base.length, !EP_SCOPE.topics.size)}${tops.map(t => chip('topic', t, t, base.filter(q => top(q) === t).length, EP_SCOPE.topics.has(t))).join('')}</div></div>` : '') +
     `<p class="text-[11px] font-bold text-teal-600">${picked.length} question${picked.length === 1 ? '' : 's'} selected</p>`;
 }
@@ -22806,6 +22973,7 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
       <div class="dv2-hero-actions">
         ${primary}
         <button type="button" onclick="openAdaptiveAiConfigModal()" class="dv2-btn dv2-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> AI adaptive drill</button>
+        <span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span>
       </div>
     </div>
     <button type="button" class="dv2-ring" onclick="cycleDailyGoal()" aria-label="Daily goal ${today} of ${goal}. Tap to change goal">
@@ -28933,6 +29101,7 @@ html body .quiz-session-layout .palette-touch-btn.pal-skipped.pal-current{box-sh
 .eps-r[aria-pressed=true] .eps-r-c{background:#0d9488;border-color:#0d9488;color:#fff}
 .eps-r-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .eps-r-t b{font-size:14px;font-weight:800;line-height:1.25}
+.eps-r-book{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--teal)) 14%,transparent);color:var(--teal);font-size:10.5px;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap}
 .eps-r-t small{font-size:11.5px;font-weight:600;color:var(--text-muted,#64748b)}
 .eps-r-bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:transparent;overflow:hidden}
 .eps-r-bar i{display:block;height:100%;background:#10b981}
@@ -31962,6 +32131,41 @@ html body #bottom-nav{grid-template-columns:repeat(9,1fr)!important}
 .rm-box[aria-checked=true]{background:color-mix(in srgb,var(--ok) 16%,transparent);border-color:var(--ok);color:var(--ok)}
 .rm-box[aria-checked=true] i{background:var(--ok);border-color:var(--ok);color:var(--s)}.rm-box[aria-checked=true] i::after{content:"✓"}
 .rm-empty{padding:32px;text-align:center;color:var(--m);font-size:13px}
+</style>
+<style id="ep-dv4">
+/* ===== Dashboard/home dv4: light clean hero + vivid gradient chips (wins cascade) ===== */
+html body .dv2{background:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--teal) 12%,transparent),transparent 60%)}
+html body .dv2 .dv2-hero{background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 12%,var(--card-bg)) 0%,var(--card-bg) 52%)!important;color:var(--text-primary);border:1px solid var(--border-color)!important;box-shadow:0 18px 40px -28px rgba(15,23,42,.35);padding:36px 40px}
+html body .dv2 .dv2-hero::before{background:radial-gradient(520px 240px at 92% -30%,color-mix(in srgb,var(--teal) 22%,transparent),transparent 62%);opacity:.7;mix-blend-mode:normal}
+html body .dv2 .dv2-kicker{background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--teal) 32%,transparent);color:var(--teal)}
+html body .dv2 .dv2-hero h2{color:var(--text-primary);font-size:clamp(30px,4.4vw,42px)}
+html body .dv2 .dv2-sub{color:var(--text-muted)}
+html body .dv2 .dv2-sub b{color:var(--text-primary)}
+html body .dv2 .dv2-btn-main{background:linear-gradient(120deg,#14b8a6,#6366f1)!important;color:#fff!important;border:0}
+html body .dv2 .dv2-btn-ghost{background:transparent;border:1px solid var(--border-color);color:var(--text-primary);backdrop-filter:none}
+html body .dv2 .dv2-qtotal{background:color-mix(in srgb,var(--teal) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);color:var(--text-primary)}
+html body .dv2 .dv2-qtotal b{color:var(--teal)}
+html body .dv2 .dv2-ring{background:color-mix(in srgb,var(--teal) 8%,var(--card-bg));border:1px solid var(--border-color);box-shadow:none}
+html body .dv2 .dv2-ring-bg{stroke:color-mix(in srgb,var(--text-muted) 30%,transparent)}
+html body .dv2 .dv2-ring-fg{stroke:#14b8a6}
+html body .dv2 .dv2-ring-label b{color:var(--text-primary)}
+html body .dv2 .dv2-ring-label small{color:var(--text-muted)}
+html body .dv2 .ep-ecg{opacity:.15}
+html body .dv2 .ep-ecg path{stroke:#14b8a6}
+html body .dv2 .ep-ecg path.base{stroke:color-mix(in srgb,var(--text-muted) 22%,transparent)}
+/* vivid gradient icon chips (stats + quick start) */
+html body .dv2 .dv2-green .dv2-stat-ic,html body .dv2 .dv2-act.dv2-green span{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+html body .dv2 .dv2-teal .dv2-stat-ic,html body .dv2 .dv2-act.dv2-teal span{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff}
+html body .dv2 .dv2-violet .dv2-stat-ic,html body .dv2 .dv2-act.dv2-violet span{background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff}
+html body .dv2 .dv2-amber .dv2-stat-ic,html body .dv2 .dv2-act.dv2-amber span{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+html body .dv2 .dv2-act.dv2-sky span{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff}
+html body .dv2 .dv2-act.dv2-rose span{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff}
+/* section headings with accent bar */
+html body .dv2 .dv2-h h3{display:inline-flex;align-items:center;gap:9px}
+html body .dv2 .dv2-h h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
+html body .dv2 .study-section-head h3{display:inline-flex;align-items:center;gap:9px}
+html body .dv2 .study-section-head h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
+@media (max-width:760px){html body .dv2 .dv2-hero{padding:26px 22px}}
 </style>
 </head>
 <body class="bg-slate-50 bg-mesh text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
@@ -40497,18 +40701,40 @@ W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { i
 </script>
 
 
-</body>
-</html>
-= 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
-      if (!hit) throw new Error('blank 3D frame');
-    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
-  }
-}
-
-W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
-})();
-</script>
-
-
+<style id="ep-dv4">
+/* ===== Dashboard/home dv4: light clean hero + vivid gradient chips (wins cascade) ===== */
+html body .dv2{background:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--teal) 12%,transparent),transparent 60%)}
+html body .dv2 .dv2-hero{background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 12%,var(--card-bg)) 0%,var(--card-bg) 52%)!important;color:var(--text-primary);border:1px solid var(--border-color)!important;box-shadow:0 18px 40px -28px rgba(15,23,42,.35);padding:36px 40px}
+html body .dv2 .dv2-hero::before{background:radial-gradient(520px 240px at 92% -30%,color-mix(in srgb,var(--teal) 22%,transparent),transparent 62%);opacity:.7;mix-blend-mode:normal}
+html body .dv2 .dv2-kicker{background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--teal) 32%,transparent);color:var(--teal)}
+html body .dv2 .dv2-hero h2{color:var(--text-primary);font-size:clamp(30px,4.4vw,42px)}
+html body .dv2 .dv2-sub{color:var(--text-muted)}
+html body .dv2 .dv2-sub b{color:var(--text-primary)}
+html body .dv2 .dv2-btn-main{background:linear-gradient(120deg,#14b8a6,#6366f1)!important;color:#fff!important;border:0}
+html body .dv2 .dv2-btn-ghost{background:transparent;border:1px solid var(--border-color);color:var(--text-primary);backdrop-filter:none}
+html body .dv2 .dv2-qtotal{background:color-mix(in srgb,var(--teal) 10%,transparent)!important;border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);color:var(--text-primary)}
+html body .dv2 .dv2-qtotal b{color:var(--teal)}
+html body .dv2 .dv2-ring{background:color-mix(in srgb,var(--teal) 8%,var(--card-bg));border:1px solid var(--border-color);box-shadow:none}
+html body .dv2 .dv2-ring-bg{stroke:color-mix(in srgb,var(--text-muted) 30%,transparent)}
+html body .dv2 .dv2-ring-fg{stroke:#14b8a6}
+html body .dv2 .dv2-ring-label b{color:var(--text-primary)}
+html body .dv2 .dv2-ring-label small{color:var(--text-muted)}
+html body .dv2 .ep-ecg{opacity:.15}
+html body .dv2 .ep-ecg path{stroke:#14b8a6}
+html body .dv2 .ep-ecg path.base{stroke:color-mix(in srgb,var(--text-muted) 22%,transparent)}
+/* vivid gradient icon chips (stats + quick start) */
+html body .dv2 .dv2-green .dv2-stat-ic,html body .dv2 .dv2-act.dv2-green span{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+html body .dv2 .dv2-teal .dv2-stat-ic,html body .dv2 .dv2-act.dv2-teal span{background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff}
+html body .dv2 .dv2-violet .dv2-stat-ic,html body .dv2 .dv2-act.dv2-violet span{background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:#fff}
+html body .dv2 .dv2-amber .dv2-stat-ic,html body .dv2 .dv2-act.dv2-amber span{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+html body .dv2 .dv2-act.dv2-sky span{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff}
+html body .dv2 .dv2-act.dv2-rose span{background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff}
+/* section headings with accent bar */
+html body .dv2 .dv2-h h3{display:inline-flex;align-items:center;gap:9px}
+html body .dv2 .dv2-h h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
+html body .dv2 .study-section-head h3{display:inline-flex;align-items:center;gap:9px}
+html body .dv2 .study-section-head h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
+@media (max-width:760px){html body .dv2 .dv2-hero{padding:26px 22px}}
+</style>
 </body>
 </html>

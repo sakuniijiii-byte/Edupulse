@@ -51,6 +51,12 @@ def main(base=None):
     nks_cell=json.loads((DATA/'biology-cell-the-unit-of-life-nksharma.json').read_text())
     assert nks_cell['chapter']=='Cell: The Unit of Life' and len(nks_cell['questions'])==115
     expected_live['Biology|Cell: The Unit of Life']+=len(nks_cell['questions'])
+    pk_cell=json.loads((DATA/'biology-cell-the-unit-of-life-pikachu.json').read_text())
+    assert pk_cell['chapter']=='Cell: The Unit of Life' and len(pk_cell['questions'])==907
+    expected_live['Biology|Cell: The Unit of Life']+=len(pk_cell['questions'])
+    pk_cycle=json.loads((DATA/'biology-cell-cycle-and-cell-division-pikachu.json').read_text())
+    assert pk_cycle['chapter']=='Cell Cycle and Cell Division' and len(pk_cycle['questions'])==708
+    expected_live['Biology|Cell Cycle and Cell Division']+=len(pk_cycle['questions'])
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:
