@@ -61,6 +61,14 @@ jobs:
           echo; echo "files mentioning signature/puzzle:"; grep -liE 'x-request-signature|x-request-timestamp|x-puzzle-nonce|puzzle|signature' pw-capture-out/js/* 2>/dev/null | head -20
           echo; echo "context snippets:"; grep -ohiE '.{100}(x-request-signature|x-request-timestamp|x-puzzle-nonce).{160}' pw-capture-out/js/* 2>/dev/null | head -20
           echo; echo "fetch-wrapper hints:"; grep -ohiE '.{60}(window\.fetch|globalThis\.fetch|XMLHttpRequest\.prototype|axios interceptors|interceptors\.request).{100}' pw-capture-out/js/* 2>/dev/null | head -20
+          echo; echo "=== deeper: context around the signing call ==="
+          for f in pw-capture-out/js/*; do
+            grep -oE '.{1200}x-request-signature.{1200}' "$f" 2>/dev/null | head -c 6000 && echo
+          done
+          echo; echo "=== deeper: how requests are sent (fetch/XMLHttpRequest usage) ==="
+          grep -ohiE '.{80}fetch\(|.{60}XMLHttpRequest.{120}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | head -25
+          echo; echo "=== deeper: global exposure of api/request helpers ==="
+          grep -ohiE '.{40}(window|globalThis)\.[A-Za-z_$][A-Za-z0-9_$]*\s*=\s*.{80}' pw-capture-out/js/pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js 2>/dev/null | grep -iE 'api|request|fetch|http|client' | head -20
           } > pw-capture-out/signing-research.txt 2>&1
           cat pw-capture-out/signing-research.txt
       - name: Probe practice API from headless Chromium (browser engine, no session)
