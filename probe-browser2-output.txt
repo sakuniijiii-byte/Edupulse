@@ -1,24 +1,141 @@
-=== fabricated-token browser: capture signed request samples ===
+=== fabricated-token browser v2: capture signed samples ===
 goto homepage
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+CONSOLE[warning] WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost
+home poll0 ls=[] text=''
 PEN GET /count sig={}
-home poll0 ls=[] text="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n5k+ students already l"
+REQFAILED GET https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+home poll1 ls=[] text="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n5k"
 [homepage] buttons/links: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?', 'Get OTP']
+waiting 10s for fp precompute...
 PEN POST /bypass sig={}
   fulfill fabricated bypass/refresh
 clicked by role /guest/
 PEN GET /me sig={}
 post-guest poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3
-[post-guest] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Enroll Batch']
-goto infinite: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
-inf poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll1 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll2 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll3 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll4 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll5 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll6 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-inf poll7 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application encountered an unexpected issue while render'
-[infinite] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Open Downloads', 'Try Again', 'Go Home', '✕', 'Not now', 'Install', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
-page text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode | Something went wrong |  | The application encountered an unexpected issue while rendering this page. |  | Loading css chunk 429 failed. | (error: undefined) | Open Downloads | Try Again | Go Home | ✕ | Physics Wallah |  | Add to Home Screen for quick access |  | Not now | Install | Join us on Telegram |  | Batch updates, class notes & direct support — free, no login required. |  | PW Notifications | @EduVibe_PW | Join | Discussion Group | @EduVibe_PW_Group | Join | Direct Contact | Message us on Telegram | Message | eduvibe.cc.cd ↗ | Maybe later
+[post-guest] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Enroll Batch', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
+goto infinite attempt 0: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+REQFAILED POST https://status.eduvibe.us.ci/status err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://purchase.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798640743482 err=net::ERR_ABORTED
+REQFAILED GET https://video.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798640743482 err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+inf a0 poll0 pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application enco'
+chunk/render error seen, will retry
+REQFAILED POST https://status.eduvibe.us.ci/status err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+reloaded infinite page
+goto infinite attempt 1: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://auth.pw.eduvibe.cc.cd/remoteEntry.js err=net::ERR_ABORTED
+REQFAILED GET https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798640752678 err=net::ERR_ABORTED
+REQFAILED HEAD https://pw.eduvibe.cc.cd/manifest.json?_net=1798640752705 err=net::ERR_ABORTED
+REQFAILED HEAD https://home.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640752705 err=net::ERR_ABORTED
+REQFAILED HEAD https://study.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640752705 err=net::ERR_ABORTED
+REQFAILED HEAD https://video.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640752705 err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+inf a1 poll0 pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application enco'
+chunk/render error seen, will retry
+REQFAILED POST https://status.eduvibe.us.ci/status err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+reloaded infinite page
+goto infinite attempt 2: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798640761933 err=net::ERR_ABORTED
+REQFAILED HEAD https://pw.eduvibe.cc.cd/manifest.json?_net=1798640761965 err=net::ERR_ABORTED
+REQFAILED HEAD https://home.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640761965 err=net::ERR_ABORTED
+REQFAILED HEAD https://study.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640761965 err=net::ERR_ABORTED
+REQFAILED HEAD https://video.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798640761965 err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://status.eduvibe.us.ci/status?_t=1798640762427 err=net::ERR_ABORTED
+REQFAILED GET https://purchase.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798640762085 err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+inf a2 poll0 pen=3 subjReq=0 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nSomething went wrong\n\nThe application enco'
+chunk/render error seen, will retry
+REQFAILED POST https://status.eduvibe.us.ci/status err=net::ERR_ABORTED
+REQFAILED GET https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+REQFAILED GET https://static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+reloaded infinite page
+REQFAILED GET https://www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
+CONSOLE[error] Failed to load resource: net::ERR_FAILED
+[infinite] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode']
+page text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode
 penpencil requests: {'penpencil': 3, 'subjects': 0}
 DONE
