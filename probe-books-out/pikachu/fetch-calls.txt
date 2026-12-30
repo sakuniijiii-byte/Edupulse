@@ -1,0 +1,4 @@
+  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
+  const response = await fetch(`/api/reader-books?path=${encodeURIComponent(path)}`);
+  return fetch(`/api/books?path=${encodeURIComponent(path)}`).then(async (response) => {
+const sessionResponse = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" });

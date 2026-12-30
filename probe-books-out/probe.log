@@ -1,0 +1,45 @@
+===== pikachu https://pikachu-books.vercel.app =====
+home: https://pikachu-books.vercel.app/ 200 1954
+bundle /app.js?v=rankers-test-20260920 -> 200 45220
+bundle /styles.css?v=rankers-test-20260920 -> 200 49232
+-- /api/ routes in bundles --
+-- fetch( contexts --
+-- .json / .pdf refs --
+-- candidate endpoints --
+[401] (27 bytes) https://pikachu-books.vercel.app/api/books
+[404] (79 bytes) https://pikachu-books.vercel.app/api/questions
+[404] (79 bytes) https://pikachu-books.vercel.app/api/practice
+[404] (79 bytes) https://pikachu-books.vercel.app/api/chapters
+[404] (79 bytes) https://pikachu-books.vercel.app/api/subjects
+[404] (79 bytes) https://pikachu-books.vercel.app/api/auth/me
+[401] (27 bytes) https://pikachu-books.vercel.app/api/auth/session
+[404] (79 bytes) https://pikachu-books.vercel.app/api/me
+[404] (79 bytes) https://pikachu-books.vercel.app/api/user
+[404] (79 bytes) https://pikachu-books.vercel.app/data/questions.json
+[404] (79 bytes) https://pikachu-books.vercel.app/questions.json
+[404] (79 bytes) https://pikachu-books.vercel.app/data/books.json
+[404] (79 bytes) https://pikachu-books.vercel.app/books.json
+[404] (79 bytes) https://pikachu-books.vercel.app/api/catalog
+===== eduvibe https://books.eduvibe.cc.cd =====
+home: https://books.eduvibe.cc.cd/ 200 8379
+bundle /assets/app-guard-BSVdHPF9.js -> 200 144662
+bundle /assets/index-DFWRYoxu.js -> 200 1243636
+bundle /assets/react-vendor-BM1JQtAd.js -> 200 170846
+bundle /assets/rolldown-runtime-BLXQ4ufn.js -> 200 779
+bundle /assets/style-C2iXwxH1.css -> 200 82909
+bundle /theme-init.js -> 200 602
+-- /api/ routes in bundles --
+-- fetch( contexts --
+-- .json / .pdf refs --
+-- candidate endpoints --
+[200] (8379 bytes) https://books.eduvibe.cc.cd/api/books
+[200] (8379 bytes) https://books.eduvibe.cc.cd/books.json
+[200] (8379 bytes) https://books.eduvibe.cc.cd/data/books.json
+[200] (8379 bytes) https://books.eduvibe.cc.cd/api/catalog
+[200] (8379 bytes) https://books.eduvibe.cc.cd/catalog.json
+[200] (8379 bytes) https://books.eduvibe.cc.cd/data/index.json
+[200] (8379 bytes) https://books.eduvibe.cc.cd/index.json
+[200] (8379 bytes) https://books.eduvibe.cc.cd/api/data
+[200] (8379 bytes) https://books.eduvibe.cc.cd/books/index.json
+[200] (869 bytes) https://books.eduvibe.cc.cd/manifest.json
+== done ==
