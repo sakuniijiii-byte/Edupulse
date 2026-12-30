@@ -21,7 +21,7 @@ def main(base=None):
     # independently audited bank to the same public Practice chapter.
     dr_ali='biology-evolution-dr-ali-ex1.json'
     assert catalog['files'].count(dr_ali)==1
-    assert catalog['chapterCounts']['Biology|Evolution']==255+len(json.loads((data/dr_ali).read_text())['questions'])
+    assert catalog['chapterCounts']['Biology|Evolution']==379+len(json.loads((data/dr_ali).read_text())['questions'])
     assert manifest['source_sha256']==review['source_sha256'] and manifest['source_pdf']==review['source_pdf']
     assert manifest['total_questions']==review['question_count']==255
     assert review['independently_read_printed_key_cells']==manifest['printed_key_cells_independently_read']==255

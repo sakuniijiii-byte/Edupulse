@@ -45,6 +45,9 @@ def main(base=None):
     expected_live['Biology|Cell Cycle and Cell Division']+=len(cycle['questions'])
     # Ten independently audited XI Tests I/II/III cells join this live Practice route.
     expected_live['Biology|Cell Cycle and Cell Division']+=10
+    nks=json.loads((DATA/'biology-cell-cycle-and-cell-division-nksharma.json').read_text())
+    assert nks['chapter']=='Cell Cycle and Cell Division' and len(nks['questions'])==105
+    expected_live['Biology|Cell Cycle and Cell Division']+=len(nks['questions'])
     assert {c:index['chapterCounts'][c] for c in expected_live}==expected_live
     assert source['production_verified'] is False or manifest['production_verified'] is True
     if manifest['production_verified']:
