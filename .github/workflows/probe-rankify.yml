@@ -79,6 +79,13 @@ jobs:
             "api/series/a73b97c39235797d649524dc" "api/series/c5b77a3dc87023e845ebfadf"
           do probe_one "$BASE/$pat"; done
           log "== done =="
+      - name: Upload probe output artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-rankify-out
+          path: probe-rankify-out
+          if-no-files-found: warn
       - name: Commit probe output
         run: |
           git config user.name "github-actions[bot]"
@@ -86,5 +93,5 @@ jobs:
           git add probe-rankify-out
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "Rankify probe output [probe-rankify]"
-            git push
+            git push origin "HEAD:${{ github.ref_name }}"
           fi
