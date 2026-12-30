@@ -127,8 +127,8 @@ with sync_playwright() as p:
     ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
     page = ctx.new_page()
     try:
-        from playwright_stealth import stealth_sync
-        stealth_sync(page)
+        from playwright_stealth import Stealth
+        Stealth().apply_stealth_sync(page)
         print("stealth applied")
     except Exception as e:
         print("stealth unavailable:", repr(e)[:200])
@@ -147,10 +147,26 @@ with sync_playwright() as p:
             break
     dump(page, "initial (post-challenge)")
 
-    clicked = try_click(page, r"instant\s*access|guest|continue as guest|bypass", "guest/instant")
+    clicked = False
+    try:
+        page.get_by_role("button", name=re.compile(r"guest access", re.I)).first.click(timeout=8000)
+        print("clicked Guest Access button by role")
+        clicked = True
+    except Exception as e:
+        print("role guest click failed:", repr(e)[:250])
     if not clicked:
-        try_click(page, r"sign in|login|continue", "signin fallback")
-    page.wait_for_timeout(10000)
+        try_click(page, r"^Guest Access \(Bypass\)$", "guest exact")
+    for i in range(10):
+        page.wait_for_timeout(4000)
+        try:
+            keys = page.evaluate("() => Object.keys(localStorage)")
+        except Exception:
+            keys = []
+        t = body_text(page)
+        print(f"post-guest poll{i} lsKeys={keys} textStart={t[:160]!r}")
+        sys.stdout.flush()
+        if keys:
+            break
     dump(page, "after guest click")
 
     subjects = []
