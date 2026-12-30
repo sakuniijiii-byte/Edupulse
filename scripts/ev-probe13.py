@@ -13,7 +13,7 @@ def log(*a):
     sys.stdout.flush()
 
 
-def raw_get(url, timeout=30):
+def raw_get(url, timeout=40):
     req = urllib.request.Request(url, headers={"User-Agent": MUA})
     try:
         with urllib.request.build_opener().open(req, timeout=timeout) as r:
@@ -24,51 +24,53 @@ def raw_get(url, timeout=30):
         return -1, repr(e)[:200]
 
 
-# ---------- S1: static JS recon on eduvibe zone (not blocked) ----------
-log("=== S1 static JS recon ===")
-js_urls = []
-st, html = raw_get("https://pw.eduvibe.cc.cd/")
-log("homepage ->", st, "len", len(html))
-for m in re.finditer(r'src="([^"]+\.js[^"]*)"', html):
-    u = m.group(1)
-    if not u.startswith("http"):
-        u = "https://pw.eduvibe.cc.cd" + (u if u.startswith("/") else "/" + u)
-    js_urls.append(u)
-for u in [
-    "https://auth.pw.eduvibe.cc.cd/remoteEntry.js",
-    "https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js",
-]:
-    js_urls.append(u)
-log("js urls:", js_urls[:12])
+def ctx(body, pos, a=600, b=900, label=""):
+    s = max(0, pos - a)
+    e = min(len(body), pos + b)
+    log(f"---CTX {label} @{pos} [{s}:{e}]---")
+    chunk = body[s:e]
+    for i in range(0, len(chunk), 1000):
+        log(chunk[i:i+1000].replace("\n", " "))
+    log("---ENDCTX---")
 
-KEYS = ["device-fp", "x-device", "signature", "signat", "Authorization", "bearer", "importKey", "HMAC", "subtle", "x-sig", "x-request"]
-seen = set()
-for u in js_urls[:10]:
-    if u in seen:
-        continue
-    seen.add(u)
-    st, body = raw_get(u, timeout=40)
-    log(f"--- {u} -> {st} len={len(body)}")
-    if st != 200 or len(body) < 500:
-        continue
-    low = body.lower()
-    for k in KEYS:
-        cnt = low.count(k.lower())
-        if cnt:
-            log(f"  key {k!r} count={cnt}")
-    # contexts around interesting keys
-    shown = 0
-    for pat in ["device-fp", "signature", "x-sig", "importkey"]:
-        for m in re.finditer(pat, low):
-            if shown >= 14:
-                break
-            a = max(0, m.start() - 220)
-            b = min(len(body), m.end() + 260)
-            snippet = body[a:b].replace("\n", " ")
-            log(f"  CTX[{pat}@{m.start()}]: ...{snippet}...")
-            shown += 1
 
-# ---------- S2: proxy scan ----------
+# ---------- S1: decoder + signature structure in auth bundle ----------
+log("=== S1 signature/decoder recon ===")
+st, auth = raw_get("https://auth.pw.eduvibe.cc.cd/remoteEntry.js")
+log("auth remoteEntry ->", st, "len", len(auth))
+low = auth.lower()
+for pat in ["x-request-signature", "x-request-timestamp", "x-puzzle-nonce", "igiaYk".lower(), "djgpow".lower(), "ggnHIQ".lower()]:
+    idxs = [m.start() for m in re.finditer(re.escape(pat), low)]
+    log(f"pat {pat!r} count={len(idxs)} at={idxs[:6]}")
+sigpos = low.find("x-request-signature")
+if sigpos > 0:
+    ctx(auth, sigpos, a=9000, b=1500, label="WIDE-signature")
+# decoder definition around cache prop
+for pat in ["igIaYK", "dJgpOw"]:
+    p = auth.find(pat)
+    if p > 0:
+        ctx(auth, p, a=2500, b=2500, label=f"decoder-{pat}")
+# string array literals: find largest [...] of short quoted strings
+best = None
+for m in re.finditer(r'\[(?:"[^"\\]{1,60}",){20,}"[^"\\]{1,60}"\]', auth):
+    if best is None or len(m.group(0)) > len(best.group(0)):
+        best = m
+if best:
+    arr = best.group(0)
+    elems = re.findall(r'"([^"\\]{1,60})"', arr)
+    log(f"biggest string array @{best.start()} len={len(arr)} elems={len(elems)} first={elems[:12]}")
+    ctx(auth, best.start(), a=800, b=1200, label="array-head")
+else:
+    log("no big string array regex match")
+# host bundle quick counts
+st, host = raw_get("https://pw.eduvibe.cc.cd/assets/index-DJNTPB7B.js")
+log("host ->", st, "len", len(host))
+hlow = host.lower()
+for pat in ["x-request-signature", "x-puzzle-nonce", "x-device-fp", "puzzle"]:
+    log(f"host pat {pat!r} count={hlow.count(pat)}")
+sys.stdout.flush()
+
+# ---------- S2: proxy scan (bigger) ----------
 log("=== S2 proxy scan (auth/count) ===")
 
 
@@ -111,14 +113,17 @@ for pu in proxy_urls:
             p = x if "://" in x else "http://" + x.split()[0]
             if p not in proxies:
                 proxies.append(p)
+for p in ["http://157.20.229.225:8080", "http://103.60.136.41:8080", "http://103.255.146.238:8080", "http://103.153.250.1:83"]:
+    if p not in proxies:
+        proxies.insert(0, p)
 log("unique proxies:", len(proxies))
-random.Random(11).shuffle(proxies)
-proxies = proxies[:700]
+random.Random(23).shuffle(proxies)
+proxies = proxies[:2000]
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 winners = []
 counts = {}
-with ThreadPoolExecutor(max_workers=50) as ex:
+with ThreadPoolExecutor(max_workers=60) as ex:
     futs = {ex.submit(raw_proxy_get, p): p for p in proxies}
     for f in as_completed(futs):
         p, st, c, el = f.result()
@@ -177,12 +182,12 @@ def attempt(proxy):
                 return
             path = url.split("penpencil.cc.cd")[-1][:90]
             log(f"RESP {resp.status} {resp.request.method} {path}")
-            if "infinite-practice" in url or "/bypass" in url or "/count" in url:
+            if "infinite-practice" in url and "/bypass" not in url and "/count" not in url:
                 try:
                     body = resp.text()
                 except Exception:
                     body = ""
-                if body and body.strip().startswith("{") and "/bypass" not in url and "/count" not in url:
+                if body and body.strip().startswith("{"):
                     saved["n"] += 1
                     name = re.sub(r'[^A-Za-z0-9._-]+', '_', path)[:110].strip("_") or "resp"
                     fn = os.path.join(CAP, f"browser-{saved['n']:02d}-{name}.json")
@@ -201,8 +206,8 @@ def attempt(proxy):
             names = sorted(hdrs.keys())
             siginfo = ""
             for k in names:
-                if "sig" in k.lower() or "hmac" in k.lower() or "nonce" in k.lower() or "device" in k.lower():
-                    siginfo += f" {k}=len{len(hdrs[k])}({hdrs[k][:10]}...)"
+                if any(s in k.lower() for s in ("sig", "hmac", "nonce", "device", "timestamp", "puzzle")):
+                    siginfo += f" {k}=len{len(hdrs[k])}({hdrs[k][:12]}...)"
             log(f"REQ {req.method} {path} headers={names}{siginfo}")
         except Exception:
             pass
@@ -213,9 +218,9 @@ def attempt(proxy):
             args=["--no-sandbox", "--disable-dev-shm-usage"],
             proxy={"server": proxy, "bypass": "*.eduvibe.cc.cd,eduvibe.cc.cd"},
         )
-        ctx = browser.new_context(user_agent=MUA, viewport={"width": 1280, "height": 900})
-        ctx.route("**/*", lambda r: r.abort() if any(b in r.request.url for b in BLOCK) else r.continue_())
-        page = ctx.new_page()
+        ctx2 = browser.new_context(user_agent=MUA, viewport={"width": 1280, "height": 900})
+        ctx2.route("**/*", lambda r: r.abort() if any(b in r.request.url for b in BLOCK) else r.continue_())
+        page = ctx2.new_page()
         page.on("response", on_response)
         page.on("request", on_request)
         try:
@@ -262,7 +267,6 @@ def attempt(proxy):
                 if saved["n"] >= 1:
                     break
             dump_buttons(page, "infinite")
-            # parse subjects from saved captures to click
             subj_names = []
             for fn in sorted(os.listdir(CAP)):
                 if "subjects" in fn:
@@ -285,8 +289,7 @@ def attempt(proxy):
                     if saved["n"] >= 2:
                         break
                 dump_buttons(page, "post-subject")
-            txt = body_text(page)
-            log("page text before start:", txt[:1500].replace("\n", " | "))
+            log("page text before start:", body_text(page)[:1500].replace("\n", " | "))
             for pat in ["start test", "start practice", "^start", "begin"]:
                 try:
                     loc = page.get_by_role("button", name=re.compile(pat, re.I))
