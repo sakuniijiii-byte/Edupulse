@@ -1,22 +1,9 @@
 === Phase 1: fresh proxy scan (auth /count) ===
 pool: 7760
-Traceback (most recent call last):
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 83, in <module>
-    p, st, c = f.result()
-               ~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
-    raise self._exception
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
-    result = ctx.run(self.task)
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
-    return fn(*args, **kwargs)
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 54, in probe_proxy
-    return p, st, classify(rb)
-                  ~~~~~~~~^^^^
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 43, in classify
-    if "Request signature" in b:
-       ^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: a bytes-like object is required, not 'str'
+scan counts: {'OTHER': 7164, 'CFBLOCK': 581, 'JSON-OTHER': 15} winners: 15
+=== Phase 2: mint token + fast egress check on each ===
+  SUBJ http://45.119.113.65:83 -> -1 OTHER 12.01s b"URLError(TimeoutError('timed out'))"
+  SUBJ http://121.241.64.115:8080 -> 403 REACHED 13.57s b'{"error":"Request signature missing or invalid."}'
+  SUBJ http://103.48.71.170:83 -> -1 OTHER 12.01s b"URLError(TimeoutError('timed out'))"
+  SUBJ http://202.160.174.83:8080 -> 403 REACHED 4.05s b'{"error":"Request signature missing or invalid."}'
+  SUBJ http://103.150.152.27:83 -> -1 OTHER 13.13s b"URLError(ConnectionResetError(104, 'Connection reset by peer'))"
