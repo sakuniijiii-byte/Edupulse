@@ -1,0 +1,63 @@
+name: Import NK Sharma Masterclass quizzes
+
+# Fetches the Dr NK Sharma Masterclass chapter quizzes from its public
+# Firestore `chapters` collection, converts them into EduPulse Practice
+# banks (data/biology-<chapter>-nksharma.json + images/nksharma/*),
+# regenerates the practice bank index, and commits the result to the
+# branch it ran on. Details + per-chapter counts land in
+# NKSHARMA-IMPORT-REPORT.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Source chapter keys, comma-separated (empty = all mapped chapters)'
+        required: false
+        default: ''
+        type: string
+  # GitHub only lists workflow_dispatch workflows from the default branch, so
+  # on this feature branch the import is started by a push whose head commit
+  # message contains [import-nksharma]. The commit this workflow pushes does
+  # not contain the marker, so it never re-triggers itself.
+  push:
+    branches: [arena/fed6a605-edupulse]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-nksharma-masterclass
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[import-nksharma]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Import NK Sharma Masterclass quizzes
+        run: |
+          node scripts/import-nksharma-masterclass.mjs --self-test
+          if [ -n "${{ inputs.only }}" ]; then
+            node scripts/import-nksharma-masterclass.mjs --only="${{ inputs.only }}"
+          else
+            node scripts/import-nksharma-masterclass.mjs
+          fi
+      - name: Regenerate practice bank index
+        run: node scripts/generate-practice-bank-index.mjs --write
+      - name: Commit imported NK Sharma sets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data images/nksharma NKSHARMA-IMPORT-REPORT.md
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Import Dr NK Sharma Masterclass NCERT Biology quizzes' \
+            -m 'Source: https://masterclassdrnksharmamedzenith.netlify.app/ (public Firestore chapters collection). Converted by scripts/import-nksharma-masterclass.mjs into data/biology-*-nksharma.json with figures extracted to images/nksharma/. See NKSHARMA-IMPORT-REPORT.md for per-chapter counts.'
+          git push origin HEAD:${{ github.ref_name }}
