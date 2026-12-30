@@ -1,58 +1,8 @@
 === proxy scan rounds ===
 unique proxies: 7337
-Traceback (most recent call last):
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe15.py", line 43, in test_one_proxy
-    with opener.open(req, timeout=timeout) as r:
-         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
-    response = meth(req, response)
-  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
-    result = func(*args)
-  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 403: Forbidden
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe15.py", line 83, in <module>
-    p, st, c, el = f.result()
-                   ~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
-    raise self._exception
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
-    result = ctx.run(self.task)
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
-    return fn(*args, **kwargs)
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe15.py", line 47, in test_one_proxy
-    body = e.read().decode("utf-8", "ignore")
-           ~~~~~~^^
-  File "/usr/lib/python3.14/tempfile.py", line 520, in func_wrapper
-    return func(*args, **kwargs)
-  File "/usr/lib/python3.14/http/client.py", line 478, in read
-    return self._read_chunked(amt)
-           ~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 608, in _read_chunked
-    value.append(self._safe_read(chunk_left))
-                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "/usr/lib/python3.14/http/client.py", line 648, in _safe_read
-    data = self.fp.read(cursize)
-  File "/usr/lib/python3.14/socket.py", line 725, in readinto
-    return self._sock.recv_into(b)
-           ~~~~~~~~~~~~~~~~~~~~^^^
-  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
-    return self.read(nbytes, buffer)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/ssl.py", line 1138, in read
-    return self._sslobj.read(len, buffer)
-           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-TimeoutError: The read operation timed out
+round 0 counts={'ERR': 617, 'CFBLOCK': 83} winners=[]
+round 1 counts={'ERR': 595, 'CFBLOCK': 105} winners=[]
+round 2 counts={'ERR': 634, 'CFBLOCK': 66} winners=[]
+round 3 counts={'ERR': 649, 'CFBLOCK': 51} winners=[]
+NO WINNERS after rounds
+DONE
