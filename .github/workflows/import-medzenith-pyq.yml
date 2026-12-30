@@ -1,0 +1,54 @@
+name: Import MedZenith JEE PYQs
+
+# Fetches the Team MEDZENITH JEE Main PYQ Portal data, converts it into
+# EduPulse PYQ sets (data/*-pyq.json + images/medzenith-pyq/*), regenerates
+# the practice bank index, and commits the result to the branch it ran on.
+# Manual trigger only. Details + per-chapter counts land in
+# MEDZENITH-PYQ-IMPORT-REPORT.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Source chapter ids, comma-separated (empty = all 51 chapters)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-medzenith-pyq
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Import MedZenith PYQs
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            node scripts/import-medzenith-pyq.mjs --only="${{ inputs.only }}"
+          else
+            node scripts/import-medzenith-pyq.mjs
+          fi
+      - name: Regenerate practice bank index
+        run: node scripts/generate-practice-bank-index.mjs --write
+      - name: Commit imported PYQ sets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data images/medzenith-pyq MEDZENITH-PYQ-IMPORT-REPORT.md
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Import MedZenith JEE Main PYQs (2002-2026) as PYQ sets' \
+            -m 'Source: https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal). Converted by scripts/import-medzenith-pyq.mjs into data/*-pyq.json with figures extracted to images/medzenith-pyq/. See MEDZENITH-PYQ-IMPORT-REPORT.md for per-chapter counts and skipped questions.'
+          git push origin HEAD:${{ github.ref_name }}
