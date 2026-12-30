@@ -1,0 +1,22 @@
+list main -> 200 lines=861
+list protocols -> 200 lines=5698
+list PROXY-List -> 200 lines=2244
+list protocols -> 200 lines=593
+http pool: 7760
+list main -> 200 lines=214
+list protocols -> 200 lines=7957
+socks5 pool: 8171
+=== R1 http 700 full-headers ===
+WINNER(http) http://45.127.223.181:8080 -> 200 JSON-OTHER 4.5s
+WINNER(http) http://103.135.189.2:83 -> 200 JSON-OTHER 10.7s
+R1 counts={'OTHER': 659, 'CFBLOCK': 39, 'JSON-OTHER': 2} winners=['http://45.127.223.181:8080', 'http://103.135.189.2:83']
+--- transport http http://45.127.223.181:8080 ---
+  bypass -> -1 :: OTHER "URLError(TimeoutError('timed out'))"
+  subjects(unsigned) -> -1 :: OTHER "URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)'))"
+--- transport http http://103.135.189.2:83 ---
+  bypass -> 200 :: JSON-OTHER '{"success":true,"message":"Login Bypass successful","Auth Token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6LTEsIm5hbWUiOiJCeXBhc3MgU3R1ZGVudCIsImVtYWlsIjpudWxsLCJ0diI6MSwianRpI'
+  TOKEN len=257
+  subjects(unsigned) -> -1 :: OTHER "URLError(TimeoutError('timed out'))"
+=== R2 socks5 500 ===
+R2 counts={'ERR': 498, 'CFBLOCK': 2} winners=[]
+DONE
