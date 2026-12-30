@@ -151,33 +151,94 @@ def page_number(document: dict[str, Any]) -> int:
     return 0 if page == "all" else 1
 
 
-def merge_test_documents(documents: list[dict[str, Any]]) -> dict[str, Any]:
-    all_pages = [document for document in documents if document.get("page") == "all"]
-    if all_pages:
-        merged = dict(all_pages[-1])
-        merged["questions"] = list(all_pages[-1].get("questions") or [])
-        test = merged.get("test") if isinstance(merged.get("test"), dict) else {}
-        try:
-            total_count = int(test.get("totalQuestions") or 0)
-        except (TypeError, ValueError):
-            total_count = 0
-        merged["exportComplete"] = not total_count or len(merged["questions"]) >= total_count
-        return merged
-    ordered = sorted(documents, key=page_number)
-    merged = dict(ordered[0])
+def question_identity(question: Any) -> str:
+    """Return a stable identity so overlapping API pages do not duplicate questions."""
+    if isinstance(question, dict):
+        for key in ("id", "unique_identifier"):
+            value = question.get(key)
+            if isinstance(value, str) and value:
+                return f"id:{value}"
+    return "json:" + json.dumps(question, ensure_ascii=False, sort_keys=True)
+
+
+def unique_questions(documents: list[dict[str, Any]]) -> list[Any]:
     questions: list[Any] = []
-    for document in ordered:
-        questions.extend(document.get("questions") or [])
+    seen: set[str] = set()
+    for document in documents:
+        for question in document.get("questions") or []:
+            identity = question_identity(question)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            questions.append(question)
+    return questions
+
+
+def merge_test_documents(documents: list[dict[str, Any]], expected_count: int = 0) -> dict[str, Any]:
+    if not documents:
+        raise ExportError("Cannot merge an empty test response")
+
+    def total_questions(document: dict[str, Any]) -> int:
+        test = document.get("test") if isinstance(document.get("test"), dict) else {}
+        try:
+            return int(test.get("totalQuestions") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    all_pages = [document for document in documents if document.get("page") == "all"]
+    # A complete all-page response is preferable: it preserves the source order
+    # and avoids asking the client to fetch every numbered page again.
+    complete_all = []
+    for document in all_pages:
+        questions = document.get("questions")
+        if not isinstance(questions, list) or not questions:
+            continue
+        total = total_questions(document)
+        required = expected_count or total
+        if not required or len(questions) >= required:
+            complete_all.append(document)
+    if complete_all:
+        merged = dict(complete_all[-1])
+        merged["questions"] = unique_questions([complete_all[-1]])
+        expected = expected_count or total_questions(merged)
+        merged["exportComplete"] = bool(merged["questions"]) and (not expected or len(merged["questions"]) >= expected)
+        merged["mergedFromPages"] = ["all"]
+        return merged
+
+    # If page=all was truncated, numbered pages can still provide the complete
+    # test. Prefer them, then use any missing questions from the partial all-page
+    # response without duplicating overlapping IDs.
+    by_page: dict[int, dict[str, Any]] = {}
+    for document in documents:
+        page = page_number(document)
+        if page < 1:
+            continue
+        previous = by_page.get(page)
+        if previous is None or len(document.get("questions") or []) > len(previous.get("questions") or []):
+            by_page[page] = document
+    ordered = [by_page[page] for page in sorted(by_page)]
+    source_documents = ordered + all_pages if ordered else all_pages or documents
+    merged = dict(source_documents[0])
+    questions = unique_questions(source_documents)
+    if questions and all(isinstance(question, dict) for question in questions):
+        def sequence_key(question: dict[str, Any]) -> tuple[int, int]:
+            try:
+                return (0, int(question.get("sequence") or 0))
+            except (TypeError, ValueError):
+                return (1, 0)
+        if all(sequence_key(question)[0] == 0 for question in questions):
+            questions.sort(key=sequence_key)
     merged["questions"] = questions
     merged["page"] = "all"
-    merged["mergedFromPages"] = [document.get("page", 1) for document in ordered]
+    merged["mergedFromPages"] = sorted(by_page) if ordered else ["all"]
     test = merged.get("test") if isinstance(merged.get("test"), dict) else {}
-    total = test.get("totalQuestions")
     try:
-        total_count = int(total or 0)
+        total_pages = int(test.get("totalPages") or 0)
     except (TypeError, ValueError):
-        total_count = 0
-    merged["exportComplete"] = not total_count or len(questions) >= total_count
+        total_pages = 0
+    expected = expected_count or total_questions(merged)
+    pages_complete = not ordered or not total_pages or set(range(1, total_pages + 1)).issubset(by_page)
+    merged["exportComplete"] = bool(questions) and pages_complete and (not expected or len(questions) >= expected)
     return merged
 
 
@@ -421,12 +482,22 @@ def import_snapshot(source: Path, output: Path, force: bool = False) -> dict[str
             write_json(output / "batches.json", {"batches": list(batches.values())})
         if subjects:
             write_json(output / "subjects.json", {"subjects": list(subjects.values())})
+        def expected_test_count(batch_id: str, slug: str) -> int:
+            for row in test_catalogs.get(batch_id, []):
+                if row.get("slug") != slug:
+                    continue
+                try:
+                    return int(row.get("questionCount") or 0)
+                except (TypeError, ValueError):
+                    return 0
+            return 0
+
         for batch_id, rows in test_catalogs.items():
             write_json(output_path(output, f"tests/{batch_id}.json"), {
                 "batch": test_metadata.get(batch_id, {"id": batch_id}), "tests": rows,
             })
         for (batch_id, slug), rows in test_documents.items():
-            merged = merge_test_documents(rows)
+            merged = merge_test_documents(rows, expected_test_count(batch_id, slug))
             write_json(output_path(output, f"test/{batch_id}/{slug}.json"), merged)
         for subject_id, rows in chapter_catalogs.items():
             write_json(output_path(output, f"revision-chapters/{subject_id}.json"), {
@@ -438,7 +509,7 @@ def import_snapshot(source: Path, output: Path, force: bool = False) -> dict[str
         incomplete = []
         question_count = 0
         for (batch_id, slug), rows in test_documents.items():
-            merged = merge_test_documents(rows)
+            merged = merge_test_documents(rows, expected_test_count(batch_id, slug))
             question_count += len(merged.get("questions") or [])
             if merged.get("exportComplete") is False:
                 incomplete.append(f"{batch_id}/{slug}")

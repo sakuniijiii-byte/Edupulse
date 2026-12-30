@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const getSupabasePublicConfig = require("./supabase-public-config.cjs");
+const neetPulseProxy = require("./lib/neetpulse-proxy.cjs");
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 try {
@@ -33,6 +34,11 @@ const mimeTypes = {
 
 const server = createServer(async (req, res) => {
   const requestUrl = new URL(req.url || "/", "http://localhost");
+
+  if (requestUrl.pathname === "/api/neetpulse") {
+    await neetPulseProxy(req, res);
+    return;
+  }
 
   if (requestUrl.pathname === "/api/supabase-config") {
     res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
