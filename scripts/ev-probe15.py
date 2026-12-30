@@ -44,7 +44,10 @@ def test_one_proxy(p, timeout=8):
             body = r.read().decode("utf-8", "ignore")
             return p, r.status, classify(body), round(time.time() - t0, 1)
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "ignore")
+        try:
+            body = e.read().decode("utf-8", "ignore")
+        except Exception:
+            return p, e.code, "ERR", round(time.time() - t0, 1)
         return p, e.code, classify(body), round(time.time() - t0, 1)
     except Exception:
         return p, -1, "ERR", round(time.time() - t0, 1)
@@ -109,7 +112,11 @@ def forward(method, url, headers, body_bytes):
                 with opener.open(req, timeout=45) as r:
                     return r.status, dict(r.headers), r.read()
             except urllib.error.HTTPError as e:
-                return e.code, dict(e.headers or {}), e.read()
+                try:
+                    return e.code, dict(e.headers or {}), e.read()
+                except Exception as ex:
+                    last = (-1, {}, repr(ex).encode()[:200])
+                    continue
             except Exception as ex:
                 last = (-1, {}, repr(ex).encode()[:200])
                 time.sleep(1)
