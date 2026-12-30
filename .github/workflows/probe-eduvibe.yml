@@ -13,6 +13,7 @@ on:
       - scripts/ev-probe4.py
       - scripts/ev-probe5.py
       - scripts/ev-probe6.py
+      - scripts/ev-probe7.py
 
 permissions:
   contents: write
@@ -23,9 +24,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Service-worker + penpencil header matrix probe
+      - name: Chrome-impersonated penpencil bypass probe
         run: |
-          python3 scripts/ev-probe6.py > /tmp/probe-out.txt 2>&1 || true
+          pip install curl_cffi
+          python3 scripts/ev-probe7.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
           head -c 200000 /tmp/probe-out.txt
       - name: Commit probe output and captures
