@@ -2,6 +2,11 @@ name: Probe Pikachu export
 
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/probe-pikachu.yml
+      - scripts/probe-pikachu.py
 
 permissions:
   contents: write
