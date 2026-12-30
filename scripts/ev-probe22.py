@@ -1,4 +1,4 @@
-import json, os, re, secrets, sys, time, traceback, urllib.request, urllib.error
+import json, os, random, re, secrets, sys, time, traceback, urllib.request, urllib.error
 
 CAP = "eduvibe-capture"
 BID = "678b4cf5a3a368218a2b16e7"
