@@ -1,0 +1,125 @@
+name: eduvibe-infinite-capture
+
+# Headless capture of EduVibe "Infinite Practice" questions.
+#
+#   mode=recon    — grab the site shell + JS bundles, locate the request-gate
+#                   code (x-request-signature / x-request-timestamp /
+#                   x-puzzle-nonce) and probe the practice API. Artifacts are
+#                   committed to this branch under eduvibe-recon/ [skip ci].
+#   mode=collect  — generate the gate headers (header-solver.mjs), sign in via
+#                   the bypass endpoint, pull practice sets + solutions and
+#                   commit scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json
+#                   for scripts/import-eduvibe-infinite-practice.mjs.
+#
+# Optional Tailscale: set repo secrets TS_OAUTH_CLIENT_ID / TS_OAUTH_SECRET
+# (OAuth client with the writable auth_keys scope) and create the tag:ci tag on
+# your tailnet; pass useTailscale=true. If Cloudflare challenges datacenter IPs,
+# also set the repo variable TS_EXIT_NODE to one of your tailnet's exit nodes
+# and the runner will route through it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'recon = locate the request gate; collect = generate headers + capture questions'
+        required: true
+        default: 'recon'
+        type: choice
+        options:
+          - recon
+          - collect
+      batchId:
+        description: 'PW batchId'
+        required: false
+        default: '678b4cf5a3a368218a2b16e7'
+      subject:
+        description: 'EduVibe subject name (epsubj)'
+        required: false
+        default: 'Botany'
+      chapterIndex:
+        description: '1-based chapter index on the EduVibe page (epch)'
+        required: false
+        default: '3'
+      chapterName:
+        description: 'Exact EduVibe chapter name (overrides chapterIndex when non-empty)'
+        required: false
+        default: ''
+      sets:
+        description: 'Practice sets to request in collect mode (each up to 90 questions)'
+        required: false
+        default: '3'
+      useTailscale:
+        description: 'Connect to your tailnet first (needs TS_* secrets + tag:ci)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eduvibe-infinite-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    env:
+      TS_OAUTH_ID_SET: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Connect Tailscale (optional)
+        if: ${{ inputs.useTailscale == 'true' && env.TS_OAUTH_ID_SET == 'true' }}
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Route via tailnet exit node (optional)
+        if: ${{ inputs.useTailscale == 'true' && env.TS_OAUTH_ID_SET == 'true' && vars.TS_EXIT_NODE != '' }}
+        run: sudo tailscale set --exit-node "$TS_EXIT_NODE"
+        env:
+          TS_EXIT_NODE: ${{ vars.TS_EXIT_NODE }}
+
+      - name: Show network route
+        run: curl -sS https://www.cloudflare.com/cdn-cgi/trace | grep -E '^(ip|loc|warp)=' || true
+
+      - name: Capture (recon / collect)
+        env:
+          CAP_MODE: ${{ inputs.mode }}
+          CAP_BATCH: ${{ inputs.batchId }}
+          CAP_SUBJECT: ${{ inputs.subject }}
+          CAP_CHAPTER_INDEX: ${{ inputs.chapterIndex }}
+          CAP_CHAPTER_NAME: ${{ inputs.chapterName }}
+          CAP_SETS: ${{ inputs.sets }}
+        run: |
+          node scripts/eduvibe-infinite-capture/actions-fetch.mjs \
+            --mode="$CAP_MODE" \
+            --batch="$CAP_BATCH" \
+            --subject="$CAP_SUBJECT" \
+            --chapter-index="$CAP_CHAPTER_INDEX" \
+            --chapter="$CAP_CHAPTER_NAME" \
+            --sets="$CAP_SETS"
+
+      - name: Commit artifacts to this branch
+        run: |
+          git config user.name 'arena-probe-bot'
+          git config user.email 'arena-probe-bot@users.noreply.github.com'
+          git add -A eduvibe-recon scripts/eduvibe-infinite-capture
+          if git diff --cached --quiet; then
+            echo 'Nothing new to commit'
+          else
+            git commit -m 'EduVibe infinite-practice capture artifacts [skip ci]'
+            git push origin HEAD:"$GITHUB_REF_NAME"
+          fi
