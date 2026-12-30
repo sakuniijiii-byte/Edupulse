@@ -135,6 +135,55 @@ jobs:
             rm -f "$OUT/pk-body.tmp"
           done
 
+          log "===== round 3: EduVibe API with browser headers ====="
+          API="https://api-books.eduvibe.cc.cd"
+          try_api(){
+            label="$1"; shift
+            code=$(curl -sL -A "$UA" --max-time 30 "$@" -o "$OUT/r3-body.tmp" -D "$OUT/r3-headers.tmp" -w "%{http_code}" "$API/books?limit=3" || echo ERR)
+            sz=$(stat -c%s "$OUT/r3-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $label"
+            grep -iE "^(server|cf-ray|access-control-allow-origin|content-type):" "$OUT/r3-headers.tmp" | head -5
+            head -c 300 "$OUT/r3-body.tmp"; echo
+            if [ "$code" = "200" ]; then cp "$OUT/r3-body.tmp" "$OUT/r3-hit-$label.json"; fi
+            rm -f "$OUT/r3-body.tmp" "$OUT/r3-headers.tmp"
+          }
+          try_api plain
+          try_api origin -H "Origin: https://books.eduvibe.cc.cd" -H "Referer: https://books.eduvibe.cc.cd/"
+          try_api browser -H "Origin: https://books.eduvibe.cc.cd" -H "Referer: https://books.eduvibe.cc.cd/" -H "Accept: application/json, text/plain, */*" -H "Sec-Fetch-Site: same-site" -H "Sec-Fetch-Mode: cors" -H "Sec-Fetch-Dest: empty" -H "Accept-Language: en-IN,en;q=0.9"
+          try_api acceptjson -H "Accept: application/json"
+          for p in "/v1/books?limit=3" "/books/list" "/search?q=physics" "/trending" "/collections"; do
+            code=$(curl -sL -A "$UA" --max-time 20 -H "Origin: https://books.eduvibe.cc.cd" -o "$OUT/r3-body.tmp" -w "%{http_code}" "$API$p" || echo ERR)
+            sz=$(stat -c%s "$OUT/r3-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $API$p"
+            head -c 200 "$OUT/r3-body.tmp"; echo
+            if [ "$code" = "200" ]; then cp "$OUT/r3-body.tmp" "$OUT/r3-hit-$(san "$p")"; fi
+            rm -f "$OUT/r3-body.tmp"
+          done
+          log "-- root body --"
+          curl -sL -A "$UA" --max-time 20 "$API/" | head -c 300; echo
+          log "-- sitemap retry --"
+          code=$(curl -sL -A "$UA" --retry 2 --retry-delay 3 --max-time 90 -o "$OUT/eduvibe-sitemap.xml" -w "%{http_code} %{size_download}" "https://books.eduvibe.cc.cd/sitemap.xml" || echo ERR)
+          log "sitemap retry: $code"
+          python3 - "$OUT/eduvibe-sitemap.xml" <<'PYEOF' | tee -a "$OUT/probe.log"
+          import sys,re
+          from collections import Counter
+          try:
+              s=open(sys.argv[1],encoding='utf-8',errors='replace').read()
+              locs=re.findall(r'<loc>([^<]+)</loc>',s)
+              print('sitemap locs:',len(locs))
+              kinds=Counter()
+              for u in locs:
+                  if 'bookId=' in u: kinds['bookId']+=1
+                  elif 'search=' in u: kinds['search']+=1
+                  elif 'classes=' in u: kinds['cohort']+=1
+                  elif '/reader' in u: kinds['reader']+=1
+                  else: kinds['other']+=1
+              print('kinds:',dict(kinds))
+              print('bookId samples:',[u for u in locs if 'bookId=' in u][:4])
+          except Exception as e:
+              print('sitemap parse error:',e)
+          PYEOF
+
           log "== done =="
       - name: Upload probe output artifact
         if: always()
