@@ -1,0 +1,77 @@
+{
+  "kind": "eduvibe-infinite-capture",
+  "startedAt": "2026-12-30T00:00:00.000Z",
+  "stoppedAt": "2026-12-30T00:05:00.000Z",
+  "pageUrl": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3",
+  "note": "SYNTHETIC fixture for scripts/import-eduvibe-infinite-practice.mjs --self-test. All ids, questions and URLs here are invented; nothing is real EduVibe/PW content.",
+  "calls": [
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/home/batch-details/678b4cf5a3a368218a2b16e7",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "{\"success\":true,\"data\":{\"_id\":\"678b4cf5a3a368218a2b16e7\",\"name\":\"Fixture batch\"}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "{\"success\":true,\"data\":{\"examCategory\":\"vckzned6mqjlkub8wsfh605rp\",\"exams\":[],\"subjects\":[{\"subjectId\":\"subj-bot-1\",\"englishName\":\"Botany\",\"hindiName\":\"वनस्पति विज्ञान\"},{\"subjectId\":\"subj-zoo-1\",\"englishName\":\"Zoology\"},{\"subjectId\":\"subj-phy-1\",\"englishName\":\"Physics\"}]}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/chapters?subjectId=subj-bot-1",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "{\"success\":true,\"data\":[{\"chapterId\":\"ch-living\",\"classId\":\"cls-11-neet\",\"englishName\":\"The Living World\",\"subjectId\":\"subj-bot-1\",\"questionCount\":\"120\",\"questionCountEasy\":\"40\",\"questionCountMedium\":\"50\",\"questionCountHard\":\"30\"},{\"chapterId\":\"ch-bio-classification\",\"classId\":\"cls-11-neet\",\"englishName\":\"Biological Classification\",\"subjectId\":\"subj-bot-1\",\"questionCount\":\"90\"},{\"chapterId\":\"ch-plant-kingdom\",\"classId\":\"cls-11-neet\",\"englishName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"questionCount\":\"5\",\"questionCountEasy\":\"2\",\"questionCountMedium\":\"2\",\"questionCountHard\":\"1\"}]}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/test-service/678b4cf5a3a368218a2b16e7/infinitePractice/v2/start-test",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "reqBody": "{\"exams\":[],\"examCategory\":\"vckzned6mqjlkub8wsfh605rp\",\"testMode\":\"PRACTICE\",\"questionsCount\":90,\"chapters\":[{\"chapterId\":\"ch-plant-kingdom\",\"classId\":\"cls-11-neet\"}],\"subject\":\"subj-bot-1\",\"difficultyLevel\":[1,2,3],\"isReattempt\":false,\"language\":\"English\"}",
+      "body": "{\"success\":true,\"data\":{\"_id\":\"test-fixture-1\",\"questions\":[{\"questionId\":\"IPQ1\",\"content\":\"<p>The ratio <math><mfrac><mi>a</mi><mi>b</mi></mfrac></math> of two numbers is 1 : 2. Which statement is correct?</p>\",\"type\":1,\"typeTitle\":\"Single Correct\",\"difficulty\":1,\"options\":[{\"text\":\"a = b\"},{\"text\":\"a = 2b\"},{\"text\":\"b = 2a\"},{\"text\":\"a = b²\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"},{\"questionId\":\"IPQ2\",\"content\":\"<p>If \\\\( \\\\frac{1}{2} \\\\) of a pollen grain population is sterile, the plant is described as:</p>\",\"plainQuestionText\":\"If 1/2 of a pollen grain population is sterile, the plant is described as:\",\"type\":1,\"typeTitle\":\"Single Correct\",\"difficulty\":2,\"options\":[{\"text\":\"Male sterile\"},{\"text\":\"\",\"imageUrl\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"},{\"text\":\"Female sterile\"},{\"text\":\"Completely fertile\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"},{\"questionId\":\"IPQ3\",\"content\":\"<p>Select the correct statements:</p><p>I. Mosses are bryophytes<br>II. Ferns are pteridophytes</p>\",\"type\":2,\"typeTitle\":\"Multi Correct\",\"difficulty\":3,\"options\":[{\"text\":\"Only I\"},{\"text\":\"Only II\"},{\"text\":\"Both I and II\"},{\"text\":\"Neither I nor II\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"},{\"questionId\":\"IPQ4\",\"content\":\"<p><img src=\\\"https://fixture.invalid/fig1.png\\\" alt=\\\"diagram\\\" /></p>\",\"type\":1,\"typeTitle\":\"Single Correct\",\"difficulty\":2,\"options\":[{\"text\":\"Funaria\"},{\"text\":\"Marchantia\"},{\"text\":\"Polytrichum\"},{\"text\":\"Riccia\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"},{\"questionId\":\"IPQ5\",\"content\":\"<p>Which of the following is a liverwort?</p>\",\"type\":1,\"typeTitle\":\"Single Correct\",\"difficulty\":1,\"options\":[{\"text\":\"Funaria\"},{\"text\":\"Marchantia\"},{\"text\":\"Polytrichum\"},{\"text\":\"Riccia\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"}]}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/test-service/678b4cf5a3a368218a2b16e7/infinitePractice/v2/start-test",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "reqBody": "{\"exams\":[],\"examCategory\":\"vckzned6mqjlkub8wsfh605rp\",\"testMode\":\"PRACTICE\",\"questionsCount\":90,\"chapters\":[{\"chapterId\":\"ch-plant-kingdom\",\"classId\":\"cls-11-neet\"}],\"subject\":\"subj-bot-1\",\"difficultyLevel\":[1,2,3],\"isReattempt\":true,\"language\":\"English\"}",
+      "body": "{\"success\":true,\"data\":{\"_id\":\"test-fixture-2\",\"questions\":[{\"questionId\":\"IPQ1\",\"content\":\"<p>The ratio <math><mfrac><mi>a</mi><mi>b</mi></mfrac></math> of two numbers is 1 : 2. Which statement is correct?</p>\",\"type\":1,\"difficulty\":1,\"options\":[{\"text\":\"a = b\"},{\"text\":\"a = 2b\"},{\"text\":\"b = 2a\"},{\"text\":\"a = b²\"}],\"chapterId\":\"ch-plant-kingdom\",\"chapterName\":\"Plant Kingdom\",\"subjectId\":\"subj-bot-1\",\"subjectName\":\"Botany\"}]}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/test-service/test-fixture-1/infinitePractice/submit-question",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "reqBody": "{\"questionId\":\"IPQ3\",\"status\":\"ATTEMPTED\",\"chapterId\":\"ch-plant-kingdom\",\"timeTaken\":12,\"questionNumber\":3,\"markedSolutions\":[0,2],\"difficulty\":3,\"type\":2}",
+      "body": "{\"success\":true,\"data\":{\"questionId\":\"IPQ3\",\"options\":[{\"text\":\"Only I\",\"isCorrect\":true},{\"text\":\"Only II\"},{\"text\":\"Both I and II\",\"isCorrect\":true},{\"text\":\"Neither I nor II\"}],\"solutions\":[{\"text\":\"Mosses are bryophytes and ferns are pteridophytes, so both statements are correct.\"}]}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/test-service/test-fixture-1/infinitePractice/submit-question",
+      "method": "POST",
+      "status": 200,
+      "contentType": "application/json",
+      "reqBody": "{\"questionId\":\"IPQ9\",\"status\":\"ATTEMPTED\",\"chapterId\":\"ch-plant-kingdom\",\"timeTaken\":9,\"questionNumber\":9,\"markedSolutions\":[0],\"difficulty\":1,\"type\":1}",
+      "body": "{\"success\":true,\"data\":{\"questionId\":\"IPQ9\",\"options\":[{\"text\":\"x\",\"isCorrect\":true},{\"text\":\"y\"}]}}"
+    },
+    {
+      "via": "fetch",
+      "url": "https://api.penpencil.cc.cd/v3/test-service/test-fixture-1/infinitePractice/test-solution",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json",
+      "body": "{\"success\":true,\"data\":{\"_id\":\"test-fixture-1\",\"score\":2,\"questionsResponses\":[{\"questionId\":\"IPQ1\",\"options\":[{\"text\":\"a = b\"},{\"text\":\"a = 2b\"},{\"text\":\"b = 2a\",\"isCorrect\":true},{\"text\":\"a = b²\"}],\"solutions\":[{\"text\":\"Given a : b = 1 : 2, compare using the \\\\\\\\frac{p}{q} form: b is twice a.\",\"videoSolution\":{\"type\":1,\"url\":\"https://www.youtube.com/watch?v=fixture-video-1\"}}]},{\"questionId\":\"IPQ2\",\"options\":[{\"text\":\"Male sterile\",\"isCorrect\":true},{\"text\":\"\"},{\"text\":\"Female sterile\"},{\"text\":\"Completely fertile\"}],\"solutions\":[{\"text\":\"Sterility of half the pollen grains indicates male sterility.\"}]},{\"questionId\":\"IPQ4\",\"options\":[{\"text\":\"Funaria\"},{\"text\":\"Marchantia\",\"isCorrect\":true},{\"text\":\"Polytrichum\"},{\"text\":\"Riccia\"}],\"solutions\":[{\"text\":\"Marchantia is a liverwort; Funaria and Polytrichum are mosses.\"}]}]}}"
+    }
+  ]
+}

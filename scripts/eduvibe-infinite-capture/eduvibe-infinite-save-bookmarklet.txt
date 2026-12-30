@@ -1,0 +1,1 @@
+javascript:(()=>{if(!window.__evRec){alert('Recorder not ON yet - run the EV-IP Rec bookmarklet first');return}if(window.__evSave)window.__evSave();else alert('Recorder found but no __evSave() - reload the page, run EV-IP Rec, capture a set, then save');})();
