@@ -15336,7 +15336,7 @@ function epOpenBooks(bookId){
     if(bookId)openBook(bookId);else showGrid();
   }).catch(function(err){
     if(window.console&&console.error)console.error('Books load failed: '+((err&&err.stack)||err));
-    setStatus('<p>Books could not be loaded. Check your connection.</p><button type="button" class="epb-btn epb-btn-ghost" id="epb-retry">Try again</button>');
+    setStatus('<p>Books could not be loaded ('+esc((err&&err.message)||err)+'). Check your connection, then try again.</p><button type="button" class="epb-btn epb-btn-ghost" id="epb-retry">Try again</button>');
     var r=$('epb-retry');if(r)r.onclick=function(){epOpenBooks(bookId);};
   });
 }
@@ -40450,6 +40450,19 @@ function t3dFrame(now, dt) {
       var gl = __t3d.renderer.getContext();
       var W2 = gl.drawingBufferWidth, H2 = gl.drawingBufferHeight, hit = 0, px = new Uint8Array(4), gx, gy;
       for (gx = 1; gx <= 5 && !hit; gx++) for (gy = 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
+      if (!hit) throw new Error('blank 3D frame');
+    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
+  }
+}
+
+W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
+})();
+</script>
+
+
+</body>
+</html>
+= 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
       if (!hit) throw new Error('blank 3D frame');
     } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
   }
