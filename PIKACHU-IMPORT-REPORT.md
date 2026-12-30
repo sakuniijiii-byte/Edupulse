@@ -1,0 +1,192 @@
+# Pikachu Books import report
+
+- Exported at: 2026-12-30T10:12:08.727Z
+- Books in export: 200
+- Questions converted (bank entries after dedupe): 80246
+- Bank files written: 103
+- New chapters created: 21
+
+## Skipped reasons (question level)
+
+- duplicate-stem-in-chapter: 28707
+- too-few-options: 15203
+
+## Excluded subjects (exercise count)
+
+- Maths: 770
+- Science: 101
+- Social Science: 91
+- English: 73
+
+## Skipped chapters (test papers / generic modules)
+
+- Physics|Experiment Skills in Physics: 5
+- Biology|NEET 2025 Paper: 2
+- Chemistry|NEET 2025 Paper: 2
+- Physics|NEET 2025 Paper: 2
+- Chemistry|JEE Advanced Solved Paper: 2
+- Physics|Modern Physics: 2
+- Physics|JEE Advanced Solved Paper: 2
+- Biology|New NEET Essentials: 1
+- Physics|Experimental Skills: 1
+- Physics|General Physics: 1
+- Physics|Properties of Matter: 1
+- Physics|Electromagnetic Induction, Alternating Current and Electromagnetic Waves: 1
+- Biology|RTS Set 1_Part Syllabus: 1
+- Biology|RTS Set 2_Part Syllabus: 1
+- Biology|RTS Set 3_Part Syllabus: 1
+- Biology|RTS Set 4_Part Syllabus: 1
+- Biology|RTS Set 5_Full Syllabus: 1
+- Biology|RTS Set 6_Full Syllabus: 1
+- Biology|RTS Set 7_Full Syllabus: 1
+- Biology|RTS Set 8_Full Syllabus: 1
+- Biology|RTS Set 9_Full Syllabus: 1
+- Biology|RTS Set 10_Full Syllabus: 1
+- Biology|RTS Set 11_Full Syllabus: 1
+- Biology|RTS Set 12_Full Syllabus: 1
+- Biology|RTS Set 13_Full Syllabus: 1
+- Biology|RTS Set 14_Full Syllabus: 1
+- Biology|CBSE Solved Paper_2024: 1
+- Biology|CBSE Solved Paper_2025: 1
+- Biology|CBSE Solved Paper_2026: 1
+- Biology|Mock Test-1: 1
+- Biology|Mock Test-2: 1
+- Biology|Mock Test-3: 1
+- Biology|Mock Test-4: 1
+- Biology|Mock Test-5: 1
+- Chemistry|CBSE SOLVED Paper 2026: 1
+- Chemistry|CBSE SOLVED Paper 2025: 1
+- Chemistry|CBSE SOLVED Paper 2024: 1
+- Physics|CBSE SOLVED Paper 2026: 1
+- Physics|CBSE SOLVED Paper 2025: 1
+- Physics|CBSE SOLVED Paper 2024: 1
+
+## New chapters
+
+- Biology | How Do Organisms Reproduce?
+- Biology | Life Processes
+- Biology | Natural Resources
+- Biology | Sustainable Management of Natural
+- Chemistry | Acids, Bases and Salts
+- Chemistry | Carbon and its Compounds
+- Chemistry | Chemical Reactions and Equations
+- Chemistry | Chemistry in Everyday Life
+- Chemistry | Environmental Chemistry
+- Chemistry | General Principles and Processes of Isolation of Metals
+- Chemistry | Heating Effects
+- Chemistry | Hydrogen
+- Chemistry | Is Matter Around us Pure?
+- Chemistry | Matter in Our Surroundings
+- Chemistry | Metals and Non-metals
+- Chemistry | Nuclear Chemistry
+- Chemistry | Polymers
+- Chemistry | S-block Elements
+- Chemistry | States of Matter
+- Chemistry | Surface Chemistry
+- Chemistry | The Solid State
+
+## Banks
+
+- data/biology-animal-kingdom-pikachu.json: 1026 questions
+- data/biology-biodiversity-and-conservation-pikachu.json: 643 questions
+- data/biology-biological-classification-pikachu.json: 796 questions
+- data/biology-biomolecules-pikachu.json: 844 questions
+- data/biology-biotechnology-and-its-applications-pikachu.json: 729 questions
+- data/biology-biotechnology-principles-and-processes-pikachu.json: 911 questions
+- data/biology-body-fluids-and-circulation-pikachu.json: 839 questions
+- data/biology-breathing-and-exchange-of-gases-pikachu.json: 709 questions
+- data/biology-cell-cycle-and-cell-division-pikachu.json: 708 questions
+- data/biology-cell-the-unit-of-life-pikachu.json: 907 questions
+- data/biology-chemical-coordination-and-integration-pikachu.json: 821 questions
+- data/biology-diversity-in-the-living-world-pikachu.json: 511 questions
+- data/biology-ecosystem-pikachu.json: 541 questions
+- data/biology-environmental-issues-pikachu.json: 40 questions
+- data/biology-evolution-pikachu.json: 1026 questions
+- data/biology-excretory-products-and-their-elimination-pikachu.json: 747 questions
+- data/biology-human-health-and-disease-pikachu.json: 989 questions
+- data/biology-human-reproduction-pikachu.json: 928 questions
+- data/biology-locomotion-and-movement-pikachu.json: 717 questions
+- data/biology-microbes-in-human-welfare-pikachu.json: 612 questions
+- data/biology-molecular-basis-of-inheritance-pikachu.json: 1125 questions
+- data/biology-morphology-and-anatomy-of-flowering-plants-pikachu.json: 1313 questions
+- data/biology-neural-control-and-coordination-pikachu.json: 579 questions
+- data/biology-organisms-and-populations-pikachu.json: 620 questions
+- data/biology-photosynthesis-in-plants-pikachu.json: 850 questions
+- data/biology-plant-growth-and-development-pikachu.json: 611 questions
+- data/biology-plant-kingdom-pikachu.json: 726 questions
+- data/biology-principles-of-inheritance-and-variation-pikachu.json: 1115 questions
+- data/biology-reproductive-health-pikachu.json: 734 questions
+- data/biology-respiration-in-plants-pikachu.json: 626 questions
+- data/biology-sexual-reproduction-in-flowering-plants-pikachu.json: 862 questions
+- data/biology-strategies-for-enhancement-in-food-production-pikachu.json: 52 questions
+- data/biology-structural-organisation-in-animals-pikachu.json: 730 questions
+- data/chemistry-biomolecules-pikachu.json: 1137 questions
+- data/chemistry-chemical-bonding-pikachu.json: 1380 questions
+- data/chemistry-chemical-kinetics-pikachu.json: 1134 questions
+- data/chemistry-chemical-thermodynamics-pikachu.json: 1059 questions
+- data/chemistry-chemical-and-ionic-equilibrium-pikachu.json: 1486 questions
+- data/chemistry-classification-of-elements-and-periodicity-pikachu.json: 1009 questions
+- data/chemistry-coordination-compounds-pikachu.json: 1381 questions
+- data/chemistry-electrochemistry-and-redox-reactions-pikachu.json: 1978 questions
+- data/chemistry-general-organic-chemistry-pikachu.json: 2192 questions
+- data/chemistry-haloalkanes-and-haloarenes-pikachu.json: 1138 questions
+- data/chemistry-hydrocarbons-pikachu.json: 1516 questions
+- data/chemistry-nitrogen-containing-compounds-pikachu.json: 1182 questions
+- data/chemistry-oxygen-containing-compounds-pikachu.json: 2500 questions
+- data/chemistry-principles-related-to-practical-chemistry-pikachu.json: 661 questions
+- data/chemistry-purification-and-characterisation-pikachu.json: 268 questions
+- data/chemistry-solutions-pikachu.json: 1163 questions
+- data/chemistry-some-basic-concepts-of-chemistry-pikachu.json: 906 questions
+- data/chemistry-structure-of-atom-pikachu.json: 1118 questions
+- data/chemistry-d-and-f-block-elements-pikachu.json: 1350 questions
+- data/chemistry-p-block-elements-pikachu.json: 1577 questions
+- data/physics-alternating-current-pikachu.json: 868 questions
+- data/physics-atoms-pikachu.json: 715 questions
+- data/physics-basic-mathematics-and-vectors-pikachu.json: 677 questions
+- data/physics-current-electricity-pikachu.json: 1374 questions
+- data/physics-dual-nature-of-radiation-and-matter-pikachu.json: 997 questions
+- data/physics-electric-charges-and-fields-pikachu.json: 872 questions
+- data/physics-electromagnetic-induction-pikachu.json: 738 questions
+- data/physics-electromagnetic-waves-pikachu.json: 707 questions
+- data/physics-electrostatic-potential-and-capacitance-pikachu.json: 1125 questions
+- data/physics-gravitation-pikachu.json: 1025 questions
+- data/physics-kinetic-theory-of-gases-pikachu.json: 661 questions
+- data/physics-laws-of-motion-pikachu.json: 1163 questions
+- data/physics-magnetism-and-matter-pikachu.json: 580 questions
+- data/physics-mechanical-properties-of-fluids-pikachu.json: 855 questions
+- data/physics-mechanical-properties-of-solids-pikachu.json: 611 questions
+- data/physics-motion-in-a-plane-pikachu.json: 1192 questions
+- data/physics-motion-in-a-straight-line-pikachu.json: 994 questions
+- data/physics-moving-charges-and-magnetism-pikachu.json: 1040 questions
+- data/physics-nuclei-pikachu.json: 733 questions
+- data/physics-oscillations-pikachu.json: 832 questions
+- data/physics-ray-optics-and-optical-instruments-pikachu.json: 1371 questions
+- data/physics-rotational-motion-pikachu.json: 1436 questions
+- data/physics-semiconductor-electronics-pikachu.json: 765 questions
+- data/physics-thermal-properties-of-matter-pikachu.json: 770 questions
+- data/physics-thermodynamics-pikachu.json: 967 questions
+- data/physics-units-and-measurements-pikachu.json: 1206 questions
+- data/physics-wave-optics-pikachu.json: 786 questions
+- data/physics-waves-pikachu.json: 946 questions
+- data/physics-work-energy-and-power-pikachu.json: 1010 questions
+- data/biology-how-do-organisms-reproduce-pikachu.json: 37 questions
+- data/biology-life-processes-pikachu.json: 58 questions
+- data/biology-natural-resources-pikachu.json: 77 questions
+- data/biology-sustainable-management-of-natural-pikachu.json: 37 questions
+- data/chemistry-acids-bases-and-salts-pikachu.json: 40 questions
+- data/chemistry-carbon-and-its-compounds-pikachu.json: 39 questions
+- data/chemistry-chemical-reactions-and-equations-pikachu.json: 39 questions
+- data/chemistry-chemistry-in-everyday-life-pikachu.json: 162 questions
+- data/chemistry-environmental-chemistry-pikachu.json: 148 questions
+- data/chemistry-general-principles-and-processes-of-isolation-of-metals-pikachu.json: 217 questions
+- data/chemistry-heating-effects-pikachu.json: 37 questions
+- data/chemistry-hydrogen-pikachu.json: 119 questions
+- data/chemistry-is-matter-around-us-pure-pikachu.json: 49 questions
+- data/chemistry-matter-in-our-surroundings-pikachu.json: 40 questions
+- data/chemistry-metals-and-non-metals-pikachu.json: 40 questions
+- data/chemistry-nuclear-chemistry-pikachu.json: 100 questions
+- data/chemistry-polymers-pikachu.json: 165 questions
+- data/chemistry-s-block-elements-pikachu.json: 197 questions
+- data/chemistry-the-solid-state-pikachu.json: 177 questions
+- data/chemistry-states-of-matter-pikachu.json: 168 questions
+- data/chemistry-surface-chemistry-pikachu.json: 162 questions
