@@ -42,7 +42,8 @@ const arg = (name, def = null) => {
   const a = argv.find(x => x === `--${name}` || x.startsWith(`--${name}=`));
   if (!a) return def;
   const eq = a.indexOf('=');
-  return eq < 0 ? true : a.slice(eq + 1);
+  const v = eq < 0 ? true : a.slice(eq + 1);
+  return v === '' ? def : v; // empty strings (push-triggered CI) fall back to defaults
 };
 
 const MODE = arg('mode', 'recon');
