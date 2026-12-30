@@ -15,19 +15,19 @@ curl: (6) Could not resolve host: cdn.js
 
 downloaded bundles:
 total 3704
-drwxr-xr-x 2 runner runner    4096 Dec 30 18:18 .
-drwxr-xr-x 3 runner runner    4096 Dec 30 18:18 ..
--rw-r--r-- 1 runner runner  249055 Dec 30 18:18 auth.pw.eduvibe.cc.cd_remoteEntry.js
--rw-r--r-- 1 runner runner 1888515 Dec 30 18:18 pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js
--rw-r--r-- 1 runner runner   94892 Dec 30 18:18 pw.eduvibe.cc.cd_assets_rolldown-runtime-CXHxssQy.js
--rw-r--r-- 1 runner runner  521292 Dec 30 18:18 pw.eduvibe.cc.cd_assets_vendor-hls-C9zasEeQ.js
--rw-r--r-- 1 runner runner  195584 Dec 30 18:18 pw.eduvibe.cc.cd_assets_vendor-react-CyUat5UQ.js
--rw-r--r-- 1 runner runner  190300 Dec 30 18:18 pw.eduvibe.cc.cd_assets_vendor-router-DwMFMdGG.js
--rw-r--r-- 1 runner runner       0 Dec 30 18:18 pw.eduvibe.cc.cd_cdn-cgi_challenge-platform_scripts_precursor_main.js
--rw-r--r-- 1 runner runner   16879 Dec 30 18:18 pw.eduvibe.cc.cd_manifest.js
--rw-r--r-- 1 runner runner   16879 Dec 30 18:18 pw.eduvibe.cc.cd_remoteEntry.js
--rw-r--r-- 1 runner runner   31853 Dec 30 18:18 static.cloudflareinsights.com_beacon.min.js
--rw-r--r-- 1 runner runner  556395 Dec 30 18:18 status.eduvibe.cc.cd_remoteEntry.js
+drwxr-xr-x 2 runner runner    4096 Dec 30 18:21 .
+drwxr-xr-x 3 runner runner    4096 Dec 30 18:21 ..
+-rw-r--r-- 1 runner runner  249055 Dec 30 18:21 auth.pw.eduvibe.cc.cd_remoteEntry.js
+-rw-r--r-- 1 runner runner 1888515 Dec 30 18:21 pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js
+-rw-r--r-- 1 runner runner   94892 Dec 30 18:21 pw.eduvibe.cc.cd_assets_rolldown-runtime-CXHxssQy.js
+-rw-r--r-- 1 runner runner  521292 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-hls-C9zasEeQ.js
+-rw-r--r-- 1 runner runner  195584 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-react-CyUat5UQ.js
+-rw-r--r-- 1 runner runner  190300 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-router-DwMFMdGG.js
+-rw-r--r-- 1 runner runner       0 Dec 30 18:21 pw.eduvibe.cc.cd_cdn-cgi_challenge-platform_scripts_precursor_main.js
+-rw-r--r-- 1 runner runner   16879 Dec 30 18:21 pw.eduvibe.cc.cd_manifest.js
+-rw-r--r-- 1 runner runner   16879 Dec 30 18:21 pw.eduvibe.cc.cd_remoteEntry.js
+-rw-r--r-- 1 runner runner   31853 Dec 30 18:21 static.cloudflareinsights.com_beacon.min.js
+-rw-r--r-- 1 runner runner  556395 Dec 30 18:21 status.eduvibe.cc.cd_remoteEntry.js
 
 files mentioning signature/puzzle:
 pw-capture-out/js/auth.pw.eduvibe.cc.cd_remoteEntry.js
@@ -38,3 +38,22 @@ context snippets:
 )return[2,d+m];return d+=u,[3,1];case 3:return[2]}})})())];case 3:return h=R[b(1461,"7Wk6")](),[2,{"x-request-signature":v(m),"x-request-timestamp":W,"x-puzzle-nonce":h[b(1555,"cRkr")]()}]}})})()},l:v})},2277(c,s,u){"use strict";u.r(s);var d,W=u(3557),l=u(4872),f=u(1408),m=u(263
 
 fetch-wrapper hints:
+
+=== deeper: context around the signing call ===
+tion(){var c={};c[u("Q^d%",821)]=function(c,s){return c<=s},c[u("Vw@&",732)]=function(c,s){return c+s};var s=Date[u("9OR@",823)]();function u(c,s){return y(s-1006,c)}return c[u("LmmM",786)](s,E)&&(s=c[u("cRkr",877)](E,1)),E=s,s[u("[Xuz",747)]()}(),l=c[b(1455,"@@pm")+b(1447,"O))K")](),f=""[b(1542,"Is1Q")](l,":")[b(1568,"GN3B")](s,":")[b(1502,"U8eX")](W),[4,O()[b(1621,"NN@1")][b(1558,"0peB")](k[b(1457,"nHBw")],d,new TextEncoder()[b(1532,"h*OM")](f))];case 2:var C,I;return m=R[b(1543,"6lPl")](),[4,(C=f,I={BKwhD:y(-258,"cM^f"),pFBca:function(c,s){return c+s},cpeHd:function(c,s,u){return c(s,u)}},p(function(){var c,s,u,d,W,l,f,m;function h(c,s){return y(c-387-1041,s)}return I[h(1128,"FgFa")](S,this,function(p){function S(c,s){return h(s- -1233,c)}switch(p[S("dQ3F",-68)]){case 0:c=new TextEncoder,s=O()[S("DbnS",20)],u=16,d=0,p[S("nHBw",-26)]=1;case 1:for(l=0,W=[];l<u;l++)W[S("kZq9",-100)](s[S("0peB",84)](I[S("GN3B",-7)],c[S("wIq0",22)](I[S("nHBw",-8)](C,I[S("n@HI",-141)](d,l)))));return[4,Promise[S("[O8Q",-136)](W)];case 2:for(f=p[S("Vw@&",-102)](),m=0;m<u;m++)if(new Uint8Array(f[m])[0]<16)return[2,d+m];return d+=u,[3,1];case 3:return[2]}})})())];case 3:return h=R[b(1461,"7Wk6")](),[2,{"x-request-signature":v(m),"x-request-timestamp":W,"x-puzzle-nonce":h[b(1555,"cRkr")]()}]}})})()},l:v})},2277(c,s,u){"use strict";u.r(s);var d,W=u(3557),l=u(4872),f=u(1408),m=u(2630),h=J,p=h();function S(c,s){return D(c-324,s)}for(;;)try{if(-parseInt(S(1163,"c[&p"))/1*(parseInt(S(950,"3[IF"))/2)+parseInt(S(731,"HBKQ"))/3+-parseInt(S(890,"I2PG"))/4*(-parseInt(S(980,"8XK0"))/5)+-parseInt(S(1288,"#VY^"))/6*(parseInt(S(1261,"@UN%"))/7)+-parseInt(S(983,"kXzQ"))/8*(-parseInt(S(1279,"Lb5y"))/9)+parseInt(S(894,"j]gq"))/10+parseInt(S(1332,"j]gq"))/11*(-parseInt(S(1297,"ctdg"))/12)===723970)break;p.push(p.shift())}catch(c){p.push(p.shift())}var k=(d=!0,function(c,s){var u=d?function(){if(s){var u=s[D(991,"1xUd")](c,arguments);return s=null,u}}:function(){};return d=!1,u});function y(c,s){(null==s||s>c[D(395,"c[&p")])&&(s=c[D(482,"HBKQ")]);for(var u=0,d=Array(s);u<s;u++)d[u]=c[u];return d}function g(c,s,u,d,W,l,f){try{var m,h=c[l](f),p=h[m="*jGM",D(685,m)]}catch(c){u(c);return}h[D(432,"1xUd")]?s(p):Promise[D(499,"iSAf")](p)[D(834,"B)MM")](d,W)}function R(c){var s={};return s[D(861,"2YEL")]=D(628,"P)8G"),function(){var u=this,d=arguments;return new Promise(function(W,l){var f={InNWv:function(c,s,u,d,W,l,f,m){retu
+
+
+
+
+
+
+
+
+
+
+
+
+=== deeper: how requests are sent (fetch/XMLHttpRequest usage) ===
+=== (_frameSeedPoolSpecZshu + 27 | 0) ? "oike" : "pplb"))), 151, 207)) ? window.fetch(
+
+=== deeper: global exposure of api/request helpers ===
