@@ -82,7 +82,7 @@ if image.exists():
     assert sha(image.read_bytes()) == 'df0f8168f738445db8e0bfecea0338f59687a1cc5ec6d70687b04ad264af786f'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 54] + list((batches[0][3] | batches[1][3])-resolved-resolved_later)) == list(range(1, 55))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 338
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 410
 
 third = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q55-92.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -129,7 +129,7 @@ for pg, digest in third_hashes.items():
 assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 35 holds excluded'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 92] + list((batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])))-resolved-resolved_later)) == list(range(1, 93))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 338
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 410
 
 fourth = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q93-131.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -176,7 +176,7 @@ for pg, digest in fourth_hashes.items():
 assert bank['exerciseLabel'] == 'Volume 1 · Chapter 21 · source-reviewed Q1–Q237; 35 holds excluded'
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 131] + list((batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds'])) | set(map(int, fourth['numbered_holds'])))-resolved-resolved_later)) == list(range(1, 132))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 338
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 410
 
 fifth = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q132-173.json').read_text())
 for field in ('status', 'source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -226,7 +226,7 @@ all_holds = batches[0][3] | batches[1][3] | set(map(int, third['numbered_holds']
 assert len(all_holds) == 28
 assert sorted([q['no'] for q in bank['questions'] if q['no'] <= 173] + list(all_holds-resolved-resolved_later)) == list(range(1, 174))
 index = json.loads((R / 'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 338
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 410
 
 final_batch = json.loads((R / 'review-data/biology-neural-dr-ali-v1-q174-237.json').read_text())
 for field in ('source_pdf', 'source_sha256', 'source_render_manifest_git_blob_shas',
@@ -432,5 +432,5 @@ for f,ref,page,xyxy,digest in zip(r19['figures'],refs19,[524,525],[[130,1040,112
         assert crop_pixels==committed_pixels
 assert len({q['no'] for q in bank['questions'] if q['no']<=22})==20
 assert {q['no'] for q in bank['questions'] if q['no']<=22} | (batches[0][3]-resolved)==set(range(1,23))
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 338
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Neural Control and Coordination'] == 410
 print('PASS Volume 1 Neural Q1–Q237: 202 scored, 35 holds; production unverified')

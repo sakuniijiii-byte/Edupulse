@@ -44,13 +44,38 @@ const REPORT_FILE = 'NKSHARMA-IMPORT-REPORT.md';
 
 // Source chapter key `${class}_${chNum}` -> EduPulse chapter + bank file slug.
 const CHAPTER_MAP = {
+  '11_1': { chapter: 'Diversity in the Living World', file: 'biology-diversity-in-the-living-world-nksharma.json' },
   '11_2': { chapter: 'Biological Classification', file: 'biology-biological-classification-nksharma.json' },
+  '11_3': { chapter: 'Plant Kingdom', file: 'biology-plant-kingdom-nksharma.json' },
+  '11_4': { chapter: 'Animal Kingdom', file: 'biology-animal-kingdom-nksharma.json' },
+  '11_5': { chapter: 'Morphology and Anatomy of Flowering Plants', file: 'biology-morphology-and-anatomy-of-flowering-plants-nksharma.json' },
   '11_6': { chapter: 'Morphology and Anatomy of Flowering Plants', file: 'biology-morphology-and-anatomy-of-flowering-plants-nksharma.json' },
+  '11_7': { chapter: 'Structural Organisation in Animals', file: 'biology-structural-organisation-in-animals-nksharma.json' },
+  '11_8': { chapter: 'Cell: The Unit of Life', file: 'biology-cell-the-unit-of-life-nksharma.json' },
+  '11_9': { chapter: 'Biomolecules', file: 'biology-biomolecules-nksharma.json' },
   '11_10': { chapter: 'Cell Cycle and Cell Division', file: 'biology-cell-cycle-and-cell-division-nksharma.json' },
+  '11_11': { chapter: 'Photosynthesis in Plants', file: 'biology-photosynthesis-in-plants-nksharma.json' },
+  '11_12': { chapter: 'Respiration in Plants', file: 'biology-respiration-in-plants-nksharma.json' },
+  '11_13': { chapter: 'Plant Growth and Development', file: 'biology-plant-growth-and-development-nksharma.json' },
+  '11_14': { chapter: 'Breathing and Exchange of Gases', file: 'biology-breathing-and-exchange-of-gases-nksharma.json' },
+  '11_15': { chapter: 'Body Fluids and Circulation', file: 'biology-body-fluids-and-circulation-nksharma.json' },
+  '11_16': { chapter: 'Excretory Products and their Elimination', file: 'biology-excretory-products-and-their-elimination-nksharma.json' },
+  '11_17': { chapter: 'Locomotion and Movement', file: 'biology-locomotion-and-movement-nksharma.json' },
+  '11_18': { chapter: 'Neural Control and Coordination', file: 'biology-neural-control-and-coordination-nksharma.json' },
   '11_19': { chapter: 'Chemical Coordination and Integration', file: 'biology-chemical-coordination-and-integration-nksharma.json' },
+  '12_1': { chapter: 'Sexual Reproduction in Flowering Plants', file: 'biology-sexual-reproduction-in-flowering-plants-nksharma.json' },
+  '12_2': { chapter: 'Human Reproduction', file: 'biology-human-reproduction-nksharma.json' },
+  '12_3': { chapter: 'Reproductive Health', file: 'biology-reproductive-health-nksharma.json' },
   '12_4': { chapter: 'Principles of Inheritance and Variation', file: 'biology-principles-of-inheritance-and-variation-nksharma.json' },
+  '12_5': { chapter: 'Molecular Basis of Inheritance', file: 'biology-molecular-basis-of-inheritance-nksharma.json' },
   '12_6': { chapter: 'Evolution', file: 'biology-evolution-nksharma.json' },
   '12_7': { chapter: 'Human Health and Disease', file: 'biology-human-health-and-disease-nksharma.json' },
+  '12_8': { chapter: 'Microbes in Human Welfare', file: 'biology-microbes-in-human-welfare-nksharma.json' },
+  '12_9': { chapter: 'Biotechnology: Principles and Processes', file: 'biology-biotechnology-principles-and-processes-nksharma.json' },
+  '12_10': { chapter: 'Biotechnology and its Applications', file: 'biology-biotechnology-and-its-applications-nksharma.json' },
+  '12_11': { chapter: 'Organisms and Populations', file: 'biology-organisms-and-populations-nksharma.json' },
+  '12_12': { chapter: 'Ecosystem', file: 'biology-ecosystem-nksharma.json' },
+  '12_13': { chapter: 'Biodiversity and Conservation', file: 'biology-biodiversity-and-conservation-nksharma.json' },
 };
 
 // ---------- HTTP helpers ----------
@@ -114,11 +139,12 @@ class ImageStore {
   async store(src) {
     try {
       let buf, ext;
-      const dataUri = /^data:([^;,]+)(;base64)?,([\s\S]*)$/.exec(String(src || '').trim());
+      const dataUri = /^data:([^;,]+)((?:;[^,]*)?),([\s\S]*)$/.exec(String(src || '').trim());
       if (dataUri) {
         this.stats.dataUri++;
         ext = MIME_EXT[dataUri[1].toLowerCase()] || 'png';
-        buf = dataUri[2] ? Buffer.from(dataUri[3], 'base64') : Buffer.from(decodeURIComponent(dataUri[3]), 'utf8');
+        if (dataUri[2] && dataUri[2].includes('base64')) buf = Buffer.from(dataUri[3], 'base64');
+        else { try { buf = Buffer.from(decodeURIComponent(dataUri[3]), 'utf8'); } catch { buf = Buffer.from(dataUri[3], 'utf8'); } }
       } else if (/^https?:\/\//i.test(String(src || ''))) {
         const r = await fetch(src, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(60000) });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -201,16 +227,49 @@ function cleanText(s, stats) {
 
 // ---------- htmlContent extraction (stubbed vm) ----------
 function extractHtmlQuestions(html) {
-  const start = html.indexOf('const IMGS=');
-  const chIdx = start >= 0 ? html.indexOf('const CHAPTERS=', start) : -1;
-  if (start < 0 || chIdx < 0) throw new Error('htmlContent markers (const IMGS / const CHAPTERS) not found');
-  let end = html.indexOf('/* Test duration', chIdx);
-  if (end < 0) { const nl = html.indexOf('\n];', chIdx); end = nl >= 0 ? nl + 3 : html.length; }
-  const seg = html.slice(start, end);
-  const stub = () => stub;
+  // Script layouts vary by chapter: data (RAW/Qn/IMGS/SECTIONS) and the
+  // CHAPTERS array may live in one <script> block (with Qn defined before
+  // IMGS) or split across two blocks (data block, then a UI block that
+  // starts with CHAPTERS). Concatenate every block up to and including
+  // the CHAPTERS block — starting each at its earliest data marker and
+  // truncating the CHAPTERS block right after the array — then execute
+  // the data segment in the stubbed vm.
+  const blocks = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]);
+  const chBlockIdx = blocks.findIndex(b => b.includes('const CHAPTERS='));
+  if (chBlockIdx < 0) throw new Error('htmlContent markers (const CHAPTERS) not found');
+  const DATA_MARKERS = ['const IMGS=', 'const BOOKKEY', 'const RAW', 'function Q', 'const KEY', 'const SS=', 'const SC='];
+  const segStart = (b, chPos) => {
+    let m = -1;
+    for (const mk of DATA_MARKERS) { const p = b.indexOf(mk); if (p >= 0 && (m < 0 || p < m)) m = p; }
+    if (m < 0 || (chPos >= 0 && chPos < m)) m = chPos;
+    return Math.max(0, m);
+  };
+  const parts = [];
+  for (let i = 0; i <= chBlockIdx; i++) {
+    const b = blocks[i];
+    const chPos = b.indexOf('const CHAPTERS=');
+    if (i < chBlockIdx) { parts.push(b.slice(segStart(b, -1))); continue; }
+    let end = b.indexOf('/* Test duration', chPos);
+    if (end < 0) { const nl = b.indexOf('\n];', chPos); end = nl >= 0 ? nl + 3 : b.length; }
+    parts.push(b.slice(segStart(b, chPos), end));
+  }
+  const seg = parts.join('\n;\n');
+  const anyEl = new Proxy(function () {}, {
+    get(t, p) {
+      if (p === Symbol.toPrimitive) return () => '';
+      if (p === 'style') return {};
+      if (p === 'dataset') return {};
+      if (p === 'classList') return { add() {}, remove() {}, toggle() {}, contains: () => false };
+      return anyEl;
+    },
+    set() { return true; },
+    apply() { return anyEl; },
+    construct() { return anyEl; },
+  });
+  const stub = () => anyEl;
   const ctx = {
     console,
-    document: { getElementById: stub, querySelectorAll: () => [], querySelector: stub, createElement: stub, addEventListener: () => {}, hidden: false, body: stub },
+    document: { getElementById: stub, querySelectorAll: () => [], querySelector: stub, createElement: stub, addEventListener: () => {}, removeEventListener: () => {}, hidden: false, body: anyEl, documentElement: anyEl },
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
     location: { hash: '', href: '' },
     navigator: {},
@@ -448,7 +507,23 @@ async function importChapter(doc, images, stats, only) {
     importSource: `${SITE} (Dr NK Sharma Masterclass; Firestore project ${doc.projectId || ''} doc ${doc.id}, ${format})`,
     questions: out,
   };
-  writeFileSync(path.join(ROOT, 'data', entry.file), JSON.stringify(bank, null, 1) + '\n');
+  const filePath = path.join(ROOT, 'data', entry.file);
+  stats._written = stats._written || new Set();
+  if (stats._written.has(entry.file) && existsSync(filePath)) {
+    // A second source doc maps to the same Edupulse chapter (e.g. 11_5
+    // Morphology + 11_6 Anatomy): merge, deduping by stem + answer.
+    const stemKey = q => String(q.q || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) + '|' + q.a;
+    const prev = JSON.parse(readFileSync(filePath, 'utf8'));
+    const seenKeys = new Set((prev.questions || []).map(stemKey));
+    let added = 0;
+    for (const q of out) { const k = stemKey(q); if (!seenKeys.has(k)) { seenKeys.add(k); prev.questions.push(q); added++; } }
+    stats.converted -= (out.length - added);
+    writeFileSync(filePath, JSON.stringify(prev, null, 1) + '\n');
+    console.log(`${label} -> ${entry.file}: merged +${added} new (${out.length}/${questions.length} converted, ${out.length - added} duplicates skipped)`);
+    return { file: entry.file, entry, key, title: f.title || entry.chapter, format, seen: questions.length, converted: added, merged: true };
+  }
+  stats._written.add(entry.file);
+  writeFileSync(filePath, JSON.stringify(bank, null, 1) + '\n');
   console.log(`${label} -> ${entry.file}: ${out.length}/${questions.length} questions (${format})`);
   return { file: entry.file, entry, key, title: f.title || entry.chapter, format, ...chapterStats };
 }

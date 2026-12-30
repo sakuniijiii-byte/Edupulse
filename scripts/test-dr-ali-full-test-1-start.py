@@ -65,9 +65,9 @@ index = json.loads((R / 'data/practice-bank-index.json').read_text())
 for filename in d['bank_files']:
     assert index['files'].count(filename) == 1
 assert index['chapterCounts']['Biology|Digestion and Absorption'] == 242
-assert index['chapterCounts']['Biology|Biomolecules'] == 422
-assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5519
-assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 742
+assert index['chapterCounts']['Biology|Biomolecules'] == 542
+assert index['chapterCounts']['Biology|Diversity in the Living World'] == 5560
+assert index['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants'] == 876
 print('PASS Volume 1 Test I Q1–Q15: 9 routed scored, 6 held; next ledger checked separately')
 
 second = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q16-30.json').read_text())
@@ -124,7 +124,7 @@ for pg, digest in second['source_page_render_sha256'].items():
     if image.exists():
         assert sha(image.read_bytes()) == digest
 assert sorted(list(cards) + list(second_cards) + [int(n) for n in d['numbered_holds']] + [int(n) for n in second['numbered_holds']]) == list(range(1,31))
-assert index['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 358
+assert index['chapterCounts']['Biology|Sexual Reproduction in Flowering Plants'] == 507
 print('PASS Volume 1 Test I Q1–Q30: 22 routed scored, 8 held; next ledger checked separately')
 
 third = json.loads((R / 'review-data/biology-full-test-1-dr-ali-v1-q31-52.json').read_text())
@@ -180,7 +180,7 @@ for pg,digest in third['source_page_render_sha256'].items():
         assert sha(image.read_bytes()) == digest
 assert sorted(list(cards)+list(second_cards)+list(third_cards)+[int(n) for batch in (d,second,third) for n in batch['numbered_holds']]) == list(range(1,53))
 assert index['chapterCounts']['Biology|Mineral Nutrition'] == 167
-assert index['chapterCounts']['Biology|Photosynthesis in Plants'] == 407
+assert index['chapterCounts']['Biology|Photosynthesis in Plants'] == 539
 print('PASS Volume 1 Test I Q1–Q52: 38 routed scored, 14 held; final ledger checked separately')
 
 last = json.loads((R/'review-data/biology-full-test-1-dr-ali-v1-q53-90.json').read_text())
@@ -233,7 +233,7 @@ for pg,digest in last['source_page_render_sha256'].items():
     if image.exists():assert sha(image.read_bytes())==digest
 holds=[int(n) for batch in (d,second,third,last) for n in batch['numbered_holds']]
 assert len(holds)==21 and sorted(list(cards)+list(second_cards)+list(third_cards)+list(last_cards)+holds)==list(range(1,91))
-expected_counts={'Digestion and Absorption':242,'Diversity in the Living World':5519,'Morphology and Anatomy of Flowering Plants':742,'Mineral Nutrition':167,'Sexual Reproduction in Flowering Plants':358,'Cell Cycle and Cell Division':528,'Molecular Basis of Inheritance':640,'Chemical Coordination and Integration':462,'Human Reproduction':409,'Biotechnology and its Applications':262,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':217,'Transport in Plants':219}
+expected_counts={'Digestion and Absorption':242,'Diversity in the Living World':5560,'Morphology and Anatomy of Flowering Plants':876,'Mineral Nutrition':167,'Sexual Reproduction in Flowering Plants':507,'Cell Cycle and Cell Division':528,'Molecular Basis of Inheritance':867,'Chemical Coordination and Integration':462,'Human Reproduction':530,'Biotechnology and its Applications':328,'Strategies for Enhancement in Food Production':20,'Organisms and Populations':318,'Transport in Plants':219}
 for chapter,count in expected_counts.items():
     assert index['chapterCounts']['Biology|'+chapter]==count
 print('PASS Volume 1 XI Full Syllabus Test I Q1–Q90: 69 routed scored, 21 numbered holds; production unverified')

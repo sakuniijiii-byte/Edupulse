@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse Books Capture
 // @namespace    edupulse
-// @version      1.2
+// @version      1.3
 // @description  Export Pikachu questions / record EduVibe catalog JSON for the EduPulse Books page. Fallback if Chrome blocks bookmarklets: install via Tampermonkey in Kiwi Browser or Firefox Android.
 // @match        https://pikachu-books.vercel.app/*
 // @match        https://books.eduvibe.cc.cd/*
@@ -31,7 +31,7 @@
   }
   function mount() {
     const bar = document.createElement('div');
-    bar.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:99999999;display:flex;gap:8px';
+    bar.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:99999999;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:92vw';
     bar.dataset.epcap = '1';
     for (const el of mount.els) bar.appendChild(el);
     const go = () => { if (!bar.isConnected) (document.body || document.documentElement).appendChild(bar); };
@@ -43,13 +43,47 @@
     const b = btn('⬇ Export Pikachu questions', '#b91c1c');
     mount.els.push(b);
     b.onclick = async () => {
+      // FAST walk for 200+ books (v1.3): 16 requests in flight (HTTP/2
+      // streams), no artificial delays, retry-with-backoff on 429/5xx/
+      // network errors, 30s timeout per request, exercises deduped across
+      // books, chapters-only per book (detail + reader-manifest calls are
+      // skipped — the import only needs chapters + exercises), and a
+      // safety snapshot every 500 exercises.
+      const CONC = 16;
       const api = async (base, path) => {
-        const r = await fetch(base + '?path=' + encodeURIComponent(path), { credentials: 'same-origin' });
-        const t = await r.text();
-        let j = null; try { j = JSON.parse(t); } catch (e) {}
-        return { s: r.status, j, t: j ? undefined : t.slice(0, 500) };
+        let last = { s: 0, j: null, t: 'ERR unknown' };
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 30000);
+          try {
+            const r = await fetch(base + '?path=' + encodeURIComponent(path), { credentials: 'same-origin', signal: ctrl.signal });
+            const t = await r.text();
+            let j = null; try { j = JSON.parse(t); } catch (e) {}
+            last = { s: r.status, j, t: j ? undefined : t.slice(0, 500) };
+          } catch (e) {
+            last = { s: 0, j: null, t: 'ERR ' + ((e && e.message) || e) };
+          } finally { clearTimeout(timer); }
+          const retryable = last.s === 0 || last.s === 429 || (last.s >= 500 && last.s <= 504);
+          if (!retryable || attempt === 2) return last;
+          await sleep(400 * Math.pow(2, attempt) + Math.floor(Math.random() * 250));
+        }
+        return last;
+      };
+      const pool = async (items, worker, onDone) => {
+        let idx = 0, done = 0;
+        const runners = [];
+        const n = Math.max(1, Math.min(CONC, items.length || 1));
+        for (let w = 0; w < n; w++) runners.push((async () => {
+          while (idx < items.length) {
+            const cur = items[idx++];
+            await worker(cur);
+            done++; if (onDone) onDone(done, items.length);
+          }
+        })());
+        await Promise.all(runners);
       };
       const out = { exportedAt: new Date().toISOString(), source: 'pikachu-books.vercel.app', catalog: null, books: {}, errors: [] };
+      b.textContent = 'Loading catalog…';
       const c = await api('/api/books', 'books');
       out.catalog = c.j || { status: c.s, body: c.t };
       if (c.s !== 200) {
@@ -59,38 +93,35 @@
         return;
       }
       const list = c.j.books || [];
-      for (let i = 0; i < list.length; i++) {
-        const id = list[i].id;
-        const rec = { catalogEntry: list[i], detail: null, chapters: null, readerManifest: null, exercises: {} };
-        b.textContent = 'Book ' + (i + 1) + '/' + list.length + '…';
-        const jobs = [
-          ['detail', '/api/books', 'books/' + id],
-          ['chapters', '/api/books', 'books/' + id + '/chapters'],
-          ['readerManifest', '/api/reader-books', 'books/' + id],
-        ];
-        for (const [k, base, p] of jobs) {
-          const r = await api(base, p);
-          rec[k] = r.j || { status: r.s, body: r.t };
-          if (r.s !== 200) out.errors.push({ book: id, step: k, status: r.s, body: r.t });
-          await sleep(150);
-        }
-        const ids = new Set();
-        for (const ch of ((rec.chapters && rec.chapters.chapters) || []))
-          for (const ex of (ch.exercises || [])) if (ex && ex.id) ids.add(ex.id);
-        let done = 0;
-        for (const exId of ids) {
-          const r = await api('/api/books', 'exercises/' + exId);
-          rec.exercises[exId] = r.j || { status: r.s, body: r.t };
-          if (r.s !== 200) out.errors.push({ book: id, exercise: exId, status: r.s, body: r.t });
-          done++;
-          b.textContent = 'Book ' + (i + 1) + '/' + list.length + ' · ex ' + done + '/' + ids.size;
-          await sleep(150);
-        }
-        out.books[id] = rec;
-        await sleep(200);
-      }
+      list.forEach(bk => { out.books[bk.id] = { catalogEntry: bk, detail: null, chapters: null, readerManifest: null, exercises: {} }; });
+      // Phase 1 (parallel): chapter lists only (exercise ids live there)
+      await pool(list, async (bk) => {
+        const rec = out.books[bk.id];
+        const r = await api('/api/books', 'books/' + bk.id + '/chapters');
+        rec.chapters = r.j || { status: r.s, body: r.t };
+        if (r.s !== 200) out.errors.push({ book: bk.id, step: 'chapters', status: r.s, body: r.t });
+      }, (d, t) => { b.textContent = 'Book chapters ' + d + '/' + t + '…'; });
+      // Phase 2 (parallel): every exercise once, shared across books
+      const exBooks = {};
+      list.forEach(bk => {
+        const rec = out.books[bk.id];
+        ((rec.chapters && rec.chapters.chapters) || []).forEach(ch => (ch.exercises || []).forEach(ex => {
+          if (ex && ex.id) (exBooks[ex.id] = exBooks[ex.id] || []).push(bk.id);
+        }));
+      });
+      const exIds = Object.keys(exBooks);
+      let lastSave = 0;
+      await pool(exIds, async (exId) => {
+        const r = await api('/api/books', 'exercises/' + exId);
+        const val = r.j || { status: r.s, body: r.t };
+        exBooks[exId].forEach(bid => { out.books[bid].exercises[exId] = val; });
+        if (r.s !== 200) out.errors.push({ exercise: exId, status: r.s, body: r.t });
+      }, (d, t) => {
+        b.textContent = 'Exercises ' + d + '/' + t + ' · keep tab open';
+        if (d - lastSave >= 500 && d < t) { lastSave = d; dl('pikachu-export-partial.json', out); }
+      });
       dl('pikachu-export.json', out);
-      b.textContent = '✓ Downloaded pikachu-export.json (' + Object.keys(out.books).length + ' books)';
+      b.textContent = '✓ Downloaded pikachu-export.json (' + Object.keys(out.books).length + ' books, ' + exIds.length + ' exercises, ' + out.errors.length + ' errors)';
     };
   }
 
@@ -110,7 +141,7 @@
     };
     // One-tap full walk: every cohort list page (deduped), then a detail
     // fetch per book (+ chapter/reader guesses for the first 15). All
-    // responses are recorded by the fetch wrapper above, so a single
+    // responses are recorded by the fetch wrapper below, so a single
     // download (eduvibe-full-capture.json) contains everything.
     crawlBtn.onclick = async () => {
       const api = 'https://api-books.eduvibe.cc.cd';
@@ -234,7 +265,9 @@
       try {
         const u = String((a[0] && a[0].url) || a[0]);
         const ct = (r.headers.get('content-type') || '');
-        const e = { via: 'fetch', url: u, status: r.status, contentType: ct };
+        let reqBody = null;
+        try { reqBody = a[1] && a[1].body ? String(a[1].body).slice(0, 2000) : null; } catch (x) {}
+        const e = { via: 'fetch', url: u, method: (a[1] && a[1].method) || (a[0] && a[0].method) || 'GET', reqBody, status: r.status, contentType: ct };
         if (ct.includes('json') || ct.includes('text')) {
           const t = await r.clone().text();
           e.body = t.slice(0, MAX);

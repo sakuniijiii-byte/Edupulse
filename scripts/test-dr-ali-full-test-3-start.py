@@ -44,7 +44,7 @@ for pg,digest in (*d['source_page_render_sha256'].items(),('597',d['printed_key_
     image=R/f'source-pdfs/dr-ali-review/volume-1-review-587-597/pdf-page-{int(pg):04}.jpg'
     if image.exists():assert sha(image.read_bytes())==digest
 idx=json.loads((R/'data/practice-bank-index.json').read_text())
-assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Diversity in the Living World']==5519
+assert idx['files'].count(name)==1 and idx['chapterCounts']['Biology|Diversity in the Living World']==5560
 print('PASS Volume 1 XI Test III Q1–Q16: 15 routed scored, 1 figure hold; next ledger checked separately')
 
 second=json.loads((R/'review-data/biology-full-test-3-dr-ali-v1-q17-26.json').read_text())
@@ -82,8 +82,8 @@ for row in second['published']:
     assert sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([q['no'] for q in b['questions']]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
-assert idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==742
-assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
+assert idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==876
+assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==692
 assert idx['chapterCounts']['Biology|Principles of Inheritance and Variation']==693
 print('PASS Volume 1 XI Test III Q1–Q26: 23 routed scored, 3 held; next ledgers checked separately')
 
@@ -135,13 +135,13 @@ for batch,span,keys,pages,expected_holds,hold_digest in (
 all_held={int(n) for ledger in reviewed for n in ledger['numbered_holds']}
 assert len(all_scored)==45 and len(all_held)==8 and not (all_scored.keys() & all_held)
 assert sorted(all_scored.keys() | all_held)==list(range(1,54))
-assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
-assert idx['chapterCounts']['Biology|Biomolecules']==422
+assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==692
+assert idx['chapterCounts']['Biology|Biomolecules']==542
 assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==528
-assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
+assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==623
 assert idx['chapterCounts']['Biology|Transport in Plants']==219
 assert idx['chapterCounts']['Biology|Mineral Nutrition']==167
-assert idx['chapterCounts']['Biology|Photosynthesis in Plants']==407
+assert idx['chapterCounts']['Biology|Photosynthesis in Plants']==539
 print('PASS Volume 1 XI Test III Q1–Q53: 45 routed scored, 8 explicitly held; last ledger checked separately')
 
 last=json.loads((R/'review-data/biology-full-test-3-dr-ali-v1-q54-90.json').read_text())
@@ -194,11 +194,11 @@ all_scored.update((n,q) for n,(_,q) in last_cards.items())
 all_held={int(n) for ledger in reviewed for n in ledger['numbered_holds']}
 assert len(all_scored)==75 and len(all_held)==15 and not (all_scored.keys() & all_held)
 assert sorted(all_scored.keys() | all_held)==list(range(1,91))
-assert idx['chapterCounts']['Biology|Respiration in Plants']==272
-assert idx['chapterCounts']['Biology|Plant Growth and Development']==285
+assert idx['chapterCounts']['Biology|Respiration in Plants']==373
+assert idx['chapterCounts']['Biology|Plant Growth and Development']==378
 assert idx['chapterCounts']['Biology|Digestion and Absorption']==242
-assert idx['chapterCounts']['Biology|Excretory Products and their Elimination']==383
-assert idx['chapterCounts']['Biology|Neural Control and Coordination']==338
+assert idx['chapterCounts']['Biology|Excretory Products and their Elimination']==514
+assert idx['chapterCounts']['Biology|Neural Control and Coordination']==410
 print('PASS Volume 1 XI Test III Q1–Q90: 75 routed scored, 15 held; whole-PDF production still unverified')
 
 # Final-page source/key recheck, including Q80's page-turn options.

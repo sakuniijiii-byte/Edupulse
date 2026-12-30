@@ -136,7 +136,7 @@ for n in rest_holds:
     assert h['answer'] is None and h['reason'] and h['source_pdf_pages']==[audit['numbered_holds'][str(n)]['source_page']]
 assert len({q['id'] for q in bank['questions']+more['questions']})==74
 assert set(range(1,110))=={q['no'] for q in bank['questions']+more['questions']}|held|rest_holds
-assert index['chapterCounts']['Biology|Microbes in Human Welfare']==176
+assert index['chapterCounts']['Biology|Microbes in Human Welfare']==254
 assert index['files'].count(name)==index['files'].count(rest_name)==1
 assert len(set(range(1,110))-(set(independent)|set(rest_keys)))==35
 assert 72 not in independent and audit['numbered_holds']['72']['source_status']=='missing'
