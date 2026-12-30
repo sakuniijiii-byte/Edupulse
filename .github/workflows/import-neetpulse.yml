@@ -1,0 +1,56 @@
+name: Download NEET Pulse snapshot
+
+# Data-free workflow: fetch a temporary artifact only. Never commit the corpus.
+on:
+  push:
+    branches: [arena/2ea05e73-edupulse]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neetpulse-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    # GitHub only offers workflow_dispatch from the default branch. The push
+    # marker below starts this branch workflow without touching another branch.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[import-neetpulse]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download NEET Pulse API snapshot
+        run: python3 scripts/download-neetpulse.py --output "$RUNNER_TEMP/neetpulse-raw" --workers 4
+      - name: Convert responses to static files
+        run: |
+          python3 scripts/import-neetpulse.py "$RUNNER_TEMP/neetpulse-raw" --output "$RUNNER_TEMP/neetpulse-static"
+          mkdir -p "$RUNNER_TEMP/neetpulse-artifact"
+          cp -a "$RUNNER_TEMP/neetpulse-static/." "$RUNNER_TEMP/neetpulse-artifact/"
+          cp "$RUNNER_TEMP/neetpulse-raw/crawl-report.json" "$RUNNER_TEMP/neetpulse-artifact/crawl-report.json"
+      - name: Report crawl warnings
+        env:
+          CRAWL_REPORT: ${{ runner.temp }}/neetpulse-raw/crawl-report.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads(Path(os.environ['CRAWL_REPORT']).read_text())
+          print(json.dumps({'warnings': report.get('warnings', []), 'notes': report.get('messages', [])[-12:]}, indent=2))
+          PY
+      - name: Upload temporary corpus artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: neetpulse-corpus
+          path: ${{ runner.temp }}/neetpulse-artifact
+          retention-days: 1
+          if-no-files-found: error
