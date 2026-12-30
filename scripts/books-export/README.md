@@ -125,3 +125,15 @@ Instead the page's own responses are captured from a real browser session:
 
 The recorder reads only responses the tab legitimately receives: no signing,
 no header forging, no proxies, no replay.
+
+**Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
+`.github/workflows/pw-practice-capture.yml` loads the page in headless
+Chromium from a GitHub runner (see `scripts/pw-practice-capture.mjs`,
+summaries in `pw-practice-capture-summary.json`). The page itself loads
+fine, but the guest flow is served by `auth.penpencil.cc.cd`, which answers
+the runner's datacenter IP with `HTTP 403 / cf-mitigated: challenge`
+(`pw-practice-capture-curl-diag.txt`). The page's guest button therefore
+fails with "Failed to fetch" (a blocked 403 surfaces as a CORS error in JS).
+Guest access works from a normal phone/residential connection — the block is
+Cloudflare IP reputation, not a broken feature. Capturing from CI would need
+residential proxies or challenge-solving, which we do not do.
