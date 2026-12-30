@@ -1,6 +1,6 @@
 # MedZenith JEE Main PYQ import report
 
-Generated: 2026-12-30T06:34:12.587Z · Source: https://medzenithjeepyq.pages.dev (Team MEDZENITH JEE Main PYQ Portal, JEE Main PYQs 2002–2026)
+Generated: 2026-12-30T06:35:18.163Z · Source: https://medzenithjeepyq.pages.dev (Team MEDZENITH JEE Main PYQ Portal, JEE Main PYQs 2002–2026)
 
 > Written by scripts/import-medzenith-pyq.mjs. Banks: data/<subject>-<chapter>-pyq.json (source `pyq`).
 
@@ -18,15 +18,6 @@ Generated: 2026-12-30T06:34:12.587Z · Source: https://medzenithjeepyq.pages.dev
 | numerical-answer-out-of-range | 4 |
 | empty-stem | 2 |
 
-### Samples: numerical-no-options
-
-- `vectors` id=311 on=30 s=B yr=2025 ans="3" t=JEE Main 2025 (Online) 23rd January Morning Shift — {"blocks":[{"type":"text","content":"Two particles are located at equal distance from origin. The position vectors of those are represented by <span class=\"vec
-  opts: {}
-- `vectors` id=312 on=31 s=B yr=2024 ans="150" t=JEE Main 2024 (Online) 9th April Evening Shift — {"blocks":[{"type":"text","content":"The resultant of two vectors <span class=\"vec\">A</span> and <span class=\"vec\">B</span> is perpendicular to <span class=
-  opts: {}
-- `vectors` id=313 on=32 s=B yr=2024 ans="3" t=JEE Main 2024 (Online) 9th April Morning Shift — {"blocks":[{"type":"text","content":"If <span class=\"vec\">a</span> and <span class=\"vec\">b</span> make an angle cos<sup>&minus;1</sup>(<span class=\"frac\">
-  opts: {}
-
 ### Samples: empty-option-no-image
 
 - `units` id=213 on=213 s=A yr=2018 ans="A" t=JEE Main 2018 (Online) 15th April Morning Slot — {"blocks":[{"type":"text","content":"The relative error in the determination of the surface area of sphere is α. Then the relative error in the determination of
@@ -36,22 +27,31 @@ Generated: 2026-12-30T06:34:12.587Z · Source: https://medzenithjeepyq.pages.dev
 - `units` id=233 on=233 s=A yr=2013 ans="C" t=JEE Main 2013 (Online) 23th April Morning Slot — {"blocks":[{"type":"text","content":"If the time period t of the oscillation of a drop of liquid of density d, radius r, vibrating under surface tension s is gi
   opts: {"A":{"text":"<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">√43</span></span>","imgs":[]},"B":{"text":"","imgs":[]},"C":{"text":"<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\"
 
+### Samples: numerical-no-options
+
+- `units` id=257 on=257 s=B yr=2026 ans="1" t=JEE Main 2026 (Online) 23rd January Evening Shift — {"blocks":[{"type":"text","content":"A ball of radius r and density ρ dropped through a viscous liquid of density σ and viscosity η attains its terminal velocit
+  opts: {}
+- `units` id=258 on=258 s=B yr=2025 ans="15" t=JEE Main 2025 (Online) 3rd April Evening Shift — {"blocks":[{"type":"text","content":"A physical quantity C is related to four other quantities p, q, r and s as follows C =<span class=\"frac\"><span class=\"nu
+  opts: {}
+- `units` id=259 on=259 s=B yr=2025 ans="7700" t=JEE Main 2025 (Online) 29th January Evening Shift — {"blocks":[{"type":"text","content":"A physical quantity Q is related to four observables a, b, c, d as follows : Q =<span class=\"frac\"><span class=\"num\">a 
+  opts: {}
+
 ### Samples: numerical-answer-out-of-range
 
-- `lom` id=431 on=3 s=B yr=2026 ans="157" t=JEE Main 2026 (Online) 5th April Morning Shift — {"blocks":[{"type":"text","content":"Three masses m<sub>1</sub> = 4 kg, m<sub>2</sub> = 4 kg and m<sub>3</sub> = 6 kg are suspended from a fixed smooth friction
-  opts: {"A":{"text":"5/3","imgs":[]},"B":{"text":"2/3","imgs":[]},"C":{"text":"3/5","imgs":[]},"D":{"text":"2/5","imgs":[]}}
-- `lom` id=458 on=30 s=B yr=2024 ans="162" t=JEE Main 2024 (Online) 4th April Morning Shift — {"blocks":[{"type":"text","content":"A wooden block, initially at rest on the ground, is pushed by a force which increases linearly with time t. Which of the fo
-  opts: {"A":{"text":"","imgs":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwwAAALMCAIAAADGgqIsAAAVL0lEQVR42u3dT5KiSBvAYdqojVHXceEtXHgaTuBpXHiLWngdw53OwhiaRgr5kwkJPE98MdHzTbWFWDP56zcR/zyfzwwAgH9tnAIAAJEEACCSAABEEgCASAIAEEkEc
 - `wpe` id=598 on=5 s=B yr=2026 ans="157" t=JEE Main 2026 (Online) 23rd January Evening Shift — {"blocks":[{"type":"text","content":"A bead P sliding on a frictionless semi-circular string (ACB) and it is at point S at t = 0 and at this instant the horizon
   opts: {"A":{"text":"t<sub>P</sub> &lt; t<sub>Q</sub>","imgs":[]},"B":{"text":"t<sub>P</sub> = t<sub>Q</sub>","imgs":[]},"C":{"text":"t<sub>P</sub> &gt; 1.25 t<sub>Q</sub>","imgs":[]},"D":{"text":"t<sub>P</sub> &gt; t<sub>Q</su
+- `wpe` id=599 on=6 s=B yr=2026 ans="800" t=JEE Main 2026 (Online) 23rd January Morning Shift — {"blocks":[{"type":"text","content":"An object is projected with kinetic energy K from a point A at an angle 60° with the horizontal. The ratio of the differenc
+  opts: {"A":{"text":"3 : 4","imgs":[]},"B":{"text":"1 : 4","imgs":[]},"C":{"text":"2 : 3","imgs":[]},"D":{"text":"1 : 2","imgs":[]}}
+- `lom` id=431 on=3 s=B yr=2026 ans="157" t=JEE Main 2026 (Online) 5th April Morning Shift — {"blocks":[{"type":"text","content":"Three masses m<sub>1</sub> = 4 kg, m<sub>2</sub> = 4 kg and m<sub>3</sub> = 6 kg are suspended from a fixed smooth friction
+  opts: {"A":{"text":"5/3","imgs":[]},"B":{"text":"2/3","imgs":[]},"C":{"text":"3/5","imgs":[]},"D":{"text":"2/5","imgs":[]}}
 
 ### Samples: missing-options
 
-- `grav` id=1187 on=1 s=A yr=2026 ans="D" t=JEE Main 2026 (Online) 5th April Evening Shift — {"blocks":[{"type":"text","content":"A body of mass is taken from the surface of earth to a height equal to twice the radius of earth . The increase in potentia
+- `solids` id=1418 on=14 s=A yr=2025 ans="A" t=JEE Main 2025 (Online) 4th April Evening Shift — {"blocks":[{"type":"text","content":"A cylindrical rod of length 1 m and radius 4 cm is mounted vertically. It is subjected to a shear force of 10<sup>5</sup> N
   opts: {}
-- `grav` id=1189 on=3 s=A yr=2026 ans="C" t=JEE Main 2026 (Online) 4th April Evening Shift — {"blocks":[{"type":"text","content":"The height in terms of radius of the earth (R), at which the acceleration due to gravity becomes<span class=\"frac\"><span 
+- `solids` id=1422 on=18 s=A yr=2024 ans="D" t=JEE Main 2024 (Online) 30th January Morning Shift — {"blocks":[{"type":"text","content":"Young's modulus of material of a wire of length ' ' and cross-sectional area is . If the length of the wire is doubled and 
   opts: {}
-- `grav` id=1191 on=5 s=A yr=2026 ans="B" t=JEE Main 2026 (Online) 2nd April Morning Shift — {"blocks":[{"type":"text","content":"A planet (P<sub>1</sub>) is moving around the star of mass 2M in the orbit of radius R. Another planet (P<sub>2</sub>) is m
+- `solids` id=1426 on=22 s=A yr=2023 ans="C" t=JEE Main 2023 (Online) 13th April Morning Shift — {"blocks":[{"type":"text","content":"Under isothermal condition, the pressure of a gas is given by , where is a constant and is the volume of the gas. The bulk 
   opts: {}
 
 ### Samples: empty-stem
@@ -71,7 +71,7 @@ Generated: 2026-12-30T06:34:12.587Z · Source: https://medzenithjeepyq.pages.dev
 - multi flag: 32; multi-letter answers: 37
 - Match tables: 210; stem images: 2169; option images: 3010
 - Missing/empty solutions: 0
-- HTML conversions: frac=12017 sub=18416 sup=15226 br=4215 entities=4613 tagsStripped=39900 unknownEntities={"lsquo":4,"rsquo":4,"ll":2,"approx":1}
+- HTML conversions: frac=12017 sub=18416 sup=15226 br=4215 entities=4613 tagsStripped=39900 unknownEntities={"ll":2,"approx":1}
 - Bonus-answer questions converted (any option accepted): 7
 
 Table-block samples:
@@ -80,6 +80,14 @@ Table-block samples:
 - `{"type":"table","headers":["S. No.","MS (cm)","VS divisions"],"rows":[["1","0.5","8"],["2","0.5","4"],["3","0.5","6"]]}`
 - `{"type":"table","headers":["Student No.","Length (cm)","No. of osc. (n)","Total time (s)","Time period (s)"],"rows":[["1","64.0","8","128.0","16.0"],["2","64.0","4","64.0","16.0"],["3","20.0","4","36.0","9.0"]]}`
 
+Missing-options question samples (full source shape, data URIs scrubbed):
+
+- `{"id":1418,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":14,"s":"A","t":"JEE Main 2025 (Online) 4th April Evening Shift","yr":2025,"stem":{"blocks":[{"type":"text","content":"A cylindrical rod of length 1 m and radius 4 cm is mounted vertically. It is subjected to a shear force of 10<sup>5</sup> N at the top. Considering infinitesimally small displacement in the upper edge, the angular displacement θ of the rod axis from its original position would be : (shear moduli, G = 10<sup>10</sup> N/m<sup>2</sup>) (A)<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">1160π</span></span> (B) 2π (C)<span class=\"frac\"><span class=\"num\">1</span><span class=\"d`
+- `{"id":1422,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":18,"s":"A","t":"JEE Main 2024 (Online) 30th January Morning Shift","yr":2024,"stem":{"blocks":[{"type":"text","content":"Young's modulus of material of a wire of length ' ' and cross-sectional area is . If the length of the wire is doubled and cross-sectional area is halved then Young's modulus will be : (A) 4 Y (B) 2 Y (C)<span class=\"frac\"><span class=\"num\">Y</span><span class=\"den\">Y4</span></span> (D)"}]},"opts":{},"ans":"D","exp":"Q18. (JEE Main 2024 (Online) 30th January Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Material Constant): Y is an intrinsic property\nof material and does not depend`
+- `{"id":1426,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":22,"s":"A","t":"JEE Main 2023 (Online) 13th April Morning Shift","yr":2023,"stem":{"blocks":[{"type":"text","content":"Under isothermal condition, the pressure of a gas is given by , where is a constant and is the volume of the gas. The bulk modulus at constant temperature is equal to (A)<span class=\"frac\"><span class=\"num\">P</span><span class=\"den\">22P</span></span> (B) (C) 3 P (D) P"}]},"opts":{},"ans":"C","exp":"Q22. (JEE Main 2023 (Online) 13th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Bulk Modulus): P V<sup>3</sup> = a ⇒ dP V<sup>3</sup> + 3P V<sup>2</sup> dV =\n0 ⇒ B = −V<span class=\`
+- `{"id":1435,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":31,"s":"A","t":"JEE Main 2022 (Online) 30th July Evening Shift","yr":2022,"stem":{"blocks":[{"type":"text","content":"A block of mass M is attached to a wire. The upper part of wire is made of steel and lower part of wire of copper ( as shown in figure ). Both parts have the same area of cross section. Neglecting the mass of wires, the ratio of longitudinal strain developed in steel and copper wires is : ( Given, Young's modulus of steel and Young's modulus of copper )"},{"type":"img","src":"data:..."},{"type":"text","content":"(A)<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">45</span></sp`
+- `{"id":1440,"cid":"solids","cn":"Mechanical Properties of Solids","cs":"SOL","on":36,"s":"A","t":"JEE Main 2022 (Online) 29th June Morning Shift","yr":2022,"stem":{"blocks":[{"type":"text","content":"A wire of length L is hanging from a fixed support. The length changes to L1 and L2 when masses 1 kg and 2 kg are suspended respectively from its free end. Then the value of L is equal to : (A)<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">L<sub>1</sub>L<sub>2</sub></span></span> <span class=\"frac\"><span class=\"num\">L<sub>1</sub> + L<sub>2</sub></span><span class=\"den\">2L 2− L</span></span> (B) (C) <sub>1</sub> <sub>2</sub> (D) 3L<sub>1</sub> − 2L<sub>2</sub`
+
 ## Figures
 
 - data-URI images stored: 5179; downloaded: 0; failed: 0
@@ -87,11 +95,11 @@ Table-block samples:
 
 ## Merged source chapters (one EduPulse file)
 
-- `chemistry-chemical-and-ionic-equilibrium-pyq.json` <- c_ceq, c_ieq (195 questions)
+- `chemistry-chemical-and-ionic-equilibrium-pyq.json` <- c_ieq, c_ceq (195 questions)
 - `chemistry-electrochemistry-and-redox-reactions-pyq.json` <- c_redox, c_ech (197 questions)
 - `chemistry-oxygen-containing-compounds-pyq.json` <- c_akc, c_ape (451 questions)
 - `chemistry-principles-related-to-practical-chemistry-pyq.json` <- c_salt, c_poc (155 questions)
-- `physics-rotational-motion-pyq.json` <- rot, com (298 questions)
+- `physics-rotational-motion-pyq.json` <- com, rot (298 questions)
 
 ## Per-chapter results
 
