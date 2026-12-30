@@ -10,7 +10,9 @@
     "/api/revision-chapters": "revision-chapters/{subject}.json",
     "/api/revision-chapter": "revision-chapter/{chapter}.json",
     "/api/syllabus": "syllabus/{batch}/{test}",
-    "/api/revision-media": "media/{file}"
+    "/api/revision-media": "media/{file}",
+    "/api/content-tests": "assets/content-tests/{batch}.zip",
+    "/api/content-notes": "assets/content-notes.zip"
   },
   "counts": {
     "batches": 11,
@@ -102,5 +104,59 @@
   "offlineAssets": {
     "placeholder": "/data/neetpulse/assets/content/unavailable.svg",
     "contentReport": "content-assets.json"
+  },
+  "contentArchives": {
+    "tests": "assets/content-tests/{batch}.zip",
+    "notes": "assets/content-notes.zip",
+    "files": [
+      "assets/content-tests/leader-2026.zip",
+      "assets/content-tests/mazf-2026-hindi-1.zip",
+      "assets/content-tests/mazf-2026-hindi-2.zip",
+      "assets/content-tests/mazl-2026.zip",
+      "assets/content-tests/mazn-2026.zip",
+      "assets/content-tests/mea-2026.zip",
+      "assets/content-tests/meb-2026.zip",
+      "assets/content-tests/meu-2026.zip",
+      "assets/content-tests/mnb-2026.zip",
+      "assets/content-tests/neet-11-online-course-target-2027.zip",
+      "assets/content-tests/neet-powerplus-2026.zip",
+      "assets/content-tests/re-neet-major.zip"
+    ],
+    "testParts": {
+      "leader-2026": [
+        "assets/content-tests/leader-2026.zip"
+      ],
+      "mazf-2026-hindi": [
+        "assets/content-tests/mazf-2026-hindi-1.zip",
+        "assets/content-tests/mazf-2026-hindi-2.zip"
+      ],
+      "mazl-2026": [
+        "assets/content-tests/mazl-2026.zip"
+      ],
+      "mazn-2026": [
+        "assets/content-tests/mazn-2026.zip"
+      ],
+      "mea-2026": [
+        "assets/content-tests/mea-2026.zip"
+      ],
+      "meb-2026": [
+        "assets/content-tests/meb-2026.zip"
+      ],
+      "meu-2026": [
+        "assets/content-tests/meu-2026.zip"
+      ],
+      "mnb-2026": [
+        "assets/content-tests/mnb-2026.zip"
+      ],
+      "neet-11-online-course-target-2027": [
+        "assets/content-tests/neet-11-online-course-target-2027.zip"
+      ],
+      "neet-powerplus-2026": [
+        "assets/content-tests/neet-powerplus-2026.zip"
+      ],
+      "re-neet-major": [
+        "assets/content-tests/re-neet-major.zip"
+      ]
+    }
   }
 }
