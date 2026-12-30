@@ -17,13 +17,21 @@
 //            (scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json),
 //            ready for scripts/import-eduvibe-infinite-practice.mjs.
 //
-// Be polite: small delays between API calls, capped set sizes, no retries
-// storms. This mirrors what the site's own client does, just headless.
+// Networking uses raw node:https with a DNS-over-HTTPS fallback (system DNS has
+// been flaky for the .cc.cd nameservers from CI), SNI pinned via servername,
+// plus a curl cross-check so failures are diagnosable from the log.
+// Be polite: small delays between API calls, capped set sizes, no retry storms.
 
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import dns from 'node:dns';
+import https from 'node:https';
+import http from 'node:http';
+import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+dns.setDefaultResultOrder('ipv4first');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT_DIR = path.join(ROOT, 'eduvibe-recon');
@@ -34,6 +42,7 @@ const PW_HEADERS = { 'client-id': '5eb393ee95fab7468a79d189', 'client-type': 'WE
 const EXAM_CATEGORY = 'vckzned6mqjlkub8wsfh605rp';
 const API_BASES = ['https://api.penpencil.cc.cd', 'https://api.penpencil.co'];
 const AUTH_BASES = ['https://auth.penpencil.cc.cd', 'https://auth.penpencil.co'];
+const DOH = ['https://cloudflare-dns.com/dns-query?name=%H&type=A', 'https://dns.google/resolve?name=%H&type=A'];
 const DELAY_MS = 500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -61,28 +70,105 @@ const sleepLog = async ms => { log(`  …waiting ${ms}ms`); await sleep(ms); };
 const calls = [];
 function record(entry) { calls.push(entry); }
 
+// ------------------------------------------------------------------ DNS ----
+
+const dnsCache = new Map();
+async function resolveHost(host) {
+  if (dnsCache.has(host)) return dnsCache.get(host);
+  let ips = null, via = null;
+  for (const [family, label] of [[4, 'system-A'], [6, 'system-AAAA']]) {
+    try {
+      const r = await dns.promises[`resolve${family === 4 ? '4' : '6'}`](host);
+      if (r && r.length) { ips = r; via = label; break; }
+    } catch (_) {}
+  }
+  if (!ips) {
+    for (const tpl of DOH) {
+      try {
+        const u = tpl.replace('%H', encodeURIComponent(host));
+        const r = await fetch(u, { headers: { accept: 'application/dns-json' }, signal: AbortSignal.timeout(8000) });
+        const j = await r.json();
+        const answers = (j.Answer || []).filter(a => a.type === 1).map(a => a.data);
+        if (answers.length) { ips = answers; via = 'doh'; break; }
+      } catch (_) {}
+    }
+  }
+  const out = ips && ips.length ? { ips, via } : null;
+  if (out) dnsCache.set(host, out);
+  return out;
+}
+
+// ----------------------------------------------------------- raw requests ---
+
+// Minimal https/http client (no undici) with DoH-backed DNS, redirect support
+// and full diagnostics. Returns {status, headers, body, error, ip, via}.
+function rawRequest(urlStr, { method = 'GET', headers = {}, body = null, timeoutMs = 25000, maxRedirects = 3 } = {}) {
+  return new Promise(async resolve => {
+    let u;
+    try { u = new URL(urlStr); } catch (e) { return resolve({ status: 0, headers: {}, body: null, error: `bad URL: ${e.message}` }); }
+    const resolved = await resolveHost(u.hostname);
+    if (!resolved) return resolve({ status: 0, headers: {}, body: null, error: `DNS: could not resolve ${u.hostname}` });
+    const ip = resolved.ips[0];
+    const lib = u.protocol === 'http:' ? http : https;
+    const req = lib.request({
+      host: ip,
+      port: u.port || (u.protocol === 'http:' ? 80 : 443),
+      path: u.pathname + u.search,
+      method,
+      servername: u.hostname, // SNI
+      headers: { host: u.hostname, 'user-agent': UA, accept: '*/*', 'accept-language': 'en-US,en;q=0.9', ...headers },
+      timeout: timeoutMs,
+    }, res => {
+      const chunks = [];
+      res.on('data', c => { if (chunks.reduce((n, x) => n + x.length, 0) < 24_000_000) chunks.push(c); });
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        const location = res.headers.location;
+        if (maxRedirects > 0 && location && res.statusCode >= 300 && res.statusCode < 400) {
+          const next = new URL(location, u).href;
+          rawRequest(next, { method: 'GET', headers, body: null, timeoutMs, maxRedirects: maxRedirects - 1 })
+            .then(r2 => resolve({ ...r2, redirectedTo: next }));
+          return;
+        }
+        resolve({ status: res.statusCode, headers: res.headers, body: text, ip, via: resolved.via, error: null });
+      });
+    });
+    req.on('timeout', () => { req.destroy(Error('timeout')); });
+    req.on('error', e => resolve({ status: 0, headers: {}, body: null, ip, via: resolved.via, error: String(e.message || e) }));
+    if (body != null) req.write(typeof body === 'string' ? body : JSON.stringify(body));
+    req.end();
+  });
+}
+
+function curlProbe(url) {
+  return new Promise(resolve => {
+    execFile('curl', ['-sS', '-o', '/dev/null', '-D', '-', '-A', UA, '--max-time', '20', url], { timeout: 25000 }, (err, stdout, stderr) => {
+      resolve({ ok: !err, code: err ? String(err.code) : null, head: String(stdout).split('\r\n').slice(0, 8).join(' | '), stderr: String(stderr).slice(0, 300) });
+    });
+  });
+}
+
 async function http(url, { method = 'GET', headers = {}, body = null, gate = null, timeoutMs = 25000 } = {}) {
-  const init = { method, headers: { 'user-agent': UA, accept: '*/*', 'accept-language': 'en-US,en;q=0.9', ...(headers || {}) }, signal: AbortSignal.timeout(timeoutMs) };
-  if (body != null) init.body = typeof body === 'string' ? body : JSON.stringify(body);
-  if (gate) Object.assign(init.headers, await gate(init.method, url, init.body));
+  const finalHeaders = { 'user-agent': UA, accept: '*/*', 'accept-language': 'en-US,en;q=0.9', ...(headers || {}) };
+  if (body != null && typeof body !== 'string') body = JSON.stringify(body);
+  if (gate) Object.assign(finalHeaders, await gate(method, url, body));
   const started = Date.now();
-  let res, text = null, err = null;
-  try {
-    res = await fetch(url, init);
-    const ct = res.headers.get('content-type') || '';
-    if (ct.includes('json') || ct.includes('text') || ct.includes('javascript') || ct.includes('html')) text = await res.text();
-  } catch (e) { err = e; }
+  const r = await rawRequest(url, { method, headers: finalHeaders, body, timeoutMs });
+  const ct = (r.headers && (r.headers['content-type'] || r.headers['Content-Type'])) || '';
   const entry = {
-    via: 'actions', url, method, status: res ? res.status : 0, contentType: res ? res.headers.get('content-type') : '',
+    via: 'actions', url, method, status: r.status || 0, contentType: ct,
     ms: Date.now() - started,
-    cfRay: res ? (res.headers.get('cf-ray') || '') : '',
-    cfMitigated: res ? (res.headers.get('cf-mitigated') || '') : '',
-    reqBody: typeof init.body === 'string' ? init.body : null,
-    error: err ? String(err.message || err) : null,
-    body: text != null && text.length < 8_000_000 ? text : (text ? text.slice(0, 8_000_000) : null),
+    cfRay: (r.headers && (r.headers['cf-ray'] || '')) || '',
+    cfMitigated: (r.headers && (r.headers['cf-mitigated'] || '')) || '',
+    server: (r.headers && (r.headers.server || '')) || '',
+    ip: r.ip || '', dns: r.via || '',
+    reqHeaders: Object.fromEntries(Object.entries(finalHeaders).filter(([k]) => ['authorization', 'client-id', 'client-type', 'client-version', 'content-type'].includes(k) || k.startsWith('x-')).map(([k, v]) => [k, k === 'authorization' ? mask(v) : String(v).slice(0, 400)])),
+    reqBody: typeof body === 'string' ? body : null,
+    error: r.error || null,
+    body: r.body && r.body.length < 8_000_000 ? r.body : (r.body ? r.body.slice(0, 8_000_000) : null),
   };
   if (gate) entry.gated = true;
-  return { entry, res, text };
+  return { entry, res: r, text: r.body };
 }
 
 async function timedHttp(opts) {
@@ -103,7 +189,20 @@ function excerptAround(text, idx, span = 6000) {
 async function recon() {
   mkdirSync(path.join(OUT_DIR, 'bundles'), { recursive: true });
   mkdirSync(path.join(OUT_DIR, 'excerpts'), { recursive: true });
-  const manifest = { generatedAt: new Date().toISOString(), site: SITE, pages: [], bundles: [], probes: [] };
+  const manifest = { generatedAt: new Date().toISOString(), site: SITE, dns: {}, pages: [], bundles: [], probes: [], curl: {} };
+
+  // 0. DNS + curl connectivity diagnostics (why did node fetch fail last time?).
+  for (const host of ['pw.eduvibe.cc.cd', 'api.penpencil.cc.cd', 'auth.penpencil.cc.cd']) {
+    const r = await resolveHost(host);
+    manifest.dns[host] = r || 'unresolved';
+    log(`DNS ${host} → ${r ? `${r.ips[0]} (${r.via}, ${r.ips.length} records)` : 'UNRESOLVED'}`);
+  }
+  const curl = await curlProbe(`${SITE}/`);
+  manifest.curl.site = curl;
+  log(`curl ${SITE}/ → ${curl.ok ? 'ok' : `FAILED ${curl.code}`} ${curl.stderr} | ${curl.head.slice(0, 200)}`);
+  const curlApi = await curlProbe(`${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`);
+  manifest.curl.api = curlApi;
+  log(`curl api subjects → ${curlApi.ok ? 'ok' : `FAILED ${curlApi.code}`} ${curlApi.stderr} | ${curlApi.head.slice(0, 200)}`);
 
   // 1. Site shell pages (deep link included).
   const pages = [
@@ -114,7 +213,7 @@ async function recon() {
   for (const pageUrl of pages) {
     log(`\n== GET ${pageUrl}`);
     const e = await timedHttp({ url: pageUrl });
-    log(`   status=${e.status} cfRay=${e.cfRay} cfMitigated=${e.cfMitigated} bytes=${(e.body || '').length}`);
+    log(`   status=${e.status} ip=${e.ip} dns=${e.dns} cfRay=${e.cfRay} cfMitigated=${e.cfMitigated} bytes=${(e.body || '').length} err=${e.error || '-'}`);
     if (e.status === 200 && e.body) {
       const html = e.body;
       const urls = new Set();
@@ -124,7 +223,9 @@ async function recon() {
         try { assets.add(new URL(u, pageUrl).href); } catch (_) {}
       }
       manifest.pages.push({ url: pageUrl, status: e.status, bytes: html.length, assets: [...urls] });
-      if (!urls.size) log('   (no <script src> found in HTML)');
+      if (!urls.size) log('   (no <script src> found in HTML — saving page head for inspection)');
+      const head = path.join(OUT_DIR, 'excerpts', `page-${manifest.pages.length}.html`);
+      writeFileSync(head, html.slice(0, 200_000));
     } else {
       manifest.pages.push({ url: pageUrl, status: e.status, bytes: (e.body || '').length, note: e.error || (e.cfMitigated ? `cloudflare ${e.cfMitigated}` : '') });
     }
@@ -141,8 +242,7 @@ async function recon() {
     if (!text) continue;
     const hits = {};
     for (const term of GATE_TERMS) {
-      let count = -1, idx = -1;
-      count = text.split(term).length - 1;
+      const count = text.split(term).length - 1;
       if (count > 0) {
         hits[term] = { count, firstIndex: text.indexOf(term) };
         if (['x-request-signature', 'x-request-timestamp', 'x-puzzle-nonce', 'puzzle', 'penpencil', 'infinitePractice', 'start-test'].includes(term)) {
@@ -160,25 +260,21 @@ async function recon() {
     log(`   saved → ${path.relative(ROOT, file)}`);
   }
 
-  // 3. Probe the practice API from several origins, with/without auth.
-  const probeTargets = [
-    { label: 'subjects-noauth', method: 'GET', url: `${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`, headers: { ...PW_HEADERS } },
-  ];
+  // 3. Probe the practice API (no auth), all origins.
   const probes = [];
-  for (const t of probeTargets) {
-    log(`\n== PROBE ${t.label}: ${t.url}`);
-    const e = await timedHttp({ url: t.url, method: t.method, headers: t.headers, body: t.body });
-    log(`   status=${e.status} cfMitigated=${e.cfMitigated} body=${mask((e.body || '').slice(0, 220))}`);
-    probes.push({ ...t, status: e.status, cfMitigated: e.cfMitigated, bodyHead: (e.body || '').slice(0, 600), error: e.error });
+  for (const base of API_BASES.slice(0, 1)) {
+    const url = `${base}/v3/batches/${BATCH}/infinitePractice/subjects`;
+    log(`\n== PROBE subjects (no auth): ${url}`);
+    const e = await timedHttp({ url, headers: { ...PW_HEADERS } });
+    log(`   status=${e.status} ip=${e.ip} dns=${e.dns} err=${e.error || '-'} body=${mask((e.body || '').slice(0, 220))}`);
+    probes.push({ url, status: e.status, cfMitigated: e.cfMitigated, bodyHead: (e.body || '').slice(0, 600), error: e.error });
   }
   manifest.probes = probes;
   writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   writeFileSync(path.join(OUT_DIR, 'probe-capture.json'), JSON.stringify({ kind: 'eduvibe-infinite-capture', startedAt: manifest.generatedAt, pageUrl: pages[1], calls }, null, 2));
 
-  // 4. Machine-readable summary for the next step.
-  const gateHits = Object.fromEntries(manifest.bundles.map(b => [b.url.split('/').pop(), Object.keys(b.hits)]));
   log('\n==== RECON SUMMARY ====');
-  log(JSON.stringify({ pages: manifest.pages, bundleCount: manifest.bundles.length, gateHits, probes }, null, 1));
+  log(JSON.stringify({ dns: manifest.dns, curl: manifest.curl, pages: manifest.pages.map(p => ({ url: p.url, status: p.status, note: p.note || '' })), bundleCount: manifest.bundles.length, gateHits: Object.fromEntries(manifest.bundles.map(b => [b.url.split('/').pop().slice(0, 40), Object.keys(b.hits)])), probes: probes.map(p => ({ status: p.status, error: p.error, head: p.bodyHead.slice(0, 120) })) }, null, 1));
 }
 
 // -------------------------------------------------------------- collect ----
