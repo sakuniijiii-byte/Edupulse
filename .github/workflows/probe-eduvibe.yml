@@ -12,6 +12,7 @@ on:
       - scripts/ev-probe3.py
       - scripts/ev-probe4.py
       - scripts/ev-probe5.py
+      - scripts/ev-probe6.py
 
 permissions:
   contents: write
@@ -24,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Service-worker + penpencil header matrix probe
         run: |
-          python3 scripts/ev-probe5.py > /tmp/probe-out.txt 2>&1 || true
+          python3 scripts/ev-probe6.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
           head -c 200000 /tmp/probe-out.txt
       - name: Commit probe output and captures
