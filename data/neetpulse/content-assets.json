@@ -1,0 +1,98 @@
+{
+  "format": "edupulse-neetpulse-content-v1",
+  "source": "public CloudFront content_images; source JSON remains unchanged",
+  "counts": {
+    "relativeReferences": 40684,
+    "uniqueRelativeImages": 31121,
+    "downloaded": 31121,
+    "failed": 1,
+    "archives": 11,
+    "archiveEntries": 39952
+  },
+  "archives": [
+    {
+      "path": "assets/content-tests/leader-2026.zip",
+      "entries": 3504,
+      "bytes": 46688173,
+      "sha256": "2ead9f53a0729e96c28af44ac35a058e99e62be1e567fdc9ef90ca9073dd4692"
+    },
+    {
+      "path": "assets/content-tests/mazf-2026-hindi.zip",
+      "entries": 7870,
+      "bytes": 111439990,
+      "sha256": "408f3b0fe47d4b7d436e63ae0d0ba147a4392a40f6ec49ae58af70a9e85ba8ce"
+    },
+    {
+      "path": "assets/content-tests/mazl-2026.zip",
+      "entries": 4443,
+      "bytes": 63697017,
+      "sha256": "d1fbc36fbe4dc904af08c2778d4d179ef96dd304a11917af55eda9489550463e"
+    },
+    {
+      "path": "assets/content-tests/mazn-2026.zip",
+      "entries": 4731,
+      "bytes": 72794635,
+      "sha256": "7aec0b5c4d6aa8ef40668ced470f647ece64767fbcba000271309e439f767981"
+    },
+    {
+      "path": "assets/content-tests/mea-2026.zip",
+      "entries": 1632,
+      "bytes": 24832793,
+      "sha256": "50c2db2fcfb14724bee71d5cbcb12b55c7c13e835b2670d801843209e138c7e1"
+    },
+    {
+      "path": "assets/content-tests/meb-2026.zip",
+      "entries": 5346,
+      "bytes": 78844175,
+      "sha256": "f1484cba3c799a54d22839bafd1c52512f65d6a82ee3d70b89c525e20ef52072"
+    },
+    {
+      "path": "assets/content-tests/meu-2026.zip",
+      "entries": 3959,
+      "bytes": 65371547,
+      "sha256": "a5c90cb2e14caaee6b6559550c9dbd12144060490feaff962bf9174635047e9b"
+    },
+    {
+      "path": "assets/content-tests/mnb-2026.zip",
+      "entries": 2044,
+      "bytes": 42040046,
+      "sha256": "e5313aa1e047df47719038f592df0f11df6c1f17f7fdfe0ec251c18e29432ad9"
+    },
+    {
+      "path": "assets/content-tests/neet-11-online-course-target-2027.zip",
+      "entries": 1352,
+      "bytes": 18387486,
+      "sha256": "283b7d71268481d0ceb58d39d8a597b7238acd05de64ca49e284e6a05b59d03c"
+    },
+    {
+      "path": "assets/content-tests/neet-powerplus-2026.zip",
+      "entries": 3570,
+      "bytes": 40292044,
+      "sha256": "acaecb3a47d565096d62a3b13f84b704563aa57be74752168139d777087d3a1c"
+    },
+    {
+      "path": "assets/content-tests/re-neet-major.zip",
+      "entries": 1501,
+      "bytes": 17639756,
+      "sha256": "1ddb423c677110f956fb2b0e0285480045903c5bb041facfbae6c7b137e6974b"
+    }
+  ],
+  "failures": [
+    {
+      "filename": "1771819173785030199phpqiDnNhimage.wmf",
+      "error": "unsupported image format",
+      "file": "test/neet-powerplus-2026/special-test-04.json"
+    }
+  ],
+  "manifestCounts": {
+    "batches": 11,
+    "tests": 312,
+    "testCatalogRows": 318,
+    "questions": 51982,
+    "catalogSavedQuestionEntries": 52447,
+    "sourceCatalogQuestionCount": 52462,
+    "subjects": 4,
+    "chapters": 82,
+    "materials": 915
+  }
+}
