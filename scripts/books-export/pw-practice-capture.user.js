@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.5
+// @version      1.6
 // @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -301,5 +301,28 @@
     }, 1000);
   };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  // ---- one-click auto mode: append &epauto=1 to the practice URL ----
+  // Clicks the site's own guest-access button (if the gate is showing), waits
+  // for the practice page, then starts the crawl with defaults
+  // (1 test x 10 questions per chapter, all subjects) and auto-downloads.
+  if (new URLSearchParams(location.search).get('epauto')) {
+    const startAuto = async () => {
+      try {
+        for (let i = 0; i < 30; i++) { await sleep(1000); if (document.body && document.body.innerText.trim().length > 50) break; }
+        const txt = () => (document.body ? document.body.innerText : '');
+        if (/guest access/i.test(txt())) {
+          const b = Array.from(document.querySelectorAll('button')).find(x => /guest access/i.test(x.innerText || ''));
+          if (b) { console.log('[pw-auto] clicking guest access'); b.click(); }
+        }
+        for (let i = 0; i < 40; i++) { await sleep(1000); if (!/please enter your mobile number|sign in to access all batches/i.test(txt())) break; }
+        await sleep(3000);
+        if (window.__pwCrawlRunning) return;
+        console.log('[pw-auto] starting crawl (1 test x 10 questions, all subjects)');
+        await window.__pwCrawl({ testsPerChapter: 1, questionsPerTest: 10, onlySubject: 0 });
+      } catch (e) { console.log('[pw-auto] failed:', e && e.message); }
+    };
+    setTimeout(startAuto, 1500);
+  }
   console.log('EduPulse PW Practice Capture v1.2 ON. Load the infinite-practice page (batchId), let the questions appear, then: “⬇ Save capture” for raw API traffic, or “⬇ Crawl bank” to collect the practice bank from this session.');
 })();

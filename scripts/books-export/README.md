@@ -165,6 +165,12 @@ no header forging, no proxies, no replay.
   v1.3 auto-downloads the bank when the crawl ends (and on error), so the
   only manual steps are: tap **⬇ Crawl bank**, wait, upload the file.
 
+  **One-click mode (v1.6):** after the userscript is installed once, just open
+  `https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epauto=1`
+  — the script clicks the site's guest-access button itself, waits for the
+  practice page, starts the crawl (1 test × 10 questions per chapter, all
+  subjects) and auto-downloads `pw-infinite-practice-bank.json` when done.
+
   **Background running (v1.4):** the crawl keeps going if you switch tabs, but
   Firefox throttles background-tab timers (~1 s, then ~1/min after 5 min
   hidden) and may freeze/discard the tab under memory pressure. So: keep the
