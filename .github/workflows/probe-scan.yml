@@ -10,6 +10,7 @@ on:
       - scripts/ev-probe20.py
       - scripts/ev-probe21.py
       - scripts/ev-probe22.py
+      - scripts/ev-probe23.py
 
 permissions:
   contents: write
@@ -17,14 +18,14 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Install deps and scan
         run: |
           pip install playwright
           python3 -m playwright install --with-deps chromium
-          xvfb-run -a python3 scripts/ev-probe22.py > /tmp/probe-out.txt 2>&1 || true
+          xvfb-run -a python3 scripts/ev-probe23.py > /tmp/probe-out.txt 2>&1 || true
           cat /tmp/probe-out.txt
       - name: Commit output
         if: always()
