@@ -1,17 +1,74 @@
-z_code len: 2063
-z pairs: 8
-decoded 8
+decoder extracted: True True
+candidate keys: 371
+tries 593971 unique printable 1480
  
+total strings: 1480
 
-=== z() ANNOTATED ===
-function z(l){var d="Sj[l";function f(l,d){return D(l,d- -817)}var m={ZNHWA:function(l,d){return l!==d},JkdAl:function(l,d){return l===d},KAOmN:f("sqQj",-221)=<applicat>+f("l]Ta",240)=<ion/json>,GqRBp:f("$K#u",-343)=<Authoriz>+f("jl7W",276)=<ation>,smrKR:f("Lsl3",-279)=<x-device>+f("0nZk",213)=<-fp>,qohvE:function(l,d,f){return l(d,f)},tmBlG:f(d,86)+"d",LadGc:function(l,d){return l(d)},AbBXT:f("my^8",-291)=<object>,WMsvf:function(l,d){return l===d},JiBhJ:function(l,d){return l===d}};return C(function(l){var d="W%X3",h,S,k,y,g,R,v,C,b,O,P,E,N,I,M=arguments;return m[f("0nZk",-245)=<qohvE>](H,this,function(w){function T(l,d){return f(l,d- -335-1457)}switch(w[T("R97i",929)]){case 0:S=(h=M[T("Xpa^",995)]>1&&m[T("Y@5e",830)](M[1],void 0)?M[1]:{})[T("Y@5e",937)],k=m[T("Y@5e",855)](S,void 0)?T("5p[t",1043):S,y=h[T("QlhH",819)],g=h[T("&9)P",912)],v=void 0!==(R=h[T("z7I3",1170)])&&R;var q={};if(q[T("l]Ta",1279)+T("MfH3",950)]=m[T("wPoN",742)],C=q,g&&(C[m[T("NeVr",842)]]=g[T("HHfe",921)+"th"](T("eGyq",1291))?g:T("IYmf",1167)[T("R@#z",751)](g)),!v)return[3,2];return[4,(0,p.H)()];case 1:(b=w[T("R97i",736)]())&&(C[m[T("jl7W",881)]]=b),w[T("9NXM",925)]=2;case 2:return[4,m[T("BQ^P",1097)](fetch,l,{method:k,headers:C,body:void 0!==y?JSON[T("my^8",1053)+"y"](y):void 0})];case 3:if(!((O=w[T("^gH5",1385)]())[T("wPoN",1265)][T("^%es",938)](T("R@#z",785)+T("QlhH",927))||"")[T("5p[t",1135)](m[T("QlhH",891)]))return[3,5];return[4,O[T("Q3TH",1036)]()[T("!ctR",923)](function(){return null})];case 4:return E=w[T(d,1290)](),[3,7];case 5:return[4,O[T("Sj[l",770)]()[T("0nZk",768)](function(){return null})];case 6:E=w[T("Y@5e",1113)](),w[T("MfH3",1365)]=7;case 7:if(P=E,!O.ok)throw N=(typeof P===m[T(d,1106)]?m[T("j4YN",1323)]:m[T("4$UE",982)](F,P))===m[T("$K#u",1033)]&&m[T("sqQj",944)](P,null)?P:null,I=m[T("t[#6",793)](String,(m[T("Niwd",926)](N,null)||void 0===N?void 0:N[T("tKL*",998)])||(m[T("tKL*",737)](N,null)||m[T("Niwd",807)](N,void 0)?void 0:N[T("$6xO",774)])||(T("VC0U",1257)+T("wPoN",725)+T("^gH5",1149)+T("wPoN",1214))[T("wPoN",854)](O[T("Sj[l",1397)])),new X(O[T("6o#Q",810)],I,P);return[2,P]}})})[f(d,-363)](this,arguments)}
+=== KEYWORD STRINGS ===
+'-fp'
+'/bypass'
+'Auth Ref'
+'Auth Tok'
+'AuthErro'
+'Authoriz'
+'FPl'
+'TOKEN'
+'attachFp'
+'auth:log'
+'auth:tok'
+'authApiU'
+'authUrl'
+'auth_ref'
+'eAuthUrl'
+'headers'
+'iX-:3'
+'lex-I'
+'t+FPlN'
+'token'
+'x-device'
 
-=== HOST authApiUrl context ===
-not found
+=== STRINGS WITH / (paths) ===
+')EP/|'
+'/YO'
+'/aCsQ'
+'/bypass'
+'/count'
+'/dqG'
+'/google/'
+'/kEzs'
+'/logout'
+'/me'
+'/refresh'
+'/yFTN'
+'/zXew0\\5'
+'1/Ai'
+';Gx";/'
+'=/`:%hg@'
+'=Mv/'
+'Ch9\\/'
+'EcB6x/^'
+'G2/rY'
+'Jac/q'
+'Jh[/c'
+'Kjm/P'
+'Mg/^'
+'VL/pn'
+'VeN/'
+'Vo/G'
+'ZiR#/'
+'`m/Zf'
+'aa/'
+'hxg/X'
+'i-/tA'
+'ion/json'
+'j/fi'
+'m/~bG'
+'rjup/'
+'uj^/'
+'|/mnP'
 
-=== BYPASS REPLAY (full bodies for errors) ===
-POST https://api.penpencil.cc.cd/bypass -> 403
-BODY: {"error":"Request signature missing or invalid."}
-POST https://api.pw.live/bypass -> 403
-BODY: {"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","status":403},"errorFrom":"MONGOOSE_UPGRADE_ERROR"}
+=== BYPASS WITH x-device-fp guesses ===
+hex32 -> 403 {"error":"Request signature missing or invalid."}
+hex64 -> 403 {"error":"Request signature missing or invalid."}
+hex16 -> 403 {"error":"Request signature missing or invalid."}
 DONE
