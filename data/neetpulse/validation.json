@@ -1,25 +1,29 @@
 {
-  "root": "/home/runner/work/Edupulse/Edupulse/data/neetpulse",
+  "root": "/home/user/Edupulse/data/neetpulse",
   "counts": {
     "batches": 11,
-    "tests": 318,
+    "tests": 312,
     "uniqueTests": 312,
-    "questions": 52447,
+    "testCatalogRows": 318,
+    "questions": 51982,
+    "catalogSavedQuestionEntries": 52447,
+    "sourceCatalogQuestionCount": 52462,
+    "launchableQuestions": 51880,
+    "unsupportedQuestions": 102,
     "subjects": 4,
     "chapters": 82,
     "materials": 915,
     "learningBlocks": 5188
   },
-  "errors": [
-    "catalog/result count mismatches: 4"
-  ],
+  "errors": [],
   "warnings": [
-    "duplicate catalog slug: leader-2026/major-test-2",
-    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-3",
-    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-4",
-    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-6",
-    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-7",
-    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-8",
+    "unavailable content images documented in content-assets.json: 1",
+    "duplicate catalog slug: leader-2026/major-test-2 (1 extra source row(s))",
+    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-3 (1 extra source row(s))",
+    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-4 (1 extra source row(s))",
+    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-6 (1 extra source row(s))",
+    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-7 (1 extra source row(s))",
+    "duplicate catalog slug: mazf-2026-hindi/srg-minor-test-8 (1 extra source row(s))",
     "block count differs from source manifest: chapter-0ff9f7d7b34c7bc3: manifest resolved=93, saved blocks=100",
     "block count differs from source manifest: chapter-6b34b98d30eaddc9: manifest resolved=21, saved blocks=24",
     "block count differs from source manifest: chapter-49b1f41556f8598b: manifest resolved=89, saved blocks=101",
@@ -317,12 +321,7 @@
     "external image remains: revision-chapter/chapter-f9ed40bd4939b859.json: https://lmm-bucket-private.allen-live.in/f1ef02b7-4999-4c83-94d3-0b58884f6f4c/sc/image_preview_large/secondaryContent.webp?Expires=1787165742&Signature=YN7LUcE4h-ewK0s-S~eYnG5~Qxz2fEkr65s6kaDqpfZonw0vw-0fhNga8XLmAbrqfN3BWm0GN3vCWFVMVVHZUBCpy80PhjHFp5i136vXICuP~PX5RkjzzjLh5WRnzFJPe7vOapu340wbAIaUzwFc-GbnjdEOj3EsxtWcT4oJLw~FDc~YM3yzNLNJmVWKak0rjdnB6qRx1wjMepWKfRHuwATw2pkMzQUJk6k1oM-mVBOldvKA63V~jZwy7kvYkXrnfl6w9BEMDlF-2C9KmGohmKXspxjNLEmx9Q2YGl3O-iCm-FkRjUxDlCZrzrdotzsXjsq5wPu7eqR5Xs7SIzeXkg__&Key-Pair-Id=K2YTV1M70NHTFY"
   ],
   "incompleteTests": [],
-  "countMismatches": [
-    "mazf-2026-hindi/srg-minor-test-3: expected 60 questions, saved 45",
-    "mazf-2026-hindi/srg-minor-test-4: expected 90 questions, saved 45",
-    "mazf-2026-hindi/srg-minor-test-8: expected 45 questions, saved 90",
-    "manifest questions=51982, actual=52447"
-  ],
+  "countMismatches": [],
   "missingLocalAssets": [],
   "missingMedia": [],
   "externalImages": [
@@ -623,5 +622,12 @@
     "chapter-011ce77dcc30de5a: manifest resolved=31, saved blocks=32",
     "chapter-a8feca0a61a172fb: manifest resolved=65, saved blocks=87",
     "chapter-22a5cec41936c7bf: manifest resolved=83, saved blocks=113"
-  ]
+  ],
+  "answerFormats": {
+    "boolean_multi": 55,
+    "boolean_single": 171,
+    "empty": 47,
+    "indexed": 51709
+  },
+  "contentArchiveErrors": []
 }

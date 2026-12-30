@@ -1,9 +1,10 @@
 # Local NEET Pulse snapshot
 
 EduPulse can serve an imported NEET Pulse snapshot directly from this directory.
-No question or revision-note corpus is checked in by the importer itself; the
-input must be a ZIP, JSON file, or directory that you provide and are authorized
-to use.
+The importer itself never fetches a corpus. Imports use a ZIP, JSON file, or
+directory that you provide and are authorized to use. This working copy also
+contains a recovered snapshot of the previously saved NEET Pulse source corpus
+so its Tests and Notes can be audited without the live service.
 
 ## Import
 
@@ -60,12 +61,16 @@ catalog rows, including duplicate slugs, are retained in `sourceRows`.
 - `sourceCatalogQuestionCount`: the sum of source `questionCount` fields
   (52,462). These are different audit measures, not missing-question counts.
 
-Public relative content images are recovered into `assets/content-tests/` and,
-when needed, `assets/content-notes.zip`. The browser reads only the entries it
-needs from these local ZIP files. `content-assets.json` records archive hashes,
-entry counts, and every failed or unsupported download. Missing images use
-`assets/content/unavailable.svg`; expired private-bucket URLs are never used as
-a silent fallback while a local manifest is present.
+Public relative content images are recovered into ZIP parts under
+`assets/content-tests/` and, when needed, `assets/content-notes.zip`. Large test
+archives are split below GitHub's per-file size limit; `testParts` maps a batch
+to its ordered parts. The browser reads the ZIP directories centrally instead
+of downloading every image separately. `content-assets.json` records part
+hashes, entry counts, and every failed or unsupported download. Missing images
+use `assets/content/unavailable.svg`; expired private-bucket URLs are never
+used as a silent fallback while a local manifest is present. In this snapshot,
+217 external note-image URLs remain and render through the unavailable-image
+placeholder rather than making an unverified live request.
 
 The CBT reader accepts indexed answers and boolean arrays with exactly one true
 option. This snapshot has 51,709 indexed answers and 171 single-correct boolean

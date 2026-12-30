@@ -1,6 +1,5 @@
-name: Download NEET Pulse snapshot
+name: Validate NEET Pulse offline snapshot
 
-# Data-free workflow: fetch a temporary artifact only. Never commit the corpus.
 on:
   push:
     branches: [arena/2ea05e73-edupulse]
@@ -10,16 +9,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: neetpulse-snapshot
+  group: neetpulse-offline-validation
   cancel-in-progress: false
 
 jobs:
-  snapshot:
-    # GitHub only offers workflow_dispatch from the default branch. The push
-    # marker below starts this branch workflow without touching another branch.
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[import-neetpulse]') }}
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,329 +24,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check public API access
-        id: preflight
-        continue-on-error: true
-        env:
-          REPORT: ${{ runner.temp }}/neetpulse-preflight.json
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import urllib.request
-          from pathlib import Path
-          urls = [
-              'https://www.neetpulse.online/api/batches',
-              'https://www.neetpulse.online/api/test?batch=leader-2026&test=aiot-test-1&page=1',
-          ]
-          result = {'checks': [], 'ok': False}
-          try:
-              for url in urls:
-                  request = urllib.request.Request(url, headers={
-                      'User-Agent': 'EduPulse-neetpulse-snapshot/1.0',
-                      'Accept': 'application/json',
-                  })
-                  with urllib.request.urlopen(request, timeout=25) as response:
-                      body = response.read()
-                      result['checks'].append({'url': url, 'status': response.status, 'bytes': len(body)})
-                      if response.status != 200 or not body:
-                          raise RuntimeError(f'Empty or unsuccessful response: {url}')
-              result['ok'] = True
-          except Exception as error:
-              result['error'] = str(error)
-          Path(os.environ['REPORT']).write_text(json.dumps(result, indent=2) + '\n')
-          Path(os.environ['GITHUB_OUTPUT']).write_text('ok=' + str(result['ok']).lower() + '\n')
-          print(json.dumps(result, indent=2), flush=True)
-          raise SystemExit(0 if result['ok'] else 1)
-          PY
-      - name: Download NEET Pulse API snapshot
-        if: steps.preflight.outputs.ok == 'true'
-        id: download
-        continue-on-error: true
-        run: python3 scripts/download-neetpulse.py --output "$RUNNER_TEMP/neetpulse-raw" --workers 8
-      - name: Convert responses to static files
-        id: convert
-        if: steps.download.outcome == 'success'
-        run: |
-          python3 scripts/import-neetpulse.py "$RUNNER_TEMP/neetpulse-raw" --output "$RUNNER_TEMP/neetpulse-static"
-          mkdir -p "$RUNNER_TEMP/neetpulse-artifact"
-          cp -a "$RUNNER_TEMP/neetpulse-static/." "$RUNNER_TEMP/neetpulse-artifact/"
-          cp "$RUNNER_TEMP/neetpulse-raw/crawl-report.json" "$RUNNER_TEMP/neetpulse-artifact/crawl-report.json"
-      - name: Upload diagnostic snapshot
-        if: always() && steps.preflight.outputs.ok != 'true'
-        uses: actions/upload-artifact@v4
+      - uses: actions/setup-node@v4
         with:
-          name: neetpulse-preflight-report
-          path: ${{ runner.temp }}/neetpulse-preflight.json
-          retention-days: 1
-          if-no-files-found: error
-      - name: Upload diagnostic raw snapshot
-        if: always() && steps.preflight.outputs.ok == 'true' && (steps.download.outcome != 'success' || steps.convert.outcome != 'success')
-        uses: actions/upload-artifact@v4
-        with:
-          name: neetpulse-raw-diagnostic
-          path: ${{ runner.temp }}/neetpulse-raw
-          retention-days: 1
-          if-no-files-found: error
-      - name: Upload temporary corpus artifact
-        if: always() && steps.convert.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: neetpulse-corpus
-          path: ${{ runner.temp }}/neetpulse-artifact
-          retention-days: 1
-          if-no-files-found: error
-      - name: Fail without hiding the diagnostic artifact
-        if: always() && (steps.preflight.outputs.ok != 'true' || steps.download.outcome != 'success' || steps.convert.outcome != 'success')
-        run: exit 1
-
-  # A separate, data-free transfer job reuses the completed run's artifact.
-  # The special commit marker prevents the snapshot job from crawling again.
-  release:
-    if: contains(github.event.head_commit.message, '[import-neetpulse-release]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - name: Reuse completed corpus artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: neetpulse-corpus
-          run-id: 52827411968
-          path: ${{ runner.temp }}/neetpulse-artifact
-          github-token: ${{ github.token }}
-      - name: Create temporary release asset
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CORPUS_ZIP: ${{ runner.temp }}/neetpulse-corpus-52827411968.zip
-        run: |
-          python3 - <<'PY'
-          import os
-          import zipfile
-          from pathlib import Path
-          root = Path(os.environ['RUNNER_TEMP']) / 'neetpulse-artifact'
-          output = Path(os.environ['CORPUS_ZIP'])
-          with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-              for path in sorted(root.rglob('*')):
-                  if path.is_file():
-                      archive.write(path, path.relative_to(root).as_posix())
-          print(f'Created {output} ({output.stat().st_size} bytes)')
-          PY
-          gh release create neetpulse-snapshot-52827411968 "$CORPUS_ZIP" \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Temporary NEET Pulse corpus transfer" \
-            --notes "Temporary transfer asset for run 52827411968. Delete after local import."
-          gh release view neetpulse-snapshot-52827411968 --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
-
-  # Transfer the small recovery report after the first recovery attempt. This
-  # job is temporary and is removed with the other diagnostic jobs.
-  recover-report:
-    if: contains(github.event.head_commit.message, '[neetpulse-recovery-report]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - uses: actions/download-artifact@v4
-        with:
-          name: neetpulse-content-recovery-report
-          run-id: 52833590857
-          path: ${{ runner.temp }}/neetpulse-recovery-report
-          github-token: ${{ github.token }}
-      - name: Save recovery report
-        run: |
-          mkdir -p data/neetpulse
-          cp "$RUNNER_TEMP/neetpulse-recovery-report/content-assets.json" data/neetpulse/content-assets.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/neetpulse/content-assets.json
-          git commit -m "Record NEET Pulse content recovery report"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-  # One-time recovery of public content images into a small number of local
-  # archives. Failed downloads stay documented and use the offline placeholder.
-  recover-content:
-    if: contains(github.event.head_commit.message, '[neetpulse-recover-content]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 720
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Recover content images into local archives
-        run: python3 scripts/recover_neetpulse_content.py --root data/neetpulse --work "$RUNNER_TEMP/neetpulse-content" --workers 16
-      - uses: actions/upload-artifact@v4
-        with:
-          name: neetpulse-content-recovery-report
-          path: data/neetpulse/content-assets.json
-          retention-days: 7
-      - name: Commit recovered offline assets
-        id: commit_assets
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/neetpulse
-          if git diff --cached --quiet; then echo 'No recovered asset changes'; exit 0; fi
-          git diff --cached --stat
-          git commit -m "Recover NEET Pulse content images [bot]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-      - name: Preserve archives if the Git transfer fails
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: neetpulse-content-archives-diagnostic
-          path: |
-            data/neetpulse/assets/content-tests/
-            data/neetpulse/content-assets.json
-          retention-days: 7
-      - name: Fail after preserving a failed transfer
-        if: steps.commit_assets.outcome == 'failure'
-        run: exit 1
-
-  # Temporary read-only diagnostic for source-specific duplicate IDs and
-  # private-bucket image variants. No repository data is changed by this job.
-  diagnose:
-    if: contains(github.event.head_commit.message, '[neetpulse-diagnose]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - name: Probe source variants
-        run: |
-          python3 - <<'PY'
-          import json
-          import urllib.error
-          import urllib.parse
-          import urllib.request
-          from pathlib import Path
-
-          chapter = json.loads(Path('data/neetpulse/revision-chapter/chapter-0ff9f7d7b34c7bc3.json').read_text())
-          source = next(block['imageUrl'] for material in chapter['materials'] for block in material.get('blocks', [])
-                        if isinstance(block, dict) and str(block.get('imageUrl', '')).startswith('https://lmm-bucket-private'))
-          parsed = urllib.parse.urlsplit(source)
-          uuid = parsed.path.strip('/').split('/')[0]
-          suffix = parsed.path[len('/' + uuid):]
-          public = 'https://lmm-bucket-public.allen-live.in/' + uuid + suffix
-          private = 'https://lmm-bucket-private.allen-live.in/' + uuid + suffix
-          urls = [
-              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/1652952507282096841.png',
-              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/1652952561954992649.png',
-              'https://d2lbh14zkcqlst.cloudfront.net/content_data/content_images/17522137751379238598php90Avd3image.png',
-              source, private, public,
-              public.rsplit('.', 1)[0] + '.JPG',
-              'https://www.neetpulse.online/api/revision-media?file=' + uuid + '.webp',
-              'https://www.neetpulse.online/api/revision-media?file=' + uuid,
-          ]
-          for test in ['srg-minor-test-3', 'mazf-2026-hindi--srg-minor-test-3', 'SRG-MINOR-TEST - 3']:
-              for page in ['all', '4']:
-                  urls.append('https://www.neetpulse.online/api/test?' + urllib.parse.urlencode({'batch': 'mazf-2026-hindi', 'test': test, 'page': page}))
-          results = []
-          for url in urls:
-              item = {'url': url}
-              try:
-                  request = urllib.request.Request(url, headers={'User-Agent': 'EduPulse-source-diagnostic/1.0', 'Accept': '*/*'})
-                  with urllib.request.urlopen(request, timeout=35) as response:
-                      body = response.read(2 * 1024 * 1024)
-                      item.update(status=response.status, contentType=response.headers.get('Content-Type', ''), bytes=len(body), finalUrl=response.url)
-                      if 'json' in item['contentType'].lower() or url.startswith('https://www.neetpulse.online/api/test'):
-                          try:
-                              value = json.loads(body)
-                              item['test'] = value.get('test') if isinstance(value, dict) else None
-                              item['questionCount'] = len(value.get('questions', [])) if isinstance(value, dict) else None
-                              item['subjects'] = sorted({str(q.get('subject_name', '')) for q in value.get('questions', []) if isinstance(q, dict)}) if isinstance(value, dict) else []
-                          except Exception as error:
-                              item['parseError'] = str(error)
-              except urllib.error.HTTPError as error:
-                  item.update(status=error.code, error=str(error))
-              except Exception as error:
-                  item.update(error=str(error))
-              results.append(item)
-              print(json.dumps(item, ensure_ascii=False), flush=True)
-          Path('neetpulse-diagnostic.json').write_text(json.dumps(results, indent=2, ensure_ascii=False) + '\n')
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: neetpulse-source-diagnostic
-          path: neetpulse-diagnostic.json
-          retention-days: 1
-      - name: Save the small diagnostic report for local review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add neetpulse-diagnostic.json
-          git commit -m "Record NEET Pulse source diagnostic"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-  # Approved corpus import: download the published snapshot inside Actions,
-  # import it, and push only to the session's current branch.
-  import:
-    if: contains(github.event.head_commit.message, '[import-neetpulse-commit]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Download published NEET Pulse snapshot
-        id: download
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/neetpulse-input
-          gh release download Neetpulse --repo "$GITHUB_REPOSITORY" \
-            --pattern 'neetpulse-corpus-52827411968.zip' --dir /tmp/neetpulse-input
-          ls -lh /tmp/neetpulse-input
-      - name: Import canonical snapshot
-        id: import-data
-        run: python3 scripts/import-neetpulse.py /tmp/neetpulse-input/neetpulse-corpus-52827411968.zip --output data/neetpulse --force
-      - name: Write snapshot validation report
-        id: validate
-        continue-on-error: true
-        run: python3 scripts/validate-neetpulse.py --root data/neetpulse --report data/neetpulse/validation.json
-      - name: Check loader and build static site
+          node-version: '22'
+          cache: npm
+      - name: Validate saved questions, notes, media, and content archives
+        run: python3 scripts/validate-neetpulse.py --root data/neetpulse --report "$RUNNER_TEMP/neetpulse-validation.json"
+      - name: Check JavaScript and Python syntax
         run: |
           node --check Js/library.js
           node --check Js/library-data.js
           node --check Js/core.js
           node --check server.mjs
-          python3 -m py_compile scripts/import-neetpulse.py scripts/validate-neetpulse.py
-          npm install --no-package-lock --omit=dev
-          npm run build
-      - name: Commit and push imported corpus
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/neetpulse
-          git commit -m "Import NEET Pulse Tests and Notes corpus [bot]"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          python3 -m py_compile scripts/import-neetpulse.py scripts/prepare_neetpulse.py scripts/recover_neetpulse_content.py scripts/validate-neetpulse.py
+      - name: Install build dependencies
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Build static site
+        run: npm run build

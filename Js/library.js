@@ -996,9 +996,25 @@
     }
   }
 
-  function openSyllabus(batchId, slug) {
-    // Syllabus PDFs are auxiliary resources and may be absent from a JSON-only
-    // export. Keep the established same-origin fallback for this button.
+  async function openSyllabus(batchId, slug) {
+    if (localData.manifest) {
+      const local = localRoute('/api/syllabus', { batch: batchId, test: slug });
+      if (!local) {
+        notify('This syllabus PDF is not included in the offline snapshot.', 'warning');
+        return;
+      }
+      try {
+        const response = await fetch(local, { method: 'HEAD' });
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || (!contentType.includes('pdf') && !contentType.includes('octet-stream'))) throw new Error('not included');
+        const opened = window.open(local, '_blank', 'noopener,noreferrer');
+        if (!opened) notify('Allow pop-ups to open the syllabus, or use the browser address bar.', 'warning');
+      } catch (_) {
+        notify('This syllabus PDF is not included in the offline snapshot.', 'warning');
+      }
+      return;
+    }
+    // Live fallback is used only when there is no local manifest.
     const url = proxyUrl('/api/syllabus', { batch: batchId, test: slug });
     const opened = window.open(url, '_blank', 'noopener,noreferrer');
     if (!opened) notify('Allow pop-ups to open the syllabus, or use the browser address bar.', 'warning');
