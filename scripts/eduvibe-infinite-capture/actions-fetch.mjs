@@ -370,7 +370,7 @@ async function collect() {
     // webpack chunk map: <id>:"<hash>" pairs followed by +".chunk.js" — the MFE
     // app chunks (488 = __federation_expose_InfinitePractice).
     const mfeOrigin = new URL(mfeEntry).origin;
-    const hashMapRe = /\{([0-9]{1,4}:"[a-f0-9]{8}"(?:,[0-9]{1,4}:"[a-f0-9]{8}")*)\}\[e\]\+"\.chunk\.js"/;
+    const hashMapRe = /\{([0-9]{1,4}:"[a-f0-9]{8}"(?:,[0-9]{1,4}:"[a-f0-9]{8}")*)\}\)\[e\]\+"\.chunk\.js"/;
     const hm = hashMapRe.exec(mfeE.body || '');
     if (hm) {
       for (const [id, hash] of hm[1].split(',').map(p => p.split(':').map(x => x.replace(/"/g, '')))) {
