@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.4
+// @version      1.5
 // @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -97,7 +97,11 @@
     });
     const t = await r.text();
     let j = null; try { j = JSON.parse(t); } catch (e) {}
-    if (!r.ok || !j || j.success === false) throw new Error(r.status + ' ' + (t || '').slice(0, 140));
+    if (!r.ok || !j || j.success === false) {
+      const msg = r.status + ' ' + (t || '').slice(0, 140);
+      if (/Request signature/i.test(t)) throw new Error(msg + ' — the API needs the site\'s signed requests; run the crawl from the page where the app signs them, or capture the app\'s own calls instead');
+      throw new Error(msg);
+    }
     return j;
   }
 
@@ -136,6 +140,14 @@
     if (window.__pwCrawlRunning) { alert('Crawl already running.'); return; }
     const batchId = new URLSearchParams(location.search).get('batchId');
     if (!batchId) { alert('Open the infinite-practice page with ?batchId=... first.'); return; }
+    // Diagnostic: the API rejects unsigned requests with "Request signature
+    // missing or invalid". If the app signs via a global fetch wrapper, our
+    // calls inherit it; log what fetch is so we know which case we are in.
+    try {
+      const src = String(window.fetch && window.fetch.toString ? window.fetch.toString() : '');
+      console.log('[pw-bank] fetch signature check:', /signature|x-request|puzzle/i.test(src) ? 'APP-WRAPPED (signed)' : 'PLAIN (unsigned)', '|', src.slice(0, 160));
+      if (/signature|x-request|puzzle/i.test(src)) window.__pwFetchSigned = true;
+    } catch (e) {}
     window.__pwCrawlRunning = true;
     const saved = loadBankLocal(batchId);
     const bank = saved
