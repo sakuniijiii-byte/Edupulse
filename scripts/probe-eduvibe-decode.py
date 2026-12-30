@@ -57,33 +57,25 @@ if not q_code or not b_code:
     print("FAILED to extract decoder")
     raise SystemExit(0)
 
-# rotation IIFE right after q() definition: (function(l,d){...while...})(q,NUM);
+# rotation IIFE: (function(l,d){var f=q(); while(!0){try{...parseInt...}}})(q,NUM);
 qi = txt.find("function q(")
 q_end = qi + len(q_code)
 print("context before q:", txt[max(0, qi - 400):qi].replace("\n", " ")[-400:])
 rot_code = ""
-j = txt.find("(function", q_end, q_end + 6000)
-if j >= 0:
-    # balanced-paren scan from j
-    depth = 0; i = j; in_s = None; esc = False
-    while i < len(txt):
-        ch = txt[i]
-        if in_s:
-            if esc: esc = False
-            elif ch == "\\": esc = True
-            elif ch == in_s: in_s = None
-        else:
-            if ch in ("'", '"', "`"): in_s = ch
-            elif ch == "(": depth += 1
-            elif ch == ")":
-                depth -= 1
-                if depth == 0:
-                    i += 1; break
-        i += 1
-    rot_code = txt[j:i] + ";"
-    print("rotation code head:", rot_code[:400].replace("\n", " "))
+idx = txt.find("})(q,", max(0, qi - 2000))
+if idx >= 0:
+    start = txt.rfind("(function", max(0, idx - 5000), idx)
+    semi = txt.find(";", idx)
+    rot_code = txt[start:semi + 1]
+    print("rotation found at", start, "len", len(rot_code))
+    print("rotation head:", rot_code[:500].replace("\n", " "))
+    print("rotation tail:", rot_code[-300:].replace("\n", " "))
 else:
-    print("no rotation IIFE found after q; context after q:", txt[q_end:q_end + 600].replace("\n", " "))
+    print("no })(q, rotation call found")
+    for m in re.finditer(r"while\(!0\)", txt):
+        s = max(0, m.start() - 200)
+        print("while ctx:", txt[s: m.start() + 400].replace("\n", " ")[:650])
+        break
 
 pairs = {}
 for m in re.finditer(r'D\("((?:[^"\\]|\\.)*)",\s*(-?\d+)\)', txt):
