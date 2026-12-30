@@ -19,10 +19,12 @@ ROUTE-HIT GET pw.eduvibe.cc.cd/cdn-cgi/challenge-platform/scripts/precursor/main
 CONSOLE warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
 ROUTE-HIT-PENPENCIL GET /count
-PROXY GET 403 /count bytes=5217
+PROXY GET 403 /count bytes=5215
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
 ROUTE-HIT-PENPENCIL GET /google/start
-PROXY GET 403 /google/start bytes=5217
+PROXY GET 403 /google/start bytes=5215
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
 RESP GET 403 /count :: 
 CONSOLE error: Failed to load resource: the server responded with a status of 403 (Forbidden)
 RESP GET 403 /google/start :: 
@@ -61,7 +63,8 @@ BTN: {'t': 'Need help signing in?', 'c': 'r4x3EI'}
 LOCALSTORAGE KEYS: []
 REQ POST /bypass headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent', 'x-device-fp']
 ROUTE-HIT-PENPENCIL POST /bypass
-PROXY POST 403 /bypass bytes=5217
+PROXY POST 403 /bypass bytes=5215
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!
 clicked Guest Access button by role
 RESP POST 403 /bypass :: 
 CONSOLE error: Failed to load resource: the server responded with a status of 403 (Forbidden)
