@@ -69,6 +69,7 @@ const FROM = flag('from') || DEFAULT_CAPTURE;
 const BATCH_FILTER = flag('batch');
 const SUBJECT_FILTER = flag('subject');
 const CHAPTER_FILTER = flag('chapter');
+const EDU_CHAPTER = flag('edu-chapter');
 const CHAPTER_INDEX = flag('chapter-index') ? Number(flag('chapter-index')) : null;
 
 // ----------------------------- helpers -------------------------------------
@@ -478,7 +479,8 @@ function collectSolutionEntry(q, bucket) {
     for (const sol of q.solutions) {
       if (!sol) continue;
       const txt = typeof sol === 'string' ? sol : (sol.text || sol.otherSolution || '');
-      if (txt) uniquePush(entry.solutions, String(txt));
+      const bare = String(txt).replace(/<[^>]*>/g, '').trim();
+      if (txt && bare && !/^(?:not\s*available|na)$/i.test(bare.replace(/^[-–—\s]+|[-–—\s]+$/g, ''))) uniquePush(entry.solutions, String(txt));
       const vid = sol.videoSolution && sol.videoSolution.url;
       if (vid && !entry.video) entry.video = String(vid);
     }
@@ -489,7 +491,8 @@ function collectSolutionEntry(q, bucket) {
     for (const sol of q.solution) {
       if (!sol) continue;
       const txt = typeof sol === 'string' ? sol : (sol.text || sol.otherSolution || '');
-      if (txt) uniquePush(entry.solutions, String(txt));
+      const bare = String(txt).replace(/<[^>]*>/g, '').trim();
+      if (txt && bare && !/^(?:not\s*available|na)$/i.test(bare.replace(/^[-–—\s]+|[-–—\s]+$/g, ''))) uniquePush(entry.solutions, String(txt));
       const vid = sol.videoSolution && sol.videoSolution.url;
       if (vid && !entry.video) entry.video = String(vid);
     }
@@ -516,7 +519,8 @@ async function runImport(opts) {
   if (!startTests.length) throw Error('No start-test payloads found in the capture. Start a practice set on the EduVibe page while the recorder is on, then re-run.');
 
   // batch selection
-  const batches = [...new Set(startTests.map(x => batchOf(x.call.url)).filter(Boolean))];
+  const batchFromBody = x => { const b = safeJson(x.reqBody); return b && typeof b.batchId === 'string' ? b.batchId : ''; };
+  const batches = [...new Set(startTests.map(x => batchOf(x.call.url) || batchFromBody(x.call)).filter(Boolean))];
   const pageBatch = (RE.pageBatch.exec(pageUrl) || [])[1] || '';
   let batchId = batchFilter || (pageBatch && batches.includes(pageBatch) ? pageBatch : batches.length === 1 ? batches[0] : batches[0]);
   if (!batchId) throw Error(`Could not determine the batchId (found: ${batches.join(', ') || 'none'}). Pass --batch=<id>.`);
@@ -546,7 +550,7 @@ async function runImport(opts) {
   const questions = new Map(); // qid -> pwQuestionRecord
   const sessions = [];
   for (const { call, json } of startTests) {
-    const bid = batchOf(call.url);
+    const bid = batchOf(call.url) || batchFromBody(call);
     if (bid && bid !== batchId) continue;
     const data = json && json.data;
     if (!data || !Array.isArray(data.questions) || !data.questions.length) { warn(`start-test ${call.url} returned no questions (status ${call.status})`); continue; }
@@ -628,7 +632,12 @@ async function runImport(opts) {
   const results = [];
   for (const [cid, info] of targets) {
     const pwChapterName = info.name;
-    const eduChapter = mapChapter(pwChapterName, eduSubject, catalog);
+    // --edu-chapter=<exact catalog name> overrides fuzzy mapping (PW and
+    // EduPulse catalog wordings differ, e.g. "Morphology of Flowering plants"
+    // vs the combined "Morphology and Anatomy of Flowering Plants").
+    const eduChapter = (EDU_CHAPTER && (catalog[eduSubject] || []).includes(EDU_CHAPTER))
+      ? EDU_CHAPTER
+      : mapChapter(pwChapterName, eduSubject, catalog);
     const items = [];
     const skipped = [];
     if (!eduChapter) {

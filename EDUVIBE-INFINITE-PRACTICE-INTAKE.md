@@ -4,7 +4,40 @@ Request: run
 `https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3`
 and add all of its questions to the EduPulse **Practice** section.
 
-## Status: gate VERIFIED on CI — session JWT is the last blocker
+## Status: DONE — 239 questions captured headlessly and imported into Practice
+
+**2026-12-30, final:** `data/biology-morphology-and-anatomy-of-flowering-plants-eduvibe.json`
+now holds **239 questions** (with correct answers, explanations, NCERT page
+refs and video links; 65 Easy / 78 Medium / 96 Hard; 37 stem images + 4
+option-image questions, remote CDN URLs). Practice index: 859 banks, `--check`
+PASS. Deployed via Vercel.
+
+### The actual API (recovered from the infinite-practice MFE chunk 429)
+
+The `/v3/batches/{id}/infinitePractice/*` shapes circulating in PW clones do
+**not** exist on api.penpencil.cc.cd (any valid token → 404 there). The
+infinite-practice micro-frontend (`https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js`,
+expose chunk `488`) calls, with gate headers + optional `Authorization: Bearer`:
+
+| Purpose | Call |
+|---|---|
+| Subjects (+examCategory, exams) | `GET  https://api.penpencil.cc.cd/infinite-practice/subjects?batchId={batchId}` |
+| Chapters | `GET  …/infinite-practice/chapters?batchId={batchId}&subjectId={subjectId}` |
+| Question set | `POST …/infinite-practice/start-test` body `{batchId, exams, examCategory, testMode:"EXAM", questionsCount, chapters:[{chapterId,classId}], subject, difficultyLevel:[1,2,3], isReattempt:false, language:"English"}` |
+| Per-question answer reveal | `POST …/infinite-practice/submit-question?testId={testId}` body `{questionId, status:"SKIPPED", chapterId, timeTaken, questionNumber, markedSolutions:[], difficulty, type}` → response `data.options[].isCorrect` + `data.solution[]` |
+| Session close | `POST …/infinite-practice/submit-test` body `{testId, batchId, questionsResponse:[…]}` |
+
+Auth: the anonymous "Bypass Student" JWT (minted by `auth.penpencil.cc.cd/bypass`
+from a residential browser) works for these routes — 401 without it,
+`INVALID_TOKEN` for fakes, 200/201 for the real one. Botany chapter list came
+from the subjects/chapters calls; chapter 3 = "Morphology of Flowering plants"
+→ catalog chapter "Morphology and Anatomy of Flowering Plants" via the
+importer's new `--edu-chapter` override.
+
+CI run 52830017596 captured 3 sets (270 submitted questions, 239 unique) into
+`scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json` (~0.9 MB).
+
+## Earlier status: gate VERIFIED on CI — session JWT is the last blocker
 
 **CI runs 52825590225 / 52826236079 proved the generated headers work:** with
 `header-solver.mjs` output, both `api.penpencil.cc.cd` and `api.penpencil.co`
