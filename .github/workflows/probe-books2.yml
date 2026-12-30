@@ -1,0 +1,42 @@
+name: probe-books2
+
+on:
+  push:
+    branches: [arena/fed6a605-edupulse]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe EduVibe API reachability from GH
+        run: |
+          mkdir -p probe-books2-out
+          LOG=probe-books2-out/probe.log
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+          probe() {
+            echo "=== $1" >> "$LOG"
+            curl -sL -A "$UA" -H 'Accept: application/json' -H 'Referer: https://books.eduvibe.cc.cd/' --max-time 25 -w '\nHTTP:%{http_code} size:%{size_download}\n' "$1" 2>&1 | head -c 3000 >> "$LOG"
+            echo "" >> "$LOG"
+            echo "" >> "$LOG"
+          }
+          probe "https://api-books.eduvibe.cc.cd/category"
+          probe "https://api-books.eduvibe.cc.cd/books?classes=11&exams=NEET&page=1&limit=3"
+          probe "https://api-books.eduvibe.cc.cd/books?page=1&limit=3"
+          probe "https://api-books.eduvibe.cc.cd/books?classes=11&exams=NEET&page=1&limit=200"
+          ID=699eb90e7c58c98ae7d4bf44
+          probe "https://api-books.eduvibe.cc.cd/books/$ID"
+          probe "https://api-books.eduvibe.cc.cd/books/$ID/chapters"
+          probe "https://api-books.eduvibe.cc.cd/book/$ID"
+          cat "$LOG"
+      - name: Commit probe results
+        run: |
+          git config user.name 'arena-probe-bot'
+          git config user.email 'arena-probe-bot@users.noreply.github.com'
+          git add probe-books2-out
+          git commit -m 'Probe results: EduVibe API reachability [skip ci]' || true
+          git push origin HEAD:arena/fed6a605-edupulse
