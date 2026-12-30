@@ -6,8 +6,8 @@
 //   recon    Fetch the site shell + all JS bundles, locate the request-gate
 //            code (x-request-signature / x-request-timestamp / x-puzzle-nonce),
 //            save excerpts + full bundles to eduvibe-recon/ for analysis, and
-//            probe the practice API (with and without auth headers) to see
-//            exactly which gate applies where. Nothing here needs secrets.
+//            probe the practice API (plain, PW headers, dummy gate headers) to
+//            see exactly which gate applies where. Nothing here needs secrets.
 //
 //   collect  Generate the gate headers (scripts/eduvibe-infinite-capture/
 //            header-solver.mjs, implemented from the recon bundle), sign in via
@@ -17,18 +17,18 @@
 //            (scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json),
 //            ready for scripts/import-eduvibe-infinite-practice.mjs.
 //
-// Networking uses raw node:https with a DNS-over-HTTPS fallback (system DNS has
-// been flaky for the .cc.cd nameservers from CI), SNI pinned via servername,
-// plus a curl cross-check so failures are diagnosable from the log.
+// Networking goes through curl (HTTP/2 + cookie jar): recon v2 showed Node's
+// TLS/HTTP-1.1 fingerprint gets a Cloudflare managed challenge (403 "Just a
+// moment…") while curl's HTTP/2 request passes the site. Node raw sockets are
+// kept as a fallback only.
 // Be polite: small delays between API calls, capped set sizes, no retry storms.
 
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import dns from 'node:dns';
-import nodeHttps from 'node:https';
-import nodeHttp from 'node:http';
 import { execFile } from 'node:child_process';
+import dns from 'node:dns';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 dns.setDefaultResultOrder('ipv4first');
@@ -42,7 +42,6 @@ const PW_HEADERS = { 'client-id': '5eb393ee95fab7468a79d189', 'client-type': 'WE
 const EXAM_CATEGORY = 'vckzned6mqjlkub8wsfh605rp';
 const API_BASES = ['https://api.penpencil.cc.cd', 'https://api.penpencil.co'];
 const AUTH_BASES = ['https://auth.penpencil.cc.cd', 'https://auth.penpencil.co'];
-const DOH = ['https://cloudflare-dns.com/dns-query?name=%H&type=A', 'https://dns.google/resolve?name=%H&type=A'];
 const DELAY_MS = 500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -63,106 +62,88 @@ const CHAPTER_NAME = arg('chapter', '') || '';
 const SETS = Math.max(1, Math.min(10, Number(arg('sets', '3')) || 3));
 
 const log = (...a) => console.log(...a);
-const mask = s => String(s).replace(/(ey[A-Za-z0-9_-]{8})[A-Za-z0-9._-]+([A-Za-z0-9_-]{6})/g, '$1…$2');
+const mask = s => String(s).replace(/(ey[A-Za-z0-9_-]{8})[A-Za-z0-9._-]+([A-Za-z0-9._-]{6})/g, '$1…$2');
 const sleepLog = async ms => { log(`  …waiting ${ms}ms`); await sleep(ms); };
 
 // Recorded calls in the console-recorder format (importer-compatible).
 const calls = [];
 function record(entry) { calls.push(entry); }
 
-// ------------------------------------------------------------------ DNS ----
+// ------------------------------------------------------------ curl client ---
 
-const dnsCache = new Map();
-async function resolveHost(host) {
-  if (dnsCache.has(host)) return dnsCache.get(host);
-  let ips = null, via = null;
-  for (const [family, label] of [[4, 'system-A'], [6, 'system-AAAA']]) {
-    try {
-      const r = await dns.promises[`resolve${family === 4 ? '4' : '6'}`](host);
-      if (r && r.length) { ips = r; via = label; break; }
-    } catch (_) {}
+const JAR = path.join(os.tmpdir(), `eduvibe-capture-${process.pid}.cookies`);
+const TMP = path.join(os.tmpdir(), `eduvibe-capture-${process.pid}`);
+mkdirSync(TMP, { recursive: true });
+let curlSeq = 0;
+
+// curl-based request: HTTP/2, cookie jar, header dump. Follows up to 3
+// redirects manually so recorded entries reflect each hop's final response.
+async function curlOnce(url, { method = 'GET', headers = {}, body = null, timeoutMs = 30000, extraArgs = [] } = {}) {
+  const seq = ++curlSeq;
+  const hdrFile = path.join(TMP, `h${seq}.txt`);
+  const bodyFile = path.join(TMP, `b${seq}.bin`);
+  const args = [
+    '-sS', '--compressed', '--http2',
+    '-D', hdrFile, '-o', bodyFile,
+    '-b', JAR, '-c', JAR,
+    '--max-time', String(Math.ceil(timeoutMs / 1000)),
+    '--connect-timeout', '12',
+    '-A', UA,
+    '-H', 'accept: */*',
+    '-H', 'accept-language: en-US,en;q=0.9',
+    ...extraArgs,
+  ];
+  for (const [k, v] of Object.entries(headers)) args.push('-H', `${k}: ${v}`);
+  if (body != null) {
+    if (typeof body === 'string') { args.push('--data-raw', body); if (!Object.keys(headers).some(k => k.toLowerCase() === 'content-type')) args.push('-H', 'content-type: application/json'); }
+    else { args.push('--data-raw', JSON.stringify(body)); args.push('-H', 'content-type: application/json'); }
   }
-  if (!ips) {
-    for (const tpl of DOH) {
-      try {
-        const u = tpl.replace('%H', encodeURIComponent(host));
-        const r = await fetch(u, { headers: { accept: 'application/dns-json' }, signal: AbortSignal.timeout(8000) });
-        const j = await r.json();
-        const answers = (j.Answer || []).filter(a => a.type === 1).map(a => a.data);
-        if (answers.length) { ips = answers; via = 'doh'; break; }
-      } catch (_) {}
-    }
-  }
-  const out = ips && ips.length ? { ips, via } : null;
-  if (out) dnsCache.set(host, out);
-  return out;
-}
-
-// ----------------------------------------------------------- raw requests ---
-
-// Minimal https/http client (no undici) with DoH-backed DNS, redirect support
-// and full diagnostics. Returns {status, headers, body, error, ip, via}.
-function rawRequest(urlStr, { method = 'GET', headers = {}, body = null, timeoutMs = 25000, maxRedirects = 3 } = {}) {
-  return new Promise(async resolve => {
-    let u;
-    try { u = new URL(urlStr); } catch (e) { return resolve({ status: 0, headers: {}, body: null, error: `bad URL: ${e.message}` }); }
-    const resolved = await resolveHost(u.hostname);
-    if (!resolved) return resolve({ status: 0, headers: {}, body: null, error: `DNS: could not resolve ${u.hostname}` });
-    const ip = resolved.ips[0];
-    const lib = u.protocol === 'http:' ? nodeHttp : nodeHttps;
-    const req = lib.request({
-      host: ip,
-      port: u.port || (u.protocol === 'http:' ? 80 : 443),
-      path: u.pathname + u.search,
-      method,
-      servername: u.hostname, // SNI
-      headers: { host: u.hostname, 'user-agent': UA, accept: '*/*', 'accept-language': 'en-US,en;q=0.9', ...headers },
-      timeout: timeoutMs,
-    }, res => {
-      const chunks = [];
-      res.on('data', c => { if (chunks.reduce((n, x) => n + x.length, 0) < 24_000_000) chunks.push(c); });
-      res.on('end', () => {
-        const text = Buffer.concat(chunks).toString('utf8');
-        const location = res.headers.location;
-        if (maxRedirects > 0 && location && res.statusCode >= 300 && res.statusCode < 400) {
-          const next = new URL(location, u).href;
-          rawRequest(next, { method: 'GET', headers, body: null, timeoutMs, maxRedirects: maxRedirects - 1 })
-            .then(r2 => resolve({ ...r2, redirectedTo: next }));
-          return;
-        }
-        resolve({ status: res.statusCode, headers: res.headers, body: text, ip, via: resolved.via, error: null });
-      });
-    });
-    req.on('timeout', () => { req.destroy(Error('timeout')); });
-    req.on('error', e => resolve({ status: 0, headers: {}, body: null, ip, via: resolved.via, error: String(e.message || e) }));
-    if (body != null) req.write(typeof body === 'string' ? body : JSON.stringify(body));
-    req.end();
-  });
-}
-
-function curlProbe(url) {
-  return new Promise(resolve => {
-    execFile('curl', ['-sS', '-o', '/dev/null', '-D', '-', '-A', UA, '--max-time', '20', url], { timeout: 25000 }, (err, stdout, stderr) => {
-      resolve({ ok: !err, code: err ? String(err.code) : null, head: String(stdout).split('\r\n').slice(0, 8).join(' | '), stderr: String(stderr).slice(0, 300) });
+  args.push('-X', method, url);
+  const started = Date.now();
+  const res = await new Promise(resolve => {
+    execFile('curl', args, { timeout: timeoutMs + 5000, maxBuffer: 64 * 1024 * 1024 }, (err, _stdout, stderr) => {
+      if (err) return resolve({ error: `${err.code || ''} ${String(stderr).slice(0, 200)}`.trim(), status: 0, headers: {}, body: '' });
+      let head = '', buf = Buffer.alloc(0);
+      try { buf = readFileSync(bodyFile); } catch (e) { return resolve({ error: `body read: ${e.message}`, status: 0, headers: {}, body: '' }); }
+      try { head = readFileSync(hdrFile, 'utf8'); } catch (e) { /* leave empty */ }
+      const blocks = head.split(/\r?\n\r?\n/).filter(b => b.trim());
+      const last = blocks[blocks.length - 1] || '';
+      const lines = last.split(/\r?\n/);
+      let status = 0;
+      const statusLine = lines.find(l => /^HTTP\/[\d.]+\s+\d+/.test(l));
+      if (statusLine) status = Number(statusLine.split(/\s+/)[1]);
+      const dict = {};
+      for (const l of lines) {
+        const i = l.indexOf(':');
+        if (i > 0) dict[l.slice(0, i).toLowerCase()] = l.slice(i + 1).trim();
+      }
+      resolve({ error: null, status, headers: dict, body: buf.toString('utf8') });
     });
   });
+  for (const f of [hdrFile, bodyFile]) { try { unlinkSync(f); } catch (_) {} }
+  return { ...res, ms: Date.now() - started };
 }
 
-async function http(url, { method = 'GET', headers = {}, body = null, gate = null, timeoutMs = 25000 } = {}) {
-  const finalHeaders = { 'user-agent': UA, accept: '*/*', 'accept-language': 'en-US,en;q=0.9', ...(headers || {}) };
+async function http(url, { method = 'GET', headers = {}, body = null, gate = null, timeoutMs = 30000 } = {}) {
+  const finalHeaders = { ...(headers || {}) };
   if (body != null && typeof body !== 'string') body = JSON.stringify(body);
   if (gate) Object.assign(finalHeaders, await gate(method, url, body));
   const started = Date.now();
-  const r = await rawRequest(url, { method, headers: finalHeaders, body, timeoutMs });
-  const ct = (r.headers && (r.headers['content-type'] || r.headers['Content-Type'])) || '';
+  let r = await curlOnce(url, { method, headers: finalHeaders, body, timeoutMs });
+  // one manual redirect hop (CF "challenges" sometimes redirect; also APIs)
+  if (!r.error && r.status >= 300 && r.status < 400 && r.headers.location) {
+    const next = new URL(r.headers.location, url).href;
+    r = await curlOnce(next, { method: 'GET', headers: finalHeaders, timeoutMs });
+    r.redirectedTo = next;
+  }
   const entry = {
-    via: 'actions', url, method, status: r.status || 0, contentType: ct,
+    via: 'actions', url, method, status: r.status || 0, contentType: r.headers['content-type'] || '',
     ms: Date.now() - started,
-    cfRay: (r.headers && (r.headers['cf-ray'] || '')) || '',
-    cfMitigated: (r.headers && (r.headers['cf-mitigated'] || '')) || '',
-    server: (r.headers && (r.headers.server || '')) || '',
-    ip: r.ip || '', dns: r.via || '',
-    reqHeaders: Object.fromEntries(Object.entries(finalHeaders).filter(([k]) => ['authorization', 'client-id', 'client-type', 'client-version', 'content-type'].includes(k) || k.startsWith('x-')).map(([k, v]) => [k, k === 'authorization' ? mask(v) : String(v).slice(0, 400)])),
+    cfRay: r.headers['cf-ray'] || '',
+    cfMitigated: r.headers['cf-mitigated'] || '',
+    server: r.headers.server || '',
+    redirectedTo: r.redirectedTo || '',
+    reqHeaders: Object.fromEntries(Object.entries(finalHeaders).filter(([k]) => ['authorization', 'client-id', 'client-type', 'client-version', 'content-type'].includes(k.toLowerCase()) || k.toLowerCase().startsWith('x-')).map(([k, v]) => [k, k.toLowerCase() === 'authorization' ? mask(v) : String(v).slice(0, 400)])),
     reqBody: typeof body === 'string' ? body : null,
     error: r.error || null,
     body: r.body && r.body.length < 8_000_000 ? r.body : (r.body ? r.body.slice(0, 8_000_000) : null),
@@ -189,20 +170,7 @@ function excerptAround(text, idx, span = 6000) {
 async function recon() {
   mkdirSync(path.join(OUT_DIR, 'bundles'), { recursive: true });
   mkdirSync(path.join(OUT_DIR, 'excerpts'), { recursive: true });
-  const manifest = { generatedAt: new Date().toISOString(), site: SITE, dns: {}, pages: [], bundles: [], probes: [], curl: {} };
-
-  // 0. DNS + curl connectivity diagnostics (why did node fetch fail last time?).
-  for (const host of ['pw.eduvibe.cc.cd', 'api.penpencil.cc.cd', 'auth.penpencil.cc.cd']) {
-    const r = await resolveHost(host);
-    manifest.dns[host] = r || 'unresolved';
-    log(`DNS ${host} → ${r ? `${r.ips[0]} (${r.via}, ${r.ips.length} records)` : 'UNRESOLVED'}`);
-  }
-  const curl = await curlProbe(`${SITE}/`);
-  manifest.curl.site = curl;
-  log(`curl ${SITE}/ → ${curl.ok ? 'ok' : `FAILED ${curl.code}`} ${curl.stderr} | ${curl.head.slice(0, 200)}`);
-  const curlApi = await curlProbe(`${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`);
-  manifest.curl.api = curlApi;
-  log(`curl api subjects → ${curlApi.ok ? 'ok' : `FAILED ${curlApi.code}`} ${curlApi.stderr} | ${curlApi.head.slice(0, 200)}`);
+  const manifest = { generatedAt: new Date().toISOString(), site: SITE, pages: [], bundles: [], probes: [] };
 
   // 1. Site shell pages (deep link included).
   const pages = [
@@ -213,7 +181,7 @@ async function recon() {
   for (const pageUrl of pages) {
     log(`\n== GET ${pageUrl}`);
     const e = await timedHttp({ url: pageUrl });
-    log(`   status=${e.status} ip=${e.ip} dns=${e.dns} cfRay=${e.cfRay} cfMitigated=${e.cfMitigated} bytes=${(e.body || '').length} err=${e.error || '-'}`);
+    log(`   status=${e.status} cfRay=${e.cfRay} cfMitigated=${e.cfMitigated} bytes=${(e.body || '').length} err=${e.error || '-'}`);
     if (e.status === 200 && e.body) {
       const html = e.body;
       const urls = new Set();
@@ -223,9 +191,9 @@ async function recon() {
         try { assets.add(new URL(u, pageUrl).href); } catch (_) {}
       }
       manifest.pages.push({ url: pageUrl, status: e.status, bytes: html.length, assets: [...urls] });
-      if (!urls.size) log('   (no <script src> found in HTML — saving page head for inspection)');
       const head = path.join(OUT_DIR, 'excerpts', `page-${manifest.pages.length}.html`);
       writeFileSync(head, html.slice(0, 200_000));
+      if (!urls.size) log(`   (no <script src> found — page saved for inspection: ${path.relative(ROOT, head)})`);
     } else {
       manifest.pages.push({ url: pageUrl, status: e.status, bytes: (e.body || '').length, note: e.error || (e.cfMitigated ? `cloudflare ${e.cfMitigated}` : '') });
     }
@@ -233,7 +201,7 @@ async function recon() {
 
   // 2. Download JS bundles and grep for the gate terms.
   let n = 0;
-  for (const url of [...assets].slice(0, 25)) {
+  for (const url of [...assets].slice(0, 30)) {
     n++;
     log(`\n== GET bundle ${n}: ${url}`);
     const e = await timedHttp({ url });
@@ -260,21 +228,38 @@ async function recon() {
     log(`   saved → ${path.relative(ROOT, file)}`);
   }
 
-  // 3. Probe the practice API (no auth), all origins.
-  const probes = [];
+  // 3. Probe the practice API: plain → PW headers → PW + dummy gate headers.
+  const now = String(Date.now());
+  const probeVariants = [
+    { label: 'plain', headers: {} },
+    { label: 'pw-headers', headers: { ...PW_HEADERS } },
+    { label: 'pw+dummy-gate', headers: { ...PW_HEADERS, 'x-request-timestamp': now, 'x-puzzle-nonce': '26', 'x-request-signature': '00' } },
+  ];
   for (const base of API_BASES.slice(0, 1)) {
     const url = `${base}/v3/batches/${BATCH}/infinitePractice/subjects`;
-    log(`\n== PROBE subjects (no auth): ${url}`);
-    const e = await timedHttp({ url, headers: { ...PW_HEADERS } });
-    log(`   status=${e.status} ip=${e.ip} dns=${e.dns} err=${e.error || '-'} body=${mask((e.body || '').slice(0, 220))}`);
-    probes.push({ url, status: e.status, cfMitigated: e.cfMitigated, bodyHead: (e.body || '').slice(0, 600), error: e.error });
+    for (const v of probeVariants) {
+      log(`\n== PROBE subjects [${v.label}]: ${url}`);
+      const e = await timedHttp({ url, headers: v.headers });
+      log(`   status=${e.status} cfMitigated=${e.cfMitigated} bytes=${(e.body || '').length} body=${mask((e.body || '').slice(0, 160))}`);
+      manifest.probes.push({ label: v.label, url, status: e.status, cfMitigated: e.cfMitigated, bytes: (e.body || '').length, bodyHead: (e.body || '').slice(0, 600), error: e.error });
+    }
+    // bypass auth probe
+    const bUrl = `${AUTH_BASES[0]}/bypass`;
+    log(`\n== PROBE bypass: POST ${bUrl}`);
+    const b = await timedHttp({ url: bUrl, method: 'POST', headers: { 'content-type': 'application/json', ...PW_HEADERS }, body: JSON.stringify({}) });
+    log(`   status=${b.status} body=${mask((b.body || '').slice(0, 200))}`);
+    manifest.probes.push({ label: 'bypass', url: bUrl, method: 'POST', status: b.status, bytes: (b.body || '').length, bodyHead: (b.body || '').slice(0, 600), error: b.error });
   }
-  manifest.probes = probes;
   writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   writeFileSync(path.join(OUT_DIR, 'probe-capture.json'), JSON.stringify({ kind: 'eduvibe-infinite-capture', startedAt: manifest.generatedAt, pageUrl: pages[1], calls }, null, 2));
 
   log('\n==== RECON SUMMARY ====');
-  log(JSON.stringify({ dns: manifest.dns, curl: manifest.curl, pages: manifest.pages.map(p => ({ url: p.url, status: p.status, note: p.note || '' })), bundleCount: manifest.bundles.length, gateHits: Object.fromEntries(manifest.bundles.map(b => [b.url.split('/').pop().slice(0, 40), Object.keys(b.hits)])), probes: probes.map(p => ({ status: p.status, error: p.error, head: p.bodyHead.slice(0, 120) })) }, null, 1));
+  log(JSON.stringify({
+    pages: manifest.pages.map(p => ({ url: p.url.slice(0, 60), status: p.status, assets: p.assets ? p.assets.length : 0, note: p.note || '' })),
+    bundleCount: manifest.bundles.length,
+    gateHits: Object.fromEntries(manifest.bundles.map(b => [b.url.split('/').pop().slice(0, 40), Object.keys(b.hits)])),
+    probes: manifest.probes.map(p => ({ label: p.label, status: p.status, cf: p.cfMitigated, bytes: p.bytes, head: p.bodyHead.slice(0, 100) })),
+  }, null, 1));
 }
 
 // -------------------------------------------------------------- collect ----
