@@ -184,7 +184,7 @@ class ImageStore {
       }
       if (!buf?.length) throw new Error('empty image payload');
       const hash = createHash('sha1').update(buf).digest('hex').slice(0, 20);
-      const ref = ext === 'svg' ? `${hash}.svg` : hash;
+      const ref = ext === 'svg' ? `${IMG_DIR_REL.split('/').pop()}/${hash}.svg` : `${IMG_DIR_REL.split('/').pop()}/${hash}`;
       if (!this.byHash.has(hash)) {
         const file = path.join(this.dir, `${hash}.${ext}`);
         if (!existsSync(file)) writeFileSync(file, buf);
@@ -710,9 +710,9 @@ async function selfTest() {
     opts: { A: { text: '', imgs: [png] }, B: { text: 'B option', imgs: [] } },
     ans: 'B', exp: 'Step 1: done.', multi: false,
   }, ctx);
-  assert(q3.q && typeof q3.q.img === 'string' && q3.q.img.length === 20, 'Q3 stem image ref');
+  assert(q3.q && typeof q3.q.img === 'string' && q3.q.img.startsWith('medzenith-pyq/'), 'Q3 stem image ref carries folder prefix');
   assert(q3.q.optionImages?.[0]?.length === 1 && q3.q.optionImages[0][0] === q3.q.img, 'Q3 option image deduped to same ref');
-  assert(existsSync(path.join(dir, `${q3.q.img}.png`)), 'Q3 image file written');
+  assert(existsSync(path.join(dir, `${q3.q.img.split('/').pop()}.png`)), 'Q3 image file written');
 
   // Fixture 4: Section B integer answer without options -> skipped, not invented
   const q5 = await convertQuestion({
