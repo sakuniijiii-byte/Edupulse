@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/probe-authpen.yml
       - scripts/ev-probe8.py
+      - scripts/ev-probe9.py
 
 permissions:
   contents: write
@@ -18,7 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Auth penpencil bypass then practice extract
         run: |
-          python3 scripts/ev-probe8.py > /tmp/probe-out.txt 2>&1 || true
+          pip install curl_cffi
+          python3 scripts/ev-probe9.py > /tmp/probe-out.txt 2>&1 || true
           cat /tmp/probe-out.txt
       - name: Commit output and captures
         if: always()
