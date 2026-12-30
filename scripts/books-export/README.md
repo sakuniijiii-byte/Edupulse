@@ -126,6 +126,18 @@ Instead the page's own responses are captured from a real browser session:
 The recorder reads only responses the tab legitimately receives: no signing,
 no header forging, no proxies, no replay.
 
+**What the first capture revealed (guest session, batch `678b4cf5a3a368218a2b16e7`):**
+
+- API host: `api.penpencil.cc.cd` (guest session works from a real browser).
+- `GET https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7`
+  → `data.subjects`: Botany, Chemistry, Zoology, Physics (NEET batch),
+  `maxChapter: 106`, `multiLangEnabled: true`, `pyqEnabled: false`.
+- Parse a capture with `node scripts/pw-practice-capture-parse.mjs <file>`
+  → writes `data/pw-infinite-practice/<batchId>.json`.
+- Next capture must go deeper: tap a **subject** → wait for chapters → tap a
+  **chapter** → let the questions load → save. The recorder keeps every call
+  in the session, so the new file will contain the subjects call too.
+
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless
 Chromium from a GitHub runner (see `scripts/pw-practice-capture.mjs`,
