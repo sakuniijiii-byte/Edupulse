@@ -25,8 +25,8 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import dns from 'node:dns';
-import https from 'node:https';
-import http from 'node:http';
+import nodeHttps from 'node:https';
+import nodeHttp from 'node:http';
 import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -109,7 +109,7 @@ function rawRequest(urlStr, { method = 'GET', headers = {}, body = null, timeout
     const resolved = await resolveHost(u.hostname);
     if (!resolved) return resolve({ status: 0, headers: {}, body: null, error: `DNS: could not resolve ${u.hostname}` });
     const ip = resolved.ips[0];
-    const lib = u.protocol === 'http:' ? http : https;
+    const lib = u.protocol === 'http:' ? nodeHttp : nodeHttps;
     const req = lib.request({
       host: ip,
       port: u.port || (u.protocol === 'http:' ? 80 : 443),
