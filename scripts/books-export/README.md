@@ -165,6 +165,13 @@ no header forging, no proxies, no replay.
   v1.3 auto-downloads the bank when the crawl ends (and on error), so the
   only manual steps are: tap **⬇ Crawl bank**, wait, upload the file.
 
+  **Background running (v1.4):** the crawl keeps going if you switch tabs, but
+  Firefox throttles background-tab timers (~1 s, then ~1/min after 5 min
+  hidden) and may freeze/discard the tab under memory pressure. So: keep the
+  tab visible with the screen on (the userscript requests a screen wake lock),
+  or run it on a PC. Progress is checkpointed to localStorage every 10
+  questions, and a later run resumes from it (deduped) instead of restarting.
+
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless
 Chromium from a GitHub runner (see `scripts/pw-practice-capture.mjs`,

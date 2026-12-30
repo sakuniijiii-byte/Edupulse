@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.3
+// @version      1.4
 // @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
@@ -112,14 +112,40 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
 
+  // --- background-friendly: resumable via localStorage + screen wake lock ---
+  const LS_PREFIX = 'epPwBanks:';
+  const LS_CAP = 1500; // questions kept in localStorage (~2 MB)
+  const saveBankLocal = (bank) => {
+    try {
+      const payload = { batchId: bank.batchId, startedAt: bank.startedAt, savedAt: new Date().toISOString(), subjects: bank.subjects, errors: bank.errors, questions: bank.questions.slice(0, LS_CAP) };
+      localStorage.setItem(LS_PREFIX + bank.batchId, JSON.stringify(payload));
+      if (bank.questions.length > LS_CAP) console.log('[pw-bank] localStorage cap reached; extra questions stay in memory only');
+    } catch (e) { console.log('[pw-bank] local save skipped:', e && e.message); }
+  };
+  const loadBankLocal = (batchId) => {
+    try {
+      const raw = localStorage.getItem(LS_PREFIX + batchId);
+      if (!raw) return null;
+      const j = JSON.parse(raw);
+      if (!j || !Array.isArray(j.questions)) return null;
+      return j;
+    } catch (e) { return null; }
+  };
+
   window.__pwCrawl = async ({ testsPerChapter = 2, questionsPerTest = 10, onlySubject = 0 } = {}) => {
     if (window.__pwCrawlRunning) { alert('Crawl already running.'); return; }
     const batchId = new URLSearchParams(location.search).get('batchId');
     if (!batchId) { alert('Open the infinite-practice page with ?batchId=... first.'); return; }
     window.__pwCrawlRunning = true;
-    const bank = { batchId, startedAt: new Date().toISOString(), subjects: [], questions: [], errors: [] };
+    const saved = loadBankLocal(batchId);
+    const bank = saved
+      ? { batchId, startedAt: saved.startedAt || new Date().toISOString(), resumedFrom: saved.savedAt || null, subjects: saved.subjects || [], questions: saved.questions || [], errors: saved.errors || [] }
+      : { batchId, startedAt: new Date().toISOString(), subjects: [], questions: [], errors: [] };
     window.__pwBank = bank;
-    const seen = new Set();
+    if (saved) console.log('[pw-bank] resuming from saved bank —', bank.questions.length, 'questions already');
+    const seen = new Set(bank.questions.map(q => q.id));
+    // keep the screen awake so a background tab keeps running at full speed
+    try { if (navigator.wakeLock && navigator.wakeLock.request) window.__pwWake = await navigator.wakeLock.request('screen'); } catch (e) {}
     const qpt = Math.max(1, Math.min(50, Number(questionsPerTest) || 10));
     const tpc = Math.max(1, Math.min(20, Number(testsPerChapter) || 2));
     const only = Number(onlySubject) || 0;
@@ -168,6 +194,7 @@
               }
               if (!seen.has(q.questionId)) {
                 seen.add(q.questionId);
+                if (bank.questions.length && bank.questions.length % 10 === 0) saveBankLocal(bank);
                 const opts = ans && ans.options || [];
                 const correctIdx = opts.map((o, idx) => (o && o.isCorrect ? idx : -1)).filter(x => x >= 0);
                 const correctTexts = opts.filter(o => o && o.isCorrect).map(o => o.text);
@@ -203,6 +230,8 @@
       alert('Crawl stopped: ' + (e.message || e) + '\nPartial bank saved in memory — tap “⬇ Save bank”.');
     }
     window.__pwCrawlRunning = false;
+    try { if (window.__pwWake) window.__pwWake.release(); } catch (e) {}
+    saveBankLocal(bank);
     // Auto-download whatever was collected (partial or complete) — no extra tap.
     try { window.__pwSaveBank(); console.log('[pw-bank] downloaded', bank.questions.length, 'questions,', bank.errors.length, 'errors'); } catch (e) {}
     return bank;
