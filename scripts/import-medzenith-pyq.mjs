@@ -297,11 +297,34 @@ function cleanText(s, stats, inFrac = false) {
   return t;
 }
 
+// Some source questions ship with opts:{} and the four options written inline
+// at the end of the stem: "... would be : (A)X (B)Y (C)Z (D)W". Recover them
+// only under strict conditions (ordered A-D markers late in the stem, short
+// non-empty segments); anything else stays skipped and is sampled in the report.
+function tryInlineOptions(text) {
+  const marks = [];
+  const re = /(?:^|[\s:])\(([A-Da-d])\)\s*/g;
+  let m;
+  while ((m = re.exec(text))) marks.push({ letter: m[1].toUpperCase(), start: m.index, end: m.index + m[0].length });
+  const seq = [];
+  for (const want of ['A', 'B', 'C', 'D']) {
+    const i = marks.findIndex((x, idx) => x.letter === want && idx >= seq.length && (seq.length === 0 || x.start > seq[seq.length - 1].start));
+    if (i < 0) return null;
+    seq.push(marks[i]);
+  }
+  const [a, b, c, d] = seq;
+  if (a.start < text.length * 0.35) return null;
+  const beforeA = text.slice(0, a.start).trim();
+  const segs = [text.slice(a.end, b.start), text.slice(b.end, c.start), text.slice(c.end, d.start), text.slice(d.end)].map(x => x.trim());
+  if (beforeA.length < 10 || segs.some(x => !x || x.length > 200 || /[.!?]\s/.test(x))) return null;
+  return { stem: beforeA, options: segs };
+}
+
 const newShapeStats = () => ({
   stemKinds: {}, blockTypes: {}, optionCounts: {}, ansForms: {}, sections: {},
   multiFlag: 0, multiLetter: 0, missingExp: 0, stemImages: 0, optionImages: 0, matchTables: 0,
   html: { frac: 0, sub: 0, sup: 0, br: 0, entities: 0, tagsStripped: 0, unknownEntities: {} },
-  bonus: 0, tableBlockSamples: [], unknownBlockSamples: [], missingOptSamples: [],
+  bonus: 0, tableBlockSamples: [], unknownBlockSamples: [], missingOptSamples: [], inlineOpts: { tried: 0, ok: 0 }, inlineOptSamples: [],
 });
 function bump(obj, k) { obj[k] = (obj[k] || 0) + 1; }
 
@@ -372,7 +395,7 @@ async function convertQuestion(mzq, ctx) {
     if (stem.intro && !hasMatch) textParts.unshift(String(stem.intro));
     if (stem.outro && !hasMatch) textParts.push(String(stem.outro));
   }
-  const stemText = textParts.map(x => cleanText(x, shape.html)).filter(Boolean).join('\n').trim();
+  let stemText = textParts.map(x => cleanText(x, shape.html)).filter(Boolean).join('\n').trim();
 
   // --- options ---
   const rawOpts = mzq.opts || mzq.options || {};
@@ -393,6 +416,20 @@ async function convertQuestion(mzq, ctx) {
     optionImages.push(refs);
   }
   bump(shape.optionCounts, String(options.length));
+
+  // --- inline options fallback (opts:{} with (A)..(D) written into the stem) ---
+  if (options.length < 2 && stemText) {
+    shape.inlineOpts.tried++;
+    const inline = tryInlineOptions(stemText);
+    if (inline) {
+      shape.inlineOpts.ok++;
+      if (shape.inlineOptSamples.length < 3) shape.inlineOptSamples.push({ stemTail: inline.stem.slice(-90), options: inline.options });
+      stemText = inline.stem;
+      options.length = 0; options.push(...inline.options);
+      optionImages.length = 0; optionImages.push([], [], [], []);
+      optKeys.length = 0; optKeys.push('A', 'B', 'C', 'D');
+    }
+  }
 
   // --- answer ---
   const rawAns = mzq.ans ?? mzq.answer;
@@ -598,6 +635,8 @@ function renderReport(r) {
   if (sh.tableBlockSamples?.length) lines.push(`Table-block samples:\n\n${sh.tableBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
   if (sh.unknownBlockSamples?.length) lines.push(`Unknown-block samples:\n\n${sh.unknownBlockSamples.map(s => `- \`${s}\``).join('\n')}\n`);
   if (sh.missingOptSamples?.length) lines.push(`Missing-options question samples (full source shape, data URIs scrubbed):\n\n${sh.missingOptSamples.map(s => `- \`${s}\``).join('\n')}\n`);
+  lines.push(`Inline-options recovery: tried ${sh.inlineOpts.tried}, recovered ${sh.inlineOpts.ok}.`, '');
+  if (sh.inlineOptSamples?.length) lines.push(`Inline-options samples:\n\n${sh.inlineOptSamples.map(s => `- stem tail: \`${s.stemTail}\` | options: ${JSON.stringify(s.options)}`).join('\n')}\n`);
   lines.push('## Figures', '',
     `- data-URI images stored: ${r.images.dataUri}; downloaded: ${r.images.downloaded}; failed: ${r.images.failed}`,
     `- Unique files in images/medzenith-pyq/: ${r.images.uniqueFiles} (${(r.images.bytes / 1048576).toFixed(2)} MB)`, '');
@@ -703,6 +742,23 @@ async function selfTest() {
   }, ctx);
   assert(q7.q && q7.q.q.includes('Assertion : X is true.') && q7.q.q.includes('Reason : Y is true.'), 'Q7 stmt_box text kept');
   assert(q7.q.acceptedCorrect?.length === 2 && q7.q.a === 1, 'Q7 bonus accepts any option');
+
+  // Fixture 8: options written inline in the stem (opts:{})
+  const q8 = await convertQuestion({
+    id: 8, cid: 'solids', cn: 'Mechanical Properties of Solids', on: 8, s: 'A', t: 'JEE Main 2025', yr: 2025,
+    stem: { blocks: [{ type: 'text', content: 'The angular displacement would be : (A)<span class="frac"><span class="num">1</span><span class="den">1160π</span></span> (B) 2π (C) 3π (D) 4π' }] },
+    opts: {}, ans: 'C', exp: 'Step 1: done.', multi: false,
+  }, ctx);
+  assert(q8.q && q8.q.a === 3 && q8.q.o.length === 4 && q8.q.o[0].includes('\\frac{1}{1160π}'), `Q8 inline options recovered (got: ${JSON.stringify(q8.q || q8.sample)})`);
+  assert(!q8.q.q.includes('(A)'), 'Q8 stem no longer carries options');
+
+  // Fixture 9: inline-looking markers but long prose tail -> must NOT extract
+  const q9 = await convertQuestion({
+    id: 9, cid: 'solids', cn: 'Mechanical Properties of Solids', on: 9, s: 'A', t: 'JEE Main 2025', yr: 2025,
+    stem: { blocks: [{ type: 'text', content: 'A figure shows the setup with (A) block (B) wedge (C) pulley (D) and the attached string passes over it while some mass hangs freely at the end of the rope in the diagram. What is the acceleration of the system when released from rest?' }] },
+    opts: {}, ans: 'B', exp: 'Step 1: done.', multi: false,
+  }, ctx);
+  assert(q9.skip === 'missing-options', `Q9 prose tail not extracted (got ${q9.skip || 'converted!'})`);
 
   console.log('PASS import-medzenith-pyq self-test');
 }
