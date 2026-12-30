@@ -34,6 +34,7 @@ for (const c of apiCalls) {
   const batchId = u.searchParams.get('batchId');
   if (batchId) out.batchId = batchId;
   const entry = { method: c.method || 'GET', path: u.pathname, query: Object.fromEntries(u.searchParams), status: c.status, bytes: (c.body || '').length };
+  if (c.reqBody) { entry.reqBody = String(c.reqBody).slice(0, 2000); out.requestSamples = out.requestSamples || []; out.requestSamples.push({ path: u.pathname, reqBody: entry.reqBody }); }
   out.apiCalls.push(entry);
 
   const d = json && json.data;
@@ -112,6 +113,7 @@ if (out.chapters.length) console.log(`chapters (${out.chapters.length}): ${out.c
 if (out.questions) console.log(`questions captured: ${out.questions}`);
 if (out.tests) console.log(`tests: ${out.tests.length} (${out.tests.map(t => t.testId + ': ' + t.questions.length + 'q').join(', ')})`);
 if (out.submissions) console.log(`submissions/answers: ${out.submissions.length}`);
+if (out.requestSamples) for (const r of out.requestSamples) console.log(`request ${r.path}: ${r.reqBody.slice(0, 300)}`);
 for (const n of out.notes) console.log('note:', n);
 
 if (out.batchId) {

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         EduPulse PW Practice Capture
 // @namespace    edupulse
-// @version      1.1
-// @description  Records every JSON/text response the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, then downloads pw-infinite-practice-capture.json for import into EduPulse. Reads responses only — no header signing, no proxies, no replay.
+// @version      1.2
+// @description  Records every JSON/text response (and request body) the pw.eduvibe.cc.cd infinite-practice page makes in YOUR signed-in (or guest) browser session, and can crawl the batch's practice bank (subjects -> chapters -> start-test -> submit-question) from that same session. Reads responses only — no header signing, no proxies, no replay.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
 // @grant        none
@@ -15,7 +15,7 @@
 
   const MAX = 4000000; // ~4 MB per response; practice payloads can be large
   const interesting = u => /eduvibe|practice|batch|question|puzzle|api/i.test(String(u));
-  const skip = u => /analytics\.google\.com|\/cdn-cgi\/|googletagmanager|facebook\.net/i.test(String(u));
+  const skip = u => /analytics\.google\.com|\/cdn-cgi\/|googletagmanager|facebook\.net|doubleclick/i.test(String(u));
 
   const R = { startedAt: new Date().toISOString(), page: location.href, calls: [], failedLoads: [] };
 
@@ -83,6 +83,129 @@
   };
   window.__pwList = () => R.calls.map(c => ({ url: c.url, status: c.status, via: c.via, bytes: (c.body || '').length }));
 
+  // ---------------------------------------------------------------------
+  // Practice bank crawler (same session, same API the page uses)
+  // ---------------------------------------------------------------------
+  const API = 'https://api.penpencil.cc.cd';
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function api(path, opts = {}) {
+    const r = await fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      credentials: 'include',
+    });
+    const t = await r.text();
+    let j = null; try { j = JSON.parse(t); } catch (e) {}
+    if (!r.ok || !j || j.success === false) throw new Error(r.status + ' ' + (t || '').slice(0, 140));
+    return j;
+  }
+
+  window.__pwBank = null;
+  window.__pwCrawlRunning = false;
+  window.__pwSaveBank = () => {
+    const bank = window.__pwBank;
+    if (!bank) { alert('No bank data yet — run the crawl first.'); return; }
+    const blob = new Blob([JSON.stringify(bank, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'pw-infinite-practice-bank.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+
+  window.__pwCrawl = async ({ testsPerChapter = 2, questionsPerTest = 10, onlySubject = 0 } = {}) => {
+    if (window.__pwCrawlRunning) { alert('Crawl already running.'); return; }
+    const batchId = new URLSearchParams(location.search).get('batchId');
+    if (!batchId) { alert('Open the infinite-practice page with ?batchId=... first.'); return; }
+    window.__pwCrawlRunning = true;
+    const bank = { batchId, startedAt: new Date().toISOString(), subjects: [], questions: [], errors: [] };
+    window.__pwBank = bank;
+    const seen = new Set();
+    const qpt = Math.max(1, Math.min(50, Number(questionsPerTest) || 10));
+    const tpc = Math.max(1, Math.min(20, Number(testsPerChapter) || 2));
+    const only = Number(onlySubject) || 0;
+    try {
+      const sres = await api('/infinite-practice/subjects?batchId=' + encodeURIComponent(batchId));
+      const meta = sres.data || {};
+      const examCategory = meta.examCategory;
+      const exams = meta.exams || [];
+      let subjects = meta.subjects || [];
+      if (only > 0 && only <= subjects.length) subjects = [subjects[only - 1]];
+      for (const s of subjects) {
+        const chRes = await api('/infinite-practice/chapters?batchId=' + encodeURIComponent(batchId) + '&subjectId=' + encodeURIComponent(s.subjectId));
+        const chapters = chRes.data || [];
+        bank.subjects.push({ name: s.englishName, id: s.subjectId, chapters: chapters.map(c => c.englishName) });
+        for (const ch of chapters) {
+          for (let t = 0; t < tpc; t++) {
+            let start = null;
+            for (let attempt = 1; attempt <= 3; attempt++) {
+              try {
+                start = await api('/infinite-practice/start-test', { method: 'POST', body: {
+                  batchId, exams, examCategory, testMode: 'EXAM', questionsCount: qpt,
+                  chapters: [{ chapterId: ch.chapterId, classId: ch.classId }],
+                  subject: s.subjectId, difficultyLevel: [1, 2, 3], isReattempt: false, language: 'English',
+                } });
+                break;
+              } catch (e) {
+                if (/401|403/.test(String(e.message))) throw e;
+                await sleep(800 * attempt);
+              }
+            }
+            if (!start) { bank.errors.push({ step: 'start-test', chapterId: ch.chapterId, error: 'failed after retries' }); continue; }
+            const testId = start.data._id;
+            const questions = start.data.questions || [];
+            for (let i = 0; i < questions.length; i++) {
+              const q = questions[i];
+              let ans = null;
+              try {
+                const sub = await api('/infinite-practice/submit-question?testId=' + encodeURIComponent(testId), { method: 'POST', body: {
+                  questionId: q.questionId, status: 'ATTEMPTED', chapterId: q.chapterId, timeTaken: 1,
+                  questionNumber: i + 1, markedSolutions: [1], difficulty: q.difficulty, type: q.type,
+                } });
+                ans = sub.data;
+              } catch (e) {
+                if (/401|403/.test(String(e.message))) throw e;
+                bank.errors.push({ step: 'submit-question', questionId: q.questionId, error: String(e.message || e) });
+              }
+              if (!seen.has(q.questionId)) {
+                seen.add(q.questionId);
+                const opts = ans && ans.options || [];
+                const correctIdx = opts.map((o, idx) => (o && o.isCorrect ? idx : -1)).filter(x => x >= 0);
+                const correctTexts = opts.filter(o => o && o.isCorrect).map(o => o.text);
+                const sol = (ans && ans.solution) || [];
+                bank.questions.push({
+                  id: q.questionId,
+                  text: q.plainQuestionText || q.content || '',
+                  content: q.content || '',
+                  options: (q.options || []).map(o => (typeof o === 'string' ? o : o.text)),
+                  correctIdx, correctTexts,
+                  type: q.typeTitle || null, typeId: q.type ?? null, difficulty: q.difficulty ?? null,
+                  chapterId: q.chapterId || null, chapterName: q.chapterName || null,
+                  subjectId: q.subjectId || null, subjectName: q.subjectName || null,
+                  testId,
+                  questionStatus: ans && ans.questionStatus || null,
+                  correctAnswerPercentage: (ans && ans.correctAnswerPercentage) ?? null,
+                  solutionText: sol.map(s => s.otherSolution).filter(Boolean).join('\n'),
+                  videoUrl: (sol[0] && sol[0].videoSolution && sol[0].videoSolution.url) || '',
+                });
+              }
+              await sleep(250);
+            }
+          }
+          await sleep(400);
+        }
+      }
+      bank.stoppedAt = new Date().toISOString();
+      bank.counts = { subjects: bank.subjects.length, chapters: bank.subjects.reduce((n, s) => n + s.chapters.length, 0), questions: bank.questions.length, errors: bank.errors.length };
+    } catch (e) {
+      bank.stoppedAt = new Date().toISOString();
+      bank.errors.push({ step: 'fatal', error: String(e.message || e) });
+      bank.counts = { subjects: bank.subjects.length, chapters: bank.subjects.reduce((n, s) => n + s.chapters.length, 0), questions: bank.questions.length, errors: bank.errors.length };
+      alert('Crawl stopped: ' + (e.message || e) + '\nPartial bank saved in memory — tap “⬇ Save bank”.');
+    }
+    window.__pwCrawlRunning = false;
+    return bank;
+  };
+
   // ---- floating UI (bottom-right, same look as the Books capture script) ----
   const btn = (label, bg) => {
     const b = document.createElement('button');
@@ -96,8 +219,29 @@
     bar.id = 'ep-pw-cap';
     bar.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:99999999;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:92vw';
     const save = btn('⬇ Save capture (0)', '#b45309');
-    const copy = btn('⧉ Copy page text', '#1d4ed8');
+    const crawl = btn('⬇ Crawl bank', '#0f766e');
+    const saveBank = btn('⬇ Save bank (0)', '#1d4ed8');
+    const copy = btn('⧉ Copy page text', '#334155');
     save.onclick = () => { window.__pwSave(); save.textContent = '✓ Saved (' + R.calls.length + ' calls)'; };
+    saveBank.onclick = () => window.__pwSaveBank();
+    crawl.onclick = async () => {
+      if (window.__pwCrawlRunning) { alert('Crawl already running — tap “⬇ Save bank” to save progress.'); return; }
+      const tp = prompt('Tests per chapter (1-20, default 2):', '2');
+      if (tp === null) return;
+      const qp = prompt('Questions per test (1-50, default 10):', '10');
+      if (qp === null) return;
+      const so = prompt('Subject: 0 = all, 1 = Botany, 2 = Chemistry, 3 = Zoology, 4 = Physics (default 0):', '0');
+      if (so === null) return;
+      crawl.textContent = 'Crawling…';
+      try {
+        const bank = await window.__pwCrawl({ testsPerChapter: Number(tp) || 2, questionsPerTest: Number(qp) || 10, onlySubject: Number(so) || 0 });
+        crawl.textContent = '✓ ' + (bank.questions ? bank.questions.length : 0) + ' questions';
+        setTimeout(() => (crawl.textContent = '⬇ Crawl bank'), 4000);
+      } catch (e) {
+        crawl.textContent = '✗ ' + (e.message || e);
+        setTimeout(() => (crawl.textContent = '⬇ Crawl bank'), 4000);
+      }
+    };
     copy.onclick = () => {
       const t = (document.body && document.body.innerText) || '';
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
@@ -105,10 +249,14 @@
         () => { copy.textContent = '✗ Copy failed'; }
       );
     };
-    bar.appendChild(save); bar.appendChild(copy);
+    bar.appendChild(crawl); bar.appendChild(saveBank); bar.appendChild(save); bar.appendChild(copy);
     (document.body || document.documentElement).appendChild(bar);
-    setInterval(() => { if (!save.textContent.startsWith('✓')) save.textContent = '⬇ Save capture (' + R.calls.length + ')'; }, 1000);
+    setInterval(() => {
+      if (!save.textContent.startsWith('✓')) save.textContent = '⬇ Save capture (' + R.calls.length + ')';
+      const b = window.__pwBank;
+      if (!saveBank.textContent.startsWith('✓')) saveBank.textContent = '⬇ Save bank (' + ((b && b.questions && b.questions.length) || 0) + ')';
+    }, 1000);
   };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-  console.log('EduPulse PW Practice Capture ON. Load the infinite-practice page (batchId), let the questions appear, scroll / answer one, then tap “⬇ Save capture”.');
+  console.log('EduPulse PW Practice Capture v1.2 ON. Load the infinite-practice page (batchId), let the questions appear, then: “⬇ Save capture” for raw API traffic, or “⬇ Crawl bank” to collect the practice bank from this session.');
 })();

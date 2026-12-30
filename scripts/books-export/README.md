@@ -148,9 +148,20 @@ no header forging, no proxies, no replay.
   - The recorder logs response bodies only — the **request payloads** of
     `start-test` / `submit-question` were not captured, so the recorder
     (userscript v1.1 / console script) now also stores `reqBody`.
-  - To build the batch bank, capture once more: guest → Botany → tap a
-    chapter → start test → answer one question → save. That reveals the
-    payload shape needed for a crawl walker.
+  - **Third capture** (`pw-infinite-practice-capture-3.json`) revealed the
+    request payloads:
+    - `POST /infinite-practice/start-test`
+      `{"batchId":"…","exams":[],"examCategory":"…","testMode":"EXAM","questionsCount":10,"chapters":[{"chapterId":"…","classId":"…"}],"subject":"…","difficultyLevel":[1,2,3],"isReattempt":false,"language":"English"}`
+    - `POST /infinite-practice/submit-question?testId=…`
+      `{"questionId":"…","status":"ATTEMPTED","chapterId":"…","timeTaken":3,"questionNumber":1,"markedSolutions":[1],"difficulty":2,"type":1}`
+    - Response of submit-question carries `options[].isCorrect`, `solution[].videoSolution.url`, `otherSolution`.
+- **Crawl the batch bank from the userscript (v1.2):** open the practice
+  page with guest access, tap **⬇ Crawl bank** (bottom-right). It prompts for
+  tests per chapter (default 2), questions per test (default 10) and which
+  subject (0 = all, 1-4 = Botany/Chemistry/Zoology/Physics), then walks
+  subjects → chapters → start-test → submit-question one at a time (~250 ms
+  pauses, retries on 5xx/429, stops on 401/403). **⬇ Save bank** downloads
+  `pw-infinite-practice-bank.json` (partial or complete).
 
 **Why a CI/GitHub-Actions capture cannot work (checked 2026-12-30):**
 `.github/workflows/pw-practice-capture.yml` loads the page in headless
