@@ -38,6 +38,30 @@ body), which reveals the catalog endpoint, pagination parameters, book
 detail shape, and the reader/PDF URL pattern. Non-text responses (PDFs,
 images) are noted by URL only.
 
+## Android (no DevTools console) — use the bookmarklets
+
+Same captures, via tap-to-run `javascript:` bookmarks in Android Chrome:
+
+| File | Bookmark name | Purpose |
+|---|---|---|
+| [`pikachu-bookmarklet.txt`](./pikachu-bookmarklet.txt) | `PK Export` | Full Pikachu walk + download (one tap) |
+| [`eduvibe-recorder-bookmarklet.txt`](./eduvibe-recorder-bookmarklet.txt) | `EV Rec` | Start EduVibe recording |
+| [`eduvibe-save-bookmarklet.txt`](./eduvibe-save-bookmarklet.txt) | `EV Save` | Stop + download `eduvibe-capture.json` |
+
+Create each bookmark once: copy the file's single line → Chrome menu ⋮ →
+**Bookmarks** → ⋮ → **Add new bookmark** → Name as above → URL field: paste →
+**Save**. Run by opening the target site, then ⋮ → **Bookmarks** → tap the
+bookmarklet (it executes in the current page).
+
+- **Pikachu:** sign in with Google first, then tap **PK Export** and wait for
+  the “Saved pikachu-export.json” alert (keep the tab in front; can take a
+  few minutes for large libraries).
+- **EduVibe:** tap **EV Rec** (alert “recorder ON”), browse (cohort filter,
+  open a book, open the reader, scroll), then tap **EV Save**.
+
+If tapping a bookmarklet does nothing on your device, say so — there's a
+Termux-based fallback for the EduVibe catalog.
+
 ## After upload
 
 The importer turns `eduvibe-capture.json` into `data/books-catalog.json`
