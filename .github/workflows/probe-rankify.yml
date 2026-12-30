@@ -71,6 +71,30 @@ jobs:
 
           FREE="74644803fea7d0f2996c71e4"      # Allen Achiever Minor Test-01 (free)
           FREE_VER="bba9cef66fdea009e7de77df"  # its catalog version hash
+          PAID="6f84cb16f8c8920182d3aee3"      # Aakash AIATS-01 (paid)
+          log "== round 3: start/submit auth probes =="
+          probe_req(){
+            label="$1"; method="$2"; url="$3"; data="$4"
+            if [ -n "$data" ]; then
+              code=$(curl -sL -A "$UA" --max-time 30 -X "$method" -H 'Content-Type: application/json' --data "$data" -o "$OUT/probe-body.tmp" -w "%{http_code}" "$url" || echo ERR)
+            else
+              code=$(curl -sL -A "$UA" --max-time 30 -X "$method" -o "$OUT/probe-body.tmp" -w "%{http_code}" "$url" || echo ERR)
+            fi
+            sz=$(stat -c%s "$OUT/probe-body.tmp" 2>/dev/null || echo 0)
+            log "[$code] ($sz bytes) $label $method $url"
+            head -c 400 "$OUT/probe-body.tmp"; echo
+            name=$(echo "$label" | tr '/?=.' '____')
+            cp "$OUT/probe-body.tmp" "$OUT/round3-$name.out"
+            rm -f "$OUT/probe-body.tmp"
+          }
+          probe_req free-start-nobody POST "$BASE/api/tests/$FREE/start" ""
+          probe_req free-start-emptyjson POST "$BASE/api/tests/$FREE/start" '{}'
+          probe_req free-start-get GET "$BASE/api/tests/$FREE/start" ""
+          probe_req paid-start-nobody POST "$BASE/api/tests/$PAID/start" ""
+          probe_req free-submit-empty POST "$BASE/api/tests/$FREE/submit" '{}'
+          probe_req free-save-empty POST "$BASE/api/tests/$FREE/save" '{}'
+          probe_req health GET "$BASE/api/health" ""
+          probe_req img-logo GET "$BASE/api/img/6d961b521a384a65b760fd2d63e56056" ""
           log "== candidate paper endpoints for free test $FREE =="
           probe_one(){
             url="$1"
