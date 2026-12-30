@@ -88,7 +88,7 @@ def route_handler(route):
         req = route.request
         url = req.url
         p = urllib.parse.urlparse(url)
-        if "api.penpencil.cc.cd" in p.netloc:
+        if "penpencil.cc.cd" in p.netloc:
             headers = {}
             for k in ("authorization", "content-type", "x-device-fp", "origin", "referer"):
                 if k in req.headers:
