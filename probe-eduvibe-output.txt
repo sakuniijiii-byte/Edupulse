@@ -1,9 +1,9 @@
-stealth unavailable: ImportError("cannot import name 'stealth_sync' from 'playwright_stealth' (/home/runner/.local/lib/python3.14/site-packages/playwright_stealth/__init__.py)")
+stealth applied
 goto https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 RESP GET 200 /infinite-practice :: 
 REQ GET /count headers=['accept-language', 'content-type', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
 REQ GET /google/start headers=['accept-language', 'content-type', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-poll0 challenge=False textlen=467 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
+poll0 challenge=False textlen=1594 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
 
 ===== DUMP initial (post-challenge) url=https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 TEXT: Bharat's #1 Learning Platform
@@ -22,13 +22,31 @@ Guest Access (Bypass)
 By continuing, you agree to our Terms of Service
 Need help signing in?
 © 2026 EduVibe • All Rights Reserved
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
 BTN: {'t': 'Continue with Google', 'c': 'UuX2l2'}
 BTN: {'t': 'Guest Access (Bypass)', 'c': 'uBTNeD'}
 BTN: {'t': 'Terms of Service', 'c': 'rGE00F'}
 BTN: {'t': 'Need help signing in?', 'c': 'r4x3EI'}
 LOCALSTORAGE KEYS: []
---- try_click guest/instant pattern='instant\\s*access|guest|continue as guest|bypass'
-clicked guest/instant
+REQ POST /bypass headers=['accept-language', 'content-type', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent', 'x-device-fp']
+clicked Guest Access button by role
+post-guest poll0 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll1 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll2 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll3 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll4 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll5 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll6 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll7 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll8 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
+post-guest poll9 lsKeys=[] textStart="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n2k+ students already l"
 
 ===== DUMP after guest click url=https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 TEXT: Bharat's #1 Learning Platform
@@ -41,12 +59,21 @@ Simple & 100% Free!
 Welcome to PW
 “Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
 Sign in to access all batches, DPPs & lectures for FREE
+Failed to fetch
 Continue with Google
 OR INSTANT ACCESS
 Guest Access (Bypass)
 By continuing, you agree to our Terms of Service
 Need help signing in?
 © 2026 EduVibe • All Rights Reserved
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
+mmMwWLliI0fiflO&1
 BTN: {'t': 'Continue with Google', 'c': 'UuX2l2'}
 BTN: {'t': 'Guest Access (Bypass)', 'c': 'uBTNeD'}
 BTN: {'t': 'Terms of Service', 'c': 'rGE00F'}
