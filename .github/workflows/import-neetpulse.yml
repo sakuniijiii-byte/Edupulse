@@ -144,6 +144,75 @@ jobs:
             --notes "Temporary transfer asset for run 52827411968. Delete after local import."
           gh release view neetpulse-snapshot-52827411968 --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
 
+  # Temporary read-only diagnostic for source-specific duplicate IDs and
+  # private-bucket image variants. No repository data is changed by this job.
+  diagnose:
+    if: contains(github.event.head_commit.message, '[neetpulse-diagnose]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - name: Probe source variants
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          chapter = json.loads(Path('data/neetpulse/revision-chapter/chapter-0ff9f7d7b34c7bc3.json').read_text())
+          source = next(block['imageUrl'] for material in chapter['materials'] for block in material.get('blocks', [])
+                        if isinstance(block, dict) and str(block.get('imageUrl', '')).startswith('https://lmm-bucket-private'))
+          parsed = urllib.parse.urlsplit(source)
+          uuid = parsed.path.strip('/').split('/')[0]
+          suffix = parsed.path[len('/' + uuid):]
+          public = 'https://lmm-bucket-public.allen-live.in/' + uuid + suffix
+          private = 'https://lmm-bucket-private.allen-live.in/' + uuid + suffix
+          urls = [
+              source, private, public,
+              public.rsplit('.', 1)[0] + '.JPG',
+              'https://www.neetpulse.online/api/revision-media?file=' + uuid + '.webp',
+              'https://www.neetpulse.online/api/revision-media?file=' + uuid,
+          ]
+          for test in ['srg-minor-test-3', 'mazf-2026-hindi--srg-minor-test-3', 'SRG-MINOR-TEST - 3']:
+              for page in ['all', '4']:
+                  urls.append('https://www.neetpulse.online/api/test?' + urllib.parse.urlencode({'batch': 'mazf-2026-hindi', 'test': test, 'page': page}))
+          results = []
+          for url in urls:
+              item = {'url': url}
+              try:
+                  request = urllib.request.Request(url, headers={'User-Agent': 'EduPulse-source-diagnostic/1.0', 'Accept': '*/*'})
+                  with urllib.request.urlopen(request, timeout=35) as response:
+                      body = response.read(2 * 1024 * 1024)
+                      item.update(status=response.status, contentType=response.headers.get('Content-Type', ''), bytes=len(body), finalUrl=response.url)
+                      if 'json' in item['contentType'].lower() or url.startswith('https://www.neetpulse.online/api/test'):
+                          try:
+                              value = json.loads(body)
+                              item['test'] = value.get('test') if isinstance(value, dict) else None
+                              item['questionCount'] = len(value.get('questions', [])) if isinstance(value, dict) else None
+                              item['subjects'] = sorted({str(q.get('subject_name', '')) for q in value.get('questions', []) if isinstance(q, dict)}) if isinstance(value, dict) else []
+                          except Exception as error:
+                              item['parseError'] = str(error)
+              except urllib.error.HTTPError as error:
+                  item.update(status=error.code, error=str(error))
+              except Exception as error:
+                  item.update(error=str(error))
+              results.append(item)
+              print(json.dumps(item, ensure_ascii=False), flush=True)
+          Path('neetpulse-diagnostic.json').write_text(json.dumps(results, indent=2, ensure_ascii=False) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neetpulse-source-diagnostic
+          path: neetpulse-diagnostic.json
+          retention-days: 1
+
   # Approved corpus import: download the published snapshot inside Actions,
   # import it, and push only to the session's current branch.
   import:
