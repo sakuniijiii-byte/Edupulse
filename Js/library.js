@@ -16,7 +16,7 @@
   const LOCAL_ROOT = '/data/neetpulse';
   const LOCAL_FORMAT = 'edupulse-neetpulse-local-v1';
   const localData = { manifest: null, promise: null };
-  const contentAssets = { archives: {}, resolved: {} };
+  const contentAssets = { archives: {}, resolved: {}, urls: {}, preparing: {} };
   const CONTENT_PLACEHOLDER = `${LOCAL_ROOT}/assets/content/unavailable.svg`;
   let serial = 0;
   let initialized = false;
@@ -121,10 +121,20 @@
     return `${LOCAL_ROOT}/${relative}`;
   }
 
+  function localFileUrl(relative) {
+    if (typeof relative !== 'string' || !relative || relative.startsWith('/') || relative.includes('\\')) return '';
+    const parts = relative.split('/');
+    if (parts.some((part) => !part || part === '.' || part === '..')) return '';
+    return `${LOCAL_ROOT}/${relative}`;
+  }
+
   function contentArchiveUrl(kind, batchId) {
     if (!localData.manifest) return '';
-    const route = kind === 'notes' ? '/api/content-notes' : '/api/content-tests';
-    return localRoute(route, kind === 'notes' ? {} : { batch: batchId });
+    const archives = localData.manifest.contentArchives || {};
+    if (kind === 'notes') return localFileUrl(archives.notes) || localRoute('/api/content-notes', {});
+    const parts = archives.testParts?.[batchId];
+    if (Array.isArray(parts)) return parts.map(localFileUrl).filter(Boolean);
+    return localRoute('/api/content-tests', { batch: batchId });
   }
 
   function contentFilename(source) {
@@ -219,28 +229,35 @@
   }
 
   async function prepareContentAssets(key, url, value) {
-    if (!url) return;
+    const urls = (Array.isArray(url) ? url : [url]).filter(Boolean);
+    if (!urls.length) return;
     const needed = collectContentFilenames(value);
     if (!needed.size) return;
-    const archive = await getContentArchive(key, url);
-    if (!archive?.zip) return;
-    if (archive.preparing) return archive.preparing;
-    archive.preparing = (async () => {
-      const missing = [...needed].filter((name) => archive.zip.files.has(name) && !archive.urls.has(name));
+    if (contentAssets.preparing[key]) return contentAssets.preparing[key];
+    contentAssets.preparing[key] = (async () => {
+      const archives = await Promise.all(urls.map((item, index) => getContentArchive(`${key}:${index}`, item)));
+      const available = archives.filter((archive) => archive?.zip);
+      if (!available.length) return;
+      if (!contentAssets.urls[key]) contentAssets.urls[key] = new Map();
+      const pending = [];
+      needed.forEach((name) => {
+        const archive = available.find((item) => item.zip.files.has(name));
+        if (archive && !contentAssets.urls[key].has(name)) pending.push({ name, archive });
+      });
       // Keep decompression work bounded on mobile devices.
-      for (let start = 0; start < missing.length; start += 8) {
-        await Promise.all(missing.slice(start, start + 8).map(async (name) => {
+      for (let start = 0; start < pending.length; start += 8) {
+        await Promise.all(pending.slice(start, start + 8).map(async ({ name, archive }) => {
           const blob = await contentZipBlob(archive.zip, name);
-          if (blob) archive.urls.set(name, blob);
+          if (blob) contentAssets.urls[key].set(name, blob);
         }));
       }
     })();
-    return archive.preparing;
+    return contentAssets.preparing[key];
   }
 
   function zippedContentUrl(source, key) {
     const name = contentFilename(source);
-    return name && key ? contentAssets.resolved[key]?.urls.get(name) || '' : '';
+    return name && key ? contentAssets.urls[key]?.get(name) || '' : '';
   }
 
   async function readLocalManifest() {
@@ -449,6 +466,7 @@
       : [value];
     const sources = [];
     values.forEach((item) => {
+      const before = sources.length;
       const raw = decodeText(item);
       if (typeof DOMParser === 'function') {
         const doc = new DOMParser().parseFromString(raw, 'text/html');
@@ -458,8 +476,8 @@
         let match;
         while ((match = image.exec(raw))) sources.push(match[2]);
       }
-      if (!sources.length && contentFilename(item)) sources.push(String(item).trim());
-      if (!sources.length && /^(?:https?:|\/\/|\/data\/neetpulse\/)/i.test(String(item || '').trim())) sources.push(String(item).trim());
+      if (sources.length === before && contentFilename(item)) sources.push(String(item).trim());
+      if (sources.length === before && /^(?:https?:|\/\/|\/data\/neetpulse\/)/i.test(String(item || '').trim())) sources.push(String(item).trim());
     });
     return [...new Set(sources.map((source) => imageUrlFrom(source, assetKey)).filter(Boolean))];
   }

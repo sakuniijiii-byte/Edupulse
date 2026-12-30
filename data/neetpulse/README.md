@@ -44,3 +44,46 @@ materials, and media from `/data/neetpulse/` directly. It does not call the live
 NEET Pulse proxy for those requests. Without a local manifest, the existing
 same-origin proxy fallback remains available so the current Tests and Notes
 navigation continues to work.
+
+## Offline content and catalog audit
+
+The API question documents are retained unchanged. Each `tests/<batch>.json`
+contains one UI row per addressable `(batch, slug)` in `tests`; the original
+catalog rows, including duplicate slugs, are retained in `sourceRows`.
+`manifest.json` distinguishes:
+
+- `tests`: unique addressable test documents (312 in this snapshot);
+- `testCatalogRows`: source catalog rows (318);
+- `questions`: questions in unique saved documents (51,982);
+- `catalogSavedQuestionEntries`: the legacy count obtained by reading a saved
+  document once for every source row (52,447);
+- `sourceCatalogQuestionCount`: the sum of source `questionCount` fields
+  (52,462). These are different audit measures, not missing-question counts.
+
+Public relative content images are recovered into `assets/content-tests/` and,
+when needed, `assets/content-notes.zip`. The browser reads only the entries it
+needs from these local ZIP files. `content-assets.json` records archive hashes,
+entry counts, and every failed or unsupported download. Missing images use
+`assets/content/unavailable.svg`; expired private-bucket URLs are never used as
+a silent fallback while a local manifest is present.
+
+The CBT reader accepts indexed answers and boolean arrays with exactly one true
+option. This snapshot has 51,709 indexed answers and 171 single-correct boolean
+arrays, giving 51,880 launchable questions. It has 55 genuinely multi-answer
+questions and 47 empty-answer records; those 102 records remain in the source
+JSON and validation report but are skipped with a visible warning instead of
+being guessed. The reader does not silently convert multi-answer questions to
+single-select questions.
+
+Run the offline checks from the repository root:
+
+```sh
+python3 scripts/validate-neetpulse.py --root data/neetpulse --report data/neetpulse/validation.json
+node --check Js/library.js
+npm run build
+```
+
+The validator checks local references, media, answer formats, count audits, and
+(if present) content-archive CRCs and SHA-256 hashes. Source manifest/block
+discrepancies and unavailable images are warnings with details, not reasons to
+invent replacement content.

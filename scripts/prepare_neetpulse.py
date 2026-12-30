@@ -228,10 +228,17 @@ def prepare_snapshot(root: Path) -> dict[str, Any]:
         try:
             report = read_json(report_path)
             if isinstance(report, dict) and isinstance(report.get("archives"), list):
+                archive_paths = [item.get("path") for item in report["archives"] if isinstance(item, dict) and item.get("path")]
+                test_parts: dict[str, list[str]] = {}
+                for item in report["archives"]:
+                    if not isinstance(item, dict) or not item.get("path") or not item.get("batch"):
+                        continue
+                    test_parts.setdefault(str(item["batch"]), []).append(str(item["path"]))
                 manifest["contentArchives"] = {
                     "tests": "assets/content-tests/{batch}.zip",
                     "notes": "assets/content-notes.zip",
-                    "files": [item.get("path") for item in report["archives"] if isinstance(item, dict) and item.get("path")],
+                    "files": archive_paths,
+                    "testParts": test_parts,
                 }
                 manifest.setdefault("routes", {})["/api/content-tests"] = "assets/content-tests/{batch}.zip"
                 manifest["routes"]["/api/content-notes"] = "assets/content-notes.zip"

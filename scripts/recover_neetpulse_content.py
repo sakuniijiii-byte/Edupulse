@@ -35,6 +35,7 @@ MEDIA_RE = re.compile(r"^[a-f0-9-]{36}\.(?:webp|png|jpe?g|gif)$", re.I)
 IMG_RE = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*([\"'])(.*?)\1", re.I | re.S)
 ESCAPED_QUOTE_RE = re.compile(r"\\+(?=[\"'])")
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 80 * 1024 * 1024
 
 
 def decode_text(value: str) -> str:
@@ -236,6 +237,47 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_archive_parts(archive: str, names: set[str], downloaded: dict[str, dict[str, Any]], root: Path, work: Path, batch: str) -> list[dict[str, Any]]:
+    target = root / archive
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = work / (target.name + ".full.zip")
+    with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive_file:
+        for name in sorted(names):
+            result = downloaded.get(name)
+            if result:
+                archive_file.write(result["path"], arcname=name)
+    written = sum(1 for name in names if downloaded.get(name))
+    if temporary.stat().st_size <= MAX_ARCHIVE_BYTES:
+        temporary.replace(target)
+        return [{"path": archive, "batch": batch, "entries": written, "bytes": target.stat().st_size, "sha256": sha256_file(target)}]
+
+    # GitHub rejects individual files around 100 MB. Split by compressed entry
+    # size, leaving headroom for ZIP headers and keeping every part below 80 MiB.
+    with zipfile.ZipFile(temporary) as source:
+        infos = source.infolist()
+        chunks: list[list[zipfile.ZipInfo]] = []
+        current: list[zipfile.ZipInfo] = []
+        current_size = 0
+        for info in infos:
+            estimated = current_size + info.compress_size + 256
+            if current and estimated > MAX_ARCHIVE_BYTES:
+                chunks.append(current)
+                current, current_size = [], 0
+            current.append(info)
+            current_size += info.compress_size + 256
+        if current:
+            chunks.append(current)
+        rows: list[dict[str, Any]] = []
+        for index, chunk in enumerate(chunks, 1):
+            part = target.with_name(f"{target.stem}-{index}.zip")
+            with zipfile.ZipFile(part, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as output:
+                for info in chunk:
+                    output.writestr(info, source.read(info.filename))
+            rows.append({"path": part.relative_to(root).as_posix(), "batch": batch, "entries": len(chunk), "bytes": part.stat().st_size, "sha256": sha256_file(part)})
+    temporary.unlink()
+    return rows
+
+
 def recover(root: Path, work: Path, workers: int) -> dict[str, Any]:
     root = root.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -261,21 +303,11 @@ def recover(root: Path, work: Path, workers: int) -> dict[str, Any]:
 
     archive_rows: list[dict[str, Any]] = []
     for archive in sorted(archives):
-        target = root / archive
-        target.parent.mkdir(parents=True, exist_ok=True)
-        entries = 0
-        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive_file:
-            for name in sorted(archives[archive]):
-                result = downloaded.get(name)
-                if not result:
-                    continue
-                archive_file.write(result["path"], arcname=name)
-                entries += 1
-        archive_rows.append({
-            "path": archive, "entries": entries, "bytes": target.stat().st_size,
-            "sha256": sha256_file(target),
-        })
-        print(f"Archive {archive}: {entries} images, {target.stat().st_size} bytes", flush=True)
+        batch = Path(archive).stem
+        rows = write_archive_parts(archive, archives[archive], downloaded, root, work, batch)
+        archive_rows.extend(rows)
+        for row in rows:
+            print(f"Archive {row['path']}: {row['entries']} images, {row['bytes']} bytes", flush=True)
 
     for item in unsupported:
         failures.append({"filename": item["source"], "error": "unsupported image format", "file": item["file"]})
