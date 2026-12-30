@@ -350,6 +350,51 @@ async function collect() {
   }
   if (!token) log('   (no token — continuing without auth; practice endpoints require one, so capture will fail unless CI provides EDUVIBE_TOKEN)');
 
+  // 1b. Micro-frontend recon: the infinite-practice MFE (separate federated
+  //     bundle) holds the REAL request semantics. Save its chunks for offline
+  //     analysis; also run cheap disambiguation probes (404 cause).
+  try {
+    mkdirSync(path.join(OUT_DIR, 'mfe'), { recursive: true });
+    const mfeEntry = 'https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js';
+    log(`\n== MFE recon: GET ${mfeEntry}`);
+    const mfeE = await timedHttp({ url: mfeEntry, headers: { ...PW_HEADERS } });
+    const mfeDir = path.join(OUT_DIR, 'mfe');
+    if (mfeE.status === 200 && mfeE.body) writeFileSync(path.join(mfeDir, 'remoteEntry.js'), mfeE.body);
+    const chunkUrls = new Set();
+    const scanForChunks = txt => {
+      if (!txt) return;
+      for (const m of txt.matchAll(/"([^"]{0,140}assets\/[^"]{1,120}\.js)"/g)) chunkUrls.add(m[1]);
+      for (const m of txt.matchAll(/"(https:\/\/[a-z0-9.-]+\/[^"]{1,160}\.js)"/gi)) chunkUrls.add(m[1]);
+    };
+    scanForChunks(mfeE.body);
+    for (const u of [...chunkUrls].slice(0, 10)) log(`   chunk ref: ${u}`);
+    // shell practice chunk too
+    const shellChunks = ['https://pw.eduvibe.cc.cd/assets/practice-B8Yy9hwd.js'];
+    const fetchTargets = [...shellChunks, ...[...chunkUrls].map(u => (u.startsWith('http') ? u : `https://infinite-practice.pw.eduvibe.cc.cd/${u.replace(/^\/+/, '')}`))].slice(0, 8);
+    for (const u of fetchTargets) {
+      const e = await timedHttp({ url: u, headers: { ...PW_HEADERS } });
+      const name = u.split('/').pop().replace(/[^A-Za-z0-9._-]/g, '_') || 'chunk.js';
+      if (e.status === 200 && e.body) { writeFileSync(path.join(mfeDir, name), e.body); log(`   saved ${name} (${e.body.length} B)`); }
+      scanForChunks(e.body);
+    }
+    log(`MFE recon done: ${[...chunkUrls].length} chunk refs`);
+  } catch (e) { log(`MFE recon failed: ${e.message}`); }
+
+  // 1c. Disambiguate the cc.cd 404: fake-JWT control + known-good PW batch.
+  {
+    const sub = p => `${API_BASES[0]}${p}`;
+    const probes = [
+      { label: 'garbage JWT control', path: `/v3/batches/${BATCH}/infinitePractice/subjects`, headers: { ...PW_HEADERS, authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6LTJ9.garbagegarbage' } },
+      { label: 'known-good PW batch (11th JEE)', path: '/v3/batches/676e4dee1ec923bc192f38c9/infinitePractice/subjects', headers: { ...PW_HEADERS, ...(token ? { authorization: `Bearer ${token}` } : {}) } },
+      { label: 'EduVibe batch + randomid', path: `/v3/batches/${BATCH}/infinitePractice/subjects`, headers: { ...PW_HEADERS, randomid: 'bypass-capture', ...(token ? { authorization: `Bearer ${token}` } : {}) } },
+    ];
+    for (const p of probes) {
+      log(`\n== PROBE [${p.label}]: GET ${sub(p.path)}`);
+      const e = await timedHttp({ url: sub(p.path), headers: p.headers, gate });
+      log(`   status=${e.status} body=${mask((e.body || '').slice(0, 200))}`);
+    }
+  }
+
   // 2. Subjects: try a matrix of (origin, auth style) and use the first one
   //    that returns 200 with a subjects array for the rest of the walk.
   const subjectPath = `/v3/batches/${BATCH}/infinitePractice/subjects`;
