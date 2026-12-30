@@ -1,0 +1,31 @@
+name: Probe pwsecure worker
+
+on:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/probe-pwsecure.yml
+      - scripts/ev-worker-test.py
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test pwsecure worker with downloader headers
+        run: |
+          python3 scripts/ev-worker-test.py > /tmp/probe-out.txt 2>&1 || true
+          cat /tmp/probe-out.txt
+      - name: Commit output
+        if: always()
+        run: |
+          cp /tmp/probe-out.txt probe-worker-output.txt || echo "no output" > probe-worker-output.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-worker-output.txt
+          git commit -m "pwsecure worker probe output [bot]" || echo "nothing to commit"
+          git push
