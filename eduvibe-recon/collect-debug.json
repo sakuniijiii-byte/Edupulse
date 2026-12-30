@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T19:55:27.731Z",
+ "at": "2026-12-30T19:57:40.576Z",
  "calls": [
   {
    "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -11,11 +11,88 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "x-request-signature": "1f2e61ab4e527d509e6d4c32059bfcdee63e2b24f300cade3ca738b858b3e355",
-    "x-request-timestamp": "1798660520139",
-    "x-puzzle-nonce": "10"
+    "x-request-signature": "d4fbf0581065907d3a983fa5207056bef505dc82f5210f3720daa3f2b68a405d",
+    "x-request-timestamp": "1798660652261",
+    "x-puzzle-nonce": "17"
    },
    "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  },
+  {
+   "url": "https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry.js",
+   "method": "GET",
+   "status": 200,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300"
+   },
+   "bodyHead": "(()=>{var __webpack_modules__={9293(e,t,r){\"use strict\";var o=r(7032),n=r.n(o);function i(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,o=Array(t);r<t;r++)o[r]=e[r];return o}function a(e,t){return function(e){if(Array.isArray(e))return e}(e)||function(e,t){var r,o,n=null==e?null:\"u\">typeof Symbol&&e[Symbol.iterator]||e[\"@@iterator\"];if(null!=n){var i=[],a=!0,s=!1;try{for(n=n.call(e);!(a=(r="
+  },
+  {
+   "url": "https://pw.eduvibe.cc.cd/assets/practice-B8Yy9hwd.js",
+   "method": "GET",
+   "status": 200,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300"
+   },
+   "bodyHead": "\n<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n  <meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"age"
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "authorization": "Bearer eyJhbGciOi…arbage",
+    "x-request-signature": "9272b18045914a30d8a6878698060cf0c0304b75fc5ba63f0e4f19e7bcd9a133",
+    "x-request-timestamp": "1798660654655",
+    "x-puzzle-nonce": "23"
+   },
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication failed. Invalid or expired token.\",\"code\":\"INVALID_TOKEN\"}"
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/676e4dee1ec923bc192f38c9/infinitePractice/subjects",
+   "method": "GET",
+   "status": 404,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "authorization": "Bearer eyJhbGciOi…44kp6w",
+    "x-request-signature": "796c1f33da24da1ff76c92c7103f69236484029784bd41ca66e8d1868e79cf38",
+    "x-request-timestamp": "1798660654963",
+    "x-puzzle-nonce": "10"
+   },
+   "bodyHead": "{\"success\":false,\"message\":\"Not Found\"}"
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 404,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "authorization": "Bearer eyJhbGciOi…44kp6w",
+    "x-request-signature": "a2ac60e0db89e245d682e57aebeeaebb85fe62297e1b9704c154fce1c715ec19",
+    "x-request-timestamp": "1798660655299",
+    "x-puzzle-nonce": "13"
+   },
+   "bodyHead": "{\"success\":false,\"message\":\"Not Found\"}"
   },
   {
    "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -28,9 +105,9 @@
     "client-type": "WEB",
     "client-version": "300",
     "authorization": "eyJhbGciOi…44kp6w",
-    "x-request-signature": "a7847e567a9275ecfb0bc1ccda639379331c24af2758c3fafb9a2d2cfeff7ba9",
-    "x-request-timestamp": "1798660521583",
-    "x-puzzle-nonce": "5"
+    "x-request-signature": "690338a38950b43c4b834cb1d3358fdbd177cd8e5560e3066d3161b600511c64",
+    "x-request-timestamp": "1798660656105",
+    "x-puzzle-nonce": "0"
    },
    "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
   },
@@ -45,9 +122,9 @@
     "client-type": "WEB",
     "client-version": "300",
     "authorization": "Bearer eyJhbGciOi…44kp6w",
-    "x-request-signature": "f570d9b5b25e9ccd5bbda7125e499e95e8e83a3f0aeeba57f3af7fb688b08a02",
-    "x-request-timestamp": "1798660522279",
-    "x-puzzle-nonce": "38"
+    "x-request-signature": "fabab0d0983537f3aef40abae39dcabb0c0830480e01370171ddf1eeebc0fbe3",
+    "x-request-timestamp": "1798660656850",
+    "x-puzzle-nonce": "51"
    },
    "bodyHead": "{\"success\":false,\"message\":\"Not Found\"}"
   },
@@ -61,11 +138,11 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "x-request-signature": "6c16b4530fff004d12e83259ac1424616c19aab4d1fcbf37660e37997f67fc5f",
-    "x-request-timestamp": "1798660523045",
-    "x-puzzle-nonce": "6"
+    "x-request-signature": "206b36ece2c73ed5cbea9f50532e7088bc1f6ade371d1072a211d60410af3b6a",
+    "x-request-timestamp": "1798660657560",
+    "x-puzzle-nonce": "10"
    },
-   "bodyHead": "{\"message\":\"Unauthorised Access\",\"code\":401,\"success\":false,\"error\":{\"message\":\"Unauthorised Access\",\"code\":\"AUTH_1003\",\"status\":401}}"
+   "bodyHead": "{\"error\":{\"status\":401,\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\"},\"success\":false,\"code\":401,\"message\":\"Unauthorised Access\"}"
   },
   {
    "url": "https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -78,11 +155,11 @@
     "client-type": "WEB",
     "client-version": "300",
     "authorization": "eyJhbGciOi…44kp6w",
-    "x-request-signature": "84de0e604956eddcc3039e19259403818d295a36f9ae5e0758effd60bf4babb1",
-    "x-request-timestamp": "1798660524747",
-    "x-puzzle-nonce": "0"
+    "x-request-signature": "670976e21ca948c09ee107738d1460df2ec623576162b4cdd0582ace99ee60c5",
+    "x-request-timestamp": "1798660658711",
+    "x-puzzle-nonce": "3"
    },
-   "bodyHead": "{\"message\":\"Unauthorised Access\",\"code\":401,\"success\":false,\"error\":{\"status\":401,\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\"}}"
+   "bodyHead": "{\"success\":false,\"message\":\"Unauthorised Access\",\"code\":401,\"error\":{\"status\":401,\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\"}}"
   },
   {
    "url": "https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -94,11 +171,11 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "x-request-signature": "db5e39646cd85816b37679a89e8f80ff36f1ca0c1fab7bb326bdb1cb7da43243",
-    "x-request-timestamp": "1798660525956",
-    "x-puzzle-nonce": "24"
+    "x-request-signature": "d43ba014a9fb56935c1a9e11d12ab254b07c454d65f25803cbff5c82a87ced32",
+    "x-request-timestamp": "1798660659443",
+    "x-puzzle-nonce": "30"
    },
-   "bodyHead": "{\"success\":false,\"code\":401,\"error\":{\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\",\"status\":401},\"message\":\"Unauthorised Access\"}"
+   "bodyHead": "{\"code\":401,\"error\":{\"status\":401,\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\"},\"success\":false,\"message\":\"Unauthorised Access\"}"
   },
   {
    "url": "https://pwsecure.gourav23032009.workers.dev/api/pw/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
@@ -110,9 +187,9 @@
     "client-id": "5eb393ee95fab7468a79d189",
     "client-type": "WEB",
     "client-version": "300",
-    "x-request-signature": "cd664359a5befd13f47873bdde8bede1716953a6748e5680df2574d581a6c155",
-    "x-request-timestamp": "1798660527135",
-    "x-puzzle-nonce": "7"
+    "x-request-signature": "f71e356cbc1ab3ae2a985c7b73d3fdc2b925d2051678b78359ab79596e1e0af6",
+    "x-request-timestamp": "1798660660090",
+    "x-puzzle-nonce": "3"
    },
    "bodyHead": "{\"error\":\"Forbidden\"}"
   }
