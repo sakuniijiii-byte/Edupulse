@@ -58,15 +58,28 @@ jobs:
             curl -sS -m 20 -D - -o /dev/null https://auth.penpencil.cc.cd/ 2>&1 | head -30
           } > pw-capture-out/curl-diag.txt 2>&1 || true
           cat pw-capture-out/curl-diag.txt
+      - name: Probe the practice API host WITHOUT a session (diagnostic)
+        if: always()
+        run: |
+          mkdir -p pw-capture-out
+          {
+            echo "== api.penpencil.cc.cd/infinite-practice/subjects (no session, no cookies) =="
+            curl -sS -m 25 -D - "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7" 2>&1 | head -40
+            echo
+            echo "== api.penpencil.cc.cd/infinite-practice/chapters (no session, no cookies) =="
+            curl -sS -m 25 -D - "https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId=734chcfe1nhx5ay0lh0n5d4qj" 2>&1 | head -40
+          } > pw-capture-out/api-probe.txt 2>&1 || true
+          cat pw-capture-out/api-probe.txt
       - name: Publish summary to the branch (this sandbox cannot read Actions logs/artifacts)
         if: always()
         run: |
           if [ ! -f pw-capture-out/summary.json ]; then echo 'No summary produced.'; exit 0; fi
           cp pw-capture-out/summary.json pw-practice-capture-summary.json
           [ -f pw-capture-out/curl-diag.txt ] && cp pw-capture-out/curl-diag.txt pw-practice-capture-curl-diag.txt
+          [ -f pw-capture-out/api-probe.txt ] && cp pw-capture-out/api-probe.txt pw-practice-api-probe.txt
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
-          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt
+          git add pw-practice-capture-summary.json pw-practice-capture-curl-diag.txt pw-practice-api-probe.txt
           if git diff --cached --quiet; then echo 'No summary changes to commit.'; exit 0; fi
           git commit -m 'PW EduVibe practice capture summary [skip ci]'
           git push origin HEAD:${{ github.ref_name }}
