@@ -14598,6 +14598,7 @@ html.dark .ep-ncert-btn{color:#6ee7b7}
 <style id="ep-books-css">
 #ep-books{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(8,12,20,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
 #ep-books.on{display:block}
+#ep-books [hidden]{display:none!important}
 #ep-books .epb-shell{position:absolute;inset:10px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#0b1120;color:#e2e8f0;border:1px solid rgba(148,163,184,.28);box-shadow:0 24px 80px rgba(0,0,0,.55)}
 #ep-books *{box-sizing:border-box}
 #ep-books .epb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.22);background:rgba(15,23,42,.85);flex-wrap:wrap}
@@ -15297,7 +15298,7 @@ function renderGrid(){
   setStatus('');
   grid.innerHTML=list.map(function(b){
     var meta=[b.subject,b.chapterCount?(b.chapterCount+' chapters'):'',b.totalPages?(b.totalPages.toLocaleString('en-IN')+' pages'):''].filter(Boolean).join(' · ');
-    return '<article class="epb-card" data-book="'+esc(b.id)+'" tabindex="0" role="button" aria-label="Open '+esc(b.title)+'">'+coverHTML(b)+'<div class="epb-card-body"><h3>'+esc(b.title)+'</h3><p class="epb-meta">'+esc(meta)+'</p><p class="epb-badges">'+badgesHTML(b)+'</p></div></article>';
+    return '<article class="epb-card" data-book="'+esc(b.id)+'" tabindex="0" role="button" aria-label="Open '+esc(b.title)+'" onclick="window.epOpenBookById&&window.epOpenBookById(this.getAttribute(\'data-book\'))">'+coverHTML(b)+'<div class="epb-card-body"><h3>'+esc(b.title)+'</h3><p class="epb-meta">'+esc(meta)+'</p><p class="epb-badges">'+badgesHTML(b)+'</p></div></article>';
   }).join('');
 }
 function chipRow(elId,kind,options){
@@ -15384,6 +15385,7 @@ function epCloseBooks(){
 }
 window.epOpenBooks=epOpenBooks;
 window.epCloseBooks=epCloseBooks;
+window.epOpenBookById=openBook;
 function bindBooks(){
   var box=$('ep-books');if(!box||box.dataset.bound)return;box.dataset.bound='1';
   $('epb-close').onclick=epCloseBooks;
