@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         EduPulse PW Practice UI Drive
 // @namespace    edupulse
-// @version      1.0
-// @description  Drives the pw.eduvibe.cc.cd infinite-practice UI (the app signs its own requests) and records the app's own responses: guest access -> subject -> chapter -> answer questions -> next chapter. Auto-downloads the capture.
+// @version      2.0
+// @description  Drives the pw.eduvibe.cc.cd infinite-practice UI (the app signs its own requests): guest access -> subject -> every chapter -> run tests, answering every question -> record the app's own responses. Auto-downloads the capture.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-start
 // @grant        none
@@ -70,16 +70,14 @@
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const txt = el => (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
   const all = () => Array.from(document.querySelectorAll('button, a, [role="button"], li, [tabindex]')).filter(e => visible(e) && txt(e));
-  function findByText(re, exact = false) {
-    return all().find(e => {
-      const t = txt(e);
-      return exact ? re.test(t) && t.length < 80 : re.test(t) && t.length < 120;
-    });
+  const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const bodyText = () => (document.body ? document.body.innerText || '' : '');
+  function findByText(re, maxLen = 120) {
+    return all().find(e => re.test(txt(e)) && txt(e).length <= maxLen);
   }
   function dumpDom() {
-    const items = all().slice(0, 400).map(e => ({ tag: e.tagName, text: txt(e).slice(0, 90) }));
-    const bodyText = (document.body ? document.body.innerText : '').slice(0, 4000);
-    const blob = new Blob([JSON.stringify({ at: new Date().toISOString(), url: location.href, items, bodyText }, null, 1)], { type: 'application/json' });
+    const items = all().slice(0, 500).map(e => ({ tag: e.tagName, text: txt(e).slice(0, 90) }));
+    const blob = new Blob([JSON.stringify({ at: new Date().toISOString(), url: location.href, items, bodyText: bodyText().slice(0, 4000) }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'pw-practice-dom-dump.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -88,62 +86,94 @@
   window.__pwDriveDump = dumpDom;
 
   // ---- UI driver ----
-  window.__pwDriveUI = async ({ subject = 'Botany', chapters = 3, maxQuestionsPerTest = 10 } = {}) => {
+  const log = (...a) => console.log('[pw-drive]', ...a);
+
+  // answer every question in the current test: pick an option, then submit/next
+  async function answerTest(maxQuestions = 60) {
+    let answered = 0;
+    for (let q = 0; q < maxQuestions; q++) {
+      const btns = all();
+      const next = btns.find(e => /^(submit|next|save|check|skip|continue|done)/i.test(txt(e)));
+      if (!next) {
+        if (/result|score|congrat|completed|finished|back to|practice again/i.test(bodyText())) { log('test finished after', answered, 'questions'); break; }
+        await sleep(1200);
+        const retry = all().find(e => /^(submit|next|save|check|skip|continue|done)/i.test(txt(e)));
+        if (!retry) { log('no next button — dumping DOM'); dumpDom(); break; }
+      }
+      const btn = all().find(e => /^(submit|next|save|check|skip|continue|done)/i.test(txt(e)));
+      const opts = all().filter(e => e !== btn && !/submit|next|save|check|skip|continue|done|back|home|logout|menu/i.test(txt(e)) && txt(e).length < 200);
+      if (opts.length) { opts[0].click(); await sleep(350); }
+      btn.click();
+      answered++;
+      await sleep(1400);
+      if (/result|score|congrat|completed|finished|back to|practice again/i.test(bodyText())) { log('test finished after', answered, 'questions'); break; }
+    }
+    return answered;
+  }
+
+  async function backToChapters() {
+    const back = all().find(e => /^(back|chapters|all chapters|←|home)/i.test(txt(e)));
+    if (back) { back.click(); await sleep(1800); return true; }
+    return false;
+  }
+
+  window.__pwDriveUI = async ({ subject = 'Botany', chapters = 'all', testsPerChapter = 5, maxQuestionsPerTest = 60 } = {}) => {
     if (window.__pwDriving) { alert('Already driving.'); return; }
     window.__pwDriving = true;
-    const log = (...a) => console.log('[pw-drive]', ...a);
     try {
       for (let i = 0; i < 20; i++) { await sleep(1000); if (document.body && document.body.innerText.trim().length > 50) break; }
-      const gate = /guest access|please enter your mobile number|welcome to pw/i.test(document.body.innerText || '');
-      if (gate) {
+      if (/guest access|please enter your mobile number|welcome to pw/i.test(bodyText())) {
         const g = all().find(e => /guest access/i.test(txt(e)));
         if (g) { log('clicking guest access'); g.click(); }
-        for (let i = 0; i < 30; i++) { await sleep(1000); if (!/please enter your mobile number|sign in to access all batches/i.test(document.body.innerText || '')) break; }
+        for (let i = 0; i < 30; i++) { await sleep(1000); if (!/please enter your mobile number|sign in to access all batches/i.test(bodyText())) break; }
       }
-      await sleep(3000);
-      const subj = all().find(e => new RegExp(subject, 'i').test(txt(e)) && txt(e).length < 40);
+      await sleep(2500);
+      const subj = all().find(e => new RegExp('^' + esc(subject) + '$', 'i').test(txt(e)));
       if (!subj) { log('subject not found; dumping DOM'); dumpDom(); return; }
       log('clicking subject:', subject);
       subj.click();
       await sleep(3000);
-      // chapter list: pick the first N clickable items that look like chapters (not subject/back/nav)
-      let picked = 0;
-      for (let attempt = 0; attempt < 200 && picked < chapters; attempt++) {
-        const cands = all().filter(e => {
-          const t = txt(e);
-          return t.length > 3 && t.length < 80 && !/back|home|subject|botany|chemistry|zoology|physics|start|login|sign in/i.test(t);
-        });
-        const ch = cands.find(e => !e.__epPicked);
-        if (!ch) { await sleep(1000); continue; }
-        ch.__epPicked = true;
-        log('clicking chapter:', txt(ch).slice(0, 60));
-        ch.click();
-        await sleep(3000);
-        // answer up to maxQuestionsPerTest questions: click first option, then submit/next
-        for (let q = 0; q < maxQuestionsPerTest; q++) {
-          const btns = all();
-          const next = btns.find(e => /^(submit|next|save|check|skip)/i.test(txt(e)));
-          const opts = btns.filter(e => /^(a|b|c|d|1|2|3|4)[\.\)]?/i.test(txt(e)) || txt(e).length > 10);
-          if (!next) { log('no submit/next button found; dumping DOM'); dumpDom(); break; }
-          const opt = opts.find(e => e !== next && !/submit|next|save|check|skip|back/i.test(txt(e)));
-          if (opt) { opt.click(); await sleep(400); }
-          next.click();
-          await sleep(1500);
-          const t = document.body.innerText || '';
-          if (/result|score|completed|finished|back to/i.test(t)) { log('test finished'); break; }
+
+      // collect chapter-like items
+      const chapterEls = all().filter(e => {
+        const t = txt(e);
+        return t.length > 3 && t.length < 80 && !/back|home|subject|botany|chemistry|zoology|physics|start|login|sign in|guest|menu|logout/i.test(t);
+      });
+      const seen = new Set();
+      const chapterList = [];
+      for (const e of chapterEls) { const t = txt(e); if (!seen.has(t)) { seen.add(t); chapterList.push(t); } }
+      const todo = chapters === 'all' ? chapterList : chapterList.slice(0, Number(chapters) || 0);
+      log('chapters found:', chapterList.length, '| driving:', todo.length, '×', testsPerChapter, 'tests');
+      window.__pwDriveProgress = { total: todo.length, done: 0, tests: 0, questions: 0 };
+
+      for (const chText of todo) {
+        for (let t = 0; t < testsPerChapter; t++) {
+          const ch = findByText(new RegExp('^' + esc(chText) + '$', 'i'), 80) || findByText(new RegExp(esc(chText), 'i'), 80);
+          if (!ch) { log('chapter not found:', chText); break; }
+          ch.click();
+          await sleep(2800);
+          const n = await answerTest(maxQuestionsPerTest);
+          window.__pwDriveProgress.tests++; window.__pwDriveProgress.questions += n;
+          log('chapter', chText.slice(0, 30), 'test', t + 1, '→', n, 'questions');
+          await backToChapters();
+          await sleep(1200);
         }
-        picked++;
-        await sleep(1500);
+        window.__pwDriveProgress.done++;
+        if (window.__pwDriveProgress.done % 2 === 0) window.__pwDriveSave();
       }
-      log('done: chapters driven =', picked, '| recorded calls =', R.calls.length);
+      log('done:', window.__pwDriveProgress, '| recorded calls =', R.calls.length);
       window.__pwDriveSave();
     } catch (e) { log('error:', e && e.message); }
     window.__pwDriving = false;
   };
 
-  // auto start with &epuidrive=1
   if (new URLSearchParams(location.search).get('epuidrive')) {
-    setTimeout(() => window.__pwDriveUI({ subject: new URLSearchParams(location.search).get('epsubj') || 'Botany', chapters: Number(new URLSearchParams(location.search).get('epch')) || 3 }), 1500);
+    const q = new URLSearchParams(location.search);
+    setTimeout(() => window.__pwDriveUI({
+      subject: q.get('epsubj') || 'Botany',
+      chapters: q.get('epch') || 'all',
+      testsPerChapter: Number(q.get('eptests')) || 5,
+    }), 1500);
   }
 
   // floating buttons
@@ -158,9 +188,10 @@
     const save = btn('⬇ Save capture', '#b45309');
     drive.onclick = async () => {
       const s = prompt('Subject (Botany default):', 'Botany'); if (s === null) return;
-      const n = prompt('Chapters to drive (default 3):', '3'); if (n === null) return;
+      const c = prompt('Chapters (number or "all", default all):', 'all'); if (c === null) return;
+      const t = prompt('Tests per chapter (default 5):', '5'); if (t === null) return;
       drive.textContent = 'Driving…';
-      await window.__pwDriveUI({ subject: s || 'Botany', chapters: Number(n) || 3 });
+      await window.__pwDriveUI({ subject: s || 'Botany', chapters: c === 'all' ? 'all' : Number(c), testsPerChapter: Number(t) || 5 });
       drive.textContent = '▶ Drive UI';
     };
     dump.onclick = () => window.__pwDriveDump();
@@ -169,5 +200,5 @@
     (document.body || document.documentElement).appendChild(bar);
   };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-  console.log('[pw-drive] UI driver ON. Tap ▶ Drive UI (or open the practice URL with &epuidrive=1). It clicks the site\'s guest button, picks a subject/chapter, answers questions via the app\'s own UI (which signs its own requests), and records the app\'s responses.');
+  console.log('[pw-drive] v2.0 UI driver ON. Tap ▶ Drive UI (subject, chapters = number or "all", tests per chapter) or open the practice URL with &epuidrive=1&epsubj=Botany&epch=all&eptests=5. It clicks the site\'s guest button, walks every chapter, runs tests and answers every question through the app\'s own UI (which signs its own requests), recording the app\'s responses.');
 })();
