@@ -1,48 +1,43 @@
-=== A: save batch details from .co (metadata) ===
-batch details -> 200 len=36406
-  name: Yakeen NEET 2.0 2026 code: YAK255231814
-=== B: bypass guesses on api.penpencil.co ===
-POST /bypass -> 403 :: keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom'] body='{"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduv'
-POST /v3/bypass -> 404 :: keys=['code', 'success', 'message', 'error'] body='{"code":404,"success":false,"message":"Not Found","error":{"message":"Not Found","status":404}}'
-POST /auth/bypass -> 403 :: keys=['statusCode', '_metadata', 'errors', 'message', 'success', 'error', 'errorFrom'] body='{"statusCode":null,"_metadata":null,"errors":null,"message":"Not allowed by CORS: https://pw.eduvibe.cc.cd","success":false,"error":{"message":"Not allowed by CORS: https://pw.eduv'
-POST /v3/oauth/bypass -> 404 :: keys=['message', 'success', 'code', 'error'] body='{"message":"Not Found","success":false,"code":404,"error":{"message":"Not Found","status":404}}'
-=== C: proxy scan against AUTH host /count ===
-list monosans -> 200 lines=1389
-list proxifly -> 200 lines=5698
-list speedx -> 200 lines=2244
-unique proxies: 7420
-testing 700 proxies against auth/count ...
-WINNER(auth) http://103.60.136.41:8080 -> 200 :: JSON-OTHER 6.0s
-WINNER(auth) http://103.153.250.1:83 -> 200 :: JSON-OTHER 6.0s
-WINNER(auth) http://157.20.229.225:8080 -> 200 :: JSON-OTHER 3.1s
-auth proxy counts: {'OTHER': 612, 'CFBLOCK': 84, 'JSON-OTHER': 3, 'ERR': 1}
-winners: ['http://157.20.229.225:8080', 'http://103.153.250.1:83', 'http://103.60.136.41:8080']
-=== D: bypass attempts via winning proxies ===
-proxy http://157.20.229.225:8080 (3.1s)
-  bypass -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
-  token field /Auth Token len=375
-  token field /Auth Refresh Token len=64
-  TOKEN OK via proxy http://157.20.229.225:8080
-CHAIN via proxy http://157.20.229.225:8080
-  subjects(.cc.cd) -> 403 :: keys=['error']
-  subjects(.co pw) -> 403 :: nonjson len=919 head='<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META'
-   body: {"error":"Request signature missing or invalid."}
-   body2: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size="1px"> Request blocked. We can't connect to the server for t
-proxy http://103.153.250.1:83 (6.0s)
-  bypass -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
-proxy http://103.60.136.41:8080 (6.0s)
-  bypass -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
-  token field /Auth Token len=375
-  token field /Auth Refresh Token len=64
-  TOKEN OK via proxy http://103.60.136.41:8080
-CHAIN via proxy http://103.60.136.41:8080
-  subjects(.cc.cd) -> -1 :: nonjson len=35 head="URLError(TimeoutError('timed out'))"
-  subjects(.co pw) -> 403 :: nonjson len=919 head='<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n<HTML><HEAD><META'
+=== A: known-good proxies first ===
+  bypass via http://157.20.229.225:8080 -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
+  token len=375
+  jwt segments=3 segLens=[36, 294, 43]
+  jwt header: {'alg': 'HS256', 'typ': 'JWT'}
+  jwt payload: {'iat': 1798638690, 'exp': 1798663890, 'id': -1} allKeys: ['id', 'name', 'email', 'tv', 'jti', 'ctx', 'iat', 'exp']
+--- token tests (bypass via http://157.20.229.225:8080) ---
+T1 co-direct pwlive fp -> 401 :: keys=['error', 'code', 'success', 'message']
+  body: {"error":{"status":401,"message":"Unauthorised Access","code":"AUTH_1003"},"code":401,"success":false,"message":"Unauthorised Access"}
+T2 co-direct pwlive nofp -> 401 :: keys=['code', 'message', 'error', 'success']
+  body: {"code":401,"message":"Unauthorised Access","error":{"status":401,"message":"Unauthorised Access","code":"AUTH_1003"},"success":false}
+T4 cccd-direct fp -> 403 :: keys=['error']
+  body: {"error":"Request signature missing or invalid."}
+T3 cccd-proxy cookie -> 403 :: keys=['error']
+  body: {"error":"Request signature missing or invalid."}
+T5 cccd-proxy nocookie -> 403 :: keys=['error']
+  body: {"error":"Request signature missing or invalid."}
+  bypass via http://103.60.136.41:8080 -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
    body: URLError(TimeoutError('timed out'))
-   body2: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size="1px"> Request blocked. We can't connect to the server for t
-=== E: s2nli infinite-practice.vercel.app recon ===
-/practice.js -> 402 len=78
-/app.js -> 402 len=78
-/data.json -> 402 len=78
-/batches.json -> 402 len=78
+  bypass via http://103.153.250.1:83 -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
+   body: URLError(TimeoutError('timed out'))
+=== B: fresh proxy scan (auth/count), then bypass ===
+unique proxies: 7335
+WINNER(auth) http://103.255.146.238:8080 -> 200 :: JSON-OTHER 4.0s
+WINNER(auth) http://103.103.8.222:8080 -> 200 :: JSON-OTHER 6.1s
+counts: {'OTHER': 615, 'CFBLOCK': 83, 'JSON-OTHER': 2} winners: ['http://103.255.146.238:8080', 'http://103.103.8.222:8080']
+  bypass via http://103.255.146.238:8080 -> 200 :: JSON-OTHER keys=['success', 'message', 'Auth Token', 'Auth Refresh Token', 'user']
+  token len=375
+  jwt segments=3 segLens=[36, 294, 43]
+  jwt header: {'alg': 'HS256', 'typ': 'JWT'}
+  jwt payload: {'iat': 1798639061, 'exp': 1798664261, 'id': -1} allKeys: ['id', 'name', 'email', 'tv', 'jti', 'ctx', 'iat', 'exp']
+--- token tests (bypass via http://103.255.146.238:8080) ---
+T1 co-direct pwlive fp -> 401 :: keys=['success', 'code', 'message', 'error']
+  body: {"success":false,"code":401,"message":"Unauthorised Access","error":{"code":"AUTH_1003","status":401,"message":"Unauthorised Access"}}
+T2 co-direct pwlive nofp -> 401 :: keys=['success', 'code', 'message', 'error']
+  body: {"success":false,"code":401,"message":"Unauthorised Access","error":{"status":401,"message":"Unauthorised Access","code":"AUTH_1003"}}
+T4 cccd-direct fp -> 403 :: keys=['error']
+  body: {"error":"Request signature missing or invalid."}
+T3 cccd-proxy cookie -> -1 :: nonjson len=35 head="URLError(TimeoutError('timed out'))"
+T5 cccd-proxy nocookie -> -1 :: nonjson len=35 head="URLError(TimeoutError('timed out'))"
+  bypass via http://103.103.8.222:8080 -> -1 :: OTHER nonjson len=35 head="URLError(TimeoutError('timed out'))"
+   body: URLError(TimeoutError('timed out'))
 DONE
