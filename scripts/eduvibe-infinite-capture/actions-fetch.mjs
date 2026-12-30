@@ -124,16 +124,16 @@ async function curlOnce(url, { method = 'GET', headers = {}, body = null, timeou
   return { ...res, ms: Date.now() - started };
 }
 
-async function http(url, { method = 'GET', headers = {}, body = null, gate = null, timeoutMs = 30000 } = {}) {
+async function http(url, { method = 'GET', headers = {}, body = null, gate = null, timeoutMs = 30000, extraArgs = [] } = {}) {
   const finalHeaders = { ...(headers || {}) };
   if (body != null && typeof body !== 'string') body = JSON.stringify(body);
   if (gate) Object.assign(finalHeaders, await gate(method, url, body));
   const started = Date.now();
-  let r = await curlOnce(url, { method, headers: finalHeaders, body, timeoutMs });
+  let r = await curlOnce(url, { method, headers: finalHeaders, body, timeoutMs, extraArgs });
   // one manual redirect hop (CF "challenges" sometimes redirect; also APIs)
   if (!r.error && r.status >= 300 && r.status < 400 && r.headers.location) {
     const next = new URL(r.headers.location, url).href;
-    r = await curlOnce(next, { method: 'GET', headers: finalHeaders, timeoutMs });
+    r = await curlOnce(next, { method: 'GET', headers: finalHeaders, timeoutMs, extraArgs });
     r.redirectedTo = next;
   }
   const entry = {
@@ -303,17 +303,45 @@ async function collect() {
     log(`   status=${e.status} body=${mask((e.body || '').slice(0, 200))}`);
   }
 
-  // 1. Bypass auth → token.
-  let token = null;
-  for (const base of AUTH_BASES) {
-    log(`\n== POST ${base}/bypass`);
-    const e = await timedHttp({ url: `${base}/bypass`, method: 'POST', headers: { 'content-type': 'application/json', ...PW_HEADERS }, body: JSON.stringify({}), gate });
-    log(`   status=${e.status} cfMitigated=${e.cfMitigated} body=${mask((e.body || '').slice(0, 160))}`);
-    let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
-    const t = j && (j.token || j?.data?.token || j?.access_token || j?.data?.access_token || j?.authToken || j?.data?.authToken);
-    if (e.status === 200 && t) { token = String(t); log('   bypass token acquired (masked):', mask(token).slice(0, 40) + '…'); break; }
+  // 1. Token. Sources, in order:
+  //    a) EDUVIBE_TOKEN env (workflow secret) — the user's own EduVibe session
+  //       JWT; used directly as the bearer token.
+  //    b) auth /bypass endpoints — Cloudflare challenges datacenter IPs, so we
+  //       probe every plausible host + transport and take the first token.
+  const BROWSERISH = {
+    'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'accept-language': 'en-US,en;q=0.9',
+    'origin': SITE,
+    'referer': `${SITE}/`,
+    'sec-ch-ua': '"Chromium";v="131", "Not_A Brand";v="24"',
+    'sec-ch-ua-mobile': '?0',
+    'sec-ch-ua-platform': '"Windows"',
+    'sec-fetch-dest': 'empty',
+    'sec-fetch-mode': 'cors',
+    'sec-fetch-site': 'same-site',
+  };
+  const pickToken = j => j && (j.token || j?.data?.token || j?.access_token || j?.data?.access_token || j?.authToken || j?.data?.authToken);
+  let token = String(process.env.EDUVIBE_TOKEN || '').trim() || null;
+  if (token) log('Using EDUVIBE_TOKEN from environment (masked):', mask(token).slice(0, 24) + '…');
+  if (!token) {
+    const bypassTargets = [
+      { label: 'auth.cc.cd h2 + browser headers', url: `${AUTH_BASES[0]}/bypass`, extra: [], headers: BROWSERISH },
+      { label: 'auth.cc.cd http1.1 + browser headers', url: `${AUTH_BASES[0]}/bypass`, extra: ['--http1.1'], headers: BROWSERISH },
+      { label: 'api.cc.cd/bypass', url: `${API_BASES[0]}/bypass`, extra: [], headers: {} },
+      { label: 'auth.us.ci/bypass', url: 'https://auth.penpencil.us.ci/bypass', extra: [], headers: BROWSERISH },
+      { label: 'api.us.ci/bypass', url: 'https://api.penpencil.us.ci/bypass', extra: [], headers: {} },
+    ];
+    for (const t of bypassTargets) {
+      log(`\n== POST ${t.label}: ${t.url}`);
+      const e = await timedHttp({ url: t.url, method: 'POST', headers: { 'content-type': 'application/json', ...PW_HEADERS, ...t.headers }, body: JSON.stringify({}), gate, extraArgs: t.extra });
+      log(`   status=${e.status} cfMitigated=${e.cfMitigated} body=${mask((e.body || '').slice(0, 140))}`);
+      let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
+      const tok = pickToken(j);
+      if (e.status === 200 && tok) { token = String(tok); log('   bypass token acquired (masked):', mask(token).slice(0, 40) + '…'); break; }
+      await sleepLog(400);
+    }
   }
-  if (!token) log('   (no bypass token — continuing without auth; gate may still allow practice)');
+  if (!token) log('   (no token — continuing without auth; practice endpoints require one, so capture will fail unless CI provides EDUVIBE_TOKEN)');
 
   // 2. Subjects.
   const authHeaders = { ...PW_HEADERS, ...(token ? { authorization: `Bearer ${token}` } : {}) };

@@ -125,6 +125,10 @@ jobs:
           CAP_CHAPTER_INDEX: ${{ inputs.chapterIndex }}
           CAP_CHAPTER_NAME: ${{ inputs.chapterName }}
           CAP_SETS: ${{ inputs.sets }}
+          # Optional: the user's own EduVibe session JWT (repo secret). When
+          # set, collect() uses it as the bearer token and skips the CF-protected
+          # /bypass probes entirely.
+          EDUVIBE_TOKEN: ${{ secrets.EDUVIBE_TOKEN }}
         run: |
           node scripts/eduvibe-infinite-capture/actions-fetch.mjs \
             --mode="${{ steps.settings.outputs.mode }}" \
