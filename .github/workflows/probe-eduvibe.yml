@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch page and JS assets, extract API/guest hints
         run: |
           python3 - <<'PY' > /tmp/probe-out.txt 2>&1
