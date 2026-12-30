@@ -161,7 +161,7 @@ with sync_playwright() as p:
         print("stealth applied")
     except Exception as e:
         print("stealth unavailable:", repr(e)[:200])
-    page.route(re.compile(r"api\.penpencil\.cc\.cd"), proxy_route)
+    page.route("**api.penpencil.cc.cd**", proxy_route)
     page.on("response", on_response)
     page.on("request", on_request)
     page.on("requestfailed", lambda r: print(f"REQFAILED {r.method} {urllib.parse.urlparse(r.url).path} err={r.failure}") or sys.stdout.flush())
