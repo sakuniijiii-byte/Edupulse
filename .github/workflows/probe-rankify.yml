@@ -164,6 +164,14 @@ jobs:
             code=$(curl -sL -A "$UA" --max-time 25 -X POST -H "Authorization: Bearer $TOK" -o "$OUT/round4-paid-start.out" -w "%{http_code}" "$BASE/api/tests/$PAID/start" || echo ERR)
             log "POST paid start (fresh account) http=$code"; head -c 300 "$OUT/round4-paid-start.out"; echo
           fi
+
+          log "== round 5: is email/password sign-in enabled? (dummy sign-in, creates nothing) =="
+          if [ -n "$KEY" ]; then
+            resp=$(curl -s -A "$UA" --max-time 25 -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" -H 'Content-Type: application/json' -d '{"email":"probe-check@example.com","password":"not-a-real-password-123","returnSecureToken":true}' -w '\n%{http_code}')
+            code=$(echo "$resp" | tail -1); body=$(echo "$resp" | sed '$d')
+            err=$(echo "$body" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('error',{}).get('message',''))" 2>/dev/null || true)
+            log "signInWithPassword(dummy) http=$code error=$err  (EMAIL_NOT_FOUND => provider enabled; OPERATION_NOT_ALLOWED => disabled)"
+          fi
           log "== candidate paper endpoints for free test $FREE =="
           probe_one(){
             url="$1"
