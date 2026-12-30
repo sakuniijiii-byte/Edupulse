@@ -136,7 +136,23 @@ jobs:
             --subject="${CAP_SUBJECT:-Botany}" \
             --chapter-index="${CAP_CHAPTER_INDEX:-3}" \
             --chapter="${CAP_CHAPTER_NAME:-}" \
-            --sets="${CAP_SETS:-3}"
+            --sets="${CAP_SETS:-60}" \
+            --max-minutes="${CAP_MAX_MINUTES:-265}" \
+            --conc="${CAP_CONC:-6}"
+
+      - name: Import capture into Practice banks
+        # Offline: turns the capture into data/<subject>-<chapter>-eduvibe.json
+        # banks (merged with any existing ones) and refreshes the index. The
+        # importer maps PW chapter names to EduPulse catalog chapters via its
+        # alias table; unmapped chapters are reported, not fatal.
+        if: always()
+        run: |
+          if [ -f scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json ]; then
+            node scripts/import-eduvibe-infinite-practice.mjs \
+              --from=scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json \
+              --keep-remote --write-index \
+              || echo "(import failed — banks unchanged)"
+          fi
 
       - name: Commit artifacts to this branch
         # always(): collect() writes eduvibe-actions-capture.json +
@@ -147,7 +163,16 @@ jobs:
         run: |
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
-          git add -A eduvibe-recon scripts/eduvibe-infinite-capture
+          git add -A eduvibe-recon scripts/eduvibe-infinite-capture data images/eduvibe
+          # The raw capture can get large at full-chapter scale; banks are the
+          # deliverable, so drop the capture from the commit if it exceeds 40 MB.
+          if [ -f scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json ]; then
+            SIZE=$(stat -c%s scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json || echo 0)
+            if [ "$SIZE" -gt 40000000 ]; then
+              git rm --cached --ignore-unmatch scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json || true
+              echo "capture too large to commit ($SIZE bytes) — banks carry the data"
+            fi
+          fi
           if git diff --cached --quiet; then
             echo 'Nothing new to commit'
           else

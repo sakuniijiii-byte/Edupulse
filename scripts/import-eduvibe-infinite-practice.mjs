@@ -357,7 +357,16 @@ function mapSubject(pwSubjectName) {
   return null; // EduPulse catalog has no Mathematics chapters yet
 }
 
+// PW chapter wordings that differ from the EduPulse catalog.
+const CHAPTER_ALIASES = new Map(Object.entries({
+  'morphology of flowering plants': 'Morphology and Anatomy of Flowering Plants',
+  'anatomy of flowering plants': 'Morphology and Anatomy of Flowering Plants',
+  'photosynthesis in higher plants': 'Photosynthesis in Plants',
+  'the living world': 'Diversity in the Living World',
+}));
 function mapChapter(pwChapterName, eduSubject, catalog) {
+  const alias = CHAPTER_ALIASES.get(String(pwChapterName || '').toLowerCase().trim());
+  if (alias && (catalog[eduSubject] || []).includes(alias)) return alias;
   const norm = x => String(x || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
   const chapters = catalog[eduSubject] || [];
   const target = String(pwChapterName || '');
@@ -635,7 +644,7 @@ async function runImport(opts) {
     // --edu-chapter=<exact catalog name> overrides fuzzy mapping (PW and
     // EduPulse catalog wordings differ, e.g. "Morphology of Flowering plants"
     // vs the combined "Morphology and Anatomy of Flowering Plants").
-    const eduChapter = (EDU_CHAPTER && (catalog[eduSubject] || []).includes(EDU_CHAPTER))
+    const eduChapter = (EDU_CHAPTER && targets.length === 1 && (catalog[eduSubject] || []).includes(EDU_CHAPTER))
       ? EDU_CHAPTER
       : mapChapter(pwChapterName, eduSubject, catalog);
     const items = [];
@@ -720,8 +729,26 @@ async function runImport(opts) {
   for (const r of results) {
     if (!r.eduChapter || !r.bank.questions.length) continue;
     const file = path.join(outDirAbs, `${eduSubject.toLowerCase()}-${slugify(r.eduChapter)}-${SOURCE_ID}.json`);
-    writeFileSync(file, JSON.stringify(r.bank, null, 2) + '\n');
-    written.push({ file: path.relative(ROOT, file), chapter: r.eduChapter, count: r.bank.questions.length, skipped: r.skipped });
+    // Merge with an existing bank from earlier captures (union by question id;
+    // fresh rows win on conflicts). Keeps previous imports intact when a new
+    // capture covers a different random slice of the chapter's pool.
+    const merged = r.bank;
+    try {
+      const prev = JSON.parse(readFileSync(file, 'utf8'));
+      if (prev && Array.isArray(prev.questions)) {
+        const byId = new Map(merged.questions.map(q => [q.id, q]));
+        let kept = 0;
+        for (const q of prev.questions) {
+          if (!q || !q.id || byId.has(q.id)) continue;
+          byId.set(q.id, q);
+          kept++;
+        }
+        merged.questions = [...byId.values()].sort((a, b) => (a.no || 0) - (b.no || 0));
+        if (kept) warn(`merged ${kept} existing questions into ${path.basename(file)}`);
+      }
+    } catch (_) { /* no previous bank */ }
+    writeFileSync(file, JSON.stringify(merged, null, 2) + '\n');
+    written.push({ file: path.relative(ROOT, file), chapter: r.eduChapter, count: merged.questions.length, skipped: r.skipped });
   }
   if (!written.length) throw Error('Nothing was imported — every captured question was skipped (see the report/warnings).');
 

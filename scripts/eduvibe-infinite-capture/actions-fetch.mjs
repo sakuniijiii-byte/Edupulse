@@ -59,7 +59,9 @@ const BATCH = arg('batch', '678b4cf5a3a368218a2b16e7');
 const SUBJECT = arg('subject', 'Botany');
 const CHAPTER_INDEX = Number(arg('chapter-index', '3')) || null;
 const CHAPTER_NAME = arg('chapter', '') || '';
-const SETS = Math.max(1, Math.min(10, Number(arg('sets', '3')) || 3));
+const SETS = Math.max(1, Math.min(120, Number(arg('sets', '60')) || 60)); // per-chapter set cap
+const MAX_MINUTES = Number(arg('max-minutes', '270')) || 270; // global capture budget
+const SUBMIT_CONC = Math.max(1, Math.min(12, Number(arg('conc', '6')) || 6)); // concurrent submit-question calls
 
 const log = (...a) => console.log(...a);
 const mask = s => String(s).replace(/(ey[A-Za-z0-9_-]{8})[A-Za-z0-9._-]+([A-Za-z0-9._-]{6})/g, '$1…$2');
@@ -265,50 +267,33 @@ async function recon() {
 // -------------------------------------------------------------- collect ----
 
 async function collect() {
+  const CAPTURE_STARTED_AT = Date.now();
   const solverPath = path.join(CAPTURE_DIR, 'header-solver.mjs');
+  const captureFile = path.join(CAPTURE_DIR, 'eduvibe-actions-capture.json');
+  const CH_STATS = [];
   const writeCapture = () => {
-    const captureFile = path.join(CAPTURE_DIR, 'eduvibe-actions-capture.json');
     writeFileSync(captureFile, JSON.stringify({
       kind: 'eduvibe-infinite-capture',
-      startedAt: new Date().toISOString(),
+      startedAt: new Date(CAPTURE_STARTED_AT).toISOString(),
       pageUrl: `${SITE}/infinite-practice?batchId=${BATCH}&epuidrive=1&epsubj=${encodeURIComponent(SUBJECT)}&epch=${CHAPTER_INDEX || 3}`,
       via: 'github-actions',
-      note: 'Captured headlessly on GitHub Actions with generated gate headers against the infinite-practice MFE endpoints (/infinite-practice/*).',
+      note: 'Headless capture of the infinite-practice MFE endpoints. start-test bodies contain only first-seen (unique) questions; submit-question bodies are slimmed to options(isCorrect)+solution.',
+      chapters: CH_STATS,
       calls,
     }, null, 1));
     log(`Capture written → ${path.relative(ROOT, captureFile)} (${calls.length} calls)`);
     const dbg = path.join(OUT_DIR, 'collect-debug.json');
     mkdirSync(OUT_DIR, { recursive: true });
-    writeFileSync(dbg, JSON.stringify({ at: new Date().toISOString(), calls: calls.map(c => ({ url: c.url, method: c.method, status: c.status, cf: c.cfMitigated, err: c.error, req: c.reqHeaders, bodyHead: (c.body || '').slice(0, 400) })) }, null, 1));
+    writeFileSync(dbg, JSON.stringify({ at: new Date().toISOString(), chapters: CH_STATS, calls: calls.slice(-40).map(c => ({ url: c.url, method: c.method, status: c.status, cf: c.cfMitigated, err: c.error, bodyHead: (c.body || '').slice(0, 300) })) }, null, 1));
     return captureFile;
   };
   const die = (code, msg) => { log(`FAILED(${code}): ${msg}`); writeCapture(); process.exit(code); };
-  if (!existsSync(solverPath)) {
-    log('header-solver.mjs is missing — run mode=recon first, implement the gate from the saved bundles, then re-run collect.');
-    process.exit(3);
-  }
+  if (!existsSync(solverPath)) { log('header-solver.mjs is missing.'); process.exit(3); }
   const solver = await import(solverPath);
   const gate = (method, url, body) => solver.gateHeaders({ method, url, body });
   log('Gate solver:', solver.describe ? solver.describe() : '(loaded)');
-  {
-    const sample = await gate('GET', `${API_BASES[0]}/v3/x`, null);
-    log('   sample gate headers:', JSON.stringify({ ...sample, 'x-request-signature': sample['x-request-signature'].slice(0, 16) + '…' }));
-  }
 
-  // 0. Isolate gate vs auth (one probe, no auth token).
-  {
-    const url = `${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`;
-    log(`\n== PROBE legacy route [gate, no auth]: ${url}`);
-    const e = await timedHttp({ url, headers: { ...PW_HEADERS }, gate });
-    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 200))}`);
-  }
-
-  // 1. Token. Sources, in order:
-  //    a) EDUVIBE_TOKEN env (workflow secret) — the user's own EduVibe session
-  //       JWT; used directly as the bearer token.
-  //    b) .eduvibe-token file (base64 or plain JWT).
-  //    c) auth /bypass endpoints — Cloudflare challenges datacenter IPs, so this
-  //       usually fails from runners; kept as a last resort.
+  // Token: EDUVIBE_TOKEN env → .eduvibe-token file (base64 or plain JWT) → /bypass probes.
   let token = String(process.env.EDUVIBE_TOKEN || '').trim() || null;
   const tokenFile = path.join(CAPTURE_DIR, '.eduvibe-token');
   if (!token && existsSync(tokenFile)) {
@@ -321,55 +306,66 @@ async function collect() {
     for (const base of AUTH_BASES) {
       log(`\n== POST ${base}/bypass`);
       const e = await timedHttp({ url: `${base}/bypass`, method: 'POST', headers: { 'content-type': 'application/json', ...PW_HEADERS, 'origin': SITE, 'referer': `${SITE}/` }, body: JSON.stringify({}), gate });
-      log(`   status=${e.status} cfMitigated=${e.cfMitigated} body=${mask((e.body || '').slice(0, 140))}`);
       let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
       const tok = j && (j.token || j?.data?.token || j?.access_token || j?.data?.access_token);
-      if (e.status === 200 && tok) { token = String(tok); log('   bypass token acquired (masked):', mask(token).slice(0, 40) + '…'); break; }
-      await sleepLog(400);
+      if (e.status === 200 && tok) { token = String(tok); log('   bypass token acquired.'); break; }
+      await sleepLog(300);
     }
   }
 
-  // 2. Subjects via the REAL infinite-practice MFE endpoint (paths recovered
-  //    from eduvibe-recon/mfe/429.2e988389.chunk.js — the MFE calls
-  //    /infinite-practice/* with no explicit auth; the shell fetch interceptor
-  //    adds Authorization + the gate headers on top).
+  // Deadline: min(--max-minutes, token expiry - 12 min).
+  let expMs = null;
+  try { const p = JSON.parse(Buffer.from(String(token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8')); if (p.exp) expMs = p.exp * 1000; } catch (_) {}
+  const deadline = Math.min(Date.now() + MAX_MINUTES * 60000, expMs ? expMs - 12 * 60000 : Infinity);
+  log(`Capture deadline: ${Number.isFinite(deadline) ? new Date(deadline).toISOString() : 'none'} (max ${MAX_MINUTES} min, token exp ${expMs ? new Date(expMs).toISOString() : 'n/a'})`);
+  if (!(deadline > Date.now())) die(6, 'capture window already closed (token expired?) — refresh .eduvibe-token / EDUVIBE_TOKEN');
+
+  // Subjects + chapters via the infinite-practice MFE endpoints.
   const MFE_API = 'https://api.penpencil.cc.cd';
-  const subjectsUrl = `${MFE_API}/infinite-practice/subjects?batchId=${BATCH}`;
-  let subjectsData = null, authUsed = null;
-  for (const attempt of [['with-token', token ? { authorization: `Bearer ${token}` } : null], ['anonymous', null]]) {
-    if (attempt[0] === 'with-token' && !token) continue;
-    const headers = { ...PW_HEADERS, ...(attempt[1] || {}) };
-    log(`\n== GET subjects [${attempt[0]}]: ${subjectsUrl}`);
-    const e = await timedHttp({ url: subjectsUrl, headers, gate });
-    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 220))}`);
+  const authHeaders = { ...PW_HEADERS, ...(token ? { authorization: `Bearer ${token}` } : {}) };
+  let subjectsData = null;
+  for (const [label, headers] of [['with-token', authHeaders], ['anonymous', { ...PW_HEADERS }]]) {
+    const url = `${MFE_API}/infinite-practice/subjects?batchId=${BATCH}`;
+    log(`\n== GET subjects [${label}]`);
+    const e = await timedHttp({ url, headers, gate });
+    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 180))}`);
     let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
-    if (e.status === 200 && j?.data?.subjects?.length) { subjectsData = j.data; authUsed = headers; break; }
-    await sleepLog(400);
+    if (e.status === 200 && j?.data?.subjects?.length) { subjectsData = j.data; break; }
+    await sleepLog(300);
   }
-  if (!subjectsData) die(4, 'infinite-practice subjects unavailable — see eduvibe-actions-capture.json / eduvibe-recon/collect-debug.json');
+  if (!subjectsData) die(4, 'infinite-practice subjects unavailable.');
   const subject = subjectsData.subjects.find(x => (x.englishName || '').toLowerCase() === SUBJECT.toLowerCase())
     || subjectsData.subjects.find(x => /botan|biolog/i.test(x.englishName || '')) || subjectsData.subjects[0];
-  log(`Subject: ${subject.englishName} (${subject.subjectId}); examCategory=${subjectsData.examCategory || '(none)'}; exams=${(subjectsData.exams || []).length}`);
-  await sleepLog(DELAY_MS);
+  log(`Subject: ${subject.englishName} (${subject.subjectId}); examCategory=${subjectsData.examCategory || '(none)'}`);
+  await sleepLog(300);
 
-  // 3. Chapters.
-  const chaptersUrl = `${MFE_API}/infinite-practice/chapters?batchId=${BATCH}&subjectId=${encodeURIComponent(subject.subjectId)}`;
-  log(`\n== GET chapters: ${chaptersUrl}`);
-  const chE = await timedHttp({ url: chaptersUrl, headers: authUsed, gate });
+  log(`\n== GET chapters for ${subject.englishName}`);
+  const chE = await timedHttp({ url: `${MFE_API}/infinite-practice/chapters?batchId=${BATCH}&subjectId=${encodeURIComponent(subject.subjectId)}`, headers: authHeaders, gate });
   let chapters = null; try { chapters = JSON.parse(chE.body || 'null')?.data; } catch (_) {}
   if (!Array.isArray(chapters) || !chapters.length) die(4, 'chapters unavailable.');
-  log(`Chapters: ${chapters.length}; ${chapters.slice(0, 6).map(c => `${c.englishName} (${c.questionCount})`).join(' | ')} …`);
-  const chapter = (CHAPTER_NAME && chapters.find(c => (c.englishName || '').toLowerCase() === CHAPTER_NAME.toLowerCase()))
-    || (CHAPTER_INDEX && chapters[CHAPTER_INDEX - 1])
-    || chapters[0];
-  log(`Selected chapter: ${chapter.englishName} (${chapter.chapterId}, questionCount=${chapter.questionCount})`);
-  await sleepLog(DELAY_MS);
+  log(`Chapters (${chapters.length}): ${chapters.map(c => `${c.englishName}(${c.questionCount})`).join(', ')}`);
 
-  // 4. Practice sets → per-question submit (reveals answers) → submit-test.
-  const questions = new Map();
-  let solutions = 0;
-  const want = Math.max(5, Math.min(Number(chapter.questionCount) || 90, 90));
-  for (let set = 1; set <= SETS; set++) {
+  // Requested chapter first, then the rest in listing order.
+  const requested = (CHAPTER_NAME && chapters.find(c => (c.englishName || '').toLowerCase() === CHAPTER_NAME.toLowerCase()))
+    || (CHAPTER_INDEX && chapters[CHAPTER_INDEX - 1]) || null;
+  const ordered = requested ? [requested, ...chapters.filter(c => c !== requested)] : chapters;
+
+  // ---- capture loop ------------------------------------------------------
+  const seen = new Set(); // questionIds seen this run
+  const slimQuestion = q => ({
+    questionId: q.questionId, content: q.content ?? '', plainQuestionText: q.plainQuestionText ?? null,
+    type: q.type, difficulty: q.difficulty, typeTitle: q.typeTitle || '',
+    options: (q.options || q.choices || []).map(o => ({
+      text: o?.text ?? '', imageId: o?.imageId && { baseUrl: o.imageId.baseUrl, key: o.imageId.key },
+      imageIds: Array.isArray(o?.imageIds) ? o.imageIds.map(i => (i && { baseUrl: i.baseUrl, key: i.key })) : undefined,
+    })),
+    chapterId: q.chapterId || '', chapterName: q.chapterName || '', subjectId: q.subjectId || '', subjectName: q.subjectName || '',
+  });
+  const noAuthSlim = { ...authHeaders, 'content-type': 'application/json' };
+
+  async function runSet(chapter, difficulty) {
+    const count = Number(chapter.questionCount) || 90;
+    const want = Math.min(90, Math.max(5, count));
     const body = {
       batchId: BATCH,
       exams: Array.isArray(subjectsData.exams) ? subjectsData.exams : [],
@@ -378,44 +374,95 @@ async function collect() {
       questionsCount: want,
       chapters: [{ chapterId: chapter.chapterId, classId: chapter.classId || '' }],
       subject: subject.subjectId,
-      difficultyLevel: [1, 2, 3],
+      difficultyLevel: [difficulty],
       isReattempt: false,
       language: 'English',
     };
-    log(`\n== SET ${set}/${SETS}: POST start-test (want ${want})`);
-    const st = await timedHttp({ url: `${MFE_API}/infinite-practice/start-test`, method: 'POST', headers: { ...authUsed, 'content-type': 'application/json' }, body: JSON.stringify(body), gate });
-    let data = null; try { data = JSON.parse(st.body || 'null')?.data; } catch (_) {}
-    if (!data?.questions?.length) { log(`   start-test returned no questions (status ${st.status}); body=${mask((st.body || '').slice(0, 200))}`); await sleepLog(1200); continue; }
-    log(`   got ${data.questions.length} questions (testId=${data._id})`);
-    for (const q of data.questions) if (q.questionId && !questions.has(q.questionId)) questions.set(q.questionId, q);
-    await sleepLog(DELAY_MS);
-
-    const qs = data.questions;
-    for (let i = 0; i < qs.length; i++) {
-      const q = qs[i];
-      const sq = {
-        questionId: q.questionId, status: 'SKIPPED', chapterId: q.chapterId || chapter.chapterId || '',
-        timeTaken: 2, questionNumber: i + 1, markedSolutions: [],
-        difficulty: Number(q.difficulty) || 1, type: Number(q.type) || 1,
-      };
-      const e = await timedHttp({ url: `${MFE_API}/infinite-practice/submit-question?testId=${encodeURIComponent(String(data._id))}`, method: 'POST', headers: { ...authUsed, 'content-type': 'application/json' }, body: JSON.stringify(sq), gate });
-      let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
-      if (j?.data) solutions++;
-      if ((i + 1) % 20 === 0 || i === qs.length - 1) log(`   submit-question ${i + 1}/${qs.length}`);
-      await sleep(220);
+    const st = await timedHttp({ url: `${MFE_API}/infinite-practice/start-test`, method: 'POST', headers: noAuthSlim, body: JSON.stringify(body), gate });
+    let j = null; try { j = JSON.parse(st.body || 'null'); } catch (_) {}
+    const qs = (j?.data?.questions) || [];
+    const testId = j?.data?._id || null;
+    const fresh = qs.filter(q => q.questionId && !seen.has(q.questionId));
+    for (const q of fresh) seen.add(q.questionId);
+    // keep only first-seen questions in the recorded capture (importer dedupes anyway)
+    st.body = JSON.stringify({ success: j?.success !== false, data: { _id: testId, questions: fresh.map(slimQuestion) } });
+    if (!testId || !qs.length) { log(`   set: ${qs.length} questions (status ${st.status})`); return 0; }
+    log(`   set d${difficulty}: ${qs.length} questions, ${fresh.length} new, ${seen.size} run total`);
+    // submit-question in small concurrent batches (reveals answers)
+    const submitUrl = `${MFE_API}/infinite-practice/submit-question?testId=${encodeURIComponent(String(testId))}`;
+    for (let i = 0; i < qs.length; i += SUBMIT_CONC) {
+      const batch = qs.slice(i, i + SUBMIT_CONC);
+      await Promise.all(batch.map(async (q, k) => {
+        const sq = {
+          questionId: q.questionId, status: 'SKIPPED', chapterId: q.chapterId || chapter.chapterId || '',
+          timeTaken: 2, questionNumber: i + k + 1, markedSolutions: [],
+          difficulty: Number(q.difficulty) || 1, type: Number(q.type) || 1,
+        };
+        const e = await timedHttp({ url: submitUrl, method: 'POST', headers: noAuthSlim, body: JSON.stringify(sq), gate });
+        if (e.status === 429 || e.status >= 500) await sleep(2500);
+        let r = null; try { r = JSON.parse(e.body || 'null'); } catch (_) {}
+        const d = r?.data || {};
+        e.body = JSON.stringify({
+          success: true,
+          data: {
+            questionId: q.questionId,
+            options: (d.options || []).map(o => ({ text: o?.text ?? '', isCorrect: !!o?.isCorrect })),
+            solution: Array.isArray(d.solution) ? d.solution.map(sx => ({ text: sx?.text ?? '', otherSolution: sx?.otherSolution ?? '', videoUrl: sx?.videoUrl ?? (sx?.videoSolution?.url || null) })) : [],
+          },
+        });
+      }));
+      if (i + SUBMIT_CONC < qs.length) await sleep(150);
     }
     const questionsResponse = qs.map((q, i) => ({
       questionId: q.questionId, status: 'SKIPPED', timeTaken: 2, chapterId: q.chapterId || '',
       questionNumber: i + 1, markedSolutions: [], difficulty: Number(q.difficulty) || 1, type: Number(q.type) || 1,
     }));
-    log('   POST submit-test');
-    await timedHttp({ url: `${MFE_API}/infinite-practice/submit-test`, method: 'POST', headers: { ...authUsed, 'content-type': 'application/json' }, body: JSON.stringify({ testId: data._id, batchId: BATCH, questionsResponse }), gate });
-    await sleepLog(DELAY_MS);
+    await timedHttp({ url: `${MFE_API}/infinite-practice/submit-test`, method: 'POST', headers: noAuthSlim, body: JSON.stringify({ testId, batchId: BATCH, questionsResponse }), gate });
+    await sleep(300);
+    return fresh.length;
   }
 
-  log(`\n==== COLLECT SUMMARY ==== unique questions: ${questions.size}, submit-question rows: ${solutions}`);
+  for (const chapter of ordered) {
+    if (Date.now() > deadline - 180000) { log('\nDeadline reached — stopping cleanly.'); break; }
+    const count = Number(chapter.questionCount) || 0;
+    const pool = {
+      1: Number(chapter.questionCountEasy) || Math.ceil(count / 3),
+      2: Number(chapter.questionCountMedium) || Math.ceil(count / 3),
+      3: Number(chapter.questionCountHard) || Math.ceil(count / 3),
+    };
+    log(`\n==== CHAPTER ${chapter.englishName} (${count} questions: E${pool[1]}/M${pool[2]}/H${pool[3]}) ====`);
+    // per-difficulty pass sizes: draws needed for ~95% of each pool, interleaved.
+    const quota = { 1: Math.min(45, Math.ceil((3.2 * pool[1]) / 90)), 2: Math.min(45, Math.ceil((3.2 * pool[2]) / 90)), 3: Math.min(45, Math.ceil((3.2 * pool[3]) / 90)) };
+    const plan = [];
+    while (quota[1] + quota[2] + quota[3] > 0) {
+      for (const d of [1, 2, 3]) if (quota[d] > 0) { plan.push(d); quota[d]--; }
+    }
+    let setsUsed = 0, stagnant = 0;
+    for (const d of plan) {
+      if (setsUsed >= SETS) break;
+      if (Date.now() > deadline - 120000) break;
+      const before = seen.size;
+      const fresh = await runSet(chapter, d);
+      setsUsed++;
+      if (fresh < 8) stagnant++; else stagnant = 0;
+      log(`   chapter progress: +${fresh} new (set ${setsUsed}/${plan.length}, stagnant=${stagnant})`);
+      if (stagnant >= 3) { log('   low yield — moving on.'); break; }
+    }
+    // count chapter-unique from recorded start-test bodies
+    let chUnique = 0;
+    for (const c of calls) {
+      if (c.method !== 'POST' || !/\/infinite-practice\/start-test/.test(c.url)) continue;
+      try { for (const q of JSON.parse(c.body)?.data?.questions || []) if (q.chapterId === chapter.chapterId || q.chapterName === chapter.englishName) chUnique++; } catch (_) {}
+    }
+    CH_STATS.push({ name: chapter.englishName, chapterId: chapter.chapterId, unique: chUnique, pool: count, sets: setsUsed });
+    log(`   CHAPTER DONE: ${chUnique} unique (pool ${count}) in ${setsUsed} sets`);
+    writeCapture();
+    await sleepLog(400);
+  }
+
+  log(`\n==== COLLECT SUMMARY ==== unique questions: ${seen.size} across ${CH_STATS.length} chapters`);
   writeCapture();
-  if (!questions.size) process.exit(5);
+  if (!seen.size) process.exit(5);
 }
 
 if (MODE === 'recon') recon().catch(e => { console.error('RECON FAILED:', e); process.exit(1); });
