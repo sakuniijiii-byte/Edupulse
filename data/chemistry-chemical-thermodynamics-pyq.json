@@ -54,7 +54,7 @@
   {
    "id": "mz-c_thermo-104",
    "no": 104,
-   "q": "Arrange the following isothermal processes in order of the magnitude of the work (p − V) involved between states 1 and 2.\nChoose the correct option.",
+   "q": "Arrange the following isothermal processes in order of the magnitude of the work (p − V) involved between states 1 and 2.\nA. Expansion in single stage wA\nB. Expansion in multi stages wB\nC. Compression in single stage wC\nD. Compression in multi stages wD\nChoose the correct option.",
    "o": [
     "|wB| > |wA| > |wC| > |wD|",
     "|wC| > |wD| > |wA| > |wB|",
@@ -89,7 +89,31 @@
    "source": "pyq",
    "year": 2026,
    "exam": "JEE Main 2026 (Online) 5th April Evening Shift",
-   "note": "JEE Main 2026 (Online) 5th April Evening Shift"
+   "note": "JEE Main 2026 (Online) 5th April Evening Shift",
+   "table": {
+    "headers": [
+     "Compound",
+     "ΔfH⊖₆₀₀ K (kJ mol⁻¹)",
+     "S⊖₆₀₀ K (J mol⁻¹ K⁻¹)"
+    ],
+    "rows": [
+     [
+      "XY(g)",
+      "42",
+      "200"
+     ],
+     [
+      "X₂(g)",
+      "8",
+      "140"
+     ],
+     [
+      "Y₂(g)",
+      "80",
+      "250"
+     ]
+    ]
+   }
   },
   {
    "id": "mz-c_thermo-106",
@@ -114,7 +138,7 @@
   {
    "id": "mz-c_thermo-107",
    "no": 107,
-   "q": "Given below are two statements :\nIn the light of the above statements, choose the correct answer from the options given below",
+   "q": "Given below are two statements :\nStatement I : For an ideal gas, heat capacity at constant volume is always greater than the heat capacity at constant pressure.\nStatement II : In a constant volume process, no work is produced and all the heat withdrawn goes into the chaotic motion and is reflected by a temperature increase of the ideal gas.\nIn the light of the above statements, choose the correct answer from the options given below",
    "o": [
     "Both Statement I and Statement II are true",
     "Both Statement I and Statement II are false",
@@ -396,7 +420,7 @@
   {
    "id": "mz-c_thermo-118",
    "no": 118,
-   "q": "For the reaction, N₂O₄ ⇌ 2NO₂, graph is plotted as shown below. Identify correct statements.\nChoose the correct answer from the options given below :",
+   "q": "For the reaction, N₂O₄ ⇌ 2NO₂, graph is plotted as shown below. Identify correct statements.\nA. Standard free energy change for the reaction is −5.40 kJ mol⁻¹.\nB. As ΔG⊖ in graph is positive, N₂O₄ will not dissociate into NO₂ at all.\nC. Reverse reaction will go to completion.\nD. When 1 mole of N₂O₄ changes into equilibrium mixture, value of ΔG⊖ = −0.84 kJ mol⁻¹\nE. When 2 mole of NO₂ changes into equilibrium mixture, ΔG⊖ for equilibrium mixture is −6.24 kJ mol⁻¹.\nChoose the correct answer from the options given below :",
    "o": [
     "C and E only",
     "D and E only",
@@ -411,7 +435,8 @@
    "source": "pyq",
    "year": 2026,
    "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
-   "note": "JEE Main 2026 (Online) 21st January Morning Shift"
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "img": "d091247df181eaad353b"
   },
   {
    "id": "mz-c_thermo-119",
@@ -476,7 +501,7 @@
   {
    "id": "mz-c_thermo-122",
    "no": 122,
-   "q": "Consider the given data :\nChoose the correct statement :",
+   "q": "Consider the given data :\n(a) HCl(g) + 10H₂O(l) → HCl·10H₂O ΔH = −69.01 kJ mol⁻¹\n(b) HCl(g) + 40H₂O(l) → HCl·40H₂O ΔH = −72.79 kJ mol⁻¹\nChoose the correct statement :",
    "o": [
     "The heat of dilution for the HCl (HCl·10H₂O to HCl·40H₂O) is 3.78 kJ mol⁻¹.",
     "Dissolution of gas in water is an endothermic process.",
@@ -524,7 +549,7 @@
     "Te = 5 T"
    ],
    "a": 2,
-   "s": "Q124. (JEE Main 2025 (Online) 4th April Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: Temperature Dependence of\nSpontaneity (NCERT Class 11 Ch. 6, Sec. 6.6)\nWhen ΔH > 0 and ΔS > 0, ΔG = ΔH − TΔS < 0\n(spontaneous) when TΔS > ΔH, i.e. T > ΔH/ΔS = Te.\nAnswer: (B).",
+   "s": "Q124. (JEE Main 2025 (Online) 4th April Morning\nShift) ⇒ Correct Answer: B\nNCERT Concept: Temperature Dependence of\nSpontaneity (NCERT Class 11 Ch. 6, Sec. 6.6)\nWhen ΔH > 0 and ΔS > 0, ΔG = ΔH − TΔS ΔH, i.e. T > ΔH/ΔS = Te.\nAnswer: (B).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -536,7 +561,7 @@
   {
    "id": "mz-c_thermo-125",
    "no": 125,
-   "q": "Given below are two statements:\nIn the light of the above statements, choose the correct answer from the options given below",
+   "q": "Given below are two statements:\nStatement I : When a system containing ice in equilibrium with water (liquid) is heated, heat is absorbed by the system and there is no change in the temperature of the system until whole ice gets melted.\nStatement II : At melting point of ice, there is absorption of heat in order to overcome intermolecular forces of attraction within the molecules of water in ice and kinetic energy of molecules is not increased at melting point.\nIn the light of the above statements, choose the correct answer from the options given below",
    "o": [
     "Both Statement I and Statement II are false",
     "Statement I is true but Statement II is false",
@@ -571,12 +596,13 @@
    "source": "pyq",
    "year": 2025,
    "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
-   "note": "JEE Main 2025 (Online) 3rd April Morning Shift"
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "img": "ef0b6a5efe45f8dd4750"
   },
   {
    "id": "mz-c_thermo-127",
    "no": 127,
-   "q": "Arrange the following in order of magnitude of work done by the system/on the system at constant temperature.\nChoose the correct answer from the options given below :",
+   "q": "Arrange the following in order of magnitude of work done by the system/on the system at constant temperature.\n(a) |wreversible| for expansion in infinite stages.\n(b) |wirreversible| for expansion in single stage.\n(c) |wreversible| for compression in infinite stages.\n(d) |wirreversible| for compression in single stage.\nChoose the correct answer from the options given below :",
    "o": [
     "d > c = a > b",
     "c = a > d > b",
@@ -706,7 +732,8 @@
    "source": "pyq",
    "year": 2025,
    "exam": "JEE Main 2025 (Online) 28th January Evening Shift",
-   "note": "JEE Main 2025 (Online) 28th January Evening Shift"
+   "note": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "img": "590f2237054c741d787f"
   },
   {
    "id": "mz-c_thermo-133",
@@ -786,7 +813,46 @@
    "source": "pyq",
    "year": 2025,
    "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
-   "note": "JEE Main 2025 (Online) 23rd January Evening Shift"
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "table": {
+    "headers": [
+     "",
+     "ΔH",
+     "ΔS",
+     "Temperature",
+     "Spontaneity"
+    ],
+    "rows": [
+     [
+      "(A)",
+      "+",
+      "−",
+      "any T",
+      "Non spontaneous"
+     ],
+     [
+      "(B)",
+      "+",
+      "+",
+      "low T",
+      "spontaneous"
+     ],
+     [
+      "(C)",
+      "−",
+      "−",
+      "low T",
+      "Non spontaneous"
+     ],
+     [
+      "(D)",
+      "−",
+      "+",
+      "any T",
+      "spontaneous"
+     ]
+    ]
+   }
   },
   {
    "id": "mz-c_thermo-137",
@@ -857,10 +923,10 @@
    "no": 139,
    "q": "A liquid when kept inside a thermally insulated closed vessel at 25°C was mechanically stirred from outside. What will be the correct option for the following thermodynamic parameters ?",
    "o": [
-    "ΔU = 0, q < 0, w > 0",
+    "ΔU = 0, q 0",
     "ΔU > 0, q = 0, w > 0",
     "ΔU = 0, q = 0, w = 0",
-    "ΔU < 0, q = 0, w > 0"
+    "ΔU 0"
    ],
    "a": 2,
    "s": "Q139. (JEE Main 2025 (Online) 22nd January\nMorning Shift) ⇒ Correct Answer: B\nNCERT Concept: First Law in Adiabatic Mechanical\nStirring (NCERT Class 11 Ch. 6, Sec. 6.2)\nThermally insulated means q = 0. Mechanical stirring\ndoes work on the system, so w > 0. By First Law, ΔU =\nq + w = w > 0. Answer: (B).",
@@ -875,7 +941,7 @@
   {
    "id": "mz-c_thermo-140",
    "no": 140,
-   "q": "Given below are two statements: One is labelled as Assertion (A) and the other is labelled as Reason (R)\nIn the light of the above statements, choose the correct answer from the options given below.",
+   "q": "Given below are two statements: One is labelled as Assertion (A) and the other is labelled as Reason (R)\nAssertion (A) : Enthalpy of neutralisation of strong monobasic acid with strong monoacidic base is always −57 kJ mol⁻¹\nReason (R) : Enthalpy of neutralisation is the amount of heat liberated when one mole of H⁺ ions furnished by acid combine with one mole of ⁻OH ions furnished by base to form one mole of water.\nIn the light of the above statements, choose the correct answer from the options given below.",
    "o": [
     "(A) is true but (R) is false",
     "Both (A) and (R) are true and (R) is the correct explanation of (A)",
@@ -950,7 +1016,8 @@
    "source": "pyq",
    "year": 2023,
    "exam": "JEE Main 2023 (Online) 13th April Evening Shift",
-   "note": "JEE Main 2023 (Online) 13th April Evening Shift"
+   "note": "JEE Main 2023 (Online) 13th April Evening Shift",
+   "img": "db0a5284749b1d9ac25c"
   },
   {
    "id": "mz-c_thermo-144",
@@ -970,12 +1037,31 @@
    "source": "pyq",
    "year": 2023,
    "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
-   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "table": {
+    "headers": [
+     "",
+     "Reaction",
+     "Enthalpy"
+    ],
+    "rows": [
+     [
+      "(A)",
+      "2CO(g) + O₂(g) → 2CO₂(g)",
+      "ΔH₁⁰ = −x kJ mol⁻¹"
+     ],
+     [
+      "(B)",
+      "C(graphite) + O₂(g) → CO₂(g)",
+      "ΔH₂⁰ = −y kJ mol⁻¹"
+     ]
+    ]
+   }
   },
   {
    "id": "mz-c_thermo-145",
    "no": 145,
-   "q": "Which of the following relations are correct?\nChoose the most appropriate answer from the options given below :",
+   "q": "Which of the following relations are correct?\n(A) ΔU = q + pΔV\n(B) ΔG = ΔH − TΔS\n(C) ΔS = qrev/T\n(D) ΔH = ΔU − ΔnRT\nChoose the most appropriate answer from the options given below :",
    "o": [
     "A and B only",
     "B and C only",
@@ -1003,7 +1089,7 @@
     ""
    ],
    "a": 1,
-   "s": "Q146. (JEE Main 2022 (Online) 30th July Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Variation of Gibbs Energy with\nTemperature (NCERT Class 11 Ch. 6, Sec. 6.6)\nAt constant P, (∂G/∂T)P = −S < 0 (since S > 0 for any\npure substance). Thus G decreases as T increases,\nmatching plot (A). Answer: (A).",
+   "s": "Q146. (JEE Main 2022 (Online) 30th July Evening\nShift) ⇒ Correct Answer: A\nNCERT Concept: Variation of Gibbs Energy with\nTemperature (NCERT Class 11 Ch. 6, Sec. 6.6)\nAt constant P, (∂G/∂T)P = −S 0 for any\npure substance). Thus G decreases as T increases,\nmatching plot (A). Answer: (A).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1029,7 +1115,7 @@
   {
    "id": "mz-c_thermo-147",
    "no": 147,
-   "q": "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R\nIn the light of the above statements, choose the most appropriate answer from the options given below",
+   "q": "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R\nAssertion A : The reduction of a metal oxide is easier if the metal formed is in liquid state than solid state.\nReason R : The value of ΔG⊖ becomes more on negative side as entropy is higher in liquid state than solid state.\nIn the light of the above statements, choose the most appropriate answer from the options given below",
    "o": [
     "Both A and R are correct and R is the correct explanation of A",
     "Both A and R are correct but R is NOT the correct explanation of A",
@@ -1182,7 +1268,23 @@
    "source": "pyq",
    "year": 2022,
    "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
-   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "table": {
+    "headers": [
+     "Substance",
+     "H₂",
+     "C (graphite)",
+     "C₂H₆(g)"
+    ],
+    "rows": [
+     [
+      "ΔcH⊖ / kJ mol⁻¹",
+      "−286.0",
+      "−394.0",
+      "−1560.0"
+     ]
+    ]
+   }
   },
   {
    "id": "mz-c_thermo-153",
@@ -1207,7 +1309,7 @@
   {
    "id": "mz-c_thermo-154",
    "no": 154,
-   "q": "During which of the following processes, does entropy decrease?\nChoose the correct answer from the options given below :",
+   "q": "During which of the following processes, does entropy decrease?\n(A) Freezing of water to ice at 0°C\n(B) Freezing of water to ice at −10°C\n(C) N₂(g) + 3H₂(g) → 2NH₃(g)\n(D) Adsorption of CO(g) on lead surface. (E) Dissolution of NaCl in water\nChoose the correct answer from the options given below :",
    "o": [
     "(A), (C) and (E) only",
     "(B) and (C) only",
@@ -1267,7 +1369,7 @@
   {
    "id": "mz-c_thermo-157",
    "no": 157,
-   "q": "For one mole of an ideal gas, which of these statements must be true?",
+   "q": "For one mole of an ideal gas, which of these statements must be true?\n(a) U and H each depends only on temperature\n(b) Compressibility factor z is not equal to 1\n(c) CP, m − CV, m = R\n(d) dU = CVdT for any process",
    "o": [
     "(a), (c) and (d)",
     "(a) and (c)",
@@ -1389,13 +1491,13 @@
    "no": 163,
    "q": "A process will be spontaneous at all temperatures if :",
    "o": [
-    "ΔH < 0 and ΔS > 0",
+    "ΔH 0",
     "ΔH < 0 and ΔS < 0",
     "ΔH > 0 and ΔS < 0",
     "ΔH > 0 and ΔS > 0"
    ],
    "a": 1,
-   "s": "Q163. (JEE Main 2019 (Online) 10th April Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Spontaneity at All Temperatures\n(NCERT Class 11 Ch. 6, Sec. 6.6)\nΔG = ΔH − TΔS is always negative at all temperatures\nwhen ΔH < 0 and ΔS > 0. Answer: (A).",
+   "s": "Q163. (JEE Main 2019 (Online) 10th April Morning\nSlot) ⇒ Correct Answer: A\nNCERT Concept: Spontaneity at All Temperatures\n(NCERT Class 11 Ch. 6, Sec. 6.6)\nΔG = ΔH − TΔS is always negative at all temperatures\nwhen ΔH 0. Answer: (A).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1427,7 +1529,7 @@
   {
    "id": "mz-c_thermo-165",
    "no": 165,
-   "q": "Among the following, the set of parameters that represents path function, is :",
+   "q": "Among the following, the set of parameters that represents path function, is :\n(A) q + w\n(B) q\n(C) w\n(D) H − TS",
    "o": [
     "(B) and (C)",
     "(A) and (D)",
@@ -1627,7 +1729,7 @@
     "Exothermic if B < 0",
     "Endothermic if A > 0",
     "Exothermic if A > 0 and B < 0",
-    "Endothermic if A < 0 and B > 0"
+    "Endothermic if A 0"
    ],
    "a": 2,
    "s": "Q174. (JEE Main 2019 (Online) 11th January Evening\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Interpreting ΔG° = A − BT (NCERT\nClass 11 Ch. 6, Sec. 6.6)\nComparing ΔrG° = A − BT with ΔrH° − TΔrS°, we have\nΔrH° = A and ΔrS° = B. Thus if A > 0, the reaction is\nendothermic. Answer: (B).",
@@ -1650,7 +1752,7 @@
     "X if T = 315 K"
    ],
    "a": 4,
-   "s": "Q175. (JEE Main 2019 (Online) 11th January Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Gibbs Energy & Equilibrium\nComposition (NCERT Class 11 Ch. 6, Sec. 6.6–6.7)\nΔrG° = 120 − (3/8)T = 0 at T = 320 K. For T < 320 K\n(e.g., 315 K), ΔrG° > 0 so K < 1 and reactant X is the\nmajor component. Answer: (D).",
+   "s": "Q175. (JEE Main 2019 (Online) 11th January Morning\nSlot) ⇒ Correct Answer: D\nNCERT Concept: Gibbs Energy & Equilibrium\nComposition (NCERT Class 11 Ch. 6, Sec. 6.6–6.7)\nΔrG° = 120 − (3/8)T = 0 at T = 320 K. For T 0 so K < 1 and reactant X is the\nmajor component. Answer: (D).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2106,7 +2208,7 @@
     "ΔH is negative while ΔS is positive."
    ],
    "a": 2,
-   "s": "Q197. (JEE Main 2016 (Online) 9th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Spontaneity at High Temperature\nOnly (NCERT Class 11 Ch. 6, Sec. 6.6)\nNon-spontaneous at low T (ΔG > 0) and spontaneous\nat high T (ΔG < 0) requires both ΔH > 0 and ΔS > 0.\nAnswer: (B).",
+   "s": "Q197. (JEE Main 2016 (Online) 9th April Morning\nSlot) ⇒ Correct Answer: B\nNCERT Concept: Spontaneity at High Temperature\nOnly (NCERT Class 11 Ch. 6, Sec. 6.6)\nNon-spontaneous at low T (ΔG > 0) and spontaneous\nat high T (ΔG 0 and ΔS > 0.\nAnswer: (B).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2567,7 +2669,7 @@
     "T = Te"
    ],
    "a": 2,
-   "s": "Q220. (AIEEE 2010) ⇒ Correct Answer: B\nNCERT Concept: Temperature Condition for\nSpontaneity (NCERT Class 11 Ch. 6, Sec. 6.6)\nWhen ΔH > 0 and ΔS > 0, ΔG < 0 when T > Te (= ΔH/\nΔS). Answer: (B).",
+   "s": "Q220. (AIEEE 2010) ⇒ Correct Answer: B\nNCERT Concept: Temperature Condition for\nSpontaneity (NCERT Class 11 Ch. 6, Sec. 6.6)\nWhen ΔH > 0 and ΔS > 0, ΔG Te (= ΔH/\nΔS). Answer: (B).",
    "c": "Chemical Thermodynamics",
    "topic": "JEE Main PYQ",
    "section": "pyq",

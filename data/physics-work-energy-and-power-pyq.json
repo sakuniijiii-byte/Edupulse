@@ -10,7 +10,7 @@
   {
    "id": "mz-wpe-1",
    "no": 1,
-   "q": "A body of mass 1 kg moves along a straight line with a velocity v = 2x<sup>2</sup>. The work done by the body during displacement from x = 0 to 5 m is ____ J.",
+   "q": "A body of mass 1 kg moves along a straight line with a velocity v = 2x². The work done by the body during displacement from x = 0 to 5 m is ____ J.",
    "o": [
     "0",
     "250",
@@ -18,7 +18,7 @@
     "1000"
    ],
    "a": 3,
-   "s": "Q1. (JEE Main 2026 (Online) 6th April Evening Shift)\n&rArr; Correct Answer: (C)\nStep 1 (Velocities at Limits): At x = 0, v<sub>i</sub> = 0. At x = 5\nm, v<sub>f</sub> = 2(5)<sup>2</sup> = 50 m/s.\nStep 2 (Work-Energy Theorem): W = ΔKE =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m(v<sub>f</sub><sup>2</sup>\n− v<sub>i</sub><sup>2</sup>) =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(1)(50<sup>2</sup> − 0) = 1250 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> v = 50 rakhne ke bajaye x = 5 par 1/2 mv² mein square karna bhool jaana (250 J, option B).</div>",
+   "s": "Step 1 (Velocities at Limits): At x = 0, vᵢ = 0. At x = 5\nm, v_{f} = 2(5)² = 50 m/s.\nStep 2 (Work-Energy Theorem): W = ΔKE =$\\frac{1}{2}$m(v_{f}²\n− vᵢ²) =$\\frac{1}{2}$(1)(50² − 0) = 1250 J.\nKahan Galti Ho Sakti Hai: v = 50 rakhne ke bajaye x = 5 par 1/2 mv² mein square karna bhool jaana (250 J, option B).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -30,7 +30,7 @@
   {
    "id": "mz-wpe-2",
    "no": 2,
-   "q": "The rain drop of mass 1 g, starts with zero velocity from a height of 1 km. It hits the ground with a speed of 5 m/s. The work done by the unknown resistive force is ____ J. (take g = 10 m/s<sup>2</sup>)",
+   "q": "The rain drop of mass 1 g, starts with zero velocity from a height of 1 km. It hits the ground with a speed of 5 m/s. The work done by the unknown resistive force is ____ J. (take g = 10 m/s²)",
    "o": [
     "-8.75",
     "-8.35",
@@ -38,7 +38,7 @@
     "-9.98"
    ],
    "a": 4,
-   "s": "Q2. (JEE Main 2026 (Online) 6th April Morning Shift)\n&rArr; Correct Answer: (D)\nStep 1 (Work-Energy Theorem): W<sub>g</sub> + W<sub>res</sub> = ΔKE =\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> − 0.\nStep 2 (Calculate): m = 10<sup>−3</sup> kg, h = 1000 m ⇒ W<sub>g</sub> =\nmgh = 10<sup>−3</sup> × 10 × 1000 = 10 J. Final KE = 0.5 × 10<sup>−3</sup> ×\n25 = 0.0125 J. Thus W<sub>res</sub> = 0.0125 − 10 = −9.9875 J ≈\n−9.98 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 5 m/s ko 50 m/s padh lena (8.75 J aa jayega, option A) ya mass ko gram mein chhod dena.</div>",
+   "s": "Step 1 (Work-Energy Theorem): W_{g} + Wᵣₑₛ = ΔKE =\n$\\frac{1}{2}$mv² − 0.\nStep 2 (Calculate): m = 10⁻³ kg, h = 1000 m ⇒ W_{g} =\nmgh = 10⁻³ × 10 × 1000 = 10 J. Final KE = 0.5 × 10⁻³ ×\n25 = 0.0125 J. Thus Wᵣₑₛ = 0.0125 − 10 = −9.9875 J ≈\n−9.98 J.\nKahan Galti Ho Sakti Hai: 5 m/s ko 50 m/s padh lena (8.75 J aa jayega, option A) ya mass ko gram mein chhod dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -50,7 +50,7 @@
   {
    "id": "mz-wpe-3",
    "no": 3,
-   "q": "A mass of 1 kg is kept on an inclined plane with 30° inclination with respect to horizontal plane and it is at rest initially. Then the whole assembly is moved up with constant velocity of 4 m/s. The work done by the frictional force in time 2 s is ____ J. (Take g = 10 m/s<sup>2</sup>)",
+   "q": "A mass of 1 kg is kept on an inclined plane with 30° inclination with respect to horizontal plane and it is at rest initially. Then the whole assembly is moved up with constant velocity of 4 m/s. The work done by the frictional force in time 2 s is ____ J. (Take g = 10 m/s²)",
    "o": [
     "20",
     "25",
@@ -58,7 +58,7 @@
     "10"
    ],
    "a": 1,
-   "s": "Q3. (JEE Main 2026 (Online) 5th April Evening Shift)\n&rArr; Correct Answer: (A)\nStep 1 (Static Friction on Block): Block is at rest on\nincline, so static friction f<sub>s</sub> = mg sin 30° = 1 × 10 × 0.5\n= 5 N (acting up along the incline).\nStep 2 (Vertical Displacement of Assembly): In t = 2\ns, assembly moves vertically upward by d = vt = 4 × 2\n= 8 m.\nStep 3 (Work Done by Friction): Angle between f<sub>s</sub>\n(along incline, 30° above horizontal, i.e., 60° from\nvertical) and upward vertical displacement is 60°. Thus\nW = f<sub>s</sub> d cos 60° = 5 × 8 × 0.5 = 20 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Block incline par rest par hai yeh dekh ke work done by friction zero samajh lena — ground frame mein assembly upar chal rahi hai toh displacement 8 m hai!</div>\n, MISTAKE ALERTS &amp; SHORT TRICKS",
+   "s": "Step 1 (Static Friction on Block): Block is at rest on\nincline, so static friction fₛ = mg sin 30° = 1 × 10 × 0.5\n= 5 N (acting up along the incline).\nStep 2 (Vertical Displacement of Assembly): In t = 2\ns, assembly moves vertically upward by d = vt = 4 × 2\n= 8 m.\nStep 3 (Work Done by Friction): Angle between fₛ\n(along incline, 30° above horizontal, i.e., 60° from\nvertical) and upward vertical displacement is 60°. Thus\nW = fₛ d cos 60° = 5 × 8 × 0.5 = 20 J.\nKahan Galti Ho Sakti Hai: Block incline par rest par hai yeh dekh ke work done by friction zero samajh lena — ground frame mein assembly upar chal rahi hai toh displacement 8 m hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -70,7 +70,7 @@
   {
    "id": "mz-wpe-4",
    "no": 4,
-   "q": "A spherical ball of mass 2 kg falls from a height of 10 m and is brought to rest after penetrating 10 cm into sand. The average force exerted by sand on the ball is _________ N. (Take g = 10 m/s<sup>2</sup>)",
+   "q": "A spherical ball of mass 2 kg falls from a height of 10 m and is brought to rest after penetrating 10 cm into sand. The average force exerted by sand on the ball is _________ N. (Take g = 10 m/s²)",
    "o": [
     "1980",
     "2020",
@@ -78,7 +78,7 @@
     "1000 — 123 QUESTIONS"
    ],
    "a": 2,
-   "s": "Q4. (JEE Main 2026 (Online) 2nd April Evening Shift)\n&rArr; Correct Answer: (B)\nStep 1 (Work-Energy Theorem from Top to Rest):\nTotal vertical fall = h + s = 10 + 0.1 = 10.1 m.\nStep 2 (Average Resistive Force): mg(h + s) − F<sub>avg</sub> s\n= 0 ⇒ F<sub>avg</sub> =<span class=\"frac\"><span class=\"num\">2 × 10 × 10.1</span><span class=\"den\">0.1</span></span>= 2020 N.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Sand ke andar penetration 0.1 m mein gravity ka work mgs add karna bhool jaana (2000 N aa jayega, option C)!</div>\n<div class=\"trick-box\"><b>Samajh Lo / Short Trick:</b> F<sub>avg</sub> = mg(1 +<span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">s</span></span>) = 20(1 +</div>\n<span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">0.1</span></span>) = 20(101) = 2020 N!",
+   "s": "Step 1 (Work-Energy Theorem from Top to Rest):\nTotal vertical fall = h + s = 10 + 0.1 = 10.1 m.\nStep 2 (Average Resistive Force): mg(h + s) − F_{avg} s\n= 0 ⇒ F_{avg} =$\\frac{2 × 10 × 10.1}{0.1}$= 2020 N.\nKahan Galti Ho Sakti Hai: Sand ke andar penetration 0.1 m mein gravity ka work mgs add karna bhool jaana (2000 N aa jayega, option C)!\nSamajh Lo / Short Trick: F_{avg} = mg(1 +$\\frac{h}{s}$) = 20(1 +\n$\\frac{10}{0.1}$) = 20(101) = 2020 N!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -90,7 +90,7 @@
   {
    "id": "mz-wpe-8",
    "no": 8,
-   "q": "Given below are two statements :\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "q": "Given below are two statements :\nStatement I : An object moves from positio r to $\\frac{n}{F.}$ ¹ position r₂ under a conservative force field The work done by the force is W = −∫ᵣ₁ʳ2 F · dr.\nStatement II : Any object moving from one location to another location can follow infinite number of paths. Therefore, the amount of work done by the object changes with the path it follows for a conservative force.\nIn the light of the above statements, choose the correct answer from the options given below :",
    "o": [
     "Statement I is true but Statement II is false",
     "Statement I is false but Statement II is true",
@@ -98,7 +98,7 @@
     "Both Statement I and Statement II are true"
    ],
    "a": 3,
-   "s": "Q8. (JEE Main 2026 (Online) 22nd January Evening\nShift) &rArr; Correct Answer: (C)\nStep<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">F</span></span>(Statement I): Work done by a force is W =\n+∫<sub>r1</sub><sup>r</sup>2 · dr (the minus sign is for change in potential\nenergy ΔU, not work done by the force). Hence\nStatement I is false.\nStep 2 (Statement II): Work done by a conservative\nforce is independent of the path followed (depends\nonly on initial and final positions). Hence Statement II\nis also false.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> ΔU = −∫ F·dr ko work done W samajh ke Statement I ko true maan lena!</div>",
+   "s": "Step$\\frac{1}{F}$(Statement I): Work done by a force is W =\n+∫ᵣ₁ʳ2 · dr (the minus sign is for change in potential\nenergy ΔU, not work done by the force). Hence\nStatement I is false.\nStep 2 (Statement II): Work done by a conservative\nforce is independent of the path followed (depends\nonly on initial and final positions). Hence Statement II\nis also false.\nKahan Galti Ho Sakti Hai: ΔU = −∫ F·dr ko work done W samajh ke Statement I ko true maan lena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -110,7 +110,7 @@
   {
    "id": "mz-wpe-9",
    "no": 9,
-   "q": "A body of mass 2 kg is moving along x-direction such that its displacement as function of time is given by x(t) = αt<sup>2</sup> + βt + γ m, where α = 1 m/s<sup>2</sup>, β = 1 m/s and γ = 1 m. The work done on the body during the time interval t = 2 s to t = 3 s, is ________ J.",
+   "q": "A body of mass 2 kg is moving along x-direction such that its displacement as function of time is given by x(t) = αt² + βt + γ m, where α = 1 m/s², β = 1 m/s and γ = 1 m. The work done on the body during the time interval t = 2 s to t = 3 s, is ________ J.",
    "o": [
     "42",
     "24",
@@ -118,7 +118,7 @@
     "12"
    ],
    "a": 2,
-   "s": "Q9. (JEE Main 2026 (Online) 21st January Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Velocity): x(t) = t<sup>2</sup> + t + 1 ⇒ v(t) =<span class=\"frac\"><span class=\"num\">dx</span><span class=\"den\">dt</span></span>= 2t +\n1.\nStep 2 (Work-Energy Theorem): At t = 2 s, v<sub>1</sub> = 5 m/s;\nat t = 3 s, v<sub>2</sub> = 7 m/s. W = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m(v<sub>2</sub><sup>2</sup> − v<sub>1</sub><sup>2</sup>) = {f('1',\n'2')}(2)(49 − 25) = 24 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> v(t) nikalne ke bajaye x(t) mein values put kar dena.</div>",
+   "s": "Step 1 (Velocity): x(t) = t² + t + 1 ⇒ v(t) =$\\frac{dx}{dt}$= 2t +\n1.\nStep 2 (Work-Energy Theorem): At t = 2 s, v₁ = 5 m/s;\nat t = 3 s, v₂ = 7 m/s. W = $\\frac{1}{2}$m(v₂² − v₁²) = {f('1',\n'2')}(2)(49 − 25) = 24 J.\nKahan Galti Ho Sakti Hai: v(t) nikalne ke bajaye x(t) mein values put kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -132,13 +132,13 @@
    "no": 10,
    "q": "Potential energy (V) versus distance (x) is given by the graph. Rank various regions as per the magnitudes of the force (F) acting on a particle from high to low.",
    "o": [
-    "F<sub>BC</sub> &gt; F<sub>AB</sub> &gt; F<sub>DE</sub> &gt; F<sub>CD</sub>",
-    "F<sub>BC</sub> &gt; F<sub>CD</sub> &gt; F<sub>DE</sub> &gt; F<sub>AB</sub>",
-    "F<sub>CD</sub> &gt; F<sub>AB</sub> &gt; F<sub>BC</sub> &gt; F<sub>DE</sub>",
-    "F<sub>CD</sub> &gt; F<sub>DE</sub> &gt; F<sub>AB</sub> &gt; F<sub>BC</sub>"
+    "F_{BC} > F_{AB} > F_{DE} > F_{CD}",
+    "F_{BC} > F_{CD} > F_{DE} > F_{AB}",
+    "F_{CD} > F_{AB} > F_{BC} > F_{DE}",
+    "F_{CD} > F_{DE} > F_{AB} > F_{BC}"
    ],
    "a": 1,
-   "s": "Q10. (JEE Main 2026 (Online) 21st January Morning\nShift) &rArr; Correct Answer: (A)\nStep 1 (Force from V-x Graph): |F| = |<span class=\"frac\"><span class=\"num\">dV</span><span class=\"den\">1d−x0)</span></span>| = |slope|.\nStep 2 (Compute Slopes): AB: (1−0)/( = 1. BC:\n(4−1)/(2−1) = 3. CD: (4−4)/(4−2) = 0. DE: |3−4|/(6−4)\n= 0.5. Thus F<sub>BC</sub> &gt; F<sub>AB</sub> &gt; F<sub>DE</sub> &gt; F<sub>CD</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Slope ke bajaye V ki value dekh ke rank kar dena.</div>",
+   "s": "Step 1 (Force from V-x Graph): |F| = |$\\frac{dV}{1d−x0)}$| = |slope|.\nStep 2 (Compute Slopes): AB: (1−0)/( = 1. BC:\n(4−1)/(2−1) = 3. CD: (4−4)/(4−2) = 0. DE: |3−4|/(6−4)\n= 0.5. Thus F_{BC} > F_{AB} > F_{DE} > F_{CD}.\nKahan Galti Ho Sakti Hai: Slope ke bajaye V ki value dekh ke rank kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -151,15 +151,15 @@
   {
    "id": "mz-wpe-11",
    "no": 11,
-   "q": "A block of mass 2 kg is attached to one end of a massless spring whose other end is fixed at a wall. The spring-mass system moves on a frictionless horizontal table. The spring’s natural length is 2 m and spring constant is 200 N/m. The block is pushed such that the length of the spring becomes 1 m and then released. At distance x m (x &lt; 2) from the wall, the speed of the block will be",
+   "q": "A block of mass 2 kg is attached to one end of a massless spring whose other end is fixed at a wall. The spring-mass system moves on a frictionless horizontal table. The spring’s natural length is 2 m and spring constant is 200 N/m. The block is pushed such that the length of the spring becomes 1 m and then released. At distance x m (x < 2) from the wall, the speed of the block will be",
    "o": [
-    "10[1 − (2 − x)<sup>2</sup>]<sup>1/2</sup> m/s",
-    "10[1 − (2 − x)<sup>2</sup>]<sup>3/2</sup> m/s",
-    "10[1 − (2 − x)<sup>2</sup>] m/s",
-    "10[1 − (2 − x)<sup>2</sup>]<sup>2</sup> m/s"
+    "10[1 − (2 − x)²]^{1/2} m/s",
+    "10[1 − (2 − x)²]^{3/2} m/s",
+    "10[1 − (2 − x)²] m/s",
+    "10[1 − (2 − x)²]² m/s"
    ],
    "a": 1,
-   "s": "Q11. (JEE Main 2025 (Online) 8th April Evening Shift)\n&rArr; Correct Answer: (A)\nStep 1 (Amplitude &amp; Displacement from Equilibrium):\nNatural length l<sub>0</sub> = 2 m, compressed to 1 m ⇒\namplitude A = 2 − 1 = 1 m. At distance x from wall,\ndisplacement from mean is X = 2 − x.\nStep 2 (SHM / Energy Conservation): ω =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">m</span></span></span></span>=\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">200</span><span class=\"den\"><sub>2</sub>2<sub>1/2</sub></span></span></span></span>= 10 rad/s. Speed v = ω<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">A − X</span></span><sup>2</sup> <sup>2</sup> = 10[1 − (2\n− x) ] m/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> x ko hi compression maan ke (x − 1) rakh dena — mean position x = 2 m par hai toh compression (2 − x) hoga!</div>",
+   "s": "Step 1 (Amplitude & Displacement from Equilibrium):\nNatural length l₀ = 2 m, compressed to 1 m ⇒\namplitude A = 2 − 1 = 1 m. At distance x from wall,\ndisplacement from mean is X = 2 − x.\nStep 2 (SHM / Energy Conservation): ω =√$\\frac{k}{m}$=\n√$\\frac{200}{_{2}2_{1/2}}$= 10 rad/s. Speed v = ω√A − X² ² = 10[1 − (2\n− x) ] m/s.\nKahan Galti Ho Sakti Hai: x ko hi compression maan ke (x − 1) rakh dena — mean position x = 2 m par hai toh compression (2 − x) hoga!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -179,7 +179,7 @@
     "Gravitational force"
    ],
    "a": 1,
-   "s": "Q12. (JEE Main 2025 (Online) 7th April Evening Shift)\n&rArr; Correct Answer: (A)\nStep 1 (Conservative vs Non-Conservative): Potential\nenergy is defined only for conservative forces.\nFrictional force is non-conservative (dissipative), so it\ncannot be expressed in terms of potential energy.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Restoring force ko non- conservative samajh lena — spring restoring force conservative hota hai.</div>",
+   "s": "Step 1 (Conservative vs Non-Conservative): Potential\nenergy is defined only for conservative forces.\nFrictional force is non-conservative (dissipative), so it\ncannot be expressed in terms of potential energy.\nKahan Galti Ho Sakti Hai: Restoring force ko non- conservative samajh lena — spring restoring force conservative hota hai.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -191,15 +191,15 @@
   {
    "id": "mz-wpe-13",
    "no": 13,
-   "q": "An object of mas<span class=\"frac\"><span class=\"num\">s</span><span class=\"den\">Ff</span></span>1000 g experiences a time dependent force = (2ti + 3t<sup>2</sup>j) N. The power generated by the orce at time t is:",
+   "q": "An object of mas$\\frac{s}{Ff}$1000 g experiences a time dependent force = (2ti + 3t²j) N. The power generated by the orce at time t is:",
    "o": [
-    "(2t<sup>2</sup> + 18t<sup>3</sup>) W",
-    "(3t<sup>3</sup> + 5t<sup>5</sup>) W",
-    "(2t<sup>3</sup> + 3t<sup>5</sup>) W",
-    "(2t<sup>2</sup> + 3t<sup>3</sup>) W"
+    "(2t² + 18t³) W",
+    "(3t³ + 5t⁵) W",
+    "(2t³ + 3t⁵) W",
+    "(2t² + 3t³) W"
    ],
    "a": 3,
-   "s": "Q13. (JEE Main 2025 (Online) 7th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Vel <span class=\"frac\"><span class=\"num\">oc</span><span class=\"den\">v</span></span>ity): m = 1 kg ⇒ a = 2ti + 3t<sup>2</sup>j.\nIntegrating: = t<sup>2</sup>i + <sup>3</sup>j ssuming v = 0 at t = 0).\n<span class=\"frac\"><span class=\"num\">t</span><span class=\"den\">F</span></span> <span class=\"frac\"><span class=\"num\">(a</span><span class=\"den\">v</span></span>\nStep 2 (Power): P = · = (2t)(t<sup>2</sup>) + (3t<sup>2</sup>)(t<sup>3</sup>) = (2t<sup>3</sup> +\n3t<sup>5</sup>) W.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Integrate karne ke bajaye differentiate karke F·a nikal dena!</div>",
+   "s": "Step 1 (Vel $\\frac{oc}{v}$ity): m = 1 kg ⇒ a = 2ti + 3t²j.\nIntegrating: = t²i + ³j ssuming v = 0 at t = 0).\n$\\frac{t}{F}$ $\\frac{(a}{v}$\nStep 2 (Power): P = · = (2t)(t²) + (3t²)(t³) = (2t³ +\n3t⁵) W.\nKahan Galti Ho Sakti Hai: Integrate karne ke bajaye differentiate karke F·a nikal dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -219,7 +219,7 @@
     "245 J"
    ],
    "a": 4,
-   "s": "Q14. (JEE Main 2025 (Online) 4th April Evening Shift)\n&rArr; Correct Answer: (D)\nStep 1 (Pulling Force for Uniform Velocity): F cos 45°\n= μ(mg − F sin 45°) ⇒ F( 1 ) = 0.25(25 × 9.8 − F<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">√2</span></span>\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>\n) ⇒ 1.25 F = 61.25 ⇒ F cos 45° =<span class=\"frac\"><span class=\"num\">61.25</span><span class=\"den\">) d1.2=54</span></span>= 49 N.\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">Wo2rk</span></span>\nStep 2 ( Done): W = (F cos 45° 9 × 5 = 245\nJ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> N = mg leke F cos 45° = μmg = 61.25 N nikalna (306 J aa jayega) — pulling mein F sin 45° se normal reaction ghatta hai!</div>",
+   "s": "Step 1 (Pulling Force for Uniform Velocity): F cos 45°\n= μ(mg − F sin 45°) ⇒ F( 1 ) = 0.25(25 × 9.8 − F$\\frac{1}{√2}$\n√2\n) ⇒ 1.25 F = 61.25 ⇒ F cos 45° =$\\frac{61.25}{) d1.2=54}$= 49 N.\n√Wo2rk\nStep 2 ( Done): W = (F cos 45° 9 × 5 = 245\nJ.\nKahan Galti Ho Sakti Hai: N = mg leke F cos 45° = μmg = 61.25 N nikalna (306 J aa jayega) — pulling mein F sin 45° se normal reaction ghatta hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -231,7 +231,7 @@
   {
    "id": "mz-wpe-15",
    "no": 15,
-   "q": "A block of mass 1 kg, moving along x with speed v<sub>i</sub> = 10 m/s enters a rough region ranging from x = 0.1 m to x = 1.9 m. The retarding force acting on the block in this range is F<sub>r</sub> = −kx N, with k = 10 N/m. Then the final speed of the block as it crosses rough region is.",
+   "q": "A block of mass 1 kg, moving along x with speed vᵢ = 10 m/s enters a rough region ranging from x = 0.1 m to x = 1.9 m. The retarding force acting on the block in this range is Fᵣ = −kx N, with k = 10 N/m. Then the final speed of the block as it crosses rough region is.",
    "o": [
     "4 m/s",
     "10 m/s",
@@ -239,7 +239,7 @@
     "6 m/s"
    ],
    "a": 3,
-   "s": "Q15. (JEE Main 2025 (Online) 3rd April Evening Shift)\n&rArr; Correct Answer: (C)\nStep 1 (Work Done by Retarding Force): W = ∫<sub>0.1</sub><sup>1.9</sup>\n(−10x) dx = −5[(1.9)<sup>2</sup> − (0.1)<sup>2</sup>] = −5(3.61 − 0.01) = −18\nJ.\nStep 2 (Final Speed):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">v2</span></span>mv<sub>f</sub><sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">.2</span></span>(1)(10<sup>2</sup>) − 18 = 50 −\n18 = 32 ⇒ v<sub>f</sub><sup>2</sup> = 64 ⇒ <sub>f</sub> = 8 m/s\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1.9 − 0.1 = 1.8 leke −1/2 k(1.8)² kar dena — integration x_f² − x_i² hota hai, (x_f − x_i)² nahi!</div>",
+   "s": "Step 1 (Work Done by Retarding Force): W = ∫_{0.1}^{1.9}\n(−10x) dx = −5[(1.9)² − (0.1)²] = −5(3.61 − 0.01) = −18\nJ.\nStep 2 (Final Speed):$\\frac{1}{v2}$mv_{f}² =$\\frac{1}{.2}$(1)(10²) − 18 = 50 −\n18 = 32 ⇒ v_{f}² = 64 ⇒ _{f} = 8 m/s\nKahan Galti Ho Sakti Hai: 1.9 − 0.1 = 1.8 leke −1/2 k(1.8)² kar dena — integration x_f² − x_i² hota hai, (x_f − x_i)² nahi!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -253,13 +253,13 @@
    "no": 16,
    "q": "A particle is released from height S above the surface of the earth. At certain height its kinetic energy is three times its potential energy. The height from the surface of the earth and the speed of the particle at that instant are respectively.",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">S</span><span class=\"den\">S4</span></span>,<span class=\"frac\"><span class=\"num\">3gS</span><span class=\"den\">3g2S</span></span>",
+    "$\\frac{S}{S4}$,$\\frac{3gS}{3g2S}$",
     ", 2 2",
-    "<span class=\"frac\"><span class=\"num\">S</span><span class=\"den\">4</span></span>,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">3gS</span><span class=\"den\">2</span></span></span></span>",
-    "<span class=\"frac\"><span class=\"num\">S</span><span class=\"den\">2</span></span>,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">3gS</span><span class=\"den\">2</span></span></span></span>"
+    "$\\frac{S}{4}$,√$\\frac{3gS}{2}$",
+    "$\\frac{S}{2}$,√$\\frac{3gS}{2}$"
    ],
    "a": 3,
-   "s": "Q16. (JEE Main 2025 (Online) 3rd April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Height h): Total energy = mgS. At height h, KE\n= 3 PE ⇒ 4 PE = mgS ⇒ 4 mgh = mgS ⇒ h =<span class=\"frac\"><span class=\"num\">S</span><span class=\"den\">4</span></span>.\nStep 2 (Speed v):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> =<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>mgS ⇒ v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">3gS</span><span class=\"den\">2</span></span></span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Square root lagana bhool jaana (option A).</div>",
+   "s": "Step 1 (Height h): Total energy = mgS. At height h, KE\n= 3 PE ⇒ 4 PE = mgS ⇒ 4 mgh = mgS ⇒ h =$\\frac{S}{4}$.\nStep 2 (Speed v):$\\frac{1}{2}$mv² =$\\frac{3}{4}$mgS ⇒ v =√$\\frac{3gS}{2}$.\nKahan Galti Ho Sakti Hai: Square root lagana bhool jaana (option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -271,15 +271,15 @@
   {
    "id": "mz-wpe-17",
    "no": 17,
-   "q": "A sand dropper drops sand of mass m(t) on a conveyer belt at a rate proportional to the square root of speed (v) of the belt, i.e.,<span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">eldttat</span></span>∝<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">v.</span></span>If P is the power delivered to run the b constant speed then which of the following relationship is true?",
+   "q": "A sand dropper drops sand of mass m(t) on a conveyer belt at a rate proportional to the square root of speed (v) of the belt, i.e.,$\\frac{dm}{eldttat}$∝√v.If P is the power delivered to run the b constant speed then which of the following relationship is true?",
    "o": [
-    "P ∝<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">v</span></span>",
+    "P ∝√v",
     "P ∝ v",
-    "P<sup>2</sup> ∝ v<sup>3</sup>",
-    "P<sup>2</sup> ∝ v<sup>5</sup>"
+    "P² ∝ v³",
+    "P² ∝ v⁵"
    ],
    "a": 4,
-   "s": "Q17. (JEE Main 2025 (Online) 29th January Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Force &amp; Power): F = v<span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">dt</span></span>∝ v · v<sup>1/2</sup> = v<sup>3/2</sup>.\nStep 2 (Power Relation): P = Fv ∝ v<sup>5/2</sup> ⇒ P<sup>2</sup> ∝ v<sup>5</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> P = Fv mein ek v multiply karna bhool ke P² ∝ v³ (option C) tick kar dena!</div>",
+   "s": "Step 1 (Force & Power): F = v$\\frac{dm}{dt}$∝ v · v^{1/2} = v^{3/2}.\nStep 2 (Power Relation): P = Fv ∝ v^{5/2} ⇒ P² ∝ v⁵.\nKahan Galti Ho Sakti Hai: P = Fv mein ek v multiply karna bhool ke P² ∝ v³ (option C) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -291,7 +291,7 @@
   {
    "id": "mz-wpe-18",
    "no": 18,
-   "q": "A body of mass 4 kg is placed on a plane at a point P <span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">Fc</span></span>aving coordinates (3, 4) m. Under the action of force = (2i + 3j) N, it moves to a new point Q having oordinates (6, 10) m in 4 sec. The average power and instantaneous power at the end of 4 sec are in the ratio of :",
+   "q": "A body of mass 4 kg is placed on a plane at a point P $\\frac{h}{Fc}$aving coordinates (3, 4) m. Under the action of force = (2i + 3j) N, it moves to a new point Q having oordinates (6, 10) m in 4 sec. The average power and instantaneous power at the end of 4 sec are in the ratio of :",
    "o": [
     "4 : 3",
     "13 : 6",
@@ -299,7 +299,7 @@
     "6 : 13"
    ],
    "a": 4,
-   "s": "Q18. (JEE Main 2025 (Online) 28th January Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Average Power): s = (6−3)i + (10−4)j = 3i + 6j\nm. W = F · s = 2(3) + 3(6) = 24 J ⇒ P<sub>avg</sub> =<span class=\"frac\"><span class=\"num\">24</span><span class=\"den\">4 F</span></span>= 6 W.\nStep 2 (Instantaneous Power at t = 4 s): a = , so\n4\nv(4) = a × 4 = F = 2i + 3j m/s. Wait: let's check if initia<span class=\"frac\"><span class=\"num\">l</span><span class=\"den\">s</span></span>\nvelocity was zero! Wait: if initial velocity is u = 0, then\n=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">e2a</span></span>at<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">ia2l</span></span>(2i + 3j)/4 × 16 = 4i + 6j ≠ 3i + 6j! That\nm ns init veloc<span class=\"frac\"><span class=\"num\">it</span><span class=\"den\">s=</span></span>y is<span class=\"frac\"><span class=\"num\">N</span><span class=\"den\">(u=</span></span> O<span class=\"frac\"><span class=\"num\">T</span><span class=\"den\">iv+)</span></span>zero (o <span class=\"frac\"><span class=\"num\">r F</span><span class=\"den\">(vu</span></span>i <span class=\"frac\"><span class=\"num\">s n</span><span class=\"den\">3v.)</span></span> ot<span class=\"frac\"><span class=\"num\">th</span><span class=\"den\">u6</span></span>e<span class=\"frac\"><span class=\"num\">o</span><span class=\"den\">⇒v</span></span>nly\nforce)! Wait: <span class=\"frac\"><span class=\"num\">us</span><span class=\"den\">v</span></span>in<span class=\"frac\"><span class=\"num\">g</span><span class=\"den\">u=</span></span> <span class=\"frac\"><span class=\"num\">=</span><span class=\"den\">(a1.t</span></span>+ t/2 = 2 + ⇒ +<span class=\"frac\"><span class=\"num\">=</span><span class=\"den\">hva</span></span>\n1.5i + 3j, and − 2 3j ⇒ 2 = 5i + j =\n1.75i + 3j ⇒ P 5) + 3(3) 2 W? Wait: w t\n<sup>inst</sup> <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">F</span></span> <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">v</span></span> <span class=\"frac\"><span class=\"num\">= 1</span><span class=\"den\">v</span></span> <span class=\"frac\"><span class=\"num\">.5</span><span class=\"den\">at</span></span>\nif they used P<sub>inst</sub> = · assuming = = 2i + 3j?\nThen P<sub>inst</sub> = 2<sup>2</sup> + 3<sup>2</sup> = 13 W!! And P<sub>avg</sub> : P<sub>inst</sub> = 6 : 13\n(exact option D!).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Option (B) 13 : 6 aur (D) 6 : 13 mein order dhyan se dekho — P_avg : P_inst pucha hai, toh 6 : 13 hoga!</div>",
+   "s": "Step 1 (Average Power): s = (6−3)i + (10−4)j = 3i + 6j\nm. W = F · s = 2(3) + 3(6) = 24 J ⇒ P_{avg} =$\\frac{24}{4 F}$= 6 W.\nStep 2 (Instantaneous Power at t = 4 s): a = , so\n4\nv(4) = a × 4 = F = 2i + 3j m/s. Wait: let's check if initia$\\frac{l}{s}$\nvelocity was zero! Wait: if initial velocity is u = 0, then\n=$\\frac{1}{e2a}$at² =$\\frac{1}{ia2l}$(2i + 3j)/4 × 16 = 4i + 6j ≠ 3i + 6j! That\nm ns init veloc$\\frac{it}{s=}$y is$\\frac{N}{(u=}$ O$\\frac{T}{iv+)}$zero (o $\\frac{r F}{(vu}$i $\\frac{s n}{3v.)}$ ot$\\frac{th}{u6}$e$\\frac{o}{⇒v}$nly\nforce)! Wait: $\\frac{us}{v}$in$\\frac{g}{u=}$ $\\frac{=}{(a1.t}$+ t/2 = 2 + ⇒ +$\\frac{=}{hva}$\n1.5i + 3j, and − 2 3j ⇒ 2 = 5i + j =\n1.75i + 3j ⇒ P 5) + 3(3) 2 W? Wait: w t\nⁱⁿˢᵗ $\\frac{2}{F}$ $\\frac{7}{v}$ $\\frac{= 1}{v}$ $\\frac{.5}{at}$\nif they used Pᵢₙₛₜ = · assuming = = 2i + 3j?\nThen Pᵢₙₛₜ = 2² + 3² = 13 W!! And P_{avg} : Pᵢₙₛₜ = 6 : 13\n(exact option D!).\nKahan Galti Ho Sakti Hai: Option (B) 13 : 6 aur (D) 6 : 13 mein order dhyan se dekho — P_avg : P_inst pucha hai, toh 6 : 13 hoga!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -313,13 +313,13 @@
    "no": 19,
    "q": "A bead of mass ‘m’ slides without friction on the wall of a vertical circular hoop of radius ‘R’ as shown in figure. The bead moves under the combined action of gravity and a massless spring (k) attached to the bottom of the hoop. The equilibrium length of the spring is ‘R’. If the bead is released from top of the hoop with (negligible) zero initial speed, velocity of bead, when the length of spring becomes ‘R’, would be (spring constant is ‘k’, g is acceleration due to gravity)",
    "o": [
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">kR<sup>2</sup></span><span class=\"den\">m</span></span></span></span>2Rg +",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">kR<sup>2</sup></span><span class=\"den\">m</span></span></span></span>3Rg +",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">4kR<sup>2</sup></span><span class=\"den\">m</span></span></span></span>2Rg +",
-    "2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">kR<sup>2</sup></span><span class=\"den\">m</span></span></span></span>gR +"
+    "√$\\frac{kR^{2}}{m}$2Rg +",
+    "√$\\frac{kR^{2}}{m}$3Rg +",
+    "√$\\frac{4kR^{2}}{m}$2Rg +",
+    "2√$\\frac{kR^{2}}{m}$gR +"
    ],
    "a": 2,
-   "s": "Q19. (JEE Main 2025 (Online) 28th January Morning\nShift) &rArr; Correct Answer: (B)\nStep 1 (Geometry): Initially bead is at top (spring\nlength = 2R, extension = 2R − R = R). When spring\nlength becomes R, the triangle (bottom, centre, bead)\nis equilateral, so bead is at angle 60° from bottom, i.e.,\nheight R/2 above bottom (or vertical drop = 2R − R/2 =\n3R/2).\nStep 2 (Energy Conservation):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> = mg(<span class=\"frac\"><span class=\"num\">3R</span><span class=\"den\">2</span></span>) +\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>kR<sup>2</sup> ⇒ v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">kR<sup>2</sup></span><span class=\"den\">m</span></span></span></span>3Rg + .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Bead ki final height centre ke level (R) par maan ke drop R le lena — jab spring length R hogi toh triangle equilateral (60°) banega, isliye vertical drop 3R/2 hoga!</div>",
+   "s": "Step 1 (Geometry): Initially bead is at top (spring\nlength = 2R, extension = 2R − R = R). When spring\nlength becomes R, the triangle (bottom, centre, bead)\nis equilateral, so bead is at angle 60° from bottom, i.e.,\nheight R/2 above bottom (or vertical drop = 2R − R/2 =\n3R/2).\nStep 2 (Energy Conservation):$\\frac{1}{2}$mv² = mg($\\frac{3R}{2}$) +\n$\\frac{1}{2}$kR² ⇒ v =√$\\frac{kR^{2}}{m}$3Rg + .\nKahan Galti Ho Sakti Hai: Bead ki final height centre ke level (R) par maan ke drop R le lena — jab spring length R hogi toh triangle equilateral (60°) banega, isliye vertical drop 3R/2 hoga!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -332,7 +332,7 @@
   {
    "id": "mz-wpe-20",
    "no": 20,
-   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R\nIn the light of the above statements, choose the most appropriate answer from the options given below",
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A : In a central force field, the work done is independent of the path chosen.\nReason R : Every force encountered in mechanics does not have an associated potential energy.\nIn the light of the above statements, choose the most appropriate answer from the options given below",
    "o": [
     "A is false but R is true",
     "Both A and R are true but R is NOT the correct explanation of A",
@@ -340,7 +340,7 @@
     "Both A and R are true and R is the correct explanation of A"
    ],
    "a": 2,
-   "s": "Q20. (JEE Main 2025 (Online) 28th January Morning\nShift) &rArr; Correct Answer: (B)\nStep 1 (Assertion A): Central forces are conservative,\nso work done is path-independent (A is true).\nStep 2 (Reason R): Non-conservative forces like\nfriction do not have potential energy (R is true, but\ndoes not explain A).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Dono true dekh ke D tick kar dena — R, A ko explain nahi karta.</div>",
+   "s": "Step 1 (Assertion A): Central forces are conservative,\nso work done is path-independent (A is true).\nStep 2 (Reason R): Non-conservative forces like\nfriction do not have potential energy (R is true, but\ndoes not explain A).\nKahan Galti Ho Sakti Hai: Dono true dekh ke D tick kar dena — R, A ko explain nahi karta.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -352,15 +352,15 @@
   {
    "id": "mz-wpe-21",
    "no": 21,
-   "q": "A force F = α + βx<sup>2</sup> acts on an object in the x- direction. The work done by the force is 5 J when the object is displaced by 1 m. If the constant α = 1 N then β will be",
+   "q": "A force F = α + βx² acts on an object in the x- direction. The work done by the force is 5 J when the object is displaced by 1 m. If the constant α = 1 N then β will be",
    "o": [
-    "15 N/m<sup>2</sup>",
-    "10 N/m<sup>2</sup>",
-    "12 N/m<sup>2</sup>",
-    "8 N/m<sup>2</sup>"
+    "15 N/m²",
+    "10 N/m²",
+    "12 N/m²",
+    "8 N/m²"
    ],
    "a": 3,
-   "s": "Q21. (JEE Main 2025 (Online) 24th January Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Integrate Force): W = ∫<sub>0</sub><sup>1</sup> (α + βx<sup>2</sup>) dx = α(1) +\n<span class=\"frac\"><span class=\"num\">β</span><span class=\"den\">3</span></span>(1)<sup>3</sup> = 5.\nStep 2 (Solve for β): 1 +<span class=\"frac\"><span class=\"num\">β</span><span class=\"den\">3</span></span>= 5 ⇒ β = 12 N/m<sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Integrate karne ke bajaye direct F(1) = α + β = 5 kar dena!</div>",
+   "s": "Step 1 (Integrate Force): W = ∫₀¹ (α + βx²) dx = α(1) +\n$\\frac{β}{3}$(1)³ = 5.\nStep 2 (Solve for β): 1 +$\\frac{β}{3}$= 5 ⇒ β = 12 N/m².\nKahan Galti Ho Sakti Hai: Integrate karne ke bajaye direct F(1) = α + β = 5 kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -372,15 +372,15 @@
   {
    "id": "mz-wpe-22",
    "no": 22,
-   "q": "A force F = 2i + bj + k is applied o <span class=\"frac\"><span class=\"num\">n a</span><span class=\"den\">tki.</span></span>particle and it undergoes a displacement i − 2j − What will be the value of b, if work done on the par cle is zero.",
+   "q": "A force F = 2i + bj + k is applied o $\\frac{n a}{tki.}$particle and it undergoes a displacement i − 2j − What will be the value of b, if work done on the par cle is zero.",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">13</span></span>",
+    "$\\frac{1}{13}$",
     "2",
     "0",
     "2"
    ],
    "a": 2,
-   "s": "Q22. (JEE Main 2025 (Online) 22nd January Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Dot Product): W = F · s = 2(1) + b(−2) + 1(−1) =\n0 ⇒ 2 − 2b − 1 = 0 ⇒ b =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> k-cap term 1(−1) = −1 miss karna.</div>",
+   "s": "Step 1 (Dot Product): W = F · s = 2(1) + b(−2) + 1(−1) =\n0 ⇒ 2 − 2b − 1 = 0 ⇒ b =$\\frac{1}{2}$.\nKahan Galti Ho Sakti Hai: k-cap term 1(−1) = −1 miss karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -392,15 +392,15 @@
   {
    "id": "mz-wpe-23",
    "no": 23,
-   "q": "A particle of mass m moves on a straight line with its velocity increasing with distance according to the equation v = α<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">llxt,</span></span>where α is a constant. The total work done by a he forces applied on the particle during its displacement from x = 0 to x = d, will be :",
+   "q": "A particle of mass m moves on a straight line with its velocity increasing with distance according to the equation v = α√llxt,where α is a constant. The total work done by a he forces applied on the particle during its displacement from x = 0 to x = d, will be :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">m</span><span class=\"den\">2α<sup>2</sup>d</span></span>",
-    "<span class=\"frac\"><span class=\"num\">md</span><span class=\"den\">2α<sup>2</sup><sub>2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">mα d</span><span class=\"den\">2<sub>2</sub></span></span>",
+    "$\\frac{m}{2α^{2}d}$",
+    "$\\frac{md}{2α^{2}_{2}}$",
+    "$\\frac{mα d}{2_{2}}$",
     "2mα d"
    ],
    "a": 3,
-   "s": "Q23. (JEE Main 2024 (Online) 9th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Work-Energy Theorem): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m(v<sub>f</sub><sup>2</sup> − v<sub>i</sub><sup>2</sup>) =\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m(α<sup>2</sup>d − 0) =<span class=\"frac\"><span class=\"num\">mα<sup>2</sup>d</span><span class=\"den\">2</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 mv² mein v ka square karte waqt α ko square karna bhool jaana.</div>",
+   "s": "Step 1 (Work-Energy Theorem): W =$\\frac{1}{2}$m(v_{f}² − vᵢ²) =\n$\\frac{1}{2}$m(α²d − 0) =$\\frac{mα^{2}d}{2}$.\nKahan Galti Ho Sakti Hai: 1/2 mv² mein v ka square karte waqt α ko square karna bhool jaana.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -414,13 +414,13 @@
    "no": 24,
    "q": "A block is simply released from the top of an inclined plane as shown in the figure above. The maximum compression in the spring when the block hits the spring is :",
    "o": [
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">6</span></span>m",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">5</span></span>m",
+    "√6m",
+    "√5m",
     "1 m",
     "2 m"
    ],
    "a": 4,
-   "s": "Q24. (JEE Main 2024 (Online) 8th April Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Work-Energy Theorem): Height drop h = 10\nsin 30° = 5 m. Frictionless incline, then 2 m rough\nhorizontal (μ = 0.5), then spring (k = 100 N/m) on\nrough/smooth? Wait: check if friction acts under spring\ntoo: W<sub>g</sub> = mgh = 5 × 10 × 5 = 250 J. Friction on 2 m\nrough patch: W<sub>f</sub> = −μmg(2) = −0.5(50)(2) = −50 J.\nStep 2 (Spring Compression): Remaining energy =\n250 − 50 = 200 J =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>kx<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(100)x<sup>2</sup> ⇒ x<sup>2</sup> = 4 ⇒ x =\n2 m.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 2 m rough patch ke baad spring ke neeche bhi friction le lena — JEE key ke mutabik friction sirf 2 m patch par hai, jisse exact x = 2 m aata hai!</div>",
+   "s": "Step 1 (Work-Energy Theorem): Height drop h = 10\nsin 30° = 5 m. Frictionless incline, then 2 m rough\nhorizontal (μ = 0.5), then spring (k = 100 N/m) on\nrough/smooth? Wait: check if friction acts under spring\ntoo: W_{g} = mgh = 5 × 10 × 5 = 250 J. Friction on 2 m\nrough patch: W_{f} = −μmg(2) = −0.5(50)(2) = −50 J.\nStep 2 (Spring Compression): Remaining energy =\n250 − 50 = 200 J =$\\frac{1}{2}$kx² =$\\frac{1}{2}$(100)x² ⇒ x² = 4 ⇒ x =\n2 m.\nKahan Galti Ho Sakti Hai: 2 m rough patch ke baad spring ke neeche bhi friction le lena — JEE key ke mutabik friction sirf 2 m patch par hai, jisse exact x = 2 m aata hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -435,13 +435,13 @@
    "no": 25,
    "q": "Three bodies A, B and C have equal kinetic energies and their masses are 400 g, 1.2 kg and 1.6 kg respectively. The ratio of their linear momenta is :",
    "o": [
-    "1 :<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>: 2",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>:<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>: 1",
-    "1 :<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>:<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>:<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>: 1"
+    "1 :√3: 2",
+    "√3:√2: 1",
+    "1 :√3:√2",
+    "√2:√3: 1"
    ],
    "a": 1,
-   "s": "Q25. (JEE Main 2024 (Online) 8th April Morning\nShift) &rArr; Correct Answer: (A)\nStep 1 (p ∝<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">.m</span></span>for equal KE): Masses in kg: 0.4, 1.2,\n1.6 = 1 : 3 : 4\nStep 2 (Ratio): p<sub>A</sub> : p<sub>B</sub> : p<sub>C</sub> =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">1</span></span>:<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>:<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">4</span></span>= 1 :<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>: 2.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 400 g ko kg mein convert na karna.</div>",
+   "s": "Step 1 (p ∝√.mfor equal KE): Masses in kg: 0.4, 1.2,\n1.6 = 1 : 3 : 4\nStep 2 (Ratio): p_{A} : p_{B} : p_{C} =√1:√3:√4= 1 :√3: 2.\nKahan Galti Ho Sakti Hai: 400 g ko kg mein convert na karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -461,7 +461,7 @@
     "600%"
    ],
    "a": 2,
-   "s": "Q26. (JEE Main 2024 (Online) 6th April Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (New Momentum): p ∝<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">K</span></span>⇒ p’ =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">36</span></span>p = 6p.\nStep 2 (Percentage Increase): % increase = (6 − 1) ×\n100% = 500%.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 6p dekh ke 600% (option D) tick kar dena — increase (6p − p)/p = 500% hota hai!</div>",
+   "s": "Step 1 (New Momentum): p ∝√K⇒ p’ =√36p = 6p.\nStep 2 (Percentage Increase): % increase = (6 − 1) ×\n100% = 500%.\nKahan Galti Ho Sakti Hai: 6p dekh ke 600% (option D) tick kar dena — increase (6p − p)/p = 500% hota hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -481,7 +481,7 @@
     "32%"
    ],
    "a": 3,
-   "s": "Q27. (JEE Main 2024 (Online) 6th April Morning\nShift) &rArr; Correct Answer: (C)\n<sup>2</sup> <sup>2</sup>\nStep 1 (Percentage Loss): % loss =<span class=\"frac\"><span class=\"num\">v<sub>i</sub> − v<sub>f</sub></span><span class=\"den\">v<sub>i</sub><sup>2</sup></span></span>× 100%\n=<span class=\"frac\"><span class=\"num\">100<sup>2</sup> − 40<sup>2</sup></span><span class=\"den\">100<sup>2</sup></span></span>× 100% = (1 − 0.16) × 100% = 84%.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 16% (remaining KE) tick kar dena (option B) — loss pucha hai!</div>",
+   "s": "² ²\nStep 1 (Percentage Loss): % loss =$\\frac{v_{i} − v_{f}}{v_{i}^{2}}$× 100%\n=$\\frac{100^{2} − 40^{2}}{100^{2}}$× 100% = (1 − 0.16) × 100% = 84%.\nKahan Galti Ho Sakti Hai: 16% (remaining KE) tick kar dena (option B) — loss pucha hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -493,7 +493,7 @@
   {
    "id": "mz-wpe-28",
    "no": 28,
-   "q": "Four particles A, B, C, D of mass<span class=\"frac\"><span class=\"num\">m</span><span class=\"den\">h2e</span></span>, m, 2m, 4m, have same momentum, respectively. T particle with maximum kinetic energy is :",
+   "q": "Four particles A, B, C, D of mass$\\frac{m}{h2e}$, m, 2m, 4m, have same momentum, respectively. T particle with maximum kinetic energy is :",
    "o": [
     "B",
     "C",
@@ -501,7 +501,7 @@
     "A"
    ],
    "a": 4,
-   "s": "Q28. (JEE Main 2024 (Online) 6th April Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Relation): K =<span class=\"frac\"><span class=\"num\">p<sup>2</sup></span><span class=\"den\">2m</span></span>. For same momentum p, K\n∝<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">emp</span></span>.\nSt 2 (Smallest Mass): Particle A has the smallest\nmass (m/2), so it has maximum kinetic energy.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> K ∝ m maan ke D tick kar dena.</div>",
+   "s": "Step 1 (Relation): K =$\\frac{p^{2}}{2m}$. For same momentum p, K\n∝$\\frac{1}{emp}$.\nSt 2 (Smallest Mass): Particle A has the smallest\nmass (m/2), so it has maximum kinetic energy.\nKahan Galti Ho Sakti Hai: K ∝ m maan ke D tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -515,13 +515,13 @@
    "no": 29,
    "q": "A body is moving unidirectionally under the influence of a constant power source. Its displacement in time t is proportional to :",
    "o": [
-    "t<sup>2/3</sup>",
-    "t<sup>3/2</sup>",
+    "t^{2/3}",
+    "t^{3/2}",
     "t",
-    "t<sup>2</sup>"
+    "t²"
    ],
    "a": 2,
-   "s": "Q29. (JEE Main 2024 (Online) 5th April Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Velocity): P = Fv = mv<span class=\"frac\"><span class=\"num\">dv</span><span class=\"den\">dt</span></span>⇒ v<sup>2</sup> ∝ t ⇒ v ∝ t<sup>1/2</sup>.\nStep 2 (Displacement): s = ∫ v dt ∝ t<sup>3/2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t^(2/3) aur t^(3/2) mein confuse hona — velocity t^(1/2) aur displacement t^(3/2) hota hai!</div>",
+   "s": "Step 1 (Velocity): P = Fv = mv$\\frac{dv}{dt}$⇒ v² ∝ t ⇒ v ∝ t^{1/2}.\nStep 2 (Displacement): s = ∫ v dt ∝ t^{3/2}.\nKahan Galti Ho Sakti Hai: t^(2/3) aur t^(3/2) mein confuse hona — velocity t^(1/2) aur displacement t^(3/2) hota hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -536,12 +536,12 @@
    "q": "A body of mass 50 kg is lifted to a height of 20 m from the ground in the two different ways as shown in the figures. The ratio of work done against the gravity in both the respective cases, will be :",
    "o": [
     "2 : 1",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>: 2",
+    "√3: 2",
     "1 : 1",
     "1 : 2"
    ],
    "a": 3,
-   "s": "Q30. (JEE Main 2024 (Online) 5th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Conservative Force): Gravity is a conservative\nforce, so work done against gravity depends only on\nvertical height h (mgh), independent of path. Ratio = 1\n: 1.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 30° angle dekh ke sin 30° = 1/2 use karne lagna.</div>",
+   "s": "Step 1 (Conservative Force): Gravity is a conservative\nforce, so work done against gravity depends only on\nvertical height h (mgh), independent of path. Ratio = 1\n: 1.\nKahan Galti Ho Sakti Hai: 30° angle dekh ke sin 30° = 1/2 use karne lagna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -554,7 +554,7 @@
   {
    "id": "mz-wpe-31",
    "no": 31,
-   "q": "A body of m kg slides from rest along the curve of vertical circle from point A to B in frictionless path. The velocity of the body at B is: (given, R = 14 m, g = 10 m/s<sup>2</sup> and<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>= 1.4)",
+   "q": "A body of m kg slides from rest along the curve of vertical circle from point A to B in frictionless path. The velocity of the body at B is: (given, R = 14 m, g = 10 m/s² and√2= 1.4)",
    "o": [
     "10.6 m/s",
     "19.8 m/s",
@@ -562,7 +562,7 @@
     "21.9 m/s"
    ],
    "a": 4,
-   "s": "Q31. (JEE Main 2024 (Online) 4th April Evening Shift)\n&rArr; Correct Answer: (D)\nStep 1 (Vertical Drop h): From A (45° above\nhorizontal) to B (bottom): h = R + R sin 45° = 14(1 +\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">S1t.e4p</span></span>) = 14 + 10 = 24 m.\n2 (Speed at B): v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2gh</span></span>=<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2 × 10 × 24</span></span>=\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">480</span></span>≈ 21.9 m/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> h = R + R cos 45° ko sirf R(1 − cos 45°) le lena — point A horizontal ke UPAR hai, neeche nahi!</div>",
+   "s": "Step 1 (Vertical Drop h): From A (45° above\nhorizontal) to B (bottom): h = R + R sin 45° = 14(1 +\n$\\frac{1}{S1t.e4p}$) = 14 + 10 = 24 m.\n2 (Speed at B): v =√2gh=√2 × 10 × 24=\n√480≈ 21.9 m/s.\nKahan Galti Ho Sakti Hai: h = R + R cos 45° ko sirf R(1 − cos 45°) le lena — point A horizontal ke UPAR hai, neeche nahi!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -577,13 +577,13 @@
    "no": 32,
    "q": "If a rubber ball falls from a height h and rebounds upto the height of h/2. The percentage loss of total energy of the initial system as well as velocity of ball before it strikes the ground, respectively, are :",
    "o": [
-    "50%,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2gh</span></span>",
-    "50%,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">gh</span></span>",
-    "50%,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\"><span class=\"frac\"><span class=\"num\">gh</span><span class=\"den\">2</span></span></span></span>",
-    "40%,<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2gh</span></span>"
+    "50%,√2gh",
+    "50%,√gh",
+    "50%,√$\\frac{gh}{2}$",
+    "40%,√2gh"
    ],
    "a": 1,
-   "s": "Q32. (JEE Main 2024 (Online) 4th April Morning\nShift) &rArr; Correct Answer: (A)\nStep 1 (Energy Loss): Initial E<sub>i</sub> = mgh, final E<sub>f</sub> =\nmg(h/2) ⇒ % loss = 50%.\nStep 2 (Striking Velocity): v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2gh.</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Velocity after rebound √(gh) tick kar dena (option B) — before striking ground pucha hai!</div>",
+   "s": "Step 1 (Energy Loss): Initial Eᵢ = mgh, final E_{f} =\nmg(h/2) ⇒ % loss = 50%.\nStep 2 (Striking Velocity): v =√2gh.\nKahan Galti Ho Sakti Hai: Velocity after rebound √(gh) tick kar dena (option B) — before striking ground pucha hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -595,15 +595,15 @@
   {
    "id": "mz-wpe-33",
    "no": 33,
-   "q": "A body of mass 2 kg begins to mov<span class=\"frac\"><span class=\"num\">e</span><span class=\"den\">aFt</span></span>under the action of a time dependent force given by = (6ti + 6t<sup>2</sup>j) N. The power developed by the force the time t is given by:",
+   "q": "A body of mass 2 kg begins to mov$\\frac{e}{aFt}$under the action of a time dependent force given by = (6ti + 6t²j) N. The power developed by the force the time t is given by:",
    "o": [
-    "(3t<sup>3</sup> + 6t<sup>5</sup>) W",
-    "(9t<sup>5</sup> + 6t<sup>3</sup>) W",
-    "(6t<sup>4</sup> + 9t<sup>5</sup>) W",
-    "(9t<sup>3</sup> + 6t<sup>5</sup>) W"
+    "(3t³ + 6t⁵) W",
+    "(9t⁵ + 6t³) W",
+    "(6t⁴ + 9t⁵) W",
+    "(9t³ + 6t⁵) W"
    ],
    "a": 4,
-   "s": "Q33. (JEE Main 2024 (Online) 31st January Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Velocity): a = 3ti + 3t<sup>2</sup>j ⇒ v =<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>t<sup>2</sup>i + t<sup>3</sup>j.\nStep 2 (Power): P = F · v = (6t)(<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>t<sup>2</sup>) + (6t<sup>2</sup>)(t<sup>3</sup>) = (9t<sup>3</sup>\n+ 6t<sup>5</sup>) W.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Mass 2 kg se divide karna bhool jaana.</div>",
+   "s": "Step 1 (Velocity): a = 3ti + 3t²j ⇒ v =$\\frac{3}{2}$t²i + t³j.\nStep 2 (Power): P = F · v = (6t)($\\frac{3}{2}$t²) + (6t²)(t³) = (9t³\n+ 6t⁵) W.\nKahan Galti Ho Sakti Hai: Mass 2 kg se divide karna bhool jaana.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -615,15 +615,15 @@
   {
    "id": "mz-wpe-34",
    "no": 34,
-   "q": "A block of mass 1 kg is pushed up a surface inclined to horizontal at an angle of 60° by a force of 10 N parallel to the inclined surface as shown in figure. When the block is pushed up by 10 m along inclined surface, the work done against frictional force is : [g = 10 m/s<sup>2</sup>]",
+   "q": "A block of mass 1 kg is pushed up a surface inclined to horizontal at an angle of 60° by a force of 10 N parallel to the inclined surface as shown in figure. When the block is pushed up by 10 m along inclined surface, the work done against frictional force is : [g = 10 m/s²]",
    "o": [
-    "5<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>J",
+    "5√3J",
     "5 J",
-    "5 × 10<sup>3</sup> J",
+    "5 × 10³ J",
     "10 J"
    ],
    "a": 2,
-   "s": "Q34. (JEE Main 2024 (Online) 30th January Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Friction Force): μ<sub>s</sub> = 0.1, N = mg cos 60° = 1 ×\n10 × 0.5 = 5 N ⇒ f = μN = 0.1 × 5 = 0.5 N.\nStep 2 (Work Done Against Friction): W = f × d = 0.5\n× 10 = 5 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> cos 60° ke bajaye sin 60° le lena (5√3 J, option A).</div>",
+   "s": "Step 1 (Friction Force): μₛ = 0.1, N = mg cos 60° = 1 ×\n10 × 0.5 = 5 N ⇒ f = μN = 0.1 × 5 = 0.5 N.\nStep 2 (Work Done Against Friction): W = f × d = 0.5\n× 10 = 5 J.\nKahan Galti Ho Sakti Hai: cos 60° ke bajaye sin 60° le lena (5√3 J, option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -636,15 +636,15 @@
   {
    "id": "mz-wpe-35",
    "no": 35,
-   "q": "A particle is placed at the point A of a frictionless track ABC as shown in figure. It is gently pushed towards right. The speed of the particle when it reaches the point B is : (Take g = 10 m/s<sup>2</sup>).",
+   "q": "A particle is placed at the point A of a frictionless track ABC as shown in figure. It is gently pushed towards right. The speed of the particle when it reaches the point B is : (Take g = 10 m/s²).",
    "o": [
-    "2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">10</span></span>m/s",
+    "2√10m/s",
     "10 m/s",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">10</span></span>m/s",
+    "√10m/s",
     "20 m/s"
    ],
    "a": 3,
-   "s": "Q35. (JEE Main 2024 (Online) 30th January Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Height Drop): Δh = 1 − 0.5 = 0.5 m.\nStep 2 (Speed at B): v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2gΔh</span></span>=<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2 × 10 × 0.5</span></span>=\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">10</span></span>m/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Height h = 1 m ya 0.5 m mein 2 multiply karna bhool ke √20 nikalna.</div>",
+   "s": "Step 1 (Height Drop): Δh = 1 − 0.5 = 0.5 m.\nStep 2 (Speed at B): v =√2gΔh=√2 × 10 × 0.5=\n√10m/s.\nKahan Galti Ho Sakti Hai: Height h = 1 m ya 0.5 m mein 2 multiply karna bhool ke √20 nikalna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -657,15 +657,15 @@
   {
    "id": "mz-wpe-36",
    "no": 36,
-   "q": "The bob of a pendulum was released from a horizontal position. The length of the pendulum is 10 m. If it dissipates 10% of its initial energy against air resistance, the speed with which the bob arrives at the lowest point is: [Use, g : 10 ms<sup>−2</sup>]",
+   "q": "The bob of a pendulum was released from a horizontal position. The length of the pendulum is 10 m. If it dissipates 10% of its initial energy against air resistance, the speed with which the bob arrives at the lowest point is: [Use, g : 10 ms⁻²]",
    "o": [
-    "5<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">6</span></span>ms<sup>−1</sup>",
-    "5<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">5</span></span>ms<sup>−1</sup>",
-    "2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">5</span></span>ms<sup>−1</sup>",
-    "6<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">5</span></span>ms<sup>−1</sup>"
+    "5√6ms⁻¹",
+    "5√5ms⁻¹",
+    "2√5ms⁻¹",
+    "6√5ms⁻¹"
    ],
    "a": 4,
-   "s": "Q36. (JEE Main 2024 (Online) 29th January Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Energy Conservation): 90% of initial PE\nconverts to KE:<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">:2v</span></span>mv<sup>2</sup> = 0.9 mgL.\nStep 2 (Speed) =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">1.8 × 10 × 10</span></span>=<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">180</span></span>= 6<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">5</span></span>\nm/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> √180 ko simplify karne mein 6√5 ke bajaye 5√6 (option A) tick kar dena!</div>",
+   "s": "Step 1 (Energy Conservation): 90% of initial PE\nconverts to KE:$\\frac{1}{:2v}$mv² = 0.9 mgL.\nStep 2 (Speed) =√1.8 × 10 × 10=√180= 6√5\nm/s.\nKahan Galti Ho Sakti Hai: √180 ko simplify karne mein 6√5 ke bajaye 5√6 (option A) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -685,7 +685,7 @@
     "4000"
    ],
    "a": 4,
-   "s": "Q37. (JEE Main 2024 (Online) 29th January Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Work Against Friction): W = μmgd = 0.4 × 100\n× 10 × 10 = 4000 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> g = 9.8 leke 3920 ke paas 3900 (option A) tick kar dena — standard JEE key 4000 J (g = 10) hai!</div>",
+   "s": "Step 1 (Work Against Friction): W = μmgd = 0.4 × 100\n× 10 × 10 = 4000 J.\nKahan Galti Ho Sakti Hai: g = 9.8 leke 3920 ke paas 3900 (option A) tick kar dena — standard JEE key 4000 J (g = 10) hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -697,7 +697,7 @@
   {
    "id": "mz-wpe-38",
    "no": 38,
-   "q": "The potential energy function (in J) of a particle in a region of space is given as U = (2x<sup>2</sup> + 3y<sup>3</sup> + 2z). Here x, y and z are in meter. The magnitude of x-component of force (in N) acting on the particle at point P(1, 2, 3) m is :",
+   "q": "The potential energy function (in J) of a particle in a region of space is given as U = (2x² + 3y³ + 2z). Here x, y and z are in meter. The magnitude of x-component of force (in N) acting on the particle at point P(1, 2, 3) m is :",
    "o": [
     "4",
     "2",
@@ -705,7 +705,7 @@
     "6"
    ],
    "a": 1,
-   "s": "Q38. (JEE Main 2024 (Online) 29th January Morning\nShift) &rArr; Correct Answer: (A)\nStep 1 (Partial Derivative): F<sub>x</sub> = −<span class=\"frac\"><span class=\"num\">∂U</span><span class=\"den\">.∂x</span></span>= −4x.\nStep 2 (At x = 1): |F<sub>x</sub>| = 4(1) = 4 N\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> y aur z coordinates ko bhi calculate karne mein time waste karna.</div>",
+   "s": "Step 1 (Partial Derivative): Fₓ = −$\\frac{∂U}{.∂x}$= −4x.\nStep 2 (At x = 1): |Fₓ| = 4(1) = 4 N\nKahan Galti Ho Sakti Hai: y aur z coordinates ko bhi calculate karne mein time waste karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -717,7 +717,7 @@
   {
    "id": "mz-wpe-39",
    "no": 39,
-   "q": "A bullet is fired into a fixed target loses one third of its velocity after travelling 4 cm. It penetrates further D × 10<sup>−3</sup> m before coming to rest. The value of D is :",
+   "q": "A bullet is fired into a fixed target loses one third of its velocity after travelling 4 cm. It penetrates further D × 10⁻³ m before coming to rest. The value of D is :",
    "o": [
     "23",
     "32",
@@ -725,7 +725,7 @@
     "52"
    ],
    "a": 2,
-   "s": "Q39. (JEE Main 2024 (Online) 27th January Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (First Segment): v<sub>1</sub> =<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">53</span></span>u. By Work-Energy:\n−Fs =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m(<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">9</span></span>u<sup>2</sup> − u<sup>2</sup>) = − mu<sup>2</sup>.\n<sup>1</sup> 18\nStep 2 (Second Segment): −Fs<sub>2</sub> = −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">42</span></span>m(<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">9</span></span>u<sup>2</sup>) = −\n<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">18</span></span>mu<sup>2</sup>. Dividing:<span class=\"frac\"><span class=\"num\">s<sub>2</sub></span><span class=\"den\">s<sub>1</sub></span></span>=<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>⇒ s = × 4 cm = 3.2\n<sup>2</sup> 5\ncm = 32 × 10<sup>−3</sup> m ⇒ D = 32.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> loses 1/3 ka matlab v1 = u/3 le lena — v1 = 2u/3 hoga!</div>\n<div class=\"trick-box\"><b>Samajh Lo / Short Trick:</b> Agar velocity k fraction</div>\nbachti hai toh further penetration s<sub>2</sub> = s<sub>1</sub>(<span class=\"frac\"><span class=\"num\">k<sup>2</sup></span><span class=\"den\">1 − k<sup>2</sup></span></span>).\nYahan k = 2/3 ⇒ s<sub>2</sub> = 4(<span class=\"frac\"><span class=\"num\">4/9</span><span class=\"den\">5/9</span></span>) = 3.2 cm = 32 mm!",
+   "s": "Step 1 (First Segment): v₁ =$\\frac{2}{53}$u. By Work-Energy:\n−Fs =$\\frac{1}{2}$m($\\frac{4}{9}$u² − u²) = − mu².\n¹ 18\nStep 2 (Second Segment): −Fs₂ = −$\\frac{1}{42}$m($\\frac{4}{9}$u²) = −\n$\\frac{4}{18}$mu². Dividing:$\\frac{s_{2}}{s_{1}}$=$\\frac{4}{5}$⇒ s = × 4 cm = 3.2\n² 5\ncm = 32 × 10⁻³ m ⇒ D = 32.\nKahan Galti Ho Sakti Hai: loses 1/3 ka matlab v1 = u/3 le lena — v1 = 2u/3 hoga!\nSamajh Lo / Short Trick: Agar velocity k fraction\nbachti hai toh further penetration s₂ = s₁($\\frac{k^{2}}{1 − k^{2}}$).\nYahan k = 2/3 ⇒ s₂ = 4($\\frac{4/9}{5/9}$) = 3.2 cm = 32 mm!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -737,7 +737,7 @@
   {
    "id": "mz-wpe-40",
    "no": 40,
-   "q": "The ratio of powers of two motors is<span class=\"frac\"><span class=\"num\">3√x</span><span class=\"den\">m√inxut+es1</span></span>, that are capable of raising 300 kg water in 5 and 50 kg water in 2 minutes respectively from a well of 100 m deep. The value of x will be",
+   "q": "The ratio of powers of two motors is$\\frac{3√x}{m√inxut+es1}$, that are capable of raising 300 kg water in 5 and 50 kg water in 2 minutes respectively from a well of 100 m deep. The value of x will be",
    "o": [
     "16",
     "4",
@@ -745,7 +745,7 @@
     "2.4"
    ],
    "a": 1,
-   "s": "Q40. (JEE Main 2023 (Online) 13th April Morning\nShift) &rArr; Correct Answer: (A)\nStep 1 (Power Ratio): P =<span class=\"frac\"><span class=\"num\">mgh</span><span class=\"den\">t</span></span>⇒<span class=\"frac\"><span class=\"num\">P<sub>1</sub></span><span class=\"den\">P<sub>2</sub></span></span>= (<span class=\"frac\"><span class=\"num\">300</span><span class=\"den\">5</span></span>) / (\n<span class=\"frac\"><span class=\"num\">50</span><span class=\"den\">2</span></span>) =<span class=\"frac\"><span class=\"num\">60</span><span class=\"den\">25</span></span>=<span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">5</span></span>.\nStep 2 (Solve for x):<span class=\"frac\"><span class=\"num\">3√x</span><span class=\"den\">√=x4+⇒1x</span></span>=<span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">156.</span></span>⇒ 15<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">x</span></span>= 12<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">x</span></span>+\n12 ⇒ 3<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">x</span></span>= 12 ⇒<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">x</span></span>=\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> √x = 4 ko hi answer tick kar dena (option B) — x = 16 hoga!</div>",
+   "s": "Step 1 (Power Ratio): P =$\\frac{mgh}{t}$⇒$\\frac{P_{1}}{P_{2}}$= ($\\frac{300}{5}$) / (\n$\\frac{50}{2}$) =$\\frac{60}{25}$=$\\frac{12}{5}$.\nStep 2 (Solve for x):$\\frac{3√x}{√=x4+⇒1x}$=$\\frac{12}{156.}$⇒ 15√x= 12√x+\n12 ⇒ 3√x= 12 ⇒√x=\nKahan Galti Ho Sakti Hai: √x = 4 ko hi answer tick kar dena (option B) — x = 16 hoga!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -765,7 +765,7 @@
     "16 : 9"
    ],
    "a": 3,
-   "s": "Q41. (JEE Main 2023 (Online) 13th April Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Inverse Relation): K =<span class=\"frac\"><span class=\"num\">p<sup>2</sup></span><span class=\"den\">2m</span></span>⇒<span class=\"frac\"><span class=\"num\">m<sub>1</sub></span><span class=\"den\">m<sub>2</sub></span></span>=<span class=\"frac\"><span class=\"num\">K<sub>2</sub></span><span class=\"den\">K<sub>1</sub></span></span>=\n<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">16</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 16 : 9 (option D) tick kar dena — mass aur KE inversely proportional hain!</div>",
+   "s": "Step 1 (Inverse Relation): K =$\\frac{p^{2}}{2m}$⇒$\\frac{m_{1}}{m_{2}}$=$\\frac{K_{2}}{K_{1}}$=\n$\\frac{9}{16}$.\nKahan Galti Ho Sakti Hai: 16 : 9 (option D) tick kar dena — mass aur KE inversely proportional hain!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -777,7 +777,7 @@
   {
    "id": "mz-wpe-42",
    "no": 42,
-   "q": "Given below are two statements:\nIn the light of given statements, choose the most appropriate answer from the options given below",
+   "q": "Given below are two statements:\nStatement I : A truck and a car moving with same kinetic energy are brought to rest by applying brakes which provide equal retarding forces. Both come to rest in equal distance.\nStatement II : A car moving towards east takes a turn and moves towards north, the speed remains unchanged. The acceleration of the car is zero.\nIn the light of given statements, choose the most appropriate answer from the options given below",
    "o": [
     "Statement I is incorrect but Statement II is correct.",
     "Statement I is correct but Statement II is incorrect.",
@@ -785,7 +785,7 @@
     "Both Statement I and Statement II are incorrect."
    ],
    "a": 2,
-   "s": "Q42. (JEE Main 2023 (Online) 12th April Morning\nShift) &rArr; Correct Answer: (B)\nStep 1 (Statement I): Stopping distance d = KE / F.\nSame KE and same F means equal stopping distance\n(Statement I is correct).\nStep 2 (Statement II): Direction of velocity changes\nfrom east to north, so Δ<span class=\"vec\">v</span> ≠ 0, meaning\nacceleration is non-zero (Statement II is incorrect).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Speed constant dekh ke acceleration zero maan lena.</div>",
+   "s": "Step 1 (Statement I): Stopping distance d = KE / F.\nSame KE and same F means equal stopping distance\n(Statement I is correct).\nStep 2 (Statement II): Direction of velocity changes\nfrom east to north, so Δv ≠ 0, meaning\nacceleration is non-zero (Statement II is incorrect).\nKahan Galti Ho Sakti Hai: Speed constant dekh ke acceleration zero maan lena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -797,7 +797,7 @@
   {
    "id": "mz-wpe-43",
    "no": 43,
-   "q": "A bullet of mass 0.1 kg moving horizontally with speed 400 ms<sup>−1</sup> hits a wooden block of mass 3.9 kg kept on a horizontal rough surface. The bullet gets embedded into the block and moves 20 m before coming to rest. The coefficient of friction between the block and the surface is __________. (Given g = 10 m/s<sup>2</sup>)",
+   "q": "A bullet of mass 0.1 kg moving horizontally with speed 400 ms⁻¹ hits a wooden block of mass 3.9 kg kept on a horizontal rough surface. The bullet gets embedded into the block and moves 20 m before coming to rest. The coefficient of friction between the block and the surface is __________. (Given g = 10 m/s²)",
    "o": [
     "0.65",
     "0.25",
@@ -805,7 +805,7 @@
     "0.90"
    ],
    "a": 2,
-   "s": "Q43. (JEE Main 2023 (Online) 8th April Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Momentum Conservation): 0.1 × 400 = (0.1 +\n3.9)v ⇒ v =<span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">4</span></span>= 10 m/s.\nStep 2 (Coefficient of Friction): v<sup>2</sup> = 2μgs ⇒ 100 =\n2μ(10)(20) ⇒ μ =<span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">400</span></span>= 0.25.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Energy conserve karke bullet ki kinetic energy ko direct friction work ke barabar rakh dena — inelastic collision mein energy loss hoti hai, pehle momentum conserve karo!</div>",
+   "s": "Step 1 (Momentum Conservation): 0.1 × 400 = (0.1 +\n3.9)v ⇒ v =$\\frac{40}{4}$= 10 m/s.\nStep 2 (Coefficient of Friction): v² = 2μgs ⇒ 100 =\n2μ(10)(20) ⇒ μ =$\\frac{100}{400}$= 0.25.\nKahan Galti Ho Sakti Hai: Energy conserve karke bullet ki kinetic energy ko direct friction work ke barabar rakh dena — inelastic collision mein energy loss hoti hai, pehle momentum conserve karo!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -825,7 +825,7 @@
     "B and E only"
    ],
    "a": 4,
-   "s": "Q44. (JEE Main 2023 (Online) 29th January Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Check Each Statement): A is false (force &amp;\ndisplacement both upward ⇒ positive). B is true\n(gravity down, displacement up). C is false (friction up,\ndisplacement down ⇒ negative). D is false (applied\nforce balances friction in direction of motion ⇒\npositive). E is true (air resistance opposes motion).\nThus B and E only.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Uniform velocity dekh ke D ko true maan lena — net work zero hai, applied force ka work positive hota hai!</div>",
+   "s": "Step 1 (Check Each Statement): A is false (force &\ndisplacement both upward ⇒ positive). B is true\n(gravity down, displacement up). C is false (friction up,\ndisplacement down ⇒ negative). D is false (applied\nforce balances friction in direction of motion ⇒\npositive). E is true (air resistance opposes motion).\nThus B and E only.\nKahan Galti Ho Sakti Hai: Uniform velocity dekh ke D ko true maan lena — net work zero hai, applied force ka work positive hota hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -845,7 +845,7 @@
     "48%"
    ],
    "a": 3,
-   "s": "Q45. (JEE Main 2022 (Online) 29th July Evening\nShift) &rArr; Correct Answer: (C)\nStep 1 (Percentage Increase): K ∝ p<sup>2</sup>. New p’ = 1.2p ⇒\nK’ = (1.2)<sup>2</sup>K = 1.44K ⇒ 44% increase.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 2 × 20% = 40% (option B) tick kar dena — 20% bada change hai toh exact (1.2)² − 1 = 44% nikalna padega!</div>\n<div class=\"trick-box\"><b>Samajh Lo / Short Trick:</b> 2x + x²/100 = 2(20) +</div>\n400/100 = 44%!",
+   "s": "Step 1 (Percentage Increase): K ∝ p². New p’ = 1.2p ⇒\nK’ = (1.2)²K = 1.44K ⇒ 44% increase.\nKahan Galti Ho Sakti Hai: 2 × 20% = 40% (option B) tick kar dena — 20% bada change hai toh exact (1.2)² − 1 = 44% nikalna padega!\nSamajh Lo / Short Trick: 2x + x²/100 = 2(20) +\n400/100 = 44%!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -860,12 +860,12 @@
    "q": "A ball is projected with kinetic energy E, at an angle of 60° to the horizontal. The kinetic energy of this ball at the highest point of its flight will become :",
    "o": [
     "Zero",
-    "<span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2E</span></span>",
+    "$\\frac{E}{2E}$",
     "4",
     "E"
    ],
    "a": 3,
-   "s": "Q46. (JEE Main 2022 (Online) 29th July Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (KE at Highest Point): K<sub>top</sub> = E cos<sup>2</sup> 60° = E(<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>\n)<sup>2</sup> =<span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">4</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> cos 60° ko square karna bhool ke E/2 (option B) tick kar dena.</div>",
+   "s": "Step 1 (KE at Highest Point): Kₜₒₚ = E cos² 60° = E($\\frac{1}{2}$\n)² =$\\frac{E}{4}$.\nKahan Galti Ho Sakti Hai: cos 60° ko square karna bhool ke E/2 (option B) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -885,7 +885,7 @@
     "25 m"
    ],
    "a": 1,
-   "s": "Q47. (JEE Main 2022 (Online) 28th July Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Velocities): m = 0.2 kg.<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(0.2)u<sup>2</sup> = 90 ⇒ u =\n30 m/s. After 1 s:<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">R2e</span></span>(0.2)v<sup>2</sup> = 40 ⇒ v = 20 m/s.\nStep 2 (Constant tardation &amp; Stopping Distance): a\n=<span class=\"frac\"><span class=\"num\">30 − 20</span><span class=\"den\">00 1</span></span>= 10 m/s<sup>2</sup>. Stopping distance s =<span class=\"frac\"><span class=\"num\">u<sup>2</sup></span><span class=\"den\">2a</span></span>=\n<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">20</span></span>= 45 m.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 40 J se aage ki distance (20 m) nikal dena — total minimum length of pool from entry pucha hai (45 m)!</div>",
+   "s": "Step 1 (Velocities): m = 0.2 kg.$\\frac{1}{2}$(0.2)u² = 90 ⇒ u =\n30 m/s. After 1 s:$\\frac{1}{R2e}$(0.2)v² = 40 ⇒ v = 20 m/s.\nStep 2 (Constant tardation & Stopping Distance): a\n=$\\frac{30 − 20}{00 1}$= 10 m/s². Stopping distance s =$\\frac{u^{2}}{2a}$=\n$\\frac{9}{20}$= 45 m.\nKahan Galti Ho Sakti Hai: 40 J se aage ki distance (20 m) nikal dena — total minimum length of pool from entry pucha hai (45 m)!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -898,7 +898,7 @@
   {
    "id": "mz-wpe-48",
    "no": 48,
-   "q": "Sand is being dropped from a stationary dropper at a rate of 0.5 kgs<sup>−1</sup> on a conveyor belt moving with a velocity of 5 ms<sup>−1</sup>. The power needed to keep the belt moving with the same velocity will be :",
+   "q": "Sand is being dropped from a stationary dropper at a rate of 0.5 kgs⁻¹ on a conveyor belt moving with a velocity of 5 ms⁻¹. The power needed to keep the belt moving with the same velocity will be :",
    "o": [
     "1.25 W",
     "2.5 W",
@@ -906,7 +906,7 @@
     "12.5 W"
    ],
    "a": 4,
-   "s": "Q48. (JEE Main 2022 (Online) 27th July Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Power): P = v<sup>2</sup><span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">dt</span></span>= (5)<sup>2</sup> × 0.5 = 25 × 0.5 =\n12.5 W.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 v² (dm/dt) = 6.25 W (option C) laga dena — belt ko constant speed par rakhne ke liye F = v(dm/dt) toh P = Fv = v²(dm/dt) lagti hai (aadhi power heat mein jaati hai)!</div>",
+   "s": "Step 1 (Power): P = v²$\\frac{dm}{dt}$= (5)² × 0.5 = 25 × 0.5 =\n12.5 W.\nKahan Galti Ho Sakti Hai: 1/2 v² (dm/dt) = 6.25 W (option C) laga dena — belt ko constant speed par rakhne ke liye F = v(dm/dt) toh P = Fv = v²(dm/dt) lagti hai (aadhi power heat mein jaati hai)!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -918,7 +918,7 @@
   {
    "id": "mz-wpe-49",
    "no": 49,
-   "q": "A bag of sand of mass 9.8 kg is suspended by a rope. A bullet of 200 g travelling with speed 10 ms<sup>−1</sup> gets embedded in it, then loss of kinetic energy will be :",
+   "q": "A bag of sand of mass 9.8 kg is suspended by a rope. A bullet of 200 g travelling with speed 10 ms⁻¹ gets embedded in it, then loss of kinetic energy will be :",
    "o": [
     "4.9 J",
     "9.8 J",
@@ -926,7 +926,7 @@
     "19.6 J"
    ],
    "a": 2,
-   "s": "Q49. (JEE Main 2022 (Online) 25th July Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Loss in Perfectly Inelastic Collision): ΔK =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(\n<span class=\"frac\"><span class=\"num\">m<sub>1</sub>m<sub>2</sub></span><span class=\"den\">m<sub>1</sub> + m<sub>2</sub></span></span>)u<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(<span class=\"frac\"><span class=\"num\">0.2 × 9.8</span><span class=\"den\">10</span></span> )(100) = 9.8 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Bullet ki initial KE = 10 J ko hi loss maan lena.</div>",
+   "s": "Step 1 (Loss in Perfectly Inelastic Collision): ΔK =$\\frac{1}{2}$(\n$\\frac{m_{1}m_{2}}{m_{1} + m_{2}}$)u² =$\\frac{1}{2}$($\\frac{0.2 × 9.8}{10}$ )(100) = 9.8 J.\nKahan Galti Ho Sakti Hai: Bullet ki initial KE = 10 J ko hi loss maan lena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -938,7 +938,7 @@
   {
    "id": "mz-wpe-50",
    "no": 50,
-   "q": "A body of mass 0.5 kg travels on straight line path with velocity v = (3x<sup>2</sup> + 4) m/s. The net workdone by the force during its displacement from x = 0 to x = 2 m is :",
+   "q": "A body of mass 0.5 kg travels on straight line path with velocity v = (3x² + 4) m/s. The net workdone by the force during its displacement from x = 0 to x = 2 m is :",
    "o": [
     "64 J",
     "60 J",
@@ -946,7 +946,7 @@
     "128 J"
    ],
    "a": 2,
-   "s": "Q50. (JEE Main 2022 (Online) 25th July Morning\nShift) &rArr; Correct Answer: (B)\nStep 1 (Velocities): At x = 0, v<sub>i</sub> = 4 m/s. At x = 2 m, v<sub>f</sub>\n= 3(4) + 4 = 16 m/s.\nStep 2 (Work-Energy Theorem): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">02J</span></span>(0.5)(16<sup>2</sup> −\n4<sup>2</sup>) = 0.25(256 − 16) = 0.25 × 240 = 6 .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> x = 0 par v_i = 4 m/s ko 0 maan lena (64 J aa jayega, option A)!</div>",
+   "s": "Step 1 (Velocities): At x = 0, vᵢ = 4 m/s. At x = 2 m, v_{f}\n= 3(4) + 4 = 16 m/s.\nStep 2 (Work-Energy Theorem): W =$\\frac{1}{02J}$(0.5)(16² −\n4²) = 0.25(256 − 16) = 0.25 × 240 = 6 .\nKahan Galti Ho Sakti Hai: x = 0 par v_i = 4 m/s ko 0 maan lena (64 J aa jayega, option A)!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -960,13 +960,13 @@
    "no": 51,
    "q": "In the given figure, the block of mass m is dropped from the point ‘A’. The expression for kinetic energy of block when it reaches point ‘B’ is",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">12</span></span>mgy<sub>0</sub><sup>2</sup>",
-    "mgy<sup>2</sup> 2",
-    "mg(y − y<sub>0</sub>)",
-    "mgy<sub>0</sub>"
+    "$\\frac{1}{12}$mgy₀²",
+    "mgy² 2",
+    "mg(y − y₀)",
+    "mgy₀"
    ],
    "a": 4,
-   "s": "Q51. (JEE Main 2022 (Online) 29th June Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Energy Conservation): From A to B, the block\ndrops a vertical distance y<sub>0</sub>, so KE<sub>B</sub> = loss in PE =\nmgy<sub>0</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> y aur y0 mein confuse hona — diagram mein A aur B ke beech ki height y0 hai.</div>",
+   "s": "Step 1 (Energy Conservation): From A to B, the block\ndrops a vertical distance y₀, so KE_{B} = loss in PE =\nmgy₀.\nKahan Galti Ho Sakti Hai: y aur y0 mein confuse hona — diagram mein A aur B ke beech ki height y0 hai.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -979,7 +979,7 @@
   {
    "id": "mz-wpe-52",
    "no": 52,
-   "q": "A particle of mass 500 gm is moving in a straight line with velocity v = b x<sup>5/2</sup>. The work done by the net force during its displacement from x = 0 to x = 4 m is : (Take b = 0.25 m<sup>−3/2</sup> s<sup>−1</sup>).",
+   "q": "A particle of mass 500 gm is moving in a straight line with velocity v = b x^{5/2}. The work done by the net force during its displacement from x = 0 to x = 4 m is : (Take b = 0.25 m^{−3/2} s⁻¹).",
    "o": [
     "2 J",
     "4 J",
@@ -987,7 +987,7 @@
     "16 J"
    ],
    "a": 4,
-   "s": "Q52. (JEE Main 2022 (Online) 29th June Morning\nShift) &rArr; Correct Answer: (D)\nStep 1 (Final Velocity at x = 4 m): v<sub>f</sub> = 0.25 × (4)<sup>5/2</sup> =\n0.25 × 32 = 8 m/s (v<sub>i</sub> = 0).\nStep 2 (Work Done): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(0.5)(8<sup>2</sup>) = 0.25 × 64 = 16\nJ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 4^(5/2) = 2⁵ = 32 calculate karne mein galti karna.</div>",
+   "s": "Step 1 (Final Velocity at x = 4 m): v_{f} = 0.25 × (4)^{5/2} =\n0.25 × 32 = 8 m/s (vᵢ = 0).\nStep 2 (Work Done): W =$\\frac{1}{2}$(0.5)(8²) = 0.25 × 64 = 16\nJ.\nKahan Galti Ho Sakti Hai: 4^(5/2) = 2⁵ = 32 calculate karne mein galti karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -999,15 +999,15 @@
   {
    "id": "mz-wpe-53",
    "no": 53,
-   "q": "A block of mass 2 kg moving on a horizontal surface with speed of 4 ms<sup>−1</sup> enters a rough surface ranging from x = 0.5 m to x = 1.5 m. The retarding force in this range of rough surface is related to distance by F = −kx where k = 12 Nm<sup>−1</sup>. The speed of the block as it just crosses the rough surface will be :",
+   "q": "A block of mass 2 kg moving on a horizontal surface with speed of 4 ms⁻¹ enters a rough surface ranging from x = 0.5 m to x = 1.5 m. The retarding force in this range of rough surface is related to distance by F = −kx where k = 12 Nm⁻¹. The speed of the block as it just crosses the rough surface will be :",
    "o": [
     "zero",
-    "1.5 ms<sup>−1</sup>",
-    "2.0 ms<sup>−1</sup>",
-    "2.5 ms<sup>−1</sup>"
+    "1.5 ms⁻¹",
+    "2.0 ms⁻¹",
+    "2.5 ms⁻¹"
    ],
    "a": 3,
-   "s": "Q53. (JEE Main 2022 (Online) 28th June Evening\nShift) &rArr; Correct Answer: (C)\nStep 1 (Work by Retarding Force): W = ∫<sub>0.5</sub><sup>1.5</sup> (−12x)\ndx = −6[(1.5)<sup>2</sup> − (0.5)<sup>2</sup>] = −6(2.25 − 0.25) = −12 J.\nStep 2 (Final Speed):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(2)v<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(2)(4<sup>2</sup>) − 12 = 16 −\n12 = 4 ⇒ v = 2.0 ms<sup>−1</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Limits 0 se 1 le lena.</div>",
+   "s": "Step 1 (Work by Retarding Force): W = ∫_{0.5}^{1.5} (−12x)\ndx = −6[(1.5)² − (0.5)²] = −6(2.25 − 0.25) = −12 J.\nStep 2 (Final Speed):$\\frac{1}{2}$(2)v² =$\\frac{1}{2}$(2)(4²) − 12 = 16 −\n12 = 4 ⇒ v = 2.0 ms⁻¹.\nKahan Galti Ho Sakti Hai: Limits 0 se 1 le lena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1019,7 +1019,7 @@
   {
    "id": "mz-wpe-54",
    "no": 54,
-   "q": "Water falls from a 40 m high dam at the rate of 9 × 10<sup>4</sup> kg per hour. Fifty percentage of gravitational potential energy can be converted into electrical energy. Using this hydroelectric energy number of 100 W lamps, that can be lit, is : (Take g = 10 ms<sup>−2</sup>)",
+   "q": "Water falls from a 40 m high dam at the rate of 9 × 10⁴ kg per hour. Fifty percentage of gravitational potential energy can be converted into electrical energy. Using this hydroelectric energy number of 100 W lamps, that can be lit, is : (Take g = 10 ms⁻²)",
    "o": [
     "25",
     "50",
@@ -1027,7 +1027,7 @@
     "18"
    ],
    "a": 2,
-   "s": "Q54. (JEE Main 2022 (Online) 28th June Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Electrical Power Generated):<span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">dt</span></span>=<span class=\"frac\"><span class=\"num\">9 × 10<sup>4</sup></span><span class=\"den\">3600</span></span>\n= 25 kg/s. P<sub>elec</sub> = 0.5 × (<span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">dt</span></span>)gh = 0.5 × 25 × 10 × 40\n= 5000 W.\nStep 2 (Number of 100 W Lamps): N =<span class=\"frac\"><span class=\"num\">5000</span><span class=\"den\">100</span></span>= 50.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> per hour ko per second (÷ 3600) mein convert karna bhool jaana.</div>",
+   "s": "Step 1 (Electrical Power Generated):$\\frac{dm}{dt}$=$\\frac{9 × 10^{4}}{3600}$\n= 25 kg/s. P_{elec} = 0.5 × ($\\frac{dm}{dt}$)gh = 0.5 × 25 × 10 × 40\n= 5000 W.\nStep 2 (Number of 100 W Lamps): N =$\\frac{5000}{100}$= 50.\nKahan Galti Ho Sakti Hai: per hour ko per second (÷ 3600) mein convert karna bhool jaana.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1039,15 +1039,15 @@
   {
    "id": "mz-wpe-55",
    "no": 55,
-   "q": "A particle of mass m is moving in a circular path of constant radius r such that its centripetal acceleration (a) is varying with time t as a = k<sup>2</sup>rt<sup>2</sup>, where k is a constant. The power delivered to the particle by the force acting on it is given as",
+   "q": "A particle of mass m is moving in a circular path of constant radius r such that its centripetal acceleration (a) is varying with time t as a = k²rt², where k is a constant. The power delivered to the particle by the force acting on it is given as",
    "o": [
     "zero",
-    "mk<sup>2</sup>r<sup>2</sup>t<sup>2</sup>",
-    "mk<sup>2</sup>r<sup>2</sup>t",
-    "mk<sup>2</sup>rt"
+    "mk²r²t²",
+    "mk²r²t",
+    "mk²rt"
    ],
    "a": 3,
-   "s": "Q55. (JEE Main 2022 (Online) 28th June Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Speed &amp; Tangential Acceleration):<span class=\"frac\"><span class=\"num\">v<sup>2</sup></span><span class=\"den\">r</span></span>= k<sup>2</sup>rt<sup>2</sup>\n⇒ v = krt ⇒ a<sub>t</sub> =<span class=\"frac\"><span class=\"num\">dv</span><span class=\"den\">dt</span></span>= kr.\nStep 2 (Power): P = F<sub>t</sub>v = m(kr)(krt) = mk<sup>2</sup>r<sup>2</sup>t.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Centripetal force se power zero samajh ke option (A) tick kar dena — jab speed time ke saath badh rahi hai toh tangential force work aur power deliver karta hai!</div>",
+   "s": "Step 1 (Speed & Tangential Acceleration):$\\frac{v^{2}}{r}$= k²rt²\n⇒ v = krt ⇒ aₜ =$\\frac{dv}{dt}$= kr.\nStep 2 (Power): P = Fₜv = m(kr)(krt) = mk²r²t.\nKahan Galti Ho Sakti Hai: Centripetal force se power zero samajh ke option (A) tick kar dena — jab speed time ke saath badh rahi hai toh tangential force work aur power deliver karta hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1059,15 +1059,15 @@
   {
    "id": "mz-wpe-56",
    "no": 56,
-   "q": "Arrange the four graphs in descending order of total work done; where W<sub>1</sub>, W<sub>2</sub>, W<sub>3</sub> and W<sub>4</sub> are the work done corresponding to figure a, b, c and d respectively.",
+   "q": "Arrange the four graphs in descending order of total work done; where W₁, W₂, W₃ and W₄ are the work done corresponding to figure a, b, c and d respectively.",
    "o": [
-    "W<sub>3</sub> &gt; W<sub>2</sub> &gt; W<sub>1</sub> &gt; W<sub>4</sub>",
-    "W<sub>3</sub> &gt; W<sub>2</sub> &gt; W<sub>4</sub> &gt; W<sub>1</sub>",
-    "W<sub>2</sub> &gt; W<sub>3</sub> &gt; W<sub>4</sub> &gt; W<sub>1</sub>",
-    "W<sub>2</sub> &gt; W<sub>3</sub> &gt; W<sub>1</sub> &gt; W<sub>4</sub>"
+    "W₃ > W₂ > W₁ > W₄",
+    "W₃ > W₂ > W₄ > W₁",
+    "W₂ > W₃ > W₄ > W₁",
+    "W₂ > W₃ > W₁ > W₄"
    ],
    "a": 1,
-   "s": "Q56. (JEE Main 2022 (Online) 26th June Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Area Under F-x Curve): Notice W<sub>1</sub> has positive\narea from x<sub>0</sub> to x<sub>1</sub> and equal negative area from 0 to x<sub>0</sub>\n(W<sub>1</sub> = 0). W<sub>2</sub> adds a positive rectangle of width (x<sub>2</sub> −\nx<sub>1</sub>). W<sub>3</sub> adds an even larger positive area (two positive\nregions/trapezium). W<sub>4</sub> has negative net area (below\nx-axis from x<sub>0</sub> to x<sub>2</sub>).\nStep 2 (Order): Thus W<sub>3</sub> &gt; W<sub>2</sub> &gt; W<sub>1</sub> &gt; W<sub>4</sub>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> x-axis ke neeche wale area ko positive add kar dena.</div>",
+   "s": "Step 1 (Area Under F-x Curve): Notice W₁ has positive\narea from x₀ to x₁ and equal negative area from 0 to x₀\n(W₁ = 0). W₂ adds a positive rectangle of width (x₂ −\nx₁). W₃ adds an even larger positive area (two positive\nregions/trapezium). W₄ has negative net area (below\nx-axis from x₀ to x₂).\nStep 2 (Order): Thus W₃ > W₂ > W₁ > W₄.\nKahan Galti Ho Sakti Hai: x-axis ke neeche wale area ko positive add kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1080,15 +1080,15 @@
   {
    "id": "mz-wpe-57",
    "no": 57,
-   "q": "Potential energy as a function of r is given by U =<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">r<sup>10</sup></span></span> −<span class=\"frac\"><span class=\"num\">B</span><span class=\"den\">osr<sup>5</sup>iti</span></span>, where r is the interatomic distance, A and B are p ve constants. The equilibrium distance between the two atoms will be :",
+   "q": "Potential energy as a function of r is given by U =$\\frac{A}{r^{10}}$ −$\\frac{B}{osr^{5}iti}$, where r is the interatomic distance, A and B are p ve constants. The equilibrium distance between the two atoms will be :",
    "o": [
-    "(<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">BB</span></span>)<sup>1/5</sup>",
-    "( )<sup>1/5</sup> A",
-    "(<span class=\"frac\"><span class=\"num\">2A</span><span class=\"den\">BB</span></span>)<sup>1/5</sup>",
-    "( )<sup>1/5</sup> 2A"
+    "($\\frac{A}{BB}$)^{1/5}",
+    "( )^{1/5} A",
+    "($\\frac{2A}{BB}$)^{1/5}",
+    "( )^{1/5} 2A"
    ],
    "a": 3,
-   "s": "Q57. (JEE Main 2022 (Online) 24th June Evening\nShift) &rArr; Correct Answer: (C)\nStep 1 (Equilibrium Condition dU/dr = 0): −<span class=\"frac\"><span class=\"num\">10A</span><span class=\"den\">r<sup>11</sup></span></span>+\n<span class=\"frac\"><span class=\"num\">5B</span><span class=\"den\">r<sup>6</sup></span></span>= 0 ⇒ r<sup>5</sup> =<span class=\"frac\"><span class=\"num\">2A</span><span class=\"den\">B</span></span>⇒ r = (<span class=\"frac\"><span class=\"num\">2A</span><span class=\"den\">B</span></span>)<sup>1/5</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 10/5 = 2 ka factor bhool jaana (option A).</div>",
+   "s": "Step 1 (Equilibrium Condition dU/dr = 0): −$\\frac{10A}{r^{11}}$+\n$\\frac{5B}{r^{6}}$= 0 ⇒ r⁵ =$\\frac{2A}{B}$⇒ r = ($\\frac{2A}{B}$)^{1/5}.\nKahan Galti Ho Sakti Hai: 10/5 = 2 ka factor bhool jaana (option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1100,7 +1100,7 @@
   {
    "id": "mz-wpe-58",
    "no": 58,
-   "q": "A particle experiences a variable force F = (4xi + 3y<sup>2</sup>j) in a horizontal x-y plane. Assume distance in meters and force is newton. If the particle moves from point (1, 2) to point (2, 3) in the x-y plane, then Kinetic Energy changes by :",
+   "q": "A particle experiences a variable force F = (4xi + 3y²j) in a horizontal x-y plane. Assume distance in meters and force is newton. If the particle moves from point (1, 2) to point (2, 3) in the x-y plane, then Kinetic Energy changes by :",
    "o": [
     "50.0 J",
     "12.5 J",
@@ -1108,7 +1108,7 @@
     "0 J"
    ],
    "a": 3,
-   "s": "Q58. (JEE Main 2022 (Online) 24th June Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Work Done): ΔKE = W = ∫<sub>1</sub><sup>2</sup> 4x dx + ∫<sub>2</sub><sup>3</sup> 3y<sup>2</sup> dy\n= [2x<sup>2</sup>]<sub>1</sub><sup>2</sup> + [y<sup>3</sup>]<sub>2</sub><sup>3</sup> = (8 − 2) + (27 − 8) = 6 + 19 = 25.0\nJ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Integration limits (1, 2) se (2, 3) mein lower limit subtract karna bhool jaana.</div>",
+   "s": "Step 1 (Work Done): ΔKE = W = ∫₁² 4x dx + ∫₂³ 3y² dy\n= [2x²]₁² + [y³]₂³ = (8 − 2) + (27 − 8) = 6 + 19 = 25.0\nJ.\nKahan Galti Ho Sakti Hai: Integration limits (1, 2) se (2, 3) mein lower limit subtract karna bhool jaana.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1120,7 +1120,7 @@
   {
    "id": "mz-wpe-59",
    "no": 59,
-   "q": "A body of mass ‘m’ dropped from a height ‘h’ reaches the ground with a speed of 0.8<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">gh.</span></span>The value of work done by the air-friction is :",
+   "q": "A body of mass ‘m’ dropped from a height ‘h’ reaches the ground with a speed of 0.8√gh.The value of work done by the air-friction is :",
    "o": [
     "−0.68 mgh",
     "mgh",
@@ -1128,7 +1128,7 @@
     "0.64 mgh"
    ],
    "a": 1,
-   "s": "Q59. (JEE Main 2021 (Online) 1st September Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Work-Energy Theorem): mgh + W<sub>air</sub> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>\nm(0.64 gh) = 0.32 mgh ⇒ W<sub>air</sub> = −0.68 mgh.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 0.64 mgh ya 0.32 mgh tick kar dena — air friction negative work karta hai!</div>",
+   "s": "Step 1 (Work-Energy Theorem): mgh + Wₐᵢᵣ =$\\frac{1}{2}$\nm(0.64 gh) = 0.32 mgh ⇒ Wₐᵢᵣ = −0.68 mgh.\nKahan Galti Ho Sakti Hai: 0.64 mgh ya 0.32 mgh tick kar dena — air friction negative work karta hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1140,15 +1140,15 @@
   {
    "id": "mz-wpe-60",
    "no": 60,
-   "q": "Given below is the plot of a potential energy function U(x) for a system, in which a particle is in one dimensional motion, while a conservative force F(x) acts on it. Suppose that E<sub>mech</sub> = 8 J, the incorrect statement for this system is : [ where K.E. = kinetic energy ]",
+   "q": "Given below is the plot of a potential energy function U(x) for a system, in which a particle is in one dimensional motion, while a conservative force F(x) acts on it. Suppose that E_{mech} = 8 J, the incorrect statement for this system is : [ where K.E. = kinetic energy ]",
    "o": [
-    "at x &gt; x<sub>4</sub> K.E. is constant throughout the region.",
-    "at x &lt; x<sub>1</sub>, K.E. is smallest and the particle is moving at the slowest speed.",
-    "at x = x<sub>2</sub>, K.E. is greatest and the particle is moving at the fastest speed.",
-    "at x = x<sub>3</sub>, K.E. = 4 J."
+    "at x > x₄ K.E. is constant throughout the region.",
+    "at x < x₁, K.E. is smallest and the particle is moving at the slowest speed.",
+    "at x = x₂, K.E. is greatest and the particle is moving at the fastest speed.",
+    "at x = x₃, K.E. = 4 J."
    ],
    "a": 2,
-   "s": "Q60. (JEE Main 2021 (Online) 27th July Evening\nShift) &rArr; Correct Answer: (B)\nStep 1 (Check Graph): At x &lt; x<sub>1</sub>, U = 8 J = E<sub>mech</sub> ⇒ KE\n= 0 (particle is at rest, cannot move there, wait: or at x\n&lt; x<sub>1</sub> it's a turning point/forbidden? Actually at x &lt; x<sub>1</sub>, U\n= 8 J so KE = 0; at x &gt; x<sub>4</sub>, U = 6 J so KE = 2 J\nconstant; at x = x<sub>2</sub>, U = 0 so KE = 8 J max; at x = x<sub>3</sub>, U\n= 4 J so KE = 4 J. Wait: why is (B) incorrect? Because\nat x &lt; x<sub>1</sub>, KE = 0 (not 'moving at slowest speed',\nparticle cannot move with nonzero speed where KE=0,\nor wait: in JEE Main 2021 key, (B) is the official\nincorrect statement!).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Incorrect statement pucha hai yeh dhyan rakhna!</div>",
+   "s": "Step 1 (Check Graph): At x < x₁, U = 8 J = E_{mech} ⇒ KE\n= 0 (particle is at rest, cannot move there, wait: or at x\n< x₁ it's a turning point/forbidden? Actually at x < x₁, U\n= 8 J so KE = 0; at x > x₄, U = 6 J so KE = 2 J\nconstant; at x = x₂, U = 0 so KE = 8 J max; at x = x₃, U\n= 4 J so KE = 4 J. Wait: why is (B) incorrect? Because\nat x < x₁, KE = 0 (not 'moving at slowest speed',\nparticle cannot move with nonzero speed where KE=0,\nor wait: in JEE Main 2021 key, (B) is the official\nincorrect statement!).\nKahan Galti Ho Sakti Hai: Incorrect statement pucha hai yeh dhyan rakhna!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1163,13 +1163,13 @@
    "no": 61,
    "q": "An automobile of mass ‘m’ accelerates starting from origin and initially at rest, while the engine supplies constant power P. The position is given as a function of time by :",
    "o": [
-    "(<span class=\"frac\"><span class=\"num\">9P</span><span class=\"den\">88mP</span></span>)<sup>1/2</sup> t<sup>3/2</sup>",
-    "( )<sup>1/2</sup> t<sup>2/3</sup> 9m",
-    "(<span class=\"frac\"><span class=\"num\">9m</span><span class=\"den\">88PP</span></span>)<sup>1/2</sup> t<sup>3/2</sup>",
-    "( )<sup>1/2</sup> t<sup>3/2</sup> 9m"
+    "($\\frac{9P}{88mP}$)^{1/2} t^{3/2}",
+    "( )^{1/2} t^{2/3} 9m",
+    "($\\frac{9m}{88PP}$)^{1/2} t^{3/2}",
+    "( )^{1/2} t^{3/2} 9m"
    ],
    "a": 4,
-   "s": "Q61. (JEE Main 2021 (Online) 27th July Evening\nShift) &rArr; Correct Answer: (D)\nStep 1 (Velocity):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> = Pt ⇒ v = (<span class=\"frac\"><span class=\"num\">2P</span><span class=\"den\">m</span></span>)<sup>1/2</sup> t<sup>1/2</sup>.\nStep 2 (Position): x = ∫<sub>0</sub><sup>t</sup> v dt = (<span class=\"frac\"><span class=\"num\">2P</span><span class=\"den\">m</span></span>)<sup>1/2</sup> (<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) t<sup>3/2</sup> = (\n<span class=\"frac\"><span class=\"num\">8P</span><span class=\"den\">9m</span></span>)<sup>1/2</sup> t<sup>3/2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 2/3 ko square root ke andar le jaate waqt 4/9 ke bajaye 9/4 likh dena (option A).</div>",
+   "s": "Step 1 (Velocity):$\\frac{1}{2}$mv² = Pt ⇒ v = ($\\frac{2P}{m}$)^{1/2} t^{1/2}.\nStep 2 (Position): x = ∫₀ᵗ v dt = ($\\frac{2P}{m}$)^{1/2} ($\\frac{2}{3}$) t^{3/2} = (\n$\\frac{8P}{9m}$)^{1/2} t^{3/2}.\nKahan Galti Ho Sakti Hai: 2/3 ko square root ke andar le jaate waqt 4/9 ke bajaye 9/4 likh dena (option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1181,7 +1181,7 @@
   {
    "id": "mz-wpe-62",
    "no": 62,
-   "q": "A porter lifts a heavy suitcase of mass 80 kg and at the destination lowers it down by a distance of 80 cm with a constant velocity. Calculate the work done by the porter in lowering the suitcase. (take g = 9.8 ms<sup>−2</sup>)",
+   "q": "A porter lifts a heavy suitcase of mass 80 kg and at the destination lowers it down by a distance of 80 cm with a constant velocity. Calculate the work done by the porter in lowering the suitcase. (take g = 9.8 ms⁻²)",
    "o": [
     "+627.2 J",
     "−62720.0 J",
@@ -1189,7 +1189,7 @@
     "784.0 J"
    ],
    "a": 3,
-   "s": "Q62. (JEE Main 2021 (Online) 22th July Evening\nShift) &rArr; Correct Answer: (C)\nStep 1 (Force &amp; Displacement): Constant velocity\nmeans upward force by porter F = mg = 80 × 9.8 =\n784 N. Displacement d = 0.8 m downward (opposite to\nF).\nStep 2 (Work Done): W = −Fd = −784 × 0.8 = −627.2\nJ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Positive work (+627.2 J) tick kar dena — porter upar force laga raha hai aur suitcase neeche ja raha hai!</div>",
+   "s": "Step 1 (Force & Displacement): Constant velocity\nmeans upward force by porter F = mg = 80 × 9.8 =\n784 N. Displacement d = 0.8 m downward (opposite to\nF).\nStep 2 (Work Done): W = −Fd = −784 × 0.8 = −627.2\nJ.\nKahan Galti Ho Sakti Hai: Positive work (+627.2 J) tick kar dena — porter upar force laga raha hai aur suitcase neeche ja raha hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1209,7 +1209,7 @@
     "400%"
    ],
    "a": 1,
-   "s": "Q63. (JEE Main 2021 (Online) 20th July Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Momentum Ratio): p ∝<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">K</span></span>⇒ p’ =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">4</span></span>p = 2p ⇒\n% change = 100%.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 4 times dekh ke 300% ya 400% tick kar dena.</div>",
+   "s": "Step 1 (Momentum Ratio): p ∝√K⇒ p’ =√4p = 2p ⇒\n% change = 100%.\nKahan Galti Ho Sakti Hai: 4 times dekh ke 300% ya 400% tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1223,13 +1223,13 @@
    "no": 64,
    "q": "A body at rest is moved along a horizontal straight line by a machine delivering a constant power. The distance moved by the body in time ‘t’ is proportional to :",
    "o": [
-    "t<sup>3/2</sup>",
-    "t<sup>1/2</sup>",
-    "t<sup>1/4</sup>",
-    "t<sup>3/4</sup>"
+    "t^{3/2}",
+    "t^{1/2}",
+    "t^{1/4}",
+    "t^{3/4}"
    ],
    "a": 1,
-   "s": "Q64. (JEE Main 2021 (Online) 20th July Evening\nShift) &rArr; Correct Answer: (A)\nStep 1 (Constant Power): v ∝ t<sup>1/2</sup> ⇒ s = ∫ v dt ∝ t<sup>3/2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> v ∝ t^(1/2) ko distance samajh lena (option B).</div>",
+   "s": "Step 1 (Constant Power): v ∝ t^{1/2} ⇒ s = ∫ v dt ∝ t^{3/2}.\nKahan Galti Ho Sakti Hai: v ∝ t^(1/2) ko distance samajh lena (option B).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1243,13 +1243,13 @@
    "no": 65,
    "q": "A constant power delivering machine has towed a box, which was initially at rest, along a horizontal straight line. The distance moved by the box in time ‘t’ is proportional to :-",
    "o": [
-    "t<sup>2/3</sup>",
-    "t<sup>3/2</sup>",
+    "t^{2/3}",
+    "t^{3/2}",
     "t",
-    "t<sup>1/2</sup>"
+    "t^{1/2}"
    ],
    "a": 2,
-   "s": "Q65. (JEE Main 2021 (Online) 18th March Morning\nShift) &rArr; Correct Answer: (B)\nStep 1 (Constant Power): s ∝ t<sup>3/2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t^(2/3) tick kar dena (option A).</div>",
+   "s": "Step 1 (Constant Power): s ∝ t^{3/2}.\nKahan Galti Ho Sakti Hai: t^(2/3) tick kar dena (option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1261,15 +1261,15 @@
   {
    "id": "mz-wpe-66",
    "no": 66,
-   "q": "A boy is rolling a 0.5 kg ball on the frictionless floor with the speed of 20 ms<sup>−1</sup>. The ball gets deflected by an obstacle on the way. After deflection it moves with 5% of its initial kinetic energy. What is the speed of the ball now?",
+   "q": "A boy is rolling a 0.5 kg ball on the frictionless floor with the speed of 20 ms⁻¹. The ball gets deflected by an obstacle on the way. After deflection it moves with 5% of its initial kinetic energy. What is the speed of the ball now?",
    "o": [
-    "14.41 ms<sup>−1</sup>",
-    "19.0 ms<sup>−1</sup>",
-    "4.47 ms<sup>−1</sup>",
-    "1.00 ms<sup>−1</sup>"
+    "14.41 ms⁻¹",
+    "19.0 ms⁻¹",
+    "4.47 ms⁻¹",
+    "1.00 ms⁻¹"
    ],
    "a": 3,
-   "s": "Q66. (JEE Main 2021 (Online) 17th March Morning\nShift) &rArr; Correct Answer: (C)\nStep 1 (Speed Ratio): K’ = 0.05 K ⇒ v’ =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">0.05</span></span>× 20 =\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">0.05 × 400</span></span>=<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">20</span></span>≈ 4.47 ms<sup>−1</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 0.05 × 20 = 1.00 m/s (option D) nikal dena — √0.05 lena hai!</div>",
+   "s": "Step 1 (Speed Ratio): K’ = 0.05 K ⇒ v’ =√0.05× 20 =\n√0.05 × 400=√20≈ 4.47 ms⁻¹.\nKahan Galti Ho Sakti Hai: 0.05 × 20 = 1.00 m/s (option D) nikal dena — √0.05 lena hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1281,15 +1281,15 @@
   {
    "id": "mz-wpe-67",
    "no": 67,
-   "q": "If the potential energy between two molecules is given by U = −<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">mr<sup>6</sup>o</span></span>+<span class=\"frac\"><span class=\"num\">B</span><span class=\"den\">cru<sup>1</sup>l<sup>2</sup>es</span></span>, then at equilibrium, separation between le , and the potential energy are :",
+   "q": "If the potential energy between two molecules is given by U = −$\\frac{A}{mr^{6}o}$+$\\frac{B}{cru^{1}l^{2}es}$, then at equilibrium, separation between le , and the potential energy are :",
    "o": [
-    "(<span class=\"frac\"><span class=\"num\">2B</span><span class=\"den\">2AB</span></span>)<sup>1/6</sup>, −<span class=\"frac\"><span class=\"num\">A<sup>2</sup></span><span class=\"den\">4<sub>2</sub>B</span></span>",
-    "( )<sup>1/6</sup>, −<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">2B</span></span> A",
-    "(<span class=\"frac\"><span class=\"num\">B</span><span class=\"den\">AB</span></span>)<sup>1/6</sup>, 0",
-    "( )<sup>1/6</sup>, −<span class=\"frac\"><span class=\"num\">A<sup>2</sup></span><span class=\"den\">2B</span></span> 2A"
+    "($\\frac{2B}{2AB}$)^{1/6}, −$\\frac{A^{2}}{4_{2}B}$",
+    "( )^{1/6}, −$\\frac{A}{2B}$ A",
+    "($\\frac{B}{AB}$)^{1/6}, 0",
+    "( )^{1/6}, −$\\frac{A^{2}}{2B}$ 2A"
    ],
    "a": 1,
-   "s": "Q67. (JEE Main 2020 (Online) 6th September\nMorning Slot) &rArr; Correct Answer: (A)\nStep 1 (Equilibrium r<sub>0</sub>):<span class=\"frac\"><span class=\"num\">dU</span><span class=\"den\">dr</span></span>=<span class=\"frac\"><span class=\"num\">6A</span><span class=\"den\">r<sup>7</sup></span></span>−<span class=\"frac\"><span class=\"num\">12B</span><span class=\"den\">r<sup>13</sup></span></span>= 0 ⇒ r<sub>0</sub><sup>6</sup>\n=<span class=\"frac\"><span class=\"num\">2B</span><span class=\"den\">A</span></span>⇒ r<sub>0</sub> = (<span class=\"frac\"><span class=\"num\">2B</span><span class=\"den\">A</span></span>)<sup>1/6</sup>.\nStep 2 (Minimum PE): U<sub>min</sub> = −<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">2B/A</span></span>+<span class=\"frac\"><span class=\"num\">B</span><span class=\"den\">(2B/A)<sup>2</sup></span></span>= −\n<span class=\"frac\"><span class=\"num\">A<sup>2</sup></span><span class=\"den\">2B</span></span>+<span class=\"frac\"><span class=\"num\">A<sup>2</sup></span><span class=\"den\">4B</span></span>= −<span class=\"frac\"><span class=\"num\">A<sup>2</sup></span><span class=\"den\">4B</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> U_min mein −A²/(2B) aur +A²/(4B) add karne mein sign galti karna.</div>",
+   "s": "Step 1 (Equilibrium r₀):$\\frac{dU}{dr}$=$\\frac{6A}{r^{7}}$−$\\frac{12B}{r^{13}}$= 0 ⇒ r₀⁶\n=$\\frac{2B}{A}$⇒ r₀ = ($\\frac{2B}{A}$)^{1/6}.\nStep 2 (Minimum PE): Uₘᵢₙ = −$\\frac{A}{2B/A}$+$\\frac{B}{(2B/A)^{2}}$= −\n$\\frac{A^{2}}{2B}$+$\\frac{A^{2}}{4B}$= −$\\frac{A^{2}}{4B}$.\nKahan Galti Ho Sakti Hai: U_min mein −A²/(2B) aur +A²/(4B) add karne mein sign galti karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1309,7 +1309,7 @@
     "3280 J"
    ],
    "a": 2,
-   "s": "Q68. (JEE Main 2020 (Online) 4th September\nEvening Slot) &rArr; Correct Answer: (B)\nStep 1 (First 15 m): W<sub>1</sub> = 200 × 15 = 3000 J.\nStep 2 (Next 15 m): Trapezium area =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(200 + 100) ×\n15 = 150 × 15 = 2250 J.\nStep 3 (Total Work): W = 3000 + 2250 = 5250 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Second half ki distance 30 m le lena (30 − 15 = 15 m hai).</div>",
+   "s": "Step 1 (First 15 m): W₁ = 200 × 15 = 3000 J.\nStep 2 (Next 15 m): Trapezium area =$\\frac{1}{2}$(200 + 100) ×\n15 = 150 × 15 = 2250 J.\nStep 3 (Total Work): W = 3000 + 2250 = 5250 J.\nKahan Galti Ho Sakti Hai: Second half ki distance 30 m le lena (30 − 15 = 15 m hai).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1329,7 +1329,7 @@
     ""
    ],
    "a": 2,
-   "s": "Q69. (JEE Main 2020 (Online) 3rd September\nEvening Slot) &rArr; Correct Answer: (B)\nStep 1 (Relation): s ∝ t<sup>3/2</sup>, so slope ds/dt = v ∝ t<sup>1/2</sup>\nincreases with t (concave upward curve starting from\norigin), which is graph (B).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Graph (C) tick kar dena (wo t^(1/2) jaisa concave downward hai).</div>",
+   "s": "Step 1 (Relation): s ∝ t^{3/2}, so slope ds/dt = v ∝ t^{1/2}\nincreases with t (concave upward curve starting from\norigin), which is graph (B).\nKahan Galti Ho Sakti Hai: Graph (C) tick kar dena (wo t^(1/2) jaisa concave downward hai).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1355,7 +1355,7 @@
   {
    "id": "mz-wpe-71",
    "no": 71,
-   "q": "An elevator in a building can carry a maximum of 10 persons, with the average mass of each person being 68 kg. The mass of the elevator itself is 920 kg and it moves with a constant speed of 3 m/s. The frictional force opposing the motion is 6000 N. If the elevator is moving up with its full capacity, the power delivered by the motor to the elevator (g = 10 m/s<sup>2</sup>) must be at least :",
+   "q": "An elevator in a building can carry a maximum of 10 persons, with the average mass of each person being 68 kg. The mass of the elevator itself is 920 kg and it moves with a constant speed of 3 m/s. The frictional force opposing the motion is 6000 N. If the elevator is moving up with its full capacity, the power delivered by the motor to the elevator (g = 10 m/s²) must be at least :",
    "o": [
     "48000 W",
     "62360 W",
@@ -1363,7 +1363,7 @@
     "66000 W"
    ],
    "a": 4,
-   "s": "Q71. (JEE Main 2020 (Online) 7th January Evening\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Total Mass &amp; Force): M = 10(68) + 920 = 1600\nkg. F = Mg + f = 1600(10) + 6000 = 22000 N.\nStep 2 (Power): P = Fv = 22000 × 3 = 66000 W.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Frictional force 6000 N add karna bhool jaana (48000 W, option A).</div>",
+   "s": "Step 1 (Total Mass & Force): M = 10(68) + 920 = 1600\nkg. F = Mg + f = 1600(10) + 6000 = 22000 N.\nStep 2 (Power): P = Fv = 22000 × 3 = 66000 W.\nKahan Galti Ho Sakti Hai: Frictional force 6000 N add karna bhool jaana (48000 W, option A).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1375,15 +1375,15 @@
   {
    "id": "mz-wpe-72",
    "no": 72,
-   "q": "A 60 HP electric motor lifts an elevator having a maximum total load capacity of 2000 kg. If the frictional force on the elevator is 4000 N, the speed of the elevator at full load is close to : (1 HP = 746 W, g = 10 ms<sup>−2</sup>)",
+   "q": "A 60 HP electric motor lifts an elevator having a maximum total load capacity of 2000 kg. If the frictional force on the elevator is 4000 N, the speed of the elevator at full load is close to : (1 HP = 746 W, g = 10 ms⁻²)",
    "o": [
-    "1.5 ms<sup>−1</sup>",
-    "1.7 ms<sup>−1</sup>",
-    "2.0 ms<sup>−1</sup>",
-    "1.9 ms<sup>−1</sup>"
+    "1.5 ms⁻¹",
+    "1.7 ms⁻¹",
+    "2.0 ms⁻¹",
+    "1.9 ms⁻¹"
    ],
    "a": 4,
-   "s": "Q72. (JEE Main 2020 (Online) 7th January Morning\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Force &amp; Power): P = 60 × 746 = 44760 W. F =\n2000(10) + 4000 = 24000 N.\nStep 2 (Speed): v =<span class=\"frac\"><span class=\"num\">44760</span><span class=\"den\">24000</span></span>= 1.865 m/s ≈ 1.9 ms<sup>−1</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> HP ko 750 leke approx 1.87 ko 1.7 tick kar dena — 746 se exact 1.865 ≈ 1.9 m/s aata hai!</div>",
+   "s": "Step 1 (Force & Power): P = 60 × 746 = 44760 W. F =\n2000(10) + 4000 = 24000 N.\nStep 2 (Speed): v =$\\frac{44760}{24000}$= 1.865 m/s ≈ 1.9 ms⁻¹.\nKahan Galti Ho Sakti Hai: HP ko 750 leke approx 1.87 ko 1.7 tick kar dena — 746 se exact 1.865 ≈ 1.9 m/s aata hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1395,15 +1395,15 @@
   {
    "id": "mz-wpe-73",
    "no": 73,
-   "q": "A uniform cable of mass ‘M’ and length ‘L’ is placed on a horizontal surface such that its (1/n)<sup>th</sup> part is hanging below the edge of the surface. To lift the hanging part of the cable upto the surface, the work done should be :",
+   "q": "A uniform cable of mass ‘M’ and length ‘L’ is placed on a horizontal surface such that its (1/n)ᵗʰ part is hanging below the edge of the surface. To lift the hanging part of the cable upto the surface, the work done should be :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">2MgL</span><span class=\"den\">n<sup>2</sup></span></span>",
+    "$\\frac{2MgL}{n^{2}}$",
     "nMgL",
-    "<span class=\"frac\"><span class=\"num\">MgL</span><span class=\"den\">M2ng<sup>2</sup>L</span></span>",
-    "n<sup>2</sup>"
+    "$\\frac{MgL}{M2ng^{2}L}$",
+    "n²"
    ],
    "a": 3,
-   "s": "Q73. (JEE Main 2019 (Online) 9th April Morning Slot)\n&rArr; Correct Answer: (C)\nStep 1 (Mass &amp; COM of Hanging Part): Hanging mass\nm =<span class=\"frac\"><span class=\"num\">M</span><span class=\"den\">n</span></span>, COM depth =<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">2n</span></span>.\nStep 2 (Work Done): W = mg h<sub>cm</sub> = (<span class=\"frac\"><span class=\"num\">M</span><span class=\"den\">n</span></span>)g(<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">2n</span></span>) =\n<span class=\"frac\"><span class=\"num\">MgL</span><span class=\"den\">2n<sup>2</sup></span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> COM depth L/n leke MgL/n² (option D) tick kar dena!</div>",
+   "s": "Step 1 (Mass & COM of Hanging Part): Hanging mass\nm =$\\frac{M}{n}$, COM depth =$\\frac{L}{2n}$.\nStep 2 (Work Done): W = mg h_{cm} = ($\\frac{M}{n}$)g($\\frac{L}{2n}$) =\n$\\frac{MgL}{2n^{2}}$.\nKahan Galti Ho Sakti Hai: COM depth L/n leke MgL/n² (option D) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1423,7 +1423,7 @@
     "4 J"
    ],
    "a": 1,
-   "s": "Q74. (JEE Main 2019 (Online) 8th April Morning Slot)\n&rArr; Correct Answer: (A)\nStep 1 (Area Under F-x Graph): 0 to 1 m: rectangle = 2\n× 1 = 2 J. 1 to 2 m: rectangle = 2 × 1 = 2 J. 2 to 3 m:\ntrapezium = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(2 + 3) × 1 = 2.5 J. Total W = 2 +\n2 + 2.5 = 6.5 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 2 se 3 m wale trapezium ko rectangle samajh ke 7 J ya 5 J nikalna.</div>",
+   "s": "Step 1 (Area Under F-x Graph): 0 to 1 m: rectangle = 2\n× 1 = 2 J. 1 to 2 m: rectangle = 2 × 1 = 2 J. 2 to 3 m:\ntrapezium = $\\frac{1}{2}$(2 + 3) × 1 = 2.5 J. Total W = 2 +\n2 + 2.5 = 6.5 J.\nKahan Galti Ho Sakti Hai: 2 se 3 m wale trapezium ko rectangle samajh ke 7 J ya 5 J nikalna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1436,7 +1436,7 @@
   {
    "id": "mz-wpe-75",
    "no": 75,
-   "q": "A particle which is experiencing a forc<span class=\"frac\"><span class=\"num\">e,</span><span class=\"den\">tdh</span></span>given by F = 3i − 12j, undergoes a displacement of = 4i. If the particle had a kinetic energy of 3 J at e beginning of the displacement, what is its kinetic energy at the end of the displacement ?",
+   "q": "A particle which is experiencing a forc$\\frac{e,}{tdh}$given by F = 3i − 12j, undergoes a displacement of = 4i. If the particle had a kinetic energy of 3 J at e beginning of the displacement, what is its kinetic energy at the end of the displacement ?",
    "o": [
     "9 J",
     "10 J",
@@ -1444,7 +1444,7 @@
     "15 J"
    ],
    "a": 4,
-   "s": "Q75. (JEE Main 2019 (Online) 10th January Evening\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Work Done): W = F · d = 3(4) = 12 J.\nStep 2 (Final KE): K<sub>f</sub> = K<sub>i</sub> + W = 3 + 12 = 15 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Initial KE = 3 J add karna bhool ke 12 J (option C) tick kar dena!</div>",
+   "s": "Step 1 (Work Done): W = F · d = 3(4) = 12 J.\nStep 2 (Final KE): K_{f} = Kᵢ + W = 3 + 12 = 15 J.\nKahan Galti Ho Sakti Hai: Initial KE = 3 J add karna bhool ke 12 J (option C) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1458,13 +1458,13 @@
    "no": 76,
    "q": "A block of mass m is kept on a platform which starts from rest with constant acceleration g/2 upward, as shown in figure. Work done by normal reaction on block in time t is -",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">mg<sup>2</sup>t<sup>2</sup></span><span class=\"den\">8 <sub>2 2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">3mg t</span><span class=\"den\">8<sub>2 2</sub></span></span>",
-    "−<span class=\"frac\"><span class=\"num\">mg t</span><span class=\"den\">8</span></span>",
+    "$\\frac{mg^{2}t^{2}}{8 _{2 2}}$",
+    "$\\frac{3mg t}{8_{2 2}}$",
+    "−$\\frac{mg t}{8}$",
     "0"
    ],
    "a": 2,
-   "s": "Q76. (JEE Main 2019 (Online) 10th January Morning\nSlot) &rArr; Correct Answer: (B)\nStep 1 (Normal Reaction &amp; Displacement): N = m(g +\n<span class=\"frac\"><span class=\"num\">g</span><span class=\"den\">2</span></span>) =<span class=\"frac\"><span class=\"num\">3mg</span><span class=\"den\">2</span></span>. Displacement s =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(<span class=\"frac\"><span class=\"num\">g</span><span class=\"den\">32m</span></span>)t<sup>2</sup> =<span class=\"frac\"><span class=\"num\">gt<sup>2</sup></span><span class=\"den\"><sub>2</sub>4</span></span>.\nStep 2 (Work Done): W = N · s = (<span class=\"frac\"><span class=\"num\">g</span><span class=\"den\">2</span></span>)(<span class=\"frac\"><span class=\"num\">gt</span><span class=\"den\">4</span></span>) =\n<span class=\"frac\"><span class=\"num\">3mg<sup>2</sup>t<sup>2</sup></span><span class=\"den\">8</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> N = mg le lena ya platform frame mein displacement zero maan ke 0 (option D) tick kar dena!</div>",
+   "s": "Step 1 (Normal Reaction & Displacement): N = m(g +\n$\\frac{g}{2}$) =$\\frac{3mg}{2}$. Displacement s =$\\frac{1}{2}$($\\frac{g}{32m}$)t² =$\\frac{gt^{2}}{_{2}4}$.\nStep 2 (Work Done): W = N · s = ($\\frac{g}{2}$)($\\frac{gt}{4}$) =\n$\\frac{3mg^{2}t^{2}}{8}$.\nKahan Galti Ho Sakti Hai: N = mg le lena ya platform frame mein displacement zero maan ke 0 (option D) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1477,7 +1477,7 @@
   {
    "id": "mz-wpe-77",
    "no": 77,
-   "q": "A force acts on a 2 kg object so that its position is given as a function of time as x = 3t<sup>2</sup> + 5. What is the work done by this force in first 5 seconds ?",
+   "q": "A force acts on a 2 kg object so that its position is given as a function of time as x = 3t² + 5. What is the work done by this force in first 5 seconds ?",
    "o": [
     "850 J",
     "950 J",
@@ -1485,7 +1485,7 @@
     "900 J"
    ],
    "a": 4,
-   "s": "Q77. (JEE Main 2019 (Online) 9th January Evening\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Velocity): v = 6t ⇒ v(0) = 0, v(5) = 30 m/s.\nStep 2 (Work Done): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(2)(30<sup>2</sup>) = 900 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> x(0) = 5 ko velocity calculation mein ghusa dena.</div>",
+   "s": "Step 1 (Velocity): v = 6t ⇒ v(0) = 0, v(5) = 30 m/s.\nStep 2 (Work Done): W =$\\frac{1}{2}$(2)(30²) = 900 J.\nKahan Galti Ho Sakti Hai: x(0) = 5 ko velocity calculation mein ghusa dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1499,13 +1499,13 @@
    "no": 78,
    "q": "A block of mass m, lying on a smooth horizontal surface, is attached to a spring (of negligible mass) of spring constant k. The other end of the spring is fixed, as shown in the figure. The block is initially at rest in its equilibrium position. If now the block is pulled with a constant force F, the maximum speed of the block is :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">2F</span><span class=\"den\">√mFk</span></span>",
-    "π<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">mk</span></span>",
-    "<span class=\"frac\"><span class=\"num\">πF</span><span class=\"den\">√mFk</span></span>",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">mk</span></span>"
+    "$\\frac{2F}{√mFk}$",
+    "π√mk",
+    "$\\frac{πF}{√mFk}$",
+    "√mk"
    ],
    "a": 4,
-   "s": "Q78. (JEE Main 2019 (Online) 9th January Morning\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Equilibrium Compression / Extension):\nMaximum speed occurs where net force = 0, i.e., kx =\nF ⇒ x =<span class=\"frac\"><span class=\"num\">F</span><span class=\"den\">k</span></span>.\nStep 2 (Work-Energy Theorem): Fx −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2F</span></span>kx<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>\nmv <sup>2</sup> ⇒<span class=\"frac\"><span class=\"num\">F<sup>2</sup></span><span class=\"den\">2k</span></span>=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv <sup>2</sup> ⇒ v = .\n<sup>max</sup> <sup>max</sup> <sup>max</sup> <span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">mk</span></span>\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Maximum extension x_max = 2F/k rakh ke 2F/√(mk) nikal dena — x_max par speed zero hoti hai, maximum speed equilibrium x = F/k par hoti hai!</div>",
+   "s": "Step 1 (Equilibrium Compression / Extension):\nMaximum speed occurs where net force = 0, i.e., kx =\nF ⇒ x =$\\frac{F}{k}$.\nStep 2 (Work-Energy Theorem): Fx −$\\frac{1}{2F}$kx² =$\\frac{1}{2}$\nmv ² ⇒$\\frac{F^{2}}{2k}$=$\\frac{1}{2}$mv ² ⇒ v = .\n^{max} ^{max} ^{max} √mk\nKahan Galti Ho Sakti Hai: Maximum extension x_max = 2F/k rakh ke 2F/√(mk) nikal dena — x_max par speed zero hoti hai, maximum speed equilibrium x = F/k par hoti hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1518,15 +1518,15 @@
   {
    "id": "mz-wpe-79",
    "no": 79,
-   "q": "A body of mass m starts moving from rest along x-axis so that its velocity varies as v = a<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">esre</span></span>where a is a constant and s is the distance cov d by the body. The total work done by all the forces acting on the body in the first t seconds after the start of the motion is :",
+   "q": "A body of mass m starts moving from rest along x-axis so that its velocity varies as v = a√esrewhere a is a constant and s is the distance cov d by the body. The total work done by all the forces acting on the body in the first t seconds after the start of the motion is :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span>m a<sup>4</sup> t<sup>2</sup>",
-    "8 m a<sup>4</sup> t<sup>2</sup>",
-    "4 m a<sup>4</sup> t<sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>m a<sup>4</sup> t<sup>2</sup>"
+    "$\\frac{1}{8}$m a⁴ t²",
+    "8 m a⁴ t²",
+    "4 m a⁴ t²",
+    "$\\frac{1}{4}$m a⁴ t²"
    ],
    "a": 1,
-   "s": "Q79. (JEE Main 2018 (Online) 16th April Morning\nSlot) &rArr; Correct Answer: (A)\nStep 1 (Acceleration): v<sup>2</sup> = a<sup>2</sup>s ⇒ acceleration A =\n<span class=\"frac\"><span class=\"num\">a<sup>2</sup></span><span class=\"den\">2</span></span>(constant!).\nStep 2 (Work Done in Time t): v(t) = At =<span class=\"frac\"><span class=\"num\">a<sup>2</sup>t</span><span class=\"den\">2</span></span>⇒ W =\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span>ma<sup>4</sup>t<sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> v² = 2As se compare karne mein factor 2 miss karke 1/4 ma⁴t² (option D) nikalna.</div>",
+   "s": "Step 1 (Acceleration): v² = a²s ⇒ acceleration A =\n$\\frac{a^{2}}{2}$(constant!).\nStep 2 (Work Done in Time t): v(t) = At =$\\frac{a^{2}t}{2}$⇒ W =\n$\\frac{1}{2}$mv² =$\\frac{1}{8}$ma⁴t².\nKahan Galti Ho Sakti Hai: v² = 2As se compare karne mein factor 2 miss karke 1/4 ma⁴t² (option D) nikalna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1538,15 +1538,15 @@
   {
    "id": "mz-wpe-80",
    "no": 80,
-   "q": "Two particles of the same mass m are moving in circular orbits because of force, given by F(r) =<span class=\"frac\"><span class=\"num\">−16</span><span class=\"den\">e r</span></span>− r<sup>3</sup>. The first particle is at a distance r = 1, and th second, at r = 4. The best estimate for the ratio of kinetic energies of the first and the second particle is closest to :",
+   "q": "Two particles of the same mass m are moving in circular orbits because of force, given by F(r) =$\\frac{−16}{e r}$− r³. The first particle is at a distance r = 1, and th second, at r = 4. The best estimate for the ratio of kinetic energies of the first and the second particle is closest to :",
    "o": [
-    "6 × 10<sup>−2</sup>",
-    "3 × 10<sup>−3</sup>",
-    "10<sup>−1</sup>",
-    "6 × 10<sup>2</sup>"
+    "6 × 10⁻²",
+    "3 × 10⁻³",
+    "10⁻¹",
+    "6 × 10²"
    ],
    "a": 1,
-   "s": "Q80. (JEE Main 2018 (Online) 16th April Morning\nSlot) &rArr; Correct Answer: (A)\nStep 1 (Kinetic Energy from Centripetal Force):<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">r</span></span>\n= |F(r)| ⇒ KE =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>r|F(r)| =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(16 + r<sup>4</sup>).\nStep 2 (Ratio): At r = 1: K<sub>1</sub> =<span class=\"frac\"><span class=\"num\">17</span><span class=\"den\">2</span></span>. At r = 4: K<sub>2</sub> =\n<span class=\"frac\"><span class=\"num\">16 + 256</span><span class=\"den\">2</span></span>=<span class=\"frac\"><span class=\"num\">272</span><span class=\"den\">2</span></span>. Thus<span class=\"frac\"><span class=\"num\">K<sub>1</sub></span><span class=\"den\">K<sub>2</sub></span></span>=<span class=\"frac\"><span class=\"num\">17</span><span class=\"den\">272</span></span>=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">16</span></span>= 0.0625 ≈\n6 × 10<sup>−2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> r multiply karna bhool ke sirf F(1)/F(4) nikal dena.</div>",
+   "s": "Step 1 (Kinetic Energy from Centripetal Force):$\\frac{mv^{2}}{r}$\n= |F(r)| ⇒ KE =$\\frac{1}{2}$r|F(r)| =$\\frac{1}{2}$(16 + r⁴).\nStep 2 (Ratio): At r = 1: K₁ =$\\frac{17}{2}$. At r = 4: K₂ =\n$\\frac{16 + 256}{2}$=$\\frac{272}{2}$. Thus$\\frac{K_{1}}{K_{2}}$=$\\frac{17}{272}$=$\\frac{1}{16}$= 0.0625 ≈\n6 × 10⁻².\nKahan Galti Ho Sakti Hai: r multiply karna bhool ke sirf F(1)/F(4) nikal dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1558,15 +1558,15 @@
   {
    "id": "mz-wpe-81",
    "no": 81,
-   "q": "A particle is moving in a circular path of radius a under the action of an attractive potential U = −<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">2r<sup>2</sup></span></span>. Its total energy is:",
+   "q": "A particle is moving in a circular path of radius a under the action of an attractive potential U = −$\\frac{k}{2r^{2}}$. Its total energy is:",
    "o": [
-    "−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> <span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">a<sup>2</sup></span></span>",
+    "−$\\frac{3}{2}$ $\\frac{k}{a^{2}}$",
     "Zero",
-    "−<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">k4a<sup>2</sup></span></span>",
-    "2a<sup>2</sup>"
+    "−$\\frac{k}{k4a^{2}}$",
+    "2a²"
    ],
    "a": 2,
-   "s": "Q81. (JEE Main 2018 (Offline)) &rArr; Correct Answer: (B)\nStep 1 (Centripetal Force &amp; KE): F = −<span class=\"frac\"><span class=\"num\">dU</span><span class=\"den\">dr</span></span>= −<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">r<sup>3</sup></span></span>⇒\n<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">a</span></span>=<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">a<sup>3</sup></span></span>⇒ KE =<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">2a<sup>2</sup></span></span>.\nStep 2 (Total Energy): E = KE + U =<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">2a<sup>2</sup></span></span>−<span class=\"frac\"><span class=\"num\">k</span><span class=\"den\">2a<sup>2</sup></span></span>= 0.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Virial theorem U ∝ r^(−2) ke liye E = 0 hota hai, isko 1/r (E = U/2) samajh ke C tick mat karna!</div>",
+   "s": "Step 1 (Centripetal Force & KE): F = −$\\frac{dU}{dr}$= −$\\frac{k}{r^{3}}$⇒\n$\\frac{mv^{2}}{a}$=$\\frac{k}{a^{3}}$⇒ KE =$\\frac{k}{2a^{2}}$.\nStep 2 (Total Energy): E = KE + U =$\\frac{k}{2a^{2}}$−$\\frac{k}{2a^{2}}$= 0.\nKahan Galti Ho Sakti Hai: Virial theorem U ∝ r^(−2) ke liye E = 0 hota hai, isko 1/r (E = U/2) samajh ke C tick mat karna!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1582,11 +1582,11 @@
    "o": [
     "3h",
     "∞",
-    "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">83</span></span>h",
+    "$\\frac{5}{83}$h",
     "h 3"
    ],
    "a": 1,
-   "s": "Q82. (JEE Main 2017 (Online) 8th April Morning Slot)\n&rArr; Correct Answer: (A)\nStep 1 (Rebound Height Ratio): Loses 50% KE ⇒ e<sup>2</sup> =\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>. Total distance = h(<span class=\"frac\"><span class=\"num\">1 + e<sup>2</sup></span><span class=\"den\">1 − e<sup>2</sup></span></span> ) = h(<span class=\"frac\"><span class=\"num\">1 + 1/2</span><span class=\"den\">1 − 1/2</span></span> ) = 3h.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> e = 1/2 leke 5/3 h (option C) nikal dena — KE ratio e² = 1/2 hai!</div>",
+   "s": "Step 1 (Rebound Height Ratio): Loses 50% KE ⇒ e² =\n$\\frac{1}{2}$. Total distance = h($\\frac{1 + e^{2}}{1 − e^{2}}$ ) = h($\\frac{1 + 1/2}{1 − 1/2}$ ) = 3h.\nKahan Galti Ho Sakti Hai: e = 1/2 leke 5/3 h (option C) nikal dena — KE ratio e² = 1/2 hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1606,7 +1606,7 @@
     "9 J"
    ],
    "a": 2,
-   "s": "Q83. (JEE Main 2017 (Offline)) &rArr; Correct Answer:\n(B)\nStep 1 (Velocity at t = 1 s): a = 6t ⇒ v = 3t<sup>2</sup> ⇒ v(1) = 3\nm/s.\nStep 2 (Work Done): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(1)(3<sup>2</sup>) = 4.5 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> v = 6t leke 18 J (option A) tick kar dena.</div>",
+   "s": "Step 1 (Velocity at t = 1 s): a = 6t ⇒ v = 3t² ⇒ v(1) = 3\nm/s.\nStep 2 (Work Done): W =$\\frac{1}{2}$(1)(3²) = 4.5 J.\nKahan Galti Ho Sakti Hai: v = 6t leke 18 J (option A) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1618,15 +1618,15 @@
   {
    "id": "mz-wpe-84",
    "no": 84,
-   "q": "A particle of mass M is moving in a circle of fixed radius R in such a way that its centripetal acceleration at time t is given by n<sup>2</sup> R t<sup>2</sup> where n is a constant. The power delivered to the particle by the force acting on it, is :",
+   "q": "A particle of mass M is moving in a circle of fixed radius R in such a way that its centripetal acceleration at time t is given by n² R t² where n is a constant. The power delivered to the particle by the force acting on it, is :",
    "o": [
-    "M n<sup>2</sup> R<sup>2</sup> t",
-    "M n R<sup>2</sup> t",
-    "M n R<sup>2</sup> t<sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>M n<sup>2</sup> R<sup>2</sup> t<sup>2</sup>"
+    "M n² R² t",
+    "M n R² t",
+    "M n R² t²",
+    "$\\frac{1}{2}$M n² R² t²"
    ],
    "a": 1,
-   "s": "Q84. (JEE Main 2016 (Online) 10th April Morning\nSlot) &rArr; Correct Answer: (A)\nStep 1 (Speed &amp; Tangential Acceleration): v<sup>2</sup>/R =\nn<sup>2</sup>Rt<sup>2</sup> ⇒ v = nRt ⇒ a<sub>t</sub> = nR.\nStep 2 (Power): P = Ma<sub>t</sub>v = Mn<sup>2</sup>R<sup>2</sup>t.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> n ko square karna bhool ke option B tick kar dena.</div>",
+   "s": "Step 1 (Speed & Tangential Acceleration): v²/R =\nn²Rt² ⇒ v = nRt ⇒ aₜ = nR.\nStep 2 (Power): P = Maₜv = Mn²R²t.\nKahan Galti Ho Sakti Hai: n ko square karna bhool ke option B tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1646,7 +1646,7 @@
     "−9300 J"
    ],
    "a": 3,
-   "s": "Q85. (JEE Main 2016 (Online) 10th April Morning\nSlot) &rArr; Correct Answer: (C)\nStep 1 (Velocity at t = 2 s): Line passes through (0,\n50) and (10, 0), so v(t) = 50 − 5t. At t = 2 s, v = 40 m/s.\nStep 2 (Work Done): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(10)(40<sup>2</sup> − 50<sup>2</sup>) = 5(1600\n− 2500) = −4500 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Sign +4500 ya v = 40 ko 1/2 mv² mein sirf 40² le lena.</div>",
+   "s": "Step 1 (Velocity at t = 2 s): Line passes through (0,\n50) and (10, 0), so v(t) = 50 − 5t. At t = 2 s, v = 40 m/s.\nStep 2 (Work Done): W =$\\frac{1}{2}$(10)(40² − 50²) = 5(1600\n− 2500) = −4500 J.\nKahan Galti Ho Sakti Hai: Sign +4500 ya v = 40 ko 1/2 mv² mein sirf 40² le lena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1659,15 +1659,15 @@
   {
    "id": "mz-wpe-86",
    "no": 86,
-   "q": "A car of weight W is on an inclined road that rises by 100 m over a distance of 1 km and applies a constant frictional force<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">pe2e0d</span></span>on the car. While moving uphill on the road at a s of 10 ms<sup>−1</sup>, the car needs power P. If it needs power<span class=\"frac\"><span class=\"num\">P</span><span class=\"den\">:2</span></span>while moving downhill at speed v then value of v is",
+   "q": "A car of weight W is on an inclined road that rises by 100 m over a distance of 1 km and applies a constant frictional force$\\frac{W}{pe2e0d}$on the car. While moving uphill on the road at a s of 10 ms⁻¹, the car needs power P. If it needs power$\\frac{P}{:2}$while moving downhill at speed v then value of v is",
    "o": [
-    "20 ms<sup>−1</sup>",
-    "15 ms<sup>−1</sup>",
-    "10 ms<sup>−1</sup>",
-    "5 ms<sup>−1</sup>"
+    "20 ms⁻¹",
+    "15 ms⁻¹",
+    "10 ms⁻¹",
+    "5 ms⁻¹"
    ],
    "a": 2,
-   "s": "Q86. (JEE Main 2016 (Online) 9th April Morning Slot)\n&rArr; Correct Answer: (B)\nStep 1 (Forces): sin θ =<span class=\"frac\"><span class=\"num\">100</span><span class=\"den\">1030W0</span></span>=<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">10</span></span>. Uphill force F<sub>1</sub> =\nW sin θ + f =<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">10</span></span>+<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">2W0</span></span>= . Wait: downhill! Since\n20\nW sin θ =<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">es10s f</span></span>&gt; f = , the engine would need to\n20\nbrake unl riction is f? Wait: if downhill force F<sub>2</sub> = W\nsin θ − f =<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">10</span></span>−<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">20</span></span>=<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">20</span></span>(or f − W sin θ), wait: P = (\n<span class=\"frac\"><span class=\"num\">3W</span><span class=\"den\">02.075</span></span>)(10) = 1.5 W. For P/2 = 0.75 W with F<sub>2</sub> =<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">20</span></span>, v =\n<span class=\"frac\"><span class=\"num\">W</span><span class=\"den\">W/20</span></span>= 15 m/s!\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> sin θ = 1/10 aur f = W/20 mein addition/subtraction galat karna.</div>",
+   "s": "Step 1 (Forces): sin θ =$\\frac{100}{1030W0}$=$\\frac{1}{10}$. Uphill force F₁ =\nW sin θ + f =$\\frac{W}{10}$+$\\frac{W}{2W0}$= . Wait: downhill! Since\n20\nW sin θ =$\\frac{W}{es10s f}$> f = , the engine would need to\n20\nbrake unl riction is f? Wait: if downhill force F₂ = W\nsin θ − f =$\\frac{W}{10}$−$\\frac{W}{20}$=$\\frac{W}{20}$(or f − W sin θ), wait: P = (\n$\\frac{3W}{02.075}$)(10) = 1.5 W. For P/2 = 0.75 W with F₂ =$\\frac{W}{20}$, v =\n$\\frac{W}{W/20}$= 15 m/s!\nKahan Galti Ho Sakti Hai: sin θ = 1/10 aur f = W/20 mein addition/subtraction galat karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1679,15 +1679,15 @@
   {
    "id": "mz-wpe-87",
    "no": 87,
-   "q": "A person trying to lose weight by burning fat lifts a mass of 10 kg upto a height of 1 m 1000 times. Assume that the potential energy lost each time he lowers the mass is dissipated. How much fat will he use up considering the work done only when the weight is lifted up? Fat supplies 3.8 × 10<sup>7</sup> J of energy per kg which is converted to mechanical energy with a 20% efficiency rate. Take g = 9.8 ms<sup>−2</sup> :",
+   "q": "A person trying to lose weight by burning fat lifts a mass of 10 kg upto a height of 1 m 1000 times. Assume that the potential energy lost each time he lowers the mass is dissipated. How much fat will he use up considering the work done only when the weight is lifted up? Fat supplies 3.8 × 10⁷ J of energy per kg which is converted to mechanical energy with a 20% efficiency rate. Take g = 9.8 ms⁻² :",
    "o": [
-    "9.89 × 10<sup>−3</sup> kg",
-    "12.89 × 10<sup>−3</sup> kg",
-    "2.45 × 10<sup>−3</sup> kg",
-    "6.45 × 10<sup>−3</sup> kg"
+    "9.89 × 10⁻³ kg",
+    "12.89 × 10⁻³ kg",
+    "2.45 × 10⁻³ kg",
+    "6.45 × 10⁻³ kg"
    ],
    "a": 2,
-   "s": "Q87. (JEE Main 2016 (Offline)) &rArr; Correct Answer: (B)\nStep 1 (Total Mechanical Work): W = 1000 × 10 × 9.8\n× 1 = 9.8 × 10<sup>4</sup> J.\nStep 2 (Mass of Fat Burned): 0.20 × m × 3.8 × 10<sup>7</sup> =\n9.8 × 10<sup>4</sup> ⇒ m =<span class=\"frac\"><span class=\"num\">9.8 × 10<sup>4</sup></span><span class=\"den\">0.76 × 10<sup>7</sup></span></span>= 12.89 × 10<sup>−3</sup> kg.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 20% efficiency divide karne ke bajaye multiply kar dena.</div>",
+   "s": "Step 1 (Total Mechanical Work): W = 1000 × 10 × 9.8\n× 1 = 9.8 × 10⁴ J.\nStep 2 (Mass of Fat Burned): 0.20 × m × 3.8 × 10⁷ =\n9.8 × 10⁴ ⇒ m =$\\frac{9.8 × 10^{4}}{0.76 × 10^{7}}$= 12.89 × 10⁻³ kg.\nKahan Galti Ho Sakti Hai: 20% efficiency divide karne ke bajaye multiply kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1707,7 +1707,7 @@
     "0.2 and 3.5 m"
    ],
    "a": 1,
-   "s": "Q88. (JEE Main 2016 (Offline)) &rArr; Correct Answer:\n(A)\nStep 1 (Energy Lost on PQ and QR): Total PE = mgh =\n2mg. Since equal energy is lost on PQ and QR, each\nloses mg. Length PQ =<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">sin 30°</span></span>= 4 m. Friction loss on\nPQ: μ(mg cos 30°)(4) = mg ⇒ μ =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2√3</span></span>≈ 0.289 ≈\n0.29.\nStep 2 (Distance x = QR): μmgx = mg ⇒ x =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">μ</span></span>= 2<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">3</span></span>\n≈ 3.46 m ≈ 3.5 m.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> x = 1/μ nikalne mein 0.29 ki jagah 0.2 se divide karke 5 ya 6.5 tick kar dena.</div>",
+   "s": "Step 1 (Energy Lost on PQ and QR): Total PE = mgh =\n2mg. Since equal energy is lost on PQ and QR, each\nloses mg. Length PQ =$\\frac{2}{sin 30°}$= 4 m. Friction loss on\nPQ: μ(mg cos 30°)(4) = mg ⇒ μ =$\\frac{1}{2√3}$≈ 0.289 ≈\n0.29.\nStep 2 (Distance x = QR): μmgx = mg ⇒ x =$\\frac{1}{μ}$= 2√3\n≈ 3.46 m ≈ 3.5 m.\nKahan Galti Ho Sakti Hai: x = 1/μ nikalne mein 0.29 ki jagah 0.2 se divide karke 5 ya 6.5 tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1720,15 +1720,15 @@
   {
    "id": "mz-wpe-89",
    "no": 89,
-   "q": "A particle is moving in a circle of radius r under the action of a force F = αr<sup>2</sup> which is directed towards center of the circle. Total mechanical energy (kinetic energy + potential energy) of the particle is (take potential energy = 0 for r = 0) :",
+   "q": "A particle is moving in a circle of radius r under the action of a force F = αr² which is directed towards center of the circle. Total mechanical energy (kinetic energy + potential energy) of the particle is (take potential energy = 0 for r = 0) :",
    "o": [
-    "α r<sup>3</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">24</span></span>α r<sup>3</sup>",
-    "α r<sup>3</sup> 3",
-    "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>α r<sup>3</sup>"
+    "α r³",
+    "$\\frac{1}{24}$α r³",
+    "α r³ 3",
+    "$\\frac{5}{6}$α r³"
    ],
    "a": 4,
-   "s": "Q89. (JEE Main 2015 (Online) 11th April Morning\nSlot) &rArr; Correct Answer: (D)\nStep 1 (KE &amp; PE):<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">r</span></span>= αr<sup>2</sup> ⇒ KE =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>αr<sup>3</sup>. PE: U(r) =\n∫<sub>0</sub><sup>r</sup> αr<sup>2</sup> dr =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>αr<sup>3</sup>.\nStep 2 (Total Energy): E =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>αr<sup>3</sup> +<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>αr<sup>3</sup> =<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>αr<sup>3</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> U(r) ka sign minus le lena — force attractive hai aur U(0) = 0 hai toh r badhne par U badhega (+1/3 αr³)!</div>",
+   "s": "Step 1 (KE & PE):$\\frac{mv^{2}}{r}$= αr² ⇒ KE =$\\frac{1}{2}$αr³. PE: U(r) =\n∫₀ʳ αr² dr =$\\frac{1}{3}$αr³.\nStep 2 (Total Energy): E =$\\frac{1}{2}$αr³ +$\\frac{1}{3}$αr³ =$\\frac{5}{6}$αr³.\nKahan Galti Ho Sakti Hai: U(r) ka sign minus le lena — force attractive hai aur U(0) = 0 hai toh r badhne par U badhega (+1/3 αr³)!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1740,7 +1740,7 @@
   {
    "id": "mz-wpe-90",
    "no": 90,
-   "q": "A block of mass m = 0.1 kg is connected to a spring of unknown spring constant k. It is compressed to a distance x from its equilibrium position and released from rest. After approaching half the distance (x/2) from equilibrium position, it hits another block and comes to rest momentarily, while the other block moves with a velocity 3 ms<sup>−1</sup>. The total initial energy of the spring is :",
+   "q": "A block of mass m = 0.1 kg is connected to a spring of unknown spring constant k. It is compressed to a distance x from its equilibrium position and released from rest. After approaching half the distance (x/2) from equilibrium position, it hits another block and comes to rest momentarily, while the other block moves with a velocity 3 ms⁻¹. The total initial energy of the spring is :",
    "o": [
     "1.5 J",
     "0.6 J",
@@ -1748,7 +1748,7 @@
     "0.8 J"
    ],
    "a": 2,
-   "s": "Q90. (JEE Main 2015 (Online) 10th April Morning\nSlot) &rArr; Correct Answer: (B)\nStep 1 (KE at x/2): Just before collision at x/2,\nremaining spring PE is<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">m4a</span></span>E<sub>0</sub>, so KE of first block is<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">e4r</span></span>\nE<sub>0</sub>. Assuming identical ss or elastic transfer (oth\nblock gets v = 3 m/s, KE =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(0.1)(9) = 0.45 J):\nStep 2 (Total Initial Energy):<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>E<sub>0</sub> = 0.45 J ⇒ E<sub>0</sub> = 0.6\nJ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 0.45 J ke paas 0.3 J tick kar dena — 3/4 E0 = 0.45 ⇒ E0 = 0.6 J!</div>",
+   "s": "Step 1 (KE at x/2): Just before collision at x/2,\nremaining spring PE is$\\frac{1}{m4a}$E₀, so KE of first block is$\\frac{3}{e4r}$\nE₀. Assuming identical ss or elastic transfer (oth\nblock gets v = 3 m/s, KE =$\\frac{1}{2}$(0.1)(9) = 0.45 J):\nStep 2 (Total Initial Energy):$\\frac{3}{4}$E₀ = 0.45 J ⇒ E₀ = 0.6\nJ.\nKahan Galti Ho Sakti Hai: 0.45 J ke paas 0.3 J tick kar dena — 3/4 E0 = 0.45 ⇒ E0 = 0.6 J!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1760,15 +1760,15 @@
   {
    "id": "mz-wpe-91",
    "no": 91,
-   "q": "A bullet loses (1/n)<sup>th</sup> of its velocity passing through one plank. The number of such planks that are required to stop the bullet can be :",
+   "q": "A bullet loses (1/n)ᵗʰ of its velocity passing through one plank. The number of such planks that are required to stop the bullet can be :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">n<sup>2</sup></span><span class=\"den\">2n<sub>2</sub>− 1</span></span>",
-    "<span class=\"frac\"><span class=\"num\">2n</span><span class=\"den\">Innf−ini1t</span></span>",
+    "$\\frac{n^{2}}{2n_{2}− 1}$",
+    "$\\frac{2n}{Innf−ini1t}$",
     "e",
     "n"
    ],
    "a": 1,
-   "s": "Q91. (JEE Main 2014 (Online) 19th April Morning\nSlot) &rArr; Correct Answer: (A)\nStep 1 (Work-Energy): After 1 plank, v = u(1 −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span>).\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">n</span></span> <span class=\"frac\"><span class=\"num\">2n − 1</span><span class=\"den\">n<sup>2</sup></span></span>\nLoss in KE per plank ∝ 1 − (1 − )<sup>2</sup> = .\nStep 2 (Number of Planks): N =<span class=\"frac\"><span class=\"num\">n<sup>2</sup></span><span class=\"den\">2n − 1</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> n²/(2n−1) mein 2 bhool jaana.</div>",
+   "s": "Step 1 (Work-Energy): After 1 plank, v = u(1 −$\\frac{1}{n}$).\n$\\frac{1}{n}$ $\\frac{2n − 1}{n^{2}}$\nLoss in KE per plank ∝ 1 − (1 − )² = .\nStep 2 (Number of Planks): N =$\\frac{n^{2}}{2n − 1}$.\nKahan Galti Ho Sakti Hai: n²/(2n−1) mein 2 bhool jaana.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1782,13 +1782,13 @@
    "no": 92,
    "q": "A spring of unstretched length l has a mass m with one end fixed to a rigid support. Assuming spring to be made of a uniform wire, the kinetic energy possessed by it if its free end is pulled with uniform velocity v is :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>m v<sup>2</sup>",
-    "m v<sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">31</span></span>m v<sup>2</sup>",
-    "m v<sup>2</sup> 6"
+    "$\\frac{1}{2}$m v²",
+    "m v²",
+    "$\\frac{1}{31}$m v²",
+    "m v² 6"
    ],
    "a": 4,
-   "s": "Q92. (JEE Main 2014 (Online) 12th April Morning\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Velocity Distribution): At distance x from fixed\nend, v(x) = (<span class=\"frac\"><span class=\"num\">x</span><span class=\"den\">l</span></span>)v. Mass dm = (<span class=\"frac\"><span class=\"num\">m</span><span class=\"den\">1l</span></span>)dx.\nStep 2 (Integrate KE): K = ∫ <sup>l</sup> dm v(x)<sup>2</sup> =<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">2l<sup>3</sup></span></span>∫ <sup>l</sup> x<sup>2</sup>\n<sup>0</sup> 2 <sup>0</sup>\ndx =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span>mv<sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 mv² ya 1/3 mv² (rod rotation jaisa) tick kar dena!</div>",
+   "s": "Step 1 (Velocity Distribution): At distance x from fixed\nend, v(x) = ($\\frac{x}{l}$)v. Mass dm = ($\\frac{m}{1l}$)dx.\nStep 2 (Integrate KE): K = ∫ ˡ dm v(x)² =$\\frac{mv^{2}}{2l^{3}}$∫ ˡ x²\n⁰ 2 ⁰\ndx =$\\frac{1}{6}$mv².\nKahan Galti Ho Sakti Hai: 1/2 mv² ya 1/3 mv² (rod rotation jaisa) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1800,15 +1800,15 @@
   {
    "id": "mz-wpe-93",
    "no": 93,
-   "q": "A small ball of mass m starts at a point A with speed v<sub>0</sub> and moves along a frictionless track AB as shown. The track BC has coefficient of friction μ. The ball comes to stop at C after travelling a distance L which is :",
+   "q": "A small ball of mass m starts at a point A with speed v₀ and moves along a frictionless track AB as shown. The track BC has coefficient of friction μ. The ball comes to stop at C after travelling a distance L which is :",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">2h</span><span class=\"den\">μ</span></span>+<span class=\"frac\"><span class=\"num\">v<sub>0</sub></span><span class=\"den\">2<sub>2</sub>μg</span></span><sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">μ</span></span>+<span class=\"frac\"><span class=\"num\">v<sub>0</sub></span><span class=\"den\">2μg<sub>2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">2μ</span></span>+<span class=\"frac\"><span class=\"num\">v<sub>0</sub></span><span class=\"den\">μg<sub>2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">2μ</span></span>+<span class=\"frac\"><span class=\"num\">v<sub>0</sub></span><span class=\"den\">2μg</span></span>"
+    "$\\frac{2h}{μ}$+$\\frac{v_{0}}{2_{2}μg}$²",
+    "$\\frac{h}{μ}$+$\\frac{v_{0}}{2μg_{2}}$",
+    "$\\frac{h}{2μ}$+$\\frac{v_{0}}{μg_{2}}$",
+    "$\\frac{h}{2μ}$+$\\frac{v_{0}}{2μg}$"
    ],
    "a": 2,
-   "s": "Q93. (JEE Main 2014 (Online) 11th April Morning\nSlot) &rArr; Correct Answer: (B)\nStep 1 (Work-Energy Theorem): μmgL = mgh +<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>\nmv<sub>0</sub><sup>2</sup> ⇒ L =<span class=\"frac\"><span class=\"num\">h</span><span class=\"den\">μ</span></span>+<span class=\"frac\"><span class=\"num\">v<sub>0</sub></span><span class=\"den\">2μg</span></span><sup>2</sup> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> mgh ke neeche bhi 2 लगा dena (option D).</div>",
+   "s": "Step 1 (Work-Energy Theorem): μmgL = mgh +$\\frac{1}{2}$\nmv₀² ⇒ L =$\\frac{h}{μ}$+$\\frac{v_{0}}{2μg}$² .\nKahan Galti Ho Sakti Hai: mgh ke neeche bhi 2 लगा dena (option D).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1821,15 +1821,15 @@
   {
    "id": "mz-wpe-94",
    "no": 94,
-   "q": "The average mass of rain drops is 3.0 × 10<sup>−5</sup> kg and their average terminal velocity is 9 m/s. Calculate the energy transferred by rain to each square meter of the surface at a place which receives 100 cm of rain in a year.",
+   "q": "The average mass of rain drops is 3.0 × 10⁻⁵ kg and their average terminal velocity is 9 m/s. Calculate the energy transferred by rain to each square meter of the surface at a place which receives 100 cm of rain in a year.",
    "o": [
-    "3.5 × 10<sup>5</sup> J",
-    "4.05 × 10<sup>4</sup> J",
-    "3.0 × 10<sup>5</sup> J",
-    "9.0 × 10<sup>4</sup> J"
+    "3.5 × 10⁵ J",
+    "4.05 × 10⁴ J",
+    "3.0 × 10⁵ J",
+    "9.0 × 10⁴ J"
    ],
    "a": 2,
-   "s": "Q94. (JEE Main 2014 (Online) 11th April Morning\nSlot) &rArr; Correct Answer: (B)\nStep 1 (Mass of Rain on 1 m<sup>2</sup>): Volume = 1 m<sup>2</sup> × 1 m =\n1 m<sup>3</sup> ⇒ M = 1000 kg.\nStep 2 (Kinetic Energy): E =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>Mv<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(1000)(81) =\n40500 J = 4.05 × 10<sup>4</sup> J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Single drop ka mass 3 × 10⁻⁵ kg use karne ki koshish karna — total mass 1 m³ water = 1000 kg se seedha answer aata hai!</div>",
+   "s": "Step 1 (Mass of Rain on 1 m²): Volume = 1 m² × 1 m =\n1 m³ ⇒ M = 1000 kg.\nStep 2 (Kinetic Energy): E =$\\frac{1}{2}$Mv² =$\\frac{1}{2}$(1000)(81) =\n40500 J = 4.05 × 10⁴ J.\nKahan Galti Ho Sakti Hai: Single drop ka mass 3 × 10⁻⁵ kg use karne ki koshish karna — total mass 1 m³ water = 1000 kg se seedha answer aata hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1841,15 +1841,15 @@
   {
    "id": "mz-wpe-95",
    "no": 95,
-   "q": "When a rubber-band is stretched by a distance x, it exerts restoring force of magnitude F = ax + bx<sup>2</sup> where a and b are constants. The work done in stretching the unstretched rubber-band by L is :",
+   "q": "When a rubber-band is stretched by a distance x, it exerts restoring force of magnitude F = ax + bx² where a and b are constants. The work done in stretching the unstretched rubber-band by L is :",
    "o": [
-    "aL<sup>2</sup> + bL<sup>3</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(aL<sup>2</sup> + bL<sup>3</sup>)",
-    "<span class=\"frac\"><span class=\"num\">aL<sup>2</sup></span><span class=\"den\">12</span></span>+<span class=\"frac\"><span class=\"num\">bL<sup>3</sup></span><span class=\"den\">3</span></span>",
-    "(<span class=\"frac\"><span class=\"num\">aL<sup>2</sup></span><span class=\"den\">2</span></span>+<span class=\"frac\"><span class=\"num\">bL<sup>3</sup></span><span class=\"den\">3</span></span>) 2"
+    "aL² + bL³",
+    "$\\frac{1}{2}$(aL² + bL³)",
+    "$\\frac{aL^{2}}{12}$+$\\frac{bL^{3}}{3}$",
+    "($\\frac{aL^{2}}{2}$+$\\frac{bL^{3}}{3}$) 2"
    ],
    "a": 3,
-   "s": "Q95. (JEE Main 2014 (Offline)) &rArr; Correct Answer:\n(C)\nStep 1 (Integrate): W = ∫<sub>0</sub><sup>L</sup> (ax + bx<sup>2</sup>) dx =<span class=\"frac\"><span class=\"num\">aL<sup>2</sup></span><span class=\"den\">2</span></span>+\n<span class=\"frac\"><span class=\"num\">bL<sup>3</sup></span><span class=\"den\">3</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 bahar multiply kar dena (option D).</div>",
+   "s": "Step 1 (Integrate): W = ∫₀^{L} (ax + bx²) dx =$\\frac{aL^{2}}{2}$+\n$\\frac{bL^{3}}{3}$.\nKahan Galti Ho Sakti Hai: 1/2 bahar multiply kar dena (option D).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1863,13 +1863,13 @@
    "no": 96,
    "q": "A wind-powered generator converts wind energy into electrical energy. Assume that the generator converts a fixed fraction of the wind energy intercepted by its blades into electrical energy. For wind speed v, the electrical power output will be most likely proportional to",
    "o": [
-    "v<sup>4</sup>",
-    "v<sup>2</sup>",
+    "v⁴",
+    "v²",
     "v",
-    "v<sup>3</sup>"
+    "v³"
    ],
    "a": 4,
-   "s": "Q96. (JEE Main 2013 (Online) 25th April Morning\nSlot) &rArr; Correct Answer: (D)\nStep 1 (Wind Power): P =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(<span class=\"frac\"><span class=\"num\">dm</span><span class=\"den\">dt</span></span>)v<sup>2</sup> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(ρAv)v<sup>2</sup> =\n<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>ρAv<sup>3</sup> ∝ v<sup>3</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> KE ∝ v² dekh ke v² tick kar dena — mass flow rate dm/dt bhi v ke proportional hota hai isliye v³ hoga!</div>",
+   "s": "Step 1 (Wind Power): P =$\\frac{1}{2}$($\\frac{dm}{dt}$)v² =$\\frac{1}{2}$(ρAv)v² =\n$\\frac{1}{2}$ρAv³ ∝ v³.\nKahan Galti Ho Sakti Hai: KE ∝ v² dekh ke v² tick kar dena — mass flow rate dm/dt bhi v ke proportional hota hai isliye v³ hoga!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1881,15 +1881,15 @@
   {
    "id": "mz-wpe-97",
    "no": 97,
-   "q": "A 70 kg man leaps vertically into the air from a crouching position. To take the leap the man pushes the ground with a constant force F to raise himself. The center of gravity rises by 0.5 m before he leaps. After the leap the c.g. rises by another 1 m. The maximum power delivered by the muscles is : (Take g = 10 ms<sup>−2</sup>)",
+   "q": "A 70 kg man leaps vertically into the air from a crouching position. To take the leap the man pushes the ground with a constant force F to raise himself. The center of gravity rises by 0.5 m before he leaps. After the leap the c.g. rises by another 1 m. The maximum power delivered by the muscles is : (Take g = 10 ms⁻²)",
    "o": [
-    "6.26 × 10<sup>3</sup> Watts at the start",
-    "6.26 × 10<sup>3</sup> Watts at take off",
-    "6.26 × 10<sup>4</sup> Watts at the start",
-    "6.26 × 10<sup>4</sup> Watts at take off"
+    "6.26 × 10³ Watts at the start",
+    "6.26 × 10³ Watts at take off",
+    "6.26 × 10⁴ Watts at the start",
+    "6.26 × 10⁴ Watts at take off"
    ],
    "a": 2,
-   "s": "Q97. (JEE Main 2013 (Online) 23th April Morning\nSlot) &rArr; Correct Answer: (B)\nStep 1 (Force F &amp; Take-off Speed v): Total rise = 1.5 m\n⇒ F(0.5) = mg(1.5) ⇒ F = 3mg = 2100 N. Take-off\nspeed v =<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2g(1)</span></span>=<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">20</span></span>m/s.\nStep 2 (Maximum Power at Take-off): Since F is\nconstant, P = Fv is maximum when v is maximum (at\ntake-off): P<sub>max</sub> = 2100 ×<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">20</span></span>≈ 9391 W (Note: in JEE\nMain 2013 official key, F − mg = ma was misapplied as\nF = 2mg = 1400 N ⇒ P = 1400 ×<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">20</span></span>= 6.26 × 10<sup>3</sup> W\nat take off, option B!).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Power start mein max nahi hoti kyunki start par v = 0 hota hai; max power take-off par hoti hai!</div>",
+   "s": "Step 1 (Force F & Take-off Speed v): Total rise = 1.5 m\n⇒ F(0.5) = mg(1.5) ⇒ F = 3mg = 2100 N. Take-off\nspeed v =√2g(1)=√20m/s.\nStep 2 (Maximum Power at Take-off): Since F is\nconstant, P = Fv is maximum when v is maximum (at\ntake-off): Pₘₐₓ = 2100 ×√20≈ 9391 W (Note: in JEE\nMain 2013 official key, F − mg = ma was misapplied as\nF = 2mg = 1400 N ⇒ P = 1400 ×√20= 6.26 × 10³ W\nat take off, option B!).\nKahan Galti Ho Sakti Hai: Power start mein max nahi hoti kyunki start par v = 0 hota hai; max power take-off par hoti hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1901,15 +1901,15 @@
   {
    "id": "mz-wpe-98",
    "no": 98,
-   "q": "Two springs of force constants 300 N/m (Spring A) and 400 N/m (Spring B) are joined together in series. The combination is compressed by 8.75 cm. The ratio of energy stored in A and B is<span class=\"frac\"><span class=\"num\">E<sub>A</sub></span><span class=\"den\">E<sub>B</sub></span></span>. Then<span class=\"frac\"><span class=\"num\">E<sub>A</sub></span><span class=\"den\">E<sub>B</sub></span></span>is equal to:",
+   "q": "Two springs of force constants 300 N/m (Spring A) and 400 N/m (Spring B) are joined together in series. The combination is compressed by 8.75 cm. The ratio of energy stored in A and B is$\\frac{E_{A}}{E_{B}}$. Then$\\frac{E_{A}}{E_{B}}$is equal to:",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">136</span></span>",
+    "$\\frac{4}{136}$",
     "9",
-    "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">49</span></span>",
+    "$\\frac{3}{49}$",
     "16"
    ],
    "a": 1,
-   "s": "Q98. (JEE Main 2013 (Online) 9th April Morning Slot)\n&rArr; Correct Answer: (A)\nStep 1 (Series Combination): Force F is same in both\nsprings, so E =<span class=\"frac\"><span class=\"num\">F<sup>2</sup></span><span class=\"den\">2Ek</span></span>∝<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">kk</span></span>.\nStep 2 (Ratio):<span class=\"frac\"><span class=\"num\">A</span><span class=\"den\">E<sub>B</sub></span></span>=<span class=\"frac\"><span class=\"num\">B</span><span class=\"den\">k<sub>A</sub></span></span>=<span class=\"frac\"><span class=\"num\">400</span><span class=\"den\">300</span></span>=<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">3</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> k_A / k_B = 3/4 (option C) tick kar dena — series mein F same hota hai toh E ∝ 1/k!</div>",
+   "s": "Step 1 (Series Combination): Force F is same in both\nsprings, so E =$\\frac{F^{2}}{2Ek}$∝$\\frac{1}{kk}$.\nStep 2 (Ratio):$\\frac{A}{E_{B}}$=$\\frac{B}{k_{A}}$=$\\frac{400}{300}$=$\\frac{4}{3}$.\nKahan Galti Ho Sakti Hai: k_A / k_B = 3/4 (option C) tick kar dena — series mein F same hota hai toh E ∝ 1/k!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1929,7 +1929,7 @@
     "29.4 J"
    ],
    "a": 4,
-   "s": "Q99. (AIEEE 2012 (Online) 26th May) =&gt; Correct\nAnswer: (D)\nStep 1 (Initial KE): K<sub>i</sub> =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">m2x</span></span>(2)(5<sup>2</sup>) = 25 J.\nStep 2 (Work Done fro = 0 to 8 m): Area from 0 to\n4: +4.5 J? Let's count grid: 0 to 1 (3), 1 to 2 (tri 1.5), 2\nto 3 (tri -1.5), 3 to 4 (-2), 4 to 5 (-2), 5 to 6 (tri -1), 6 to\n7 (tri +1), 7 to 8 (+2.5)? Net area = +4.4 J ≈ 4.5 J ⇒ K<sub>f</sub>\n= 25 + 4.4 = 29.4 J (official AIEEE key D).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Initial KE = 25 J add karna bhool jaana (4.5 J, option C).</div>",
+   "s": "Q99. (AIEEE 2012 (Online) 26th May) => Correct\nAnswer: (D)\nStep 1 (Initial KE): Kᵢ =$\\frac{1}{m2x}$(2)(5²) = 25 J.\nStep 2 (Work Done fro = 0 to 8 m): Area from 0 to\n4: +4.5 J? Let's count grid: 0 to 1 (3), 1 to 2 (tri 1.5), 2\nto 3 (tri -1.5), 3 to 4 (-2), 4 to 5 (-2), 5 to 6 (tri -1), 6 to\n7 (tri +1), 7 to 8 (+2.5)? Net area = +4.4 J ≈ 4.5 J ⇒ K_{f}\n= 25 + 4.4 = 29.4 J (official AIEEE key D).\nKahan Galti Ho Sakti Hai: Initial KE = 25 J add karna bhool jaana (4.5 J, option C).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1942,7 +1942,7 @@
   {
    "id": "mz-wpe-100",
    "no": 100,
-   "q": "A particle gets displ <span class=\"frac\"><span class=\"num\">ac</span><span class=\"den\">F</span></span>ed by Δr = (2<span class=\"frac\"><span class=\"num\">i</span><span class=\"den\">k)</span></span>+ 3j + 4k) m under the action of a force = (7i + 4j + 3 . The change in its kinetic energy is",
+   "q": "A particle gets displ $\\frac{ac}{F}$ed by Δr = (2$\\frac{i}{k)}$+ 3j + 4k) m under the action of a force = (7i + 4j + 3 . The change in its kinetic energy is",
    "o": [
     "38 J",
     "70 J",
@@ -1950,7 +1950,7 @@
     "126 J"
    ],
    "a": 1,
-   "s": "Q100. (AIEEE 2012 (Online) 7th May) =&gt; Correct\nAnswer: (A)\nStep 1 (Work-Energy Theorem): ΔKE = <span class=\"vec\">F</span> ·\nΔ<span class=\"vec\">r</span> = 7(2) + 4(3) + 3(4) = 14 + 12 + 12 = 38 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Cross product ya magnitudes multiply kar dena.</div>",
+   "s": "Q100. (AIEEE 2012 (Online) 7th May) => Correct\nAnswer: (A)\nStep 1 (Work-Energy Theorem): ΔKE = F ·\nΔr = 7(2) + 4(3) + 3(4) = 14 + 12 + 12 = 38 J.\nKahan Galti Ho Sakti Hai: Cross product ya magnitudes multiply kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1962,7 +1962,7 @@
   {
    "id": "mz-wpe-101",
    "no": 101,
-   "q": "This question has Statement 1 and Statement 2. Of the four choices given after the Statements, choose the one that best describes the two Statements. If two springs S<sub>1</sub> and S<sub>2</sub> of force constants k<sub>1</sub> and k<sub>2</sub>, respectively, are stretched by the same force, it is found that more work is done on spring S<sub>1</sub> than on spring S<sub>2</sub>. STATEMENT 1 : If stretched by the same amount, work done on S<sub>1</sub>, is more than that on S<sub>2</sub>. STATEMENT 2 : k<sub>1</sub> &lt; k<sub>2</sub>",
+   "q": "This question has Statement 1 and Statement 2. Of the four choices given after the Statements, choose the one that best describes the two Statements. If two springs S₁ and S₂ of force constants k₁ and k₂, respectively, are stretched by the same force, it is found that more work is done on spring S₁ than on spring S₂. STATEMENT 1 : If stretched by the same amount, work done on S₁, is more than that on S₂. STATEMENT 2 : k₁ < k₂",
    "o": [
     "Statement 1 is false, Statement 2 is true",
     "Statement 1 is true, Statement 2 is false",
@@ -1970,7 +1970,7 @@
     "Statement 1 is true, Statement 2 is true, Statement 2 is not the correct explanation for Statement 1"
    ],
    "a": 1,
-   "s": "Q101. (AIEEE 2012) &rArr; Correct Answer: (A)\nStep 1 (Statement 2): Same force F: W =<span class=\"frac\"><span class=\"num\">F<sup>2</sup></span><span class=\"den\">2k</span></span>. Since\nW<sub>1</sub> &gt; W<sub>2</sub>, k<sub>1</sub> &lt; k<sub>2</sub> (Statement 2 is true).\nStep 2 (Statement 1): Same stretch x: W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">)2.</span></span>kx<sup>2</sup>.\nSince k<sub>1</sub> &lt; k<sub>2</sub>, W<sub>1</sub> &lt; W<sub>2</sub> (Statement 1 is false\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Same force aur same stretch dono mein W1 &gt; W2 maan lena.</div>",
+   "s": "Step 1 (Statement 2): Same force F: W =$\\frac{F^{2}}{2k}$. Since\nW₁ > W₂, k₁ < k₂ (Statement 2 is true).\nStep 2 (Statement 1): Same stretch x: W =$\\frac{1}{)2.}$kx².\nSince k₁ < k₂, W₁ < W₂ (Statement 1 is false\nKahan Galti Ho Sakti Hai: Same force aur same stretch dono mein W1 > W2 maan lena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -1982,15 +1982,15 @@
   {
    "id": "mz-wpe-102",
    "no": 102,
-   "q": "The potential energy function for the force between two atoms in a diatomic molecule is approximately given by U(x) =<span class=\"frac\"><span class=\"num\">a</span><span class=\"den\">ixs<sup>12</sup>th</span></span>−<span class=\"frac\"><span class=\"num\">b</span><span class=\"den\">dxis<sup>6</sup>t</span></span>, where a and b are constants and x e ance between the atoms. If the dissociation energy of the molecule is D = [U(x = ∞) − U<sub>at</sub> <sub>equilibrium</sub>], D is",
+   "q": "The potential energy function for the force between two atoms in a diatomic molecule is approximately given by U(x) =$\\frac{a}{ixs^{12}th}$−$\\frac{b}{dxis^{6}t}$, where a and b are constants and x e ance between the atoms. If the dissociation energy of the molecule is D = [U(x = ∞) − Uₐₜ _{equilibrium}], D is",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">b<sup>2</sup></span><span class=\"den\">2a<sub>2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">b</span><span class=\"den\">12<sub>2</sub>a</span></span>",
-    "<span class=\"frac\"><span class=\"num\">b</span><span class=\"den\">4<sub>2</sub>a</span></span>",
-    "<span class=\"frac\"><span class=\"num\">b</span><span class=\"den\">6a</span></span>"
+    "$\\frac{b^{2}}{2a_{2}}$",
+    "$\\frac{b}{12_{2}a}$",
+    "$\\frac{b}{4_{2}a}$",
+    "$\\frac{b}{6a}$"
    ],
    "a": 3,
-   "s": "Q102. (AIEEE 2010) &rArr; Correct Answer: (C)\nStep 1 (Equilibrium):<span class=\"frac\"><span class=\"num\">dU</span><span class=\"den\">dx</span></span>= 0 ⇒ x<sub>0</sub><sup>6</sup> =<span class=\"frac\"><span class=\"num\">2a</span><span class=\"den\">bb<sup>2</sup></span></span>.\nStep 2 (Dissociation Energy): U(x<sub>0</sub>) = − , U(∞) = 0\n4a\n⇒ D =<span class=\"frac\"><span class=\"num\">b<sup>2</sup></span><span class=\"den\">4a</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> b²/(2a) (option A) tick kar dena.</div>",
+   "s": "Step 1 (Equilibrium):$\\frac{dU}{dx}$= 0 ⇒ x₀⁶ =$\\frac{2a}{bb^{2}}$.\nStep 2 (Dissociation Energy): U(x₀) = − , U(∞) = 0\n4a\n⇒ D =$\\frac{b^{2}}{4a}$.\nKahan Galti Ho Sakti Hai: b²/(2a) (option A) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2005,12 +2005,12 @@
    "q": "An athlete in the Olympic games covers a distance of 100 m in 10 s. His kinetic energy can be estimated to be in the range",
    "o": [
     "200 J − 500 J",
-    "2 × 10<sup>5</sup> J − 3 × 10<sup>5</sup> J",
+    "2 × 10⁵ J − 3 × 10⁵ J",
     "20,000 J − 50,000 J",
     "2,000 J − 5,000 J"
    ],
    "a": 4,
-   "s": "Q103. (AIEEE 2008) &rArr; Correct Answer: (D)\nStep 1 (Estimate): v ≈ 10 m/s, athlete mass m ≈ 40–\n100 kg ⇒ KE =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mv<sup>2</sup> ≈ 2000–5000 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Mass 50–70 kg estimate karne mein power of 10 galat karna.</div>",
+   "s": "Step 1 (Estimate): v ≈ 10 m/s, athlete mass m ≈ 40–\n100 kg ⇒ KE =$\\frac{1}{2}$mv² ≈ 2000–5000 J.\nKahan Galti Ho Sakti Hai: Mass 50–70 kg estimate karne mein power of 10 galat karna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2030,7 +2030,7 @@
     "K/4"
    ],
    "a": 4,
-   "s": "Q104. (AIEEE 2007) &rArr; Correct Answer: (D)\nStep 1 (KE at Top): K<sub>top</sub> = K cos<sup>2</sup> 60° = K/4.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> K/2 (option A) tick kar dena.</div>",
+   "s": "Step 1 (KE at Top): Kₜₒₚ = K cos² 60° = K/4.\nKahan Galti Ho Sakti Hai: K/2 (option A) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2050,7 +2050,7 @@
     "11.0 cm"
    ],
    "a": 2,
-   "s": "Q105. (AIEEE 2007) &rArr; Correct Answer: (B)\nStep 1 (Work-Energy):<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">02.</span></span>(2)(16) =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(10000)x<sup>2</sup> + 15x\n⇒ 5000x<sup>2</sup> + 15x − 16 =\nStep 2 (Solve Quadratic): x = 0.055 m = 5.5 cm.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Friction 15x ko ignore kar dena (5.65 cm ke paas).</div>",
+   "s": "Step 1 (Work-Energy):$\\frac{1}{02.}$(2)(16) =$\\frac{1}{2}$(10000)x² + 15x\n⇒ 5000x² + 15x − 16 =\nStep 2 (Solve Quadratic): x = 0.055 m = 5.5 cm.\nKahan Galti Ho Sakti Hai: Friction 15x ko ignore kar dena (5.65 cm ke paas).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2064,13 +2064,13 @@
    "no": 106,
    "q": "A mass of M kg is suspended by a weightless string. The horizontal force that is required to displace it until the string makes an angle of 45° with the initial vertical direction is",
    "o": [
-    "Mg(<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>+ 1)",
-    "Mg<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>",
-    "<span class=\"frac\"><span class=\"num\">Mg</span><span class=\"den\">M√g2(√</span></span>",
-    "<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>− 1)"
+    "Mg(√2+ 1)",
+    "Mg√2",
+    "$\\frac{Mg}{M√g2(√}$",
+    "√2− 1)"
    ],
    "a": 4,
-   "s": "Q106. (AIEEE 2006) &rArr; Correct Answer: (D)\nStep 1 (Work-Energy for Slow Displacement): F(l sin\n45°) = Mgl(1 − cos 45°) ⇒ F = Mg(<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2</span></span>− 1).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Equilibrium force Mg tan 45° = Mg laga dena — yahan constant horizontal force ke through slow/rest-to-rest displacement hai!</div>",
+   "s": "Step 1 (Work-Energy for Slow Displacement): F(l sin\n45°) = Mgl(1 − cos 45°) ⇒ F = Mg(√2− 1).\nKahan Galti Ho Sakti Hai: Equilibrium force Mg tan 45° = Mg laga dena — yahan constant horizontal force ke through slow/rest-to-rest displacement hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2082,7 +2082,7 @@
   {
    "id": "mz-wpe-107",
    "no": 107,
-   "q": "A ball of mass 0.2 kg is thrown vertically upwards by applying a force by hand. If the hand moves 0.2 m while applying the force and the ball goes upto 2 m height further, find the magnitude of the force. (consider g = 10 m/s<sup>2</sup>).",
+   "q": "A ball of mass 0.2 kg is thrown vertically upwards by applying a force by hand. If the hand moves 0.2 m while applying the force and the ball goes upto 2 m height further, find the magnitude of the force. (consider g = 10 m/s²).",
    "o": [
     "4 N",
     "16 N",
@@ -2090,7 +2090,7 @@
     "22 N"
    ],
    "a": 4,
-   "s": "Q107. (AIEEE 2006) &rArr; Correct Answer: (D)\nStep 1 (Work-Energy from Start to Peak): F(0.2) =\nmg(0.2 + 2) = 0.2 × 10 × 2.2 = 4.4 J ⇒ F = 22 N.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 0.2 m hand movement ke dauran gravity work add karna bhool ke 20 N (option C) tick kar dena!</div>",
+   "s": "Step 1 (Work-Energy from Start to Peak): F(0.2) =\nmg(0.2 + 2) = 0.2 × 10 × 2.2 = 4.4 J ⇒ F = 22 N.\nKahan Galti Ho Sakti Hai: 0.2 m hand movement ke dauran gravity work add karna bhool ke 20 N (option C) tick kar dena!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2110,7 +2110,7 @@
     "0.5 J"
    ],
    "a": 2,
-   "s": "Q108. (AIEEE 2006) &rArr; Correct Answer: (B)\nStep 1 (Work-Energy): W<sub>g</sub> = ΔKE = 0 −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>(0.1)(25) =\n−1.25 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Positive +1.25 J (option C) tick kar dena.</div>",
+   "s": "Step 1 (Work-Energy): W_{g} = ΔKE = 0 −$\\frac{1}{2}$(0.1)(25) =\n−1.25 J.\nKahan Galti Ho Sakti Hai: Positive +1.25 J (option C) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2130,7 +2130,7 @@
     "1.5 cm"
    ],
    "a": 3,
-   "s": "Q110. (AIEEE 2005) &rArr; Correct Answer: (C)\nStep 1 (Work-Energy Ratio): v = u/2 ⇒ s<sub>2</sub> = 3 ×\n<span class=\"frac\"><span class=\"num\">(1/2)<sup>2</sup></span><span class=\"den\">1 − (1/2)<sup>2</sup></span></span>= 3 ×<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>= 1.0 cm.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1.5 cm ya 3.0 cm tick kar dena.</div>",
+   "s": "Step 1 (Work-Energy Ratio): v = u/2 ⇒ s₂ = 3 ×\n$\\frac{(1/2)^{2}}{1 − (1/2)^{2}}$= 3 ×$\\frac{1}{3}$= 1.0 cm.\nKahan Galti Ho Sakti Hai: 1.5 cm ya 3.0 cm tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2150,7 +2150,7 @@
     "2 tan φ"
    ],
    "a": 4,
-   "s": "Q111. (AIEEE 2005) &rArr; Correct Answer: (D)\nStep 1 (Work-Energy): mgL sin φ = μmg cos φ (<span class=\"frac\"><span class=\"num\">L</span><span class=\"den\">2</span></span>) ⇒\nμ = 2 tan φ.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> tan φ (option C) tick kar dena — rough sirf half length L/2 hai!</div>",
+   "s": "Step 1 (Work-Energy): mgL sin φ = μmg cos φ ($\\frac{L}{2}$) ⇒\nμ = 2 tan φ.\nKahan Galti Ho Sakti Hai: tan φ (option C) tick kar dena — rough sirf half length L/2 hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2166,11 +2166,11 @@
    "o": [
     "20 m/s",
     "40 m/s",
-    "10<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">30</span></span>m/s",
+    "10√30m/s",
     "10 m/s"
    ],
    "a": 2,
-   "s": "Q112. (AIEEE 2005) &rArr; Correct Answer: (B)\nStep 1 (Energy Conservation): Smooth surface\n(sliding, no friction): Δh = 100 − 20 = 80 m ⇒ v =\n<span class=\"radic\"><span class=\"rad-sign\">√</span><span class=\"rad-body\">2 × 10 × 80</span></span>= 40 m/s.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Beech wale 30 m hill ko subtract kar dena — energy conservation sirf initial (100 m) aur final (20 m) height par depend karti hai!</div>",
+   "s": "Step 1 (Energy Conservation): Smooth surface\n(sliding, no friction): Δh = 100 − 20 = 80 m ⇒ v =\n√2 × 10 × 80= 40 m/s.\nKahan Galti Ho Sakti Hai: Beech wale 30 m hill ko subtract kar dena — energy conservation sirf initial (100 m) aur final (20 m) height par depend karti hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2184,13 +2184,13 @@
    "no": 113,
    "q": "A body of mass m is accelerated uniformly from rest to a speed v in a time T. The instantaneous power delivered to the body as a function of time is given by",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">T<sup>2</sup><sub>2</sub></span></span>· t<sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">mv</span><span class=\"den\">T<sup>2</sup></span></span>· t",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> <span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">T<sup>2</sup><sub>2</sub></span></span>· t<sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> <span class=\"frac\"><span class=\"num\">mv</span><span class=\"den\">T<sup>2</sup></span></span>· t"
+    "$\\frac{mv^{2}}{T^{2}_{2}}$· t²",
+    "$\\frac{mv}{T^{2}}$· t",
+    "$\\frac{1}{2}$ $\\frac{mv^{2}}{T^{2}_{2}}$· t²",
+    "$\\frac{1}{2}$ $\\frac{mv}{T^{2}}$· t"
    ],
    "a": 2,
-   "s": "Q113. (AIEEE 2005) &rArr; Correct Answer: (B)\nStep 1 (Acceleration &amp; Velocity): a =<span class=\"frac\"><span class=\"num\">v</span><span class=\"den\">T</span></span>, v(t) = at =\n<span class=\"frac\"><span class=\"num\">vt</span><span class=\"den\">STte</span></span>.\np 2 (Instantaneous Power): P = Fv(t) = (ma)v(t) =\n<span class=\"frac\"><span class=\"num\">mv<sup>2</sup></span><span class=\"den\">T<sup>2</sup></span></span>t.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 lagake average power nikal dena (option D).</div>",
+   "s": "Step 1 (Acceleration & Velocity): a =$\\frac{v}{T}$, v(t) = at =\n$\\frac{vt}{STte}$.\np 2 (Instantaneous Power): P = Fv(t) = (ma)v(t) =\n$\\frac{mv^{2}}{T^{2}}$t.\nKahan Galti Ho Sakti Hai: 1/2 lagake average power nikal dena (option D).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2205,12 +2205,12 @@
    "q": "A particle moves in a straight line with retardation proportional to its displacement. Its loss of kinetic energy for any displacement x is proportional to",
    "o": [
     "x",
-    "e<sup>x</sup>",
-    "x<sup>2</sup>",
-    "log<sub>e</sub>x"
+    "eˣ",
+    "x²",
+    "logₑx"
    ],
    "a": 3,
-   "s": "Q114. (AIEEE 2004) &rArr; Correct Answer: (C)\nStep 1 (Integrate Force): F = −kx ⇒ ΔK = ∫<sub>0</sub><sup>x</sup> (−kx) dx\n= −<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>kx<sup>2</sup> ∝ x<sup>2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Retardation ∝ x dekh ke loss ∝ x tick kar dena.</div>",
+   "s": "Step 1 (Integrate Force): F = −kx ⇒ ΔK = ∫₀ˣ (−kx) dx\n= −$\\frac{1}{2}$kx² ∝ x².\nKahan Galti Ho Sakti Hai: Retardation ∝ x dekh ke loss ∝ x tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2230,7 +2230,7 @@
     "1200 J"
    ],
    "a": 2,
-   "s": "Q115. (AIEEE 2004) &rArr; Correct Answer: (B)\nStep 1 (Hanging Mass &amp; COM): m<sub>h</sub> = 4 ×<span class=\"frac\"><span class=\"num\">0.6</span><span class=\"den\">2</span></span>= 1.2\nkg. COM depth = 0.3 m.\nStep 2 (Work Done): W = 1.2 × 10 × 0.3 = 3.6 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> COM depth 0.6 m leke 7.2 J (option C) nikal dena.</div>",
+   "s": "Step 1 (Hanging Mass & COM): mₕ = 4 ×$\\frac{0.6}{2}$= 1.2\nkg. COM depth = 0.3 m.\nStep 2 (Work Done): W = 1.2 × 10 × 0.3 = 3.6 J.\nKahan Galti Ho Sakti Hai: COM depth 0.6 m leke 7.2 J (option C) nikal dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2250,7 +2250,7 @@
     "+13"
    ],
    "a": 2,
-   "s": "Q116. (AIEEE 2004) &rArr; Correct Answer: (B)\nStep 1 (Dot Product): W = F · r = 5(2) + 3(−1) + 2(0) =\n10 − 3 = +7 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 3(−1) ko +3 kar dena.</div>",
+   "s": "Step 1 (Dot Product): W = F · r = 5(2) + 3(−1) + 2(0) =\n10 − 3 = +7 J.\nKahan Galti Ho Sakti Hai: 3(−1) ko +3 kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2262,15 +2262,15 @@
   {
    "id": "mz-wpe-117",
    "no": 117,
-   "q": "A body of mass ‘m’, accelerates uniformly from rest to ‘v<sub>1</sub>’ in time T. The instantaneous power delivered to the body as a function of time is given by",
+   "q": "A body of mass ‘m’, accelerates uniformly from rest to ‘v₁’ in time T. The instantaneous power delivered to the body as a function of time is given by",
    "o": [
-    "<span class=\"frac\"><span class=\"num\">mv<sub>1</sub>t</span><span class=\"den\">mvT<sup>2</sup>t</span></span><sup>2</sup>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">mTv<sup>2</sup>t</span></span>",
-    "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">T <sub>2</sub></span></span>",
-    "<span class=\"frac\"><span class=\"num\">mv<sub>1</sub> t</span><span class=\"den\">T</span></span>"
+    "$\\frac{mv_{1}t}{mvT^{2}t}$²",
+    "$\\frac{1}{mTv^{2}t}$",
+    "$\\frac{1}{T _{2}}$",
+    "$\\frac{mv_{1} t}{T}$"
    ],
    "a": 2,
-   "s": "Q117. (AIEEE 2004) &rArr; Correct Answer: (B)\nStep 1 (Power): P = Fv = m(<span class=\"frac\"><span class=\"num\">v<sub>1</sub></span><span class=\"den\">T</span></span>)(<span class=\"frac\"><span class=\"num\">v<sub>1</sub>t</span><span class=\"den\">T</span></span>) =<span class=\"frac\"><span class=\"num\">mv<sub>1</sub> t</span><span class=\"den\">T<sup>2</sup></span></span><sup>2</sup> .\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> T² ki jagah T likh dena (option D).</div>",
+   "s": "Step 1 (Power): P = Fv = m($\\frac{v_{1}}{T}$)($\\frac{v_{1}t}{T}$) =$\\frac{mv_{1} t}{T^{2}}$² .\nKahan Galti Ho Sakti Hai: T² ki jagah T likh dena (option D).",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2290,7 +2290,7 @@
     "it moves in a straight line"
    ],
    "a": 1,
-   "s": "Q118. (AIEEE 2004) &rArr; Correct Answer: (A)\nStep 1 (Zero Work): F ⊥ v means W = 0, so speed and\nkinetic energy remain constant (uniform circular\nmotion).\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> Velocity ya acceleration ko constant maan lena — direction badal rahi hai!</div>",
+   "s": "Step 1 (Zero Work): F ⊥ v means W = 0, so speed and\nkinetic energy remain constant (uniform circular\nmotion).\nKahan Galti Ho Sakti Hai: Velocity ya acceleration ko constant maan lena — direction badal rahi hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2302,7 +2302,7 @@
   {
    "id": "mz-wpe-119",
    "no": 119,
-   "q": "A spring of spring constant 5 × 10<sup>3</sup> N/m is stretched initially by 5 cm from the unstretched position. Then the work required to stretch it further by another 5 cm is",
+   "q": "A spring of spring constant 5 × 10³ N/m is stretched initially by 5 cm from the unstretched position. Then the work required to stretch it further by another 5 cm is",
    "o": [
     "12.50 N-m",
     "18.75 N-m",
@@ -2310,7 +2310,7 @@
     "625 N-m"
    ],
    "a": 2,
-   "s": "Q119. (AIEEE 2003) &rArr; Correct Answer: (B)\nStep 1 (Work Done from 5 cm to 10 cm): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">02.0</span></span>k(x<sub>2</sub><sup>2</sup>\n− x<sub>1</sub><sup>2</sup>) = 0.5 × 5000 × (0.1<sup>2</sup> − 0.05<sup>2</sup>) = 2500 × 075 =\n18.75 N-m.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 1/2 k (0.05)² nikal dena — x² − x1² lagta hai!</div>",
+   "s": "Step 1 (Work Done from 5 cm to 10 cm): W =$\\frac{1}{02.0}$k(x₂²\n− x₁²) = 0.5 × 5000 × (0.1² − 0.05²) = 2500 × 075 =\n18.75 N-m.\nKahan Galti Ho Sakti Hai: 1/2 k (0.05)² nikal dena — x² − x1² lagta hai!",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2324,13 +2324,13 @@
    "no": 120,
    "q": "A body is moved along a straight line by a machine delivering a constant power. The distance moved by the body in time t is proportional to",
    "o": [
-    "t<sup>3/4</sup>",
-    "t<sup>3/2</sup>",
-    "t<sup>1/4</sup>",
-    "t<sup>1/2</sup>"
+    "t^{3/4}",
+    "t^{3/2}",
+    "t^{1/4}",
+    "t^{1/2}"
    ],
    "a": 2,
-   "s": "Q120. (AIEEE 2003) &rArr; Correct Answer: (B)\nStep 1 (Constant Power): s ∝ t<sup>3/2</sup>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> t^(1/2) tick kar dena.</div>",
+   "s": "Step 1 (Constant Power): s ∝ t^{3/2}.\nKahan Galti Ho Sakti Hai: t^(1/2) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2345,12 +2345,12 @@
    "q": "A ball whose kinetic energy is E, is projected at an angle of 45° to the horizontal. The kinetic energy of the ball at the highest point of its flight will be",
    "o": [
     "E",
-    "<span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">√E2</span></span>",
+    "$\\frac{E}{√E2}$",
     "2",
     "zero"
    ],
    "a": 3,
-   "s": "Q121. (AIEEE 2002) &rArr; Correct Answer: (C)\nStep 1 (KE at Top): K = E cos<sup>2</sup> 45° =<span class=\"frac\"><span class=\"num\">E</span><span class=\"den\">2</span></span>.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> E/√2 (option B) tick kar dena.</div>",
+   "s": "Step 1 (KE at Top): K = E cos² 45° =$\\frac{E}{2}$.\nKahan Galti Ho Sakti Hai: E/√2 (option B) tick kar dena.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2370,7 +2370,7 @@
     "4 cm"
    ],
    "a": 1,
-   "s": "Q122. (AIEEE 2002) &rArr; Correct Answer: (A)\nStep 1 (Work-Energy): s<sub>2</sub> = 3 ×<span class=\"frac\"><span class=\"num\">1/4</span><span class=\"den\">3/4</span></span>= 1 cm.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 3 cm ya 1.5 cm nikalna.</div>",
+   "s": "Step 1 (Work-Energy): s₂ = 3 ×$\\frac{1/4}{3/4}$= 1 cm.\nKahan Galti Ho Sakti Hai: 3 cm ya 1.5 cm nikalna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
@@ -2390,7 +2390,7 @@
     "24 J"
    ],
    "a": 2,
-   "s": "Q123. (AIEEE 2002) &rArr; Correct Answer: (B)\nStep 1 (Work Done): W =<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">020</span></span>(800)(0.15<sup>2</sup> − 0.05<sup>2</sup>) =\n400(0.0225 − 0.0025) = 4 × 0.02 = 8 J.\n<div class=\"alert-box\"><b>Kahan Galti Ho Sakti Hai:</b> 0.10² leke 4 J ya 16 J nikalna.</div>",
+   "s": "Step 1 (Work Done): W =$\\frac{1}{020}$(800)(0.15² − 0.05²) =\n400(0.0225 − 0.0025) = 4 × 0.02 = 8 J.\nKahan Galti Ho Sakti Hai: 0.10² leke 4 J ya 16 J nikalna.",
    "c": "Work, Energy and Power",
    "topic": "JEE Main PYQ",
    "section": "pyq",
