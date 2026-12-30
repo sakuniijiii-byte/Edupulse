@@ -21,7 +21,7 @@ jobs:
           pip install playwright playwright-stealth curl_cffi
           python3 -m playwright install --with-deps chromium
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
-      - name: Headed browser: homepage guest, then infinite practice
+      - name: Headed browser homepage guest then infinite practice
         run: |
           xvfb-run -a python3 scripts/probe-eduvibe-browser.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
