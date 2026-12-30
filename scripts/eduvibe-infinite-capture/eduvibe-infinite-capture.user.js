@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduVibe Infinite Practice capture (EduPulse)
 // @namespace    edupulse
-// @version      1.0
+// @version      1.1
 // @description  Records pw.eduvibe.cc.cd Infinite Practice API traffic and auto-collects a chapter's questions (+ answers/solutions) into eduvibe-infinite-capture.json for the EduPulse importer.
 // @match        https://pw.eduvibe.cc.cd/*
 // @run-at       document-idle
@@ -13,6 +13,8 @@
 //     subjects → chapters → start-test (up to 90 questions) → submit-test →
 //     test-solution, recording every payload. Tap repeatedly to accumulate
 //     more sets (importer deduplicates by questionId).
+//   🔑 Copy TOKEN — copies the signed-in session JWT (localStorage.TOKEN) for
+//     the EDUVIBE_TOKEN GitHub secret (Android-friendly, no devtools needed).
 //   ⬇ Save capture — downloads eduvibe-infinite-capture.json.
 // Passive recording covers anything you do manually in the UI as well.
 (() => {
@@ -95,9 +97,20 @@
   const status = () => setStat(`⦿ ${rec.calls.length} API calls · ${countQuestions()} questions captured`);
   const collectBtn = mkBtn('⬇ Auto-collect chapter', '#0d9488', autoCollect);
   const saveBtn = mkBtn('⬇ Save capture', '#b45309', () => save());
-  panel.append(stat, collectBtn, saveBtn);
+  const tokenBtn = mkBtn('🔑 Copy TOKEN', '#1d4ed8', copyToken);
+  panel.append(stat, tokenBtn, collectBtn, saveBtn);
   const mount = () => (document.body || document.documentElement).appendChild(panel);
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  async function copyToken() {
+    let t = null;
+    try { t = localStorage.getItem('TOKEN') || null; } catch (_) {}
+    if (!t) { setStat('No localStorage.TOKEN — are you signed in?'); return; }
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (_) {}
+    if (!ok) { prompt('Long-press below and Copy:', t); ok = true; }
+    setStat(ok ? `TOKEN copied (${t.length} chars, starts ${t.slice(0, 8)}…) — paste it into the GitHub secret EDUVIBE_TOKEN` : 'Copy failed');
+  }
 
   function countQuestions() {
     const ids = new Set();

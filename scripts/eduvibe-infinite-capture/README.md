@@ -101,3 +101,29 @@ Dry-run the whole pipeline any time (no real data needed):
 ```
 node scripts/import-eduvibe-infinite-practice.mjs --self-test
 ```
+
+
+## Android (no PC) quick start
+
+Route A — token → GitHub secret (everything automated afterwards):
+1. Install **Kiwi Browser** (or any Android Chromium browser with extension
+   support) and add **Tampermonkey** from the Chrome Web Store.
+2. Open the raw userscript URL in Kiwi:
+   `https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/refs/heads/arena/7a5611df-edupulse/scripts/eduvibe-infinite-capture/eduvibe-infinite-capture.user.js`
+   → Tampermonkey offers "Install".
+3. Open `https://pw.eduvibe.cc.cd` in Kiwi, sign in, open the infinite-practice
+   page. Tap the floating **🔑 Copy TOKEN** button → the session JWT is on the
+   clipboard (it falls back to a long-press dialog if the clipboard is blocked).
+4. In github.com (mobile web): repo → Settings → Secrets and variables →
+   Actions → **New repository secret** → name `EDUVIBE_TOKEN`, paste → save.
+5. Say "done" in the chat — a CI push run then captures the chapter, imports
+   it into the Practice banks and deploys.
+
+Route B — full capture on the phone (no secret at all):
+1. Same setup as above (Kiwi + Tampermonkey + userscript).
+2. Open the infinite-practice page, tap **⬇ Auto-collect chapter** (tap again
+   for more sets), then **⬇ Save capture** — `eduvibe-infinite-capture.json`
+   lands in your Downloads folder.
+3. Attach that file in the chat (or upload it into
+   `scripts/eduvibe-infinite-capture/` via github.com mobile web) — the
+   importer consumes it directly.
