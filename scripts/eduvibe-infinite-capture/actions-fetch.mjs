@@ -266,6 +266,23 @@ async function recon() {
 
 async function collect() {
   const solverPath = path.join(CAPTURE_DIR, 'header-solver.mjs');
+  const writeCapture = () => {
+    const captureFile = path.join(CAPTURE_DIR, 'eduvibe-actions-capture.json');
+    writeFileSync(captureFile, JSON.stringify({
+      kind: 'eduvibe-infinite-capture',
+      startedAt: new Date().toISOString(),
+      pageUrl: `${SITE}/infinite-practice?batchId=${BATCH}&epuidrive=1&epsubj=${encodeURIComponent(SUBJECT)}&epch=${CHAPTER_INDEX || 3}`,
+      via: 'github-actions',
+      note: 'Captured headlessly on GitHub Actions with generated gate headers. Answers/solutions from submit-test/test-solution payloads.',
+      calls,
+    }, null, 1));
+    log(`Capture written → ${path.relative(ROOT, captureFile)} (${calls.length} calls)`);
+    const dbg = path.join(OUT_DIR, 'collect-debug.json');
+    mkdirSync(OUT_DIR, { recursive: true });
+    writeFileSync(dbg, JSON.stringify({ at: new Date().toISOString(), calls: calls.map(c => ({ url: c.url, method: c.method, status: c.status, cf: c.cfMitigated, err: c.error, req: c.reqHeaders, bodyHead: (c.body || '').slice(0, 400) })) }, null, 1));
+    return captureFile;
+  };
+  const die = (code, msg) => { log(`FAILED(${code}): ${msg}`); writeCapture(); process.exit(code); };
   if (!existsSync(solverPath)) {
     log('header-solver.mjs is missing — run mode=recon first, implement the gate from the saved bundles, then re-run collect.');
     process.exit(3);
@@ -273,13 +290,25 @@ async function collect() {
   const solver = await import(solverPath);
   const gate = (method, url, body) => solver.gateHeaders({ method, url, body });
   log('Gate solver:', solver.describe ? solver.describe() : '(loaded)');
+  {
+    const sample = await gate('GET', `${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`, null);
+    log('   sample gate headers:', JSON.stringify({ ...sample, 'x-request-signature': sample['x-request-signature'].slice(0, 16) + '…' }));
+  }
+
+  // 0. Isolate gate vs auth: subjects with real gate headers, no auth token.
+  {
+    const url = `${API_BASES[0]}/v3/batches/${BATCH}/infinitePractice/subjects`;
+    log(`\n== PROBE subjects [gate, no auth]: ${url}`);
+    const e = await timedHttp({ url, headers: { ...PW_HEADERS }, gate });
+    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 200))}`);
+  }
 
   // 1. Bypass auth → token.
   let token = null;
   for (const base of AUTH_BASES) {
     log(`\n== POST ${base}/bypass`);
     const e = await timedHttp({ url: `${base}/bypass`, method: 'POST', headers: { 'content-type': 'application/json', ...PW_HEADERS }, body: JSON.stringify({}), gate });
-    log(`   status=${e.status} body=${mask((e.body || '').slice(0, 160))}`);
+    log(`   status=${e.status} cfMitigated=${e.cfMitigated} body=${mask((e.body || '').slice(0, 160))}`);
     let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
     const t = j && (j.token || j?.data?.token || j?.access_token || j?.data?.access_token || j?.authToken || j?.data?.authToken);
     if (e.status === 200 && t) { token = String(t); log('   bypass token acquired (masked):', mask(token).slice(0, 40) + '…'); break; }
@@ -296,7 +325,7 @@ async function collect() {
     let j = null; try { j = JSON.parse(e.body || 'null'); } catch (_) {}
     if (e.status === 200 && j?.data?.subjects?.length) { subjects = j.data.subjects; subjectsOrigin = base; break; }
   }
-  if (!subjects) { log('FAILED: subjects unavailable on all API origins.'); process.exit(4); }
+  if (!subjects) die(4, 'subjects unavailable on all API origins — see eduvibe-actions-capture.json / eduvibe-recon/collect-debug.json');
   const subject = subjects.find(s => (s.englishName || '').toLowerCase() === SUBJECT.toLowerCase())
     || subjects.find(s => /botany|zoology|biolog/i.test(s.englishName || '')) || subjects[0];
   log(`Subject: ${subject.englishName} (${subject.subjectId})`);
@@ -306,7 +335,7 @@ async function collect() {
   log(`\n== GET chapters?subjectId=${subject.subjectId}`);
   const chE = await timedHttp({ url: `${subjectsOrigin}/v3/batches/${BATCH}/infinitePractice/chapters?subjectId=${encodeURIComponent(subject.subjectId)}`, headers: authHeaders, gate });
   let chapters = null; try { chapters = JSON.parse(chE.body || 'null')?.data; } catch (_) {}
-  if (!Array.isArray(chapters) || !chapters.length) { log('FAILED: chapters unavailable.'); process.exit(4); }
+  if (!Array.isArray(chapters) || !chapters.length) die(4, 'chapters unavailable.');
   log(`Chapters: ${chapters.length}; ${chapters.slice(0, 6).map(c => `${c.englishName} (${c.questionCount})`).join(' | ')} …`);
   const chapter = (CHAPTER_NAME && chapters.find(c => (c.englishName || '').toLowerCase() === CHAPTER_NAME.toLowerCase()))
     || (CHAPTER_INDEX && chapters[CHAPTER_INDEX - 1])
@@ -351,16 +380,7 @@ async function collect() {
   }
 
   log(`\n==== COLLECT SUMMARY ==== unique questions: ${questions.size}, solution rows seen: ${solutions}`);
-  const captureFile = path.join(CAPTURE_DIR, 'eduvibe-actions-capture.json');
-  writeFileSync(captureFile, JSON.stringify({
-    kind: 'eduvibe-infinite-capture',
-    startedAt: new Date().toISOString(),
-    pageUrl: `${SITE}/infinite-practice?batchId=${BATCH}&epuidrive=1&epsubj=${encodeURIComponent(SUBJECT)}&epch=${CHAPTER_INDEX || 3}`,
-    via: 'github-actions',
-    note: 'Captured headlessly on GitHub Actions with generated gate headers. Answers/solutions from submit-test/test-solution payloads.',
-    calls,
-  }, null, 1));
-  log(`Capture written → ${path.relative(ROOT, captureFile)} (${calls.length} calls)`);
+  writeCapture();
   if (!questions.size) process.exit(5);
 }
 

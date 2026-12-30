@@ -135,6 +135,11 @@ jobs:
             --sets="${CAP_SETS:-3}"
 
       - name: Commit artifacts to this branch
+        # always(): collect() writes eduvibe-actions-capture.json +
+        # eduvibe-recon/collect-debug.json even when it exits non-zero — that
+        # is the only way to read run results from the Arena sandbox, which
+        # cannot download run logs (results-receiver EOF).
+        if: always()
         run: |
           git config user.name 'arena-probe-bot'
           git config user.email 'arena-probe-bot@users.noreply.github.com'
