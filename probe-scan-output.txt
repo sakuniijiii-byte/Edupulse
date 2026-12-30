@@ -1,33 +1,22 @@
-=== browser signs with live proxy HOOK, forwards in-process ===
-goto homepage
-FWD GET /count sig={}
-  -> 200 len=14 via=http://103.122.60.241:8080
-home poll0 ls=[] text="Bharat's #1 Learning Platform\n★★★★★ 4.9/5\nLearning That's Smart,\nSimple & 100% Free!\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\n4,"
-waiting 10s for fp precompute
-FWD POST /bypass sig={}
-  -> 200 len=483 via=http://161.248.176.17:8080
-clicked by role /guest/
-FWD GET /me sig={}
-  -> 200 len=83 via=http://161.248.176.17:8080
-post-guest poll0 ls=['theme', 'TOKEN', 'REFRESH_TOKEN'] pen=3
-[post-guest] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Enroll Batch', '✕', 'Not now', 'Install', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
-goto infinite: https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
-FWD GET /infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 sig={'x-puzzle-nonce': '20', 'x-request-signature': '10dd85162a06bac37a4b73347fb76047f23892412d4c87ec14a88a6192920e2a', 'x-request-timestamp': '1798644189034'}
-  -> 403 len=52 via=http://161.248.176.17:8080
-  SAVED eduvibe-capture/browser-01-infinite-practice_subjects_batchId_678b4cf5a3a368218a2b16e7.json len=52 keys=['error']
-sig skew: {'ts': 0, 'now': 1798644278163, 'delta': 1798644278163, 'url': 'https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7'}
-localStorage: ['theme', 'TOKEN', 'REFRESH_TOKEN']
-trying Try Again for fresh signature
-try again err: TimeoutError('Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for get_by_role("button", name=re.compile(r"try again", re.IGNORECASE)).
-retry poll0 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll1 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll2 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll3 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll4 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll5 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll6 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-retry poll7 subj=1 saved=1 text='Physics Wallah\nLEARN ONLINE\nStudy\nPi\nSTUDY PACKS\nBatches\nCOMMUNITY\nCommunity\nRESOURCES\nLibrary\nStudy Material\nDownloads\nACCOUNT\nLogout\nInstall App\nLight Mode\nPRACTICE\nInfinite Practice\nStart New Practice\n1\nSubject\n2\nChapter\n3\nPreference\nSelect Your S'
-[retry] buttons/links: ['Physics Wallah', 'Study', 'Pi', 'Batches', 'Community', 'Library', 'Study Material', 'Downloads', 'Logout', 'Install App', 'Light Mode', 'Return Home', 'Try Again', '✕', 'Not now', 'Install', 'PW Notifications\n@EduVibe_PW\nJoin', 'Discussion Group\n@EduVibe_PW_Group\nJoin', 'Direct Contact\nMessage us on Telegram\nMessage', 'eduvibe.cc.cd ↗', 'Maybe later']
-page text: Physics Wallah | LEARN ONLINE | Study | Pi | STUDY PACKS | Batches | COMMUNITY | Community | RESOURCES | Library | Study Material | Downloads | ACCOUNT | Logout | Install App | Light Mode | PRACTICE | Infinite Practice | Start New Practice | 1 | Subject | 2 | Chapter | 3 | Preference | Select Your Subject | Unable to Load Subjects |  | Failed to load practice subjects: Request timestamp is invalid or expired. |  | Return Home | Try Again | ✕ | Physics Wallah |  | Add to Home Screen for quick access |  | Not now | Install | Join us on Telegram |  | Batch updates, class notes & direct support — free, no login required. |  | PW Notifications | @EduVibe_PW | Join | Discussion Group | @EduVibe_PW_Group | Join | Direct Contact | Message us on Telegram | Message | eduvibe.cc.cd ↗ | Maybe later
-counts: {'penpencil': 4, 'subjects': 1, 'chapters': 0, 'start': 0, 'submitq': 0, 'submit': 0, 'solution': 0} saved: 1
-DONE
+=== Phase 1: fresh proxy scan (auth /count) ===
+pool: 7760
+Traceback (most recent call last):
+  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 83, in <module>
+    p, st, c = f.result()
+               ~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 54, in probe_proxy
+    return p, st, classify(rb)
+                  ~~~~~~~~^^^^
+  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe21.py", line 43, in classify
+    if "Request signature" in b:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: a bytes-like object is required, not 'str'
