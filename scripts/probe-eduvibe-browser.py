@@ -7,6 +7,7 @@ os.makedirs(CAPDIR, exist_ok=True)
 
 captures = []
 seq = [0]
+captured_fp = {}
 
 
 def slug(s, n=60):
@@ -72,6 +73,8 @@ def on_request(req):
             print(f"REQ {req.method} {path} headers={sorted([h.lower() for h in req.headers.keys()])}")
             fp = req.headers.get("x-device-fp") or req.headers.get("X-Device-Fp")
             if fp:
+                captured_fp["value"] = fp
+                captured_fp["path"] = path
                 segs = fp.split(".")
                 meta = []
                 for sg in segs:
@@ -259,6 +262,79 @@ with sync_playwright() as p:
     browser.close()
 
 print("\n===== DIRECT PYTHON MATRIX (post-browser) =====")
+
+
+def find_tokens(obj, path=""):
+    out = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, str) and "token" in k.lower() and len(v) > 20:
+                out.append((path + "/" + k, v))
+            out += find_tokens(v, path + "/" + str(k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj[:5]):
+            out += find_tokens(v, path + f"[{i}]")
+    return out
+
+
+def direct(method, url, body=None, extra=None):
+    h = {"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+         "Origin": "https://pw.eduvibe.cc.cd", "Referer": "https://pw.eduvibe.cc.cd/"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode(); h["Content-Type"] = "application/json"
+    if extra: h.update(extra)
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=30) as resp:
+            return resp.status, resp.read().decode("utf-8", "ignore")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "ignore")
+    except Exception as e:
+        return -1, repr(e)
+
+
+fp_replay = captured_fp.get("value")
+print("captured fp present:", bool(fp_replay), "from path:", captured_fp.get("path"))
+if fp_replay:
+    st, b = direct("POST", "https://api.penpencil.cc.cd/bypass", {}, {"x-device-fp": fp_replay})
+    print("FP-REPLAY bypass ->", st, b[:300].replace("\n", " "))
+    if st == 200:
+        try:
+            toks = find_tokens(json.loads(b))
+            for p, v in toks:
+                print(f"  token field {p} len={len(v)}")
+            if toks:
+                toks.sort(key=lambda x: (0 if "access" in x[0].lower() else 1, x[0]))
+                tok = toks[0][1]
+                st2, b2 = direct("GET", "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7", None, {"Authorization": "Bearer " + tok, "x-device-fp": fp_replay})
+                print("FP-REPLAY subjects ->", st2, b2[:400].replace("\n", " "))
+                if st2 == 200:
+                    with open(os.path.join(CAPDIR, "direct-subjects.json"), "w") as f:
+                        f.write(b2)
+                    jj = json.loads(b2)
+                    subs = (jj.get("data") or {}).get("subjects") or []
+                    for sb in subs:
+                        print("  SUBJECT:", sb.get("subjectId"), sb.get("englishName"))
+                    if subs:
+                        sid = subs[0].get("subjectId")
+                        st3, b3 = direct("GET", f"https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId={sid}", None, {"Authorization": "Bearer " + tok, "x-device-fp": fp_replay})
+                        print("FP-REPLAY chapters ->", st3, b3[:300].replace("\n", " "))
+                        if st3 == 200:
+                            with open(os.path.join(CAPDIR, "direct-chapters.json"), "w") as f:
+                                f.write(b3)
+        except Exception as e:
+            print("FP-REPLAY parse err:", repr(e)[:300])
+import subprocess as _sp
+for label, args in [
+    ("curl4-count", ["curl", "-4", "-sS", "-m", "20", "-w", "\nHTTP%{http_code}", "-H", "Origin: https://pw.eduvibe.cc.cd", "-A", "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36", "https://api.penpencil.cc.cd/count"]),
+    ("curl6-count", ["curl", "-6", "-sS", "-m", "20", "-w", "\nHTTP%{http_code}", "-H", "Origin: https://pw.eduvibe.cc.cd", "-A", "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36", "https://api.penpencil.cc.cd/count"]),
+]:
+    try:
+        r = _sp.run(args, capture_output=True, text=True, timeout=40)
+        print(label, "exit", r.returncode, (r.stdout or "")[:250].replace("\n", " "), "err:", (r.stderr or "")[:200].replace("\n", " "))
+    except Exception as e:
+        print(label, "EXC", repr(e)[:200])
 def direct(method, url, body=None, extra=None):
     h = {"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
          "Origin": "https://pw.eduvibe.cc.cd", "Referer": "https://pw.eduvibe.cc.cd/"}

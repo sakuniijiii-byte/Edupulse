@@ -24,10 +24,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Chrome-impersonated penpencil bypass probe
+      - name: Install Playwright + Xvfb
         run: |
-          pip install curl_cffi
-          python3 scripts/ev-probe7.py > /tmp/probe-out.txt 2>&1 || true
+          pip install playwright playwright-stealth
+          python3 -m playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
+      - name: Browser probe with fingerprint replay
+        run: |
+          xvfb-run -a python3 scripts/probe-eduvibe-browser.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
           head -c 200000 /tmp/probe-out.txt
       - name: Commit probe output and captures
