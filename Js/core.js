@@ -3338,7 +3338,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
   let correct = typeof a === 'number' ? a - 1 : options.findIndex(o => o === String(a).trim());
   if (correct < 0 && /^\d+$/.test(String(a).trim())) correct = Number(a) - 1;
   const fatal = [];
-  if (!stem) fatal.push('empty question');
+  if (!stem && !(q.img || q.image)) fatal.push('empty question'); // image-stem questions (e.g. Pikachu) carry no text stem
   if (options.length < 2 || options.some((o, j) => !o && !(Array.isArray(q.optionImages?.[j]) ? q.optionImages[j].length : q.optionImages?.[j]))) fatal.push('missing/empty options');
   if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) fatal.push('answer out of range');
   if (options.length > 8) fatal.push('too many options');

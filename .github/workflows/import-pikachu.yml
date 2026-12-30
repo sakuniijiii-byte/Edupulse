@@ -1,0 +1,37 @@
+name: Import Pikachu export
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/fed6a605-edupulse]
+    paths:
+      - .github/workflows/import-pikachu.yml
+      - scripts/import-pikachu-export.py
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pikachu
+          gh release download Pikachu --repo ${{ github.repository }} --pattern pikachu-export.json --dir /tmp/pikachu
+          ls -la /tmp/pikachu
+      - name: Convert export to Practice banks
+        run: python3 scripts/import-pikachu-export.py /tmp/pikachu/pikachu-export.json
+      - name: Regenerate practice bank index
+        run: node scripts/generate-practice-bank-index.mjs --write
+      - name: Commit banks, index and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*-pikachu.json data/practice-bank-index.json PIKACHU-IMPORT-REPORT.md PIKACHU-IMPORT-REPORT.json
+          git commit -m "Import Pikachu Books exercises as Practice banks [bot]" || echo "nothing to commit"
+          git push
