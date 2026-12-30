@@ -5,10 +5,14 @@ REQFAILED GET static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7
 REQFAILED GET static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
 REQFAILED GET www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 403 /count bytes=5215 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 403 /google/start bytes=5215 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+RESP GET 403 /count :: 
+RESP GET 403 /google/start :: 
 REQFAILED GET www.googletagmanager.com/gtag/js err=net::ERR_FAILED
-REQFAILED GET auth.penpencil.cc.cd/google/start err=net::ERR_FAILED
-REQFAILED GET auth.penpencil.cc.cd/count err=net::ERR_FAILED
 [home] poll0 challenge=False len=1594 title=Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series
 
 ===== DUMP homepage url=https://pw.eduvibe.cc.cd/
@@ -38,12 +42,14 @@ mmMwWLliI0fiflO&1
 mmMwWLliI0fiflO&1
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 815), ('cf_clearance', '.eduvibe.cc.cd', 1018)]
+COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 790), ('cf_clearance', '.eduvibe.cc.cd', 1016)]
 STEP2 click Guest Access
 REQ POST /bypass headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent', 'x-device-fp']
 FP captured len=64
+PROXY POST 403 /bypass bytes=5215 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
 clicked guest by role
-REQFAILED POST auth.penpencil.cc.cd/bypass err=net::ERR_FAILED
+RESP POST 403 /bypass :: 
 post-guest-on-home poll0 lsKeys=[]
 post-guest-on-home poll1 lsKeys=[]
 post-guest-on-home poll2 lsKeys=[]
@@ -66,7 +72,7 @@ Simple & 100% Free!
 Welcome to PW
 “Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”
 Sign in to access all batches, DPPs & lectures for FREE
-Failed to fetch
+Request failed with status 403
 Continue with Google
 OR INSTANT ACCESS
 Guest Access (Bypass)
@@ -83,7 +89,7 @@ mmMwWLliI0fiflO&1
 mmMwWLliI0fiflO&1
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 1263), ('cf_clearance', '.eduvibe.cc.cd', 1018)]
+COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 1357), ('cf_clearance', '.eduvibe.cc.cd', 1016)]
 STEP3 goto infinite practice https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 RESP GET 200 /infinite-practice :: 
 REQFAILED POST status.eduvibe.us.ci/status err=net::ERR_ABORTED
@@ -93,9 +99,13 @@ REQFAILED GET static.cloudflareinsights.com/beacon.min.js err=net::ERR_FAILED
 REQFAILED GET www.clarity.ms/tag/zblm2nr784 err=net::ERR_FAILED
 REQFAILED GET www.googletagmanager.com/gtag/js err=net::ERR_FAILED
 REQ GET /count headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
+PROXY GET 403 /count bytes=5215 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
 REQ GET /google/start headers=['accept', 'accept-language', 'content-type', 'origin', 'referer', 'sec-ch-ua', 'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'user-agent']
-REQFAILED GET auth.penpencil.cc.cd/count err=net::ERR_FAILED
-REQFAILED GET auth.penpencil.cc.cd/google/start err=net::ERR_FAILED
+PROXY GET 403 /google/start bytes=5215 ct=text/html; charset=UTF-8
+PROXY-ERRBODY: <!DOCTYPE html> <!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]--> <!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]--> <!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]--> <!--[if gt IE 8]><!
+RESP GET 403 /count :: 
+RESP GET 403 /google/start :: 
 
 ===== DUMP infinite practice page url=https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7
 TEXT: Bharat's #1 Learning Platform
@@ -116,8 +126,13 @@ Need help signing in?
 © 2026 EduVibe • All Rights Reserved
 BUTTONS: ['Continue with Google', 'Guest Access (Bypass)', 'Terms of Service', 'Need help signing in?']
 LS KEYS: []
-COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 836), ('cf_clearance', '.eduvibe.cc.cd', 1024)]
+COOKIES: [('__cf_ob', 'pw.eduvibe.cc.cd', 836), ('cf_clearance', '.eduvibe.cc.cd', 1023)]
 
 ===== CAPTURE SUMMARY =====
+GET 403 /count file=
+GET 403 /google/start file=
+POST 403 /bypass file=
 GET 200 /infinite-practice file=
+GET 403 /count file=
+GET 403 /google/start file=
 DONE
