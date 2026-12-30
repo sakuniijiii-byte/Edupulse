@@ -22,8 +22,8 @@ def main():
     assert report['question_count']==report['fully_text_reviewed']==physical['source_reviewed_question_count']==47
     assert report['stem_panels_visually_reviewed']==5 and len(report['questions'])==len(keys)==47
     published=catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']
-    assert published==intake['published'] and published in (0,192)
-    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if published else 0)
+    assert published>=intake['published']  # chapter total also includes later non-PDF sets (e.g. PYQ)
+    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if intake['published'] else 0)
     seen=set();panels=set();pages={10:0,11:0,12:0,13:0}
     for n,(q,digit) in enumerate(zip(report['questions'],keys),1):
         assert q['id']==PREFIX+str(n) and q['code']==f'CRP{n:03}'

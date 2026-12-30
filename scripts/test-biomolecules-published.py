@@ -32,7 +32,7 @@ def main(base):
     assert m['question_counts']=={'ex1':45,'ex2':20,'ex3':33}
     assert m['total_questions']==98 and m['total_figures']==10
     assert m['desktop_mobile_preview_passed'] is True
-    assert catalog['chapterCounts']['Chemistry|Biomolecules']==98
+    assert catalog['chapterCounts']['Chemistry|Biomolecules']==295
     assert set(m['bank_files'])<=set(catalog['files']) and len(catalog['files'])>=163
     ids=set();refs=set();stem=0;choice=0
     for ex,count in enumerate((45,20,33),1):

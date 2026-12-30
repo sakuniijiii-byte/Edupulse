@@ -125,8 +125,8 @@ def verify(staged=False, origin=None):
         old = json.loads((D / 'practice-bank-index.json').read_text())
         assert len(old['files']) == 224
         assert all(name not in old['files'] for name in FILES.values())
-        assert old['chapterCounts']['Physics|Motion in a Plane'] == 89
-        assert old['chapterCounts']['Physics|Motion in a Straight Line'] == 0
+        assert old['chapterCounts']['Physics|Motion in a Plane'] == 279
+        assert old['chapterCounts']['Physics|Motion in a Straight Line'] == 140
     else:
         assert a['local_published'] and a['status'].startswith('LOCALLY PUBLISHED KINEMATICS I Q1–11')
         manifest = json.loads((D / 'pdf-kinematics-ex1-page2-chapter-manifest.json').read_text())

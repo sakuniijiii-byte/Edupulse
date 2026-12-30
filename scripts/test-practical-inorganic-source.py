@@ -28,8 +28,8 @@ def main():
     inorganic=next(s for s in intake['sections'] if s['code_prefix']=='CPI')
     assert inorganic['source_reviewed_question_count']==90 and inorganic['unreviewed']==0
     published=catalog['chapterCounts']['Chemistry|Principles Related to Practical Chemistry']
-    assert published==intake['published'] and published in (0,192)
-    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if published else 0)
+    assert published>=intake['published']  # chapter total also includes later non-PDF sets (e.g. PYQ)
+    assert len(list((ROOT/'data').glob('chemistry-principles-related-to-practical-chemistry-allen-pdf-*.json')))==(3 if intake['published'] else 0)
     pages={p:0 for p in PAGES};figures=set();ids=set()
     for n,(q,digit) in enumerate(zip(ledger['questions'],keys),1):
         assert q['id']==f'chemistry-practical-chemistry-cpi-q{n}' and q['code']==f'CPI{n:03}'

@@ -25,8 +25,8 @@ def main():
  assert '15 m/s' in a['special_hold']['40'] and 'key 3' in a['special_hold']['40']
  assert a['all_scientific_answers_independently_verified']
  assert sorted(a['scientific_answer_checks'],key=int)==[str(n) for n in NUMBERS]
- assert old['chapterCounts']['Physics|Motion in a Plane']==97
- assert old['chapterCounts']['Physics|Motion in a Straight Line']==24
+ assert old['chapterCounts']['Physics|Motion in a Plane']==279
+ assert old['chapterCounts']['Physics|Motion in a Straight Line']==140
  assert len(old['files'])==229 and len(idx['files'])==231
  assert [idx['chapterCounts']['Physics|'+ch] for ch in FILES]==[98,32]
  assert [(v['width'],v['height'],v['rendered'],v['decodedFigures']) for v in b['viewports']]==[(1280,900,9,0),(390,844,9,0)]

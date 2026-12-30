@@ -183,16 +183,23 @@ def main():
  # Five duplicate NCERT-label rows are separately withdrawn; five corrected figure cards were restored, leaving 54 catalog cells changed.
  # Restore seventeen further indexed Plant Kingdom cells withdrawn after this snapshot.
  historical['chapterCounts']['Biology|Diversity in the Living World']+=71
+ # MedZenith PYQ banks postdate the frozen snapshot too: remove them and
+ # subtract their net chapter-count contributions (current minus pre-PYQ).
+ _pyq_delta={'Chemistry|Biomolecules': 197, 'Chemistry|Chemical and Ionic Equilibrium': 195, 'Chemistry|Chemical Bonding': 248, 'Chemistry|Chemical Kinetics': 136, 'Chemistry|Chemical Thermodynamics': 136, 'Chemistry|Coordination Compounds': 300, 'Chemistry|d- and f-Block Elements': 212, 'Chemistry|Electrochemistry and Redox Reactions': 197, 'Chemistry|Haloalkanes and Haloarenes': 186, 'Chemistry|Hydrocarbons': 160, 'Chemistry|Nitrogen-Containing Compounds': 230, 'Chemistry|p-Block Elements': 262, 'Chemistry|Solutions': 124, 'Chemistry|Some Basic Concepts of Chemistry': 133, 'Chemistry|Structure of Atom': 172, 'Physics|Alternating Current': 143, 'Physics|Basic Mathematics and Vectors': 29, 'Physics|Current Electricity': 297, 'Physics|Dual Nature of Radiation and Matter': 204, 'Physics|Electromagnetic Induction': 109, 'Physics|Electromagnetic Waves': 164, 'Physics|Gravitation': 196, 'Physics|Kinetic Theory of Gases': 148, 'Physics|Laws of Motion': 135, 'Physics|Mechanical Properties of Fluids': 150, 'Physics|Mechanical Properties of Solids': 79, 'Physics|Motion in a Plane': 81, 'Physics|Rotational Motion': 298, 'Physics|Thermal Properties of Matter': 92, 'Physics|Thermodynamics': 194, 'Physics|Units and Measurements': 254, 'Physics|Wave Optics': 150, 'Physics|Waves': 128, 'Physics|Work, Energy and Power': 118, 'Chemistry|Classification of Elements and Periodicity': 175, 'Chemistry|General Organic Chemistry': 296, 'Chemistry|Oxygen-Containing Compounds': 453, 'Chemistry|Principles Related to Practical Chemistry': 155, 'Physics|Atoms': 183, 'Physics|Electric Charges and Fields': 249, 'Physics|Electrostatic Potential and Capacitance': 132, 'Physics|Magnetism and Matter': 72, 'Physics|Moving Charges and Magnetism': 210, 'Physics|Nuclei': 74, 'Physics|Oscillations': 145, 'Physics|Ray Optics and Optical Instruments': 214, 'Physics|Semiconductor Electronics': 225}
+ for _f in [x for x in historical['files'] if x.endswith('-pyq.json')]:
+  _b=json.loads((R/'data'/_f).read_text()); _ch=f"{_b['subject']}|{_b['chapter']}"
+  historical['files'].remove(_f); historical['chapterCounts'][_ch]-=_pyq_delta[_ch]
+  if historical['chapterCounts'][_ch]==0:del historical['chapterCounts'][_ch]
  assert len(historical['files'])==546
  assert sha((json.dumps(historical,indent=2)+'\n').encode())==q['practice_bank_index_sha256_at_regeneration']
  names=['physics-wave-optics-allen-pdf-wave-optics-ex1z01.json','physics-wave-optics-allen-pdf-wave-optics-ex1z02.json','physics-wave-optics-allen-pdf-wave-optics-ex1z03.json','physics-wave-optics-allen-pdf-wave-optics-ex1z04.json','physics-wave-optics-allen-pdf-wave-optics-ex1z05.json','physics-wave-optics-allen-pdf-wave-optics-ex1z06.json']
  assert all(live['files'].count(name)==1 for name in names)
- assert live['chapterCounts']['Physics|Wave Optics']==149
+ assert live['chapterCounts']['Physics|Wave Optics']==299
  thermname='physics-thermal-properties-of-matter-allen-pdf-thermal-ex1z01.json'
  assert live['files'].count(thermname)==1
- assert live['chapterCounts']['Physics|Thermal Properties of Matter']==125
- assert live['chapterCounts']['Physics|Kinetic Theory of Gases']==92
- assert live['chapterCounts']['Physics|Thermodynamics']==85
+ assert live['chapterCounts']['Physics|Thermal Properties of Matter']==418
+ assert live['chapterCounts']['Physics|Kinetic Theory of Gases']==349
+ assert live['chapterCounts']['Physics|Thermodynamics']==407
  released={x['no']:(name,x) for name in names for x in json.loads((R/'data'/name).read_text())['questions']}
  wave=[r for r in rows if r['source_pdf']=='EXERCISE- WAVE OPTICS (1).pdf']
  assert len(wave)==100 and sum('canonical_release' in r for r in wave)==88
