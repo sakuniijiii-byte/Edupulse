@@ -4669,6 +4669,7 @@ function epSetScore(list) {
   return .45 * ex / n + .25 * Math.min(py / n / .5, 1) + .2 * Math.min(Math.log(n) / Math.log(1500), 1) + (lv.size >= 2 ? .1 : 0);
 }
 const EP_EXERCISE_LABELS = Object.create(null); // only labels explicitly supplied by source JSON
+const EP_BOOK_LABELS = Object.create(null); // book/source name from bank metadata, shown beside the set name
 const epSrcLabel = id => { id = String(id || ''); if (EP_SOURCE_LABELS[id]) return EP_SOURCE_LABELS[id]; let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return 'Set ' + String.fromCharCode(74 + (h % 12)); };
 // Public repository shown in the EduPulse GitHub project. Change these only if the
 // repository is moved or renamed. GitHub Pages itself cannot list a directory.
@@ -4762,6 +4763,7 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const exerciseLabel = raw?.exerciseLabel || raw?.exerciseName || meta?.exerciseLabel || meta?.exerciseName || '';
     if (src && exId && epClean(exerciseLabel)) EP_EXERCISE_LABELS[`${src}~${exId}`] = epClean(exerciseLabel);
     const label = raw?.sourceLabel || raw?.sourceName || meta?.sourceLabel || meta?.sourceName || (typeof meta?.source === 'string' ? meta.source : '');
+    if (src && label && !EP_BOOK_LABELS[src]) EP_BOOK_LABELS[src] = String(label).trim();
     if (src && label) {
       const lk = String(label).trim().toLowerCase();
       const clash = Object.keys(EP_SOURCE_LABELS).some(id => id !== src && String(EP_SOURCE_LABELS[id]).trim().toLowerCase() === lk);
@@ -6557,6 +6559,41 @@ async function preloadChapter(subj, chapterName) {
   }
   return questions;
 }
+/* Hero question-total pill: animated count-up, value refreshed from the live Practice index */
+(function () {
+  var TARGET = null, raf = null;
+  function fmt(n) { try { return Number(n).toLocaleString('en-IN'); } catch (e) { return String(n); } }
+  function animate(el) {
+    if (el.dataset.epQBusy === '1') return;
+    var end = TARGET || parseInt(el.getAttribute('data-ep-qtotal') || '0', 10) || 0;
+    if (!end || el.textContent === fmt(end)) return;
+    el.dataset.epQBusy = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { el.textContent = fmt(end); el.dataset.epQBusy = ''; return; }
+    var t0 = performance.now(), dur = 1700;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) { raf = requestAnimationFrame(step); }
+      else { el.textContent = fmt(end); el.dataset.epQBusy = ''; el.classList.remove('ep-qtotal-pop'); void el.offsetWidth; el.classList.add('ep-qtotal-pop'); }
+    };
+    el.textContent = '0'; raf = requestAnimationFrame(step);
+  }
+  function scan() { document.querySelectorAll('[data-ep-qtotal]').forEach(animate); }
+  try {
+    fetch('/data/practice-bank-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.chapterCounts) {
+        var t = Object.values(d.chapterCounts).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+        if (t > 0) { TARGET = t; document.querySelectorAll('[data-ep-qtotal]').forEach(function (el) { el.setAttribute('data-ep-qtotal', String(t)); }); scan(); }
+      }
+    }).catch(function () {});
+  } catch (e) {}
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // ===== Practice scope: exercises and topics =====
 const EP_SCOPE = { ex: new Set(), srcs: new Set(), topics: new Set(), key: '', qs: [] };
 const epExKey = q => (q.source || '') + '~' + (q.section || 'other');
@@ -6594,7 +6631,7 @@ function epPaintScope() {
   EP_SCOPE.topics.forEach(t => { if (!tops.includes(t)) EP_SCOPE.topics.delete(t); });
   const picked = base.filter(q => !EP_SCOPE.topics.size || EP_SCOPE.topics.has(top(q)));
   box.innerHTML =
-    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => chip('ex', x, epExLabel(x), qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x))).join('')}</div></div>` : '') +
+    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => { const ss = [...new Set(qs.filter(q => sec(q) === x).map(q => q.source).filter(Boolean))]; const bl = ss.length === 1 ? (EP_BOOK_LABELS[ss[0]] || epSrcLabel(ss[0])) : ''; const el = epExLabel(x, ss.length === 1 ? ss[0] : ''); const both = bl && el && bl !== el && !(bl.toLowerCase().includes(el.toLowerCase()) || el.toLowerCase().includes(bl.toLowerCase())); return chip('ex', x, both ? el + ' \u00b7 ' + bl : el, qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x)); }).join('')}</div></div>` : '') +
     (tops.length ? `<div><div class="text-xs font-black mb-2">Topic</div><div class="flex flex-wrap gap-2" style="max-height:34vh;overflow-y:auto">${chip('topic', '', 'All topics', base.length, !EP_SCOPE.topics.size)}${tops.map(t => chip('topic', t, t, base.filter(q => top(q) === t).length, EP_SCOPE.topics.has(t))).join('')}</div></div>` : '') +
     `<p class="text-[11px] font-bold text-teal-600">${picked.length} question${picked.length === 1 ? '' : 's'} selected</p>`;
 }
@@ -7766,6 +7803,7 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
       <div class="dv2-hero-actions">
         ${primary}
         <button type="button" onclick="openAdaptiveAiConfigModal()" class="dv2-btn dv2-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> AI adaptive drill</button>
+        <span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span>
       </div>
     </div>
     <button type="button" class="dv2-ring" onclick="cycleDailyGoal()" aria-label="Daily goal ${today} of ${goal}. Tap to change goal">
@@ -9260,6 +9298,15 @@ body.dark .pal-dot.pal-current{border-color:#f8fafc}
 .dv2-sub{margin:10px 0 0;max-width:46ch;font-size:13px;line-height:1.6;color:#ccfbf1;font-weight:500}
 .dv2-sub b{color:#fff}
 .dv2-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dv2-qtotal{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:13px;font-weight:700;overflow:hidden}
+.dv2-qtotal b{font-size:16px;font-weight:900;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.dv2-qtotal:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:ep-qshine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes ep-qshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.dv2-qtotal-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#a3e635;box-shadow:0 0 0 0 rgba(163,230,53,.7);animation:ep-qpulse 1.8s ease-out infinite}
+@keyframes ep-qpulse{70%{box-shadow:0 0 0 8px rgba(163,230,53,0)}100%{box-shadow:0 0 0 0 rgba(163,230,53,0)}}
+.ep-qtotal-pop{animation:ep-qpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ep-qpop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dv2-qtotal:before,.dv2-qtotal-dot,.ep-qtotal-pop{animation:none}}
 .dv2-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:800}
 .dv2-btn-main{background:#fff;color:#0f766e;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .dv2-btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
@@ -12400,7 +12447,7 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
     if(qs&&n){
       qs.forEach(function(q){epQSrcs(q).forEach(function(x){if(srcIds.indexOf(x)<0)srcIds.push(x);});});
       gmeta={};
-      qs.forEach(function(q){var k=gk(q.source);(gmeta[k]=gmeta[k]||{key:k,slug:q.source||'',label:q.source?epSrcLabel(q.source):'Other',n:0}).n++;});
+      qs.forEach(function(q){var k=gk(q.source);(gmeta[k]=gmeta[k]||{key:k,slug:q.source||'',label:(q.source&&EP_BOOK_LABELS[q.source])||(q.source?epSrcLabel(q.source):'Other'),n:0}).n++;});
       gkeys=Object.keys(gmeta);
       multi=gkeys.length>1;
       S.srcs.forEach(function(x){if(!gmeta[x])S.srcs.delete(x);});
@@ -12490,8 +12537,10 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
       var seen=0,cor=0,att=0;
       list.forEach(function(q){var st=stats[q.qKey];if(st&&st.seen){seen++;att+=st.seen;cor+=st.correct||0;}});
       var acc=att?Math.round(Math.min(cor,att)/att*100):null,pct=list.length?Math.round(seen/list.length*100):0,on=S.ex.has(id);
+      var bk=(cs&&EP_BOOK_LABELS[cs])||(cs?epSrcLabel(cs):'');
+      var bkShow=bk&&nm&&bk!==nm&&!(bk.toLowerCase().indexOf(nm.toLowerCase())>-1||nm.toLowerCase().indexOf(bk.toLowerCase())>-1);
       return '<button type="button" class="eps-r" aria-pressed="'+on+'" data-v="'+esc(id)+'" onclick="epEx(this)"><span class="eps-r-c"><i class="fa-solid fa-check"></i></span>'+
-        '<span class="eps-r-t"><b>'+esc(nm)+'</b><small>'+fmtN(list.length)+' questions'+(seen?' · '+seen+' tried':'')+(acc!==null?' · '+acc+'% right':'')+'</small></span>'+
+        '<span class="eps-r-t"><b>'+esc(nm)+(bkShow?' <span class="eps-r-book">'+esc(bk)+'</span>':'')+'</b><small>'+fmtN(list.length)+' questions'+(seen?' · '+seen+' tried':'')+(acc!==null?' · '+acc+'% right':'')+'</small></span>'+
         '<span class="eps-r-bar"><i style="width:'+pct+'%"></i></span></button>';
     };
     var browse='';
@@ -12500,7 +12549,7 @@ html body .quiz-session-layout.ep-tools-in-card .ep-qa-bm{display:none!important
       var groups=[],gmap={};
       secs.forEach(function(k){
         var g=gk(epKeySrc(k));
-        if(!gmap[g]){gmap[g]={key:g,slug:epKeySrc(k),label:epKeySrc(k)?epSrcLabel(epKeySrc(k)):'Other',ids:[]};groups.push(gmap[g]);}
+        if(!gmap[g]){gmap[g]={key:g,slug:epKeySrc(k),label:(epKeySrc(k)&&EP_BOOK_LABELS[epKeySrc(k)])||(epKeySrc(k)?epSrcLabel(epKeySrc(k)):'Other'),ids:[]};groups.push(gmap[g]);}
         gmap[g].ids.push(k);
       });
       var body='';
@@ -20080,6 +20129,7 @@ async function fetchExerciseFile(name, attempt = 0) {
 const LEGACY_SOURCE = 'allen';
 const EP_SOURCE_LABELS = { allen: 'ALLEN', ncert: 'NCERT', pw: 'PW', aakash: 'Aakash', mtg: 'MTG', pyq: 'PYQ', seep: 'Seep Pahuja', 'hc-verma': 'HC Verma Vol 2' };
 const EP_EXERCISE_LABELS = Object.create(null); // only labels explicitly supplied by source JSON
+const EP_BOOK_LABELS = Object.create(null); // book/source name from bank metadata, shown beside the set name
 const epSrcLabel = id => EP_SOURCE_LABELS[id] || String(id || '').replace(/(^|-)([a-z0-9])/g, (m, a, b) => (a ? ' ' : '') + b.toUpperCase());
 // Public repository shown in the EduPulse GitHub project. Change these only if the
 // repository is moved or renamed. GitHub Pages itself cannot list a directory.
@@ -20173,6 +20223,7 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const exerciseLabel = raw?.exerciseLabel || raw?.exerciseName || meta?.exerciseLabel || meta?.exerciseName || '';
     if (src && exId && String(exerciseLabel).trim()) EP_EXERCISE_LABELS[`${src}~${exId}`] = String(exerciseLabel).trim();
     const label = raw?.sourceLabel || raw?.sourceName || meta?.sourceLabel || meta?.sourceName || (typeof meta?.source === 'string' ? meta.source : '');
+    if (src && label && !EP_BOOK_LABELS[src]) EP_BOOK_LABELS[src] = String(label).trim();
     if (src && label) {
       const lk = String(label).trim().toLowerCase();
       const clash = Object.keys(EP_SOURCE_LABELS).some(id => id !== src && String(EP_SOURCE_LABELS[id]).trim().toLowerCase() === lk);
@@ -21597,6 +21648,41 @@ async function preloadChapter(subj, chapterName) {
   }
   return questions;
 }
+/* Hero question-total pill: animated count-up, value refreshed from the live Practice index */
+(function () {
+  var TARGET = null, raf = null;
+  function fmt(n) { try { return Number(n).toLocaleString('en-IN'); } catch (e) { return String(n); } }
+  function animate(el) {
+    if (el.dataset.epQBusy === '1') return;
+    var end = TARGET || parseInt(el.getAttribute('data-ep-qtotal') || '0', 10) || 0;
+    if (!end || el.textContent === fmt(end)) return;
+    el.dataset.epQBusy = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { el.textContent = fmt(end); el.dataset.epQBusy = ''; return; }
+    var t0 = performance.now(), dur = 1700;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) { raf = requestAnimationFrame(step); }
+      else { el.textContent = fmt(end); el.dataset.epQBusy = ''; el.classList.remove('ep-qtotal-pop'); void el.offsetWidth; el.classList.add('ep-qtotal-pop'); }
+    };
+    el.textContent = '0'; raf = requestAnimationFrame(step);
+  }
+  function scan() { document.querySelectorAll('[data-ep-qtotal]').forEach(animate); }
+  try {
+    fetch('/data/practice-bank-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.chapterCounts) {
+        var t = Object.values(d.chapterCounts).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+        if (t > 0) { TARGET = t; document.querySelectorAll('[data-ep-qtotal]').forEach(function (el) { el.setAttribute('data-ep-qtotal', String(t)); }); scan(); }
+      }
+    }).catch(function () {});
+  } catch (e) {}
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // ===== Practice scope: exercises and topics =====
 const EP_SCOPE = { ex: new Set(), srcs: new Set(), topics: new Set(), key: '', qs: [] };
 const epExKey = q => (q.source || '') + '~' + (q.section || 'other');
@@ -21634,7 +21720,7 @@ function epPaintScope() {
   EP_SCOPE.topics.forEach(t => { if (!tops.includes(t)) EP_SCOPE.topics.delete(t); });
   const picked = base.filter(q => !EP_SCOPE.topics.size || EP_SCOPE.topics.has(top(q)));
   box.innerHTML =
-    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => chip('ex', x, epExLabel(x), qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x))).join('')}</div></div>` : '') +
+    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => { const ss = [...new Set(qs.filter(q => sec(q) === x).map(q => q.source).filter(Boolean))]; const bl = ss.length === 1 ? (EP_BOOK_LABELS[ss[0]] || epSrcLabel(ss[0])) : ''; const el = epExLabel(x, ss.length === 1 ? ss[0] : ''); const both = bl && el && bl !== el && !(bl.toLowerCase().includes(el.toLowerCase()) || el.toLowerCase().includes(bl.toLowerCase())); return chip('ex', x, both ? el + ' \u00b7 ' + bl : el, qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x)); }).join('')}</div></div>` : '') +
     (tops.length ? `<div><div class="text-xs font-black mb-2">Topic</div><div class="flex flex-wrap gap-2" style="max-height:34vh;overflow-y:auto">${chip('topic', '', 'All topics', base.length, !EP_SCOPE.topics.size)}${tops.map(t => chip('topic', t, t, base.filter(q => top(q) === t).length, EP_SCOPE.topics.has(t))).join('')}</div></div>` : '') +
     `<p class="text-[11px] font-bold text-teal-600">${picked.length} question${picked.length === 1 ? '' : 's'} selected</p>`;
 }
@@ -22806,6 +22892,7 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
       <div class="dv2-hero-actions">
         ${primary}
         <button type="button" onclick="openAdaptiveAiConfigModal()" class="dv2-btn dv2-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> AI adaptive drill</button>
+        <span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span>
       </div>
     </div>
     <button type="button" class="dv2-ring" onclick="cycleDailyGoal()" aria-label="Daily goal ${today} of ${goal}. Tap to change goal">
@@ -28933,6 +29020,7 @@ html body .quiz-session-layout .palette-touch-btn.pal-skipped.pal-current{box-sh
 .eps-r[aria-pressed=true] .eps-r-c{background:#0d9488;border-color:#0d9488;color:#fff}
 .eps-r-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .eps-r-t b{font-size:14px;font-weight:800;line-height:1.25}
+.eps-r-book{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--teal)) 14%,transparent);color:var(--teal);font-size:10.5px;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap}
 .eps-r-t small{font-size:11.5px;font-weight:600;color:var(--text-muted,#64748b)}
 .eps-r-bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:transparent;overflow:hidden}
 .eps-r-bar i{display:block;height:100%;background:#10b981}

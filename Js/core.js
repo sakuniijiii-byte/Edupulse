@@ -2050,6 +2050,7 @@ async function fetchExerciseFile(name, attempt = 0) {
 const LEGACY_SOURCE = 'allen';
 const EP_SOURCE_LABELS = { allen: 'ALLEN', ncert: 'NCERT', pw: 'PW', aakash: 'Aakash', mtg: 'MTG', pyq: 'PYQ', seep: 'Seep Pahuja', 'hc-verma': 'HC Verma Vol 2' };
 const EP_EXERCISE_LABELS = Object.create(null); // only labels explicitly supplied by source JSON
+const EP_BOOK_LABELS = Object.create(null); // book/source name from bank metadata, shown beside the set name
 const epSrcLabel = id => EP_SOURCE_LABELS[id] || String(id || '').replace(/(^|-)([a-z0-9])/g, (m, a, b) => (a ? ' ' : '') + b.toUpperCase());
 // Public repository shown in the EduPulse GitHub project. Change these only if the
 // repository is moved or renamed. GitHub Pages itself cannot list a directory.
@@ -2143,6 +2144,7 @@ async function loadSourceFile(file, source, ex, tagKeys) {
     const exerciseLabel = raw?.exerciseLabel || raw?.exerciseName || meta?.exerciseLabel || meta?.exerciseName || '';
     if (src && exId && String(exerciseLabel).trim()) EP_EXERCISE_LABELS[`${src}~${exId}`] = String(exerciseLabel).trim();
     const label = raw?.sourceLabel || raw?.sourceName || meta?.sourceLabel || meta?.sourceName || (typeof meta?.source === 'string' ? meta.source : '');
+    if (src && label && !EP_BOOK_LABELS[src]) EP_BOOK_LABELS[src] = String(label).trim();
     if (src && label) {
       const lk = String(label).trim().toLowerCase();
       const clash = Object.keys(EP_SOURCE_LABELS).some(id => id !== src && String(EP_SOURCE_LABELS[id]).trim().toLowerCase() === lk);
@@ -3567,6 +3569,41 @@ async function preloadChapter(subj, chapterName) {
   }
   return questions;
 }
+/* Hero question-total pill: animated count-up, value refreshed from the live Practice index */
+(function () {
+  var TARGET = null, raf = null;
+  function fmt(n) { try { return Number(n).toLocaleString('en-IN'); } catch (e) { return String(n); } }
+  function animate(el) {
+    if (el.dataset.epQBusy === '1') return;
+    var end = TARGET || parseInt(el.getAttribute('data-ep-qtotal') || '0', 10) || 0;
+    if (!end || el.textContent === fmt(end)) return;
+    el.dataset.epQBusy = '1';
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { el.textContent = fmt(end); el.dataset.epQBusy = ''; return; }
+    var t0 = performance.now(), dur = 1700;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) { raf = requestAnimationFrame(step); }
+      else { el.textContent = fmt(end); el.dataset.epQBusy = ''; el.classList.remove('ep-qtotal-pop'); void el.offsetWidth; el.classList.add('ep-qtotal-pop'); }
+    };
+    el.textContent = '0'; raf = requestAnimationFrame(step);
+  }
+  function scan() { document.querySelectorAll('[data-ep-qtotal]').forEach(animate); }
+  try {
+    fetch('/data/practice-bank-index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.chapterCounts) {
+        var t = Object.values(d.chapterCounts).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+        if (t > 0) { TARGET = t; document.querySelectorAll('[data-ep-qtotal]').forEach(function (el) { el.setAttribute('data-ep-qtotal', String(t)); }); scan(); }
+      }
+    }).catch(function () {});
+  } catch (e) {}
+  if (window.MutationObserver) new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
 // ===== Practice scope: exercises and topics =====
 const EP_SCOPE = { ex: new Set(), srcs: new Set(), topics: new Set(), key: '', qs: [] };
 const epExKey = q => (q.source || '') + '~' + (q.section || 'other');
@@ -3604,7 +3641,7 @@ function epPaintScope() {
   EP_SCOPE.topics.forEach(t => { if (!tops.includes(t)) EP_SCOPE.topics.delete(t); });
   const picked = base.filter(q => !EP_SCOPE.topics.size || EP_SCOPE.topics.has(top(q)));
   box.innerHTML =
-    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => chip('ex', x, epExLabel(x), qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x))).join('')}</div></div>` : '') +
+    (secs.length > 1 || (secs[0] && secs[0] !== 'other') ? `<div><div class="text-xs font-black mb-2">Exercise</div><div class="flex flex-wrap gap-2">${chip('ex', '', 'All', qs.length, !EP_SCOPE.ex.size)}${secs.map(x => { const ss = [...new Set(qs.filter(q => sec(q) === x).map(q => q.source).filter(Boolean))]; const bl = ss.length === 1 ? (EP_BOOK_LABELS[ss[0]] || epSrcLabel(ss[0])) : ''; const el = epExLabel(x, ss.length === 1 ? ss[0] : ''); const both = bl && el && bl !== el && !(bl.toLowerCase().includes(el.toLowerCase()) || el.toLowerCase().includes(bl.toLowerCase())); return chip('ex', x, both ? el + ' \u00b7 ' + bl : el, qs.filter(q => sec(q) === x).length, EP_SCOPE.ex.has(x)); }).join('')}</div></div>` : '') +
     (tops.length ? `<div><div class="text-xs font-black mb-2">Topic</div><div class="flex flex-wrap gap-2" style="max-height:34vh;overflow-y:auto">${chip('topic', '', 'All topics', base.length, !EP_SCOPE.topics.size)}${tops.map(t => chip('topic', t, t, base.filter(q => top(q) === t).length, EP_SCOPE.topics.has(t))).join('')}</div></div>` : '') +
     `<p class="text-[11px] font-bold text-teal-600">${picked.length} question${picked.length === 1 ? '' : 's'} selected</p>`;
 }
@@ -4776,6 +4813,7 @@ function buildDashboardV2({ streak, done, pct, attemptsArr, totalSolved, avgAccu
       <div class="dv2-hero-actions">
         ${primary}
         <button type="button" onclick="openAdaptiveAiConfigModal()" class="dv2-btn dv2-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> AI adaptive drill</button>
+        <span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span>
       </div>
     </div>
     <button type="button" class="dv2-ring" onclick="cycleDailyGoal()" aria-label="Daily goal ${today} of ${goal}. Tap to change goal">
