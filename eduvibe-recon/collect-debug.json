@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-30T19:40:50.457Z",
+ "calls": [
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "fdc2852593710a08431844d543a62a88685b7b3689b9ef666f1289a93498794c",
+    "x-request-timestamp": "1798659635896",
+    "x-puzzle-nonce": "6"
+   },
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  },
+  {
+   "url": "https://auth.penpencil.cc.cd/bypass",
+   "method": "POST",
+   "status": 403,
+   "cf": "",
+   "err": null,
+   "req": {
+    "content-type": "application/json",
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "f1d4a09d082423a631611b80a319c0e5b096c9d15109f2485fbf1558156c59dc",
+    "x-request-timestamp": "1798659636641",
+    "x-puzzle-nonce": "49"
+   },
+   "bodyHead": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta"
+  },
+  {
+   "url": "https://auth.penpencil.co/bypass",
+   "method": "POST",
+   "status": 0,
+   "cf": "",
+   "err": "28 curl: (28) Connection timed out after 12001 milliseconds",
+   "req": {
+    "content-type": "application/json",
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "299beeaf772bc78cf3d044adb29bcc4608dfed20d18d44d2288c5c1e48ca11d7",
+    "x-request-timestamp": "1798659636738",
+    "x-puzzle-nonce": "7"
+   },
+   "bodyHead": ""
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "5fb7f97203edc7e4220d51961ec868b3bb020ba1b100f4253410d0efff21c626",
+    "x-request-timestamp": "1798659648931",
+    "x-puzzle-nonce": "17"
+   },
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  },
+  {
+   "url": "https://api.penpencil.co/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "req": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "bc47431292a405f6dd48096a5ad83e8c8800812e9b7fd56d23a5fdceb2804a65",
+    "x-request-timestamp": "1798659649693",
+    "x-puzzle-nonce": "9"
+   },
+   "bodyHead": "{\"error\":{\"code\":\"AUTH_1003\",\"message\":\"Unauthorised Access\",\"status\":401},\"success\":false,\"message\":\"Unauthorised Access\",\"code\":401}"
+  }
+ ]
+}
