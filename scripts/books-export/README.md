@@ -62,6 +62,18 @@ bookmarklet (it executes in the current page).
 If tapping a bookmarklet does nothing on your device, say so — there's a
 Termux-based fallback for the EduVibe catalog.
 
+Notes:
+
+- Bookmarklets only run when tapped **while on the target site's tab**
+  (⋮ → Bookmarks → tap). Tapping them from the Bookmarks page does nothing.
+- [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt) replaces v1:
+  it shows a green progress bar and a start alert (v1 ran silently for
+  minutes). Edit the existing `PK Export` bookmark's URL with the v2 line.
+- **Userscript fallback** ([`books-capture.user.js`](./books-capture.user.js)):
+  if Chrome refuses to run the bookmarklets even from a site tab, install
+  Tampermonkey in Kiwi Browser (or Firefox Android), create a new script,
+  paste this file, save — buttons then appear on both sites automatically.
+
 ## After upload
 
 The importer turns `eduvibe-capture.json` into `data/books-catalog.json`
