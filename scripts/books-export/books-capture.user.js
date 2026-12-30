@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         EduPulse Books Capture
 // @namespace    edupulse
-// @version      1.0
+// @version      1.2
 // @description  Export Pikachu questions / record EduVibe catalog JSON for the EduPulse Books page. Fallback if Chrome blocks bookmarklets: install via Tampermonkey in Kiwi Browser or Firefox Android.
 // @match        https://pikachu-books.vercel.app/*
 // @match        https://books.eduvibe.cc.cd/*
