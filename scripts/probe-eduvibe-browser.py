@@ -114,6 +114,11 @@ def dump(page, label):
         print("SESSIONSTORAGE KEYS:", skeys)
     except Exception as e:
         print("SS-ERR", repr(e)[:200])
+    try:
+        cks = page.context.cookies()
+        print("COOKIES:", [(c.get("name"), c.get("domain"), len(c.get("value") or "")) for c in cks][:30])
+    except Exception as e:
+        print("COOKIE-ERR", repr(e)[:200])
     sys.stdout.flush()
 
 
@@ -199,12 +204,26 @@ with sync_playwright() as p:
         print("stealth applied")
     except Exception as e:
         print("stealth unavailable:", repr(e)[:200])
-    ctx.route("**/*", proxy_route)
+    def blocker(route):
+        u = route.request.url
+        p = urllib.parse.urlparse(u)
+        if any(h in p.netloc for h in ("google-analytics", "clarity", "googletagmanager", "gstatic", "cloudflareinsights", "fonts.googleapis")) or p.path.endswith((".woff2", ".png", ".jpg", ".jpeg", ".svg", ".gif")):
+            route.abort()
+            return
+        route.continue_()
+
+    ctx.route("**/*", blocker)
     page.on("response", on_response)
     page.on("request", on_request)
     page.on("requestfailed", lambda r: print(f"REQFAILED {r.method} {urllib.parse.urlparse(r.url).path} err={r.failure}") or sys.stdout.flush())
     page.on("console", lambda m: print(f"CONSOLE {m.type}: {m.text[:250]}") or sys.stdout.flush())
     page.on("pageerror", lambda e: print("PAGEERROR:", str(e)[:300]))
+    print("pre-visit penpencil /count")
+    try:
+        page.goto("https://api.penpencil.cc.cd/count", timeout=30000, wait_until="domcontentloaded")
+        print("penpencil pre-visit ok, title:", page.title())
+    except Exception as e:
+        print("penpencil pre-visit failed:", repr(e)[:250])
     print("goto", URL)
     page.goto(URL, timeout=90000, wait_until="domcontentloaded")
     # wait out Cloudflare challenge if present
