@@ -28,29 +28,78 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Check public API access
+        id: preflight
+        continue-on-error: true
+        env:
+          REPORT: ${{ runner.temp }}/neetpulse-preflight.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+          urls = [
+              'https://www.neetpulse.online/api/batches',
+              'https://www.neetpulse.online/api/test?batch=leader-2026&test=aiot-test-1&page=1',
+          ]
+          result = {'checks': [], 'ok': False}
+          try:
+              for url in urls:
+                  request = urllib.request.Request(url, headers={
+                      'User-Agent': 'EduPulse-neetpulse-snapshot/1.0',
+                      'Accept': 'application/json',
+                  })
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      body = response.read()
+                      result['checks'].append({'url': url, 'status': response.status, 'bytes': len(body)})
+                      if response.status != 200 or not body:
+                          raise RuntimeError(f'Empty or unsuccessful response: {url}')
+              result['ok'] = True
+          except Exception as error:
+              result['error'] = str(error)
+          Path(os.environ['REPORT']).write_text(json.dumps(result, indent=2) + '\n')
+          Path(os.environ['GITHUB_OUTPUT']).write_text('ok=' + str(result['ok']).lower() + '\n')
+          print(json.dumps(result, indent=2), flush=True)
+          raise SystemExit(0 if result['ok'] else 1)
+          PY
       - name: Download NEET Pulse API snapshot
-        run: python3 scripts/download-neetpulse.py --output "$RUNNER_TEMP/neetpulse-raw" --workers 4
+        if: steps.preflight.outputs.ok == 'true'
+        id: download
+        continue-on-error: true
+        run: python3 scripts/download-neetpulse.py --output "$RUNNER_TEMP/neetpulse-raw" --workers 8
       - name: Convert responses to static files
+        id: convert
+        if: steps.download.outcome == 'success'
         run: |
           python3 scripts/import-neetpulse.py "$RUNNER_TEMP/neetpulse-raw" --output "$RUNNER_TEMP/neetpulse-static"
           mkdir -p "$RUNNER_TEMP/neetpulse-artifact"
           cp -a "$RUNNER_TEMP/neetpulse-static/." "$RUNNER_TEMP/neetpulse-artifact/"
           cp "$RUNNER_TEMP/neetpulse-raw/crawl-report.json" "$RUNNER_TEMP/neetpulse-artifact/crawl-report.json"
-      - name: Report crawl warnings
-        env:
-          CRAWL_REPORT: ${{ runner.temp }}/neetpulse-raw/crawl-report.json
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-          report = json.loads(Path(os.environ['CRAWL_REPORT']).read_text())
-          print(json.dumps({'warnings': report.get('warnings', []), 'notes': report.get('messages', [])[-12:]}, indent=2))
-          PY
+      - name: Upload diagnostic snapshot
+        if: always() && steps.preflight.outputs.ok != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: neetpulse-preflight-report
+          path: ${{ runner.temp }}/neetpulse-preflight.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload diagnostic raw snapshot
+        if: always() && steps.preflight.outputs.ok == 'true' && (steps.download.outcome != 'success' || steps.convert.outcome != 'success')
+        uses: actions/upload-artifact@v4
+        with:
+          name: neetpulse-raw-diagnostic
+          path: ${{ runner.temp }}/neetpulse-raw
+          retention-days: 1
+          if-no-files-found: error
       - name: Upload temporary corpus artifact
+        if: always() && steps.convert.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: neetpulse-corpus
           path: ${{ runner.temp }}/neetpulse-artifact
           retention-days: 1
           if-no-files-found: error
+      - name: Fail without hiding the diagnostic artifact
+        if: always() && (steps.preflight.outputs.ok != 'true' || steps.download.outcome != 'success' || steps.convert.outcome != 'success')
+        run: exit 1
