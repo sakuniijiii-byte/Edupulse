@@ -1,0 +1,1654 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Motion in a Plane",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: motion_plane",
+ "questions": [
+  {
+   "id": "mz-motion_plane-1",
+   "no": 1,
+   "q": "Two identical bodies, projected with the same speed at two different angles cover the same horizontal range R. If the time of flight of these bodies are 5 s and 10 s , respectively, then the value of R is _____ m. (Take g = 10 m/s² )",
+   "o": [
+    "250",
+    "25",
+    "500",
+    "125"
+   ],
+   "a": 1,
+   "s": "Step 1 (NCERT Motion in a Plane): Same speed u and\nsame range R occur at complementary angles θ and\n(90° − θ).\nStep 2: T₁ =$\\frac{2u sinθ}{g}$and T₂ =$\\frac{2u cosθ}{g}$ . Multiplying\nboth:\nT₁ T₂ =$\\frac{4 u^{2} sinθ cosθ}{1 g^{2}}$=$\\frac{2 R}{1 g}$ .\nStep 3: R = g T T = × 10 × 5 × 10 = 250 m.\n2 ¹ ² 2\nKahan Galti Ho Sakti Hai: Formula R = (1/2) g T₁ T₂ me factor 1/2 bhool kar 500 m (Option C) tick kar dena!\nSamajh Lo / Short Trick: Same speed + same range\nke liye seedha R = (1/2) g T₁ T₂ lagao—u ya θ\nnikalne ki zaroorat hi nahi! Limitation: Sirf tab jab\ndono projectiles ki initial speed SAME ho aur\nhorizontal ground par launch hon.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-2",
+   "no": 2,
+   "q": "If x and y coordinates of a projectile as a function of time (t) are given as 24t and 43.6t − 4.9t², respectively, then the angle (in degrees) made by the projectile with horizontal when t = 2 s is _____ .",
+   "o": [
+    "60",
+    "45",
+    "30",
+    "75"
+   ],
+   "a": 2,
+   "s": "Step 1: Differentiate x(t) and y(t) w.r.t. t:\nvₓ =$\\frac{dx}{ddyt}$= 24 m/s (constant),\nv = = 43.6 − 9.8t.\nʸ dt\nStep 2: At t = 2 s: v_{y} = 43.6 − 9.8(2) = 43.6 − 19.6 = 24\nm/s.\nStep 3: tan θ =$\\frac{v_{y}}{v_{x}}$=$\\frac{24}{24}$= 1 ⇒ θ = 45°.\nKahan Galti Ho Sakti Hai: v_{y} nikalte waqt 4.9t² ka derivative 9.8t hota hai (4.9t nahi)!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-3",
+   "no": 3,
+   "q": "The two projectiles are projected with the same initial velocities at the 15° and 30° with respect to the horizontal. The ratio of their ranges is 1 : x. The value of x is",
+   "o": [
+    "√2",
+    "√3",
+    "2√3",
+    "$\\frac{1}{√2}$"
+   ],
+   "a": 2,
+   "s": "Step 1: Range R =$\\frac{u^{2} sin(2θ)}{g}$ . For same u: R ∝ sin(2θ).\nStep 2:$\\frac{R_{1}}{R_{2}}$=$\\frac{sin(30°)}{sin(60°)}$=$\\frac{1/2}{√3/2}$=$\\frac{1}{√3}$⇒ x = √3.\nKahan Galti Ho Sakti Hai: sin(2θ) ki jagah sin(θ) use kar lena!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-4",
+   "no": 4,
+   "q": "A boy throws a ball into air at 45° from the horizontal to land it on a roof of a building of height H. If the ball attains maximum height in 2 s and lands on the building in 3 s after launch, then value of H is ____ m. (g = 10 m/s²)",
+   "o": [
+    "20",
+    "25",
+    "10",
+    "15 — 83 QUESTIONS"
+   ],
+   "a": 4,
+   "s": "Step 1: Time to reach max height tₘ = u_{y}/g = 2 s ⇒ u_{y}\n= 2 × 10 = 20 m/s.\nStep 2: Vertical position at t = 3 s:\nH = u_{y} t −$\\frac{1}{2}$g t² = 20(3) −$\\frac{1}{2}$(10)(3)² = 60 − 45 = 15\nm.\nKahan Galti Ho Sakti Hai: Max height Hₘₐₓ = 20 m (Option A) nikal kar ruk jaana! Ball 2 s par max height par hai aur 3 s par roof par giri hai, isliye t = 3 s par height nikalni hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-5",
+   "no": 5,
+   "q": "A projectile is thrown upward at an angle 60° with the horizontal. The speed of the projectile is 20 m/s when its direction of motion is 45° with the horizontal. The initial speed of the projectile is ____ m/s.",
+   "o": [
+    "20√3",
+    "20√2",
+    "40",
+    "40√2"
+   ],
+   "a": 2,
+   "s": "Step 1 (NCERT Horizontal Component Conservation):\nHorizontal velocity uₓ remains constant throughout\nprojectile motion.\nStep 2: u cos 60° = v cos 45° ⇒ u($\\frac{1}{2}$) = 20($\\frac{1}{√2}$) ⇒ u\n=$\\frac{40}{√2}$= 20√2m/s.\nKahan Galti Ho Sakti Hai: sin components equate mat kar dena—sirf horizontal (cos) component constant rehta hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-6",
+   "no": 6,
+   "q": "A river of width 200 m is flowing from west to east with a speed of 18 km/h. A boat, moving with speed of 36 km/h in still water, is made to travel one-round trip (bank to bank of the river). Minimum time taken by the boat for this journey and also the displacement along the river bank are _____ and _____ respectively.",
+   "o": [
+    "20 s and 100 m",
+    "40 s and 100 m",
+    "40 s and 200 m",
+    "40 s and 0 m"
+   ],
+   "a": 3,
+   "s": "Step 1: Convert speeds to m/s: vᵣ = 18 ×$\\frac{5}{18}$= 5 m/s,\nv_{b} = 36 ×$\\frac{5}{r1m8i}$= 10 m/s.\nStep 2: Fo nimum crossing time, boat steers\nperpendicular to flow: t_{one-way} =$\\frac{200}{=120×}$= 20 s. For\none-round trip (both ways): tₜₒₜₐₗ 20 = 40 s.\nStep 3: Drift along river bank = vᵣ × tₜₒₜₐₗ = 5 × 40 =\n200 m.\nKahan Galti Ho Sakti Hai: One-round trip ko one- way samajh kar 20 s aur 100 m (Option A) tick kar dena!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Evening Shift",
+   "note": "JEE Main 2026 (Online) 21st January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-7",
+   "no": 7,
+   "q": "Two balls with same mass and initial velocity, are projected at different angles in such a way that maximum height reached by first ball is 8 times higher than that of the second ball. T₁ and T₂ are the total flying times of first and second ball, respectively, then the ratio of T₁ and T₂ is",
+   "o": [
+    "2 : 1",
+    "√2: 1",
+    "2√2: 1",
+    "4 : 1"
+   ],
+   "a": 3,
+   "s": "²\nStep 1: H =$\\frac{u_{y}}{2g}$and T =$\\frac{2 u_{y}}{g}$⇒ H ∝ T².\nStep 2:$\\frac{T_{1}}{T_{2}}$=√$\\frac{H_{1}}{H_{2}}$=√8= 2√2: 1.\nKahan Galti Ho Sakti Hai: H = (1/8) g T² yaad ho toh 2 second me T₁/T₂ = √8 = 2√2 aata hai!\nSamajh Lo / Short Trick: H = gT²/8 universal\nrelation hai (independent of angle & speed), isliye\nT₁/T₂ = √(H₁/H₂)! Limitation: Sirf ground-to-ground\nprojectiles ke liye.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-8",
+   "no": 8,
+   "q": "A helicopter flying horizontally with a speed of 360 km/h at an altitude of 2 km, drops an object at an instant. The object hits the ground at a point O, 20 s after it is dropped. Displacement of 'O' from the position of helicopter where the object was released is : (use acceleration due to gravity g = 10 m/s² and neglect air resistance)",
+   "o": [
+    "7.2 km",
+    "2√5km",
+    "2√2km",
+    "4 km"
+   ],
+   "a": 3,
+   "s": "Step 1: Horizontal speed uₓ = 360 ×$\\frac{5}{01080}$= 100 m/s.\nHorizontal distance x = 100 × 20 = 2 m = 2 km.\nStep 2: Vertical drop y = 2 km.\nNet displacement = √(x² + y²) = √(2² + 2²) = 2√2 km.\nKahan Galti Ho Sakti Hai: Sirf horizontal range (2 km) nikal kar vertical height 2 km ke saath vector addition (√(x²+y²)) bhool jaana!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 7th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-10",
+   "no": 10,
+   "q": "A particle is projected with velocity u so that its horizontal range is three times the maximum height attained by it. The horizontal range of the projectile is given as$\\frac{n u^{2}}{ti2o5n gdu}$ , where value of n is: (Given, 'g' is the accelera e to gravity.)",
+   "o": [
+    "6",
+    "12",
+    "18",
+    "24"
+   ],
+   "a": 4,
+   "s": "Step 1: Standard identity: R tan θ = 4 H. Given R = 3 H\n⇒ tan θ =$\\frac{4}{3}$.\nStep 2: From 3-4-5 triangle: sin θ =$\\frac{4}{5}$, cos θ =$\\frac{3}{5}$.\nStep 3: R =$\\frac{2 u^{2} sinθ cosθ}{g}$=$\\frac{2 u^{2} (4/5)(3/5)}{g}$=\n$\\frac{24 u^{2}}{25 g}$⇒ n = 24.\nKahan Galti Ho Sakti Hai: R tanθ = 4H identity yaad ho toh θ turant 53° (3-4-5 triangle) mil jaata hai!\nSamajh Lo / Short Trick: Hamesha yaad rakho R tan\nθ = 4 H! Isse R = kH wale har question me seedha\ntan θ = 4/k milta hai. Limitation: Sirf ground-to-\nground level projectile ke liye valid.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-11",
+   "no": 11,
+   "q": "The angle of projection of a particle is measured from the vertical axis as φ and the maximum height reached by the particle is hₘ. Here hₘ as function of φ can be presented as",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Step 1: Angle with vertical is φ, so angle with\nhorizontal is (90° − φ).\nStep 2: hₘ =$\\frac{u^{2} sin^{2}(90° − φ)}{= 0°, h 2isgmaximu}$=$\\frac{u^{2} cos^{2}φ}{; at φ2g= 90}$ .\nStep 3: At φ ₘ m °, hₘ = 0\nwith dhₘ/dφ = 0 at both ends (concave-down then\nconcave-up S-curve in Option D).\nKahan Galti Ho Sakti Hai: φ vertical se diya hai, horizontal se nahi! Isliye sin²φ (Option A/C) galat aur cos²φ (Option D) sahi hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/1e7ff0727a9ea842b392"
+    ],
+    [
+     "medzenith-pyq/49406738a48134f0e61b"
+    ],
+    [
+     "medzenith-pyq/417eb788293eba56d12a"
+    ],
+    [
+     "medzenith-pyq/6925c45741dfa46a4f32"
+    ]
+   ]
+  },
+  {
+   "id": "mz-motion_plane-12",
+   "no": 12,
+   "q": "A river is flowing from west to east direction with speed of 9 km h⁻¹. If a boat capable of moving at a maximum speed of 27 km h⁻¹ in still water, crosses the river in half a minute, while moving with maximum speed at an angle of 150° to direction of river flow, then the width of the river is :",
+   "o": [
+    "112.5 m",
+    "75 m",
+    "300 m",
+    "112.5 ×√3m"
+   ],
+   "a": 1,
+   "s": "Step 1: v_{b} = 27 km/h = 27 ×$\\frac{5}{18}$= 7.5 m/s. Time t = 30\ns.\nStep 2: Component perpendicular to river flow = v_{b}\nsin(150°) = 7.5 ×$\\frac{1}{ri2v}$= 3.75 m/s.\nStep 3: Width of er = 3.75 × 30 = 112.5 m.\nKahan Galti Ho Sakti Hai: cos(150°) le lena ya river speed 9 km/h ko width calculation me ghusa dena! Width sirf perpendicular component (v_{b} sin θ) par depend karti hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-13",
+   "no": 13,
+   "q": "Two projectiles are fired with same initial speed from same point on ground at angles of (45° − α) and (45° + α), respectively, with the horizontal direction. The ratio of their maximum heights attained is :",
+   "o": [
+    "$\\frac{1 + sin α}{11+−ssiinn2αα}$",
+    "1 − sin 2α",
+    "$\\frac{1 − tan α}{11 −+ stainn2αα}$",
+    "1 + sin 2α"
+   ],
+   "a": 4,
+   "s": "Step 1:$\\frac{H_{1}}{2Hα^{2}}$=$\\frac{sin^{2}(45° − α)}{sin^{2}(45° + α)}$=$\\frac{1 − cos(90° − 2α)}{1 − cos(90° + 2α)}$=\n$\\frac{1 − sin}{1 + sin 2α}$ .\nKahan Galti Ho Sakti Hai: 2 sin²θ = 1 − cos 2θ lagane par turant (1 − sin 2α)/(1 + sin 2α) aata hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-14",
+   "no": 14,
+   "q": "The position vector of a moving body at any instant of time is given as r = (5t² î − 5t ĵ) m. The magnitude and direction of velocity at t = 2s is,",
+   "o": [
+    "5√17m/s, making an angle of tan⁻¹ 4 with −ve Y axis",
+    "5√15m/s, making an angle of tan⁻¹ 4 with +ve X axis",
+    "5√17m/s, making an angle of tan⁻¹ 4 with +ve X axis",
+    "5√15m/s, making an angle of tan⁻¹ 4 with −ve Y axis"
+   ],
+   "a": 1,
+   "s": "Step 1: v =$\\frac{dr}{dt}$= 10t î − 5 ĵ. At t = 2 s: v = 20 î − 5 ĵ.\nStep 2: |v| = √(20² + (−5)²) = √425 = 5√17 m/s.\nStep 3: Angle with −ve Y-axis: tan θ =$\\frac{|v_{x}|}{|v_{y}|}$=$\\frac{20}{5}$= 4\n⇒ tan⁻¹(4) with −ve Y axis.\nKahan Galti Ho Sakti Hai: Angle with +ve X axis tan⁻¹(1/4) hota hai, jabki angle with −ve Y axis tan⁻¹(4) hota hai—Option (C) trap hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-15",
+   "no": 15,
+   "q": "A ball having kinetic energy KE, is projected at an angle of 60° from the horizontal. What will be the kinetic energy of ball at the highest point of its flight?",
+   "o": [
+    "$\\frac{(KE)}{(K2E)}$",
+    "8",
+    "$\\frac{(KE)}{(K4E)}$",
+    "16"
+   ],
+   "a": 3,
+   "s": "Step 1: At highest point, v = u cos 60° =$\\frac{u}{2}$.\nStep 2: KEₜₒₚ = KE cos² 60° =$\\frac{KE}{4}$.\nKahan Galti Ho Sakti Hai: cos 60° = 1/2 ka square karna mat bhoolna.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-16",
+   "no": 16,
+   "q": "A ball of mass 100 g is projected with velocity 20 m/s at 60° with horizontal. The decrease in kinetic energy of the ball during the motion from point of projection to highest point is",
+   "o": [
+    "20 J",
+    "5 J",
+    "15 J",
+    "zero"
+   ],
+   "a": 3,
+   "s": "Step 1: Initial KE =$\\frac{1}{2}$(0.1)(20)² = 20 J.\nStep 2: At highest point, KEₜₒₚ = 20 cos² 60° = 5 J.\nDecrease in KE = 20 − 5 = 15 J.\nKahan Galti Ho Sakti Hai: KE at top (5 J, Option B) tick kar dena—question me 'decrease in KE' poocha hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-17",
+   "no": 17,
+   "q": "The angle of projection for a projectile to have same horizontal range and maximum height is :",
+   "o": [
+    "tan⁻¹($\\frac{1}{2}$)",
+    "tan⁻¹(2)",
+    "tan⁻¹($\\frac{1}{4}$)",
+    "tan⁻¹(4)"
+   ],
+   "a": 4,
+   "s": "Step 1: R tan θ = 4 H. Given R = H ⇒ tan θ = 4 ⇒ θ =\ntan⁻¹(4).\nKahan Galti Ho Sakti Hai: tan⁻¹(1/4) aur tan⁻¹(4) me confuse mat hona.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-18",
+   "no": 18,
+   "q": "The co-ordinates of a particle moving in x-y plane are given by : x = 2 + 4t, y = 3t + 8t². The motion of the particle is :",
+   "o": [
+    "uniform motion along a straight line.",
+    "non-uniformly accelerated.",
+    "uniformly accelerated having motion along a straight line.",
+    "uniformly accelerated having motion along a parabolic path."
+   ],
+   "a": 4,
+   "s": "Step 1: aₓ = 0, a_{y} = 16 m/s² (constant acceleration).\nStep 2: vₓ = 4, v_{y} = 3 + 16t. Since initial velocity (4 î +\n3 ĵ) is NOT parallel to acceleration (16 ĵ), the path is\nparabolic.\nKahan Galti Ho Sakti Hai: Constant acceleration dekh kar straight line (Option C) tick mat kar dena— velocity aur acceleration parallel nahi hain!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-19",
+   "no": 19,
+   "q": "A particle moving in a circle of radius R with uniform speed takes time T to complete one revolution. If this particle is projected with the same speed at an angle θ to the horizontal, the maximum height attained by it is equal to 4R. The angle of projection θ is then given by :",
+   "o": [
+    "sin⁻¹[$\\frac{2 g T^{2}}{π^{2} R}$ ]$\\frac{1}{2}$",
+    "sin⁻¹[$\\frac{π^{2} R}{2 g T^{2}}$ ]$\\frac{1}{2}$ $\\frac{π R}{2 g T^{2}}$ $\\frac{1}{2}$",
+    "cos⁻¹[ ]",
+    "cos⁻¹[$\\frac{2 g T^{2}}{π^{2} R}$ ]$\\frac{1}{2}$"
+   ],
+   "a": 1,
+   "s": "Step 1: Speed v =$\\frac{2π R}{T}$ .\nStep 2: Max height H =$\\frac{v^{2} sin^{2}θ}{2g}$= 4R ⇒\n$\\frac{4π^{2} R^{2} sin^{2}θ}{2 g T^{2}}$= 4R.\nStep 3: sin²θ =$\\frac{2 g T^{2}}{π^{2} R}$⇒ θ = sin⁻¹[$\\frac{2 g T^{2}}{π^{2} R}$ ]^{1/2}.\nKahan Galti Ho Sakti Hai: 4R aur 2g ke factors carefully cancel karo.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2024 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-20",
+   "no": 20,
+   "q": "Projectiles A and B are thrown at angles of 45° and 60° with vertical respectively from top of a 400 m high tower. If their ranges and times of flight are same, the ratio of their speeds of projection v_{A} : v_{B} is : [Take g = 10 ms⁻²]",
+   "o": [
+    "1 : 2",
+    "√2: 1",
+    "1 :√2",
+    "1 :√3"
+   ],
+   "a": 1,
+   "acceptedCorrect": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "s": "Step 1: Note: Since angles are measured from the\nvertical, v_{Ax} = v_{A} sin 45°, v_{Bx} = v_{B} sin 60° and v_{Ay} = v_{A}\ncos 45°, v_{By} = v_{B} cos 60°.\nStep 2: Equal range R and equal time T require BOTH\nv_{Ax} = v_{Bx} (giving v_{A}/v_{B} = √3/√2) AND v_{Ay} = v_{By} (giving\nv_{A}/v_{B} = 1/√2), which is mathematically inconsistent for\na single launch.\nStep 3: Because of this data inconsistency in the\noriginal paper, this question was marked\nBonus/Dropped by NTA.\nKahan Galti Ho Sakti Hai: Agar sirf T_{A} = T_{B} equate karein (ignoring R), toh v_{A}/v_{B} = 1/√2 aata hai—isliye NTA ne isse drop kiya.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 30th January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-21",
+   "no": 21,
+   "q": "Position of an ant (S in metres) moving in Y-Z plane is given by S = 2t² ĵ + 5 k̂ (where t is in second). The magnitude and direction of velocity of the ant at t = 1 s will be :",
+   "o": [
+    "16 m/s in y-direction",
+    "4 m/s in x-direction",
+    "9 m/s in z-direction",
+    "4 m/s in y-direction"
+   ],
+   "a": 4,
+   "s": "Step 1: v =$\\frac{dS}{redctti}$= 4t ĵ + 0 k̂. At t = 1 s: v = 4 ĵ m/s (4\nm/s in y-di on).\nKahan Galti Ho Sakti Hai: Constant 5 k̂ ka derivative 0 hota hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 27th January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-22",
+   "no": 22,
+   "q": "A projectile is projected at 30° from horizontal with initial velocity 40 m s⁻¹. The velocity of the projectile at t = 2 s from the start will be : (Given g = 10 m/s² )",
+   "o": [
+    "20√3m s⁻¹",
+    "Zero",
+    "20 m s⁻¹",
+    "40√3m s⁻¹"
+   ],
+   "a": 1,
+   "s": "Step 1: uₓ = 40 cos 30° = 20√3 m/s, u_{y} = 40 sin 30° =\n20 m/s.\nStep 2: At t = 2 s: v_{y} = 20 − 10(2) = 0 (highest point).\nThus v = uₓ = 20√3 m/s.\nKahan Galti Ho Sakti Hai: Highest point par v = 0 (Option B) tick mat kar dena—horizontal velocity 20√3 m/s bachi rehti hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-23",
+   "no": 23,
+   "q": "Two projectiles are projected at 30° and 60° with the horizontal with the same speed. The ratio of the maximum height attained by the two projectiles respectively is:",
+   "o": [
+    "1 :√3",
+    "√3: 1",
+    "1 : 3",
+    "2 :√3"
+   ],
+   "a": 3,
+   "s": "Step 1:$\\frac{H_{1}}{H_{2}}$=$\\frac{sin^{2} 30°}{sin^{2} 60°}$=$\\frac{1/4}{3/4}$= 1 : 3.\nKahan Galti Ho Sakti Hai: Square karna mat bhoolna.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 10th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-24",
+   "no": 24,
+   "q": "The range of the projectile projected at an angle of 15° with horizontal is 50 m. If the projectile is projected with same velocity at an angle of 45° with horizontal, then its range will be",
+   "o": [
+    "50√2m",
+    "100 m",
+    "100√2m",
+    "50 m"
+   ],
+   "a": 2,
+   "s": "Step 1:$\\frac{R_{2}}{R_{1}}$=$\\frac{sin(90°)}{sin(30°)}$=$\\frac{1}{1/2}$= 2 ⇒ R₂ = 2 × 50 =\n100 m.\nKahan Galti Ho Sakti Hai: sin 2θ me 15° → 30° aur 45° → 90° hota hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-25",
+   "no": 25,
+   "q": "The trajectory of projectile, projected from the ground is given by y = x −$\\frac{x^{2}}{m20h}$. Where x and y are measured in meter. The maximu eight attained by the projectile will be.",
+   "o": [
+    "10 m",
+    "5 m",
+    "200 m",
+    "10√2m"
+   ],
+   "a": 2,
+   "s": "Step 1: Compare with y = x tanθ (1 −$\\frac{x}{R}$): tanθ = 1 (θ =\n45°) and R = 20 m.\nStep 2: H =$\\frac{R tanθ}{4}$=$\\frac{20 × 1}{4}$= 5 m.\nKahan Galti Ho Sakti Hai: dy/dx = 0 karke bhi x = 10 par y = 10 − 100/20 = 5 m mil jaata hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-26",
+   "no": 26,
+   "q": "Two projectiles A and B are thrown with initial velocities of 40 m/s and 60 m/s at angles 30° and 60° with the horizontal respectively. The ratio of their ranges respectively is (g = 10 m/s²)",
+   "o": [
+    "4 : 9",
+    "2 :√3",
+    "√3: 2",
+    "1 : 1"
+   ],
+   "a": 1,
+   "s": "Step 1: Since 30° + 60° = 90°, sin(2×30°) = sin(2×60°).\nThus$\\frac{R_{A}}{R_{B}}$=$\\frac{u_{A}}{u_{B}^{2}}$² =$\\frac{40^{2}}{60^{2}}$=$\\frac{4}{9}$.\nKahan Galti Ho Sakti Hai: Complementary angles par sin(2θ) same hota hai, sirf u² ka ratio lena hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-27",
+   "no": 27,
+   "q": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A : When a body is projected at an angle 45°, it's range is maximum.\nReason R : For maximum range, the value of sin 2θ should be equal to one.\nIn the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Both A and R are correct and R is the correct explanation of A",
+    "A is true but R is false",
+    "A is false but R is true",
+    "Both A and R are correct but R is NOT the correct explanation of A"
+   ],
+   "a": 1,
+   "s": "Step 1: R =$\\frac{u^{2} sin 2θ}{θ = 4g5°. B}$is maximum when sin 2θ = 1 ⇒\n2θ = 90° ⇒ oth A and R are true and R\nexplains A.\nKahan Galti Ho Sakti Hai: Direct NCERT statement.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-28",
+   "no": 28,
+   "q": "For a body projected at an angle with the horizontal from the ground, choose the correct statement.",
+   "o": [
+    "Gravitational potential energy is maximum at the highest point.",
+    "The vertical component of momentum is maximum at the highest point.",
+    "The horizontal component of velocity is zero at the highest point.",
+    "The Kinetic Energy (K.E.) is zero at the highest point of projectile motion."
+   ],
+   "a": 1,
+   "s": "Step 1: At highest point, height h is maximum so\ngravitational PE = mgh is maximum (Option A). Vertical\nvelocity is zero, while horizontal velocity u cosθ ≠ 0.\nKahan Galti Ho Sakti Hai: Highest point par KE zero nahi hoti.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2023 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-29",
+   "no": 29,
+   "q": "A child stands on the edge of the cliff 10 m above the ground and throws a stone horizontally with an initial speed of 5 ms⁻¹. Neglecting the air resistance, the speed with which the stone hits the ground will be ______ ms⁻¹ (given, g = 10 ms⁻²).",
+   "o": [
+    "20",
+    "25",
+    "30",
+    "15"
+   ],
+   "a": 4,
+   "s": "Step 1 (Energy Conservation): v = √(u² + 2gh) = √(5² +\n2 × 10 × 10) = √225 = 15 m/s.\nKahan Galti Ho Sakti Hai: Time nikalne ki zaroorat nahi—v = √(u² + 2gh) seedha lagaao!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2023 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-30",
+   "no": 30,
+   "q": "The initial speed of a projectile fired from ground is u. At the highest point during its motion, the speed of projectile is$\\frac{√3}{2}$u. The time of flight of the projectile is :",
+   "o": [
+    "$\\frac{u}{2gu}$",
+    "g",
+    "$\\frac{u}{√2g3}$",
+    "$\\frac{u}{g}$"
+   ],
+   "a": 1,
+   "s": "Step 1: u cosθ =$\\frac{√3}{in23}$u ⇒ θ = 30°.\nStep 2: T =$\\frac{2u s 0°}{g}$=$\\frac{u}{g}$.\nKahan Galti Ho Sakti Hai: cosθ = √3/2 se θ = 30° aata hai, 60° nahi!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2023 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-31",
+   "no": 31,
+   "q": "A stone is projected at angle 30° to the horizontal. The ratio of kinetic energy of the stone at point of projection to its kinetic energy at the highest point of flight will be -",
+   "o": [
+    "1 : 4",
+    "1 : 2",
+    "4 : 3",
+    "4 : 1"
+   ],
+   "a": 3,
+   "s": "Step 1:$\\frac{KE_{0}}{KE_{top}}$=$\\frac{1}{cos^{2} 30°}$=$\\frac{1}{3/4}$= 4 : 3.\nKahan Galti Ho Sakti Hai: Ratio KE₀ / KEₜₒₚ poocha hai (3:4 nahi, 4:3).",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-32",
+   "no": 32,
+   "q": "Two objects are projected with same velocity 'u' however at different angles α and β with the horizontal. If α + β = 90°, the ratio of horizontal range of the first object to the 2nd object will be :",
+   "o": [
+    "1 : 1",
+    "2 : 1",
+    "1 : 2",
+    "4 : 1"
+   ],
+   "a": 1,
+   "s": "Step 1: For complementary angles (α + β = 90°) and\nsame speed u, ranges are equal: R₁ : R₂ = 1 : 1.\nKahan Galti Ho Sakti Hai: Direct NCERT result.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-33",
+   "no": 33,
+   "q": "The maximum vertical height to which a man can throw a ball is 136 m. The maximum horizontal distance upto which he can throw the same ball is :",
+   "o": [
+    "136 m",
+    "272 m",
+    "68 m",
+    "192 m"
+   ],
+   "a": 2,
+   "s": "Step 1: Hₘₐₓ =$\\frac{u^{2}}{2g}$= 136 m; Rₘₐₓ =$\\frac{u^{2}}{g}$= 2 Hₘₐₓ = 2\n× 136 = 272 m.\nKahan Galti Ho Sakti Hai: Rₘₐₓ = 2 Hₘₐₓ hota hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-34",
+   "no": 34,
+   "q": "At time t = 0 a particle starts travelling from a height 7 ẑ cm in a plane keeping z coordinate constant. At any instant of time its position along the x̂ and ŷ directions are defined as 3t and 5t³ respectively. At t = 1 s acceleration of the particle will be",
+   "o": [
+    "−30 ŷ",
+    "30 ŷ",
+    "3 x̂ + 15 ŷ",
+    "3 x̂ + 15 ŷ + 7 ẑ"
+   ],
+   "a": 2,
+   "s": "Step 1: r = 3t x̂ + 5t³ ŷ + 7 ẑ ⇒ v = 3 x̂ + 15t² ŷ ⇒ a =\n30t ŷ.\nStep 2: At t = 1 s: a = 30 ŷ.\nKahan Galti Ho Sakti Hai: Double differentiate karna hai (velocity 15t² ko tick mat kar dena!).",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 28th July Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-35",
+   "no": 35,
+   "q": "An NCC parade is going at a uniform speed of 9 km/h under a mango tree on which a monkey is sitting at a height of 19.6 m. At any particular instant, the monkey drops a mango. A cadet will receive the mango whose distance from the tree at time of drop is: (Given g = 9.8 m/s² )",
+   "o": [
+    "5 m",
+    "10 m",
+    "19.8 m",
+    "24.5 m"
+   ],
+   "a": 1,
+   "s": "Step 1: Time for mango to fall: t =√$\\frac{2h}{g}$=\n√$\\frac{2 × 19.6}{9.8}$= 2 s.\nStep 2: Speed of parade = 9 ×$\\frac{5}{18}$= 2.5 m/s.\nDistance = 2.5 × 2 = 5 m.\nKahan Galti Ho Sakti Hai: 9 km/h ko m/s me convert karna (2.5 m/s) mat bhoolna.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th July Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-36",
+   "no": 36,
+   "q": "A body of mass 10 kg is projected at an angle of 45° with the horizontal. The trajectory of the body is observed to pass through a point (20, 10). If T is the time of flight, then its momentum vector, at time t = $\\frac{T}{[√Ta2k}$, is _____________ . e g = 10 m/s² ]",
+   "o": [
+    "100 î + (100√2− 200) ĵ",
+    "100√2î + (100 − 200√2)ĵ",
+    "100 î + (100 − 200√2)ĵ",
+    "100√2î + (100√2− 200) ĵ"
+   ],
+   "a": 4,
+   "s": "Step 1: y = x tan 45° (1 −$\\frac{x}{R}$) ⇒ 10 = 20(1 −$\\frac{20}{R}$) ⇒ R\n= 40 m.\nStep 2: R =$\\frac{u^{2}}{ug}$= 40 ⇒ u = 20 m/s. uₓ = u_{y} = 10√2\nm/s, T =$\\frac{2 _{y}}{g}$= 2√2 s.\nStep 3: At t =$\\frac{T}{√2}$= 2 s: v_{y} = 10√2 − 10(2) = 10√2 −\n20.\nMomentum p = m v = 100√2 î + (100√2 − 200) ĵ.\nKahan Galti Ho Sakti Hai: t = T/√2 = 2 s par v_{y} negative aata hai (10√2 − 20), order dhyan rakho.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-37",
+   "no": 37,
+   "q": "Two projectiles are thrown with same initial velocity making an angle of 45° and 30° with the horizontal respectively. The ratio of their respective ranges will be :",
+   "o": [
+    "1 :√2",
+    "√2: 1",
+    "2 :√3",
+    "√3: 2"
+   ],
+   "a": 3,
+   "s": "Step 1:$\\frac{R_{1}}{R_{2}}$=$\\frac{sin 90°}{sin 60°}$=$\\frac{1}{√3/2}$= 2 : √3.\nKahan Galti Ho Sakti Hai: sin 2θ lagana hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th July Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-38",
+   "no": 38,
+   "q": "Two projectiles thrown at 30° and 45° with the horizontal respectively, reach the maximum height in same time. The ratio of their initial velocities is :",
+   "o": [
+    "1 :√2",
+    "2 : 1",
+    "√2: 1",
+    "1 : 2"
+   ],
+   "a": 3,
+   "s": "Step 1: tₘₐₓ =$\\frac{u sinθ}{1/√2g}$is same ⇒ u₁ sin 30° = u₂ sin\n45° ⇒$\\frac{u_{1}}{u_{2}}$= = √2 : 1.\n1/2\nKahan Galti Ho Sakti Hai: Ratio u₁ : u₂ poocha hai (√2 : 1).",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th July Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-39",
+   "no": 39,
+   "q": "A ball is projected from the ground with a speed 15 ms⁻¹ at an angle θ with horizontal so that its range and maximum height are equal, then 'tan θ' will be equal to :",
+   "o": [
+    "$\\frac{1}{14}$",
+    "2",
+    "2",
+    "4"
+   ],
+   "a": 4,
+   "s": "Step 1: R tan θ = 4 H ⇒ tan θ = 4.\nKahan Galti Ho Sakti Hai: Speed 15 m/s redundant data hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-40",
+   "no": 40,
+   "q": "At t = 0, truck, starting from rest, moves in the positive x-direction at uniform acceleration of 5 ms⁻². At t = 20 s, a ball is released from the top of the truck. The ball strikes the ground in 1 s after the release. The velocity of the ball, when it strikes the ground, will be : (Given g = 10 ms⁻²)",
+   "o": [
+    "100 î − 10 ĵ",
+    "10 î − 100 ĵ",
+    "100 î",
+    "−10 ĵ"
+   ],
+   "a": 1,
+   "s": "Step 1: At t = 20 s, truck velocity vₓ = 0 + 5(20) = 100\nm/s. Once released, ball keeps vₓ = 100 m/s (zero\nhorizontal acceleration).\nStep 2: Vertical velocity after 1 s: v_{y} = 0 − 10(1) = −10\nm/s.\nThus v = 100 î − 10 ĵ.\nKahan Galti Ho Sakti Hai: Release ke baad truck ka acceleration 5 m/s² ball par nahi lagta!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-41",
+   "no": 41,
+   "q": "Two projectiles P₁ and P₂ thrown with speed in the ratio√n3. If:√2i,sattain the same height during their motio P₂ thrown at an angle of 60° with the horizontal, the angle of projection of P₁ with horizontal will be :",
+   "o": [
+    "15°",
+    "30°",
+    "45°",
+    "60°"
+   ],
+   "a": 3,
+   "s": "Step 1: Same H ⇒ u₁ sin θ₁ = u₂ sin 60° ⇒ √3 sin θ₁ =\n√2 ($\\frac{√3}{2}$) ⇒ sin θ₁ =$\\frac{1}{√2}$⇒ θ₁ = 45°.\nKahan Galti Ho Sakti Hai: Direct vertical velocity equality.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-42",
+   "no": 42,
+   "q": "A person can throw a ball upto a maximum range of 100 m. How high above the ground he can throw the same ball?",
+   "o": [
+    "25 m",
+    "50 m",
+    "100 m",
+    "200 m"
+   ],
+   "a": 2,
+   "s": "Step 1: Rₘₐₓ =$\\frac{u^{2}}{g}$= 100 m ⇒ Hₘₐₓ =$\\frac{u^{2}}{2g}$=$\\frac{100}{2}$=\n50 m.\nKahan Galti Ho Sakti Hai: At 45° height Rₘₐₓ/4 = 25 m hoti hai, par vertically up fekne par Hₘₐₓ = Rₘₐₓ/2 = 50 m hota hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th June Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-43",
+   "no": 43,
+   "q": "A projectile is launched at an angle 'α' with the horizontal with a velocity 20 ms⁻¹. After 10 s, its inclination with horizontal is 'β'. The value of tan β will be : (g = 10 ms⁻²).",
+   "o": [
+    "tan α + 5 sec α",
+    "tan α − 5 sec α",
+    "2 tan α − 5 sec α",
+    "2 tan α + 5 sec α"
+   ],
+   "a": 2,
+   "s": "Step 1: tan β =$\\frac{v_{y}}{v_{x}}$=$\\frac{u sin α − gt}{u cos α}$= tan α −$\\frac{10 × 10}{20 cos α}$\n= tan α − 5 sec α.\nKahan Galti Ho Sakti Hai: 100/20 = 5 aata hai, 2 nahi.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th June Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-44",
+   "no": 44,
+   "q": "A girl standing on road holds her umbrella at 45° with the vertical to keep the rain away. If she starts running without umbrella with a speed of 15√e2dkmh⁻¹, the rain drops hit her head vertically. The spe of rain drops with respect to the moving girl is :",
+   "o": [
+    "30 kmh⁻¹",
+    "$\\frac{25}{√320}$kmh⁻¹",
+    "kmh⁻¹ √2",
+    "25 kmh⁻¹"
+   ],
+   "a": 3,
+   "s": "Step 1: Rain falls at 45° to vertical, so horizontal\ncomponent of rain vᵣₓ = v_{girl} = 15√2 km/h (since\nrelative rain is vertical).\nStep 2: Vertical component v_{ry} = vᵣₓ cot 45° = 15√2\nkm/h = 30 km/h.\n√2\nKahan Galti Ho Sakti Hai: 15√2 = 30/√2 hota hai— options me 30/√2 format me diya hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th June Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-45",
+   "no": 45,
+   "q": "Given below are two statements. One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : Two identical balls A and B thrown with same velocity 'u' at two different angles with horizontal attained the same range R. If A and B reached the maximum height h₁ and h₂ respectively, then R = 4√h₁ h₂\nReason R : Product of said heights. h₁ h₂ = ($\\frac{u^{2} sin^{2}θ}{2g}$ ) · ($\\frac{u^{2} cos^{2}θ}{2g}$ )\nChoose the correct answer :",
+   "o": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is NOT the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "a": 1,
+   "s": "Step 1: For complementary angles θ and (90° − θ),\nh₁h₂ =$\\frac{u^{4} sin^{2}θ cos^{2}θ}{re true4ga^{2}nd R ex}$=$\\frac{R^{2}}{a1in6s}$⇒ R = 4√(h₁h₂). Both A\nand R a pl A.\nKahan Galti Ho Sakti Hai: Direct derivation.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th June Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-46",
+   "no": 46,
+   "q": "A projectile is projected with velocity of 25 m/s at an angle θ with the horizontal. After t seconds its inclination with horizontal becomes zero. If R represents horizontal range of the projectile, the value of θ will be : [use g = 10 m/s²]",
+   "o": [
+    "$\\frac{1}{12}$sin⁻¹($\\frac{5t^{2}}{44RR}$)",
+    "sin⁻¹( ) 2 5t²",
+    "tan⁻¹($\\frac{4t^{2}}{5RR}$)",
+    "cot⁻¹( ) 20t²"
+   ],
+   "a": 4,
+   "s": "Step 1: Inclination zero at t means time to max height\nis t ⇒ T = 2t.\nStep 2: H =$\\frac{1}{2}$g t² = 5t². Using R tan θ = 4H = 20t² ⇒\ncot θ =$\\frac{R}{20t^{2}}$⇒ θ = cot⁻¹($\\frac{R}{20t^{2}}$).\nKahan Galti Ho Sakti Hai: R tan θ = 4 H aur H = 5t² use karne par 10 second me Option (D) milta hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 24th June Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-47",
+   "no": 47,
+   "q": "The ranges and heights for two projectiles projected with the same initial velocity at angles 42° and 48° with the horizontal are R₁, R₂ and H₁, H₂ respectively. Choose the correct option :",
+   "o": [
+    "R₁ > R₂ and H₁ = H₂",
+    "R₁ = R₂ and H₁ < H₂",
+    "R₁ < R₂ and H₁ < H₂",
+    "R₁ = R₂ and H₁ = H₂"
+   ],
+   "a": 2,
+   "s": "Step 1: 42° + 48° = 90° ⇒ R₁ = R₂. Since sin 48° > sin\n42°, H₁ < H₂.\nKahan Galti Ho Sakti Hai: Complementary angles par range equal, height bada angle wale ki zyada.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "note": "JEE Main 2021 (Online) 1st September Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-48",
+   "no": 48,
+   "q": "A helicopter is flying horizontally with a speed 'v' at an altitude 'h' has to drop a food packet for a man on the ground. What is the distance of helicopter from the man when the food packet is dropped?",
+   "o": [
+    "√$\\frac{2ghv^{2} + 1}{h^{2}}$",
+    "√2ghv + h² ²",
+    "√$\\frac{2v^{2}h}{g}$+ h²",
+    "√$\\frac{2gh}{v^{2}}$+ h²"
+   ],
+   "a": 3,
+   "s": "Step 1: Horizontal distance x = v t = v√$\\frac{2h}{g}$.\nStep 2: Direct distance =√x + h² ² =√$\\frac{2 v^{2} h}{g}$+ h² .\nKahan Galti Ho Sakti Hai: Sirf x mat nikalna—√(x² + h²) poocha hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-49",
+   "no": 49,
+   "q": "A player kicks a football with an initial speed of 25 ms⁻¹ at an angle of 45° from the ground. What are the maximum height and the time taken by the football to reach at the highest point during motion ? (Take g = 10 ms⁻²)",
+   "o": [
+    "hₘₐₓ = 10 m, T = 2.5 s",
+    "hₘₐₓ = 15.625 m, T = 3.54 s",
+    "hₘₐₓ = 15.625 m, T = 1.77 s",
+    "hₘₐₓ = 3.54 m, T = 0.125 s"
+   ],
+   "a": 3,
+   "s": "Step 1: h =$\\frac{25^{2} sin^{2} 45°}{2 × 10}$=$\\frac{625}{4205}$= 15.625 m.\n^{max}\nStep 2: Time to highest point t =$\\frac{sin 45°}{10}$=$\\frac{2.5}{1.414}$\n≈ 1.77 s.\nKahan Galti Ho Sakti Hai: Total time of flight (3.54 s, Option B) nahi, highest point tak ka time (1.77 s) poocha hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th August Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-50",
+   "no": 50,
+   "q": "A bomb is dropped by fighter plane flying horizontally. To an observer sitting in the plane, the trajectory of the bomb is a :",
+   "o": [
+    "hyperbola",
+    "parabola in the direction of motion of plane",
+    "straight line vertically down the plane",
+    "parabola in a direction opposite to the motion of plane"
+   ],
+   "a": 3,
+   "s": "Step 1: Relative horizontal velocity of bomb w.r.t. plane\nis zero, so to the pilot it appears to fall vertically down\nin a straight line.\nKahan Galti Ho Sakti Hai: Ground observer ke liye parabola hota hai, plane ke observer ke liye straight line vertically down!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th August Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-51",
+   "no": 51,
+   "q": "A butterfly is flying with a velocity 4√2atm/s in North- East direction. Wind is slowly blowing 1 m/s from North to South. The resultant displacement of the butterfly in 3 seconds is :",
+   "o": [
+    "12√2m",
+    "20 m",
+    "3 m",
+    "15 m"
+   ],
+   "a": 4,
+   "s": "Step 1: v_{butterfly} = 4 î + 4 ĵ; v_{wind} = −1 ĵ ⇒ vₙₑₜ = 4 î + 3\nĵ.\nStep 2: |vₙₑₜ| = √(4² + 3²) = 5 m/s. Displacement in 3 s\n= 5 × 3 = 15 m.\nKahan Galti Ho Sakti Hai: 4√2 North-East ka matlab 4 î + 4 ĵ hota hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 20th July Morning Shift"
+  },
+  {
+   "id": "mz-motion_plane-52",
+   "no": 52,
+   "q": "A mosquito is moving with a velocity v = 0.5t² î + 3t ĵ + 9 k̂ m/s and accelerating in uniform conditions. What will be the direction of mosquito after 2 s?",
+   "o": [
+    "tan⁻¹($\\frac{√85}{5 6}$) from y-axis",
+    "tan⁻¹( ) from y-axis 2",
+    "tan⁻¹($\\frac{2}{53}$) from x-axis",
+    "tan⁻¹( ) from x-axis 2"
+   ],
+   "a": 1,
+   "s": "Step 1: At t = 2 s: v = 0.5(4) î + 3(2) ĵ + 9 k̂ = 2 î + 6 ĵ +\n9 k̂.\nStep 2: |v| = √(4 + 36 + 81) = √121 = 11. Component ⊥\nto y-axis = √(2² + 9²) = √85.\nAngle with y-axis: tan θ =$\\frac{√85}{6}$.\nKahan Galti Ho Sakti Hai: 3D vector ka y-axis se angle cos⁻¹(6/11) = tan⁻¹(√(2²+9²)/6) hota hai, sirf x-y component mat lena!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 16th March Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-53",
+   "no": 53,
+   "q": "The trajectory of a projectile in a vertical plane is y = αx − βx², where α and β are constants and x & y are respectively the horizontal and vertical distances of the projectile from the point of projection. The angle of projection θ and the maximum height attained H are respectively given by :",
+   "o": [
+    "tan⁻¹ α,$\\frac{α^{2}}{4β_{2}}$",
+    "tan⁻¹ α,$\\frac{4α}{β _{2}}$",
+    "tan⁻¹($\\frac{β}{α}$),$\\frac{α}{_{2} β}$",
+    "tan⁻¹ β,$\\frac{α}{2β}$"
+   ],
+   "a": 1,
+   "s": "Step 1: tan θ = α ⇒ θ = tan⁻¹ α. Range R = α/β.\nStep 2: H =$\\frac{R tan θ}{4}$=$\\frac{α^{2}}{4β}$.\nKahan Galti Ho Sakti Hai: dy/dx = 0 par x = α/(2β) rakhne par bhi H = α²/(4β) milta hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th February Evening Shift"
+  },
+  {
+   "id": "mz-motion_plane-54",
+   "no": 54,
+   "q": "When a car is at rest, its driver sees rain drops falling on it vertically. When driving the car with speed v, he sees that rain drops are coming at an angle 60° from the horizontal. On further increasing the speed of the car to (1 + β)v, this angle changes to 45°. The value of β is close to :",
+   "o": [
+    "0.50",
+    "0.73",
+    "0.37",
+    "0.41"
+   ],
+   "a": 2,
+   "s": "Step 1: tan 60° =$\\frac{v_{r}}{v}$⇒ vᵣ = √3 v.\nStep 2: tan 45° =$\\frac{v_{r}}{(1 + β)v}$= 1 ⇒ 1 + β = √3 ≈ 1.732 ⇒\nβ ≈ 0.73.\nKahan Galti Ho Sakti Hai: Angle horizontal se diya hai, vertical se nahi! Isliye tan 60° = vᵣ/v hoga.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 6th September Evening Slot"
+  },
+  {
+   "id": "mz-motion_plane-55",
+   "no": 55,
+   "q": "A balloon is moving up in air vertically above a point A on the ground. When it is at a height h₁, a girl standing at a distance d (point B) from A (see figure) sees it at an angle 45° with respect to the vertical. When the balloon climbs up a further height h₂, it is seen at an angle 60° with respect to the vertical if the girl moves further by a distance 2.464 d (point C). Then the height h₂ is (given tan 30° = 0.5774)",
+   "o": [
+    "0.464d",
+    "d",
+    "0.732d",
+    "1.464d"
+   ],
+   "a": 2,
+   "s": "Step 1: In ΔPAB, tan 45° = d/h₁ ⇒ h₁ = d.\nStep 2: Total distance AC = d + 2.464d = 3.464d =\n2√3 d.\nIn ΔQAC, tan 30° = (h₁ + h₂) / AC ⇒ h₁ + h₂ = (3.464d)\n× (1/√3) = 2d.\nStep 3: h₂ = 2d − d = d.\nKahan Galti Ho Sakti Hai: 3.464 = 2√3 recognize karne se calculation turant 2d ho jaati hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "img": "medzenith-pyq/2ce84538a084d801eacc"
+  },
+  {
+   "id": "mz-motion_plane-56",
+   "no": 56,
+   "q": "Starting from the origin at time t = 0, with initial velocity 5 ĵ ms⁻¹, a particle moves in the x-y plane with a constant acceleration of (10 î + 4 ĵ) ms⁻². At time t, its coordinates are (20 m, y₀ m). The values of t and y₀ are, respectively:",
+   "o": [
+    "5s and 25 m",
+    "2s and 18 m",
+    "2s and 24 m",
+    "4s and 52 m"
+   ],
+   "a": 2,
+   "s": "Step 1: Along x-axis (uₓ = 0, aₓ = 10): x =$\\frac{1}{2}$aₓ t² ⇒ 20\n= 5t² ⇒ t = 2 s.\nStep 2: Along y-axis (u_{y} = 5, a_{y} = 4): y₀ = 5(2) +$\\frac{1}{2}$(4)\n(2)² = 10 + 8 = 18 m.\nKahan Galti Ho Sakti Hai: Initial velocity 5 ĵ ko x- direction me mat le lena!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 4th September Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-57",
+   "no": 57,
+   "q": "A particle starts from the origin at t = 0 with an initial velocity of 3.0 î m/s and moves in the x-y plane with a constant acceleration (6 î + 4 ĵ) m/s². The x- coordinate of the particle at the instant when its y- coordinate is 32 m is D meters. The value of D is :-",
+   "o": [
+    "40",
+    "32",
+    "50",
+    "60"
+   ],
+   "a": 4,
+   "s": "Step 1: Along y-axis (u_{y} = 0, a_{y} = 4): y =$\\frac{1}{2}$(4)t² = 32\n⇒ t² = 16 ⇒ t = 4 s.\nStep 2: Along x-axis (uₓ = 3, aₓ = 6): D = 3(4) +$\\frac{1}{2}$(6)\n(16) = 12 + 48 = 60 m.\nKahan Galti Ho Sakti Hai: uₓ = 3 m/s ko 0 mat maan lena.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-motion_plane-58",
+   "no": 58,
+   "q": "A particle moves such that its position vector r(t) = cos ωt î + sin ωt ĵ where ω is a constant and t is time. Then which o $\\frac{f t}{v(}$ he following statem$\\frac{e}{a(}$nts is true for the velocity t) and acceleration t) of the particle :",
+   "o": [
+    "$\\frac{v}{v}$and$\\frac{a}{a}$both are perpendicular to r",
+    "and both are parallel to$\\frac{r}{a}$",
+    "v is perpendicular to r and is directed towards the$\\frac{o}{vo}$rigin",
+    "is perpendicular to r and a is directed away from the rigin"
+   ],
+   "a": 3,
+   "s": "Step 1: v = −ω sin ωt î + ω cos ωt ĵ ⇒ v · r = 0 (v ⊥ r).\nStep 2: a = −ω² r (directed towards the origin).\nKahan Galti Ho Sakti Hai: Uniform circular motion ka standard equation hai: v tangential, a centripetal (towards origin).",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 8th January Evening Slot"
+  },
+  {
+   "id": "mz-motion_plane-59",
+   "no": 59,
+   "q": "Two particles are projected from the same point with the same speed u such that they have the same range R, but different maximum heights, h₁ and h₂. Which of the following is correct ?",
+   "o": [
+    "R² = h₁ h₂",
+    "R² = 16 h₁ h₂",
+    "R² = 4 h₁ h₂",
+    "R² = 2 h₁ h₂"
+   ],
+   "a": 2,
+   "s": "Step 1: Same as Q45: R = 4√(h₁ h₂) ⇒ R² = 16 h₁ h₂.\nKahan Galti Ho Sakti Hai: 4 ka square 16 hota hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-motion_plane-60",
+   "no": 60,
+   "q": "A shell is fired from a fixed artillery gun with an initial speed u such that it hits the target on the ground at a distance R from it. If t₁ and t₂ are the values of the time taken by it to hit the target in two possible ways, the product t₁ t₂ is -",
+   "o": [
+    "$\\frac{2R}{Rg}$",
+    "g",
+    "$\\frac{R}{2Rg}$",
+    "4g"
+   ],
+   "a": 1,
+   "s": "Step 1: R =$\\frac{1}{2}$g t₁ t₂ ⇒ t₁ t₂ =$\\frac{2R}{g}$.\nKahan Galti Ho Sakti Hai: Factor 2 numerator me aata hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-61",
+   "no": 61,
+   "q": "The trajectory of a projectile near the surface of the earth is given as y = 2x − 9x². If it were launched at an angle θ₀ with speed v₀ then (g = 10 ms⁻²) :",
+   "o": [
+    "θ₀ = cos⁻¹($\\frac{1}{√25}$) and v₀ =$\\frac{5}{33}$ms⁻¹",
+    "θ = cos⁻¹( ) and v = ms⁻¹ ⁰ √5 ⁰ 5",
+    "θ₀ = sin⁻¹($\\frac{2}{√15}$) and v₀ =$\\frac{3}{55}$ms⁻¹",
+    "θ = sin⁻¹( ) and v = ms⁻¹ ⁰ √5 ⁰ 3"
+   ],
+   "a": 1,
+   "s": "$\\frac{g x^{2}}{2 v_{0}^{2} cos^{2}θ_{0}}$\nStep 1: Compare with y = x tan θ − :\n⁰\ntan θ₀ = 2 ⇒ cos θ₀ =$\\frac{1}{√5}$.\nStep 2:$\\frac{10}{2 v_{0}^{2} (1/5)}$= 9 ⇒$\\frac{25}{v_{0}^{2}}$= 9 ⇒ v =$\\frac{5}{3}$m/s.\n⁰\nKahan Galti Ho Sakti Hai: tan θ₀ = 2 se sin θ₀ = 2/ √5 aur cos θ₀ = 1/√5 aata hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-62",
+   "no": 62,
+   "q": "A plane is inclined at an angle α = 30° with respect to the horizontal. A particle is projected with a speed u = 2 ms⁻¹, from the base of the plane, making an angle θ = 15° with respect to the plane as shown in the figure. The distance from the base, at which the particle hits the plane is close to : (Take g = 10 ms⁻²)",
+   "o": [
+    "14 cm",
+    "18 cm",
+    "20 cm",
+    "26 cm"
+   ],
+   "a": 3,
+   "s": "Step 1 (Inclined Plane Projectile): R =\n$\\frac{2 u^{2} sinθ cos(θ + α)}{g cos^{2}α}$ .\n$\\frac{2 (4) sin 15° cos 45°}{88 × 01.070c7o1s^{2} 30°}$\nStep 2: = =\n$\\frac{8 × 0.25}{10 × 0.75}$≈ 0.195 m ≈ 20 cm.\nKahan Galti Ho Sakti Hai: cos(θ + α) formula me α = 30°, θ = 15° put karna hai, sin(2θ) nahi!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "img": "medzenith-pyq/8de76fa405e30aaee831"
+  },
+  {
+   "id": "mz-motion_plane-63",
+   "no": 63,
+   "q": "The stream of a river is flowing with a speed of 2 km/h. A swimmer can swim at a speed of 4 km/h. What should be the direction of the swimmer with respect to the flow of the river to cross the river straight ?",
+   "o": [
+    "150°",
+    "120°",
+    "60°",
+    "90°"
+   ],
+   "a": 2,
+   "s": "Step 1: To cross straight (zero drift): vₛ sin θ = vᵣ\n(where θ is angle with normal upstream) ⇒ sin θ =$\\frac{2}{4}$\n=$\\frac{1}{e2p}$⇒ θ = 30°.\nSt 2: Angle with flow of river = 90° + 30° = 120°.\nKahan Galti Ho Sakti Hai: 30° ya 60° tick mat kar dena—angle 'with respect to flow' 90° + 30° = 120° poocha hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-64",
+   "no": 64,
+   "q": "Ship A is sailing towards north-east with velocity v = 30 î + 50 ĵ km/hr where î points east and ĵ, north. Ship B is at a distance of 80 km east and 150 km north of Ship A and is sailing towards west at 10 km/hr. A will be at minimum distance from B in :",
+   "o": [
+    "2.2 hrs",
+    "4.2 hrs",
+    "2.6 hrs",
+    "3.2 hrs"
+   ],
+   "a": 3,
+   "s": "Step 1: r_{AB} = −80 î − 150 ĵ; v_{AB} = v_{A} − v_{B} = (30 î + 50 ĵ)\n− (−10 î) = 40 î + 50 ĵ.\nStep 2 (Closest Approach): t = −$\\frac{r_{AB} · v_{AB}}{|v_{AB}|^{2}}$=\n$\\frac{80(40) + 150(50)}{40^{2} + 50^{2}}$ $\\frac{3200 + 7500}{4100}$ $\\frac{107}{41}$\n= = ≈ 2.61 hrs.\nKahan Galti Ho Sakti Hai: Ship B west ki taraf jaa rahi hai (−10 î), isliye v_{A} − v_{B} me 30 − (−10) = 40 î hoga!\nSamajh Lo / Short Trick: Closest approach time ka\nvector formula tₘᵢₙ = −(rᵣₑₗ · vᵣₑₗ) / |vᵣₑₗ|² bina\ngeometry banaye seedha answer deta hai!\nLimitation: Constant velocities ke liye valid.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-65",
+   "no": 65,
+   "q": "A person standing on an open ground hears the sound of a jet aeroplane, coming from north at an angle 60° with ground level. But he finds the aeroplane right vertically above his position. If v is the speed of sound, speed of the plane is :",
+   "o": [
+    "$\\frac{√3}{22v}$v",
+    "√3",
+    "v",
+    "$\\frac{v}{2}$"
+   ],
+   "a": 4,
+   "s": "Step 1: While sound travels distance vt along the 60°\nline from the earlier position, the plane travels\nhorizontally by vₚ t = (vt) cos 60°.\nStep 2: vₚ = v cos 60° =$\\frac{v}{2}$.\nKahan Galti Ho Sakti Hai: Angle 60° ground level se diya hai, isliye horizontal distance = vt cos 60°.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-66",
+   "no": 66,
+   "q": "Two guns A and B can fire bullets at speeds 1 km/s and 2 km/s respectively. From a point on a horizontal ground, they are fired in all possible directions. The ratio of maximum areas covered by the bullets fired by the two guns, on the ground is -",
+   "o": [
+    "1 : 16",
+    "1 : 8",
+    "1 : 2",
+    "1 : 4"
+   ],
+   "a": 1,
+   "s": "Step 1: Maximum range Rₘₐₓ =$\\frac{u^{2}}{g}$. Area covered A =\nπ Rₘₐₓ² ∝ u⁴.\nStep 2:$\\frac{A_{1}}{A_{2}}$= ($\\frac{1}{2}$)⁴ = 1 : 16.\nKahan Galti Ho Sakti Hai: Area ∝ R² ∝ u⁴ hota hai (u² nahi)!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-67",
+   "no": 67,
+   "q": "The position co-ordinates of a particle moving in a 3-D coordinate system is given by x = a cos ωt y = a sin ωt and z = a ωt The speed of the particle is :",
+   "o": [
+    "√2aω",
+    "aω",
+    "√3aω",
+    "2aω"
+   ],
+   "a": 1,
+   "s": "Step 1: vₓ = −aω sin ωt, v_{y} = aω cos ωt, v_{z} = aω.\nStep 2: |v| = √(vₓ² + v_{y}² + v_{z}²) = √(a²ω² + a²ω²) = √2\naω.\nKahan Galti Ho Sakti Hai: z = aωt ka derivative aω include karna mat bhoolna.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-motion_plane-68",
+   "no": 68,
+   "q": "A particle is moving with a velocity v = K(y î + x ĵ), where K is a constant. The general equation for its path is :",
+   "o": [
+    "y = x² + constant",
+    "y² = x + constant",
+    "y² = x² + constant",
+    "xy = constant"
+   ],
+   "a": 3,
+   "s": "Step 1:$\\frac{dx}{dt}$= Ky,$\\frac{dy}{dt}$= Kx ⇒$\\frac{dy}{dx_{2}}$=$\\frac{x}{y_{2}}$.\nStep 2: Integrate y dy = x dx ⇒ y = x + constant.\nKahan Galti Ho Sakti Hai: Variables separate karke integrate karna hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-69",
+   "no": 69,
+   "q": "A man in a car at location Q on a straight highway is moving with speed v. He decides to reach a point P in a field at a distance d from the highway (point M) as shown in the figure. Speed of the car in the field is half to that on the highway. What should be the distance RM, so that the time taken to reach P is minimum ?",
+   "o": [
+    "d",
+    "$\\frac{d}{√d2}$",
+    "2",
+    "$\\frac{d}{√3}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Fermat's / Snell's Law Analog): sin θ =\n$\\frac{v_{field}}{v_{highway}}$=$\\frac{1}{2}$⇒ θ = 30° (where θ is angle of RP with\nPM).\nStep 2: tan 30° =$\\frac{RM}{d}$⇒ RM =$\\frac{d}{√3}$.\nKahan Galti Ho Sakti Hai: Calculus se dt/dx = 0 karne ke bajay Snell's law (sinθ/v = const) 5 second me answer deta hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "img": "medzenith-pyq/7f9c1a39387c4a4cc6cc"
+  },
+  {
+   "id": "mz-motion_plane-70",
+   "no": 70,
+   "q": "The initial speed of a bullet fired from a rifle is 630 m/s. The rifle is fired at the center of a target 700 m away at the same level as the target. How far above the center of the target the rifle must be aimed in order to hit the target ?",
+   "o": [
+    "1.0 m",
+    "4.2 m",
+    "6.1 m",
+    "9.8 m"
+   ],
+   "a": 3,
+   "s": "Step 1: Time of flight t ≈$\\frac{700}{6130}$=$\\frac{10}{91}$s.\nStep 2: Vertical drop h = g t² = (9.8)($\\frac{100}{81}$) ≈\n2 2\n6.05 m ≈ 6.1 m.\nKahan Galti Ho Sakti Hai: g = 9.8 m/s² use karne par exact 6.05 ≈ 6.1 m aata hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-71",
+   "no": 71,
+   "q": "The position of a projectile launched from the origin at t = 0 is given by r = (40 î + 50 ĵ) m at t = 2s. If the projectile was launched at an angle θ from the horizontal, then θ is (take g = 10 ms⁻²).",
+   "o": [
+    "tan⁻¹$\\frac{2}{33}$",
+    "tan⁻¹ 2",
+    "tan⁻¹$\\frac{7}{44}$",
+    "tan⁻¹ 5"
+   ],
+   "a": 3,
+   "s": "Step 1: uₓ(2) = 40 ⇒ uₓ = 20 m/s.\nStep 2: u_{y}(2) −$\\frac{1}{2}$(10)(4) = 50 ⇒ 2u_{y} = 70 ⇒ u_{y} = 35\nm/s.\nStep 3: tan θ =$\\frac{u_{y}}{u_{x}}$=$\\frac{35}{20}$=$\\frac{7}{4}$⇒ θ = tan⁻¹$\\frac{7}{4}$.\nKahan Galti Ho Sakti Hai: 50/40 = 5/4 mat le lena— y(2) me (1/2)gt² = 20 m add karna hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-72",
+   "no": 72,
+   "q": "The maximum range of a bullet fired from a toy pistol mounted on a car at rest is R₀ = 40 m. What will be the acute angle of inclination of the pistol for maximum range when the car is moving in the direction of firing with uniform velocity v = 20 m/s on a horizontal surface? (g = 10 m/s²)",
+   "o": [
+    "30°",
+    "60°",
+    "75°",
+    "45°"
+   ],
+   "a": 2,
+   "s": "Step 1: R₀ =$\\frac{u^{2}}{g}$= 40 ⇒ u = 20 m/s (equals car speed\nv = 20 m/s).\nStep 2: Range on moving car R(θ) = (v + u cosθ)\n$\\frac{2 u sinθ}{Stepg3: M}$ . Since v = u, R ∝ (1 + cosθ) sinθ.\naximize (1 + cosθ)sinθ: dR/dθ = 0 ⇒ cosθ +\ncos 2θ = 0 ⇒ 2cos²θ + cosθ − 1 = 0 ⇒ cosθ = 1/2 ⇒ θ\n= 60°.\nKahan Galti Ho Sakti Hai: Car chal rahi hai toh max range 45° par nahi milti—60° par milti hai jab v = u ho!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-73",
+   "no": 73,
+   "q": "A ball projected from ground at an angle of 45° just clears a wall in front. If point of projection is 4 m from the foot of wall and ball strikes the ground at a distance of 6 m on the other side of the wall, the height of the wall is :",
+   "o": [
+    "4.4 m",
+    "2.4 m",
+    "3.6 m",
+    "1.6 m"
+   ],
+   "a": 2,
+   "s": "Step 1: Range R = 4 + 6 = 10 m, θ = 45°, x = 4 m.\nStep 2: y = x tanθ (1 −$\\frac{x}{R}$) = 4(1)(1 −$\\frac{4}{10}$) = 4 × 0.6 =\n2.4 m.\nKahan Galti Ho Sakti Hai: y = x tanθ(1 − x/R) sabse fast equation hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  },
+  {
+   "id": "mz-motion_plane-74",
+   "no": 74,
+   "q": "A projectile is given an initial velocity of (î + 2 ĵ) m/s, where î is along the ground and ĵ is along the vertical. If g = 10 m/s², the equation of its trajectory is:",
+   "o": [
+    "y = x − 5x²",
+    "y = 2x − 5x²",
+    "4y = 2x − 5x²",
+    "4y = 2x − 25x²"
+   ],
+   "a": 2,
+   "s": "Step 1: x = t, y = 2t − 5t² ⇒ y = 2x − 5x².\nKahan Galti Ho Sakti Hai: x = 1·t directly put karo.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)"
+  },
+  {
+   "id": "mz-motion_plane-75",
+   "no": 75,
+   "q": "A boy can throw a stone up to a maximum height of 10 m. The maximum horizontal distance that the boy can throw the same stone up to will be",
+   "o": [
+    "20√2m",
+    "10 m",
+    "10√2m",
+    "20 m"
+   ],
+   "a": 4,
+   "s": "Step 1: Rₘₐₓ = 2 Hₘₐₓ = 2 × 10 = 20 m.\nKahan Galti Ho Sakti Hai: Simple factor of 2.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012"
+  },
+  {
+   "id": "mz-motion_plane-76",
+   "no": 76,
+   "q": "A water fountain on the ground sprinkles water all around it. If the speed of water coming out of the fountain is v, the total area around the fountain that gets wet is :",
+   "o": [
+    "π$\\frac{v^{4}}{g^{2}_{4}}$",
+    "$\\frac{π}{2}$$\\frac{v}{_{2}g^{2}}$",
+    "π$\\frac{v}{g_{2}^{2}}$",
+    "π$\\frac{v}{g}$"
+   ],
+   "a": 1,
+   "s": "Step 1: Rₘₐₓ =$\\frac{v^{2}}{g}$⇒ Area = π Rₘₐₓ² = π$\\frac{v^{4}}{g^{2}}$.\nKahan Galti Ho Sakti Hai: v⁴/g² aata hai, v²/g² nahi.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-motion_plane-77",
+   "no": 77,
+   "q": "A particle is moving with velocity v = k(y î + x ĵ), where K is a constant. The general equation for its path is",
+   "o": [
+    "y = x² + constant",
+    "y² = x + constant",
+    "xy = constant",
+    "y² = x² + constant"
+   ],
+   "a": 4,
+   "s": "Step 1:$\\frac{dy}{dx}$=$\\frac{x}{y}$⇒ y² = x² + constant.\nKahan Galti Ho Sakti Hai: Same as Q68.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010"
+  },
+  {
+   "id": "mz-motion_plane-78",
+   "no": 78,
+   "q": "A particle has an initial velocity 3 î + 4 ĵ and an acceleration of 0.4 î + 0.3 ĵ. Its speed after 10 s is:",
+   "o": [
+    "7√2units",
+    "7 units",
+    "8.5 units",
+    "10 units"
+   ],
+   "a": 1,
+   "s": "Step 1: v = (3 î + 4 ĵ) + (0.4 î + 0.3 ĵ)(10) = 7 î + 7 ĵ.\nStep 2: Speed = √(7² + 7²) = 7√2 units.\nKahan Galti Ho Sakti Hai: 7 + 7 = 14 mat likh dena— vector magnitude 7√2 hai!",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009"
+  },
+  {
+   "id": "mz-motion_plane-80",
+   "no": 80,
+   "q": "A projectile can have the same range R for two angles of projection. If t₁ and t₂ be the times of flights in the two cases, then the product of the two time of flights is proportional to",
+   "o": [
+    "R²",
+    "$\\frac{1}{R1^{2}}$",
+    "R",
+    "R"
+   ],
+   "a": 4,
+   "s": "Step 1: t₁ t₂ =$\\frac{2R}{g}$∝ R.\nKahan Galti Ho Sakti Hai: R² nahi, R ke proportional hota hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-motion_plane-81",
+   "no": 81,
+   "q": "A projectile can have the same range 'R' for two angles of projection. If T₁ and T₂ be the time of flights in the two cases, then the product of the two time of flights is directly proportional to",
+   "o": [
+    "R",
+    "$\\frac{1}{R1}$",
+    "R²",
+    "R²"
+   ],
+   "a": 1,
+   "s": "Step 1: T₁ T₂ =$\\frac{2R}{g}$∝ R.\nKahan Galti Ho Sakti Hai: Same as Q80.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-motion_plane-82",
+   "no": 82,
+   "q": "A ball is thrown from a point with a speed v₀ at an angle of projection θ. From the same point and at the same instant person starts running with a constant speed$\\frac{v_{0}}{h2e}$to catch the ball. Will the person be able to catch t ball? If yes, what should be the angle of projection θ?",
+   "o": [
+    "No",
+    "Yes, 30°",
+    "Yes, 60°",
+    "Yes, 45°"
+   ],
+   "a": 3,
+   "s": "Step 1: Person catches ball if his speed equals\nhorizontal velocity of ball: v₀ cos θ =$\\frac{v_{0}}{2}$⇒ cos θ =$\\frac{1}{2}$\n⇒ θ = 60°.\nKahan Galti Ho Sakti Hai: cos θ = 1/2 se 60° aata hai, 30° nahi.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-motion_plane-83",
+   "no": 83,
+   "q": "A boy playing on the roof of a 10 m high building throws a ball with a speed of 10 m/s at an angle of 30° with the horizontal. How far from the throwing point will the ball be at the height of 10 m from the ground? [g = 10 m/s², sin 30° =$\\frac{1}{2}$, cos 30° =$\\frac{√3}{2}$]",
+   "o": [
+    "5.20 m",
+    "4.33 m",
+    "2.60 m",
+    "8.66 m"
+   ],
+   "a": 4,
+   "s": "Step 1: Height 10 m from ground = same level as\nthrowing point (roof). So distance = Horizontal Range\nR.\nStep 2: R =$\\frac{10^{2} sin 60°}{10}$= 10 × 0.866 = 8.66 m.\nKahan Galti Ho Sakti Hai: 10 m height se distract mat ho—same level par wapas aane ka distance Range hota hai.",
+   "c": "Motion in a Plane",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  }
+ ]
+}

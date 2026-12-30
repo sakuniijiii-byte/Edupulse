@@ -117,5 +117,5 @@ assert holds == set(range(1,277)) - {q['no'] for q in questions} and len(holds) 
 key_render = R/'source-pdfs/dr-ali-review/volume-2-review-166-181/pdf-page-0177.jpg'
 if key_render.exists(): assert sha(key_render.read_bytes()) == key_hash
 index = json.loads((R/'data/practice-bank-index.json').read_text())
-assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Evolution'] == 444
+assert index['files'].count(name) == 1 and index['chapterCounts']['Biology|Evolution'] == 568
 print('PASS Dr. Ali Evolution Q1–Q276: 189 source/key-reviewed cards, 87 individually numbered holds; chapter numbering complete; later chapters unreviewed')

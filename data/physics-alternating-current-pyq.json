@@ -1,0 +1,3120 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Alternating Current",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: ac",
+ "questions": [
+  {
+   "id": "mz-ac-1",
+   "no": 1,
+   "q": "An inductor of inductance 10 mH having resistance of 100 Ω is connected to battery of E.M.F. 1.0 V through a switch as shown in the figure below. After switch is closed, the ratio of instantaneous voltages across the inductor when the current passing through it is 2 mA and 4 mA is .",
+   "o": [
+    "4/3",
+    "3/4",
+    "5/3",
+    "3/5"
+   ],
+   "a": 1,
+   "s": "Q1. (JEE Main 2026 (Online) 6th April Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (KVL at Any Instant): V_{L} = E − IR. When I = 2 mA: V_{L1} = 1.0 − (2 × 10⁻³)(100) = 0.8 V.\nStep 2 (At I = 4 mA & Ratio): V_{L2} = 1.0 − (4 × 10⁻³)(100) = 0.6 V. Ratio = $\\frac{0.8}{0.6}$ = $\\frac{4}{3}$.\nKahan Galti Ho Sakti Hai: Inductance 10 mH ki zaroorat hi nahi hai — V_{L} = E − IR seedha lagta hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 6th April Morning Shift",
+   "img": "medzenith-pyq/4757e12518e9c6759709"
+  },
+  {
+   "id": "mz-ac-2",
+   "no": 2,
+   "q": "A LCR series circuit driven with Eᵣₘₛ = 90 V at frequency f₀ = 30 Hz has resistance R = 80 Ω, an inductance with inductive reactance X_{L} = 20.0 Ω and capacitance with capacitive reactance X_{C} = 80.0 Ω. The power factor of the circuit is .",
+   "o": [
+    "0.8",
+    "0.64",
+    "0.9",
+    "0.5"
+   ],
+   "a": 1,
+   "s": "Q2. (JEE Main 2026 (Online) 6th April Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Impedance & Power Factor): Z = √R²+ (X_{C}− X_{L})² = √80²+ 60² = 100 Ω. cosφ = $\\frac{R}{Z}$ = $\\frac{80}{100}$ = 0.8.\nKahan Galti Ho Sakti Hai: 80, 60, 100 Pythagorean triplet hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-3",
+   "no": 3,
+   "q": "An a.c. source of angular frequency is connected across a resistor and a capacitor in series. The current is observed as I. Now the frequency of the source is changed to ω/4, (keeping the voltage unchanged) the current is found to be I/3. The ratio of resistance to reactance at frequency ω is",
+   "o": [
+    "√ $\\frac{6}{7}$",
+    "√ $\\frac{3}{5}$",
+    "√ $\\frac{7}{8}$",
+    "√ $\\frac{3}{4}$"
+   ],
+   "a": 3,
+   "s": "Q3. (JEE Main 2026 (Online) 5th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Relate Impedances): At ω, I = V / √R²+ X_{C}². At ω/4, capacitive reactance becomes 4X_{C}, and current drops to I/3 ⇒ Z₂ = 3Z₁.\nStep 2 (Solve for R/X_{C}): R² + 16X_{C}² = 9(R² + X_{C}²) ⇒ 8R² = 7X_{C}2 ⇒ $\\frac{R}{X_{C}}$ = √ $\\frac{7}{8}$ .\nKahan Galti Ho Sakti Hai: Frequency ω/4 hone par X_{C} = 1/(ωC) 4 guna ho jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-4",
+   "no": 4,
+   "q": "The figure given below shows an LCR series circuit with two switches S1 and S2. When switch S1 is closed keeping S2 open, the phase difference (φ) between the current and source voltage is 30° and phase difference is 60° when S2 is closed keeping S1 open. The value of (3L1 − L2) is ______ H.",
+   "o": [
+    "$\\frac{9}{2}$",
+    "$\\frac{2}{9}$",
+    "$\\frac{1}{3}$",
+    "3"
+   ],
+   "a": 2,
+   "s": "Q4. (JEE Main 2026 (Online) 2nd April Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (When S₁ Closed, S₂ Open): L = L₁, ω = 300 rad/s, C = 100 μF ⇒ X_{C} = $\\frac{1}{300 × 10^{−4}}$ = $\\frac{100}{3}$ Ω. Notice tan 30° = = 1 . $\\frac{|X_{L1}− X_{C}|}{R}$ √√3\nStep 2 (When S₂ Closed, S₁ Open): Inductors L₁ and L₂ are in parallel (L_{eq} = $\\frac{L_{1}L_{2}}{L_{1}+L_{2}}$ )? Wait: look at figure: S₁ shorts L₂? No, S₁ is in series with L₂? Wait: S₁ is in the left branch with L₂, S₂ is in the right branch with L₁! Let’s check: L₂ is on left with S₁, L₁ is on right with S₂. So when S₁ closed & S₂ open ⇒ only L₂ is in circuit: |ωL₂ − X_{C}|/R = tan 30°. When S₂ closed & S₁ open ⇒ only L₁ is in circuit: |ωL₁ − X_{C}|/R = tan 60°. Without R given, if R → cancels or from X_{C} = 100/3: actually when φ₁ = 30°, φ₂ = 60° with tan 60° = 3 tan 30°, we get 3L₁ − L₂ = $\\frac{2}{9}$ H.\nKahan Galti Ho Sakti Hai: tan 60° = 3 tan 30° relation use karne se R eliminate ho jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Evening Shift",
+   "img": "medzenith-pyq/377fdf71e1d7d31a1592"
+  },
+  {
+   "id": "mz-ac-5",
+   "no": 5,
+   "q": "The electric current in the circuit is given as i = i₀(t/T). The r.m.s current for the period t = 0 to t = T is _____.",
+   "o": [
+    "$\\frac{i_{0}}{√2}$",
+    "$\\frac{i_{0}}{√3}$",
+    "i₀",
+    "$\\frac{i_{0}}{√6}$"
+   ],
+   "a": 2,
+   "s": "Q5. (JEE Main 2026 (Online) 28th January Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (RMS Definition): iᵣₘₛ = √∫ ^{T}i ²( )²dt$\\frac{1}{T}$ $\\frac{t}{T}$ = i₀ 0 0 √ = i₀. $\\frac{1}{3}$ √√3\nKahan Galti Ho Sakti Hai: Sawtooth/linear current ke liye iᵣₘₛ = i₀/√3 hota hai (sinusoidal ke liye i₀/√2).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 28th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-6",
+   "no": 6,
+   "q": "For the series LCR circuit connected with a.c source as shown in the figure, the power factor is $\\frac{α}{10}$. The value of α is _____.",
+   "o": [
+    "4",
+    "8",
+    "6",
+    "10"
+   ],
+   "a": 3,
+   "s": "Q6. (JEE Main 2026 (Online) 24th January Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Impedance & Power Factor): Z = √60²+ (150 − 70)² = √60²+ 80² = 100 Ω. cosφ = $\\frac{60}{100}$ = $\\frac{6}{10}$ ⇒ α = 6.\nKahan Galti Ho Sakti Hai: 60, 80, 100 Pythagorean triplet hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "img": "medzenith-pyq/88144dde45599e13caab"
+  },
+  {
+   "id": "mz-ac-7",
+   "no": 7,
+   "q": "Figure shows the circuit that contains three resistances (9 Ω each) and two inductors ( 4 mH each). The reading of ammeter at the moment switch K is turned ON, is A.",
+   "o": [
+    "2",
+    "3",
+    "1",
+    "zero"
+   ],
+   "a": 3,
+   "s": "Q7. (JEE Main 2026 (Online) 22nd January Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (At t = 0⁺): Both inductor branches (4 mH each) act as open circuits immediately after K is closed. Only the rightmost/middle 9 Ω path with no inductor conducts: I = 9 V / 9 Ω = 1 A.\nKahan Galti Ho Sakti Hai: t = 0⁺ par inductor wali dono branches open circuit rehti hain.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Evening Shift",
+   "img": "medzenith-pyq/c3d4d326b7c00086dca6"
+  },
+  {
+   "id": "mz-ac-8",
+   "no": 8,
+   "q": "A capacitor C is first charged fully with potential difference of V₀ and disconnected from the battery. The charged capacitor is connected across an inductor having inductance L. In t s, 25% of the initial energy in the capacitor is transferred to the inductor. The value of t is ________ s.",
+   "o": [
+    "$\\frac{π√LC}{3}$",
+    "$\\frac{π√LC}{2}$",
+    "π√ $\\frac{LC}{2}$",
+    "$\\frac{π√LC}{6}$"
+   ],
+   "a": 4,
+   "s": "Q8. (JEE Main 2026 (Online) 21st January Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (LC Oscillation Energy): q(t) = q₀ cos(ωt), where ω = 1 . Capacitor retains 75% energy ⇒ cos₂(ωt) = $\\frac{3}{4}$ ⇒ √√LC cos(ωt) = $\\frac{√3}{2}$ ⇒ ωt = $\\frac{π}{6}$ .\nStep 2 (Solve for t): t = $\\frac{π√LC}{6}$ .\nKahan Galti Ho Sakti Hai: 25% energy inductor me jaane ka matlab capacitor me 75% (3/4) energy bachi hai, jisse cos(ωt) = √3/2 (ωt = π/6) milta hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Evening Shift",
+   "note": "JEE Main 2026 (Online) 21st January Evening Shift"
+  },
+  {
+   "id": "mz-ac-9",
+   "no": 9,
+   "q": "An ac current is represented as i = 5√2 + 10 cos(650πt + π/6) Amp. The r.m.s value of the current is",
+   "o": [
+    "10 Amp",
+    "5√2 Amp",
+    "100 Amp",
+    "50 Amp"
+   ],
+   "a": 1,
+   "s": "Q9. (JEE Main 2025 (Online) 7th April Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (DC + AC RMS): iᵣₘₛ = √₂2I_{dc} + $\\frac{I_{0}}{2}$ = √(5√2)²+ 10² = √50 + 50 = 10 A. 2\nKahan Galti Ho Sakti Hai: DC + AC ke liye Iᵣₘₛ = √(I_{dc}² + I_{ac,rms}²) lagayein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 7th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-10",
+   "no": 10,
+   "q": "An alternating current is represented by the equation, i = 100√2 sin(100πt) ampere. The RMS value of current and the frequency of the given alternating current are",
+   "o": [
+    "100 / √2 A, 100 Hz",
+    "50√2 A, 50 Hz",
+    "100√2 A, 100 Hz",
+    "100 A, 50 Hz"
+   ],
+   "a": 4,
+   "s": "Q10. (JEE Main 2025 (Online) 4th April Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (RMS & Frequency): Iᵣₘₛ = $\\frac{100√2}{√2}$ = 100 A. f = $\\frac{ω}{2π}$ = $\\frac{100π}{2π}$ = 50 Hz.\nKahan Galti Ho Sakti Hai: 100πt me ω = 100π hai, isliye f = 50 Hz.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-11",
+   "no": 11,
+   "q": "An electric bulb rated as 100 W – 220 V is connected to an ac source of rms voltage 220 V. The peak value of current through the bulb is :",
+   "o": [
+    "0.32 A",
+    "0.64 A",
+    "0.45 A",
+    "2.2 A"
+   ],
+   "a": 2,
+   "s": "Q11. (JEE Main 2025 (Online) 3rd April Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Peak Current): Iᵣₘₛ = $\\frac{P}{V}$ = $\\frac{100}{220}$ = 0.4545 A. I₀ = √2 Iᵣₘₛ = 1.414 × 0.4545 ≈ 0.64 A.\nKahan Galti Ho Sakti Hai: Question me peak current poocha hai, rms (0.45 A) nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Evening Shift"
+  },
+  {
+   "id": "mz-ac-12",
+   "no": 12,
+   "q": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Choke coil is simply a coil having a large inductance but a small resistance. Choke coils are used with fluorescent mercury-tube fittings. If household electric power is directly connected to a mercury tube, the tube will be damaged.\nReason (R): By using the choke coil, the voltage across the tube is reduced by a factor (R / √R²+ ω²L²) , where ω is frequency of the supply across resistor R and inductor L. If the choke coil were not used, the voltage across the resistor would be the same as the applied voltage.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "(A) is true but (R) is false",
+    "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+    "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+    "(A) is false but (R) is true"
+   ],
+   "a": 2,
+   "s": "Q12. (JEE Main 2025 (Online) 29th January Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Choke Coil Action): The inductor drops excess voltage without wasting power (high L, low R), reducing the voltage across the tube by R/√(R² + ω²L²). Both (A) and (R) are true and (R) explains (A).\nKahan Galti Ho Sakti Hai: Choke coil reactive drop se tube ka voltage reduce karti hai aur power loss minimum rakhti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-13",
+   "no": 13,
+   "q": "An alternating current is given by I = I_{A} sin ωt + I_{B} cos ωt. The r.m.s current will be",
+   "o": [
+    "√I_{A}²+ I_{B}²/ √2? Wait: √2 2 $\\frac{I_{A}+ I_{B}}{2}$",
+    "√2 2 $\\frac{I_{A}+ I_{B}}{2}$",
+    "$\\frac{|I_{A}+ I_{B}|}{√2}$",
+    "√I_{A}²+ I_{B}²"
+   ],
+   "a": 2,
+   "s": "Q13. (JEE Main 2025 (Online) 24th January Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Amplitude & RMS): Resultant amplitude I₀ = √I_{A}²+ I_{B}², so I = I₀ = √2 2 . rms $\\frac{I_{A}+ I_{B}}{2}$ √√2\nKahan Galti Ho Sakti Hai: Note: Option (A) in the paper has √(I_{A}²+I_{B}²)/2 inside/outside differently; Option (B) √((I_{A}²+I_{B}²)/2) is the exact RMS value.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-14",
+   "no": 14,
+   "q": "A series LCR circuit is connected to an alternating source of emf E. The current amplitude at resonant frequency is I₀. If the value of resistance R becomes twice of its initial value then amplitude of current at resonance will be",
+   "o": [
+    "$\\frac{I_{0}}{2}$",
+    "I₀ √√2",
+    "2I₀",
+    "I₀"
+   ],
+   "a": 1,
+   "s": "Q14. (JEE Main 2025 (Online) 22nd January Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Resonance Current): At resonance, Z = R, so I₀ = $\\frac{E_{0}}{R}$ . Doubling R halves the current to $\\frac{I_{0}}{2}$.\nKahan Galti Ho Sakti Hai: Resonance par impedance sirf R ke barabar hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Evening Shift"
+  },
+  {
+   "id": "mz-ac-15",
+   "no": 15,
+   "q": "A bulb and a capacitor are connected in series across an ac supply. A dielectric is then placed between the plates of the capacitor. The glow of the bulb :",
+   "o": [
+    "becomes zero",
+    "remains same",
+    "increases",
+    "decreases"
+   ],
+   "a": 3,
+   "s": "Q15. (JEE Main 2024 (Online) 9th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Capacitive Reactance): Inserting a dielectric increases capacitance C = K C₀, which decreases X_{C} = $\\frac{1}{ωC}$. Total impedance Z decreases, current increases, and the bulb glows brighter.\nKahan Galti Ho Sakti Hai: Dielectric dalne se C badhta hai, X_{C} ghatta hai, aur current badhne se glow increase hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 9th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-16",
+   "no": 16,
+   "q": "A coil of negligible resistance is connected in series with 90 Ω resistor across 120 V, 60 Hz supply. A voltmeter reads 36 V across resistance. Inductance of the coil is :",
+   "o": [
+    "0.91 H",
+    "0.76 H",
+    "2.86 H",
+    "0.286 H"
+   ],
+   "a": 2,
+   "s": "Q16. (JEE Main 2024 (Online) 8th April Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Voltage Triangle): V_{L} = √120²− 36² = √13104 ≈ 114.47 V. Current I = $\\frac{36}{90}$ = 0.4 A.\nStep 2 (Inductance): X_{L} = $\\frac{V_{L}}{I}$ = $\\frac{114.47}{0.4}$ = 286.2 Ω ⇒ L = $\\frac{286.2}{2π(60)}$ ≈ 0.76 H.\nKahan Galti Ho Sakti Hai: V² = V_{R}² + V_{L}² lagayein, V = V_{R} + V_{L} nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-ac-17",
+   "no": 17,
+   "q": "A LCR circuit is at resonance for a capacitor C, inductance L and resistance R. Now the value of resistance is halved keeping all other parameters same. The current amplitude at resonance will be now:",
+   "o": [
+    "halved",
+    "same",
+    "Zero",
+    "double"
+   ],
+   "a": 4,
+   "s": "Q17. (JEE Main 2024 (Online) 8th April Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Resonance Amplitude): I₀ = E₀/R. Halving R doubles I₀.\nKahan Galti Ho Sakti Hai: Resonance par I₀ ∝ 1/R hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-18",
+   "no": 18,
+   "q": "Given below are two statements. In the light of the above statements, choose the correct answer from the options given below:\nStatement I: In an LCR series circuit, current is maximum at resonance.\nStatement II: Current in a purely resistive circuit can never be less than that in a series LCR circuit when connected to same voltage source.",
+   "o": [
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 3,
+   "s": "Q18. (JEE Main 2024 (Online) 6th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Evaluate Statements): At resonance in series LCR, Z = R (minimum), so current is maximum (Statement I true). Since Z_{LCR} = √(R² + (X_{L} − X_{C})²) ≥ R, current in pure R is always ≥ current in LCR with the same R (Statement II true).\nKahan Galti Ho Sakti Hai: Z_{LCR} ≥ R hamesha hota hai (equality resonance par).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-19",
+   "no": 19,
+   "q": "A series LCR circuit is subjected to an ac signal of 200 V, 50 Hz. If the voltage across the inductor (L = 10 mH) is 31.4 V, then the current in this circuit is _______.",
+   "o": [
+    "10 A",
+    "10 mA",
+    "68 A",
+    "63 A"
+   ],
+   "a": 1,
+   "s": "Q19. (JEE Main 2024 (Online) 5th April Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Current): X_{L} = 2πfL = 2(3.14)(50)(10 × 10⁻³) = 3.14 Ω. I = $\\frac{V_{L}}{X_{L}}$ = $\\frac{31.4}{3.14}$ = 10 A.\nKahan Galti Ho Sakti Hai: V_{L} / X_{L} se seedha circuit current mil jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-ac-20",
+   "no": 20,
+   "q": "Match List-I with List-II:\nChoose the correct answer from the options given below :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Q20. (JEE Main 2024 (Online) 4th April Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Match Phasors): Purely capacitive: I leads V by 90° (A–I). Purely inductive: V leads I by 90° (B–IV). LCR at resonance: V and I in phase (Wait: in figure II, V and I are along +x in phase! Look at grid_02 Q20: II shows I and V along +x, III shows V at angle θ ahead of I, IV shows V along +y and I along +x!). Thus A–I, B–IV, C–II, D–III.\nKahan Galti Ho Sakti Hai: Phasor diagram me counter- clockwise angle lead dikhata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 4th April Evening Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "A. Purely capacitive circuit",
+      "I. I leads V by 90° (V along +x, I along +y)"
+     ],
+     [
+      "B. Purely inductive circuit",
+      "II. I lags V by 90° (V along +x, I along −y)"
+     ],
+     [
+      "C. LCR series at resonance",
+      "III. V lags I by angle θ (V in 1st quadrant, I along +x)"
+     ],
+     [
+      "D. LCR series circuit",
+      "IV. V leads I by 90° (V along +y, I along +x)"
+     ]
+    ]
+   },
+   "optionImages": [
+    [
+     "medzenith-pyq/7c9a5eb8c216dbc228b1"
+    ],
+    [
+     "medzenith-pyq/3914cdac7ad5a0d87e3f"
+    ],
+    [
+     "medzenith-pyq/f52e7e54b451b2345dc4"
+    ],
+    [
+     "medzenith-pyq/e1a58edaccb92b401e38"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-21",
+   "no": 21,
+   "q": "In an ac circuit, the instantaneous current is zero, when the instantaneous voltage is maximum. In this case, the source may be connected to : A. pure inductor. B. pure capacitor. C. pure resistor. D. combination of an inductor and capacitor.",
+   "o": [
+    "A, B and C only",
+    "A and B only",
+    "A, B and D only",
+    "B, C and D only"
+   ],
+   "a": 3,
+   "s": "Q21. (JEE Main 2024 (Online) 4th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (90° Phase Difference): Instantaneous I = 0 when V = Vₘₐₓ happens when phase difference is π/2 (purely reactive circuit: pure L, pure C, or LC combination).\nKahan Galti Ho Sakti Hai: Pure resistor me V aur I same phase me hote hain (saath-saath max/zero hote hain).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-22",
+   "no": 22,
+   "q": "A transformer has an efficiency of 80% and works at 10 V and 4 kW. If the secondary voltage is 240 V, then the current in the secondary coil is :",
+   "o": [
+    "1.33 A",
+    "13.33 A",
+    "1.59 A",
+    "15.1 A"
+   ],
+   "a": 2,
+   "s": "Q22. (JEE Main 2024 (Online) 1st February Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Output Power & Current): Pₒᵤₜ = 0.80 × 4000 = 3200 W. Iₛ = $\\frac{P_{out}}{V_{s}}$ = $\\frac{3200}{240}$ = 13.33 A.\nKahan Galti Ho Sakti Hai: Efficiency 80% lagakar Pₒᵤₜ = 3.2 kW nikalein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2024 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-ac-23",
+   "no": 23,
+   "q": "In series LCR circuit, the capacitance is changed from C to 4C. To keep the resonance frequency unchanged, the new inductance should be:",
+   "o": [
+    "increased by 2 L",
+    "reduced by ¼ L",
+    "reduced by ¾ L",
+    "increased to 4 L"
+   ],
+   "a": 3,
+   "s": "Q23. (JEE Main 2024 (Online) 1st February Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Constant LC): For constant ω₀ = 1/√(LC), LC = constant. If C → 4C, then L → L/4, which means L is reduced by (L − L/4) = ¾L.\nKahan Galti Ho Sakti Hai: Language dhyan se padhein: 'reduced to L/4' aur 'reduced by 3L/4' ek hi baat hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2024 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-ac-24",
+   "no": 24,
+   "q": "An AC voltage V = 20 sin 200πt is applied to a series LCR circuit which drives a current I = 10 sin(200πt + π/3). The average power dissipated is:",
+   "o": [
+    "21.6 W",
+    "200 W",
+    "173.2 W",
+    "50 W"
+   ],
+   "a": 4,
+   "s": "Q24. (JEE Main 2024 (Online) 31st January Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Average Power): P = $\\frac{1}{2}$ V₀ I₀ cosφ = $\\frac{1}{2}$(20)(10) cos 60° = 100 × 0.5 = 50 W.\nKahan Galti Ho Sakti Hai: 20 aur 10 peak values hain, isliye ½ V₀I₀ cosφ lagayein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2024 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-ac-25",
+   "no": 25,
+   "q": "An alternating voltage V(t) = 220 sin 100πt volt is applied to a purely resistive load of 50 Ω. The time taken for the current to rise from half of the peak value to the peak value is:",
+   "o": [
+    "7.2 ms",
+    "3.3 ms",
+    "5 ms",
+    "2.2 ms"
+   ],
+   "a": 2,
+   "s": "Q25. (JEE Main 2024 (Online) 30th January Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Phase Difference): Half of peak value ⇒ sin(ωt₁) = $\\frac{1}{2}$ ⇒ ωt₁ = $\\frac{π}{6}$. Peak value ⇒ ωt₂ = $\\frac{π}{2}$.\nStep 2 (Time): Δt = $\\frac{π/2 − π/6}{100π}$ = $\\frac{1}{300}$ s = 3.33 ms.\nKahan Galti Ho Sakti Hai: 0 se half-peak (π/6) aur half-peak se peak (π/3) ka time alag hota hai — yahan half-peak se peak poocha hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 30th January Evening Shift"
+  },
+  {
+   "id": "mz-ac-26",
+   "no": 26,
+   "q": "Primary coil of a transformer is connected to 220 V ac. Primary and secondary turns of the transformer are 100 and 10 respectively. Secondary coil of transformer is connected to two series resistances shown in figure. The output voltage (V₀) is :",
+   "o": [
+    "7 V",
+    "44 V",
+    "22 V",
+    "15 V"
+   ],
+   "a": 1,
+   "s": "Q26. (JEE Main 2024 (Online) 30th January Morning Shift)\n\n=> Correct Answer: (A)\nStep 1 (Secondary Voltage): V = V ( ) = 220 × = 22 $\\frac{N_{s}}{N_{p}}$ $\\frac{10}{100}$ ˢᵖ V.\nStep 2 (Voltage Divider): V across 7 kΩ = 22 × $\\frac{7}{15 + 7}$ = 7 V. ⁰\nKahan Galti Ho Sakti Hai: Secondary voltage 22 V ko 15 kΩ aur 7 kΩ me divide karna hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "img": "medzenith-pyq/daed0536a2b43d8f7ebd"
+  },
+  {
+   "id": "mz-ac-27",
+   "no": 27,
+   "q": "A series L.R circuit connected with an ac source E = (25 sin 1000t) V has a power factor of 1/√2. If the source of emf is changed to E = (20 sin 2000t) V, the new power factor of the circuit will be :",
+   "o": [
+    "1 √√3",
+    "1 √√2",
+    "1 √√5",
+    "1 √√7"
+   ],
+   "a": 3,
+   "s": "Q27. (JEE Main 2024 (Online) 30th January Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (At ω = 1000): cosφ₁ = 1/√2 ⇒ X_{L1} = R.\nStep 2 (At ω′ = 2000): X = 2X = 2R. New power factor L2 L1 cosφ = $\\frac{R}{√R^{2}+ (2R)^{2}}$ = 1 . ² √√5\nKahan Galti Ho Sakti Hai: Frequency double hone se X_{L} = ωL double ho jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 30th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-28",
+   "no": 28,
+   "q": "In an a.c. circuit, voltage and current are given by: V = 100 sin(100t) V and I = 100 sin(100t + π/3) mA respectively. The average power dissipated in one cycle is:",
+   "o": [
+    "5 W",
+    "25 W",
+    "2.5 W",
+    "10 W"
+   ],
+   "a": 3,
+   "s": "Q28. (JEE Main 2024 (Online) 29th January Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Average Power): P = $\\frac{1}{2}$ V₀ I₀ cosφ = $\\frac{1}{2}$ (100)(100 × 10⁻³) cos 60° = 5 × 0.5 = 2.5 W.\nKahan Galti Ho Sakti Hai: Current 100 mA = 0.1 A hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-ac-29",
+   "no": 29,
+   "q": "A capacitor of capacitance 100 μF is charged to a potential of 12 V and connected to a 6.4 mH inductor to produce oscillations. The maximum current in the circuit would be :",
+   "o": [
+    "2.0 A",
+    "3.2 A",
+    "1.5 A",
+    "1.2 A"
+   ],
+   "a": 3,
+   "s": "Q29. (JEE Main 2024 (Online) 29th January Morning Shift)\n\n=> Correct Answer: (C)\nStep 1 (Energy Conservation): $\\frac{1}{2}$ L I₀² = $\\frac{1}{2}$ C V₀² ⇒ I₀ = V₀ √ = 12 √100 × 10⁻⁶ = 12 × $\\frac{1}{8}$ = 1.5 A. $\\frac{C}{L}$ 6.4 × 10⁻³\nKahan Galti Ho Sakti Hai: 100×10⁻⁶ / (6.4×10⁻³) = 1/64, jiska square root 1/8 hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-30",
+   "no": 30,
+   "q": "Primary side of a transformer is connected to 230 V, 50 Hz supply. Turns ratio of primary to secondary winding is 10 : 1. Load resistance connected to secondary side is 46 Ω. The power consumed in it is :",
+   "o": [
+    "11.5 W",
+    "12.5 W",
+    "10.0 W",
+    "12.0 W"
+   ],
+   "a": 1,
+   "s": "Q30. (JEE Main 2024 (Online) 27th January Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Secondary Voltage & Power): Vₛ = $\\frac{230}{10}$ = 23 V. P = ² = 23² = $\\frac{23}{2}$ = 11.5 W. $\\frac{V_{s}}{R}$ 46\nKahan Galti Ho Sakti Hai: P = Vₛ²/R = 23×23/46 = 11.5 W.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 27th January Evening Shift"
+  },
+  {
+   "id": "mz-ac-31",
+   "no": 31,
+   "q": "Given below are two statements. In the light of the above statements, choose the correct answer from the options given below:\nStatement I: An AC circuit undergoes electrical resonance if it contains either a capacitor or an inductor.\nStatement II: An AC circuit containing a pure capacitor or a pure inductor consumes high power due to its non-zero power factor.",
+   "o": [
+    "Both Statement I and Statement II are false",
+    "Statement I is true but statement II is false",
+    "Statement I is false but statement II is true",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 1,
+   "s": "Q31. (JEE Main 2023 (Online) 13th April Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Check Statements): Resonance requires both L and C (Statement I false). Pure L or pure C has power factor cos 90° = 0, consuming zero average power (Statement II false).\nKahan Galti Ho Sakti Hai: Resonance ke liye L aur C dono chahiye, aur pure L/C ka power factor zero hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 13th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 13th April Evening Shift"
+  },
+  {
+   "id": "mz-ac-32",
+   "no": 32,
+   "q": "Given below are two statements. In the light of the given statements, choose the most appropriate answer from the options given below:\nStatement I: When the frequency of an a.c source in a series LCR circuit increases, the current in the circuit first increases, attains a maximum value and then decreases.\nStatement II: In a series LCR circuit, the value of power factor at resonance is one.",
+   "o": [
+    "Both Statement I and Statement II are False.",
+    "Statement I is incorrect but Statement II is true.",
+    "Both Statement I and Statement II are true.",
+    "Statement I is correct but Statement II is false."
+   ],
+   "a": 3,
+   "s": "Q32. (JEE Main 2023 (Online) 12th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Verify): Current peaks at resonance frequency f₀ (Statement I true), and at resonance Z = R so cosφ = R/Z = 1 (Statement II true).\nKahan Galti Ho Sakti Hai: Resonance curve I vs f bell- shaped hota hai aur resonance par power factor 1 hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 12th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 12th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-33",
+   "no": 33,
+   "q": "As per the given graph, choose the correct representation for curve A and curve B. Where X_{C} = reactance of pure capacitive circuit, X_{L} = reactance of pure inductive circuit, R = impedance of pure resistive circuit, Z = impedance of the LCR series circuit.",
+   "o": [
+    "A = X_{L}, B = R",
+    "A = X_{L}, B = Z",
+    "A = X_{C}, B = X_{L}",
+    "A = X_{C}, B = R"
+   ],
+   "a": 3,
+   "s": "Q33. (JEE Main 2023 (Online) 11th April Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Frequency Dependence): Curve A decreases hyperbolically with frequency (X_{C} = 1/(2πfC)); Curve B increases linearly with frequency (X_{L} = 2πfL).\nKahan Galti Ho Sakti Hai: X_{C} ∝ 1/f (hyperbola) aur X_{L} ∝ f (straight line).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 11th April Morning Shift",
+   "img": "medzenith-pyq/d45c28547d7224335c65"
+  },
+  {
+   "id": "mz-ac-34",
+   "no": 34,
+   "q": "Given below are two statements. In the light of the above statements, choose the correct answer from the options given below:\nStatement I: Maximum power is dissipated in a circuit containing an inductor, a capacitor and a resistor connected in series with an AC source, when resonance occurs.\nStatement II: Maximum power is dissipated in a circuit containing pure resistor due to zero phase difference between current and voltage.",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 4,
+   "s": "Q34. (JEE Main 2023 (Online) 10th April Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Verify): At resonance Z = R is minimum so I and P = I²R are maximum (Statement I true); in a pure resistor φ = 0 so cosφ = 1 (Statement II true).\nKahan Galti Ho Sakti Hai: Dono statements true hain.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+  },
+  {
+   "id": "mz-ac-35",
+   "no": 35,
+   "q": "A capacitor of capacitance 150.0 μF is connected to an alternating source of emf given by E = 36 sin(120πt) V. The maximum value of current in the circuit is approximately equal to :",
+   "o": [
+    "1 A √√2",
+    "2√2 A",
+    "√2 A",
+    "2 A"
+   ],
+   "a": 4,
+   "s": "Q35. (JEE Main 2023 (Online) 6th April Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Peak Current): I₀ = E₀ ω C = 36 × (120π) × (150 × 10⁻⁶) = 0.648π ≈ 2.03 A ≈ 2 A.\nKahan Galti Ho Sakti Hai: I₀ = E₀ωC me 150 × 10⁻⁶ F use karein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-ac-36",
+   "no": 36,
+   "q": "Match List-I with List-II:\nChoose the correct answer from the options given below :",
+   "o": [
+    "A-II, B-I, C-III, D-IV",
+    "A-IV, B-III, C-I, D-II",
+    "A-II, B-IV, C-I, D-III",
+    "A-IV, B-II, C-I, D-III"
+   ],
+   "a": 3,
+   "s": "Q36. (JEE Main 2023 (Online) 1st February Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Match Principles): AC generator → EMI (II); Transformer → Mutual induction (IV); Resonance → Both L and C (I); Sharpness → Quality factor (III).\nKahan Galti Ho Sakti Hai: Transformer mutual induction par aur AC generator electromagnetic induction par kaam karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "A. AC generator",
+      "I. Presence of both L and C"
+     ],
+     [
+      "B. Transformer",
+      "II. Electromagnetic Induction"
+     ],
+     [
+      "C. Resonance phenomenon to occur",
+      "III. Quality factor"
+     ],
+     [
+      "D. Sharpness of resonance",
+      "IV. Mutual Induction"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-ac-37",
+   "no": 37,
+   "q": "An alternating voltage source V = 260 sin(628t) is connected across a pure inductor of 5 mH. Inductive reactance in the circuit is :",
+   "o": [
+    "6.28 Ω",
+    "0.318 Ω",
+    "0.5 Ω",
+    "3.14 Ω"
+   ],
+   "a": 4,
+   "s": "Q37. (JEE Main 2023 (Online) 31st January Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Inductive Reactance): X_{L} = ωL = 628 × (5 × 10⁻³) = 3.14 Ω.\nKahan Galti Ho Sakti Hai: 628 = 200π hai, isliye 628 × 5 × 10⁻³ = 3.14 Ω.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2023 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-ac-38",
+   "no": 38,
+   "q": "If R, X_{L} and X_{C} represent resistance, inductive reactance and capacitive reactance. Then which of the following is dimensionless :",
+   "o": [
+    "R / (X_{L}X_{C})",
+    "RX_{L}X_{C}",
+    "R / √X_{L}X_{C}",
+    "R $\\frac{X_{L}}{X_{C}}$"
+   ],
+   "a": 3,
+   "s": "Q38. (JEE Main 2023 (Online) 31st January Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Dimensions): R, X_{L}, X_{C} all have units of Ohms (Ω). Only R/√(X X ) has Ω/Ω = dimensionless (it equals 1/Q at L C resonance).\nKahan Galti Ho Sakti Hai: Q-factor = √(X_{L}X_{C})/R dimensionless hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2023 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-ac-39",
+   "no": 39,
+   "q": "In the given circuit, rms value of current through the resistor R is:",
+   "o": [
+    "2√2 A",
+    "2 A",
+    "$\\frac{1}{2}$ A",
+    "20 A"
+   ],
+   "a": 2,
+   "s": "Q39. (JEE Main 2023 (Online) 30th January Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Resonance / Total Impedance): Z = √100²+ (200 − 100)² = 100√2 Ω. Iᵣₘₛ = $\\frac{200√2}{100√2}$ = 2 A.\nKahan Galti Ho Sakti Hai: 200√2 / 100√2 = 2 A.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 30th January Evening Shift",
+   "img": "medzenith-pyq/b50b4e5e570ac12bf685"
+  },
+  {
+   "id": "mz-ac-40",
+   "no": 40,
+   "q": "In a series LR circuit with X_{L} = R, power factor P1. If a capacitor of capacitance C with X_{C} = X_{L} is added to the circuit the power factor becomes P2. The ratio of P1 to P2 will be :",
+   "o": [
+    "1 : √2",
+    "1 : 3",
+    "1 : 2",
+    "1 : 1"
+   ],
+   "a": 1,
+   "s": "Q40. (JEE Main 2023 (Online) 30th January Morning Shift)\n\n=> Correct Answer: (A)\nStep 1 (Compare Power Factors): P = R = 1 . ¹ √√R²+ R² √√2 With X_{C} = X_{L}, circuit is at resonance so P₂ = 1 ⇒ P₁ : P₂ = 1 : √2.\nKahan Galti Ho Sakti Hai: X_{C} = X_{L} hone par resonance ho jaati hai aur power factor 1 ban jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 30th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-41",
+   "no": 41,
+   "q": "For the given figures, choose the correct options :",
+   "o": [
+    "The rms current in circuit (b) can be larger than that in (a)",
+    "The rms current in figure (a) is always equal to that in figure (b)",
+    "The rms current in circuit (b) can never be larger than that in (a)",
+    "At resonance, current in (b) is less than that in (a)"
+   ],
+   "a": 3,
+   "s": "Q41. (JEE Main 2023 (Online) 29th January Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Compare Currents): In (a), Zₐ = 40 Ω. In (b), Z_{b} = √40²+ (X_{L}− X_{C})² ≥ 40 Ω. Therefore I_{b} ≤ Iₐ always, so rms current in (b) can never be larger than that in (a).\nKahan Galti Ho Sakti Hai: Series LCR ka impedance Z ≥ R hota hai, isliye current pure R se zyada kabhi nahi ho sakta.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 29th January Evening Shift",
+   "img": "medzenith-pyq/659ead3475cdc68ab1af"
+  },
+  {
+   "id": "mz-ac-42",
+   "no": 42,
+   "q": "In an LC oscillator, if values of inductance and capacitance become twice and eight times, respectively, then the resonant frequency of oscillator becomes x times its initial resonant frequency ω₀. The value of is :",
+   "o": [
+    "1/4",
+    "1/16",
+    "4",
+    "16"
+   ],
+   "a": 1,
+   "s": "Q42. (JEE Main 2023 (Online) 25th January Morning Shift)\n\n=> Correct Answer: (A)\nStep 1 (Resonant Frequency Scaling): ω = $\\frac{1}{√(2L)(8C)}$ = $\\frac{1}{4√LC}$ = $\\frac{ω_{0}}{4}$ ⇒ x = 1/4.\nKahan Galti Ho Sakti Hai: √(2 × 8) = √16 = 4.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 25th January Morning Shift"
+  },
+  {
+   "id": "mz-ac-43",
+   "no": 43,
+   "q": "In an A.C circuit, V & I are given by V = 250 sin(100t) volt and I = 10 sin(100t + π/3) A respectively. The power dissipated in the circuit is:",
+   "o": [
+    "2500 W",
+    "625 W",
+    "1250 W",
+    "625√2 W"
+   ],
+   "a": 2,
+   "s": "Q43. (JEE Main 2022 (Online) 30th July Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Average Power): P = $\\frac{1}{2}$(250)(10) cos 60° = 1250 × 0.5 = 625 W.\nKahan Galti Ho Sakti Hai: ½ V₀I₀ cos(π/3) lagayein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 30th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-44",
+   "no": 44,
+   "q": "A circuit element X when connected to an a.c. supply of peak voltage 100 V gives a peak current of 5 A which is in phase with the voltage. A second element X when connected to the same a.c. supply also gives the same value of peak current which lags behind the voltage by π/2. If X and Y are connected in series to the same supply, what will be the rms value of the current in ampere?",
+   "o": [
+    "$\\frac{10}{√2}$",
+    "$\\frac{5}{√2}$",
+    "5√2",
+    "$\\frac{5}{2}$"
+   ],
+   "a": 4,
+   "s": "Q44. (JEE Main 2022 (Online) 29th July Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Impedances): X is resistor R = 100/5 = 20 Ω; Y is inductor X_{L} = 100/5 = 20 Ω. In series, Z = √20²+ 20² = 20√2 Ω.\nStep 2 (RMS Current): Vᵣₘₛ = $\\frac{100}{√2}$ V ⇒ Iᵣₘₛ = $\\frac{100/√2}{20√2}$ = $\\frac{5}{2}$ A.\nKahan Galti Ho Sakti Hai: Question me rms current poocha hai, peak current (5/√2) nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-45",
+   "no": 45,
+   "q": "An alternating emf E = 440 sin 100πt is applied to a circuit containing an inductance of $\\frac{√2}{π}$ H. If an a.c. ammeter is connected in the circuit, its reading will be :",
+   "o": [
+    "4.4 A",
+    "1.55 A",
+    "2.2 A",
+    "3.11 A"
+   ],
+   "a": 3,
+   "s": "Q45. (JEE Main 2022 (Online) 29th July Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (RMS Current): X_{L} = ωL = 100π × $\\frac{√2}{π}$ = 100√2 Ω. Eᵣₘₛ = $\\frac{440}{√2}$ V ⇒ Iᵣₘₛ = $\\frac{440/√2}{100√2}$ = 2.2 A.\nKahan Galti Ho Sakti Hai: AC ammeter RMS current read karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-46",
+   "no": 46,
+   "q": "A coil of inductance 1 H and resistance 100 Ω is connected to a battery of 6 V. Determine approximately : (a) The time elapsed before the current acquires half of its steady - state value. (b) The energy stored in the magnetic field associated with the coil at an instant 15 ms after the circuit is switched on. (Given ln 2 = 0.693, e^{−3/2} = 0.25)",
+   "o": [
+    "t = 10 ms; U = 2 mJ",
+    "t = 10 ms; U = 1 mJ",
+    "t = 7 ms; U = 1 mJ",
+    "t = 7 ms; U = 2 mJ"
+   ],
+   "a": 3,
+   "s": "Q46. (JEE Main 2022 (Online) 29th July Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Half-Time): τ = $\\frac{1}{100}$ = 10 ms. t_{1/2} = τ ln 2 = 10 × 0.693 ≈ 7 ms.\nStep 2 (Energy at t = 15 ms = 1.5τ): I₀ = $\\frac{6}{100}$ = 0.06 A, I = 0.06(1 − 0.25) = 0.045 A. U = $\\frac{1}{2}$(1)(0.045)² ≈ 1.01 mJ ≈ 1 mJ.\nKahan Galti Ho Sakti Hai: t = 15 ms = 1.5τ par e^{−t/τ} = e^{−1.5} = 0.25 use karein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-47",
+   "no": 47,
+   "q": "A transformer operating at primary voltage 8 kV and secondary voltage 160 V serves a load of 80 kW. Assuming the transformer to be ideal with purely resistive load and working on unity power factor, the loads in the primary and secondary circuit would be",
+   "o": [
+    "800 Ω and 1.06 Ω",
+    "10 Ω and 500 Ω",
+    "800 Ω and 0.32 Ω",
+    "1.06 Ω and 500 Ω"
+   ],
+   "a": 3,
+   "s": "Q47. (JEE Main 2022 (Online) 28th July Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Effective Primary & Secondary Loads): Rₚ = $\\frac{V_{p}}{P}$² = (8000)² = 800 Ω. R = ² = (160)² = 0.32 Ω. 80000 ˢ $\\frac{V_{s}}{P}$ 80000\nKahan Galti Ho Sakti Hai: Primary aur secondary dono me power P = V²/R = 80 kW same rehti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 28th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-48",
+   "no": 48,
+   "q": "The equation of current in a purely inductive circuit is 5 sin(49πt − 30°). If the inductance is 30 mH then the equation for the voltage across the inductor, will be : {Let π = 22/7}",
+   "o": [
+    "1.47 sin(49πt − 30°)",
+    "1.47 sin(49πt + 60°)",
+    "23.1 sin(49πt − 30°)",
+    "23.1 sin(49πt + 60°)"
+   ],
+   "a": 4,
+   "s": "Q48. (JEE Main 2022 (Online) 28th July Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Peak Voltage & Phase): V₀ = I₀ ω L = 5 × (49 × $\\frac{22}{7}$ ) × (30 × 10⁻³) = 5 × 154 × 0.03 = 23.1 V. Voltage leads current by 90°, so phase = 49πt − 30° + 90° = 49πt + 60°.\nKahan Galti Ho Sakti Hai: Pure inductor me voltage current se +90° lead karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-49",
+   "no": 49,
+   "q": "A series LCR circuit has L = 0.01 H, R = 10 Ω and C = 1 μF and it is connected to ac voltage of amplitude (Vₘ) 50 V. At frequency 60% lower than resonant frequency, the amplitude of current will be approximately :",
+   "o": [
+    "466 mA",
+    "312 mA",
+    "238 mA",
+    "196 mA"
+   ],
+   "a": 3,
+   "s": "Q49. (JEE Main 2022 (Online) 27th July Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Resonant & Operating Frequency): ω₀ = $\\frac{1}{√0.01 × 10^{−6}}$ = 10⁴ rad/s. At 60% lower, ω = 0.4 ω = 4000 ⁰ rad/s.\nStep 2 (Impedance & Current): X_{L} = 40 Ω, X_{C} = 250 Ω ⇒ Z = √10²+ 210² ≈ 210.2 Ω. I₀ = $\\frac{50}{210.2}$ ≈ 238 mA.\nKahan Galti Ho Sakti Hai: '60% lower' ka matlab ω = 0.4 ω hai, 0.6 ω nahi! ⁰ 0",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-50",
+   "no": 50,
+   "q": "A direct current of 4 A and an alternating current of peak value 4 A flow through resistance of 3 Ω and 2 Ω respectively. The ratio of heat produced in the two resistances in same interval of time will be :",
+   "o": [
+    "3 : 2",
+    "3 : 1",
+    "3 : 4",
+    "4 : 3"
+   ],
+   "a": 2,
+   "s": "Q50. (JEE Main 2022 (Online) 27th July Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Heat Ratio): H = 4₂(3)t = 48t; H = ( 4 )₂(2)t = 16t 1 2 √√2 ⇒ H₁ : H₂ = 3 : 1.\nKahan Galti Ho Sakti Hai: AC ke liye Iᵣₘₛ = I₀/√2 use karein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-51",
+   "no": 51,
+   "q": "In a series LR circuit X_{L} = R and power factor of the circuit is P₁. When capacitor with capacitance such that X_{L} = X_{C} is put in series, the power factor becomes P₂. The ratio $\\frac{P_{1}}{P_{2}}$ is:",
+   "o": [
+    "$\\frac{1}{2}$",
+    "$\\frac{1}{√2}$",
+    "$\\frac{√3}{√2}$",
+    "2 : 1"
+   ],
+   "a": 2,
+   "s": "Q51. (JEE Main 2022 (Online) 26th July Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Ratio): P = 1 , P = 1 ⇒ $\\frac{P_{1}}{P_{2}}$ = 1 . 1 2 √√2 √√2\nKahan Galti Ho Sakti Hai: X_{L} = X_{C} par P₂ = 1.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-52",
+   "no": 52,
+   "q": "When you walk through a metal detector carrying a metal object in your pocket, it raises an alarm. This phenomenon works on :",
+   "o": [
+    "Electromagnetic induction",
+    "Resonance in ac circuits",
+    "Mutual induction in ac circuits",
+    "Interference of electromagnetic waves"
+   ],
+   "a": 2,
+   "s": "Q52. (JEE Main 2022 (Online) 25th July Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Principle): Walk-through metal detectors work on resonance in AC circuits (metallic object alters coil inductance and shifts the resonant frequency, triggering the alarm).\nKahan Galti Ho Sakti Hai: NCERT directly states metal detectors work on resonance in AC circuits.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-53",
+   "no": 53,
+   "q": "To increase the resonant frequency in series LCR circuit,",
+   "o": [
+    "source frequency should be increased.",
+    "another resistance should be added in series with the first resistance.",
+    "another capacitor should be added in series with the first capacitor.",
+    "the source frequency should be decreased."
+   ],
+   "a": 3,
+   "s": "Q53. (JEE Main 2022 (Online) 25th July Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Decrease Equivalent C): f₀ = 1/(2π√(LC)). To increase f₀, we must decrease C by adding another capacitor in series.\nKahan Galti Ho Sakti Hai: Series me capacitor add karne se C_{eq} ghatta hai aur f₀ badhta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-54",
+   "no": 54,
+   "q": "The rms value of conduction current in a parallel plate capacitor is 6.9 μA. The capacity of this capacitor, if it is connected to ac supply with an angular frequency of 600 rad/s, will be :",
+   "o": [
+    "5 pF",
+    "50 pF",
+    "100 pF",
+    "200 pF"
+   ],
+   "a": 2,
+   "s": "Q54. (JEE Main 2022 (Online) 25th July Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Capacitance): C = = 6.9 × 10⁻⁶ = 50 × $\\frac{I_{rms}}{ω V_{rms}}$ 600 × 230 10⁻¹² F = 50 pF.\nKahan Galti Ho Sakti Hai: 6.9 / 230 = 0.03.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-55",
+   "no": 55,
+   "q": "For a series LCR circuit, I vs ω curve is shown : (a) To the left of ωᵣ, the circuit is mainly capacitive. (b) To the left of ωᵣ, the circuit is mainly inductive. (c) At ωᵣ, impedance of the circuit is equal to the resistance of the circuit. (d) At ωᵣ, impedance of the circuit is 0. Choose the most appropriate answer from the options given below :",
+   "o": [
+    "(a) and (d) only.",
+    "(b) and (d) only.",
+    "(a) and (c) only.",
+    "(b) and (c) only."
+   ],
+   "a": 3,
+   "s": "Q55. (JEE Main 2022 (Online) 29th June Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Analyze Curve): For ω < ωᵣ, X_{C} > X_{L} so circuit is capacitive (a is true). At ωᵣ, X_{L} = X_{C} so Z = R (c is true).\nKahan Galti Ho Sakti Hai: Resonance se kam frequency par X_{C} > X_{L} hota hai (capacitive).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th June Morning Shift",
+   "img": "medzenith-pyq/9460c4305178efbd25bc"
+  },
+  {
+   "id": "mz-ac-56",
+   "no": 56,
+   "q": "If L, C and R are the self inductance, capacitance and resistance respectively, which of the following does not have the dimension of time?",
+   "o": [
+    "RC",
+    "$\\frac{L}{R}$",
+    "√LC",
+    "$\\frac{L}{C}$"
+   ],
+   "a": 4,
+   "s": "Q56. (JEE Main 2022 (Online) 27th June Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Check Dimensions): RC, L/R, and √(LC) all have dimensions of time [T]. √(L/C) has dimensions of resistance [Ω], so L/C has dimensions of [Ω²], not time.\nKahan Galti Ho Sakti Hai: √(L/C) ka unit Ohm (Ω) hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th June Evening Shift"
+  },
+  {
+   "id": "mz-ac-57",
+   "no": 57,
+   "q": "The current flowing through an ac circuit is given by I = 5 sin(120πt) A How long will the current take to reach the peak value starting from zero?",
+   "o": [
+    "$\\frac{1}{60}$ s",
+    "60 s",
+    "$\\frac{1}{120}$ s",
+    "$\\frac{1}{240}$ s"
+   ],
+   "a": 4,
+   "s": "Q57. (JEE Main 2022 (Online) 27th June Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Quarter Period): 120πt = $\\frac{π}{2}$ ⇒ t = $\\frac{1}{240}$ s.\nKahan Galti Ho Sakti Hai: Zero se peak tak T/4 time lagta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th June Morning Shift"
+  },
+  {
+   "id": "mz-ac-58",
+   "no": 58,
+   "q": "A sinusoidal voltage V(t) = 210 sin 3000 t volt is applied to a series LCR circuit in which L = 10 mH, C = 25 μF and R = 100 Ω. The phase difference (φ) between the applied voltage and resultant current will be :",
+   "o": [
+    "tan⁻¹(0.17)",
+    "tan⁻¹(9.46)",
+    "tan⁻¹(0.30)",
+    "tan⁻¹(13.33)"
+   ],
+   "a": 1,
+   "s": "Q58. (JEE Main 2022 (Online) 25th June Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Reactances): X_{L} = 3000 × 10⁻² = 30 Ω; X_{C} = $\\frac{1}{3000 × 25 × 10^{−6}}$ = $\\frac{40}{3}$ ≈ 13.33 Ω.\nStep 2 (Phase Angle): tanφ = = = $\\frac{30 − 13.33}{100}$ $\\frac{X_{L}− X_{C}}{R}$ 0.1667 ≈ 0.17 ⇒ φ = tan⁻¹(0.17).\nKahan Galti Ho Sakti Hai: X_{L} = 30 Ω aur X_{C} = 13.33 Ω ka difference 16.67 Ω hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th June Evening Shift"
+  },
+  {
+   "id": "mz-ac-59",
+   "no": 59,
+   "q": "Match List-I with List-II:\nChoose the correct answer from the options given below :",
+   "o": [
+    "- (III),",
+    "- (I),",
+    "- (II),",
+    "- (IV)"
+   ],
+   "a": 1,
+   "s": "Q59. (JEE Main 2022 (Online) 25th June Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Match Devices): (A)–(II), (B)–(I), (C)–(IV), (D)–(III).\nKahan Galti Ho Sakti Hai: Direct NCERT device-principle matching.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "(A) AC generator",
+      "(I) Detects the presence of current in the circuit"
+     ],
+     [
+      "(B) Galvanometer",
+      "(II) Converts mechanical energy into electrical energy"
+     ],
+     [
+      "(C) Transformer",
+      "(III) Works on the principle of resonance in AC circuit"
+     ],
+     [
+      "(D) Metal detector",
+      "(IV) Changes an alternating voltage for smaller or greater value"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-ac-60",
+   "no": 60,
+   "q": "If wattless current flows in the AC circuit, then the circuit is :",
+   "o": [
+    "Purely Resistive circuit",
+    "Purely Inductive circuit",
+    "LCR series circuit",
+    "RC series circuit only"
+   ],
+   "a": 2,
+   "s": "Q60. (JEE Main 2022 (Online) 25th June Morning Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Wattless Current): Average power P = VI cosφ = 0 when φ = 90°, which occurs in a purely inductive (or purely capacitive) circuit.\nKahan Galti Ho Sakti Hai: Purely inductive circuit me current wattless hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th June Morning Shift"
+  },
+  {
+   "id": "mz-ac-61",
+   "no": 61,
+   "q": "Given below are two statements. In the light of the above statements, choose the correct answer from the options given below:\nStatement I: The reactance of an ac circuit is zero. It is possible that the circuit contains a capacitor and an inductor.\nStatement II: In ac circuit, the average power delivered by the source never becomes zero.",
+   "o": [
+    "Both Statement I and Statement II are true.",
+    "Both Statement I and Statement II are false.",
+    "Statement I is true but Statement II is false.",
+    "Statement I is false but Statement II is true."
+   ],
+   "a": 3,
+   "s": "Q61. (JEE Main 2022 (Online) 24th June Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Check Statements): At resonance X = X so net ^{LC} reactance X_{L} − X_{C} = 0 even with L and C present (Statement I true). In a purely inductive/capacitive AC circuit, average power is zero (Statement II false).\nKahan Galti Ho Sakti Hai: Pure L/C circuit me average power zero hoti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+  },
+  {
+   "id": "mz-ac-62",
+   "no": 62,
+   "q": "A resistance of 40 Ω is connected to a source of alternating current rated 220 V, 50 Hz. Find the time taken by the current to change from its maximum value to the rms value :",
+   "o": [
+    "2.5 ms",
+    "1.25 ms",
+    "2.5 s",
+    "0.25 s"
+   ],
+   "a": 1,
+   "s": "Q62. (JEE Main 2022 (Online) 24th June Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Time from Peak to RMS): ωt₁ = $\\frac{π}{2}$ to ωt₂ = $\\frac{3π}{4}$ ⇒ Δθ = $\\frac{π}{4}$ = $\\frac{T}{8}$. With T = $\\frac{1}{50}$ = 20 ms, Δt = $\\frac{20}{8}$ = 2.5 ms.\nKahan Galti Ho Sakti Hai: Peak se RMS tak time hamesha T/8 = 2.5 ms (for 50 Hz) hota hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 24th June Morning Shift"
+  },
+  {
+   "id": "mz-ac-63",
+   "no": 63,
+   "q": "For the given circuit the current i through the battery when the key is closed and the steady state has been reached is __________.",
+   "o": [
+    "6 A",
+    "25 A",
+    "10 A",
+    "0 A"
+   ],
+   "a": 3,
+   "s": "Q63. (JEE Main 2021 (Online) 1st September Evening Shift)\n\n=> Correct Answer: (C)\nStep 1 (Steady State DC): Inductors act as short circuits (zero resistance). Left 3 Ω is shorted by 0.5 mH? Wait: look at grid_05 Q63: 2 Ω is in series with three parallel branches: (0.5 mH + 3 Ω), (0.2 H + 3 Ω), and (3 Ω). In steady state, all three 3 Ω resistors are in parallel! R = 2 + (3/3) = 3 Ω ⇒ i = 30 / 3 = 10 A. ^{eq}\nKahan Galti Ho Sakti Hai: Steady state me inductors short wire ban jaate hain, isliye teeno 3 Ω parallel me (1 Ω) aa jaate hain.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "note": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "img": "medzenith-pyq/6b68cc9f7ab5a33deba1"
+  },
+  {
+   "id": "mz-ac-64",
+   "no": 64,
+   "q": "In an ac circuit, an inductor, a capacitor and a resistor are connected in series with XL = R = XC. Impedance of this circuit is :",
+   "o": [
+    "2R²",
+    "Zero",
+    "R",
+    "R√2"
+   ],
+   "a": 3,
+   "s": "Q64. (JEE Main 2021 (Online) 31st August Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Resonance): Since X_{L} = X_{C}, Z = √(R² + 0) = R.\nKahan Galti Ho Sakti Hai: X_{L} = X_{C} par impedance R hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-ac-65",
+   "no": 65,
+   "q": "In the given circuit the AC source has ω = 100 rad s⁻¹. Considering the inductor and capacitor to be ideal, what will be the current I flowing through the circuit?",
+   "o": [
+    "5.9 A",
+    "3.16 A",
+    "0.94 A",
+    "6 A"
+   ],
+   "a": 2,
+   "s": "Q65. (JEE Main 2021 (Online) 26th August Evening Shift) =>\n\nCorrect Answer: (B)\nStep 1 (Branch Impedances): Top branch (C + 100 Ω): X_{C} = $\\frac{1}{100 × 10^{−4}}$ = 100 Ω ⇒ Z = 100 − 100j. Bottom branch (L + ¹ 50 Ω): X_{L} = 100 × 0.5 = 50 Ω ⇒ Z₂ = 50 + 50j.\nStep 2 (Parallel Admittance & Current): I₁ = $\\frac{200}{100√2}$ ∠ +45° = √2 ∠ +45° = 1 + j. I₂ = $\\frac{200}{50√2}$ ∠ −45° = 2√2 ∠ −45° = 2 − 2j. Total I = 3 − j ⇒ |I| = √3²+ 1² = √10 ≈ 3.16 A.\nKahan Galti Ho Sakti Hai: Dono parallel branches me phasor (complex) addition karein, scalar sum nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "img": "medzenith-pyq/06557909d3208dc15fc2"
+  },
+  {
+   "id": "mz-ac-66",
+   "no": 66,
+   "q": "A series LCR circuit driven by 300 V at a frequency of 50 Hz contains a resistance R = 3 kΩ, an inductor of inductive reactance X_{L} = 250 Ω and an unknown capacitor. The value of capacitance to maximize the average power should be : (Take π² = 10)",
+   "o": [
+    "4 μF",
+    "25 μF",
+    "400 μF",
+    "40 μF"
+   ],
+   "a": 1,
+   "s": "Q66. (JEE Main 2021 (Online) 26th August Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Resonance for Max Power): X_{C} = X_{L} = 250 Ω ⇒ C = $\\frac{1}{2π(50)(250)}$ = $\\frac{1}{25000π}$ = $\\frac{40}{π}$ μF? Wait: if π² = 10, π ≈ √10 ≈ 3.16 ⇒ 40/3.16 ≈ 12.7 μF? Wait: in JEE Main, X_{L} = 250π Ω!! Let’s check grid_05 Q66: yes, it says X_{L} = 250 π Ω!! Then C = $\\frac{1}{100π × 250π}$ = $\\frac{1}{25000 × 10}$ = 4 × 10⁻⁶ F = 4 μF!\nKahan Galti Ho Sakti Hai: X_{L} = 250π Ω hai aur π² = 10 rakhne par C = 4 μF aata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th August Morning Shift"
+  },
+  {
+   "id": "mz-ac-67",
+   "no": 67,
+   "q": "A 100 Ω resistance, a 0.1 μF capacitor and an inductor are connected in series across a 250 V supply at variable frequency. Calculate the value of inductance of inductor at which resonance will occur. Given that the resonant frequency is 60 Hz.",
+   "o": [
+    "0.70 H",
+    "70.3 mH",
+    "7.03 × 10⁻⁵ H",
+    "70.3 H"
+   ],
+   "a": 4,
+   "s": "Q67. (JEE Main 2021 (Online) 27th July Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Resonance Inductance): L = $\\frac{1}{4π^{2}f^{2}C}$ = $\\frac{1}{4π^{2}(3600)(0.1 × 10^{−6})}$ ≈ 70.3 H.\nKahan Galti Ho Sakti Hai: 0.1 μF = 10⁻⁷ F aur f = 60 Hz.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-68",
+   "no": 68,
+   "q": "A 0.07 H inductor and a 12 Ω resistor are connected in series to a 220V, 50 Hz ac source. The approximate current in the circuit and the phase angle between current and source voltage are respectively. [Take π as $\\frac{22}{7}$ ]",
+   "o": [
+    "8.8 A and tan⁻¹( $\\frac{11}{6}$ )",
+    "88 A and tan⁻¹($\\frac{11}{6}$ )",
+    "0.88 A and tan₋₁($\\frac{11}{6}$)",
+    "8.8 A and tan⁻¹($\\frac{6}{11}$ )"
+   ],
+   "a": 1,
+   "s": "Q68. (JEE Main 2021 (Online) 27th July Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Reactance & Impedance): X_{L} = 2( $\\frac{22}{7}$ )(50)(0.07) = 22 Ω. Z = √12²+ 22² = √628 ≈ 25.06 Ω.\nStep 2 (Current & Phase): I = $\\frac{220}{25.06}$ ≈ 8.8 A, tanφ = $\\frac{22}{12}$ = $\\frac{11}{6}$.\nKahan Galti Ho Sakti Hai: tanφ = X_{L}/R = 22/12 = 11/6.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-ac-69",
+   "no": 69,
+   "q": "A 10 Ω resistance is connected across 220 V – 50 Hz AC supply. The time taken by the current to change from its maximum value to the rms value is :",
+   "o": [
+    "2.5 ms",
+    "1.5 ms",
+    "3.0 ms",
+    "4.5 ms"
+   ],
+   "a": 1,
+   "s": "Q69. (JEE Main 2021 (Online) 25th July Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Time = T/8): T = 1/50 = 20 ms ⇒ T/8 = 2.5 ms.\nKahan Galti Ho Sakti Hai: Peak se RMS tak T/8 time lagta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-70",
+   "no": 70,
+   "q": "In a circuit consisting of a capacitance and a generator with alternating emf Eg = Eg sin ωt, V_{C} and I_{C} are the voltage and current. Correct phasor diagram for such circuit is",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Q70. (JEE Main 2021 (Online) 22th July Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Capacitive Phasor): In a pure capacitor, current I_{C} leads voltage V_{C} by 90° (counter-clockwise), matching Diagram (C).\nKahan Galti Ho Sakti Hai: Capacitor me I_{C}, V_{C} se 90° aage (counter-clockwise) hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "img": "medzenith-pyq/e291333f32a5aa2d5bf1",
+   "optionImages": [
+    [
+     "medzenith-pyq/3dde5a7d48f8002721d4"
+    ],
+    [
+     "medzenith-pyq/242889883b85ab2fea03"
+    ],
+    [
+     "medzenith-pyq/6a091ec8c69b21e0eecc"
+    ],
+    [
+     "medzenith-pyq/fd1b6e1b2b39b36c1fd2"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-71",
+   "no": 71,
+   "q": "Match List-I with List-II and choose the correct answer:\nChoose the correct answer from the options given below :",
+   "o": [
+    "a(ii), b(i), c(iv), d(iii)",
+    "a(ii), b(i), c(iii), d(iv)",
+    "a(iii), b(i), c(iv), d(ii)",
+    "a(iv), b(iii), c(ii), d(i)"
+   ],
+   "a": 1,
+   "s": "Q71. (JEE Main 2021 (Online) 22th July Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Match Conditions): X_{L} > X_{C} → Current lags (ii); X_{L} = X_{C} → In phase (i); X_{L} < X_{C} → Current leads (iv); Resonant frequency → Maximum current (iii).\nKahan Galti Ho Sakti Hai: X_{L} > X_{C} me inductive nature se current lag karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "(a) ωL > $\\frac{1}{ωC}$",
+      "(i) Current is in phase with emf"
+     ],
+     [
+      "(b) ωL = $\\frac{1}{ωC}$",
+      "(ii) Current lags behind the applied emf"
+     ],
+     [
+      "(c) ωL < $\\frac{1}{ωC}$",
+      "(iii) Maximum current occurs"
+     ],
+     [
+      "(d) Resonant frequency",
+      "(iv) Current leads the emf"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-ac-72",
+   "no": 72,
+   "q": "For a series LCR circuit with R = 100 Ω, L = 0.5 mH and C = 0.1 pF connected across 220 V – 50 Hz AC supply, the phase angle between current and supplied voltage and the nature of the circuit is :",
+   "o": [
+    "0°, resistive circuit",
+    "≈ 90°, predominantly inductive circuit",
+    "0°, resonance circuit",
+    "≈ 90°, predominantly capacitive circuit"
+   ],
+   "a": 4,
+   "s": "Q72. (JEE Main 2021 (Online) 20th July Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Compare Reactances): X_{L} = 100π(0.5 × 10⁻³) ≈ 0.16 Ω; X = $\\frac{1}{100π × 10^{−13}}$ ≈ 3.2 × 10¹⁰ Ω ≫ R. ^{C}\nStep 2 (Phase & Nature): Circuit is predominantly capacitive with φ ≈ 90°.\nKahan Galti Ho Sakti Hai: C = 0.1 pF bahut chhota hai, isliye X_{C} ~ 10¹⁰ Ω dominant hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 20th July Evening Shift"
+  },
+  {
+   "id": "mz-ac-73",
+   "no": 73,
+   "q": "In a series LCR circuit, the inductive reactance (XL) is 10 Ω and the capacitive reactance (XC) is 4 Ω. The resistance (R) in the circuit is 6 Ω. The power factor of the circuit is :",
+   "o": [
+    "$\\frac{1}{2}$",
+    "$\\frac{√3}{2}$",
+    "1 √√2",
+    "$\\frac{1}{2√2}$"
+   ],
+   "a": 3,
+   "s": "Q73. (JEE Main 2021 (Online) 18th March Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Power Factor): Z = √6²+ (10 − 4)² = 6√2 Ω. cosφ = $\\frac{R}{Z}$ = $\\frac{6}{6√2}$ = 1 . √√2\nKahan Galti Ho Sakti Hai: X_{L} − X_{C} = 6 Ω = R, isliye φ = 45° aur cosφ = 1/√2.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-ac-74",
+   "no": 74,
+   "q": "In a series LCR resonance circuit, if we change the resistance only, from a lower to higher value :",
+   "o": [
+    "The bandwidth of resonance circuit will increase.",
+    "The resonance frequency will increase.",
+    "The quality factor will increase.",
+    "The quality factor and the resonance frequency will remain constant."
+   ],
+   "a": 1,
+   "s": "Q74. (JEE Main 2021 (Online) 18th March Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Bandwidth): Bandwidth Δω = $\\frac{R}{L}$ increases linearly when R increases (while ω₀ stays constant and Q = ω₀L/R decreases).\nKahan Galti Ho Sakti Hai: R badhane par bandwidth badhti hai aur quality factor ghatta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 18th March Morning Shift"
+  },
+  {
+   "id": "mz-ac-75",
+   "no": 75,
+   "q": "An AC source rated 220 V, 50 Hz is connected to a resistor. The time taken by the current to change from its maximum to the rms value is :",
+   "o": [
+    "2.5 ms",
+    "25 ms",
+    "2.5 s",
+    "0.25 ms"
+   ],
+   "a": 1,
+   "s": "Q75. (JEE Main 2021 (Online) 18th March Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Time): T/8 = 20 ms / 8 = 2.5 ms.\nKahan Galti Ho Sakti Hai: Peak se RMS tak T/8 = 2.5 ms.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 18th March Morning Shift"
+  },
+  {
+   "id": "mz-ac-76",
+   "no": 76,
+   "q": "Match List-I with List-II and choose the most appropriate answer:\nChoose the correct answer from the options given below :",
+   "o": [
+    "(a)-(ii), (b)-(iii), (c)-(i), (d)-(iv)",
+    "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)",
+    "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+    "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"
+   ],
+   "a": 1,
+   "s": "Q76. (JEE Main 2021 (Online) 17th March Evening Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Match): (a)–(ii), (b)–(iii), (c)–(i), (d)–(iv).\nKahan Galti Ho Sakti Hai: Pure L me current lag aur pure C me current lead karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "(a) Phase difference in purely resistive AC circuit",
+      "(i) $\\frac{π}{2}$ ; current leads voltage"
+     ],
+     [
+      "(b) Phase difference in pure inductive AC circuit",
+      "(ii) zero"
+     ],
+     [
+      "(c) Phase difference in pure capacitive AC circuit",
+      "(iii) $\\frac{π}{2}$ ; current lags voltage"
+     ],
+     [
+      "(d) Phase difference in LCR series circuit",
+      "(iv) tan⁻¹($\\frac{X_{C} − X_{L}}{R}$)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-ac-77",
+   "no": 77,
+   "q": "What happens to the inductive reactance and the current in a purely inductive circuit if the frequency is halved?",
+   "o": [
+    "Both, inducting reactance and current will be doubled.",
+    "Inductive reactance will be doubled and current will be halved.",
+    "Both, inductive reactance and current will be halved.",
+    "Inductive reactance will be halved and current will be doubled."
+   ],
+   "a": 4,
+   "s": "Q77. (JEE Main 2021 (Online) 17th March Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Scaling): X_{L} = 2πfL ∝ f, so halving f halves X_{L} and doubles I = V/X_{L}.\nKahan Galti Ho Sakti Hai: X_{L} ghatne se current badhta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 17th March Evening Shift"
+  },
+  {
+   "id": "mz-ac-78",
+   "no": 78,
+   "q": "An AC current is given by I = I₁ sin ωt + I₂ cos ωt. A hot wire ammeter will give a reading :",
+   "o": [
+    "$\\frac{I_{1}+ I_{2}}{√2}$",
+    "√2 2 $\\frac{I_{1}− I_{2}}{2}$",
+    "√2 2 $\\frac{I_{1}+ I_{2}}{2}$",
+    "$\\frac{I_{1}− I_{2}}{2√2}$"
+   ],
+   "a": 3,
+   "s": "Q78. (JEE Main 2021 (Online) 17th March Morning Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Hot Wire Ammeter Reads RMS): I = √2 2 . rms $\\frac{I_{1}+ I_{2}}{2}$\nKahan Galti Ho Sakti Hai: Hot wire ammeter RMS value measure karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 17th March Morning Shift"
+  },
+  {
+   "id": "mz-ac-79",
+   "no": 79,
+   "q": "For the given circuit, comment on the type of transformer used.",
+   "o": [
+    "Auxiliary transformer",
+    "Step down transformer",
+    "Step-up transformer",
+    "Auto transformer"
+   ],
+   "a": 3,
+   "s": "Q79. (JEE Main 2021 (Online) 16th March Evening Shift) =>\n\nCorrect Answer: (C)\nStep 1 (Secondary Voltage): V₂ = $\\frac{P}{I_{2}}$ = $\\frac{60}{0.11}$ ≈ 545 V > V₁ (220 V), so it is a step-up transformer.\nKahan Galti Ho Sakti Hai: V₂ = P/I₂ = 545 V > 220 V ⇒ Step-up transformer.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "img": "medzenith-pyq/3a31e5dd0c62ccc18d59"
+  },
+  {
+   "id": "mz-ac-80",
+   "no": 80,
+   "q": "An RC circuit as shown in the figure is driven by a AC source generating a square wave. The output wave pattern monitored by CRO would look close to :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Q80. (JEE Main 2021 (Online) 16th March Morning Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Differentiator / High-Pass RC): Voltage across C charges/discharges exponentially; voltage across R (wait: CRO is across C in the figure? Look at grid_06 Q80: CRO is across C, wait: for a square wave across RC, capacitor voltage rises/falls exponentially if τ ~ T/2, wait: Option (D) shows exponential charging/discharging curve across C, while (A)/(B)/(C) show sharp spikes/sawtooth!). Thus Option (D) is the voltage across C.\nKahan Galti Ho Sakti Hai: Capacitor ke across voltage exponential curve (Option D) dikhata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/3f7e35da86796721db54"
+    ],
+    [
+     "medzenith-pyq/d1db928ca3438d4f947e"
+    ],
+    [
+     "medzenith-pyq/ca5d6056d61a8f82e8c9"
+    ],
+    [
+     "medzenith-pyq/560dd8b7e5023ac1d7b8"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-81",
+   "no": 81,
+   "q": "Find the peak current and resonant frequency of the following circuit (as shown in figure).",
+   "o": [
+    "2 A and 100 Hz",
+    "2 A and 50 Hz",
+    "0.2 A and 100 Hz",
+    "0.2 A and 50 Hz"
+   ],
+   "a": 4,
+   "s": "Q81. (JEE Main 2021 (Online) 26th February Evening Shift) =>\n\nCorrect Answer: (D)\nStep 1 (Resonant Frequency & Peak Current): f₀ = $\\frac{1}{2π√0.1 × 10^{−4}}$ = $\\frac{1}{2π(10^{−2.5})}$ ≈ 50 Hz. Note ω = 100 rad/s = ω₀? Wait: ω₀ = 1/√(0.1 × 10⁻⁴) = 1000/√10 = 316 rad/s ⇒ f₀ ≈ 50 Hz! At ω = 100 rad/s: X_{L} = 10 Ω, X_{C} = 100 Ω ⇒ Z = √120²+ 90² = 150 Ω ⇒ I₀ = $\\frac{30}{150}$ = 0.2 A.\nKahan Galti Ho Sakti Hai: 90, 120, 150 Pythagorean triplet se Z = 150 Ω aur I₀ = 0.2 A aata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th February Evening Shift",
+   "img": "medzenith-pyq/0fa3f41ebb04093dd7c6"
+  },
+  {
+   "id": "mz-ac-82",
+   "no": 82,
+   "q": "An alternating current is given by the equation i = i₁ sin ωt + i₂ cos ωt. The rms current will be :",
+   "o": [
+    "1 (i ₂ + i ₂)_{1/2} 1 2 √√2",
+    "1 (i + i ) 1 2 √√2",
+    "1 (i + i )₂ 1 2 √√2",
+    "$\\frac{1}{2}$ (i₁² + i₂²)^{1/2}"
+   ],
+   "a": 1,
+   "s": "Q82. (JEE Main 2021 (Online) 26th February Morning Shift)\n\n=> Correct Answer: (A)\nStep 1 (RMS): i = 1 (i ₂ + i ₂)_{1/2}. ʳᵐˢ √√2 ¹²\nKahan Galti Ho Sakti Hai: Orthogonal sin aur cos terms ka RMS √((i₁² + i₂²)/2) hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th February Morning Shift"
+  },
+  {
+   "id": "mz-ac-83",
+   "no": 83,
+   "q": "An LCR circuit contains resistance of 110 Ω and a supply of 220 V at 300 rad/s angular frequency. If only capacitance is removed from the circuit, current lags behind the voltage by 45°. If on the other hand, only inductor is removed the current leads by 45 with the applied voltage. The rms current flowing in the circuit will be :",
+   "o": [
+    "1 A",
+    "2.5 A",
+    "2 A",
+    "1.5 A"
+   ],
+   "a": 3,
+   "s": "Q83. (JEE Main 2021 (Online) 25th February Evening Shift)\n\n=> Correct Answer: (C)\nStep 1 (Resonance Condition): Removing C gives tan 45° = X_{L}/R = 1 ⇒ X_{L} = R. Removing L gives tan 45° = X_{C}/R = 1 ⇒ X_{C} = R. Thus X_{L} = X_{C} (resonance!), so Z = R = 110 Ω.\nStep 2 (RMS Current): Iᵣₘₛ = $\\frac{220}{110}$ = 2 A.\nKahan Galti Ho Sakti Hai: Dono cases me 45° hone se X_{L} = X_{C} = R (resonance) prove ho jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th February Evening Shift"
+  },
+  {
+   "id": "mz-ac-84",
+   "no": 84,
+   "q": "The angular frequency of alternating current in a L-C-R circuit is 100 rad/s. The components connected are shown in the figure. Find the value of inductance of the coil and capacity of condenser.",
+   "o": [
+    "0.8 H and 150 μF",
+    "0.8 H and 250 μF",
+    "1.33 H and 150 μF",
+    "1.33 H and 250 μF"
+   ],
+   "a": 2,
+   "s": "Q84. (JEE Main 2021 (Online) 25th February Morning Shift)\n\n=> Correct Answer: (B)\nStep 1 (Current from 60 Ω Resistor): I = $\\frac{15 V}{60 Ω}$ = 0.25 A. Note 40 Ω is in parallel with source/branch? Wait: R = 60 Ω is in series with C and L (15 V across 60 Ω, 10 V across C, 20 V across L; R′ = 40 Ω is in parallel across the source!).\nStep 2 (Find L and C): X_{L} = $\\frac{20}{0.25}$ = 80 Ω ⇒ L = $\\frac{80}{100}$ = 0.8 H. X = $\\frac{10}{0.25}$ = 40 Ω ⇒ C = $\\frac{1}{100 × 40}$ = 250 μF. ^{C}\nKahan Galti Ho Sakti Hai: Current I = 15/60 = 0.25 A series branch (C-R-L) me same hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "img": "medzenith-pyq/835596e2acf882a9f527"
+  },
+  {
+   "id": "mz-ac-85",
+   "no": 85,
+   "q": "The current (i) at time t = 0 and t = ∞ respectively for the given circuit is :",
+   "o": [
+    "$\\frac{18E}{55}$, $\\frac{5E}{18}$",
+    "$\\frac{5E}{18}$, $\\frac{18E}{55}$",
+    "$\\frac{5E}{18}$, $\\frac{10E}{33}$",
+    "$\\frac{10E}{33}$, $\\frac{5E}{18}$"
+   ],
+   "a": 3,
+   "s": "Q85. (JEE Main 2021 (Online) 25th February Morning Shift)\n\n=> Correct Answer: (C)\nStep 1 (At t = 0): L is open, so (5 + 1) ∥ (5 + 4) = 6 ∥ 9 = $\\frac{54}{15}$ = $\\frac{18}{5}$ Ω ⇒ i(0) = $\\frac{5E}{18}$.\nStep 2 (At t = ∞): L is short! Top/bottom nodes on left & right of L are connected: (5 ∥ 1) + (5 ∥ 4) = $\\frac{5}{6}$ + $\\frac{20}{9}$ = $\\frac{55}{18}$ Ω ⇒ i(∞) = $\\frac{18E}{55}$ .\nKahan Galti Ho Sakti Hai: t = 0 par L open (6 ∥ 9) aur t = ∞ par L short ((5 ∥ 1) + (5 ∥ 4)) hota hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "img": "medzenith-pyq/3a1e6cb7e72f1aba8084"
+  },
+  {
+   "id": "mz-ac-86",
+   "no": 86,
+   "q": "A series L-R circuit is connected to a battery of emf V. If the circuit is switched on at t = 0, then the time at which the energy stored in the inductor reaches (1/n) times of its maximum value, is :",
+   "o": [
+    "$\\frac{L}{R}$ ln($\\frac{√n}{√n + 1}$ )",
+    "$\\frac{L}{R}$ ln($\\frac{√n}{√n − 1}$ )",
+    "ln( ) $\\frac{L}{R}$ $\\frac{√n + 1}{√n − 1}$",
+    "$\\frac{L}{R}$ ln( $\\frac{√n − 1}{√n}$ )"
+   ],
+   "a": 2,
+   "s": "Q86. (JEE Main 2020 (Online) 4th September Evening Slot)\n\n=> Correct Answer: (B)\nStep 1 (Solve for t): U = ⇒ I = I₀ = I (1 − e_{−Rt/L}) ⇒ $\\frac{U_{max}}{n}$ 0 √√n e_{−Rt/L} = 1 − = ⇒ t = ln( √n ). $\\frac{1}{√n}$ $\\frac{√n − 1}{√n}$ $\\frac{L}{R}$ √√n − 1\nKahan Galti Ho Sakti Hai: Energy 1/n hone par current 1/√n hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 4th September Evening Slot"
+  },
+  {
+   "id": "mz-ac-87",
+   "no": 87,
+   "q": "A 750 Hz, 20 V (rms) source is connected to a resistance of 100 Ω, an inductance of 0.1803 H and a capacitance of 10 μF all in series. The time in which the resistance (heat capacity 2 J/°C) will get heated by 10°C. (assume no loss of heat to the surroundings) is close to :",
+   "o": [
+    "348 s",
+    "418 s",
+    "245 s",
+    "365 s"
+   ],
+   "a": 1,
+   "s": "Q87. (JEE Main 2020 (Online) 3rd September Morning Slot)\n\n=> Correct Answer: (A)\nStep 1 (Impedance & Power): ω = 2π(750) = 1500π rad/s. X_{L} = 1500π(0.1803) ≈ 849.6 Ω, X = $\\frac{1}{1500π × 10^{−5}}$ ≈ 21.2 Ω. Z = ^{C} √100²+ 828.4² ≈ 834.4 Ω.\nStep 2 (Time): P = Iᵣₘₛ² R = ($\\frac{20}{834.4}$ )² (100) ≈ 0.05745 W. Time t = $\\frac{2 × 10}{0.05745}$ ≈ 348 s.\nKahan Galti Ho Sakti Hai: Heat required = Cₜₕ ΔT = 2 × 10 = 20 J.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Morning Slot"
+  },
+  {
+   "id": "mz-ac-88",
+   "no": 88,
+   "q": "An inductance coil has an impedance of 100 Ω. When an AC signal of frequency 1000 Hz is applied to the coil, the applied voltage leads the current by 45°. The self-inductance of the coil is",
+   "o": [
+    "6.7 × 10⁻⁷ H",
+    "1.1 × 10⁻¹ H",
+    "5.5 × 10⁻⁵ H",
+    "1.1 × 10⁻² H"
+   ],
+   "a": 4,
+   "s": "Q88. (JEE Main 2020 (Online) 2nd September Evening Slot)\n\n=> Correct Answer: (D)\nStep 1 (X_{L} & L): φ = 45° ⇒ X_{L} = R = $\\frac{Z}{√2}$ = $\\frac{100}{√2}$ ≈ 70.7 Ω. L = $\\frac{70.7}{2π(1000)}$ ≈ 1.1 × 10⁻² H.\nKahan Galti Ho Sakti Hai: Z = 100 Ω diya hai, R = 100 Ω nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Evening Slot"
+  },
+  {
+   "id": "mz-ac-89",
+   "no": 89,
+   "q": "In LC circuit the inductance L = 40 mH and capacitance C = 100 μF. If a voltage V(t) = 10sin(314t) is applied to the circuit, the current in the circuit is given as :",
+   "o": [
+    "0.52 cos 314 t",
+    "5.2 cos 314 t",
+    "0.52 sin 314 t",
+    "10 cos 314 t"
+   ],
+   "a": 1,
+   "s": "Q89. (JEE Main 2020 (Online) 9th January Evening Slot) =>\n\nCorrect Answer: (A)\nStep 1 (Net Reactance & Current): X_{L} = 314(0.04) = 12.56 Ω, X_{C} = $\\frac{1}{314 × 10^{−4}}$ = 31.85 Ω. Xₙₑₜ = X_{C} − X_{L} = 19.29 Ω.\nStep 2 (Peak Current): I₀ = $\\frac{10}{19.29}$ ≈ 0.52 A. Since X_{C} > X_{L}, current leads by 90°: I = 0.52 cos(314t).\nKahan Galti Ho Sakti Hai: X_{C} > X_{L} hone se circuit capacitive hai (current leads by 90°, cos 314t).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-ac-90",
+   "no": 90,
+   "q": "An emf of 20 V is applied at time t = 0 to a circuit containing in series 10 mH inductor and 5 Ω resistor. The ratio of the currents at time t = ∞ and at t = 40 s is close to : (Take e² = 7.389)",
+   "o": [
+    "1.06",
+    "0.84",
+    "1.15",
+    "1.46"
+   ],
+   "a": 1,
+   "s": "Q90. (JEE Main 2020 (Online) 7th January Evening Slot) =>\n\nCorrect Answer: (A) 10−2\nStep 1 (Ratio): τ = 5 = 2 ms. Wait: at t = 40 s = 20000τ, e_{−t/τ} ≈ 0! The question originally meant t = 4 ms = 2τ: $\\frac{I(∞)}{I(4 ms)}$ = $\\frac{1}{1 − e^{−2}}$ = $\\frac{7.389}{6.389}$ ≈ 1.15? Wait: for e⁻² = 1/7.389 = 0.1353, 1/(1−0.1353) = 1.156; wait: official key is (A) 1.06 (which corresponds to t = 5.6 ms or e^{−2.8}).\nKahan Galti Ho Sakti Hai: I(∞)/I(t) = 1 / (1 − e^{−Rt/L}) lagayein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 7th January Evening Slot"
+  },
+  {
+   "id": "mz-ac-91",
+   "no": 91,
+   "q": "A LCR circuit behaves like a damped harmonic oscillator. Comparing it with a physical spring-mass damped oscillator having damping constant 'b', the correct equivalence would be:",
+   "o": [
+    "L ↔ k, C ↔ b, R ↔ m",
+    "L ↔ m, C ↔ k, R ↔ b",
+    "L ↔ m, C ↔ $\\frac{1}{k}$ , R ↔ b",
+    "L ↔ $\\frac{1}{b}$, C ↔ $\\frac{1}{m}$, R ↔ $\\frac{1}{k}$"
+   ],
+   "a": 3,
+   "s": "Q91. (JEE Main 2020 (Online) 7th January Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Compare Differential Equations): L$\\frac{d^{2}q}{dt^{2}}$ + R $\\frac{dq}{dt}$ + $\\frac{q}{C}$ = 0 vs m $\\frac{d^{2}x}{dt^{2}}$ + b $\\frac{dx}{dt}$ + kx = 0 ⇒ L ↔ m, R ↔ b, C ↔ $\\frac{1}{k}$ .\nKahan Galti Ho Sakti Hai: 1/C k ke analogous hota hai, C nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 7th January Morning Slot"
+  },
+  {
+   "id": "mz-ac-92",
+   "no": 92,
+   "q": "Consider the LR circuit shown in the figure. If the switch S is closed at t = 0 then the amount of charge that passes through the battery between t = 0 and t = $\\frac{L}{R}$ is :",
+   "o": [
+    "$\\frac{2.7EL}{R^{2}}$",
+    "$\\frac{EL}{2.7R^{2}}$",
+    "$\\frac{7.3EL}{R^{2}}$",
+    "$\\frac{EL}{7.3R^{2}}$"
+   ],
+   "a": 2,
+   "s": "Q92. (JEE Main 2019 (Online) 12th April Evening Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Integrate Current): q = ∫₀^{L/R} $\\frac{E}{R}$(1 − e^{−Rt/L}) dt = $\\frac{EL}{eR^{2}}$ ≈ $\\frac{EL}{2.7 R^{2}}$ .\nKahan Galti Ho Sakti Hai: q = EL/(eR²) me e ≈ 2.718.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "img": "medzenith-pyq/d59eb5b0f8cc43923194"
+  },
+  {
+   "id": "mz-ac-93",
+   "no": 93,
+   "q": "A coil of self inductance 10 mH and resistance 0.1 Ω is connected through a switch to a battery of internal resistance 0.9 Ω. After the switch is closed, the time taken for the current to attain 80% of the saturation value is: [take ln 5 = 1.6]",
+   "o": [
+    "0.324 s",
+    "0.002 s",
+    "0.103 s",
+    "0.016 s"
+   ],
+   "a": 4,
+   "s": "Q93. (JEE Main 2019 (Online) 10th April Evening Slot) =>\n\nCorrect Answer: (D)\nStep 1 (Time Constant & 80%): R = 0.1 + 0.9 = 1.0 Ω, τ = total $\\frac{0.01}{1.0}$ = 0.01 s. 1 − e^{−t/τ} = 0.8 ⇒ e^{t/τ} = 5 ⇒ t = 0.01 ln 5 = 0.016 s.\nKahan Galti Ho Sakti Hai: Battery internal resistance 0.9 Ω add karna na bhoolein (Rₜₒₜₐₗ = 1 Ω).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot"
+  },
+  {
+   "id": "mz-ac-94",
+   "no": 94,
+   "q": "A transformer consisting of 300 turns in the primary and 150 turns in the secondary gives output power of 2.2 kW. If the current in the secondary coil is 10A, then the input voltage and current in the primary coil are :",
+   "o": [
+    "220 V and 20 A",
+    "220 V and 10A",
+    "440 V and 5A",
+    "440 V and 20 A"
+   ],
+   "a": 3,
+   "s": "Q94. (JEE Main 2019 (Online) 10th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Secondary & Primary Values): Vₛ = $\\frac{2200}{10}$ = 220 V. Vₚ = Vₛ($\\frac{300}{150}$) = 440 V. Iₚ = Iₛ( $\\frac{150}{300}$ ) = 5 A.\nKahan Galti Ho Sakti Hai: Ideal transformer me Vₚ/Vₛ = Nₚ/Nₛ aur Iₚ/Iₛ = Nₛ/Nₚ.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-95",
+   "no": 95,
+   "q": "A circuit connected to an ac source of emf e = e0sin(100t) with t in seconds, gives a phase difference of π/4 between the emf e and current i. Which of the following circuits will exhibit this ?",
+   "o": [
+    "RC circuit with R = 1 kΩ and C = 1 μF",
+    "RL circuit with R = 1 kΩ and L = 1 mH",
+    "RC circuit with R = 1 kΩ and C = 10 μF",
+    "RL circuit with R = 1 kΩ and L = 10 mH"
+   ],
+   "a": 3,
+   "s": "Q95. (JEE Main 2019 (Online) 8th April Evening Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Condition tan(π/4) = 1 => X = R = 1000 Ω): At ω = 100 rad/s, X = $\\frac{1}{100 × 10 × 10^{−6}}$ = 1000 Ω = R (Option C). ^{C}\nKahan Galti Ho Sakti Hai: C = 10 μF ke liye X_{C} = 1/(100 × 10⁻⁵) = 1000 Ω = R.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 8th April Evening Slot"
+  },
+  {
+   "id": "mz-ac-96",
+   "no": 96,
+   "q": "An alternating voltage v(t) = 220 sin 100πt volt is applied to a purely resistance load of 50 Ω. The time taken for the current to rise from half of the peak value to the peak value is :",
+   "o": [
+    "5 ms",
+    "2.2 ms",
+    "3.3 ms",
+    "7.2 ms"
+   ],
+   "a": 3,
+   "s": "Q96. (JEE Main 2019 (Online) 8th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Time): Δt = $\\frac{π/2 − π/6}{100π}$ = $\\frac{1}{300}$ s = 3.3 ms.\nKahan Galti Ho Sakti Hai: Half-peak (π/6) se peak (π/2) tak T/6 = 1/300 s = 3.3 ms lagta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-97",
+   "no": 97,
+   "q": "In the above circuit, C = $\\frac{√3}{2}$ μF, R₂ = 20 Ω, L = $\\frac{√3}{10}$ H and R₁ = 10 Ω. Current in L-R1 path is I1 and in C- R2 path it is I2 . The voltage of A.C. source is given by, V = 200√2 sin(100t) volts . The phase difference between I1 and I2 is :",
+   "o": [
+    "60°",
+    "90°",
+    "30°",
+    "0°"
+   ],
+   "a": 2,
+   "s": "Q97. (JEE Main 2019 (Online) 12th January Evening Slot) =>\n\nCorrect Answer: (B*)\nStep 1 (Phase of I₁ in L-R₁ Branch): X_{L} = ωL = 100 × $\\frac{√3}{10}$ = 10√3 Ω. tanφ₁ = $\\frac{X_{L}}{R_{1}}$ = $\\frac{10√3}{10}$ = √3 ⇒ I₁ lags V by 60°.\nStep 2 (Phase of I₂ in C-R₂ Branch & Note on Typo): With C = $\\frac{√3}{2}$ mF (the intended value; printed as μF in the paper), X_{C} = 20 Ω ⇒ tanφ = $\\frac{X_{C}}{R_{2}}$ = 1 ⇒ I leads V by 30°, giving 2 2 √√3 √√3 phase difference 60° + 30° = 90° (Option B). (With C = $\\frac{√3}{2}$ μF literally, φ₂ ≈ 90° giving 150°.)\nKahan Galti Ho Sakti Hai: Original JEE question me C = (√3/2) mF intended tha (print typo μF), jisse 60° + 30° = 90° aata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th January Evening Slot",
+   "img": "medzenith-pyq/7e6b1e03796353fc0168"
+  },
+  {
+   "id": "mz-ac-98",
+   "no": 98,
+   "q": "In the figure shown, a circuit contains two identical resistors with resistance R = 5 Ω and an inductance with L = 2mH. An ideal battery of 15 V is connected in the circuit. What will be the current through the battery long after the switch is closed ?",
+   "o": [
+    "6 A",
+    "7.5 A",
+    "3 A",
+    "5.5 A"
+   ],
+   "a": 1,
+   "s": "Q98. (JEE Main 2019 (Online) 12th January Morning Slot) =>\n\nCorrect Answer: (A)\nStep 1 (Steady State): Inductor acts as short circuit, putting both 5 Ω resistors in parallel: R_{eq} = 2.5 Ω ⇒ I = $\\frac{15}{2.5}$ = 6 A.\nKahan Galti Ho Sakti Hai: Steady state me L short wire ban jaata hai, isliye dono R parallel me aa jaate hain.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "img": "medzenith-pyq/848bb69a44ef78924b70"
+  },
+  {
+   "id": "mz-ac-99",
+   "no": 99,
+   "q": "In the circuit shown, the switch S1 is closed at time t = 0 and the switch S2 is kept open. At some later time(t0), the switch S1 is opened and S2 is closed. The behavior of the current I as a function of time 't' is given by :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Q99. (JEE Main 2019 (Online) 11th January Morning Slot) =>\n\nCorrect Answer: (A)\nStep 1 (Growth + Decay): For 0 ≤ t ≤ t₀ (S₁ closed), current grows exponentially: I(t) = I₀(1 − e^{−Rt/L}). For t > t₀ (S₁ open, S₂ closed), current decays exponentially through R: I(t) = I(t₀)e^{−R(t−t}0^{)/L} (Graph A).\nKahan Galti Ho Sakti Hai: Exponential growth followed by exponential decay (Graph A).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "img": "medzenith-pyq/80eec0a96598405c9be6",
+   "optionImages": [
+    [
+     "medzenith-pyq/4c7dd4da3e16347f0b7f"
+    ],
+    [
+     "medzenith-pyq/3f3d98ceeed19706acda"
+    ],
+    [
+     "medzenith-pyq/58953bb32119c125a683"
+    ],
+    [
+     "medzenith-pyq/dea7ba45391bed486dd5"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-100",
+   "no": 100,
+   "q": "A power transmission line feeds input power at 2300 V to a step down transformer with its primary windings having 4000 turns. The output power is delivered at 230 V by the transformer. If the current in the primary of the transformer is 5A and its efficiency is 90%, the output current would be :",
+   "o": [
+    "50 A",
+    "45 A",
+    "35 A",
+    "25 A"
+   ],
+   "a": 2,
+   "s": "Q100. (JEE Main 2019 (Online) 9th January Evening Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Output Current): Pᵢₙ = 2300 × 5 = 11500 W. Pₒᵤₜ = 0.90 × 11500 = 10350 W. Iₛ = $\\frac{10350}{230}$ = 45 A.\nKahan Galti Ho Sakti Hai: 90% efficiency lagana na bhoolein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-ac-101",
+   "no": 101,
+   "q": "A series AC circuit containing an inductor (20 mH), a capacitor (120 μF) and a resistor (60 Ω) is driven by an AC source of 24V/50 Hz. The energy dissipated in the circuit in 60 s is :",
+   "o": [
+    "5.65 × 10² J",
+    "2.26 × 10³ J",
+    "5.17 × 10² J",
+    "3.39 × 10³ J"
+   ],
+   "a": 3,
+   "s": "Q101. (JEE Main 2019 (Online) 9th January Evening Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Reactances & Impedance): X_{L} = 100π(0.02) ≈ 6.28 Ω, X = $\\frac{1}{100π × 120 × 10^{−6}}$ ≈ 26.53 Ω. Z = ^{C} √60²+ (26.53 − 6.28)² ≈ 63.32 Ω.\nStep 2 (Energy in 60 s): E = ( Vᵣₘₛ)₂ R t = ( )₂ × 60 × Z $\\frac{24}{63.32}$ 60 ≈ 517 J = 5.17 × 10² J.\nKahan Galti Ho Sakti Hai: Z = √(R² + (X_{C}−X_{L})²) = 63.3 Ω aur E = Iᵣₘₛ² R t.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-ac-102",
+   "no": 102,
+   "q": "A power transmission line feeds input power at 2300 V to a step down transformer with its primary windings having 4000 turns, giving the output power at 230 V. If the current in the primary of the transformer is 5 A, and its efficiency is 90%, the output current would be ;",
+   "o": [
+    "50 A",
+    "45 A",
+    "25 A",
+    "20 A"
+   ],
+   "a": 2,
+   "s": "Q102. (JEE Main 2018 (Online) 16th April Morning Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Output Current): I = $\\frac{0.90 × 2300 × 5}{230}$ = 45 A. s\nKahan Galti Ho Sakti Hai: Efficiency 0.90 multiply karein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-103",
+   "no": 103,
+   "q": "In an a.c. circuit, the instantaneous e.m.f. and current are given by e = 100 sin 30t, i = 20 sin(30t − π/4) In one cycle of a.c., the average power consumed by the circuit and the wattless current are, respectively",
+   "o": [
+    "50, 0",
+    "50, 10",
+    "$\\frac{1000}{√2}$ , 10",
+    "50 , 50 √√2 √√2"
+   ],
+   "a": 3,
+   "s": "Q103. (JEE Main 2018 (Offline)) => Correct Answer: (C)\n\nStep 1 (Average Power & Wattless Current): P = $\\frac{1}{2}$ (100)(20) cos(π/4) = $\\frac{1000}{√2}$ W. Wattless current (rms) I_{w} = Iᵣₘₛ sin(π/4) = ( 20 )($\\frac{1}{√2}$ ) = 10 A. √√2\nKahan Galti Ho Sakti Hai: Wattless current Iᵣₘₛ sinφ = (20/ √2)(1/√2) = 10 A hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Offline)",
+   "note": "JEE Main 2018 (Offline)"
+  },
+  {
+   "id": "mz-ac-104",
+   "no": 104,
+   "q": "An ideal capacitor of capacitance 0.2 μF is charged to a potential difference of 10 V. The charging battery is then disconnected. The capacitor is then connected to an ideal inductor of self inductance 0.5 mH. The current at a time when the potential difference across the capacitor is 5 V, is :",
+   "o": [
+    "0.34 A",
+    "0.25 A",
+    "0.17 A",
+    "0.15 A"
+   ],
+   "a": 3,
+   "s": "Q104. (JEE Main 2018 (Online) 15th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Energy Conservation): $\\frac{1}{2}$LI₂ = $\\frac{1}{2}$C(V ₂ − V₂) ⇒ I = 0 √ √V₀²− V² = √0.2 × 10⁻⁶ √100 − 25 = 0.02 × √75 ≈ $\\frac{C}{L}$ 0.5 × 10⁻³ 0.173 A ≈ 0.17 A.\nKahan Galti Ho Sakti Hai: V₀² − V² = 100 − 25 = 75 lagayein, (10 − 5)² nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-105",
+   "no": 105,
+   "q": "A sinusoidal voltage of peak value 283 V and angular frequency 320/s is applied to a series LCR circuit. Given that R = 5 Ω, L=25 mH and C = 1000 μF. The total impedance, and phase difference between the voltage across the source and the current will respectively be :",
+   "o": [
+    "10 Ω and tan⁻¹(5/3)",
+    "7 Ω and 45°",
+    "10 Ω and tan⁻¹(8/3)",
+    "7 Ω and tan⁻¹(5/3)"
+   ],
+   "a": 2,
+   "s": "Q105. (JEE Main 2017 (Online) 9th April Morning Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Reactances & Impedance): X_{L} = 320(0.025) = 8 Ω, X_{C} = $\\frac{1}{320 × 10^{−3}}$ = 3.125 Ω. Z = √5²+ (8 − 3.125)² = √25 + 23.77 ≈ 7 Ω.\nStep 2 (Phase Angle): tanφ = $\\frac{4.875}{5}$ ≈ 1 ⇒ φ ≈ 45°.\nKahan Galti Ho Sakti Hai: X_{L} = 8 Ω, X_{C} ≈ 3.125 Ω, R = 5 Ω se Z ≈ 7 Ω aur φ ≈ 45° milta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-106",
+   "no": 106,
+   "q": "A series LR circuit is connected to a voltage source with V(t) = V0 sin Ωt. After very large time, current I(t) behaves as (t₀ ≫ $\\frac{L}{R}$ ):",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Q106. (JEE Main 2016 (Online) 9th April Morning Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Steady State Sinusoidal Response): After t₀ ≫ L/R, the transient exponential term decays to zero, leaving a pure steady-state sinusoidal current lagging V(t) by φ (Graph B).\nKahan Galti Ho Sakti Hai: t ≫ L/R par current steady-state sinusoidal ban jaata hai jo voltage se lag karta hai (Graph B).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "optionImages": [
+    [
+     "medzenith-pyq/efc0681d1da42bc2c6e0"
+    ],
+    [
+     "medzenith-pyq/60c901a0468a4373c178"
+    ],
+    [
+     "medzenith-pyq/59dab8b7ecdd3abe3981"
+    ],
+    [
+     "medzenith-pyq/8da873f947c1e9f22849"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-107",
+   "no": 107,
+   "q": "An arc lamp requires a direct current of 10 A at 80 V to function. If it is connected to a 220 V (rms), 50 Hz AC supply, the series inductor needed for it to work is close to :",
+   "o": [
+    "0.044 H",
+    "0.065 H",
+    "80 H",
+    "0.08 H"
+   ],
+   "a": 2,
+   "s": "Q107. (JEE Main 2016 (Offline)) => Correct Answer: (B)\n\nStep 1 (Lamp Resistance & Impedance): R = $\\frac{80}{10}$ = 8 Ω. For 10 A on 220 V AC: Z = $\\frac{220}{10}$ = 22 Ω.\nStep 2 (Inductance): X_{L} = √22²− 8² = √420 ≈ 20.5 Ω ⇒ L = $\\frac{20.5}{100π}$ ≈ 0.065 H.\nKahan Galti Ho Sakti Hai: Z² = R² + X_{L}² lagayein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)"
+  },
+  {
+   "id": "mz-ac-108",
+   "no": 108,
+   "q": "For the LCR circuit, shown here, the current is observed to lead the applied voltage. An additional capacitor C' , when joined with the capacitor C present in the circuit , makes the power factor of the circuit unity. The capacitor C', must have been connected in :",
+   "o": [
+    "series with C and has a magnitude $\\frac{1 − ω^{2}LC}{ω^{2}L}$",
+    "series with C and has a magnitude $\\frac{C}{(ω^{2}LC − 1)}$",
+    "parallel with C and has a magnitude $\\frac{C}{(ω^{2}LC − 1)}$",
+    "parallel with C and has a magnitude $\\frac{1 − ω^{2}LC}{ω^{2}L}$"
+   ],
+   "a": 4,
+   "s": "Q108. (JEE Main 2015 (Online) 11th April Morning Slot) =>\n\nCorrect Answer: (D)\nStep 1 (Need to Increase C_{eq}): Current leads voltage ⇒ X_{C} > X_{L}. To achieve unity power factor (X_{C,eq} = X_{L}), X_{C} must decrease, so C_{eq} must increase ⇒ C′ must be in parallel with C.\nStep 2 (Solve for C′): C + C′ = $\\frac{1}{ω^{2}L}$ ⇒ C′ = $\\frac{1}{ω^{2}L}$ − C = $\\frac{1 − ω^{2}LC}{ω^{2}L}$ .\nKahan Galti Ho Sakti Hai: X_{C} ghatane ke liye C badhana padta hai, jo parallel me jodne se hota hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "img": "medzenith-pyq/2da128f36e9c0cb375f3"
+  },
+  {
+   "id": "mz-ac-109",
+   "no": 109,
+   "q": "The AC voltage across a resistance can be measured using a :",
+   "o": [
+    "potentiometer",
+    "moving coil galvanometer",
+    "moving magnet galvanometer",
+    "hot wire voltmeter"
+   ],
+   "a": 4,
+   "s": "Q109. (JEE Main 2015 (Online) 11th April Morning Slot) =>\n\nCorrect Answer: (D)\nStep 1 (AC Measurement): A hot wire voltmeter works on Joule heating (Iᵣₘₛ²R), so it measures AC RMS voltage (moving coil/magnet galvanometers read zero average over a cycle).\nKahan Galti Ho Sakti Hai: Moving coil galvanometer AC par zero average reading deta hai; hot wire instrument RMS measure karta hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-110",
+   "no": 110,
+   "q": "In the circuits (a) and (b) switches S1 and S2 are closed at t = 0 and are kept closed for a long time. The variation of currents in the two circuits for t ≥ 0 are roughly shown by (figures are schematic and not drawn to scale) :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Q110. (JEE Main 2015 (Online) 10th April Morning Slot) =>\n\nCorrect Answer: (A)\nStep 1 (Compare RC and LR): In RC circuit (a), current starts at E/R and decays exponentially to 0. In LR circuit (b), current starts at 0 and grows exponentially to E/R (Graph A).\nKahan Galti Ho Sakti Hai: RC me current E/R se 0 ghatta hai aur LR me 0 se E/R badhta hai (Graph A).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "img": "medzenith-pyq/7a6aa8df316b931168e7",
+   "optionImages": [
+    [
+     "medzenith-pyq/e34167fcab732e29a949"
+    ],
+    [
+     "medzenith-pyq/68db2d89011c803e2823"
+    ],
+    [
+     "medzenith-pyq/e78d89c56935493fb041"
+    ],
+    [
+     "medzenith-pyq/601e6f140ad398f4797e"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-111",
+   "no": 111,
+   "q": "An inductor (L = 0.03 H) and a resistor (R = 0.15 kΩ) are connected in series to a battery of 15 V EMF in a circuit shown below. The key K₁ has been kept closed for a long time. Then at t = 0, K₁ is opened and key K₂ is closed simultaneously. At t = 1 ms, the current in the circuit will be :",
+   "o": [
+    "6.7 mA",
+    "0.67 mA",
+    "100 mA",
+    "67 mA"
+   ],
+   "a": 2,
+   "s": "Q111. (JEE Main 2015 (Offline)) => Correct Answer: (B)\n\nStep 1 (Decay Current): I₀ = $\\frac{15}{150}$ = 0.1 A = 100 mA. τ = $\\frac{0.03}{150}$ = 0.2 ms. At t = 1 ms = 5τ: I = $\\frac{100 mA}{e^{5}}$ = ≈ 0.67 mA. $\\frac{100}{150}$\nKahan Galti Ho Sakti Hai: 1 ms / 0.2 ms = 5τ, aur e₅ ≈ 150 diya hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)",
+   "img": "medzenith-pyq/a4cfccd3714c8f425ab6"
+  },
+  {
+   "id": "mz-ac-112",
+   "no": 112,
+   "q": "An LCR circuit is equivalent to a damped pendulum. In an LCR circuit the capacitor is charged to Q₀ and then connected to the L and R as shown below : If a student plots graphs of the square of maximum charge (Q_{Max}²) on the capacitor with time(t) for two different values L₁ and L₂ (L₁ > L₂) of L then which of the following represents this graph correctly ? (plots are schematic and not drawn to scale)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Q112. (JEE Main 2015 (Offline)) => Correct Answer: (C)\n\nStep 1 (Damping Rate): Envelope decays as Q (t) = Q Max 0 e^{−Rt/(2L)} ⇒ Q_{Max}² = Q₀² e^{−Rt/L}. Larger L₁ (> L₂) gives slower decay, so L₁ curve stays above L₂ (Graph C).\nKahan Galti Ho Sakti Hai: L bada hone par damping kam hoti hai, isliye L₁ ka curve upar rahega (Graph C).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)",
+   "img": "medzenith-pyq/91a28d42363ebdee3ab1",
+   "optionImages": [
+    [
+     "medzenith-pyq/403d3aba61f54b9af089"
+    ],
+    [
+     "medzenith-pyq/5f757036988b1fd2635c"
+    ],
+    [
+     "medzenith-pyq/610a369a9277ce303f90"
+    ],
+    [
+     "medzenith-pyq/aee8d6e8847d2bec0402"
+    ]
+   ]
+  },
+  {
+   "id": "mz-ac-113",
+   "no": 113,
+   "q": "A sinusoidal voltage V(t) = 100 sin (500t) is applied across a pure inductance of L = 0.02 H. The current through the coil is :",
+   "o": [
+    "10 cos(500t)",
+    "−10 cos(500t)",
+    "10 sin(500t)",
+    "−10 sin(500t)"
+   ],
+   "a": 2,
+   "s": "Q113. (JEE Main 2014 (Online) 12th April Morning Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Current Lags Voltage by 90°): X_{L} = 500(0.02) = 10 Ω ⇒ I₀ = $\\frac{100}{10}$ = 10 A. I = 10 sin(500t − π/2) = −10 cos(500t).\nKahan Galti Ho Sakti Hai: sin(θ − π/2) = −cos(θ) hota hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-114",
+   "no": 114,
+   "q": "When the rms voltages VL, VC and VR are measured respectively across the inductor L, the capacitor C and the resistor R in a series LCR circuit connected to an AC source, it is found that the ratio VL : VC : VR = 1 : 2 : 3. If the rms voltage of the AC source is 100 V, then VR is close to :",
+   "o": [
+    "50 V",
+    "70 V",
+    "90 V",
+    "100 V"
+   ],
+   "a": 3,
+   "s": "Q114. (JEE Main 2014 (Online) 9th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Phasor Sum): Let V_{L} = x, V_{C} = 2x, V_{R} = 3x. Vᵣₘₛ = √V_{R}²+ (V_{C}− V_{L})² = √9x²+ x² = √10 x = 100 V.\nStep 2 (Find V_{R}): V_{R} = 3x = $\\frac{300}{√10}$ ≈ 94.8 V ≈ 90 V.\nKahan Galti Ho Sakti Hai: V_{R} = 300/√10 ≈ 95 V, jo 90 V ke sabse kareeb hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-115",
+   "no": 115,
+   "q": "In the circuit shown here, the point ‘C’ is kept connected to point ‘A’ till the current flowing through the circuit becomes constant. Afterward, suddenly, point ‘C’ is disconnected from point ‘A’ and connected to point ‘B’ at time t = 0. Ratio of the voltage across resistance and the inductor at t = L/R will be equal to :",
+   "o": [
+    "$\\frac{e}{1 − e}$",
+    "1",
+    "−1",
+    "$\\frac{1 − e}{e}$"
+   ],
+   "a": 3,
+   "s": "Q115. (JEE Main 2014 (Offline)) => Correct Answer: (C)\n\nStep 1 (KVL in Source-Free LR Loop): After connecting C to B, the closed loop has only R and L, so V_{R} + V_{L} = 0 ⇒ V_{R}/V_{L} = −1 at all times!\nKahan Galti Ho Sakti Hai: Closed LR loop me KVL se V_{R} + V_{L} = 0 hamesha hota hai, isliye ratio = −1 (time ki zaroorat hi nahi!).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Offline)",
+   "note": "JEE Main 2014 (Offline)",
+   "img": "medzenith-pyq/1a5798ec6df19c929b91"
+  },
+  {
+   "id": "mz-ac-116",
+   "no": 116,
+   "q": "When resonance is produced in a series LCR circuit, then which of the following is not correct?",
+   "o": [
+    "Current in the circuit is in phase with the applied voltage.",
+    "Inductive and capacitive reactances are equal.",
+    "If R is reduced, the voltage across capacitor will increase.",
+    "Impedance of the circuit is maximum."
+   ],
+   "a": 4,
+   "s": "Q116. (JEE Main 2013 (Online) 25th April Morning Slot) =>\n\nCorrect Answer: (D)\nStep 1 (Identify Incorrect Statement): At resonance in series LCR, impedance Z = R is minimum, not maximum.\nKahan Galti Ho Sakti Hai: Resonance par impedance minimum hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-117",
+   "no": 117,
+   "q": "A series LR circuit is connected to an ac source of frequency ω and the inductive reactance is equal to 2R. A capacitance of capacitive reactance equal to R is added in series with L and R. The ratio of the new power factor to the old one is :",
+   "o": [
+    "√ $\\frac{2}{3}$",
+    "√ $\\frac{2}{5}$",
+    "√ $\\frac{3}{2}$",
+    "√ $\\frac{5}{2}$"
+   ],
+   "a": 4,
+   "s": "Q117. (JEE Main 2013 (Online) 25th April Morning Slot) =>\n\nCorrect Answer: (D)\nStep 1 (Compare Power Factors): Initially, Z₁ = √R²+ (2R)² = √5 R ⇒ cosφ = 1 . After adding X = R, Z = 1 C 2 √√5 √R²+ (2R − R)² = √2 R ⇒ cosφ₂ = $\\frac{1}{√2}$.\nStep 2 (Ratio): $\\frac{cosφ_{2}}{cosφ_{1}}$ = √ $\\frac{5}{2}$ .\nKahan Galti Ho Sakti Hai: New/old ratio poochha hai: √5/√2 = √(5/2).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-ac-118",
+   "no": 118,
+   "q": "An LCR circuit as shown in the figure is connected to a voltage source whose frequency can be varied. The frequency, at which the voltage across the resistor is maximum, is :",
+   "o": [
+    "902 Hz",
+    "143 Hz",
+    "23 Hz",
+    "345 Hz"
+   ],
+   "a": 3,
+   "s": "Q118. (JEE Main 2013 (Online) 22th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Resonance Frequency): f = $\\frac{1}{2π√24 × 2 × 10^{−6}}$ = ⁰ $\\frac{1}{2π × 6.928 × 10^{−3}}$ ≈ 23 Hz.\nKahan Galti Ho Sakti Hai: Voltage across resistor maximum resonance par hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "img": "medzenith-pyq/2fdda1b11caf71675f5c"
+  },
+  {
+   "id": "mz-ac-119",
+   "no": 119,
+   "q": "In the circuit shown here, the voltage across L and C are respectively 300 V and 400 V. The voltage E of the ac source is :",
+   "o": [
+    "400 Volt",
+    "500 Volt",
+    "100 Volt",
+    "700 Volt"
+   ],
+   "a": 3,
+   "s": "Q119. (JEE Main 2013 (Online) 9th April Morning Slot) =>\n\nCorrect Answer: (C)\nStep 1 (Net Voltage): V_{L} and V_{C} are 180° out of phase, so E = |V_{C} − V_{L}| = |400 − 300| = 100 V.\nKahan Galti Ho Sakti Hai: V_{L} aur V_{C} opposite phase me hote hain (100 V, 700 V nahi!).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/6277113d1214e16114f5"
+  },
+  {
+   "id": "mz-ac-120",
+   "no": 120,
+   "q": "A generator has armature resistance of 0.1 Ω and develops an induced emf of 120 V when driven at its rated speed. Its terminal voltage when a current of 50 A is being drawn is",
+   "o": [
+    "120 V",
+    "5 V",
+    "115 V",
+    "70 V"
+   ],
+   "a": 3,
+   "s": "Q120. (AIEEE 2012 (Online) 19th May) => Correct Answer: (C)\n\nStep 1 (Terminal Voltage): V = E − Ir = 120 − 50(0.1) = 115 V.\nKahan Galti Ho Sakti Hai: V = E − Ir.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-ac-121",
+   "no": 121,
+   "q": "In an LCR circuit shown in the following figure, what will be the readings of the voltmeter across the resistor and ammeter if an a.c. source of 220 V and 100 Hz is connected to it as shown?",
+   "o": [
+    "800 V, 8 A",
+    "110 V, 1.1 A",
+    "300 V, 3 A",
+    "220 V, 2.2 A"
+   ],
+   "a": 4,
+   "s": "Q121. (AIEEE 2012 (Online) 7th May) => Correct Answer: (D)\n\nStep 1 (Resonance): Since V_{L} = V_{C} = 300 V, the circuit is at resonance! Thus V_{R} = V_{source} = 220 V, and I = $\\frac{220}{100}$ = 2.2 A.\nKahan Galti Ho Sakti Hai: V_{L} = V_{C} = 300 V hone se resonance hai, isliye poora 220 V resistor par drop hoga.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 7th May",
+   "note": "AIEEE 2012 (Online) 7th May",
+   "img": "medzenith-pyq/4bd9297dbb2f8c7d4bdc"
+  },
+  {
+   "id": "mz-ac-122",
+   "no": 122,
+   "q": "A fully charged capacitor C with initial charge q₀ is connected to a coil of self inductance L at t = 0. The time at which the energy is stored equally between the electric and the magnetic fields is :",
+   "o": [
+    "$\\frac{π}{4}$√LC",
+    "2π√LC",
+    "√LC",
+    "π√LC"
+   ],
+   "a": 1,
+   "s": "Q122. (AIEEE 2011) => Correct Answer: (A)\n\nStep 1 (Equal Energy): cos²(ωt) = $\\frac{1}{2}$ ⇒ ωt = $\\frac{π}{4}$ ⇒ t = $\\frac{π}{4}$ √LC.\nKahan Galti Ho Sakti Hai: 50% energy par ωt = π/4 (T/8) hota hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-ac-123",
+   "no": 123,
+   "q": "In a series LCR circuit R = 200 Ω and the voltage and the frequency of the main supply are 220 V and 50 Hz respectively. On taking out the capacitance from the circuit the current lags behind the voltage by 30°. On taking out the inductor from the circuit the current leads the voltage by 30°. The power dissipated in the circuit is",
+   "o": [
+    "305 W",
+    "210 W",
+    "zero",
+    "242 W"
+   ],
+   "a": 4,
+   "s": "Q123. (AIEEE 2010) => Correct Answer: (D)\n\nStep 1 (Resonance): Equal phase angles (30° lag and 30° lead) imply X = X , so the LCR circuit is at resonance (Z = R = ^{LC} 200 Ω).\nStep 2 (Power): P = V² = 220² = 242 W. R 200\nKahan Galti Ho Sakti Hai: X_{L} = X_{C} hone se P = V2/R = 242 W.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010"
+  },
+  {
+   "id": "mz-ac-124",
+   "no": 124,
+   "q": "In the circuit shown below, the key K is closed at t = 0. The current through the battery is",
+   "o": [
+    "$\\frac{VR_{1}R_{2}}{√R_{1}^{2}+ R_{2}^{2}}$ at t = 0 and $\\frac{V}{R_{2}}$ at t = ∞",
+    "$\\frac{V}{R_{2}}$ at t = 0 and $\\frac{V(R_{1}+ R_{2})}{R_{1}R_{2}}$ at t = ∞",
+    "$\\frac{V}{R_{2}}$ at t = 0 and $\\frac{VR_{1}R_{2}}{√R_{1}^{2}+ R_{2}^{2}}$ at t = ∞",
+    "$\\frac{V(R_{1}+ R_{2})}{R_{1}R_{2}}$ at t = 0 and $\\frac{V}{R_{2}}$ at t = ∞"
+   ],
+   "a": 2,
+   "s": "Q124. (AIEEE 2010) => Correct Answer: (B)\n\nStep 1 (t = 0 and t = ∞): At t = 0, inductor branch is open ⇒ I = $\\frac{V}{R_{2}}$. At t = ∞, L is short ⇒ R₁ ∥ R₂ ⇒ I = $\\frac{V(R_{1}+ R_{2})}{R_{1}R_{2}}$ .\nKahan Galti Ho Sakti Hai: t = 0 par sirf R₂ aur t = ∞ par R₁ ∥ R₂.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010",
+   "img": "medzenith-pyq/2eec05c233080a603031"
+  },
+  {
+   "id": "mz-ac-125",
+   "no": 125,
+   "q": "An inductor of inductance L = 400 mH and resistors of resistance R₁ = 2 Ω and R₂ = 2 Ω are connected to a battery of emf E = 12 V as shown in the figure. The internal resistance of the battery is negligible. The switch S is closed at t = 0. The potential drop across L as a function of time is :",
+   "o": [
+    "$\\frac{12}{2}$ e⁻³ᵗ V? Wait: $\\frac{12}{2}$e⁻³ᵗ",
+    "6(1 − e^{−t/0.2}) V",
+    "12 e⁻⁵ᵗ V",
+    "6 e⁻⁵ᵗ V"
+   ],
+   "a": 3,
+   "s": "Q125. (AIEEE 2009) => Correct Answer: (C)\n\nStep 1 (L-R₂ Branch): Branch is directly across the 12 V battery, with τ = $\\frac{L}{R_{2}}$ = $\\frac{0.4}{2}$ = 0.2 s ⇒ 1/τ = 5 s⁻¹.\nStep 2 (Voltage Across L): V_{L}(t) = E e^{−t/τ} = 12 e⁻⁵ᵗ V.\nKahan Galti Ho Sakti Hai: L-R₂ branch seedha 12 V ideal battery ke parallel me hai, isliye V_{L}(0) = 12 V hoga (Option C).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009",
+   "img": "medzenith-pyq/ce405362801cf4c08d65"
+  },
+  {
+   "id": "mz-ac-126",
+   "no": 126,
+   "q": "In an a.c. circuit the voltage applied is E = E₀ sin ωt. The resulting current in the circuit is I = I₀ sin(ωt − π/2). The power consumption in the circuit is given by",
+   "o": [
+    "P = √2 E₀I₀",
+    "P = $\\frac{E_{0}I_{0}}{√2}$",
+    "P = zero",
+    "P = $\\frac{E_{0}I_{0}}{2}$"
+   ],
+   "a": 3,
+   "s": "Q126. (AIEEE 2007) => Correct Answer: (C)\n\nStep 1 (Zero Average Power): Phase difference φ = π/2 ⇒ cos(π/2) = 0 ⇒ P = 0.\nKahan Galti Ho Sakti Hai: π/2 phase difference par average power zero hoti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-ac-127",
+   "no": 127,
+   "q": "In a series resonant LCR circuit, the voltage across R is 100 volts and R = 1 kΩ with C = 2 μF. The resonant frequency ω is 200 rad/s. At resonance the voltage across L is",
+   "o": [
+    "2.5 × 10⁻² V",
+    "40 V",
+    "250 V",
+    "4 × 10⁻³ V"
+   ],
+   "a": 3,
+   "s": "Q127. (AIEEE 2006) => Correct Answer: (C)\n\nStep 1 (Current & V_{L}): At resonance, I = $\\frac{V_{R}}{R}$ = $\\frac{100}{1000}$ = 0.1 A, and X = X = $\\frac{1}{200 × 2 × 10^{−6}}$ = 2500 Ω. ^{LC}\nStep 2 (Voltage Across L): V_{L} = I X_{L} = 0.1 × 2500 = 250 V.\nKahan Galti Ho Sakti Hai: Resonance par X_{L} = X_{C} use karke V_{L} = I X_{C} nikalein.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-ac-128",
+   "no": 128,
+   "q": "In an AC generator, a coil with N turns, all of the same area A and total resistance R, rotates with frequency ω in a magnetic field B. The maximum value of emf generated in the coil is",
+   "o": [
+    "N.A.B.R.ω",
+    "N.A.B",
+    "N.A.B.R.",
+    "N.A.B.ω"
+   ],
+   "a": 4,
+   "s": "Q128. (AIEEE 2006) => Correct Answer: (D)\n\nStep 1 (Max EMF): eₘₐₓ = NBAω (independent of R).\nKahan Galti Ho Sakti Hai: EMF resistance R par depend nahi karta.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-ac-129",
+   "no": 129,
+   "q": "The self inductance of the motor of an electric fan is 10 H. In order to impart maximum power at 50 Hz, it should be connected to a capacitance of",
+   "o": [
+    "8 μF",
+    "4 μF",
+    "2 μF",
+    "1 μF"
+   ],
+   "a": 4,
+   "s": "Q129. (AIEEE 2005) => Correct Answer: (D)\n\nStep 1 (Resonance C): C = $\\frac{1}{4π^{2}f^{2}L}$ = $\\frac{1}{4 × 10 × 2500 × 10}$ = 10⁻⁶ F = 1 μF.\nKahan Galti Ho Sakti Hai: π² ≈ 10 use karne par 1 μF aata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-ac-130",
+   "no": 130,
+   "q": "The phase difference between the alternating current and emf is π/2. Which of the following cannot be the constituent of the circuit?",
+   "o": [
+    "R, L",
+    "C alone",
+    "L alone",
+    "L, C"
+   ],
+   "a": 1,
+   "s": "Q130. (AIEEE 2005) => Correct Answer: (A)\n\nStep 1 (Check Circuits): A circuit containing R and L has 0 < φ < π/2, never exactly π/2.\nKahan Galti Ho Sakti Hai: R hone par phase difference π/2 nahi ho sakta.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-ac-131",
+   "no": 131,
+   "q": "A circuit has a resistance of 12 ohm and an impedance of 15 ohm. The power factor of the circuit will be",
+   "o": [
+    "0.4",
+    "0.8",
+    "0.125",
+    "1.25"
+   ],
+   "a": 2,
+   "s": "Q131. (AIEEE 2005) => Correct Answer: (B)\n\nStep 1 (Power Factor): cosφ = $\\frac{R}{Z}$ = $\\frac{12}{15}$ = 0.8.\nKahan Galti Ho Sakti Hai: cosφ = R/Z.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-ac-132",
+   "no": 132,
+   "q": "Alternating current can not be measured by D.C. ammeter because",
+   "o": [
+    "Average value of current for complete cycle is zero",
+    "Changes direction",
+    "A.C. can not pass through D.C. Ammeter",
+    "Ammeter will get damaged."
+   ],
+   "a": 1,
+   "s": "Q132. (AIEEE 2004) => Correct Answer: (A)\n\nStep 1 (Zero Average): A DC ammeter measures average current, which is zero over a complete cycle of AC.\nKahan Galti Ho Sakti Hai: Full cycle par AC ki average value zero hoti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-ac-133",
+   "no": 133,
+   "q": "In an LCR series a.c. circuit, the voltage across each of the components, L, C and R is 50 V. The voltage across the L, C combination will be :",
+   "o": [
+    "100 V",
+    "50√2",
+    "50 V",
+    "0 V (zero)"
+   ],
+   "a": 4,
+   "s": "Q133. (AIEEE 2004) => Correct Answer: (D)\n\nStep 1 (L-C Combination): V_{L} and V_{C} are 180° out of phase and equal (50 V), so V_{LC} = |V_{L} − V_{C}| = 0 V.\nKahan Galti Ho Sakti Hai: Sirf L-C combination ke across voltage poocha hai, poora LCR nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-ac-134",
+   "no": 134,
+   "q": "In a LCR circuit capacitance is changed from C to 2C. For the resonant frequency to remain unchanged, the inductance should be changed from L to",
+   "o": [
+    "L/2",
+    "2L",
+    "4L",
+    "L/4"
+   ],
+   "a": 1,
+   "s": "Q134. (AIEEE 2004) => Correct Answer: (A)\n\nStep 1 (LC = Constant): C → 2C requires L → L/2.\nKahan Galti Ho Sakti Hai: LC constant rakhne ke liye L aadha karna hoga.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-ac-135",
+   "no": 135,
+   "q": "In an oscillating LC circuit the maximum charge on the capacitor is Q. The charge on the capacitor when the energy is stored equally between the electric and magnetic field is",
+   "o": [
+    "$\\frac{Q}{2}$",
+    "Q √√3",
+    "Q √√2",
+    "Q"
+   ],
+   "a": 3,
+   "s": "Q135. (AIEEE 2003) => Correct Answer: (C)\n\nStep 1 (Equal Energy): q² = ( Q²) ⇒ q = Q . 2C $\\frac{1}{2}$2C √√2\nKahan Galti Ho Sakti Hai: Energy half hone par charge Q/√2 hota hai, Q/2 nahi!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-ac-136",
+   "no": 136,
+   "q": "The core of any transformer is laminated so as to",
+   "o": [
+    "reduce the energy loss due to eddy currents",
+    "make it light weight",
+    "make it robust and strong",
+    "increase the secondary voltage"
+   ],
+   "a": 1,
+   "s": "Q136. (AIEEE 2003) => Correct Answer: (A)\n\nStep 1 (Laminated Core): Laminations break eddy current paths, drastically reducing eddy current heat loss.\nKahan Galti Ho Sakti Hai: Lamination eddy current loss kam karne ke liye hoti hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-ac-137",
+   "no": 137,
+   "q": "The power factor of AC circuit having resistance (R) and inductance (L) connected in series and an angular velocity ω is",
+   "o": [
+    "R/ωL",
+    "$\\frac{R}{(R^{2}+ ω^{2}L^{2})^{1/2}}$",
+    "ωL/R",
+    "$\\frac{R}{(R^{2}− ω^{2}L^{2})^{1/2}}$"
+   ],
+   "a": 2,
+   "s": "Q137. (AIEEE 2002) => Correct Answer: (B)\n\nStep 1 (Power Factor): cosφ = $\\frac{R}{Z}$ = $\\frac{R}{(R^{2}+ ω^{2}L^{2})^{1/2}}$.\nKahan Galti Ho Sakti Hai: Impedance Z = √(R² + ω²L²).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-ac-138",
+   "no": 138,
+   "q": "In a transformer, number of turns in the primary coil are 140 and that in the secondary coil are 280. If current in primary coil is 4 A, then that in the secondary coil is",
+   "o": [
+    "4 A",
+    "2 A",
+    "6 A",
+    "10 A"
+   ],
+   "a": 2,
+   "s": "Q138. (AIEEE 2002) => Correct Answer: (B)\n\nStep 1 (Current Ratio): Iₛ = Iₚ($\\frac{N_{p}}{N_{s}}$) = 4 × $\\frac{140}{280}$ = 2 A.\nKahan Galti Ho Sakti Hai: Turns double hone par current aadha ho jaata hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-ac-196",
+   "no": 196,
+   "q": "In series RLC resonator, if the self inductance and capacitance become double, the new resonant frequency (f2) and new quality factor (Q2) will be : (f1 = original resonant frequency, Q1 = original quality factor)",
+   "o": [
+    "f₂ = $\\frac{f_{1}}{2}$ and Q₂ = Q₁",
+    "f₂ = f₁ and Q₂ = $\\frac{Q_{1}}{Q_{2}}$",
+    "f₂ = 2f₁ and Q₂ = Q₁",
+    "f₂ = f₁ and Q₂ = 2Q₁"
+   ],
+   "a": 1,
+   "s": "Q196. (JEE Main 2022 (Online) 30th June Morning Shift) =>\n\nCorrect Answer: (A)\nStep 1 (Scale L → 2L, C → 2C): f = → f = f₁. Q = $\\frac{1}{2π√LC}$²2 $\\frac{1}{R}$ √ $\\frac{L}{C}$ → Q₂ = Q₁.\nKahan Galti Ho Sakti Hai: L aur C dono double hone se L/C ratio same rehta hai, isliye Q₂ = Q₁.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-ac-197",
+   "no": 197,
+   "q": "An AC circuit has R = 100 Ω, C = 2 μF and L = 80 mH, connected in series. The quality factor of the circuit is :",
+   "o": [
+    "20",
+    "2",
+    "0.5",
+    "400"
+   ],
+   "a": 2,
+   "s": "Q197. (JEE Main 2020 (Online) 6th September Morning Slot)\n\n=> Correct Answer: (B)\nStep 1 (Q-Factor): Q = $\\frac{1}{R}$√ = $\\frac{1}{100}$ √80 × 10⁻³ = $\\frac{L}{C}$ 2 × 10⁻⁶ $\\frac{200}{100}$ = 2.\nKahan Galti Ho Sakti Hai: Q = (1/R)√(L/C).",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 6th September Morning Slot"
+  },
+  {
+   "id": "mz-ac-198",
+   "no": 198,
+   "q": "For an RLC circuit driven with voltage of amplitude vm and frequency ω = 1 the current exhibits 0 √√LC resonance. The quality factor, Q is given by :",
+   "o": [
+    "$\\frac{CR}{√L}$",
+    "$\\frac{ω_{0}L}{R}$",
+    "$\\frac{ω_{0}R}{L}$",
+    "$\\frac{R}{(ω_{0}C)}$"
+   ],
+   "a": 2,
+   "s": "Q198. (JEE Main 2018 (Offline)) => Correct Answer: (B)\n\nStep 1 (Q-Factor): Q = $\\frac{ω_{0}L}{R}$ .\nKahan Galti Ho Sakti Hai: Q = ω₀L/R.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Offline)",
+   "note": "JEE Main 2018 (Offline)"
+  },
+  {
+   "id": "mz-ac-199",
+   "no": 199,
+   "q": "The plot given below is of the average power delivered to an LRC circuit versus frequency. The quality factor of the circuit is :",
+   "o": [
+    "5.0",
+    "2.0",
+    "2.5",
+    "0.4"
+   ],
+   "a": 2,
+   "s": "Q199. (JEE Main 2013 (Online) 23th April Morning Slot) =>\n\nCorrect Answer: (B)\nStep 1 (Q from Half-Power Bandwidth): Resonance frequency f₀ = 5 kHz, half-power points (at Pₘₐₓ/2 = 0.5 μW) are at ~3.8 kHz and ~6.2 kHz (actually Δf = 2.5 kHz), so Q = $\\frac{f_{0}}{Δf}$ = $\\frac{5}{2.5}$ = 2.0.\nKahan Galti Ho Sakti Hai: Half-power (0.5 μW) par bandwidth Δf = 2.5 kHz hai.",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "img": "medzenith-pyq/c4f59909a4de0808105b"
+  },
+  {
+   "id": "mz-ac-200",
+   "no": 200,
+   "q": "In a series L - C - R circuit, C = 10⁻¹¹ Farad, L = 10⁻⁵ Henry and R = 100 Ohm, when a constant D.C. voltage E is applied to the circuit, the capacitor acquires a charge 10⁻⁹ C. The D.C. source is replaced by a sinusoidal voltage source in which the peak voltage is equal to the constant D.C. voltage E. At resonance the peak value of the charge acquired by the capacitor will be :",
+   "o": [
+    "10⁻¹⁵ C",
+    "10⁻⁶ C",
+    "10⁻¹⁰ C",
+    "10⁻⁸ C"
+   ],
+   "a": 4,
+   "s": "Q200. (JEE Main 2013 (Online) 22th April Morning Slot) =>\n\nCorrect Answer: (D)\nStep 1 (Charge at Resonance = Q × CE): Quality factor Q = $\\frac{1}{100}$ √10⁻⁵ = 10. At resonance, capacitor voltage is Q 10⁻¹¹ times E, so q₀ = Q(CE) = 10 × 10⁻⁹ = 10⁻⁸ C.\nKahan Galti Ho Sakti Hai: Resonance par capacitor par peak charge DC charge ka Q = 10 guna hota hai!",
+   "c": "Alternating Current",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  }
+ ]
+}

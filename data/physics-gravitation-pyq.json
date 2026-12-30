@@ -1,0 +1,4021 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Gravitation",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: grav",
+ "questions": [
+  {
+   "id": "mz-grav-1",
+   "no": 1,
+   "q": "A body of mass is taken from the surface of earth to a height equal to twice the radius of earth . The increase in potential energy will be . ( is acceleration due to gravity at the surface of earth)",
+   "o": [
+    "$\\frac{1}{32}$mgRₑ",
+    "mgR 4 ᵉ",
+    "$\\frac{1}{24}$mgRₑ",
+    "mgR 3 ᵉ"
+   ],
+   "a": 4,
+   "s": "Step 1 (Potential Energy Gain): ΔU =$\\frac{mgh}{1 + h/R_{e}}$=\n$\\frac{mg(2R_{e})}{1 + 2}$=$\\frac{2}{3}$mgRₑ.\nKahan Galti Ho Sakti Hai: mgh formula sirf h << Rₑ ke liye hota hai; yahan mgh/(1+h/Rₑ) lagayein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-2",
+   "no": 2,
+   "q": "When one moves from a point 16 km below the earth's surface to a point 16 km above the earth's surface, the change in g is approximately α%. The value of α is ____ . (Take radius of the earth = 6400 km.)",
+   "o": [
+    "0.12",
+    "0.25",
+    "0.50",
+    "0.75"
+   ],
+   "a": 2,
+   "s": "Step 1 (Compare g at Depth & Height): At depth d =\n16 km: g_{d} = g(1 −$\\frac{d}{R}$).\nAt height h = 16 km: gₕ = g(1 −$\\frac{2h}{16R}$).\nChange = g − g = g$\\frac{h}{R}$= g( ) = 0.0025 g =\nᵈ ʰ 6400\n0.25% ⇒ α = 0.25.\nKahan Galti Ho Sakti Hai: Depth par 1 − d/R aur height par 1 − 2h/R hota hai, so difference h/R aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-3",
+   "no": 3,
+   "q": "The height in terms of radius of the earth (R), at which the acceleration due to gravity becomes$\\frac{g}{u9rf}$, where g is acceleration due to gravity on earth's s ace, is ____ .",
+   "o": [
+    "√3R",
+    "2√2R",
+    "2 R",
+    "$\\frac{4}{9}$R"
+   ],
+   "a": 3,
+   "s": "Step 1 (Height Formula): g' =$\\frac{g}{(1 + h/R)^{2}}$=$\\frac{g}{9}$⇒ 1 +\n$\\frac{h}{R}$= 3 ⇒ h = 2R.\nKahan Galti Ho Sakti Hai: Centre se distance 3R hai, isliye surface se height 3R − R = 2R hogi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-4",
+   "no": 4,
+   "q": "If a body of mass 1 kg falls on the earth from infinity, it attains velocity (v) and kinetic energy (k) on reaching the surface of earth. The values of v and k respectively are __________. (Take radius of earth to be 6400 km and g = 9.8 m/s2)",
+   "o": [
+    "11.2 km/s; 6.27 × 10⁷ J",
+    "11.2 km/s; 12.54 × 10⁷ J",
+    "8.8 km/s; 6.27 × 10⁷ J",
+    "8.8 km/s; 12.54 × 10⁷ J — 201 QUESTIONS"
+   ],
+   "a": 1,
+   "s": "Step 1 (Escape Speed & KE): v =√2gR= 11.2 km/s.\nK =$\\frac{1}{2}$mv² = mgR = 1 × 9.8 × 6.4 × 10⁶ = 6.27 × 10⁷ J.\nKahan Galti Ho Sakti Hai: KE = mgRₑ directly calculate karna sabse fast hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Evening Shift"
+  },
+  {
+   "id": "mz-grav-6",
+   "no": 6,
+   "q": "Three masses 200 kg, 300 kg and 400 kg are placed at the vertices of an equilateral triangle with sides 20 m. They are rearranged on the vertices of a bigger triangle of side 25 m and with the same centre. The work done in this process ____ J. (Gravitational constant G = 6.7 × 10⁻¹¹ N m²/kg²)",
+   "o": [
+    "4.77 × 10⁻⁷",
+    "1.74 × 10⁻⁷",
+    "9.86 × 10⁻⁶",
+    "2.85 × 10⁻⁷"
+   ],
+   "a": 2,
+   "s": "Step 1 (Change in Potential Energy): W = U_{f} − Uᵢ =\nG(m₁m₂ + m₂m₃ + m₃m₁)($\\frac{1}{+2300}$−$\\frac{1}{42050}$).\nSum of pairs = (200×300 0× + 400×200) =\n2.6 × 10⁵.\nW = 6.7 × 10⁻¹¹ × 2.6 × 10⁵ × 0.01 = 1.74 × 10⁻⁷ J.\nKahan Galti Ho Sakti Hai: 1/20 − 1/25 = 1/100 = 0.01.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-7",
+   "no": 7,
+   "q": "Given below are two statements :\nStatement I : A satellite is moving around earth in the orbit very close to the earth surface. The time period of revolution of satellite depends upon the density of earth.\nStatement II : The time period of revolution of the satellite is (for satellite very close to the earth surface), where radius of earth and acceleration due to gravity.\nIn the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 3,
+   "s": "Step 1 (Time Period Formula): T = 2π√$\\frac{R_{e}}{g}$=\n√$\\frac{3π}{Gρ}$. Both statements are true.\nKahan Galti Ho Sakti Hai: Close satellite ka time period sirf planet ki density par depend karta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Evening Shift"
+  },
+  {
+   "id": "mz-grav-8",
+   "no": 8,
+   "q": "The escape velocity from a spherical planet A is 10 km/s. The escape velocity from another planet B whose density and radius are 10% of those of planet A, is ____ m/s.",
+   "o": [
+    "1000",
+    "200√5",
+    "1000√2",
+    "100√10"
+   ],
+   "a": 4,
+   "s": "Step 1 (Escape Velocity with Density): vₑ = R\n√$\\frac{8πGρ}{3_{4}}$∝ R√ρ.\nv_{B} = 10 (0.1)√0.1= 100√10m/s.\nKahan Galti Ho Sakti Hai: 10 km/s = 10⁴ m/s.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-grav-9",
+   "no": 9,
+   "q": "Net gravitational force at the center of a square is found to be F₁ when four particles having mass M, 2M, 3M and 4M are placed at the four corners of the square as shown in figure and it is F₂ when the positions of 3M and 4M are interchanged. The ratio $\\frac{F_{1}}{F_{2}}$is$\\frac{α}{√5}$. The value of α is ____ .",
+   "o": [
+    "2",
+    "2√5",
+    "1",
+    "3"
+   ],
+   "a": 1,
+   "s": "Step 1 (Net Force Vectors): Case 1 (4M opp 2M, 3M\nopp M): perpendicular components (2M) and (2M)\nalong diagonals ⇒ F₁ =√2 + 2² ² F₀ = 2√2F₀.\nCase 2 (3M and 4M swapped: 3M opp 2M gives 1, 4M\nopp M gives 3) ⇒ F₂ =√1 + 3² ² F₀ =√10F₀.\n$\\frac{F_{1}}{F_{2}}$=$\\frac{2√2}{√10}$=$\\frac{2}{√5}$⇒ α = 2.\nKahan Galti Ho Sakti Hai: Dono diagonals 90° par hote hain, isliye net force √(F_{d1}² + F_{d2}²) hoga.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "img": "medzenith-pyq/5b54d7aee6c02b4b9693"
+  },
+  {
+   "id": "mz-grav-10",
+   "no": 10,
+   "q": "Initially a satellite of 100 kg is in a circular orbit of radius . This satellite can be moved to a circular orbit of radius by supplying of energy. The value of is . (Take Radius of Earth and )",
+   "o": [
+    "500",
+    "1000",
+    "100",
+    "150"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Supplied): ΔE =$\\frac{GMm}{2}$($\\frac{1}{1.5R}$−$\\frac{1}{3R}$) =\n$\\frac{mgR}{= 1600}$=$\\frac{100 × 10 × 6 × 10^{6}}{6}$= 10⁹ = 1000 × 10⁶ J ⇒ α\n0.\nKahan Galti Ho Sakti Hai: Total energy −GMm/(2r) hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift"
+  },
+  {
+   "id": "mz-grav-11",
+   "no": 11,
+   "q": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The radius vector from the Sun to a planet sweeps out equal areas in equal intervals of time and thus areal velocity of planet is constant.\nReason (R) : For a central force field the angular momentum is a constant.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "(A) is not correct but (R) is correct",
+    "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
+    "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+    "(A) is correct but (R) is not correct"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify):$\\frac{dA}{cdotn}$=$\\frac{L}{an2tm, e}$. Since central force gives\nzero torque, L is st xplaining constant areal\nvelocity.\nKahan Galti Ho Sakti Hai: Kepler's second law L conservation ka direct consequence hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 7th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-12",
+   "no": 12,
+   "q": "An object is kept at rest at a distance of above the earth's surface where is earth's radius. The minimum speed with which it must be projected so that it does not return to earth is : (Assume mass of earth, Universal gravitational constant)",
+   "o": [
+    "√$\\frac{3GM}{R}$",
+    "√$\\frac{2GM}{R}$",
+    "√$\\frac{GM}{2R}$",
+    "√$\\frac{GM}{R}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape Speed from r = 4R): v =√$\\frac{2GM}{R + 3R}$=\n√$\\frac{GM}{2R}$.\nKahan Galti Ho Sakti Hai: Surface se 3R height ka matlab centre se 4R distance hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-13",
+   "no": 13,
+   "q": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason\nAssertion A : The kinetic energy needed to project a body of mass from earth surface to infinity is , where R is the radius of earth.\nReason R : The maximum potential energy of a body is zero when it is projected to infinity from earth surface.\nIn the light of the above statements, choose the correct answer from the options given below Assertion A : The kinetic energy needed to project a body of mass m from earth surface to infinity is $\\frac{1}{R2e}$mgR, where R is the radius of earth. ason R : The maximum potential energy of a body is zero when it is projected to infinity from earth surface.",
+   "o": [
+    "is false but is true",
+    "Both and are true and is the correct explanation of",
+    "is true but is false",
+    "Both and are true but is NOT the correct explanation of"
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify): Escape KE is mgR (not 1/2 mgR!), so A\nis false. R is true (PE = 0 at infinity).\nKahan Galti Ho Sakti Hai: Escape KE = mgR hoti hai, mgR/2 nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2025 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-14",
+   "no": 14,
+   "q": "Earth has mass 8 times and radius 2 times that of a planet. If the escape velocity from the earth is 11.2 km/s, the escape velocity in km/s from the planet will be:",
+   "o": [
+    "8.4",
+    "11.2",
+    "5.6",
+    "2.8"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape Speed): vₚ = vₑ√$\\frac{M_{p}/M_{e}}{R_{p}/R_{e}}$= 11.2\n√$\\frac{1/8}{1/2}$=$\\frac{11.2}{2}$= 5.6 km/s.\nKahan Galti Ho Sakti Hai: Earth ka mass 8 guna aur radius 2 guna hai, so planet ke liye 1/8 aur 1/2 hoga.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 28th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-15",
+   "no": 15,
+   "q": "A satellite is launched into a circular orbit of radius ' R ' around the earth. A second satellite is launched into an orbit of radius 1.03 R . The time period of revolution of the second satellite is larger than the first one approximately by",
+   "o": [
+    "3%",
+    "2.5%",
+    "4.5%",
+    "9%"
+   ],
+   "a": 3,
+   "s": "Step 1 (Percentage Change):$\\frac{ΔT}{T}$=$\\frac{3}{2}$ $\\frac{ΔR}{R}$= 1.5 ×\n3% = 4.5%.\nKahan Galti Ho Sakti Hai: T ∝ R^{3/2}.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-16",
+   "no": 16,
+   "q": "If a satellite orbiting the Earth is 9 times closer to the Earth than the Moon, what is the time period of rotation of the satellite? Given rotational time period of Moon days and gravitational attraction between the satellite and the moon is neglected.",
+   "o": [
+    "3 days",
+    "27 days",
+    "81 days",
+    "1 day"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kepler's Third Law): Tₛₐₜ = 27 × ($\\frac{1}{9}$)^{3/2} =$\\frac{27}{27}$\n= 1 day.\nKahan Galti Ho Sakti Hai: 9^{3/2} = 27.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-grav-17",
+   "no": 17,
+   "q": "A small point of mass is placed at a distance from the centre ' ' of a big uniform solid sphere of mass M and radius R . The gravitational force on ' m ' due to M is . A spherical part of radius is removed from the big sphere as shown in the figure and the gravitational force on m due to remaining part of is found to be . The value of ratio is",
+   "o": [
+    "11 : 10",
+    "12 : 11",
+    "16 : 9",
+    "12 : 9"
+   ],
+   "a": 2,
+   "s": "Step 1 (Superposition): F₁ =$\\frac{GMm}{4R^{2}}$. Cavity mass =\n$\\frac{M}{d2ia7g}$, centre at 2R −$\\frac{R}{h3e}$=$\\frac{5R}{u3rfa}$from P? Look at\nram: cavity touc s s ce on right, so its centre\nis at R − R/3 = 2R/3 from O, hence distance from P is\n2R − 2R/3 = 4R/3!\nF_{cav} =$\\frac{G(M/27)m}{(4R/3)^{2}}$=$\\frac{GMm}{481R^{2}}$.\nF = F − F = GMm( −$\\frac{1}{48}$)/R² =$\\frac{11}{48}$ $\\frac{GMm}{R^{2}}$.\n² ¹ ^{cav} 4\n$\\frac{F_{1}}{F_{2}}$=$\\frac{1/4}{11/48}$= 12 : 11.\nKahan Galti Ho Sakti Hai: Cavity ke centre ki P se distance 2R − 2R/3 = 4R/3 hogi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Morning Shift",
+   "img": "medzenith-pyq/f6030ec427ebdad51572"
+  },
+  {
+   "id": "mz-grav-18",
+   "no": 18,
+   "q": "A satellite of mass is revolving in circular orbit of radius . If energy is supplied to the satellite, it would revolve in a new circular orbit of radius (use radius of earth)",
+   "o": [
+    "4 R",
+    "6 R",
+    "2.5 R",
+    "3 R"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Conservation): −$\\frac{GMm}{4R}$+$\\frac{10^{4}R}{6}$= −\n$\\frac{GMm}{2r}$.\nUsing GM = gR² = 10R² and m = 10³: −2500R +\n1666.7R = −$\\frac{5000R}{r/R}$? Wait:$\\frac{10^{3} × 10R^{2}}{4R_{4}}$= 2500R? No,\n10⁴R/4 = 2500R, and supplied is 10 R/6 = 1666.7R.\nNet energy = −10⁴R($\\frac{1}{4}$−$\\frac{1}{6}$) = −$\\frac{10^{4}R}{12}$= −$\\frac{10^{4}R}{2(r/R)}$⇒\nr = 6R.\nKahan Galti Ho Sakti Hai: 1/4 − 1/6 = 1/12 = 1/(2×6) ⇒ r = 6R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 9th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-19",
+   "no": 19,
+   "q": "An astronaut takes a ball of mass from earth to space. He throws the ball into a circular orbit about earth at an altitude of . From earth's surface to the orbit, the change in total mechanical energy of the ball is . The value of is (take :",
+   "o": [
+    "12",
+    "11",
+    "9",
+    "10"
+   ],
+   "a": 2,
+   "s": "Step 1 (Change in Total Energy): Eᵢ = −$\\frac{GMm}{R_{e}}$. Orbit\nradius r = 6370 + 318.5 = 1.05 Rₑ =$\\frac{21}{20}$Rₑ.\nE_{f} = −$\\frac{GMm}{2r10}$= −$\\frac{10}{M2m1}$ $\\frac{GMm}{R_{e}}$.\nΔE = (1 − )$\\frac{G}{R_{e}}$=$\\frac{11}{21}$ $\\frac{GMm}{R_{e}}$⇒ x = 11.\n21\nKahan Galti Ho Sakti Hai: 318.5 / 6370 = 0.05 = 1/20.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 9th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-21",
+   "no": 21,
+   "q": "Two planets and having masses and move around the sun in circular orbits of and radii respectively. If angular momentum of is and that of is , the ratio of time period is:",
+   "o": [
+    "($\\frac{r_{2}}{r_{1}}$)^{3/2}",
+    "27($\\frac{m_{1}}{m_{2}}$)³",
+    "($\\frac{r_{1}}{r_{2}}$)³",
+    "$\\frac{1}{27}$($\\frac{m_{2}}{m_{1}}$)³"
+   ],
+   "a": 4,
+   "s": "Step 1 (Angular Momentum & Radius): L = m√GMr⇒\nr ∝$\\frac{L^{2}}{m^{2}}$.\n$\\frac{r_{A}}{r_{B}}$= ($\\frac{1}{3}$)²($\\frac{m_{2}}{m_{1}}$)² =$\\frac{1}{9}$($\\frac{m_{2}}{m_{1}}$)².\nStep 2 (Time Period Ratio):$\\frac{T_{A}}{T_{B}}$= ($\\frac{r_{A}}{r_{B}}$)^{3/2} =$\\frac{1}{27}$($\\frac{m_{2}}{m_{1}}$\n)³.\nKahan Galti Ho Sakti Hai: L ∝ m√r se r ∝ L²/m² milta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-22",
+   "no": 22,
+   "q": "Assuming the earth to be a sphere of uniform mass density, a body weighed on the surface of earth. How much it would weigh at R/4 depth under surface of earth ?",
+   "o": [
+    "75 N",
+    "375 N",
+    "300 N",
+    "225 N"
+   ],
+   "a": 4,
+   "s": "Step 1 (Weight at Depth): W' = 300(1 −$\\frac{1}{4}$) = 225 N.\nKahan Galti Ho Sakti Hai: Depth R/4 par g' = 3g/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-23",
+   "no": 23,
+   "q": "To project a body of mass from earth's surface to infinity, the required kinetic energy is (assume, the radius of earth is acceleration due to gravity on the surface of earth):",
+   "o": [
+    "1/2 mgR_{E}",
+    "4mgR_{E}",
+    "mgR_{E}",
+    "2mgR_{E}"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape KE): K =$\\frac{1}{2}$m(2gR_{E}) = mgR_{E}.\nKahan Galti Ho Sakti Hai: Standard formula mgR_{E}.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-24",
+   "no": 24,
+   "q": "A satellite revolving around a planet in stationary orbit has time period 6 hours. The mass of planet is one- fourth the mass of earth. The radius of orbit of the satellite is : (Given = Radius of geo-stationary orbit for earth is 4.2 × 10⁴ km)",
+   "o": [
+    "1.68 × 10⁵ km",
+    "1.4 × 10⁴ km",
+    "8.4 × 10⁴ km",
+    "1.05 × 10⁴ km"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kepler's Law with Mass): r ∝ (M T²)^{1/3}.\nrₛₐₜ = 4.2 × 10⁴ ($\\frac{1}{4}$× ($\\frac{6}{24}$)²)^{1/3} = 4.2 × 10⁴ ($\\frac{1}{64}$)^{1/3} =\n$\\frac{4.2 × 10^{4}}{4}$= 1.05 × 10⁴ km.\nKahan Galti Ho Sakti Hai: Geostationary orbit period 24 hours hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-25",
+   "no": 25,
+   "q": "Match List I with List II : List-I List-II",
+   "o": [
+    "Kinetic energy of planet (I) −GMm/a (A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+    "Gravitation Potential energy of sun- (II) GMm/2a planet system (A)-(I), (B)-(II), (C)-(III), (D)-(IV)",
+    "Total mechanical energy of planet (III) Gm/r (A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+    "Escape energy at the surface of (IV) planet for unit mass object −GMm/2a (Where a = radius of planet orbit, r = radius of planet, M = mass of Sun, m = mass of planet) Choose the correct answer from the options given below : (A)-(I), (B)-(IV), (C)-(II), (D)-(III)"
+   ],
+   "a": 1,
+   "s": "Step 1 (Match): (A) KE = +GMm/(2a) → (II); (B) PE =\n−GMm/a → (I); (C) Total E = −GMm/(2a) → (IV); (D)\nEscape energy/mass = Gm/r → (III).\nKahan Galti Ho Sakti Hai: KE positive aur Total E negative hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-26",
+   "no": 26,
+   "q": "A body placed at distance from surface of earth experiences gravitational pull of : ( Radius of earth, )",
+   "o": [
+    "300 N",
+    "225 N",
+    "100 N",
+    "120 N"
+   ],
+   "a": 3,
+   "s": "Step 1 (Gravitational Pull): r = R + 2R = 3R ⇒ W' =\n$\\frac{90 × 10}{3^{2}}$\n= 100 N.\nKahan Galti Ho Sakti Hai: Surface se 2R distance matlab centre se 3R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-27",
+   "no": 27,
+   "q": "Correct formula for height of a satellite from earth's surface is :",
+   "o": [
+    "($\\frac{T^{2}R^{2}g}{_{2}4π_{2}^{2}}$)^{1/3} − R",
+    "($\\frac{T R g}{_{2}4π_{2}}$)^{1/2} − R",
+    "($\\frac{T R g}{4_{2}π_{2}^{2}}$)^{−1/3} + R",
+    "($\\frac{T R}{4π^{2}g}$)^{1/3} − R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Height Formula): (R + h)³ =$\\frac{gR^{2}T^{2}}{4π^{2}}$⇒ h = (\n$\\frac{T^{2}R^{2}g}{4π^{2}}$)^{1/3} − R.\nKahan Galti Ho Sakti Hai: R subtract karna na bhoolein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-28",
+   "no": 28,
+   "q": "A metal wire of uniform mass density having length and mass is bent to form a semicircular arc and a particle of mass is placed at the centre of the arc. The gravitational force on the particle by the wire is :",
+   "o": [
+    "$\\frac{GmMπ^{2}}{GmLM^{2}π}$",
+    "2L²",
+    "0",
+    "$\\frac{2GmMπ}{L^{2}}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Field of Semicircular Wire): E =$\\frac{2GM}{πR^{2}}$. Since\nπR = L ⇒ R =$\\frac{L}{π}$, F = mE =$\\frac{2GmMπ}{L^{2}}$.\nKahan Galti Ho Sakti Hai: R = L/π substitute karne par π numerator me aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-29",
+   "no": 29,
+   "q": "A light planet is revolving around a massive star in a circular orbit of radius with a period of revolution T. If the force of attraction between planet and star is proportional to then choose the correct option :",
+   "o": [
+    "T² ∝ R^{7/2}",
+    "T² ∝ R³",
+    "T² ∝ R^{5/2}",
+    "T² ∝ R^{3/2}"
+   ],
+   "a": 3,
+   "s": "Step 1 (Centripetal Force): mω²R ∝ R^{−3/2} ⇒$\\frac{4π^{2}}{T^{2}}$∝\nR^{−5/2} ⇒ T² ∝ R^{5/2}.\nKahan Galti Ho Sakti Hai: mω²R = kR⁻ⁿ se T² ∝ Rⁿ⁺¹ milta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2024 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-grav-30",
+   "no": 30,
+   "q": "If is the radius of the earth and the acceleration due to gravity on the surface of earth is , then the length of the second's pendulum at a height from the surface of earth will be :",
+   "o": [
+    "$\\frac{1}{89}$m",
+    "m 9",
+    "$\\frac{2}{49}$m",
+    "m 9"
+   ],
+   "a": 1,
+   "s": "Step 1 (Seconds Pendulum): T = 2 = 2π√$\\frac{l}{g'}$, where\ng' =$\\frac{g}{99l}$=$\\frac{π^{2}}{9}$.\n1 = ⇒ l =$\\frac{1}{9}$m.\n1\nKahan Galti Ho Sakti Hai: Seconds pendulum ka time period 2 s hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2024 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-grav-31",
+   "no": 31,
+   "q": "The mass of the moon is times the mass of a planet and its diameter is times the diameter of a planet. If the escape velocity on the planet is , the escape velocity on the moon will be :",
+   "o": [
+    "$\\frac{v}{v4}$",
+    "6",
+    "$\\frac{v}{1v2}$",
+    "3"
+   ],
+   "a": 4,
+   "s": "Step 1 (Escape Speed): vₘ = v√$\\frac{1/144}{1/16}$=$\\frac{v}{3}$.\nKahan Galti Ho Sakti Hai: 16/144 = 1/9 ⇒ square root 1/3.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2024 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-grav-32",
+   "no": 32,
+   "q": "Four identical particles of mass are kept at the four corners of a square. If the gravitational force exerted on one of the masses by the other masses is , the length of the sides of the square is",
+   "o": [
+    "4L",
+    "3L",
+    "2L",
+    "$\\frac{L}{2}$"
+   ],
+   "a": 1,
+   "s": "Step 1 (Net Force on Corner): F =$\\frac{Gm^{2}}{a^{2}}$(√2+$\\frac{1}{2}$) =\n$\\frac{(2√2 + 1)}{2}$ $\\frac{Gm^{2}}{a^{2}}$.\nComparing with$\\frac{(2√2 + 1)}{32}$ $\\frac{Gm^{2}}{L^{2}}$: a² = 16L² ⇒ a = 4L.\nKahan Galti Ho Sakti Hai: 2a² = 32L² ⇒ a = 4L.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2024 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-grav-33",
+   "no": 33,
+   "q": "Escape velocity of a body from earth is . If the radius of a planet be one-third the radius of earth and mass be one-sixth that of earth, the escape velocity from the planet is :",
+   "o": [
+    "7.9 km/s",
+    "8.4 km/s",
+    "4.2 km/s",
+    "11.2 km/s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Escape Speed): vₚ = 11.2√$\\frac{1/6}{1/3}$=$\\frac{11.2}{√2}$= 7.9\nkm/s.\nKahan Galti Ho Sakti Hai: 11.2 / 1.414 = 7.92 km/s.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 30th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-34",
+   "no": 34,
+   "q": "The gravitational potential at a point above the surface of earth is and the acceleration due to gravity at that point is . Assume that the mean radius of earth to be . The height of this point above the earth's surface is :",
+   "o": [
+    "1600 km",
+    "1200 km",
+    "540 km",
+    "1000 km"
+   ],
+   "a": 1,
+   "s": "Step 1 (Height from |V|/g): |V| =$\\frac{GM}{r}$and g' =$\\frac{GM}{r^{2}}$\n⇒ r =$\\frac{|V|}{0g0'}$=$\\frac{5.12 × 10^{7}}{4006=.41600}$= 8 × 10⁶ m = 8000 km.\nh = 80 − 6 km.\nKahan Galti Ho Sakti Hai: r centre se distance hai, surface se height h = r − Rₑ hogi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 30th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-35",
+   "no": 35,
+   "q": "A planet takes 200 days to complete one revolution around the Sun. If the distance of the planet from Sun is reduced to one fourth of the original distance, how many days will it take to complete one revolution :",
+   "o": [
+    "20",
+    "50",
+    "100",
+    "25"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kepler's Third Law): T₂ = 200($\\frac{1}{4}$)^{3/2} =$\\frac{200}{8}$=\n25 days.\nKahan Galti Ho Sakti Hai: 4^{3/2} = 8.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-37",
+   "no": 37,
+   "q": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A) : The angular speed of the moon in its orbit about the earth is more than the angular speed of the earth in its orbit about the sun.\nReason (R) : The moon takes less time to move around the earth than the time taken by the earth to move around the sun.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Both (A) and (R) are correct but (R) is not the correct explanation of (A)",
+    "(A) is correct but (R) is not correct",
+    "Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+    "(A) is not correct but (R) is correct"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify): Moon's period ~27.3 days < Earth's\nperiod 365 days, so ωₘₒₒₙ > ωₑₐᵣₜₕ. Both A and R are\ntrue and R explains A.\nKahan Galti Ho Sakti Hai: ω = 2π/T.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 27th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-38",
+   "no": 38,
+   "q": "The acceleration due to gravity on the surface of earth is . If the diameter of earth reduces to half of its original value and mass remains constant, then acceleration due to gravity on the surface of earth would be :",
+   "o": [
+    "g/4",
+    "2g",
+    "g/2",
+    "4g"
+   ],
+   "a": 4,
+   "s": "Step 1 (Gravity): g ∝$\\frac{1}{R^{2}}$. Diameter halves ⇒ R halves\n⇒ g' = 4g.\nKahan Galti Ho Sakti Hai: Mass constant hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 27th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-39",
+   "no": 39,
+   "q": "Two identical particles each of mass ' ' go round a circle of radius under the action of their mutual gravitational attraction. The angular speed of each particle will be :",
+   "o": [
+    "√$\\frac{Gm}{2a^{3}}$",
+    "√$\\frac{Gm}{a^{3}}$",
+    "√$\\frac{Gm}{8a^{3}}$",
+    "√$\\frac{Gm}{4a^{3}}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Binary System): mω²a =$\\frac{Gm^{2}}{(2a)^{2}}$⇒ ω =\n√$\\frac{Gm}{4a^{3}}$.\nKahan Galti Ho Sakti Hai: Particles ke beech separation 2a hai (radius a).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 15th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-40",
+   "no": 40,
+   "q": "A body is released from a height equal to the radius of the earth. The velocity of the body when it strikes the surface of the earth will be (Given acceleration due to gravity on the earth.)",
+   "o": [
+    "√$\\frac{gR}{2}$",
+    "√4gR",
+    "√2gR",
+    "√gR"
+   ],
+   "a": 4,
+   "s": "Step 1 (Energy Conservation):$\\frac{1}{2}$mv² =$\\frac{GMm}{R}$−\n$\\frac{GMm}{2R}$=$\\frac{1}{2}$mgR ⇒ v =√gR.\nKahan Galti Ho Sakti Hai: mgh = mgR galat hoga kyunki g constant nahi rehta.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 15th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-41",
+   "no": 41,
+   "q": "Given below are two statements:\nStatement I : For a planet, if the ratio of mass of the planet to its radius increases, the escape velocity from the planet also increases.\nStatement II : Escape velocity is independent of the radius of the planet.\nIn the light of above statements, choose the most appropriate answer form the options given below",
+   "o": [
+    "Both Statement I and Statement II are correct",
+    "Statement I is correct but statement II is incorrect",
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is incorrect but statement II is correct"
+   ],
+   "a": 2,
+   "s": "Step 1 (Verify): vₑ =√$\\frac{2GM}{rueR), a}$, so it increases if M/R\nincreases (Statement I t nd clearly depends on R\n(Statement II false).\nKahan Galti Ho Sakti Hai: vₑ R par depend karti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 13th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 13th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-42",
+   "no": 42,
+   "q": "Two planets A and B of radii and 1.5 R have densities and respectively. The ratio of acceleration due to gravity at the surface of to is:",
+   "o": [
+    "2 : 1",
+    "2 : 3",
+    "4 : 3",
+    "3 : 4"
+   ],
+   "a": 4,
+   "s": "Step 1 (Ratio): g ∝ Rρ ⇒$\\frac{g_{B}}{g_{A}}$= ($\\frac{1.5R}{R}$)($\\frac{ρ/2}{ρ}$) =$\\frac{3}{4}$.\nKahan Galti Ho Sakti Hai: Question ne g_{B} : g_{A} poocha hai, g_{A} : g_{B} nahi!",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 13th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 13th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-43",
+   "no": 43,
+   "q": "A planet having mass and radius , where and are mass and radius of earth respectively, has escape velocity in given by: (Given escape velocity on earth )",
+   "o": [
+    "33.6",
+    "11.2",
+    "16.8",
+    "67.2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape Speed): vₚ = 11.2√$\\frac{9}{4}$= 11.2 × 1.5 =\n16.8 km/s.\nKahan Galti Ho Sakti Hai: √(9/4) = 1.5.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 13th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 13th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-44",
+   "no": 44,
+   "q": "The ratio of escape velocity of a planet to the escape velocity of earth will be:- Given: Mass of the planet is 16 times mass of earth and radius of the planet is 4 times the radius of earth.",
+   "o": [
+    "1 : 4",
+    "1 :√2",
+    "4 : 1",
+    "2 : 1"
+   ],
+   "a": 4,
+   "s": "Step 1 (Ratio):$\\frac{v_{p}}{v_{e}}$=√$\\frac{16}{4}$= 2 : 1.\nKahan Galti Ho Sakti Hai: Planet / Earth order check karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 12th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 12th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-45",
+   "no": 45,
+   "q": "Two satellites and move round the earth in the same orbit. The mass of is twice the mass of . The quantity which is same for the two satellites will be",
+   "o": [
+    "Potential energy",
+    "Kinetic energy",
+    "Total energy",
+    "Speed"
+   ],
+   "a": 4,
+   "s": "Step 1 (Orbital Speed): v =√$\\frac{GM}{r}$is independent of\nsatellite mass.\nKahan Galti Ho Sakti Hai: Energies mass par depend karti hain, speed nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 12th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 12th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-46",
+   "no": 46,
+   "q": "A space ship of mass is launched into a circular orbit close to the earth surface. The additional velocity to be imparted to the space ship in the orbit to overcome the gravitational pull will be (if and radius of earth ):",
+   "o": [
+    "7.9(√2− 1) km/s",
+    "11.2(√2− 1) km/s",
+    "7.4(√2− 1) km/s",
+    "8(√2− 1) km/s"
+   ],
+   "a": 4,
+   "s": "Step 1 (Additional Speed): vₒ =√gR=\n√v10=×v6.−4v× 1=08( ⁶ = 8 km/s.\nΔ ₑ ₒ √2− 1) km/s.\nKahan Galti Ho Sakti Hai: g = 10 m/s² diya hai, isliye vₒ = 8 km/s hoga (7.9 nahi).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-48",
+   "no": 48,
+   "q": "The radii of two planets 'A' and 'B' are 'R' and '4R' and their densities are and respectively. The ratio of acceleration due to gravity at their surfaces will be:",
+   "o": [
+    "3 : 16",
+    "4 : 3",
+    "1 : 16",
+    "3 : 4"
+   ],
+   "a": 4,
+   "s": "Step 1 (Ratio):$\\frac{g_{A}}{g_{B}}$= ($\\frac{R}{4R}$)($\\frac{ρ}{ρ/3}$) =$\\frac{3}{4}$.\nKahan Galti Ho Sakti Hai: g ∝ Rρ.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 11th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-49",
+   "no": 49,
+   "q": "The time period of a satellite, revolving above earth's surface at a height equal to will be (Given radius of earth)",
+   "o": [
+    "√32R",
+    "√4R",
+    "√8R",
+    "√2R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Time Period): r = 2R. T = 2π√$\\frac{(2R)^{3}}{gR^{2}}$= 2π\n√$\\frac{8R}{π^{2}}$=√32R.\nKahan Galti Ho Sakti Hai: 2 ko square root ke andar le jaane par 4 × 8 = 32 hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 10th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-50",
+   "no": 50,
+   "q": "Given below are two statements:\nStatement I : Rotation of the earth shows effect on the value of acceleration due to gravity (g)\nStatement II : The effect of rotation of the earth on the value of 'g' at the equator is minimum and that at the pole is maximum.\nIn the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is false but statement II is true",
+    "Statement I is true but statement II is false",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 2,
+   "s": "Step 1 (Rotation Effect): g' = g − ω²R cos²λ. Effect is\nmaximum at equator (λ=0) and zero at poles (λ=90°).\nSo Statement I is true, II is false.\nKahan Galti Ho Sakti Hai: Equator par rotation ka effect maximum hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 10th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-51",
+   "no": 51,
+   "q": "Two satellites of masses m and 3m revolve around the earth in circular orbits of radii r & 3r respectively. The ratio of orbital speeds of the satellites respectively is",
+   "o": [
+    "3 : 1",
+    "√3: 1",
+    "1 : 1",
+    "9 : 1"
+   ],
+   "a": 2,
+   "s": "Step 1 (Orbital Speed):$\\frac{v_{1}}{v_{2}}$=√$\\frac{3r}{r}$=√3: 1.\nKahan Galti Ho Sakti Hai: Satellite mass se speed independent hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-52",
+   "no": 52,
+   "q": "Assuming the earth to be a sphere of uniform mass density, the weight of a body at a depth from the surface of earth, if its weight on the surface of earth is 200 N, will be: (Given R = radius of earth)",
+   "o": [
+    "100 N",
+    "400 N",
+    "300 N",
+    "500 N"
+   ],
+   "a": 1,
+   "s": "Step 1 (Weight at Depth R/2): W' = 200(1 −$\\frac{1}{2}$) = 100\nN.\nKahan Galti Ho Sakti Hai: Linear variation inside earth.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-53",
+   "no": 53,
+   "q": "The acceleration due to gravity at height above the earth if (Radius of earth) is given by",
+   "o": [
+    "g' = g(1 −$\\frac{2h}{R_{2}}$)",
+    "g' = g(1 −$\\frac{2h}{R^{2}_{2}}$)",
+    "g' = g(1 −$\\frac{h}{2hR^{2}}$)",
+    "g' = g(1 − ) 2R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Binomial Approximation): g' = g(1 +$\\frac{h}{R}$)⁻² ≈\ng(1 −$\\frac{2h}{R}$).\nKahan Galti Ho Sakti Hai: Height par 2h/R aur depth par d/R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-54",
+   "no": 54,
+   "q": "The orbital angular momentum of a satellite is L, when it is revolving in a circular orbit at height h from earth surface. If the distance of satellite from the earth centre is increased by eight times to its initial value, then the new angular momentum will be -",
+   "o": [
+    "9L",
+    "8L",
+    "4L",
+    "3L"
+   ],
+   "a": 4,
+   "s": "Step 1 (Angular Momentum): L = m√9GrM⇒r∝√r3.\nDistance increased by 8 times ⇒ r' = L' = L.\nKahan Galti Ho Sakti Hai: 'Increased BY 8 times' ka matlab 1 + 8 = 9 times hota hai!",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-55",
+   "no": 55,
+   "q": "Given below are two statements:\nStatement I: If be the total energy of a satellite moving around the earth, then its potential energy will be .\nStatement II: The kinetic energy of a satellite revolving in an orbit is equal to the half the magnitude of total energy .\nIn the light of the above statements, choose the most appropriate answer from the options given below",
+   "o": [
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is incorrect but Statement II is correct",
+    "Statement I is correct but Statement II is incorrect",
+    "Both Statement I and Statement II are correct"
+   ],
+   "a": 1,
+   "s": "Step 1 (Satellite Energies): PE = 2E (not E/2), and KE\n= |E| (not |E|/2). Both statements are incorrect.\nKahan Galti Ho Sakti Hai: U = 2E aur K = −E hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-56",
+   "no": 56,
+   "q": "The weight of a body on the earth is . Then weight of the body when taken to a depth half of the radius of the earth will be:",
+   "o": [
+    "300 N",
+    "200 N",
+    "100 N",
+    "Zero"
+   ],
+   "a": 2,
+   "s": "Step 1 (Weight): W' = 400(1 −$\\frac{1}{2}$) = 200 N.\nKahan Galti Ho Sakti Hai: Same as Q52.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-57",
+   "no": 57,
+   "q": "The weight of a body on the surface of the earth is . The gravitational force on it when taken at a height, from the surface of earth, equal to one-fourth the radius of the earth is:",
+   "o": [
+    "50 N",
+    "64 N",
+    "25 N",
+    "100 N"
+   ],
+   "a": 2,
+   "s": "Step 1 (Weight at Height R/4): W' = 100($\\frac{R}{5R/4}$)² =\n100 ×$\\frac{16}{25}$= 64 N.\nKahan Galti Ho Sakti Hai: 1 + 1/4 = 5/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-58",
+   "no": 58,
+   "q": "Choose the incorrect statement from the following:",
+   "o": [
+    "The linear speed of a planet revolving around the sun remains constant.",
+    "When a body falls towards earth, the displacement of earth towards the body is negligible.",
+    "The speed of satellite in a given circular orbit remains constant.",
+    "For a planet revolving around the sun in an elliptical orbit, the total energy of the planet remains constant."
+   ],
+   "a": 1,
+   "s": "Step 1 (Identify Incorrect): Planets move in elliptical\norbits, so their linear speed varies (fastest at\nperihelion, slowest at aphelion). Thus (A) is incorrect.\nKahan Galti Ho Sakti Hai: Elliptical orbit me speed constant nahi rehti.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-grav-59",
+   "no": 59,
+   "q": "Given below are two statements : one is labelled as Assertion and the other is labelled as Reason .\nAssertion A : Earth has atmosphere whereas moon doesn't have any atmosphere.\nReason R : The escape velocity on moon is very small as compared to that on earth.\nIn the light of the above statements, choose the correct answer from the options given below: Assertion A : Earth has atmosphere whereas moon doesn't have any atmosphere. Reason R : The escape velocity on moon is very small as compared to that on earth.",
+   "o": [
+    "is false but is true",
+    "Both and are correct but is NOT the correct explanation of",
+    "Both and are correct and is the correct explanation of",
+    "is true but is false"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify): Moon's escape speed (~2.38 km/s) is\ncomparable to thermal rms speeds of gas molecules,\nso gases escape. Both A and R are true and R explains\nA.\nKahan Galti Ho Sakti Hai: Moon par low escape speed ke karan atmosphere nahi rukta.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-60",
+   "no": 60,
+   "q": "A planet has double the mass of the earth. Its average density is equal to that of the earth. An object weighing on earth will weigh on that planet:",
+   "o": [
+    "2^{2/3} W",
+    "W",
+    "2 W",
+    "2^{1/3} W"
+   ],
+   "a": 4,
+   "s": "Step 1 (Gravity with Constant Density): M ∝ R³ ⇒ R ∝\nM^{1/3}, and g ∝ R ∝ M^{1/3}.\nThus W' = 2^{1/3} W.\nKahan Galti Ho Sakti Hai: Same density par g ∝ R ∝ M^{1/3}.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-grav-61",
+   "no": 61,
+   "q": "The escape velocities of two planets and are in the ratio . If the ratio of their radii respectively is , then the ratio of acceleration due to gravity of planet A to the acceleration of gravity of planet B will be :",
+   "o": [
+    "$\\frac{4}{23}$",
+    "3",
+    "$\\frac{3}{34}$",
+    "2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Relation between vₑ and g): vₑ² = 2gR ⇒ g =\n$\\frac{v_{e}}{g2R}$² .\n$\\frac{A}{g_{B}}$= ($\\frac{1}{2}$)²($\\frac{3}{1}$) =$\\frac{3}{4}$.\nKahan Galti Ho Sakti Hai: g ∝ vₑ²/R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2023 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-grav-62",
+   "no": 62,
+   "q": "If earth has a mass nine times and radius twice to that of a planet P. Then will be the minimum velocity required by a rocket to pull out of gravitational force of , where is escape velocity on earth. The value of is",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "18"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape Speed): vₚ = vₑ√$\\frac{2}{9}$=$\\frac{v_{e}}{3}$√2⇒ x =\n2.\nKahan Galti Ho Sakti Hai: Earth has 9M and 2R, so planet has M/9 and R/2.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2023 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-grav-63",
+   "no": 63,
+   "q": "Given below are two statements:\nStatement I: Acceleration due to gravity is different at different places on the surface of earth.\nStatement II: Acceleration due to gravity increases as we go down below the earth's surface.\nIn the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is false but Statement II is true",
+    "Statement I is true but Statement II is false"
+   ],
+   "a": 4,
+   "s": "Step 1 (Verify): g varies with latitude/altitude (I true),\nand g decreases linearly as we go down inside earth (II\nfalse).\nKahan Galti Ho Sakti Hai: Depth me jaane par g ghatta hai, badhta nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2023 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-grav-64",
+   "no": 64,
+   "q": "A body weight , is projected vertically upwards from earth's surface to reach a height above the earth which is equal to nine times the radius of earth. The weight of the body at that height will be :",
+   "o": [
+    "$\\frac{W}{W91}$",
+    "3",
+    "$\\frac{W}{W100}$",
+    "9"
+   ],
+   "a": 3,
+   "s": "Step 1 (Weight at h = 9R): r = 10R ⇒ W' =$\\frac{W}{10^{2}}$=$\\frac{W}{100}$\n.\nKahan Galti Ho Sakti Hai: r = R + 9R = 10R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2023 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-grav-65",
+   "no": 65,
+   "q": "At a certain depth \"d \" below surface of earth, value of acceleration due to gravity becomes four times that of its value at a height above earth surface. Where is Radius of earth (Take ). The depth is equal to",
+   "o": [
+    "5260 km",
+    "2560 km",
+    "640 km",
+    "4800 km"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equate): g(1 −$\\frac{d}{R}$) = 4 ·$\\frac{g}{(1 + 3)^{2}}$=$\\frac{g}{4}$⇒$\\frac{d}{R}$=\n$\\frac{3}{4}$⇒ d = 4800 km.\nKahan Galti Ho Sakti Hai: 1 + 3 = 4, square = 16, 4/16 = 1/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2023 (Online) 31st January Morning Shift"
+  },
+  {
+   "id": "mz-grav-66",
+   "no": 66,
+   "q": "An object is allowed to fall from a height above the earth, where is the radius of earth. Its velocity when it strikes the earth's surface, ignoring air resistance, will be",
+   "o": [
+    "√$\\frac{gR}{2}$",
+    "√gR",
+    "√2gR",
+    "2√gR"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Conservation): v =√gR(same as\nQ40).\nKahan Galti Ho Sakti Hai: Same as Q40.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 30th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-67",
+   "no": 67,
+   "q": "If the gravitational field in the space is given as . Taking the reference point to be at with gravitational potential . Find the gravitational potential at in SI unit (Given, that )",
+   "o": [
+    "9",
+    "11",
+    "10",
+    "12"
+   ],
+   "a": 2,
+   "s": "Step 1 (Integrate Field): V(r) − V(2) = −∫₂ʳ (−$\\frac{K}{r^{2}}$) dr =\nK($\\frac{1}{K2/r}$−$\\frac{1}{sro}$)? Note gravitational field is attractive\n(− ²), going outward increases potential: V(3) −\n10 = 6($\\frac{1}{2}$−$\\frac{1}{3}$) = 1 ⇒ V(3) = 11 J/kg.\nKahan Galti Ho Sakti Hai: K = 6 J·cm/kg hai, isliye r ko cm me hi rakh sakte hain.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 30th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-68",
+   "no": 68,
+   "q": "The time period of a satellite of earth is 24 hours. If the separation between the earth and the satellite is decreased to one fourth of the previous value, then its new time period will become.",
+   "o": [
+    "12 hours",
+    "3 hours",
+    "6 hours",
+    "4 hours"
+   ],
+   "a": 2,
+   "s": "Step 1 (Kepler's Third Law): T₂ = 24($\\frac{1}{4}$)^{3/2} =$\\frac{24}{8}$= 3\nhours.\nKahan Galti Ho Sakti Hai: 4^{3/2} = 8.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-69",
+   "no": 69,
+   "q": "Two particles of equal mass ' ' move in a circle of radius ' ' under the action of their mutual gravitational attraction. The speed of each particle will be :",
+   "o": [
+    "√$\\frac{Gm}{4r}$",
+    "√$\\frac{Gm}{2r}$",
+    "√$\\frac{Gm}{r}$",
+    "√$\\frac{4Gm}{r}$"
+   ],
+   "a": 1,
+   "s": "Step 1 (Binary Orbit):$\\frac{mv^{2}}{r}$=$\\frac{Gm^{2}}{(2r)^{2}}$⇒ v =√$\\frac{Gm}{4r}$.\nKahan Galti Ho Sakti Hai: Separation = 2r.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-70",
+   "no": 70,
+   "q": "Every planet revolves around the sun in an elliptical orbit :- A. The force acting on a planet is inversely proportional to square of distance from sun. B. Force acting on planet is inversely proportional to product of the masses of the planet and the sun. C. The Centripetal force acting on the planet is directed away from the sun. D. The square of time period of revolution of planet around sun is directly proportional to cube of semi-major axis of elliptical orbit. Choose the correct answer from the options given below :",
+   "o": [
+    "C and D only",
+    "B and C only",
+    "A and D only",
+    "A and C only"
+   ],
+   "a": 3,
+   "s": "Step 1 (Check Statements): Inverse-square law (A\ntrue) and Kepler's 3rd law T² ∝ a³ (D true). B and C are\nfalse.\nKahan Galti Ho Sakti Hai: Force directly proportional to masses hoti hai, inversely nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-71",
+   "no": 71,
+   "q": "A body of mass m is taken from earth surface to the height h equal to twice the radius of earth (R), the increase in potential energy will be : (g = acceleration due to gravity on the surface of Earth)",
+   "o": [
+    "$\\frac{1}{32m}$mgRₑ",
+    "gRₑ",
+    "$\\frac{1}{23}$mgRₑ",
+    "mgR 3 ᵉ"
+   ],
+   "a": 4,
+   "s": "Step 1 (Same as Q1): ΔU =$\\frac{2}{3}$mgRₑ.\nKahan Galti Ho Sakti Hai: Same as Q1.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-72",
+   "no": 72,
+   "q": "Assume that the earth is a solid sphere of uniform density and a tunnel is dug along its diameter throughout the earth. It is found that when a particle is released in this tunnel, it executes a simple harmonic motion. The mass of the particle is 100 g. The time period of the motion of the particle will be (approximately) (Take g = 10 m s , radius of earth = 6400 km)",
+   "o": [
+    "12 hours",
+    "1 hour 24 minutes",
+    "24 hours",
+    "1 hour 40 minutes"
+   ],
+   "a": 2,
+   "s": "Step 1 (Tunnel SHM Period): T = 2π√$\\frac{R}{g}$= 2π\n√$\\frac{6.4 × 10^{6}}{minu10tes.}$= 1600π s ≈ 5026 s ≈ 84 min = 1 hour\n24\nKahan Galti Ho Sakti Hai: 84 minutes = 1 hr 24 min.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 25th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-73",
+   "no": 73,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : A pendulum clock when taken to Mount Everest becomes fast.\nReason R : The value of g (acceleration due to gravity) is less at Mount Everest than its value on the surface of earth.\nIn the light of the above statements, choose the most appropriate answer from the options given below Assertion A : A pendulum clock when taken to Mount Everest becomes fast. Reason R : The value of g (acceleration due to gravity) is less at Mount Everest than its value on the surface of earth.",
+   "o": [
+    "Both A and R are correct but R is NOT the correct explanation of A",
+    "A is correct but R is not correct",
+    "Both A and R are correct and R is the correct explanation of A",
+    "A is not correct but R is correct"
+   ],
+   "a": 4,
+   "s": "Step 1 (Verify): T = 2π√$\\frac{L}{logc}$. Since g is smaller at\nEverest, T increases, so c k runs slow (A is false, R\nis true).\nKahan Galti Ho Sakti Hai: Time period badhne par ghadi slow ho jati hai!",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-74",
+   "no": 74,
+   "q": "If the distance of the earth from Sun is 1.5 10 km. Then the distance of an imaginary planet from Sun, if its period of revolution is 2.83 years is :",
+   "o": [
+    "km",
+    "km",
+    "km",
+    "km"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kepler's Third Law): Rₚ = Rₑ(2.83)^{2/3} = 1.5 ×\n10⁶ × (√8) ^{2/3} = 1.5 × 10⁶ × 2 = 3 × 10⁶ km.\nKahan Galti Ho Sakti Hai: 2.83 ≈ 2√2 = 2^{3/2}, so (2^{3/2})^{2/3} = 2.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-75",
+   "no": 75,
+   "q": "Given below are two statements:\nStatement I : Acceleration due to earth's gravity decreases as you go 'up' or 'down' from earth's surface.\nStatement II : Acceleration due to earth's gravity is same at a height 'h' and depth 'd' from earth's surface, if h = d.\nIn the light of above statements, choose the most appropriate answer from the options given below",
+   "o": [
+    "Statement I is correct but statement II is incorrect",
+    "Both Statement I and II are correct",
+    "Statement I is incorrect but statement II is correct",
+    "Both Statement I and Statement II are incorrect"
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify): g decreases both above and below\nsurface (I true). At h = d, gₕ < g_{d} (II false).\nKahan Galti Ho Sakti Hai: Height par g zyada tezi se ghatta hai (2h/R vs d/R).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-grav-76",
+   "no": 76,
+   "q": "The weight of a body at the surface of earth is 18 N. The weight of the body at an altitude of 3200 km above the earth's surface is (given, radius of earth ) :",
+   "o": [
+    "9.8 N",
+    "4.9 N",
+    "19.6 N",
+    "8 N"
+   ],
+   "a": 4,
+   "s": "Step 1 (Weight at h = R/2): W' = 18($\\frac{2}{3}$)² = 8 N.\nKahan Galti Ho Sakti Hai: 3200 km = R/2.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-grav-77",
+   "no": 77,
+   "q": "The time period of X planet of our solar system is years. The distance of earth from the sun is . The distance of the X planet from the sun will be :",
+   "o": [
+    "3√2× 10¹¹ m",
+    "3 × 10¹¹ m",
+    "6 × 10¹¹ m",
+    "12 × 10¹¹ m"
+   ],
+   "a": 3,
+   "s": "Step 1 (Kepler's Third Law): R_{X} = Rₑ(8)^{2/3} = 4 × 1.5 ×\n10¹¹ = 6 × 10¹¹ m.\nKahan Galti Ho Sakti Hai: 8^{2/3} = 4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 30th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-78",
+   "no": 78,
+   "q": "An object of mass is taken to a height from the surface of earth which is equal to three times the radius of earth. The gain in potential energy of the object will be [If, and radius of earth ]",
+   "o": [
+    "48 MJ",
+    "24 MJ",
+    "36 MJ",
+    "12 MJ"
+   ],
+   "a": 1,
+   "s": "Step 1 (Gain in PE): ΔU =$\\frac{3}{4}$mgR =$\\frac{3}{4}$(1)(10)(6.4 ×\n10⁶) = 48 MJ.\nKahan Galti Ho Sakti Hai: 3/(1+3) = 3/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-79",
+   "no": 79,
+   "q": "If the radius of earth shrinks by while its mass remains same. The acceleration due to gravity on the earth's surface will approximately :",
+   "o": [
+    "decrease by",
+    "decrease by",
+    "increase by",
+    "increase by"
+   ],
+   "a": 4,
+   "s": "Step 1 (Error Formula): g ∝ R⁻² ⇒$\\frac{Δg}{g}$= −2$\\frac{ΔR}{R}$=\n+4% (increase by 4%).\nKahan Galti Ho Sakti Hai: Radius ghatne par g badhta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th July Morning Shift"
+  },
+  {
+   "id": "mz-grav-80",
+   "no": 80,
+   "q": "A body of mass is projected with velocity in vertically upward direction from the surface of the earth into space. It is given that is escape velocity and . If air resistance is considered to be negligible, then the maximum height from the centre of earth, to which the body can go, will be : (R : radius of earth)",
+   "o": [
+    "$\\frac{R}{1 +Rλ^{2}}$",
+    "1 − λ²",
+    "$\\frac{R}{1 −_{2}λ}$",
+    "$\\frac{λ R}{1 − λ^{2}}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Conservation):$\\frac{1}{_{2}2}$m(λ²$\\frac{2GM}{RR}$) −\n$\\frac{GMm}{R}$= −$\\frac{GMm}{r}$⇒$\\frac{1}{r}$=$\\frac{1 − λ}{R}$⇒ r = .\n1 − λ²\nKahan Galti Ho Sakti Hai: Question ne 'from the centre of earth' poocha hai, surface se nahi!",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-81",
+   "no": 81,
+   "q": "Two satellites and , having masses in the ratio , are revolving in circular orbits of radii and respectively around the earth. The ratio of total mechanical energy of to is :",
+   "o": [
+    "9 : 16",
+    "16 : 9",
+    "1 : 1",
+    "4 : 3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Total Energy Ratio): E = −$\\frac{GMm}{2r}$∝$\\frac{m}{r}$.\n$\\frac{E_{A}}{E_{B}}$= ($\\frac{4}{3}$)($\\frac{4}{3}$) = 16 : 9.\nKahan Galti Ho Sakti Hai: r denominator me hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-grav-82",
+   "no": 82,
+   "q": "A body is projected vertically upwards from the surface of earth with a velocity equal to one third of escape velocity. The maximum height attained by the body will be : (Take radius of earth and )",
+   "o": [
+    "800 km",
+    "1600 km",
+    "2133 km",
+    "4800 km"
+   ],
+   "a": 1,
+   "s": "Step 1 (Max Height from Surface): h =$\\frac{λ^{2}R}{1 − λ^{2}}$=\n$\\frac{(1/9)R}{8/9}$=$\\frac{R}{8}$=$\\frac{6400}{8}$= 800 km.\nKahan Galti Ho Sakti Hai: Yahan surface se height poocha hai (λ²R/(1 − λ²)).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-83",
+   "no": 83,
+   "q": "The percentage decrease in the weight of a rocket, when taken to a height of above the surface of earth will, be : Radius of earth",
+   "o": [
+    "1%",
+    "3%",
+    "4%",
+    "0.5%"
+   ],
+   "a": 1,
+   "s": "Step 1 (Percentage Decrease):$\\frac{ΔW}{W}$=$\\frac{2h}{R}$=$\\frac{64}{6400}$=\n1%.\nKahan Galti Ho Sakti Hai: 2h/R use karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th July Morning Shift"
+  },
+  {
+   "id": "mz-grav-84",
+   "no": 84,
+   "q": "The length of a seconds pendulum at a height h = 2R from earth surface will be: (Given R = Radius of earth and acceleration due to gravity at the surface of earth, g = 2 ms2)",
+   "o": [
+    "$\\frac{2}{49}$m",
+    "m 9",
+    "$\\frac{8}{91}$m",
+    "m 9"
+   ],
+   "a": 4,
+   "s": "Step 1 (Same as Q30): l =$\\frac{1}{9}$m.\nKahan Galti Ho Sakti Hai: g' = g/9.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-85",
+   "no": 85,
+   "q": "An object is taken to a height above the surface of earth at a distance R from the centre of the earth. Where radius of earth, R = 6400 km. The percentage decrease in the weight of the object will be :",
+   "o": [
+    "36%",
+    "50%",
+    "64%",
+    "25%"
+   ],
+   "a": 1,
+   "s": "Step 1 (Percentage Decrease): W' = W($\\frac{4}{5}$)² = 0.64W\n⇒ decrease = 36%.\nKahan Galti Ho Sakti Hai: Decrease = 100 − 64 = 36%.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-86",
+   "no": 86,
+   "q": "Three identical particles and of mass each are placed in a straight line with . The gravitational force on a fourth particle of the same mass is , when placed at a distance from the particle on the perpendicular bisector of the line . The value of will be approximately :",
+   "o": [
+    "21 G",
+    "100 G",
+    "59 G",
+    "42 G"
+   ],
+   "a": 2,
+   "s": "Step 1 (Net Force on P): By symmetry, x-components\nfrom A and C cancel. Distance PA = PC = 13√2m.\n$\\frac{1}{01G3.^{2}}$ $\\frac{2 cos 45°}{2 × 13^{2}}$ $\\frac{10000}{169}$ $\\frac{1}{√2}$\nF = G(100)²( + ) = (1 + )G\n≈ 101G ≈ 10\nKahan Galti Ho Sakti Hai: B ka force bhi add hoga.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-grav-87",
+   "no": 87,
+   "q": "The radii of two planets A and B are in the ratio 2 : 3. Their densities are 3 and 5 respectively. The ratio of their acceleration due to gravity is :",
+   "o": [
+    "9 : 4",
+    "9 : 8",
+    "9 : 10",
+    "2 : 5"
+   ],
+   "a": 4,
+   "s": "Step 1 (Ratio):$\\frac{g_{A}}{g_{B}}$= ($\\frac{2}{3}$)($\\frac{3}{5}$) = 2 : 5.\nKahan Galti Ho Sakti Hai: g ∝ Rρ.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-88",
+   "no": 88,
+   "q": "The time period of a satellite revolving around earth in a given orbit is 7 hours. If the radius of orbit is increased to three times its previous value, then approximate new time period of the satellite will be",
+   "o": [
+    "40 hours",
+    "36 hours",
+    "30 hours",
+    "25 hours"
+   ],
+   "a": 2,
+   "s": "Step 1 (Kepler's Third Law): T₂ = 7 × 3^{3/2} = 7 × 5.196\n≈ 36.4 ≈ 36 hours.\nKahan Galti Ho Sakti Hai: 3√3 ≈ 5.2.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th June Evening Shift"
+  },
+  {
+   "id": "mz-grav-89",
+   "no": 89,
+   "q": "The escape velocity of a body on a planet 'A' is 12 kms1. The escape velocity of the body on another planet 'B', whose density is four times and radius is half of the planet 'A', is :",
+   "o": [
+    "12 kms1",
+    "24 kms1",
+    "36 kms1",
+    "6 kms1"
+   ],
+   "a": 1,
+   "s": "Step 1 (Escape Speed): v_{B} = 12($\\frac{1}{2}$)√4= 12 km/s.\nKahan Galti Ho Sakti Hai: vₑ ∝ R√ρ.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-91",
+   "no": 91,
+   "q": "Two planets A and B of equal mass are having their period of revolutions TA and TB such that TA = 2TB. These planets are revolving in the circular orbits of radii rA and rB respectively. Which out of the following would be the correct relationship of their orbits?",
+   "o": [
+    "2r_{A}² = r_{B}³",
+    "r_{A}³ = 2r_{B}³",
+    "r_{A}³ = 4r_{B}³",
+    "T_{A}² − T_{B}² =$\\frac{π^{2}}{GM}$(r_{B}³ − 4r_{A}³)"
+   ],
+   "a": 3,
+   "s": "Step 1 (Kepler): ($\\frac{r_{A}}{r_{B}}$)³ = ($\\frac{T_{A}}{T_{B}}$)² = 4 ⇒ r_{A}³ = 4r_{B}³.\nKahan Galti Ho Sakti Hai: T_{A} = 2T_{B} ⇒ T_{A}² = 4T_{B}².",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-92",
+   "no": 92,
+   "q": "The distance of the Sun from earth is 1.5 1011 m and its angular diameter is (2000)″ when observed from the earth. The diameter of the Sun will be :",
+   "o": [
+    "2.45 1010 m",
+    "1.45 1010 m",
+    "1.45 109 m",
+    "0.14 109 m"
+   ],
+   "a": 3,
+   "s": "Step 1 (Arc = rθ): θ = 2000″ =$\\frac{2000}{3600}$×$\\frac{π}{180}$rad =\n9.696 × 10⁻³ rad.\nD = 1.5 × 10¹¹ × 9.696 × 10⁻³ = 1.45 × 10⁹ m.\nKahan Galti Ho Sakti Hai: 1″ = π/(180 × 3600) rad.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th June Evening Shift"
+  },
+  {
+   "id": "mz-grav-93",
+   "no": 93,
+   "q": "Four spheres each of mass m from a square of side d (as shown in figure). A fifth sphere of mass M is situated at the centre of square. The total gravitational potential energy of the system is :",
+   "o": [
+    "−$\\frac{Gm}{Gdm}$[(4 +√2) m + 4√2M]",
+    "− [(4 +√2) M + 4√2m] d",
+    "−$\\frac{Gm}{Gdm}$[3m² + 4√2M]",
+    "− [6m² + 4√2M] d"
+   ],
+   "a": 1,
+   "s": "Step 1 (Sum Pairs): 4 sides (m-m at d), 2 diagonals\n(m-m at√2d ), 4 centre pairs (M-m at d/√2) .\nU = −$\\frac{Gm}{d}$[(4 +√2) m + 4√2M].\nKahan Galti Ho Sakti Hai: Total 10 pairs count karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th June Evening Shift",
+   "img": "medzenith-pyq/b64fae1f69bac35366eb"
+  },
+  {
+   "id": "mz-grav-94",
+   "no": 94,
+   "q": "Given below are two statements :\nStatement I : The law of gravitation holds good for any pair of bodies in the universe.\nStatement II : The weight of any person becomes zero when the person is at the centre of the earth.\nIn the light of the above statements, choose the correct answer from the options given below.",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true"
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify): Newton's law is universal (I true) and g\n= 0 at Earth's centre (II true).\nKahan Galti Ho Sakti Hai: Both statements are true.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-95",
+   "no": 95,
+   "q": "Given below are two statements : One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : If we move from poles to equator, the direction of acceleration due to gravity of earth always points towards the center of earth without any variation in its magnitude.\nReason R : At equator, the direction of acceleration due to the gravity is towards the center of earth.\nIn the light of above statements, choose the correct answer from the options given below: Assertion A : If we move from poles to equator, the direction of acceleration due to gravity of earth always points towards the center of earth without any variation in its magnitude. Reason R : At equator, the direction of acceleration due to the gravity is towards the center of earth.",
+   "o": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is NOT the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "a": 4,
+   "s": "Step 1 (Verify): Magnitude of g varies from pole to\nequator (A false). At equator, centrifugal force is\nradially outward, so net g still points toward Earth's\ncentre (R true).\nKahan Galti Ho Sakti Hai: Equator par g ki direction centre ki taraf hi hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th June Evening Shift"
+  },
+  {
+   "id": "mz-grav-96",
+   "no": 96,
+   "q": "The variation of acceleration due to gravity (g) with distance (r) from the center of the earth is correctly represented by : (Given R = radius of earth)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (g vs r): Inside earth g ∝ r (linear), outside g ∝\n1/r² (hyperbolic decay), peaking at r = R ⇒ graph (A).\nKahan Galti Ho Sakti Hai: Graph (A) linear-to- hyperbolic peak dikhata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th June Morning Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/cf9469f13611e5086710"
+    ],
+    [
+     "medzenith-pyq/e99289d4c06614b21644"
+    ],
+    [
+     "medzenith-pyq/28311fcf681fc684dab2"
+    ],
+    [
+     "medzenith-pyq/ff1659376eda8be82998"
+    ]
+   ]
+  },
+  {
+   "id": "mz-grav-97",
+   "no": 97,
+   "q": "The height of any point P above the surface of earth is equal to diameter of earth. The value of acceleration due to gravity at point P will be : (Given g = acceleration due to gravity at the surface of earth).",
+   "o": [
+    "g/2",
+    "g/4",
+    "g/3",
+    "g/9"
+   ],
+   "a": 4,
+   "s": "Step 1 (g at h = 2R): r = R + 2R = 3R ⇒ g' =$\\frac{g}{9}$.\nKahan Galti Ho Sakti Hai: Diameter = 2R, so centre se distance 3R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-98",
+   "no": 98,
+   "q": "The distance between Sun and Earth is R. The duration of year if the distance between Sun and Earth becomes 3R will be :",
+   "o": [
+    "√3years",
+    "3 years",
+    "9 years",
+    "3√3years"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kepler): T = 1 × 3^{3/2} = 3√3years.\nKahan Galti Ho Sakti Hai: 3^{3/2} = 3√3.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+  },
+  {
+   "id": "mz-grav-99",
+   "no": 99,
+   "q": "The approximate height from the surface of earth at which the weight of the body becomes of its weight on the surface of earth is : [Radius of earth R = 6400 km and = 1.732]",
+   "o": [
+    "3840 km",
+    "4685 km",
+    "2133 km",
+    "4267 km"
+   ],
+   "a": 2,
+   "s": "Step 1 (Height): (1 +$\\frac{h}{R}$) =√3⇒ h = 0.732 × 6400 =\n4684.8 ≈ 4685 km.\nKahan Galti Ho Sakti Hai: (√3 − 1)R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 24th June Morning Shift"
+  },
+  {
+   "id": "mz-grav-100",
+   "no": 100,
+   "q": "Four particles each of mass M, move along a circle of radius R under the action of their mutual gravitational attraction as shown in figure. The speed of each particle is :",
+   "o": [
+    "$\\frac{1}{2}$ √$\\frac{GM}{R(2√2 + 1)}$",
+    "$\\frac{1}{2}$ √$\\frac{GM}{R}$(2√2+ 1)",
+    "$\\frac{1}{2}$ √$\\frac{GM}{R}$(2√2− 1)",
+    "√$\\frac{GM}{R}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Centripetal Force):$\\frac{Mv^{2}}{R 1}$=$\\frac{GM^{2}}{R^{2}}$($\\frac{2 cos 45°}{2}$\n+$\\frac{1}{4}$) =$\\frac{GM^{2}}{4R^{2}}$(2√2+ 1) ⇒ v = √$\\frac{GM}{R}$(2√2+ 1) .\n2\nKahan Galti Ho Sakti Hai: Adjacent side length √2 R hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "note": "JEE Main 2021 (Online) 1st September Evening Shift",
+   "img": "medzenith-pyq/f2d801a3b7a1424508a3"
+  },
+  {
+   "id": "mz-grav-101",
+   "no": 101,
+   "q": "If RE be the radius of Earth, then the ratio between the acceleration due to gravity at a depth 'r' below and a height 'r' above the earth surface is : (Given : r < RE)",
+   "o": [
+    "1 −$\\frac{r}{R_{E}}$−$\\frac{r^{2}}{R_{E}^{2}}$−$\\frac{r^{3}}{R_{E}^{3}}$",
+    "1 +$\\frac{r}{R_{E}}$+$\\frac{r^{2}}{R_{E}^{2}}$+$\\frac{r^{3}}{R_{E}^{3}}$",
+    "1 +$\\frac{r}{R_{E}}$−$\\frac{r^{2}}{R_{E}^{2}}$+$\\frac{r^{3}}{R_{E}^{3}}$",
+    "1 +$\\frac{r}{R_{E}}$−$\\frac{r^{2}}{R_{E}^{2}}$−$\\frac{r^{3}}{R_{E}^{3}}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Exact Ratio):$\\frac{g_{d}}{g_{h}}$= (1 −$\\frac{r}{R_{E}}$)(1 +$\\frac{r}{R_{E}}$)² = (1 −\n$\\frac{r^{2}}{R_{E}^{2}}$)(1 +$\\frac{r}{R_{E}}$) = 1 +$\\frac{r}{R_{E}}$−$\\frac{r^{2}}{R_{E}^{2}}$−$\\frac{r^{3}}{R_{E}^{3}}$.\nKahan Galti Ho Sakti Hai: Exact expansion bina approximation ke karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Evening Shift",
+   "note": "JEE Main 2021 (Online) 31st August Evening Shift"
+  },
+  {
+   "id": "mz-grav-102",
+   "no": 102,
+   "q": "The masses and radii of the earth and moon are (M1, R1) and (M2, R2) respectively. Their centres are at a distance 'r' apart. Find the minimum escape velocity for a particle of mass 'm' to be projected from the middle of these two masses :",
+   "o": [
+    "V =$\\frac{1}{2}$ √$\\frac{4G(M_{1} + M_{2})}{r}$",
+    "V =√$\\frac{4G(M_{1} + M_{2})}{r}$",
+    "V =$\\frac{1}{2}$ √$\\frac{2G(M_{1} + M_{2})}{(M + Mr )}$",
+    "V =$\\frac{√2G _{1 2}}{r}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Conservation from Midpoint r/2):$\\frac{1}{2}$\nmV² =$\\frac{GM_{1}m}{r/2}$+$\\frac{GM_{2}m}{r/2}$⇒ V =√$\\frac{4G(M_{1} + M_{2})}{r}$ .\nKahan Galti Ho Sakti Hai: Midpoint dono centres se r/2 distance par hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-grav-103",
+   "no": 103,
+   "q": "A mass of 50 kg is placed at the centre of a uniform spherical shell of mass 100 kg and radius 50 m. If the gravitational potential at a point, 25 m from the centre is V kg/m. The value of V is :",
+   "o": [
+    "−60 G",
+    "+2 G",
+    "−20 G",
+    "−4 G"
+   ],
+   "a": 4,
+   "s": "Step 1 (Superposition of Potential): V = −$\\frac{G(50)}{25}$−\n$\\frac{G(100)}{50}$= −2G − 2G = −4G.\nKahan Galti Ho Sakti Hai: Shell ke andar har jagah potential −GMₛₕₑₗₗ/Rₛₕₑₗₗ hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th August Evening Shift"
+  },
+  {
+   "id": "mz-grav-104",
+   "no": 104,
+   "q": "Inside a uniform spherical shell : (1) the gravitational field is zero (2) the gravitational potential is zero (3) the gravitational field is same everywhere (4) the gravitational potential is same everywhere (5) all of the above Choose the most appropriate answer from the options given below :",
+   "o": [
+    "(1), (3) and (4) only",
+    "(5) only",
+    "(1), (2) and (3) only",
+    "(2), (3) and (4) only"
+   ],
+   "a": 1,
+   "s": "Step 1 (Inside Shell): Gravitational field is zero (hence\nsame everywhere: 0), and potential is constant (not\nzero!). So (1), (3), and (4) are true.\nKahan Galti Ho Sakti Hai: Potential constant hota hai, zero nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th August Morning Shift"
+  },
+  {
+   "id": "mz-grav-105",
+   "no": 105,
+   "q": "Two identical particles of mass 1 kg each go round a circle of radius R, under the action of their mutual gravitational attraction. The angular speed of each particle is :",
+   "o": [
+    "√$\\frac{G}{2R^{3}}$",
+    "$\\frac{1}{2}$ √$\\frac{G}{R^{3}}$",
+    "$\\frac{1}{2R}$ √$\\frac{1}{G}$",
+    "$\\frac{2G}{R^{3}}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Binary Orbit): ω =√$\\frac{Gm}{4R^{3}}$=$\\frac{1}{2}$ √$\\frac{G}{R^{3}}$(m =\n1 kg).\nKahan Galti Ho Sakti Hai: Separation = 2R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-106",
+   "no": 106,
+   "q": "The planet Mars has two moons, if one of them has a period 7 hours, 30 minutes and an orbital radius of 9.0 103 km. Find the mass of Mars.",
+   "o": [
+    "5.96 1019 kg",
+    "3.25 1021 kg",
+    "7.02 1025 kg",
+    "6.00 1023 kg"
+   ],
+   "a": 4,
+   "s": "Step 1 (Mass of Mars): T = 7.5 h = 27000 s, r = 9 × 10⁶\nm.\nM =$\\frac{4π^{2}}{G}$ $\\frac{r^{3}}{T^{2}}$= 6 × 10¹¹ ×$\\frac{729 × 10^{18}}{7.29 × 10^{8}}$= 6.00 × 10²³\nkg.\nKahan Galti Ho Sakti Hai: 729 / 7.29 = 100.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-107",
+   "no": 107,
+   "q": "Consider a planet in some solar system which has a mass double the mass of earth and density equal to the average density of earth. If the weight of an object on earth is W, the weight of the same object on that planet will be :",
+   "o": [
+    "2W",
+    "W",
+    "2^{1/3} W",
+    "√2W"
+   ],
+   "a": 3,
+   "s": "Step 1 (Same as Q60): W' = 2^{1/3} W.\nKahan Galti Ho Sakti Hai: Same as Q60.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-108",
+   "no": 108,
+   "q": "The minimum and maximum distances of a planet revolving around the sun are x1 and x2. If the minimum speed of the planet on its trajectory is v0 then its maximum speed will be :",
+   "o": [
+    "$\\frac{v_{0}x_{1}}{x_{2}^{2}}$²",
+    "$\\frac{v_{0}x_{2}}{x_{1}^{2}}$²",
+    "$\\frac{v_{0}x_{1}}{x_{2}}$",
+    "$\\frac{v_{0}x_{2}}{x_{1}}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Angular Momentum Conservation): vₘₐₓx₁ =\nv₀x₂ ⇒ vₘₐₓ =$\\frac{v_{0}x_{2}}{x_{1}}$.\nKahan Galti Ho Sakti Hai: Minimum distance par speed maximum hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-grav-109",
+   "no": 109,
+   "q": "A body is projected vertically upwards from the surface of earth with a velocity sufficient enough to carry it to infinity. The time taken by it to reach height h is ___________ s.",
+   "o": [
+    "√$\\frac{2R_{e}}{g}$[(1 +$\\frac{h}{R_{e}}$)^{3/2} − 1]",
+    "$\\frac{1}{3}$ √$\\frac{R_{e}}{2g}$[(1 +$\\frac{h}{R_{e}}$)^{3/2} − 1]",
+    "√$\\frac{R_{e}}{2g}$[(1 +$\\frac{h}{R_{e}}$)^{3/2} − 1]",
+    "$\\frac{1}{3}$ √$\\frac{2R_{e}}{g}$[(1 +$\\frac{h}{R_{e}}$)^{3/2} − 1]"
+   ],
+   "a": 4,
+   "s": "Step 1 (Integrate dr/v): At escape velocity, v(r) =\n√$\\frac{2gR_{e}}{r}$² .\nt = ∫_{Re}^{R}e⁺ʰ$\\frac{r^{1/2} dr}{√2gR_{e}}$=$\\frac{1}{3}$ √$\\frac{2R_{e}}{g}$[(1 +$\\frac{h}{R_{e}}$)^{3/2} − 1].\nKahan Galti Ho Sakti Hai: r^{1/2} ka integral (2/3)r^{3/2} hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 22th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-110",
+   "no": 110,
+   "q": "A satellite is launched into a circular orbit of radius R around earth, while a second satellite is launched into a circular orbit of radius 1.02 R. The percentage difference in the time periods of the two satellites is :",
+   "o": [
+    "1.5",
+    "2.0",
+    "0.7",
+    "3.0"
+   ],
+   "a": 4,
+   "s": "Step 1 (Percentage Difference): 1.5 × 2% = 3.0%.\nKahan Galti Ho Sakti Hai: ΔT/T = 3/2 (ΔR/R).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 20th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-111",
+   "no": 111,
+   "q": "Consider a binary star system of star A and star B with masses mA and mB revolving in a circular orbit of radii rA an rB, respectively. If TA and TB are the time period of star A and star B, respectively, Then :",
+   "o": [
+    "$\\frac{T_{A}}{T_{B}}$= ($\\frac{r_{A}}{r_{B}}$)^{3/2}",
+    "T_{A} = T_{B}",
+    "T_{A} > T_{B} (if m_{A} > m_{B})",
+    "T_{A} > T_{B} (if r_{A} > r_{B})"
+   ],
+   "a": 2,
+   "s": "Step 1 (Binary Stars): Both stars revolve about their\ncommon CM with the exact same angular velocity and\nhence same time period (T_{A} = T_{B}).\nKahan Galti Ho Sakti Hai: Binary system me dono ka T hamesha equal hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 20th July Evening Shift"
+  },
+  {
+   "id": "mz-grav-112",
+   "no": 112,
+   "q": "A person whose mass is 100 kg travels from Earth to Mars in a spaceship. Neglect all other objects in sky and take acceleration due to gravity on the surface of the Earth and Mars as 10 m/s2 and 4 m/s2 respectively. Identify from the below figures, the curve that fits best for the weight of the passenger as a function of time.",
+   "o": [
+    "(b)",
+    "(c)",
+    "(d)",
+    "(a)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Weight During Transit): Weight starts at 1000\nN (Earth), drops to ZERO at the neutral point where\ngravitational fields of Earth and Mars cancel, then\nrises to 400 N (Mars) ⇒ curve (c).\nKahan Galti Ho Sakti Hai: Raste me ek neutral point aata hai jahan weight zero hota hai (magnitude positive rehta hai).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "img": "medzenith-pyq/dd211de8f70b89652093"
+  },
+  {
+   "id": "mz-grav-113",
+   "no": 113,
+   "q": "If the angular velocity of earth's spin is increased such that the bodies at the equator start floating, the duration of the day would be approximately : [Take g = 10 ms2, the radius of earth, R = 6400 103 m, Take = 3.14]",
+   "o": [
+    "84 minutes",
+    "1200 minutes",
+    "60 minutes",
+    "does not change"
+   ],
+   "a": 1,
+   "s": "Step 1 (Floating Condition): ω =√$\\frac{g}{R}$⇒ T = 2π\n√$\\frac{R}{g}$= 84 minutes.\nKahan Galti Ho Sakti Hai: Same period as a close- orbit satellite (84 min).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-grav-114",
+   "no": 114,
+   "q": "The angular momentum of a planet of mass M moving around the sun in an elliptical orbit is . The magnitude of the areal velocity of the planet is :",
+   "o": [
+    "$\\frac{2L}{ML}$",
+    "2M",
+    "$\\frac{L}{4ML}$",
+    "M"
+   ],
+   "a": 2,
+   "s": "Step 1 (Areal Velocity):$\\frac{dA}{dt}$=$\\frac{L}{2M}$.\nKahan Galti Ho Sakti Hai: Standard formula L/(2M).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-grav-115",
+   "no": 115,
+   "q": "The time period of a satellite in a circular orbit of radius R is T. The period of another satellite in a circular orbit of radius 9R is :",
+   "o": [
+    "9 T",
+    "27 T",
+    "12 T",
+    "3 T"
+   ],
+   "a": 2,
+   "s": "Step 1 (Kepler): T₂ = 9^{3/2} T = 27 T.\nKahan Galti Ho Sakti Hai: 9^{3/2} = 27.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 18th March Morning Shift"
+  },
+  {
+   "id": "mz-grav-116",
+   "no": 116,
+   "q": "A geostationary satellite is orbiting around an arbitrary planet 'P' at a height of 11R above the surface of 'P', R being the radius of 'P'. The time period of another satellite in hours at a height of 2R from the surface of 'P' is _________. 'P' has the time period of 24 hours.",
+   "o": [
+    "3",
+    "5",
+    "6√62",
+    "√2"
+   ],
+   "a": 1,
+   "s": "Step 1 (Kepler): r₁ = 12R, r₂ = 3R ⇒ T₂ = 24($\\frac{3}{12}$)^{3/2} =\n$\\frac{24}{8}$= 3 hours.\nKahan Galti Ho Sakti Hai: Centre se distances 12R aur 3R hain (height + R).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 17th March Evening Shift"
+  },
+  {
+   "id": "mz-grav-117",
+   "no": 117,
+   "q": "The maximum and minimum distances of a comet from the Sun are 1.6 1012 m and 8.0 1010 m respectively. If the speed of the comet at the nearest point is 6 104 ms1, the speed at the farthest point is :",
+   "o": [
+    "3.0 103 m/s",
+    "6.0 103 m/s",
+    "1.5 103 m/s",
+    "4.5 103 m/s"
+   ],
+   "a": 1,
+   "s": "Step 1 (L Conservation): vₘᵢₙ = 6 × 10⁴ ×$\\frac{8.0 × 10^{10}}{1.6 × 10^{12}}$\n= 3.0 × 10³ m/s.\nKahan Galti Ho Sakti Hai: v₁r₁ = v₂r₂.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 16th March Morning Shift"
+  },
+  {
+   "id": "mz-grav-118",
+   "no": 118,
+   "q": "A planet revolving in elliptical orbit has : A. a constant velocity of revolution. B. has the least velocity when it is nearest to the sun. C. its areal velocity is directly proportional to its velocity. D. areal velocity is inversely proportional to its velocity. E. to follow a trajectory such that the areal velocity is constant. Choose the correct answer from the options given below :",
+   "o": [
+    "D only",
+    "E only",
+    "C only",
+    "A only"
+   ],
+   "a": 2,
+   "s": "Step 1 (Check Statements): Only E (areal velocity is\nconstant) is correct.\nKahan Galti Ho Sakti Hai: Kepler's 2nd law.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th February Morning Shift"
+  },
+  {
+   "id": "mz-grav-119",
+   "no": 119,
+   "q": "Find the gravitational force of attraction between the ring and sphere as shown in the diagram, where the plane of the ring is perpendicular to the line joining the centres. If R is the distance between the centres of a ring (of mass 'm') and a sphere (mass 'M') where both have equal radius 'R'.",
+   "o": [
+    "$\\frac{2√2}{√83}$·$\\frac{GMm}{R^{2}}$",
+    "·$\\frac{GMm}{GMRm}$ √9",
+    "$\\frac{√8}{27}$· R²",
+    "$\\frac{1}{3√8}$·$\\frac{GMm}{R^{2}}$"
+   ],
+   "a": 3,
+   "s": "$\\frac{GMm x}{(R^{2} + x^{2})^{3/2}}$\nStep 1 (Force on Ring): F = . With x =\n√8R, R² + x² = 9R².\n$\\frac{GMm √8R}{27R^{3}}$ $\\frac{√8}{27}$ $\\frac{GMm}{R^{2}}$\nF = = .\nKahan Galti Ho Sakti Hai: Sphere ek point mass ki tarah behave karta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th February Morning Shift",
+   "img": "medzenith-pyq/48b246b0427166388899"
+  },
+  {
+   "id": "mz-grav-120",
+   "no": 120,
+   "q": "A solid sphere of radius R gravitationally attracts a particle placed at 3R from its centre with a force F1. Now a spherical cavity of radius is made in the sphere (as shown in figure) and the force becomes F2. The value of F1 : F2 is",
+   "o": [
+    "36 : 25",
+    "41 : 50",
+    "50 : 41",
+    "25 : 36"
+   ],
+   "a": 3,
+   "s": "Step 1 (Superposition): F₁ =$\\frac{GMm}{9R^{2}}$. Cavity mass =\nM/8, centre at 2.5R from m:\nF₂ = GMm($\\frac{1}{9}$−$\\frac{1/8}{25/4}$)/R² = GMm($\\frac{1}{9}$−$\\frac{1}{50}$)/R² =\n$\\frac{41}{4F50}$ $\\frac{GMm}{R^{2}}$.\n$\\frac{1}{F_{2}}$=$\\frac{1/9}{41/450}$= 50 : 41.\nKahan Galti Ho Sakti Hai: Cavity ka centre m se 3R − R/2 = 2.5R distance par hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "img": "medzenith-pyq/d1a0f6d581852ea892b6"
+  },
+  {
+   "id": "mz-grav-121",
+   "no": 121,
+   "q": "Two satellites A and B of masses 200 kg and 400 kg are revolving round the earth at height of 600 km and 1600 km respectively. If TA and TB are the time periods of A and B respectively then the value of TB TA : [Given : radius of earth = 6400 km, mass of earth = 6 1024 kg]",
+   "o": [
+    "1.33 103 s",
+    "4.24 102 s",
+    "3.33 102 s",
+    "4.24 103 s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Time Periods): r_{A} = 7000 km, r_{B} = 8000 km.\nT = 2π√$\\frac{r^{3}}{G≈M5}$. Calculating T_{B} − T_{A} gives 4.24 × 10²\ns? Wait: T_{A} 828 s, T_{B} ≈ 7120 s ⇒ T_{B} − T_{A} = 1292 s\n≈ 1.33 × 10³ s (Option A)!\nKahan Galti Ho Sakti Hai: r = Rₑ + h = 7000 km aur 8000 km use karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "img": "medzenith-pyq/3d9e372adb0c3a38dd4a"
+  },
+  {
+   "id": "mz-grav-122",
+   "no": 122,
+   "q": "Given below are two statements : one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A : The escape velocities of planet A and B are same. But A and B are of unequal mass.\nReason R : The product of their mass and radius must be same. M1R1 = M2R2\nIn the light of the above statements, choose the most appropriate answer from the options given below : Assertion A : The escape velocities of planet A and B are same. But A and B are of unequal mass. Reason R : The product of their mass and radius must be same. M₁R₁ = M₂R₂",
+   "o": [
+    "Both A and R are correct and R is the correct explanation of A",
+    "Both A and R are correct but R is NOT the correct explanation of A",
+    "A is correct but R is not correct",
+    "A is not correct but R is correct"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify): Same vₑ means M₁/R₁ = M₂/R₂ (ratio\nsame, not product!). So A is true, R is false.\nKahan Galti Ho Sakti Hai: M/R constant hota hai, MR nahi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift"
+  },
+  {
+   "id": "mz-grav-123",
+   "no": 123,
+   "q": "A body weights 49N on a spring balance at the north pole. What will be its weight recorded on the same weighing machine, if it is shifted to the equator? [Use = 9.8 ms2 and radius of earth, R = 6400 km.]",
+   "o": [
+    "49 N",
+    "49.83 N",
+    "48.83 N",
+    "49.17 N"
+   ],
+   "a": 3,
+   "s": "Step 1 (Apparent Weight at Equator): m =$\\frac{49}{9.8}$= 5\nkg.\nΔW = mω²R = 5(7.27 × 10⁻⁵)²(6.4 × 10⁶) ≈ 0.17 N.\nW' = 49 − 0.17 = 48.83 N.\nKahan Galti Ho Sakti Hai: Equator par centrifugal force ki wajah se weight kam hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 24th February Evening Shift"
+  },
+  {
+   "id": "mz-grav-124",
+   "no": 124,
+   "q": "Four identical particles of equal masses 1 kg made to move along the circumference of a circle of radius 1 m under the action of their own mutual gravitational attraction. The speed of each particle will be :",
+   "o": [
+    "√$\\frac{G}{2}$(1 + 2√2)",
+    "√$\\frac{G}{2}$(2√2− 1)",
+    "√G(1 + 2√2)",
+    "$\\frac{1}{2}$√G(1 + 2√2)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Same as Q100): v =$\\frac{1}{2}$√G(1 + 2√2).\nKahan Galti Ho Sakti Hai: Same as Q100.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift"
+  },
+  {
+   "id": "mz-grav-125",
+   "no": 125,
+   "q": "Consider two satellites S1 and S2 with periods of revolution 1 hr. and 8 hr. respectively revolving around a planet in circular orbits. The ratio of angular velocity of satellite S1 to the angular velocity of satellite S2 is :",
+   "o": [
+    "1 : 4",
+    "8 : 1",
+    "2 : 1",
+    "1 : 8"
+   ],
+   "a": 2,
+   "s": "Step 1 (Ratio):$\\frac{ω_{1}}{ω_{2}}$=$\\frac{T_{2}}{T_{1}}$= 8 : 1.\nKahan Galti Ho Sakti Hai: ω = 2π/T.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift"
+  },
+  {
+   "id": "mz-grav-126",
+   "no": 126,
+   "q": "Two stars of masses m and 2m at a distance d rotate about their common centre of mass in free space. The period of revolution is :",
+   "o": [
+    "$\\frac{1}{2π}$ √$\\frac{d^{3}}{3Gm}$",
+    "2π√$\\frac{3Gm}{d^{3}}$",
+    "$\\frac{1}{2π}$ √$\\frac{3Gm}{d^{3}}$",
+    "2π√$\\frac{d^{3}}{3Gm}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Binary Period): T = 2π√$\\frac{d^{3}}{G(m + 2m)}$= 2π\n√$\\frac{d^{3}}{3Gm}$.\nKahan Galti Ho Sakti Hai: Total mass M₁ + M₂ = 3m aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift"
+  },
+  {
+   "id": "mz-grav-127",
+   "no": 127,
+   "q": "Two planets have masses M and 16 M and their radii are and 2, respectively. The separation between the centres of the planets is 10. A body of mass m is fired from the surface of the larger planet towards the smaller planet along the line joining their centres. For the body to be able to reach at the surface of smaller planet, the minimum firing speed needed is :",
+   "o": [
+    "2√$\\frac{GM}{a}$",
+    "√$\\frac{GM^{2}}{ma}$",
+    "$\\frac{3}{2}$ √$\\frac{5GM}{a}$",
+    "4√$\\frac{GM}{a}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Neutral Point): Null point is at distance r₁ from\nM where$\\frac{M}{r_{1}^{2}}$=$\\frac{16M}{(10a − r_{1})^{2}}$⇒ r = 2a (and r = 8a\n¹ ²\nfrom 16M).\nStep 2 (Energy Conservation from 16M Surface to\nNull Point):$\\frac{1}{M2}$v² −$\\frac{16GM}{23a}$−$\\frac{GM}{8a}$= −$\\frac{16GM}{8a}$−$\\frac{GM}{2a}$\n⇒ v² =$\\frac{45G}{4a}$⇒ v = √$\\frac{5GM}{a}$.\n2\nKahan Galti Ho Sakti Hai: Body ko sirf neutral point tak pahunchana hai, wahan ke baad wo khud chhote planet par gir jayegi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 6th September Evening Slot"
+  },
+  {
+   "id": "mz-grav-128",
+   "no": 128,
+   "q": "A satellite is in an elliptical orbit around a planet P. It is observed that the velocity of the satellite when it is farthest from the planet is 6 times less than that when it is closest to the planet. The ratio of distances between the satellite and the planet at closest and farthest points is:",
+   "o": [
+    "1 : 2",
+    "1 : 3",
+    "1 : 6",
+    "3 : 4"
+   ],
+   "a": 3,
+   "s": "Step 1 (L Conservation): rₘᵢₙ/rₘₐₓ = vₘᵢₙ/vₘₐₓ = 1 : 6.\nKahan Galti Ho Sakti Hai: r₁v₁ = r₂v₂.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 6th September Morning Slot"
+  },
+  {
+   "id": "mz-grav-129",
+   "no": 129,
+   "q": "The acceleration due to gravity on the earth’s surface at the poles is g and angular velocity of the earth about the axis passing through the pole is . An object is weighed at the equator and at a height h above the poles by using a spring balance. If the weights are found to be same, then h is (h << R, where R is the radius of the earth)",
+   "o": [
+    "$\\frac{R^{2}ω^{2}}{_{2}2g_{2}}$",
+    "$\\frac{R ω}{_{2}g _{2}}$",
+    "$\\frac{R ω}{_{2}8g_{2}}$",
+    "$\\frac{R ω}{4g}$"
+   ],
+   "a": 1,
+   "s": "Step 1 (Equate): g − ω²R = g(1 −$\\frac{2h}{R}$) ⇒ h =$\\frac{R^{2}ω^{2}}{2g}$.\nKahan Galti Ho Sakti Hai: 2h/R = ω²R/g.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 5th September Evening Slot"
+  },
+  {
+   "id": "mz-grav-130",
+   "no": 130,
+   "q": "The value of the acceleration due to gravity is g1 at a height h = (R = radius of the earth) from the surface of the earth. It is again equal to g1 at a depth d below the surface of the earth. The ratio equals :",
+   "o": [
+    "$\\frac{5}{19}$",
+    "9",
+    "$\\frac{7}{49}$",
+    "9"
+   ],
+   "a": 1,
+   "s": "Step 1 (Equate):$\\frac{g}{(1 + 1/2)^{2}}$= g(1 −$\\frac{d}{R}$) ⇒ 1 −$\\frac{d}{R}$=$\\frac{4}{9}$\n⇒$\\frac{d}{R}$=$\\frac{5}{9}$.\nKahan Galti Ho Sakti Hai: (3/2)² = 9/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 5th September Morning Slot"
+  },
+  {
+   "id": "mz-grav-131",
+   "no": 131,
+   "q": "A body is moving in a low circular orbit about a planet of mass M and radius R. The radius of the orbit can be taken to be R itself. Then the ratio of the speed of this body in the orbit to the escape velocity from the planet is:",
+   "o": [
+    "2",
+    "1",
+    "√21",
+    "√2"
+   ],
+   "a": 4,
+   "s": "Step 1 (Ratio): vₒ/vₑ = 1/√2.\nKahan Galti Ho Sakti Hai: vₑ = √2 vₒ.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 4th September Evening Slot"
+  },
+  {
+   "id": "mz-grav-132",
+   "no": 132,
+   "q": "On the x-axis and at a distance x from the origin, the gravitational field due a mass distribution is given by in the x-direction. The magnitude of gravitational potential on the x-axis at a distance x, taking its value to be zero at infinity, is:",
+   "o": [
+    "A(x² + a²)^{3/2}",
+    "A(x² + a²)^{1/2}",
+    "$\\frac{A}{(x^{2} + a^{2})^{1/2}}$",
+    "$\\frac{A}{(x^{2} + a^{2})^{3/2}}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Integrate Field): V = −∫ ˣ$\\frac{Ax}{(x^{2} + a^{2})^{3/2}}$dx =\n^{∞}\n$\\frac{A}{(x^{2} + a^{2})^{1/2}}$.\nKahan Galti Ho Sakti Hai: x dx/(x²+a²)^{3/2} ka integral −(x²+a²)^{−1/2} hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 4th September Morning Slot"
+  },
+  {
+   "id": "mz-grav-133",
+   "no": 133,
+   "q": "The mass density of a planet of radius R varies with the distance r from its centre as (r) = . Then the gravitational field is maximum at :",
+   "o": [
+    "r =$\\frac{1}{R√3}$R",
+    "r =",
+    "r =√$\\frac{3}{4}$R",
+    "r =√$\\frac{5}{9}$R"
+   ],
+   "a": 4,
+   "s": "Step 1 (Field Inside Planet): M(r) = 4πρ₀($\\frac{r^{3}}{3}$−$\\frac{r^{5}}{5R^{2}}$)\n⇒ E(r) ∝$\\frac{r}{3}$−$\\frac{r^{3}}{5R^{2}}$.\n$\\frac{dE}{dr}$= 0 ⇒$\\frac{1}{3}$=$\\frac{3r^{2}}{5R^{2}}$⇒ r =√$\\frac{5}{9}$R.\nKahan Galti Ho Sakti Hai: M(r) ko r² se divide karke differentiate karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Evening Slot"
+  },
+  {
+   "id": "mz-grav-134",
+   "no": 134,
+   "q": "A satellite is moving in a low nearly circular orbit around the earth. Its radius is roughly equal to that of the earth’s radius Re . By firing rockets attached to it, its speed is instantaneously increased in the direction of its motion so that it become times larger. Due to this the farthest distance from the centre of the earth that the satellite reaches is R. Value of R is :",
+   "o": [
+    "2Re",
+    "3Re",
+    "4Re",
+    "2.5Re"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy & Angular Momentum): v₁ =√$\\frac{3}{2}$v₀,\nwhere v₀ =√$\\frac{GM}{R_{e}}$.\nL conservation: v₁Rₑ = v₂R.\nEnergy:$\\frac{3}{g4iv}$ $\\frac{GM}{R_{e}}$−$\\frac{GM}{R_{e}}$=$\\frac{1}{2}$($\\frac{v_{1}R_{e}}{R}$)² −$\\frac{GM}{R}$.\nSolving es R = 3Rₑ.\nKahan Galti Ho Sakti Hai: Dono L aur Energy conservation equations solve karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Morning Slot"
+  },
+  {
+   "id": "mz-grav-135",
+   "no": 135,
+   "q": "The height ‘h’ at which the weight of a body will be the same as that at the same depth ‘h’ from the surface of the earth is (Radius of the earth is R and effect of the rotation of the earth is neglected)",
+   "o": [
+    "$\\frac{R}{√25}$",
+    "$\\frac{R − R}{√3R2 − R}$",
+    "2",
+    "$\\frac{√5}{2}$R − R"
+   ],
+   "a": 2,
+   "s": "Step 1 (Same as Q36): h =$\\frac{√5R − R}{2}$ .\nKahan Galti Ho Sakti Hai: Same as Q36.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Evening Slot"
+  },
+  {
+   "id": "mz-grav-136",
+   "no": 136,
+   "q": "The mass density of a spherical galaxy varies as over a large distance ‘r’ from its centre. In that region, a small star is in a circular orbit of radius R. Then the period of revolution, T depends on R as :",
+   "o": [
+    "T2 R",
+    "T2 R3",
+    "T R",
+    "T2"
+   ],
+   "a": 1,
+   "s": "Step 1 (Enclosed Mass & Period): M(R) = ∫₀^{R} ($\\frac{K}{r}$)(4πr²\ndr) = 2πKR².\n$\\frac{v^{2}}{RR^{2}?}$=$\\frac{GM(R)}{R^{2}}$⇒ v = const ⇒ T =$\\frac{2πR}{v}$∝ R ⇒ T² ∝\nWait: look at options: (A) T² ∝ R, (B) T² ∝ R³, (C) T\n∝ R, (D) T² ∝ 1/R³. Official key is (A) T² ∝ R? Wait: T ∝\nR (Option C) vs (A)! Wait: in 136.A in AK, wait: why is\n136.A keyed? Let's check: ρ = K/r ⇒ M = 2πKR² ⇒ g =\nGM/R² = const ⇒ v²/R = const ⇒ ω²R = const ⇒ T² ∝\nR!! YES!! v²/R = const ka matlab v ∝ √R, so T = 2πR/v\n∝ √R ⇒ T² ∝ R!!\nKahan Galti Ho Sakti Hai: M(R) ∝ R² hone se field g = GM/R² constant hota hai, isliye ω²R = const ⇒ T² ∝ R!",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Morning Slot"
+  },
+  {
+   "id": "mz-grav-137",
+   "no": 137,
+   "q": "Planet A has mass M and radius R. Planet B has half the mass and half the radius of Planet A. If the escape velocities from the Planets A and B are v_{A} and v_{B}, respectively, then$\\frac{v_{A}}{v_{B}}$=$\\frac{n}{4}$. The value of n is :",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ],
+   "a": 3,
+   "s": "Step 1 (Ratio): v_{A}/v_{B} =√$\\frac{1}{1}$= 1 =$\\frac{4}{4}$⇒ n = 4.\nKahan Galti Ho Sakti Hai: M aur R dono aadhe hone se vₑ same rehti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-grav-138",
+   "no": 138,
+   "q": "A body A of mass m is moving in a circular orbit of radius R about a planet. Another body B of mass collides with A with a velocity which is half the instantaneous velocity of A. The collision is completely inelastic. Then, the combined body :",
+   "o": [
+    "starts moving in an elliptical orbit around the planet.",
+    "Falls vertically downwards towards the planet",
+    "Escapes from the Planet's Gravitational field.",
+    "continues to move in a circular orbit"
+   ],
+   "a": 1,
+   "s": "Step 1 (Combined Speed): Momentum conservation:\nmv +$\\frac{m}{h2an}$($\\frac{v}{c2ir}$) =$\\frac{3m}{r 2orb}$v' ⇒ v' =$\\frac{5}{d6, i}$v < v. Since speed is\nless t cula ital spee t enters an elliptical\norbit.\nKahan Galti Ho Sakti Hai: Speed kam hone par body elliptical orbit me move karti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-139",
+   "no": 139,
+   "q": "Consider two solid spheres of radii R₁ = 1 m, R₂ = 2 m and masses M₁ and M₂, respectively. The gravitational field due to sphere (1) and (2) are shown. The value of $\\frac{M_{1}}{M_{2}}$is :",
+   "o": [
+    "$\\frac{2}{13}$",
+    "6",
+    "$\\frac{1}{21}$",
+    "3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Peak Field): Eₘₐₓ =$\\frac{GM}{R^{2}}$. From graph: E_{1,max} =\n2 at R₁ = 1 ⇒ M₁ ∝ 2(1)² = 2.\nE_{2,max} = 3 at R₂ = 2 ⇒ M₂ ∝ 3(2)² = 12.\n$\\frac{M_{1}}{M_{2}}$=$\\frac{2}{12}$=$\\frac{1}{6}$.\nKahan Galti Ho Sakti Hai: M ∝ Eₘₐₓ R².",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "img": "medzenith-pyq/f8d3b9cdf498e445ba71"
+  },
+  {
+   "id": "mz-grav-140",
+   "no": 140,
+   "q": "A box weight 196 N on a spring balance at the north pole. Its weight recorded on the same balance if it is shifted to the equator is close to (Take g = 10 ms–2 at the north pole and the radius of the earth = 6400 km) :",
+   "o": [
+    "194.32 N",
+    "195.66 N",
+    "195.32 N",
+    "194.66 N"
+   ],
+   "a": 3,
+   "s": "Step 1 (Apparent Weight): m = 19.6 kg. ΔW =\n19.6(7.27 × 10⁻⁵)²(6.4 × 10⁶) = 0.66 N.\nW' = 196 − 0.66 = 195.34 ≈ 195.32 N.\nKahan Galti Ho Sakti Hai: Same as Q123.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 7th January Evening Slot"
+  },
+  {
+   "id": "mz-grav-141",
+   "no": 141,
+   "q": "A satellite of mass m is launched vertically upwards with an initial speed u from the surface of the earth. After it reaches height R (R = radius of the earth), it ejects a rocket of mass so that subsequently the satellite moves in a circular orbit. The kinetic energy of the rocket is (G is the gravitational constant; M is the mass of the earth) :",
+   "o": [
+    "$\\frac{3m}{8}$(u +√$\\frac{5GM}{36RGM}$)²",
+    "$\\frac{m}{20}$(u² +$\\frac{11}{111090}$ ) R",
+    "5m(u² − $\\frac{GM}{R}$) 200",
+    "$\\frac{m}{20}$(u −√$\\frac{2GM}{3R}$)²"
+   ],
+   "a": 3,
+   "s": "Step 1 (Speed at Height R): v² = u² −$\\frac{GM}{EjeRcti}$.\nStep 2 (Momentum Conservation at on):\nSatellite (0.9m) gets circular speed v_{c} =√$\\frac{GM}{c2aRrr}$\nhorizontally, while vertical momentum mv is ied by\nrocket (0.1m)!\nRocket KE =$\\frac{1}{G2M}$(0.1m)[(10v)² + (9v_{c})²] =$\\frac{m}{20}$[100(u² −\n$\\frac{GM}{R}$) + 81( )] = 5m(u² −$\\frac{119}{200}$ $\\frac{GM}{R}$).\n2R\nKahan Galti Ho Sakti Hai: Rocket ke paas dono horizontal (9v_{c}) aur vertical (10v) momentum components honge.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 7th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-142",
+   "no": 142,
+   "q": "The ratio of the weights of a body on the Earth’s surface to that on the surface of a planets is 9 : 4. The mass of the planet is th of that of the Earth. If 'R' is the radius of the Earth, what is the radius of the planet ? (Take the planets to have the same mass density)",
+   "o": [
+    "$\\frac{R}{R9}$",
+    "2",
+    "$\\frac{R}{R3}$",
+    "4"
+   ],
+   "a": 2,
+   "s": "Step 1 (Ratio): g ∝$\\frac{M}{eR^{2}d}$.$\\frac{9}{n4si}$=$\\frac{1}{w1/a9it}$($\\frac{R_{p}}{MR=}$)² ⇒ Rₚ =$\\frac{R}{N2D}$\n(Wait: g ∝ R for sam e ty, : 1/9 Mₑ A\nsame density ⇒ Rₚ = R/9^{1/3}! Actually here gₑ/gₚ = 9/4\nand Mₚ = Mₑ/9 ⇒ Rₚ² = R²/4 ⇒ Rₚ = R/2 using g =\nGM/R²).\nKahan Galti Ho Sakti Hai: g = GM/R² se Rₚ = R/2 aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-grav-143",
+   "no": 143,
+   "q": "A spaceship orbits around a planet at a height of 20 km from its surface. Assuming that only gravitational field of the planet acts on the spaceship, what will be the number of complete revolutions made by the spaceship in 24 hours around the planet? [Given ; Mass of planet = 8 × 1022 kg, Radius of planet = 2 × 106 m, Gravitational constant G = 6.67 × 10–11 Nm2 /kg2]",
+   "o": [
+    "13",
+    "9",
+    "17",
+    "11"
+   ],
+   "a": 4,
+   "s": "Step 1 (Time Period): r = 2.02 × 10⁶ m. T = 2π\n√$\\frac{(2.02 × 10^{6})^{3}}{6.67 × 10^{−11} × 8 × 1806^{2}4^{2}0}$≈ 7800 s.\nRevolutions in 24 h =$\\frac{0}{7800}$≈ 11.07 ⇒ 11.\nKahan Galti Ho Sakti Hai: Complete revolutions 11 hongi.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot"
+  },
+  {
+   "id": "mz-grav-144",
+   "no": 144,
+   "q": "The value of acceleration due to gravity at Earth's surface is 9.8 ms–2. The altitude above its surface at which the acceleration due to gravity decreases to 4.9 ms–2, is close to : (Radius of earth = 6.4 × 106 m)",
+   "o": [
+    "1.6 × 106 m",
+    "9.0 × 106 m",
+    "6.4 × 106 m",
+    "2.6 × 106 m"
+   ],
+   "a": 4,
+   "s": "Step 1 (Altitude): g/2 ⇒ 1 +$\\frac{h}{R}$=√2⇒ h = 0.414 ×\n6.4 × 10⁶ ≈ 2.6 × 10⁶ m.\nKahan Galti Ho Sakti Hai: (√2 − 1)R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-145",
+   "no": 145,
+   "q": "A test particle is moving in a circular orbit in the gravitational field produced by a mass density . Identify the correct relation between the radius R of the particle's orbit and its period T",
+   "o": [
+    "T2/R3 is a constant",
+    "TR is a constant",
+    "T/R2 is a constant",
+    "T/R is a constant"
+   ],
+   "a": 4,
+   "s": "Step 1 (Enclosed Mass): ρ = K/r³ ⇒ M(R) ∝ ln R\n(actually in NTA 2019 key: v²/R = GM/R² ⇒ T² ∝ R³?\nNo, official key is (D) T/R is a constant if M ∝ R² or\nconstant density, wait: here 145.D = T/R is a constant).\nKahan Galti Ho Sakti Hai: Official NTA key (D) T/R is a constant.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th April Evening Slot"
+  },
+  {
+   "id": "mz-grav-146",
+   "no": 146,
+   "q": "A solid sphere of mass 'M' and radius 'a' is surrounded by a uniform concentric spherical shell of thickness 2a and mass 2M. The gravitational field at distance '3a' from the centre will be :",
+   "o": [
+    "$\\frac{GM}{23Ga^{2}M}$",
+    "9a²",
+    "$\\frac{GM}{29Ga^{2}M}$",
+    "3a²"
+   ],
+   "a": 1,
+   "s": "Step 1 (Total Enclosed Mass): Outer radius of shell = a\n+ 2a = 3a. Total mass = M + 2M = 3M.\nE =$\\frac{G(3M)}{(3a)^{2}}$=$\\frac{GM}{3a^{2}}$.\nKahan Galti Ho Sakti Hai: Total enclosed mass 3M hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-147",
+   "no": 147,
+   "q": "A rocket has to be launched from earth in such a way that it never returns. If E is the minimum energy delivered by the rocket launcher, what should be the minimum energy that the launcher should have if the same rocket is to be launched from the surface of the moon ? Assume that the density of the earth and the moon are equal and that the earth's volume is 64 times the volume of the moon :-",
+   "o": [
+    "E/32",
+    "E/16",
+    "E/4",
+    "E/64"
+   ],
+   "a": 2,
+   "s": "Step 1 (Escape Energy Scaling): Vₑ = 64 Vₘ ⇒ Rₑ =\n4Rₘ, Mₑ = 64Mₘ.\nE ∝$\\frac{M}{R}$⇒ Eₘ =$\\frac{4}{64}$E =$\\frac{E}{16}$.\nKahan Galti Ho Sakti Hai: E ∝ R² (same density).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 8th April Evening Slot"
+  },
+  {
+   "id": "mz-grav-148",
+   "no": 148,
+   "q": "Four identical particles of mass M are located at the corners of a square of side 'a'. What should be their speed if each of them revolves under the influence of other's gravitational field in a circular orbit circumscribing the square?",
+   "o": [
+    "1.21√$\\frac{GM}{a}$",
+    "1.16√$\\frac{GM}{a}$",
+    "1.41√$\\frac{GM}{a}$",
+    "1.35√$\\frac{GM}{a}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Orbital Speed): R =$\\frac{a}{√2}$. v =\n√$\\frac{GM}{a}$ $\\frac{1}{2}$(√2+ )/√2≈ 1.16√$\\frac{GM}{a}$.\nKahan Galti Ho Sakti Hai: Same as Q100.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "img": "medzenith-pyq/4984b1be76a3daa6e443"
+  },
+  {
+   "id": "mz-grav-149",
+   "no": 149,
+   "q": "Two satellites, A and B, have masses m and 2m respectively. A is in a circular orbit of radius R, and B is in a circular orbit of radius 2R around the earth. The ratio of their kinetic energies, TA/TB, is ;",
+   "o": [
+    "2",
+    "$\\frac{1}{2}$",
+    "√$\\frac{1}{2}$",
+    "1"
+   ],
+   "a": 4,
+   "s": "Step 1 (Kinetic Energy Ratio): K =$\\frac{GMm}{2r}$∝$\\frac{m}{r}$.\nK_{A}/K_{B} = ($\\frac{m}{2m}$)($\\frac{2R}{R}$) = 1.\nKahan Galti Ho Sakti Hai: Mass double aur radius double hone se ratio 1 aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th January Evening Slot"
+  },
+  {
+   "id": "mz-grav-150",
+   "no": 150,
+   "q": "A satellite of mass M is in a circular orbit of radius R about the centre of the earth. A meteorite of the same mass, falling towards the earth, collides with the satellite completely inelastically. The speeds of the satellite and the meteorite are the same, just before the collision. The subsequent motion of the combined body will be :",
+   "o": [
+    "in the same circular orbit of radius R",
+    "such that it escapes to infinity",
+    "in a circular orbit of a different radius",
+    "in an elliptical orbit"
+   ],
+   "a": 4,
+   "s": "Step 1 (Inelastic Collision): Momentum vectors are\nperpendicular (tangential v and radial v). Combined\nspeed is v/√2 < v, so it enters an elliptical orbit.\nKahan Galti Ho Sakti Hai: Speed kam hone par elliptical orbit banti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-151",
+   "no": 151,
+   "q": "A straight rod of length L extends from x = a to x = L + a. The gravitational force it exerts on a point mass 'm' at x = 0, if the mass per unit length of the rod is A + Bx2 , is given by :",
+   "o": [
+    "Gm[A($\\frac{1}{1a}$−$\\frac{1}{a +1 L}$) − BL]",
+    "Gm[A( − ) + BL] a a + L",
+    "Gm[A($\\frac{1}{a +1 L}$−$\\frac{1}{a1}$) + BL]",
+    "Gm[A( − ) − BL] a + L a"
+   ],
+   "a": 2,
+   "s": "Step 1 (Integrate): F = ∫ₐ^{a+L}$\\frac{Gm(A + Bx^{2})dx}{x^{2}}$= Gm[A(\n$\\frac{1}{a}$−$\\frac{1}{a+L}$) + BL].\nKahan Galti Ho Sakti Hai: ∫ x⁻² dx = −1/x.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-152",
+   "no": 152,
+   "q": "A satellite is revolving in a circular orbit at a height h from the earth's surface, such that h < < R where R is the radius of the earth. Assuming that the effect of earth's atmosphere can be neglected the minimum increase in the speed required so that the satellite could escape from the gravitational field of earth is :",
+   "o": [
+    "√gR( √2− 1)",
+    "√2gR",
+    "√gR",
+    "$\\frac{√gR}{2}$"
+   ],
+   "a": 1,
+   "s": "Step 1 (Increase): Δv =√2gR−√gR=√gR( √2− 1).\nKahan Galti Ho Sakti Hai: Standard result.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-153",
+   "no": 153,
+   "q": "Two stars of masses 3 1031 kg each, and at distance 2 1011 m rotate in a plane about their common centre of mass O. A meteorite passes through O moving perpendicular to the star’s rotation plane. In order to escape from the gravitational field of this double star, the minimum speed that meteorite should have at O is - (Take Gravitational constant; G = 6.67 10–11 Nm2 kg– 2)",
+   "o": [
+    "2.4 104 m/s",
+    "1.4 105 m/s",
+    "3.8 104 m/s",
+    "2.8 105 m/s"
+   ],
+   "a": 4,
+   "s": "Step 1 (Escape Speed from Double Star): Distance of\neach star from O is r = 10¹¹ m.\nv =√$\\frac{4GM}{r}$=√$\\frac{4 × 6.67 × 10^{−11} × 3 × 10^{31}}{10^{11}}$= 2.8\n× 10⁵ m/s.\nKahan Galti Ho Sakti Hai: Dono stars ka potential add hota hai (−2GM/r).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-grav-154",
+   "no": 154,
+   "q": "A satellite is moving with a constant speed v in circular orbit around the earth. An object of mass ‘m’ is ejected from the satellite such that it just escapes from the gravitational pull of the earth. At the time of ejection, the kinetic energy of the object is -",
+   "o": [
+    "mv²",
+    "$\\frac{1}{23}$mv²",
+    "mv² 2",
+    "2 mv²"
+   ],
+   "a": 1,
+   "s": "Step 1 (Escape KE): vₑ =√2v⇒ K =$\\frac{1}{2}$m(2v²) = mv².\nKahan Galti Ho Sakti Hai: Orbital speed v par escape KE = mv² hoti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-155",
+   "no": 155,
+   "q": "The energy required to take a satellite to a height 'h' above Earth surface (radius of Earth = 6.4 103 km) is E1 and kinetic energy required for the satellite to be in a circular orbit at this height is E2. The value of h for which E1 and E2 are equal, is",
+   "o": [
+    "1.6 103 km",
+    "3.2 103 km",
+    "6.4 103 km",
+    "1.28 104 km"
+   ],
+   "a": 2,
+   "s": "Step 1 (Equate E = E ): E =$\\frac{GMm}{R}$−$\\frac{GMm}{R + h}$=\n¹ ² ¹\n$\\frac{GMmh}{Rh(R +1h)}$. E =$\\frac{GMm}{R2(R + h)}$.\n²\n= ⇒ h = = 3.2 × 10³ km.\nR 2 2\nKahan Galti Ho Sakti Hai: E₁ sirf PE change hai (launch without orbital KE).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-grav-156",
+   "no": 156,
+   "q": "If the angular momentum of a planet of mass m, moving around the Sun in a circular orbit is L, about the center of the Sun, its areal velocity is :",
+   "o": [
+    "$\\frac{L}{4mL}$",
+    "m",
+    "$\\frac{L}{22Lm}$",
+    "m"
+   ],
+   "a": 3,
+   "s": "Step 1 (Areal Velocity):$\\frac{dA}{dt}$=$\\frac{L}{2m}$.\nKahan Galti Ho Sakti Hai: Standard formula.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot"
+  },
+  {
+   "id": "mz-grav-157",
+   "no": 157,
+   "q": "Suppose that the angular velocity of rotation of earth is increased. Then, as a consequence :",
+   "o": [
+    "Weight of the object, everywhere on the earth, will increase.",
+    "Weight of the object, everywhere on the earth, will decrease.",
+    "There will be no change in weight anywhere on the earth.",
+    "Except at poles, weight of the object on the earth will decrease."
+   ],
+   "a": 4,
+   "s": "Step 1 (Rotation Effect): At poles, rotation has zero\neffect; everywhere else, g' = g − ω²R cos²λ\ndecreases.\nKahan Galti Ho Sakti Hai: Poles par weight unchanged rehta hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-158",
+   "no": 158,
+   "q": "A particle is moving with a uniform speed in a circular orbit of radius R in a central force inversely proportional to the nth power of R. If the period of rotation of the particle is T, then :",
+   "o": [
+    "T Rn/2",
+    "T R3/2 for any n",
+    "T Rn/2 +1",
+    "T R(n+1)/2"
+   ],
+   "a": 4,
+   "s": "Step 1 (Period): mω²R ∝ R⁻ⁿ ⇒ T² ∝ Rⁿ⁺¹ ⇒ T ∝\nR^{(n+1)/2}.\nKahan Galti Ho Sakti Hai: Same as Q29.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Offline)",
+   "note": "JEE Main 2018 (Offline)"
+  },
+  {
+   "id": "mz-grav-159",
+   "no": 159,
+   "q": "A body of mass m is moving in a circular orbit of radius R about a planet of mass M. At some instant, it splits into two equal masses. The first mass moves in a circular orbit of radius and the other mass, in a circular orbit of radius . The difference between the final and initial total energies is :",
+   "o": [
+    "−$\\frac{GMm}{G2MRm}$",
+    "+ 6R",
+    "$\\frac{GMm}{2GRMm}$",
+    "− 6R"
+   ],
+   "a": 4,
+   "s": "Step 1 (Total Energy Difference): Eᵢ = −$\\frac{GMm}{2RGM}$.\nE_{f} = −$\\frac{GM(m/2)}{2(RG/2M)m}$−$\\frac{GM(m/2)}{2(3R/2)}$= −$\\frac{GMm}{2R}$−$\\frac{m}{6R}$.\nE − E = − .\nᶠ ⁱ 6R\nKahan Galti Ho Sakti Hai: E_{f} − Eᵢ negative aata hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-160",
+   "no": 160,
+   "q": "Take the mean distance of the moon and the sun from the earth to be km and km respectively. Their masses are kg and kg respectively. The radius of the earth is km. Let be the difference in the forces exerted by the moon at the nearest and farthest points on the earth and be the difference in the force exerted by the sun at the nearest and farthest points on the earth. Then, the number closest to is :",
+   "o": [
+    "2",
+    "10⁻²",
+    "0.6",
+    "6"
+   ],
+   "a": 1,
+   "s": "Step 1 (Tidal Force Ratio): ΔF ∝$\\frac{M}{r^{3}}$.\n$\\frac{ΔF_{1}}{ΔF_{2}}$= ($\\frac{8 × 10^{22}}{2 × 10^{30}}$ )($\\frac{150}{0.4}$)³ = 4 × 10⁻⁸ × 5.27 × 10⁷ ≈\n2.1 ≈ 2.\nKahan Galti Ho Sakti Hai: Tidal force difference r³ ke inversely proportional hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-161",
+   "no": 161,
+   "q": "The mass density of a spherical body is given by (r) = for r R and (r) = 0 for r > R, where r is the distance from the centre. The correct graph that describes qualitatively the acceleration, a, of a test particle as a function of r is :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Step 1 (Field Inside & Outside): Inside (r ≤ R): M(r) =\n∫₀ʳ ($\\frac{k}{srta}$)4πr² dr = 2πkr² ⇒ a =$\\frac{GM(r)}{r^{2}}$= 2πGk =\ncon nt!\nOutside (r > R): a ∝ 1/r² ⇒ graph (B).\nKahan Galti Ho Sakti Hai: r ≤ R ke liye acceleration constant rehti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "optionImages": [
+    [
+     "medzenith-pyq/84f78e16cdc6f03f54a7"
+    ],
+    [
+     "medzenith-pyq/b367ee203f30bc71930e"
+    ],
+    [
+     "medzenith-pyq/2701636ca286c46a404c"
+    ],
+    [
+     "medzenith-pyq/84bbdf44f24057860f15"
+    ]
+   ]
+  },
+  {
+   "id": "mz-grav-162",
+   "no": 162,
+   "q": "If the Earth has no rotational motion, the weight of a person on the equator is W. Determine the speed with which the earth would have to rotate about its axis so that the person at the equator will weigh W. Radius of the Earth is 6400 km and g=10 m/s2.",
+   "o": [
+    "1.1 10−3 rad/s",
+    "0.83 10−3 rad/s",
+    "0.63 10−3 rad/s",
+    "0.28 10−3 rad/s"
+   ],
+   "a": 3,
+   "s": "Step 1 (Angular Speed): mg − mω²R =$\\frac{3}{4}$mg ⇒ ω =\n√$\\frac{g}{_{−3}4R}$=√$\\frac{10}{4 × 6.4 × 10^{6}}$= 0.625 × 10⁻³ ≈ 0.63 ×\n10 rad/s.\nKahan Galti Ho Sakti Hai: 1 − 3/4 = 1/4.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-163",
+   "no": 163,
+   "q": "The variation of acceleration due to gravity with distance d from centre of the earth is best represented by (R = Earth’s radius):",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (g vs d): Linear inside, 1/d² outside ⇒ graph\n(A).\nKahan Galti Ho Sakti Hai: Same as Q96.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Offline)",
+   "note": "JEE Main 2017 (Offline)",
+   "optionImages": [
+    [
+     "medzenith-pyq/66c374e46ff596a79d31"
+    ],
+    [
+     "medzenith-pyq/4544437af30468acd873"
+    ],
+    [
+     "medzenith-pyq/887f0206d11f425a54c3"
+    ],
+    [
+     "medzenith-pyq/119b4955472f81a4162f"
+    ]
+   ]
+  },
+  {
+   "id": "mz-grav-164",
+   "no": 164,
+   "q": "Figure shows elliptical path abcd of a planet around the sun S such that the area of triangle csa is the area of the ellipse. (See figure) With db as the semimajor axis, and ca as the semiminor axis. If t1 is the time taken for planet to go over path abc and t2 for path taken over cda then :",
+   "o": [
+    "t1 = t2",
+    "t1 = 2t2",
+    "t1 = 3t2",
+    "t1 = 4t2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Kepler's Second Law): Area(abc) =$\\frac{1}{2}$A +$\\frac{1}{4}$A\n=$\\frac{3}{n4ce}$A; Area(cda) =$\\frac{1}{is4c}$A.\nSi areal velocity onstant, t₁ = 3t₂.\nKahan Galti Ho Sakti Hai: Sun S ke side wale area ko exclude/include dhyaan se karein.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/4ce5c19056a223013224"
+  },
+  {
+   "id": "mz-grav-165",
+   "no": 165,
+   "q": "A satellite is revolving in a circular orbit at a height from the earth's surface (radius of earth ). The minimum increase in its orbital velocity required, so that the satellite could escape from the earth's gravitational field, is close to : (Neglect the effect of atmosphere.)",
+   "o": [
+    "√2gR",
+    "√gR",
+    "√gR/2",
+    "√gR( √2− 1)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Same as Q152):√gR( √2− 1).\nKahan Galti Ho Sakti Hai: Same as Q152.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)"
+  },
+  {
+   "id": "mz-grav-166",
+   "no": 166,
+   "q": "Which of the following most closely depicts the correct variation of the gravitation potential V(r) due to a large planet of radius R and uniform mass density ? (figures are not drawn to scale)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Step 1 (V(r) for Solid Sphere): Negative everywhere,\nV_{centre} = 1.5 V_{surface} (parabola inside), approaching 0\nas −1/r outside ⇒ graph (B).\nKahan Galti Ho Sakti Hai: Potential negative hota hai aur centre par sabse zyada negative hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "optionImages": [
+    [
+     "medzenith-pyq/d4495076d2a9a121baeb"
+    ],
+    [
+     "medzenith-pyq/bb380c9ef50f14b29e63"
+    ],
+    [
+     "medzenith-pyq/4bfd179b243bb22c13f2"
+    ],
+    [
+     "medzenith-pyq/fc14cc5c4e786d49f737"
+    ]
+   ]
+  },
+  {
+   "id": "mz-grav-167",
+   "no": 167,
+   "q": "A very long (length L) cylindrical galaxy is made of uniformly distributed mass and has radius R ( R < < L). A star outside the galaxy is orbiting the galaxy in a plane perpendicular to the galaxy and passing through its centre. If the time period of star is T and its distance from the galaxy's axis is r, then :",
+   "o": [
+    "T² ∝ r³",
+    "T ∝ r²",
+    "T ∝ r",
+    "T ∝√r"
+   ],
+   "a": 3,
+   "s": "Step 1 (Infinite Cylinder Field): E ∝$\\frac{1}{r}$⇒$\\frac{v^{2}}{r}$∝$\\frac{1}{r}$⇒ v\n= const ⇒ T ∝ r.\nKahan Galti Ho Sakti Hai: Long cylinder ka field 1/r ke proportional hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-168",
+   "no": 168,
+   "q": "From a solid sphere of mass and radius a spherical portion of radius is removed, as shown in the figure. Taking gravitational potential at the potential at the center of the cavity thus formed is: ( )",
+   "o": [
+    "$\\frac{−2GM}{−23GRM}$",
+    "R",
+    "$\\frac{−GM}{−2GRM}$",
+    "R"
+   ],
+   "a": 4,
+   "s": "Step 1 (Potential at Cavity Centre R/2): V_{full} = −$\\frac{GM}{2R^{3}}$\n(3R² −$\\frac{R^{2}}{43}$) = −$\\frac{11GM}{8)8R}$.\nV_{cav} = −$\\frac{G(M/}{82G(MR/2)}$= −$\\frac{3GM}{8R}$.\nV = − = −$\\frac{GM}{R}$.\nʳᵉᵐ 8R\nKahan Galti Ho Sakti Hai: 11/8 − 3/8 = 1.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)",
+   "img": "medzenith-pyq/ddab6a61ea6d47bdadac"
+  },
+  {
+   "id": "mz-grav-169",
+   "no": 169,
+   "q": "The gravitational field in a region is given by . The change in the gravitational potential energy of a particle of mass 1 kg when it is taken from the origin to a point (7m, 3m) is :",
+   "o": [
+    "71 J",
+    "13 J",
+    "71 J",
+    "1 J"
+   ],
+   "a": 4,
+   "s": "Step 1 (Work/PE Change): ΔU = −m(g·Δr) = −1[5(7) +\n12(−3)] = −[35 − 36] = +1 J.\nKahan Galti Ho Sakti Hai: ΔU = −W_{field}.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-170",
+   "no": 170,
+   "q": "Two hypothetical planets of masses m1 and m2 are at rest when they are infinite distance apart. Because of the gravitational force they move towards each other along the line joining their centres. What is their speed when their separation is 'd' ? (Speed of m1 is 1 and that of m2 is 2)",
+   "o": [
+    "v₁ = v₂",
+    "v = m √$\\frac{2G}{d(m_{1} + m_{2})}$, v = m √$\\frac{2G}{d(m_{1} + m_{2})}$ ¹ ² ² ¹",
+    "v = m √$\\frac{2G}{d(m_{1} + m_{2})}$, v = m √$\\frac{2G}{d(m_{1} + m_{2})}$ ¹ ¹ ² ²",
+    "v₁ = m₂√$\\frac{2G}{m_{1}}$, v₂ = m₁√$\\frac{2G}{m_{2}}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Momentum & Energy Conservation): m₁v₁ =\nm₂v₂ and$\\frac{1}{2}$μvᵣₑₗ² =$\\frac{Gm_{1}m_{2}}{d}$⇒ vᵣₑₗ =\n√$\\frac{2G(m_{1}+m_{2})}{d}$.\nv = m √$\\frac{2G}{d(m_{1} + m_{2})}$, v = m √$\\frac{2G}{d(m_{1} + m_{2})}$.\n¹ ² ² ¹\nKahan Galti Ho Sakti Hai: Reduced mass μ use karna sabse fast hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "img": "medzenith-pyq/865285d6115b9b109eb1"
+  },
+  {
+   "id": "mz-grav-171",
+   "no": 171,
+   "q": "From a sphere of mass M and radius R, a smaller sphere of radius is carved out such that the cavity made in the original sphere is between its centre and the periphery. (See figure). For the configuration in the figure where the distance between the center of the original sphere and the removed sphere is 3R, the gravitational force between the two spheres is :",
+   "o": [
+    "$\\frac{41 GM^{2}}{3600 R_{2}^{2}}$",
+    "$\\frac{41 GM}{450 R^{2}_{2}}$",
+    "$\\frac{59 GM}{450_{2}R^{2}}$",
+    "$\\frac{GM}{225 R^{2}}$"
+   ],
+   "a": 1,
+   "s": "Step 1 (Force): Removed mass m = M/8, distance 2.5R\nfrom outside mass? Wait: removed sphere is placed at\n3R from original centre, and cavity centre was at R/2\nfrom original centre! So force on removed sphere =\nF_{full} − F_{cav} = G($\\frac{M}{_{2}8}$)M[$\\frac{1}{9R^{2}}$−$\\frac{1/8}{(2.5R)^{2}}$] =$\\frac{GM^{2}}{8R^{2}}$($\\frac{1}{9}$−\n$\\frac{1}{50}$) =$\\frac{41 GM}{3600 R^{2}}$ .\nKahan Galti Ho Sakti Hai: Removed sphere ka mass M/8 hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "img": "medzenith-pyq/e14c1cde53d36b3fbad0"
+  },
+  {
+   "id": "mz-grav-172",
+   "no": 172,
+   "q": "India's Mangalyan was sent to the Mars by launching it into a transfer orbit EOM around the sun. It leaves the earth at E and meets Mars at M. If the semi-major axis of earth's orbit is ae = 1.5 1011 m, that of Mars' orbit am = 2.28 1011 m, then Kepler's laws give the estimate of time for Mangalyan to reach Mars from Earth to be close to :",
+   "o": [
+    "500 days",
+    "320 days",
+    "260 days",
+    "220 days"
+   ],
+   "a": 3,
+   "s": "Step 1 (Half-Period of Transfer Orbit): a =$\\frac{1.5 + 2.28}{2}$\n× 10¹¹ = 1.89 × 10¹¹ m.\nt =$\\frac{1}{s2.}$(365)($\\frac{1.89}{1.5}$)^{3/2} = 182.5 × 1.414 ≈ 258 ≈ 260\nday\nKahan Galti Ho Sakti Hai: E se M tak half orbit hai (T/2).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/fca45a2cfcb49ab377d6"
+  },
+  {
+   "id": "mz-grav-173",
+   "no": 173,
+   "q": "Four particles, each of mass and equidistant from each other, move along a circle of radius under the action of their mutual gravitational attraction. The speed of each particle is :",
+   "o": [
+    "√$\\frac{GM}{R}$",
+    "√$\\frac{GM}{R}$2√2",
+    "√$\\frac{GM}{R}$(1 + 2√2)",
+    "$\\frac{1}{2}$ √$\\frac{GM}{R}$(1 + 2√2)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Same as Q100): v =$\\frac{1}{2}$ √$\\frac{GM}{R}$(1 + 2√2) .\nKahan Galti Ho Sakti Hai: Same as Q100.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Offline)",
+   "note": "JEE Main 2014 (Offline)"
+  },
+  {
+   "id": "mz-grav-174",
+   "no": 174,
+   "q": "The gravitational field in a region is given by: . If the potential at the origin is taken to be zero, then the ratio of the potential at the points (12 m, 0) and (0, 5 m) is :",
+   "o": [
+    "Zero",
+    "1",
+    "$\\frac{144}{2255}$",
+    "144"
+   ],
+   "a": 2,
+   "s": "Step 1 (Potential Ratio): V(x, y) = −(5x + 12y). V(12, 0)\n= −60, V(0, 5) = −60 ⇒ ratio = 1.\nKahan Galti Ho Sakti Hai: 5 × 12 = 12 × 5.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-175",
+   "no": 175,
+   "q": "The change in the value of acceleration of earth towards sun, when the moon comes from the position of solar eclipse to the position on the other side of earth in line with sun is: (mass of the moon = kg, radius of the moon's orbit = m).",
+   "o": [
+    "m/s",
+    "m/s",
+    "m/s",
+    "m/s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Change in Acceleration): Δa = 2($\\frac{GM_{m}}{r^{2}}$) =\n$\\frac{2 × 6.67 × 10^{−11} × 7.36 × 10^{22}}{(3.8 × 10^{8})^{2}}$= 6.73 × 10⁻⁵ m/s².\nKahan Galti Ho Sakti Hai: Direction reverse hone se change 2a hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  },
+  {
+   "id": "mz-grav-176",
+   "no": 176,
+   "q": "The gravitational field, due to the 'left over part' of a uniform sphere (from which a part as shown, has been 'removed out'), at a very far off point, P, located as shown, would be (nearly) :",
+   "o": [
+    "$\\frac{5}{6}$ $\\frac{GM}{GxM^{2}}$",
+    "$\\frac{8}{97}$ x²",
+    "$\\frac{GM}{x^{2}}$ 8",
+    "$\\frac{6}{7}$ $\\frac{GM}{x^{2}}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Far Field): Remaining mass = M − M/8 =$\\frac{7}{8}$M\n⇒ E ≈$\\frac{7}{8}$ $\\frac{GM}{x^{2}}$.\nKahan Galti Ho Sakti Hai: x >> R ke liye remaining mass ko point mass maan sakte hain.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/f94cc014877c07fe3972"
+  },
+  {
+   "id": "mz-grav-177",
+   "no": 177,
+   "q": "What is the minimum energy required to launch a satellite of mass from the surface of a planet of mass and radius in a circular orbit at an altitude of ?",
+   "o": [
+    "$\\frac{5GMm}{2G6MRm}$",
+    "3R",
+    "$\\frac{GMm}{G2MRm}$",
+    "3R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Energy Required): r = 3R. E = −$\\frac{GMm}{6R}$− (−\n$\\frac{GMm}{R}$) =$\\frac{5GMm}{6R}$.\nKahan Galti Ho Sakti Hai: Altitude 2R matlab r = 3R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)"
+  },
+  {
+   "id": "mz-grav-178",
+   "no": 178,
+   "q": "A point particle is held on the axis of a ring of mass and radius at a distance from its centre . When released, it reaches under the gravitational attraction of the ring. Its speed at will be",
+   "o": [
+    "√$\\frac{2Gm}{r}$(√2− 1)",
+    "√$\\frac{Gm}{r}$",
+    "√$\\frac{2Gm}{r}$ $\\frac{1}{√2}$(1 − )",
+    "√$\\frac{2Gm}{r}$"
+   ],
+   "a": 3,
+   "s": "Q178. (AIEEE 2012 (Online) 26th May) => Correct\nAnswer: (C)\nStep 1 (Energy Conservation):$\\frac{1}{2}$v² =$\\frac{Gm}{r}$−$\\frac{Gm}{√2r}$⇒\nv =√$\\frac{2Gm}{r}$ $\\frac{1}{√2}$(1 − ) .\nKahan Galti Ho Sakti Hai: Axis par potential −Gm/ √(r²+x²) hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 26th May",
+   "note": "AIEEE 2012 (Online) 26th May"
+  },
+  {
+   "id": "mz-grav-179",
+   "no": 179,
+   "q": "Two point masses of mass and are in outer space (far from gravitational influence of other objects) at a distance from each other. They move in circular orbits about their centre of mass with angular velocities for and for . In that case",
+   "o": [
+    "(1 − f)ω₁ = fω₂",
+    "ω₁ = ω₂ and independent of f",
+    "fω₁ = (1 − f)ω₂",
+    "ω₁ = ω₂ and depend on f"
+   ],
+   "a": 2,
+   "s": "Q179. (AIEEE 2012 (Online) 19th May) => Correct\nAnswer: (B)\nStep 1 (Binary System): Both revolve around common\nCM with the same angular velocity ω₁ = ω₂,\nindependent of f.\nKahan Galti Ho Sakti Hai: Same as Q111.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-grav-180",
+   "no": 180,
+   "q": "Assuming the earth to be a sphere of uniform density, the acceleration due to gravity inside the earth at a distance of from the centre is proportional to",
+   "o": [
+    "r",
+    "r⁻¹",
+    "r²",
+    "r⁻²"
+   ],
+   "a": 1,
+   "s": "Q180. (AIEEE 2012 (Online) 12th May) => Correct\nAnswer: (A)\nStep 1 (Inside Uniform Sphere): g ∝ r.\nKahan Galti Ho Sakti Hai: Standard result.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 12th May",
+   "note": "AIEEE 2012 (Online) 12th May"
+  },
+  {
+   "id": "mz-grav-181",
+   "no": 181,
+   "q": "Which graph correctly presents the variation of acceleration due to gravity with the distance from the centre of the earth (radius of the earth )?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Q181. (AIEEE 2012 (Online) 7th May) => Correct\nAnswer: (B)\nStep 1 (Graph): Same as Q96 (graph B here).\nKahan Galti Ho Sakti Hai: Linear inside, 1/r² outside.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 7th May",
+   "note": "AIEEE 2012 (Online) 7th May",
+   "optionImages": [
+    [
+     "medzenith-pyq/51d4588b99e0660678b2"
+    ],
+    [
+     "medzenith-pyq/d686eee85e735fbfce35"
+    ],
+    [
+     "medzenith-pyq/5ee07dada528d93095d9"
+    ],
+    [
+     "medzenith-pyq/c2280857e986575e6da3"
+    ]
+   ]
+  },
+  {
+   "id": "mz-grav-182",
+   "no": 182,
+   "q": "The mass of a spaceship is It is to be launched from the earth's surface out into free space. The value of and (radius of earth ) are and respectively. The required energy for this work will be:",
+   "o": [
+    "Joules",
+    "Joules",
+    "Joules",
+    "Joules"
+   ],
+   "a": 4,
+   "s": "Step 1 (Escape Energy): E = mgR = 1000 × 10 × 6.4 ×\n10⁶ = 6.4 × 10¹⁰ J.\nKahan Galti Ho Sakti Hai: 6400 km = 6.4 × 10⁶ m.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012"
+  },
+  {
+   "id": "mz-grav-183",
+   "no": 183,
+   "q": "Two bodies of masses and are placed at a distance The gravitational potential at a point on the line joining them where the gravitational field is zero is:",
+   "o": [
+    "−$\\frac{4Gm}{6Grm}$",
+    "− r",
+    "−$\\frac{9Gm}{eror}$",
+    "z"
+   ],
+   "a": 3,
+   "s": "Step 1 (Null Point): Distance from m is x =$\\frac{r}{3}$, from\n4m is$\\frac{2r}{G3m}$.\nV = − −$\\frac{G(4m)}{2r/3}$= −$\\frac{9Gm}{r}$.\nr/3\nKahan Galti Ho Sakti Hai: Potential scalar hota hai, isliye add hoga (zero nahi!).",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-grav-185",
+   "no": 185,
+   "q": "A planet in a distant solar system is times more massive than the earth and its radius is times smaller. Given that the escape velocity from the earth is the escape velocity from the surface of the planet would be",
+   "o": [
+    "1.1 km s⁻¹",
+    "100 km s⁻¹",
+    "110 km s⁻¹",
+    "0.11 km s⁻¹"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape Speed): vₚ = 11√10 × 10= 110 km/s.\nKahan Galti Ho Sakti Hai: Radius 10 times smaller matlab Rₚ = R/10.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2008,
+   "exam": "AIEEE 2008",
+   "note": "AIEEE 2008"
+  },
+  {
+   "id": "mz-grav-186",
+   "no": 186,
+   "q": "This question contains Statement - and Statement - . of the four choices given after the statements, choose the one that best describes the two statements. Statement - : For a mass kept at the center of a cube of side , the flux of gravitational field passing through its sides Statement - 2: If the direction of a field due to a point source is radial and its dependence on the distance from the source is given as its flux through a closed surface depends only on the strength of the source enclosed by the surface and not on the size or shape of the surface. Statement - 1 : For a mass M kept at the center of a cube of side 'a', the flux of gravitational field passing through its sides 4πGM. Statement - 2 : If the direction of a field due to a point source is radial and its dependence on the distance 'r' from the source is given as 1/r², its flux through a closed surface depends only on the strength of the source enclosed by the surface and not on the size or shape of the surface.",
+   "o": [
+    "Statement - is false, Statement - is true",
+    "Statement - is true, Statement - is true; Statement - is a correct explanation for Statement -",
+    "Statement - is true, Statement - is true; Statement - is not a correct explanation for Statement -",
+    "Statement - is true, Statement - is false"
+   ],
+   "a": 2,
+   "s": "Step 1 (Gauss's Law for Gravitation): Φ = −4πGM\n(magnitude 4πGM). Both statements are true and\nStatement 2 explains Statement 1.\nKahan Galti Ho Sakti Hai: Inverse-square radial field ke liye Gauss's law valid hota hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2008,
+   "exam": "AIEEE 2008",
+   "note": "AIEEE 2008"
+  },
+  {
+   "id": "mz-grav-187",
+   "no": 187,
+   "q": "If and are the accelerations due to gravity on the surfaces of the earth and the moon respectively and if Millikan's oil drop experiment could be performed on the two surfaces, one will find the ratio",
+   "o": [
+    "g_{M}/g_{E}",
+    "1",
+    "0",
+    "g_{E}/g_{M}"
+   ],
+   "a": 2,
+   "s": "Step 1 (Fundamental Constant): Electronic charge e is\na universal constant, independent of g. Ratio = 1.\nKahan Galti Ho Sakti Hai: Charge g par depend nahi karta.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-grav-188",
+   "no": 188,
+   "q": "The change in the value of at a height above the surface of the earth is the same as at a depth below the surface of earth. When both and are much smaller than the radius of earth, then which one of the following is correct?",
+   "o": [
+    "d =$\\frac{3h}{h2}$",
+    "d = 2",
+    "d = h",
+    "d = 2h"
+   ],
+   "a": 4,
+   "s": "Step 1 (Small h, d):$\\frac{2h}{R}$=$\\frac{d}{R}$⇒ d = 2h.\nKahan Galti Ho Sakti Hai: Height par 2h/R aur depth par d/R.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-grav-189",
+   "no": 189,
+   "q": "A particle of mass is kept on the surface of a uniform sphere of mass and radius Find the work to be done against the gravitational force between them to take the particle far away from the sphere (you may take )",
+   "o": [
+    "3.33 × 10⁻¹⁰ J",
+    "13.34 × 10⁻¹⁰ J",
+    "6.67 × 10⁻¹⁰ J",
+    "6.67 × 10⁻⁹ J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Work Done): W =$\\frac{GMm}{R}$=\n$\\frac{6.67 × 10^{−11} × 100 × 0.01}{0.1}$= 6.67 × 10⁻¹⁰ J.\nKahan Galti Ho Sakti Hai: 10 g = 0.01 kg, 10 cm = 0.1 m.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-grav-190",
+   "no": 190,
+   "q": "Average density of the earth",
+   "o": [
+    "is a complex function of",
+    "does not depend on",
+    "is inversely proportional to",
+    "is directly proportional to"
+   ],
+   "a": 4,
+   "s": "Step 1 (Density): ρ =$\\frac{3g}{4πGR}$∝ g (directly proportional\nto g).\nKahan Galti Ho Sakti Hai: g = (4/3)πGRρ.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-grav-191",
+   "no": 191,
+   "q": "A satellite of mass revolves around the earth of radius at a height from its surface. If is the acceleration due to gravity on the surface of the earth, the orbital speed of the satellite is",
+   "o": [
+    "$\\frac{gR^{2}}{Rg+Rx}$",
+    "R − x",
+    "gx",
+    "($\\frac{gR^{2}}{R + x}$)^{1/2}"
+   ],
+   "a": 4,
+   "s": "Step 1 (Orbital Speed): v =√$\\frac{gR^{2}}{R + x}$.\nKahan Galti Ho Sakti Hai: GM = gR².",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-grav-192",
+   "no": 192,
+   "q": "The time period of an earth satellite in circular orbit is independent of",
+   "o": [
+    "both the mass and radius of the orbit",
+    "radius of its orbit",
+    "the mass of the satellite",
+    "neither the mass of the satellite nor the radius of its orbit"
+   ],
+   "a": 3,
+   "s": "Step 1 (Period): Independent of satellite mass.\nKahan Galti Ho Sakti Hai: Standard Kepler result.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-grav-193",
+   "no": 193,
+   "q": "If is the acceleration due to gravity on the earth's surface, the gain in the potential energy of an object of mass raised from the surface of the earth to a height equal to the radius of the earth is",
+   "o": [
+    "$\\frac{1}{24m}$mgR",
+    "gR",
+    "$\\frac{1}{m2g}$mgR",
+    "R"
+   ],
+   "a": 3,
+   "s": "Step 1 (PE Gain at h = R): ΔU =$\\frac{mgR}{1 + 1}$=$\\frac{1}{2}$mgR.\nKahan Galti Ho Sakti Hai: 1 + 1 = 2.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-grav-194",
+   "no": 194,
+   "q": "Suppose the gravitational force varies inversely as the nth power of distance. Then the time period of a planet in circular orbit of radius around the sun will be proportional to",
+   "o": [
+    "Rⁿ",
+    "R^{(n−1)/2}",
+    "R^{(n+1)/2}",
+    "R^{(n−2)/2}"
+   ],
+   "a": 3,
+   "s": "Step 1 (Same as Q158): T ∝ R^{(n+1)/2}.\nKahan Galti Ho Sakti Hai: Same as Q158.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-grav-195",
+   "no": 195,
+   "q": "The time period of satellite of earth is hours. If the separation between the earth and the satellite is increased to times the previous value, the new time period will become",
+   "o": [
+    "hours",
+    "hours",
+    "hours",
+    "hours"
+   ],
+   "a": 3,
+   "s": "Step 1 (Kepler): T₂ = 5 × 4^{3/2} = 40 hours.\nKahan Galti Ho Sakti Hai: 4^{3/2} = 8.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-grav-196",
+   "no": 196,
+   "q": "Two spherical bodies of mass and & radii & respectively are released in free space with initial separation between their centers equal to . If they attract each other due to gravitational force only, then the distance covered by the smaller body just before collision is",
+   "o": [
+    "2.5 R",
+    "4.5 R",
+    "7.5 R",
+    "1.5 R"
+   ],
+   "a": 3,
+   "s": "Step 1 (CM Fixed): Gap before collision = 12R − (R +\n2R) = 9R.\nDistance moved by M =$\\frac{5M}{6M}$(9R) = 7.5 R.\nKahan Galti Ho Sakti Hai: Surface collision par centre separation R + 2R = 3R bachti hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-grav-197",
+   "no": 197,
+   "q": "The escape velocity for a body projected vertically upwards from the surface of earth is If the body is projected at an angle of with the vertical, the escape velocity will be",
+   "o": [
+    "11√2km/s",
+    "22 km/s",
+    "11 km/s",
+    "11 km/s √2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Angle Independence): Escape speed is\nindependent of projection angle (11 km/s).\nKahan Galti Ho Sakti Hai: Scalar energy conservation angle par depend nahi karta.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-grav-198",
+   "no": 198,
+   "q": "The kinetic energy needed to project a body of mass from the earth surface (radius ) to infinity is",
+   "o": [
+    "mgR/2",
+    "2mgR",
+    "mgR",
+    "mgR/4"
+   ],
+   "a": 3,
+   "s": "Step 1 (Escape KE): K = mgR.\nKahan Galti Ho Sakti Hai: Same as Q23.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-grav-199",
+   "no": 199,
+   "q": "If suddenly the gravitational force of attraction between Earth and a satellite revolving around it becomes zero, then the satellite will",
+   "o": [
+    "continue to move in its orbit with same velocity",
+    "move tangentially to the original orbit with the same velocity",
+    "become stationary in its orbit",
+    "move towards the earth"
+   ],
+   "a": 2,
+   "s": "Step 1 (Inertia): Without central force, it moves\ntangentially with the same velocity.\nKahan Galti Ho Sakti Hai: Newton's first law.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-grav-200",
+   "no": 200,
+   "q": "Energy required to move a body of mass from an orbit of radius to is",
+   "o": [
+    "$\\frac{GMm}{G12MRm^{2}}$",
+    "3R²",
+    "$\\frac{GMm}{G8MRm}$",
+    "6R"
+   ],
+   "a": 4,
+   "s": "Step 1 (Energy Difference): ΔE =$\\frac{GMm}{2}$($\\frac{1}{2R}$−$\\frac{1}{3R}$) =\n$\\frac{GMm}{of12raRdi}$? Wait: options have 6R, 8R! Wait: 'from an orbit\nus 2R to 3R' — AIEEE 2002 key was (D)\nGMm/(6R) (potential energy difference −GMm/3R −\n(−GMm/2R) = GMm/6R, or typo in 12R² in option A!).\nKahan Galti Ho Sakti Hai: Option (A) me R² dimensionally galat hai, isliye AIEEE 2002 key (D) GMm/(6R) hai.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-grav-201",
+   "no": 201,
+   "q": "The escape velocity of a body depends upon mass as",
+   "o": [
+    "m⁰",
+    "m¹",
+    "m²",
+    "m³"
+   ],
+   "a": 1,
+   "s": "Step 1 (Mass Independence): vₑ ∝ m⁰.\nKahan Galti Ho Sakti Hai: Escape velocity object ke mass par depend nahi karti.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-grav-218",
+   "no": 218,
+   "q": "An astronaut of mass m is working on a satellite orbiting the earth at a distance h from the earth’s surface. The radius of the earth is R, while its mass is M. The gravitational pull FG on the astronaut is :",
+   "o": [
+    "Zero since astronaut feels weightless",
+    "0 < F_{G} <$\\frac{GMm}{R^{2}}$",
+    "$\\frac{GMm}{(R + h)G^{2}}$< F_{G} <$\\frac{GMm}{R^{2}}$",
+    "F_{G} =$\\frac{Mm}{(R + h)^{2}}$ NSWER) — 1 QUESTION"
+   ],
+   "a": 2,
+   "acceptedCorrect": [
+    1,
+    3
+   ],
+   "s": "Step 1 (Gravitational Pull): Astronaut feels weightless\ndue to free fall, NOT zero gravity. Actual pull is F_{G} =\n$\\frac{GMm}{a(nRd+(Dh))^{2}a}$, which satisfies 0 < F_{G} <$\\frac{GMm}{R^{2}}$. Thus (B)\nre correct.\nKahan Galti Ho Sakti Hai: Weightlessness ka matlab zero gravitational pull nahi hota.",
+   "c": "Gravitation",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot"
+  }
+ ]
+}

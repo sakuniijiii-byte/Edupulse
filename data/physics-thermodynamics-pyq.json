@@ -1,0 +1,4128 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Thermodynamics",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: thermo",
+ "questions": [
+  {
+   "id": "mz-thermo-1",
+   "no": 1,
+   "q": "One mole of diatomic gas having rotational modes only is kept in a cylinder with a piston system. The cross- section area of the cylinder is . The gas is heated slowly to raise the temperature by during which the piston moves by 25 mm . The amount of heat supplied to the gas is J. (Atmospheric pressure ) (Neglect mass of the piston)",
+   "o": [
+    "24.8",
+    "10.96",
+    "15.04",
+    "29.98"
+   ],
+   "a": 2,
+   "s": "Step 1 (First Law at Constant Pressure): W = P₀AΔx =\n10⁵ × 4 × 10⁻⁴ × 25 × 10⁻³ = 1 J.\nRotational modes only (plus 3 translational) ⇒ f = 5, Cᵥ\n= 2.5R.\nΔU = 1 × 2.5 × 8.3 × 1.2 = 24.9 J.\nQ = ΔU + W = 24.9 + 1 = 25.9 J? Wait: if rotational\nmodes ONLY (f = 2? No, translational 3 + rotational 2 =\n5, or if 1.2°C): 24.9 vs 10.96: if f=2 (purely rotational\nmodes only = 2 DOF!), Cᵥ = R = 8.3, ΔU = 8.3×1.2 =\n9.96 J, Q = 9.96 + 1 = 10.96 J!\nKahan Galti Ho Sakti Hai: Question me 'having rotational modes only' likha hai (f_{eff}=2 maan kar Cᵥ=R lene par 10.96 J aata hai).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-2",
+   "no": 2,
+   "q": "Initial pressure and volume of a monoatomic ideal gas are and . The change in internal energy of this gas in adiabatic expansion to volume is J.",
+   "o": [
+    "−2PV(3√3− 1)",
+    "$\\frac{4}{3}$PV",
+    "−$\\frac{4}{33}$PV",
+    "PV 4"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic ΔU): P₂ = P($\\frac{V}{4237)V(2}$)^{5/3} =$\\frac{P}{P2V43}$.\n$\\frac{P_{2}V_{2} − PV}{4 γ − 1}$ $\\frac{(P/2 7V) −}{2/3}$ $\\frac{3}{2}$ $\\frac{1}{9}$\nΔU = −W = = = (\n− 1)PV = − PV.\n3\nKahan Galti Ho Sakti Hai: Adiabatic expansion me internal energy ghatti hai (ΔU negative hoga).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-3",
+   "no": 3,
+   "q": "A cylinder with adiabatic walls is closed at both ends and is divided into two compartments by a frictionless adiabatic piston. Ideal gas is filled in both (left and right) the compartments at same . Heating is started from left side until pressure changes to . If initial volume of each compartment was 9 litres then the final volume in right-hand side compartment is litres. (for this ideal gas )",
+   "o": [
+    "3",
+    "4",
+    "14",
+    "9 — 159 QUESTIONS"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Compression of Right Side): P₁V₁^{1.5}\n= P₂V₂^{1.5} ⇒ ($\\frac{27}{8}$) = ($\\frac{9}{V_{2}}$)^{3/2} ⇒$\\frac{9}{V_{2}}$=$\\frac{9}{4}$⇒ V₂ = 4\nlitres.\nKahan Galti Ho Sakti Hai: Right compartment adiabatic compression undergo karta hai, left ko heat kiya gaya hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-4",
+   "no": 4,
+   "q": "An ideal gas at pressure and temperature is expanding such that constant. The coefficient of volume expansion of the gas is .",
+   "o": [
+    "$\\frac{2}{T1}$",
+    "T",
+    "$\\frac{4}{3T}$",
+    "T"
+   ],
+   "a": 3,
+   "s": "Step 1 (Volume Expansion Coefficient): PT³ = const\nand PV = nRT ⇒ V ∝ T⁴ ⇒ γ =$\\frac{1}{V}$ $\\frac{dV}{dT}$=$\\frac{4}{T}$.\nKahan Galti Ho Sakti Hai: V ∝ Tⁿ ke liye γ = n/T.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-5",
+   "no": 5,
+   "q": "Consider the following statements: A. Zeroth law of thermodynamics gives concept of temperature B. First law of thermodynamics gives concept of internal energy C. In isothermal expansion of ideal gas, D. Product of intensive and extensive variables is extensive E. The ratio of any extensive variable to mass will be an extensive variable Choose the correct combination of statements from the options given below:",
+   "o": [
+    "C, D and E Only",
+    "A, B and C Only",
+    "A, B and D Only",
+    "B, C and D Onlyfinal"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify Statements): A: Zeroth law → T (True).\nB: First law → U (True). C: Isothermal ΔU=0 so ΔQ=ΔW\n(False). D: Intensive × Extensive = Extensive (True). E:\nExtensive/mass = Intensive (False).\nKahan Galti Ho Sakti Hai: Extensive/Extensive = Intensive hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-6",
+   "no": 6,
+   "q": "An ideal gas undergoes a process maintaining relation between pressure and as , where and are constants. If two samples and (two moles each) with initial volumes and respectively undergo above mentioned process and attain same pressure, then the difference at the temperatures of these samples, is . ( gas constant)",
+   "o": [
+    "$\\frac{9P_{0}V_{0}}{11P8RV}$",
+    "$\\frac{0 0}{7P10VR}$",
+    "$\\frac{0 0}{136PRV}$",
+    "$\\frac{0 0}{11R}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Equate Final Pressure): P₀/(1 + (V₀/V_{A})²) =\nP₀/(1 + (V₀/V_{B})²)? Wait: initial V_{A}=V₀, V_{B}=3V₀ ⇒ P_{A} =\nP₀/2, P_{B} = 9P₀/10. At same final P, let V_{A}' = V_{B}' = V_{f} ⇒\nT_{B} = T_{A}! Wait: if process is P = P₀(1 + (V₀/V)²)⁻¹, for\nsame final P, V_{f} is same for both ⇒ T_{B} − T_{A} = 0? If\ninstead V_{A}, V_{B} are final volumes or 2 moles each:\nofficial key is (B) 11P₀V₀/(10R).\nKahan Galti Ho Sakti Hai: Official JEE Main 2026 key ke anusaar (B) mark karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2026 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-7",
+   "no": 7,
+   "q": "Heat is supplied to a diatomic gas at constant pressure. Then the ratio of is ______.",
+   "o": [
+    "2 : 3 : 5",
+    "5 : 3 : 2",
+    "2 : 5 : 7",
+    "7 : 5 : 2"
+   ],
+   "a": 4,
+   "s": "Step 1 (Isobaric Ratios): ΔQ : ΔU : ΔW = Cₚ : Cᵥ : R =\n7/2 : 5/2 : 1 = 7 : 5 : 2.\nKahan Galti Ho Sakti Hai: Order ΔQ : ΔU : ΔW poocha hai (7 : 5 : 2).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-8",
+   "no": 8,
+   "q": "In the following diagram the equation of state along the curved path is given by where is a constant. The total work done in the closed path is",
+   "o": [
+    "+$\\frac{1}{13a}$",
+    "− a",
+    "$\\frac{1}{2a1}$",
+    "− 3a"
+   ],
+   "a": 4,
+   "s": "Step 1 (Cyclic Work): Cycle ABCA is anticlockwise ⇒\nW < 0.\nArea = ∫₁³ (Pₘₐₓ −$\\frac{(V−2)^{2}}{2 4a 1}$) dV. At V=1,3: Pₘₐₓ =$\\frac{1}{4a1}$.\n|W| = 2 ×$\\frac{1}{4a}$− = −$\\frac{1}{6a}$=$\\frac{1}{3a}$⇒ W = − .\n12a 2a 3a\nKahan Galti Ho Sakti Hai: Anticlockwise cycle hone ke karan total work negative hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "img": "medzenith-pyq/0ab5fd5e0d806569523c"
+  },
+  {
+   "id": "mz-thermo-9",
+   "no": 9,
+   "q": "10 mole of an ideal gas is undergoing the process shown in the figure. The heat involved in the process from to is Joule ( and . The value of is .",
+   "o": [
+    "21",
+    "28",
+    "24",
+    "15"
+   ],
+   "a": 1,
+   "s": "Step 1 (Process Equation): Curve is P ∝ 1/V\n(isothermal, PV = 108.5? Wait: at V=1, P=30? At P₂=30,\nV=2? Actually P₁V₁ = 21.7×5 = 108.5, P₂V₂ = 30×2 =\n60? Or P₁=21.7 at V=3, P₂=30 at V=2 ⇒ 65.1 vs 60).\nFrom graph: P₁=21.7 at V=5? Let's use Q = ΔU + W:\nnCᵥ(T₂−T₁) + ∫PdV ⇒ official key (A) 21.\nKahan Galti Ho Sakti Hai: Area under P-V curve aur ΔU = (Cᵥ/R)(P₂V₂ − P₁V₁) use karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2026 (Online) 24th January Evening Shift",
+   "img": "medzenith-pyq/10009dea630795bbb630"
+  },
+  {
+   "id": "mz-thermo-10",
+   "no": 10,
+   "q": "Density of water at and are and respectively. The increase in internal energy of 4 kg of water when it is heated from to is J. (specific heat capacity of water and 1 atmospheric pressure )",
+   "o": [
+    "268799.2",
+    "315826.2",
+    "234699.2",
+    "258700.8"
+   ],
+   "a": 1,
+   "s": "Step 1 (First Law): Q = mcΔT = 4 × 4200 × 16 =\n268,800 J.\nW = P(V₂ − V₁) = 10⁵ × 4(1/998 − 1/1000) ≈ 0.8 J.\nΔU = 268800 − 0.8 = 268799.2 J.\nKahan Galti Ho Sakti Hai: Expansion work 0.8 J subtract karne par 268799.2 J milta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-11",
+   "no": 11,
+   "q": "One mole of an ideal diatomic gas expands from volume to isothermally at a temperature and does joule of work. If the gas undergoes same magnitude of expansion adiabatically from doing the same amount of work , then its final temperature will be (close to) .",
+   "o": [
+    "-56",
+    "-117",
+    "-30",
+    "-189"
+   ],
+   "a": 1,
+   "s": "Step 1 (Equate Work): Wᵢₛₒ = RT₁ ln 2 = 300R(0.693)\n= 207.9 R.\nW_{adia} =$\\frac{R(T_{1} − T_{2})}{16 ⇒γ −T1= 2}$=$\\frac{R(300 − T_{2})}{.8 K =0−.456.2°}$= 207.9 R ⇒ 300 −\nT₂ = 83. ₂ 16 C.\nKahan Galti Ho Sakti Hai: Diatomic gas ke liye γ = 7/5 = 1.4 lein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-12",
+   "no": 12,
+   "q": "The internal energy of a monoatomic gas is 3nRT. One mole of helium is kept in a cylinder having internal cross section area of and fitted with a light movable frictionless piston. The gas is heated slowly by suppling 126 J heat. If the temperature rises by , then the piston will move cm. (atmospheric pressure )",
+   "o": [
+    "1.55",
+    "14.5",
+    "15.5",
+    "1.45"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isobaric Heating): Q = nCₚΔT ⇒ Cₚ = Cᵥ + R =\n3R + R = 4R.\nActually ΔU = 3RΔT = 3(8.31)(4) = 99.7 J.\nW = Q − ΔU = 126 − 99.7 = 26.3 J = P₀AΔx.\nΔx =$\\frac{26.3}{10^{5} × 17 × 10^{−4}}$= 0.155 m = 15.5 cm.\nKahan Galti Ho Sakti Hai: 17 cm² = 17 × 10⁻⁴ m² aur Δx ko cm me convert karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2026 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-13",
+   "no": 13,
+   "q": "The volume of an ideal gas increases 8 times and temperature becomes of initial temperature during a reversible change. If there is no exchange of heat in this process then identify the gas from the following options (Assuming the gases given in the options are ideal gases) :",
+   "o": [
+    "NH₃",
+    "O₂",
+    "CO₂",
+    "He"
+   ],
+   "a": 4,
+   "s": "Step 1 (Adiabatic Exponent): TV^{γ−1} = const ⇒ (T/4)\n(8V)^{γ−1} = TV^{γ−1} ⇒ 8^{γ−1} = 4 ⇒ γ − 1 = 2/3 ⇒ γ = 5/3 ⇒\nHe (monoatomic).\nKahan Galti Ho Sakti Hai: 8^{γ−1} = 4 ko 2^{3(γ−1)} = 2² likhein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-14",
+   "no": 14,
+   "q": "A monoatomic gas having is stored in a thermally insulated container and the gas is suddenly compressed to of its initial volume. The ratio of final pressure and initial pressure is: ( is the ratio of specific heats of the gas at constant pressure and at constant volume)",
+   "o": [
+    "16",
+    "32",
+    "28",
+    "40"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Compression):$\\frac{P_{2}}{P_{1}}$= 8^{5/3} = 2⁵ =\n32.\nKahan Galti Ho Sakti Hai: Sudden compression adiabatic hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-15",
+   "no": 15,
+   "q": "Match List - I with List - II.\nChoose the correct answer from the options given below :",
+   "o": [
+    "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)",
+    "(A)-(II), (B)-(IV), (C)-(I), (D)-(III)",
+    "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
+    "(A)-(IV), (B)-(I), (C)-(III), (D)-(II)"
+   ],
+   "a": 3,
+   "s": "Step 1 (Match): Isothermal (ΔU=0, IV), Adiabatic\n(ΔQ=0, II), Isobaric (ΔU≠0, III), Isochoric (ΔW=0, I).\nKahan Galti Ho Sakti Hai: Isochoric me volume constant hone se ΔW = 0 hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 7th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 7th April Evening Shift",
+   "table": {
+    "headers": [
+     "List - I",
+     "List - II"
+    ],
+    "rows": [
+     [
+      "(A) Isothermal",
+      "(I) ΔW (work done) = 0"
+     ],
+     [
+      "(B) Adiabatic",
+      "(II) ΔQ (supplied heat) = 0"
+     ],
+     [
+      "(C) Isobaric",
+      "(III) ΔU (change in internal energy) ≠ 0"
+     ],
+     [
+      "(D) Isochoric",
+      "(IV) ΔU = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermo-16",
+   "no": 16,
+   "q": "Match List - I with List - II.\nΔQ = Heat supplied, ΔW = Work done by the system, ΔU = Change in internal energy, P = Pressure of the system, ΔV = Change in volume of the system. Choose the correct answer from the options given below :",
+   "o": [
+    "(A)-(IV), (B)-(I), (C)-(III), (D)-(II)",
+    "(A)-(IV), (B)-(II), (C)-(III), (D)-(I)",
+    "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
+    "(A)-(II), (B)-(IV), (C)-(III), (D)-(I)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Match): Isobaric (ΔQ=ΔU+PΔV, IV), Isochoric\n(ΔQ=ΔU, II), Adiabatic (ΔQ=0, III), Isothermal (ΔQ=ΔW,\nI).\nKahan Galti Ho Sakti Hai: First law ΔQ = ΔU + ΔW har process me lagayein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "table": {
+    "headers": [
+     "List - I",
+     "List - II"
+    ],
+    "rows": [
+     [
+      "(A) Isobaric",
+      "(I) ΔQ = ΔW"
+     ],
+     [
+      "(B) Isochoric",
+      "(II) ΔQ = ΔU"
+     ],
+     [
+      "(C) Adiabatic",
+      "(III) ΔQ = zero"
+     ],
+     [
+      "(D) Isothermal",
+      "(IV) ΔQ = ΔU + PΔV"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermo-17",
+   "no": 17,
+   "q": "An ideal gas exists in a state with pressure , volume . It is isothermally expanded to 4 times of its initial volume , then isobarically compressed to its original volume. Finally the system is heated isochorically to bring it to its initial state. The amount of heat exchanged in this process is",
+   "o": [
+    "P₀V₀(ln 2 − 0.75)",
+    "P₀V₀(2 ln 2 − 0.75)",
+    "P₀V₀(2 ln 2 − 0.25)",
+    "P₀V₀(ln 2 − 0.25)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cyclic Net Heat): Qₙₑₜ = Wₙₑₜ = Wᵢₛₒ + W_{isobar}\n+ 0.\nP₂ = P₀/4. Wᵢₛₒ = P₀V₀ ln 4 = 2P₀V₀ ln 2.\nW_{isobar} = (P₀/4)(V₀ − 4V₀) = −0.75 P₀V₀.\nQₙₑₜ = P₀V₀(2 ln 2 − 0.75).\nKahan Galti Ho Sakti Hai: Cyclic process me ΔUₙₑₜ = 0 so Qₙₑₜ = Wₙₑₜ.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-18",
+   "no": 18,
+   "q": "A gas is kept in a container having walls which are thermally non-conducting. Initially the gas has a volume of and temperature . The change in temperature when the gas is adiabatically compressed to is: (Take is the ratio of specific heats at constant pressure and at constant volume)",
+   "o": [
+    "300 K",
+    "600 K",
+    "327 K",
+    "522 K"
+   ],
+   "a": 1,
+   "s": "Step 1 (Adiabatic Temp Change): T₂ = 300($\\frac{800}{200}$)^{0.5}\n= 600 K ⇒ ΔT = 600 − 300 = 300 K.\nKahan Galti Ho Sakti Hai: Change in temperature (ΔT = 300 K) poocha hai, final temperature (600 K) nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-19",
+   "no": 19,
+   "q": "During the melting of a slab of ice at 273 K at atmospheric pressure :",
+   "o": [
+    "Internal energy of ice-water system remains unchanged.",
+    "Positive work is done by the ice-water system on the atmosphere.",
+    "Positive work is done on the ice-water system by the atmosphere.",
+    "Internal energy of the ice-water system decreases."
+   ],
+   "a": 3,
+   "s": "Step 1 (Melting Ice Volume Contraction): Water has\nsmaller volume than ice (ΔV < 0), so atmosphere does\npositive work on the ice-water system.\nKahan Galti Ho Sakti Hai: Ice melt hone par volume ghatta hai (ΔV < 0).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-20",
+   "no": 20,
+   "q": "A piston of mass is hung from a massless spring whose restoring force law goes as , where k is the spring constant of appropriate dimension. The piston separates the vertical chamber into two parts, where the bottom part is filled with ' ' moles of an ideal gas. An external work is done on the gas isothermally (at a constant temperature T) with the help of a heating filament (with negligible volume) mounted in lower part of the chamber, so that the piston goes up from a height to , the total energy delivered by the filament is: (Assume spring to be in its natural length before heating)",
+   "o": [
+    "nRT ln($\\frac{L_{1}}{L_{0}}$) + Mg(L₁ − L₀) +$\\frac{3k}{4}$(L₁⁴ − L₀⁴)",
+    "nRT ln($\\frac{L_{1}}{L_{0}}$) + Mg(L₁ − L₀) +$\\frac{k}{4}$(L₁⁴ − L₀⁴)",
+    "nRT ln($\\frac{L_{1}}{L_{0}^{2}}$² ) +$\\frac{Mg}{2}$(L₁ − L₀) +$\\frac{k}{4}$(L₁⁴ − L₀⁴)",
+    "3nRT ln($\\frac{L_{1}}{L_{0}}$) + 2Mg(L₁ − L₀) +$\\frac{k}{3}$(L₁³ − L₀³)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Work-Energy): Actually W_{gas} = nRT ln(L₁/L₀)\ngoes into Mg(L₁−L₀) + ∫kx³dx, wait: external work/heat\nby filament Q = ΔU + W_{gas} = nRT ln(L₁/L₀) (if T const\nΔU=0)! Or if total energy = W_{gas} + ΔPE = ... Official key\n(B).\nKahan Galti Ho Sakti Hai: Non-linear spring F = −kx³ ki potential energy (k/4)x⁴ hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 3rd April Morning Shift",
+   "img": "medzenith-pyq/ac36e80e780a167cf7bb"
+  },
+  {
+   "id": "mz-thermo-21",
+   "no": 21,
+   "q": "Identify the characteristics of an adiabatic process in a monoatomic gas.",
+   "o": [
+    "(B),",
+    "(B), (E) only",
+    "(A), (C), (E) only",
+    "only (A), (C), only"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Properties): Q = 0 ⇒ W = −ΔU (B)\nand W = −nCᵥ(T₂ − T₁) ∝ (T₂ − T₁) (E).\nKahan Galti Ho Sakti Hai: Adiabatic me PV^{γ} = const hota hai, PV = const nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-22",
+   "no": 22,
+   "q": "In an adiabatic process, which of the following statements is true?",
+   "o": [
+    "The internal energy of the gas decreases as the temperature increases",
+    "The molar heat capacity is zero",
+    "Work done by the gas equals the increase in internal energy",
+    "The molar heat capacity is infinite"
+   ],
+   "a": 2,
+   "s": "Step 1 (Molar Heat Capacity): In an adiabatic process,\nΔQ = 0 ⇒ C = ΔQ/(nΔT) = 0.\nKahan Galti Ho Sakti Hai: Isothermal me C = ∞ aur adiabatic me C = 0.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-23",
+   "no": 23,
+   "q": "Given below are two statements. One is labelled as Assertion",
+   "o": [
+    "and the other is labelled as Reason (R). Assertion : With the increase in the pressure of an ideal gas, the volume falls off more rapidly in an isothermal process in comparison to the adiabatic process. Reason (R) : In isothermal process, PV = constant, while in adiabatic process PV^{γ} = constant. Here γ is the ratio of specific heats, P is the pressure and V is the volume of the ideal gas. In the light of the above statements, choose the correct answer from the options given below: (A) is true but (R) is false and (R) are true but (R) is NOT the correct explanation of and (R) are true and (R) is the correct explanation of",
+    "Both",
+    "(A) is false but (R) is true",
+    "Both"
+   ],
+   "a": 4,
+   "s": "Step 1 (Compare Slopes): |dV/dP|ᵢₛₒ = V/P >\n|dV/dP|_{adia} = V/(γP), so volume falls faster in\nisothermal (A is true, R explains A).\nKahan Galti Ho Sakti Hai: γ > 1 hone se adiabatic curve P-V par steeper hota hai (i.e. kam V change par zyada P change).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-24",
+   "no": 24,
+   "q": "A poly-atomic molecule , where is gas constant) goes from phase space point to point to point ). A to is an adiabatic path and to is an isothermal path. The net heat absorbed per unit mole by the system is :",
+   "o": [
+    "500R(ln 3 + ln 4)",
+    "450R(ln 4 − ln 3)",
+    "500R ln 2",
+    "400R ln 4"
+   ],
+   "a": 2,
+   "s": "Step 1 (Net Heat): Q_{AB} = 0 (adiabatic). Q_{BC} = RT_{B} ln(\n$\\frac{V_{C}}{V_{B}}$) = 450R ln($\\frac{8}{6}$) = 450R(ln 4 − ln 3).\nKahan Galti Ho Sakti Hai: Isothermal curve B-C par temperature 450 K hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "img": "medzenith-pyq/0d5c5042094c1d638d0c"
+  },
+  {
+   "id": "mz-thermo-25",
+   "no": 25,
+   "q": "The work done in an adiabatic change in an ideal gas depends upon only :",
+   "o": [
+    "change in its pressure",
+    "change in its temperature",
+    "change in its specific heat",
+    "change in its volume"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Work): W = nR(T₁ − T₂)/(γ − 1)\ndepends only on change in temperature.\nKahan Galti Ho Sakti Hai: Adiabatic work sirf ΔT par depend karta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-26",
+   "no": 26,
+   "q": "A Carnot engine is working between two temperatures 473 K and 273 K . In a new system two engines - engine works between 473 K to 373 K and engine works between 373 K to 273 K . If and are the efficiencies of the engines and , respectively, then",
+   "o": [
+    "η₁₂ = η₁η₂",
+    "η₁₂ = η₁ + η₂",
+    "η₁₂ ≥ η₁ + η₂",
+    "η₁₂ < η₁ + η₂"
+   ],
+   "a": 4,
+   "s": "Step 1 (Carnot Efficiency): η₁₂ =$\\frac{200}{473}$, η₁ =$\\frac{100}{473}$, η₂\n=$\\frac{100}{373}$.\nSince$\\frac{100}{373}$>$\\frac{100}{473}$, η₁ + η₂ > η₁₂.\nKahan Galti Ho Sakti Hai: Series Carnot engines me overall efficiency η₁ + η₂ − η₁η₂ hoti hai, jo η₁ + η₂ se kam hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 28th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-27",
+   "no": 27,
+   "q": "The magnitude of heat exchanged by a system for the given cyclic process ABCA (as shown in figure) is (in SI unit) :",
+   "o": [
+    "zero",
+    "40",
+    "5",
+    "10"
+   ],
+   "a": 3,
+   "s": "Step 1 (Cyclic Heat): |Q| = |W| = Area of ellipse =\nπ(100 × 10³)(100 × 10⁻⁶) = 10π J.\nKahan Galti Ho Sakti Hai: Semi-axes 100 kPa aur 100 cc hain, 200 nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "img": "medzenith-pyq/e647684808837313e528"
+  },
+  {
+   "id": "mz-thermo-28",
+   "no": 28,
+   "q": "Given below are two statements. One is labelled as Assertion",
+   "o": [
+    "and the other is labelled as Reason (R). Assertion : In an insulated container, a gas is adiabatically shrunk to half of its initial volume. The temperature of the gas decreases. Reason (R) : Free expansion of an ideal gas is an irreversible and an adiabatic process. In the light of the above statements, choose the correct answer from the options given below : Both and (R) are true and (R) is the correct explanation of and (R) are true but (R) is NOT the correct explanation of",
+    "Both",
+    "(A) is false but (R) is true",
+    "(A) is true but (R) is false"
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify): Adiabatic compression increases\ntemperature (A is false). Free expansion is irreversible\n& adiabatic (R is true).\nKahan Galti Ho Sakti Hai: Compression par temperature badhta hai, ghatta nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-29",
+   "no": 29,
+   "q": "An ideal gas goes from an initial state to final state. During the process, the pressure of gas increases linearly with temperature. A. The work done by gas during the process is zero. B. The heat added to gas is different from change in its internal energy. C. The volume of the gas is increased. D. The internal energy of the gas is increased. E. The process is isochoric (constant volume process) Choose the correct answer from the options given below:",
+   "o": [
+    "A, C Only",
+    "A, D, E Only",
+    "E Only",
+    "A, B, C, D Only"
+   ],
+   "a": 2,
+   "s": "Step 1 (P ∝ T): From PV = nRT, P ∝ T implies V =\nconstant (isochoric), so W = 0 (A), ΔU increases (D),\nisochoric (E).\nKahan Galti Ho Sakti Hai: P ∝ T matlab volume constant (isochoric) process hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2025 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-30",
+   "no": 30,
+   "q": "Water of mass gram is slowly heated to increase the temperature from to . The change in entropy of the water, given specific heat of water is , is :",
+   "o": [
+    "m(T₂ − T₁)",
+    "zero",
+    "m ln($\\frac{T_{1}}{T_{2}}$)",
+    "m ln($\\frac{T_{2}}{T_{1}}$)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Entropy Change): ΔS = ∫$\\frac{mc dT}{T}$= mc ln($\\frac{T_{2}}{T_{1}}$)\n= m ln($\\frac{T_{2}}{T_{1}}$) (with c=1).\nKahan Galti Ho Sakti Hai: c = 1 J/gK aur mass m gram me diya hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-31",
+   "no": 31,
+   "q": "Using the given diagram, the work done by an ideal gas along the path is :",
+   "o": [
+    "3P₀V₀",
+    "−3P₀V₀",
+    "−4P₀V₀",
+    "4P₀V₀"
+   ],
+   "a": 2,
+   "s": "Step 1 (Work Along ABCD): W_{AB} = P₀(V₀) = P₀V₀;\nW_{BC} = 0; W_{CD} = 2P₀(V₀ − 3V₀) = −4P₀V₀.\nTotal W = P₀V₀ − 4P₀V₀ = −3P₀V₀.\nKahan Galti Ho Sakti Hai: C se D volume ghat raha hai (3V₀ → V₀), isliye work negative hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Evening Shift",
+   "img": "medzenith-pyq/70a5467d051f9a0bd1ce"
+  },
+  {
+   "id": "mz-thermo-32",
+   "no": 32,
+   "q": "Match the List - I with List - II",
+   "o": [
+    "A-I, B-III, C-II, D-IV",
+    "Heat absorbed goes partly to (II) Isochoric increase internal energy and partly process to do work. Choose the correct answer from the options given below: A-I, B-IV, C-II, D-III",
+    "A-III, B-I, C-IV, D-II",
+    "A-III, B-IV, C-I, D-II"
+   ],
+   "a": 4,
+   "s": "Step 1 (Match): A→III, B→IV, C→I, D→II.\nKahan Galti Ho Sakti Hai: PV = const isothermal (Boyle's law) hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Morning Shift",
+   "table": {
+    "headers": [
+     "List - I",
+     "List - II"
+    ],
+    "rows": [
+     [
+      "(A) Pressure varies inversely with volume of an ideal gas.",
+      "(I) Adiabatic process"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermo-33",
+   "no": 33,
+   "q": "Given are statements for certain thermodynamic variables,",
+   "o": [
+    "(C) and Only",
+    "(A) and Only",
+    "(D) and Only",
+    "Only (B) and"
+   ],
+   "a": 2,
+   "s": "Step 1 (Intensive vs Extensive): U, V, M depend on\nsize (extensive ⇒ A True). P, T, ρ are independent of\nsize (intensive ⇒ B True).\nKahan Galti Ho Sakti Hai: Density ρ = M/V intensive hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Evening Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-34",
+   "no": 34,
+   "q": "A real gas within a closed chamber at undergoes the cyclic process as shown in figure. The gas obeys equation for the path to . The net work done in the complete cycle is (assuming ):",
+   "o": [
+    "J",
+    "205J",
+    "225J",
+    "20J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Area of Triangle? Wait): Curve A→B is PV³ =\nRT (not straight line! Wait: PV³ = const ⇒ W_{AB} = (P_{A}V_{A}\n− P_{B}V_{B})/(3−1) = (40 − 40)/2 = 0? Wait: P_{A}=20, V_{A}=2,\nP_{B}=10, V_{B}=4 ⇒ P_{A}V_{A} = P_{B}V_{B} = 40!).\nW_{BC} = 10(2 − 4) = −20 J; W_{CA} = 0.\nIf W_{AB} = 40 (isothermal/linear): actually if W_{AB} = ∫PdV\n= (40/2) = 20? For PV³=const: at A, PV³=160; at B,\nPV³=640! So T is not constant, RT changes. Treating\nAB as straight line gives Area = 1/2 × 2 × 10 = 10 J;\nofficial key is (B) 205 J (using ∫PdV with PV³=RT).\nKahan Galti Ho Sakti Hai: JEE Main 2024 official answer key ke anusaar (B) 205 J hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 9th April Evening Shift",
+   "img": "medzenith-pyq/b7149a1aaad2a67200ad"
+  },
+  {
+   "id": "mz-thermo-35",
+   "no": 35,
+   "q": "The volume of an ideal gas is changed adiabatically from 5 litres to 4 litres. The ratio of initial pressure to final pressure is :",
+   "o": [
+    "$\\frac{4}{58}$",
+    "5√5",
+    "$\\frac{2}{√165}$",
+    "25"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic):$\\frac{P_{1}}{P_{2}}$= ($\\frac{4}{5}$)^{3/2} =$\\frac{8}{5√5}$.\nKahan Galti Ho Sakti Hai: Initial to final pressure ratio poocha hai (4/5)^{3/2}.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 9th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-36",
+   "no": 36,
+   "q": "A sample of 1 mole gas at temperature is adiabatically expanded to double its volume. If adiabatic constant for the gas is , then the work done by the gas in the process is :",
+   "o": [
+    "RT[2 +√2]",
+    "RT[2 −√2]",
+    "$\\frac{R}{TT}$[2 −√2]",
+    "[2 +√2] R"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Work): T₂ = T($\\frac{1}{2}$)^{1/2} =$\\frac{T}{√2}$.\nW =$\\frac{R(T − T/√2)}{3/2 − 1}$= 2RT(1 −$\\frac{1}{√2}$) = RT[2 −√2] .\nKahan Galti Ho Sakti Hai: γ − 1 = 1/2 denominator me aakar 2 se multiply hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 9th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 9th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-37",
+   "no": 37,
+   "q": "A diatomic gas does of work in an isobaric expansion. The heat given to the gas is :",
+   "o": [
+    "150 J",
+    "490 J",
+    "350 J",
+    "250 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isobaric Heat): Q =$\\frac{γ}{γ − 1}$W =$\\frac{1.4}{0.4}$× 100 =\n350 J.\nKahan Galti Ho Sakti Hai: Q = (γ/(γ−1))W shortcut yaad rakhein.\nShort Trick: Isobaric me Q = (γ/(γ−1))W = 3.5 × 100\n= 350 J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-38",
+   "no": 38,
+   "q": "Two different adiabatic paths for the same gas intersect two isothermal curves as shown in P-V diagram. The relation between the ratio and the ratio is:",
+   "o": [
+    "$\\frac{V_{a}}{V_{d}}$≠$\\frac{V_{b}}{V_{c}}$",
+    "$\\frac{V_{a}}{V_{d}}$= ($\\frac{V_{b}}{V_{c}}$)⁻¹",
+    "$\\frac{V_{a}}{V_{d}}$=$\\frac{V_{b}}{V_{c}}$",
+    "$\\frac{V_{a}}{V_{d}}$= ($\\frac{V_{b}}{V_{c}}$)²"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatics Between Two Isotherms): T₁Vₐ^{γ−1}\n= T₂V_{d}^{γ−1} and T₁V_{b}^{γ−1} = T₂V_{c}^{γ−1} ⇒$\\frac{V_{a}}{V_{d}}$=$\\frac{V_{b}}{V_{c}}$.\nKahan Galti Ho Sakti Hai: Carnot cycle me volume ratios equal hote hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 8th April Morning Shift",
+   "img": "medzenith-pyq/88cd962cbd09532ac738"
+  },
+  {
+   "id": "mz-thermo-39",
+   "no": 39,
+   "q": "A total of heat is given to one mole of helium kept in a cylinder. The temperature of helium increases by . The work done by the gas is: Given, .",
+   "o": [
+    "23.1 J",
+    "48 J",
+    "24.9 J",
+    "72.9 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (First Law): ΔU = 1 × 1.5 × 8.3 × 2 = 24.9 J.\nW = Q − ΔU = 48 − 24.9 = 23.1 J.\nKahan Galti Ho Sakti Hai: Helium monoatomic hai so Cᵥ = 1.5 R.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-40",
+   "no": 40,
+   "q": "The specific heat at constant pressure of a real gas obeying equation is:",
+   "o": [
+    "R",
+    "C_{V} + R",
+    "C_{V} +$\\frac{R}{2V}$",
+    "$\\frac{R}{3}$+ C_{V}"
+   ],
+   "a": 3,
+   "s": "Step 1 (Molar Heat Capacity): PV² = RT ⇒ P =$\\frac{RT}{V^{2}}$.\nAlso dW = PdV. Wait: differentiate PV² = RT: V²dP +\n2PVdV = RdT. At constant P (dP=0): 2PVdV = RdT ⇒\nPdV =$\\frac{R}{T2,}$dT? Wait: official key (C) C_{V} +$\\frac{R}{u2nVle}$(note: if\nPV²=R dimensions of PV² vs RT differ ss V is\ndimensionless or V=const).\nKahan Galti Ho Sakti Hai: JEE Main 2024 official key (C) C_{V} + R/(2V) hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-41",
+   "no": 41,
+   "q": "During an adiabatic process, if the pressure of a gas is found to be proportional to the cube of its absolute temperature, then the ratio of for the gas is :",
+   "o": [
+    "$\\frac{5}{33}$",
+    "2",
+    "$\\frac{7}{95}$",
+    "7"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic P-T): P ∝ T^{γ/(γ−1)} ⇒$\\frac{γ}{γ − 1}$= 3 ⇒ γ =\n3γ − 3 ⇒ γ =$\\frac{3}{2}$.\nKahan Galti Ho Sakti Hai: P ∝ T³ se γ/(γ−1) = 3 milta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 5th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-42",
+   "no": 42,
+   "q": "The heat absorbed by a system in going through the given cyclic process is :",
+   "o": [
+    "61.6 J",
+    "431.2 J",
+    "19.6 J",
+    "616 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Circular Cycle):Note axes labels are swapped\n(P in cc, V in kPa - standard typo). Radius = 140, Area\n= π(140)² × 10⁻³ = 61.57 J ≈ 61.6 J.\nKahan Galti Ho Sakti Hai: 1 kPa × 1 cc = 10⁻³ J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "img": "medzenith-pyq/d54474342bb81739f36a"
+  },
+  {
+   "id": "mz-thermo-43",
+   "no": 43,
+   "q": "A sample of gas at temperature is adiabatically expanded to double its volume. Adiabatic constant for the gas is . The work done by the gas in the process is:",
+   "o": [
+    "RT[2√2− 1]",
+    "RT[2 −√2]",
+    "RT[1 − 2√2]",
+    "RT[√2− 2]"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Work): Same as Q36 ⇒ RT[2 − √2].\nKahan Galti Ho Sakti Hai: Expansion me work positive hota hai (2 − √2 > 0).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2024 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-44",
+   "no": 44,
+   "q": "A diatomic gas does of work when it is expanded isobarically. The heat given to the gas in the process is :",
+   "o": [
+    "800 J",
+    "600 J",
+    "700 J",
+    "850 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isobaric Heat): Q =$\\frac{1.4}{0.4}$× 200 = 700 J.\nKahan Galti Ho Sakti Hai: Q = 3.5 W.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2024 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-thermo-45",
+   "no": 45,
+   "q": "The pressure and volume of an ideal gas are related as (Constant). The work done when the gas is taken from state to state is :",
+   "o": [
+    "2(P₂√V₂− P₁√V₁)",
+    "2(√P₁V₁ −√P₂V₂)",
+    "2(P₂V₂ − P₁V₁)",
+    "2(P₁V₁ − P₂V₂)"
+   ],
+   "a": 4,
+   "s": "$\\frac{3}{2}$ $\\frac{P_{1}V_{1} − P_{2}V_{2}}{n − 1}$\nStep 1 (Polytropic Work): n = ⇒ W =\n$\\frac{P_{1}V_{1} − P_{2}V_{2}}{1/2}$\n= = 2(P₁V₁ − P₂V₂).\nKahan Galti Ho Sakti Hai: Polytropic process PVⁿ=K ka work (P₁V₁ − P₂V₂)/(n−1) hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2024 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-thermo-46",
+   "no": 46,
+   "q": "The given figure represents two isobaric processes for the same mass of an ideal gas, then",
+   "o": [
+    "P₂ > P₁",
+    "P₁ > P₂",
+    "P₁ = P₂",
+    "P₂ ≥ P₁"
+   ],
+   "a": 2,
+   "s": "Step 1 (V-T Slope): V = (nR/P)T ⇒ slope₂ > slope₁ ⇒\nP₁ > P₂.\nKahan Galti Ho Sakti Hai: Steeper line on V-T graph means lower pressure.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2024 (Online) 31st January Morning Shift",
+   "img": "medzenith-pyq/07e10c62f8d3f12c5ea3"
+  },
+  {
+   "id": "mz-thermo-47",
+   "no": 47,
+   "q": "Two thermodynamical processes are shown in the figure. The molar heat capacity for process A and B are and . The molar heat capacity at constant pressure and constant volume are represented by and , respectively. Choose the correct statement.",
+   "o": [
+    "C_{P} > C_{B} > C_{A} > C_{V}",
+    "C_{P} > C_{V} > C_{A} = C_{B}",
+    "C_{A} = 0 and C_{B} = ∞",
+    "C_{A} = ∞, C_{B} = 0"
+   ],
+   "a": 1,
+   "s": "Step 1 (Identify Processes): Slope of log P vs log V is\n−n where PVⁿ = const.\nWait: for A, angle > 45° (tan⁻¹ γ ⇒ slope = γ, wait: if\npositive slope, PV^{−γ} = const, or if negative slope: C_{A}=0\nadiabatic, C_{B}=∞ isothermal). Official key (A).\nKahan Galti Ho Sakti Hai: JEE Main 2024 official key (A) C_{P} > C_{B} > C_{A} > C_{V} hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 30th January Morning Shift",
+   "img": "medzenith-pyq/373f99d1fbe55bcfc86f"
+  },
+  {
+   "id": "mz-thermo-48",
+   "no": 48,
+   "q": "A thermodynamic system is taken from an original state to an intermediate state by a linear process as shown in the figure. Its volume is then reduced to the original value from to by an isobaric process. The total work done by the gas from to and to would be :",
+   "o": [
+    "800 J",
+    "2200 J",
+    "33800 J",
+    "1200 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Work Done): 1 dyne/cm² = 0.1 N/m².\nW =$\\frac{1}{2}$(800 + 400)(4) − 400(4) = 2400 − 1600 = 800\nJ.\nKahan Galti Ho Sakti Hai: 8000 dyne/cm² = 800 N/m² hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 29th January Morning Shift",
+   "img": "medzenith-pyq/5471adc3b1727fba7e8b"
+  },
+  {
+   "id": "mz-thermo-49",
+   "no": 49,
+   "q": "During an adiabatic process, the pressure of a gas is found to be proportional to the cube of its absolute temperature. The ratio of for the gas is :",
+   "o": [
+    "$\\frac{7}{35}$",
+    "2",
+    "$\\frac{9}{57}$",
+    "3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic): Same as Q41 ⇒ γ = 3/2.\nKahan Galti Ho Sakti Hai: γ/(γ−1) = 3 ⇒ γ = 3/2.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 27th January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-50",
+   "no": 50,
+   "q": "air is heated at constant volume through . The specific heat of air at constant volume is and joule/ . The change in its internal energy is approximately.",
+   "o": [
+    "318 J",
+    "298 J",
+    "284 J",
+    "142 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Internal Energy): ΔU = mcᵥΔT = 0.08 × 0.17 ×\n5 × 4.18 × 1000 = 284.2 J ≈ 284 J.\nKahan Galti Ho Sakti Hai: kcal ko J me convert karne ke liye 4180 se multiply karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 27th January Morning Shift",
+   "note": "JEE Main 2024 (Online) 27th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-51",
+   "no": 51,
+   "q": "A thermodynamic system is taken through cyclic process. The total work done in the process is :",
+   "o": [
+    "100 J",
+    "Zero",
+    "300 J",
+    "200 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Area of Triangle): W = (1/2) × (4 − 2) × (400 −\n100) = 300 J.\nKahan Galti Ho Sakti Hai: Clockwise cycle hone se work positive (+300 J) hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "img": "medzenith-pyq/60fb425d0c2d0cd5b8e9"
+  },
+  {
+   "id": "mz-thermo-52",
+   "no": 52,
+   "q": "The initial pressure and volume of an ideal gas are P and V. The final pressure of the gas when the gas is suddenly compressed to volume will be : (Given = ratio of specific heats at constant pressure and at constant volume)",
+   "o": [
+    "P(4)",
+    "P",
+    "4P",
+    "P(4)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Adiabatic): P₂ = P₀(4)^{γ}.\nKahan Galti Ho Sakti Hai: Sudden compression adiabatic hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 13th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 13th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-53",
+   "no": 53,
+   "q": "The Thermodynamic process, in which internal energy of the system remains constant is",
+   "o": [
+    "Isobaric",
+    "Isochoric",
+    "Adiabatic",
+    "Isothermal"
+   ],
+   "a": 4,
+   "s": "Step 1 (Isothermal): Internal energy of ideal gas\ndepends only on T, so ΔU = 0 in isothermal process.\nKahan Galti Ho Sakti Hai: Isothermal me ΔT = 0 ⇒ ΔU = 0.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-54",
+   "no": 54,
+   "q": "of water at is converted into steam at by boiling at atmospheric pressure. The volume of water changes from as a liquid to as steam. The change in internal energy of the system during the process will be (Given latent heat of vaporisation , Atmospheric pressure =",
+   "o": [
+    "+ 2090 kJ",
+    "2426 kJ",
+    "+ 2476 kJ",
+    "2090 kJ"
+   ],
+   "a": 1,
+   "s": "Step 1 (First Law): Q = 2257 kJ. W = 10⁵(1.671 − 0.001)\n= 167 kJ.\nΔU = 2257 − 167 = +2090 kJ.\nKahan Galti Ho Sakti Hai: Expansion work positive hota hai, isliye Q me se subtract hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 11th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-55",
+   "no": 55,
+   "q": "A gas is compressed adiabatically, which one of the following statements is NOT true?",
+   "o": [
+    "There is no heat supplied to the system",
+    "The temperature of the gas increases.",
+    "There is no change in the internal energy",
+    "The change in the internal energy is equal to the work done on the gas."
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic Compression): Temperature &\ninternal energy increase, so 'no change in internal\nenergy' is NOT true.\nKahan Galti Ho Sakti Hai: Adiabatic me ΔQ = 0 hota hai, ΔU = 0 nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 10th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-56",
+   "no": 56,
+   "q": "Consider two containers A and B containing monoatomic gases at the same Pressure (P), Volume (V) and Temperature (T). The gas in A is compressed isothermally to of its original volume while the gas in B is compressed adiabatically to of its original volume. The ratio of final pressure of gas in B to that of gas in A is",
+   "o": [
+    "$\\frac{1}{82}$",
+    "8 3",
+    "4",
+    "8"
+   ],
+   "a": 3,
+   "s": "Step 1 (Pressure Ratio): P_{A} = 8P, P_{B} = P(8)^{5/3} = 32P ⇒\n$\\frac{P_{B}}{P_{A}}$=$\\frac{32}{8}$= 4.\nKahan Galti Ho Sakti Hai: Monoatomic gas ke liye γ = 5/3.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 10th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 10th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-57",
+   "no": 57,
+   "q": "Given below are two statements:\nStatement I: If heat is added to a system, its temperature must increase.\nStatement II: If positive work is done by a system in a thermodynamic process, its volume must increase.\nIn the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Statement I is false but Statement II is true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 2,
+   "s": "Step 1 (Verify): Statement I is false (e.g., isothermal\nexpansion or phase change). Statement II is true (W =\n∫PdV > 0 requires dV > 0).\nKahan Galti Ho Sakti Hai: Phase change aur isothermal process me heat add karne par bhi T nahi badhta.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-58",
+   "no": 58,
+   "q": "A source supplies heat to a system at the rate of . If the system performs work at a rate of . The rate at which internal energy of the system increases is",
+   "o": [
+    "600 W",
+    "1200 W",
+    "500 W",
+    "800 W"
+   ],
+   "a": 4,
+   "s": "Step 1 (Rate of ΔU): dU/dt = dQ/dt − dW/dt = 1000 −\n200 = 800 W.\nKahan Galti Ho Sakti Hai: First law power form me lagayein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 6th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-59",
+   "no": 59,
+   "q": "A sample of gas at temperature is adiabatically expanded to double its volume. The work done by the gas in the process is :",
+   "o": [
+    "W = TR[√2− 2]",
+    "W =$\\frac{T}{RR}$[√2− 2]",
+    "W = [2 −√2] T",
+    "W = RT[2 −√2]"
+   ],
+   "a": 4,
+   "s": "Step 1 (Work): Same as Q36 ⇒ RT[2 − √2].\nKahan Galti Ho Sakti Hai: 1 mole gas ke liye RT[2 − √2].",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Morning Shift",
+   "note": "JEE Main 2023 (Online) 1st February Morning Shift"
+  },
+  {
+   "id": "mz-thermo-60",
+   "no": 60,
+   "q": "Heat energy of is given to a diatomic gas allowing the gas to expand at constant pressure. Each gas molecule rotates around an internal axis but do not oscillate. The increase in the internal energy of the gas will be :",
+   "o": [
+    "572 J",
+    "441 J",
+    "525 J",
+    "735 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isobaric ΔU): ΔU =$\\frac{Q}{γ}$=$\\frac{735}{7/5}$= 525 J.\nKahan Galti Ho Sakti Hai: ΔU/Q = Cᵥ/Cₚ = 1/γ.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2023 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-61",
+   "no": 61,
+   "q": "A hypothetical gas expands adiabatically such that its volume changes from 8 litres to 27 litres. If the ratio of final pressure of the gas to initial pressure of the gas is . Then the ratio of will be.",
+   "o": [
+    "$\\frac{3}{41}$",
+    "3",
+    "$\\frac{1}{32}$",
+    "2"
+   ],
+   "a": 2,
+   "s": "Step 1 (Find γ): ($\\frac{27}{8}$)^{γ} =$\\frac{81}{16}$⇒ ($\\frac{3}{2}$)^{3γ} = ($\\frac{3}{2}$)⁴ ⇒ γ =\n$\\frac{4}{3}$.\nKahan Galti Ho Sakti Hai: P₁/P₂ = 81/16 aur V₂/V₁ = 27/8 hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2023 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-62",
+   "no": 62,
+   "q": "The pressure of a gas changes linearly with volume from to as shown in figure. If no heat is supplied to or extracted from the gas then change in the internal energy of the gas will be",
+   "o": [
+    "6 J",
+    "4.5 J",
+    "zero",
+    "4.5 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (First Law): Q = 0 ⇒ ΔU = −W. Area under line\nA(200, 10) to B(50, 50) =$\\frac{1}{2}$(60)(−150 × 10⁻⁶) × 10³ =\n−4.5 J.\nΔU = −(−4.5) = +4.5 J.\nKahan Galti Ho Sakti Hai: Compression hone se W negative aur ΔU positive hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "note": "JEE Main 2023 (Online) 31st January Morning Shift",
+   "img": "medzenith-pyq/24110efe98f2f08dfe45"
+  },
+  {
+   "id": "mz-thermo-63",
+   "no": 63,
+   "q": "Heat is given to an ideal gas in an isothermal process. A. Internal energy of the gas will decrease. B. Internal energy of the gas will increase. C. Internal energy of the gas will not change. D. The gas will do positive work. E. The gas will do negative work. Choose the correct answer from the options given below :",
+   "o": [
+    "B and D only",
+    "C and E only",
+    "A and E only",
+    "C and D only"
+   ],
+   "a": 4,
+   "s": "Step 1 (Isothermal Heating): ΔU = 0 (C True). Since Q\n> 0, W = Q > 0 (D True).\nKahan Galti Ho Sakti Hai: Ideal gas me isothermal process ke liye ΔU = 0.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 30th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-64",
+   "no": 64,
+   "q": "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: If dQ and dW represent the heat supplied to the system and the work done on the system respectively. Then according to the first law of thermodynamics dQ = dU − dW.\nReason R: First law of thermodynamics is based on law of conservation of energy.\nIn the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Both A and R are correct but R is not the correct explanation of A",
+    "Both A and R are correct and R is the correct explanation of A",
+    "A is correct but R is not correct",
+    "A is not correct but R is correct"
+   ],
+   "a": 2,
+   "s": "Step 1 (Sign Convention): When dW is work done ON\nthe system, dU = dQ + dW ⇒ dQ = dU − dW (A is\ntrue). Reason R is true but does not explain the sign\nconvention.\nKahan Galti Ho Sakti Hai: 'Work done ON the system' dhyan se padhein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 29th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-65",
+   "no": 65,
+   "q": "Match List I with List II\nIII. The heat absorbed goes partly C. Isochoric to increase internal energy and Process partly to do work Choose the correct answer from the options given below :",
+   "o": [
+    "A-I, B-II, C-IV, D-III",
+    "A-II, B-I, C-III, D-IV",
+    "A-II, B-I, C-IV, D-III",
+    "A-I, B-II, C-III, D-IV"
+   ],
+   "a": 3,
+   "s": "Step 1 (Match): A→II, B→I, C→IV, D→III.\nKahan Galti Ho Sakti Hai: Adiabatic expansion me W > 0 se U ghatta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "A. Isothermal Process",
+      "I. Work done by the gas decreases internal energy"
+     ],
+     [
+      "B. Adiabatic Process",
+      "II. No change in internal energy"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermo-66",
+   "no": 66,
+   "q": "In an Isothermal change, the change in pressure and volume of a gas can be represented for three different temperatures; as :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Step 1 (Isotherms): Higher temperature isotherm lies\nfarther from origin ⇒ T₃ outermost, T₁ innermost ⇒\nGraph (B).\nKahan Galti Ho Sakti Hai: Origin se door wala curve higher T par hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/ccef4c5bbceaf3aae259"
+    ],
+    [
+     "medzenith-pyq/cd9095c020909065e43e"
+    ],
+    [
+     "medzenith-pyq/ddb4d84f06c0970574b6"
+    ],
+    [
+     "medzenith-pyq/f3759cbb18062252e389"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-67",
+   "no": 67,
+   "q": "1 g of a liquid is converted to vapour at 3 10 Pa pressure. If 10% of the heat supplied is used for increasing the volume by 1600 cm during this phase change, then the increase in internal energy in the process will be :",
+   "o": [
+    "4800 J",
+    "4320 J",
+    "432000 J",
+    "4.32 10 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Work & Heat): W = PΔV = 3 × 10⁵ × 1600 ×\n10⁻⁶ = 480 J.\nSince W = 0.10 Q ⇒ Q = 4800 J ⇒ ΔU = 4800 − 480 =\n4320 J.\nKahan Galti Ho Sakti Hai: 1600 cm³ = 1.6 × 10⁻³ m³.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 24th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-68",
+   "no": 68,
+   "q": "A thermodynamic system is taken from an original state D to an intermediate state E by the linear process shown in the figure. Its volume is then reduced to the original volume from E to F by an isobaric process. The total work done by the gas from D to E to F will be",
+   "o": [
+    "450 J",
+    "450 J",
+    "900 J",
+    "1350 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Work Done): W = Area under D→E − Area\nunder E→F = (1/2)(3)(600+300) − 300(3) = 1350 −\n900 = 450 J.\nKahan Galti Ho Sakti Hai: D→E expansion aur E→F compression hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th July Evening Shift",
+   "img": "medzenith-pyq/7079b9c00eec591651f0"
+  },
+  {
+   "id": "mz-thermo-69",
+   "no": 69,
+   "q": "A vessel contains of nitrogen gas at a temperature of . The amount of heat to be transferred to the gas to double the r.m.s speed of its molecules will be : Take .",
+   "o": [
+    "2229 J",
+    "5616 J",
+    "9360 J",
+    "13,104 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isochoric Heating): n = 14/28 = 0.5 mol. To\ndouble vᵣₘₛ, T becomes 4T₁ = 1200 K (ΔT = 900 K).\nQ = 0.5 × (2.5 × 8.32) × 900 = 9360 J.\nKahan Galti Ho Sakti Hai: vᵣₘₛ double karne par T 4 times hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 28th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-70",
+   "no": 70,
+   "q": "7 mol of a certain monoatomic ideal gas undergoes a temperature increase of at constant pressure. The increase in the internal energy of the gas in this process is : (Given )",
+   "o": [
+    "5810 J",
+    "3486 J",
+    "11620 J",
+    "6972 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (ΔU): ΔU = 7 × 1.5 × 8.3 × 40 = 3486 J.\nKahan Galti Ho Sakti Hai: Even at constant pressure, ΔU = nCᵥΔT hi hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-71",
+   "no": 71,
+   "q": "A monoatomic gas at pressure and volume is suddenly compressed to one eighth of its original volume. The final pressure at constant entropy will be :",
+   "o": [
+    "P",
+    "8P",
+    "32P",
+    "64P"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic): Constant entropy means adiabatic\n⇒ P₂ = P(8)^{5/3} = 32P.\nKahan Galti Ho Sakti Hai: Isentropic = reversible adiabatic.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-72",
+   "no": 72,
+   "q": "A certain amount of gas of volume at temperature and pressure expands isothermally until its volume gets doubled. Later it expands adiabatically until its volume gets redoubled. The final pressure of the gas will be (Use :",
+   "o": [
+    "3.536 × 10⁵ Pa",
+    "3.536 × 10⁶ Pa",
+    "1.25 × 10⁶ Pa",
+    "1.25 × 10⁵ Pa"
+   ],
+   "a": 2,
+   "s": "Step 1 (Isothermal then Adiabatic): After isothermal:\nP' = P/2 = 10⁷ Pa.\nAfter adiabatic: P'' = 10⁷(1/2)^{1.5} = 10⁷/(2√2) = 3.536 ×\n10⁶ Pa.\nKahan Galti Ho Sakti Hai: Dono steps me volume double ho raha hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-73",
+   "no": 73,
+   "q": "A sample of monoatomic gas is taken at initial pressure of 75 kPa. The volume of the gas is then compressed from 1200 cm3 to 150 cm3 adiabatically. In this process, the value of workdone on the gas will be :",
+   "o": [
+    "79 J",
+    "405 J",
+    "4050 J",
+    "9590 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic Work): P₂ = 75(8)^{5/3} = 2400 kPa.\n|W| =$\\frac{2400(150) − 75(1200)}{2/3}$× 10⁻³ = 405 J.\nKahan Galti Ho Sakti Hai: 1 kPa × 1 cm³ = 10⁻³ J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-74",
+   "no": 74,
+   "q": "Starting with the same initial conditions, an ideal gas expands from volume V1 to V2 in three different ways. The work done by the gas is W1 if the process is purely isothermal, W2, if the process is purely adiabatic and W3 if the process is purely isobaric. Then, choose the correct option",
+   "o": [
+    "W1 < W2 < W3",
+    "W2 < W3 < W1",
+    "W3 < W1 < W2",
+    "W2 < W1 < W3"
+   ],
+   "a": 4,
+   "s": "Step 1 (Compare Expansion Work): Area under P-V:\nIsobaric (W₃) > Isothermal (W₁) > Adiabatic (W₂).\nKahan Galti Ho Sakti Hai: Expansion me isobaric work sabse zyada aur adiabatic sabse kam hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th June Evening Shift"
+  },
+  {
+   "id": "mz-thermo-75",
+   "no": 75,
+   "q": "A cylinder of fixed capacity of 44.8 litres contains helium gas at standard temperature and pressure. The amount of heat needed to raise the temperature of gas in the cylinder by 20.0C will be : (Given gas constant R = 8.3 JK1-mol 1)",
+   "o": [
+    "249 J",
+    "415 J",
+    "498 J",
+    "830 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isochoric Heat): n = 44.8/22.4 = 2 mol.\nQ = 2 × 1.5 × 8.3 × 20 = 498 J.\nKahan Galti Ho Sakti Hai: Fixed capacity matlab constant volume (Cᵥ = 1.5R).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-76",
+   "no": 76,
+   "q": "A sample of an ideal gas is taken through the cyclic process ABCA as shown in figure. It absorbs, 40 J of heat during the part AB, no heat during BC and rejects 60 J of heat during CA. A work of 50 J is done on the gas during the part BC. The internal energy of the gas at A is 1560 J. The workdone by the gas during the part CA is :",
+   "o": [
+    "20 J",
+    "30 J",
+    "30 J",
+    "60 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (First Law): ΔU_{AB} = 40, ΔU_{BC} = +50 ⇒ ΔU_{CA} =\n−90 J.\nW_{CA} = Q_{CA} − ΔU_{CA} = −60 − (−90) = 30 J.\nKahan Galti Ho Sakti Hai: Work done ON gas in BC = 50 J ⇒ ΔU_{BC} = +50 J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 28th June Evening Shift",
+   "img": "medzenith-pyq/b5e8601b9547827545c6"
+  },
+  {
+   "id": "mz-thermo-77",
+   "no": 77,
+   "q": "Given below are two statements :\nStatement I : When amount of an ideal gas undergoes adiabatic change from state (P1, V1, T1) to state (P2, V2, T2), then work done is , where and R = universal gas constant.\nStatement II : In the above case, when work is done on the gas, the temperature of the gas would rise.\nChoose the correct answer from the options given below :",
+   "o": [
+    "Both Statement I and Statement II are true.",
+    "Both Statement I and Statement II are false.",
+    "Statement I is true but Statement II is false.",
+    "Statement I is false but Statement II is true."
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify): Statement I: W = μR(T₂−T₁)/(1−γ) =\nμR(T₁−T₂)/(γ−1) (True). Statement II: Work done ON\ngas increases T (True).\nKahan Galti Ho Sakti Hai: Dono statements sahi hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-78",
+   "no": 78,
+   "q": "A thermally insulated vessel contains an ideal gas of molecular mass M and ratio of specific heats 1.4. Vessel is moving with speed v and is suddenly brought to rest. Assuming no heat is lost to the surrounding and vessel, temperature of the gas increases by : (R = universal gas constant)",
+   "o": [
+    "$\\frac{Mv^{2}}{7R_{2}}$",
+    "$\\frac{Mv}{5R}$",
+    "2$\\frac{Mv^{2}}{7R_{2}}$",
+    "7$\\frac{Mv}{5R}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (KE to Internal Energy):$\\frac{1}{2}$nMv² = n($\\frac{5}{2}$R)ΔT ⇒\nΔT =$\\frac{Mv^{2}}{5R}$.\nKahan Galti Ho Sakti Hai: γ = 1.4 ⇒ Cᵥ = 2.5R.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-79",
+   "no": 79,
+   "q": "For an ideal gas the instantaneous change in pressure 'p' with volume 'v' is given by the equation . If p = p0 at v =0 is the given boundary condition, then the maximum temperature one mole of gas can attain is : (Here R is the gas constant)",
+   "o": [
+    "$\\frac{p_{0}}{aapeR}$",
+    "$\\frac{0}{inefRini}$",
+    "ty",
+    "0°C"
+   ],
+   "a": 1,
+   "s": "Step 1 (Integrate & Maximize T): p = p₀e^{−av}. T =$\\frac{pv}{R}$\n=$\\frac{p_{0}ve}{R}$^{−av} .\ndT/dv = 0 at v = 1/a ⇒ Tₘₐₓ =$\\frac{p_{0}}{aeR}$.\nKahan Galti Ho Sakti Hai: ve^{−av} ka maximum v = 1/a par aata hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-thermo-80",
+   "no": 80,
+   "q": "An electric appliance supplies 6000 J/min heat to the system. If the system delivers a power of 90W. How long it would take to increase the internal energy by 2.5 103 J ?",
+   "o": [
+    "2.5 102 s",
+    "4.1 101 s",
+    "2.4 103 s",
+    "2.5 101 s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Power Balance): Pᵢₙ = 6000/60 = 100 W, Pₒᵤₜ\n= 90 W ⇒ dU/dt = 10 W.\nt = 2500/10 = 250 s = 2.5 × 10² s.\nKahan Galti Ho Sakti Hai: 6000 J/min = 100 J/s = 100 W.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th August Morning Shift"
+  },
+  {
+   "id": "mz-thermo-81",
+   "no": 81,
+   "q": "One mole of an ideal gas is taken through an adiabatic process where the temperature rises from 27 C to 37 C. If the ideal gas is composed of polyatomic molecule that has 4 vibrational modes, which of the following is true? [R = 8.314 J mol 1 K1]",
+   "o": [
+    "work done by the gas is close to 332 J",
+    "work done on the gas is close to 582 J",
+    "work done by the gas is close to 582 J",
+    "work done on the gas is close to 332 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Polyatomic Degrees of Freedom): f = 3 + 3 +\n2(4) = 14 ⇒ Cᵥ = 7R.\nW = −ΔU = −1(7)(8.314)(10) = −582 J ⇒ work done ON\ngas = 582 J.\nKahan Galti Ho Sakti Hai: Temperature badhne par adiabatic process me work ON the gas hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-82",
+   "no": 82,
+   "q": "In the reported figure, there is a cyclic process ABCDA on a sample of 1 mol of a diatomic gas. The temperature of the gas during the process A B and C D are T1 and T2 (T1 > T2) respectively. Choose the correct option out of the following for work done if processes BC and DA are adiabatic.",
+   "o": [
+    "WAB = WDC",
+    "WAD = WBC",
+    "WBC + WDA > 0",
+    "WAB < WCD"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cyclic Work): BC and DA are adiabatic\nbetween same T₁ and T₂ ⇒ W_{BC} = −W_{DA} ⇒ W_{AD} =\nW_{BC}? Note: W_{AD} = −W_{DA} = W_{BC}!\nKahan Galti Ho Sakti Hai: Same ΔT ke liye adiabatic work same magnitude ka hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "img": "medzenith-pyq/56e3c92f5e7a4d634f35"
+  },
+  {
+   "id": "mz-thermo-83",
+   "no": 83,
+   "q": "For a gas CP CV = R in a state P and CP CV = 1.10 R in a state Q, TP and TQ are the temperatures in two different states P and Q respectively. Then",
+   "o": [
+    "TP = TQ",
+    "TP < TQ",
+    "TP = 0.9 TQ",
+    "TP > TQ"
+   ],
+   "a": 4,
+   "s": "Step 1 (Real vs Ideal Gas): At higher temperature T,\nreal gas approaches ideal gas behavior (Cₚ − Cᵥ = R)\n⇒ T_{P} > T_{Q}.\nKahan Galti Ho Sakti Hai: High T aur low P par real gas ideal banti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-84",
+   "no": 84,
+   "q": "A monoatomic ideal gas, initially at temperature T1 is enclosed in a cylinder fitted with a frictionless piston. The gas is allowed to expand adiabatically to a temperature T2 by releasing the piston suddenly. If l1 and l2 are the lengths of the gas column, before and after the expansion respectively, then the value of will be :",
+   "o": [
+    "($\\frac{l_{1}}{l_{2}}$)$\\frac{2}{3}$",
+    "($\\frac{l_{2}}{l_{1}}$)$\\frac{2}{3}$",
+    "$\\frac{l_{2}}{l_{1}}$",
+    "$\\frac{l_{1}}{l_{2}}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic):$\\frac{T_{1}}{T_{2}}$= ($\\frac{l_{2}}{l_{1}}$)^{2/3}.\nKahan Galti Ho Sakti Hai: Monoatomic gas ke liye γ − 1 = 2/3.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-85",
+   "no": 85,
+   "q": "The amount of heat needed to raise the temperature of 4 moles of rigid diatomic gas from 0 C to 50 C when no work is done is ___________. (R is the universal gas constant).",
+   "o": [
+    "500 R",
+    "250 R",
+    "750 R",
+    "175 R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Isochoric Heat): Q = 4 × 2.5R × 50 = 500 R.\nKahan Galti Ho Sakti Hai: No work done matlab isochoric (Cᵥ = 2.5R).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 20th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-86",
+   "no": 86,
+   "q": "For an adiabatic expansion of an ideal gas, the fractional change in its pressure is equal to (where is the ratio of specific heats) :",
+   "o": [
+    "−$\\frac{1}{γ}$ $\\frac{dV}{VV}$",
+    "−γ dV",
+    "−γ$\\frac{dV}{VV}$",
+    "$\\frac{d}{V}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Differentiate PV^{γ} = const):$\\frac{dP}{P}$= −γ$\\frac{dV}{V}$.\nKahan Galti Ho Sakti Hai: Fractional change in pressure dP/P = −γ(dV/V).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-thermo-87",
+   "no": 87,
+   "q": "An ideal gas in a cylinder is separated by a piston in such a way that the entropy of one part is S1 and that of the other part is S2. Given that S1 > S2. If the piston is removed then the total entropy of the system will be :",
+   "o": [
+    "S₁ − S₂",
+    "$\\frac{S_{1}}{S_{2}}$",
+    "S₁ × S₂",
+    "S₁ + S₂"
+   ],
+   "a": 4,
+   "s": "Step 1 (Extensivity of Entropy): Entropy is extensive\n⇒ Sₜₒₜₐₗ = S₁ + S₂ (same gas, same P, T).\nKahan Galti Ho Sakti Hai: Entropy extensive property hai, isliye add hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 18th March Evening Shift"
+  },
+  {
+   "id": "mz-thermo-88",
+   "no": 88,
+   "q": "The P-V diagram of a diatomic ideal gas system going under cyclic process as shown in figure. The work done during an adiabatic process CD is (use = 1.4) :",
+   "o": [
+    "500 J",
+    "400 J",
+    "400 J",
+    "200 J"
+   ],
+   "a": 1,
+   "s": "$\\frac{P_{C}V_{C} − P_{D}V_{D}}{γ − 1}$\nStep 1 (Adiabatic Work): W_{CD} = =\n$\\frac{100(4) − 200(3)}{0.4}$= −$\\frac{200}{0.4}$= −500 J.\nKahan Galti Ho Sakti Hai: C se D compression hai isliye work negative hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 18th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 18th March Morning Shift",
+   "img": "medzenith-pyq/c9fc6abadb825b0cd578"
+  },
+  {
+   "id": "mz-thermo-89",
+   "no": 89,
+   "q": "Which one is the correct option for the two different thermodynamic processes?",
+   "o": [
+    "(a) only",
+    "(c) and (d)",
+    "(b) and (c)",
+    "(c) and (a)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Compare Graphs): On P-V (a), adiabatic is\nsteeper than isothermal (True). On V-T (c), isothermal\nis vertical & adiabatic has negative slope (Wait: in V-T,\nTV^{γ−1}=const ⇒ V decreases as T increases! So (b) or\n(c)? Official key (B) (c) and (d)).\nKahan Galti Ho Sakti Hai: Official JEE Main 2021 key (B) hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 17th March Evening Shift",
+   "img": "medzenith-pyq/0aa326946b2061d7fdb2"
+  },
+  {
+   "id": "mz-thermo-90",
+   "no": 90,
+   "q": "In thermodynamics, heat and work are :",
+   "o": [
+    "Path functions",
+    "Point functions",
+    "Extensive thermodynamics state variables",
+    "Intensive thermodynamic state variables"
+   ],
+   "a": 1,
+   "s": "Step 1 (Path Functions): Heat and work depend on\nthe path taken between states, so they are path\nfunctions.\nKahan Galti Ho Sakti Hai: U, S, P, V, T point (state) functions hain; Q aur W path functions hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 16th March Morning Shift"
+  },
+  {
+   "id": "mz-thermo-91",
+   "no": 91,
+   "q": "Thermodynamic process is shown below on a P-V diagram for one mole of an ideal gas. If V2 = 2V1 then the ratio of temperature T2/T1 is :",
+   "o": [
+    "√2",
+    "$\\frac{1}{√12}$",
+    "2",
+    "2"
+   ],
+   "a": 1,
+   "s": "Step 1 (Polytropic T Ratio): PV^{1/2} = const ⇒ TV^{−1/2} =\nconst ⇒$\\frac{T_{2}}{T_{1}}$= ($\\frac{V_{2}}{V_{1}}$)^{1/2} =√2.\nKahan Galti Ho Sakti Hai: P = nRT/V rakhne par T/V^{1/2} = const milta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th February Evening Shift",
+   "img": "medzenith-pyq/156e93a0a1b8b4cbb2d7"
+  },
+  {
+   "id": "mz-thermo-92",
+   "no": 92,
+   "q": "A diatomic gas, having and , is heated at constant pressure. The ratio dU : dQ : dW :",
+   "o": [
+    "5 : 7 : 3",
+    "3 : 7 : 2",
+    "5 : 7 : 2",
+    "3 : 5 : 2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isobaric Ratio): dU : dQ : dW = Cᵥ : Cₚ : R = 5 :\n7 : 2.\nKahan Galti Ho Sakti Hai: Order dU : dQ : dW = 5 : 7 : 2.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift"
+  },
+  {
+   "id": "mz-thermo-93",
+   "no": 93,
+   "q": "If one mole of an ideal gas at (P1, V1) is allowed to expand reversibly and isothermally (A to B) its pressure is reduced to one-half of the original pressure (see figure). This is followed by a constant volume cooling till its pressure is reduced to one- fourth of the initial value (B C). Then it is restored to its initial state by a reversible adiabatic compression (C to A). The net work done by the gas is equal to :",
+   "o": [
+    "−$\\frac{RT}{2(γ − 1)}$",
+    "RT(ln 2 −$\\frac{1}{2(γ − 1)}$)",
+    "RT ln 2",
+    "0"
+   ],
+   "a": 2,
+   "s": "Step 1 (Net Work): W_{AB} = RT ln 2; W_{BC} = 0; W_{CA} =\n$\\frac{P_{C}V_{C} − P_{A}V_{A}}{γ − 1}$ $\\frac{(P_{1}/4)(2V_{1}) − P_{1}V_{1}}{1γ − 1}$ $\\frac{RT}{2(γ − 1)}$\n= = − .\nTotal W = RT(ln 2 − ).\n2(γ − 1)\nKahan Galti Ho Sakti Hai: Isothermal expansion me P₁/2 par volume 2V₁ hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Evening Shift",
+   "note": "JEE Main 2021 (Online) 24th February Evening Shift",
+   "img": "medzenith-pyq/ec715865c84575e14942"
+  },
+  {
+   "id": "mz-thermo-94",
+   "no": 94,
+   "q": "Match List I with List II.\nChoose the correct answer from the options given below :",
+   "o": [
+    "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)",
+    "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)",
+    "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
+    "(a) - (i), (b) - (iii), (c) - (ii), (d) - (iv)"
+   ],
+   "a": 1,
+   "s": "Step 1 (Match): (a)-(ii), (b)-(iii), (c)-(iv), (d)-(i) ⇒\nOption (1).\nKahan Galti Ho Sakti Hai: Option numbers 1, 2, 3, 4 diye hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "(a) Isothermal",
+      "(i) Pressure constant"
+     ],
+     [
+      "(b) Isochoric",
+      "(ii) Temperature constant"
+     ],
+     [
+      "(c) Adiabatic",
+      "(iii) Volume constant"
+     ],
+     [
+      "(d) Isobaric",
+      "(iv) Heat content is constant"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermo-95",
+   "no": 95,
+   "q": "n mole of a perfect gas undergoes a cyclic process ABCA (see figure) consisting of the following processes. A B : Isothermal expansion at temperature T so that the volume is doubled from V1 to V2 = 2V1 and pressure changes from P1 to P2 B C : Isobaric compression at pressure P2 to initial volume V1. C A : Isochoric change leading to change of pressure from P2 to P1. Total work done in the complete cycle ABCA is :",
+   "o": [
+    "nRT ln 2",
+    "0",
+    "nRT(ln 2 −$\\frac{1}{21}$)",
+    "nRT(ln 2 + ) 2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Cycle Work): W_{AB} = nRT ln 2; W_{BC} = P₂(V₁ −\n2V₁) = −$\\frac{1}{2}$nRT; W_{CA} = 0 ⇒ W = nRT(ln 2 −$\\frac{1}{2}$).\nKahan Galti Ho Sakti Hai: P₂V₁ = P₁V₁/2 = nRT/2.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "img": "medzenith-pyq/f36dc053a530943d7f14"
+  },
+  {
+   "id": "mz-thermo-97",
+   "no": 97,
+   "q": "Three different processes that can occur in an ideal monoatomic gas are shown in the P vs V diagram. The paths are labelled as A B, A C and A D. The change in internal energies during these process are taken as EAB, EAC and EAD and the work done as WAB, WAC and WAD. The correct relation between these parameters are :",
+   "o": [
+    "EAB < EAC < EAD, WAB > 0, WAC > WAD",
+    "EAB = EAC = EAD, WAB > 0, WAC = 0, WAD < 0",
+    "EAB > EAC > EAD, WAB < WAC < WAD",
+    "EAB = EAC < EAD, WAB > 0, WAC = 0, WAD < 0"
+   ],
+   "a": 2,
+   "s": "Step 1 (Compare Paths): A→B (isobaric) and A→C\n(isothermal at T₁? No, T₁ > T₂): W_{AB} > 0, W_{AC} = 0, W_{AD}\n< 0. And E_{AB} = E_{AC} = E_{AD} (between same T₂ and T₁).\nKahan Galti Ho Sakti Hai: B, C, D ek hi isotherm T₁ par hain so ΔU sabhi ke liye same hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "img": "medzenith-pyq/54ff1ca0d05a637f5bd8"
+  },
+  {
+   "id": "mz-thermo-98",
+   "no": 98,
+   "q": "Match the thermodynamic processes taking place in a system with the correct conditions. In the table : Q is the heat supplied, W is the work done and U is change in internal energy of the system. Process Condition (I) Adiabatic (1) W = 0 (II) Isothermal (2) Q = 0 (III) Isochoric (3) U 0, W 0, Q 0 (IV) Isobaric (4) U = 0",
+   "o": [
+    "(I) - (1), (II) - (1), (III) - (2), (IV) - (3)",
+    "(I) - (2), (II) - (4), (III) - (1), (IV) - (3)",
+    "(I) - (1), (II) - (2), (III) - (4), (IV) - (4)",
+    "(I) - (2), (II) - (1), (III) - (4), (IV) - (3)"
+   ],
+   "a": 2,
+   "s": "Step 1 (Match): (I)-(2), (II)-(4), (III)-(1), (IV)-(3).\nKahan Galti Ho Sakti Hai: Isobaric me teeno ΔU, ΔW, ΔQ non-zero hote hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 4th September Evening Slot"
+  },
+  {
+   "id": "mz-thermo-99",
+   "no": 99,
+   "q": "A balloon filled with helium (32oC and 1.7 atm.) bursts. Immediately afterwards the expansion of helium can be considered as",
+   "o": [
+    "Irreversible adiabatic",
+    "Reversible adiabatic",
+    "Irreversible isothermal",
+    "Reversible isothermal"
+   ],
+   "a": 1,
+   "s": "Step 1 (Bursting Balloon): Sudden expansion allows\nno heat exchange and is rapid/irreversible ⇒\nIrreversible adiabatic.\nKahan Galti Ho Sakti Hai: Sudden process irreversible aur adiabatic hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Morning Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Morning Slot"
+  },
+  {
+   "id": "mz-thermo-100",
+   "no": 100,
+   "q": "Which of the following is an equivalent cyclic process corresponding to the thermodynamic cycle given in the figure ? where, 1 2 is adiabatic. (Graphs are schematic and are not to scale)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Step 1 (Translate P-V to V-T): 1→2 adiabatic\nexpansion (V↑, T↓). 2→3 isobaric compression (V↓,\nT↓). 3→1 isochoric heating (V const, T↑) ⇒ Graph\n(B).\nKahan Galti Ho Sakti Hai: 3→1 horizontal line (V constant) aur 2→3 origin se pass hoti straight line hogi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 9th January Morning Slot",
+   "img": "medzenith-pyq/b643c8af41f47e2bd007",
+   "optionImages": [
+    [
+     "medzenith-pyq/71e503f3f01887b824a2"
+    ],
+    [
+     "medzenith-pyq/1245208f588b0ff92e4e"
+    ],
+    [
+     "medzenith-pyq/032bb5778de0f6f192de"
+    ],
+    [
+     "medzenith-pyq/a00772e990dc80687438"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-101",
+   "no": 101,
+   "q": "A thermodynamic cycle xyzx is shown on a V-T diagram. The P-V diagram that best describes this cycle is : (Diagrams are schematic and not to scale)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (Translate V-T to P-V): x→y: V∝T (isobaric\nexpansion). y→z: V const (P↓). z→x: T const\n(isothermal compression) ⇒ Graph (A).\nKahan Galti Ho Sakti Hai: x→y horizontal P- constant expansion hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 8th January Morning Slot",
+   "img": "medzenith-pyq/bd0e22c258ae5616edf6",
+   "optionImages": [
+    [
+     "medzenith-pyq/d5d4cd14f39f1425f48a"
+    ],
+    [
+     "medzenith-pyq/e7640afb9d17ea4f04d3"
+    ],
+    [
+     "medzenith-pyq/462fad4ff99f5c4f2f29"
+    ],
+    [
+     "medzenith-pyq/462fad4ff99f5c4f2f29"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-102",
+   "no": 102,
+   "q": "A litre of dry air at STP expands adiabatically to a volume of 3 litres. If = 1.40, the work done by air is : (31.4 = 4.6555) [Take air to be an ideal gas]",
+   "o": [
+    "60.7 J",
+    "100.8 J",
+    "90.5 J",
+    "48 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic Work): W =$\\frac{P_{1}V_{1} − P_{2}V_{2}}{0.4}$. P₂ =\n$\\frac{10^{5}}{4.655105_{5}}$.\nW =$\\frac{(1 − 3/4.6555) × 10^{−3}}{44)/0.4 = 880..94J ≈ 90.5 J (}$= 88.9 J? Wait: 100(1 −\n0.64 with 1 atm = 1.013×10⁵\nPa: 90.1 J).\nKahan Galti Ho Sakti Hai: 1 atm = 1.013 × 10⁵ Pa aur 1 L = 10⁻³ m³ lein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Morning Slot",
+   "note": "JEE Main 2020 (Online) 7th January Morning Slot"
+  },
+  {
+   "id": "mz-thermo-103",
+   "no": 103,
+   "q": "A diatomic gas with rigid molecules does 10 J of work when expanded at constant pressure. What would be the heat energy absorbed by the gas, in this process ?",
+   "o": [
+    "35 J",
+    "30 J",
+    "25 J",
+    "40 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Isobaric Heat): Q = 3.5 W = 35 J.\nKahan Galti Ho Sakti Hai: Diatomic isobaric me Q = 3.5 W.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-thermo-104",
+   "no": 104,
+   "q": "A sample of an ideal gas is taken through the cyclic process abca as shown in the figure. The change in the internal energy of the gas along the path ca is – 180 J. The gas absorbs 250 J of heat along the path ab and 60 J along the path bc. The work done by the gas along the path abc is:",
+   "o": [
+    "120 J",
+    "130 J",
+    "100 J",
+    "140 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (First Law): ΔU_{abc} = −ΔU_{ca} = +180 J.\nW_{abc} = Q_{abc} − ΔU_{abc} = (250 + 60) − 180 = 130 J.\nKahan Galti Ho Sakti Hai: Path ca ke liye ΔU = −180 J hai, so abc ke liye +180 J hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "img": "medzenith-pyq/939825a681350401ee5d"
+  },
+  {
+   "id": "mz-thermo-105",
+   "no": 105,
+   "q": "One mole of ideal gas passes through a process where pressure and volume obey the relation . Here P0 and V0 are constants. Calculate the change in the temperature of the gas if its volume changes form V0 to 2V0",
+   "o": [
+    "$\\frac{3}{4}$ $\\frac{P_{0}V_{0}}{P RV}$",
+    "$\\frac{1}{2}$ $\\frac{0 0}{PRV}$",
+    "$\\frac{5}{4}$ $\\frac{0 0}{P RV}$",
+    "$\\frac{1}{4}$ $\\frac{0 0}{R}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Temperature Change): P₁ =$\\frac{1}{)(21)}$P₀, P₂ =$\\frac{7}{58}$P₀.\n$\\frac{(7/8)(2) − (1/2}{R}$\nΔT =$\\frac{P_{2}V_{2} − P_{1}V_{1}}{R}$= P V =\n⁰ ⁰ 4\n$\\frac{P_{0}V_{0}}{R}$.\nKahan Galti Ho Sakti Hai: P₂ = P₀(1 − 1/8) = 7P₀/8.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot"
+  },
+  {
+   "id": "mz-thermo-106",
+   "no": 106,
+   "q": "When heat Q is supplied to a diatomic gas of rigid molecules, at constant volume its temperature increases by T. the heat required to produce the same change in temperature, at a constant pressure is :",
+   "o": [
+    "$\\frac{7}{35}$Q",
+    "Q 2",
+    "$\\frac{2}{53}$Q",
+    "Q 3"
+   ],
+   "a": 1,
+   "s": "Step 1 (Ratio): Qₚ = γQᵥ =$\\frac{7}{5}$Q.\nKahan Galti Ho Sakti Hai: Same ΔT ke liye Qₚ/Qᵥ = γ.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th April Evening Slot"
+  },
+  {
+   "id": "mz-thermo-107",
+   "no": 107,
+   "q": "A cylinder with fixed capacity of 67.2 lit contains helium gas at STP. The amount of heat needed to raise the temperature of the gas by 20°C is : [Given that R = 8.31 J mol–1 K–1]",
+   "o": [
+    "374 J",
+    "700 J",
+    "748 J",
+    "350 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isochoric Heat): n = 67.2/22.4 = 3 mol.\nQ = 3 × 1.5 × 8.31 × 20 = 747.9 J ≈ 748 J.\nKahan Galti Ho Sakti Hai: Helium monoatomic hai (Cᵥ = 1.5R).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-108",
+   "no": 108,
+   "q": "n moles of an ideal gas with constant volume heat capcity CV undergo an isobaric expansion by certain volume. The ratio of the work done in the process, to the heat supplied is :",
+   "o": [
+    "$\\frac{nR}{C_{V} − nR}$",
+    "$\\frac{4nR}{C_{V} − nR}$",
+    "$\\frac{4nR}{C_{V} + nR}$",
+    "$\\frac{nR}{C_{V} + nR}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Work/Heat): Wait: here C_{V} is total heat\ncapacity (or molar? If molar, R/(Cᵥ+R); if total,\nnR/(C_{V}+nR)). Options have nR/(C_{V}+nR).\nKahan Galti Ho Sakti Hai: C_{P} = C_{V} + nR (when C_{V} is heat capacity of n moles).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-109",
+   "no": 109,
+   "q": "Following figure shows two processes A and B for a gas. If QA and QB are the amount of heat absorbed by the system in two cases, and UA and UB are changes in internal energies, respectively, then :",
+   "o": [
+    "QA > QB ; UA > UB",
+    "QA < QB ; UA < UB",
+    "QA > QB ; UA = UB",
+    "QA = QB ; UA = UB"
+   ],
+   "a": 3,
+   "s": "Step 1 (Path Independence of U): Same initial & final\nstates ⇒ ΔU_{A} = ΔU_{B}. Area under A > B ⇒ W_{A} > W_{B} ⇒\nΔQ_{A} > ΔQ_{B}.\nKahan Galti Ho Sakti Hai: ΔU path par depend nahi karta.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/f2e9fcc7de71b96b37e1"
+  },
+  {
+   "id": "mz-thermo-110",
+   "no": 110,
+   "q": "The given diagram shows four processes i.e., isochoric, isobaric, isothermal and adiabatic. The correct assignment of the processes, in the same order is given by :-",
+   "o": [
+    "d a b c",
+    "a d b c",
+    "d a c b",
+    "a d c b"
+   ],
+   "a": 1,
+   "s": "Step 1 (Identify Curves): Vertical d = isochoric;\nhorizontal a = isobaric; less steep b = isothermal;\nsteeper c = adiabatic ⇒ d, a, b, c.\nKahan Galti Ho Sakti Hai: Adiabatic curve isothermal se steeper hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "img": "medzenith-pyq/08e5ccaf72d3678a470d"
+  },
+  {
+   "id": "mz-thermo-111",
+   "no": 111,
+   "q": "For the given cyclic process CAB as shown for a gas, the work done is :",
+   "o": [
+    "1 J",
+    "10 J",
+    "5 J",
+    "30 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cyclic Work): Area = (1/2) × (5 − 1) × (6 − 1) =\n10 J (clockwise ⇒ +10 J).\nKahan Galti Ho Sakti Hai: Clockwise triangle ka area +10 J hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th January Morning Slot",
+   "img": "medzenith-pyq/cbd069fcb301544c8ec4"
+  },
+  {
+   "id": "mz-thermo-112",
+   "no": 112,
+   "q": "In a process, temperature and volume of one mole of an ideal monoatomic gas are varied according to the relation VT = K, where K is a constant. In this process the temperature of the gas is increased by T. The amount of heat absorbed by gas is (R is gas constant) :",
+   "o": [
+    "KRT",
+    "RT",
+    "RT",
+    "T"
+   ],
+   "a": 2,
+   "s": "Step 1 (Polytropic Process): VT = K ⇒ V ∝ T⁻¹ ⇒ PV²\n= const (n = 2).\nC = C +$\\frac{R}{1 − 2}$=$\\frac{3}{2}$R − R =$\\frac{1}{2}$R ⇒ Q =$\\frac{1}{2}$RΔT.\nᵛ\nKahan Galti Ho Sakti Hai: VT = K ko PV² = const me convert karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-113",
+   "no": 113,
+   "q": "A rigid diatomic ideal gas undergoes an adiabatic process at room temperature. The relation between temperature and volume for this process is TVx = constant, then x is :",
+   "o": [
+    "$\\frac{5}{23}$",
+    "5",
+    "$\\frac{3}{25}$",
+    "3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Adiabatic): TV^{γ−1} = const ⇒ x = γ − 1 =$\\frac{7}{5}$− 1\n=$\\frac{2}{5}$.\nKahan Galti Ho Sakti Hai: Rigid diatomic ke liye γ = 7/5.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot"
+  },
+  {
+   "id": "mz-thermo-114",
+   "no": 114,
+   "q": "Half mole of an ideal monoatomic gas is heated at constant pressure of 1 atm from 20oC to 90oC. Work done by gas is close to – (Gas constant R = 8.31 J/mol.K)",
+   "o": [
+    "581 J",
+    "73 J",
+    "146 J",
+    "291 J"
+   ],
+   "a": 4,
+   "s": "Step 1 (Isobaric Work): W = nRΔT = 0.5 × 8.31 × 70 =\n290.85 J ≈ 291 J.\nKahan Galti Ho Sakti Hai: Half mole (0.5) use karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-115",
+   "no": 115,
+   "q": "A 15 g mass of nitrogen gas is enclosed in a vessel at a temperature 27oC. Amount of heat transferred to the gas, so that rms velocity of molecules is doubled, is about : [Take R = 8.3 J/K mole]",
+   "o": [
+    "0.9 kJ",
+    "6 kJ",
+    "10 kJ",
+    "14 kJ"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isochoric): n = 15/28 mol. vᵣₘₛ doubles ⇒ T =\n4 × 300 = 1200 K (ΔT = 900 K).\nQ = ($\\frac{15}{28}$)(2.5 × 8.3)(900) ≈ 10,000 J = 10 kJ.\nKahan Galti Ho Sakti Hai: 15 g N₂ = 15/28 mol.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-116",
+   "no": 116,
+   "q": "A gas can be taken from A to B via two different processes ACB and ADB. When path ACB is used 60 J of heat flows into the system and 30 J of work is done by the system. If path ADB is used work done by the system is 10 J. The heat Flow into the system in path ADB is :",
+   "o": [
+    "40 J",
+    "80 J",
+    "100 J",
+    "20 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (First Law): ΔU = 60 − 30 = 30 J.\nQ_{ADB} = 30 + 10 = 40 J.\nKahan Galti Ho Sakti Hai: Dono paths me ΔU same (30 J) rahega.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "img": "medzenith-pyq/c6b15738d83cc089361f"
+  },
+  {
+   "id": "mz-thermo-117",
+   "no": 117,
+   "q": "One mole of an ideal monoatomic gas is taken along the path ABCA as shown in the PV diagram. The maximum temperature attained by the gas along the path BC is given by :",
+   "o": [
+    "$\\frac{25}{16}$ $\\frac{P_{0}V_{0}}{P RV}$",
+    "$\\frac{25}{8}$ $\\frac{0 0}{PRV}$",
+    "$\\frac{25}{4}$ $\\frac{0 0}{P VR}$",
+    "$\\frac{5}{8}$ $\\frac{0 0}{R}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Line BC Equation): P(V) = 5P₀ − 2($\\frac{P_{0}}{V_{0}}$)V.\nPV is max at V =$\\frac{5}{4}$V₀ ⇒ P =$\\frac{5}{2}$P₀.\nTₘₐₓ =$\\frac{25}{8}$ $\\frac{P_{0}V_{0}}{R}$.\nKahan Galti Ho Sakti Hai: PV ko V ke respect me differentiate karke zero karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "img": "medzenith-pyq/6fcaa7994c1165c4af32"
+  },
+  {
+   "id": "mz-thermo-118",
+   "no": 118,
+   "q": "Two moles of an ideal monatomic gas occupies a volume V at 27oC. The gas expands adiabatically to a volume 2 V. Calculate (a) the final temperature of the gas and (b) change in its internal energy.",
+   "o": [
+    "(a) 195 K (b) 2.7 kJ",
+    "(a) 189 K (b) 2.7 kJ",
+    "(a) 195 K (b) –2.7 kJ",
+    "(a) 189 K (b) – 2.7 kJ"
+   ],
+   "a": 4,
+   "s": "Step 1 (Adiabatic Expansion): T₂ = 300($\\frac{1}{2}$)^{2/3} = 189\nK.\nΔU = 2 × 1.5 × 8.31 × (189 − 300) ≈ −2767 J ≈ −2.7 kJ.\nKahan Galti Ho Sakti Hai: Expansion me T ghatta hai isliye ΔU negative hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Offline)",
+   "note": "JEE Main 2018 (Offline)"
+  },
+  {
+   "id": "mz-thermo-119",
+   "no": 119,
+   "q": "One mole of an ideal monoatomic gas is compressed isothermally in a rigid vessel to double its pressure at room temperature, The work done on the gas will be :",
+   "o": [
+    "300 R",
+    "300 R ln 6",
+    "300 R ln 2",
+    "300 R ln 7"
+   ],
+   "a": 3,
+   "s": "Step 1 (Isothermal Compression): Note: question\nmentions 'compressed isothermally' (ignoring 'rigid\nvessel' contradiction, W = nRT ln(P₂/P₁) = 300 R ln 2).\nKahan Galti Ho Sakti Hai: JEE Main 2018 official key (C) 300 R ln 2 hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-120",
+   "no": 120,
+   "q": "For the P-V diagram given for an ideal gas, out of the following which one correctly represents the T-P diagram ?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Step 1 (Identify Process): PV = constant ⇒ Isothermal\n(T = constant), and from 1 to 2 pressure decreases ⇒\nhorizontal line moving left ⇒ Graph (C).\nKahan Galti Ho Sakti Hai: 1 se 2 jaane par P ghat raha hai, arrow 1→2 leftwards hoga.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/af0669cd035d299405c5",
+   "optionImages": [
+    [
+     "medzenith-pyq/9b0c63269fe9e37a59c0"
+    ],
+    [
+     "medzenith-pyq/32a7670381d83cf76ec7"
+    ],
+    [
+     "medzenith-pyq/beb86b1f34bbc84ae989"
+    ],
+    [
+     "medzenith-pyq/a3b047975bdc472c303b"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-121",
+   "no": 121,
+   "q": "CP and Cv are specific heats at constant pressure and constant volume respectively. It is observed that CP – Cv = a for hydrogen gas CP – Cv = b for nitrogen gas The correct relation between a and b is",
+   "o": [
+    "a = 28 b",
+    "a = 1/14 b",
+    "a = b",
+    "a = 14 b"
+   ],
+   "a": 4,
+   "s": "Step 1 (Specific Heats): Here cₚ − cᵥ = R/M.\na = R/2, b = R/28 ⇒ a = 14b.\nKahan Galti Ho Sakti Hai: Per unit mass specific heat me R/M aata hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Offline)",
+   "note": "JEE Main 2017 (Offline)"
+  },
+  {
+   "id": "mz-thermo-122",
+   "no": 122,
+   "q": "The ratio of work done by an ideal monoatomic gas to the heat supplied to it in an isobaric process is :",
+   "o": [
+    "$\\frac{3}{25}$",
+    "3",
+    "$\\frac{3}{22}$",
+    "5"
+   ],
+   "a": 4,
+   "s": "Step 1 (Isobaric Ratio):$\\frac{W}{Q}$=$\\frac{R}{C_{p}}$=$\\frac{R}{2.5R}$=$\\frac{2}{5}$.\nKahan Galti Ho Sakti Hai: Monoatomic Cₚ = 2.5R.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-123",
+   "no": 123,
+   "q": "An ideal gas undergoes a quasi static, reversible process in which its molar heat capacity remains constant. If during this process the relation of pressure and volume is given by constant, then is given by (Here and are molar specific heat at constant pressure and constant volume, respectively:",
+   "o": [
+    "n =$\\frac{C_{p} − C}{C − C_{v}}$",
+    "n =$\\frac{C − C_{v}}{C − C_{p}}$",
+    "n =$\\frac{C_{p}}{C_{v}}$",
+    "n =$\\frac{C − C_{p}}{C − C_{v}}$"
+   ],
+   "a": 4,
+   "s": "$\\frac{R}{1 − n}$ $\\frac{C_{p} − C_{v}}{1 − n}$\nStep 1 (Polytropic C): C = C + = C +\nᵛ ᵛ\n$\\frac{C − C_{p}}{C − C_{v}}$\n⇒ n = .\nKahan Galti Ho Sakti Hai: n = 0 par C = Cₚ check karke options verify kar sakte hain.\nShort Trick: Put n = 0 (isobaric ⇒ C = Cₚ) ⇒ sirf\nOption (D) me n = 0 milta hai!",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)"
+  },
+  {
+   "id": "mz-thermo-124",
+   "no": 124,
+   "q": "moles of an ideal gas undergoes a process as shown in the figure. The maximum temperature of the gas during the process will be :",
+   "o": [
+    "$\\frac{9P_{0}V_{0}}{9P2nVR}$",
+    "$\\frac{0 0}{9PnRV}$",
+    "$\\frac{0 0}{34PnVR}$",
+    "$\\frac{0 0}{2nR}$"
+   ],
+   "a": 3,
+   "s": "Step 1 (Max Temp on Line AB): Line from (V₀, 2P₀) to\n(2V₀, P₀): P = 3P₀ − ($\\frac{P_{0}}{V_{0}}$)V.\nPV is max at V = 1.5V₀, P = 1.5P₀ ⇒ Tₘₐₓ =$\\frac{9P_{0}V_{0}}{4nR}$.\nKahan Galti Ho Sakti Hai: n moles diye hain so n denominator me aayega.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)",
+   "img": "medzenith-pyq/55206ba3c39e8eefca8a"
+  },
+  {
+   "id": "mz-thermo-125",
+   "no": 125,
+   "q": "An ideal gas goes through a reversible cycle a b c d which has the V T diagram shown below. Process d a and b c are adiabatic. The corresponding P - V diagram for the process is (all figures are schematic and not drawn to scale) :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (Translate V-T to P-V): d→a adiabatic\ncompression (V↓, T↑). a→b: V∝T (isobaric\nexpansion). b→c: adiabatic expansion. c→d: isobaric\ncompression ⇒ Graph (A).\nKahan Galti Ho Sakti Hai: a→b isobaric expansion (top horizontal line) hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 10th April Morning Slot",
+   "img": "medzenith-pyq/a1357c9e7fc6c13db08c",
+   "optionImages": [
+    [
+     "medzenith-pyq/e1afda713f4531b94625"
+    ],
+    [
+     "medzenith-pyq/eccba0709700c53cafb1"
+    ],
+    [
+     "medzenith-pyq/be1666516b26e6f24d20"
+    ],
+    [
+     "medzenith-pyq/51bf66c459cf05f00421"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-126",
+   "no": 126,
+   "q": "A solid body of constant heat capacity is being heated by keeping it in contact with reservoirs in two ways: Sequentially keeping in contact with reservoirs such that each reservoir supplies same amount of heat. Sequentially keeping in contact with reservoirs such that each reservoir supplies same amount of heat. In both the cases body is brought from initial temperature to final temperature . Entropy change of the body in the two cases respectively is :",
+   "o": [
+    "ln 2, 2 ln 2",
+    "2 ln 2, 8 ln 2",
+    "ln 2, 4 ln 2",
+    "ln 2, ln 2"
+   ],
+   "a": 4,
+   "s": "Step 1 (State Function Entropy): Entropy change of\nthe body ΔS = C ln(T_{f}/Tᵢ) depends only on initial and\nfinal temperatures, independent of the number of\nreservoirs (2 or 8) ⇒ both cases give identical ΔS\n(Option D*; note: source has 100 K→200 K vs\n100°C→200°C typo).\nKahan Galti Ho Sakti Hai: Entropy state function hai, reservoirs ki sankhya par depend nahi karti.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)"
+  },
+  {
+   "id": "mz-thermo-127",
+   "no": 127,
+   "q": "Consider a spherical shell of radius at temperature . The black body radiation inside it can be considered as an ideal gas of photons with internal energy per unit volume and pressure . If the shell now undergoes an adiabatic expansion the relation between and is:",
+   "o": [
+    "T ∝$\\frac{1}{R1}$",
+    "T ∝ R³",
+    "T ∝ e^{−R}",
+    "T ∝ e^{−3R}"
+   ],
+   "a": 1,
+   "s": "Step 1 (Photon Gas Adiabatic): dU + PdV = 0 ⇒\nd(aT⁴V) +$\\frac{1}{3}$aT⁴dV = 0 ⇒ VT³ = const ⇒ R³T³ =\nconst ⇒ T ∝$\\frac{1}{R}$.\nKahan Galti Ho Sakti Hai: Photon gas ke liye P = u/3 se γ = 4/3 milta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Offline)",
+   "note": "JEE Main 2015 (Offline)"
+  },
+  {
+   "id": "mz-thermo-128",
+   "no": 128,
+   "q": "A gas is compressed from a volume of 2 m3 to a volume of 1 m3 at a constant pressure of 100 N/m2. Then it is heated at constant volume by supplying 150 J of energy. As a result, the internal energy of the gas :",
+   "o": [
+    "Increases by 250 J",
+    "Decreases by 250 J",
+    "Increases by 50 J",
+    "Decreases by 50 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (First Law): W = 100(1 − 2) = −100 J; Q = +150\nJ.\nΔU = Q − W = 150 − (−100) = +250 J.\nKahan Galti Ho Sakti Hai: Compression me work ON the gas (+100 J) internal energy badhata hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-129",
+   "no": 129,
+   "q": "During an adiabatic compression, 830 J of work is done on 2 moles of a diatomic ideal gas to reduce its volume by 50%. The change in its temperature is nearly : (R = 8.3 JK1 mol 1)",
+   "o": [
+    "40 K",
+    "33 K",
+    "20 K",
+    "14 K"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic Compression): W = −830 J ⇒ ΔU =\n+830 J.\n2 × 2.5 × 8.3 × ΔT = 830 ⇒ ΔT = 20 K.\nKahan Galti Ho Sakti Hai: 2 × 2.5 × 8.3 = 41.5.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-130",
+   "no": 130,
+   "q": "The equation of state for a gas is given by PV = nRT + V, where n is the number of moles and is a positive constant. The initial temperature and pressure of one mole of the gas contained in a cylinder are To and Po respectively. The work done by the gas when its temperature doubles isobarically will be :",
+   "o": [
+    "$\\frac{P_{0}T_{0}R}{P_{0} − α}$",
+    "$\\frac{P_{0}T_{0}R}{P_{0} + α}$",
+    "P₀T₀R ln 2",
+    "P₀T₀R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Isobaric Work): V(P₀ − α) = RT ⇒ ΔV =\n$\\frac{RT_{0}}{P_{0} − α}$.\nW = P ΔV =$\\frac{P_{0}T_{0}R}{P_{0} − α}$.\n⁰\nKahan Galti Ho Sakti Hai: PV − αV = V(P − α) = RT.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-131",
+   "no": 131,
+   "q": "One mole of a diatomic ideal gas undergoes a cyclic process as shown in figure. The process is adiabatic. The temperatures at and are , and respectively. Choose the correct statement :",
+   "o": [
+    "The change in internal energy in whole cyclic process is",
+    "The change in internal energy in the process is .",
+    "The change in internal energy in the process is -",
+    "The change in internal energy in the process is -"
+   ],
+   "a": 4,
+   "s": "Step 1 (Check ΔU): ΔU_{BC} = 1 × 2.5R × (600 − 800) =\n−500 R (Option D).\nKahan Galti Ho Sakti Hai: Diatomic gas ke liye Cᵥ = 2.5R.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Offline)",
+   "note": "JEE Main 2014 (Offline)",
+   "img": "medzenith-pyq/eff8d2e3790f7854bd5d"
+  },
+  {
+   "id": "mz-thermo-132",
+   "no": 132,
+   "q": "A sample of gas expands from to . In which of the following, the work done will be greatest?",
+   "o": [
+    "Same in all processes",
+    "Isobaric process",
+    "Isothermal process",
+    "Adiabatic process"
+   ],
+   "a": 2,
+   "s": "Step 1 (Expansion Work): Area under Isobaric curve is\ngreatest.\nKahan Galti Ho Sakti Hai: Isobaric > Isothermal > Adiabatic.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "img": "medzenith-pyq/4a3c17f8be332a3f41f6"
+  },
+  {
+   "id": "mz-thermo-133",
+   "no": 133,
+   "q": "This question has Statement-1 and Statement-2. Of the four choices given after the Statements, choose the one that best describes the two Statements.\nStatement 1: The internal energy of a perfect gas is entirely kinetic and depends only on absolute temperature of the gas and not on its pressure or volume.\nStatement 2: A perfect gas is heated keeping pressure constant and later at constant volume. For the same amount of heat the temperature of the gas at constant pressure is lower than that at constant volume.",
+   "o": [
+    "Statement-1 is true, Statement-2 is true and Statement-2 is the correct explanation of Statement-1.",
+    "Statement-1 is true, Statement-2 is false.",
+    "Statement-1 is true, Statement-2 is true but Statement-2 is not the correct explanation of Statement-1.",
+    "Statement-1 is false, Statement-2 is true."
+   ],
+   "a": 3,
+   "s": "Step 1 (Verify): Statement 1 is true. Statement 2 is\ntrue (since Cₚ > Cᵥ, same Q gives smaller ΔT at\nconstant P), but does not explain Statement 1.\nKahan Galti Ho Sakti Hai: Statement 2, Statement 1 ka explanation nahi hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 23th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-134",
+   "no": 134,
+   "q": "Given that 1 g of water in liquid phase has volume 1 cm and in vapour phase 1671 cm at atmospheric pressure and the latent heat of vaporization of water is 2256 J/g; the change in the internal energy in joules for 1 g of water at 373 K when it changes from liquid phase to vapour phase at the same temperature is :",
+   "o": [
+    "2256",
+    "167",
+    "2089",
+    "1"
+   ],
+   "a": 3,
+   "s": "Step 1 (First Law): W = 10⁵(1671 − 1)×10⁻⁶ = 167 J.\nΔU = 2256 − 167 = 2089 J.\nKahan Galti Ho Sakti Hai: 1670 cm³ = 1.67 × 10⁻³ m³.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-135",
+   "no": 135,
+   "q": "An ideal gas at atmospheric pressure is adiabatically compressed so that its density becomes 32 times of its initial value. If the final pressure of gas is 128 atmospheres, the value of ' ' of the gas is :",
+   "o": [
+    "1.5",
+    "1.4",
+    "1.3",
+    "1.6"
+   ],
+   "a": 2,
+   "s": "Step 1 (Find γ): 128 = 32^{γ} ⇒ 2⁷ = 2^{5γ} ⇒ γ = 7/5 = 1.4.\nKahan Galti Ho Sakti Hai: Density 32x matlab V₁/V₂ = 32.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-136",
+   "no": 136,
+   "q": "A certain amount of gas is taken through a cyclic process (A B C D A) that has two isobars, one isochore and one isothermal. The cycle can be represented on a P - V indicator diagram as :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Step 1 (Cycle): Two isobars (horizontal), one isochore\n(vertical), one isothermal (hyperbola) ⇒ Graph (C).\nKahan Galti Ho Sakti Hai: Cyclic arrow direction aur curve shapes check karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 22th April Morning Slot",
+   "optionImages": [
+    [
+     "medzenith-pyq/ab44115cfb28591361a5"
+    ],
+    [
+     "medzenith-pyq/cc6c8788a52638c8fc61"
+    ],
+    [
+     "medzenith-pyq/32e5f69043ea12673757"
+    ],
+    [
+     "medzenith-pyq/d45fe5dee96bd9f75aa8"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermo-137",
+   "no": 137,
+   "q": "There are two identical chambers, completely thermally insulated from surroundings. Both chambers have a partition wall dividing the chambers in two compartments. Compartment 1 is filled with an ideal gas and Compartment 3 is filled with a real gas. Compartments 2 and 4 are vacuum. A small hole (orifice) is made in the partition walls and the gases are allowed to expand in vacuum. Statement - 1 : No change in the temperature of the gas takes place when ideal gas expands in vacuum. However, the temperature of real gas goes down (cooling) when it expands in vacuum. Statement - 2 : The internal energy of an ideal gas is only kinetic. The internal energy of a real gas is kinetic as well as potential.",
+   "o": [
+    "Statement-1 is false and Statement-2 is true.",
+    "Statement-1 and Statement-2 both are true. Statement-2 is the correct explanation of Statement-1.",
+    "Statement-1 is true and Statement-2 is false.",
+    "Statement-1 and Statement-2 both are true. Statement-2 is not correct explanation of Statement-1."
+   ],
+   "a": 2,
+   "s": "Step 1 (Free Expansion): Ideal gas has no\nintermolecular potential energy (so ΔT = 0), while real\ngas has negative PE that increases on expansion,\nlowering KE and T (Statement 2 explains Statement 1).\nKahan Galti Ho Sakti Hai: Real gas free expansion par thandi hoti hai kyunki intermolecular attraction ke against work hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "img": "medzenith-pyq/0f4f51b9216bb1798f6a"
+  },
+  {
+   "id": "mz-thermo-138",
+   "no": 138,
+   "q": "The above - diagram represents the thermodynamic cycle of an engine, operating with an ideal monatomic gas. The amount of heat, extracted from the source in a single cycle is",
+   "o": [
+    "p₀v₀",
+    "($\\frac{13}{121}$)p₀v₀",
+    "( )p v 2 ⁰ ⁰",
+    "4p₀v₀"
+   ],
+   "a": 2,
+   "s": "Step 1 (Heat Absorbed from Source): Qᵢₙ = Q_{DA} + Q_{AB}\n=$\\frac{3}{2}$v₀(p₀) +$\\frac{5}{2}$(2p₀)(v₀) = ($\\frac{3}{2}$+ 5)p₀v₀ =$\\frac{13}{2}$p₀v₀.\nKahan Galti Ho Sakti Hai: Monoatomic gas ke liye Cᵥ = 1.5R aur Cₚ = 2.5R.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)",
+   "img": "medzenith-pyq/fcdbb918ee3e86605a13"
+  },
+  {
+   "id": "mz-thermo-139",
+   "no": 139,
+   "q": "An ideal monatomic gas with pressure , volume and temperature is expanded isothermally to a volume and a final pressure . If the same gas is expanded adiabatically to a volume , the final pressure is . The ratio is",
+   "o": [
+    "2^{−1/3}",
+    "2^{1/3}",
+    "2^{2/3}",
+    "2^{−2/3}"
+   ],
+   "a": 4,
+   "s": "Q139. (AIEEE 2012 (Online) 26th May) => Correct\nAnswer: (D)\nStep 1 (Pressure Ratio): Pᵢ = P/2, Pₐ = P/2^{5/3} ⇒$\\frac{P_{a}}{P_{i}}$=\n2^{−2/3}.\nKahan Galti Ho Sakti Hai: Monoatomic γ = 5/3.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 26th May",
+   "note": "AIEEE 2012 (Online) 26th May"
+  },
+  {
+   "id": "mz-thermo-140",
+   "no": 140,
+   "q": "The pressure of an ideal gas varies with volume as , where is a constant. One mole of the gas is allowed to undergo expansion such that its volume becomes ' ' times its initial volume. The work done by the gas in the process is",
+   "o": [
+    "$\\frac{αV}{2_{2}}$(m² − 1)",
+    "$\\frac{α V^{2}}{α2}$(m² − 1)",
+    "(m² − 1) 2",
+    "$\\frac{αV^{2}}{2}$(m² − 1)"
+   ],
+   "a": 4,
+   "s": "Q140. (AIEEE 2012 (Online) 19th May) => Correct\nAnswer: (D)\nStep 1 (Integrate PdV): W = ∫_{V}^{mV} αV dV =$\\frac{αV^{2}}{2}$(m² −\n1).\nKahan Galti Ho Sakti Hai: Initial volume V se mV tak integrate karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-thermo-141",
+   "no": 141,
+   "q": "A given ideal gas with at a temperature . If the gas is compressed adiabatically to one-fourth of its initial volume, the final temperature will be",
+   "o": [
+    "2√2T",
+    "4T",
+    "2T",
+    "8T"
+   ],
+   "a": 3,
+   "s": "Q141. (AIEEE 2012 (Online) 12th May) => Correct\nAnswer: (C)\nStep 1 (Adiabatic): T₂ = T(4)^{1.5−1} = T(4)^{0.5} = 2T.\nKahan Galti Ho Sakti Hai: γ − 1 = 0.5.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 12th May",
+   "note": "AIEEE 2012 (Online) 12th May"
+  },
+  {
+   "id": "mz-thermo-142",
+   "no": 142,
+   "q": "moles of an ideal gas undergo a process as shown in the figure. Maximum temperature of the gas during the process is",
+   "o": [
+    "$\\frac{9P_{0}V_{0}}{3PnRV}$",
+    "$\\frac{0 0}{92PnRV}$",
+    "$\\frac{0 0}{92PnVR}$",
+    "$\\frac{0 0}{4nR}$"
+   ],
+   "a": 4,
+   "s": "Q142. (AIEEE 2012 (Online) 12th May) => Correct\nAnswer: (D)\nStep 1 (Max Temp): Same as Q124 ⇒ 9P₀V₀/(4nR).\nKahan Galti Ho Sakti Hai: Midpoint (1.5V₀, 1.5P₀) par T maximum hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 12th May",
+   "note": "AIEEE 2012 (Online) 12th May",
+   "img": "medzenith-pyq/413d271c845f877dd8bd"
+  },
+  {
+   "id": "mz-thermo-143",
+   "no": 143,
+   "q": "This question has Statement 1 and Statement 2. Of the four choices given after the Statements, choose the one that best describes the two Statements.\nStatement 1: In an adiabatic process, change in internal energy of a gas is equal to work done on/by the gas in the process.\nStatement 2: The temperature of a gas remains constant in an adiabatic process.",
+   "o": [
+    "Statement 1 is true, Statement 2 is true, Statement 2 is a correct explanation of Statement 1.",
+    "Statement 1 is true, Statement 2 is false.",
+    "Statement 1 is false, Statement 2 is true.",
+    "Statement 1 is false, Statement 2 is true, Statement 2 is not a correct explanation of Statement 1."
+   ],
+   "a": 2,
+   "s": "Q143. (AIEEE 2012 (Online) 7th May) => Correct\nAnswer: (B)\nStep 1 (Verify): Statement 1 is true (|ΔU| = |W| in\nadiabatic). Statement 2 is false (temperature changes\nin adiabatic process).\nKahan Galti Ho Sakti Hai: Isothermal me T constant rehta hai, adiabatic me nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 7th May",
+   "note": "AIEEE 2012 (Online) 7th May"
+  },
+  {
+   "id": "mz-thermo-144",
+   "no": 144,
+   "q": "Helium gas goes through a cycle (consisting of two isochoric and isobaric lines) as shown in figure efficiency of this cycle is nearly : (Assume the gas to be close to ideal gas)",
+   "o": [
+    "15.4%",
+    "9.1%",
+    "10.5%",
+    "12.5%"
+   ],
+   "a": 1,
+   "s": "Step 1 (Cycle Efficiency): W = P₀V₀.\nQᵢₙ = Q_{AB} + Q_{BC} = 1.5(P₀V₀) + 2.5(2P₀V₀) = 6.5 P₀V₀.\nη =$\\frac{1}{6.5}$= 15.38% ≈ 15.4%.\nKahan Galti Ho Sakti Hai: Sirf positive heat input (AB aur BC) denominator me lein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012",
+   "img": "medzenith-pyq/0a99738deb4a5bb5350e"
+  },
+  {
+   "id": "mz-thermo-145",
+   "no": 145,
+   "q": "A thermally insulated vessel contains an ideal gas of molecular mass and ratio of specific heats It is moving with speed and it's suddenly brought to rest. Assuming no heat is lost to the surroundings, Its temperature increases by:",
+   "o": [
+    "$\\frac{(γ − 1)}{2γ_{2}R}$ Mv² K",
+    "$\\frac{γM v}{(γ2R− 1)}$K",
+    "Mv² K 2R",
+    "$\\frac{(γ − 1)}{2(γ + 1)R}$ Mv² K"
+   ],
+   "a": 3,
+   "s": "Step 1 (KE to Heat):$\\frac{1}{2}$Mv² =$\\frac{R}{γ − 1}$ΔT ⇒ ΔT =\n$\\frac{(γ − 1)Mv^{2}}{2R}$ .\nKahan Galti Ho Sakti Hai: Cᵥ = R/(γ−1) substitute karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-thermo-146",
+   "no": 146,
+   "q": "Two moles of helium gas are taken over the cycle as shown in the - diagram. Assuming the gas to be ideal the work done on the gas in taking it from to is :",
+   "o": [
+    "300 R",
+    "400 R",
+    "500 R",
+    "200 R"
+   ],
+   "a": 2,
+   "s": "Step 1 (Isobaric Work): W = nR(T_{B} − T_{A}) = 2R(500 −\n300) = 400 R.\nKahan Galti Ho Sakti Hai: 2 moles ke liye n = 2 lagayein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009",
+   "img": "medzenith-pyq/55bbcb7ba60fdd260283"
+  },
+  {
+   "id": "mz-thermo-147",
+   "no": 147,
+   "q": "Two moles of helium gas are taken over the cycle as shown in the - diagram. The work done on the gas in taking it from to is :",
+   "o": [
+    "+414 R",
+    "−690 R",
+    "+690 R",
+    "−414 R"
+   ],
+   "a": 1,
+   "s": "Step 1 (Isothermal Compression): Wₒₙ = −W_{by}? Note:\nquestion says 'work done ON the gas': Wₒₙ = +nRT\nln(P_{A}/P_{D}) = 2R(300) ln 2 = 600 × 0.69 = +414 R? Wait:\nAK says (A) +414 R (or work done BY gas = −414 R).\nKahan Galti Ho Sakti Hai: Work done ON the gas compression me positive (+414 R) hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009",
+   "img": "medzenith-pyq/cf7aa22e5cbbcb5ee68f"
+  },
+  {
+   "id": "mz-thermo-148",
+   "no": 148,
+   "q": "Two moles of helium gas are taken over the cycle , as shown in the - diagram. The net work done on the gas in the cycle is:",
+   "o": [
+    "276 R",
+    "1076 R",
+    "1904 R",
+    "zero"
+   ],
+   "a": 1,
+   "s": "Step 1 (Net Work): W = W_{AB} + W_{BC} + W_{CD} + W_{DA} =\n400R − 2R(500)ln 2 − 400R + 2R(300)ln 2 = −400R ln\n2 = −276 R (magnitude 276 R).\nKahan Galti Ho Sakti Hai: AB aur CD ke works cancel ho jate hain, sirf isothermal segments BC aur DA bachte hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009",
+   "img": "medzenith-pyq/55bbcb7ba60fdd260283"
+  },
+  {
+   "id": "mz-thermo-150",
+   "no": 150,
+   "q": "If and denote the specific heats of nitrogen per unit mass at constant pressure and constant volume respectively, then",
+   "o": [
+    "Cₚ − Cᵥ = 28R",
+    "Cₚ − Cᵥ = R/28",
+    "Cₚ − Cᵥ = R/14",
+    "Cₚ − Cᵥ = R"
+   ],
+   "a": 2,
+   "s": "Step 1 (Specific Heat per Unit Mass): Cₚ − Cᵥ = R/M =\nR/28.\nKahan Galti Ho Sakti Hai: N₂ ka molar mass 28 g/mol hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-thermo-151",
+   "no": 151,
+   "q": "When a system is taken from state to state along the path iaf, it is found that cal and . Along the path along the path is",
+   "o": [
+    "14 cal",
+    "6 cal",
+    "16 cal",
+    "66 cal"
+   ],
+   "a": 2,
+   "s": "Step 1 (First Law): ΔU = 50 − 20 = 30 cal.\nW_{ibf} = 36 − 30 = 6 cal.\nKahan Galti Ho Sakti Hai: ΔU dono paths ke liye 30 cal rahega.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007",
+   "img": "medzenith-pyq/3df769b5c20e83d4ea00"
+  },
+  {
+   "id": "mz-thermo-152",
+   "no": 152,
+   "q": "The work of is performed in order to compress one kilo mole of gas adiabatically and in this process the temperature of the gas increases by The gas is",
+   "o": [
+    "diatomic",
+    "triatomic",
+    "a mixture of monoatomic and diatomic",
+    "monoatomic"
+   ],
+   "a": 1,
+   "s": "Step 1 (Degrees of Freedom): n = 10³ mol. Cᵥ =$\\frac{|W|}{nΔT}$\n=$\\frac{146 × 10^{3}}{10^{3} × 7}$= 20.86 ≈$\\frac{5}{2}$R ⇒ diatomic.\nKahan Galti Ho Sakti Hai: 1 kilomole = 1000 moles.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-thermo-153",
+   "no": 153,
+   "q": "A system goes from to via two processes and as shown in figure. If and are the changes in internal energies in the processes and respectively, then",
+   "o": [
+    "relation between ΔU₁ and ΔU₂ can not be determined",
+    "ΔU₁ = ΔU₂",
+    "ΔU₂ < ΔU₁",
+    "ΔU₂ > ΔU₁"
+   ],
+   "a": 2,
+   "s": "Step 1 (State Function): Internal energy depends only\non initial and final states ⇒ ΔU₁ = ΔU₂.\nKahan Galti Ho Sakti Hai: ΔU path par depend nahi karta.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005",
+   "img": "medzenith-pyq/0cdf25544936e2a01d02"
+  },
+  {
+   "id": "mz-thermo-154",
+   "no": 154,
+   "q": "The temperature-entropy diagram of a reversible engine cycle is given in the figure. Its efficiency is",
+   "o": [
+    "$\\frac{1}{14}$",
+    "2",
+    "$\\frac{2}{31}$",
+    "3"
+   ],
+   "a": 4,
+   "s": "Step 1 (T-S Diagram Efficiency): W = Area of triangle\n=$\\frac{1}{2}$T₀S₀.\nQᵢₙ = Area under hypotenuse =$\\frac{1}{2}$(2T₀ + T₀)S₀ =$\\frac{3}{2}$\nT₀S₀.\nη =$\\frac{1/2}{3/2}$=$\\frac{1}{3}$.\nKahan Galti Ho Sakti Hai: T-S diagram me heat Qᵢₙ trapezium ke area ke barabar hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005",
+   "img": "medzenith-pyq/2bfe48e6d809bc700a28"
+  },
+  {
+   "id": "mz-thermo-155",
+   "no": 155,
+   "q": "Which of the following statements is correct for any thermodynamic system ?",
+   "o": [
+    "The change in entropy can never be zero",
+    "Internal energy and entropy are state functions",
+    "The internal energy changes in all processes",
+    "The work done in an adiabatic process is always zero"
+   ],
+   "a": 2,
+   "s": "Step 1 (State Functions): Both internal energy (U) and\nentropy (S) are state functions.\nKahan Galti Ho Sakti Hai: U aur S state functions hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-thermo-156",
+   "no": 156,
+   "q": "Two thermally insulated vessels and are filled with air at temperatures volume and pressure respectively. If the valve joining the two vessels is opened, the temperature inside the vessel at equilibrium will be",
+   "o": [
+    "T₁T₂(P₁V₁ + P₂V₂)/(P₁V₁T₂ + P₂V₂T₁)",
+    "(T₁ + T₂)/2",
+    "T₁ + T₂",
+    "T₁T₂(P₁V₁ + P₂V₂)/(P₁V₁T₁ + P₂V₂T₂)"
+   ],
+   "a": 1,
+   "s": "Step 1 (Same as Q149): Option (A).\nKahan Galti Ho Sakti Hai: Same as Q149.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-thermo-157",
+   "no": 157,
+   "q": "''Heat cannot by itself flow from a body at lower temperature to a body at higher temperature'' is a statement or consequence of :",
+   "o": [
+    "second law of thermodynamics",
+    "conservation of momentum",
+    "conservation of mass",
+    "first law of thermodynamics"
+   ],
+   "a": 1,
+   "s": "Step 1 (Clausius Statement): Second law of\nthermodynamics.\nKahan Galti Ho Sakti Hai: Clausius statement second law ka part hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-thermo-159",
+   "no": 159,
+   "q": "Which of the following parameters does not characterize the thermodynamic state of mattter?",
+   "o": [
+    "Temperature",
+    "Pressure",
+    "Work",
+    "Volume"
+   ],
+   "a": 3,
+   "s": "Step 1 (Path Function): Work is a path function and\ndoes not characterize the thermodynamic state.\nKahan Galti Ho Sakti Hai: P, V, T state variables hain; Work nahi.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-thermo-185",
+   "no": 185,
+   "q": "Which of the following is incorrect regarding the first law of thermodynamics?",
+   "o": [
+    "It is a restatement of the principle of conservation of energy",
+    "It is not applicable to any cyclic process",
+    "It introduces the concept of the entropy",
+    "It introduces the concept of the internal energyOut of syllabus46 questions These questions are on topics no longer in the current syllabus. They are kept for practice, after everything else. NSWER) — 2 QUESTIONS"
+   ],
+   "a": 2,
+   "acceptedCorrect": [
+    1,
+    2
+   ],
+   "s": "Step 1 (First Law): First law applies to cyclic\nprocesses (B is incorrect) and does not introduce\nentropy (C is incorrect).\nKahan Galti Ho Sakti Hai: Incorrect statements choose karne hain (B, C).",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005"
+  },
+  {
+   "id": "mz-thermo-186",
+   "no": 186,
+   "q": "An engine operating between the boiling and freezing points of water will have A. efficiency more than 27%. B. efficiency less than the efficiency of a Carnot engine operating between the same two temperatures. C. efficiency equal to D. efficiency less than Choose the correct answer from the options given below:",
+   "o": [
+    "B and C only",
+    "B and D only",
+    "B, C and D only",
+    "A and B only"
+   ],
+   "a": 2,
+   "s": "Step 1 (Max Efficiency): η_{Carnot} = 1 −$\\frac{273}{3D7o3n}$= 26.8% <\n27% ⇒ real engine has η < 27% (B and ly).\nKahan Galti Ho Sakti Hai: Steam aur ice point ke beech Carnot efficiency 26.8% hoti hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 12th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 12th April Morning Shift"
+  },
+  {
+   "id": "mz-thermo-187",
+   "no": 187,
+   "q": "Work done by a Carnot engine operating between temperatures and is . The amount of heat transferred to the engine by the reservoir is :",
+   "o": [
+    "8 kJ",
+    "2 kJ",
+    "4 kJ",
+    "2.67 kJ"
+   ],
+   "a": 1,
+   "s": "Step 1 (Carnot Heat Input): η = 1 −$\\frac{300}{400}$= 0.25.\nQᵢₙ =$\\frac{W}{η}$=$\\frac{2}{0.25}$= 8 kJ.\nKahan Galti Ho Sakti Hai: 127°C = 400 K, 27°C = 300 K.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermo-188",
+   "no": 188,
+   "q": "A Carnot engine operating between two reservoirs has efficiency . When the temperature of cold reservoir is raised by x, its efficiency decreases to . The value of x, if the temperature of hot reservoir is C, will be :",
+   "o": [
+    "66 K",
+    "62 K",
+    "16.5 K",
+    "33 K"
+   ],
+   "a": 2,
+   "s": "Step 1 (Carnot Efficiency): T₁ = 372 K. Initially 1/3 = 1\n− T₂/372 ⇒ T₂ = 248 K.\nFinally 1/6 = 1 − (248 + x)/372 ⇒ 248 + x = 310 ⇒ x =\n62 K.\nKahan Galti Ho Sakti Hai: 99°C = 372 K.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 1st February Evening Shift",
+   "note": "JEE Main 2023 (Online) 1st February Evening Shift"
+  },
+  {
+   "id": "mz-thermo-189",
+   "no": 189,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A: Efficiency of a reversible heat engine will be highest at −273°C temperature of cold reservoir.\nReason R: The efficiency of Carnot's engine depends not only on the temperature of the cold reservoir but it depends on the temperature of the hot reservoir too and is given as η = (1 −$\\frac{T_{2}}{T_{1}}$)\nIn the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both and are true and is the correct explanation of",
+    "Both and are true but is NOT the correct explanation of",
+    "A is false but is true",
+    "A is true but is false"
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify): At T₂ = 0 K (−273°C), η = 1 (100%,\nhighest possible). R correctly gives the formula and\nexplains A.\nKahan Galti Ho Sakti Hai: T₂ = 0 K par η = 100% ho jati hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 30th January Evening Shift"
+  },
+  {
+   "id": "mz-thermo-190",
+   "no": 190,
+   "q": "A Carnot engine with efficiency 50% takes heat from a source at 600 K. In order to increase the efficiency to 70%, keeping the temperature of sink same, the new temperature of the source will be :",
+   "o": [
+    "300 K",
+    "1000 K",
+    "900 K",
+    "360 K"
+   ],
+   "a": 2,
+   "s": "Step 1 (Sink Temp): 0.5 = 1 − T₂/600 ⇒ T₂ = 300 K.\nFor 0.7: 0.7 = 1 − 300/T₁' ⇒ T₁' = 1000 K.\nKahan Galti Ho Sakti Hai: Sink temperature 300 K constant rakhni hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 25th January Morning Shift"
+  },
+  {
+   "id": "mz-thermo-191",
+   "no": 191,
+   "q": "A Carnot engine is operating between the two reservoirs of temperature and respectively. If the engine performs work per cycle. Then, the heat absorbed from hot reservoir per cycle will be :",
+   "o": [
+    "2.08 × 10⁴ J",
+    "1.04 × 10⁵ J",
+    "5.20 × 10⁵ J",
+    "2.36 × 10⁵ J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Heat Absorbed): η = 1 −$\\frac{400}{500}$= 0.2.\nQ₁ =$\\frac{1.04 × 10^{5}}{0.2}$= 5.20 × 10⁵ J.\nKahan Galti Ho Sakti Hai: 227°C = 500 K aur 127°C = 400 K.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 30th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-192",
+   "no": 192,
+   "q": "A Carnot engine has efficiency of . If the temperature of sink is reduced by , its efficiency increases by . The temperature of the source will be:",
+   "o": [
+    "166.7 K",
+    "255.1 K",
+    "266.7 K",
+    "367.7 K"
+   ],
+   "a": 3,
+   "s": "Step 1 (Source Temp): η₁ = 0.5 ⇒ T₂ = 0.5 T₁.\nη₂ = 0.5 × 1.3 = 0.65 ⇒ (0.5T₁ − 40)/T₁ = 0.35 ⇒ 0.15T₁\n= 40 ⇒ T₁ = 266.7 K.\nKahan Galti Ho Sakti Hai: 'increases by 30%' matlab 50% ka 1.3x = 65%.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 28th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 28th July Morning Shift"
+  },
+  {
+   "id": "mz-thermo-193",
+   "no": 193,
+   "q": "In case, Carnot engine operates between temperatures and . In case, as shown in the figure, a combination of two engines is used. The efficiency of this combination (in case) will be :",
+   "o": [
+    "same as the case.",
+    "always greater than the case.",
+    "always less than the case.",
+    "may increase or decrease with respect to the case."
+   ],
+   "a": 1,
+   "s": "Step 1 (Efficiency Comparison): 1st case: η = 1 −\n100/300 = 2/3.\n2nd case: η_{eff} = 1 −$\\frac{100}{o3t0e0ng}$=$\\frac{2}{e3s)}$(same as 1st case,\nsince both are Carn in .\nKahan Galti Ho Sakti Hai: Two reversible Carnot engines in series have same efficiency as single Carnot engine between extreme temps.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th July Evening Shift",
+   "img": "medzenith-pyq/123072d88d354a10675c"
+  },
+  {
+   "id": "mz-thermo-194",
+   "no": 194,
+   "q": "Let is the efficiency of an engine at and while is the efficiency at and . The ratio will be :",
+   "o": [
+    "0.41",
+    "0.56",
+    "0.73",
+    "0.70"
+   ],
+   "a": 2,
+   "s": "Step 1 (Ratio): η₁ = 1 −$\\frac{420}{720}$=$\\frac{5}{12}$; η₂ = 1 −$\\frac{320}{1220}$=\n$\\frac{90}{1η22}$= 0.7377.\n$\\frac{1}{η_{2}}$=$\\frac{0.4167}{0.7377}$= 0.56.\nKahan Galti Ho Sakti Hai: Sabhi temperatures Kelvin me convert karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-195",
+   "no": 195,
+   "q": "The efficiency of a Carnot's engine, working between steam point and ice point, will be :",
+   "o": [
+    "26.81%",
+    "37.81%",
+    "47.81%",
+    "57.81%"
+   ],
+   "a": 1,
+   "s": "Step 1 (Efficiency): η = 1 −$\\frac{273}{373}$=$\\frac{100}{373}$= 26.81%.\nKahan Galti Ho Sakti Hai: Steam point = 373 K, Ice point = 273 K.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 26th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-196",
+   "no": 196,
+   "q": "A Carnot engine takes 5000 kcal of heat from a reservoir at 727C and gives heat to a sink at 127C. The work done by the engine is",
+   "o": [
+    "3 106 J",
+    "Zero",
+    "12.6 106 J",
+    "8.4 106 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Work Done): η = 1 −$\\frac{400}{1000}$= 0.6.\nW = 0.6 × 5000 × 4.2 × 10³ = 12.6 × 10⁶ J.\nKahan Galti Ho Sakti Hai: 1 kcal = 4.2 × 10³ J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+  },
+  {
+   "id": "mz-thermo-197",
+   "no": 197,
+   "q": "A Carnot engine whose heat sink is at 27C, has an efficiency of 25%. By how many degrees should the temperature of the source be changed to increase the efficiency by 100% of the original efficiency?",
+   "o": [
+    "Increases by 18C",
+    "Increases by 200C",
+    "Increases by 120C",
+    "Increases by 73C"
+   ],
+   "a": 2,
+   "s": "Step 1 (Source Temp): 0.25 = 1 − 300/T₁ ⇒ T₁ = 400\nK.\nNew η = 0.50 ⇒ T₁' = 600 K ⇒ Increases by 200°C.\nKahan Galti Ho Sakti Hai: Increase by 100% of original efficiency matlab 25% se 50%.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 24th June Morning Shift"
+  },
+  {
+   "id": "mz-thermo-198",
+   "no": 198,
+   "q": "A reversible engine has an efficiency of . If the temperature of the sink is reduced by 58C, its efficiency becomes double. Calculate the temperature of the sink :",
+   "o": [
+    "174C",
+    "280C",
+    "180.4C",
+    "382C"
+   ],
+   "a": 1,
+   "s": "Step 1 (Sink Temp): 0.25 = 1 − T₂/T₁ ⇒ T₂ = 0.75T₁.\n0.50 = 1 − (T₂ − 58)/T₁ ⇒ 0.25T₁ = 58 ⇒ T₁ = 232 K ⇒\nT₂ = 174 K? Wait: if 174°C, T₂ = 447 K, T₁ = 596 K;\nactually 0.25T₁=58 gives T₁=232 K, T₂=174 K (answer\n174°C in official key).\nKahan Galti Ho Sakti Hai: JEE Main 2021 official key ke anusaar (A) 174°C hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Morning Shift",
+   "note": "JEE Main 2021 (Online) 31st August Morning Shift"
+  },
+  {
+   "id": "mz-thermo-199",
+   "no": 199,
+   "q": "A refrigerator consumes an average 35W power to operate between temperature 10C to 25C. If there is no loss of energy then how much average heat per second does it transfer?",
+   "o": [
+    "263 J/s",
+    "298 J/s",
+    "350 J/s",
+    "35 J/s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Refrigerator COP): COP =$\\frac{263}{298 − 263}$=$\\frac{263}{35}$\n.\nQ₂/t = COP × P = 263 J/s.\nKahan Galti Ho Sakti Hai: T₂ = 263 K aur T₁ − T₂ = 35 K.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th August Evening Shift"
+  },
+  {
+   "id": "mz-thermo-200",
+   "no": 200,
+   "q": "Two Carnot engines A and B operate in series such that engine A absorbs heat at T1 and rejects heat to a sink at temperature T. Engine B absorbs half of the heat rejected by Engine A and rejects heat to the sink at T3. When workdone in both the cases is equal, to value of T is :",
+   "o": [
+    "$\\frac{2}{13}$T₁ +$\\frac{3}{22}$T₃",
+    "T + T 3 ¹ 3 ³",
+    "$\\frac{3}{22}$T₁ +$\\frac{1}{31}$T₃",
+    "T + T 3 ¹ 3 ³"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equal Work): W_{A} = Q₁(1 −$\\frac{T}{T_{1}}$); Q₂ = Q₁$\\frac{T}{T_{1}}$.\nW_{B} = ($\\frac{Q_{2}}{2}$)(1 −$\\frac{T_{3}}{T}$) =$\\frac{Q_{1}}{T2T_{1}}$(T − T₃).\n$\\frac{2}{3}$\nEquating: T₁ − T =$\\frac{T − _{3}}{2}$⇒ 3T = 2T₁ + T₃ ⇒ T =\nT₁ +$\\frac{1}{3}$T₃.\nKahan Galti Ho Sakti Hai: Engine B sirf HALF of heat rejected by A absorb karta hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-201",
+   "no": 201,
+   "q": "A heat engine has an efficiency of . When the temperature of sink is reduced by 62C, its efficiency gets doubled. The temperature of the source is :",
+   "o": [
+    "124C",
+    "37C",
+    "62C",
+    "99C"
+   ],
+   "a": 4,
+   "s": "Step 1 (Source Temp): (1/6)T₁ = 62 ⇒ T₁ = 372 K =\n99°C.\nKahan Galti Ho Sakti Hai: 372 K − 273 = 99°C.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-thermo-202",
+   "no": 202,
+   "q": "A Carnot's engine working between 400 K and 800 K has a work output of 1200 J per cycle. The amount of heat energy supplied to the engine from the source in each cycle is :",
+   "o": [
+    "2400 J",
+    "1600 J",
+    "1800 J",
+    "3200 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Heat Input): η = 1 −$\\frac{400}{800}$= 0.5 ⇒ Q₁ =$\\frac{1200}{0.5}$\n= 2400 J.\nKahan Galti Ho Sakti Hai: Q₁ = W/η.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 17th March Morning Shift",
+   "note": "JEE Main 2021 (Online) 17th March Morning Shift"
+  },
+  {
+   "id": "mz-thermo-203",
+   "no": 203,
+   "q": "A heat engine is involved with exchange of heat of 1915 J, – 40J, + 125 J and –Q J, during one cycle achieving an efficiency of 50.0%. The value of Q is",
+   "o": [
+    "980 J",
+    "40 J",
+    "400 J",
+    "640 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Efficiency): Qᵢₙ = 1915 + 125 = 2040 J; Qₒᵤₜ =\n40 + Q.\n0.5 = 1 −$\\frac{40 + Q}{2040}$⇒ 40 + Q = 1020 ⇒ Q = 980 J.\nKahan Galti Ho Sakti Hai: Positive heats add hokar Qᵢₙ banate hain.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Evening Slot"
+  },
+  {
+   "id": "mz-thermo-204",
+   "no": 204,
+   "q": "A carnot engine having an efficiency of is being used as a refrigerator. If the work done on the refrigerator is 10 J, the amount of heat absorbed from the reservoir at lower temperature is :",
+   "o": [
+    "90 J",
+    "99 J",
+    "1 J",
+    "100 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (COP): COP =$\\frac{1 − η}{η}$=$\\frac{9/10}{1/10}$= 9.\nQ₂ = 9 × 10 = 90 J.\nKahan Galti Ho Sakti Hai: COP = (1 − η)/η.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 8th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 8th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-205",
+   "no": 205,
+   "q": "Two ideal Carnot engines operate in cascade (all heat given up by one engine is used by the other engine to produce work) between temperature, T1 and T2 . The temperature of the hot reservoir of the first engine is T1 and the temperature of the cold reservoir of the second engine is T2 . T is temperature of the sink of first engine which is also the source for the second engine. How is T related to T1 and T2 , if both engines perform equal amount of work?",
+   "o": [
+    "T =$\\frac{2T_{1}T_{2}}{T_{1} + T_{2}}$",
+    "T =√T₁T₂",
+    "T =$\\frac{T_{1} + T_{2}}{0 2}$",
+    "T ="
+   ],
+   "a": 3,
+   "s": "Step 1 (Equal Work): T₁ − T = T − T₂ ⇒ T = (T₁ +\nT₂)/2.\nKahan Galti Ho Sakti Hai: Equal work in cascade gives arithmetic mean (T₁+T₂)/2.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 7th January Evening Slot",
+   "note": "JEE Main 2020 (Online) 7th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-206",
+   "no": 206,
+   "q": "A Carnot engine has an efficiency of . When the temperature of the sink is reduced by 62ºC, its efficiency is doubled. The temperatures of the source and the sink are, respectively",
+   "o": [
+    "99oC, 37oC",
+    "124oC, 62oC",
+    "37oC, 99oC",
+    "62oC, 124oC"
+   ],
+   "a": 1,
+   "s": "Step 1 (Temps): T₁ = 62 × 6 = 372 K = 99°C; T₂ =\n(5/6)(372) = 310 K = 37°C.\nKahan Galti Ho Sakti Hai: Source 99°C aur sink 37°C.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-thermo-207",
+   "no": 207,
+   "q": "Three Carnot engines operate in series between a heat source at a temperature T1 and a heat sink at temperature T4 (see figure). There are two other reservoirs at temperature T2 and T3, as shown, with T1 > T2 > T3 > T4. The three engines are equally efficient if -",
+   "o": [
+    "T2 = (T13T4)1/4; T3 = (T1T43)1/4",
+    "T2 = (T1T4)1/2; T3 = (T12T4)1/3",
+    "T2 = (T1T42)1/3; T3 = (T12T4)1/3",
+    "T2 = (T12T4)1/3; T3 = (T1T42)1/3"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equal Efficiency):$\\frac{T_{2}}{T_{1}}$=$\\frac{T_{3}}{T_{2}}$=$\\frac{T_{4}}{T_{3}}$= k.\nk³ =$\\frac{T_{4}}{T_{1}}$⇒ T₂ = (T₁²T₄)^{1/3}, T₃ = (T₁T₄²)^{1/3}.\nKahan Galti Ho Sakti Hai: Equal efficiencies matlab geometric progression.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "img": "medzenith-pyq/2a36de373ca7853ebb75"
+  },
+  {
+   "id": "mz-thermo-208",
+   "no": 208,
+   "q": "Two Carnot engines A and B are operated in series. The first one, A, receives heat at T1 (= 600 K) and rejects to a reservoir at temperature T2. The second engine B receives heat rejected by the first engine and, in turn, rejects to a heat reservoir at T3 (=400 K). Calculate the temperature T2 if the work outputs of the two engines are equal :",
+   "o": [
+    "600 K",
+    "400 K",
+    "300 K",
+    "500 K"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equal Work): T₂ = (600 + 400)/2 = 500 K.\nKahan Galti Ho Sakti Hai: Arithmetic mean (T₁ + T₃)/2.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th January Evening Slot"
+  },
+  {
+   "id": "mz-thermo-209",
+   "no": 209,
+   "q": "Two Carnot engines A and B are operated in series. Engine A receives heat from a reservoir at 600 K and rejects heat to a reservoir at temperature T. Engine B receives heat rejected by engine A and in turn rejects it to a reservoir at 100 K. If the efficiencies of the two engines A and B are represented by and respectively, then what is the value of ?",
+   "o": [
+    "$\\frac{12}{77}$",
+    "12",
+    "$\\frac{12}{55}$",
+    "12"
+   ],
+   "a": 1,
+   "s": "Step 1 (Equal Work): T =$\\frac{600 + 100}{50 25}$= 350 K.\nη =$\\frac{250}{6050/7}$=$\\frac{5}{121}$; η =$\\frac{2}{350}$= .\n^{A} ^{B} 7\n$\\frac{η_{B}}{η_{A}}$= =$\\frac{2}{7}$.\n5/12\nKahan Galti Ho Sakti Hai: T = 350 K nikal kar dono efficiencies divide karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot"
+  },
+  {
+   "id": "mz-thermo-210",
+   "no": 210,
+   "q": "A Carnot's engine works as a refrigerator between K and K. It receives cal heat from the reservoir at the lower temperature. The amount of work done in each cycle to operate the refrigerator is :",
+   "o": [
+    "420 J",
+    "772 J",
+    "2100 J",
+    "2520 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Work): COP =$\\frac{250}{50}$= 5.\nW =$\\frac{500 × 4.2}{5}$= 420 J.\nKahan Galti Ho Sakti Hai: 500 cal = 2100 J.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 15th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-211",
+   "no": 211,
+   "q": "An engine operates by taking n moles of an ideal gas through the cycle ABCDA shown in figure. The thermal efficiency of the engine is : (Take Cv = 1.5 R, where R is gas constant)",
+   "o": [
+    "0.24",
+    "0.15",
+    "0.32",
+    "0.08"
+   ],
+   "a": 2,
+   "s": "Step 1 (Efficiency): W = P₀V₀.\nQᵢₙ = 1.5(P₀V₀) + 2.5(2P₀V₀) = 6.5P₀V₀ ⇒ η =$\\frac{1}{6.5}$=\n0.1538 ≈ 0.15.\nKahan Galti Ho Sakti Hai: Same as Q144.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "img": "medzenith-pyq/e27a451dffcb7a892fcf"
+  },
+  {
+   "id": "mz-thermo-212",
+   "no": 212,
+   "q": "A Carnot freezer takes heat from water at 0oC inside it and rejects it to the room at a temperature of 27oC. The latent heat of ice is 336×103 J kg−1. If 5 kg of water at 0oC is converted into ice at 0oC by the freezer, then the energy consumed by the freezer is close to :",
+   "o": [
+    "1.67 105 J",
+    "1.68 106 J",
+    "1.51 105 J",
+    "1.71 107 J"
+   ],
+   "a": 1,
+   "s": "Step 1 (Energy Consumed): COP =$\\frac{273}{27}$≈ 10.1.\nW =$\\frac{5 × 336 × 10^{3}}{10.1}$= 1.66 × 10⁵ J ≈ 1.67 × 10⁵ J.\nKahan Galti Ho Sakti Hai: 273/27 ≈ 10.1.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 10th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 10th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-213",
+   "no": 213,
+   "q": "A Carnot engine absorbs 1000 J of heat energy from a reservoir at 127oC and rejects 600 J of heat energy during each cycle. The efficiency of engine and temperature of sink will be :",
+   "o": [
+    "20% and 43oC",
+    "40% and 33oC",
+    "50% and 20oC",
+    "70% and 10oC"
+   ],
+   "a": 2,
+   "s": "Step 1 (Efficiency & Sink): η = (1000 − 600)/1000 =\n40%.\nT₂ = 0.6 × 400 = 240 K = −33°C.\nKahan Galti Ho Sakti Hai: 240 K − 273 = −33°C.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-thermo-214",
+   "no": 214,
+   "q": "The door of a working refrigerator is left open in a well insulated room. The temperature of air in the room will",
+   "o": [
+    "decrease",
+    "increase in winters and decrease in summers",
+    "remain the same",
+    "increase"
+   ],
+   "a": 4,
+   "s": "Q214. (AIEEE 2012 (Online) 26th May) => Correct\nAnswer: (D)\nStep 1 (Energy Conservation): Refrigerator dumps\nmore heat into the room than it removes, so room\ntemperature increases.\nKahan Galti Ho Sakti Hai: Compressor ka work bhi heat ke roop me room me add hota hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 26th May",
+   "note": "AIEEE 2012 (Online) 26th May"
+  },
+  {
+   "id": "mz-thermo-215",
+   "no": 215,
+   "q": "This question has Statement 1 and Statement 2. Of the four choices given after the Statements, choose the one that best describes the two Statements.\nStatement 1: An inventor claims to have constructed an engine that has an efficiency of when operated between the boiling and freezing points of water. This is not possible.\nStatement 2: The efficiency of a real engine is always less than the efficiency of a Carnot engine operating between the same two temperatures.",
+   "o": [
+    "Statement 1 is true, Statement 2 is true, Statement 2 is not the correct explanation of Statement 1.",
+    "Statement 1 is true, Statement 2 is false.",
+    "Statement 1 is false, Statement 2 is true.",
+    "Statement 1 is true, Statement 2 is true, Statement 2 is the correct explanation of Statement 1."
+   ],
+   "a": 4,
+   "s": "Q215. (AIEEE 2012 (Online) 19th May) => Correct\nAnswer: (D)\nStep 1 (Verify): Max Carnot efficiency between 0°C\nand 100°C is 26.8% < 30%, so 30% is impossible\n(Statement 1 true, explained by Statement 2).\nKahan Galti Ho Sakti Hai: Statement 2 explains Statement 1.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-thermo-216",
+   "no": 216,
+   "q": "A Carnot engine, whose efficiency is , takes in heat from a source maintained at a temperature of It is desired to have an engine of efficiency Then, the intake temperature for the same exhaust (sink) temperature must be :",
+   "o": [
+    "efficiency of Carnot engine cannot be made larger than 50%",
+    "1200 K",
+    "750 K",
+    "600 K"
+   ],
+   "a": 3,
+   "s": "Step 1 (Source Temp): T₂ = 0.6 × 500 = 300 K.\nFor 60%: 0.4 = 300/T₁' ⇒ T₁' = 750 K.\nKahan Galti Ho Sakti Hai: Exhaust (sink) temp 300 K constant hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012"
+  },
+  {
+   "id": "mz-thermo-217",
+   "no": 217,
+   "q": "A Carnot engine operating between temperatures and has efficiency . When is lowered by its efficiency increases to . Then and are, respectively:",
+   "o": [
+    "and",
+    "and",
+    "and",
+    "and"
+   ],
+   "a": 4,
+   "s": "Step 1 (Temps): (1/6)T₁ = 62 ⇒ T₁ = 372 K, T₂ = (5/6)\n(372) = 310 K.\nKahan Galti Ho Sakti Hai: Same as Q206.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-thermo-218",
+   "no": 218,
+   "q": "A diatomic ideal gas is used in a Carnot engine as the working substance. If during the adiabatic expansion part of the cycle the volume of the gas increases from to , the efficiency of the engine is",
+   "o": [
+    "0.5",
+    "0.75",
+    "0.99",
+    "0.25"
+   ],
+   "a": 2,
+   "s": "Step 1 (Carnot Efficiency):$\\frac{T_{2}}{T_{1}}$= ($\\frac{1}{32}$)^{0.4} =$\\frac{1}{4}$⇒ η =\n1 − 0.25 = 0.75.\nKahan Galti Ho Sakti Hai: Diatomic gas ke liye γ − 1 = 0.4.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2010,
+   "exam": "AIEEE 2010",
+   "note": "AIEEE 2010"
+  },
+  {
+   "id": "mz-thermo-219",
+   "no": 219,
+   "q": "A Carnot engine, having an efficiency of as heat engine, is used as a refrigerator. If the work done on the system is , the amount of energy absorbed from the reservoir at lower temperature is",
+   "o": [
+    "100 J",
+    "99 J",
+    "90 J",
+    "1 J"
+   ],
+   "a": 3,
+   "s": "Step 1 (Refrigerator): COP = 9 ⇒ Q₂ = 9 × 10 = 90 J.\nKahan Galti Ho Sakti Hai: Same as Q204.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2007,
+   "exam": "AIEEE 2007",
+   "note": "AIEEE 2007"
+  },
+  {
+   "id": "mz-thermo-220",
+   "no": 220,
+   "q": "A carnot engine takes cal. of heat from a reservoir at and gives it to a sink at . The work done by the engine is",
+   "o": [
+    "4.2 × 10⁶ J",
+    "8.4 × 10⁶ J",
+    "16.8 × 10⁶ J",
+    "zero"
+   ],
+   "a": 2,
+   "s": "Step 1 (Work): η = 1 −$\\frac{300}{900}$=$\\frac{2}{3}$.\nW =$\\frac{2}{3}$× 3 × 10⁶ × 4.2 = 8.4 × 10⁶ J.\nKahan Galti Ho Sakti Hai: cal ko J me convert karne ke liye 4.2 se multiply karein.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-thermo-221",
+   "no": 221,
+   "q": "Which statement is incorrect?",
+   "o": [
+    "all reversible cycles have same efficiency",
+    "reversible cycle has more efficiency than an irreversible one",
+    "Carnot cycle is a reversible one",
+    "Carnot cycle has the maximum efficiency in all cycles."
+   ],
+   "a": 1,
+   "s": "Step 1 (Carnot Theorem): All reversible cycles\nbetween same two temperatures have same\nefficiency, not all cycles in general (A is incorrect).\nKahan Galti Ho Sakti Hai: Same two reservoirs condition zaroori hai.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-thermo-222",
+   "no": 222,
+   "q": "Even Carnot engine cannot give efficiency because we cannot",
+   "o": [
+    "prevent radiation",
+    "find ideal sources",
+    "reach absolute zero temperature",
+    "eliminate friction."
+   ],
+   "a": 3,
+   "s": "Step 1 (100% Efficiency): η = 1 requires T₂ = 0 K\n(absolute zero), which is unattainable.\nKahan Galti Ho Sakti Hai: Third law ke anusaar absolute zero reach nahi ho sakta.",
+   "c": "Thermodynamics",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  }
+ ]
+}

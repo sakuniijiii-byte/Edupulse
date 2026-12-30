@@ -1,0 +1,103 @@
+# Books sources — browser exports
+
+Two companion sites will feed the EduPulse **Books** page. Both gate their
+data (Pikachu: Google sign-in; EduVibe: Cloudflare bot wall on its API host),
+so the data is captured from a signed-in/accessible browser session and
+imported here. Nothing is scraped server-side.
+
+## 1. Pikachu Books questions → `pikachu-export.json`
+
+1. Open https://pikachu-books.vercel.app/ and **sign in with Google**.
+2. Open DevTools Console (F12 → Console). If Chrome asks to allow pasting,
+   type `allow pasting` first.
+3. Paste the contents of [`pikachu-export.js`](./pikachu-export.js) and press Enter.
+4. Let it run — it logs progress per book/exercise (a few minutes is normal).
+   It downloads **`pikachu-export.json`** when done.
+5. Upload that file here.
+
+What it captures: the book catalog, per-book detail, per-book chapter lists
+(with exercise ids), reader manifests, and the full payload of every
+exercise (sections → questions). Failures are recorded under `errors`
+instead of stopping the run.
+
+## 2. EduVibe Books catalog → `eduvibe-capture.json`
+
+1. Open https://books.eduvibe.cc.cd/ (no sign-in needed).
+2. Open DevTools Console, paste [`eduvibe-recorder.js`](./eduvibe-recorder.js), Enter.
+   You should see “EduVibe recorder ON”.
+3. **Browse the site for ~1–2 minutes** so the recorder sees real calls:
+   - change cohort filters (e.g. Class 11 + NEET) and/or run a search;
+   - open any book to its details page;
+   - open the reader for one chapter;
+   - scroll / load more of the catalog if you can.
+4. Back in the Console run: `__evSave()` — it downloads **`eduvibe-capture.json`**.
+5. Upload that file here.
+
+What it captures: every JSON/text response the app receives (URL, status,
+body), which reveals the catalog endpoint, pagination parameters, book
+detail shape, and the reader/PDF URL pattern. Non-text responses (PDFs,
+images) are noted by URL only.
+
+## Android (no DevTools console) — use the bookmarklets
+
+Same captures, via tap-to-run `javascript:` bookmarks in Android Chrome:
+
+| File | Bookmark name | Purpose |
+|---|---|---|
+| [`pikachu-bookmarklet.txt`](./pikachu-bookmarklet.txt) | `PK Export` | Full Pikachu walk + download (one tap) |
+| [`eduvibe-recorder-bookmarklet.txt`](./eduvibe-recorder-bookmarklet.txt) | `EV Rec` | Start EduVibe recording |
+| [`eduvibe-save-bookmarklet.txt`](./eduvibe-save-bookmarklet.txt) | `EV Save` | Stop + download `eduvibe-capture.json` |
+
+Create each bookmark once: copy the file's single line → Chrome menu ⋮ →
+**Bookmarks** → ⋮ → **Add new bookmark** → Name as above → URL field: paste →
+**Save**. Run by opening the target site, then ⋮ → **Bookmarks** → tap the
+bookmarklet (it executes in the current page).
+
+- **Pikachu:** sign in with Google first, then tap **PK Export** and wait for
+  the “Saved pikachu-export.json” alert (keep the tab in front; can take a
+  few minutes for large libraries).
+- **EduVibe:** tap **EV Rec** (alert “recorder ON”), browse (cohort filter,
+  open a book, open the reader, scroll), then tap **EV Save**.
+
+⚠️ **Android Chrome cannot run these bookmarklets** — tapping one opens the
+Bookmarks tab separately, so the `javascript:` code never executes inside
+the target page (confirmed on-device). The bookmarklets remain useful on
+desktop Chrome only. On Android, use the userscript route instead:
+
+### Android route that works: Firefox + Tampermonkey
+
+1. Install **Firefox** from the Play Store (your Chrome stays untouched;
+   Firefox is only for this one-time export).
+2. In Firefox: menu ☰ → **Add-ons** → search **Tampermonkey** → **Add** (+).
+3. Open the raw script URL in Firefox:
+   <https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/scripts/books-export/books-capture.user.js>
+   Tampermonkey intercepts it — tap **Install**.
+4. **Pikachu:** open <https://pikachu-books.vercel.app/> in Firefox, sign in
+   with Google, tap the red **⬇ Export Pikachu questions** button
+   (bottom-right). Progress shows on the button; downloads
+   `pikachu-export.json`.
+5. **EduVibe:** open <https://books.eduvibe.cc.cd/> in Firefox and tap the
+   purple **⬇ Export FULL catalog + details** button (bottom-right). It
+   walks every class×exam list page and fetches each book's detail
+   in-browser (server-side fetches are Cloudflare-blocked; only a real
+   browser session passes). Keep the tab open ~2 minutes while the button
+   shows progress, then it downloads `eduvibe-full-capture.json`.
+   In the same session, also manually open **one** book (e.g. *Botany Med
+   Easy*) and its reader once — the recorder captures those real calls too;
+   tap the amber **⬇ Save capture (N)** afterwards and upload both files
+   if both were downloaded.
+6. **Chapter lists (run once):** tap the teal **⬇ Fetch ALL chapter
+   lists** button — it re-collects the book ids, auto-detects the working
+   `/books/details` request format on the first book, then fetches every
+   book's chapter list (~2–3 min, keep the tab open) and downloads
+   `eduvibe-details-capture.json`. Upload that file too.
+
+(The script source is [`books-capture.user.js`](./books-capture.user.js);
+v2 progress bookmarklet: [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt).)
+
+## After upload
+
+The importer turns `eduvibe-capture.json` into `data/books-catalog.json`
+(Books page library) and `pikachu-export.json` into Practice banks
+(`data/<subject>-<chapter>-pikachu.json`), then the Books page links books
+↔ chapters ↔ practice.

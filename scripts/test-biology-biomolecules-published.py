@@ -22,7 +22,7 @@ def main(base=None):
     ali=json.loads((data/'biology-biomolecules-dr-ali-ex1b.json').read_text())
     assert ali['sourceId']=='dr-ali' and ali['chapter']=='Biomolecules'
     assert catalog['chapterCounts']['Biology|Biomolecules']==186+len(ali['questions'])
-    assert catalog['chapterCounts']['Chemistry|Biomolecules']==98
+    assert catalog['chapterCounts']['Chemistry|Biomolecules']==295
     assert manifest['source_sha256']==review['source_sha256'] and manifest['source_pdf']==review['source_pdf']
     assert manifest['total_questions']==review['question_count']==179
     assert review['independently_read_printed_key_cells']==manifest['printed_key_cells_independently_read']==179

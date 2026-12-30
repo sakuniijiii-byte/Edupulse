@@ -19,7 +19,7 @@ def main():
     assert catalog['chapterCounts']['Biology|Reproductive Health'] in (0,91,154)
     assert catalog['chapterCounts']['Biology|Evolution'] in (0,255)
     assert catalog['chapterCounts']['Biology|Biomolecules'] in (0,179)
-    assert catalog['chapterCounts']['Chemistry|Biomolecules'] == 98
+    assert catalog['chapterCounts']['Chemistry|Biomolecules'] == 295
     assert catalog['chapterCounts']['Biology|Organisms and Populations'] in (0,81)
     assert catalog['chapterCounts']['Biology|Ecosystem'] in (0,123)
     assert catalog['chapterCounts']['Biology|Biodiversity and Conservation'] in (0,89)

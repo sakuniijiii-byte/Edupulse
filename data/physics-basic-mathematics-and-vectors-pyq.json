@@ -1,0 +1,621 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Basic Mathematics and Vectors",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: vectors",
+ "questions": [
+  {
+   "id": "mz-vectors-1",
+   "no": 1,
+   "q": "The velocity of a particle is given as v = −xî + 2yĵ − zk̂ m/s. The magnitude of acceleration at point (1, 2, 4) is ______ m/s².",
+   "o": [
+    "√6",
+    "9",
+    "√33",
+    "0"
+   ],
+   "a": 2,
+   "s": "Acceleration a = dv/dt = (−dx/dt)î + (2dy/dt)ĵ − (dz/dt)k̂ = −vₓî + 2v_{y}ĵ − v_{z}k̂.\nHere vₓ = −x, v_{y} = 2y, v_{z} = −z ⇒ a = −(−x)î + 2(2y)ĵ − (−z)k̂ = xî + 4yĵ + zk̂.\nAt (1, 2, 4): a = î + 8ĵ + 4k̂ ⇒ |a| = √1² + 8² + 4² = √81 = 9 m/s².",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 2nd April Morning Shift",
+   "note": "JEE Main 2026 (Online) 2nd April Morning Shift"
+  },
+  {
+   "id": "mz-vectors-2",
+   "no": 2,
+   "q": "The angle between vector Q and the resultant of (2Q + 2P) and (2Q − 2P) is :",
+   "o": [
+    "tan⁻¹(P/Q)",
+    "0°",
+    "tan⁻¹ $\\frac{2Q − 2P}{2Q + 2P}$",
+    "tan⁻¹(2Q/P)"
+   ],
+   "a": 2,
+   "s": "Resultant R = (2Q + 2P) + (2Q − 2P) = 4Q.\nSince R = 4Q is parallel to Q (same direction), the angle between Q and R is 0°.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 5th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 5th April Morning Shift"
+  },
+  {
+   "id": "mz-vectors-3",
+   "no": 3,
+   "q": "If two vectors A and B having equal magnitude R are inclined at angle θ, then",
+   "o": [
+    "|A + B| = 2R cos($\\frac{θ}{2}$)",
+    "|A − B| = 2R cos($\\frac{θ}{2}$)",
+    "|A − B| = √2R sin($\\frac{θ}{2}$)",
+    "|A + B| = 2R sin($\\frac{θ}{2}$)"
+   ],
+   "a": 1,
+   "s": "|A + B| = √R² + R² + 2R² cos θ = √2R²(1 + cos θ) = √4R² cos²(θ/2) = 2R cos(θ/2).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 31st January Evening Shift",
+   "note": "JEE Main 2024 (Online) 31st January Evening Shift"
+  },
+  {
+   "id": "mz-vectors-4",
+   "no": 4,
+   "q": "A vector in x − y plane makes an angle of 30° with y-axis. The magnitude of y-component of vector is 2√3. The magnitude of x-component of the vector will be :",
+   "o": [
+    "√3",
+    "2",
+    "6",
+    "$\\frac{1}{√3}$"
+   ],
+   "a": 2,
+   "s": "Angle with y-axis is 30°, so angle with x-axis is 60°.\ny-component: V cos 30° = 2√3 ⇒ V(√3/2) = 2√3 ⇒ V = 4.\nx-component = V sin 30° = 4 × (1/2) = 2.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 15th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 15th April Morning Shift"
+  },
+  {
+   "id": "mz-vectors-5",
+   "no": 5,
+   "q": "When vector A = 2î + 3ĵ + 2k̂ is subtracted from vector B, it gives a vector equal to 2ĵ. Then the magnitude of vector B will be :",
+   "o": [
+    "3",
+    "√33",
+    "√6",
+    "√5"
+   ],
+   "a": 2,
+   "s": "B − A = 2ĵ ⇒ B = A + 2ĵ = 2î + 5ĵ + 2k̂.\n|B| = √2² + 5² + 2² = √33.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 11th April Evening Shift"
+  },
+  {
+   "id": "mz-vectors-6",
+   "no": 6,
+   "q": "Two forces having magnitude A and $\\frac{A}{2}$ are perpendicular to each other. The magnitude of their resultant is:",
+   "o": [
+    "$\\frac{5A}{2}$",
+    "$\\frac{√5A}{4}$",
+    "$\\frac{√5A}{2}$",
+    "$\\frac{√5A^{2}}{2}$"
+   ],
+   "a": 3,
+   "s": "For perpendicular forces, R = √A² + (A/2)² = √5A²/4 = $\\frac{√5A}{2}$.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 8th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 8th April Morning Shift"
+  },
+  {
+   "id": "mz-vectors-7",
+   "no": 7,
+   "q": "If two vectors P = î + 2mĵ + mk̂ and Q = 4î − 2ĵ + mk̂ are perpendicular to each other. Then, the value of m will be :",
+   "o": [
+    "−1",
+    "3",
+    "1",
+    "2"
+   ],
+   "a": 4,
+   "s": "P ⊥ Q ⇒ P · Q = 0 ⇒ (1)(4) + (2m)(−2) + m² = 0 ⇒ m² − 4m + 4 = 0 ⇒ (m − 2)² = 0 ⇒ m = 2.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-vectors-8",
+   "no": 8,
+   "q": "Two vectors A and B have equal magnitudes. If magnitude of A + B is equal to two times the magnitude of A − B, then the angle between A and B will be :",
+   "o": [
+    "sin⁻¹($\\frac{3}{5}$)",
+    "sin⁻¹($\\frac{1}{3}$)",
+    "cos⁻¹($\\frac{3}{5}$)",
+    "cos⁻¹($\\frac{1}{3}$)"
+   ],
+   "a": 3,
+   "s": "Let |A| = |B| = A. Given |A + B| = 2|A − B| ⇒ 2A cos(θ/2) = 2 · 2A sin(θ/2) ⇒ tan(θ/2) = 1/2.\ncos θ = (1 − tan²(θ/2)) / (1 + tan²(θ/2)) = (1 − 1/4) / (1 + 1/4) = 3/5 ⇒ θ = cos⁻¹(3/5).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 29th June Morning Shift"
+  },
+  {
+   "id": "mz-vectors-9",
+   "no": 9,
+   "q": "A is a vector quantity such that |A| = non-zero constant. Which of the following expression is true for A?",
+   "o": [
+    "A · A = 0",
+    "A × A < 0",
+    "A × A = 0",
+    "A × A > 0"
+   ],
+   "a": 3,
+   "s": "Cross product of any vector with itself is always the null vector: A × A = AA sin 0° n̂ = 0.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th June Morning Shift"
+  },
+  {
+   "id": "mz-vectors-10",
+   "no": 10,
+   "q": "Which of the following relations is true for two unit vectors Â and B̂ making an angle θ to each other?",
+   "o": [
+    "|Â + B̂| = |Â − B̂| tan $\\frac{θ}{2}$",
+    "|Â − B̂| = |Â + B̂| tan $\\frac{θ}{2}$",
+    "|Â + B̂| = |Â − B̂| cos $\\frac{θ}{2}$",
+    "|Â − B̂| = |Â + B̂| cos $\\frac{θ}{2}$"
+   ],
+   "a": 2,
+   "s": "For unit vectors |Â + B̂| = 2 cos(θ/2) and |Â − B̂| = 2 sin(θ/2).\nDividing gives |Â − B̂| / |Â + B̂| = tan(θ/2) ⇒ |Â − B̂| = |Â + B̂| tan(θ/2).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 25th June Morning Shift"
+  },
+  {
+   "id": "mz-vectors-11",
+   "no": 11,
+   "q": "Statement I : Two forces (P + Q) and (P − Q) where P ⊥ Q, when act at an angle θ₁ to each other, the magnitude of their resultant is √3(P² + Q²), when they act at an angle θ₂, the magnitude of their resultant becomes √2(P² + Q²). This is possible only when θ₁ < θ₂.\nStatement II : In the situation given above, θ₁ = 60° and θ₂ = 90°.\nIn the light of the above statements, choose the most appropriate answer from the options given below :-",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 2,
+   "s": "Let F₁ = |P + Q| = √P² + Q² and F₂ = |P − Q| = √P² + Q² (since P ⊥ Q).\nAt θ₁: R₁² = 2(P² + Q²)(1 + cos θ₁) = 3(P² + Q²) ⇒ cos θ₁ = 1/2 ⇒ θ₁ = 60°.\nAt θ₂: R₂² = 2(P² + Q²)(1 + cos θ₂) = 2(P² + Q²) ⇒ cos θ₂ = 0 ⇒ θ₂ = 90°.\nClearly θ₁ < θ₂. Both statements are true.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Evening Shift",
+   "note": "JEE Main 2021 (Online) 31st August Evening Shift"
+  },
+  {
+   "id": "mz-vectors-12",
+   "no": 12,
+   "q": "The resultant of these forces OP, OQ, OR, OS and OT is approximately ......... N.\n[Take √3 = 1.7, √2 = 1.4; Given î and ĵ unit vectors along x, y axis]",
+   "o": [
+    "9.25î + 5ĵ",
+    "3î + 15ĵ",
+    "2.5î − 14.5ĵ",
+    "−1.5î − 15.5ĵ"
+   ],
+   "a": 1,
+   "s": "Resolving along x and y:\nRₓ = 10 cos 30° + 20 sin 30° + 20 cos 45° − 15 cos 45° − 15 sin 60°\n= 10(0.85) + 10 + 5(0.7) − 15(0.85) = 8.5 + 10 + 3.5 − 12.75 = 9.25.\nR_{y} = 10 sin 30° + 20 cos 30° − 20 sin 45° − 15 sin 45° + 15 cos 60°\n= 5 + 17 − 35(0.7) + 7.5 = 29.5 − 24.5 = 5.\nResultant = 9.25î + 5ĵ.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th August Morning Shift",
+   "img": "medzenith-pyq/0afaa5e725777e0c974c"
+  },
+  {
+   "id": "mz-vectors-13",
+   "no": 13,
+   "q": "The angle between vector (A) and (A − B) is :",
+   "o": [
+    "tan⁻¹($\\frac{−\\frac{B}{2}}{2}$)",
+    "tan⁻¹($\\frac{A}{0.7B}$)",
+    "tan⁻¹($\\frac{√3B}{2A − B}$)",
+    "tan⁻¹($\\frac{B cos θ}{A − B sin θ}$)"
+   ],
+   "a": 3,
+   "s": "Angle between A and −B is 180° − 120° = 60°.\nBy triangle law, tan β = B sin 60° / (A + B cos 60°) ... wait: from figure, A and B have 120° between them (tail of B at head of A makes interior angle 120°, so A and −B make 60° exterior/120° interior; using tan β = B sin 120° / (A + B cos 120°) = (√3B/2) / (A − B/2) = √3B / (2A − B)).\nHence β = tan⁻¹($\\frac{√3B}{2A − B}$).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "img": "medzenith-pyq/39aeaac6c40f859044a5"
+  },
+  {
+   "id": "mz-vectors-14",
+   "no": 14,
+   "q": "The magnitude of vectors OA, OB and OC in the given figure are equal. The direction of OA + OB − OC with x-axis will be :",
+   "o": [
+    "tan⁻¹ $\\frac{(1 − √3 − √2)}{(1 + √3 + √2)}$",
+    "tan⁻¹ $\\frac{(√3 − 1 + √2)}{(1 + √3 − √2)}$",
+    "tan⁻¹ $\\frac{(√3 − 1 + √2)}{(1 − √3 + √2)}$",
+    "tan⁻¹ $\\frac{(1 + √3 − √2)}{(1 − √3 − √2)}$"
+   ],
+   "a": 1,
+   "s": "Let |OA| = |OB| = |OC| = a.\nOA = a(cos 30°î + sin 30°ĵ); OB = a(cos 60°î − sin 60°ĵ); OC = a(−cos 45°î + sin 45°ĵ).\nR = OA + OB − OC = a[(√3/2 + 1/2 + 1/√2)î + (1/2 − √3/2 − 1/√2)ĵ].\ntan θ = R_{y}/Rₓ = (1 − √3 − √2) / (1 + √3 + √2).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "note": "JEE Main 2021 (Online) 26th August Morning Shift",
+   "img": "medzenith-pyq/c1027e9bc15de69eddbd"
+  },
+  {
+   "id": "mz-vectors-15",
+   "no": 15,
+   "q": "Assertion A : If A, B, C, D are four points on a semi-circular arc with centre at ‘O’ such that |AB| = |BC| = |CD|, then AB + AC + AD = 4AO + OB + OC.\nReason R : Polygon law of vector addition yields AB + BC + CD + AD = 2AO.\nIn the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "A is correct but R is not correct.",
+    "A is not correct but R is correct.",
+    "Both A and R are correct and R is the correct explanation of A.",
+    "Both A and R are correct but R is not the correct explanation of A."
+   ],
+   "a": 1,
+   "s": "AB = OB − OA = OB + AO; AC = OC + AO; AD = 2AO.\nAdding: AB + AC + AD = 4AO + OB + OC. So Assertion A is correct.\nFor Reason R, polygon law gives AB + BC + CD = AD = 2AO, so AB + BC + CD + AD = 4AO ≠ 2AO. Thus R is not correct.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "img": "medzenith-pyq/73c40fb52aca39ab1740"
+  },
+  {
+   "id": "mz-vectors-16",
+   "no": 16,
+   "q": "Two vectors X and Y have equal magnitude. The magnitude of (X − Y) is n times the magnitude of (X + Y). The angle between X and Y is :",
+   "o": [
+    "cos⁻¹($\\frac{−n^{2} − 1}{n^{2} − 1}$)",
+    "cos⁻¹($\\frac{n^{2} − 1}{−n^{2} − 1}$)",
+    "cos⁻¹($\\frac{n^{2} + 1}{−n^{2} − 1}$)",
+    "cos⁻¹($\\frac{n^{2} + 1}{n^{2} − 1}$)"
+   ],
+   "a": 2,
+   "s": "|X − Y| = n|X + Y| ⇒ 2X²(1 − cos θ) = n² · 2X²(1 + cos θ)\n⇒ 1 − cos θ = n² + n² cos θ ⇒ cos θ = (1 − n²)/(1 + n²) = (n² − 1)/(−n² − 1).\nθ = cos⁻¹((n² − 1)/(−n² − 1)).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 25th July Evening Shift"
+  },
+  {
+   "id": "mz-vectors-17",
+   "no": 17,
+   "q": "Match List - I with List - II\nChoose the correct answer from the options given below :",
+   "o": [
+    "(a) → (iv), (b) → (i), (c) → (iii), (d) → (ii)",
+    "(a) → (iv), (b) → (iii), (c) → (i), (d) → (ii)",
+    "(a) → (iii), (b) → (ii), (c) → (iv), (d) → (i)",
+    "(a) → (i), (b) → (iv), (c) → (ii), (d) → (iii)"
+   ],
+   "a": 2,
+   "s": "From triangle law of vector addition:\n(iv): A + B = C ⇒ C − A − B = 0 ⇒ (a) → (iv).\n(iii): C + B = A ⇒ A − C − B = 0 ⇒ (b) → (iii).\n(i): A + C = B ⇒ B − A − C = 0 ⇒ (c) → (i).\n(ii): A + B + C = 0 ⇒ A + B = −C ⇒ (d) → (ii).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "table": {
+    "headers": [
+     "List I",
+     "List II"
+    ],
+    "rows": [
+     [
+      "(a) C − A − B = 0",
+      "(i)"
+     ],
+     [
+      "(b) A − C − B = 0",
+      "(ii)"
+     ],
+     [
+      "(c) B − A − C = 0",
+      "(iii)"
+     ],
+     [
+      "(d) A + B = −C",
+      "(iv)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-vectors-18",
+   "no": 18,
+   "q": "What will be the projection of vector A = î + ĵ + k̂ on vector B = î + ĵ ?",
+   "o": [
+    "√2(î + ĵ + k̂)",
+    "(î + ĵ)",
+    "√2(î + ĵ)",
+    "2(î + ĵ + k̂)"
+   ],
+   "a": 2,
+   "s": "Vector projection of A on B = (A · B̂)B̂ = (A · B / |B|²)B.\nA · B = 1 + 1 + 0 = 2, and |B|² = 1² + 1² = 2.\nProjection = (2/2)(î + ĵ) = (î + ĵ).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 22th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 22th July Evening Shift"
+  },
+  {
+   "id": "mz-vectors-19",
+   "no": 19,
+   "q": "Two vectors P and Q have equal magnitudes. If the magnitude of P + Q is n times the magnitude of P − Q, then angle between P and Q is :",
+   "o": [
+    "sin⁻¹($\\frac{n − 1}{n + 1}$)",
+    "cos⁻¹($\\frac{n − 1}{n + 1}$)",
+    "sin⁻¹($\\frac{n^{2} − 1}{n^{2} + 1}$)",
+    "cos⁻¹($\\frac{n^{2} − 1}{n^{2} + 1}$)"
+   ],
+   "a": 4,
+   "s": "|P + Q| = n|P − Q| ⇒ 1 + cos θ = n²(1 − cos θ) ⇒ cos θ = (n² − 1)/(n² + 1).\nθ = cos⁻¹((n² − 1)/(n² + 1)).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Evening Shift",
+   "note": "JEE Main 2021 (Online) 20th July Evening Shift"
+  },
+  {
+   "id": "mz-vectors-20",
+   "no": 20,
+   "q": "If A and B are two vectors satisfying the relation A · B = |A × B|. Then the value of |A − B| will be :",
+   "o": [
+    "√A² + B² + √2AB",
+    "√A² + B²",
+    "√A² + B² − √2AB",
+    "√A² + B² + 2AB"
+   ],
+   "a": 3,
+   "s": "A · B = |A × B| ⇒ AB cos θ = AB sin θ ⇒ tan θ = 1 ⇒ θ = 45°.\n|A − B| = √A² + B² − 2AB cos 45° = √A² + B² − √2AB.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 20th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 20th July Morning Shift"
+  },
+  {
+   "id": "mz-vectors-21",
+   "no": 21,
+   "q": "In an octagon ABCDEFGH of equal side, what is the sum of AB + AC + AD + AE + AF + AG + AH, if AO = 2î + 3ĵ − 4k̂",
+   "o": [
+    "−16î − 24ĵ + 32k̂",
+    "16î + 24ĵ − 32k̂",
+    "16î + 24ĵ + 32k̂",
+    "16î − 24ĵ + 32k̂"
+   ],
+   "a": 2,
+   "s": "For a regular octagon with centre O, OA + OB + ... + OH = 0.\nSum S = (OB − OA) + (OC − OA) + ... + (OH − OA) = (OA + OB + ... + OH) − 8OA = 0 + 8AO.\nS = 8(2î + 3ĵ − 4k̂) = 16î + 24ĵ − 32k̂.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th February Morning Shift",
+   "img": "medzenith-pyq/5215d9e082eb58cb620e"
+  },
+  {
+   "id": "mz-vectors-22",
+   "no": 22,
+   "q": "Let |A₁| = 3, |A₂| = 5 and |A₁ + A₂| = 5. The value of (2A₁ + 3A₂) · (3A₁ − 2A₂) is :-",
+   "o": [
+    "−118.5",
+    "−112.5",
+    "−99.5",
+    "−106.5"
+   ],
+   "a": 1,
+   "s": "|A₁ + A₂|² = 25 ⇒ 9 + 25 + 2(A₁ · A₂) = 25 ⇒ A₁ · A₂ = −4.5.\n(2A₁ + 3A₂) · (3A₁ − 2A₂) = 6A₁² − 6A₂² + 5(A₁ · A₂) = 6(9) − 6(25) + 5(−4.5) = 54 − 150 − 22.5 = −118.5.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 8th April Evening Slot"
+  },
+  {
+   "id": "mz-vectors-23",
+   "no": 23,
+   "q": "Two vectors A and B have equal magnitudes. The magnitude of (A + B) is ‘n’ times the magnitude of (A − B). The angle between A and B is -",
+   "o": [
+    "sin⁻¹[$\\frac{n − 1}{n + 1}$]",
+    "sin⁻¹[$\\frac{n^{2} − 1}{n^{2} + 1}$]",
+    "cos⁻¹[$\\frac{n^{2} − 1}{n^{2} + 1}$]",
+    "cos⁻¹[$\\frac{n − 1}{n + 1}$]"
+   ],
+   "a": 3,
+   "s": "Same as Q19: |A + B| = n|A − B| ⇒ cos θ = (n² − 1)/(n² + 1) ⇒ θ = cos⁻¹[(n² − 1)/(n² + 1)].",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-vectors-24",
+   "no": 24,
+   "q": "Two forces P and Q, of magnitude 2F and 3F, respectively, are at an angle θ with each other. If the force Q is doubled, then their resultant also gets doubled. Then, the angle θ is -",
+   "o": [
+    "90°",
+    "60°",
+    "30°",
+    "120°"
+   ],
+   "a": 4,
+   "s": "R² = 4F² + 9F² + 12F² cos θ = F²(13 + 12 cos θ).\nWhen Q is doubled (6F), (2R)² = 4F² + 36F² + 24F² cos θ ⇒ 4(13 + 12 cos θ) = 40 + 24 cos θ\n⇒ 52 + 48 cos θ = 40 + 24 cos θ ⇒ 24 cos θ = −12 ⇒ cos θ = −1/2 ⇒ θ = 120°.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-vectors-25",
+   "no": 25,
+   "q": "In the cube of side ‘a’ shown in the figure, the vector from the central point of the face ABOD to the central point of the face BEFO will be -",
+   "o": [
+    "$\\frac{1}{2}$a(k̂ − î)",
+    "$\\frac{1}{2}$a(ĵ − î)",
+    "$\\frac{1}{2}$a(ĵ − k̂)",
+    "$\\frac{1}{2}$a(î − k̂)"
+   ],
+   "a": 2,
+   "s": "Taking O as origin: centre of face ABOD (in x-z plane) is G = (a/2, 0, a/2); centre of face BEFO (in y-z plane) is H = (0, a/2, a/2).\nGH = H − G = −(a/2)î + (a/2)ĵ = (1/2)a(ĵ − î).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "img": "medzenith-pyq/eed4126dd08cc7f6b004"
+  },
+  {
+   "id": "mz-vectors-26",
+   "no": 26,
+   "q": "Let A = (î + ĵ) and B = (2î − ĵ). The magnitude of a coplanar vector C such that A · C = B · C = A · B, is given by :",
+   "o": [
+    "√$\\frac{10}{9}$",
+    "√$\\frac{5}{9}$",
+    "√$\\frac{20}{9}$",
+    "√$\\frac{9}{12}$"
+   ],
+   "a": 2,
+   "s": "Let C = xî + yĵ. A · B = 2 − 1 = 1.\nA · C = x + y = 1; B · C = 2x − y = 1.\nAdding: 3x = 2 ⇒ x = 2/3, y = 1/3.\n|C| = √(2/3)² + (1/3)² = √5/9.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 16th April Morning Slot",
+   "note": "JEE Main 2018 (Online) 16th April Morning Slot"
+  },
+  {
+   "id": "mz-vectors-27",
+   "no": 27,
+   "q": "A vector A is rotated by a small angle Δθ radian (Δθ 1) to get a new vector B. In that case |B − A| is :",
+   "o": [
+    "0",
+    "|A|(1 − $\\frac{Δθ^{2}}{2}$)",
+    "|A|Δθ",
+    "|B|Δθ − |A|"
+   ],
+   "a": 3,
+   "s": "|B| = |A|. Using |B − A| = 2|A| sin(Δθ/2) 2|A|(Δθ/2) = |A|Δθ (for Δθ 1).",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-vectors-28",
+   "no": 28,
+   "q": "If A × B = B × A, then the angle between A and B is",
+   "o": [
+    "$\\frac{π}{2}$",
+    "$\\frac{π}{3}$",
+    "π",
+    "$\\frac{π}{4}$"
+   ],
+   "a": 3,
+   "s": "A × B = B × A = −(A × B) ⇒ 2(A × B) = 0 ⇒ sin θ = 0.\nFrom the given options, θ = π.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-vectors-29",
+   "no": 29,
+   "q": "Two forces are such that the sum of their magnitudes is 18 N and their resultant is 12 N which is perpendicular to the smaller force. Then the magnitudes of the forces are",
+   "o": [
+    "12N, 6N",
+    "13N, 5N",
+    "10N, 8N",
+    "16N, 2N"
+   ],
+   "a": 2,
+   "s": "Let forces be P < Q, so P + Q = 18. Resultant R = 12 is perpendicular to P ⇒ Q² = P² + R² = P² + 144.\n(Q − P)(Q + P) = 144 ⇒ Q − P = 144/18 = 8.\nSolving P + Q = 18 and Q − P = 8 gives Q = 13 N, P = 5 N.",
+   "c": "Basic Mathematics and Vectors",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  }
+ ]
+}

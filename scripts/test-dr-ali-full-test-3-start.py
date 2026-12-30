@@ -82,9 +82,9 @@ for row in second['published']:
     assert sha(q['q'].encode())==row['stem_sha256']
     assert [sha(o.encode()) for o in q['o']]==row['ordered_choices_sha256']
 assert sorted([q['no'] for q in b['questions']]+list(second_cards)+[int(n) for batch in (d,second) for n in batch['numbered_holds']])==list(range(1,27))
-assert idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==665
+assert idx['chapterCounts']['Biology|Morphology and Anatomy of Flowering Plants']==742
 assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
-assert idx['chapterCounts']['Biology|Principles of Inheritance and Variation']==597
+assert idx['chapterCounts']['Biology|Principles of Inheritance and Variation']==693
 print('PASS Volume 1 XI Test III Q1–Q26: 23 routed scored, 3 held; next ledgers checked separately')
 
 reviewed=[d,second]
@@ -137,7 +137,7 @@ assert len(all_scored)==45 and len(all_held)==8 and not (all_scored.keys() & all
 assert sorted(all_scored.keys() | all_held)==list(range(1,54))
 assert idx['chapterCounts']['Biology|Structural Organisation in Animals']==500
 assert idx['chapterCounts']['Biology|Biomolecules']==422
-assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==423
+assert idx['chapterCounts']['Biology|Cell Cycle and Cell Division']==528
 assert idx['chapterCounts']['Biology|Cell: The Unit of Life']==508
 assert idx['chapterCounts']['Biology|Transport in Plants']==219
 assert idx['chapterCounts']['Biology|Mineral Nutrition']==167

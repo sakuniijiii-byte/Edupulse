@@ -2453,6 +2453,7 @@ html body #normal-practice-toolkit details>.tk-group,html body #normal-practice-
 <button onclick="epOpenFocus()" id="nav-focus"><i class="fa-solid fa-stopwatch w-5"></i> Focus &amp; Planner</button>
 <button onclick="switchTab('campus')" id="nav-campus"><i class="fa-solid fa-circle-nodes w-5"></i> Circles</button>
 <button onclick="epOpenNcert()" id="nav-ncert"><i class="fa-solid fa-book-open w-5 text-emerald-500"></i> NCERT Reader</button>
+<button onclick="epOpenBooks()" id="nav-books"><i class="fa-solid fa-book w-5 text-sky-500"></i> Books</button>
 <button onclick="switchTab('lectures')" id="nav-lectures"><i class="fa-solid fa-circle-play w-5 text-teal-500"></i> Lectures <small style="margin-left:auto;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900" id="lw-nav-badge">▶ 12</small></button>
 <button onclick="switchTab('directory')" id="nav-directory"><i class="fa-solid fa-book-bookmark w-5"></i> Resource Vault</button>
 <button onclick="switchTab('profile')" id="nav-profile"><i class="fa-solid fa-user-gear w-5"></i> Profile &amp; Settings</button>
@@ -14594,6 +14595,91 @@ html.dark .ep-ncert-btn{color:#6ee7b7}
   <button type="button" class="nbtn" id="epn-next">Next page →</button>
 </footer>
 </div></div>
+<style id="ep-books-css">
+#ep-books{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(8,12,20,.55);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25)}
+#ep-books.on{display:block}
+#ep-books .epb-shell{position:absolute;inset:10px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#0b1120;color:#e2e8f0;border:1px solid rgba(148,163,184,.28);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+#ep-books *{box-sizing:border-box}
+#ep-books .epb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.22);background:rgba(15,23,42,.85);flex-wrap:wrap}
+#ep-books .epb-back,#ep-books .epb-close{border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.8);color:#e2e8f0;border-radius:10px;padding:8px 11px;font-weight:700;cursor:pointer;font-size:14px}
+#ep-books .epb-back:hover,#ep-books .epb-close:hover{background:rgba(51,65,85,.9)}
+#ep-books .epb-title{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;min-width:0}
+#ep-books .epb-title small{color:#94a3b8;font-weight:700;font-size:12px}
+#ep-books #epb-title-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;display:inline-block;vertical-align:bottom}
+#ep-books #epb-search{margin-left:auto;flex:0 1 280px;min-width:150px;background:#0f172a;border:1px solid rgba(148,163,184,.35);color:#e2e8f0;border-radius:10px;padding:9px 12px;font-size:14px;outline:none}
+#ep-books #epb-search:focus{border-color:#38bdf8}
+#ep-books .epb-filters{display:flex;flex-direction:column;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.55)}
+#ep-books .epb-frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ep-books .epb-flabel{width:58px;flex:none;color:#94a3b8;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+#ep-books .epb-chips{display:flex;gap:7px;flex-wrap:wrap}
+#ep-books .epb-chip{border:1px solid rgba(148,163,184,.35);background:rgba(30,41,59,.7);color:#cbd5e1;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+#ep-books .epb-chip:hover{border-color:#38bdf8;color:#fff}
+#ep-books .epb-chip.active{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:transparent;color:#fff}
+#ep-books .epb-main{flex:1;overflow-y:auto;padding:16px}
+#ep-books .epb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+#ep-books .epb-card{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.22);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .12s ease,border-color .12s ease}
+#ep-books .epb-card:hover,#ep-books .epb-card:focus-visible{transform:translateY(-3px);border-color:#38bdf8;outline:none}
+#ep-books .epb-cover{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#1e3a5f,#0f172a)}
+#ep-books .epb-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#ep-books .epb-cover-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:rgba(255,255,255,.22)}
+#ep-books .epb-card-body{padding:10px 12px 12px}
+#ep-books .epb-card-body h3{margin:0 0 5px;font-size:14px;line-height:1.35;color:#f1f5f9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+#ep-books .epb-meta{margin:0 0 7px;color:#94a3b8;font-size:12px;font-weight:600}
+#ep-books .epb-badges{margin:0;display:flex;gap:5px;flex-wrap:wrap}
+#ep-books .epb-badges span{background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}
+#ep-books .epb-detail-head{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+#ep-books .epb-detail-cover{width:170px;flex:none}
+#ep-books .epb-detail-cover .epb-cover{border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,.3)}
+#ep-books .epb-detail-meta{flex:1;min-width:230px}
+#ep-books .epb-detail-meta h2{margin:0 0 8px;font-size:22px;line-height:1.3;color:#f8fafc}
+#ep-books .epb-detail-meta p{margin:0 0 6px;color:#94a3b8;font-size:14px}
+#ep-books .epb-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#ep-books .epb-btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid transparent}
+#ep-books .epb-btn-read{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff}
+#ep-books .epb-btn-read:hover{filter:brightness(1.15)}
+#ep-books .epb-btn-ghost{background:rgba(30,41,59,.8);border-color:rgba(148,163,184,.4);color:#e2e8f0}
+#ep-books .epb-btn-practice{background:linear-gradient(135deg,#059669,#047857);color:#fff}
+#ep-books .epb-btn-practice:hover{filter:brightness(1.15)}
+#ep-books .epb-chlist{display:flex;flex-direction:column;gap:8px}
+#ep-books .epb-chhead{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin:6px 0 2px}
+#ep-books .epb-chrow{display:flex;align-items:center;gap:12px;background:rgba(30,41,59,.55);border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:10px 12px}
+#ep-books .epb-chnum{flex:none;width:52px;text-align:center;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;border-radius:9px;padding:6px 0;font-size:12px;font-weight:900}
+#ep-books .epb-chmeta{flex:1;min-width:0}
+#ep-books .epb-chmeta b{display:block;color:#f1f5f9;font-size:14px;line-height:1.35}
+#ep-books .epb-chmeta small{color:#94a3b8;font-size:12px;font-weight:600}
+#ep-books .epb-status{padding:34px 10px;text-align:center;color:#94a3b8;font-size:15px}
+#ep-books .epb-status .epb-btn{margin-top:12px}
+#ep-books .epb-foot{padding:9px 14px;border-top:1px solid rgba(148,163,184,.18);color:#64748b;font-size:12px;background:rgba(15,23,42,.6)}
+#ep-books .epb-foot a{color:#38bdf8;text-decoration:none;font-weight:700}
+@media (max-width:640px){
+  #ep-books .epb-shell{inset:0;border-radius:0;border:none}
+  #ep-books .epb-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+  #ep-books .epb-detail-cover{width:130px}
+  #ep-books #epb-title-text{max-width:52vw}
+  #ep-books .epb-chrow{flex-wrap:wrap}
+}
+</style>
+<div id="ep-books" role="dialog" aria-modal="true" aria-label="Books">
+  <div class="epb-shell">
+    <header class="epb-head">
+      <button type="button" class="epb-back" id="epb-back" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All books</button>
+      <div class="epb-title"><i class="fa-solid fa-book text-sky-400" aria-hidden="true"></i><span id="epb-title-text">Books</span><small id="epb-count"></small></div>
+      <input type="search" id="epb-search" placeholder="Search books or chapters…" aria-label="Search books or chapters">
+      <button type="button" class="epb-close" id="epb-close" aria-label="Close books"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </header>
+    <div class="epb-filters" id="epb-filters">
+      <div class="epb-frow"><span class="epb-flabel">Class</span><div class="epb-chips" id="epb-ch-class"></div></div>
+      <div class="epb-frow"><span class="epb-flabel">Exam</span><div class="epb-chips" id="epb-ch-exam"></div></div>
+      <div class="epb-frow"><span class="epb-flabel">Subject</span><div class="epb-chips" id="epb-ch-subject"></div></div>
+    </div>
+    <main class="epb-main" id="epb-main">
+      <div class="epb-grid" id="epb-grid"></div>
+      <div class="epb-detail" id="epb-detail" hidden></div>
+      <div class="epb-status" id="epb-status"></div>
+    </main>
+    <footer class="epb-foot">Books &amp; reader hosted by <a href="https://books.eduvibe.cc.cd/" target="_blank" rel="noopener">EduVibe</a> (Physics Wallah). “Read” opens there in a new tab; Practice starts an EduPulse question set.</footer>
+  </div>
+</div>
 <script id="ep-ncert-js">
 /* EduPulse NCERT Reader v2 — source of the #ep-ncert-js block in index.html
    and the first block of Js/features-2.js. Keeps the public API:
@@ -15059,6 +15145,291 @@ function openExercises(){
   });
 }
 bindReader();
+})();
+</script>
+
+<script id="ep-books-js">
+/* EduPulse Books — catalog from EduVibe (Physics Wallah digital books).
+   Data: data/books-catalog.json (built by scripts/build-books-catalog.mjs
+   from browser captures in scripts/books-export/). Covers hotlink the PW
+   CDN; "Read" deep-links to the EduVibe reader (its signed content URLs
+   expire in minutes, so they are never stored). Chapters matched to
+   EduPulse practice banks (data/practice-bank-index.json chapterCounts)
+   get a Practice button -> openPracticeSetup(subject, chapter), the same
+   entry point the NCERT Reader uses. Public API:
+   window.epOpenBooks(bookId?) / window.epCloseBooks(). Hash: #/books[/<bookId>] */
+(function(){
+'use strict';
+var CATALOG=null,BANKS=null,catPromise=null,bankPromise=null,lastFocus=null;
+var state={cls:'All',exam:'All',subject:'All',q:'',book:null,view:'grid'};
+var EXAM_LABELS={'SCHOOL_PREPARATION':'School Prep'};
+var COMBO_SUBJECTS={'PCB':['Biology','Chemistry','Physics'],'PCM':['Physics','Chemistry','Maths']};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(m){try{if(typeof showToast==='function')showToast(m,'info');}catch(e){}}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');}
+var STOP={the:1,a:1,an:1,of:1,and:1,in:1,into:1,for:1,to:1,by:1,on:1};
+function toks(s){return norm(s).split(' ').filter(function(w){return w&&!STOP[w];});}
+function subjectList(bookSubject){
+  var s=String(bookSubject||'').trim();
+  if(COMBO_SUBJECTS[s])return COMBO_SUBJECTS[s].slice();
+  return s.split(',').map(function(x){return x.trim();}).filter(Boolean);
+}
+function fetchJSONChain(urls){
+  var chain=Promise.reject(new Error('no urls'));
+  urls.forEach(function(u){
+    chain=chain.catch(function(){
+      return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' for '+u);return r.json();});
+    });
+  });
+  return chain;
+}
+var DETAILS=null,detPromise=null;
+function loadCatalog(){
+  if(!catPromise)catPromise=fetchJSONChain([
+    '/data/books-index.json',
+    'data/books-index.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-index.json',
+    '/data/books-catalog.json',
+    'data/books-catalog.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-catalog.json'
+  ]).then(function(d){
+    CATALOG=d;
+    (d.books||[]).forEach(function(b){b._hay=norm(b.title+' '+(b.subject||'')+' '+((b.chapters||[]).map(function(c){return c.title;}).join(' ')));});
+    return d;
+  }).catch(function(e){catPromise=null;throw e;});
+  return catPromise;
+}
+function loadDetails(){
+  if(DETAILS)return Promise.resolve(DETAILS);
+  if(!detPromise)detPromise=fetchJSONChain([
+    '/data/books-details.json',
+    'data/books-details.json',
+    'https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/fed6a605-edupulse/data/books-details.json'
+  ]).then(function(d){
+    DETAILS=d;
+    if(CATALOG)(CATALOG.books||[]).forEach(function(b){
+      var det=d[b.id];
+      if(det){if(det.totalPages!=null)b.totalPages=det.totalPages;if(det.chapters)b.chapters=det.chapters;}
+      b._hay=norm(b.title+' '+(b.subject||'')+' '+((b.chapters||[]).map(function(c){return c.title;}).join(' ')));
+    });
+    return d;
+  }).catch(function(e){detPromise=null;throw e;});
+  return detPromise;
+}
+function loadBanks(){
+  if(!bankPromise)bankPromise=fetch('/data/practice-bank-index.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
+    BANKS={};
+    var cc=d.chapterCounts||{};
+    Object.keys(cc).forEach(function(k){
+      var i=k.indexOf('|');if(i<0)return;
+      var subj=k.slice(0,i),chap=k.slice(i+1);
+      (BANKS[subj]=BANKS[subj]||[]).push({chapter:chap,toks:toks(chap),count:cc[k]});
+    });
+    return BANKS;
+  }).catch(function(e){bankPromise=null;BANKS={};return BANKS;});
+  return bankPromise;
+}
+function findPractice(book,chTitle){
+  if(!BANKS||!book)return null;
+  var ct=toks(chTitle);if(!ct.length)return null;
+  var best=null;
+  subjectList(book.subject).forEach(function(subj){
+    (BANKS[subj]||[]).forEach(function(bk){
+      if(norm(bk.chapter)===norm(chTitle)){best={subject:subj,chapter:bk.chapter,count:bk.count,score:99};return;}
+      var inter=0;ct.forEach(function(w){if(bk.toks.indexOf(w)>=0)inter++;});
+      if(!inter)return;
+      var cont=inter/Math.min(ct.length,bk.toks.length);
+      var jac=inter/(ct.length+bk.toks.length-inter);
+      if(cont>=0.66&&jac>=0.33){
+        var score=cont*2+jac;
+        if(!best||score>best.score)best={subject:subj,chapter:bk.chapter,count:bk.count,score:score};
+      }
+    });
+  });
+  return best;
+}
+function examLabel(v){return EXAM_LABELS[v]||v;}
+function classLabel(v){
+  if(CATALOG&&CATALOG.categories&&CATALOG.categories.classes){
+    var opts=CATALOG.categories.classes.options||[];
+    for(var i=0;i<opts.length;i++)if(opts[i].value===v)return opts[i].displayName||v;
+  }
+  return v==='12+'?'Dropper':('Class '+v);
+}
+function subjectMatches(bookSubject,chip){
+  if(chip==='All')return true;
+  if(bookSubject===chip)return true;
+  return subjectList(bookSubject).indexOf(chip)>=0;
+}
+function visibleBooks(){
+  var q=norm(state.q);
+  return (CATALOG.books||[]).filter(function(b){
+    if(state.cls!=='All'&&(!b.classes||b.classes.indexOf(state.cls)<0))return false;
+    if(state.exam!=='All'&&(!b.exams||b.exams.indexOf(state.exam)<0))return false;
+    if(!subjectMatches(b.subject,state.subject))return false;
+    if(q&&b._hay.indexOf(q)<0)return false;
+    return true;
+  });
+}
+function setStatus(html){var s=$('epb-status');if(s)s.innerHTML=html||'';}
+function coverHTML(b){
+  return '<div class="epb-cover"><span class="epb-cover-fallback" aria-hidden="true"><i class="fa-solid fa-book"></i></span>'+(b.coverImage?'<img loading="lazy" src="'+esc(b.coverImage)+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'')+'</div>';
+}
+function badgesHTML(b){
+  var out='',i;
+  var classes=(b.classes||[]).slice(0,3);
+  for(i=0;i<classes.length;i++)out+='<span>'+esc(classLabel(classes[i]))+'</span>';
+  var exams=(b.exams||[]).slice(0,2);
+  for(i=0;i<exams.length;i++)out+='<span>'+esc(examLabel(exams[i]))+'</span>';
+  return out;
+}
+function renderGrid(){
+  var grid=$('epb-grid'),list=visibleBooks();
+  var total=(CATALOG.books||[]).length;
+  $('epb-count').textContent=list.length===total?total+' books':(list.length+' of '+total+' books');
+  if(!list.length){
+    grid.innerHTML='';
+    setStatus('<p>No books match these filters.</p><button type="button" class="epb-btn epb-btn-ghost" id="epb-clear">Clear filters</button>');
+    var cb=$('epb-clear');if(cb)cb.onclick=function(){state.cls='All';state.exam='All';state.subject='All';state.q='';var si=$('epb-search');if(si)si.value='';paintChips();renderGrid();};
+    return;
+  }
+  setStatus('');
+  grid.innerHTML=list.map(function(b){
+    var meta=[b.subject,b.chapterCount?(b.chapterCount+' chapters'):'',b.totalPages?(b.totalPages.toLocaleString('en-IN')+' pages'):''].filter(Boolean).join(' · ');
+    return '<article class="epb-card" data-book="'+esc(b.id)+'" tabindex="0" role="button" aria-label="Open '+esc(b.title)+'">'+coverHTML(b)+'<div class="epb-card-body"><h3>'+esc(b.title)+'</h3><p class="epb-meta">'+esc(meta)+'</p><p class="epb-badges">'+badgesHTML(b)+'</p></div></article>';
+  }).join('');
+}
+function chipRow(elId,kind,options){
+  var el=$(elId);if(!el)return;
+  el.innerHTML=options.map(function(o){
+    return '<button type="button" class="epb-chip'+(state[kind]===o.v?' active':'')+'" data-kind="'+kind+'" data-val="'+esc(o.v)+'">'+esc(o.label)+'</button>';
+  }).join('');
+}
+function paintChips(){
+  var classOpts=[{v:'All',label:'All'}],examOpts=[{v:'All',label:'All'}],seenSubj={},extraSubj=[];
+  if(CATALOG&&CATALOG.categories){
+    (CATALOG.categories.classes.options||[]).forEach(function(o){classOpts.push({v:o.value,label:o.displayName||o.value});});
+    (CATALOG.categories.exams.options||[]).forEach(function(o){examOpts.push({v:o.value,label:examLabel(o.value)});});
+  }
+  var prefOrder=['Biology','Chemistry','Physics','Maths','Science','English','Social Science'];
+  (CATALOG?CATALOG.books:[]).forEach(function(b){subjectList(b.subject).forEach(function(s){if(!seenSubj[s]){seenSubj[s]=1;if(prefOrder.indexOf(s)<0)extraSubj.push(s);}});});
+  var subjOpts=[{v:'All',label:'All'}].concat(prefOrder.filter(function(s){return seenSubj[s];}).map(function(s){return {v:s,label:s};})).concat(extraSubj.sort().map(function(s){return {v:s,label:s};}));
+  chipRow('epb-ch-class','cls',classOpts);
+  chipRow('epb-ch-exam','exam',examOpts);
+  chipRow('epb-ch-subject','subject',subjOpts);
+}
+function renderDetail(b){
+  var chapters=b.chapters||[];
+  var rows='',practiceable=0;
+  chapters.forEach(function(ch,i){
+    var p=findPractice(b,ch.title);
+    if(p)practiceable++;
+    var sub=ch.subtitle&&!/^ch[- ]?\d+$/i.test(ch.subtitle)?' · '+esc(ch.subtitle):'';
+    rows+='<div class="epb-chrow"><span class="epb-chnum">'+esc(ch.order!=null?('CH '+ch.order):('#'+(i+1)))+'</span><div class="epb-chmeta"><b>'+esc(ch.title)+'</b><small>'+(ch.pages?esc(ch.pages+' pages'):'')+sub+'</small></div>'
+      +(p?'<button type="button" class="epb-btn epb-btn-practice epb-practice-btn" data-subj="'+esc(p.subject)+'" data-chap="'+esc(p.chapter)+'" title="Practice '+esc(p.chapter)+' ('+(p.count?p.count.toLocaleString('en-IN')+' questions':'')+')"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Practice</button>':'')
+      +'<a class="epb-btn epb-btn-read" href="'+esc(ch.readerUrl||b.readerUrl)+'" target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read</a></div>';
+  });
+  var metaBits=[b.subject,(b.classes||[]).length?('Class '+(b.classes.join(', '))):'',(b.exams||[]).map(examLabel).join(', '),(b.boards||[]).join(', '),b.year||'',b.publication||''].filter(Boolean).join(' · ');
+  var statsBits=[chapters.length?chapters.length+' chapters':'',b.totalPages?(b.totalPages.toLocaleString('en-IN')+' pages'):'',b.views!=null?('<i class="fa-solid fa-eye" aria-hidden="true"></i> '+Number(b.views).toLocaleString('en-IN')):'',practiceable?(practiceable+' chapter'+(practiceable>1?'s':'')+' with EduPulse practice'):''].filter(Boolean).join(' · ');
+  $('epb-detail').innerHTML=
+    '<div class="epb-detail-head"><div class="epb-detail-cover">'+coverHTML(b)+'</div><div class="epb-detail-meta"><h2>'+esc(b.title)+'</h2>'
+    +'<p>'+esc(metaBits)+'</p><p>'+statsBits+'</p>'
+    +'<div class="epb-detail-actions"><a class="epb-btn epb-btn-read" href="'+esc(b.readerUrl)+'" target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read book</a>'
+    +'<a class="epb-btn epb-btn-ghost" href="'+esc(b.bookUrl)+'" target="_blank" rel="noopener">EduVibe page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div></div>'
+    +'<div class="epb-chlist"><p class="epb-chhead">Chapters ('+chapters.length+')</p>'+(rows||(b.chapters?'<p class="epb-chhead">Chapter list not available yet.</p>':'<p class="epb-chhead"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading chapters…</p>'))+'</div>';
+}
+function showGrid(){
+  state.view='grid';state.book=null;
+  $('epb-grid').hidden=false;$('epb-detail').hidden=true;$('epb-filters').style.display='';
+  $('epb-back').hidden=true;$('epb-title-text').textContent='Books';
+  if(CATALOG){paintChips();renderGrid();}
+  var m=$('epb-main');if(m)m.scrollTop=0;
+  if(location.hash.indexOf('#/books')===0)history.replaceState(null,'',location.pathname+location.search+'#/books');
+}
+function openBook(id){
+  if(!CATALOG)return;
+  var b=null;(CATALOG.books||[]).forEach(function(x){if(x.id===id)b=x;});
+  if(!b){showGrid();return;}
+  state.view='detail';state.book=b;
+  $('epb-grid').hidden=true;$('epb-filters').style.display='none';$('epb-detail').hidden=false;
+  $('epb-back').hidden=false;$('epb-title-text').textContent=b.title;$('epb-count').textContent='';
+  setStatus('');renderDetail(b);
+  if(!b.chapters)loadDetails().then(function(){if(state.book===b)renderDetail(b);}).catch(function(){if(state.book===b)setStatus('<p>Chapter list could not be loaded. <button type="button" class="epb-btn epb-btn-ghost" onclick="window.epOpenBooks(\''+b.id+'\')">Retry</button></p>');});
+  var m=$('epb-main');if(m)m.scrollTop=0;
+  history.replaceState(null,'',location.pathname+location.search+'#/books/'+b.id);
+}
+function epOpenBooks(bookId){
+  var box=$('ep-books');if(!box)return;
+  lastFocus=document.activeElement;box.classList.add('on');
+  if(typeof toggleMobileNav==='function'){try{toggleMobileNav(false);}catch(e){}}
+  document.body.style.overflow='hidden';
+  var cb=$('epb-close');if(cb)cb.focus();
+  if(!CATALOG)setStatus('<p><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading books…</p>');
+  Promise.all([loadCatalog(),loadBanks()]).then(function(){
+    setStatus('');
+    if(bookId)openBook(bookId);else showGrid();
+  }).catch(function(err){
+    if(window.console&&console.error)console.error('Books load failed: '+((err&&err.stack)||err));
+    setStatus('<p>Books could not be loaded ('+esc((err&&err.message)||err)+'). Check your connection, then try again.</p><button type="button" class="epb-btn epb-btn-ghost" id="epb-retry">Try again</button>');
+    var r=$('epb-retry');if(r)r.onclick=function(){epOpenBooks(bookId);};
+  });
+}
+function epCloseBooks(){
+  var box=$('ep-books');if(!box)return;
+  box.classList.remove('on');
+  document.body.style.overflow='';
+  if(location.hash.indexOf('#/books')===0)history.replaceState(null,'',location.pathname+location.search);
+  if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+}
+window.epOpenBooks=epOpenBooks;
+window.epCloseBooks=epCloseBooks;
+function bindBooks(){
+  var box=$('ep-books');if(!box||box.dataset.bound)return;box.dataset.bound='1';
+  $('epb-close').onclick=epCloseBooks;
+  $('epb-back').onclick=function(){showGrid();};
+  var si=$('epb-search'),deb=null;
+  si.addEventListener('input',function(){
+    if(deb)clearTimeout(deb);
+    deb=setTimeout(function(){state.q=si.value;if(state.view==='grid'&&CATALOG){renderGrid();if(state.q&&!DETAILS)loadDetails().then(function(){if(state.view==='grid')renderGrid();}).catch(function(){});}},160);
+  });
+  ['epb-ch-class','epb-ch-exam','epb-ch-subject'].forEach(function(id){
+    $(id).addEventListener('click',function(e){
+      var btn=e.target.closest?e.target.closest('.epb-chip'):null;if(!btn)return;
+      state[btn.dataset.kind]=btn.dataset.val;paintChips();if(state.view==='grid')renderGrid();
+    });
+  });
+  var grid=$('epb-grid');
+  grid.addEventListener('click',function(e){
+    var card=e.target.closest?e.target.closest('.epb-card'):null;if(card)openBook(card.dataset.book);
+  });
+  grid.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var card=e.target.closest?e.target.closest('.epb-card'):null;if(card){e.preventDefault();openBook(card.dataset.book);}
+  });
+  $('epb-detail').addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.epb-practice-btn'):null;if(!btn)return;
+    var subj=btn.dataset.subj,chap=btn.dataset.chap;
+    epCloseBooks();
+    if(typeof openPracticeSetup==='function')openPracticeSetup(subj,chap);
+    else toast('Practice is not available right now.');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!box.classList.contains('on'))return;
+    if(document.activeElement===$('epb-search'))return;
+    if(state.view==='detail')showGrid();else epCloseBooks();
+  });
+  window.addEventListener('hashchange',function(){
+    var m=location.hash.match(/^#\/books(?:\/(.+))?$/);
+    if(m&&!box.classList.contains('on'))epOpenBooks(m[1]||null);
+    else if(m&&m[1]&&state.book&&state.book.id!==m[1]&&CATALOG)openBook(m[1]);
+  });
+}
+bindBooks();
+(function(){
+  var m=location.hash.match(/^#\/books(?:\/(.+))?$/);
+  if(m)epOpenBooks(m[1]||null);
+})();
 })();
 </script>
 
@@ -40114,6 +40485,19 @@ function t3dFrame(now, dt) {
       var gl = __t3d.renderer.getContext();
       var W2 = gl.drawingBufferWidth, H2 = gl.drawingBufferHeight, hit = 0, px = new Uint8Array(4), gx, gy;
       for (gx = 1; gx <= 5 && !hit; gx++) for (gy = 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
+      if (!hit) throw new Error('blank 3D frame');
+    } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
+  }
+}
+
+W.epLectures = { render: renderLectures, stop: stopLecture, go: function (i) { if (S.lec) buildScene(i, false); }, setF: applyFraction };
+})();
+</script>
+
+
+</body>
+</html>
+= 1; gy <= 5 && !hit; gy++) { gl.readPixels(Math.floor(W2 * gx / 6), Math.floor(H2 * gy / 6), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (px[3] > 0) hit = 1; }
       if (!hit) throw new Error('blank 3D frame');
     } catch (e) { if (e && e.message === 'blank 3D frame') throw e; }
   }

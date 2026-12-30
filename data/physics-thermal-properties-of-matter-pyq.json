@@ -1,0 +1,1983 @@
+{
+ "sourceId": "pyq",
+ "sourceLabel": "PYQ",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main PYQ (2002–2026)",
+ "chapter": "Thermal Properties of Matter",
+ "subject": "Physics",
+ "importSource": "https://medzenithjeepyq.pages.dev/ (Team MEDZENITH JEE Main PYQ Portal), chapters: thermal",
+ "questions": [
+  {
+   "id": "mz-thermal-18",
+   "no": 18,
+   "q": "The temperature of a metal strip having coefficient of linear expansion α is increased from T₁ to T₂ resulting in increase of its length by ΔL₁. The temperature is further increased from T₂ to T₃ such that the increase in its length is ΔL₂. Given T₃ + T₁ = 2T₂ and T₂ − T₁ = ΔT, the value of ΔL₂ is ____ .",
+   "o": [
+    "ΔL₁[1 + 2α²(ΔT)²]",
+    "ΔL₁[1 + α²(ΔT)²]",
+    "ΔL₁[1 + 2αΔT]",
+    "ΔL₁[1 + αΔT]"
+   ],
+   "a": 4,
+   "s": "Step 1 (Sequential Expansion): T₃ − T₂ = T₂ − T₁ =\nΔT. At T₂, length L₂ = L₁(1 + αΔT).\nΔL₂ = L₂αΔT = L₁αΔT(1 + αΔT) = ΔL₁[1 + αΔT].\nKahan Galti Ho Sakti Hai: Second step me base length L₂ = L₁ + ΔL₁ hoti hai, L₁ nahi.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2026 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-thermal-19",
+   "no": 19,
+   "q": "Which of the following best represents the temperature versus heat supplied graph for water, in the range of to ?",
+   "o": [
+    "",
+    "",
+    "",
+    "— 87 QUESTIONS"
+   ],
+   "a": 3,
+   "s": "Step 1 (Heating Curve): Ice warms from −20°C to 0°C\n(sloped), melts at 0°C (horizontal), water warms 0°C\nto 100°C (sloped), boils at 100°C (longer horizontal),\nsteam warms to 120°C ⇒ Graph (C).\nKahan Galti Ho Sakti Hai: Vaporisation ka latent heat fusion se zyada hota hai, isliye 100°C par horizontal segment lamba hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/5cda765131b917b216b4"
+    ],
+    [
+     "medzenith-pyq/8e8fd3242850a6dd4c28"
+    ],
+    [
+     "medzenith-pyq/007197854e78d9b14f3a"
+    ],
+    [
+     "medzenith-pyq/b246fd745a1ad6aa1000"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-20",
+   "no": 20,
+   "q": "10 kg of ice at is added to 100 kg of water to lower its temperature from 25 . Consider no heat exchange to surroundings. The decrement to the temperature of water is . (specific heat of ice , specific heat of water , latent heat of fusion of ice )",
+   "o": [
+    "15",
+    "10",
+    "6.67",
+    "11.6"
+   ],
+   "a": 2,
+   "s": "Step 1 (Heat Balance): Heat needed by 10 kg ice to\nreach 0°C & melt = 10(2100×10 + 3.36×10⁵) = 3.57 ×\n10⁶ J.\nLet final temp be T: 3.57 × 10⁶ + 10 × 4200 × T = 100\n× 4200 × (25 − T) ⇒ 462000 T = 6.93 × 10⁶ ⇒ T =\n15°C.\nStep 2 (Decrement): ΔT = 25 − 15 = 10°C.\nKahan Galti Ho Sakti Hai: Decrement poocha hai (25 − 15 = 10°C), final temperature 15°C nahi.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 28th January Morning Shift",
+   "note": "JEE Main 2026 (Online) 28th January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-21",
+   "no": 21,
+   "q": "Rods and of equal dimensions but of different materials are joined as shown in figure. Temperatures of end points and are maintained at and respectively. Given the thermal conductivity of is three times of that of , the temperature at junction points and are (close to):",
+   "o": [
+    "and respectively",
+    "and respectively",
+    "and respectively",
+    "and respectively"
+   ],
+   "a": 3,
+   "s": "Step 1 (Thermal Resistance Network): Let Rₓ = 1, R_{y} =\n3. Central diamond between B and E has two parallel\nbranches, each with (x in series with y) ⇒ R_{branch} = 1\n+ 3 = 4, so R_{BE} = 4/2 = 2.\nStep 2 (Nodal Temperatures): Total R_{AF} = R_{AB} + R_{BE} +\nR_{EF} = 1 + 2 + 3 = 6.\nT_{B} = 100 − (1/6)(60) = 90°C? Wait: AB is x (R=1), BC is\ny (R=3), BD is x (R=1), CE is y (R=3), DE is x (R=1), EF\nis y (R=3)!\nThen branch BCE has R=6, branch BDE has R=2 ⇒ R_{BE}\n= 1.5, Rₜₒₜₐₗ = 5.5.\nT_{B} = 100 − (1/5.5)×60 ≈ 89°C; T_{E} = 40 + (3/5.5)×60 ≈\n73°C.\nKahan Galti Ho Sakti Hai: Diagram me top branch me dono rods y hain aur bottom branch me dono rods x hain, symmetry dhyan se dekhein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2026 (Online) 22nd January Morning Shift",
+   "img": "medzenith-pyq/056afe2405208326e50c"
+  },
+  {
+   "id": "mz-thermal-22",
+   "no": 22,
+   "q": "An aluminium and steel rods having same lengths and cross-sections are joined to make total length of 120 cm at . The coefficient of linear expansion of aluminium and steel are and , respectively. The length of this composite rod when its temperature is raised to , is cm.",
+   "o": [
+    "120.20",
+    "120.06",
+    "120.15",
+    "120.03"
+   ],
+   "a": 3,
+   "s": "Step 1 (Composite Expansion): L_{Al} = L_{Fe} = 60 cm, ΔT\n= 70°C.\nΔL = 60(24×10⁻⁶ + 12×10⁻⁶)×70 = 60 × 36 × 70 ×\n10⁻⁶ = 0.1512 cm ⇒ L = 120.15 cm.\nKahan Galti Ho Sakti Hai: Al ka α 24×10⁻⁶ aur steel ka 1.2×10⁻⁵ = 12×10⁻⁶ hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-23",
+   "no": 23,
+   "q": "A gas based geyser heats water flowing at the rate of 5.0 litres per minute from to . The rate of consumption of the gas is . (Take heat of combustion of gas , specific heat capacity of water )",
+   "o": [
+    "4.2",
+    "2.1",
+    "0.21",
+    "0.42"
+   ],
+   "a": 4,
+   "s": "Step 1 (Heat per second): Mass flow =$\\frac{5}{60}$kg/s.\nPower = ($\\frac{5}{6021}$) × 4200 × 60 = 21,000 J/s.\nGas rate =$\\frac{000}{50000}$= 0.42 g/s.\nKahan Galti Ho Sakti Hai: 5 litres/min ko per second me convert karein aur combustion heat J/g me lein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2026,
+   "exam": "JEE Main 2026 (Online) 21st January Morning Shift",
+   "note": "JEE Main 2026 (Online) 21st January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-24",
+   "no": 24,
+   "q": "Water falls from a height of 200 m into a pool. Calculate the rise in temperature of the water assuming no heat dissipation from the water in the pool. (Take g = 10 m/s2, specific heat of water = 4200 J/(kg K))",
+   "o": [
+    "0.36 K",
+    "0.23 K",
+    "0.48 K",
+    "0.14 K"
+   ],
+   "a": 3,
+   "s": "Step 1 (Energy Conversion): mgh = mcΔT ⇒ ΔT =$\\frac{gh}{c}$\n=$\\frac{10 × 200}{4200}$=$\\frac{20}{42}$≈ 0.48 K.\nKahan Galti Ho Sakti Hai: Mass m dono taraf cancel ho jata hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 8th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 8th April Evening Shift"
+  },
+  {
+   "id": "mz-thermal-25",
+   "no": 25,
+   "q": "Consider a rectangular sheet of solid material of length l = 9 cm and width d = 4 cm. The coefficient of linear expansion is α = 3.1 × 10⁻⁵ K⁻¹ at room temperature and one atmospheric pressure. The mass of sheet m = 0.1 kg and the specific heat capacity Cᵥ = 900 J kg⁻¹ K⁻¹. If the amount of heat supplied to the material is 8.1 × 10² J then change in area of the rectangular sheet is :",
+   "o": [
+    "2.0 × 10⁻⁶ m²",
+    "6.0 × 10⁻⁷ m²",
+    "3.0 × 10⁻⁷ m²",
+    "4.0 × 10⁻⁷ m²"
+   ],
+   "a": 1,
+   "s": "Step 1 (Temperature Rise): ΔT =$\\frac{Q}{mC}$=$\\frac{810}{0.1 × 900}$=\n9 K.\nStep 2 (Area Expansion): ΔA = A(2α)ΔT = (36 × 10⁻⁴)\n× (6.2 × 10⁻⁵) × 9 ≈ 2.0 × 10⁻⁶ m².\nKahan Galti Ho Sakti Hai: Area expansion me β = 2α use hota hai aur cm² ko m² (10⁻⁴) me badlein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 4th April Evening Shift",
+   "note": "JEE Main 2025 (Online) 4th April Evening Shift"
+  },
+  {
+   "id": "mz-thermal-26",
+   "no": 26,
+   "q": "Match List - I with List - II.\nChoose the correct answer from the options given below :",
+   "o": [
+    "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
+    "(A)-(III), (B)-(I), (C)-(II), (D)-(IV)",
+    "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+    "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)"
+   ],
+   "a": 4,
+   "s": "Step 1 (Match Units): Heat capacity = Q/ΔT (J K⁻¹) →\nII; Specific heat (J kg⁻¹ K⁻¹) → III; Latent heat (J kg⁻¹)\n→ I; Thermal conductivity (W m⁻¹ K⁻¹ = J m⁻¹ K⁻¹ s⁻¹)\n→ IV.\nKahan Galti Ho Sakti Hai: Heat capacity aur specific heat capacity ki units me kg ka farq hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "note": "JEE Main 2025 (Online) 2nd April Evening Shift",
+   "table": {
+    "headers": [
+     "List - I",
+     "List - II"
+    ],
+    "rows": [
+     [
+      "(A) Heat capacity of body",
+      "(I) J kg⁻¹"
+     ],
+     [
+      "(B) Specific heat capacity of body",
+      "(II) J K⁻¹"
+     ],
+     [
+      "(C) Latent heat",
+      "(III) J kg⁻¹ K⁻¹"
+     ],
+     [
+      "(D) Thermal conductivity",
+      "(IV) J m⁻¹ K⁻¹ s⁻¹"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mz-thermal-27",
+   "no": 27,
+   "q": "The difference of temperature in a material can convert heat energy into electrical energy. To harvest the heat energy, the material should have",
+   "o": [
+    "low thermal conductivity and high electrical conductivity",
+    "low thermal conductivity and low electrical conductivity",
+    "high thermal conductivity and high electrical conductivity",
+    "high thermal conductivity and low electrical conductivity"
+   ],
+   "a": 1,
+   "s": "Step 1 (Thermoelectric Figure of Merit): To maintain\ntemperature gradient (ΔT), thermal conductivity must\nbe low, and to pass current easily, electrical\nconductivity must be high.\nKahan Galti Ho Sakti Hai: High electrical aur low thermal conductivity best combination hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-thermal-28",
+   "no": 28,
+   "q": "A cup of coffee cools from 90°C to 80°C in t minutes when the room temperature is 20°C. The time taken by the similar cup of coffee to cool from 80°C to 60°C at the same room temperature is:",
+   "o": [
+    "$\\frac{13}{150}$t",
+    "t 13",
+    "$\\frac{5}{1133}$t",
+    "t 10"
+   ],
+   "a": 1,
+   "s": "Step 1 (Newton's Law of Cooling):$\\frac{90 − 80}{t}$= K(85 −\n20) = 65K;$\\frac{80 − 60}{65t' 1}$= K(70 − 20) = 50K.\n$\\frac{t'}{t}$=$\\frac{20}{10}$× =$\\frac{3}{5}$⇒ t' =$\\frac{13}{5}$t.\n50\nKahan Galti Ho Sakti Hai: Average temperature (T₁+T₂)/2 lena na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-thermal-29",
+   "no": 29,
+   "q": "The temperature of a body in air falls from to in 4 minutes. The temperature of the air is . The temperature of the body in the next 4 minutes will be :",
+   "o": [
+    "$\\frac{28}{536}$°C",
+    "°C 3",
+    "$\\frac{42}{134}$°C",
+    "°C 3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cooling Equation):$\\frac{40 − 24}{4}$= K(32 − 16) ⇒ K\n=$\\frac{1}{44−}$min⁻¹.\n$\\frac{2 T}{4}$=$\\frac{1}{546}$($\\frac{24 + T}{2}$− 16) ⇒ 24 − T =$\\frac{T − 8}{2}$⇒ 3T =\n56 ⇒ T = °C.\n3\nKahan Galti Ho Sakti Hai: Exact exponential vs average form me JEE average form use karta hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift"
+  },
+  {
+   "id": "mz-thermal-30",
+   "no": 30,
+   "q": "Which of the following figure represents the relation between Celsius and Fahrenheit temperatures?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 4,
+   "s": "Step 1 (C-F Relation): C =$\\frac{5}{e9pt}$(F − 32) ⇒ positive slope\n(5/9) aur negative C-interc (−160/9) ⇒ Graph (D).\nKahan Galti Ho Sakti Hai: C-axis par intercept negative (−17.8°C) aur F-axis par positive (+32°F) hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "note": "JEE Main 2025 (Online) 24th January Evening Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/5d82489f704b7b7a4558"
+    ],
+    [
+     "medzenith-pyq/0ff2103179416eda24d3"
+    ],
+    [
+     "medzenith-pyq/761153798114241887a8"
+    ],
+    [
+     "medzenith-pyq/a664fb2de8643ace5e07"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-31",
+   "no": 31,
+   "q": "A gun fires a lead bullet of temperature 300 K into a wooden block. The bullet having melting temperature of 600 K penetrates into the block and melts down. If the total heat required for the process is 625 J , then the mass of the bullet is _______ grams. (Latent heat of fusion of lead and specific heat capacity of lead",
+   "o": [
+    "20",
+    "15",
+    "5",
+    "10"
+   ],
+   "a": 4,
+   "s": "Step 1 (Heat to Melt Lead): Q = m[cΔT + L] ⇒ 625 =\nm[125 × 300 + 2.5 × 10⁴] = m[37500 + 25000] =\n62500 m ⇒ m = 0.01 kg = 10 g.\nKahan Galti Ho Sakti Hai: kg ko grams me convert karne ke liye 1000 se multiply karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 23rd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 23rd January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-32",
+   "no": 32,
+   "q": "Two spherical bodies of same materials having radii 0.2 m and 0.8 m are placed in same atmosphere. The temperature of the smaller body is 800 K and temperature of the bigger body is 400 K . If the energy radiated from the smaller body is E, the energy radiated from the bigger body is (assume, effect of the surrounding temperature to be negligible),",
+   "o": [
+    "64 E",
+    "16 E",
+    "E",
+    "256 E"
+   ],
+   "a": 3,
+   "s": "Step 1 (Stefan's Law Ratio): P ∝ r²T⁴.$\\frac{P_{2}}{P_{1}}$= ($\\frac{0.8}{0.2}$)²(\n$\\frac{400}{800}$)⁴ = 16 ×$\\frac{1}{16}$= 1 ⇒ E.\nKahan Galti Ho Sakti Hai: r² aur T⁴ dono powers sahi lagayein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-33",
+   "no": 33,
+   "q": "An amount of ice of mass and temperature is transformed to vapour of temperature by applying heat. The total amount of work required for this conversion is, (Take, specific heat of ice , specific heat of water , specific heat of steam , Latent heat of ice and Latent heat of steam )",
+   "o": [
+    "3022 J",
+    "3043 J",
+    "3003 J",
+    "3024 J"
+   ],
+   "a": 2,
+   "s": "Step 1 (Total Heat for Conversion): Q = m[c_{ice}(10) + L_{f}\n+ c_{w}(100) + Lᵥ + cₛ(10)] = 10⁻³[21000 + 335000 +\n418000 + 2250000 + 19200] = 3043.2 J ≈ 3043 J.\nKahan Galti Ho Sakti Hai: Teeno sensible heats aur dono latent heats sabko add karna hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2025,
+   "exam": "JEE Main 2025 (Online) 22nd January Morning Shift",
+   "note": "JEE Main 2025 (Online) 22nd January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-34",
+   "no": 34,
+   "q": "The resistances of the platinum wire of a platinum resistance thermometer at the ice point and steam point are and respectively. After inserting in a hot bath of temperature , the resistance of platinum wire is :",
+   "o": [
+    "10",
+    "16",
+    "8",
+    "2"
+   ],
+   "a": 2,
+   "s": "Step 1 (Linear Interpolation): R_{T} = R₀ +$\\frac{R_{100} − R_{0}}{100}$T =\n8 +$\\frac{10 − 8}{100}$ (400) = 16 Ω.\nKahan Galti Ho Sakti Hai: Slope (10−8)/100 = 0.02 Ω/°C hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-thermal-35",
+   "no": 35,
+   "q": "On Celsius scale the temperature of body increases by . The increase in temperature on Fahrenheit scale is :",
+   "o": [
+    "75°F",
+    "70°F",
+    "72°F",
+    "68°F"
+   ],
+   "a": 3,
+   "s": "Step 1 (Interval Conversion): ΔF =$\\frac{9}{5}$ΔC =$\\frac{9}{5}$× 40 =\n72°F.\nKahan Galti Ho Sakti Hai: Temperature change (ΔT) me +32 add nahi karte.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 4th April Morning Shift",
+   "note": "JEE Main 2024 (Online) 4th April Morning Shift"
+  },
+  {
+   "id": "mz-thermal-36",
+   "no": 36,
+   "q": "A block of ice at is slowly heated and converted to steam at . Which of the following curves represent the phenomenon qualitatively:",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (Heating Curve): Same as Q19, 0°C par chhota\nflat region aur 100°C par bada flat region, par yahan\n100°C par steam banne ke baad khatam ⇒ Graph (A).\nKahan Galti Ho Sakti Hai: 0°C aur 100°C par temperature constant rehta hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2024,
+   "exam": "JEE Main 2024 (Online) 30th January Evening Shift",
+   "note": "JEE Main 2024 (Online) 30th January Evening Shift",
+   "optionImages": [
+    [
+     "medzenith-pyq/c93139e86cc8c5607743"
+    ],
+    [
+     "medzenith-pyq/5608b7cc7ff05ebd2fb1"
+    ],
+    [
+     "medzenith-pyq/27cb2ed78feed0815379"
+    ],
+    [
+     "medzenith-pyq/6596cd40cd221f901545"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-37",
+   "no": 37,
+   "q": "On a temperature scale ' ', the boiling point of water is and the freezing point is . Assume that the scale is linear. The equivalent temperature corresponding to on the Fahrenheit scale would be:",
+   "o": [
+    "−148°F",
+    "−48°F",
+    "−63°F",
+    "−112°F"
+   ],
+   "a": 1,
+   "s": "Step 1 (Scale Conversion):$\\frac{F − 32}{180}$=$\\frac{−95 − (−15)}{65 − (−15)}$=\n$\\frac{−80}{80}$= −1 ⇒ F = 32 − 180 = −148°F.\nKahan Galti Ho Sakti Hai: Lower fixed point −15°X subtract karte waqt sign dhyan rakhein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 11th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 11th April Morning Shift"
+  },
+  {
+   "id": "mz-thermal-38",
+   "no": 38,
+   "q": "Heat energy of 184 kJ is given to ice of mass 600 g at . Specific heat of ice is and latent heat of ice is 336 A. Final temperature of system will be 0C. B. Final temperature of the system will be greater than 0C. C. The final system will have a mixture of ice and water in the ratio of 5 : 1. D. The final system will have a mixture of ice and water in the ratio of 1 : 5. E. The final system will have water only. Choose the correct answer from the options given below :",
+   "o": [
+    "A and E only",
+    "B and D only",
+    "A and C only",
+    "A and D only"
+   ],
+   "a": 4,
+   "s": "Step 1 (Heat to Reach 0°C): Q₁ = 0.6 × 2222.3 × 12 ≈\n16 kJ. Remaining heat = 184 − 16 = 168 kJ.\nStep 2 (Ice Melted): m_{water} =$\\frac{168}{=313:65}$= 0.5 kg = 500 g.\nIce left = 100 g ⇒ Ice : Water (A and D only).\nKahan Galti Ho Sakti Hai: Ratio Ice : Water poocha hai (1 : 5), Water : Ice nahi (5 : 1).",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 29th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 29th January Evening Shift"
+  },
+  {
+   "id": "mz-thermal-39",
+   "no": 39,
+   "q": "The graph between two temperature scales P and Q is shown in the figure. Between upper fixed point and lower fixed point there are 150 equal divisions of scale P and 100 divisions on scale Q. The relationship for conversion between the two scales is given by :-",
+   "o": [
+    "$\\frac{t_{P}}{1t00}$=$\\frac{t_{Q} − 180}{t 1−5400}$",
+    "$\\frac{P}{1t80}$=$\\frac{Q}{t 1−00180}$ $\\frac{Q}{1t50}$ $\\frac{P}{t 1−0300}$",
+    "=",
+    "$\\frac{Q}{100}$=$\\frac{P}{150}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Graph Intercepts): From graph, at t_{Q} = 0, t_{P} =\n30 (Wait: LFP of P is 30, UFP = 180; LFP of Q = 0, UFP\n= 100) ⇒$\\frac{t_{Q} − 0}{100}$=$\\frac{t_{P} − 30}{150}$.\nKahan Galti Ho Sakti Hai: Graph me P vertical axis par hai aur Q horizontal axis par.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "note": "JEE Main 2023 (Online) 25th January Evening Shift",
+   "img": "medzenith-pyq/762c43d1bd8caae2b740"
+  },
+  {
+   "id": "mz-thermal-40",
+   "no": 40,
+   "q": "If and are the thermal conductivities, and are the lengths and and are the cross sectional areas of steel and copper rods respectively such that . Then, for the arrangement as shown in the figure, the value of temperature of the steel - copper junction in the steady state will be:",
+   "o": [
+    "18°C",
+    "14°C",
+    "45°C",
+    "150°C"
+   ],
+   "a": 3,
+   "s": "Step 1 (Junction Temp):$\\frac{K_{1}A_{1}}{L^{1}L}$(450 − T) =$\\frac{K_{2}A_{2}}{L_{2}}$(T −\n0) ⇒ 450 − T = ($\\frac{K_{2}}{K_{1}}$)($\\frac{A_{2}}{A_{1}}$)($\\frac{1}{L_{2}}$)T = 9 ×$\\frac{1}{2}$× 2 × T =\n9T ⇒ T = 45°C.\nKahan Galti Ho Sakti Hai: Conductance ratios (K₂/K₁)(A₂/A₁)(L₁/L₂) dhyan se substitute karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th July Morning Shift",
+   "img": "medzenith-pyq/35217f52bf3ea3d77894"
+  },
+  {
+   "id": "mz-thermal-41",
+   "no": 41,
+   "q": "Read the following statements : A. When small temperature difference between a liquid and its surrounding is doubled, the rate of loss of heat of the liquid becomes twice. B. Two bodies and having equal surface areas are maintained at temperature and . The thermal radiation emitted in a given time by and are in the ratio . C. A Carnot Engine working between and has an efficiency of . D. When small temperature difference between a liquid and its surrounding is quadrupled, the rate of loss of heat of the liquid becomes twice. Choose the correct answer from the options given below :",
+   "o": [
+    "A, B, C only",
+    "A, B only",
+    "A, C only",
+    "B, C, D only"
+   ],
+   "a": 1,
+   "s": "Step 1 (Verify Statements): A: Newton's law dT/dt ∝\nΔT (True). B: (283/293)⁴ ≈ 0.87 = 1 : 1.15 (True). C: η =\n1 − 100/400 = 75% (True). D: False ⇒ A, B, C only.\nKahan Galti Ho Sakti Hai: Stefan's law me temperatures Kelvin (283 K aur 293 K) me lene hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2022 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-thermal-42",
+   "no": 42,
+   "q": "An ice cube of dimensions is placed in an insulation box of wall thickness . The box keeping the ice cube at of temperature is brought to a room of temperature . The rate of melting of ice is approximately : (Latent heat of fusion of ice is and thermal conducting of insulation wall is )",
+   "o": [
+    "61 × 10⁻³ kg s⁻¹",
+    "61 × 10⁻⁵ kg s⁻¹",
+    "208 kg s⁻¹",
+    "30 × 10⁻⁵ kg s⁻¹"
+   ],
+   "a": 2,
+   "s": "Step 1 (Surface Area): A = 2(0.6×0.5 + 0.5×0.2 +\n0.2×0.6) = 1.04 m².\nStep 2 (Melting Rate):$\\frac{dm}{dt}$=$\\frac{KAΔT}{d × L}$=\n$\\frac{0.05 × 1.04 × 40}{0.01 × 3.4 × 10^{5}}$\n≈ 61 × 10⁻⁵ kg s⁻¹.\nKahan Galti Ho Sakti Hai: Total surface area 2(lb + bh + hl) lena hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 26th July Evening Shift",
+   "note": "JEE Main 2022 (Online) 26th July Evening Shift"
+  },
+  {
+   "id": "mz-thermal-43",
+   "no": 43,
+   "q": "The pressure of the gas in a constant volume gas thermometer is 100 cm of mercury when placed in melting ice at 1 atm. When the bulb is placed in a liquid, the pressure becomes 180 cm of mercury. Temperature of the liquid is : (Given 0C = 273 K)",
+   "o": [
+    "300 K",
+    "400 K",
+    "600 K",
+    "491 K"
+   ],
+   "a": 4,
+   "s": "Step 1 (Constant Volume Gas Thermometer):$\\frac{T}{273}$=\n$\\frac{180}{100}$⇒ T = 1.8 × 273 = 491.4 K ≈ 491 K.\nKahan Galti Ho Sakti Hai: Pressure ratio absolute temperature (Kelvin) ke proportional hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 30th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 30th June Morning Shift"
+  },
+  {
+   "id": "mz-thermal-44",
+   "no": 44,
+   "q": "At what temperature a gold ring of diameter 6.230 cm be heated so that it can be fitted on a wooden bangle of diameter 6.241 cm ? Both the diameters have been measured at room temperature (27C). (Given : coefficient of linear thermal expansion of gold L = 1.4 105 K1)",
+   "o": [
+    "125.7C",
+    "91.7C",
+    "425.7C",
+    "152.7C"
+   ],
+   "a": 4,
+   "s": "Step 1 (Linear Expansion): ΔT =$\\frac{ΔD}{Dα}$=\n$\\frac{0.011}{165.22.370°C×. 1.4 × 10^{−5}}$≈ 126°C ⇒ T = 27 + 126 ≈\nKahan Galti Ho Sakti Hai: Initial temperature 27°C add karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 29th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 29th June Evening Shift"
+  },
+  {
+   "id": "mz-thermal-45",
+   "no": 45,
+   "q": "A lead bullet penetrates into a solid object and melts. Assuming that 40% of its kinetic energy is used to heat it, the initial speed of bullet is : (Given : initial temperature of the bullet = 127C, Melting point of the bullet = 327C, Latent heat of fusion of lead = 2.5 104 J kg1, Specific heat capacity of lead = 125 J/kg K)",
+   "o": [
+    "125 ms1",
+    "500 ms1",
+    "250 ms1",
+    "600 ms1"
+   ],
+   "a": 2,
+   "s": "Step 1 (Energy Balance): 0.4($\\frac{1}{020}$mv²) = m(cΔT + L) ⇒\n0.2v² = 125(200) + 25000 = 5 00 ⇒ v² = 250000 ⇒\nv = 500 m/s.\nKahan Galti Ho Sakti Hai: Only 40% (0.4) of kinetic energy heat me convert hoti hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 27th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 27th June Evening Shift"
+  },
+  {
+   "id": "mz-thermal-46",
+   "no": 46,
+   "q": "A solid metallic cube having total surface area 24 m2 is uniformly heated. If its temperature is increased by 10C, calculate the increase in volume of the cube. (Given = 5.0 104C1).",
+   "o": [
+    "2.4 106 cm3",
+    "1.2 105 cm3",
+    "6.0 104 cm3",
+    "4.8 105 cm3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Side & Volume): 6a² = 24 ⇒ a = 2 m ⇒ V = 8\nm³ = 8 × 10⁶ cm³.\nΔV = V(3α)ΔT = 8 × 10⁶ × 15 × 10⁻⁴ × 10 = 1.2 × 10⁵\ncm³.\nKahan Galti Ho Sakti Hai: 1 m³ = 10⁶ cm³ aur γ = 3α hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th June Evening Shift"
+  },
+  {
+   "id": "mz-thermal-47",
+   "no": 47,
+   "q": "A copper block of mass 5.0 kg is heated to a temperature of 500C and is placed on a large ice block. What is the maximum amount of ice that can melt? [Specific heat of copper : 0.39 J g1C1 and latent heat of fusion of water : 335 J g1]",
+   "o": [
+    "1.5 kg",
+    "5.8 kg",
+    "2.9 kg",
+    "3.8 kg"
+   ],
+   "a": 3,
+   "s": "Step 1 (Heat Balance): m_{ice} =$\\frac{5000 × 0.39 × 500}{335}$≈\n2910 g = 2.9 kg.\nKahan Galti Ho Sakti Hai: 5.0 kg ko 5000 g me convert karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 25th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 25th June Evening Shift"
+  },
+  {
+   "id": "mz-thermal-48",
+   "no": 48,
+   "q": "A 100 g of iron nail is hit by a 1.5 kg hammer striking at a velocity of 60 ms1. What will be the rise in the temperature of the nail if one fourth of energy of the hammer goes into heating the nail? [Specific heat capacity of iron = 0.42 Jg1C1]",
+   "o": [
+    "675C",
+    "1600C",
+    "16.07C",
+    "6.75C"
+   ],
+   "a": 3,
+   "s": "Step 1 (Energy to Nail): ΔT =$\\frac{0.25 × 0.5 × 1.5 × 3600}{100 × 0.42}$\n=$\\frac{675}{42}$≈ 16.07°C.\nKahan Galti Ho Sakti Hai: Specific heat 0.42 J/g·°C me hai, isliye mass 100 g hi rakhein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Evening Shift",
+   "note": "JEE Main 2022 (Online) 24th June Evening Shift"
+  },
+  {
+   "id": "mz-thermal-49",
+   "no": 49,
+   "q": "Two metallic blocks M1 and M2 of same area of cross- section are connected to each other (as shown in figure). If the thermal conductivity of M2 is K then the thermal conductivity of M1 will be : [Assume steady state heat conduction]",
+   "o": [
+    "10 K",
+    "8 K",
+    "12.5 K",
+    "2 K"
+   ],
+   "a": 2,
+   "s": "$\\frac{K(80 − 0)}{8}$\nStep 1 (Steady State):$\\frac{K_{1}(100 − 80)}{16}$= ⇒\n$\\frac{20K_{1}}{16}$= 10K ⇒ K₁ = 8K.\nKahan Galti Ho Sakti Hai: Lengths 16 cm aur 8 cm denominator me hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2022,
+   "exam": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "note": "JEE Main 2022 (Online) 24th June Morning Shift",
+   "img": "medzenith-pyq/89a6a034ba61ac41b38a"
+  },
+  {
+   "id": "mz-thermal-50",
+   "no": 50,
+   "q": "Two thin metallic spherical shells of radii r1 and r2 (r1 < r2) are placed with their centres coinciding. A material of thermal conductivity K is filled in the space between the shells. The inner shell is maintained at temperature 1 and the outer shell at temperature 2(1 < 2). The rate at which heat flows radially through the material is :-",
+   "o": [
+    "$\\frac{4πKr_{1}r_{2}(θ_{2} − θ_{1})}{r_{2} − r_{1}}$",
+    "$\\frac{πr_{1}r_{2}(θ_{2} − θ_{1})}{r_{2} − r_{1}}$",
+    "$\\frac{K(θ_{2} − θ_{1})}{r_{2} − r_{1}}$",
+    "$\\frac{K(θ_{2} − θ_{1})(r_{2} − r_{1})}{4πr_{1}r_{2}}$"
+   ],
+   "a": 1,
+   "s": "$\\frac{r_{2} − r_{1}}{4πKr_{1}r_{2}}$\nStep 1 (Spherical Shell Resistance): Rₜₕ = ⇒\n$\\frac{4πKr_{1}r_{2}(θ_{2} − θ_{1})}{r_{2} − r_{1}}$\nH = .\nKahan Galti Ho Sakti Hai: Spherical shell me geometric mean area 4πr₁r₂ aata hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 31st August Evening Shift",
+   "note": "JEE Main 2021 (Online) 31st August Evening Shift"
+  },
+  {
+   "id": "mz-thermal-51",
+   "no": 51,
+   "q": "The height of Victoria falls is 63 m. What is the difference in temperature of water at the top and at the bottom of fall? [Given 1 cal = 4.2 J and specific heat of water = 1 cal g1C1]",
+   "o": [
+    "0.147 C",
+    "14.76 C",
+    "1.476 C",
+    "0.014 C"
+   ],
+   "a": 1,
+   "s": "Step 1 (Potential Energy to Heat): ΔT =$\\frac{gh}{c}$=\n$\\frac{9.8 × 63}{4200}$= 0.147°C.\nKahan Galti Ho Sakti Hai: c = 1 cal/g°C = 4200 J/kg°C hota hai, aur g = 9.8 m/s² lein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 27th August Evening Shift"
+  },
+  {
+   "id": "mz-thermal-52",
+   "no": 52,
+   "q": "The temperature of equal masses of three different liquids x, y and z are 10C,20C and 30C respectively. The temperature of mixture when x is mixed with y is 16C and that when y is mixed with z is 26C. The temperature of mixture when x and z are mixed will be :",
+   "o": [
+    "28.32C",
+    "25.62C",
+    "23.84C",
+    "20.28C"
+   ],
+   "a": 3,
+   "s": "Step 1 (Specific Heat Ratios): sₓ(16 − 10) = s_{y}(20 −\n16) ⇒ 6sₓ = 4s_{y}.\ns_{y}(26 − 20) = s_{z}(30 − 26) ⇒ 6s_{y} = 4s_{z} ⇒ s_{z} =$\\frac{9}{4}$sₓ.\nStep 2 (Mix x and z): sₓ(T − 10) =$\\frac{9}{4}$sₓ(30 − T) ⇒ 4T\n− 40 = 270 − 9T ⇒ T =$\\frac{310}{13}$≈ 23.84°C.\nKahan Galti Ho Sakti Hai: Heat capacities ka ratio chain rule se sahi nikalna zaroori hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 26th August Evening Shift",
+   "note": "JEE Main 2021 (Online) 26th August Evening Shift"
+  },
+  {
+   "id": "mz-thermal-53",
+   "no": 53,
+   "q": "Two different metal bodies A and B of equal mass are heated at a uniform rate under similar conditions. The variation of temperature of the bodies is graphically represented as shown in the figure. The ratio of specific heat capacities is :",
+   "o": [
+    "$\\frac{8}{33}$",
+    "8",
+    "$\\frac{3}{44}$",
+    "3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Slope of T vs t):$\\frac{dT}{dt}$=$\\frac{P}{ms}$⇒ s ∝$\\frac{1}{slsope}$.\nSlope_{A} = 120/3 = 40; Slope_{B} = 90/6 = 15 ⇒$\\frac{A}{s_{B}}$=$\\frac{15}{40}$\n=$\\frac{3}{8}$.\nKahan Galti Ho Sakti Hai: Specific heat slope ke inversely proportional hoti hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 25th July Morning Shift",
+   "img": "medzenith-pyq/38031a7e9d74353e0066"
+  },
+  {
+   "id": "mz-thermal-55",
+   "no": 55,
+   "q": "A bimetallic strip consists of metals A and B. It is mounted rigidly as shown. The metal A has higher coefficient of expansion compared to that of metal B. When the bimetallic strip is placed in a cold bath, it will :",
+   "o": [
+    "Neither bend nor shrink",
+    "Bend towards the left",
+    "Not bend but shrink",
+    "Bend towards the right"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cooling Bimetallic Strip): Since α_{A} > α_{B}, on\ncooling metal A contracts more than B, so the strip\nbends towards the left (side A).\nKahan Galti Ho Sakti Hai: Heating par kam α ki taraf bend hota hai, aur cooling par zyada α ki taraf.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "note": "JEE Main 2021 (Online) 16th March Evening Shift",
+   "img": "medzenith-pyq/983eefb7f7faa741f888"
+  },
+  {
+   "id": "mz-thermal-57",
+   "no": 57,
+   "q": "Each side of a box made of metal sheet in cubic shape is 'a' at room temperature 'T', the coefficient of linear expansion of the metal sheet is ' '. The metal sheet is heated uniformly, by a small temperature T, so that its new temperature is T + T. Calculate the increase in the volume of the metal box.",
+   "o": [
+    "3a3 T",
+    "4a3 T",
+    "a3 T",
+    "4a3 T"
+   ],
+   "a": 1,
+   "s": "Step 1 (Volume Expansion): ΔV = VγΔT = a³(3α)ΔT =\n3a³αΔT.\nKahan Galti Ho Sakti Hai: Cube ke hollow ya solid hone par thermal expansion same 3α se hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 24th February Morning Shift",
+   "note": "JEE Main 2021 (Online) 24th February Morning Shift"
+  },
+  {
+   "id": "mz-thermal-58",
+   "no": 58,
+   "q": "Three rods of identical cross-section and lengths are made of three different materials of thermal conductivity K1 , K2 and K3 , respectively. They are joined together at their ends to make a long rod (see figure). One end of the long rod is maintained at 100oC and the other at 0oC (see figure). If the joints of the rod are at 70oC and 20oC in steady state and there is no loss of energy from the surface of the rod, the correct relationship between K1 , K2 and K3 is :",
+   "o": [
+    "K1 : K3 = 2 : 3, K2 : K3 = 2 : 5",
+    "K1 < K2 < K3",
+    "K1 : K2 = 5 : 2, K1 : K3 = 3 : 5",
+    "K1 > K2 > K3"
+   ],
+   "a": 1,
+   "s": "Step 1 (Series Conduction): K₁(30) = K₂(50) = K₃(20)\n⇒ 3K₁ = 5K₂ = 2K₃ ⇒ K₁ : K₃ = 2 : 3 and K₂ : K₃ = 2 : 5.\nKahan Galti Ho Sakti Hai: Temperature differences 30°C, 50°C, 20°C inversely proportional to K hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 6th September Evening Slot",
+   "note": "JEE Main 2020 (Online) 6th September Evening Slot",
+   "img": "medzenith-pyq/0fa09f73705656db8abe"
+  },
+  {
+   "id": "mz-thermal-60",
+   "no": 60,
+   "q": "A bullet of mass 5 g, travelling with a speed of 210 m/s, strikes a fixed wooden target. One half of its kinetic energy is converted into heat in the bullet while the other half is converted into heat in the wood. The rise of temperature of the bullet if the specific heat of its material is 0.030 cal/(g – oC) (1 cal = 4.2 × 107 ergs) close to :",
+   "o": [
+    "87.5 oC",
+    "83.3 oC",
+    "38.4 oC",
+    "119.2 oC"
+   ],
+   "a": 1,
+   "s": "Step 1 (Energy to Bullet): 0.5($\\frac{1}{2}$mv²) = mcΔT ⇒ ΔT =\n$\\frac{v^{2}}{4c}$=$\\frac{210^{2}}{4 × 0.030 × 4200}$= 87.5°C.\nKahan Galti Ho Sakti Hai: 0.030 cal/g·°C = 0.030 × 4200 J/kg·°C me convert karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 5th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 5th September Morning Slot"
+  },
+  {
+   "id": "mz-thermal-61",
+   "no": 61,
+   "q": "The specific heat of water = 4200 J kg-1K-1 and the latent heat of ice = 3.4 105 J kg–1. 100 grams of ice at 0oC is placed in 200 g of water at 25oC. The amount of ice that will melt as the temperature of water reaches 0oC is close to (in grams) :",
+   "o": [
+    "63.8",
+    "61.7",
+    "69.3",
+    "64.6"
+   ],
+   "a": 2,
+   "s": "Step 1 (Heat Balance): mₘₑₗₜ =$\\frac{200 × 4.2 × 25}{340}$=\n$\\frac{21000}{340}$= 61.76 g ≈ 61.7 g.\nKahan Galti Ho Sakti Hai: L = 3.4 × 10⁵ J/kg = 340 J/g hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 4th September Morning Slot",
+   "note": "JEE Main 2020 (Online) 4th September Morning Slot"
+  },
+  {
+   "id": "mz-thermal-62",
+   "no": 62,
+   "q": "A calorimeter of water equivalent 20 g contains 180 g of water at 25oC. ‘m’ grams of steam at 100oC is mixed in it till the temperature of the mixure is 31oC. The value of ‘m’ is close to : (Latent heat of water = 540 cal g–1, specific heat of water = 1 cal g–1oC–1)",
+   "o": [
+    "2.6",
+    "2",
+    "4",
+    "3.2"
+   ],
+   "a": 2,
+   "s": "Step 1 (Calorimetry): Total water equivalent = 20 +\n180 = 200 g.\nm(540 + 100 − 31) = 200(31 − 25) ⇒ 609m = 1200 ⇒\nm ≈ 1.97 g ≈ 2 g.\nKahan Galti Ho Sakti Hai: Calorimeter ka water equivalent (20 g) add karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Evening Slot"
+  },
+  {
+   "id": "mz-thermal-63",
+   "no": 63,
+   "q": "When the temperature of a metal wire is increased from 0oC to 10oC, its length increases by 0.02%. The percentage change in its mass density will be closest to :",
+   "o": [
+    "0.008",
+    "0.06",
+    "0.8",
+    "2.3"
+   ],
+   "a": 2,
+   "s": "Step 1 (Density Change): ρ = m/V ⇒ %Δρ = 3(%ΔL) =\n3 × 0.02% = 0.06%.\nKahan Galti Ho Sakti Hai: Density decrease hoti hai aur magnitude 3(ΔL/L) hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 2nd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 2nd September Evening Slot"
+  },
+  {
+   "id": "mz-thermal-64",
+   "no": 64,
+   "q": "One kg of water, at 20oC, heated in an electric kettle whose heating element has a mean (temperature averaged) resistance of 20 . The rms voltage in the mains is 200 V. Ignoring heat loss from the kettle, time taken for water to evaporate fully, is close to : [Specific heat of water = 4200 J/(kg oC), Latent heat of water = 2260 kJ/kg]",
+   "o": [
+    "10 minutes",
+    "22 minutes",
+    "3 minutes",
+    "16 minutes"
+   ],
+   "a": 2,
+   "s": "Step 1 (Power & Heat): P =$\\frac{V^{2}}{00R=}$=$\\frac{40000}{59620000}$= 2000 W.\nQ = 1 × 4200 × 80 + 22600 2 J ⇒ t =\n$\\frac{2596000}{2000}$= 1298 s ≈ 21.6 min ≈ 22 min.\nKahan Galti Ho Sakti Hai: 20°C se 100°C tak heat karne ke baad vaporization heat add karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 12th April Evening Slot"
+  },
+  {
+   "id": "mz-thermal-65",
+   "no": 65,
+   "q": "When M1 gram of ice at –10oC (specific heat = 0.5 cal g–1oC–1 ) is added to M2 gram of water at 50°C, finally no ice is left and the water is at 0°C. The value of latent heat of ice, in cal g–1 is :",
+   "o": [
+    "$\\frac{50M_{2}}{M_{1}}$− 5",
+    "$\\frac{50M_{2}}{M_{1}}$",
+    "$\\frac{5M_{2}}{M_{1}}$− 5",
+    "$\\frac{5M_{1}}{M_{2}}$− 50"
+   ],
+   "a": 1,
+   "s": "Step 1 (Heat Balance): M₁(0.5 × 10 + L) = M₂(1 × 50)\n⇒ L =$\\frac{50M_{2}}{M_{1}}$− 5.\nKahan Galti Ho Sakti Hai: Ice ko −10°C se 0°C laane me 5M₁ cal lagti hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-66",
+   "no": 66,
+   "q": "A massless spring (k = 800 N/m), attached with a mass (500 g) is completely immersed in 1 kg of water. The spring is stretched by 2 cm and released so that it starts vibrating. What would be the order of magnitude of the change in the temperature of water when the vibrations stop completely ? (Assume that the water container and spring receive negligible heat and specific heat of mass = 400 J/kg K, specific heat of water = 4184 J/kg K)",
+   "o": [
+    "10–3 K",
+    "10–1 K",
+    "10–5K",
+    "10–4 K"
+   ],
+   "a": 3,
+   "s": "Step 1 (Energy Conservation):$\\frac{1}{2}$kx² =$\\frac{1}{2}$(800)\n(0.02)² = 0.16 J.\nΔT =$\\frac{0.16}{100.5_{−}×_{5}4K0.0 + 1×4184}$=$\\frac{0.16}{4384}$≈ 3.6 × 10⁻⁵ K ⇒\norder\nKahan Galti Ho Sakti Hai: Order of magnitude 3.6×10⁻⁵ K ka 10⁻⁵ K hoga.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th April Evening Slot",
+   "note": "JEE Main 2019 (Online) 9th April Evening Slot"
+  },
+  {
+   "id": "mz-thermal-68",
+   "no": 68,
+   "q": "Two identical beakers A and B contain equal volumes of two different liquids at 60°C each and left to cool down. Liquid in A has density of 8 × 102 kg/m3 and specific heat of 2000 J kg–1 K–1 while liquid in B has density of 103 kg m–3 and specific heat of 4000 J kg– 1 K–1. Which of the following best describes their temperature versus time graph schematically? (assume the emissivity of both the beakers to be the same)",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 2,
+   "s": "Step 1 (Cooling Rate): |$\\frac{dT}{lidqtui}$| ∝$\\frac{1}{cρoVocl}$. Since ρ_{A}c_{A} = 1.6\n× 10⁶ < ρ_{B}c_{B} = 4 × 10⁶, d A s faster ⇒ Graph\n(B).\nKahan Galti Ho Sakti Hai: Rate of cooling thermal capacity (ρVc) ke inversely proportional hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "optionImages": [
+    [
+     "medzenith-pyq/7c4304ea8189ad64a0b3"
+    ],
+    [
+     "medzenith-pyq/7107526197b0e88c00d0"
+    ],
+    [
+     "medzenith-pyq/153e175002a60de5bf2e"
+    ],
+    [
+     "medzenith-pyq/5850465d95f2741f59f5"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-69",
+   "no": 69,
+   "q": "A thermally insulated vessel contains 150g of water at 0°C. Then the air from the vessel is pumped out adiabatically. A fraction of water turns into ice and the rest evaporates at 0°C itself. The mass of evaporated water will be closest to : (Latent heat of vaporization of water = 2.10 × 106 J kg–1 and Latent heat of Fusion of water = 3.36 × 105 J kg–1)",
+   "o": [
+    "35 g",
+    "130 g",
+    "20 g",
+    "150 g"
+   ],
+   "a": 3,
+   "s": "Step 1 (Adiabatic Evaporation): mLᵥ = (150 − m)L_{f} ⇒\nm(2.10 × 10⁶ + 3.36 × 10⁵) = 150 × 3.36 × 10⁵ ⇒ m =\n$\\frac{504}{24.36}$≈ 20.7 g ≈ 20 g.\nKahan Galti Ho Sakti Hai: Evaporate hone wale mass m ko 150 g me se ghatana na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2019 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-71",
+   "no": 71,
+   "q": "Two rods A and B of identical dimensions are at temperature 30°C. If A is heated upto 180oC and B upto ToC, then the new lengths are the same. If the ratio of the coefficients of linear expansion of A and B is 4 : 3, then the value of T is",
+   "o": [
+    "200oC",
+    "270oC",
+    "230oC",
+    "250oC"
+   ],
+   "a": 3,
+   "s": "Step 1 (Equal Final Length): α_{A}(180 − 30) = α_{B}(T − 30)\n⇒ T − 30 =$\\frac{4}{3}$× 150 = 200 ⇒ T = 230°C.\nKahan Galti Ho Sakti Hai: 30°C add karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-thermal-72",
+   "no": 72,
+   "q": "When 100 g of a liquid A at 100oC is added to 50 g of a liquid B at temperature 75oC, the temperature of the mixture becomes 90oC. The temperature of the mixture, if 100 g of liquid A at 100oC is added to 50 g of liquid B at 50oC, will be :",
+   "o": [
+    "60oC",
+    "70oC",
+    "85oC",
+    "80oC"
+   ],
+   "a": 4,
+   "s": "Step 1 (Find Heat Capacity Ratio): 100s_{A}(100 − 90) =\n50s_{B}(90 − 75) ⇒ 1000s_{A} = 750s_{B} ⇒ 4s_{A} = 3s_{B}.\nStep 2 (New Mixture): 4(100 − T) = 3(T − 50) ×$\\frac{50}{T1)0=0(}$?\nWait: 100s_{A}(100 − T) = 50s_{B}(T − 50) ⇒ 2(100 −\n$\\frac{4}{3}$)(T − 50) ⇒ 600 − 6T = 4T − 200 ⇒ T = 80°C.\nKahan Galti Ho Sakti Hai: 100 g aur 50 g masses dono cases me same hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-thermal-73",
+   "no": 73,
+   "q": "A thermometer graduated according to a linear scale reads a value x0 when in contact with boiling water, and x0/3 when in contact with ice. What is the temperature of an object in oC, if this thermometer in the contact with the object reads x0/2 ?",
+   "o": [
+    "60",
+    "35",
+    "25",
+    "40"
+   ],
+   "a": 3,
+   "s": "$\\frac{x_{0}/2 − x_{0}/3}{x_{0} − x_{0}/3}$ $\\frac{1/6}{2/3}$\nStep 1 (Linear Scale): T = × 100 = ×\n100 = 25°C.\nKahan Galti Ho Sakti Hai: LFP x₀/3 aur UFP x₀ hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-thermal-74",
+   "no": 74,
+   "q": "A metal ball of mass 0.1 kg is heated upto 500oC and dropped into a vessel of heat capacity 800 JK–1 and containing 0.5 kg water. The initial temperature of water and vessel is 30oC. What is the approximate percentage increment in the temperature of the water? [Specific Heat Capacities of water and metal are, respectively, 4200 Jkg–1 K–1 and 400 Jkg–1 K–1]",
+   "o": [
+    "20%",
+    "25%",
+    "15%",
+    "30%"
+   ],
+   "a": 1,
+   "s": "Step 1 (Final Temperature): 0.1 × 400 × (500 − T) =\n(800 + 0.5 × 4200)(T − 30) ⇒ 40(500 − T) = 2900(T −\n30) ⇒ 294T = 10700 ⇒ T = 36.4°C.\nStep 2 (% Increment):$\\frac{6.4}{30}$× 100 ≈ 21% ≈ 20%.\nKahan Galti Ho Sakti Hai: Vessel ki heat capacity 800 J/K add karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 11th January Evening Slot"
+  },
+  {
+   "id": "mz-thermal-75",
+   "no": 75,
+   "q": "Ice at –20oC is added to 50 g of water at 40oC. When the temperature of the mixture reaches 0oC, it is found that 20 g of ice is still unmelted. The amount of ice added to the water was close to (Specific heat of water = 4.2J/g/oC Specific heat of Ice = 2.1J/g/oC Heat of fusion of water at 0oC= 334J/g)",
+   "o": [
+    "100 g",
+    "60 g",
+    "50 g",
+    "40 g"
+   ],
+   "a": 4,
+   "s": "Step 1 (Heat Balance): Heat lost by water = 50 × 4.2 ×\n40 = 8400 J.\nLet m g ice added: m(2.1 × 20) + (m − 20)(334) =\n8400 ⇒ 376m = 15080 ⇒ m = 40.1 g ≈ 40 g.\nKahan Galti Ho Sakti Hai: Poori ice 0°C tak warm hoti hai, par sirf (m − 20) g melt hoti hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 11th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 11th January Morning Slot"
+  },
+  {
+   "id": "mz-thermal-76",
+   "no": 76,
+   "q": "An unknown metal of mass 192 g heated to a temperature of 100oC was immersed into a brass calorimeter of mass 128 g containing 240 g of water at a temperature of 8.4oC. Calculate the specific heat of the unknown metal if water temperature stabilizes at 21.5oC. (Specific heat of brass is 394 J kg–1 K–1)",
+   "o": [
+    "458 J kg–1 K–1",
+    "1232 J kg–1 K–1",
+    "654 J kg–1 K–1",
+    "916 J kg–1 K–1"
+   ],
+   "a": 4,
+   "s": "Step 1 (Calorimetry): 192 × s × (100 − 21.5) = (128 ×\n0.394 + 240 × 4.184)(21.5 − 8.4) ⇒ 15072 s = 1054.6 ×\n13.1 ⇒ s ≈ 916 J kg⁻¹ K⁻¹.\nKahan Galti Ho Sakti Hai: Brass ki specific heat 0.394 J/gK aur water ki 4.184 J/gK use karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Evening Slot",
+   "note": "JEE Main 2019 (Online) 10th January Evening Slot"
+  },
+  {
+   "id": "mz-thermal-77",
+   "no": 77,
+   "q": "A heat source at T = 103 K is connected to another heat reservoir at T = 102 K by a copper slab which is 1 m thick. Given that the thermal conductivity of copper is 0.1 WK–1m–1, the energy flux through it in the steady state is -",
+   "o": [
+    "200 Wm2",
+    "65 Wm2",
+    "120 Wm2",
+    "90 Wm2"
+   ],
+   "a": 4,
+   "s": "Step 1 (Heat Flux):$\\frac{H}{A}$=$\\frac{KΔT}{L}$=$\\frac{0.1 × (1000 − 100)}{1}$=\n90 W m⁻².\nKahan Galti Ho Sakti Hai: Flux = H/A hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 10th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 10th January Morning Slot"
+  },
+  {
+   "id": "mz-thermal-78",
+   "no": 78,
+   "q": "Temperature difference of 120oC is maintained between ends of a uniform rod AB of length 2L. Another bent rod PQ, of same cross-section as AB and length is connected across AB (see figure). In steady state, temperature difference between P and Q will be close to :",
+   "o": [
+    "45oC",
+    "75oC",
+    "60oC",
+    "35oC"
+   ],
+   "a": 1,
+   "s": "Step 1 (Parallel Resistance): Straight part PQ of AB\nhas length L, bent part has length 3L/2.\nSo between P and Q, two branches of resistance R and\n1.5R are in parallel ⇒ R_{PQ} = (1.5/2.5)R = 0.6R.\nStep 2 (Potential Divider): Total resistance = 0.5R +\n0.6R + 0.5R = 1.6R ⇒ ΔT_{PQ} =$\\frac{0.6}{1.6}$× 120 = 45°C.\nKahan Galti Ho Sakti Hai: End segments AP aur QB milkar L = 2L − L ki length banate hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2019,
+   "exam": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "note": "JEE Main 2019 (Online) 9th January Morning Slot",
+   "img": "medzenith-pyq/0b864352c1c512075234"
+  },
+  {
+   "id": "mz-thermal-79",
+   "no": 79,
+   "q": "In an experiment, a sphere of aluminium of mass 0.20 kg is heated upto 150oC. Immediately, it is put into water of volume 150 cc at 27oC kept in a calorimeter of water equivalent to 0.025 kg. Final temperature of the system is 40oC. The specific heat of aluminium is : (take 4.2 Joule = 1 calorie)",
+   "o": [
+    "378 J/kg oC",
+    "315 J/kg oC",
+    "476 J/kg oC",
+    "434 J/kg oC"
+   ],
+   "a": 4,
+   "s": "Step 1 (Calorimetry): 0.20 × s × (150 − 40) = (0.150 +\n0.025) × 4200 × (40 − 27) ⇒ 22s = 0.175 × 4200 × 13\n= 9555 ⇒ s = 434.3 J/kg°C.\nKahan Galti Ho Sakti Hai: 150 cc water = 0.150 kg hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Online) 8th April Morning Slot",
+   "note": "JEE Main 2017 (Online) 8th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-80",
+   "no": 80,
+   "q": "A copper ball of mass 100 gm is at a temperature T. It is dropped in a copper calorimeter of mass 100 gm, filled with 170 gm of water at room temperature. Subsequently, the temperature of the system is found to be 75oC. T is given by: (Given : room temperature = 30oC, specific heat of copper = 0.1 cal/gmoC)",
+   "o": [
+    "825oC",
+    "800oC",
+    "885oC",
+    "1250oC"
+   ],
+   "a": 3,
+   "s": "Step 1 (Calorimetry): 100 × 0.1 × (T − 75) = (100 × 0.1\n+ 170 × 1)(75 − 30) ⇒ 10(T − 75) = 180 × 45 = 8100 ⇒\nT = 885°C.\nKahan Galti Ho Sakti Hai: Copper calorimeter ka heat capacity add karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2017,
+   "exam": "JEE Main 2017 (Offline)",
+   "note": "JEE Main 2017 (Offline)"
+  },
+  {
+   "id": "mz-thermal-81",
+   "no": 81,
+   "q": "200 g water is heated from 40oC to 60oC. Ignoring the slight expansion of water, the change in its internal energy is close to (Given specific heat of water = 4184 J/kg/K) :",
+   "o": [
+    "8.4 kJ",
+    "4.2 kJ",
+    "16.7 kJ",
+    "167.4 kJ"
+   ],
+   "a": 3,
+   "s": "Step 1 (Internal Energy Change): ΔU ≈ Q = 0.2 × 4184\n× (60 − 40) = 16736 J ≈ 16.7 kJ.\nKahan Galti Ho Sakti Hai: Expansion negligible hone par W ≈ 0 ⇒ ΔU = Q.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2016 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-83",
+   "no": 83,
+   "q": "A pendulum clock loses a day if the temperature is and gains a day if the temperature is The temperature at which the clock will show correct time, and the co- efficient of linear expansion of the metal of the pendulum shaft are respectively :",
+   "o": [
+    "30°C; α = 1.85 × 10⁻³/°C",
+    "55°C; α = 1.85 × 10⁻²/°C",
+    "25°C; α = 1.85 × 10⁻⁵/°C",
+    "60°C; α = 1.85 × 10⁻⁴/°C"
+   ],
+   "a": 3,
+   "s": "Step 1 (Time Loss/Gain):$\\frac{12}{4}$=$\\frac{40 − T}{T − 20}$⇒ 3T − 60 =\n40 − T ⇒ T = 25°C.\nStep 2 (Find α):$\\frac{1}{2}$α(15)(86400) = 12 ⇒ α = 1.85 ×\n10⁻⁵/°C.\nKahan Galti Ho Sakti Hai: 1 day = 86400 seconds use karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2016,
+   "exam": "JEE Main 2016 (Offline)",
+   "note": "JEE Main 2016 (Offline)"
+  },
+  {
+   "id": "mz-thermal-84",
+   "no": 84,
+   "q": "An experiment takes 10 minutes to raise the temperature of water in a container from 0oC to 100oC and another 55 minutes to convert it totally into steam by a heater supplying heat at a uniform rate. Neglecting the specific heat of the container and taking specific heat of water to be 1 cal/g oC, the heat of vapourization according to this experiment will come out to be :",
+   "o": [
+    "530 cal/g",
+    "540 cal/g",
+    "550 cal/g",
+    "560 cal/g"
+   ],
+   "a": 3,
+   "s": "Step 1 (Uniform Power):$\\frac{mL}{mc(100)}$=$\\frac{55}{10}$⇒ L = 5.5 ×\n100 = 550 cal/g.\nKahan Galti Ho Sakti Hai: Heater power constant hai so Q ∝ time.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2015,
+   "exam": "JEE Main 2015 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2015 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-85",
+   "no": 85,
+   "q": "A black coloured solid sphere of radius R and mass M is inside a cavity with vacuum inside. The walls of the cavity are maintained at a temperature T0. The initial temperature of the sphere is 3T0. If the specific heat of the material of the sphere varies as T3 per unit mass with the temperature T of the sphere, where is a constant, then the time taken for the sphere to cool down to temperature 2T0 will be ( is Stefan Boltzmann constant)",
+   "o": [
+    "$\\frac{Mα}{4πMRα^{2}σ}$ln($\\frac{3}{126}$)",
+    "ln( ) 4πR²σ 3",
+    "$\\frac{Mα}{16πR^{2}σ}$ln($\\frac{16}{33}$)",
+    "$\\frac{Mα}{16πR^{2}σ}$ln( ) 2"
+   ],
+   "a": 3,
+   "s": "Step 1 (Integrate Cooling): −MαT³$\\frac{dT}{dt}$= 4πR²σ(T⁴ −\nT₀⁴).\nIntegrating from 3T to 2T : t =$\\frac{Mα}{16πR^{2}σ}$ln($\\frac{81 − 1}{16 − 1}$ ) =\n⁰ ⁰\n$\\frac{Mα}{16πR^{2}σ}$ln($\\frac{16}{3}$).\nKahan Galti Ho Sakti Hai: d(T⁴) = 4T³dT ka factor 4 denominator me 4×4 = 16 banata hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 19th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 19th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-86",
+   "no": 86,
+   "q": "Water of volume 2 L in a closed container is heated with a coil of 1 kW. While water is heated, the container loses energy at a rate of 160J/s. In how much time will the temperature of water rise from 27oC to 77oC ? (Specific heat of water is 4.2 kJ/kg K and that of the container is negligible).",
+   "o": [
+    "8 min 20 s",
+    "6 min 2 s",
+    "7 min",
+    "14 min"
+   ],
+   "a": 1,
+   "s": "Step 1 (Net Power): Pₙₑₜ = 1000 − 160 = 840 W.\nt =$\\frac{2 × 4200 × 50}{840}$= 500 s = 8 min 20 s.\nKahan Galti Ho Sakti Hai: 500 s = 8 min 20 s hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-87",
+   "no": 87,
+   "q": "Three rods of Copper, Brass and Steel are welded together to form a Y shaped structure. Area of cross- section of each rod = 4 cm². End of copper rod is maintained at 100°C whereas ends of brass and steel are kept at 0°C. Lengths of the copper, brass and steel rods are 46, 13 and 12 cms respectively. The rods are thermally insulated from surroundings except at ends. Thermal conductivities of copper, brass and steel are 0.92, 0.26 and 0.12 CGS units respectively. Rate of heat flow through copper rod is:",
+   "o": [
+    "1.2 cal/s",
+    "2.4 cal/s",
+    "4.8 cal/s",
+    "6.0 cal/s"
+   ],
+   "a": 3,
+   "s": "Step 1 (Thermal Conductance): C_{Cu} = 0.92×4/46 =\n0.08; C_{Br} = 0.26×4/13 = 0.08; C_{St} = 0.12×4/12 = 0.04.\nStep 2 (Junction Temp & Heat Flow): 0.08(100 − T) =\n(0.08 + 0.04)T ⇒ T = 40°C.\nH_{Cu} = 0.08 × 60 = 4.8 cal/s.\nKahan Galti Ho Sakti Hai: CGS units me hi solve karein taaki answer directly cal/s me aaye.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Offline)",
+   "note": "JEE Main 2014 (Offline)"
+  },
+  {
+   "id": "mz-thermal-88",
+   "no": 88,
+   "q": "The ratio of the coefficient of volume expansion of a glass container to that of a viscous liquid kept inside the container is 1 : 4. What fraction of the inner volume of the container should the liquid occupy so that the volume of the remaining vacant space will be same at all temperatures?",
+   "o": [
+    "2 : 5",
+    "1 : 4",
+    "1 : 64",
+    "1 : 8"
+   ],
+   "a": 2,
+   "s": "Step 1 (Vacant Volume Constant): Vₗγₗ = V_{g}γ_{g} ⇒$\\frac{V_{l}}{V_{g}}$\n=$\\frac{γ_{g}}{γ_{l}}$=$\\frac{1}{4}$.\nKahan Galti Ho Sakti Hai: Ratio container se liquid ka nahi, liquid se container ka poocha hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 23th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-89",
+   "no": 89,
+   "q": "500 g of water and 100 g of ice at 0°C are in a calorimeter whose water equivalent is 40 g. 10 g of steam at 100°C is added to it. Then water in the calorimeter is : (Latent heat of ice = 80 cal/g, Latent heat of steam = 540 cal/g)",
+   "o": [
+    "580 g",
+    "590 g",
+    "600 g",
+    "610 g"
+   ],
+   "a": 2,
+   "s": "Step 1 (Steam Condensation): Heat released by 10 g\nsteam to 0°C = 10(540 + 100) = 6400 cal.\nIce melted = 6400/80 = 80 g.\nTotal water = 500 + 80 + 10 = 590 g.\nKahan Galti Ho Sakti Hai: Condense hui 10 g steam bhi final water mass me add hoti hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 23th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 23th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-90",
+   "no": 90,
+   "q": "On a linear temperature scale Y, water freezes at Y and boils at Y. On this Y scale, a temperature of 340 K would be read as : (water freezes at 273 K and boils at 373 K)",
+   "o": [
+    "−73.7°Y",
+    "−233.7°Y",
+    "−86.3°Y",
+    "−106.3°Y"
+   ],
+   "a": 3,
+   "s": "Step 1 (Scale Conversion):$\\frac{Y − (−160)}{−50 − (−160)}$=\n$\\frac{340 − 273}{−38763.3−°Y2.73}$⇒$\\frac{Y + 160}{110}$= 0.67 ⇒ Y = 73.7 − 160 =\nKahan Galti Ho Sakti Hai: Negative fixed points ke signs dhyan se rakhein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 9th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 9th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-91",
+   "no": 91,
+   "q": "A large cylindrical rod of length is made by joining two identical rods of copper and steel of length each. The rods are completely insulated from the surroundings. If the free end of copper rod is maintained at and that of steel at then the temperature of junction is (Thermal conductivity of copper is 9 times that of steel)",
+   "o": [
+    "90°C",
+    "50°C",
+    "10°C",
+    "67°C"
+   ],
+   "a": 1,
+   "s": "Q91. (AIEEE 2012 (Online) 19th May) => Correct\nAnswer: (A)\nStep 1 (Junction Temp): T =$\\frac{9K(100) + K(0)}{10K}$= 90°C.\nKahan Galti Ho Sakti Hai: Higher conductivity wale end ke paas junction temperature hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 19th May",
+   "note": "AIEEE 2012 (Online) 19th May"
+  },
+  {
+   "id": "mz-thermal-92",
+   "no": 92,
+   "q": "The heat radiated per unit area in hour by a furnace whose temperature is is",
+   "o": [
+    "1.7 × 10¹⁰ J",
+    "1.1 × 10¹² J",
+    "2.8 × 10⁸ J",
+    "4.6 × 10⁶ J"
+   ],
+   "a": 1,
+   "s": "Q92. (AIEEE 2012 (Online) 7th May) => Correct\nAnswer: (A)\nStep 1 (Radiated Energy): E = σT⁴t = 5.7 × 10⁻⁸ ×\n(3000)⁴ × 3600 = 1.66 × 10¹⁰ J ≈ 1.7 × 10¹⁰ J.\nKahan Galti Ho Sakti Hai: 1 hour = 3600 s multiply karna na bhoolein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012 (Online) 7th May",
+   "note": "AIEEE 2012 (Online) 7th May"
+  },
+  {
+   "id": "mz-thermal-93",
+   "no": 93,
+   "q": "of water is heated from to . Ignoring the slight expansion of the water, the change in its internal energy is (specific heat of water is ):",
+   "o": [
+    "8.4 kJ",
+    "84 kJ",
+    "2.1 kJ",
+    "4.2 kJ"
+   ],
+   "a": 1,
+   "s": "Step 1 (Internal Energy): ΔU ≈ mcΔT = 0.1 × 4184 × 20\n= 8368 J ≈ 8.4 kJ.\nKahan Galti Ho Sakti Hai: 100 g = 0.1 kg hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2011,
+   "exam": "AIEEE 2011",
+   "note": "AIEEE 2011"
+  },
+  {
+   "id": "mz-thermal-94",
+   "no": 94,
+   "q": "A long metallic bar is carrying heat from one of its ends to the other end under steady-state. The variation of temperature along the length of the bar from its hot end is best described by which of the following figures?",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (Steady State Temp Gradient): dθ/dx =\nconstant < 0 ⇒ linearly decreasing straight line ⇒\nGraph (A).\nKahan Galti Ho Sakti Hai: Steady state me temperature gradient constant rehta hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2009,
+   "exam": "AIEEE 2009",
+   "note": "AIEEE 2009",
+   "optionImages": [
+    [
+     "medzenith-pyq/7eba45a31d9632c4a205"
+    ],
+    [
+     "medzenith-pyq/0226c1159f7cbb827dfd"
+    ],
+    [
+     "medzenith-pyq/00a7dd3f007b1374fbbe"
+    ],
+    [
+     "medzenith-pyq/87576a5e6897573f4a1e"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-96",
+   "no": 96,
+   "q": "Assuming the Sun to be a spherical body of radius at a temperature of , evaluate the total radiant power incident on Earth at a distance from the Sun Where r0 is the radius of the Earth and is Stefan's constant.",
+   "o": [
+    "4πr₀²R²σ$\\frac{T^{4}}{_{4}r^{2}}$",
+    "πr₀²R²σ$\\frac{T}{r^{2}_{4}}$",
+    "r₀²R²σ$\\frac{T}{4πr^{2}}$",
+    "R²σ$\\frac{T^{4}}{r^{2}}$"
+   ],
+   "a": 2,
+   "s": "Step 1 (Incident Power): Intensity at Earth =\n$\\frac{σ(4πR^{2})T^{4}}{4πr^{2}}$.\nPower on Earth cross-section (πr₀²) = πr₀²R²σ$\\frac{T^{4}}{r^{2}}$.\nKahan Galti Ho Sakti Hai: Earth ka effective interception area πr₀² hota hai, 4πr₀² nahi.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2006,
+   "exam": "AIEEE 2006",
+   "note": "AIEEE 2006"
+  },
+  {
+   "id": "mz-thermal-97",
+   "no": 97,
+   "q": "The figure shows a system of two concentric spheres of radii and are kept at temperatures and , respectively. The radial rate of flow of heat in a substance between the two concentric spheres is proportional to",
+   "o": [
+    "ln($\\frac{r_{2}}{r_{1}}$)",
+    "$\\frac{(r_{2} − r_{1})}{(r_{1}r_{2})}$",
+    "(r₂ − r₁)",
+    "$\\frac{r_{1}r_{2}}{(r_{2} − r_{1})}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Radial Conduction): H =$\\frac{4πK(T_{1} − T_{2})r_{1}r_{2}}{r_{2} − r_{1}}$∝\n$\\frac{r_{1}r_{2}}{r_{2} − r_{1}}$.\nKahan Galti Ho Sakti Hai: Concentric spheres ke liye r₁r₂/(r₂ − r₁) aata hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2005,
+   "exam": "AIEEE 2005",
+   "note": "AIEEE 2005",
+   "img": "medzenith-pyq/2b7d49f946d3d3c0ac5b"
+  },
+  {
+   "id": "mz-thermal-98",
+   "no": 98,
+   "q": "If the temperature of the sun were to increase from to and its radius from to , then the ratio of the radiant energy received on earth to what it was previously will be",
+   "o": [
+    "32",
+    "16",
+    "4",
+    "64"
+   ],
+   "a": 4,
+   "s": "Step 1 (Power Ratio): P ∝ R²T⁴ ⇒ (2)²(2)⁴ = 64.\nKahan Galti Ho Sakti Hai: R² aur T⁴ dono double hone par 4 × 16 = 64.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-thermal-99",
+   "no": 99,
+   "q": "The temperature of the two outer surfaces of a composite slab, consisting of two materials having coefficients of thermal conductivity and and thickness and respectively, are and The rate of heat transfer through the slab, in a steady state is with equal to",
+   "o": [
+    "$\\frac{2}{13}$",
+    "2",
+    "1",
+    "$\\frac{1}{3}$"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equivalent Resistance): R_{eq} =$\\frac{x}{KA}$+$\\frac{4x}{2KA}$=\n$\\frac{3x}{KA}$.\n$\\frac{1}{3}$ $\\frac{1}{3}$\nH = ($\\frac{A(T_{2} − T_{1})K}{x}$)( ) ⇒ f = .\nKahan Galti Ho Sakti Hai: Second slab ka K = 2K aur thickness 4x hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004",
+   "img": "medzenith-pyq/f42afaa8bb02556067a7"
+  },
+  {
+   "id": "mz-thermal-100",
+   "no": 100,
+   "q": "Time taken by a heater to heat one litre of water from to is",
+   "o": [
+    "150 s",
+    "100 s",
+    "50 s",
+    "200 s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Time): t =$\\frac{1 × 4180 × 30}{836}$= 150 s.\nKahan Galti Ho Sakti Hai: 836 W = 200 cal/s hota hai (1 cal = 4.18 J), isse calculation fast ho jati hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2004,
+   "exam": "AIEEE 2004",
+   "note": "AIEEE 2004"
+  },
+  {
+   "id": "mz-thermal-101",
+   "no": 101,
+   "q": "The earth radiates in the infra-red region of the spectrum. The spectrum is correctly given by",
+   "o": [
+    "Rayleigh Jeans law",
+    "Planck's law of radiation",
+    "Stefan's law of radiation",
+    "Wien's law"
+   ],
+   "a": 4,
+   "s": "Step 1 (Spectral Distribution): Complete blackbody\nspectrum across all wavelengths is correctly given by\nPlanck's law of radiation.\nKahan Galti Ho Sakti Hai: Wien's law sirf short wavelengths aur Rayleigh-Jeans sirf long wavelengths par valid hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  },
+  {
+   "id": "mz-thermal-102",
+   "no": 102,
+   "q": "Heat given to a body which raises its temperature by is",
+   "o": [
+    "water equivalent",
+    "thermal capacity",
+    "specific heat",
+    "temperature gradient"
+   ],
+   "a": 2,
+   "s": "Step 1 (Definition): Heat required to raise the\ntemperature of the whole body by 1°C is called\nthermal capacity (heat capacity).\nKahan Galti Ho Sakti Hai: Unit mass ke liye specific heat aur poori body ke liye thermal capacity.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-thermal-103",
+   "no": 103,
+   "q": "Which of the following is more close to a black body?",
+   "o": [
+    "black board paint",
+    "green leaves",
+    "black holes",
+    "red roses"
+   ],
+   "a": 1,
+   "s": "Step 1 (Black Body): Black holes absorb all incident\nradiation without reflection, acting closest to an ideal\nblack body.\nKahan Galti Ho Sakti Hai: Black holes ideal absorber hote hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-thermal-104",
+   "no": 104,
+   "q": "Two spheres of the same material have radii and and temperatures and respectively. The ratio of the energy radiated per second by the first sphere to that by the second is",
+   "o": [
+    "1 : 1",
+    "16 : 1",
+    "4 : 1",
+    "1 : 9"
+   ],
+   "a": 1,
+   "s": "Step 1 (Stefan's Law):$\\frac{P_{1}}{P_{2}}$= ($\\frac{1}{4}$)²($\\frac{4000}{2000}$)⁴ =$\\frac{1}{16}$×\n16 = 1 : 1.\nKahan Galti Ho Sakti Hai: R² aur T⁴ dono cancel ho jate hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2002,
+   "exam": "AIEEE 2002",
+   "note": "AIEEE 2002"
+  },
+  {
+   "id": "mz-thermal-109",
+   "no": 109,
+   "q": "A body cools from to in 5 minutes. The temperature of the surrounding is . The time it takes to cool from to is :",
+   "o": [
+    "500 s",
+    "$\\frac{25}{4350}$s",
+    "s",
+    "420 s"
+   ],
+   "a": 1,
+   "s": "Step 1 (Cooling Time):$\\frac{80 − 60}{300}$= K(70 − 20) ⇒ K =\n$\\frac{1}{76500−}$.\n$\\frac{40}{t}$=$\\frac{1}{750}$(50 − 20) ⇒ t = 500 s.\nKahan Galti Ho Sakti Hai: 5 minutes = 300 s use karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 12th April Morning Shift",
+   "note": "JEE Main 2023 (Online) 12th April Morning Shift"
+  },
+  {
+   "id": "mz-thermal-110",
+   "no": 110,
+   "q": "A body cools in 7 minutes from to . The temperature of the surrounding is . The temperature of the body after the next 7 minutes will be:",
+   "o": [
+    "34°C",
+    "28°C",
+    "32°C",
+    "30°C"
+   ],
+   "a": 2,
+   "s": "Step 1 (Cooling):$\\frac{60 − 40}{0 + T7}$= K(50 − 10) ⇒ K =$\\frac{1}{14}$.\n$\\frac{40 − T}{7}$=$\\frac{1}{14}$($\\frac{4}{2}$− 10) ⇒ T = 28°C.\nKahan Galti Ho Sakti Hai: Same as Q105 with time = 7 min.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 6th April Evening Shift",
+   "note": "JEE Main 2023 (Online) 6th April Evening Shift"
+  },
+  {
+   "id": "mz-thermal-111",
+   "no": 111,
+   "q": "A bowl filled with very hot soup cools from 98C to 86C in 2 minutes when the room temperature is 22C. How long it will take to cool from 75C to 69C?",
+   "o": [
+    "2 minutes",
+    "0.5 minute",
+    "1.4 minutes",
+    "1 minute"
+   ],
+   "a": 3,
+   "s": "Step 1 (Cooling Time):$\\frac{98 − 86}{2}$= K(92 − 22) ⇒ K =\n$\\frac{6}{7705}$.\n$\\frac{− 69}{t}$=$\\frac{6}{70}$(72 − 22) ⇒ t =$\\frac{70}{50}$= 1.4 minutes.\nKahan Galti Ho Sakti Hai: Average temperatures 92°C aur 72°C use karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2023,
+   "exam": "JEE Main 2023 (Online) 25th January Morning Shift",
+   "note": "JEE Main 2023 (Online) 25th January Morning Shift"
+  },
+  {
+   "id": "mz-thermal-112",
+   "no": 112,
+   "q": "A body takes 4 min. to cool from 61 C to 59 C. If the temperature of the surroundings is 30 C, the time taken by the body to cool from 51 C to 49 C is :",
+   "o": [
+    "4 min.",
+    "3 min.",
+    "8 min.",
+    "6 min."
+   ],
+   "a": 4,
+   "s": "Step 1 (Cooling Time):$\\frac{2}{4}$= K(60 − 30) ⇒ K =$\\frac{1}{60}$.\n$\\frac{2}{t}$=$\\frac{1}{60}$(50 − 30) ⇒ t = 6 min.\nKahan Galti Ho Sakti Hai: Average temps 60°C aur 50°C hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2021,
+   "exam": "JEE Main 2021 (Online) 27th July Morning Shift",
+   "note": "JEE Main 2021 (Online) 27th July Morning Shift"
+  },
+  {
+   "id": "mz-thermal-113",
+   "no": 113,
+   "q": "A metallic sphere cools from 50oC to 40o in 300 s. If atmospheric temperature around is 20oC, then the sphere’s temperature after the next 5 minutes will be close to :",
+   "o": [
+    "35oC",
+    "31oC",
+    "33oC",
+    "28oC"
+   ],
+   "a": 3,
+   "s": "Step 1 (Cooling):$\\frac{50 − 40}{0 + T5}$= K(45 − 20) ⇒ K =$\\frac{2}{25}$.\n$\\frac{40 − T}{33°5C.}$=$\\frac{2}{25}$($\\frac{4}{2}$− 20) ⇒ T =$\\frac{100}{3}$≈ 33.3°C ≈\nKahan Galti Ho Sakti Hai: 300 s = 5 minutes hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2020,
+   "exam": "JEE Main 2020 (Online) 3rd September Evening Slot",
+   "note": "JEE Main 2020 (Online) 3rd September Evening Slot"
+  },
+  {
+   "id": "mz-thermal-114",
+   "no": 114,
+   "q": "A body takes 10 minutes to cool from 60oC to 50oC. The tempertature of surroundings is constant at 25oC. Then, the temperature of the body after next 10 minutes will be approximately :",
+   "o": [
+    "47oC",
+    "41oC",
+    "45oC",
+    "43oC"
+   ],
+   "a": 4,
+   "s": "Step 1 (Cooling):$\\frac{60 − 50}{0 +1T0}$= K(55 − 25) ⇒ K =$\\frac{1}{30}$.\n$\\frac{50 − T}{43°1C0.}$=$\\frac{1}{30}$($\\frac{5}{2}$− 25) ⇒ T =$\\frac{300}{7}$≈ 42.8°C ≈\nKahan Galti Ho Sakti Hai: 42.8°C ko closest integer 43°C round karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2018,
+   "exam": "JEE Main 2018 (Online) 15th April Evening Slot",
+   "note": "JEE Main 2018 (Online) 15th April Evening Slot"
+  },
+  {
+   "id": "mz-thermal-115",
+   "no": 115,
+   "q": "Hot water cools from 60oC to 50oC in the first 10 minutes and 42oC in the next 10 minutes. The temperature of the surroundings is :",
+   "o": [
+    "25oC",
+    "10oC",
+    "15oC",
+    "20oC"
+   ],
+   "a": 2,
+   "s": "$\\frac{60 − 50}{50 − 42}$ $\\frac{55 − T_{0}}{46 − T_{0}}$\nStep 1 (Surrounding Temp): = ⇒\n$\\frac{10}{8}$=$\\frac{55 − T_{0}}{46 − T_{0}}$⇒ 5(46 − T ) = 4(55 − T ) ⇒ T =\n⁰ ⁰ ⁰\n10°C.\nKahan Galti Ho Sakti Hai: Time intervals equal (10 min) hain so K aur t cancel ho jate hain.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 12th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 12th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-116",
+   "no": 116,
+   "q": "A hot body, obeying Newton's law of cooling is cooling down from its peak value 80oC to an ambient temperature of 30oC. It takes 5 minutes in cooling down from 80oC to 40oC. How much time will it take to cool down from 62oC to 32oC ? (Given n 2 = 0.693, n 5 = 1.609)",
+   "o": [
+    "3.75 minutes",
+    "8.6 minutes",
+    "9.6 minutes",
+    "6.5 minutes"
+   ],
+   "a": 2,
+   "s": "Step 1 (Exponential Cooling): T − 30 = (Tᵢ − 30)e⁻ᵏᵗ.\n$\\frac{40 − 30}{3802 −− 3300}$=$\\frac{1}{51}$= e⁻⁵ᵏ ⇒ k =$\\frac{ln 5}{5}$ .\n= = e⁻ᵏᵗ ⇒ kt = 4 ln 2 ⇒ t = 5 ×\n62 − 30 16\n$\\frac{4 × 0.693}{1.609}$= 8.6 min.\nKahan Galti Ho Sakti Hai: ln 2 aur ln 5 given hain, isliye exact exponential formula lagayein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2014,
+   "exam": "JEE Main 2014 (Online) 11th April Morning Slot",
+   "note": "JEE Main 2014 (Online) 11th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-117",
+   "no": 117,
+   "q": "A mass of 50 g of water in a closed vessel, with surroundings at a constant temperature takes 2 minutes to cool from 30°C to 25°C. A mass of 100 g of another liquid in an identical vessel with identical surroundings takes the same time to cool from 30°C to 25°C. The specific heat of the liquid is : (The water equivalent of the vessel is 30 g.)",
+   "o": [
+    "2.0 kcal/kg",
+    "7 kcal/kg",
+    "3 kcal/kg",
+    "0.5 kcal/kg"
+   ],
+   "a": 4,
+   "s": "Step 1 (Equal Cooling Rate): Equal thermal capacity:\n(50 + 30) × 1 = 100s + 30 × 1 ⇒ 80 = 100s + 30 ⇒ s =\n0.5 kcal/kg°C.\nKahan Galti Ho Sakti Hai: Vessel ka water equivalent 30 g dono cases me add karein.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Online) 25th April Morning Slot",
+   "note": "JEE Main 2013 (Online) 25th April Morning Slot"
+  },
+  {
+   "id": "mz-thermal-118",
+   "no": 118,
+   "q": "If a piece of metal is heated to temperature and then allowed to cool in a room which is at temperature the graph between the temperature of the metal and time will be closest to",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 3,
+   "s": "Step 1 (Cooling Curve): Exponential decay\napproaching ambient temperature θ₀ asymptotically ⇒\nGraph (C).\nKahan Galti Ho Sakti Hai: Temperature θ₀ se neeche nahi ja sakta.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2013,
+   "exam": "JEE Main 2013 (Offline)",
+   "note": "JEE Main 2013 (Offline)",
+   "optionImages": [
+    [
+     "medzenith-pyq/ce3f29e1ec81b7e7bafb"
+    ],
+    [
+     "medzenith-pyq/f68ae9210557202f20e8"
+    ],
+    [
+     "medzenith-pyq/b5ea66de5a2f7c8d1bd0"
+    ],
+    [
+     "medzenith-pyq/c80fbaef3d2f97d49b27"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-119",
+   "no": 119,
+   "q": "A liquid in a beaker has temperature at time and is temperature of surroundings, then according to Newton's law of cooling the correct graph between and is :",
+   "o": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "a": 1,
+   "s": "Step 1 (Logarithmic Cooling): θ − θ₀ = Ce⁻ᵏᵗ ⇒ logₑ(θ\n− θ₀) = ln C − kt, a straight line with negative slope ⇒\nGraph (A).\nKahan Galti Ho Sakti Hai: y = mx + c linear graph banega, curve nahi.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2012,
+   "exam": "AIEEE 2012",
+   "note": "AIEEE 2012",
+   "optionImages": [
+    [
+     "medzenith-pyq/43b8ebda9781c6c92a66"
+    ],
+    [
+     "medzenith-pyq/b0c92ca29ba60aac2531"
+    ],
+    [
+     "medzenith-pyq/47451cb1ab5b37f79eaa"
+    ],
+    [
+     "medzenith-pyq/9040d878456c1e1c6133"
+    ]
+   ]
+  },
+  {
+   "id": "mz-thermal-120",
+   "no": 120,
+   "q": "According to Newton's law of cooling, the rate of cooling of a body is proportional to where is the difference of the temperature of the body and the surrounding, and is equal to :",
+   "o": [
+    "two",
+    "three",
+    "four",
+    "one"
+   ],
+   "a": 4,
+   "s": "Step 1 (Newton's Law): Rate of cooling ∝ (Δθ)¹ ⇒ n =\n1.\nKahan Galti Ho Sakti Hai: Newton's law of cooling linear (n = 1) hota hai.",
+   "c": "Thermal Properties of Matter",
+   "topic": "JEE Main PYQ",
+   "section": "pyq",
+   "source": "pyq",
+   "year": 2003,
+   "exam": "AIEEE 2003",
+   "note": "AIEEE 2003"
+  }
+ ]
+}
