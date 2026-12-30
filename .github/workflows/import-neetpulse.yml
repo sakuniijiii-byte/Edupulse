@@ -144,6 +144,35 @@ jobs:
             --notes "Temporary transfer asset for run 52827411968. Delete after local import."
           gh release view neetpulse-snapshot-52827411968 --repo "$GITHUB_REPOSITORY" --json url,tagName,assets
 
+  # Transfer the small recovery report after the first recovery attempt. This
+  # job is temporary and is removed with the other diagnostic jobs.
+  recover-report:
+    if: contains(github.event.head_commit.message, '[neetpulse-recovery-report]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: neetpulse-content-recovery-report
+          run-id: 52833590857
+          path: ${{ runner.temp }}/neetpulse-recovery-report
+      - name: Save recovery report
+        run: |
+          mkdir -p data/neetpulse
+          cp "$RUNNER_TEMP/neetpulse-recovery-report/content-assets.json" data/neetpulse/content-assets.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/neetpulse/content-assets.json
+          git commit -m "Record NEET Pulse content recovery report"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
   # One-time recovery of public content images into a small number of local
   # archives. Failed downloads stay documented and use the offline placeholder.
   recover-content:
