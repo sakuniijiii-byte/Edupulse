@@ -13024,7 +13024,7 @@ body.theme-aurora .dv2-hero{background:linear-gradient(135deg,#0e7490,#312e81 55
 <script id="ep-dashboard-redesign-script">
 (() => {
   'use strict';
-  const KEY='edupulse_dashboard_layout_v5';
+  const KEY='edupulse_dashboard_layout_v6';
   const APPEARANCE_KEY='edupulse_dashboard_appearance_v2';
   const themes=[
     {id:'light',label:'Light',swatch:'linear-gradient(135deg,#ffffff 0 50%,#dbeafe 50%)'},
@@ -13039,18 +13039,18 @@ body.theme-aurora .dv2-hero{background:linear-gradient(135deg,#0e7490,#312e81 55
   const THEME_NOTE={light:'Bright and clean',dark:'Easy on the eyes',amoled:'True black, saves battery',forest:'Calm green',aurora:'Cyan and violet',ocean:'Deep blue focus',sunset:'Warm and cosy',sepia:'Paper-like for long reads'};
   const modules=[
     {id:'hero',name:'Welcome & daily goal',desc:'Resume your last session or start practice; see today’s target'},
-    {id:'dailyCheck',name:'Daily checklist',desc:'6 lectures, 500 MCQs, revision, NCERT chapter and test score'},
-    {id:'studyPlan',name:'Today’s study plan',desc:'A short checklist that turns the recommendation into action'},
     {id:'stats',name:'Study snapshot',desc:'Accuracy, total questions, streak and revision due'},
     {id:'recommendation',name:'Your next best step',desc:'A personalized action based on your practice history'},
-    {id:'subjectPerformance',name:'Subject performance',desc:'Compare Biology, Chemistry and Physics accuracy'},
+    {id:'quickStart',name:'Jump-to shortcuts',desc:'Cards that open Practice, Tests, Planner, Circles, NCERT and the Vault'},
+    {id:'studyPlan',name:'Today’s study plan',desc:'A short checklist that turns the recommendation into action'},
     {id:'activity',name:'Weekly activity',desc:'Review your day-by-day consistency'},
     {id:'weak',name:'Needs work',desc:'Open your lowest-accuracy chapters'},
-    {id:'quickStart',name:'Jump-to shortcuts',desc:'Cards that open Practice, Tests, Planner, Circles, NCERT and the Vault'},
-    {id:'campus',name:'Campus',desc:'Daily 10, unread chats, open doubts and your study squad'},
-    {id:'account',name:'Save your progress prompt',desc:'Optional account and backup reminder'},
+    {id:'subjectPerformance',name:'Subject performance',desc:'Compare Biology, Chemistry and Physics accuracy'},
+    {id:'dailyCheck',name:'Daily checklist',desc:'6 lectures, 500 MCQs, revision, NCERT chapter and test score'},
     {id:'saved',name:'Saved question sets',desc:'Retry incorrect, bookmarked and due questions'},
-    {id:'subjects',name:'NCERT subject progress',desc:'Track chapter completion by subject'}
+    {id:'subjects',name:'NCERT subject progress',desc:'Track chapter completion by subject'},
+    {id:'campus',name:'Campus',desc:'Daily 10, unread chats, open doubts and your study squad'},
+    {id:'account',name:'Save your progress prompt',desc:'Optional account and backup reminder'}
   ];
   const defaults=()=>modules.map((m,i)=>({id:m.id,enabled:!['saved','subjects'].includes(m.id),order:i}));
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
@@ -27479,7 +27479,7 @@ function heroHtml(s,x,name){
    +(s.streak>0?'<div class="d5-hero-top"><button type="button" class="d5-chip" onclick="switchTab(\'progress\')" aria-label="'+s.streak+' day streak. Open progress"><i class="fa-solid fa-fire" style="color:#fcd34d" aria-hidden="true"></i> '+s.streak+'-day streak</button></div>':'')
    +'<div class="d5-hero-main"><div class="d5-hero-text"><h2>'+greet+(name?', '+E(name):', future doctor')+'.</h2><p class="d5-sub">'+sub+'</p>'
    +'<div class="d5-cta"><button type="button" class="d5-btn d5-btn-main" onclick="'+p.on+'"><i class="fa-solid '+p.icon+'" aria-hidden="true"></i><span>'+E(p.label)+'</span></button>'
-   +'<button type="button" class="d5-btn d5-btn-ghost" onclick="startDashboardFocusBlock()"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>25-min focus</span></button></div></div>'
+   +'<button type="button" class="d5-btn d5-btn-ghost" onclick="startDashboardFocusBlock()"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>25-min focus</span></button><span class="dv2-qtotal" title="Total questions available on EduPulse"><span class="dv2-qtotal-dot" aria-hidden="true"></span><b class="ep-qtotal-num" data-ep-qtotal="115423">0</b><span>questions on EduPulse</span></span></div></div>'
    +'<button type="button" class="d5-ring'+(done?' is-done':'')+'" onclick="cycleDailyGoal()" aria-label="Daily goal '+s.today+' of '+s.goal+'. Tap to change goal">'
    +'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+R+'" class="bg"/><circle cx="50" cy="50" r="'+R+'" class="fg" stroke-dasharray="'+(C*gp/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg>'
    +'<span class="d5-ring-l"><b>'+s.today+'</b><small>of '+s.goal+'</small></span></button></div>'
@@ -36787,17 +36787,22 @@ function dashCardHtml(){
     :'<div><span class="ncl-kicker"><i class="fa-solid fa-layer-group"></i> NCERT Library</span><h3>All 88 NCERT chapters, one shelf</h3><p>Highlighted extracts, chapter hubs and linked practice for Biology, Chemistry &amp; Physics (XI–XII).</p></div><button type="button" class="ncl-btn primary" id="ncl-dash-open">Open library</button>';
   return '<section class="ncl-card ncl-dash" id="ncl-dash-card">'+body+'</section>';
 }
+var dashCardPending=false;
 function tryDashCard(force){
   try{
     var tab=currentTab;if(typeof tab==='undefined'||tab!=='dashboard')return;
     var main=$('main-container');if(!main)return;
     var existing=$('ncl-dash-card');
     if(existing&&!force)return;
+    if(dashCardPending&&!force)return;
+    dashCardPending=true;
     var load=function(){
+      dashCardPending=false;
       var card=document.createElement('div');
       card.innerHTML=dashCardHtml();
       var node=card.firstChild;
-      if(existing)existing.replaceWith(node);else main.appendChild(node);
+      document.querySelectorAll('.ncl-dash').forEach(function(n){n.remove();});
+      main.appendChild(node);
       var read=$('ncl-dash-read'),open=$('ncl-dash-open');
       if(read)read.onclick=function(){if(window.epOpenNcert)window.epOpenNcert(readerStore().lastBook);};
       if(open)open.onclick=function(){try{switchTab('ncertlib');}catch(e){}};
@@ -40735,6 +40740,49 @@ html body .dv2 .dv2-h h3::before{content:"";width:20px;height:5px;border-radius:
 html body .dv2 .study-section-head h3{display:inline-flex;align-items:center;gap:9px}
 html body .dv2 .study-section-head h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
 @media (max-width:760px){html body .dv2 .dv2-hero{padding:26px 22px}}
+</style>
+<style id="ep-dv6">
+/* ===== Home redesign dv6: the visible d5/dc/reading layer, clean + vivid ===== */
+html body .d5{gap:16px;background:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--teal) 10%,transparent),transparent 62%)}
+html body .d5 .d5-hero{background:linear-gradient(118deg,color-mix(in srgb,var(--teal) 16%,var(--card-bg)),var(--card-bg) 55%)!important;color:var(--text-primary);border:1px solid var(--border-color);border-radius:26px;box-shadow:0 18px 40px -28px rgba(15,23,42,.35)}
+html body .d5 .d5-hero h2{color:var(--text-primary)}
+html body .d5 .d5-sub{color:var(--text-muted)}
+html body .d5 .d5-hero .bz-pill,html body .d5 .d5-chip{background:color-mix(in srgb,var(--teal) 12%,transparent);border-color:color-mix(in srgb,var(--teal) 32%,transparent);color:var(--text-primary)}
+html body .d5 .d5-btn-main{background:linear-gradient(120deg,#14b8a6,#6366f1)!important;color:#fff!important;border:0}
+html body .d5 .d5-btn-ghost{background:transparent;border:1px solid var(--border-color);color:var(--text-primary)}
+html body .d5 .d5-ring{background:color-mix(in srgb,var(--teal) 8%,var(--card-bg));border:1px solid var(--border-color)}
+html body .d5 .d5-ring .bg{stroke:color-mix(in srgb,var(--text-muted) 30%,transparent)}
+html body .d5 .d5-ring .fg{stroke:#14b8a6}
+html body .d5 .d5-ring-l b{color:var(--text-primary)}
+html body .d5 .d5-ring-l small{color:var(--text-muted)}
+html body .d5 .d5-gen{background:color-mix(in srgb,var(--teal) 8%,transparent);border-color:color-mix(in srgb,var(--teal) 28%,transparent);color:var(--text-primary)}
+html body .d5 .d5-gen-ic{background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff}
+html body .d5 .d5-gen-go{color:var(--teal);font-weight:800}
+html body .d5 .d5-h small{color:var(--teal)}
+html body .d5 .d5-h h3{display:inline-flex;align-items:center;gap:9px}
+html body .d5 .d5-h h3::before{content:"";width:20px;height:5px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#6366f1);flex:none}
+html body .d5 .d5-card{border-radius:22px;border:1px solid var(--border-color);background:var(--card-bg);box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .d5 .d5-ri{background:linear-gradient(135deg,color-mix(in srgb,var(--tone,#0d9488) 78%,#fff),var(--tone,#0d9488));color:#fff}
+html body .d5 .d5-stat{border-radius:18px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 2px 10px -6px rgba(15,23,42,.12)}
+html body .d5 .d5-meter i{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+html body .d5 .d5-row{border-radius:16px}
+html body .d5 .d5-row:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}
+html body .d5 .d5-sub-c{border-radius:20px;background:var(--card-bg);border:1px solid var(--border-color);box-shadow:0 2px 10px -6px rgba(15,23,42,.12)}
+html body .d5 .d5-sub-c .bar i,html body .d5 .d5-chap .bar i{background:linear-gradient(90deg,var(--tone,#0d9488),color-mix(in srgb,var(--tone,#0d9488) 55%,#6366f1))}
+html body .d5 .d5-bar i{background:linear-gradient(180deg,#5eead4,#0d9488)}
+html body .d5 .d5-bar.on i{background:linear-gradient(180deg,#a5b4fc,#4f46e5)}
+html body .d5 .d5-go-c{border-radius:20px;background:var(--card-bg);border:1px solid var(--border-color)}
+html body .d5 .d5-go-c .bd{background:linear-gradient(135deg,#14b8a6,#6366f1)}
+html body .d5 .d5-more-btn{display:flex;margin:2px auto;padding:10px 18px;border-radius:999px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-primary);font-weight:800;font-size:12.5px;box-shadow:0 2px 10px -6px rgba(15,23,42,.15)}
+html body .dc{border-radius:22px;border:1px solid var(--border-color);background:var(--card-bg);box-shadow:0 2px 12px -8px rgba(15,23,42,.12)}
+html body .dc .dc-count{background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff;border-radius:16px}
+html body .dc .dc-row{border-radius:14px}
+html body .dc .dc-row.done .dc-chk{background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff;border-color:transparent}
+html body .dc .dc-bar i{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+html body .ncl-dash{border-radius:22px}
+html body .ncl-dash .ncl-btn.primary{background:linear-gradient(120deg,#14b8a6,#6366f1);color:#fff;border:0;border-radius:999px}
+html body .ncl-dash .ncl-bar i{background:linear-gradient(90deg,#14b8a6,#6366f1)}
+@media (prefers-reduced-motion:reduce){html body .d5 .d5-go-c:hover{transform:none}}
 </style>
 </body>
 </html>
