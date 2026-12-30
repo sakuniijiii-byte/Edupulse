@@ -105,22 +105,27 @@ node scripts/import-eduvibe-infinite-practice.mjs --self-test
 
 ## Android (no PC) quick start
 
+Works in **Firefox for Android** (easiest — extensions are natively supported:
+menu → **Add-ons** → install **Tampermonkey** from addons.mozilla.org) or in
+**Kiwi/Lemur** (Chromium-based, install Tampermonkey from the Chrome Web
+Store).
+
 Route A — token → GitHub secret (everything automated afterwards):
-1. Install **Kiwi Browser** (or any Android Chromium browser with extension
-   support) and add **Tampermonkey** from the Chrome Web Store.
-2. Open the raw userscript URL in Kiwi:
+1. Install Tampermonkey in Firefox for Android (menu → Add-ons).
+2. Open the raw userscript URL in Firefox:
    `https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/refs/heads/arena/7a5611df-edupulse/scripts/eduvibe-infinite-capture/eduvibe-infinite-capture.user.js`
    → Tampermonkey offers "Install".
-3. Open `https://pw.eduvibe.cc.cd` in Kiwi, sign in, open the infinite-practice
-   page. Tap the floating **🔑 Copy TOKEN** button → the session JWT is on the
-   clipboard (it falls back to a long-press dialog if the clipboard is blocked).
+3. Open `https://pw.eduvibe.cc.cd` in Firefox, sign in, open the
+   infinite-practice page. Tap the floating **🔑 Copy TOKEN** button → the
+   session JWT is on the clipboard (Firefox asks for clipboard permission; if
+   it is blocked the script shows a long-press dialog instead).
 4. In github.com (mobile web): repo → Settings → Secrets and variables →
    Actions → **New repository secret** → name `EDUVIBE_TOKEN`, paste → save.
 5. Say "done" in the chat — a CI push run then captures the chapter, imports
    it into the Practice banks and deploys.
 
 Route B — full capture on the phone (no secret at all):
-1. Same setup as above (Kiwi + Tampermonkey + userscript).
+1. Same setup as above (Firefox/Tampermonkey + userscript).
 2. Open the infinite-practice page, tap **⬇ Auto-collect chapter** (tap again
    for more sets), then **⬇ Save capture** — `eduvibe-infinite-capture.json`
    lands in your Downloads folder.
