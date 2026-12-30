@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/probe-eduvibe.yml
       - scripts/probe-eduvibe.py
+      - scripts/probe-eduvibe-browser.py
 
 permissions:
   contents: write
@@ -13,20 +14,25 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Probe auth and infinite-practice sub-apps
+      - name: Install Playwright chromium
         run: |
-          python3 scripts/probe-eduvibe.py > /tmp/probe-out.txt 2>&1
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Browser probe of EduVibe guest flow
+        run: |
+          python3 scripts/probe-eduvibe-browser.py > /tmp/probe-out.txt 2>&1 || true
           wc -l -c /tmp/probe-out.txt
           head -c 200000 /tmp/probe-out.txt
-      - name: Commit probe output
+      - name: Commit probe output and captures
         if: always()
         run: |
           cp /tmp/probe-out.txt probe-eduvibe-output.txt || echo "no probe output" > probe-eduvibe-output.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add probe-eduvibe-output.txt
-          git commit -m "EduVibe probe output [bot]" || echo "nothing to commit"
+          if [ -d eduvibe-capture ]; then git add eduvibe-capture; fi
+          git commit -m "EduVibe browser probe output [bot]" || echo "nothing to commit"
           git push
