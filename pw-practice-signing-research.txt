@@ -15,19 +15,19 @@ curl: (6) Could not resolve host: cdn.js
 
 downloaded bundles:
 total 3704
-drwxr-xr-x 2 runner runner    4096 Dec 30 18:21 .
-drwxr-xr-x 3 runner runner    4096 Dec 30 18:21 ..
--rw-r--r-- 1 runner runner  249055 Dec 30 18:21 auth.pw.eduvibe.cc.cd_remoteEntry.js
--rw-r--r-- 1 runner runner 1888515 Dec 30 18:21 pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js
--rw-r--r-- 1 runner runner   94892 Dec 30 18:21 pw.eduvibe.cc.cd_assets_rolldown-runtime-CXHxssQy.js
--rw-r--r-- 1 runner runner  521292 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-hls-C9zasEeQ.js
--rw-r--r-- 1 runner runner  195584 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-react-CyUat5UQ.js
--rw-r--r-- 1 runner runner  190300 Dec 30 18:21 pw.eduvibe.cc.cd_assets_vendor-router-DwMFMdGG.js
--rw-r--r-- 1 runner runner       0 Dec 30 18:21 pw.eduvibe.cc.cd_cdn-cgi_challenge-platform_scripts_precursor_main.js
--rw-r--r-- 1 runner runner   16879 Dec 30 18:21 pw.eduvibe.cc.cd_manifest.js
--rw-r--r-- 1 runner runner   16879 Dec 30 18:21 pw.eduvibe.cc.cd_remoteEntry.js
--rw-r--r-- 1 runner runner   31853 Dec 30 18:21 static.cloudflareinsights.com_beacon.min.js
--rw-r--r-- 1 runner runner  556395 Dec 30 18:21 status.eduvibe.cc.cd_remoteEntry.js
+drwxr-xr-x 2 runner runner    4096 Dec 30 18:23 .
+drwxr-xr-x 3 runner runner    4096 Dec 30 18:23 ..
+-rw-r--r-- 1 runner runner  249055 Dec 30 18:23 auth.pw.eduvibe.cc.cd_remoteEntry.js
+-rw-r--r-- 1 runner runner 1888515 Dec 30 18:23 pw.eduvibe.cc.cd_assets_index-DJNTPB7B.js
+-rw-r--r-- 1 runner runner   94892 Dec 30 18:23 pw.eduvibe.cc.cd_assets_rolldown-runtime-CXHxssQy.js
+-rw-r--r-- 1 runner runner  521292 Dec 30 18:23 pw.eduvibe.cc.cd_assets_vendor-hls-C9zasEeQ.js
+-rw-r--r-- 1 runner runner  195584 Dec 30 18:23 pw.eduvibe.cc.cd_assets_vendor-react-CyUat5UQ.js
+-rw-r--r-- 1 runner runner  190300 Dec 30 18:23 pw.eduvibe.cc.cd_assets_vendor-router-DwMFMdGG.js
+-rw-r--r-- 1 runner runner       0 Dec 30 18:23 pw.eduvibe.cc.cd_cdn-cgi_challenge-platform_scripts_precursor_main.js
+-rw-r--r-- 1 runner runner   16879 Dec 30 18:23 pw.eduvibe.cc.cd_manifest.js
+-rw-r--r-- 1 runner runner   16879 Dec 30 18:23 pw.eduvibe.cc.cd_remoteEntry.js
+-rw-r--r-- 1 runner runner   31853 Dec 30 18:23 static.cloudflareinsights.com_beacon.min.js
+-rw-r--r-- 1 runner runner  556395 Dec 30 18:23 status.eduvibe.cc.cd_remoteEntry.js
 
 files mentioning signature/puzzle:
 pw-capture-out/js/auth.pw.eduvibe.cc.cd_remoteEntry.js
@@ -55,5 +55,8 @@ tion(){var c={};c[u("Q^d%",821)]=function(c,s){return c<=s},c[u("Vw@&",732)]=fun
 
 === deeper: how requests are sent (fetch/XMLHttpRequest usage) ===
 === (_frameSeedPoolSpecZshu + 27 | 0) ? "oike" : "pplb"))), 151, 207)) ? window.fetch(
+
+=== does the app patch window.fetch? ===
+--- assignments ---
 
 === deeper: global exposure of api/request helpers ===

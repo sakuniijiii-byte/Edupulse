@@ -1,26 +1,26 @@
 == auth.penpencil.cc.cd/count (with browser Origin header) ==
 HTTP/2 403 
-date: Wed, 30 Dec 2026 18:21:10 GMT
+date: Wed, 30 Dec 2026 18:24:00 GMT
 content-type: text/html; charset=UTF-8
 cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
 expires: Thu, 01 Jan 1970 00:00:01 GMT
 referrer-policy: same-origin
 x-frame-options: SAMEORIGIN
-report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=29NkH08Zmk%2BR7Yh1pS0KF3BSHEpBUzN3pG4ckI6aLP5oc26sGgMjFNUzNCjYFpGs5Mcv8RIF3IouCmWLVdbZoftovujL%2B0bsYbcSy1%2BUewnSEUggeuP6JvI6hquHa8XnXiR6dbWW4Q%3D%3D"}]}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=SViBJ2NAcHLLGnpOOovTGi6gxcaxXc9hd2%2FhxG0MA%2FhTm06MflLZPqHemFz7RPdLZxpEML%2FVVG75PLC%2FfuVK7hszY1Tf6qX1eRx8%2B9nQ8rge7wyAIbAgD602IEe2TrNl%2Brwj%2B5RJjw%3D%3D"}]}
 nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
 server: cloudflare
-cf-ray: a723100bdd42a49b-SEA
+cf-ray: a72314335ec8483d-SJC
 alt-svc: h3=":443"; ma=86400
 
 
 == auth.penpencil.cc.cd/count (no Origin header) ==
 HTTP/2 403 
-date: Wed, 30 Dec 2026 18:21:10 GMT
+date: Wed, 30 Dec 2026 18:24:00 GMT
 content-type: text/html; charset=UTF-8
-content-length: 4918
+content-length: 4928
 accept-ch: Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA
 cf-mitigated: challenge
-content-security-policy: default-src 'none'; script-src 'nonce-d3oD3uhShlN7RsYd7RetBH' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'
+content-security-policy: default-src 'none'; script-src 'nonce-FLH6V1MLjldEXNI3rlONJc' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'
 server: cloudflare
 critical-ch: Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA
 cross-origin-embedder-policy: require-corp
@@ -29,23 +29,23 @@ cross-origin-resource-policy: same-origin
 origin-agent-cluster: ?1
 permissions-policy: accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*
 referrer-policy: same-origin
-server-timing: chlray;desc="a723100c386d87d4"
+server-timing: chlray;desc="a7231433bdaaee14"
 x-content-type-options: nosniff
 x-frame-options: SAMEORIGIN
-report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YLM6hoqeH2GGSd2el8JLdfkFY6Js3dc39E%2B44yC547O8EZocTSzvlACysH9KDZJXe5uZuDjQVztfigO9eLAE1yQ7QlVa803XuAe9EkmlQPXX0EzXZY6vh3EDe9QkYKptr862OBM2vw%3D%3D"}]}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=KQ2VJVoO436Fvojsd%2FqKdwjgdUDiyTIsveafGz5p69MqpvjsCoE7DFzYPgwOXD66UrPl%2BM%2BNY2OBWylOpXhCMnPAA1BawLGx%2FPRXWoWQPZrVJ5gllnXQvl1r3%2BWpGYcEOrIsavuj%2Bw%3D%3D"}]}
 nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-ray: a723100c386d87d4-SEA
+cf-ray: a7231433bdaaee14-SJC
 alt-svc: h3=":443"; ma=86400
 
 
 == auth.penpencil.cc.cd/ (root) ==
 HTTP/2 403 
-date: Wed, 30 Dec 2026 18:21:10 GMT
+date: Wed, 30 Dec 2026 18:24:00 GMT
 content-type: text/html; charset=UTF-8
-content-length: 4907
+content-length: 4898
 accept-ch: Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA
 cf-mitigated: challenge
-content-security-policy: default-src 'none'; script-src 'nonce-Lu1v5fTkaE9DK92wRfR2bz' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'
+content-security-policy: default-src 'none'; script-src 'nonce-ceJHsS4AUdKx07BG4uafoJ' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'
 server: cloudflare
 critical-ch: Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA
 cross-origin-embedder-policy: require-corp
@@ -54,11 +54,11 @@ cross-origin-resource-policy: same-origin
 origin-agent-cluster: ?1
 permissions-policy: accelerometer=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=(),xr-spatial-tracking=*
 referrer-policy: same-origin
-server-timing: chlray;desc="a723100c9ca96dc4"
+server-timing: chlray;desc="a72314342f1f23fd"
 x-content-type-options: nosniff
 x-frame-options: SAMEORIGIN
-report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uqTFcgbqcVvVa2Hwp9rSlz2gW42CXV%2FIyY5BcSYbYERJRJs3U0O8MltNFnHTbyEvRL%2BMR201ghQ4OVpRviqDN6RoqMvJQeqAB%2Fiju%2FGTp91VGzPD%2FMFl5%2BosWt9rygBi2tWlFkLggQ%3D%3D"}]}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=kzz0tlx6fL10TCNdOd0le6%2BozltgEsaRQLtLuP59Ft0NwgFRMD112N2jFbFq6VVAI1lW0Fx3s1KDUl88SwvTybKqXQvYUNdWFnkoEbAHH6wljQvBz3ohjBJl3A9xXbV9%2B8xi0LtnKg%3D%3D"}]}
 nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
-cf-ray: a723100c9ca96dc4-SEA
+cf-ray: a72314342f1f23fd-SJC
 alt-svc: h3=":443"; ma=86400
 
