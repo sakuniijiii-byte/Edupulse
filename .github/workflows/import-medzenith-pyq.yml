@@ -14,6 +14,12 @@ on:
         required: false
         default: ''
         type: string
+  # GitHub only lists workflow_dispatch workflows from the default branch, so
+  # on this feature branch the import is started by a push whose head commit
+  # message contains [import-medzenith]. The commit this workflow pushes does
+  # not contain the marker, so it never re-triggers itself.
+  push:
+    branches: [arena/fed6a605-edupulse]
 
 permissions:
   contents: write
@@ -24,6 +30,7 @@ concurrency:
 
 jobs:
   import:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[import-medzenith]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
