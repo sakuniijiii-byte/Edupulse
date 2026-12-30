@@ -14,6 +14,15 @@ bundle /config.js http=200 size=500
 == /api/ strings in bundles ==
 == fetch( call contexts ==
 == firestore / netlify-function access patterns ==
+== round 3: start/submit auth probes ==
+[401] (27 bytes) free-start-nobody POST https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4/start
+[401] (27 bytes) free-start-emptyjson POST https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4/start
+[404] (21 bytes) free-start-get GET https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4/start
+[401] (27 bytes) paid-start-nobody POST https://rankify-academy.netlify.app/api/tests/6f84cb16f8c8920182d3aee3/start
+[401] (27 bytes) free-submit-empty POST https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4/submit
+[401] (27 bytes) free-save-empty POST https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4/save
+[200] (164 bytes) health GET https://rankify-academy.netlify.app/api/health
+[200] (3694 bytes) img-logo GET https://rankify-academy.netlify.app/api/img/6d961b521a384a65b760fd2d63e56056
 == candidate paper endpoints for free test 74644803fea7d0f2996c71e4 ==
 [404] (21 bytes) https://rankify-academy.netlify.app/api/test/74644803fea7d0f2996c71e4
 [404] (21 bytes) https://rankify-academy.netlify.app/api/tests/74644803fea7d0f2996c71e4
