@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-30T19:11:53.577Z",
+  "site": "https://pw.eduvibe.cc.cd",
+  "pages": [
+    {
+      "url": "https://pw.eduvibe.cc.cd/",
+      "status": 403,
+      "bytes": 5206,
+      "note": "cloudflare challenge"
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3",
+      "status": 403,
+      "bytes": 5622,
+      "note": "cloudflare challenge"
+    }
+  ],
+  "bundles": [],
+  "probes": [
+    {
+      "label": "subjects-noauth",
+      "method": "GET",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+      "headers": {
+        "client-id": "5eb393ee95fab7468a79d189",
+        "client-type": "WEB",
+        "client-version": "300"
+      },
+      "status": 403,
+      "cfMitigated": "challenge",
+      "bodyHead": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-xmQCASo4j1eLPmeq9SbCIV&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges",
+      "error": null
+    }
+  ]
+}
