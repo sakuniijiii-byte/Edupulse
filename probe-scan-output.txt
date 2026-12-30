@@ -1,7 +1,11 @@
 === Phase 1: fast proxy scan (limited 2500, 8s timeout) ===
 pool: 7206
-Traceback (most recent call last):
-  File "/home/runner/work/Edupulse/Edupulse/scripts/ev-probe22.py", line 75, in <module>
-    random.Random(int(time.time()) % 9999).shuffle(pool)
-    ^^^^^^
-NameError: name 'random' is not defined. Did you forget to import 'random'?
+auth winners: 4 ['http://161.248.176.2:8080', 'http://103.169.154.4:82', 'http://202.160.174.83:8080', 'http://103.155.130.134:8082']
+=== Phase 2: mint token + verify subjects egress (max 10, 10s) ===
+  SUBJ http://202.160.174.83:8080 -> -1 OTHER 10.28s b"URLError(TimeoutError('timed out'))"
+  bypass fail http://161.248.176.2:8080
+  bypass fail http://103.169.154.4:82
+  bypass fail http://103.155.130.134:8082
+FAST PROXIES: []
+NO FAST PROXIES
+DONE
