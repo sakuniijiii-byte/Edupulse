@@ -10,7 +10,7 @@ def get(url, timeout=30):
         return r.status, r.read()
 
 
-def snippets(blob, kw, ctx=300, maxn=10):
+def snippets(blob, kw, ctx=650, maxn=10):
     out = []
     for m in re.finditer(re.escape(kw), blob, re.I):
         s = max(0, m.start() - ctx); e = min(len(blob), m.end() + ctx)
@@ -96,11 +96,12 @@ print(f"--- path fragments ({len(frags)})")
 for s in sorted(frags)[:200]:
     print("FRAG:", s)
 
-for kw in ["infinitePractice", "start-test", "test-service", "difficultyLevel", "questionsCount",
-           "examCategory", "isReattempt", "testMode", "Authorization", "Bearer", "penpencil", "apiUrl"]:
+for kw in ["/infinite-practice/subjects", "/infinite-practice/chapters", "fetchSubjects", "fetchChapters",
+           "startPracticeTest", "submitPracticeTest", "submitQuestion", "test-solution", "solution",
+           "Content-Type", "application/json", "client-id", "device-type", "token"]:
     sn = snippets(blob, kw)
     print(f"--- snippets {kw!r}: {len(sn)}")
     for s in sn:
-        print("SNIP:", s[:760])
+        print("SNIP:", s[:1600])
 
 print("DONE")
