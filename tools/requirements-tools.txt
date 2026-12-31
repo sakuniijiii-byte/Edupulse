@@ -1,0 +1,11 @@
+# Pinned tools for Arivihan endpoint research (see tools/TOOLS-AND-SKILLS.md).
+# Top-level pins only; pip resolves transitives (requests, warcio, httpcore,
+# anyio, click, idna, certifi, urllib3, charset-normalizer, h11,
+# typing_extensions, six -- all downloaded as wheels on 2026-12-31).
+# Install (local machine, unrestricted egress):
+#   python3 -m venv tools/.venv
+#   tools/.venv/bin/pip install -r tools/requirements-tools.txt
+dnspython==2.9.2
+waybackpy==3.0.6
+cdx-toolkit==0.9.39
+httpx==0.29.0
