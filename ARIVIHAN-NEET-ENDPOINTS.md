@@ -377,6 +377,169 @@ from this report.) Wayback CDX sample for `browser.arivihan.com*`
   package `arivihan.technologies.doubtbuzzter2`. Third-party mirrors,
   not official endpoints.
 
+### 2.7 Fifth pass — Doctors Batch 2027 deep probe (2026-12-31)
+
+Doctors Batch probed on its own surfaces (not via NEETGPT pages). Fetched
+directly this pass: three YouTube pages (incl. Reloaded launch transcript
+chunks 1 and 4; chunks 2–3 unread), two faculty Telegram pages
+(`@drshivani` chunk 0; `@anushkamaamchemistry?before=3380` chunk 0),
+Play listing chunk 1, pinjratod-analysis via two more shortlinks, and a
+single root GET to `personalised-path.…`. No login, join, comment, form or
+upload anywhere; WhatsApp/Instagram pages themselves were not fetched
+(only their URLs as printed in fetched descriptions).
+
+#### 2.7.1 Positioning and claimed features (fetched description text)
+
+Target audience as printed: **English-medium droppers** (Part-4 free-class
+description: “exclusively for English Medium Droppers”); Play “What's new”
+calls the December dropper push “for 12th-pass repeaters”. Reloaded is
+pitched not as lectures alone but as “ARIVIHAN's next-generation learning
+and improvement system” (launch description) / “an improvement system that
+helps you learn, analyze, and perform better every day” (orientation
+description). Feature lists in the two fetched Reloaded descriptions:
+
+- Complete NEET 2027 syllabus; NCERT-focused Biology; Physics/Chemistry
+  concept mastery; PYQs, revision sessions, exam strategy.
+- Daily Practice Questions (DPPs); chapter-wise **and** full-length mock
+  tests; detailed test analysis & improvement reports.
+- Personal mentorship & individual guidance; time management;
+  personalised study roadmaps (launch) / consistent progress tracking
+  (orientation); doubt support — orientation description specifies
+  “24×7 Doubt Support”, launch description says only “Doubt Support”.
+- Play listing (chunk 1 fetched, “Updated Dec 23, 2026”) carries a shorter
+  variant under the spelling “Doctor's Batch: NEET 2026 & 2027”: live and
+  recorded classes, personalised practice for weak topics, NEET mock
+  tests/PYQs/test series. No price in the listing text.
+
+All of the above is marketing/description copy; the batch content itself
+sits behind the app (see §2.5/§4) and was not entered.
+
+#### 2.7.2 Videos fetched directly + spoken specifics (Reloaded launch)
+
+| Video | Channel | Dated | Fetched figures | Description links (resolved where fetched) |
+|---|---|---|---|---|
+| `watch?v=jDNn9zt3A8A` Part-4 FREE Biology (Cell) | NEET With Arivihan (`@NeetWithArivihan`) | 2026-07-11 | 56:49, 1,784 views | `bit.ly/4vzyATr` app (unfetched), `bit.ly/44xqoYO` “Website Pinjaratod” (**→ pinjratod-analysis**, fetched), `rebrand.ly/ArivihanNEET_App`, Telegram, WhatsApp, Instagram (full URLs, §2.7.5) |
+| `live/ySi-SNZBPl8` Doctors Batch Reloaded Launch | NEET Arivihan (`@NEETArivihan`) | 2026-07-27 | 39:28, 6,555 views | `bit.ly/4ff2QOA` app (unfetched), `bit.ly/4wokzt0` analysis (→ pinjratod-analysis, pass 4) |
+| `live/G0kSGQKT0Xk` Reloaded Orientation | NEET With Arivihan | 2026-07-29 | 21:45, 4,843 views | `bit.ly/4wrphX1` “Pinjra Tod Analysis” (**→ pinjratod-analysis**, fetched), `bit.ly/3Tm9eeq` app (unfetched) |
+
+Reached via shortlink: `bit.ly/4xdrS6Y` (orientation post label) →
+`youtube.com/live/G0kSGQKT0Xk` (fetched above).
+
+Spoken detail from the launch transcript (chunks 1+4; presenter teaches
+Physical Chemistry live per §2.7.3 — name not stated in the fetched
+excerpts, so unattributed here):
+
+- **Pinjra Tod analysis flow as described:** web flow asks NEET/subject
+  scores (4–5 questions) → overview diagnosis (syllabus-coverage vs
+  accuracy/silly-mistakes vs speed/practice vs temperament) → deeper
+  subject questions → subject-wise “gold mine chapters” (weak
+  high-weightage chapters) → personalised roadmap/path; then study →
+  test → AI weak-topic questions → speed/accuracy loop.
+- **Delivery:** two lecture tracks — live lectures through the year
+  (syllabus incomplete) **and** detailed one-shots (syllabus complete;
+  revise + solve questions), recorded by the same teachers; AI assigns
+  track per chapter after profiling; notes/DPPs included; chapter-wise
+  test after each chapter. All classes on a smart board; said to work on
+  Android, laptop and via web browser.
+- **Schedule as spoken:** month plan Aug→Feb shown on screen; classes
+  1.5 hours, 3/day (Physics, Chemistry, Biology) Mon–Sat; timings in-app
+  with batch details. Buy/install “after the 29th” to start (launch was
+  27 July; orientation 29 July); missed first 4–5 lectures repeated;
+  extra Sunday classes clear backlog. Tests: part tests after 1–2
+  chapters, every alternate Sunday, AI weak-topic follow-up questions;
+  full-syllabus mocks near completion; test schedule promised on
+  Telegram/app. **Price spoken: ₹2,499** (“≈₹200/month”).
+- Note the tension with §2.6.1: the pinjratod-analysis *landing page*
+  shows an OMR-upload flow (paper code + sheet), while the launch
+  transcript describes a questionnaire flow. Whether these are steps of
+  one funnel or successive versions is **not confirmed** by fetched text.
+
+#### 2.7.3 Faculty and free-class week — primary posts vs conflicting mirrors
+
+Fetched Telegram posts (primary, dated in-page):
+
+- `@drshivani` (Dr Shivani Bhargava Biology), posts 3064–3073:
+  15 June live links (incl. forwarded `ArivihanNeet` “All Disorders -
+  Human Physiology” 10 AM); 23 June `#pinjratod` Short (`5qHRhyRTJAA`);
+  **28 June** “Selection kyu nahi horaha…” PINJRA_TOD live 7 PM
+  (`h5YQBkm1QqA`); **5 July** first FREE class post (`eZNel0fjjE4`),
+  “Doctors Batch aab 7 Days ke liye trial FREE!!” Short
+  (`aw42jZdIQ2U`) and `CELL BIO LEC1.pdf` (19.5 MB).
+- `@anushkamaamchemistry?before=3380`, posts 3336–3345 (6–10 July):
+  `fundamentals of Chemistry 2.pdf` (7 July); **9 July post 3339 —
+  “i will be Taking Physical Chemistry in Doctors Batch”**, all-teacher
+  mentorship included, no code needed, YouTube stays complete Chemistry,
+  “3 stars hai chemistry me” (three chemistry teachers), “best Team …
+  BIO and Physics”; 9–10 July free Organic-fundamentals classes 7 PM
+  (`IF73SyvxIXM`; embedded description labels analysis `bit.ly/4yjS0hx`,
+  app `bit.ly/4pjTMet` — both unfetched). Launch transcript (chunk 4)
+  adds, in answer to a student, that her Organic lectures will be
+  recorded one-shots and “Mohit Sir will be teaching you live” (subject
+  not stated in the excerpt).
+
+Search-surfaced mirror posts (Telemetr copies in third-party channels)
+agree on outline but **conflict on Day 04–06 faculty/timings and the
+6 July orientation time** (5 PM in one mirror, 6 PM in another; Day 04
+as Ritu Ma'am Cell Biology 3 PM (`mGL9LVCK-8I`) in one, Surya Sir Basic
+Mathematics 9 AM in another; Day 05/06 as Anushka evenings
+(`IF73SyvxIXM`, `979dyu5Yok0`) vs Shivani mornings (`qhhNQNWMVNc`,
+`jDNn9zt3A8A`)). Two runs (early-July free week vs late-July Reloaded)
+conflated in mirrors is a plausible explanation — inference only; the
+mirror schedule is **not** presented as fact. Unfetched IDs seen only in
+descriptions/snippets: `eZNel0fjjE4`, `TzeL9IfCFd0`, `h5YQBkm1QqA`,
+`979dyu5Yok0`, `mGL9LVCK-8I`, `qhhNQNWMVNc`, `aw42jZdIQ2U`. Correction to
+§2.6.2: the “25 Years PYQs / 6500+ questions” line in one mirror feed
+belongs to a separate Oswaal book-ad post in that feed, **not** to
+Doctors Batch — do not cite it as a batch feature.
+
+#### 2.7.4 Price, offers, trial — evidence tiers
+
+- **Spoken (primary):** launch transcript chunk 4 — ₹2,499.
+- **Forwarded offer posts (search-surfaced mirrors, repeated copy):**
+  “₹9999 ➝ सिर्फ ₹2499/- First 1000 Students only … price वापस ₹9999”
+  with rotating buy shortlinks `bit.ly/4buFoKI` (→ Play, pass 4),
+  `bit.ly/4f4Jfka`, `bit.ly/4wB17ZO` (unfetched) and “OFFER ENDS TONIGHT
+  11:59 PM” urgency lines (copy repeats across days — expiry as posted
+  in-post, not independently verified). Orientation-seat links:
+  `bit.ly/4xdrS6Y` (→ orientation video, fetched), `bit.ly/4yN9B1S`
+  (unfetched).
+- **Trial claim (primary post, terms unconfirmed):** “Doctors Batch aab
+  7 Days ke liye trial FREE!!” (Shivani channel, 5 July + Short). No
+  trial terms page fetched.
+- **Analysis-labelled shortlinks fetched → pinjratod-analysis root:**
+  pass 4 (`3Rtc94e`, `3TpFoW8`, `4wokzt0`) + this pass (`44xqoYO`,
+  `4wrphX1`). App-labelled links (`4vzyATr`, `3Tm9eeq`, `4ff2QOA`,
+  `4pjTMet`, `4bCfxk5`) left unfetched — Play pattern from fetched
+  samples only, targets unconfirmed individually.
+- No Doctors Batch price appears on any fetched landing page text
+  (pinjratod-analysis root, Play listing, video descriptions) — price
+  evidence is spoken/post copy only. Current (December) Doctors price:
+  not fetched; December surfaces push NEETGPT pricing instead (§2.4).
+
+#### 2.7.5 Doctors-specific hosts/endpoints (attempts this pass)
+
+| Endpoint | Result |
+|---|---|
+| `https://pinjratod-analysis.arivihan.com/` | Live (pass 4; re-fetched via `44xqoYO`/`4wrphX1`, same OMR landing). `/robots.txt` attempt via fetcher failed — no robots/sitemap text obtained; no further paths guessed, nothing uploaded. |
+| `https://personalised-path.arivihan.com/` | **Single root GET attempted this pass → fetcher HTTP 500**, no content; Wayback CDX `personalised-path.arivihan.com*` → `[]` (zero captures). Supersedes pass 4's DNS-only status **for this host only**: resolves in DNS but serves no public landing at root (backend-like behaviour is inference). No API/path guessing was done. All other CT operational names remain DNS-only (§2.6.3). Marketing “Personalised Path” is a feature name in fetched copy; that this host serves it is plausible but not proven by any fetched link. |
+| `https://app.arivihan.com/` (web study) | Speaker in launch transcript directs students to the web browser/app; Anushka's Nov description (pass 4) prints “Study on the Web: https://app.arivihan.com”. Store/catalogue behaviour as in §2.5 — batch content not entered. |
+| Apex Doctors landing | **None found:** `site:arivihan.com "Doctors Batch"` search returned only homepage/`events.`/`/sambhav`/`/refund-policy`; guesses `/pinjratod`, `/advitiya` fetch-failed this pass (cf. `/doctors-batch` etc., pass 3). |
+| Socials (full forms, from fetched descriptions) | WhatsApp: `https://whatsapp.com/channel/0029Vb7KOZ2E50UfBKnMOT0j`; Instagram: `https://www.instagram.com/neetdropper.arivihan/`. Printed in Part-4 and Reloaded-launch descriptions — resolves pass 4 truncation. Pages not fetched. |
+| Play listing | Chunk 1 fetched: “Doctor's Batch: NEET 2026 & 2027” bullet + “NEET Dropper Batch is LIVE!” What's-new (updated 2026-12-23 in fetched text). |
+
+#### 2.7.6 Still unconfirmed
+
+Doctors Batch lifecycle from public evidence is now: 28 June PINJRA TOD
+launch → 5–11 July free classes/trial claim → 27 July Reloaded launch →
+29 July Reloaded orientation → (in-app delivery) → November NEETGPT
+public push → December Play “Dropper Batch LIVE” note. Whether
+Doctors Batch was renamed/repacked into NEETGPT, or the two are parallel
+₹2,499/₹2,999 tiers, no fetched page states — relationship remains
+**unconfirmed**. Complete faculty roster (only Shivani/Anushka/Ritu/
+Prince/Surya/Mohit are named across sources, subjects partial), DPP/mock
+counts, trial terms, December Doctors price, and the OMR-vs-questionnaire
+relationship (§2.7.2) are likewise open. Batch content remains in-app.
+
 ---
 
 ## 3. Newly found, NEET-applicable (not NEET-specific)
@@ -453,4 +616,10 @@ curl -s "https://crt.sh/?q=events.arivihan.com&output=json"
 curl -s "https://dns.google/resolve?name=pinjratod-analysis.arivihan.com&type=A"
 curl -s "https://web.archive.org/cdx/search/cdx?url=pinjratod-analysis.arivihan.com*&output=json&limit=50&collapse=urlkey"
 curl -sIL https://bit.ly/3TpFoW8   # diagnostic shortlink -> pinjratod-analysis root
+
+# Fifth-pass Doctors Batch checks (root/DNS/archive only - no upload, no API paths)
+curl -sIL https://bit.ly/44xqoYO   # "Website Pinjaratod" -> pinjratod-analysis root
+curl -sIL https://bit.ly/4xdrS6Y   # Reloaded orientation -> youtube.com/live/G0kSGQKT0Xk
+dig personalised-path.arivihan.com   # resolves; root GET gave HTTP 500 via fetcher (pass 5)
+curl -s "https://web.archive.org/cdx/search/cdx?url=personalised-path.arivihan.com*&output=json&limit=30&collapse=urlkey"
 ```

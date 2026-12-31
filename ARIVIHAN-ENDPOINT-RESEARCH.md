@@ -135,9 +135,12 @@ file-drop steps; root fetched only, nothing uploaded). Research-derived
 marketing guesses (`pinjratod.`, `advitiya.`, `doctors-batch.`, `dropper(s).`,
 `yoddha.`, `abhyas.`) do not resolve, while several 2024–25 CT-log
 operational names (logging/media/nonprod/staging flavoured) do still
-resolve in DNS (Google DoH-sample-verified) — those were deliberately
-**not** HTTP-probed and are not student endpoints on current evidence
-(see NEET doc §2.6.3; addresses omitted there).
+resolve in DNS (Google DoH-sample-verified) and are not student endpoints
+on current evidence (see NEET doc §2.6.3; addresses omitted there). One
+exception probed at root only in the Doctors Batch pass (NEET doc §2.7.5):
+`personalised-path.arivihan.com/` — single GET returned HTTP 500 with no
+landing content and zero Wayback captures; no API/path guessing. The
+other operational names remain DNS-only, not HTTP-probed.
 
 | URL | Observation |
 |---|---|
