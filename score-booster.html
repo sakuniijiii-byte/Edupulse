@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Score Booster — EduPulse PRO</title>
+  <meta name="description" content="NEETprep Score Booster lectures embedded in EduPulse: Chemistry — Salt Analysis, Lectures #1–13 in original sequence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            teal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' },
+            slate: { 850: '#0f172a', 900: '#0b1120', 950: '#070a13' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+    // Restore saved theme before paint
+    try {
+      var t = localStorage.getItem('ep-sb-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --teal: #0d9488; --teal-light: #14b8a6;
+      --bg: #f8fafc; --card-bg: #ffffff; --border: #e2e8f0;
+      --text: #0f172a; --text-muted: #64748b;
+      --shadow: 0 2px 12px -8px rgba(15,23,42,.12);
+    }
+    html.dark {
+      --teal: #14b8a6; --teal-light: #2dd4bf;
+      --bg: #070a13; --card-bg: #0f172a; --border: #1e293b;
+      --text: #f8fafc; --text-muted: #94a3b8;
+      --shadow: 0 2px 12px -8px rgba(0,0,0,.5);
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; transition: background-color .2s, color .2s; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    .sb-card { background: var(--card-bg); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .sb-muted { color: var(--text-muted); }
+    .sb-hero { background: linear-gradient(135deg, #0d9488 0%, #14b8a6 45%, #6366f1 100%); }
+    .sb-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(255,255,255,.18); color: #fff; }
+    .sb-meter { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+    .sb-meter i { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #14b8a6, #6366f1); transition: width .35s ease; }
+    .sb-item { border: 1px solid var(--border); background: var(--card-bg); border-radius: 16px; transition: border-color .15s, box-shadow .15s, transform .15s; cursor: pointer; }
+    .sb-item:hover { border-color: var(--teal-light); transform: translateY(-1px); }
+    .sb-item.active { border-color: var(--teal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 35%, transparent), var(--shadow); }
+    .sb-item .sb-thumb { position: relative; flex: none; width: 118px; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #020617; }
+    .sb-item .sb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sb-item .sb-playdot { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(2,6,23,.28); font-size: 18px; }
+    .sb-item.active .sb-playdot { background: rgba(13,148,136,.30); }
+    .sb-num { flex: none; width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #14b8a6, #0d9488); }
+    .sb-item.done .sb-num { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .sb-check { flex: none; width: 30px; height: 30px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); color: transparent; background: transparent; transition: all .15s; }
+    .sb-check:hover { border-color: var(--teal-light); color: var(--teal-light); }
+    .sb-item.done .sb-check { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .sb-item.done .sb-title { color: var(--text-muted); }
+    .sb-player-wrap { position: relative; aspect-ratio: 16/9; background: #020617; border-radius: 20px; overflow: hidden; }
+    .sb-player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .sb-facade { position: absolute; inset: 0; cursor: pointer; }
+    .sb-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sb-facade .sb-bigplay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(2,6,23,.38); }
+    .sb-facade .sb-bigplay span { width: 72px; height: 72px; border-radius: 99px; background: #ff0033; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 10px 30px -8px rgba(255,0,51,.65); transition: transform .15s; }
+    .sb-facade:hover .sb-bigplay span { transform: scale(1.08); }
+    .sb-playlist { scrollbar-width: thin; }
+    @media (min-width: 1024px) { .sb-playlist { max-height: calc(100vh - 260px); overflow-y: auto; padding-right: 4px; } }
+    @media (prefers-reduced-motion: reduce) { .sb-item, .sb-facade .sb-bigplay span { transition: none; } .sb-item:hover { transform: none; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md" style="background: color-mix(in srgb, var(--card-bg) 86%, transparent); border-bottom: 1px solid var(--border);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
+      <a href="/" class="flex items-center gap-2 text-sm font-extrabold" style="color: var(--text); text-decoration: none;">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center text-white" style="background: linear-gradient(135deg,#0d9488,#6366f1)"><i class="fa-solid fa-arrow-left"></i></span>
+        <span class="hidden sm:inline">EduPulse</span>
+      </a>
+      <div class="flex-1 min-w-0">
+        <h1 class="font-black text-base sm:text-lg leading-tight truncate">Score Booster</h1>
+        <p class="text-[11px] font-bold sb-muted truncate">Chemistry · Salt Analysis · Lecture videos</p>
+      </div>
+      <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full text-white" style="background: linear-gradient(135deg,#f59e0b,#f97316)"><i class="fa-solid fa-rocket"></i> 13 Lectures</span>
+      <button type="button" id="sb-theme" class="w-10 h-10 rounded-xl flex items-center justify-center transition hover:opacity-80" style="border:1px solid var(--border); background: var(--card-bg);" aria-label="Toggle theme" title="Toggle theme">
+        <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:inline"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-5">
+    <!-- Hero -->
+    <section class="sb-hero rounded-3xl p-5 sm:p-7 text-white shadow-lg">
+      <div class="flex flex-wrap items-start gap-4">
+        <div class="flex-1 min-w-[220px]">
+          <p class="text-[11px] font-black tracking-widest uppercase opacity-80">NEETprep · Score Booster</p>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1">Salt Analysis Lectures</h2>
+          <p class="text-sm font-semibold opacity-90 mt-1">Boost score in every chapter — watch in the original lecture sequence, #1 to #13.</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="sb-chip"><i class="fa-solid fa-flask"></i> Chemistry</span>
+            <span class="sb-chip"><i class="fa-solid fa-list-ol"></i> #1–#13 in sequence</span>
+            <span class="sb-chip"><i class="fa-brands fa-youtube"></i> Official NEETprep videos</span>
+          </div>
+        </div>
+        <div class="w-full sm:w-64 sb-card rounded-2xl p-4" style="background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); box-shadow: none;">
+          <div class="flex items-center justify-between text-xs font-extrabold"><span>Your progress</span><span id="sb-progress-text">0 / 13 watched</span></div>
+          <div class="sb-meter mt-2" style="background: rgba(255,255,255,.25)"><i id="sb-progress-bar"></i></div>
+          <button type="button" id="sb-continue" class="mt-3 w-full py-2.5 rounded-xl bg-white text-teal-700 text-sm font-black flex items-center justify-center gap-2 hover:opacity-90 transition"><i class="fa-solid fa-play"></i><span>Start Lecture #1</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject / topic breadcrumb -->
+    <nav class="flex flex-wrap items-center gap-2 text-sm font-extrabold" aria-label="Course path">
+      <span class="sb-card rounded-full px-3.5 py-1.5 inline-flex items-center gap-2"><i class="fa-solid fa-flask" style="color: var(--teal)"></i> Chemistry</span>
+      <i class="fa-solid fa-chevron-right text-[10px] sb-muted"></i>
+      <span class="sb-card rounded-full px-3.5 py-1.5 inline-flex items-center gap-2"><i class="fa-solid fa-vial" style="color: var(--teal)"></i> Salt Analysis</span>
+      <i class="fa-solid fa-chevron-right text-[10px] sb-muted"></i>
+      <span class="rounded-full px-3.5 py-1.5 inline-flex items-center gap-2 text-white" style="background: linear-gradient(135deg,#14b8a6,#0d9488)"><i class="fa-solid fa-circle-play"></i> Lectures <span class="font-mono text-xs opacity-90">#1–#13</span></span>
+    </nav>
+
+    <!-- Player + playlist -->
+    <section class="grid lg:grid-cols-[1fr_380px] gap-5 items-start">
+      <div class="sb-card rounded-3xl p-3 sm:p-4">
+        <div class="sb-player-wrap" id="sb-player">
+          <div class="sb-facade" id="sb-facade" role="button" tabindex="0" aria-label="Play selected lecture">
+            <img id="sb-facade-img" alt="Lecture thumbnail">
+            <div class="sb-bigplay"><span><i class="fa-solid fa-play" style="margin-left:4px"></i></span></div>
+          </div>
+        </div>
+        <div class="px-1.5 pt-3.5 pb-1">
+          <p class="text-[11px] font-black tracking-widest uppercase" style="color: var(--teal)" id="sb-now-kicker">Lecture #1 · Salt Analysis</p>
+          <h3 class="text-lg sm:text-xl font-black leading-snug mt-1" id="sb-now-title">—</h3>
+          <div class="flex flex-wrap items-center gap-4 mt-2 text-xs font-bold sb-muted">
+            <span class="inline-flex items-center gap-1.5"><i class="fa-brands fa-youtube" style="color:#ef4444"></i> NEETprep English (official)</span>
+            <a id="sb-watch-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:underline" style="color: var(--teal)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Watch on YouTube</a>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-list-ol"></i> <span id="sb-now-seq">Lecture 1 of 13</span></span>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button type="button" id="sb-prev" class="px-4 py-2.5 rounded-xl text-sm font-black flex items-center gap-2 hover:opacity-85 transition" style="border:1px solid var(--border); background: var(--card-bg);"><i class="fa-solid fa-backward-step"></i> Previous</button>
+            <button type="button" id="sb-next" class="px-4 py-2.5 rounded-xl text-sm font-black flex items-center gap-2 text-white hover:opacity-90 transition" style="background: linear-gradient(135deg,#14b8a6,#0d9488)"><span>Next lecture</span><i class="fa-solid fa-forward-step"></i></button>
+            <button type="button" id="sb-mark" class="px-4 py-2.5 rounded-xl text-sm font-black flex items-center gap-2 hover:opacity-85 transition ml-auto" style="border:1px solid var(--border); background: var(--card-bg);"><i class="fa-solid fa-check"></i><span id="sb-mark-label">Mark as watched</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-card rounded-3xl p-3 sm:p-4">
+        <div class="flex items-center justify-between px-1.5 pb-3">
+          <h3 class="font-black flex items-center gap-2"><i class="fa-solid fa-list-ul" style="color: var(--teal)"></i> Course lectures</h3>
+          <span class="text-[11px] font-black px-2.5 py-1 rounded-full text-white" style="background: linear-gradient(135deg,#f59e0b,#f97316)">13 videos</span>
+        </div>
+        <div id="sb-list" class="sb-playlist space-y-2.5" role="list" aria-label="Salt Analysis lectures in sequence"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs font-semibold sb-muted pb-4">
+      <p>Lectures embedded from NEETprep's official YouTube videos, in their original Score Booster sequence (#1–#13).</p>
+      <p class="mt-1">Source data: NEETprep GraphQL <span class="font-mono">topic.videos</span> on Chemistry → Salt Analysis.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Score Booster lectures — Chemistry → Salt Analysis, original sequence.
+    // Source: NEETprep GraphQL topic.videos (Topic:11641), Video nodes Video:31967–31979.
+    var LECTURES = [
+      { n: 1,  title: "Tests given by Alcohol & Carbonyl Groups", yt: "3QnJmjh5sKw" },
+      { n: 2,  title: "Preparation, properties and uses of p-Nitroacetanilide and Acetanilide", yt: "6uL4CQbzg7g" },
+      { n: 3,  title: "Preparation, Properties & Uses of Mohr Salt & Potash Alum", yt: "9mRnPVMBOVY" },
+      { n: 4,  title: "Detection of Nitrogen, Sulphur, Halogen, and Borax Bead Experiment", yt: "Cx7x2ZJKY1M" },
+      { n: 5,  title: "Detection of Anions: Carbonate, Sulphide and Sulphite ions", yt: "4nH2eOkAX7A" },
+      { n: 6,  title: "Detection of Anions: Nitrite, Acetate, Chloride and Bromide Ions", yt: "68kucet1B5Y" },
+      { n: 7,  title: "Detection of Anions: Iodide, Nitrate, Sulphate, Phosphate, and Borate ions", yt: "3WAoh9mng6M" },
+      { n: 8,  title: "Detection of Cations: Ammonium, Lead, Mercury, and Silver ions", yt: "b9z8_tR-E9o" },
+      { n: 9,  title: "Detection of Cations: Mercury(+2), Copper(+2), Bismuth(+3) and Lead(+2)", yt: "Ea6tAqY104g" },
+      { n: 10, title: "Detection of Cations: Aluminium(+3), Iron(+3), Chromium(+3) and Manganese(+2) ions", yt: "JA14oBYc9Cc" },
+      { n: 11, title: "Detection of Cations: Cobalt, Barium, Strontium, Magnesium, Ammonium", yt: "oGN63XA2tKo" },
+      { n: 12, title: "Titration of KMnO₄ with Oxalic Acid and Mohr Salt", yt: "LtzZu59ga9Q" },
+      { n: 13, title: "Calorimetry — Hydration of CuSO₄, Neutralization of Acid and Base", yt: "gJ-0TD8_vpA" }
+    ];
+
+    var WKEY = 'ep-scorebooster-watched';
+    var watched = new Set();
+    try { (JSON.parse(localStorage.getItem(WKEY) || '[]')).forEach(function (id) { watched.add(id); }); } catch (e) {}
+    var current = 0, playing = false;
+
+    function $(id) { return document.getElementById(id); }
+    function thumb(yt) { return 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg'; }
+    function watchUrl(yt) { return 'https://youtu.be/' + yt; }
+    function embedUrl(yt) { return 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'; }
+    function saveWatched() { try { localStorage.setItem(WKEY, JSON.stringify([...watched])); } catch (e) {} }
+
+    function renderList() {
+      var list = $('sb-list');
+      list.innerHTML = LECTURES.map(function (lec, i) {
+        var done = watched.has(lec.yt), active = i === current;
+        return '<div class="sb-item flex items-center gap-3 p-2.5 ' + (active ? 'active ' : '') + (done ? 'done' : '') + '" role="listitem" data-i="' + i + '" tabindex="0" aria-label="Lecture ' + lec.n + ': ' + lec.title.replace(/"/g, '&quot;') + '">' +
+          '<span class="sb-num">' + (done ? '<i class="fa-solid fa-check"></i>' : lec.n) + '</span>' +
+          '<span class="sb-thumb"><img src="' + thumb(lec.yt) + '" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="sb-playdot"><i class="fa-solid ' + (active && playing ? 'fa-volume-high' : 'fa-play') + '"></i></span></span>' +
+          '<span class="flex-1 min-w-0"><span class="sb-title block text-[13px] font-extrabold leading-snug">' + lec.title + '</span>' +
+          '<span class="block text-[11px] font-bold" style="color:' + (active ? 'var(--teal)' : 'var(--text-muted)') + '">Lecture #' + lec.n + (active ? (playing ? ' · Playing now' : ' · Selected') : '') + (done ? ' · Watched' : '') + '</span></span>' +
+          '<button type="button" class="sb-check" data-check="' + i + '" aria-label="Mark lecture ' + lec.n + ' as watched" title="Mark watched"><i class="fa-solid fa-check"></i></button>' +
+        '</div>';
+      }).join('');
+      list.querySelectorAll('.sb-item').forEach(function (el) {
+        el.addEventListener('click', function (ev) {
+          if (ev.target.closest('[data-check]')) return;
+          select(parseInt(el.dataset.i, 10), true);
+        });
+        el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(parseInt(el.dataset.i, 10), true); } });
+      });
+      list.querySelectorAll('[data-check]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var lec = LECTURES[parseInt(btn.dataset.check, 10)];
+          if (watched.has(lec.yt)) watched.delete(lec.yt); else watched.add(lec.yt);
+          saveWatched(); refresh();
+        });
+      });
+    }
+
+    function renderPlayer(autoplay) {
+      var lec = LECTURES[current];
+      $('sb-now-kicker').textContent = 'Lecture #' + lec.n + ' · Salt Analysis';
+      $('sb-now-title').textContent = lec.title;
+      $('sb-now-seq').textContent = 'Lecture ' + lec.n + ' of ' + LECTURES.length;
+      $('sb-watch-link').href = watchUrl(lec.yt);
+      $('sb-mark-label').textContent = watched.has(lec.yt) ? 'Watched ✓ — tap to undo' : 'Mark as watched';
+      $('sb-prev').disabled = current === 0;
+      $('sb-prev').style.opacity = current === 0 ? '.45' : '1';
+      $('sb-next').querySelector('span').textContent = current === LECTURES.length - 1 ? 'Back to Lecture #1' : 'Next lecture';
+      var wrap = $('sb-player');
+      if (autoplay) {
+        playing = true;
+        wrap.innerHTML = '<iframe src="' + embedUrl(lec.yt) + '" title="Lecture #' + lec.n + ': ' + lec.title.replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      } else {
+        playing = false;
+        wrap.innerHTML = '<div class="sb-facade" id="sb-facade" role="button" tabindex="0" aria-label="Play lecture ' + lec.n + '"><img src="' + thumb(lec.yt) + '" alt="Lecture ' + lec.n + ' thumbnail" referrerpolicy="no-referrer"><div class="sb-bigplay"><span><i class="fa-solid fa-play" style="margin-left:4px"></i></span></div></div>';
+        var f = $('sb-facade');
+        f.addEventListener('click', function () { renderPlayer(true); renderList(); });
+        f.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); renderPlayer(true); renderList(); } });
+      }
+    }
+
+    function refreshProgress() {
+      var done = LECTURES.filter(function (l) { return watched.has(l.yt); }).length;
+      $('sb-progress-text').textContent = done + ' / ' + LECTURES.length + ' watched';
+      $('sb-progress-bar').style.width = (done / LECTURES.length * 100) + '%';
+      var next = LECTURES.findIndex(function (l) { return !watched.has(l.yt); });
+      $('sb-continue').querySelector('span').textContent = next === -1 ? 'All watched — replay Lecture #1' : (done ? 'Continue: Lecture #' + LECTURES[next].n : 'Start Lecture #1');
+      $('sb-continue').dataset.next = next === -1 ? 0 : next;
+    }
+
+    function select(i, autoplay) {
+      current = Math.max(0, Math.min(LECTURES.length - 1, i));
+      renderPlayer(autoplay);
+      renderList();
+      refreshProgress();
+      var activeEl = document.querySelector('.sb-item.active');
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function refresh() { renderPlayer(playing); renderList(); refreshProgress(); }
+
+    $('sb-prev').addEventListener('click', function () { if (current > 0) select(current - 1, true); });
+    $('sb-next').addEventListener('click', function () { select(current === LECTURES.length - 1 ? 0 : current + 1, true); });
+    $('sb-mark').addEventListener('click', function () {
+      var lec = LECTURES[current];
+      if (watched.has(lec.yt)) watched.delete(lec.yt); else watched.add(lec.yt);
+      saveWatched(); refresh();
+    });
+    $('sb-continue').addEventListener('click', function () { select(parseInt(this.dataset.next || '0', 10), true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('sb-theme').addEventListener('click', function () {
+      var dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ep-sb-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    // Open at first unwatched lecture (facade; plays on click).
+    var firstOpen = LECTURES.findIndex(function (l) { return !watched.has(l.yt); });
+    select(firstOpen === -1 ? 0 : firstOpen, false);
+  </script>
+</body>
+</html>

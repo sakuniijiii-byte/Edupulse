@@ -173,7 +173,9 @@ own Practice section as `data/physics-electric-charges-and-fields-neetprep-level
   13. #13 Calorimetry – Hydration of CuSO4, Neutralization of acid and base — https://youtu.be/gJ-0TD8_vpA
 
   Query shape: `{topic(id:"VG9waWM6MTE2NDE="){videos{edges{node{id name url}}}}}`
-  Topics outside Vital's tree were not censused.
+  Topics outside Vital's tree were not censused. These 13 lectures are embedded
+  in EduPulse's standalone **Score Booster** page (`score-booster.html`, sidebar
+  linked) in the original #1–#13 sequence with an inline player + playlist.
 
 ## Not probed
 
