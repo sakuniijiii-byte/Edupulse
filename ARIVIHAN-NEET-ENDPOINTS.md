@@ -92,7 +92,8 @@ while the “NEET Arivihan” YouTube channel description (search snippet) says
   resolvers (sandbox + platform fetcher) agree the host does not resolve.
 - **Wayback Machine:** `archive.org/wayback/available` returns
   `{"archived_snapshots": {}}` for **both** indexed URLs — no archived copy
-  to browse either.
+  to browse either. (Second pass: CDX wildcard query
+  `url=events.arivihan.com%2F*` also returned `[]` — zero captures.)
 - **Search-index exhaustive-ish check:** repeated `site:events.arivihan.com`
   searches (`demo`, `"Physics Coach"`, `"meri-ncert/demo"`,
   `"physics-coach"`, exact-host) return **only the same two URLs** — `/`
@@ -141,6 +142,57 @@ So the NEETGPT *web* footprint is: a (now-dead) campaign landing +
 `/meri-ncert/demo` on `events.arivihan.com`, enrolment CTAs that funnel to
 the Play Store app, and YouTube/Telegram as the live public layer. No
 separate NEETGPT API/host was found.
+
+### 2.4 Second probe pass (later on 2026-12-31)
+
+- **Independent DNS confirmation (Google Public DNS, DoH):**
+  `dns.google/resolve?name=events.arivihan.com&type=A` and `type=CNAME`
+  return **no Answer section**, only the zone SOA
+  (`ns-848.awsdns-42.net`, Route 53) — i.e. NXDOMAIN from the authoritative
+  server, not a sandbox/fetcher artefact. Control query for
+  `arivihan.com` returns the usual three A records (TTL 60). The host is
+  genuinely gone from DNS right now.
+- **Certificate Transparency (crt.sh):** exact-name search for
+  `events.arivihan.com` → “Certificates: None found”. Consistent with the
+  host having been served under the long-running Amazon **wildcard**
+  `*.arivihan.com` certificates (e.g. issued 2026-09-17, valid to
+  2027-04-03) rather than a dedicated cert. Wildcard CT results also list
+  other (historical/current) names — `tutor.arivihan.com`,
+  `personalised-path.arivihan.com` (2025), `video-service-prod.` /
+  `psl-service-prod.arivihan.com` (2025), `antmedia.arivihan.com`,
+  `vastu-colab.arivihan.com`, `netbird.nonprod.arivihan.com`,
+  `*.acecloud.arivihan.com` names incl. `test.`/`agent.`, and a
+  `kibana.arivihan.com` cert from 2024–25 (expired 2025-06-28 in the rows
+  seen). **These are CT-log names only — none was probed live in this
+  pass**, and the CT list was only partially reviewed (chunks 1, 3, 4
+  unread; chunk 4 fetch failed), so treat it as partial.
+- **Offer-extension Short (fetched live):** `youtube.com/shorts/8ccMegy_5e4`
+  (NEET Arivihan, uploaded 2026-11-16, 239,090 views in fetched text)
+  says ₹1,499 was **extended to 20 Nov or the first 2,000 students**
+  (the landing snippet said first 5,000 / 19 Nov — campaign terms changed)
+  and links/QRs directly to `https://events.arivihan.com/` — confirming
+  the root URL was the enrolment endpoint in November.
+- **Play listing, second chunk (fetched live):** the app description lists
+  a **“Doctor's Batch: NEET 2026 & 2027”** (live/recorded classes,
+  personalised practice, mocks/PYQs/test series) and the “What's new”
+  area promotes a **“NEET Dropper Batch is LIVE!”** for 12th-pass
+  repeaters. Listing updated **2026-12-23**; privacy-policy URL
+  `https://arivihan.com/privacy-policy`; support email
+  `contact.teamdoubtbuzzter@gmail.com`. Developer details shown differ
+  from the marketing contact page: `ritesh@arivihan.com`,
+  `+91 8305351495`, “975/A, Pandit DinDayal Upadhya Nagar, Indore
+  452010” (vs contact page's Slice-5 address / 9111566686). Search
+  snippets describe a “Doctors Batch from ₹2,499” — relationship to
+  NEETGPT (rename/tier/separate) is **not** confirmed from a live
+  in-app page (login-gated), so do not equate them.
+- **Price-promotion timeline from Telegram (live preview, posts
+  1740–1782):** Nov ₹1,499 offer → standard ₹2,999 → 17–19 Dec
+  **₹999 with code `JINGLE999`** (`bit.ly/3VVplkO`, post 1758) → 30 Dec
+  Meri NCERT **₹499 with code `MN499`** (valid 31 Dec–1 Jan, post 1782).
+  Additional labelled-but-unfollowed shortlinks in this window:
+  `bit.ly/49ldaRk` (post 1756, “prep @ ₹2,999”), `bit.ly/4zHjCwF`,
+  `bit.ly/4yHgd0h` (see §2.2 table). Promo codes/dates are as posted;
+  expiry as stated in-post.
 
 ---
 
@@ -208,4 +260,9 @@ dig events.arivihan.com
 python3 scripts/probe-arivihan.py --dns-only
 curl -sI https://events.arivihan.com/
 curl -sI https://arivihan.com/blog/category/neet | head
+
+# Independent DNS / archive / CT checks used in the second pass
+curl -s "https://dns.google/resolve?name=events.arivihan.com&type=A"
+curl -s "https://web.archive.org/cdx/search/cdx?url=events.arivihan.com%2F*&output=json&limit=50"
+curl -s "https://crt.sh/?q=events.arivihan.com&output=json"
 ```
