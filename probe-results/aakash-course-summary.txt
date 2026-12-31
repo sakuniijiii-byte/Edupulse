@@ -258,6 +258,29 @@ self.__next_f.push chunks: 2
 -- polyfills-42372ed130431b0a.js
    uments[2]:void 0;if(!T(e)&&!T(u))throw new ki("At least one callback required");return f(i,n,t)?(r=f(o,n,t),T(e)&&(r=e(r),f(a,n,t,r))):T(u)&&(r=u(),f(a,n,t,r)),r};Ce({target:"Map",proto:!0,real:!0,for
 
+== Chunk 8024 deep-dive (API client bases + functions) ==
+chunk bytes: 15151
+-- https base assignments:
+   u = https://crystal-live01.aakash.ac.in/java/crystalApi/
+   p = https://cms-digital.aakash.ac.in
+   h = https://cms-digital.aakash.ac.in/cms
+-- all https hosts in chunk:
+   api.ipdata.co
+   api.leptonmaps.com
+   cms-digital.aakash.ac.in
+   crystal-live01.aakash.ac.in
+-- contexts:
+-- @9658 enrollNow:
+ge;if("string"==typeof t)throw Error(t);throw r}}async function N(t){try{let r=await l.get(`${p}/cms/auth/myCourses`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t.token}`}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error fetching purchased courses:",t),t}}async function B(){let t=`${p}/cms/external/business-unit/get-course-map?BU=${o.s3}`;return l.get(t)}async function _(t){try{let r=await l.post(`${p}/cms/auth/enrollNow?courseId=${t.courseId}`,JSON.stringify(t.data),{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t.token}`}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error calling enroll now API:",t),t}}async function D(t){let{bu:r,courseIds:e}=t;if(!e?.length)return null;let o=encodeURIComponent(e?.join(",")),n=`${p}/cms/external/courses?BU=${r}&courseIds=${o}`;try{return(await l.get(n,{headers:{"Content-Type":"applicatio
+-- @9964 courseIds:
+fetching purchased courses:",t),t}}async function B(){let t=`${p}/cms/external/business-unit/get-course-map?BU=${o.s3}`;return l.get(t)}async function _(t){try{let r=await l.post(`${p}/cms/auth/enrollNow?courseId=${t.courseId}`,JSON.stringify(t.data),{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t.token}`}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error calling enroll now API:",t),t}}async function D(t){let{bu:r,courseIds:e}=t;if(!e?.length)return null;let o=encodeURIComponent(e?.join(",")),n=`${p}/cms/external/courses?BU=${r}&courseIds=${o}`;try{return(await l.get(n,{headers:{"Content-Type":"application/json"}})).data}catch(t){return console.error("Failed to fetch courses:",t),[]}}async function q(){try{let t=await l.get(`${u}courses/master/holidayForIcon`,{headers:{"Content-Type":"application/json"}});if(!t.ok)throw Error(`HTTP error! status: ${t.status}`);return t.json()}catch(t){throw console.error(
+-- @9264 myCourses:
+c function O({file:t,category:r,mediaType:e,project_id:o}){let n=new FormData;n.append("file",t),n.append("category",r),n.append("mediaType",e),n.append("project_id",String(o));try{let t=await l.post(`${p}/cms/external/uploadFile`,n),r=await t.json();if(!t.ok)throw Error("string"==typeof r?.message?r.message:`Upload failed (HTTP ${t.status}).`);return r}catch(r){let t=r.response?.data?.message;if("string"==typeof t)throw Error(t);throw r}}async function N(t){try{let r=await l.get(`${p}/cms/auth/myCourses`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t.token}`}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error fetching purchased courses:",t),t}}async function B(){let t=`${p}/cms/external/business-unit/get-course-map?BU=${o.s3}`;return l.get(t)}async function _(t){try{let r=await l.post(`${p}/cms/auth/enrollNow?courseId=${t.courseId}`,JSON.stringify(t.data),{headers:{"Content-Type":"application/json",Autho
+-- @6881 reset-password:
+ype":"application/json"}});if(!r.ok&&404!=r.status)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error validating login:",t),t}}async function I(t){try{let r=await l.post(`${p}/cms/external/signUp`,t,{headers:{"Content-Type":"application/json"}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error submitting login lead:",t),t}}async function U(t){try{let r=await l.post(`${p}/cms/external/users/reset-password`,{password:t.password,resetToken:t.resetToken},{headers:{"Content-Type":"application/json"}});if(!r.ok)throw Error(`HTTP error! status: ${r.status}`);return r.json()}catch(t){throw console.error("Error resetting password:",t),t}}async function A(t){try{let r=await l.post(`${p}/cms/auth/wishlist/add`,JSON.stringify({courseId:t.courseId,className:t.className,courseTerm:t.courseTerm,wishlistReq:t.wishlistReq}),{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t.toke
+-- @12443 exploreOtherCategories:
+eaders:{"Content-Type":"application/json"}});if(!t.ok&&404!=t.status)throw Error(`HTTP error! status: ${t.status}`);return t.json()}catch(t){throw console.error("Error fetching blogs list data:",t),t}}async function V(t){try{let r=await l.post(`${u}lead`,t,{headers:{"Content-Type":"application/json"}},!1);if(!r.ok)throw Error("Could not connect to server");return r.json()}catch(t){throw console.error("Error submitting marketing lead:",t),t}}async function G(t){let r=new URL(`${h}/external/blogs/exploreOtherCategories`);r.search=Object.entries(t).filter(([,t])=>null!=t&&(!Array.isArray(t)||t.length)).map(([t,r])=>{let e=Array.isArray(r)?r.join(","):String(r);return`${encodeURIComponent(t)}=${encodeURIComponent(e).replace(/%2C/g,",")}`}).join("&");try{return(await l.get(r.toString(),{headers:{"Content-Type":"application/json"}})).json()}catch(t){throw console.error("Error fetching blogs other category:",t),t}}async function K(t){let r=new URL(`${h}/external/blogs/discoverRelatedBlogs`);r
+
 == Candidate endpoint probes (GET, no auth) ==
 HTTP 200 application/json                    https://aakashdigital.com/api/health
       {"message":"Health OK"}
