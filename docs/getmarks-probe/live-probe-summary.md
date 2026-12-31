@@ -1,26 +1,26 @@
 ## getmarks probe — https://web.getmarks.app
 
-- suite: `all` · token: none · probed at 2026-12-31T14:23:05.347Z
+- suite: `all` · token: none · probed at 2026-12-31T14:24:18.559Z
 - summary: 16 probed · 0 2xx · 0 401/403 · 16 other non-2xx · 0 transport errors
 
-| # | suite | status | type | ms | bytes | id | path | html title |
+| # | suite | status | type | ms | bytes | id | path | title / api error |
 |---|---|---|---|---|---|---|---|---|
-| 1 | books | 404 | html | 174 | 131440 | `v4-neet-books` | `/api/v4/neet/books` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 2 | books | 404 | html | 36 | 131440 | `v1-tbs-dashboard-details` | `/api/v1/tbs/dashboard/details` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 3 | books | 404 | html | 56 | 131440 | `v1-tbs-last-seen-books` | `/api/v1/tbs/dashboard/last-seen-books` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 4 | questions | 404 | html | 65 | 131440 | `v1-cpyqb-chapter-wise` | `/api/v1/cpyqb/chapter-wise` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 1 | books | 404 | html | 121 | 131440 | `v4-neet-books` | `/api/v4/neet/books` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 2 | books | 404 | html | 40 | 131440 | `v1-tbs-dashboard-details` | `/api/v1/tbs/dashboard/details` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 3 | books | 404 | html | 122 | 131440 | `v1-tbs-last-seen-books` | `/api/v1/tbs/dashboard/last-seen-books` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 4 | questions | 404 | html | 38 | 131440 | `v1-cpyqb-chapter-wise` | `/api/v1/cpyqb/chapter-wise` · `MARKS App - IIT JEE &amp; NEET Prep App` |
 | 5 | questions | 404 | html | 31 | 131440 | `v3-pyq-mock-root` | `/api/v3/pyq-mock` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 6 | questions | 404 | html | 49 | 131440 | `v4-custom-test-all` | `/api/v4/custom-test/all?platform=web&testStatus=all&exam=all&limit=25&offset=0` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 7 | questions | 404 | html | 28 | 131440 | `v3-dpp-landing` | `/api/v3/dpp/landing/web?platform=web` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 8 | questions | 404 | html | 30 | 131440 | `v2-fc-landing` | `/api/v2/fc/landing` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 9 | questions | 404 | html | 32 | 131440 | `v2-vs-landing` | `/api/v2/vs/landing` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 10 | questions | 404 | html | 58 | 131440 | `v4-dashboard-settings` | `/api/v4/dashboard/settings` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 11 | questions | 404 | html | 32 | 131440 | `v4-dashboard-points` | `/api/v4/dashboard/points` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 12 | questions | 404 | html | 47 | 131440 | `v1-learning-activity-weekly` | `/api/v1/learning-activity/weekly?timestamp=1798726984546` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 13 | questions | 404 | html | 36 | 131440 | `v1-user-target` | `/api/v1/targets/user-target` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 14 | questions | 404 | html | 46 | 131440 | `v2-points-leaderboard` | `/api/v2/points-leaderboard/type/daily` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 15 | questions | 404 | html | 33 | 131440 | `v4-assignment-instructions` | `/api/v4/assignment/student/instructions` · `MARKS App - IIT JEE &amp; NEET Prep App` |
-| 16 | questions | 404 | html | 41 | 131440 | `v2-notebook-all` | `/api/v2/notebook/all?offset=0&limit=35` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 6 | questions | 404 | html | 117 | 131440 | `v4-custom-test-all` | `/api/v4/custom-test/all?platform=web&testStatus=all&exam=all&limit=25&offset=0` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 7 | questions | 404 | html | 25 | 131440 | `v3-dpp-landing` | `/api/v3/dpp/landing/web?platform=web` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 8 | questions | 404 | html | 57 | 131440 | `v2-fc-landing` | `/api/v2/fc/landing` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 9 | questions | 404 | html | 70 | 131440 | `v2-vs-landing` | `/api/v2/vs/landing` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 10 | questions | 404 | html | 41 | 131440 | `v4-dashboard-settings` | `/api/v4/dashboard/settings` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 11 | questions | 404 | html | 76 | 131440 | `v4-dashboard-points` | `/api/v4/dashboard/points` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 12 | questions | 404 | html | 29 | 131440 | `v1-learning-activity-weekly` | `/api/v1/learning-activity/weekly?timestamp=1798727057521` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 13 | questions | 404 | html | 168 | 131440 | `v1-user-target` | `/api/v1/targets/user-target` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 14 | questions | 404 | html | 27 | 131440 | `v2-points-leaderboard` | `/api/v2/points-leaderboard/type/daily` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 15 | questions | 404 | html | 40 | 131440 | `v4-assignment-instructions` | `/api/v4/assignment/student/instructions` · `MARKS App - IIT JEE &amp; NEET Prep App` |
+| 16 | questions | 404 | html | 30 | 131440 | `v2-notebook-all` | `/api/v2/notebook/all?offset=0&limit=35` · `MARKS App - IIT JEE &amp; NEET Prep App` |
 
 ### Non-JSON bodies (tags stripped, 200 chars)
 

@@ -8,10 +8,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 1100,
+    "ms": 847,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -27,10 +32,15 @@
     "status": 404,
     "contentType": "application/json",
     "location": null,
-    "ms": 1030,
+    "ms": 1033,
     "bytes": 119,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": null,
+      "type": "notFoundError",
+      "message": "Can't find /api/v1/tbs/dashboard/details on this server!"
+    },
     "shape": {
       "success": "boolean",
       "error": "object{type,message}"
@@ -50,6 +60,11 @@
     "bytes": 127,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": null,
+      "type": "notFoundError",
+      "message": "Can't find /api/v1/tbs/dashboard/last-seen-books on this server!"
+    },
     "shape": {
       "success": "boolean",
       "error": "object{type,message}"
@@ -65,10 +80,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 254,
+    "ms": 250,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -84,10 +104,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 227,
+    "ms": 226,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -103,10 +128,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 259,
+    "ms": 250,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -122,10 +152,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 266,
+    "ms": 227,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -141,10 +176,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 253,
+    "ms": 250,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -164,6 +204,11 @@
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -179,10 +224,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 254,
+    "ms": 252,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -198,10 +248,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 227,
+    "ms": 228,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -212,7 +267,7 @@
     "id": "v1-learning-activity-weekly",
     "suite": "questions",
     "method": "GET",
-    "path": "/api/v1/learning-activity/weekly?timestamp=1798726985417",
+    "path": "/api/v1/learning-activity/weekly?timestamp=1798727058613",
     "note": "Weekly learning activity",
     "status": 404,
     "contentType": "application/json",
@@ -221,6 +276,11 @@
     "bytes": 146,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": null,
+      "type": "notFoundError",
+      "message": "Can't find /api/v1/learning-activity/weekly?timestamp=1798727058613 on this server!"
+    },
     "shape": {
       "success": "boolean",
       "error": "object{type,message}"
@@ -236,10 +296,15 @@
     "status": 404,
     "contentType": "application/json",
     "location": null,
-    "ms": 228,
+    "ms": 226,
     "bytes": 117,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": null,
+      "type": "notFoundError",
+      "message": "Can't find /api/v1/targets/user-target on this server!"
+    },
     "shape": {
       "success": "boolean",
       "error": "object{type,message}"
@@ -255,10 +320,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 253,
+    "ms": 250,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -274,10 +344,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 227,
+    "ms": 229,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"
@@ -293,10 +368,15 @@
     "status": 401,
     "contentType": "application/json",
     "location": null,
-    "ms": 253,
+    "ms": 306,
     "bytes": 143,
     "htmlTitle": null,
     "snippet": null,
+    "jsonError": {
+      "code": "authTokenError",
+      "type": "authenticationError",
+      "message": "You are not logged in! Please login to get access."
+    },
     "shape": {
       "success": "boolean",
       "error": "object{code,type,message}"

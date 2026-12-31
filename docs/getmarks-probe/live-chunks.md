@@ -1,8 +1,8 @@
-# getmarks live chunk recon — 2026-12-31T14:23:04.486Z
+# getmarks live chunk recon — 2026-12-31T14:24:17.477Z
 
 Base `https://web.getmarks.app` · buildId `DgSioHixVf-Z89RfPE73K` · 78 chunk entries from _buildManifest.js
 
-Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinct call sites
+Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distinct call sites
 
 ## Entry pages
 
@@ -15,12 +15,12 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 
 | host | found in |
 |---|---|
-| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/7455-75c07ea2d9f05e63.js`, `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
-| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js`, `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/1009-3a7ef094a12024ee.js`, `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js`, `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js`, `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
 | `https://getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| `https://cdn-question-pool.getmarks.app` | `_next/static/chunks/pages/park-4ae27aaf1685f7ac.js` |
 | `https://prod-tracker-api.getmarks.app` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
 | `https://tracker.getmarks.app` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
+| `https://cdn-question-pool.getmarks.app` | `_next/static/chunks/pages/park-4ae27aaf1685f7ac.js` |
 
 ### Host context (90 chars each side)
 
@@ -41,7 +41,11 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `witter:creator",content:"@getmarks_app"}),(0,n.jsx)("meta",{name:"twitter:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `eta",{property:"og:type",content:"Article"}),(0,n.jsx)("meta",{property:"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.a` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
-- `_next/static/chunks/7455-75c07ea2d9f05e63.js` … `v9)(e=>e.user);return(0,s.useEffect)(()=>{!g&&(null==v?void 0:v._id)&&o.Z.post("".concat("https://production.getmarks.app/api/v4","/daily-dose/challenge/").concat(v._id,"/video-see` …
+- `_next/static/chunks/1009-3a7ef094a12024ee.js` … `"font-bold text-[10px]",W=async e=>{S(!0),K(e);try{var t,l;let a=await r.Z.get("".concat("https://production.getmarks.app/api/v4","/targets/heatmap?month=").concat(e),{headers:{Aut` …
+- `_next/static/chunks/1009-3a7ef094a12024ee.js` … `k-6)"}],N=(0,n.useCallback)(async(e,t)=>{p(!0);try{var l,a;let n=await r.Z.get("".concat("https://production.getmarks.app/api/v4","/targets/history?range=").concat(e,"&subject=").c` …
+- `_next/static/chunks/1009-3a7ef094a12024ee.js` … `seState)({percent:0,circleSize:40}),ew=async()=>{try{var e;let t=await r.Z.get("".concat("https://production.getmarks.app/api/v4","/targets/overview"),{headers:{"Content-Type":"app` …
+- `_next/static/chunks/1009-3a7ef094a12024ee.js` … `===e?void 0:e.data})}catch(e){console.log(e)}},eb=async e=>{try{await r.Z.post("".concat("https://production.getmarks.app/api/v4","/targets"),{target:e},{headers:{Authorization:"Be` …
+- `_next/static/chunks/1009-3a7ef094a12024ee.js` … `r(!1),es(""),ei(!0)}catch(e){console.log(e)}},ey=async e=>{try{await r.Z.patch("".concat("https://production.getmarks.app/api/v4","/targets"),{target:e},{headers:{Authorization:"Be` …
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `return r}});var n=a(87066);let r=async e=>{let{token:t}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/landing"),{headers:{Authorization:"Bearer ".c` …
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `er ".concat(t)}})},o=async e=>{let{token:t,subjectId:a}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/analysis"),{headers:{Au` …
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t)}})},s=async e=>{let{token:t,subjectId:a,chapterId:r}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r),{h` …
@@ -50,23 +54,237 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t,subjectId:a,chapterId:r,topicId:o,cardId:s,params:c}=e;return await n.Z.post("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t,subjectId:a,chapterId:r,topicId:o,cardId:s,status:c}=e;return await n.Z.post("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `)))return;let e=F===m.C6.DARK?m.C6.LIGHT:m.C6.DARK;if(_){let t=await a.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{..._.settings,theme:e,darkM` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `t=Array(e),l=0;l<e;l++)t[l]=arguments[l];return t.filter(Boolean).join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmar` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `.join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmarks.app/api/v4","/user/profile/options"),Z="".concat("https://prod` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `="".concat("https://production.getmarks.app/api/v4","/user/profile/options"),Z="".concat("https://production.getmarks.app/api/v1","/classes"),N="".concat("https://production.getmar` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `e/options"),Z="".concat("https://production.getmarks.app/api/v1","/classes"),N="".concat("https://production.getmarks.app/api/v1","/content/examCategory"),V="edit-profile",E=functi` …
 
 ## API paths by prefix
+
+### `/assignment`
+
+- `/assignment`
+
+### `/assignment/student`
+
+- `/assignment/student`
+
+### `/assignment/student/dashboard?type=`
+
+- `/assignment/student/dashboard?type=`
+
+### `/assignment/student/id`
+
+- `/assignment/student/id`
+
+### `/assignment/subjects`
+
+- `/assignment/subjects`
+
+### `/assignment/teacher/dashboard?type=`
+
+- `/assignment/teacher/dashboard?type=`
+
+### `/auth/discourse/sso`
+
+- `/auth/discourse/sso`
+
+### `/auth/google`
+
+- `/auth/google`
+
+### `/auth/send-otp`
+
+- `/auth/send-otp`
+
+### `/auth/verify-otp`
+
+- `/auth/verify-otp`
+
+### `/classes`
+
+- `/classes`
+
+### `/content/examCategory`
+
+- `/content/examCategory`
+
+### `/content/metadata`
+
+- `/content/metadata`
+
+### `/cpyqb/chapter-wise`
+
+- `/cpyqb/chapter-wise`
+
+### `/cpyqb/exam`
+
+- `/cpyqb/exam`
+
+### `/custom-test/chapters?listItemId=`
+
+- `/custom-test/chapters?listItemId=`
+
+### `/custom-test/exams`
+
+- `/custom-test/exams`
+
+### `/custom-test/students`
+
+- `/custom-test/students`
+
+### `/custom-test/tests`
+
+- `/custom-test/tests`
+
+### `/dashboard/items`
+
+- `/dashboard/items`
+
+### `/dashboard/league-leaderboard`
+
+- `/dashboard/league-leaderboard`
+
+### `/dashboard/platform`
+
+- `/dashboard/platform`
+
+### `/dashboard/points`
+
+- `/dashboard/points`
+
+### `/dashboard/settings`
+
+- `/dashboard/settings`
+
+### `/dpp/assignment`
+
+- `/dpp/assignment`
+
+### `/dpp/landing/web?platform=web`
+
+- `/dpp/landing/web?platform=web`
+
+### `/dpp/quiz`
+
+- `/dpp/quiz`
+
+### `/dpp/subjects`
+
+- `/dpp/subjects`
+
+### `/marks-selected/dashboard`
+
+- `/marks-selected/dashboard`
+
+### `/marks-selected/exam`
+
+- `/marks-selected/exam`
+
+### `/neet/books`
+
+- `/neet/books`
+
+### `/neet/count`
+
+- `/neet/count`
+
+### `/neet/dashboard?platform=web`
+
+- `/neet/dashboard?platform=web`
+
+### `/neet/revision/intro-seen`
+
+- `/neet/revision/intro-seen`
+
+### `/neet/subject`
+
+- `/neet/subject`
+
+### `/neet/subject/68942eace8ab0dbd011ac238`
+
+- `/neet/subject/68942eace8ab0dbd011ac238/quick-revision?platform=web`
+
+### `/neet/subjects`
+
+- `/neet/subjects`
+
+### `/neet/subjects?module=ncertBasedQs`
+
+- `/neet/subjects?module=ncertBasedQs`
+
+### `/notebook`
+
+- `/notebook`
+
+### `/notebook/landing?platform=web`
+
+- `/notebook/landing?platform=web`
+
+### `/notification/all`
+
+- `/notification/all`
+
+### `/notification/remove`
+
+- `/notification/remove`
+
+### `/pyq-mock`
+
+- `/pyq-mock`
+
+### `/targets`
+
+- `/targets`
+
+### `/targets/heatmap?month=`
+
+- `/targets/heatmap?month=`
+
+### `/targets/history?range=`
+
+- `/targets/history?range=`
+
+### `/targets/overview`
+
+- `/targets/overview`
+
+### `/tbs/dashboard/details`
+
+- `/tbs/dashboard/details`
+
+### `/tbs/dashboard/last-seen-books`
+
+- `/tbs/dashboard/last-seen-books`
+
+### `/user/examCategory`
+
+- `/user/examCategory`
+
+### `/user/me`
+
+- `/user/me`
+
+### `/user/profile/options`
+
+- `/user/profile/options`
+
+### `/user/purchases`
+
+- `/user/purchases`
+
+### `api/v4/neet/ncert`
+
+- `api/v4/neet/ncert/subject`
+
+### `content-length`
+
+- `content-length`
+
+### `content-type`
+
+- `content-type`
 
 ## App route / resource strings (not API)
 
 - `/allQsBank`
 - `/allQsBank/exam/`
-- `/assignment`
-- `/assignment/student/`
-- `/assignment/student/dashboard?type=`
-- `/assignment/student/id/`
-- `/assignment/subjects`
-- `/assignment/teacher/dashboard?type=`
 - `/assignments/student/`
 - `/assignments/student/instructions`
 - `/assignments/student/view`
@@ -74,54 +292,29 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 - `/assignments/teacher/create`
 - `/assignments/teacher/instructions`
 - `/assignments/teacher/view`
-- `/auth/discourse/sso`
-- `/auth/google`
-- `/auth/send-otp`
-- `/auth/verify-otp`
-- `/classes`
 - `/community-solutions/user`
 - `/community-solutions/user/draft`
 - `/community-solutions/user?from=profile`
-- `/content/examCategory`
-- `/content/metadata`
 - `/cpyqb`
 - `/cpyqb/`
 - `/cpyqb/bucket`
 - `/cpyqb/bucket/`
 - `/cpyqb/chapter`
-- `/cpyqb/chapter-wise`
 - `/cpyqb/chapter/`
-- `/cpyqb/exam/`
 - `/cpyqb/subject/`
 - `/cpyqbV3`
 - `/cpyqbV3/exam/`
-- `/custom-test/chapters?listItemId=`
-- `/custom-test/exams`
-- `/custom-test/students`
-- `/custom-test/tests`
-- `/custom-test/tests/`
 - `/custom-tests`
 - `/custom-tests/`
 - `/custom-tests/generate`
 - `/custom-tests/selectedTest/`
-- `/dashboard/items`
-- `/dashboard/league-leaderboard`
-- `/dashboard/platform/`
-- `/dashboard/points`
-- `/dashboard/settings`
 - `/dpp-neet`
 - `/dpp-neet/`
 - `/dpp/`
-- `/dpp/assignment/`
-- `/dpp/landing/web?platform=web`
-- `/dpp/quiz/`
-- `/dpp/subjects/`
 - `/icons/custom-test-create.svg`
 - `/icons/no-notification.svg`
 - `/marks-selected`
 - `/marks-selected/`
-- `/marks-selected/dashboard`
-- `/marks-selected/exam/`
 - `/marks-selected/exams`
 - `/marks-selected/exams/`
 - `/medical-pyq`
@@ -135,49 +328,22 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 - `/neet-bookBundle`
 - `/neet-bookBundle/`
 - `/neet/analysis/`
-- `/neet/books`
-- `/neet/count`
-- `/neet/dashboard?platform=web`
 - `/neet/ncert/subject/`
 - `/neet/progress/ncertBasedQs`
-- `/neet/revision/intro-seen`
-- `/neet/subject/`
-- `/neet/subject/68942eace8ab0dbd011ac238/quick-revision?platform=web`
-- `/neet/subjects`
 - `/neet/subjects?module=levelTwoQs`
-- `/neet/subjects?module=ncertBasedQs`
-- `/notebook`
-- `/notebook/`
-- `/notebook/landing?platform=web`
 - `/notebooks`
 - `/notebooks/my-notes`
 - `/notebooks/mynotebooks`
 - `/notebooks/mynotebooks/`
 - `/notebooks/smart-notebooks`
-- `/notification/all`
-- `/notification/remove`
 - `/notifications`
 - `/pyq-marked-ncert`
 - `/pyq-marked-ncert/`
-- `/pyq-mock`
 - `/revision/ncert/`
-- `/targets`
-- `/targets/heatmap?month=`
-- `/targets/history?range=`
-- `/targets/overview`
-- `/tbs/dashboard/details`
-- `/tbs/dashboard/last-seen-books`
-- `/user/examCategory`
-- `/user/me`
-- `/user/profile/options`
-- `/user/purchases`
 - `/video-solutions`
 - `/video-solutions/`
 - `Montjoie-en-Couserans`
 - `align-content`
-- `api/v4/neet/ncert/subject/`
-- `content-length`
-- `content-type`
 - `custom-tests_active__ghjj2`
 - `custom-tests_cardSubTitle__OR_St`
 - `custom-tests_cardTitle__n6p0M`
@@ -264,7 +430,7 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 | ? | `https://production.getmarks.app/api/v1/custom-test/chapters?listItemId=` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
 | ? | `https://production.getmarks.app/api/v1/custom-test/exams` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
 | ? | `https://production.getmarks.app/api/v1/custom-test/students` | `_next/static/chunks/pages/custom-tests-a6c05f162a5f8348.js` |
-| ? | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests-a6c05f162a5f8348.js` |
 | ? | `https://production.getmarks.app/api/v1/custom-test/tests/` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
 | ? | `https://production.getmarks.app/api/v1/dashboard/items` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
 | ? | `https://production.getmarks.app/api/v1/notification/all` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
@@ -277,7 +443,7 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 | ? | `https://production.getmarks.app/api/v1/user/me` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
 | ? | `https://production.getmarks.app/api/v1/user/purchases` | `_next/static/chunks/pages/profile/purchases-65ddf948caa58037.js` |
 | ? | `https://production.getmarks.app/api/v1/version/update?currentVersion=` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
-| ? | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification-d924f2301f163a30.js` |
+| ? | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
 | ? | `https://production.getmarks.app/api/v2/auth/verify-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
 | ? | `https://production.getmarks.app/api/v2/fc/landing` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
 | ? | `https://production.getmarks.app/api/v2/fc/subject/` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
@@ -434,7 +600,7 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 | GET | `https://production.getmarks.app/api/v4/user/me` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
 | GET | `index` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
 | GET | `itemTitle` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
-| GET | `item_id` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `item_id` | `_next/static/chunks/pages/video-solutions-fb3547ff2bdc0841.js` |
 | GET | `lifecycle` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
 | GET | `mp_optout` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
 | GET | `origin` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
@@ -446,7 +612,7 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 | GET | `status` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
 | GET | `steps` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
 | GET | `token` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| GET | `utm_medium` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `utm_medium` | `_next/static/chunks/pages/video-solutions-fb3547ff2bdc0841.js` |
 | GET | `utm_source` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
 | GET | `v` | `_next/static/chunks/pages/exam-information-be3655b48586334c.js` |
 | GET | `x-matched-path` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
@@ -465,7 +631,7 @@ Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinc
 | POST | `https://production.getmarks.app/api/v1/auth/google` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
 | POST | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
 | POST | `https://production.getmarks.app/api/v1/tq/batch/` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
-| POST | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification-d924f2301f163a30.js` |
+| POST | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
 | POST | `https://production.getmarks.app/api/v2/auth/verify-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
 | POST | `https://production.getmarks.app/api/v2/fc/subject/` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
 | POST | `https://production.getmarks.app/api/v2/questions/` | `_next/static/chunks/pages/community-solutions/share-a1ad54ccefce3ef6.js` |
