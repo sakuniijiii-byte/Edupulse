@@ -784,7 +784,39 @@
     } else if (kind === 'image' || kind === 'model') {
       body = noteImage(block);
     } else if (kind === 'question') {
-      body = `<div class="ep-lib-question">${noteTextHtml(block.question || 'Question text unavailable.')}<details><summary>Show answer</summary><div>${noteTextHtml(block.answer || 'Answer not available.')}</div></details></div>`;
+      const qText = block.question || 'Question text unavailable.';
+      const ansText = block.answer || '';
+      const matchOpt = ansText.match(/(?:Option|Answer|Ans)\s*[-=:\s]*([1-4A-Da-d])/i);
+      const correctOpt = matchOpt ? matchOpt[1].toUpperCase() : null;
+      const optRegex = /(?:^|\n|[ \t])(?:\(([1-4A-Da-d])\)|([1-4A-Da-d])[\)\.])[ \t]+([^\n]+)/g;
+      const options = [];
+      let m;
+      while ((m = optRegex.exec(qText)) !== null) {
+        options.push({ num: (m[1] || m[2]).toUpperCase(), text: m[3].trim() });
+      }
+      let stem = qText;
+      if (options.length >= 2) {
+        const firstOpt = '(' + options[0].num + ')';
+        const idx = qText.indexOf(firstOpt);
+        if (idx > 0) stem = qText.slice(0, idx).trim();
+      }
+      const optsHtml = options.length >= 2 ? `
+        <div class="ep-lib-question-options" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.5rem;margin:0.75rem 0;">
+          ${options.map((opt) => `
+            <button type="button" class="ep-lib-opt-btn" onclick="
+              const isCorrect = '${correctOpt || ''}' && '${opt.num}' === '${correctOpt || ''}';
+              this.style.borderColor = isCorrect ? '#10b981' : '#f43f5e';
+              this.style.background = isCorrect ? 'rgba(16,185,129,0.1)' : 'rgba(244,63,94,0.1)';
+              const det = this.closest('.ep-lib-question').querySelector('details');
+              if (det) det.open = true;
+            " style="padding:0.6rem 0.75rem;border-radius:0.75rem;border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);text-align:left;font-size:0.8rem;cursor:pointer;display:flex;align-items:flex-start;gap:0.5rem;transition:all 0.2s;">
+              <b style="width:1.35rem;height:1.35rem;border-radius:0.35rem;background:#e2e8f0;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">${opt.num}</b>
+              <span>${esc(opt.text)}</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+      body = `<div class="ep-lib-question">${noteTextHtml(stem)}${optsHtml}<details style="margin-top:0.75rem;"><summary style="cursor:pointer;font-weight:800;color:#0d9488;">Show answer & solution</summary><div style="margin-top:0.5rem;">${noteTextHtml(ansText || 'Answer not available.')}</div></details></div>`;
     } else {
       body = noteTextHtml(block.text || 'No readable text was included for this material.');
     }
