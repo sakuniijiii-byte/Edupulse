@@ -302,7 +302,7 @@ async function main() {
       const title = r.htmlTitle ? ` · \`${esc(r.htmlTitle)}\`` : '';
       return `| ${i + 1} | ${r.suite} | ${st}${note} | ${esc(ct)} | ${r.ms} | ${r.bytes} | \`${esc(r.id)}\` | \`${esc(r.path)}\`${title} |`;
     });
-    const md = [
+    let md = [
       `## getmarks probe — ${ctx.base}`,
       '',
       `- suite: \`${ctx.suite}\` · token: ${token ? 'present (not printed)' : 'none'} · probed at ${new Date().toISOString()}`,
