@@ -1,4 +1,4 @@
-# MARKS public-page banks — 2026-12-31T17:28:33.067Z
+# MARKS public-page banks — 2026-12-31T17:31:23.591Z
 
 - source records: 20581 · chapters written: 168 · questions written: 15835 (NEET cap 8000, JEE cap 14000, min 5/chapter) · pruned stale banks: 0
 - NEET: 103 banks / 7027 questions · JEE Main: 65 banks / 8808 questions
