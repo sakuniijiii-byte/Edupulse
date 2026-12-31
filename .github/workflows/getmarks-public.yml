@@ -139,10 +139,13 @@ jobs:
         run: |
           # JEE Main has no questions sitemap, but its 99 chapter listing pages carry the
           # chapter's ids in the flight payload and the same /exams/questions/<id> route serves them.
-          node scripts/getmarks-public-questions.mjs --out docs/getmarks-public \
-            --seeds docs/getmarks-public/seeds-jee-main-chapters.txt \
-            --resume docs/getmarks-public/public-questions.json \
-            --max "$JEE_MAX" --listings 120 --concurrency 6 --gap 120
+          {
+            echo "JEE_MAX=[$JEE_MAX] MAX=[$MAX] seeds=$(wc -l < docs/getmarks-public/seeds-jee-main-chapters.txt)"
+            node scripts/getmarks-public-questions.mjs --out docs/getmarks-public \
+              --seeds docs/getmarks-public/seeds-jee-main-chapters.txt \
+              --resume docs/getmarks-public/public-questions.json \
+              --max "$JEE_MAX" --listings 120 --concurrency 6 --gap 120
+          } 2>&1 | tee docs/getmarks-public/jee-crawl.log | tail -12
           head -8 docs/getmarks-public/public-questions.md
 
       - name: Build practice banks from the crawl

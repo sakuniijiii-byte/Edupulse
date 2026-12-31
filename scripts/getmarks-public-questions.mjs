@@ -335,7 +335,7 @@ async function main() {
   ].join('\n');
   await writeFile(path.join(OUT, 'public-questions.md'), md);
 
-  console.log(JSON.stringify({ pages: records.length, parsed: good.length, errors: errors.length, out: OUT, exams: by('exam'), subjects: by('subject') }, null, 2));
+  console.log(JSON.stringify({ pages: records.length, parsed: good.length, errors: errors.length, out: OUT, max: MAX, seeds: seeds.length, listingsDone, queueLeft: queue.length, listingsLeft: listingQueue.length, resumed: RESUME || null, urlsFile: URLS_FILE || null, exams: by('exam'), subjects: by('subject') }, null, 2));
   if (errors.length) console.error('first errors:', JSON.stringify(errors.slice(0, 5)));
 }
 
