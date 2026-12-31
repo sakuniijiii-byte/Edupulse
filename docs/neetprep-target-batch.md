@@ -104,6 +104,13 @@ Field quirks:
   exist is embedded `<audio>` (voice explanation) inside the `explanation`
   HTML — fallback text visible in renders, `src` attributes stripped by our
   fetch tool, and raw-HTML retrieval proved unreliable this round.
+  **Correction (screenshot-verified, Q440181):** the NEETprep web/app
+  explanation sheet renders a **YouTube embed inline after the explanation
+  text** — an iframe/embed element inside the `explanation` HTML, sitting
+  exactly where our text renderer shows blank lines. The watch URL is in that
+  embed's `src`; extracting it needs the raw HTML (curl from an unblocked
+  network), not a text-rendering fetch. Q440181 is #66 in Level 0.5; its
+  explanation text matches the API string verbatim.
 - `tags` (both paths, on 3551 & 8813): `[{tag:"NCERT", seqId:0, public:true}]`.
 - `topics` is per-question inconsistent: empty edges for 3551 (both paths),
   but populated for 8813 via direct lookup —
