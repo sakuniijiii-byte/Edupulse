@@ -29,6 +29,9 @@
 
   const MAX = 2000000;          // max chars of a response body kept per call
   const JWT_RE = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/;
+  // The JSON API is NOT on web.getmarks.app (that host 404s /api/*);
+  // the SPA calls this host cross-origin (live recon 2026-12-31, §6b of the endpoints doc).
+  const API = 'https://production.getmarks.app';
   const CANDIDATE_EXAMS = ['615f0e999476412f48314daf', '61a8a124e8ce0dc8a5c62d2c', '616059730283de43c87e3e22'];
   const CONC = 6;               // parallel chapter requests during Export
   const MAX_CHAPTERS = 400;     // safety cap on chapter walks per run
@@ -195,7 +198,7 @@
 
     // 1) Must-Do Digital Books list
     prog('Books list…');
-    const b0 = await apiRaw('/api/v4/neet/books', token);
+    const b0 = await apiRaw(API + '/api/v4/neet/books', token);
     out.books = b0.j || { status: b0.s, body: b0.t };
     note('v4-neet-books', b0);
     const books = (b0.j && b0.j.data && b0.j.data.books) || [];
@@ -205,23 +208,23 @@
     for (const bk of books) {
       i++;
       prog('Book subjects ' + i + '/' + books.length + '…');
-      const r = await apiRaw('/api/v4/neet/books/' + encodeURIComponent(bk._id) + '/subjects', token);
+      const r = await apiRaw(API + '/api/v4/neet/books/' + encodeURIComponent(bk._id) + '/subjects', token);
       out.bookSubjects[bk._id] = r.j || { status: r.s, body: r.t };
       if (r.s !== 200) out.errors.push({ step: 'book-subjects', book: bk._id, status: r.s, body: r.t });
     }
 
     // 3) textbook solutions dashboards
     prog('Textbook dashboards…');
-    out.tbs.details = (await apiRaw('/api/v1/tbs/dashboard/details', token)).j || null;
-    out.tbs.lastSeen = (await apiRaw('/api/v1/tbs/dashboard/last-seen-books', token)).j || null;
+    out.tbs.details = (await apiRaw(API + '/api/v1/tbs/dashboard/details', token)).j || null;
+    out.tbs.lastSeen = (await apiRaw(API + '/api/v1/tbs/dashboard/last-seen-books', token)).j || null;
 
     // 4) cpyqb exams → subjects → chapters (legacy v1 endpoint, v2 fallback)
     const chapterJobs = []; // { exam, subject, chapterId, title }
     const seenChapters = new Set();
     for (const examId of CANDIDATE_EXAMS) {
-      let res = await apiRaw('/api/v1/cpyqb/exams/' + encodeURIComponent(examId) + '/subjects', token);
+      let res = await apiRaw(API + '/api/v1/cpyqb/exams/' + encodeURIComponent(examId) + '/subjects', token);
       let used = 'v1';
-      if (res.s !== 200) { res = await apiRaw('/api/v2/cpyqb/exams/' + encodeURIComponent(examId) + '/subjects', token); used = 'v2'; }
+      if (res.s !== 200) { res = await apiRaw(API + '/api/v2/cpyqb/exams/' + encodeURIComponent(examId) + '/subjects', token); used = 'v2'; }
       out.cpyqb.exams[examId] = { via: used, ...(res.j ? { data: res.j } : { status: res.s, body: res.t }) };
       if (res.s !== 200) { out.errors.push({ step: 'cpyqb-exam-subjects', exam: examId, via: used, status: res.s, body: res.t }); continue; }
       const subjects = (res.j && res.j.data && res.j.data.subjects) || [];
@@ -246,7 +249,7 @@
           const pages = [];
           let offset = 0, count = null, filters = null;
           for (let p = 0; p < MAX_PAGES; p++) {
-            const r = await apiRaw('/api/v3/cpyqb/chapters/' + encodeURIComponent(job.chapterId) + '/questions?limit=300&offset=' + offset, token);
+            const r = await apiRaw(API + '/api/v3/cpyqb/chapters/' + encodeURIComponent(job.chapterId) + '/questions?limit=300&offset=' + offset, token);
             if (r.s !== 200) {
               out.errors.push({ step: 'chapter-questions', chapter: job.chapterId, status: r.s, body: r.t });
               break;

@@ -105,6 +105,15 @@ and confidence ratings live in
 All MARKS APIs require `Authorization: Bearer <jwt>`; unauthenticated requests
 land on the `/login/` page, so nothing can be fetched server-side.
 
+**Live status (2026-12-31, GitHub Actions run — `docs/getmarks-probe/`):** the JSON API is
+**not** on `web.getmarks.app` (that host answers `/api/*` with a 404 HTML fallback page) —
+the SPA calls **`https://production.getmarks.app/api/v1..v4`** cross-origin. Unauthenticated
+calls return `401 {"success":false,"error":{…,"message":"You are not logged in! Please login to get access."}}`;
+non-existent routes return `404 …"Can't find … on this server!"`. The export scripts below already
+target that host. Two endpoints from the earlier research are **dead** on the API host
+(`/api/v1/tbs/dashboard/details`, `/api/v1/tbs/last-seen-books` → 404), so the Textbook
+Solutions part of the walk is best-effort.
+
 Two artifacts come out of a session here:
 
 | File | What it is |
@@ -167,6 +176,23 @@ Bookmarklets, same pattern as §2:
 **⬇ GM Export books + PYQs** — that's the only route that produces the full
 PYQ file on a phone.
 
+### CI route — no browser, no token (GitHub Actions)
+
+`.github/workflows/getmarks-probe.yml` runs the probe **and** a bundle recon on a
+GitHub-hosted runner (real egress, no token needed), then commits
+`docs/getmarks-probe/live-{probe,chunks}.{json,md}` and uploads the `getmarks-probe`
+artifact:
+
+```bash
+gh workflow run getmarks-probe.yml --ref arena/3f5bb551-edupulse -f suite=all
+gh run watch            # then read docs/getmarks-probe/ after `git pull`
+```
+
+What it does: DNS/header check → `scripts/getmarks-recon.mjs` (downloads every chunk in
+`_buildManifest.js`, extracts API hosts + `"".concat(base,"/path")` call sites) → no-auth
+probe of the API host and of `web.getmarks.app` → optional probe with the `GETMARKS_TOKEN`
+repo secret (`-f token_mode=true`; the token is never printed, saved, or committed).
+
 ### CLI probe (no browser)
 
 [`scripts/getmarks-probe.mjs`](../getmarks-probe.mjs) hits the endpoint table
@@ -174,11 +200,15 @@ with Node's built-in fetch and prints status / content-type / a compact JSON
 shape per call (`--list`, `--json`, `--save <dir>`, `--suite books|questions|all`).
 
 ```bash
+# default base is https://production.getmarks.app (the API host)
 GETMARKS_TOKEN='<jwt>' node scripts/getmarks-probe.mjs --suite all \
   --exam 615f0e999476412f48314daf \
   --subject 615f0c729476412f48314dab \
   --chapter 6160239d176977e9a4bf6528 \
-  --save ./getmarks-probe-out
+  --save ./getmarks-probe-out --summary probe-summary.md
+
+# bundle recon: hosts + call sites from the shipped JS (no token)
+node scripts/getmarks-recon.mjs --out ./getmarks-recon-out
 ```
 
 Run it on your machine — the research sandbox has no egress to

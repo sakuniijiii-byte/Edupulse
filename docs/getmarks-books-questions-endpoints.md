@@ -3,12 +3,16 @@
 **Date:** 2026-12-31 · **Target:** `https://web.getmarks.app` (MARKS app, MathonGo / SCOREMARKS TECHNOLOGIES PVT LTD)
 **Purpose:** map every books-related and questions-related API/page surface of `web.getmarks.app`, record exactly what could be probed (and how), and ship capture/probe tooling for EduPulse that matches the repo's existing "browser capture → static import" policy.
 
+> **Live probe (2026-12-31, GitHub Actions).** The research sandbox had no egress to the target, so the probe and a bundle recon were re-run on a GitHub-hosted runner (`.github/workflows/getmarks-probe.yml`, runs 52980684887 / 52980904901 / 52981153700). Results are committed under `docs/getmarks-probe/` and summarised in **§6b**. They correct two claims from the sandbox pass:
+> 1. the API is **not** on `web.getmarks.app/api/*` (that host answers 404 HTML) — it is on **`https://production.getmarks.app/api/v1..v4`** (401 JSON);
+> 2. the SPA is served from **Cloudflare Pages** (`web-app-34k.pages.dev`), not Vercel.
+
 ---
 
 ## 0. TL;DR
 
-- `web.getmarks.app` is a **Next.js (Pages Router) SPA hosted on Vercel** (`Server: Vercel`, `CNAME cname.vercel-dns.com`, IPs `66.33.60.34` / `76.76.21.164`). Every content route is **login-gated**: unauthenticated page loads 302-redirect to `/login/` ("Welcome to the new way to practice & learn - Marks").
-- All JSON data comes from **same-origin `/api/v1|v2|v3|v4/...` endpoints authenticated with `Authorization: Bearer <jwt>`**. The token is the `token` field of the app's zustand `user` store (attached in code as `headers:{Authorization:"Bearer ".concat(token)}`). Without a token, archived crawler calls are **HTTP 401** (the one 2023 exception: `GET /api/v1/cpyqb/exams/{examId}/subjects` returned 200 — presumably public exam metadata back then).
+- `web.getmarks.app` is a **Next.js (Pages Router) SPA** (live DNS: `CNAME web-app-34k.pages.dev` → Cloudflare Pages; build id `DgSioHixVf-Z89RfPE73K`). Every content route is **login-gated**: unauthenticated page loads redirect to `/login/` ("Welcome to the new way to practice & learn - Marks"). Its own `/api/*` paths are **404 HTML** (the SPA fallback page) — the JSON API lives on a **separate host, `https://production.getmarks.app`** (§6b).
+- All JSON data comes from **`https://production.getmarks.app/api/v1|v2|v3|v4/...` endpoints authenticated with `Authorization: Bearer <jwt>`** (axios base list `["https://production.getmarks.app/api/v1", … "/api/v4"]`, confirmed live in the bundle and by the 401 JSON). The token is the `token` field of the app's zustand `user` store (attached in code as `headers:{Authorization:"Bearer ".concat(token)}`). Without a token the API answers **HTTP 401 JSON** — `{success:false,error:{code,type,message:"You are not logged in! Please login to get access."}}` (143 bytes), verified live on 12 of 16 probed routes; the other 4 are 404 JSON (`Can't find <path> on this server!`). The one 2023 exception: `GET /api/v1/cpyqb/exams/{examId}/subjects` returned 200 — presumably public exam metadata back then.
 - **There is no `/books` route.** "Books" in MARKS are several distinct features, each with its own API family:
   1. **Must-Do Digital Books (Book Bundles)** — `/neet-bookBundle`, `/neet-bookBundle/[bookId]`, `/neet-bookBundle/question/[questionId]` → `GET /api/v4/neet/books`, `GET /api/v4/neet/books/{bookId}/subjects`, analysis `/api/v4/neet/analysis?module=booksBundle&moduleId=<bookId>`; chapters/questions load through a shared module (`Module="booksBundle&moduleId=<bookId>"`, webpack module `43759`) whose exact endpoint is the **one remaining unknown** (see §7).
   2. **Textbook Solutions (TBS)** — `/textbook`, `/textbook/[sectionId]/[bookId]/[chapterId]`, `.../[questionId]` → `GET /api/v1/tbs/dashboard/details`, `GET /api/v1/tbs/dashboard/last-seen-books`; chapter pages are SSR (`__N_SSP`), so their data can also be read from `/_next/data/<buildId>/textbook/...json`.
@@ -29,7 +33,9 @@
 
 | Item | Value | Evidence |
 |---|---|---|
-| Host / stack | `web.getmarks.app` — Next.js Pages Router, Vercel (`Server: Vercel`, `CNAME cname.vercel-dns.com`, A `66.33.60.34`, `76.76.21.164`) | ipaddress.com record (2026-05-09); archived HTML `_next/data/<buildId>/...` and `_next/static/chunks/pages/...` |
+| SPA host / stack | `web.getmarks.app` — Next.js Pages Router, `CNAME web-app-34k.pages.dev` (Cloudflare Pages), build id `DgSioHixVf-Z89RfPE73K` | live DNS + `__NEXT_DATA__.buildId` (2026-12-31); archived HTML `_next/data/<buildId>/...` |
+| **API host** | **`https://production.getmarks.app`** — bases `/api/v1`, `/api/v2`, `/api/v3`, `/api/v4`; JSON errors `{success:false,error:{code,type,message}}` | live recon of `_app`/`login`/shared chunks; live probe 401/404 JSON (§6b) |
+| Other hosts | `cdn-assets.getmarks.app` (images/assets), `cdn-question-pool.getmarks.app` (question media), `prod-tracker-api.getmarks.app` + `tracker.getmarks.app` (analytics `/api/tracker/exams`), `getmarks.app` (marketing) | live recon host scan |
 | Auth | `Authorization: Bearer <jwt>` on every API call; token held in zustand `user.token` | archived bundles: `headers:{Authorization:"Bearer ".concat(token)}` (e.g. `/api/v4/neet/books`, `/api/v4/cpyqb/exam/.../chapter/...`, `/api/v1/tbs/dashboard/*`) |
 | Login | `/login/` — "Welcome to the new way to practice & learn - Marks" (Google / phone OTP per marketing site) | live fetch of `/` and `/login/` |
 | robots.txt | 200 text/plain; only the standard "content signals" boilerplate comment block — **no `User-agent`/`Disallow` rules and no `search`/`ai-input`/`ai-train` signal values** | live fetch of `/robots.txt` |
@@ -43,7 +49,8 @@
 1. **Live unauthenticated probes** via `fetch_page` (GET only): `/`, `/login/`, `/robots.txt`, `/sitemap.xml`, `/books`, `/neet-bookBundle`, `/textbook`, `/cpyqb/question/66446737970e6e9ab542d145`, and `/api/...` endpoints. HTML routes redirect to `/login/`; `/api/...` calls fail in the fetch tool (non-2xx; expected 401/403 without a bearer token).
 2. **Wayback CDX API** (`web.archive.org/cdx/search/cdx?url=web.getmarks.app&matchType=domain...`) — enumerates every archived URL, status code and mimetype. This produced the route inventory and the `/api/...` inventory, including the 401 status of authenticated calls and the single 200 of the 2023 exam-subjects endpoint.
 3. **Archived JS bundles** (`/_next/static/chunks/pages/*.js` and shared `chunks/<id>-<hash>.js`, crawl 2026-07-14, fetched through the `id_` raw modifier). Grepping these for `api/` yields the exact endpoint paths, query params, response accessors and embedded sample payloads.
-4. **Web search + GitHub**: the only public client code found is gist `datavorous/d42b0eb5708f15ee10a41cfba11a4869` (2024-10-14, `marks_get_q.py`) which calls `GET /api/v3/cpyqb/chapters/{chapterId}/questions?limit=300&offset=0`; getdata.io data source `134019-cpyqb-questions-marks-app` (scrape of `/cpyqb/question/<id>` pages); Reddit threads referencing `/cpyqb/bucket/<bucketId>` pages. `gh api /search/code` returned **404** for this token (code search not available) — GitHub code search was therefore done through web search only.
+4. **GitHub Actions live probe (2026-12-31)** — `.github/workflows/getmarks-probe.yml` runs `scripts/getmarks-probe.mjs` (16 endpoints, no token) and `scripts/getmarks-recon.mjs` (build manifest → all 102 page chunks → baseURL/host/path extraction) on `ubuntu-latest`, then commits `docs/getmarks-probe/live-{probe,chunks}*`. This is the only step with real egress to the target.
+5. **Web search + GitHub**: the only public client code found is gist `datavorous/d42b0eb5708f15ee10a41cfba11a4869` (2024-10-14, `marks_get_q.py`) which calls `GET /api/v3/cpyqb/chapters/{chapterId}/questions?limit=300&offset=0`; getdata.io data source `134019-cpyqb-questions-marks-app` (scrape of `/cpyqb/question/<id>` pages); Reddit threads referencing `/cpyqb/bucket/<bucketId>` pages. `gh api /search/code` returned **404** for this token (code search not available) — GitHub code search was therefore done through web search only.
 
 **Limits of this pass**
 
@@ -61,6 +68,9 @@ headers: { Authorization: "Bearer ".concat(token) }
 ```
 
 - Every `/api/*` call in the app passes `Authorization: Bearer <token>` explicitly; a missing/expired token yields `401` (all archived `/api/*` calls are 401 JSON).
+- **Live (2026-12-31):** `GET https://production.getmarks.app/api/v4/neet/books` without a token → `401`, `content-type: application/json`, 143 bytes:
+  `{"success":false,"error":{"code":…,"type":…,"message":"You are not logged in! Please login to get access."}}`
+  A path that does not exist on the API host → `404` with the same envelope and `message: "Can't find /api/… on this server!"`. The SPA host instead returns `404 text/html` (131,440-byte Next.js fallback page) for `/api/*`.
 - The app also uses `credentials` same-origin; no cookie-based fallback was observed.
 - Tokens are JWT-shaped (`eyJ...`); the console/userscript tools scan `localStorage`/`sessionStorage` for a JWT, with a `prompt()` fallback, and **never write the token into captured files**.
 
@@ -276,16 +286,83 @@ Pages that export `__N_SSP` (e.g. `textbook/[sectionId]/[bookId]/[chapterId]`) s
 
 ---
 
+### 6b. Live GitHub-Actions probe (2026-12-31) — the API is on `production.getmarks.app`
+
+Runs: `.github/workflows/getmarks-probe.yml` on `ubuntu-latest` (run ids 52980684887 / 52980904901 / 52981153700, branch `arena/3f5bb551-edupulse`). Committed artifacts: `docs/getmarks-probe/{live-probe,live-probe-apibase,live-chunks}.{json,md}`.
+
+**Host discovery.** The SPA at `web.getmarks.app` is served from Cloudflare Pages (`web-app-34k.pages.dev`; Next.js build id `DgSioHixVf-Z89RfPE73K`). Its own `/api/*` paths are **404 HTML** — the Next.js fallback page (`131440 bytes`, title `MARKS App - IIT JEE & NEET Prep App`). The real API is a separate host, discovered from the shipped bundles:
+
+| Host | Role | Evidence |
+|---|---|---|
+| `https://production.getmarks.app` | **API** — axios base list `["/api/v1","/api/v2","/api/v3","/api/v4"]` | `_app`, `login`, `3758`, `2625`, … (live recon) |
+| `https://cdn-assets.getmarks.app` | static assets / images | `_app`, `index` |
+| `https://cdn-question-pool.getmarks.app` | question media pool | live recon |
+| `https://prod-tracker-api.getmarks.app`, `https://tracker.getmarks.app` | analytics (`/api/tracker/exams`) | live recon |
+| `https://getmarks.app` | marketing site | `_app` |
+
+**Unauthenticated responses.** Every API call is JSON with the envelope `{success:false,error:{code,type,message}}`:
+
+- `401` → `You are not logged in! Please login to get access.` (143 bytes — every existing authenticated route)
+- `404` → `Can't find <path> on this server!` (the route does not exist on the API host)
+
+So the sandbox reading ("API calls redirect to /login/") was the **SPA host's** 404 fallback page, and the 401s in the 2023-2024 Wayback snapshots were the API host's JSON envelope. Same login wall, different host.
+
+**Probe table — `https://production.getmarks.app`, no token** (`live-probe-apibase.md`):
+
+| # | suite | status | id | path | API message |
+|---|---|---|---|---|---|
+| 1 | books | 401 | `v4-neet-books` | `/api/v4/neet/books` | You are not logged in! Please login to get access. |
+| 2 | books | 404 | `v1-tbs-dashboard-details` | `/api/v1/tbs/dashboard/details` | Can't find /api/v1/tbs/dashboard/details on this server! |
+| 3 | books | 404 | `v1-tbs-last-seen-books` | `/api/v1/tbs/dashboard/last-seen-books` | Can't find /api/v1/tbs/dashboard/last-seen-books on this server! |
+| 4 | questions | 401 | `v1-cpyqb-chapter-wise` | `/api/v1/cpyqb/chapter-wise` | You are not logged in! Please login to get access. |
+| 5 | questions | 401 | `v3-pyq-mock-root` | `/api/v3/pyq-mock` | You are not logged in! Please login to get access. |
+| 6 | questions | 401 | `v4-custom-test-all` | `/api/v4/custom-test/all?platform=web&testStatus=all&exam=all&limit=25&offset=0` | You are not logged in! Please login to get access. |
+| 7 | questions | 401 | `v3-dpp-landing` | `/api/v3/dpp/landing/web?platform=web` | You are not logged in! Please login to get access. |
+| 8 | questions | 401 | `v2-fc-landing` | `/api/v2/fc/landing` | You are not logged in! Please login to get access. |
+| 9 | questions | 401 | `v2-vs-landing` | `/api/v2/vs/landing` | You are not logged in! Please login to get access. |
+| 10 | questions | 401 | `v4-dashboard-settings` | `/api/v4/dashboard/settings` | You are not logged in! Please login to get access. |
+| 11 | questions | 401 | `v4-dashboard-points` | `/api/v4/dashboard/points` | You are not logged in! Please login to get access. |
+| 12 | questions | 404 | `v1-learning-activity-weekly` | `/api/v1/learning-activity/weekly?timestamp=1798727058613` | Can't find /api/v1/learning-activity/weekly?timestamp=1798727058613 on this server! |
+| 13 | questions | 404 | `v1-user-target` | `/api/v1/targets/user-target` | Can't find /api/v1/targets/user-target on this server! |
+| 14 | questions | 401 | `v2-points-leaderboard` | `/api/v2/points-leaderboard/type/daily` | You are not logged in! Please login to get access. |
+| 15 | questions | 401 | `v4-assignment-instructions` | `/api/v4/assignment/student/instructions` | You are not logged in! Please login to get access. |
+| 16 | questions | 401 | `v2-notebook-all` | `/api/v2/notebook/all?offset=0&limit=35` | You are not logged in! Please login to get access. |
+
+**Probe table — `https://web.getmarks.app`, no token** (all 16 endpoints): every one returned `404 text/html`, `131440 bytes`, title `MARKS App - IIT JEE & NEET Prep App` — the SPA fallback, not an API answer. Probe the API host instead.
+
+**Bundle recon.** `/login/` and `/` (200, same title) → `__NEXT_DATA__.buildId = DgSioHixVf-Z89RfPE73K` → `/_next/static/DgSioHixVf-Z89RfPE73K/_buildManifest.js` lists 78 page chunks → **102/102 chunks downloaded**, **58 distinct API path strings**, **231 call sites (134 unique URLs)**. Call shape in the bundle: `axios.get("".concat("<api base>","/path"))`, e.g. `"".concat("https://production.getmarks.app/api/v4","/neet/books")`.
+
+Endpoints the recon adds to §4/§5 (all Bearer-gated; live-confirmed 401 unless noted):
+
+| Family | Paths seen in the live bundle |
+|---|---|
+| auth | `POST /api/v2/auth/send-otp`, `POST /api/v2/auth/verify-otp`, `POST /api/v1/auth/google`, `GET /api/v4/auth/discourse/sso` |
+| user | `GET|PATCH /api/v1|v4/user/me`, `PATCH /api/v2/user/me`, `GET /api/v4/user/profile/options`, `PATCH /api/v1/user/examCategory`, `GET /api/v1/user/purchases`, `GET /api/v1/classes`, `GET /api/v1/content/examCategory` |
+| neet / books | `GET /api/v4/neet/books`, `/api/v4/neet/subjects?module=ncertBasedQs|booksBundle|levelTwoQs`, `/api/v4/neet/subject/{id}/quick-revision?platform=web`, `/api/v4/neet/subjects`, `/api/v4/neet/count`, `/api/v4/neet/dashboard?platform=web`, `/api/v4/neet/analysis`, `POST /api/v4/neet/revision/intro-seen`, `/api/v4/neet/ncert/subject/…` |
+| cpyqb | `GET /api/v1/cpyqb/chapter-wise`, `/api/v3/cpyqb/chapters/{id}/questions`, `/api/v4/cpyqb/exam/{eid}/…`, `/api/v4/bpyqb/board-wise`, `POST /api/v2/questions/{id}`, `PATCH /api/v3/question-poll/{id}`, `GET /api/v3/cs/question/{id}`, `POST /api/v2/vs/question/{id}` |
+| custom tests | `GET /api/v1/custom-test/{exams,tests,students,chapters}`, `/api/v3/tests/platform/web`, `/api/v4/custom-test/*`, `GET /api/v1/tq/batch`, `POST /api/v1/tq/batch/{id}` |
+| dpp / fc / vs | `GET /api/v3/dpp/landing/web?platform=web`, `/api/v3/dpp/subjects/{id}/chapters`, `/api/v3/dpp/quiz/{id}`, `/api/v3/dpp/assignment/{id}`, `/api/v2/fc/landing`, `/api/v2/fc/subject/{id}` |
+| marks-selected / allQsBank | `/api/v4/marks-selected/exam/{eid}`, `/api/v4/marks-selected/dashboard`, `/api/v4/marks-premium/selection?platform=web`, `/api/v4/allQsBank/…` |
+| notebook / targets / misc | `/api/v4/notebook[/landing]`, `PATCH /api/v4/notebook/{id}`, `/api/v4/targets/{overview,history,heatmap}`, `POST /api/v4/targets`, `/api/v4/dashboard/{points,settings,league-leaderboard}`, `/api/v4/assignment/*`, `/api/v4/courses[/{id}/progress]`, `/api/v4/payment/checkout/*`, `/api/v4/daily-dose/challenge/{id}`, `/api/v1/notification/all`, `DELETE /api/v1/notification/remove`, `/api/v4/survey`, `/api/v4/my-exams[/preview]`, `/api/v4/referrals/{id}`, `/api/v4/content/metadata`, `/api/v3/dashboard/platform/{id}`, `/api/v1/version/update` |
+
+Full machine-readable list: `docs/getmarks-probe/live-chunks.json` (`calls[]`, `apiPaths`, `hosts`).
+
+---
+
 ## 7. Open questions / next probes (ranked)
 
-1. **Book-bundle / NCERT / marks-selected question fetch (shared module `43759`).** The component is shared by `/neet-bookBundle/[bookId]`, `/ncertQsBank/[chapterId]/[moduleId]` and `/marks-selected/...` and receives `Module="booksBundle&moduleId=<bookId>"` / `"ncertBasedQs&moduleId=<moduleId>"`. The exact endpoint is still unknown — **the recorder captures it on first use**: open any book → open a subject → open a chapter with the recorder on, then `__gmSave()`.
-2. **`pyq-marked-ncert` real API** behind the bundled sample payloads (book chapters + chapter payload + `pyqMarkedNCERT.zipUrl`).
-3. **Buckets / topic-wise question lists** — pages exist (`/cpyqb/chapter/{chapterId}/buckets`, `/cpyqb/chapter/{chapterId}/topic/{topicId}`, `/cpyqbV3/.../pyqs`, `.../topic-wise`, `/cpyqb/bucket/{bucketId}`) but the JSON endpoints were never crawled; capture from the UI.
-4. **v4 question detail** (`/api/v4/questions/{id}/details`) and **v1 question** (`/api/v1/questions/{id}`) — confirm status, full question object (options/answer/solution/images/section/difficulty), and whether `?platform=web` is required.
-5. **v3 chapter questions pagination/filter semantics** — confirm `limit` max (300 used by the gist), `sortBy`, `isHideOutOfSyllabus`, `isShowAllQs`, total `count`, and whether `offset` beyond `count` returns empty or 400.
-6. **TBS chapter data** — confirm `/_next/data/<buildId>/textbook/[sectionId]/[bookId]/[chapterId].json` is readable with the session and whether it returns `sections[].questions[]`.
-7. **Token lifetime / rotation** — JWT `exp`; whether a refresh endpoint exists (not observed in bundles; capture).
-8. **Whether `/api/v1/cpyqb/exams/{examId}/subjects` is still public** (was 200 in 2023, failed live) — re-probe with and without a token.
+**Resolved by the live run (§6b):** the API host is `production.getmarks.app`; unauthenticated calls return `401 {success:false,error:{…,"You are not logged in! Please login to get access."}}` (143 B) or `404 …Can't find … on this server!` for routes that no longer exist; the bundle lists 134 unique call-site URLs. **`/api/v1/tbs/dashboard/details` and `/last-seen-books` are dead** — the client still calls them, the API host 404s them, so Textbook Solutions is retired server-side (drop them from the books mapping).
+
+Still open, ranked:
+
+1. **Book-bundle / NCERT / marks-selected chapter+question fetch (shared module `43759`).** The bundle shows the family (`/api/v4/neet/books`, `/api/v4/neet/subjects?module=…`, `/api/v4/neet/subject/{id}/quick-revision`, `/api/v3/cpyqb/chapters/{id}/questions`) but not the exact book-chapter call. **Capture it**: open any book → subject → chapter with the recorder on, or run the probe with `--book <id> --module <id> --chapter <id>` and a token.
+2. **v4 question detail** (`/api/v4/questions/{id}/details?platform=web`) and the attempt endpoints (`POST /api/v2/questions/{id}`, `PATCH /api/v3/question-poll/{id}`) — confirm status, the full question object (options/answer/solution/images/section/difficulty) and whether `?platform=web` is required. Run with `--question <id>`.
+3. **`pyq-marked-ncert` real API** behind the bundled sample payloads (`pyqMarkedNCERT.zipUrl`, `practiceQuestionSets`); `/api/v4/neet/ncert/subject/…` was seen in the bundle.
+4. **Buckets / topic-wise question lists** — pages exist (`/cpyqb/chapter/{id}/buckets`, `/topic/{tid}`, `/cpyqbV3/…/pyqs`, `…/topic-wise`, `/cpyqb/bucket/{bid}`) but no JSON endpoint was seen in the chunks; capture from the UI.
+5. **v3 chapter questions pagination/filter semantics** — `limit` max (300 in the gist), `sortBy`, `isHideOutOfSyllabus`, `isShowAllQs`, total `count`, and `offset` past `count`.
+6. **Exam → subjects → chapters mapping live** — `/api/v1/cpyqb/exams/{eid}/subjects` was 200 in 2023; the live run did not include exam/subject/chapter args, so re-run with `--exam 615f0e999476412f48314daf` (and the v2/v4 variants) to see which version is current.
+7. **`cdn-question-pool.getmarks.app`** — question media host seen in the bundle; useful for image URLs (`question.images`, solution images) if the question object returns relative paths.
+8. **Token lifetime / rotation** — JWT `exp`; `POST /api/v2/auth/send-otp` + `/verify-otp` are the live login endpoints (no refresh token observed).
 
 ---
 
@@ -308,17 +385,20 @@ Pages that export `__N_SSP` (e.g. `textbook/[sectionId]/[bookId]/[chapterId]`) s
 
 | File | Purpose |
 |---|---|
-| `scripts/getmarks-probe.mjs` | Node 18+ live probe of every endpoint in §4/§5 with your bearer token (`--token`, `--token-file`, `GETMARKS_TOKEN`), `--no-auth` mode to confirm 401s, `--suite books\|questions\|all`, `--list`, `--json`, `--save <dir>`. Prints status/content-type/top-level shape; never prints the token. |
+| `scripts/getmarks-probe.mjs` | Node 18+ live probe of every endpoint in §4/§5. Default base is **`https://production.getmarks.app`** (the API host; `--base` overrides). Flags: `--token`/`--token-file`/`GETMARKS_TOKEN`, `--no-auth`, `--suite books\|questions\|all`, `--list`, `--json`, `--save <dir>`, `--summary <file.md>`, `--exam/--subject/--chapter/--book/--module/--question/--test`. Prints status, content-type, API error message, JSON shape, 3xx Location, HTML `<title>`; never prints the token. Exit 0/2 (401-403 with token)/3 (transport). |
 | `scripts/books-export/getmarks-capture.user.js` | Userscript for `https://web.getmarks.app/*`: fetch/XHR recorder (JSON/text bodies, capped, token never stored) + `⬇ GM Save capture` + `⬇ GM Export books + PYQs` (walks `/api/v4/neet/books`, `/subjects`, tbs dashboards, cpyqb exam subjects, and paginates `/api/v3/cpyqb/chapters/{id}/questions?limit=300&offset=N`). |
 | `scripts/books-export/getmarks-export.js` | DevTools-console version of the same walk (no Tampermonkey needed). |
 | `scripts/books-export/getmarks-bookmarklet.txt`, `getmarks-save-bookmarklet.txt` | One-tap recorder / save for mobile browsers where userscripts can't be installed. |
-| `scripts/books-export/README.md` | New §3 documents the whole flow, the known ids and the expected response shapes. |
+| `scripts/getmarks-recon.mjs` | Live bundle recon: fetches `/` and `/login/`, reads `__NEXT_DATA__.buildId`, downloads every chunk listed in `_buildManifest.js` (102/102 in the live run), and extracts API hosts, `baseURL`, `"".concat(base,"/path")` call sites and versioned paths → `<out>/live-chunks.{md,json}`. |
+| `.github/workflows/getmarks-probe.yml` | CI runner: reachability + recon + no-auth probe + optional `GETMARKS_TOKEN`-secret probe + API-host probe; commits `docs/getmarks-probe/live-*` and uploads the `getmarks-probe` artifact (bodies + reports). `workflow_dispatch` inputs: `suite`, `token_mode`. |
+| `docs/getmarks-probe/` | Committed live output: `live-probe*.{json,md}` (16 endpoints on both hosts), `live-chunks.{json,md}` (hosts, 134 call-site URLs, 58 API path strings). |
+| `scripts/books-export/README.md` | New §3 documents the whole flow, the known ids, the API host and the expected response shapes. |
 
 ### Quick start
 
 ```bash
-# 1) confirm the login wall and 401s (no token needed)
-node scripts/getmarks-probe.mjs --no-auth --suite all
+# 1) confirm the login wall on the API host (no token needed)
+node scripts/getmarks-probe.mjs --no-auth --suite all          # base = https://production.getmarks.app
 
 # 2) list the endpoint table without network
 node scripts/getmarks-probe.mjs --list
@@ -328,7 +408,14 @@ GETMARKS_TOKEN='<jwt>' node scripts/getmarks-probe.mjs --suite all \
   --exam 615f0e999476412f48314daf \
   --subject 615f0c729476412f48314dab \
   --chapter 6160239d176977e9a4bf6528 \
-  --save ./getmarks-probe-out
+  --save ./getmarks-probe-out --summary probe-summary.md
+
+# 4) bundle recon (no token): which hosts/paths the shipped JS calls
+node scripts/getmarks-recon.mjs --out ./getmarks-recon-out
+
+# 5) in CI (GitHub-hosted runner, real egress)
+gh workflow run getmarks-probe.yml --ref arena/3f5bb551-edupulse -f suite=all
+# optional: add the repo secret GETMARKS_TOKEN, then -f token_mode=true
 ```
 
 For the browser route: install `getmarks-capture.user.js` in Tampermonkey, sign in to `web.getmarks.app`, open one book bundle and one cpyqb chapter with the recorder on, then **Save capture** (and optionally **Export books + PYQs** for the known endpoints).

@@ -22,7 +22,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const DEFAULT_BASE = 'https://web.getmarks.app';
+// The JSON API lives on production.getmarks.app; web.getmarks.app is the SPA
+// host and answers /api/* with a 404 HTML fallback page (live probe 2026-12-31).
+const DEFAULT_BASE = 'https://production.getmarks.app';
 const MAX_BODY = 4 * 1024 * 1024; // bytes kept per response for --save
 const pad = (s, n) => String(s).padEnd(n);
 const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
@@ -88,7 +90,7 @@ Options:
   --summary <file.md>           write a Markdown table of the results (handy for CI step summaries)
   --json                        machine-readable report on stdout
   --list                        print the endpoint table, no network
-  --base <url>                  override base (default ${DEFAULT_BASE})
+  --base <url>                  override base (default ${DEFAULT_BASE}; use https://web.getmarks.app to confirm the SPA's 404 HTML fallback)
   --timeout-ms <n>              per-request timeout (default 30000)
   --help
 

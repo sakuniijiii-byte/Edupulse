@@ -78,14 +78,14 @@ jobs:
       - name: Probe without a token (login wall)
         run: |
           set -o pipefail
-          node scripts/getmarks-probe.mjs --no-auth --suite "$SUITE" \
+          node scripts/getmarks-probe.mjs --base https://web.getmarks.app --no-auth --suite "$SUITE" \
             --json --save probe-out --summary probe-summary.md > probe-report.json
           echo "probe exit=$?"
 
       - name: Probe the API host the recon found
         run: |
           API_HOST=$(node -e "const j=require('./docs/getmarks-probe/live-chunks.json');const h=Object.keys(j.hosts||{}).filter(x=>!/web\.getmarks\.app/.test(x)&&!/cdn-assets/.test(x));console.log(h[0]||'')")
-          echo "api host: ${API_HOST:-<none>}"
+          echo "api host: ${API_HOST:-<none>} (default base of the probe is now the API host)"
           if [ -n "$API_HOST" ]; then
             node scripts/getmarks-probe.mjs --base "$API_HOST" --no-auth --suite "$SUITE" \
               --json --save probe-apibase-out --summary docs/getmarks-probe/live-probe-apibase.md > probe-apibase-report.json
