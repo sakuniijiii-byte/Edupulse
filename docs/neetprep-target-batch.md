@@ -104,8 +104,16 @@ Field quirks:
   exist is embedded `<audio>` (voice explanation) inside the `explanation`
   HTML — fallback text visible in renders, `src` attributes stripped by our
   fetch tool, and raw-HTML retrieval proved unreliable this round.
-- `tags` (both paths, on 3551): `[{tag:"NCERT", seqId:0, public:true}]`.
-  `topics(first:1)` returned empty edges either way; `ncert: true`.
+- `tags` (both paths, on 3551 & 8813): `[{tag:"NCERT", seqId:0, public:true}]`.
+- `topics` is per-question inconsistent: empty edges for 3551 (both paths),
+  but populated for 8813 via direct lookup —
+  `topics{node{name:"Biomolecules", subjects{node{name:"Zoology"}}}}`.
+  `questionDetails{year, exam}` is a valid field (PYQ provenance) but returned
+  empty edges on both samples. `ncert: true` on both.
+- No back-reference from question → test/questionSet/course was found
+  (candidate fields `questionSets`, `test.course`, root `courses` all failed);
+  bank provenance is the traversal path you enumerate through, plus
+  topic/subject/tags where populated.
 - Question IDs are sequential integers inside the base64 global ID, so direct
   enumeration is trivially possible. Not performed beyond samples above.
 
