@@ -540,6 +540,79 @@ Prince/Surya/Mohit are named across sources, subjects partial), DPP/mock
 counts, trial terms, December Doctors price, and the OMR-vs-questionnaire
 relationship (§2.7.2) are likewise open. Batch content remains in-app.
 
+### 2.8 Sixth pass — “access NEETGPT”: more tools and guesses exhausted (2026-12-31)
+
+Question posed: the `events.…` host (§2.1–2.4) cannot be opened — can any
+other tool, archive or guessed successor name reach NEETGPT on the web?
+Short answer: **no public web access route to NEETGPT was found.**
+`events.` does not exist in DNS (nothing can fetch a non-existent name;
+only its search-index text and the Nov Short QR survive, §2.4), and the
+one guessed successor-shaped host that does resolve (`neet-gpt.`, below)
+answers **503** at its root — there is no public landing to open. The
+working access remains the official funnel already documented: Play app
+(all fetched enrol shortlinks), `app.arivihan.com` web onboarding/store,
+YouTube/Telegram/WhatsApp/Instagram. No login was attempted anywhere in
+this pass; operational-sounding names were DNS-checked only.
+
+#### 2.8.1 Archive / tool sweep for `events.` (beyond Wayback, pass 2)
+
+| Tool / archive | Query | Result |
+|---|---|---|
+| Common Crawl `collinfo.json` (fetched ✓) | index list | Nov 2026 = `CC-MAIN-2026-47` (6–19 Nov, the pre-reg window), Dec 2026 = `CC-MAIN-2026-51` (1–14 Dec) identified for querying. |
+| Common Crawl CDX index API via fetcher | `url=events.arivihan.com*` (Nov index); `url=neet-gpt.arivihan.com*` (Nov + Dec indexes) | **Inconclusive:** fetcher returned HTTP 500 / generic fetch failure on every index query (empty-result responses cannot be distinguished from errors through this fetcher). Not proof of no captures — reproduce commands in §6 for a local `curl`. |
+| archive.today | `archive.ph/newest/https://events.arivihan.com/` | Fetch failed — no result obtained (inconclusive). |
+| Memento Time Travel | `timetravel.mementoweb.org` API, Nov 2026 timestamp | Fetch failed — no result obtained (inconclusive). |
+| urlscan.io API | `domain:events.arivihan.com`, `domain:neet-gpt.arivihan.com` | Both `{"results": [], "total": 0}` — **with caveat** `"search_date_limit_days": 30` in the response (API window), so this only excludes recent (last-30-days) grabs. |
+| crt.sh | exact `events.` (pass 2: “None found”); exact `neet-gpt.` (this pass) | `neet-gpt.` fetch failed via fetcher — inconclusive; wildcard-cert explanation from pass 2 still applies. |
+| HackerTarget passive DNS | `hostsearch/?q=arivihan.com` (fetched ✓) | 21 hosts listed; **no** `events.`/`neetgpt.`/`meri-ncert.` or other student-facing NEETGPT successor. New-vs-earlier names are operational-sounding (`metabase.`, `n8n.`, `tutor-prod.`, `dheeraj.acecloud.`, `dheeraj-pdf-circle.acecloud.`, `suryansh.acecloud.`) — sandbox DNS check this pass: **all resolve** (existence only; not HTTP-probed, addresses omitted). |
+| Exact web search | `"neet-gpt.arivihan.com"`, pre-reg/enrol-link queries | No indexed page for the `neet-gpt.` host itself (results were the known channel/Telegram/browser surfaces). Official enrolment references remain Nov-era: `bit.ly/4C4629g` and direct `events.…` in video descriptions — retrying `4C4629g` through the fetcher this pass still gave HTTP 500 (destination **unconfirmed**; do not assume it was repointed to `neet-gpt.`). |
+
+Wayback (pass 2: availability empty + CDX wildcard `[]`) remains the only
+archive with a clean negative. Combined verdict for `events.`: text
+survives in search indexes only; no archive copy was obtained.
+
+#### 2.8.2 Guessed successor hosts — one DNS hit: `neet-gpt.arivihan.com`
+
+Sandbox DNS (`getaddrinfo`) guesses from NEETGPT feature/enrolment terms —
+**no-DNS:** `meri-ncert.`, `physics-coach.`, `ai-revision.`, `gpt.`,
+`neetgpt-batch.`, `enroll.`, `enrol.`, `join.`, `register.`
+(plus pass 3/4 lists). **Hit:**
+
+| Candidate | Evidence |
+|---|---|
+| `https://neet-gpt.arivihan.com/` | **Resolves** (sandbox + Google DoH Status 0 + HackerTarget `dnslookup`, all this pass): CNAME (TTL 300) → `k8s-neetgptprod-8436742ca2-1261483458.ap-south-1.elb.amazonaws.com` → 3 A records (TTL 60) on a **separate ELB** from the main `k8s-internalprodarivi` set (§2.5). The cluster label “neetgptprod” + name make a NEETGPT production successor likely (**inference from DNS labels only** — no fetched page links this hostname). `www.neet-gpt.` does **not** resolve. |
+| `https://neet-gpt.arivihan.com/` (https + http), `/meri-ncert/demo`, `/robots.txt` | Fetcher: all failed. **Reader-proxy proof (Jina):** `r.jina.ai/https://neet-gpt.arivihan.com/` and `…/meri-ncert/demo` both return the origin's **“503 Service Temporarily Unavailable”** — fetcher failures reflect the origin response, not a sandbox artefact. No healthy public landing/demo route exists at those URLs (inference: product/API-cluster ingress with no public root route, cf. `personalised-path.` HTTP 500 in §2.7.5; in-app traffic on specific authenticated paths was not probed and is not evidenced either way). Wayback CDX `neet-gpt.arivihan.com*` → `[]`. |
+
+No further path/API guessing was done on `neet-gpt.` beyond the one
+transplanted, previously-indexed path (`/meri-ncert/demo` from `events.`).
+
+#### 2.8.3 Lookalike disambiguation
+
+A YouTube channel named “NEETGPT” (`@NEETGPT-z1m`, search-surfaced) is
+**not** evidenced as Arivihan's: channel-page fetch returned a malformed
+401 fragment, and its fetched Short (`-yTjWwZmbnQ`, 2026-11-12, 30 views)
+carries generic test-series copy with no Arivihan/Play/`events.` links.
+Do not use it as an access route (official surface is `@NEETArivihan`,
+§2.3). Cf. also `neetgpt.com` = parked for-sale domain (§2.6.4).
+
+#### 2.8.4 Verdict — what “access” actually exists today
+
+- `events.arivihan.com` — **inaccessible in principle while NXDOMAIN**;
+  no archive copy obtained via Wayback/urlscan/passive tools above
+  (Common Crawl/archive.today/Memento inconclusive through this fetcher;
+  §6 commands settle them locally).
+- `neet-gpt.arivihan.com` — **DNS-live but web-inaccessible**: origin 503
+  at root and at the transplanted demo path. Guessing found the host;
+  no tool can turn a 503 product ingress into a course page, and the
+  authenticated app surface behind it was not (and per constraints will
+  not be) entered.
+- Working public access = the funnel in §2.2–2.3 + §2.7.5 (Play app,
+  `app.`/`browser.` onboarding-store, `pinjratod-analysis.` for Doctors
+  Batch, YouTube/Telegram/WhatsApp/Instagram). What would change this
+  verdict: `events.` DNS returning, `neet-gpt.` root returning 200 to a
+  local `curl -sI` (§6), or an official post/video publishing the
+  `neet-gpt.` URL — none observed as of 2026-12-31.
+
 ---
 
 ## 3. Newly found, NEET-applicable (not NEET-specific)
@@ -557,6 +630,8 @@ relationship (§2.7.2) are likewise open. Batch content remains in-app.
 | `https://arivihan.com/neet` | Fetch failed (404-like) — no apex `/neet` landing page found. NEET lives under `/blog/…` on the apex and (historically) `events.…` for the course. |
 | NEET JSON/API endpoint on arivihan domains | **None found.** No `api.…` host is linked from any fetched page; none was guessed. The tutor/store/result backends remain unknown (see main report §7). |
 | Separate Physics Coach demo URL | Mentioned in events-page snippet text; URL not found. Unconfirmed. |
+| `events.` via other archives/tools (§2.8.1) | Wayback clean-negative (pass 2); urlscan 0 in 30-day API window; Common Crawl / archive.today / Memento attempts inconclusive through the fetcher — no archive copy obtained. |
+| `neet-gpt.arivihan.com` as web access (§2.8.2) | DNS-live successor-shaped host (CNAME `k8s-neetgptprod-…`, separate ELB) but origin **503** at root/`/meri-ncert/demo` (reader-proxy proof); no public landing. `www.neet-gpt.` no-DNS. |
 
 External (off-domain): the “NEET Arivihan” YouTube channel, Telegram
 channel and Google Play listing are now fetched live (see §2.2–2.3) —
@@ -622,4 +697,14 @@ curl -sIL https://bit.ly/44xqoYO   # "Website Pinjaratod" -> pinjratod-analysis 
 curl -sIL https://bit.ly/4xdrS6Y   # Reloaded orientation -> youtube.com/live/G0kSGQKT0Xk
 dig personalised-path.arivihan.com   # resolves; root GET gave HTTP 500 via fetcher (pass 5)
 curl -s "https://web.archive.org/cdx/search/cdx?url=personalised-path.arivihan.com*&output=json&limit=30&collapse=urlkey"
+
+# Sixth-pass NEETGPT-access checks (see §2.8; DNS/passive/archive only, no login)
+dig neet-gpt.arivihan.com
+curl -s "https://dns.google/resolve?name=neet-gpt.arivihan.com&type=A"
+curl -sI https://neet-gpt.arivihan.com/        # expect 503 origin response (pass 6)
+curl -s "https://api.hackertarget.com/hostsearch/?q=arivihan.com"
+curl -s "https://urlscan.io/api/v1/search/?q=domain%3Aevents.arivihan.com"
+curl -s "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=events.arivihan.com*&output=json"
+curl -s "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=neet-gpt.arivihan.com*&output=json"
+curl -s "https://web.archive.org/cdx/search/cdx?url=neet-gpt.arivihan.com*&output=json&limit=50&collapse=urlkey"
 ```

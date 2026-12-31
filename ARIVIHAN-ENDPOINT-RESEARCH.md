@@ -184,6 +184,18 @@ The apex has no `/neet` landing page (fetch failed); NEET content on the
 apex lives under `/blog/category/neet` (148 posts) and `/blog/<slug>`.
 Detail: `ARIVIHAN-NEET-ENDPOINTS.md` §2.
 
+Sixth pass (§2.8 there): an extended tool/archive sweep (Common Crawl
+indexes, archive.today, Memento, urlscan API, crt.sh, HackerTarget passive
+DNS, exact searches) obtained **no archive copy** of `events.` (Wayback
+remains the clean negative; Common Crawl etc. inconclusive through the
+fetcher). DNS-guessing found one successor-shaped live host,
+**`neet-gpt.arivihan.com`** — CNAME to `k8s-neetgptprod-…ap-south-1.elb.amazonaws.com`,
+a separate ELB from the main front door — but its origin returns **503**
+at `/` and at the transplanted `/meri-ncert/demo` (reader-proxy proof),
+with zero Wayback captures: DNS-live, yet no public web landing. Treat
+`events.` as text-only (search-index snippet) and NEETGPT web access as
+the app/`app.` funnel above, not a reachable campaign site.
+
 ---
 
 ## 5. DNS snapshot (from sandbox resolver, 2026-12-31)
@@ -197,6 +209,7 @@ FAIL arivihan.app                            gaierror: Name or service not known
 FAIL events.arivihan.com                     gaierror: No address associated with hostname (§4.4)
 OK   app.arivihan.com                        CNAME k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com -> same 3 IPs (§4.1, via Google DoH)
 OK   pinjratod-analysis.arivihan.com         CNAME k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com -> same 3 IPs (§4.1 note / NEET doc §2.6.1, via Google DoH)
+OK   neet-gpt.arivihan.com                   CNAME k8s-neetgptprod-…ap-south-1.elb.amazonaws.com -> separate ELB, 3 A records (§4.4 / NEET doc §2.8.2, via Google DoH; origin 503 at root)
 OK   d30lmobgrc5gb8.cloudfront.net          (multiple CloudFront A/AAAA)
 OK   d2ztt6so6c3jo0.cloudfront.net          (multiple CloudFront A/AAAA)
 ```
