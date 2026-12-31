@@ -22,7 +22,7 @@ on:
         default: '7500'
       jee_max:
         description: Max total records after the JEE Main crawl (NEET records + JEE; JEE Main needs ~16k)
-        default: '20000'
+        default: '30000'
       listings:
         description: Max chapter-listing pages to crawl (each seeds many questions)
         default: '40'
@@ -56,7 +56,7 @@ jobs:
     env:
       MAX: ${{ inputs.max || '7500' }}
       LISTINGS: ${{ inputs.listings || '120' }}
-      JEE_MAX: ${{ inputs.jee_max || '20000' }}
+      JEE_MAX: ${{ inputs.jee_max || '30000' }}
     steps:
       - uses: actions/checkout@v4
 
