@@ -117,6 +117,18 @@ Field quirks:
 - Question IDs are sequential integers inside the base64 global ID, so direct
   enumeration is trivially possible. Not performed beyond samples above.
 
+Verified end-to-end example (2026-12-31): `Course:5931` → Physics
+(`Subject:4981`; root `subject(id:)` works) → **Electric Charges and Fields**
+(`Topic:7973`; root `topic(id:)` works, and
+`topics(where:{name:{like:"%Electric%"}})` filtering works) → 16 question
+sets, incl. **Recommended MCQs – (NEW NCERT PATTERN)** (`Test:2670446`,
+89 Q) → `questions(first:1)` resolves (first: `Question:30335`). Other sets
+on that topic: Mini Q Bank (45), Absorb Before You Solve (30), Level 0.5 (85),
+Recommended PYQs (50), NCERT Exercise (28), NCERT Solved Examples (18),
+HC Verma (20), AR & Other Type (19), Exemplar (13), NEET 2025 Level (25),
+JEE-Mains (160), Past-Year splits 2019+ (21) / 2016–18 (5) / 2006–15 (14) /
+1998–2005 (12).
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
