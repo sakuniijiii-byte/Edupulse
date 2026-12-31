@@ -1,10 +1,10 @@
-# MARKS public question crawl — 2026-12-31T14:53:03.466Z
+# MARKS public question crawl — 2026-12-31T15:08:11.421Z
 
-- seeds: 6 · pages fetched: 600 · fully parsed (stem + ≥2 options + answer): **576** · errors: 0
-- parse source: {"semantic-html":600}
-- exams: {"NEET 2021":22,"NEET 2020 (Phase 1)":30,"NEET 2026 (Cancelled)":51,"NEET 2026 (Re-NEET)":46,"NEET 2025":35,"NEET 2024":34,"NEET 2024 (Re-NEET)":32,"NEET 2023 (All India)":24,"NEET 2023 (Manipur)":22,"NEET 2022 (Phase 1)":24,"NEET 2022 (Phase 2)":18,"NEET 2020 (Phase 2)":21,"NEET 2019 (All India)":20,"NEET 2019 (Odisha)":14,"NEET 2018":12,"NEET 2017":14,"NEET 2016 (Phase 1)":12,"NEET 2016 (Phase 2)":18,"NEET 2015 (Phase 1)":8,"NEET 2015 (Phase 2)":11,"NEET 2014":10,"NEET 2013 (All India)":18,"NEET 2013 (Karnataka)":12,"NEET 2012 (Mains)":5,"NEET 2011 (Mains)":8,"NEET 2011 (Screening)":9,"NEET 2010 (Screening)":11,"NEET 2009 (Screening)":7,"NEET 2008 (Mains)":5,"NEET 2007":8,"NEET 2006":7,"NEET 2005":4,"NEET 2004":5,"NEET 2012 (Screening)":12,"NEET 2010 (Mains)":2,"NEET 2009 (Mains)":6,"NEET 2008 (Screening)":2,"NEET 2002":1}
-- subjects: {"Physics":366,"Chemistry":185,"Zoology":33,"Botany":16}
-- chapters: [["Electrostatics",63],["General Organic Chemistry",48],["Waves and Sound",47],["Current Electricity",39],["Capacitance",34],["s Block Elements",31],["p Block Elements (Group 13 & 14)",28],["Chemical Coordination and Integration",27],["Oscillations",25],["Magnetic Effects of Current",18],["Semiconductors",17],["Magnetic Properties of Matter",16],["Atomic Physics",14],["Laws of Motion",11],["Dual Nature of Matter",10],["Wave Optics",10],["Thermodynamics",10],["d and f Block Elements",10],["Redox Reactions",10],["General Principles and Processes of Isolation of Metals",10]]
+- seeds: 6 · pages fetched: 1200 · fully parsed (stem + ≥2 options + answer): **1143** · errors: 0
+- parse source: {"semantic-html":1200}
+- exams: {"NEET 2021":35,"NEET 2020 (Phase 1)":47,"NEET 2026 (Cancelled)":98,"NEET 2026 (Re-NEET)":84,"NEET 2025":70,"NEET 2024":75,"NEET 2024 (Re-NEET)":59,"NEET 2023 (All India)":57,"NEET 2023 (Manipur)":57,"NEET 2022 (Phase 1)":46,"NEET 2022 (Phase 2)":38,"NEET 2020 (Phase 2)":42,"NEET 2019 (All India)":35,"NEET 2019 (Odisha)":26,"NEET 2018":23,"NEET 2017":27,"NEET 2016 (Phase 1)":28,"NEET 2016 (Phase 2)":32,"NEET 2015 (Phase 1)":21,"NEET 2015 (Phase 2)":25,"NEET 2014":20,"NEET 2013 (All India)":28,"NEET 2013 (Karnataka)":24,"NEET 2012 (Mains)":10,"NEET 2011 (Mains)":14,"NEET 2011 (Screening)":22,"NEET 2010 (Screening)":25,"NEET 2009 (Screening)":14,"NEET 2008 (Mains)":14,"NEET 2007":19,"NEET 2006":10,"NEET 2005":11,"NEET 2004":12,"NEET 2012 (Screening)":16,"NEET 2010 (Mains)":10,"NEET 2009 (Mains)":16,"NEET 2008 (Screening)":6,"NEET 2002":2,"NEET 2003":2}
+- subjects: {"Physics":663,"Chemistry":331,"Zoology":124,"Botany":82}
+- chapters: [["General Organic Chemistry",82],["Electrostatics",65],["Current Electricity",60],["Chemical Coordination and Integration",53],["Waves and Sound",47],["s Block Elements",42],["Magnetic Effects of Current",38],["Oscillations",36],["Capacitance",35],["Ray Optics",30],["Thermodynamics",29],["p Block Elements (Group 13 & 14)",28],["Kinetic Theory of Gases",26],["Atomic Physics",26],["Semiconductors",25],["Structural Organisation in Animals",25],["Laws of Motion",24],["Gravitation",24],["Wave Optics",21],["Magnetic Properties of Matter",20]]
 
 | id | exam | subject | chapter | options | answer | solution chars |
 |---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@
 | `66bcbfecae81d148616b2534` | NEET 2020 (Phase 1) | Physics | Electrostatics | 4 | A | 129 |
 | `66bcc002ae81d148616b25e5` | NEET 2020 (Phase 2) | Physics | Electrostatics | 4 | D | 420 |
 | `66bcc002ae81d148616b25e6` | NEET 2020 (Phase 2) | Physics | Electrostatics | 4 | C | 352 |
-| `66bcc003ae81d148616b25e7` | NEET 2020 (Phase 2) | Physics | Electrostatics | 1 | B | 237 |
+| `66bcc003ae81d148616b25e7` | NEET 2020 (Phase 2) | Physics | Electrostatics | 0 | B | 237 |
 | `66bcbfc0ae81d148616b23d0` | NEET 2019 (All India) | Physics | Electrostatics | 4 | B | 160 |
 | `66bcbfc0ae81d148616b23d1` | NEET 2019 (All India) | Physics | Electrostatics | 4 | C | 132 |
 | `66bcbfc0ae81d148616b23d2` | NEET 2019 (All India) | Physics | Electrostatics | 4 | B | 108 |
