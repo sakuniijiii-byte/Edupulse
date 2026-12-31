@@ -3885,7 +3885,11 @@ function applyTheme(theme, persist = false) {
   const themeColors = { light: '#0d9488', dark: '#070a12', amoled: '#000000', forest: '#0b1c15', aurora: '#15152d', ocean: '#0a1b2e', sunset: '#241419', sepia: '#fbf5e6' };
   if (meta) meta.setAttribute('content', themeColors[next]);
   if (persist) {
-    try { localStorage.setItem(STORAGE_KEYS.theme, next); } catch (err) { console.warn('Theme preference could not be saved:', err); }
+    try {
+      localStorage.setItem(STORAGE_KEYS.theme, next);
+      localStorage.setItem('theme', next);
+      localStorage.setItem('edupulse_theme', next);
+    } catch (err) { console.warn('Theme preference could not be saved:', err); }
   }
   const picker = document.getElementById('ep-theme-select');
   if (picker) picker.value = next;
@@ -3897,7 +3901,7 @@ function applyTheme(theme, persist = false) {
 }
 function initTheme() {
   let saved = 'light';
-  try { saved = localStorage.getItem(STORAGE_KEYS.theme) || 'light'; } catch (err) {}
+  try { saved = localStorage.getItem(STORAGE_KEYS.theme) || localStorage.getItem('theme') || localStorage.getItem('edupulse_theme') || 'light'; } catch (err) {}
   applyTheme(saved);
 }
 function toggleTheme() {
