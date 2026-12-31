@@ -176,6 +176,31 @@ Bookmarklets, same pattern as §2:
 **⬇ GM Export books + PYQs** — that's the only route that produces the full
 PYQ file on a phone.
 
+### No-login route — public question pages → practice banks (no token at all)
+
+Everything above needs your session. There is also an **anonymous** route: MARKS
+publishes one server-rendered page per question at
+`https://www.getmarks.app/exams/questions/<slug>-<24hexId>` with the stem, the four
+options, the correct option, the worked solution and the breadcrumb
+`Q22 / 85 · NEET 2021 · Physics · Electrostatics · Electric Dipole`. No login, no token.
+
+`.github/workflows/getmarks-public.yml` crawls those pages breadth-first from chapter
+listing seeds (`/exams/neet-chapter-wise-pyq/<subject>/<chapter>`) and builds EduPulse banks:
+
+```bash
+gh workflow run getmarks-public.yml --ref arena/3f5bb551-edupulse -f max=1200 -f listings=60
+# then, locally (no crawl needed):
+node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data \
+  --min 5 --max-chapters 60 --max-questions 2500 --prune
+node scripts/generate-practice-bank-index.mjs --write
+```
+
+Last run: 1200 pages → 1143 parsed → **59 banks / 1114 questions**
+(`data/<subject>-<chapter>-getmarks.json`, schema identical to the Pikachu banks:
+`q`, `o[]`, `a` 1-based, `s` solution, `exam`, `topic`, `url`). Raw crawl:
+`docs/getmarks-public/public-questions.json`. Only `www.getmarks.app` is fetched, one
+request at a time (250 ms gap); the authenticated API is never touched.
+
 ### CI route — no browser, no token (GitHub Actions)
 
 `.github/workflows/getmarks-probe.yml` runs the probe **and** a bundle recon on a

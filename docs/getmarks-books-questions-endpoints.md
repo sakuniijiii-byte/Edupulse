@@ -349,6 +349,55 @@ Full machine-readable list: `docs/getmarks-probe/live-chunks.json` (`calls[]`, `
 
 ---
 
+### 6c. Anonymous routes (no token) — public endpoints + public question pages
+
+Two things turned out to be reachable **without** any credential, and they are what actually produced data.
+
+**A. Public API endpoints — 2 of the 61 GET endpoints the bundle calls answered 200 anonymously** (`--from-recon` probe, `docs/getmarks-public/public-probe.md`):
+
+| Endpoint | Status | Body |
+|---|---|---|
+| `GET https://production.getmarks.app/api/v1/content/examCategory` | 200 | `{success:true,message:"Successfully fetched exam categories.",data:[{_id,title,icon}]}` → `Engineering` (`615d3e0cc52ffa3c944600db`), `Medical` (`615d3e29c52ffa3c944600dc`), … with `cdn-assets.getmarks.app` icons |
+| `GET https://production.getmarks.app/api/v1/version/update?currentVersion=` | 200 | `{success:true,data:{isLatest,code:"1.8.2",type:"forced",message:"…"}}` |
+
+The other 59 were 401 (`You are not logged in!…`) or 404 (`Can't find … on this server!`) — i.e. **no other anonymous JSON surface exists**; everything else needs the bearer token.
+
+**B. Public question pages — the real data source.** Every question has an anonymous, server-rendered SEO page:
+
+```
+https://www.getmarks.app/exams/questions/<slug>-<24hexQuestionId>
+```
+
+Anatomy (pinned from `docs/getmarks-public/sample-question.html`):
+
+| Element | Markup | Extracted |
+|---|---|---|
+| stem | `<h1 class="public-question-html …">` | question text (LaTeX kept) |
+| options | `<ul data-options><li data-option data-correct="true\|false"><span data-option-badge>A</span>…` | 4 options + which one is correct |
+| solution | `<section id="solution"><h2>Solution</h2>…` | worked solution |
+| conclusion | `<p data-conclusion>Hence, the correct answer is option: 'D'.</p>` | answer letter (fallback) |
+| breadcrumb | `<p data-view="chapter">Q22 / 85 · NEET 2021 · Physics · Electrostatics · Electric Dipole</p>` | exam, year, subject, chapter, topic, paper Q number |
+| structured data | `<script type="application/ld+json">` QAPage → `acceptedAnswer.text` = `Correct answer: (D) …` | cross-check for answer/solution |
+| frontier | `data-other-previous` / `data-other-next` + related links | breadth-first crawl |
+
+Chapter listing pages (`/exams/neet-chapter-wise-pyq/<subject>/<chapter>`) are crawled separately as seeds — each links dozens of questions and sibling chapters.
+
+**Crawl result** (`docs/getmarks-public/public-questions.{json,jsonl,md}`, workflow `getmarks-public`, run 52986515054):
+
+- **1200 pages fetched, 1143 fully parsed (stem + ≥2 options + answer), 0 errors**
+- subjects: Physics 663 · Chemistry 331 · Zoology 124 · Botany 82
+- exams: 38 NEET papers, 2002 → 2026 (incl. *Re-NEET*, *Cancelled*, state papers)
+- top chapters: Electrostatics 63, General Organic Chemistry 48, Waves and Sound 47, Current Electricity 39, Capacitance 34, s-Block 31, p-Block 28, Chemical Coordination 27, Oscillations 25 …
+
+**Built into EduPulse banks** (`scripts/build-getmarks-banks.mjs` → `data/<subject>-<chapter>-getmarks.json`, same schema as the Pikachu banks: `q`, `o[]`, `a` 1-based, `s` solution, `exam`, `topic`, `url`):
+
+- **59 banks · 1114 questions** — Physics 632, Chemistry 288, Biology 194
+- `data/practice-bank-index.json` regenerated (917 banks, 87 chapter counts)
+
+Reproduce: `gh workflow run getmarks-public.yml --ref arena/3f5bb551-edupulse -f max=1200 -f listings=60`, then `node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data --min 5 --max-chapters 60 --max-questions 2500 --prune && node scripts/generate-practice-bank-index.mjs --write`.
+
+---
+
 ## 7. Open questions / next probes (ranked)
 
 **Resolved by the live run (§6b):** the API host is `production.getmarks.app`; unauthenticated calls return `401 {success:false,error:{…,"You are not logged in! Please login to get access."}}` (143 B) or `404 …Can't find … on this server!` for routes that no longer exist; the bundle lists 134 unique call-site URLs. **`/api/v1/tbs/dashboard/details` and `/last-seen-books` are dead** — the client still calls them, the API host 404s them, so Textbook Solutions is retired server-side (drop them from the books mapping).
@@ -373,9 +422,9 @@ Still open, ranked:
 | `GET /api/v4/neet/books` + `/{bookId}/subjects` | `data/books-catalog.json` / `books-index.json` / `books-details.json` | `id=_id`, `title`, `subject`, `coverImage=banner.light` (or dark), `classes/exams` (derive from module/subject), `bookUrl=https://web.getmarks.app/neet-bookBundle/<id>`, `readerUrl=same`; chapters from the captured subject→chapter payload; `source: "web.getmarks.app (browser capture via scripts/books-export/getmarks-capture.user.js)"` |
 | `GET /api/v1/tbs/dashboard/details` | Books catalog (TBS section) + details | `sectionId/bookId/chapterId` triple is the deep link: `https://web.getmarks.app/textbook/<sectionId>/<bookId>/<chapterId>` |
 | `pyq-marked-ncert` books/chapters | Books catalog entries + `pyqMarkedNCERT` ids | 12 NCERT books hardcoded in bundle; use the bundle ids as stable keys |
-| `GET /api/v3/cpyqb/chapters/{chapterId}/questions` | Practice bank `data/<subject>-<chapter>-getmarks.json` | Must match `/^(biology\|chemistry\|physics)-[a-z0-9-]+\.json$/` to be indexed by `scripts/generate-practice-bank-index.mjs`; question map: `_id`→`id` (`gm-<id>`), `title.text`→`q`, options/answer/solution→`o[]/a/s` (confirm fields), `yearsAppeared[].title`→`exam`, `videoSolution.videoId`→`video`; `source: "getmarks"` |
+| `GET /api/v3/cpyqb/chapters/{chapterId}/questions` (token) | Practice bank `data/<subject>-<chapter>-getmarks.json` (richer fields: `videoSolution`, `isAttempted`, `evalStatus`) | Must match `/^(biology\|chemistry\|physics)-[a-z0-9-]+\.json$/` to be indexed by `scripts/generate-practice-bank-index.mjs`; question map: `_id`→`id` (`gm-<id>`), `title.text`→`q`, options/answer/solution→`o[]/a/s` (confirm fields), `yearsAppeared[].title`→`exam`, `videoSolution.videoId`→`video`; `source: "getmarks"` |
 | `GET /api/v4/cpyqb/exam/{examId}/subject/{subjectId}/chapter/{chapterId}` | chapter metadata (difficulty counts, topics, pyq trends) | store as bank header (`difficulty`, `topics`, `years`) |
-| Public SEO pages `getmarks.app/questions/<slug>/` | fallback source when no token | public HTML, no auth; slower to parse, only for spot checks |
+| Public SEO pages `www.getmarks.app/exams/questions/<slug>-<id>` | **primary source** → `data/<subject>-<chapter>-getmarks.json` via `scripts/build-getmarks-banks.mjs` | anonymous, server-rendered: stem, 4 options, correct option, solution, exam/year/subject/chapter/topic. 1200-page crawl → 1143 parsed → 59 banks / 1114 questions (§6c) |
 
 **Policy alignment:** `scripts/books-export/README.md` states that gated sources are captured from a signed-in browser session and imported as static data — nothing is scraped server-side and no upstream token/proxy is added to the app. The new tools follow that: `getmarks-capture.user.js` (browser recorder + export), `getmarks-export.js` (DevTools console walk), `getmarks-bookmarklet.txt` (one-tap recorder), and `scripts/getmarks-probe.mjs` (optional live probe run on the user's own machine with their own token, never committed).
 
