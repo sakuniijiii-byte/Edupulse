@@ -304,5 +304,17 @@ HTTP   0                                     https://api.aakashdigital.com/api/c
       Failed to perform, curl: (6) Could not resolve host: api.aakashdigital.com (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-erro
 HTTP   0                                     https://api.aakashdigital.com/api/v1/courses
       Failed to perform, curl: (6) Could not resolve host: api.aakashdigital.com (DNS server returned answer with no data). See https://curl.se/libcurl/c/libcurl-erro
+HTTP 404 application/json; charset=utf-8     https://cms-digital.aakash.ac.in/
+      {"status":"failed","message":"Route not found.","data":null}
+HTTP 400 application/json; charset=utf-8     https://cms-digital.aakash.ac.in/cms/external/business-unit/get-course-map?BU=AESL
+      {"status":"failed","data":null,"message":"Invalid BU code: AESL"}
+HTTP 400 application/json; charset=utf-8     https://cms-digital.aakash.ac.in/cms/external/business-unit/get-course-map
+      {"status":"failed","data":null,"message":"BU code is required"}
+HTTP 400 application/json; charset=utf-8     https://cms-digital.aakash.ac.in/cms/external/courses?BU=AESL&courseIds=1
+      {"status":"failed","data":null,"message":"Invalid BU code: AESL"}
+HTTP 400 application/json; charset=utf-8     https://cms-digital.aakash.ac.in/cms/external/courses
+      {"status":"failed","message":"courseIds and BU query param are required","data":null}
+HTTP 200 application/json                    https://crystal-live01.aakash.ac.in/java/crystalApi/courses/master/holidayForIcon
+      {"data":[{"holidayName":"Republic Day","holidayDate":"2027-01-25T18:30:00.000+00:00"},{"holidayName":"New Year Day","holidayDate":"2026-12-31T18:30:00.000+00:00
 
 Done.
