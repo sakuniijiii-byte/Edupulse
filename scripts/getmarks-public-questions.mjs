@@ -31,6 +31,7 @@ const OUT = opt('out', 'docs/getmarks-public');
 const MAX = Number(opt('max', '200'));
 const GAP_MS = Number(opt('gap', '250'));
 const DUMP = flag('dump-props');
+const DUMP_HTML = opt('dump-html', null);
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 const seeds = [];
@@ -169,6 +170,11 @@ async function main() {
     if (!r.ok) { errors.push({ url, status: r.status, error: r.error || null }); continue; }
     const html = r.text;
 
+    if (DUMP_HTML && !dumped) {
+      await writeFile(DUMP_HTML, html);
+      console.error('dumped html', r.finalUrl, '→', DUMP_HTML, html.length, 'bytes');
+      dumped = true;
+    }
     if (DUMP && !dumped) {
       const nd = nextData(html);
       await writeFile(path.join(OUT, 'sample-page.json'), JSON.stringify({ url, finalUrl: r.finalUrl, bytes: html.length, nextData: nd }, null, 1));

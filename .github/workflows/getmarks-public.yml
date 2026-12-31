@@ -75,7 +75,7 @@ jobs:
       - name: Crawl public question pages
         run: |
           DUMP=""
-          if [ "${{ inputs.dump }}" = "true" ]; then DUMP="--dump-props"; fi
+          if [ "${{ inputs.dump }}" = "true" ]; then DUMP="--dump-props --dump-html docs/getmarks-public/sample-question.html"; fi
           node scripts/getmarks-public-questions.mjs --max "$MAX" --out docs/getmarks-public $DUMP \
             --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a' \
             --seed 'https://www.getmarks.app/exams/questions/a-horizontal-force-10-n-is-applied-to-66bcc0b0ae81d148616b2b52' \
