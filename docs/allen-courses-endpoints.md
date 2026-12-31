@@ -280,6 +280,14 @@ Catalog pages via `POST pages/getPage` — HTTP 200 (page exists):
 `/neet/major-test-series-for-droppers`.
 404 `page not found`: `/test-series`, `/test-series/neet/class-12-plus`.
 
+**Public exception — DLP schedule/syllabus PDFs:** enrolled test
+papers/results stay behind login, but ALLEN's DLP download page
+(`https://dlp.allen.ac.in/common/download.asp`, Session 2026-2027)
+publicly hosts Achiever test-series schedule-and-syllabus PDFs on S3,
+e.g. NEET-UG Achiever Phase I
+(`dlp-website/pdf/2026-27/NEET-UG-Achiever-Test-Series-NEET-PH-1.pdf`)
+and Phase II (`...-PH-2.pdf`).
+
 Certificate-transparency data also shows live subdomains
 `api.allen.in`, `api.allen-live.in`, `asset.allen.in` (course imagery),
 `assetpvt.allen.in`, `content.allen.in`, `comms-content.allen.in`,
