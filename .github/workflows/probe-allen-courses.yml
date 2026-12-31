@@ -11,7 +11,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: allen-courses-probe
@@ -34,14 +34,26 @@ jobs:
           ALLEN_PAGES: ${{ inputs.pages }}
         run: |
           python3 -m py_compile scripts/probe-allen-courses.py
-          if [ -n "$ALLEN_PAGES" ]; then
-            python3 scripts/probe-allen-courses.py --out-dir "$RUNNER_TEMP/allen-probe" $ALLEN_PAGES
+          mkdir -p probe-results
+          set +e
+          python3 scripts/probe-allen-courses.py --out-dir probe-results/raw $ALLEN_PAGES 2>&1 | tee probe-results/allen-courses-summary.txt
+          echo "PROBE_EXIT=${PIPESTATUS[0]}" >> probe-results/allen-courses-summary.txt
+          set -e
+      - name: Commit probe summary back to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe-results/allen-courses-summary.txt
+          if git diff --cached --quiet; then
+            echo "No probe summary changes to commit."
           else
-            python3 scripts/probe-allen-courses.py --out-dir "$RUNNER_TEMP/allen-probe"
+            git commit -m "chore: update ALLEN catalog probe summary [skip ci]"
+            git push
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: allen-courses-probe
-          path: ${{ runner.temp }}/allen-probe
+          path: probe-results/raw
           if-no-files-found: warn
