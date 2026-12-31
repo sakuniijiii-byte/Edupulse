@@ -194,7 +194,11 @@ a separate ELB from the main front door — but its origin returns **503**
 at `/` and at the transplanted `/meri-ncert/demo` (reader-proxy proof),
 with zero Wayback captures: DNS-live, yet no public web landing. Treat
 `events.` as text-only (search-index snippet) and NEETGPT web access as
-the app/`app.` funnel above, not a reachable campaign site.
+the app/`app.` funnel above, not a reachable campaign site. Seventh pass
+(NEET doc §2.9): re-running the downloaded tool stack reproduced the DNS
+picture exactly (dnspython type-level `tutor.` dangling confirmation
+included); RapidDNS/CertSpotter added no new student-facing host, and
+bash network-tool failures were sandbox-egress TLS blocks, not negatives.
 
 ---
 

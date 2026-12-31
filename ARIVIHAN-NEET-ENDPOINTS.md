@@ -613,6 +613,34 @@ Do not use it as an access route (official surface is `@NEETArivihan`,
   local `curl -sI` (§6), or an official post/video publishing the
   `neet-gpt.` URL — none observed as of 2026-12-31.
 
+### 2.9 Seventh pass — retry probing with the downloaded tools/skills (2026-12-31)
+
+Ran the stack downloaded in `tools/TOOLS-AND-SKILLS.md` (`ce18841`)
+following `tools/skills/arivihan-endpoint-probing/SKILL.md`. Results split
+by where the tool could actually run: bash-native (DNS only — sandbox
+egress blocks general HTTPS) vs fetcher-mediated (the same passive sources
+`sub_passive` uses, queried via `fetch_page`). No login/form/upload;
+operational names remain DNS-only with addresses omitted.
+
+| Tool (as run) | Result |
+|---|---|
+| dnspython 2.9.2 via system resolver (`A`+`CNAME` × 9 hosts) | `events.` → NoAnswer on A and CNAME (no data; cf. authoritative DoH NXDOMAIN §2.4/§2.8 — resolver exception wording differs, substance agrees). `neet-gpt.`/`pinjratod-analysis.`/`app.` → CNAME + 3×A as before. `personalised-path.` → direct A, no CNAME. **`tutor.` → A = NXDOMAIN exception while CNAME returns its ELB target** — type-level confirmation of the dangling record (§2.5). Operational passive names `metabase.`/`n8n.`/`tutor-prod.` → resolve (main-ELB CNAME pattern / direct A) — existence only, not probed. |
+| `sub_passive.py arivihan.com` (bash, 38.4 s) | Keyless sources crtsh/rapiddns/urlscan/wayback each failed `<urlopen error TLS/SSL connection has been closed (EOF)>`; securitytrails/virustotal/chaos skipped (no keys), subfinder skipped (binary not installed, §2.8/pass 7). Output: `0 hosts … nothing found, no file written` — a sandbox-egress failure, **not** negative evidence. |
+| waybackpy 3.0.6 (`WaybackMachineCDXServerAPI`, events 2026, max_tries=1) | `SSLError … Max retries exceeded … web.archive.org/cdx/…` — same egress block. `cdxt --ia iter 'events.arivihan.com*'` produced no output lines (pipe-masked exit) — inconclusive. Local commands remain in §6. |
+| httpx (Python) 0.29.0 | Not re-run against Arivihan hosts: bash TLS egress to non-allowlisted hosts already proven to fail (pass 7 wayback attempt); no new site evidence obtainable here. |
+| webapp-testing skill (vendored) | Read and applied as workflow only: Playwright not installed (python and node imports fail; browser downloads impossible under sandbox egress), so no browser run. The authored probing skill's guardrails governed this pass. |
+| RapidDNS (sub_passive keyless source, via fetcher) | Guest view: **Total 135** records; rows 1–100 obtained (all 3 chunks) are **only** `arivihan.com`/`www` rows — A/AAAA ELB churn Mar–Dec 2026, Google MX rows (2026-09-06), Route53 NS ×4 dated 2026-11-16 (incl. `ns-848.awsdns-42.net`, the SOA authority seen for `events.` in §2.4). `?page=2` returned the identical first page — rows 101–135 not obtained. No other subdomain in the obtained rows. |
+| CertSpotter API (CT, via fetcher) | 10 issuances returned: `*.arivihan.com` wildcard ×7 (latest issued 2026-12-26, valid to 2027-07-12; rest wildcard+apex combos / one wildcard-only), `vastu-colab.` ×2 (2026-10-30, 2026-12-28), `netbird.nonprod.` ×1 (2026-11-02). **No** `events.`/`neet-gpt.`/`app.`/`pinjratod-analysis.` SANs (wildcard covers them); free-API list may be recent-truncated — caveat recorded. |
+
+**Verdict unchanged.** Where tools can run here (DNS), they reproduce
+§2.5–§2.8 exactly. Network sources either TLS-fail from bash (recorded
+per-tool above; local runs per `tools/TOOLS-AND-SKILLS.md` remain the path
+for live Common Crawl/subfinder queries) or, via the fetcher, add no new
+student-facing host (RapidDNS obtained rows = apex/www only; CertSpotter =
+wildcard + already-known operational names). `events.` remains
+inaccessible, `neet-gpt.` remains 503-at-root, and the working access
+funnel (§2.8.4) is unchanged.
+
 ---
 
 ## 3. Newly found, NEET-applicable (not NEET-specific)
@@ -707,4 +735,10 @@ curl -s "https://urlscan.io/api/v1/search/?q=domain%3Aevents.arivihan.com"
 curl -s "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=events.arivihan.com*&output=json"
 curl -s "https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=neet-gpt.arivihan.com*&output=json"
 curl -s "https://web.archive.org/cdx/search/cdx?url=neet-gpt.arivihan.com*&output=json&limit=50&collapse=urlkey"
+
+# Seventh-pass tool retry (see §2.9 + tools/TOOLS-AND-SKILLS.md; sandbox egress may block bash here)
+curl -s "https://api.certspotter.com/v1/issuances?domain=arivihan.com&include_subdomains=true&expand=dns_names"
+curl -s "https://rapiddns.io/subdomain/arivihan.com?page=1"
+PYTHONPATH=tools/vendor/pylib python3 -c "import dns.resolver; print(list(dns.resolver.resolve('neet-gpt.arivihan.com','CNAME')))"
+python3 tools/vendor/src/sub-passive/sub_passive.py arivihan.com   # local: keyless sources live; sandbox bash TLS-blocks them
 ```

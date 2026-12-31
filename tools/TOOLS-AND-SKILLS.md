@@ -87,6 +87,21 @@ Rejected / deferred after scouting:
 - `neet-gpt.` origin status from unrestricted networks:
   `curl -sI https://neet-gpt.arivihan.com/` (503 seen via reader proxy here).
 
+## Retry run (2026-12-31, seventh pass)
+
+Full results in NEET report §2.9. Summary: dnspython systematic A/CNAME
+queries reproduced all prior DNS findings (incl. type-level `tutor.`
+dangling confirmation). `sub_passive.py arivihan.com` ran 38.4 s — all 4
+keyless sources TLS-failed on sandbox egress (0 hosts; **not** a negative),
+4 skipped for keys/missing subfinder binary. `waybackpy` CDX call SSLError
+(sandbox egress); `cdxt --ia iter` no output (inconclusive, pipe-masked).
+Playwright imports fail (not installed; browsers cannot download here) —
+vendored skill applied as workflow only. Via fetcher instead: RapidDNS
+guest view = 135 total, obtained rows 1–100 apex/www only (`?page=2`
+returned page 1 again); CertSpotter = wildcard certs (latest issued
+2026-12-26) + `vastu-colab.`/`netbird.nonprod.`, no `events.`/`neet-gpt.`
+SANs. No new student-facing host; §2.8 verdict unchanged.
+
 ## Re-download everything (sandbox-safe subset)
 
 ```bash
