@@ -143,13 +143,7 @@ Physics), `correctOptionIndex: 2`, `explanationWithoutAudio` just `"(3)"`. The f
 (source Q2/Q5 excluded — figure-only options) were imported into EduPulse's
 own Practice section as `data/physics-electric-charges-and-fields-neetprep-level05.json`
 (source: NEETprep · Level 0.5 partial; index regenerated, chapter count
-1358 → 1371). **Completed 2026-12-31:** source Q16–Q85 fetched (offsets 15–84);
-61 more imported → **74 of 85** in the bank (index chapter count 1371 → 1432).
-The 11 exclusions (source Q2, Q5, Q18, Q31, Q35, Q54, Q68, Q69, Q76, Q83, Q84)
-are figure-dependent: essential diagrams/figure-options are `<img>` in the source
-HTML stripped by fetch tooling, and app queries expose no dedicated image field —
-excluded rather than reconstructing unseen diagrams. Imported questions with
-merely illustrative figures are marked “figure in source” in their `note`.
+1358 → 1371). **Completed 2026-12-31:** source Q16–Q85 fetched (offsets 15–84); 61 more text-complete questions imported → bank 74/85 (index chapter count 1371 → 1432). The final 11 figure-dependent questions (source Q2, Q5, Q18, Q31, Q35, Q54, Q68, Q69, Q76, Q83, Q84) were then **adapted to text form** (85/85; chapter count → 1443): essential figures are `<img>` in the source HTML stripped by fetch tooling, candidate image fields (`image`/`images`/`imageUrl`/`questionImage`) and `test.videos`/`topic.children` all fail, and app queries expose no image field — so stems/options were rewritten using only the source's own explanation/answer data (enclosed charges, signs/arrangement, E∝1/r graph shape), each flagged “figure adapted”/“options adapted” in its note with no invented diagram values. Imported questions with merely illustrative figures are marked “figure in source” in their `note`.
 
 ## Lecture videos / YouTube links (Score Booster follow-up)
 

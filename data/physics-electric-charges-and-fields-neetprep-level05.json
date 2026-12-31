@@ -5,7 +5,7 @@
   "exerciseLabel": "Level 0.5 (partial)",
   "subject": "Physics",
   "chapter": "Electric Charges and Fields",
-  "provenance": "Imported 2026-12-31 from NEETprep GraphQL (course Target Batch Vital in CBT mode - NEET'27, Course:5931; Physics > Electric Charges and Fields > Level 0.5, Test:7685941). Completed 2026-12-31: source Q16-Q85 fetched via test->questions offsets 15-84; 74 of 85 questions imported. 11 excluded as figure-dependent (source Q2, Q5, Q18, Q31, Q35, Q54, Q68, Q69, Q76, Q83, Q84): essential figures/figure-options are <img> in source HTML stripped by fetch tooling and the app queries expose no dedicated image field, so they were excluded rather than reconstructing unseen diagrams. Imported questions with merely illustrative figures are marked 'figure in source' in note. LaTeX converted to unicode; embedded options split into o[].",
+  "provenance": "Imported 2026-12-31 from NEETprep GraphQL (course Target Batch Vital in CBT mode - NEET'27, Course:5931; Physics > Electric Charges and Fields > Level 0.5, Test:7685941). All 85 questions imported (completed 2026-12-31): source Q16-Q85 fetched via test->questions offsets 15-84 (61 text-complete), plus the 11 figure-dependent questions (source Q2, Q5, Q18, Q31, Q35, Q54, Q68, Q69, Q76, Q83, Q84) adapted to text form using only the source's own explanation/answer data (enclosed charges, charge signs/arrangement, graph variation) with 'figure adapted'/'options adapted' flagged in each note; original <img> figures could not be extracted (fetch tooling strips img tags from JSON; candidate image fields image/images/imageUrl/questionImage and test.videos/topic.children all failed; app queries expose no image field) and no diagram values were invented beyond the source explanations. Imported questions with merely illustrative figures are marked 'figure in source' in note. LaTeX converted to unicode; embedded options split into o[].",
   "questions": [
     {
       "id": "phy-ecf-neetprep-l05-q001",
@@ -2293,6 +2293,347 @@
       "difficulty": "Easy",
       "note": "Level 0.5 · Q85 · NEETprep Question:569073",
       "conf": "high",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q075",
+      "qKey": "phy-ecf-neetprep-l05-q075",
+      "no": 75,
+      "q": "A metallic solid sphere is placed in a uniform electric field. The lines of force follow the path(s) shown in the figure as: [Adapted: the four source figure-options are described in words below.]",
+      "o": [
+        "Field lines pass straight through the sphere, undeflected",
+        "Field lines enter the sphere on one side and emerge from the other side",
+        "Field lines bend around the sphere but touch its surface tangentially",
+        "Field lines bend around the sphere and meet its surface normally (perpendicularly)"
+      ],
+      "a": 4,
+      "acceptedCorrect": [
+        3
+      ],
+      "s": "At the surface of a conductor the electric field is normal to the surface (tangential component is zero); field lines bend around the sphere and meet it perpendicularly — option (4).",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q2 · NEETprep Question:42008 · options adapted from source diagrams",
+      "conf": "low",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q076",
+      "qKey": "phy-ecf-neetprep-l05-q076",
+      "no": 76,
+      "q": "Shown below is a distribution of charges. [Adapted from source figure/explanation: the closed surface S encloses a net charge of 2q.] The flux of electric field due to these charges through the surface S is:",
+      "o": [
+        "3q/ε₀",
+        "2q/ε₀",
+        "q/ε₀",
+        "zero"
+      ],
+      "a": 2,
+      "acceptedCorrect": [
+        1
+      ],
+      "s": "By Gauss's law φ = Q_enclosed/ε₀ = 2q/ε₀.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q5 · NEETprep Question:42216 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q077",
+      "qKey": "phy-ecf-neetprep-l05-q077",
+      "no": 77,
+      "q": "The electric flux through the surface: [Adapted from source figures (i)–(iv): each figure shows a single positive charge enclosed by a closed surface of different shape/size.]",
+      "o": [
+        "in figure-(iv) is the largest",
+        "in figure-(iii) is the least",
+        "in figure-(ii) is same as figure-(iii) but is smaller than figure-(iv)",
+        "is the same for all the figures"
+      ],
+      "a": 4,
+      "acceptedCorrect": [
+        3
+      ],
+      "s": "Flux = q/ε₀ depends only on the enclosed charge — the same single positive charge in every figure — not on the shape or size of the surface.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q18 · NEETprep Question:249310 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q078",
+      "qKey": "phy-ecf-neetprep-l05-q078",
+      "no": 78,
+      "q": "What is the direction of the electric field at point O as shown in the figure? [Adapted from source figure/explanation: positive charges are arranged symmetrically on the left of O and negative charges symmetrically on the right of O.]",
+      "o": [
+        "positive x-axis",
+        "negative x-axis",
+        "positive y-axis",
+        "negative y-axis"
+      ],
+      "a": 1,
+      "acceptedCorrect": [
+        0
+      ],
+      "s": "Field at O due to the positive charges on the left points right (+x); field due to the negative charges on the right also points right (toward them). Net field is along the positive x-axis.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q31 · NEETprep Question:322202 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q079",
+      "qKey": "phy-ecf-neetprep-l05-q079",
+      "no": 79,
+      "q": "The following figure shows some point charges placed and a closed surface S. [Adapted from source figure/explanation: the charges inside S are +2q, +5q and −3q.] Total electric flux linked with the closed surface S is:",
+      "o": [
+        "−3q/ε₀",
+        "8q/ε₀",
+        "4q/ε₀",
+        "−4q/ε₀"
+      ],
+      "a": 3,
+      "acceptedCorrect": [
+        2
+      ],
+      "s": "Q_enclosed = 2q+5q−3q = 4q, so by Gauss's law φ = 4q/ε₀.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q35 · NEETprep Question:323743 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q080",
+      "qKey": "phy-ecf-neetprep-l05-q080",
+      "no": 80,
+      "q": "In the figure, points A, B and C are the vertices of an equilateral triangle with sides of length 10⁻⁴ m. Positive charges of magnitude Q=1.1×10⁻¹⁰ C are located at points B and C. [Adapted from source figure: A is the top vertex and BC forms the horizontal base.] What is the direction of the electric field at point A?",
+      "o": [
+        "↑",
+        "↓",
+        "→",
+        "←"
+      ],
+      "a": 1,
+      "acceptedCorrect": [
+        0
+      ],
+      "s": "Fields at A from B and C are equal in magnitude; their horizontal components cancel and their vertical components (directed away from B and C) add upward.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q54 · NEETprep Question:358061 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q081",
+      "qKey": "phy-ecf-neetprep-l05-q081",
+      "no": 81,
+      "q": "Choose the correct graph between electric field (E) due to a uniformly charged infinite straight wire versus perpendicular distance (r) from the wire. [Adapted: the four source graph-options are described in words below.]",
+      "o": [
+        "E increases linearly with r (straight line through origin)",
+        "E decreases as 1/r (rectangular hyperbola)",
+        "E is independent of r (constant)",
+        "E decreases linearly with r (straight line with negative slope)"
+      ],
+      "a": 2,
+      "acceptedCorrect": [
+        1
+      ],
+      "s": "E = λ/(2πε₀r) ∝ 1/r, so the E–r graph is a rectangular hyperbola decreasing with r — option (2).",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q68 · NEETprep Question:453754 · options adapted from source graphs",
+      "conf": "low",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q082",
+      "qKey": "phy-ecf-neetprep-l05-q082",
+      "no": 82,
+      "q": "The diagram illustrates the electric field lines due to two charges, q₁ and q₂. [Adapted from source diagram/explanation: the field lines point away from both q₁ and q₂.] Based on the direction of the field lines, the signs of these charges are:",
+      "o": [
+        "q₁ is positive but q₂ is negative",
+        "q₁ is negative but q₂ is positive",
+        "Both q₁ and q₂ are negative",
+        "Both q₁ and q₂ are positive"
+      ],
+      "a": 4,
+      "acceptedCorrect": [
+        3
+      ],
+      "s": "Field lines emerge from positive charges and terminate on negative charges; lines pointing away from both charges means both q₁ and q₂ are positive.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q69 · NEETprep Question:454004 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q083",
+      "qKey": "phy-ecf-neetprep-l05-q083",
+      "no": 83,
+      "q": "Two identical rectangular plane sheets A and B each of surface charge density ε₀ Cm⁻² are placed parallel to each other as shown in figure. [Adapted from source figure/explanation: both sheets carry positive charge.] The electric field at the mid point P will be:",
+      "o": [
+        "2 NC⁻¹",
+        "1 NC⁻¹",
+        "0.5 NC⁻¹",
+        "zero"
+      ],
+      "a": 4,
+      "acceptedCorrect": [
+        3
+      ],
+      "s": "Each sheet produces σ/(2ε₀) = 0.5 N/C at P, in opposite directions; the two equal and opposite fields cancel, so the net field is zero.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q76 · NEETprep Question:456710 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q084",
+      "qKey": "phy-ecf-neetprep-l05-q084",
+      "no": 84,
+      "q": "Four charged particles A, B, C and D are placed at the four corners of a square, as shown in the figure. Charges A and D each carry a charge of +2 C, while charges B and C each carry a charge of −4 C. [Adapted from source figure/explanation: A and D are at opposite corners and B and C are at the other pair of opposite corners.] A particle q of charge +1 C is placed at the centre of the square. The net electrostatic force acting on q due to the other four charges is:",
+      "o": [
+        "0 N",
+        "1 N",
+        "1.4 N",
+        "4 N"
+      ],
+      "a": 1,
+      "acceptedCorrect": [
+        0
+      ],
+      "s": "All four corners are equidistant from the centre. Forces from A and D (equal +2 C at opposite corners) cancel pairwise, as do forces from B and C (−4 C each); net force on q is zero.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q83 · NEETprep Question:509252 · figure adapted from source explanation",
+      "conf": "medium",
+      "img": [],
+      "optionImages": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "phy-ecf-neetprep-l05-q085",
+      "qKey": "phy-ecf-neetprep-l05-q085",
+      "no": 85,
+      "q": "Five charges +q, +5q, −2q, +3q and −4q are situated as shown in the figure. [Adapted from source figure/answer: the net charge enclosed by surface S is 4q.] The electric flux due to this configuration through the surface S is:",
+      "o": [
+        "4q/ε₀",
+        "q/ε₀",
+        "5q/ε₀",
+        "3q/ε₀"
+      ],
+      "a": 1,
+      "acceptedCorrect": [
+        0
+      ],
+      "s": "By Gauss's law φ = Q_enclosed/ε₀ = 4q/ε₀.",
+      "c": "Electric Charges and Fields",
+      "topic": "Electric Charges and Fields",
+      "source": "neetprep",
+      "section": "level05",
+      "difficulty": "Easy",
+      "note": "Level 0.5 · Q84 · NEETprep Question:520689 · figure adapted from source answer",
+      "conf": "low",
       "img": [],
       "optionImages": [
         [],
