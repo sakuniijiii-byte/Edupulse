@@ -1,0 +1,45 @@
+name: Probe ALLEN courses catalog endpoints
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Space-separated allen.in catalog page paths (blank = default list)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: allen-courses-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Probe allen.in catalog pages via pages/getPage API
+        env:
+          ALLEN_PAGES: ${{ inputs.pages }}
+        run: |
+          python3 -m py_compile scripts/probe-allen-courses.py
+          if [ -n "$ALLEN_PAGES" ]; then
+            python3 scripts/probe-allen-courses.py --out-dir "$RUNNER_TEMP/allen-probe" $ALLEN_PAGES
+          else
+            python3 scripts/probe-allen-courses.py --out-dir "$RUNNER_TEMP/allen-probe"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allen-courses-probe
+          path: ${{ runner.temp }}/allen-probe
+          if-no-files-found: warn
