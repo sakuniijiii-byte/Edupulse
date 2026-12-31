@@ -82,11 +82,17 @@ jobs:
             --seed 'https://www.getmarks.app/exams/questions/a-body-cools-from-a-temperature-3-t-66bcbf7bae81d148616b21ac'
           head -30 docs/getmarks-public/public-questions.md
 
+      - name: Build practice banks from the crawl
+        run: |
+          node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data --min 5 --max-chapters 40 --max-questions 600
+          node scripts/generate-practice-bank-index.mjs --write || echo "index step skipped"
+          git status --short data | head -20
+
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/getmarks-public
+          git add docs/getmarks-public data
           if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
           git commit -m "chore(getmarks): public endpoint probe + public question crawl [bot]"
           BRANCH="${GITHUB_REF_NAME#refs/heads/}"
