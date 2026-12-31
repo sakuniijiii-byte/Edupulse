@@ -371,6 +371,10 @@
 
     // /video-classes subject path segments keyed by legacy subject id (53 Botany, 54 Chemistry, 55 Physics, 56 Zoology).
     var VIDEO_SEG = { 53: [132, "Botany"], 54: [129, "Chemistry"], 55: [126, "Physics"], 56: [135, "Zoology"] };
+    // Chapters whose GraphQL Topic.free is true (10/85, deep-probed 2026-12-31): their legacy lecture
+    // pages render the player anonymously (verified lecture #1 ungated: Physics 700, Botany 623,
+    // Chemistry 651, Zoology 716; free:false chapters show the Video Course gate text instead).
+    var FREE_LEGACY_CIDS = { 651: 1, 656: 1, 667: 1, 623: 1, 636: 1, 681: 1, 685: 1, 700: 1, 714: 1, 716: 1 };
     // Chapter slugs for the video-classes path (public /questions footer map; the 3 specials from Wayback CDX captures).
     var LEGACY_SLUG = {
       622: "Living-World", 623: "Biological-Classification", 624: "Plant-Kingdom", 625: "Morphology-Flowering-Plants",
@@ -430,13 +434,14 @@
     function legacyOf(s, ch) { return LEGACY_MAP[keyOf(s, ch)] || null; }
     function legacyHtml(s, ch, lg) {
       var sid = lg[0], cid = lg[1];
+      var freeT = !!FREE_LEGACY_CIDS[cid];
       return '<div class="sb-legacy">' +
         '<span class="text-[11px] font-black tracking-widest uppercase sb-muted">NEETprep Study · Video Lectures</span>' +
         '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
-          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/video-classes/' + VIDEO_SEG[sid][0] + '-' + VIDEO_SEG[sid][1] + '/' + cid + '-' + (LEGACY_SLUG[cid] || 'Chapter') + '"><i class="fa-solid fa-video"></i> Video Lectures</a>' +
+          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/video-classes/' + VIDEO_SEG[sid][0] + '-' + VIDEO_SEG[sid][1] + '/' + cid + '-' + (LEGACY_SLUG[cid] || 'Chapter') + '"><i class="fa-solid fa-video"></i> Video Lectures' + (freeT ? ' · FREE' : '') + '</a>' +
           ((cid < 1000) ? '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/section/chapter/' + cid + '"><i class="fa-solid fa-route"></i> Chapter Journey</a>' : '') +
         '</div>' +
-        '<p class="text-[11px] font-semibold sb-muted mt-1.5">Opens NEETprep\'s catalogue for this chapter (player gated to Video Course students).</p>' +
+        '<p class="text-[11px] font-semibold sb-muted mt-1.5"">' + (freeT ? 'Free chapter on NEETprep — lectures play without login.' : 'Opens NEETprep\'s catalogue for this chapter (player gated to Video Course students).') + '</p>' +
       '</div>';
     }
     function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }

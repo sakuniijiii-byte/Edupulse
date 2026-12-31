@@ -308,13 +308,44 @@ dropdowns navigate the page to a server-rendered per-chapter path:
   (previously ignored query params); the Chapter Journey chip is suppressed for
   the 3 Topic-ID chapters (no `/section/chapter/<topicId>`).
 
+
+### Free topics — 10 chapters play anonymously (deep probe, 2026-12-31)
+
+GraphQL `Topic.free` was swept for all 85 topics (subjects 4980–4983). Exactly
+**10 topics are `free:true`**; their legacy lecture pages render the player with
+*no gate text* anonymously, while `free:false` chapters show "available for
+Video Course students only / You've reached the end of your free Videos limit":
+
+| Subject | Free chapters (legacy id · Topic id) |
+|---|---|
+| Physics | Systems of Particles & Rotational Motion (681 · 7967), Wave Optics (700 · 7978), Mechanical Properties of Fluids (685 · 7980) |
+| Chemistry | Organic Chemistry – Some Basic Principles and Techniques (656 · 7933), Coordination Compounds (667 · 7943), Equilibrium (651 · 7944) |
+| Botany | Biological Classification (623 · 7910), Principles of Inheritance & Variation (636 · 7911) |
+| Zoology | Human Reproduction (716 · 7988), Chemical Coordination & Integration (714 · 7994) |
+
+Verified lecture #1 pages **ungated**: Wave Optics `30298`, Biological
+Classification `25400`, Equilibrium `26621`, Human Reproduction `25037`.
+Gated controls: Electric Charges `25044`, Living World `23948`. This matches the
+NewUI player logic in the archived `Video.5` chunk (non-enrolled users are
+redirected unless `topic.free`).
+
+Limits of the probe: the NewUI `topicVideo` GraphQL connection (player playlist;
+Video fields `url`/`externalVideoId`/`UserVideoStat`) **errors anonymously** in
+every attempted shape (`{total}`, `first:N` + `edges{node{id name}}`, plural
+`topicVideos`) on both free and gated topics — inconclusive whether the
+field/args differ or the resolver requires a session. Legacy stream URLs sit in
+inline `<script>` (stripped by the text fetcher); proxies cannot fetch live
+pages (allorigins → AWS WAF HTTP 202; Microlink blocked). So free chapters are
+playable in a browser via their NEETprep pages, but no embeddable stream URL
+was obtained; EduPulse chips for these 10 chapters are badged `· FREE`.
+
 ### Bottom line
 
 No additional unauthenticated lecture *player* endpoint was found. Lecture access
 paths are: (a) GraphQL `topic.videos` (Salt Analysis only, 13), (b) login-gated
 NewUI scorebooster pages, (c) gated legacy `video-class` pages (Video Course
 students), and (d) the public path-based `/video-classes/<seg>/<chapter>` catalogue
-enumeration above (lists are public; playing is gated).
+enumeration above (lists are public; playing is gated except the 10 free topics above).
 
 ## Not probed
 
