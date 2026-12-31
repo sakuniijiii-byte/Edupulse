@@ -1,0 +1,132 @@
+{
+  "probedAt": "2026-12-31",
+  "source": "NEETprep GraphQL anonymous GET probes via page-fetch tool (sandbox direct egress to neetprep.com blocked). Course tree: Course:5931 (Target Batch Vital) subjects; root subject(id:) per subject, topics paginated first:15. Topic global IDs are base64 Relay IDs (base64 of \"Topic:<n>\"); Test global IDs likewise. Numeric IDs derived by base64-decoding.",
+  "queries": {
+    "sweep1": "{subject(id:){id name topics(first:15,offset:N){total edges{node{id name videos{total} questionSets{total}}}}}}",
+    "sweep2": "{subject(id:){id name topics(first:15,offset:N){total edges{node{id name tests{total} questionSets(first:1){edges{node{id name numQuestions}}}}}}}",
+    "saltVideos": "{topic(id:\"VG9waWM6MTE2NDE=\"){id name videos(first:13){total edges{node{id name url youtubeUrl}}}}}"
+  },
+  "notes": [
+    "videos{total} is 0 for every chapter except Chemistry > Salt Analysis (13). Salt video edges re-fetched in full: Video:31967..31979, url=youtu.be link, youtubeUrl=null for all 13 (unchanged from earlier probe).",
+    "questionSets{total} and tests{total} are distinct counts on the same Topic node (e.g. Electric Charges and Fields: questionSets 16, tests 8). Only totals were probed per chapter; test lists were not enumerated except Salt Analysis.",
+    "firstSet is the first edge of topic.questionSets in source order. numQuestions is the structured field; the count embedded in some Recommended-MCQs names differs (Structure of Atom: name 140 vs numQuestions 138; Classification of Elements: 122 vs 119; Some Basic Concepts Of Chemistry: 118 vs 117) — trust numQuestions.",
+    "Chapter order within each subject is the source topics-edges order, matching score-booster.html SUBJECTS arrays."
+  ],
+  "subjects": [
+    {
+      "name": "Physics",
+      "subjectGlobalId": "U3ViamVjdDo0OTgx",
+      "topics": [
+        {"name": "Work,Energy and Power", "topic": "VG9waWM6Nzk1Mw==", "videos": 0, "questionSets": 16, "tests": 12, "firstSet": {"id": "VGVzdDoxMTY1NTEy", "name": "Recommended MCQs - 122 Questions", "numQuestions": 122}},
+        {"name": "Motion in A Plane", "topic": "VG9waWM6Nzk1NA==", "videos": 0, "questionSets": 16, "tests": 16, "firstSet": {"id": "VGVzdDoyMzI3MzA2", "name": "Mini Q Bank - Motion in a Plane", "numQuestions": 45}},
+        {"name": "Thermal Properties of Matter", "topic": "VG9waWM6Nzk1NQ==", "videos": 0, "questionSets": 16, "tests": 5, "firstSet": {"id": "VGVzdDoyMzI3NDI2", "name": "Mini Q Bank - Thermal Properties of Matter", "numQuestions": 45}},
+        {"name": "Moving Charges and Magnetism", "topic": "VG9waWM6Nzk1Ng==", "videos": 0, "questionSets": 17, "tests": 8, "firstSet": {"id": "VGVzdDoyMzI3NzAy", "name": "Mini Q Bank - Moving Charges and Magnetism", "numQuestions": 43}},
+        {"name": "Atoms", "topic": "VG9waWM6Nzk1Nw==", "videos": 0, "questionSets": 16, "tests": 3, "firstSet": {"id": "VGVzdDoyMzI3ODk0", "name": "Mini Q Bank - Atoms", "numQuestions": 34}},
+        {"name": "Laws of Motion", "topic": "VG9waWM6Nzk1OA==", "videos": 0, "questionSets": 16, "tests": 13, "firstSet": {"id": "VGVzdDoxMTY0Mzgw", "name": "Recommended MCQs - 120 Questions", "numQuestions": 120}},
+        {"name": "Thermodynamics", "topic": "VG9waWM6Nzk1OQ==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoyMzI3NDQ2", "name": "Mini Q Bank - Thermodynamics", "numQuestions": 44}},
+        {"name": "Magnetism and Matter", "topic": "VG9waWM6Nzk2MA==", "videos": 0, "questionSets": 17, "tests": 11, "firstSet": {"id": "VGVzdDoyMzI3NzI3", "name": "Mini Q Bank - Magnetism And Matter", "numQuestions": 27}},
+        {"name": "Nuclei", "topic": "VG9waWM6Nzk2MQ==", "videos": 0, "questionSets": 16, "tests": 4, "firstSet": {"id": "VGVzdDoyMzI3OTEx", "name": "Mini Q Bank - Nuclei", "numQuestions": 29}},
+        {"name": "Kinetic Theory of Gases", "topic": "VG9waWM6Nzk2Mg==", "videos": 0, "questionSets": 17, "tests": 4, "firstSet": {"id": "VGVzdDoyMzI3NDY1", "name": "Mini Q Bank - Kinetic Theory of Gases", "numQuestions": 39}},
+        {"name": "Electromagnetic Induction", "topic": "VG9waWM6Nzk2Mw==", "videos": 0, "questionSets": 16, "tests": 12, "firstSet": {"id": "VGVzdDoyMzI3NzU5", "name": "Mini Q Bank - Electromagnetic Induction", "numQuestions": 45}},
+        {"name": "Semiconductor Electronics", "topic": "VG9waWM6Nzk2NA==", "videos": 0, "questionSets": 16, "tests": 5, "firstSet": {"id": "VGVzdDoyMzI3OTM4", "name": "Mini Q Bank - Semiconductor Electronics", "numQuestions": 33}},
+        {"name": "Oscillations", "topic": "VG9waWM6Nzk2NQ==", "videos": 0, "questionSets": 17, "tests": 6, "firstSet": {"id": "VGVzdDoyMzI3NDg0", "name": "Mini Q Bank - Oscillations", "numQuestions": 42}},
+        {"name": "Alternating Current", "topic": "VG9waWM6Nzk2Ng==", "videos": 0, "questionSets": 17, "tests": 9, "firstSet": {"id": "VGVzdDoyMzI3Nzg4", "name": "Mini Q Bank - Alternating Current", "numQuestions": 39}},
+        {"name": "Systems of Particles and Rotational Motion", "topic": "VG9waWM6Nzk2Nw==", "videos": 0, "questionSets": 17, "tests": 12, "firstSet": {"id": "VGVzdDoyMzI3MzU5", "name": "Mini Q Bank - Systems of Particles and Rotational Motion", "numQuestions": 35}},
+        {"name": "Gravitation", "topic": "VG9waWM6Nzk2OQ==", "videos": 0, "questionSets": 16, "tests": 6, "firstSet": {"id": "VGVzdDoyMzI3Mzc0", "name": "Mini Q Bank - Gravitation", "numQuestions": 45}},
+        {"name": "Waves", "topic": "VG9waWM6Nzk3MA==", "videos": 0, "questionSets": 17, "tests": 4, "firstSet": {"id": "VGVzdDoyMzI3NDk5", "name": "Mini Q Bank - Waves", "numQuestions": 42}},
+        {"name": "Electromagnetic Waves", "topic": "VG9waWM6Nzk3MQ==", "videos": 0, "questionSets": 16, "tests": 7, "firstSet": {"id": "VGVzdDoyMzI3ODEy", "name": "Mini Q Bank - Electromagnetic Waves", "numQuestions": 34}},
+        {"name": "Units and Measurement", "topic": "VG9waWM6Nzk3Mg==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoyMzI3MTgx", "name": "Mini Q Bank - Units and Measurement", "numQuestions": 45}},
+        {"name": "Electric Charges and Fields", "topic": "VG9waWM6Nzk3Mw==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoyMzI3NjQ4", "name": "Mini Q Bank - Electric Charges and Fields", "numQuestions": 45}},
+        {"name": "Ray Optics and Optical Instruments", "topic": "VG9waWM6Nzk3NA==", "videos": 0, "questionSets": 16, "tests": 6, "firstSet": {"id": "VGVzdDoyMzI3ODM1", "name": "Mini Q Bank - Ray Optics and Optical Instruments", "numQuestions": 45}},
+        {"name": "Mathematical Tools", "topic": "VG9waWM6Nzk3NQ==", "videos": 0, "questionSets": 13, "tests": 18, "firstSet": {"id": "VGVzdDoxMTkxODg0", "name": "Recommended MCQs - 117 Questions", "numQuestions": 117}},
+        {"name": "Mechanical Properties of Solids", "topic": "VG9waWM6Nzk3Ng==", "videos": 0, "questionSets": 16, "tests": 6, "firstSet": {"id": "VGVzdDoyMzI3Mzkz", "name": "Mini Q Bank - Mechanical Properties of Solids", "numQuestions": 45}},
+        {"name": "Electrostatic Potential and Capacitance", "topic": "VG9waWM6Nzk3Nw==", "videos": 0, "questionSets": 16, "tests": 11, "firstSet": {"id": "VGVzdDoyMzI3NjY3", "name": "Mini Q Bank - Electrostatic Potential and Capacitance", "numQuestions": 45}},
+        {"name": "Wave Optics", "topic": "VG9waWM6Nzk3OA==", "videos": 0, "questionSets": 17, "tests": 5, "firstSet": {"id": "VGVzdDoyMzI3ODUz", "name": "Mini Q Bank - Wave Optics", "numQuestions": 36}},
+        {"name": "Current Electricity", "topic": "VG9waWM6Nzk3OQ==", "videos": 0, "questionSets": 17, "tests": 11, "firstSet": {"id": "VGVzdDoyMzI3Njgz", "name": "Mini Q Bank - Current Electricity", "numQuestions": 43}},
+        {"name": "Mechanical Properties of Fluids", "topic": "VG9waWM6Nzk4MA==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoyMzI3NDEw", "name": "Mini Q Bank - Mechanical Properties of Fluids", "numQuestions": 45}},
+        {"name": "Dual Nature of Radiation and Matter", "topic": "VG9waWM6Nzk4MQ==", "videos": 0, "questionSets": 16, "tests": 4, "firstSet": {"id": "VGVzdDoyMzI3ODcy", "name": "Mini Q Bank - Dual Nature of Radiation and Matter", "numQuestions": 43}},
+        {"name": "Motion in A Straight Line", "topic": "VG9waWM6Nzk4Mg==", "videos": 0, "questionSets": 16, "tests": 6, "firstSet": {"id": "VGVzdDoyMzI3MjYx", "name": "Mini Q Bank - Motion in a Straight Line", "numQuestions": 45}}
+      ]
+    },
+    {
+      "name": "Chemistry",
+      "subjectGlobalId": "U3ViamVjdDo0OTgy",
+      "topics": [
+        {"name": "Reaction Mechanism - Organic Chemistry", "topic": "VG9waWM6NzkyMQ==", "videos": 0, "questionSets": 4, "tests": 3, "firstSet": {"id": "VGVzdDo4OTYxOTUw", "name": "Recommended PYQs (STRICTLY NCERT Based) ", "numQuestions": 9}},
+        {"name": "Chemical Bonding and Molecular Structure", "topic": "VG9waWM6NzkyMg==", "videos": 0, "questionSets": 15, "tests": 11, "firstSet": {"id": "VGVzdDoxMTYyMzA2", "name": "Recommended MCQs - 159 Questions", "numQuestions": 159}},
+        {"name": "Structure of Atom", "topic": "VG9waWM6NzkyMw==", "videos": 0, "questionSets": 15, "tests": 13, "firstSet": {"id": "VGVzdDoxMTYwNzQx", "name": "Recommended MCQs - 140 Questions", "numQuestions": 138}},
+        {"name": "Chemical Kinetics", "topic": "VG9waWM6NzkyNQ==", "videos": 0, "questionSets": 16, "tests": 5, "firstSet": {"id": "VGVzdDoxMTYxMTIx", "name": "Recommended MCQs - 128 Questions", "numQuestions": 128}},
+        {"name": "Aldehydes, Ketones and Carboxylic Acids", "topic": "VG9waWM6NzkyNg==", "videos": 0, "questionSets": 15, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU2NzY4", "name": "Recommended MCQs - 170 Questions", "numQuestions": 170}},
+        {"name": "Classification of Elements and Periodicity in Properties", "topic": "VG9waWM6NzkyNw==", "videos": 0, "questionSets": 15, "tests": 10, "firstSet": {"id": "VGVzdDoxMTYyMjU3", "name": "Recommended MCQs - 122 Questions", "numQuestions": 119}},
+        {"name": "The p-Block Elements (XI)", "topic": "VG9waWM6NzkyOQ==", "videos": 0, "questionSets": 14, "tests": 3, "firstSet": {"id": "VGVzdDoyMzI0ODkw", "name": "Mini Q Bank - The p-Block Elements", "numQuestions": 44}},
+        {"name": "Amines", "topic": "VG9waWM6NzkzMA==", "videos": 0, "questionSets": 15, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU1Nzg4", "name": "Recommended MCQs - 69 Questions", "numQuestions": 69}},
+        {"name": "Biomolecules", "topic": "VG9waWM6NzkzMg==", "videos": 0, "questionSets": 13, "tests": 1, "firstSet": {"id": "VGVzdDoxMTY1MzEz", "name": "Recommended MCQs - 73 Questions", "numQuestions": 73}},
+        {"name": "Organic Chemistry - Some Basic Principles And Techniques", "topic": "VG9waWM6NzkzMw==", "videos": 0, "questionSets": 14, "tests": 27, "firstSet": {"id": "VGVzdDoxMTU3ODU0", "name": "Recommended MCQs - 171 Questions", "numQuestions": 171}},
+        {"name": "Hydrocarbons", "topic": "VG9waWM6NzkzNQ==", "videos": 0, "questionSets": 14, "tests": 9, "firstSet": {"id": "VGVzdDoxMTU3MTc3", "name": "Recommended MCQs - 123 Questions", "numQuestions": 123}},
+        {"name": "The p-Block Elements (XII)", "topic": "VG9waWM6NzkzNg==", "videos": 0, "questionSets": 15, "tests": 3, "firstSet": {"id": "VGVzdDoyMzI3MDQ4", "name": "Mini Q Bank - The p-Block Elements (XIIth)", "numQuestions": 45}},
+        {"name": "Thermodynamics", "topic": "VG9waWM6NzkzOA==", "videos": 0, "questionSets": 15, "tests": 8, "firstSet": {"id": "VGVzdDoxMTU4MzU2", "name": "Recommended MCQs - 129 Questions", "numQuestions": 129}},
+        {"name": "The d and f Block Elements", "topic": "VG9waWM6Nzk0MA==", "videos": 0, "questionSets": 15, "tests": 3, "firstSet": {"id": "VGVzdDoxMTYzODUx", "name": "Recommended MCQs - 121 Questions", "numQuestions": 121}},
+        {"name": "Coordination Compounds", "topic": "VG9waWM6Nzk0Mw==", "videos": 0, "questionSets": 15, "tests": 4, "firstSet": {"id": "VGVzdDoxMTYzOTUz", "name": "Recommended MCQs - 118 Questions", "numQuestions": 118}},
+        {"name": "Equilibrium", "topic": "VG9waWM6Nzk0NA==", "videos": 0, "questionSets": 15, "tests": 7, "firstSet": {"id": "VGVzdDoxMTU4Mzk1", "name": "Recommended MCQs - 192 Questions", "numQuestions": 192}},
+        {"name": "Redox Reactions", "topic": "VG9waWM6Nzk0NQ==", "videos": 0, "questionSets": 14, "tests": 7, "firstSet": {"id": "VGVzdDoxMTU4MzI0", "name": "Recommended MCQs - 86 Questions", "numQuestions": 86}},
+        {"name": "Solutions", "topic": "VG9waWM6Nzk0Ng==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoxMTYxMjk=", "name": "Recommended MCQs - 134 Questions", "numQuestions": 134}},
+        {"name": "Some Basic Concepts Of Chemistry", "topic": "VG9waWM6Nzk0Nw==", "videos": 0, "questionSets": 15, "tests": 12, "firstSet": {"id": "VGVzdDoxMTU3OTQ5", "name": "Recommended MCQs - 118 Questions", "numQuestions": 117}},
+        {"name": "Electrochemistry", "topic": "VG9waWM6Nzk0OQ==", "videos": 0, "questionSets": 16, "tests": 8, "firstSet": {"id": "VGVzdDoxMTYxMjQ4", "name": "Recommended MCQs - 117 Questions", "numQuestions": 117}},
+        {"name": "Alcohols,Phenols and Ethers", "topic": "VG9waWM6Nzk1MA==", "videos": 0, "questionSets": 15, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU3MDE5", "name": "Recommended MCQs - 124 Questions", "numQuestions": 124}},
+        {"name": "Haloalkanes and Haloarenes", "topic": "VG9waWM6Nzk1MQ==", "videos": 0, "questionSets": 15, "tests": 8, "firstSet": {"id": "VGVzdDoxMTU3MDkw", "name": "Recommended MCQs - 123 Questions", "numQuestions": 123}},
+        {"name": "Differentiations & Conversions - Organic Chemistry", "topic": "VG9waWM6Nzk1Mg==", "videos": 0, "questionSets": 1, "tests": 2, "firstSet": {"id": "VGVzdDo4OTk1NTAz", "name": "JEE-Mains MCQs (2014-2026)", "numQuestions": 0}},
+        {"name": "Salt Analysis", "topic": "VG9waWM6MTE2NDE=", "videos": 13, "questionSets": 3, "tests": 0, "firstSet": {"id": "VGVzdDozNDg4MDg3", "name": "Salt Analysis - Recommended Questions", "numQuestions": 198},
+         "questionSetsAll": [
+           {"id": "VGVzdDozNDg4MDg3", "name": "Salt Analysis - Recommended Questions", "numQuestions": 198},
+           {"id": "VGVzdDo4OTk1NTA0", "name": "JEE-Mains MCQs (2014-2026)", "numQuestions": 22},
+           {"id": "VGVzdDo4OTk1NTM5", "name": "NCERT Exemplar (Objective) Based MCQs", "numQuestions": 1}
+         ],
+         "videosNote": "13 edges re-fetched 2026-12-31: Video:31967..31979 in sequence #1..#13, url=https://youtu.be/<id>, youtubeUrl=null. Titles/URLs in docs/neetprep-target-batch.md and score-booster.html LECTURE_MAP (verified unchanged)."}
+      ]
+    },
+    {
+      "name": "Botany",
+      "subjectGlobalId": "U3ViamVjdDo0OTgz",
+      "topics": [
+        {"name": "Photosynthesis in Higher Plants", "topic": "VG9waWM6Nzg5OQ==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU5MDQ0", "name": "Recommended MCQs - 173 Questions", "numQuestions": 173}},
+        {"name": "Organisms and Populations", "topic": "VG9waWM6NzkwMA==", "videos": 0, "questionSets": 12, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU2OTIz", "name": "Recommended MCQs - 123 Questions", "numQuestions": 123}},
+        {"name": "Ecosystem", "topic": "VG9waWM6NzkwMQ==", "videos": 0, "questionSets": 12, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU2OTYy", "name": "Recommended MCQs - 96 Questions", "numQuestions": 96}},
+        {"name": "Biodiversity and Conservation", "topic": "VG9waWM6NzkwMg==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU2OTg3", "name": "Recommended MCQs - 162 Questions", "numQuestions": 162}},
+        {"name": "Plant Growth and Development", "topic": "VG9waWM6NzkwNA==", "videos": 0, "questionSets": 11, "tests": 3, "firstSet": {"id": "VGVzdDoxMTU5MTQ2", "name": "Recommended MCQs - 70 Questions", "numQuestions": 70}},
+        {"name": "Cell Cycle and Cell Division", "topic": "VG9waWM6NzkwNQ==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU4MTgx", "name": "Recommended MCQs - 92 Questions", "numQuestions": 92}},
+        {"name": "Cell - The unit of Life", "topic": "VG9waWM6NzkwNw==", "videos": 0, "questionSets": 11, "tests": 7, "firstSet": {"id": "VGVzdDoxMTU4MTA0", "name": "Recommended MCQs - 197 Questions", "numQuestions": 197}},
+        {"name": "Respiration in Plants", "topic": "VG9waWM6NzkwOA==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU5MDc5", "name": "Recommended MCQs - 132 Questions", "numQuestions": 132}},
+        {"name": "Molecular Basis of Inheritance", "topic": "VG9waWM6NzkwOQ==", "videos": 0, "questionSets": 11, "tests": 7, "firstSet": {"id": "VGVzdDoxMTU1NDU1", "name": "Recommended MCQs - 272 Questions", "numQuestions": 272}},
+        {"name": "Biological Classification", "topic": "VG9waWM6NzkxMA==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU3ODEw", "name": "Recommended MCQs - 250 Questions", "numQuestions": 250}},
+        {"name": "Principles of Inheritance & Variation", "topic": "VG9waWM6NzkxMQ==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU1NjA5", "name": "Recommended MCQs - 237 Questions", "numQuestions": 237}},
+        {"name": "Morphology of Flowering Plants", "topic": "VG9waWM6NzkxMw==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU3OTY1", "name": "Recommended MCQs - 360 Questions", "numQuestions": 360}},
+        {"name": "Plant Kingdom", "topic": "VG9waWM6NzkxNQ==", "videos": 0, "questionSets": 12, "tests": 7, "firstSet": {"id": "VGVzdDoxMTU3ODQ5", "name": "Recommended MCQs - 207 Questions", "numQuestions": 207}},
+        {"name": "Anatomy of Flowering Plants", "topic": "VG9waWM6NzkxNg==", "videos": 0, "questionSets": 12, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU4MDIx", "name": "Recommended MCQs - 178 Questions", "numQuestions": 178}},
+        {"name": "Sexual Reproduction in Flowering Plants", "topic": "VG9waWM6NzkxNw==", "videos": 0, "questionSets": 11, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU2NDg2", "name": "Recommended MCQs - 227 Questions", "numQuestions": 227}},
+        {"name": "The Living World", "topic": "VG9waWM6NzkxOA==", "videos": 0, "questionSets": 12, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU1NzY0", "name": "Recommended MCQs - 66 Questions", "numQuestions": 66}},
+        {"name": "Microbes in Human Welfare", "topic": "VG9waWM6NzkxOQ==", "videos": 0, "questionSets": 11, "tests": 3, "firstSet": {"id": "VGVzdDoxMTU2Nzk5", "name": "Recommended MCQs - 112 Questions", "numQuestions": 112}}
+      ]
+    },
+    {
+      "name": "Zoology",
+      "subjectGlobalId": "U3ViamVjdDo0OTgw",
+      "topics": [
+        {"name": "Biomolecules", "topic": "VG9waWM6Nzk4Mw==", "videos": 0, "questionSets": 12, "tests": 3, "firstSet": {"id": "VGVzdDoxMTU1Mzk4", "name": "Recommended MCQs - 230 Questions", "numQuestions": 230}},
+        {"name": "Biotechnology and its Application", "topic": "VG9waWM6Nzk4NA==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU2OTEx", "name": "Recommended MCQs - 120 Questions", "numQuestions": 120}},
+        {"name": "Animal Kingdom", "topic": "VG9waWM6Nzk4NQ==", "videos": 0, "questionSets": 12, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU3OTIx", "name": "Recommended MCQs - 245 Questions", "numQuestions": 245}},
+        {"name": "Structural Organisation in Animals", "topic": "VG9waWM6Nzk4Ng==", "videos": 0, "questionSets": 12, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU4MDU3", "name": "Recommended MCQs - 253 Questions", "numQuestions": 253}},
+        {"name": "Biotechnology Principles and Processes", "topic": "VG9waWM6Nzk4Nw==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU2ODQ2", "name": "Recommended MCQs - 154 Questions", "numQuestions": 154}},
+        {"name": "Human Reproduction", "topic": "VG9waWM6Nzk4OA==", "videos": 0, "questionSets": 11, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU2NjE5", "name": "Recommended MCQs - 235 Questions", "numQuestions": 235}},
+        {"name": "Excretory Products and their Elimination", "topic": "VG9waWM6Nzk4OQ==", "videos": 0, "questionSets": 11, "tests": 3, "firstSet": {"id": "VGVzdDoxMTU5Mjk5", "name": "Recommended MCQs - 139 Questions", "numQuestions": 139}},
+        {"name": "Neural Control and Coordination", "topic": "VG9waWM6Nzk5MA==", "videos": 0, "questionSets": 12, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU5Mzkw", "name": "Recommended MCQs - 100 Questions", "numQuestions": 100}},
+        {"name": "Body Fluids and Circulation", "topic": "VG9waWM6Nzk5MQ==", "videos": 0, "questionSets": 11, "tests": 6, "firstSet": {"id": "VGVzdDoxMTU5MjMz", "name": "Recommended MCQs - 171 Questions", "numQuestions": 171}},
+        {"name": "Breathing and Exchange of Gases", "topic": "VG9waWM6Nzk5Mg==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU5MjY2", "name": "Recommended MCQs - 144 Questions", "numQuestions": 144}},
+        {"name": "Human Health and Disease", "topic": "VG9waWM6Nzk5Mw==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU2NzI4", "name": "Recommended MCQs - 190 Questions", "numQuestions": 190}},
+        {"name": "Reproductive Health", "topic": "VG9waWM6Nzk5NA==", "videos": 0, "questionSets": 11, "tests": 5, "firstSet": {"id": "VGVzdDoxMTU1Nzc3", "name": "Recommended MCQs - 107 Questions", "numQuestions": 107}},
+        {"name": "Chemical Coordination and Integration", "topic": "VG9waWM6Nzk5NQ==", "videos": 0, "questionSets": 11, "tests": 2, "firstSet": {"id": "VGVzdDoxMTU5NTI4", "name": "Recommended MCQs - 173 Questions", "numQuestions": 173}},
+        {"name": "Locomotion and Movement", "topic": "VG9waWM6Nzk5Ng==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU5MzM4", "name": "Recommended MCQs - 164 Questions", "numQuestions": 164}},
+        {"name": "Evolution", "topic": "VG9waWM6Nzk5Nw==", "videos": 0, "questionSets": 11, "tests": 4, "firstSet": {"id": "VGVzdDoxMTU2Njc4", "name": "Recommended MCQs - 182 Questions", "numQuestions": 182}}
+      ]
+    }
+  ]
+}

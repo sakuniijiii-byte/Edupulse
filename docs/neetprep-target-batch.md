@@ -182,6 +182,14 @@ own Practice section as `data/physics-electric-charges-and-fields-neetprep-level
   Analysis remains the only chapter with structured videos (13), all other
   chapters show an empty state with a YouTube-search fallback.
 
+## All-chapters probe (2026-12-31)
+
+All 85 Vital chapters re-probed per subject (topic ID, `videos`, `questionSets`,
+`tests` totals + first question set): only Salt Analysis has videos (13,
+re-verified unchanged); every chapter has 1-17 question sets. Full tables +
+machine-readable census: `docs/neetprep-all-chapters-probe.md`,
+`data/neetprep-chapter-census.json`.
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
