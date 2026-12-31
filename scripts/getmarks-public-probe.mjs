@@ -23,6 +23,7 @@ const GAP_MS = Number(opt('gap', '200'));
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const MAX_LOC = Number(opt('max-locs', '200000'));
 const SAVE_HTML = opt('save-html', null);
+const SAVE_JSON = opt('save-json', null);
 
 const guesses = [];
 for (let i = 0; i < args.length; i++) if (args[i] === '--guess' && args[i + 1]) guesses.push(args[i + 1]);
@@ -101,6 +102,7 @@ function parseSitemap(xml) {
 async function main() {
   await mkdir(path.join(OUT, 'sitemaps'), { recursive: true });
   if (SAVE_HTML) await mkdir(SAVE_HTML, { recursive: true });
+  if (SAVE_JSON) await mkdir(SAVE_JSON, { recursive: true });
 
   // ---- sitemaps -----------------------------------------------------------
   const sitemapReport = [];
@@ -142,7 +144,16 @@ async function main() {
         row.htmlSaved = path.relative(process.cwd(), file);
       }
     }
-    else if (r.ok) row.json = (() => { try { const j = JSON.parse(r.text); return { keys: Object.keys(j).slice(0, 8), success: j.success, message: j.message, dataType: Array.isArray(j.data) ? `array(${j.data.length})` : typeof j.data }; } catch { return { preview: r.text.slice(0, 160) }; } })();
+    else if (r.ok) {
+      row.json = (() => { try { const j = JSON.parse(r.text); return { keys: Object.keys(j).slice(0, 12), success: j.success, message: j.message, dataType: Array.isArray(j.data) ? `array(${j.data.length})` : typeof j.data, size: r.text.length }; } catch { return { preview: r.text.slice(0, 160), size: r.text.length }; } })();
+      if (SAVE_JSON) {
+        const slug = url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').slice(-90);
+        const ext = /json/i.test(r.ct) ? '.json' : (/htm/i.test(r.ct) ? '.htm' : '.bin');
+        const file = path.join(SAVE_JSON, slug + ext);
+        await writeFile(file, r.text);
+        row.saved = path.relative(process.cwd(), file);
+      }
+    }
     else row.body = r.text.slice(0, 160);
     probe.push(row);
     await sleep(GAP_MS);
@@ -165,6 +176,7 @@ async function main() {
     if (g.apiPaths && g.apiPaths.length) notes.push('api: ' + g.apiPaths.slice(0, 4).join(' '));
     if (g.envVars && g.envVars.length) notes.push('env: ' + g.envVars.join(','));
     if (g.htmlSaved) notes.push('html: `' + g.htmlSaved + '`');
+    if (g.saved) notes.push('saved: `' + g.saved + '`');
     if (g.imageHosts && g.imageHosts.length) notes.push('img hosts: ' + g.imageHosts.join(','));
     if (g.error) notes.push(g.error);
     if (!g.ok && g.body) notes.push('body: ' + g.body.replace(/\s+/g, ' ').slice(0, 100));

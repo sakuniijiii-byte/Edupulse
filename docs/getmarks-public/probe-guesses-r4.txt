@@ -1,0 +1,37 @@
+# MARKS public-surface guesses — round 4 (anonymous, GET only). One URL per line.
+# Every URL here is derived from round-3 output: the ncert-book loader payload
+# (dataUrl/bodyUrl in __reactRouterContext.stream), the sitemap pages, and the
+# question-paper pages. Hypothesis under test: the ncert-book sentence→PYQ map
+# is a static file, i.e. public JSON.
+sitemap https://www.getmarks.app/ncert-book/sitemap.xml
+
+# --- ncert-book static content (dataUrl / bodyUrl from the chapter loader payload)
+https://www.getmarks.app/ncert-book/content/biology/the-living-world.851e570d70.json
+https://www.getmarks.app/ncert-book/content/biology/the-living-world.30028b78ab.htm
+https://www.getmarks.app/ncert-book/assets/manifest-299768d2.js
+
+# --- ncert-book subject sections: each loader payload lists every chapter's dataUrl
+https://www.getmarks.app/ncert-book/class-11/biology
+https://www.getmarks.app/ncert-book/class-12/biology
+https://www.getmarks.app/ncert-book/class-11/chemistry-neet/part-1
+https://www.getmarks.app/ncert-book/class-11/chemistry-neet/part-2
+https://www.getmarks.app/ncert-book/class-12/chemistry-neet/part-1
+https://www.getmarks.app/ncert-book/class-12/chemistry-neet/part-2
+https://www.getmarks.app/ncert-book/class-11/chemistry-jee/part-1
+https://www.getmarks.app/ncert-book/class-12/chemistry-jee/part-2
+
+# --- exams: chapter listing with 85 ids on the page (50 linked + 35 not linked?)
+https://www.getmarks.app/exams/neet-chapter-wise-pyq/physics/electrostatics
+
+# --- JEE Main paper page: same question-page format as NEET?
+https://www.getmarks.app/exams/jee-main/previous-year-papers/jee-main-8th-april-evening-shift-2026
+https://www.getmarks.app/exams/jee-main-chapter-wise-pyq/physics/current-electricity
+
+# --- UPSC: is there any public question route under /upsc?
+https://www.getmarks.app/upsc/upsc-cse
+https://www.getmarks.app/upsc/csat
+
+# --- API guesses around the ncert-book static data (probably 404, recorded as evidence)
+https://production.getmarks.app/api/v1/content/ncert/chapter
+https://production.getmarks.app/api/v4/ncert/chapters
+https://production.getmarks.app/api/v4/ncert/subject

@@ -46,7 +46,7 @@ concurrency:
 jobs:
   public:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       MAX: ${{ inputs.max || '1200' }}
       LISTINGS: ${{ inputs.listings || '60' }}
@@ -88,7 +88,8 @@ jobs:
             echo "=== round $r: $f"
             node scripts/getmarks-public-probe.mjs \
               --out "docs/getmarks-public/probe/$r" --guesses-file "$f" \
-              --max-locs 20000 --save-html "docs/getmarks-public/probe/$r/html" || echo "round $r failed"
+              --max-locs 20000 --save-html "docs/getmarks-public/probe/$r/html" \
+              --save-json "docs/getmarks-public/probe/$r/json" || echo "round $r failed"
           done
           echo '--- rounds ---'
           for d in docs/getmarks-public/probe/r*; do echo "== $d"; head -40 "$d/probe-guesses.md" 2>/dev/null; done

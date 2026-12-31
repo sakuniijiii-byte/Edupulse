@@ -48,6 +48,10 @@ if (seedsFile) for (const l of (await readFile(seedsFile, 'utf8')).split(/\r?\n/
 // are crawled separately: they hold dozens of question links each
 const LISTING_RE = /\/exams\/[a-z0-9-]*chapter[a-z0-9-]*\//i;
 const MAX_LISTINGS = Number(opt('listings', '40'));
+const CONCURRENCY = Math.max(1, Number(opt('concurrency', '1')));
+const URLS_FILE = opt('urls-file', null);       // sitemap-style URL list: crawl in file order
+const RESUME = opt('resume', null);             // previous crawl json: skip ids already parsed
+const KNOWN = RESUME ? new Set() : null;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -101,6 +105,15 @@ function parsePage(html, url) {
     if (text) options.push({ label: badge.trim().slice(0, 3), text, correct });
   }
   rec.options = options;
+
+  // figure images (question diagrams live on cdn-question-pool.getmarks.app)
+  const imgs = [];
+  for (const m of html.matchAll(/<img[^>]+src="([^"]+)"/gi)) {
+    let abs = m[1];
+    try { abs = new URL(abs, 'https://www.getmarks.app').href; } catch { continue; }
+    if (/cdn-question-pool\.getmarks\.app/i.test(abs)) imgs.push(abs);
+  }
+  rec.images = [...new Set(imgs)].slice(0, 4);
 
   // solution + conclusion
   const sol = html.match(/<section[^>]*id="solution"[\s\S]*?<h2[^>]*>\s*Solution\s*<\/h2>([\s\S]*?)<\/section>/i);
@@ -170,15 +183,36 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   if (!seeds.length) { console.error('no seeds: pass --seed <url> (repeatable) or --seeds <file>'); process.exitCode = 1; return; }
 
-  const seen = new Set();
+  const seen = new Set();          // ids already queued (or resumed)
+  const done = new Set();          // ids already parsed
+  const inflight = new Set();
   const queue = [];
   const listingQueue = [];
   const listingsSeen = new Set();
-  for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue).push(s);
   const records = [];
   const errors = [];
   let dumped = false;
   let listingsDone = 0;
+
+  if (RESUME) {
+    try {
+      const prev = JSON.parse(await readFile(RESUME, 'utf8'));
+      for (const r of prev.records || []) { records.push(r); if (r.id) { seen.add(r.id); done.add(r.id); KNOWN.add(r.id); } }
+      console.error(`resume: ${records.length} records already parsed from ${RESUME}`);
+    } catch (e) { console.error('resume failed, starting fresh:', e.message); }
+  }
+  if (URLS_FILE) {
+    const list = (await readFile(URLS_FILE, 'utf8')).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    for (const u of list) {
+      const abs = new URL(u, 'https://www.getmarks.app').href;
+      const nid = (abs.match(QID_RE) || [])[1];
+      if (!nid || seen.has(nid)) continue;
+      seen.add(nid);
+      queue.push(abs);
+    }
+    console.error(`urls-file: ${queue.length} queued from ${URLS_FILE}`);
+  }
+  for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue.push(s));
 
   const pushFrontier = (html) => {
     const add = (href) => {
@@ -229,25 +263,43 @@ async function main() {
     await crawlListing(listingQueue.shift());
   }
 
-  while (queue.length && records.length < MAX) {
-    const url = queue.shift();
-    const id = (url.match(QID_RE) || [])[1];
-    const key = id || url;
-    if (seen.has(key) && records.some((r) => r.id === id)) continue;
-    seen.add(key);
+  // worker pool over the question queue (--concurrency N, default 1)
+  const takeJob = () => {
+    while (queue.length) {
+      const url = queue.shift();
+      const id = (url.match(QID_RE) || [])[1] || url;
+      if (done.has(id) || inflight.has(id)) continue;
+      inflight.add(id);
+      return { url, id };
+    }
+    return null;
+  };
 
-    const r = await get(url);
-    if (!r.ok) { errors.push({ url, status: r.status, error: r.error || null }); continue; }
-    const html = r.text;
+  const worker = async () => {
+    for (;;) {
+      if (records.length >= MAX) return;
+      const job = takeJob();
+      if (!job) return;
+      const r = await get(job.url);
+      inflight.delete(job.id);
+      if (!r.ok) { errors.push({ url: job.url, status: r.status, error: r.error || null }); }
+      else {
+        const html = r.text;
+        if (DUMP_HTML && !dumped) { await writeFile(DUMP_HTML, html); dumped = true; console.error('dumped html →', DUMP_HTML, html.length, 'bytes'); }
+        const rec = parsePage(html, r.finalUrl || job.url);
+        records.push(rec);
+        done.add(rec.id || job.id);
+        pushFrontier(html);
+      }
+      if (records.length % 100 === 0) console.error(`crawled ${records.length} · queue ${queue.length} · errors ${errors.length}`);
+      await sleep(GAP_MS);
+    }
+  };
+  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
-    if (DUMP_HTML && !dumped) { await writeFile(DUMP_HTML, html); dumped = true; console.error('dumped html →', DUMP_HTML, html.length, 'bytes'); }
-
-    records.push(parsePage(html, r.finalUrl || url));
-    pushFrontier(html);
-
-    if (records.length % 25 === 0) console.error(`crawled ${records.length} · queue ${queue.length} · errors ${errors.length}`);
-    await sleep(GAP_MS);
-  }
+  const uniq = new Map();
+  for (const r of records) { const k = r.id || r.url; if (!uniq.has(k)) uniq.set(k, r); }
+  records.length = 0; records.push(...uniq.values());
 
   const good = records.filter((r) => r.ok);
   await writeFile(path.join(OUT, 'public-questions.json'), JSON.stringify({
@@ -263,6 +315,7 @@ async function main() {
     '',
     `- seeds: ${seeds.length} · pages fetched: ${records.length} · fully parsed (stem + ≥2 options + answer): **${good.length}** · errors: ${errors.length}`,
     `- parse source: ${JSON.stringify(records.reduce((a, r) => { a[r.parsedFrom] = (a[r.parsedFrom] || 0) + 1; return a; }, {}))}`,
+    `- figure images: ${records.filter((r) => (r.images || []).length).length} questions carry cdn-question-pool images`,
     `- exams: ${JSON.stringify(by('exam'))}`,
     `- subjects: ${JSON.stringify(by('subject'))}`,
     `- chapters: ${JSON.stringify(Object.entries(by('chapter')).sort((a, b) => b[1] - a[1]).slice(0, 20))}`,
