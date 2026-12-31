@@ -190,6 +190,70 @@ re-verified unchanged); every chapter has 1-17 question sets. Full tables +
 machine-readable census: `docs/neetprep-all-chapters-probe.md`,
 `data/neetprep-chapter-census.json`.
 
+## Score Booster endpoints — deeper research (2026-12-31 follow-up)
+
+Web/GitHub research + fresh anonymous probes. Conclusions:
+
+### NewUI (React) Score Booster: login-gated
+
+- App drawer "Score Booster" opens a WebView to
+  `/newui/scorebooster/coaching-aligned` (public app code
+  `neetprepIOS/lib/components/drawer/darwer_widget.dart`); unauthenticated fetch
+  redirects to `/login?next=%2Fnewui%2Fscorebooster%2Fcoaching-aligned`.
+- `/newui/scorebooster/dashboard` (route announced in NEETprep's Telegram) behaves
+  the same: login redirect with `next=/newui/scorebooster/dashboard`.
+- GitHub code search for `coaching-aligned` found no other client — only the app
+  drawer above; the web bundle's queries are not recoverable unauthenticated
+  (SSR login redirect, no readable JS bundle through the fetch tool).
+
+### Score Booster courses in GraphQL: no lecture tree
+
+- `Course:5699` "Score Booster 2026" (`public:false`): `subjects{total}=0`,
+  `tests{total}=139` — chapter tests `#1 - The Living World` (`Test:2530543`, 25Q/25min)
+  onward; mostly paid, #8 free in the first 15.
+- `Course:6194` "Score Booster 2027" (`public:false`, found via the legacy course
+  page): `subjects{total}=0`, `tests{total}=79`, reusing the *same* chapter-test
+  nodes (starts `Test:2530543`). Neither course exposes lectures via GraphQL.
+- New Topic field candidates probed on Salt Analysis (positive control):
+  `materials{total}`, `studyMaterial{total}`, `resources{total}` — all fail
+  generically (nonexistent/inconclusive). `topic.videos` remains the only lecture
+  connection found anywhere (Salt Analysis 13; all other Vital chapters 0).
+
+### Legacy (Rails) surface: public catalogue, gated player
+
+Legacy numeric IDs differ from GraphQL IDs: subjects Botany 53 · Chemistry 54 ·
+Physics 55 · Zoology 56; chapters 622+ (Physics > Electric Charges and Fields = 691).
+
+- `/neet-course/6194-Score-Booster-` — public legacy course page; feature text
+  mentions "Precise Video Lectures"; footer links every chapter's questions page.
+- `/video-classes` — lecture listing. Server-rendered default list contains only
+  Chemistry > Some Basic Concepts Of Chemistry #1–#10 (`video-class` IDs
+  25169–25178), Hinglish MP4s (screenshot thumbnails on CloudFront/S3 bucket
+  `neetprep-gooded-s3bubble1/thumbnails/Hinglish Course Replacement/...`).
+  `?subjectId=&chapterId=` and snake_case variants are ignored server-side
+  (filtered fetches return the same default list) — filtering is JS-driven; the
+  underlying filter endpoint was not identified.
+- `/video-class/<id>-<slug>?subjectId=S&chapterId=C` — player page, gated:
+  "This video is available for NEETprep Video Course students only" / free-limit
+  message; sequential "Watch Next Video" links and `&currentTimeStamp=` chapter links.
+- `/questions/55-Physics/691-Electric-Charges-Fields` — public chapter page listing
+  the same 16 question sets via `?testId=<GraphQL Test numeric>-<slug>` (IDs match
+  the GraphQL census exactly, e.g. Level 0.5 `testId=7685941`), with per-question
+  pages at `/question/<legacyId>-<slug>/55-Physics/691-...`. Inline question images
+  rendered as `<Base64-Image-Removed>` in one fetch, so figure extraction via this
+  route is unproven — a possible follow-up for the adapted figure Qs.
+
+### Positioning (web)
+
+The course-comparison page lists Score Booster at ₹9,997 (from ₹12,999) as
+weak-area DPPs / diagnostics: https://www.neetprep.com/newui/courseComparison
+
+### Bottom line
+
+No additional unauthenticated lecture endpoint was found. Lecture access paths are:
+(a) GraphQL `topic.videos` (Salt Analysis only, 13), (b) login-gated NewUI
+scorebooster pages, (c) gated legacy `video-class` pages (Video Course students).
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
