@@ -12,3 +12,8 @@ android/
 # scripts/extract-ncert-chapters.py and ARE tracked: the project ships
 # them so every catalogue chapter opens in the Interactive Copy reader
 # offline. Regenerate with the extractor; do not hand-edit.
+
+# MARKS ncert-book raw chapter JSONs (~24 MB, re-fetchable: the dataUrl is in
+# docs/getmarks-public/ncert-book/questions.json). Derived artifacts
+# (questions.json, sentence-map.json, summary.md) ARE tracked.
+docs/getmarks-public/ncert-book/content/

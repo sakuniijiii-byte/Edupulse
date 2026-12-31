@@ -45,6 +45,8 @@ const BANKS = opt('banks', null);          // e.g. data → also write practice 
 const MIN = Number(opt('min', '5'));        // min questions per chapter for a bank
 const MAX_CHAPTERS = Number(opt('max-chapters', '90'));
 const GAP_MS = Number(opt('gap', '150'));
+const FROM_DIR = opt('from-dir', null);     // rebuild from raw <out>/content/*.json without network
+const RAW = args.includes('--raw');          // also keep the raw per-chapter JSONs
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const ORIGIN = 'https://www.getmarks.app';
 
@@ -78,12 +80,61 @@ async function main() {
   await mkdir(path.join(OUT, 'content'), { recursive: true });
   const urls = (await readFile(SITEMAP, 'utf8')).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   // chapter pages only: /ncert-book/<class>/<subject>/<chapter>
+  const chapters = [];
+  const failures = [];
   const chapterUrls = urls.filter((u) => u.replace(/^https?:\/\/[^/]+/, '').split('/').filter(Boolean).length === 4);
   console.error(`sitemap ${urls.length} urls · chapter pages ${chapterUrls.length}`);
 
-  const chapters = [];
-  const failures = [];
-  for (const url of chapterUrls.slice(0, MAX_CHAPTERS)) {
+  // offline rebuild: raw <class>-<subject>-<slug>.json files stand in for the page fetch
+  if (FROM_DIR) {
+    const { readdir } = await import('node:fs/promises');
+    const files = (await readdir(FROM_DIR)).filter((f) => f.endsWith('.json')).sort();
+    for (const f of files) {
+      const m = f.match(/^class-(\d+)-(biology|chemistry-neet|chemistry-jee)-(.+)\.json$/);
+      if (m) { m[1] = 'class-' + m[1]; }
+      if (!m) continue;
+      const raw = JSON.parse(await readFile(path.join(FROM_DIR, f), 'utf8'));
+      const slugName = m[3];
+      const DATA = Array.isArray(raw.DATA) ? raw.DATA : [];
+      const lineMap = new Map();
+      for (const q of DATA) for (const r of (q.r || [])) for (const l of (r.l || [])) {
+        if (!lineMap.has(l)) lineMap.set(l, { text: r.t || null, questions: [], matches: new Set(), kinds: new Set() });
+        const e = lineMap.get(l);
+        if (!e.questions.includes(q.id)) e.questions.push(q.id);
+        if (r.m) e.matches.add(r.m);
+        if (r.s) e.kinds.add(r.s);
+      }
+      chapters.push({
+        slug: slugName, class: Number(m[1].replace('class-', '')), subject: m[2], title: slugName,
+        exam: /chemistry-jee/.test(m[2]) ? 'JEE Main' : 'NEET',
+        dataUrl: `/ncert-book/content/${m[2]}/${slugName}.json`, bodyUrl: null, pageQuestions: DATA.length,
+        questions: DATA.map((q) => {
+          const opts = Array.isArray(q.o) ? q.o : [];
+          const answerIdx = opts.findIndex((o) => o && o[1] === true) + 1;
+          return {
+            id: q.id, year: q.y ?? null, exam: q.p ?? null, chapter: q.c ?? null,
+            stem: textOf(q.t), options: opts.map((o) => textOf(o && o[0])), answer: answerIdx > 0 ? answerIdx : null,
+            solution: textOf(q.s), outOfSyllabus: !!q.oos, topicHint: q.k || null,
+            refs: (q.r || []).map((r) => ({ lineIds: r.l || [], sentence: r.t || null, match: r.m || null, kind: r.s || null, asked: r.a || null, numbers: r.n || [] })),
+          };
+        }),
+        refs: [],
+        lines: Object.fromEntries([...lineMap].map(([k, v]) => [k, { text: v.text, questions: v.questions, matches: [...v.matches], kinds: [...v.kinds] }])),
+        figures: Array.isArray(raw.FIGS) ? raw.FIGS.length : 0,
+        paragraphs: Array.isArray(raw.PAR) ? raw.PAR.length : 0,
+        sentences: Array.isArray(raw.SEN) ? raw.SEN.length : 0,
+      });
+    }
+    await finish();
+    return;
+  }
+
+  const rawByFile = new Map();
+  if (FROM_DIR) {
+    for (const f of (await import('node:fs/promises')).readdir(FROM_DIR)) if (f.endsWith('.json')) rawByFile.set(f, path.join(FROM_DIR, f));
+    console.error(`from-dir: ${rawByFile.size} raw chapter JSONs in ${FROM_DIR}`);
+  }
+  for (const url of (FROM_DIR ? [] : chapterUrls).slice(0, MAX_CHAPTERS)) {
     const page = await get(url);
     const parts = url.replace(/^https?:\/\/[^/]+\//, '').split('/'); // ncert-book class subject slug
     const [, cls, subject, slugName] = parts;
@@ -103,7 +154,7 @@ async function main() {
     let raw = null;
     try { raw = JSON.parse(j.text); } catch (e) { failures.push({ url, dataUrl, reason: 'not json' }); continue; }
     const file = path.join(OUT, 'content', `${cls}-${subject}-${slugName}.json`);
-    await writeFile(file, j.text);
+    if (RAW) { await mkdir(path.join(OUT, 'content'), { recursive: true }); await writeFile(file, j.text); }
     const DATA = Array.isArray(raw.DATA) ? raw.DATA : [];
     const refs = [];
     const lineMap = new Map();
@@ -144,6 +195,9 @@ async function main() {
     await sleep(GAP_MS);
   }
 
+  await finish();
+
+  async function finish() {
   const questions = chapters.flatMap((c) => c.questions.map((q) => ({ ...q, slug: c.slug, subject: c.subject, cls: c.class, source: 'getmarks-ncertbook', dataUrl: c.dataUrl })));
   const uniq = new Map();
   for (const q of questions) if (!uniq.has(q.id)) uniq.set(q.id, q);
@@ -157,11 +211,11 @@ async function main() {
       pageQuestions: c.pageQuestions, questions: c.questions.length, lines: Object.keys(c.lines).length, figures: c.figures, paragraphs: c.paragraphs, sentences: c.sentences,
     })),
     questions: [...uniq.values()],
-  }, null, 1));
+  }));
 
   const lineOut = {};
   for (const c of chapters) for (const [lineId, v] of Object.entries(c.lines)) (lineOut[lineId] ||= { chapter: c.slug, subject: c.subject, ...v });
-  await writeFile(path.join(OUT, 'sentence-map.json'), JSON.stringify({ generatedAt: new Date().toISOString(), note: 'NCERT line id → sentence text + the PYQs asked from it', lines: lineOut }, null, 1));
+  await writeFile(path.join(OUT, 'sentence-map.json'), JSON.stringify({ generatedAt: new Date().toISOString(), note: 'NCERT line id → sentence text + the PYQs asked from it', lines: lineOut }));
 
   // ---- EduPulse banks -----------------------------------------------------
   const bankSummary = [];
@@ -251,6 +305,7 @@ async function main() {
     banks: bankSummary.length, bankQuestions: bankSummary.reduce((a, b) => a + b.questions, 0),
     bySubject: questions.reduce((a, q) => { const k = `${q.cls}/${q.subject}`; a[k] = (a[k] || 0) + 1; return a; }, {}),
   }, null, 2));
+  }
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });

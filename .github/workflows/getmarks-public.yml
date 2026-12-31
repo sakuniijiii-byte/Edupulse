@@ -85,12 +85,11 @@ jobs:
           # guessed hubs, chapter/paper pages and API routes. Read-only, one pass
           # per docs/getmarks-public/probe-guesses-r*.txt into docs/getmarks-public/probe/<round>/.
           for f in docs/getmarks-public/probe-guesses-r*.txt; do
-            r="$(basename "$f" .txt | sed 's/probe-guesses-//')"
+            r="$(basename "$f" .txt | sed 's/probe-guesses-//')"  # --save-html is opt-in: the r2-r5 HTML dumps are already committed (12 kept)
             echo "=== round $r: $f"
             node scripts/getmarks-public-probe.mjs \
               --out "docs/getmarks-public/probe/$r" --guesses-file "$f" \
-              --max-locs 20000 --save-html "docs/getmarks-public/probe/$r/html" \
-              --save-json "docs/getmarks-public/probe/$r/json" || echo "round $r failed"
+              --max-locs 20000 --save-json "docs/getmarks-public/probe/$r/json" || echo "round $r failed"
           done
           echo '--- rounds ---'
           for d in docs/getmarks-public/probe/r*; do echo "== $d"; head -40 "$d/probe-guesses.md" 2>/dev/null; done

@@ -208,11 +208,56 @@ node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-question
 node scripts/generate-practice-bank-index.mjs --write
 ```
 
-Last run: 1200 pages → 1143 parsed → **59 banks / 1114 questions**
+The crawl is no longer breadth-first from seeds: `robots.txt` → `/exams/sitemap.xml` →
+`/exams/sitemaps/sitemap-questions-neet.xml` lists **6,997 NEET question URLs**, and the
+chapter listing pages carry **every** question id of a chapter in their flight payload
+(50 rendered links, 85 ids for electrostatics, 406 for JEE Main current electricity), so
+the workflow feeds `--urls-file <sitemap>` + `--seeds <NEET chapter listings>` +
+`--resume <crawl.json>` + `--concurrency 6` into
+[`scripts/getmarks-public-questions.mjs`](../getmarks-public-questions.mjs).
+
+Last run: 7,236 pages → **7,032 parsed, 0 errors** → **103 banks / 7,027 questions**
 (`data/<subject>-<chapter>-getmarks.json`, schema identical to the Pikachu banks:
-`q`, `o[]`, `a` 1-based, `s` solution, `exam`, `topic`, `url`). Raw crawl:
-`docs/getmarks-public/public-questions.json`. Only `www.getmarks.app` is fetched, one
-request at a time (250 ms gap); the authenticated API is never touched.
+`q`, `o[]`, `a` 1-based, `s` solution, `exam`, `topic`, `url`, plus `images[]` for the
+figure questions). Raw crawl: `docs/getmarks-public/public-questions.json` (slim, 8.8 MB).
+Only `www.getmarks.app` is fetched (250 ms gap, GET only); the authenticated API is never touched.
+
+### No-login route #2 — the ncert-book static dataset (NCERT line → PYQ)
+
+`www.getmarks.app/ncert-book/<class>/<subject>/<chapter>` is a pre-rendered static site.
+Its loader payload names `/ncert-book/content/<subject>/<slug>.<hash>.json` — an anonymous
+82 KB file with `DATA` (full question: stem, options **with correctness flags**, worked
+solution, paper, year) **and `r[]`, the sentence→line→question mapping** (`l:["11-01-p7-L05",…]`,
+`m:"EXACT"|"PARAPHRASE"|"TABLE_OR_FIGURE"|"COMBINED"`), plus `PAR`/`SEN`/`FIGS`/`SMP`.
+
+```bash
+node scripts/getmarks-ncert-content.mjs \
+  --sitemap docs/getmarks-public/probe/r4/sitemaps/www-getmarks-app-ncert-book-sitemap-xml.txt \
+  --out docs/getmarks-public/ncert-book --banks data --min 5 --max-chapters 90
+```
+
+70 chapters → **9,467 unique questions** (NEET 4,620 + JEE Main 4,847, 2002–2026),
+16,318 NCERT lines mapped, **77 `data/*-ncertbook.json` banks / 8,352 questions**
+(`sourceId:"getmarks-ncertbook"`, each question has `ref:"11-01-p7-L05 11-01-p7-L06"`
+and `topic` = the NCERT sentence it was asked from). Physics is **not** in ncert-book.
+Artifacts: `docs/getmarks-public/ncert-book/{questions,sentence-map,summary}.md|json`,
+`docs/getmarks-public/ncert-book/content/*.json`.
+
+### No-login route #3 — probing around the questions
+
+[`scripts/getmarks-public-probe.mjs`](../getmarks-public-probe.mjs) sweeps the public
+surface: the three sitemaps, paper pages, chapter listings, the UPSC section, the CDN,
+and ~150 guessed URLs (rounds 2–5 in `docs/getmarks-public/probe-guesses-r{2,3,4,5}.txt`,
+results in `docs/getmarks-public/probe/r*/probe-guesses.md`). It answers questions like
+"does `/exams/neet` exist?" (no), "is there a JEE question page?" (yes, same route),
+"are question figures public?" (yes, `cdn-question-pool.getmarks.app/…png`), "is there any
+other anonymous API?" (no — still just `/api/v1/content/examCategory` and
+`/api/v1/version/update`; everything else 401/404).
+
+```bash
+node scripts/getmarks-public-probe.mjs --out docs/getmarks-public/probe/r6 \
+  --guesses-file docs/getmarks-public/probe-guesses-r6.txt --save-html docs/getmarks-public/probe/r6/html
+```
 
 ### CI route — no browser, no token (GitHub Actions)
 

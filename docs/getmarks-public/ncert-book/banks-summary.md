@@ -1,4 +1,4 @@
-# ncert-book → EduPulse banks — 2026-12-31T16:08:19.384Z
+# ncert-book → EduPulse banks — 2026-12-31T16:10:30.896Z
 
 | file | subject | chapter | questions |
 |---|---|---|---|
@@ -63,7 +63,7 @@
 | `data/chemistry-haloalkanes-and-haloarenes-ncertbook.json` | chemistry | Haloalkanes and Haloarenes | 44 |
 | `data/chemistry-p-block-group-15-18-ncertbook.json` | chemistry | p-Block (Group 15-18) | 37 |
 | `data/biology-the-living-world-ncertbook.json` | biology | The Living World | 35 |
-| `data/chemistry-s-block-elements-ncertbook.json` | chemistry | s Block Elements | 26 |
+| `data/chemistry-s-block-elements-ncertbook.json` | chemistry | s-Block Elements | 26 |
 | `data/chemistry-carboxylic-acid-derivatives-ncertbook.json` | chemistry | Carboxylic Acid Derivatives | 24 |
 | `data/chemistry-practical-chemistry-ncertbook.json` | chemistry | Practical Chemistry | 21 |
 | `data/chemistry-p-block-group-13-14-ncertbook.json` | chemistry | p-Block (Group 13 & 14) | 17 |
