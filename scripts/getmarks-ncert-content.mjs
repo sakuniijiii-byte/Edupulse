@@ -88,12 +88,16 @@ async function main() {
     const parts = url.replace(/^https?:\/\/[^/]+\//, '').split('/'); // ncert-book class subject slug
     const [, cls, subject, slugName] = parts;
     if (!page.ok) { failures.push({ url, status: page.status }); continue; }
-    const m = page.text.match(/\\"dataUrl\\":\\"([^"\\]+)\\"/);
-    const body = (page.text.match(/\\"bodyUrl\\":\\"([^"\\]+)\\"/) || [])[1] || null;
-    const title = (page.text.match(/\\"title\\":\\"([^"\\]+)\\"/) || [])[1] || null;
-    const qCount = Number((page.text.match(/\\"questions\\":(\d+)/) || [])[1] || 0);
-    if (!m) { failures.push({ url, status: page.status, reason: 'no dataUrl in loader payload' }); continue; }
-    const dataUrl = m[1].replace(/\\\//g, '/');
+    // the flight payload is a flat array of strings: \"key\",\"value\",\"key\",\"value\"…
+    const pick = (k) => { const mm = page.text.match(new RegExp(k + '\\\\*",\\\\*"([^"\\\\]+)\\\\*"')); return mm ? mm[1] : null; };
+    const dataUrlRaw = pick('dataUrl');
+    const body = pick('bodyUrl');
+    const h1 = (page.text.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
+    const title = h1 ? textOf(h1) : (pick('title') || slugName);
+    const qm = page.text.match(/questions\\\\*",(\d+)/);
+    const qCount = qm ? Number(qm[1]) : 0;
+    if (!dataUrlRaw) { failures.push({ url, status: page.status, reason: 'no dataUrl in loader payload' }); continue; }
+    const dataUrl = dataUrlRaw.replace(/\\\//g, '/');
     const j = await get(ORIGIN + dataUrl);
     if (!j.ok) { failures.push({ url, dataUrl, status: j.status }); continue; }
     let raw = null;
