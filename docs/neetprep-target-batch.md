@@ -176,6 +176,11 @@ own Practice section as `data/physics-electric-charges-and-fields-neetprep-level
   Topics outside Vital's tree were not censused. These 13 lectures are embedded
   in EduPulse's standalone **Score Booster** page (`score-booster.html`, sidebar
   linked) in the original #1–#13 sequence with an inline player + playlist.
+  The page now lists **all 85 chapters** (Physics 29 · Chemistry 24 · Botany 17 ·
+  Zoology 15; re-censused per subject via root `subject(id:)` 2026-12-31) in
+  course sequence as subject tabs + chapter accordions with search; Salt
+  Analysis remains the only chapter with structured videos (13), all other
+  chapters show an empty state with a YouTube-search fallback.
 
 ## Not probed
 
