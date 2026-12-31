@@ -1,0 +1,65 @@
+Impersonation: curl_cffi/chrome
+Auth: none (unauthenticated probes only)
+
+== REST candidates ==
+next-tests                       GET  202 text/html; charset=UTF-8                 https://allen.in/api/tests
+next-test-series                 GET  202 text/html; charset=UTF-8                 https://allen.in/api/test-series
+next-online-test-series          GET  202 text/html; charset=UTF-8                 https://allen.in/api/online-test-series
+next-v1-tests                    GET  202 text/html; charset=UTF-8                 https://allen.in/api/v1/tests
+next-student-tests               GET  202 text/html; charset=UTF-8                 https://allen.in/api/student-tests
+next-tests-list                  GET  202 text/html; charset=UTF-8                 https://allen.in/api/tests/list
+next-health-control              GET  202 text/html; charset=UTF-8                 https://allen.in/api/health
+known-list-tests                 GET  401                                          https://api.allen-live.in/api/v1/tests/student-tests:byCompletionStatus
+                                      body: {"message":"Empty auth header found"}
+tests-root                       GET  405 application/json                         https://api.allen-live.in/api/v1/tests
+                                      body: {"message":"Method Not Allowed"}
+student-tests                    GET  401 application/json                         https://api.allen-live.in/api/v1/tests/student-tests
+                                      body: {"status":401,"reason":"user not logged In","data":null}
+tests-list                       GET  401 application/json                         https://api.allen-live.in/api/v1/tests/list
+                                      body: {"status":401,"reason":"user not logged In","data":null}
+test-series                      GET  404 application/json                         https://api.allen-live.in/api/v1/test-series
+                                      body: {"message":"Not Found"}
+online-test-series               GET  404 application/json                         https://api.allen-live.in/api/v1/online-test-series
+                                      body: {"message":"Not Found"}
+mock-tests                       GET  404 application/json                         https://api.allen-live.in/api/v1/mock-tests
+                                      body: {"message":"Not Found"}
+user-tests                       GET  404 application/json                         https://api.allen-live.in/api/v1/user/tests
+                                      body: {"message":"Not Found"}
+student-path-tests               GET  404 application/json                         https://api.allen-live.in/api/v1/student/tests
+                                      body: {"message":"Not Found"}
+tests-achiever                   GET  401 application/json                         https://api.allen-live.in/api/v1/tests/achiever
+                                      body: {"status":401,"reason":"user not logged In","data":null}
+known-result-insights-guess-id   GET  401                                          https://api.allen-live.in/api/v1/tests/1/result-insights?attempt=0
+                                      body: {"message":"Empty auth header found"}
+known-syllabus-post              POST 401                                          https://api.allen-live.in/api/v1/tests/probe123/syllabus?test_id=probe123
+                                      body: {"message":"Empty auth header found"}
+alt-host-tests                   GET    0                                          https://api.allen.in/api/v1/tests
+                                      body: Failed to perform, curl: (6) Could not resolve host: api.allen.in (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html
+alt-host-known-list              GET    0                                          https://api.allen.in/api/v1/tests/student-tests:byCompletionStatus
+                                      body: Failed to perform, curl: (6) Could not resolve host: api.allen.in (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html
+
+== Catalog pages via POST /api/v1/pages/getPage ==
+/online-test-series                                     HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"80036","page_id":"7XLfP8FeCkCyvN7EE1ruE","page_version":8,"page_meta":{"type":"LIST",
+/test-series/neet/class-12                              HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"85242","page_id":"06GltDKaWoQUPGlXnef0q","page_version":23,"page_meta":{"type":"LIST"
+/test-series/neet/droppers                              HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"98511","page_id":"gGJrd-sdlN_zPENoEVOqs","page_version":15,"page_meta":{"type":"LIST"
+/neet/achiever-online-test-series-for-droppers          HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"98537","page_id":"kPY9wWBqlIHacfvCLhTfi","page_version":12,"page_meta":{"type":"LIST"
+/neet/achiever-cbt-test-series-for-droppers             HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"91198","page_id":"AGJOawEG2CuXalSPrNsV3","page_version":10,"page_meta":{"type":"LIST"
+/neet/major-online-test-series-for-droppers             HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"98547","page_id":"W7AoAEZtnHGnIQYEYfJZy","page_version":4,"page_meta":{"type":"LIST",
+/neet/major-test-series-for-droppers                    HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"98545","page_id":"CSQKrbIW-qUqBay_nEvGo","page_version":4,"page_meta":{"type":"LIST",
+/test-series/neet/class-11                              HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"91588","page_id":"yaa27V9rldveOp417hYUe","page_version":19,"page_meta":{"type":"LIST"
+/test-series/neet/class-12-plus                         HTTP 404 
+                                                        body: {"status":404,"reason":"The requested entity does not exist","data":"page not found"}
+/neet/online-test-series                                HTTP 200 (see envelope check in raw run)
+                                                        body: {"status":200,"reason":"OK","data":{"page_info":{"id":"84194","page_id":"sx1QD5hB3yVDHO6kj-IX_","page_version":40,"page_meta":{"type":"LIST"
+/test-series                                            HTTP 404 
+                                                        body: {"status":404,"reason":"The requested entity does not exist","data":"page not found"}
+
+Done.
