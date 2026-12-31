@@ -156,6 +156,46 @@ def main() -> int:
         for ref in refs[:40]:
             print(f"   {ref}")
 
+    print("\n== RSC flight payload snippets (course data embedded in HTML) ==")
+    for needle in ("courseBrochure", "624X512", "Final Test Series", "ADW_CMS"):
+        idx = html.find(needle)
+        if idx >= 0:
+            start = max(0, idx - 350)
+            print(f"-- around {needle!r} @{idx}:")
+            print(short(html[start : idx + 450], 900))
+    print(f"self.__next_f.push chunks: {html.count('self.__next_f.push')}")
+
+    print("\n== Broader bundle keyword hits ==")
+    for src in script_srcs[:MAX_JS_FILES]:
+        _s, _c, js = fetch(src, impersonate, accept="*/*")
+        if not js:
+            continue
+        hits = set()
+        for keyword in (
+            "NEXT_PUBLIC",
+            "leptonmaps",
+            "ipdata",
+            "imagekit",
+            "graphql",
+            "ADW_CMS",
+            "/api/",
+            "courseDetail",
+            "courseListing",
+        ):
+            pos = 0
+            while True:
+                pos = js.find(keyword, pos)
+                if pos < 0:
+                    break
+                hits.add(short(js[max(0, pos - 60) : pos + 140], 220))
+                pos += len(keyword)
+                if len(hits) > 12:
+                    break
+        if hits:
+            print(f"-- {src.rsplit('/', 1)[-1]}")
+            for hit in sorted(hits)[:12]:
+                print(f"   {hit}")
+
     print("\n== Candidate endpoint probes (GET, no auth) ==")
     candidates = [
         f"{SITE}/api/health",
