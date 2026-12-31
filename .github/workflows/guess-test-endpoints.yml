@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A probe-results
+          git add -f probe-results/test-endpoints-summary.txt
           if git diff --cached --quiet; then
             echo "No probe summary changes to commit."
           else
