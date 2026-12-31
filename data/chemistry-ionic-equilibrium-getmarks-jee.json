@@ -1,0 +1,2131 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Ionic Equilibrium",
+ "subject": "chemistry",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8074181239f6567c4f39e",
+   "no": 1,
+   "q": "Given is a concentrated solution of a weak electrolyte $A_xB_y$ of concentration 'c' and dissociation constant 'K'. The degree of dissociation is given by :",
+   "o": [
+    "$\\left[K \\times c^{x+y-1} x^x y^y\\right]^{x+y}$",
+    "$\\left(\\dfrac{K}{c^{x+y-1} x^x y^y}\\right)^{\\frac{1}{x+y}}$",
+    "$\\left(\\dfrac{c^{x+y-1} x^x y^y}{K}\\right)^{x+y}$",
+    "$\\left(\\dfrac{c^{x+y-1} x^x y^y}{K}\\right)^{\\frac{1}{x+y}}$"
+   ],
+   "a": 2,
+   "s": "The dissociation reaction of the weak electrolyte $A_xB_y$ is: $A_xB_y \\rightleftharpoons xA^{y+} + yB^{x-}$ Initial concentrations: $c \\quad 0 \\quad 0$ Equilibrium concentrations: $c(1-\\alpha) \\quad cx\\alpha \\quad cy\\alpha$ The dissociation constant $K$ is given by: $K = \\dfrac{[A^{y+}]^x [B^{x-}]^y}{[A_xB_y]}$ $K = \\dfrac{(cx\\alpha)^x (cy\\alpha)^y}{c(1-\\alpha)}$ $K = \\dfrac{c^{x+y} x^x y^y \\alpha^{x+y}}{c(1-\\alpha)}$ $K = \\dfrac{c^{x+y-1} x^x y^y \\alpha^{x+y}}{1-\\alpha}$ For a weak electrolyte, the degree of dissociation $\\alpha$ is very small, so $1-\\alpha \\approx 1$ . $K = c^{x+y-1} x^x y^y \\alpha^{x+y}$ Solving for $\\alpha$ : $\\alpha^{x+y} = \\dfrac{K}{c^{x+y-1} x^x y^y}$ $\\alpha = \\left(\\dfrac{K}{c^{x+y-1} x^x y^y}\\right)^{\\dfrac{1}{x+y}}$ Answer: $\\left(\\dfrac{K}{c^{x+y-1} x^x y^y}\\right)^{\\frac{1}{x+y}}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/given-is-a-concentrated-solution-of-a-weak-69d8074181239f6567c4f39e"
+  },
+  {
+   "id": "gm-69d8073481239f6567c4f307",
+   "no": 2,
+   "q": "$M_3 A_2$ is a sparingly soluble salt of molar mass $y$ g mol $^{-1}$ and solubility $x$ g L $^{-1}$ . The ratio of the molar concentration of the anion ( $A^{3-}$ ) to the solubility product of the salt is",
+   "o": [
+    "$\\dfrac{1}{54} \\cdot \\dfrac{y^4}{x^4}$",
+    "$\\dfrac{y^5}{108 x^4}$",
+    "$108 \\cdot \\dfrac{x^5}{y^5}$",
+    "$\\dfrac{1}{108} \\cdot \\dfrac{y^4}{x^4}$"
+   ],
+   "a": 1,
+   "s": "The molar solubility $S$ of the salt is given by $S = \\dfrac{x}{y}$ mol L $^{-1}$ . The dissociation of the sparingly soluble salt $M_3A_2$ is: $M_3A_2 \\rightleftharpoons 3M^{2+} + 2A^{3-}$ The molar concentration of the anion $A^{3-}$ is: $[A^{3-}] = 2S$ The solubility product $K_{sp}$ of the salt is: $K_{sp} = [M^{2+}]^3 [A^{3-}]^2 = (3S)^3 (2S)^2 = 27S^3 \\times 4S^2 = 108S^5$ The ratio of the molar concentration of the anion to the solubility product is: $\\dfrac{[A^{3-}]}{K_{sp}} = \\dfrac{2S}{108S^5} = \\dfrac{1}{54S^4}$ Substituting $S = \\dfrac{x}{y}$ into the expression, we get: $\\text{Ratio} = \\dfrac{1}{54 \\left(\\dfrac{x}{y}\\right)^4} = \\dfrac{1}{54} \\cdot \\dfrac{y^4}{x^4}$ Answer: $\\dfrac{1}{54} \\cdot \\dfrac{y^4}{x^4}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/is-a-sparingly-soluble-salt-of-molar-mass-69d8073481239f6567c4f307"
+  },
+  {
+   "id": "gm-69d8073481239f6567c4f308",
+   "no": 3,
+   "q": "Arrange the following resultant mixtures in increasing order of their pH values A. $10$ mL $0.2$ M Ca(OH) $_2$ + $25$ mL $0.1$ M HCl B. $10$ mL $0.01$ M H $_2$ SO $_4$ + $10$ mL $0.01$ M Ca(OH) $_2$ C. $10$ mL $0.1$ M H $_2$ SO $_4$ + $10$ mL $0.1$ M KOH Choose the correct answer from the options given below:",
+   "o": [
+    "$B < C < A$",
+    "$C < A < B$",
+    "$C < B < A$",
+    "$A < C < B$"
+   ],
+   "a": 3,
+   "s": "For mixture A: Millimoles of OH $^{-}$ = $10 \\times 0.2 \\times 2 = 4$ Millimoles of H $^{+}$ = $25 \\times 0.1 \\times 1 = 2.5$ Remaining OH $^{-}$ = $4 - 2.5 = 1.5$ mmol The solution is basic, so pH $> 7$ . For mixture B: Millimoles of H $^{+}$ = $10 \\times 0.01 \\times 2 = 0.2$ Millimoles of OH $^{-}$ = $10 \\times 0.01 \\times 2 = 0.2$ The solution is completely neutralized, so pH $= 7$ . For mixture C: Millimoles of H $^{+}$ = $10 \\times 0.1 \\times 2 = 2$ Millimoles of OH $^{-}$ = $10 \\times 0.1 \\times 1 = 1$ Remaining H $^{+}$ = $2 - 1 = 1$ mmol The solution is acidic, so pH $< 7$ . Therefore, the increasing order of pH values is C $<$ B $<$ A. Answer: $C < B < A$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-resultant-mixtures-in-increasing-order-69d8073481239f6567c4f308"
+  },
+  {
+   "id": "gm-69d8074881239f6567c4f3e8",
+   "no": 4,
+   "q": "$20$ mL of a solution of acetic acid required $28.4$ mL of $0.1$ M NaOH for its neutralization. A solution (X) was prepared by mixing $20$ mL of the above acetic acid and $14.2$ mL of $0.1$ M NaOH solution. What is the pH of the solution (X)? ( $pK_a$ value of acetic acid is $4.75$ ).",
+   "o": [
+    "$7.0$",
+    "$4.75$",
+    "$3.5$",
+    "$4.82$"
+   ],
+   "a": 2,
+   "s": "For complete neutralization of $20$ mL of acetic acid, the millimoles of NaOH required is: $28.4 \\times 0.1 = 2.84$ mmol Thus, $20$ mL of the acetic acid solution contains $2.84$ mmol of $CH_3COOH$ . For the preparation of solution (X), the millimoles of NaOH added is: $14.2 \\times 0.1 = 1.42$ mmol The reaction between acetic acid and sodium hydroxide is: $CH_3COOH + NaOH \\rightarrow CH_3COONa + H_2O$ Millimoles of $CH_3COOH$ remaining after the reaction = $2.84 - 1.42 = 1.42$ mmol Millimoles of $CH_3COONa$ formed = $1.42$ mmol Since the solution contains a weak acid and its conjugate base, it forms an acidic buffer. Using the Henderson-Hasselbalch equation: $pH = pK_a + \\log \\left( \\dfrac{[\\text{Salt}]}{[\\text{Acid}]} \\right)$ Substituting the values: $pH = 4.75 + \\log \\left( \\dfrac{1.42}{1.42} \\right)$ $pH = 4.75 + \\log(1)$ $pH = 4.75$ Answer: $4.75$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/ml-of-a-solution-of-acetic-acid-required-69d8074881239f6567c4f3e8"
+  },
+  {
+   "id": "gm-69d8075b81239f6567c4f4ca",
+   "no": 5,
+   "q": "The solubility product constants of $Ag_2CrO_4$ and $AgBr$ are $32x$ and $4y$ respectively at $298$ K. The value of $\\left(\\dfrac{\\text{molarity of } Ag_2CrO_4}{\\text{molarity of } AgBr}\\right)$ can be expressed as :",
+   "o": [
+    "$\\dfrac{2\\sqrt[3]{x}}{y}$",
+    "$2\\sqrt{\\dfrac{x}{y}}$",
+    "$\\sqrt{\\dfrac{x}{y}}$",
+    "$\\dfrac{\\sqrt[3]{x}}{\\sqrt{y}}$"
+   ],
+   "a": 4,
+   "s": "Let the solubility of $Ag_2CrO_4$ be $S_1$ . For $Ag_2CrO_4 \\rightleftharpoons 2Ag^+ + CrO_4^{2-}$ $K_{sp} = (2S_1)^2(S_1) = 4S_1^3$ $4S_1^3 = 32x \\Rightarrow S_1^3 = 8x \\Rightarrow S_1 = 2\\sqrt[3]{x}$ Let the solubility of $AgBr$ be $S_2$ . For $AgBr \\rightleftharpoons Ag^+ + Br^-$ $K_{sp} = S_2^2$ $S_2^2 = 4y \\Rightarrow S_2 = 2\\sqrt{y}$ The ratio of their molarities is: $\\dfrac{S_1}{S_2} = \\dfrac{2\\sqrt[3]{x}}{2\\sqrt{y}} = \\dfrac{\\sqrt[3]{x}}{\\sqrt{y}}$ Answer: $\\dfrac{\\sqrt[3]{x}}{\\sqrt{y}}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-product-constants-of-and-are-and-69d8075b81239f6567c4f4ca"
+  },
+  {
+   "id": "gm-69d8072e81239f6567c4f2b9",
+   "no": 6,
+   "q": "The first and second ionization constants of a weak dibasic acid $H_2 A$ are $8.1 \\times 10^{-8}$ and $1.0 \\times 10^{-13}$ respectively. $0.1$ mol of $H_2 A$ was dissolved in $1$ L of $0.1$ M HCl solution. The concentration of $HA^-$ in the resultant solution is:",
+   "o": [
+    "$0.1$ M",
+    "$9.53 \\times 10^{-6}$ M",
+    "$8.1 \\times 10^{-8}$ M",
+    "$1.0 \\times 10^{-13}$ M"
+   ],
+   "a": 3,
+   "s": "Given: Weak dibasic acid $H_2A$ with $K_{a1} = 8.1 \\times 10^{-8}$ and $K_{a2} = 1.0 \\times 10^{-13}$ Initial concentration: $[H_2A]_0 = 0.1\\text{ M}$ The solution also contains $0.1\\text{ M HCl}$ , which dissociates completely to give $[H^+]_0 = 0.1\\text{ M}$ . The main source of $HA^-$ is the first dissociation: $H_2A \\rightleftharpoons H^+ + HA^-$ Let $x$ be the amount of $H_2A$ that dissociates. Then at equilibrium: $[H_2A] = 0.1 - x$ $[H^+] = 0.1 + x$ $[HA^-] = x$ Applying the equilibrium expression: $K_{a1} = \\dfrac{[H^+][HA^-]}{[H_2A]}$ $8.1 \\times 10^{-8} = \\dfrac{(0.1 + x)(x)}{0.1 - x}$ Since $K_{a1}$ is very small and the common $H^+$ ion from HCl suppresses dissociation, $x \\ll 0.1$ . Hence: $0.1 - x \\approx 0.1$ and $0.1 + x \\approx 0.1$ $8.1 \\times 10^{-8} \\approx \\dfrac{(0.1)(x)}{0.1} = x$ Therefore: $[HA^-] = x = 8.1 \\times 10^{-8}\\text{ M}$ The second dissociation ( $K_{a2} = 1.0 \\times 10^{-13}$ ) is negligible compared to the first, so the $HA^-$ consumed in that step is insignificant. Hence, the correct option is $(3)\\ 8.1 \\times 10^{-8}\\text{ M}$ .",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-first-and-second-ionization-constants-of-a-69d8072e81239f6567c4f2b9"
+  },
+  {
+   "id": "gm-69d8072e81239f6567c4f2bd",
+   "no": 7,
+   "q": "At $25°C$ , $20.0$ mL of $0.2$ M weak monoprotic acid HX is titrated against $0.2$ M NaOH. The pH of the solution (a) at the start of the titration (when NaOH has not been added) and (b) when $10$ mL of NaOH is added respectively, are: Given: $K_a = 5 \\times 10^{-4}$ , $pK_a = 3.3$ , $\\alpha << 1$ (a) (b)",
+   "o": [
+    "$0.7 \\quad 2.0$",
+    "$2.0 \\quad 3.3$",
+    "$1.1 \\quad 2.2$",
+    "$3.0 \\quad 2.2$"
+   ],
+   "a": 2,
+   "s": "For part (a), at the start of the titration, the solution contains only the weak acid HX. The concentration of HX is $C = 0.2$ M. Using the formula for the hydrogen ion concentration of a weak acid with $\\alpha \\ll 1$ : $[H^+] = \\sqrt{K_a \\times C} = \\sqrt{5 \\times 10^{-4} \\times 0.2} = \\sqrt{10^{-4}} = 10^{-2}$ M $pH = -\\log(10^{-2}) = 2.0$ For part (b), when $10$ mL of $0.2$ M NaOH is added to $20$ mL of $0.2$ M HX: Initial millimoles of HX $= 20 \\times 0.2 = 4$ mmol Millimoles of NaOH added $= 10 \\times 0.2 = 2$ mmol The added NaOH neutralizes half of the HX to form NaX, creating an acidic buffer. Millimoles of HX remaining $= 4 - 2 = 2$ mmol Millimoles of NaX formed $= 2$ mmol Using the Henderson-Hasselbalch equation: $pH = pK_a + \\log \\left( \\dfrac{[\\text{Salt}]}{[\\text{Acid}]} \\right)$ Since the millimoles of salt and acid are equal, $\\log(1) = 0$ . $pH = pK_a = 3.3$ Answer: $2.0 \\quad 3.3$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/at-ml-of-m-weak-monoprotic-acid-69d8072e81239f6567c4f2bd"
+  },
+  {
+   "id": "gm-6983c1ae8bfdbb24356397c5",
+   "no": 8,
+   "q": "Consider a weak base ' B ' of $\\mathrm{pK}_{\\mathrm{b}}=5.699$ . ' $x$ ' mL of 0.02 M HCl and ' y ' mL of 0.02 M weak base ' B ' are mixed to make 100 mL of a buffer of pH 9 at $25^{\\circ} \\mathrm{C}$ . The values of ' $x$ ' and ' $y$ ' respectively are: [Given: $\\log 2=0.3010, \\log 3=0.4771, \\log 5=0.699$ ]",
+   "o": [
+    "\\(\\begin{array}{|c|c|}\\hline x & y \\\\\\hline85.7 & 14.3 \\\\\\hline\\end{array}\\)",
+    "\\(\\begin{array}{|c|c|}\\hline x & y \\\\\\hline14.3 & 85.7 \\\\\\hline\\end{array}\\)",
+    "\\(\\begin{array}{|c|c|}\\hline x & y \\\\\\hline11.1 & 88.9 \\\\\\hline\\end{array}\\)",
+    "\\(\\begin{array}{|c|c|}\\hline x & y \\\\\\hline42.7 & 57.3 \\\\\\hline\\end{array}\\)"
+   ],
+   "a": 2,
+   "s": "$pOH = pK_b + \\log \\left[ \\dfrac{Salt}{Base} \\right]$ $5 = 5.699 + \\log \\left[ \\dfrac{Salt}{Base} \\right]$ $\\dfrac{x}{y - x} = \\dfrac{1}{5}$ $6x = y$ $7x = 100$ $x = \\dfrac{100}{7} \\text{ ml}$ $y = \\dfrac{600}{7} \\text{ ml}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-weak-base-b-of-6983c1ae8bfdbb24356397c5"
+  },
+  {
+   "id": "gm-6983c18f8bfdbb2435639644",
+   "no": 9,
+   "q": "Which of the following mixture gives a buffer solution with $\\mathrm{pH}=9.25$ ? Given : $\\mathrm{pK}_{\\mathrm{b}}\\left(\\mathrm{NH}_{4} \\mathrm{OH}\\right)=4.75$",
+   "o": [
+    "$0.2 \\mathrm{M} \\mathrm{NH}_{4} \\mathrm{OH}(0.5 \\mathrm{~L})+0.1 \\mathrm{M} \\mathrm{HCl}(0.5 \\mathrm{~L})$",
+    "$0.2 \\mathrm{M} \\mathrm{NH}_{4} \\mathrm{OH}(0.4 \\mathrm{~L})+0.1 \\mathrm{M} \\mathrm{HCl}(1 \\mathrm{~L})$",
+    "$\\text { 0.4 } \\mathrm{M} \\mathrm{NH}_{4} \\mathrm{OH}(1 \\mathrm{~L})+0.1 \\mathrm{M} \\mathrm{HCl}(1 \\mathrm{~L})$",
+    "$0.5 \\mathrm{M} \\mathrm{NH}_{4} \\mathrm{OH}(0.2 \\mathrm{~L})+0.2 \\mathrm{M} \\mathrm{HCl}(0.5 \\mathrm{~L})$"
+   ],
+   "a": 1,
+   "s": "$pOH = pK_b + \\log \\dfrac{Salt}{Base}$ $4.75 = 4.75 + \\log \\dfrac{Salt}{Base}$ Milimoles of [Salt] = milimoles of [Base] $NH_4OH + HCl \\rightarrow NH_4Cl + H_2O$ $0.2M, 0.5L \\quad 0.1M, 0.5L$ $100 \\text{ mmole} \\quad 50 \\text{ mmole}$ $50 \\text{ mmole} \\quad - \\quad 50 \\text{ mmole}$ Milimoles of $NH_4OH$ = milimoles of $NH_4Cl$",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-mixture-gives-a-buffer-6983c18f8bfdbb2435639644"
+  },
+  {
+   "id": "gm-68542cba7c09d044e4c1a380",
+   "no": 10,
+   "q": "An aqueous solution of HCl with pH 1.0 is diluted by adding equal volume of water (ignoring dissociation of water). The pH of HCl solution would (Given $\\log 2=0.30)$",
+   "o": [
+    "reduce to $0.5$",
+    "increase to $1.3$",
+    "remain same",
+    "increase to $2$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{HCl}_{(\\mathrm{aq})} \\mathrm{pH}=1 ;\\left[\\mathrm{H}^{+}\\right]=10^{-1}$ If equal volume of water is added concentration will become half $\\begin{aligned}& {\\left[\\mathrm{H}^{+}\\right]_{\\mathrm{sol}}=\\frac{10^{-1}}{2}} \\\\& \\mathrm{pH}=1.3\\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-aqueous-solution-of-hcl-with-ph-1-0-68542cba7c09d044e4c1a380"
+  },
+  {
+   "id": "gm-68542cbb7c09d044e4c1a382",
+   "no": 11,
+   "q": "10 mL of 2 M NaOH solution is added to 20 mL of 1 M HCl solution kept in a beaker. Now, 10 mL of this mixture is poured into a volumetric flask of 100 mL containing 2 moles of HCl and made the volume upto the mark with distilled water. The solution in this flask is :",
+   "o": [
+    "0.2 M NaCl solution",
+    "20 M HCl solution",
+    "10 M HCl solution",
+    "Neutral solution"
+   ],
+   "a": 2,
+   "s": "When $10 \\mathrm{ml}, 2 \\mathrm{M} \\mathrm{NaOH}$ solution is added to 20 ml of 1 M HCl solution : $\\mathrm{NaOH}+\\mathrm{HCl} \\rightarrow \\mathrm{NaCl}+\\mathrm{H}_2 \\mathrm{O}$ Initial : MV $=2 \\times 0.1 \\quad \\mathrm{MV}=1 \\times 0.2$ $=0.2 \\text { mole } \\quad=0.2 \\mathrm{~mole}$ Final $0 \\quad 0$ $\\therefore$ Resulting solution becomes neutral. Now when 10 mol of above solution is poured into a flask containing 2 mole HCl and made solution 100 ml will distilled water. Molarity of $\\mathrm{HCl}=\\frac{2}{100} \\times 1000=20$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/10-ml-of-2-m-naoh-solution-is-68542cbb7c09d044e4c1a382"
+  },
+  {
+   "id": "gm-68542cbb7c09d044e4c1a385",
+   "no": 12,
+   "q": "If equal volumes of \\(\\mathrm{AB}_2\\) and XY (both are salts) aqueous solutions are mixed, which of the following combination will give a precipitate of \\(\\mathrm{AY}_2\\) at 300 K ? (Given \\(\\mathrm{K}_{\\mathrm{sp}}\\) (at 300 K) for \\(\\mathrm{AY}_2=5.2 \\times 10^{-7}\\) )",
+   "o": [
+    "\\(3.6 \\times 10^{-3} \\mathrm{M}~ \\mathrm{AB}_2, 5.0 \\times 10^{-4} \\mathrm{M}~ \\mathrm{XY}\\)",
+    "\\(2.0 \\times 10^{-4} \\mathrm{M}~ \\mathrm{AB}_2, 0.8 \\times 10^{-3} \\mathrm{M}~ \\mathrm{XY}\\)",
+    "\\(2.0 \\times 10^{-2} \\mathrm{M}~ \\mathrm{AB}_2, 2.0 \\times 10^{-2} \\mathrm{M}~ \\mathrm{XY}\\)",
+    "\\(1.5 \\times 10^{-4} \\mathrm{M}~ \\mathrm{AB}_2, 1.5 \\times 10^{-3} \\mathrm{M}~ \\mathrm{XY}\\)"
+   ],
+   "a": 3,
+   "s": "When equal volumes are mixed molarity reduce to half. For precipitation \\(\\mathrm{Q}_{\\mathrm{SP}}=\\left[\\mathrm{A}^{+2}\\right]\\left[\\mathrm{Y}^{-}\\right]^2 \\gt \\mathrm{K}_{\\mathrm{SP}}\\) (1) \\(\\mathrm{Q}_{\\mathrm{SP}}=\\left(1.8 \\times 10^{-3}\\right)\\left(\\frac{5}{2} \\times 10^{-4}\\right)^2 \\lt \\mathrm{K}_{\\mathrm{sP}}\\) (2) \\(\\mathrm{Q}_{\\mathrm{SP}}=\\left(10^{-4}\\right)\\left(0.4 \\times 10^{-3}\\right)^2 \\lt \\mathrm{K}_{\\mathrm{sp}}\\) (3) \\(\\mathrm{Q}_{\\mathrm{SP}}=\\left(10^{-2}\\right)\\left(10^{-2}\\right)^2 \\gt \\mathrm{K}_{\\mathrm{sP}}\\) (4) \\(\\mathrm{Q}_{\\mathrm{SP}}=\\left(\\frac{1.5}{2} \\times 10^{-4}\\right)\\left(\\frac{1.5}{2} \\times 10^{-3}\\right)^2 \\lt \\mathrm{K}_{\\mathrm{sP}}\\)",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/if-equal-volumes-of-ab-2-and-xy-68542cbb7c09d044e4c1a385"
+  },
+  {
+   "id": "gm-67a2eeaec8b73881fdaea1f8",
+   "no": 13,
+   "q": "$\\mathrm{K}_{\\text {sp }}$ for $\\mathrm{Cr}(\\mathrm{OH})_3$ is $1.6 \\times 10^{-30}$ . What is the molar solubility of this salt in water?",
+   "o": [
+    "$\\frac{1.8 \\times 10^{-30}}{27}$",
+    "$\\sqrt[5]{1.8 \\times 10^{-30}}$",
+    "$\\sqrt[4]{\\frac{1.6 \\times 10^{-30}}{27}}$",
+    "$\\sqrt[2]{1.6 \\times 10^{-30}}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{Cr}(\\mathrm{OH})_3 \\rightleftharpoons \\underset{ \\mathrm{s}}{\\mathrm{Cr}^{3+}}(\\mathrm{aq})+\\underset{3 \\mathrm{~s}}{3 \\mathrm{OH}^{-}(\\mathrm{aq})} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=\\mathrm{s}(3 \\mathrm{~s})^3 \\\\ & 1.6 \\times 10^{-30}=27 \\mathrm{~s}^4 \\\\ & \\sqrt[4]{\\frac{1.6 \\times 10^{-30}}{27}}=\\mathrm{s}\\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/for-is-what-is-the-molar-solubility-67a2eeaec8b73881fdaea1f8"
+  },
+  {
+   "id": "gm-67a2eec8c8b73881fdaea2d7",
+   "no": 14,
+   "q": "Arrange the following in increasing order of solubility product : $\\mathrm{Ca}(\\mathrm{OH})_2, \\mathrm{AgBr}, \\mathrm{PbS}, \\mathrm{HgS}$",
+   "o": [
+    "$\\mathrm{HgS} \\lt \\mathrm{AgBr} \\lt \\mathrm{PbS} \\lt \\mathrm{Ca}(\\mathrm{OH})_2$",
+    "$\\mathrm{Ca}(\\mathrm{OH})_2 \\lt \\mathrm{AgBr} \\lt \\mathrm{HgS} \\lt \\mathrm{PbS}$",
+    "$\\mathrm{PbS} \\lt \\mathrm{HgS} \\lt \\mathrm{Ca}(\\mathrm{OH})_2 \\lt \\mathrm{AgBr}$",
+    "$\\mathrm{HgS} \\lt \\mathrm{PbS} \\lt \\mathrm{AgBr} \\lt \\mathrm{Ca}(\\mathrm{OH})_2$"
+   ],
+   "a": 4,
+   "s": "Based on the Ksp values and salt analysis cation identification, we can say that order of Ksp value is: $\\mathrm{HgS} < \\mathrm{PbS} < \\mathrm{AgBr} < \\mathrm{Ca}(\\mathrm{OH})_2$ K sp values $\\begin{aligned} & \\mathrm{HgS} \\rightarrow 4 \\times 10^{-53} \\\\ & \\mathrm{PbS} \\rightarrow 8 \\times 10^{-28} \\\\ & \\mathrm{AgBr} \\rightarrow 5 \\times 10^{-13} \\\\ & \\mathrm{Ca}(\\mathrm{OH})_2 \\rightarrow 5.5 \\times 10^{-6} \\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-in-increasing-order-of-solubility-67a2eec8c8b73881fdaea2d7"
+  },
+  {
+   "id": "gm-67a2ee9cc8b73881fdaea163",
+   "no": 15,
+   "q": "Which of the following happens when $\\mathrm{NH}_4 \\mathrm{OH}$ is added gradually to the solution containing 1 M $\\mathrm{A}^{2+}$ and $1 \\mathrm{MB}^{3+}$ ions? Given : $\\mathrm{K}_{\\mathrm{sp}}\\left[\\mathrm{A}(\\mathrm{OH})_2\\right]=9 \\times 10^{-10}$ and $\\mathrm{K}_{\\mathrm{sp}}\\left[\\mathrm{B}(\\mathrm{OH})_3\\right]=27 \\times 10^{-18}$ at 298 K .",
+   "o": [
+    "Both $\\mathrm{A}(\\mathrm{OH})_2$ and $\\mathrm{B}(\\mathrm{OH})_3$ do not show precipitation with $\\mathrm{NH}_4 \\mathrm{OH}$",
+    "$\\mathrm{A}(\\mathrm{OH})_2$ will precipitate before $\\mathrm{B}(\\mathrm{OH})_3$",
+    "$\\mathrm{B}(\\mathrm{OH})_3$ will precipitate before $\\mathrm{A}(\\mathrm{OH})_2$",
+    "$\\mathrm{A}(\\mathrm{OH})_2$ and $\\mathrm{B}(\\mathrm{OH})_3$ will precipitate together"
+   ],
+   "a": 3,
+   "s": "Condition for precipitation $\\mathrm{Q}_{\\text {ip }}>\\mathrm{K}_{\\text {sp }}$ For $\\left[\\mathrm{A}(\\mathrm{OH})_2\\right]$ $\\begin{aligned} & {\\left[\\mathrm{A}^{2+}\\right][\\mathrm{OH}]^2>9 \\times 10^{-10}} \\\\ & {\\left[\\mathrm{~A}^{+2}\\right]=1 \\mathrm{M}} \\\\ & \\Rightarrow\\left[\\mathrm{OH}^{-}\\right]>3 \\times 10^{-5} \\mathrm{M} \\end{aligned}$ For $\\left[\\mathrm{B}(\\mathrm{OH})_3\\right]$ $\\begin{aligned} & {\\left[\\mathrm{B}^{3+}\\right]\\left[\\mathrm{OH}^{-}\\right]^3>27 \\times 10^{-18}} \\\\ & {\\left[\\mathrm{~B}^{3+}\\right]=1 \\mathrm{M}} \\\\ & \\Rightarrow\\left[\\mathrm{OH}^{-}\\right]>3 \\times 10^{-6} \\mathrm{M} \\end{aligned}$ So, $\\mathrm{B}(\\mathrm{OH})_3$ will precipitate before $\\mathrm{A}(\\mathrm{OH})_2$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-happens-when-is-added-67a2ee9cc8b73881fdaea163"
+  },
+  {
+   "id": "gm-67a2eebfc8b73881fdaea28b",
+   "no": 16,
+   "q": "A weak acid HA has degree of dissociation x . Which option gives the correct expression of ( pH $\\mathrm{pK}_{\\mathrm{a}}$ )?",
+   "o": [
+    "0",
+    "$\\log (1+2 \\mathrm{x})$",
+    "$\\log \\left(\\frac{1-x}{x}\\right)$",
+    "$\\log \\left(\\frac{x}{1-x}\\right)$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{K}_{\\mathrm{a}}=\\frac{\\left[\\mathrm{H}^{+}\\right](\\mathrm{x})}{\\mathrm{C}(1-\\mathrm{x})} \\\\ & {\\left[\\mathrm{H}^{+}\\right]=\\mathrm{K}_{\\mathrm{a}} \\frac{(1-\\mathrm{x})}{\\mathrm{x}}} \\\\ & \\log \\mathrm{H}^{+}=\\log \\mathrm{K}_{\\mathrm{a}}+\\log \\left(\\frac{1-\\mathrm{x}}{\\mathrm{x}}\\right) \\\\ & -\\log \\mathrm{H}^{+}=-\\log \\mathrm{K}_{\\mathrm{a}}-\\log \\frac{1-\\mathrm{x}}{\\mathrm{x}} \\\\ & \\mathrm{pH}=\\mathrm{pK}_{\\mathrm{a}}-\\log \\frac{1-\\mathrm{x}}{\\mathrm{x}} \\\\ & \\mathrm{pH}-\\mathrm{pK}_{\\mathrm{a}}=\\log \\frac{\\mathrm{x}}{1-\\mathrm{x}}\\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-weak-acid-ha-has-degree-of-dissociation-67a2eebfc8b73881fdaea28b"
+  },
+  {
+   "id": "gm-67a2eea5c8b73881fdaea1b4",
+   "no": 17,
+   "q": "pH of water is 7 at $25^{\\circ} \\mathrm{C}$ . If water is heated to $80^{\\circ} \\mathrm{C}$ ., it's pH will :",
+   "o": [
+    "Decrease",
+    "$\\mathrm{H}^{+}$ concentration increases, $\\mathrm{OH}^{-}$ concentration decreases",
+    "Remains the same",
+    "Increase"
+   ],
+   "a": 1,
+   "s": "At $25^{\\circ} \\mathrm{C}$ , pure water has $\\mathrm{pH}=7$ As temperature increased, water molecules dissociate more into hydrogen ions ( $\\mathrm{H}^{+}$ ) and hydroxide ions $\\left(\\mathrm{OH}^{-}\\right)$ . This increased dissociation leads to slightly decrease in pH . At $80^{\\circ} \\mathrm{C}, \\mathrm{pH} \\approx 6.93$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/ph-of-water-is-7-at-if-67a2eea5c8b73881fdaea1b4"
+  },
+  {
+   "id": "gm-6644675c970e6e9ab542d29f",
+   "no": 18,
+   "q": "For a sparingly soluble salt \\(\\mathrm{AB}_2\\) , the equilibrium concentrations of \\(\\mathrm{A}^{2+}\\) ions and \\(B^{-}\\) ions are \\(1.2 \\times 10^{-4} \\mathrm{M}\\) and \\(0.24 \\times 10^{-3} \\mathrm{M}\\) , respectively. The solubility product of \\(\\mathrm{AB}_2\\) is :",
+   "o": [
+    "\\(6.91 \\times 10^{-12}\\)",
+    "\\(0.276 \\times 10^{-12}\\)",
+    "\\(27.65 \\times 10^{-12}\\)",
+    "\\(0.069 \\times 10^{-12}\\)"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{AB}_{2(\\mathrm{~s})} \\rightleftharpoons \\mathrm{A}_{(\\mathrm{aq})}^{+2}+2 \\mathrm{~B}_{(\\mathrm{aq})}^{-} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=\\left[\\mathrm{A}^{+2}\\right]\\left[\\mathrm{B}^{-}\\right]^2 \\\\ &=1.2 \\times 10^{-4} \\times\\left(2.4 \\times 10^{-4}\\right)^2 \\\\ &=6.91 \\times 10^{-12} \\mathrm{M}^3\\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/for-a-sparingly-soluble-salt-ab-2-the-6644675c970e6e9ab542d29f"
+  },
+  {
+   "id": "gm-66446749970e6e9ab542d1ef",
+   "no": 19,
+   "q": "Given below are two statements : Statement (I) : A Buffer solution is the mixture of a salt and an acid or a base mixed in any particular quantities. Statement (II) : Blood is naturally occurring buffer solution whose \\(\\mathrm{pH}\\) is maintained by \\(\\mathrm{H}_2 \\mathrm{CO}_3 / \\mathrm{HCO}_3^- \\Theta\\) concentrations. In the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are true",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 3,
+   "s": "Buffer solution is a mixture of either weak acid / weak base and its respective conjugate. Blood is a buffer solution of carbonic acid $\\mathrm{H}_2 \\mathrm{CO}_3$ and bicarbonate $\\mathrm{HCO}_3^{-}$ Statement 1 is false but Statement II is true.",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66446749970e6e9ab542d1ef"
+  },
+  {
+   "id": "gm-67a2ee93c8b73881fdaea114",
+   "no": 20,
+   "q": "The molar solubility(s) of zirconium phosphate with molecular formula $\\left(\\mathrm{Zr}^{4+}\\right)_3\\left(\\mathrm{PO}_4^{3-}\\right)_4$ is given by relation :",
+   "o": [
+    "$\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{9612}\\right)^{\\frac{1}{3}}$",
+    "$\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{6912}\\right)^{\\frac{1}{7}}$",
+    "$\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{8435}\\right)^{\\frac{1}{7}}$",
+    "$\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{5348}\\right)^{\\frac{1}{6}}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{array}{cc}\\mathrm{Zr}_3\\left(\\mathrm{PO}_4\\right)_4(\\mathrm{~s}) \\rightleftharpoons & 3 \\mathrm{Zr}^{+4}(\\mathrm{aq})+4 \\mathrm{PO}_4^{-3}(\\mathrm{aq}) \\\\ - & 3 \\mathrm{~s} \\quad 4 \\mathrm{~s}\\end{array}$ $\\begin{aligned} & \\mathrm{K}_{\\text {sp }}=(3 \\mathrm{~s})^3(4 \\mathrm{~s})^4=6912 \\mathrm{~s}^7 \\\\ & \\mathrm{~s}=\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{6912}\\right)^{1 / 7}\\end{aligned}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-solubility-s-of-zirconium-phosphate-with-molecular-67a2ee93c8b73881fdaea114"
+  },
+  {
+   "id": "gm-66446723970e6e9ab542d08e",
+   "no": 21,
+   "q": "Given below are two statements : Statement I : On passing \\(\\mathrm{HCl}_{(\\mathrm{g})}\\) through a saturated solution of \\(\\mathrm{BaCl}_2\\) , at room temperature white turbidity appears. Statement II : When \\(\\mathrm{HCl}\\) gas is passed through a saturated solution of \\(\\mathrm{NaCl}\\) , sodium chloride is precipitated due to common ion effect. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Both Statement I and Statement II are correct",
+    "Statement I is correct but Statement II is incorrect",
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{BaCl}_2, \\mathrm{NaCl}$ are soluble but on adding $\\mathrm{HCl}(\\mathrm{g})$ to $\\mathrm{BaCl}_2, \\mathrm{NaCl}$ solutions, Sodium or Barium chlorides may precipitate out, as a consequence of the law of mass action.",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66446723970e6e9ab542d08e"
+  },
+  {
+   "id": "gm-6682bd0cba0e94a3c4025a31",
+   "no": 22,
+   "q": "Solubility of calcium phosphate (molecular mass, M ) in water is W g per 100 mL at 25 ° C . Its solubility product at 25 ° C will be approximately.",
+   "o": [
+    "10 7 W M 3",
+    "10 7 W M 5",
+    "10 3 W M 5",
+    "10 5 W M 5"
+   ],
+   "a": 2,
+   "s": "Given the solubility of Ca 3 PO 4 2 is Wg / 100 mL . The solubility in mol / L is S = W M × 1000 100 mol / L . The equilibrium reaction of calcium phosphate is Ca 3 PO 4 2 ⇌ 3 Ca 2 + + 2 PO 4 3 - At equilibrium 3 S 2 S Now, K sp = Ca 2 + 3 PO 4 3 - 2 ⇒ K sp = 3 S 3 2 S 2 = 108 × S 5 ⇒ K sp = 108 × W M × 10 5 ⇒ K sp = 108 × 10 5 × W M 5 = 1 . 08 × 10 7 W M 5",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/solubility-of-calcium-phosphate-molecular-mass-m-6682bd0cba0e94a3c4025a31"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68725",
+   "no": 23,
+   "q": "Which of the following statement(s) is/are correct? (A) The pH of 1 &#215; 10 &#8211; 8 &#160; M &#160; HCl solution is 8 . (B) The conjugate base of H 2 PO 4 - is HPO 4 2 - . (C) K w increases with increase in temperature. (D) When a solution of a weak monoprotic acid is titrated against a strong base at half neutralisation point, pH = 1 2 pK a . Choose the correct answer from the options given below:",
+   "o": [
+    "B , &#160; C",
+    "A , &#160; D",
+    "A , &#160; B , &#160; C",
+    "B , &#160; C , &#160; D"
+   ],
+   "a": 1,
+   "s": "When concentration of H + ion is more than 10 - 7 M , the proton concentration from water must be considered. Hence, the pH of 10 - 8 M &#160; HCl solution is not equal to 8. H 2 PO 4 - Acid &#8652; HPO 4 2 - Conjugate &#160; base + H + K w increase with increase in temperature as dissociation of water increases with increase in temperature. When weak monoprotic acid is titrated against strong base, at half neutralization point, the solution becomes acidic buffer and its pH is given by pH = pK a + log Salt Acid &#8658; pH = pK a + 0 as salt = acid",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statement-s-is-are-correct-a-648b5a71417cc3fb48d68725"
+  },
+  {
+   "id": "gm-6682bd0bba0e94a3c4025a2d",
+   "no": 24,
+   "q": "Given below are two statements : Statement (I) : Aqueous solution of ammonium carbonate is basic. Statement (II) : Acidic/basic nature of salt solution of a salt of weak acid and weak base depends on K a and K b value of acid and the base forming it. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Both Statement I and Statement II are correct",
+    "Statement I is correct but Statement II is incorrect",
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 1,
+   "s": "Aqueous solution of ( NH 4 ) 2 CO 3 is Basic. pH of salt of weak acid and weak base depends on K a and K b value of acid and the base forming it. Solution is basic if K b (weak base) > K a (weak acid). K a ( HCO 3 - )= 4 . 3 × 10 − 13 K b ( NH 4 OH ) = 1 . 8 × 10 − 5 K b (Ammonium hydroxide) > K a (Hydrogen carbonate) ∴ Hence, solution of Ammonium carbonate is basic in nature. Hence Both Statement I and Statement II are correct.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-6682bd0bba0e94a3c4025a2d"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d682f9",
+   "no": 25,
+   "q": "Incorrect statement for the use of indicator in acid-base titration is:",
+   "o": [
+    "Methyl orange may be used for a weak acid vs weak bas titration.",
+    "Phenolphthalein may be used for a strong acid vs strong base titration.",
+    "Methyl orange is a suitable indicator for a strong acid vs weak base titration.",
+    "Phenolphthalein is a suitable indicator for a weak acid vs strong base titration."
+   ],
+   "a": 1,
+   "s": "Methyl orange and phenolphthalein indicators work with the change in pH and are termed as acid–base indicators. Methy lorange is sutable indicator for strong acid vs strong base and strong acid vs weak base titration. Phenolphthalein is sutable indicator for strong acid vs strong base and weak acid vs strong base titration. There is no suitable indicator that can be used in the titration of weak acid and weak base. So, the correct option is A.",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/incorrect-statement-for-the-use-of-indicator-in-648b5a70417cc3fb48d682f9"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6845b",
+   "no": 26,
+   "q": "Given below are two statements: Statement-I : Methyl orange is a weak acid. Statement-II : The benzenoid form of methyl orange is more intense/deeply coloured than the quinonoid form. In the light of the above statement, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Both Statement-I and Statement-II are incorrect",
+    "Statement-I is incorrect but Statement-II is correct",
+    "Both Statement-I and Statement-II are correct",
+    "Statement- I is correct but Statement-II is incorrect"
+   ],
+   "a": 4,
+   "s": "Methyl orange is a weak acid. Additionally, in acidic conditions, methyl orange exists in the quinonoid form, which is red in color. In alkaline conditions, it exists in the benzenoid form, which is yellow in color. Since red is more deeply coloured than yellow, Statement-2 is wrong.",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-methyl-648b5a70417cc3fb48d6845b"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653eb",
+   "no": 27,
+   "q": "How do we differentiate between $\\mathrm{Fe}^{3+}$ and $\\mathrm{Cr}^{3+}$ in group III?",
+   "o": [
+    "by taking excess of $\\mathrm{NH}_4 \\mathrm{OH}$ solution",
+    "by increasing $\\mathrm{NH}_4{ }^{+}$ ion concentration",
+    "by decreasing $\\mathrm{OH}^{-}$ ion concentration",
+    "both (b) and (c)"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{NH}_4^{+}$ ions are increased to suppress release of $\\mathrm{OH}$ ions, hence solubility product of $\\mathrm{Fe}(\\mathrm{OH})_3$ is attained. Colour of precipitate is different.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/how-do-we-differentiate-between-and-in-group-648b5a61417cc3fb48d653eb"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653ea",
+   "no": 28,
+   "q": "The solubility of $\\mathrm{Mg}(\\mathrm{OH})_2$ is $\\mathrm{S}$ moles/litre. The solubility product under the same condition is",
+   "o": [
+    "$4 \\mathrm{~S}^3$",
+    "$3 S^4$",
+    "$4 \\mathrm{~S}^2$",
+    "$S^3$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-of-is-moles-litre-the-solubility-product-648b5a61417cc3fb48d653ea"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653d9",
+   "no": 29,
+   "q": "Let the solubility of an aqueous solution of $\\mathrm{Mg}(\\mathrm{OH})_2$ be $x$ then its $\\mathrm{k}_{\\text {sp }}$ is",
+   "o": [
+    "$4 x^3$",
+    "$108 x^5$",
+    "$27 x^4$",
+    "$9 x$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/let-the-solubility-of-an-aqueous-solution-of-648b5a61417cc3fb48d653d9"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653d8",
+   "no": 30,
+   "q": "Species acting as both Bronsted acid and base is",
+   "o": [
+    "$\\left(\\mathrm{HSO}_4\\right)^{-1}$",
+    "$\\mathrm{Na}_2 \\mathrm{CO}_3$",
+    "$\\mathrm{NH}_3$",
+    "$\\mathrm{OH}^{-1}$"
+   ],
+   "a": 1,
+   "s": "$\\left(\\mathrm{HSO}_4\\right)^{-}$ can accept and donate a proton $\\left(\\mathrm{HSO}_4\\right)^{-}+\\mathrm{H}^{+} \\rightarrow \\mathrm{H}_2 \\mathrm{SO}_4$ $\\left(\\mathrm{HSO}_4\\right)^{-}-\\mathrm{H}^{+} \\rightarrow \\mathrm{SO}_4^{2-}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/species-acting-as-both-bronsted-acid-and-base-648b5a61417cc3fb48d653d8"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653d7",
+   "no": 31,
+   "q": "1 M NaCl and 1 M HCl are present in an aqueous solution. The solution is",
+   "o": [
+    "not a buffer solution with pH",
+    "not a buffer solution with pH > 7",
+    "a buffer solution with pH",
+    "a buffer solution with pH > 7"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/1-m-nacl-and-1-m-hcl-are-648b5a61417cc3fb48d653d7"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654ec",
+   "no": 32,
+   "q": "When rain is accompanied by a thunderstorm, the collected rain water will have a $\\mathrm{pH}$ value",
+   "o": [
+    "slightly higher than that when the thunderstorm is not there",
+    "uninfluenced by occurence of thunderstorm",
+    "which depends on the amount of dust in air",
+    "slightly lower than that of rain water without thunderstorm"
+   ],
+   "a": 4,
+   "s": "The rain water after thunderstorm contains dissolved acid and therefore the $\\mathrm{pH}$ is less than rain water without thunderstorm.",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/when-rain-is-accompanied-by-a-thunderstorm-the-648b5a61417cc3fb48d654ec"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654d3",
+   "no": 33,
+   "q": "The solubility in water of a sparingly soluble salt $\\mathrm{AB}$ is $1.0 \\times 10^{-5} \\mathrm{~mol} \\mathrm{~L}^{-1}$ . Its solubility product number will be",
+   "o": [
+    "$4 \\times 10^{-10}$",
+    "$1 \\times 10^{-15}$",
+    "$1 \\times 10^{-10}$",
+    "$4 \\times 10^{-15}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{array}{ll}{[\\mathrm{A}]=1.0 \\times 10^{-5},} & {[\\mathrm{~B}]=\\left[1.0 \\times 10^{-5}\\right]} \\\\ \\mathrm{K}_{\\mathrm{sp}}=[2 . \\mathrm{B}]^2[\\mathrm{~A}] \\quad=\\left[2 \\times 10^{-5}\\right]^2\\left[1.0 \\times 10^{-5}\\right]=4 \\times 10^{-15}\\end{array}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-in-water-of-a-sparingly-soluble-648b5a61417cc3fb48d654d3"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654c2",
+   "no": 34,
+   "q": "Which one of the following statements is not true?",
+   "o": [
+    "$\\mathrm{pH}+\\mathrm{pOH}=14$ for all aqueous solutions",
+    "The $\\mathrm{pH}$ of $1 \\times 10^{-8} \\mathrm{M}$ HCI is 8",
+    "96,500 coulombs of electricity when passed through a $\\mathrm{CuSO}_4$ solution deposits 1 gram equivalent of copper at the cathode",
+    "The conjugate base of $\\mathrm{H}_2 \\mathrm{PO}_4^{-}$ is $\\mathrm{HPO}_4^{2-}$"
+   ],
+   "a": 2,
+   "s": "An acidic solution cannot have a $\\mathrm{pH}>7$ .",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-statements-is-not-648b5a61417cc3fb48d654c2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655b2",
+   "no": 35,
+   "q": "The molar solubility product is $\\mathrm{K}_{\\mathrm{sp}}$ . ' $\\mathrm{s}$ ' is given in terms of $\\mathrm{K}_{\\mathrm{sp}}$ by the relation",
+   "o": [
+    "$\\mathrm{s}=\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{128}\\right)^{1 / 4}$",
+    "$\\mathrm{s}=\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{256}\\right)^{1 / 5}$",
+    "$\\mathrm{S}=\\left(256 \\mathrm{~K}_{\\mathrm{sp}}\\right)^{1 / 5}$",
+    "$\\mathrm{s}=\\left(128 \\mathrm{~K}_{\\mathrm{sp}}\\right)^{1 / 4}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{Ksp}=108 s^5$ $1 \\times 4^4 \\times s^{1+4}=256 s^5=\\mathrm{Ksp}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-solubility-product-is-648b5a61417cc3fb48d655b2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655a3",
+   "no": 36,
+   "q": "The conjugate base of $\\mathrm{H}_2 \\mathrm{PO}_4^{-}$ is",
+   "o": [
+    "$\\mathrm{PO}_4^{3-}$",
+    "$\\mathrm{HPO}_4^{2-}$",
+    "$\\mathrm{H}_3 \\mathrm{PO}_4$",
+    "$\\mathrm{P}_2 \\mathrm{O}_5$"
+   ],
+   "a": 2,
+   "s": "$\\because 6.02 \\times 10^{+20}$ molecules of urea is present in $=\\frac{0.0001 \\times 1000}{100}=0.01 \\mathrm{M}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-conjugate-base-of-is-648b5a61417cc3fb48d655a3"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65598",
+   "no": 37,
+   "q": "Among $\\mathrm{Al}_2 \\mathrm{O}_3, \\mathrm{SiO}_2, \\mathrm{P}_2 \\mathrm{O}_3$ and $\\mathrm{SO}_2$ the correct order of acid strength is",
+   "o": [
+    "$\\mathrm{SO}_2 < \\mathrm{P}_2 \\mathrm{O}_3 < \\mathrm{SiO}_2 < \\mathrm{Al}_2 \\mathrm{O}_3$",
+    "$\\mathrm{Al}_2 \\mathrm{O}_3 < \\mathrm{SiO}_2 < \\mathrm{P}_2 \\mathrm{O}_3 < \\mathrm{SO}_2$",
+    "$\\mathrm{Al}_2 \\mathrm{O}_3 < \\mathrm{SiO}_2 < \\mathrm{SO}_2 < \\mathrm{P}_2 \\mathrm{O}_3$",
+    "$\\mathrm{SiO}_2 < \\mathrm{SO}_2 < \\mathrm{Al}_2 \\mathrm{O}_3 < \\mathrm{P}_2 \\mathrm{O}_3$"
+   ],
+   "a": 2,
+   "s": "Al, Si, P, S acidity of oxides increases",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/among-and-the-correct-order-of-acid-strength-648b5a61417cc3fb48d65598"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65699",
+   "no": 38,
+   "q": "What is the conjugate base of $\\mathrm{OH}^{-} ?$",
+   "o": [
+    "$\\mathrm{O}_2$",
+    "$\\mathrm{H}_2 \\mathrm{O}$",
+    "$\\mathrm{O}^{-}$",
+    "$\\mathrm{O}^{-2}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{OH}^{-} \\longrightarrow \\mathrm{O}^{-2}+\\mathrm{H}^{+}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-conjugate-base-of-648b5a62417cc3fb48d65699"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65686",
+   "no": 39,
+   "q": "The solubility product of a salt having general formula $M X_2$ , in water is: $4 \\times 10^{-12}$ . The concentration of $\\mathrm{M}^{2+}$ ions in the aqueous solution of the salt is",
+   "o": [
+    "$2.0 \\times 10^{-6} \\mathrm{M}$",
+    "$1.0 \\times 10^{-4} \\mathrm{M}$",
+    "$1.6 \\times 10^{-4} \\mathrm{M}$",
+    "$4.0 \\times 10^{-10} \\mathrm{M}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{~K}_{\\mathrm{sp}}=4 \\mathrm{~s}^3, \\mathrm{~S}=\\sqrt[3]{\\frac{\\mathrm{K}_{\\mathrm{sp}}}{4}}=1 \\times 10^{-4}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-product-of-a-salt-having-general-648b5a62417cc3fb48d65686"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65757",
+   "no": 40,
+   "q": "Which of the following statements is true?",
+   "o": [
+    "$\\mathrm{H}_3 \\mathrm{PO}_3$ is a stronger acid than $\\mathrm{H}_2 \\mathrm{SO}_3$",
+    "In aqueous medium $\\mathrm{HF}$ is a stronger acid than $\\mathrm{HCl}$",
+    "$\\mathrm{HClO}_4$ is a weaker acid than $\\mathrm{HClO}_3$",
+    "$\\mathrm{HNO}_3$ is a stronger acid than $\\mathrm{HNO}_2$"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statements-is-true-648b5a62417cc3fb48d65757"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6568b",
+   "no": 41,
+   "q": "Hydrogen ion concentration in mol / L in a solution of pH = 5.4 will be",
+   "o": [
+    "$3.98 \\times 10^8$",
+    "$3.88 \\times 10^6$",
+    "$3.68 \\times 10^{-6}$",
+    "$3.98 \\times 10^{-6}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{p}^{H}=-\\log \\left(\\mathrm{H}^{+}\\right)$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/hydrogen-ion-concentration-in-mol-l-in-648b5a62417cc3fb48d6568b"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657ed",
+   "no": 42,
+   "q": "The first and second dissociation constants of an acid $\\mathrm{H}_2 \\mathrm{A}$ are $1.0 \\times 10^{-5}$ and $5.0 \\times 10^{-10}$ respectively. The overall dissociation constant of the acid will be",
+   "o": [
+    "$5.0 \\times 10^{-5}$",
+    "$5.0 \\times 10^{15}$",
+    "$5.0 \\times 10^{-15}$",
+    "$0.0 \\times 10^5$"
+   ],
+   "a": 3,
+   "s": "$\\begin{array}{ll}\\mathrm{H}_2 \\mathrm{A} \\rightleftharpoons \\mathrm{HA}^{-}+\\mathrm{H}^{+} & \\mathrm{K}_1=\\frac{\\left[\\mathrm{HA}^{-}\\right]\\left[\\mathrm{H}^{+}\\right]}{\\left[\\mathrm{H}_2 \\mathrm{A}\\right]} \\quad \\dots (1)\\\\ \\mathrm{HA}^{-} \\rightleftharpoons \\mathrm{H}^{+}+\\mathrm{A}^{2-} & \\mathrm{K}_2=\\frac{\\left[\\mathrm{H}^{+}\\right]\\left[\\mathrm{A}^{2-}\\right]}{\\left[\\mathrm{HA}^{-}\\right]}\\quad \\dots(2)\\end{array}$ For the reaction $\\begin{aligned} & \\mathrm{H}_2 \\mathrm{A} \\rightleftharpoons 2 \\mathrm{H}^{+}+\\mathrm{A}^{2-} \\\\ & \\mathrm{K}=\\frac{\\left[\\mathrm{H}^{+}\\right]^2\\left[\\mathrm{~A}^{2-}\\right]}{\\left[\\mathrm{H}_2 \\mathrm{A}\\right]}=\\mathrm{K}_1 \\times \\mathrm{K}_2 \\\\ & =1 \\times 10^{-5} \\times 5 \\times 10^{-10} \\\\ & =5 \\times 10^{-15} \\end{aligned}$ Hence, (C) is correct.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/the-first-and-second-dissociation-constants-of-an-648b5a62417cc3fb48d657ed"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657ca",
+   "no": 43,
+   "q": "The $\\mathrm{pKa}$ of a weak acid $(\\mathrm{HA})$ is $4.5$ . The $\\mathrm{pOH}$ of an aqueous buffered solution of $\\mathrm{HA}$ in which $50 \\%$ of the acid is ionized is",
+   "o": [
+    "$4.5$",
+    "$2.5$",
+    "$9.5$",
+    "$7.0$"
+   ],
+   "a": 3,
+   "s": "For buffer solution $\\begin{aligned} & \\mathrm{pH}=\\mathrm{pK}_{\\mathrm{a}}+\\log \\frac{[\\text { Salt }]}{[\\text { Acid }]} \\\\ & =4.5+\\log \\frac{[\\text { Salt }]}{[\\text { Acid }]} \\end{aligned}$ as $\\mathrm{HA}$ is $50 \\%$ ionized so $[\\text{Salt}]$ = $[\\text{Acid}]$ $\\begin{aligned} & \\mathrm{pH}=4.5 \\\\ & \\mathrm{pH}+\\mathrm{pOH}=14 \\\\ & \\Rightarrow \\mathrm{pOH}=14-4.5=9.5 \\end{aligned}$ Hence (C) is correct.",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/the-of-a-weak-acid-is-the-648b5a62417cc3fb48d657ca"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657d9",
+   "no": 44,
+   "q": "In a sautrated solution of the sparingly soluble strong electrolyte $\\mathrm{AgIO}_3$ (Molecular mass $=283$ ) the equilibrium which sets in is $\\mathrm{AgIO}_{3(\\mathrm{s})} \\rightleftharpoons \\mathrm{Ag}_{(\\mathrm{aq})}^{+}+\\mathrm{IO}_{3(\\mathrm{aq})}^{-}$ If the solubility product constant $\\mathrm{K}_{\\mathrm{sp}}$ of $\\mathrm{AgIO}_3$ at a given temperature is $1.0 \\times 10^{-8}$ , what is the mass of $\\mathrm{AgIO}_3$ contained in $100 \\mathrm{~ml}$ of its saturated solution?",
+   "o": [
+    "$28.3 \\times 10^{-2} \\mathrm{~g}$",
+    "$2.83 \\times 10^{-3} \\mathrm{~g}$",
+    "$1.0 \\times 10^{-7} \\mathrm{~g}$",
+    "$1.0 \\times 10^{-4} \\mathrm{~g}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{AgIO}_3(\\mathrm{s}) \\rightleftharpoons \\mathrm{Ag}^{+}(\\mathrm{aq})+\\mathrm{IO}_3^{-}(\\mathrm{aq})$ Let the solubility of $\\mathrm{AgIO}_3$ be $\\mathrm{s}$ $\\mathrm{K}_{\\mathrm{sp}}=\\left[\\mathrm{Ag}^{+}\\right]\\left[\\mathrm{IO}_3^{-}\\right]$ $1.0 \\times 10^{-8}=\\mathrm{s}^2$ $\\mathrm{s}=10^{-4} \\mathrm{~mol} / \\mathrm{litre}$ $=\\frac{10^{-4} \\times 283}{1000} \\times 100$ $=283 \\times 10^{-5}$ $=2.83 \\times 10^{-3} \\mathrm{~g} / 100 \\mathrm{~ml}$ Hence, (B) is correct.",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/in-a-sautrated-solution-of-the-sparingly-soluble-648b5a62417cc3fb48d657d9"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6585b",
+   "no": 45,
+   "q": "The $\\mathrm{pK}_{\\mathrm{a}}$ of a weak acid, $\\mathrm{HA}$ , is $4.80$ . The $\\mathrm{pK}_{\\mathrm{b}}$ of a weak base, $\\mathrm{BOH}$ , is $4.78$ . The $\\mathrm{pH}$ of an aqueous solution of the corresponding salt, BA, will be",
+   "o": [
+    "$9.58$",
+    "$4.79$",
+    "$7.01$",
+    "$9.22$"
+   ],
+   "a": 3,
+   "s": "It is a salt of weak acid and weak base $$ \\begin{aligned} & {\\left[\\mathrm{H}^{+}\\right]=\\sqrt{\\frac{\\mathrm{K}_{\\mathrm{w}} \\times \\mathrm{K}_{\\mathrm{a}}}{\\mathrm{K}_{\\mathrm{b}}}}} \\\\ & \\mathrm{pH}=7.01 \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-of-a-weak-acid-is-648b5a62417cc3fb48d6585b"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6584c",
+   "no": 46,
+   "q": "Four species are listed below i. $\\mathrm{HCO}_3^{-}$ ii. $\\mathrm{H}_3 \\mathrm{O}^{+}$ iii. $\\mathrm{HSO}_4^{-}$ iv. $\\mathrm{HSO}_3 \\mathrm{~F}$ Which one of the following is the correct sequence of their acid strength?",
+   "o": [
+    "iv $ < $ ii $ < $ iii $ < $ i",
+    "ii $ < $ iii $ < i < $ iv",
+    "i $ < $ iii $ < $ ii $ < $ iv",
+    "iii $ < $ i $ < $ iv $ < $ ii"
+   ],
+   "a": 3,
+   "s": "(iv) $>$ (ii) $>$ (iii) $>$ (i)",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/four-species-are-listed-below-i-ii-iii-648b5a62417cc3fb48d6584c"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658ad",
+   "no": 47,
+   "q": "Solid Ba $\\left(\\mathrm{NO}_3\\right)_2$ is gradually dissolved in a $1.0 \\times 10^{-4} \\mathrm{M} \\mathrm{Na}_2 \\mathrm{CO}_3$ solution. At what concentration of $\\mathrm{Ba}^{2+}$ will a precipitate begin to form ? $\\left(\\mathrm{K}_{\\mathrm{sp}}\\right.$ for $\\left.\\mathrm{Ba} \\mathrm{CO}_3=5.1 \\times 10^{-9}\\right)$ .",
+   "o": [
+    "$4.1 \\times 10^{-5} \\mathrm{M}$",
+    "$5.1 \\times 10^{-5} \\mathrm{M}$",
+    "$8.1 \\times 10^{-8} \\mathrm{M}$",
+    "$8.1 \\times 10^{-7} \\mathrm{M}$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} & \\mathrm{Ba}\\left(\\mathrm{NO}_3\\right)_2+\\mathrm{CaCO}_3 \\rightarrow \\mathrm{BaCO}_3+2 \\mathrm{NaNO}_3 \\\\ & \\text { Here }\\left[\\mathrm{CO}_3^{-2}\\right]=\\left[\\mathrm{Na}_2 \\mathrm{CO}_3\\right]=10^{-4} \\mathrm{M} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=\\left[\\mathrm{Ba}^{+2}\\right]\\left[\\mathrm{CO}_3^{-2}\\right] \\Rightarrow 5.1 \\times 10^{-9}=\\left[\\mathrm{Ba}^{2+}\\right]\\left(10^{-4}\\right) \\Rightarrow\\left[\\mathrm{Ba}^{+2}\\right]=5.1 \\times 10^{-5} \\end{aligned} $$ At this value, just precipitation starts.",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/solid-ba-is-gradually-dissolved-in-a-solution-648b5a62417cc3fb48d658ad"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6590e",
+   "no": 48,
+   "q": "At $25^{\\circ} \\mathrm{C}$ , the solubility product of $\\mathrm{Mg}(\\mathrm{OH})_2$ is $1.0 \\times 10^{-11}$ . At which $\\mathrm{pH}$ , will $\\mathrm{Mg}^{2+}$ ions start precipitating in the form of $\\mathrm{Mg}(\\mathrm{OH})_2$ from a solution of $0.001 \\mathrm{M} \\mathrm{Mg}^{2+}$ ions ?",
+   "o": [
+    "9",
+    "10",
+    "11",
+    "8"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{Mg}^{2+}+2 \\mathrm{OH}^{-} \\rightleftharpoons \\mathrm{Mg}(\\mathrm{OH})_2$ $\\mathrm{~K}_{\\mathrm{sp}}=\\left[\\mathrm{Mg}^{2+}\\right]\\left[\\mathrm{OH}^{-}\\right]^2$ $\\left[\\mathrm{OH}^{-}\\right]=\\sqrt{\\frac{\\mathrm{K}_{\\mathrm{sp}}}{\\left[\\mathrm{Mg}^{2+}\\right]}}=10^{-4}$ $\\therefore \\mathrm{p}^{\\mathrm{OH}}=4$ and $\\mathrm{p}^{\\mathrm{H}}=10$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/at-the-solubility-product-of-is-648b5a62417cc3fb48d6590e"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b28",
+   "no": 49,
+   "q": "The pH of a $0.1$ molar solution of the acid $\\mathrm{HQ}$ is $3$ . The value of the ionization constant, Ka of this acid is :",
+   "o": [
+    "$3 \\times 10^{-1}$",
+    "$1 \\times 10^{-3}$",
+    "$1 \\times 10^{-5}$",
+    "$1 \\times 10^{-7}$"
+   ],
+   "a": 3,
+   "s": "$\\left[\\mathrm{H}^{+}\\right]=\\sqrt{\\mathrm{K}_{\\mathrm{a}} \\cdot \\mathrm{C}} \\Rightarrow 10^{-3}=\\sqrt{\\mathrm{K}_{\\mathrm{a}} \\cdot 10^{-1}}$ $\\Rightarrow \\mathrm{K}_{\\mathrm{a}}=10^{-5}$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-ph-of-a-molar-solution-of-the-648b5a63417cc3fb48d65b28"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6590c",
+   "no": 50,
+   "q": "Solubility product of silver bromide is $5.0 \\times 10^{-13}$ . The quantity of potassium bromide (molar mass precipitation of $\\mathrm{AgBr}$ is",
+   "o": [
+    "$1.2 \\times 10^{-10} \\mathrm{~g}$",
+    "$1.2 \\times 10^{-9} \\mathrm{~g}$",
+    "$6.2 \\times 10^{-5} \\mathrm{~g}$",
+    "$5.0 \\times 10^{-8} \\mathrm{~g}$"
+   ],
+   "a": 2,
+   "s": "$$ \\mathrm{Ag}^{+}+\\mathrm{Br}^{-} \\rightleftharpoons \\mathrm{AgBr} $$ Precipitation starts when ionic product just exceeds solubility product $$ \\begin{aligned} & \\mathrm{K}_{\\text {sp }}=\\left[\\mathrm{Ag}^{+}\\right]\\left[\\mathrm{Br}^{-}\\right] \\\\ & {\\left[\\mathrm{Br}^{-}\\right]=\\frac{\\mathrm{K}_{\\mathrm{sp}}}{\\left[\\mathrm{Ag}^{+}\\right]}=\\frac{5 \\times 10^{-13}}{0.05}=10^{-11}} \\end{aligned} $$ i.e., precipitation just starts when $10^{-11}$ moles of $\\mathrm{KBr}$ is added to $1 \\mathrm{~L}$ of $\\mathrm{AgNO}_3$ solution. No. of moles of $\\mathrm{KBr}$ to be added $$ \\begin{aligned} \\therefore \\text { weight of } \\mathrm{KBr} \\text { to be added } & =10^{-11} \\times 120 \\\\ & =1.2 \\times 10^{-9} \\mathrm{~g} \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/solubility-product-of-silver-bromide-is-the-648b5a62417cc3fb48d6590c"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657e1",
+   "no": 51,
+   "q": "Regular use of which of the following fertilizer increases the acidity of soil?",
+   "o": [
+    "Potassium nitrate",
+    "Urea",
+    "Superphosphate of lime",
+    "Ammonium sulphate"
+   ],
+   "a": 4,
+   "s": "$\\left(\\mathrm{NH}_4\\right)_2 \\mathrm{SO}_4$ is a salt of strong acid and weak base, on hydrolysis it ill produce $\\mathrm{H}^{+}$ ion. This will increase the acidity of soil. $\\begin{aligned} & \\left(\\mathrm{NH}_4\\right)_2 \\mathrm{SO}_4 \\longrightarrow 2 \\mathrm{NH}_4^{+}+\\mathrm{SO}_4^{2-} \\\\ & \\mathrm{NH}_4^{+}+\\mathrm{H}_2 \\mathrm{O} \\rightleftharpoons \\mathrm{NH}_4 \\mathrm{OH}+\\mathrm{H}^{+} \\end{aligned}$ Hence, (D) is correct answer.",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/regular-use-of-which-of-the-following-fertilizer-648b5a62417cc3fb48d657e1"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659ba",
+   "no": 52,
+   "q": "The solubility (in mol $\\mathrm{L}^{-1}$ ) of $\\mathrm{AgCl}$ $\\left(K_{\\mathrm{sp}}=1.0 \\times 10^{-10}\\right)$ in a $0.1 \\mathrm{M} \\mathrm{KCl}$ solution will be",
+   "o": [
+    "$1.0 \\times 10^{-9}$",
+    "$1.0 \\times 10^{-10}$",
+    "$1.0 \\times 10^{-5}$",
+    "$1.0 \\times 10^{-11}$"
+   ],
+   "a": 1,
+   "s": "Let solubility of $\\mathrm{AgCl}=x \\mathrm{~mole} / \\mathrm{L}$ $$ \\begin{aligned} & \\mathrm{AgCl} \\rightleftharpoons \\mathrm{Ag}^{+}+\\mathrm{Cl}^{-} \\\\ & \\text {i.e., } K_{\\mathrm{sp}(\\mathrm{AgCl})}=x \\times x \\\\ & \\mathrm{KCl} \\longrightarrow \\mathrm{K}^{+}+\\mathrm{Cl}^{-} \\\\ & {\\left[\\mathrm{Cl}^{-}\\right] \\text {from } \\mathrm{KCl}=0.1 \\mathrm{~m}} \\\\ & \\text { Total }\\left[\\mathrm{Cl}{ }^{-}\\right] \\text {in solution }=x+0.1 \\\\ & K_{s p}(\\mathrm{AgCl})=\\left[\\mathrm{Ag}^{+}\\right]\\left[\\mathrm{Cl}^{-}\\right]=x(x+0.1) \\\\ & 1.0 \\times 10^{-10}=x(x+0.1) \\\\ & 1.0 \\times 10^{-10}=x^2+0.1 x \\\\ & 1.0 \\times 10^{-10}=0.1 x \\quad\\left(\\text { as } x^2< < 1\\right) \\\\ & x=1.0 \\times 10^{-9} \\mathrm{~mol} / \\mathrm{L} \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-in-mol-of-in-a-648b5a63417cc3fb48d659ba"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a60",
+   "no": 53,
+   "q": "If $K_{s p}$ of $\\mathrm{CaF}_2$ at $25^{\\circ} \\mathrm{C}$ is $1.7 \\times 10^{-10}$ , the combination amongst the following which gives a precipitate of $\\mathrm{CaF}_2$ is",
+   "o": [
+    "$1 \\times 10^{-2} \\mathrm{M} \\mathrm{Ca}^{2+}$ and $1 \\times 10^{-3} \\mathrm{M} \\mathrm{F}^{-}$",
+    "$1 \\times 10^{-4} \\mathrm{M} \\mathrm{Ca}^{2+}$ and $1 \\times 10^{-4} \\mathrm{M} \\mathrm{F}^{-}$",
+    "$1 \\times 10^{-2} \\mathrm{M} \\mathrm{Ca}^{2+}$ and $1 \\times 10^{-5} \\mathrm{M} \\mathrm{F}^{-}$",
+    "$1 \\times 10^{-3} \\mathrm{M} \\mathrm{Ca}^{2+}$ and $1 \\times 10^{-5} \\mathrm{M} \\mathrm{F}^{-}$"
+   ],
+   "a": 1,
+   "s": "When ionic product i.e. the product of the concentration of ions in the solution exceeds the value of solubility product, formation of precitpiate occurs. $\\begin{aligned} & \\mathrm{CaF}_2 \\rightleftharpoons \\mathrm{Ca}^{2+}+2 \\mathrm{~F}^{-} \\\\ & \\text {Ionic product }=\\left[\\mathrm{Ca}^{2+}\\right]\\left[\\mathrm{F}^{-}\\right]^2 \\\\ & \\text { when, }\\left[\\mathrm{Ca}^{2+}\\right]=1 \\times 10^{-2} \\mathrm{M} \\\\ & {\\left[\\mathrm{F}^{-}\\right]^2=\\left(1 \\times 10^{-3}\\right)^2 \\mathrm{M} } \\\\ & =1 \\times 10^{-6} \\mathrm{M} \\\\ \\therefore & {\\left[\\mathrm{Ca}^{2+}\\right]\\left[\\mathrm{F}^{-}\\right]^2=\\left(1 \\times 10^{-2}\\right)\\left(1 \\times 10^{-6}\\right)=1 \\times 10^{-8} } \\\\ & \\text { In this case, } \\\\ & \\text { Ionic product }\\left(1 \\times 10^{-8}\\right)> \\\\ & \\text { solubility product }\\left(1.7 \\times 10^{-10}\\right)\\end{aligned}$ $\\therefore$ Hence (a) is correct option.",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/if-of-at-is-the-combination-amongst-648b5a63417cc3fb48d65a60"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ac9",
+   "no": 54,
+   "q": "The solubility of $\\mathrm{PbI}_2$ at $25^{\\circ} \\mathrm{C}$ is $0.7 \\mathrm{~g} \\mathrm{~L}^{-1}$ . The solubility product of $\\mathrm{PbI}_2$ at this temperature is (molar mass of $\\mathrm{PbI}_2=461.2 \\mathrm{~g} \\mathrm{~mol}^{-1}$ )",
+   "o": [
+    "$1.40 \\times 10^{-9}$",
+    "$0.14 \\times 10^{-9}$",
+    "$140 \\times 10^{-9}$",
+    "$14.0 \\times 10^{-9}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{PbI}_2 \\leftrightharpoons \\mathrm{Pb}^{++}+2 \\mathrm{I}^{-}$ $$ \\begin{aligned} K_{\\text {sp }}= & s \\times(2 s)^2=4 s^3 \\\\ & =4 \\times\\left(\\frac{0.7}{461.2}\\right)^3=14.0 \\times 10^{-9} \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-of-at-is-the-solubility-648b5a63417cc3fb48d65ac9"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bdf",
+   "no": 55,
+   "q": "Solid $\\mathrm{Ba}\\left(\\mathrm{NO}_3\\right)_2$ is gradually dissolved in a $1.0 \\times 10^{-4} \\mathrm{~M} \\mathrm{~Na}_2 \\mathrm{CO}_3$ solution. At which concentration of $\\mathrm{Ba}^{2+}$ , precipitate of $\\mathrm{BaCO}_3$ begins to form ? $\\left(K_{s p}\\right.$ for $\\left.\\mathrm{BaCO}_3=5.1 \\times 10^{-9}\\right)$",
+   "o": [
+    "$5.1 \\times 10^{-5} \\mathrm{M}$",
+    "$7.1 \\times 10^{-8} \\mathrm{M}$",
+    "$4.1 \\times 10^{-5} \\mathrm{M}$",
+    "$8.1 \\times 10^{-7} \\mathrm{M}$"
+   ],
+   "a": 1,
+   "s": "Given $\\mathrm{Na}_2 \\mathrm{CO}_3=1.0 \\times 10^{-4} \\mathrm{M}$ $\\begin{aligned} & \\therefore \\quad\\left[\\mathrm{CO}_3^{--}\\right]=1.0 \\times 10^{-4} \\mathrm{M} \\\\ & \\text { i.e. } \\quad \\mathrm{s}=1.0 \\times 10^{-4} \\mathrm{M} \\end{aligned}$ At equilibrium $\\begin{aligned} & {\\left[\\mathrm{Ba}^{++}\\right]\\left[\\mathrm{CO}_3{ }^{--}\\right]=\\mathrm{K}_{\\mathrm{sp}} \\text { of } \\mathrm{BaCO}_3} \\\\ & {\\left[\\mathrm{Ba}^{++}\\right]=\\frac{\\mathrm{K}_{\\mathrm{sp}}}{\\left[\\mathrm{CO}_3{ }^{--}\\right]}=\\frac{5.1 \\times 10^{-9}}{1.0 \\times 10^{-4}}} \\end{aligned}$ $=5.1 \\times 10^{-5} \\mathrm{M}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/solid-is-gradually-dissolved-in-a-solution-at-648b5a63417cc3fb48d65bdf"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c35",
+   "no": 56,
+   "q": "Values of dissociation constant, $K_a$ are given as follows : $\\begin{array}{lc}\\text { Acid } & \\boldsymbol{K}_{\\boldsymbol{a}} \\\\ \\mathrm{HCN} & 6.2 \\times 10^{-10} \\\\ \\mathrm{HF} & 7.2 \\times 10^{-4} \\\\ \\mathrm{HNO}_2 & 4.0 \\times 10^{-4}\\end{array}$ Correct order of increasing base strength of the base $\\mathrm{CN}^{-}, \\mathrm{F}^{-}$ and $\\mathrm{NO}_2^{-}$ will be :",
+   "o": [
+    "$\\mathrm{F}^{-} < \\mathrm{CN}^{-} < \\mathrm{NO}_2^{-}$",
+    "$\\mathrm{NO}_2^{-} < \\mathrm{CN}^{-} < \\mathrm{F}^{-}$",
+    "$\\mathrm{F}^{-} < \\mathrm{NO}_2^{-} < \\mathrm{CN}^{-}$",
+    "$\\mathrm{NO}_2^{-} < \\mathrm{F}^{-} < \\mathrm{CN}^{-}$"
+   ],
+   "a": 3,
+   "s": "Higher the value of $\\mathrm{K}_a$ lower will be the value of $\\mathrm{pK}_{\\mathrm{a}}$ i.e. higher will be the acidic nature. Further since $\\mathrm{CN}^{-}, \\mathrm{F}^{-}$ and $\\mathrm{NO}_2^{-}$ are conjugate base of the acids $\\mathrm{HCN}, \\mathrm{HF}$ and $\\mathrm{HNO}_2$ respectively hence the correct order of base strength will be $$ \\mathrm{F}^{-} < \\mathrm{NO}_2^{-} < \\mathrm{CN}^{-} $$ $(\\because$ stronger the acid weaker will be its conjugate base)",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/values-of-dissociation-constant-are-given-as-follows-648b5a63417cc3fb48d65c35"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c32",
+   "no": 57,
+   "q": "$\\mathrm{NaOH}$ is a strong base. What will be $\\mathrm{pH}$ of $5.0 \\times 10^{-2} \\mathrm{M} \\mathrm{NaOH}$ solution ? $(\\log 2=0.3)$",
+   "o": [
+    "$14.00$",
+    "$13.70$",
+    "$13.00$",
+    "$12.70$"
+   ],
+   "a": 4,
+   "s": "Given $\\left[\\mathrm{OH}^{-}\\right]=5 \\times 10^{-2}$ $$ \\begin{aligned} & \\therefore \\mathrm{pOH}=-\\log 5 \\times 10^{-2} \\\\ & \\quad \\quad=-\\log 5+2 \\log 10=1.30 \\\\ & \\because \\mathrm{pH}+\\mathrm{pOH}=14 \\\\ & \\because \\mathrm{pH}=14-\\mathrm{pOH} \\\\ & \\quad=14-1.30=12.70 \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/is-a-strong-base-what-will-be-of-648b5a63417cc3fb48d65c32"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c2f",
+   "no": 58,
+   "q": "Which one of the following arrangements represents the correct order of solubilities of sparingly soluble salts $\\mathrm{Hg}_2 \\mathrm{Cl}_2, \\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3$ , $\\mathrm{BaSO}_4$ and $\\mathrm{CrCl}_3$ respectively?",
+   "o": [
+    "$\\mathrm{BaSO}_4>\\mathrm{Hg}_2 \\mathrm{Cl}_2>\\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3>\\mathrm{CrCl}_3$",
+    "$\\mathrm{BaSO}_4>\\mathrm{Hg}_2 \\mathrm{Cl}_2>\\mathrm{CrCl}_3>\\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3$",
+    "$\\mathrm{BaSO}_4>\\mathrm{CrCl}_3>\\mathrm{Hg}_2 \\mathrm{Cl}_2>\\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3$",
+    "$\\mathrm{Hg}_2 \\mathrm{Cl}_2>\\mathrm{BaSO}_4>\\mathrm{CrCl}_3>\\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3$"
+   ],
+   "a": 2,
+   "s": "$$ \\text { } \\begin{aligned} & \\mathrm{Cr}_2\\left(\\mathrm{SO}_4\\right)_3 \\leftrightharpoons 2 \\mathrm{Cr}^{+++}+3 \\mathrm{SO}_4^{--} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=(2 s)^2(3 s)^3=4 \\mathrm{~s}^2 \\times 27 s^3=108 s^5 \\\\ & \\mathrm{~s}=\\left(\\frac{\\mathrm{K}_{s p}}{108}\\right)^{1 / 5} \\\\ & \\mathrm{Hg}_2 \\mathrm{Cl}_2 \\leftrightharpoons 2 \\mathrm{Hg}^{2+}+2 \\mathrm{Cl}^{-} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=(2 s)^2 \\times(2 s)^2=16 s^4 \\\\ & \\mathrm{~s}=\\left(\\frac{\\mathrm{K}_{s p}}{16}\\right)^{1 / 4} \\\\ & \\mathrm{BaSO}_4 \\leftrightharpoons \\mathrm{Ba}^{++}+\\mathrm{SO}_4^{-} \\\\ & \\mathrm{K}_{\\mathrm{sp}}=s^2 \\\\ & \\mathrm{~s}=\\sqrt{\\mathrm{K}_{\\mathrm{sp}}} \\\\ & \\mathrm{CrCl}_3 \\leftrightharpoons \\mathrm{Cr}^{3+}+3 \\mathrm{Cl}^{-} \\\\ & s \\end{aligned} $$ $$ \\begin{aligned} & \\mathrm{K}_{\\mathrm{sp}}=s \\times(3 s)^3=27 s^4 \\\\ & s=\\left(\\frac{\\mathrm{K}_{s p}}{27}\\right)^{1 / 4} \\end{aligned} $$ Hence the correct order of solubilities of salts is $$ \\sqrt{\\mathrm{K}_{\\mathrm{sp}}}>\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{16}\\right)^{1 / 4}>\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{27}\\right)^{1 / 4}>\\left(\\frac{\\mathrm{K}_{\\mathrm{sp}}}{108}\\right)^{1 / 5} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-arrangements-represents-the-648b5a63417cc3fb48d65c2f"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c88",
+   "no": 59,
+   "q": "What is the $\\mathrm{pH}$ of a $10^{-4} \\mathrm{M} \\mathrm{OH}^{-}$ solution at $330 \\mathrm{~K}$ , if $\\mathrm{K}_{\\mathrm{w}}$ at $330 \\mathrm{~K}$ is $10^{-13.6}$ ?",
+   "o": [
+    "4",
+    "$9.0$",
+    "10",
+    "$9.6$"
+   ],
+   "a": 4,
+   "s": "Given at $330 \\mathrm{~K}$ $$ \\begin{aligned} \\mathrm{K}_w & =10^{-13.6} \\\\ \\text { i.e. } \\quad \\mathrm{pK}_w & =\\mathrm{pH}+\\mathrm{pOH} \\\\ \\because \\quad \\mathrm{pOH}^2 & =-\\log \\left[\\mathrm{OH}^{-}\\right] \\\\ 13.6 & =\\mathrm{pH}+\\mathrm{pOH} \\\\ \\mathrm{pOH} & =-\\log 10^{-4} \\\\ 13.6 & =\\mathrm{pH}+4 \\\\ \\therefore \\quad \\mathrm{pH} & =13.6-4 \\\\ & =9.6 \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-of-a-solution-at-648b5a63417cc3fb48d65c88"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ce2",
+   "no": 60,
+   "q": "What would be the $\\mathrm{pH}$ of a solution obtained by mixing $5 \\mathrm{~g}$ of acetic acid and $7.5 \\mathrm{~g}$ of sodium acetate and making the volume equal to $500 \\mathrm{~mL}$ ? $\\left(\\mathrm{K}_{\\mathrm{a}}=1.75 \\times 10^{-5}, \\mathrm{pK}_{\\mathrm{a}}=4.76\\right)$",
+   "o": [
+    "$\\mathrm{pH}=4.70$",
+    "$\\mathrm{pH} < 4.70$",
+    "$\\mathrm{pH}$ of solution will be equal to $\\mathrm{pH}$ of acetic acid",
+    "$4.76 < \\mathrm{pH} < 5.0$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} \\mathrm{pH} & =\\mathrm{pK}_a+\\log \\frac{[\\text { salt }]}{[\\text { acid }]} \\\\ & =4.76+\\log \\frac{\\frac{7.5}{500}}{\\frac{5}{500}}=4.7+\\log 1.5=4.87 \\end{aligned}$ Hence correct answer is $4.76 < \\mathrm{pH} < 5.0$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/what-would-be-the-of-a-solution-obtained-648b5a63417cc3fb48d65ce2"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65de6",
+   "no": 61,
+   "q": "Assuming that the degree of hydrolysis is small, the $\\mathrm{pH}$ of $0.1 \\mathrm{M}$ solution of sodium acetate $\\left(\\mathrm{K}_{\\mathrm{a}}=1.0 \\times 10^{-5}\\right)$ will be:",
+   "o": [
+    "$5.0$",
+    "$6.0$",
+    "$8.0$",
+    "$9.0$"
+   ],
+   "a": 4,
+   "s": "Sodium acetate is a salt of strong base and weak acid. $$ \\begin{aligned} &\\therefore \\mathrm{pH}=7+\\frac{1}{2} \\mathrm{p} K_a+\\frac{1}{2} \\log c \\quad \\text { where } \\\\ &\\mathrm{p} k_a=-\\log K_a=-\\log 10^{-5}=5 \\\\ &\\log \\mathrm{c}=\\log 10^{-1}=-1 \\\\ &\\mathrm{pH}=7+\\frac{5}{2}-\\frac{1}{2}=9.0 \\end{aligned} $$",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/assuming-that-the-degree-of-hydrolysis-is-small-648b5a64417cc3fb48d65de6"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ced",
+   "no": 62,
+   "q": "Which one of the following arrangements represents the correct order of the proton affinity of the given species :",
+   "o": [
+    "$\\mathrm{I}^{-} < \\mathrm{F}^{-} < \\mathrm{HS}^{-} < \\mathrm{NH}_2^{-}$",
+    "$\\mathrm{HS}^{-} < \\mathrm{NH}_2^{-} < \\mathrm{F}^{-} < \\mathrm{I}^{-}$",
+    "$\\mathrm{F}^{-} < \\mathrm{I}^{-} < \\mathrm{NH}_2^{-} < \\mathrm{HS}^{-}$",
+    "$\\mathrm{NH}_2^{-} < \\mathrm{HS}^{-} < \\mathrm{I}^{-} < \\mathrm{F}^{-}$"
+   ],
+   "a": 1,
+   "s": "The species with the greatest proton affinity will be the strongest base, and its conjugate acid will be the weakest acid. The weakest acid will have the smallest value of $\\mathrm{K}_a$ . Since $\\mathrm{HI}$ is a stronger acid than $\\mathrm{HF}$ which is a stronger acid than $\\mathrm{H}_2 \\mathrm{S}$ , a partial order of proton affinity is $\\mathrm{I}^{-} < \\mathrm{F}^{-} < \\mathrm{HS}^{-}$ Since $\\mathrm{NH}_3$ is a very weak acid, $\\mathrm{NH}_2^{-}$ must be a very strong base. Therefore the correct order of proton affinity is $\\mathrm{I}^{-} < \\mathrm{F}^{-} < \\mathrm{HS}^{-} < \\mathrm{NH}_2^{-}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-arrangements-represents-the-648b5a63417cc3fb48d65ced"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e44",
+   "no": 63,
+   "q": "The conjugate base of hydrazoic acid is:",
+   "o": [
+    "$\\mathrm{N}^{-3}$",
+    "$\\mathrm{N}_3^{-}$",
+    "$\\mathrm{N}_2^{-}$",
+    "$\\mathrm{HN}_3^{-}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{N}_3 \\mathrm{H} \\rightleftharpoons \\mathrm{N}_3^{-}+\\mathrm{H}^{+}$ Hydrazoic acid i.e, conjugate base of hydrazoic acid is $\\mathrm{N}_3^{-}$ .",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-conjugate-base-of-hydrazoic-acid-is-648b5a64417cc3fb48d65e44"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6611a",
+   "no": 64,
+   "q": "pK a of a weak acid HA and pK b of a weak base BOH are 3.2 and 3.4 respectively. The pH of their salt AB solution at 25 o C is",
+   "o": [
+    "6.9",
+    "7.0",
+    "1.0",
+    "7.2"
+   ],
+   "a": 1,
+   "s": "Hydrolysis of salt of weak acid and weak base pH = 1 2 pK w + pK a − pK b = 1 2 14 + 3.2 - 3.4 = 6.9",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/pk-a-of-a-weak-acid-ha-and-648b5a65417cc3fb48d6611a"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ea0",
+   "no": 65,
+   "q": "Zirconium phosphate [ Zr 3 ( PO 4 ) 4 ] dissociates into three zirconium cations of charge​ + 4 and four phosphate anions of charge - 3 . If molar solubility of zirconium phosphate is denoted by s and its solubility product by K sp then which of the following relationship between s and K sp is correct ​?",
+   "o": [
+    "S = K sp / 6 9 1 2 7",
+    "S = K sp / 1 4 4 1 / 7",
+    "S = K sp / 6 9 1 2 1 / 7",
+    "S = K sp / 6 9 1 2 1 / 7"
+   ],
+   "a": 4,
+   "s": "In the saturated solution of Zr 3 PO 4 4 + aq ⇌ 3 Zr 4 + 3 S molar + 4 PO 4 3 - 4 S molar K sp = Zr 4 + 3 PO 4 3 - 4 = 3 S 3 4 S 4 = 2 7 &times; 2 5 6 &times; s 7 = 6 9 1 2 S 7 S = K sp 6 9 1 2 1 / 7",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/zirconium-phosphate-zr-3-po-4-648b5a64417cc3fb48d65ea0"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661c8",
+   "no": 66,
+   "q": "50 &#160; mL of 0 .2 M ammonia solution is treated with 25 &#160; mL &#160; of &#160; 0 . 2 &#160; M &#160; HCl . If pK b of ammonia solution is 4 . 75 , the pH of the mixture will be:",
+   "o": [
+    "8 . 25",
+    "9 . 25",
+    "3 . 75",
+    "4 . 75"
+   ],
+   "a": 2,
+   "s": "&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; NH 3 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; + &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; HCl &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; &#8652; &#8201;&#8201;&#8201;&#8201;&#8201;&#8201; NH 4 Cl moles &#8201; at &#160; &#8203;&#8203;&#8203;&#8203;&#8203;&#8203;&#8203;&#8201; t = 0 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; 50 &#215; . 2 &#215; 10 &#8722; 3 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; 25 &#215; . 2 &#215; 10 &#8722; 3 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; &#8722; moles &#8201; at &#8201;&#8203;&#8203;&#8203; t = t &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; 25 &#215; . 2 &#215; 10 &#8722; 3 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; 0 &#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201;&#8201; 25 &#215; . 2 &#215; 10 &#8722; 3 &#8756; &#160; salt &#160; &#38; &#160; base &#160; present &#160; in &#160; soluton , &#160; so &#160; it &#160; is &#160; basic &#160; Buffer &#160; solution . pOH = pkb &#160; &#160; NH 3 &#160; + log &#8289; salt base = 4 .75 &#8756; &#160; pOH = Pkb = 4 .75 pH = 14 - pOH = 14 - 4 . 75 = 9 . 25 .",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/50-ml-of-0-2-m-ammonia-solution-648b5a65417cc3fb48d661c8"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66237",
+   "no": 67,
+   "q": "Which of the following salts is the most basic in aqueous solution?",
+   "o": [
+    "Pb CH 3 COO 2",
+    "Al CN 3",
+    "CH 3 COOK",
+    "FeCl 3"
+   ],
+   "a": 3,
+   "s": "Salt of Pb ( OH ) 2 + &#8201; CH 3 COOH Weak base Weak acid Salt of &#8201;&#8201;&#8201; Al ( OH ) 3 + HCN Weak base Weak acid Salt of Fe ( OH ) 3 + HCl Weak base Strong acid Hence, the nature of the solution is basic.",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-salts-is-the-most-648b5a65417cc3fb48d66237"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6616f",
+   "no": 68,
+   "q": "Addition of sodium hydroxide solution to a weak acid (HA) results in a buffer of pH 6. If ionization constant of HA is 10 - 5 , the ratio of salt to acid concentration in the buffer solution will be:",
+   "o": [
+    "10 : 1",
+    "4 : 5",
+    "5 : 4",
+    "1 : 10"
+   ],
+   "a": 1,
+   "s": "p H = p k a + l o g &#8201; &#160; S a l t &#160; A c i d &#160; &#160; ( &#8757;&#160;[Salt]=[Anion] ) &#8658; 6 = 5 + log &#8289; &#160; &#160; S a l t A c i d &#8658; 1 = log&#160; &#8289; S a l t A c i d &#8658; l o g 10 = log&#160; &#8289; S a l t A c i d &#160; S a l t a c i d = 10 1",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/addition-of-sodium-hydroxide-solution-to-a-weak-648b5a65417cc3fb48d6616f"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66226",
+   "no": 69,
+   "q": "An aqueous solution contains an unknown concentration of Ba 2 + . When 50 &#160; mL &#160; of &#160; a &#160; 1 &#160; M solution of Na 2 SO 4 is added, BaSO 4 just begins to precipitate. The final volume is 500 &#160; mL . The solubility product of BaSO 4 is 1 &#215; 10 - 10 . What is the original concentration of Ba 2 + ?",
+   "o": [
+    "1 .0 &#215; 10 - 10 M",
+    "5 &#215; 10 - 9 M",
+    "2 &#215; 10 - 9 M",
+    "1 .1 &#215; 10 - 9 M"
+   ],
+   "a": 4,
+   "s": "Ba + 2 + SO 4 2 &#8722; &#8652; BaSO 4 ( s ) ppt Final conc. of [ SO 4 2 &#8722; ] = MV 1 V 1 + V 2 = 1 &#215; 50 500 = 0 .1 M Final conc.of [ Ba + 2 ] When BaSO 4 start precipitating K SP = Q SP = [ Ba + 2 ] [ SO 4 2 &#8722; ] 10 &#8722; 10 = [ Ba + 2 ] ( 0 .1 M ) Initial conc. [ Ba + 2 ] ; initial volume was = 500 - 50 = 450 &#160; ml M 1 V 1 = M 2 V 2 M 1 = M 2 V 2 V 1 = 10 &#8722; 9 &#215; 500 450 M 1 = 1 .1 &#215; 10 &#8722; 9 M",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-aqueous-solution-contains-an-unknown-concentration-of-648b5a65417cc3fb48d66226"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6622b",
+   "no": 70,
+   "q": "Which of the following are Lewis acids?",
+   "o": [
+    "BCl 3 and AlCl 3",
+    "PH 3 and BCl 3",
+    "AlCl 3 and CCl 4",
+    "PH 3 and CCl 4"
+   ],
+   "a": 1,
+   "s": "Both BCl 3 &#160; and &#160; AlCl 3 have vacant p - orbital and incomplete octet. So they accept lone pair and act as Lewis acids.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-are-lewis-acids-648b5a65417cc3fb48d6622b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6633f",
+   "no": 71,
+   "q": "The minimum volume of water required to dissolve 0.1 g lead (II) chloride to get a saturated solution ( K s p of P b C l 2 = 3.2 &#215; 10 - 8 ;atomic mass of P b = 207 &#160; u ) is:",
+   "o": [
+    "1.798 L",
+    "0.36 L",
+    "17.98 L",
+    "0.18 L"
+   ],
+   "a": 4,
+   "s": "( K s p ) P b C l 2 = 32 &#215; 10 - 9 PbCl 2 = Pb 2 + &#160; &#160; s &#160;&#160; &#160; + 2 Cl - &#160; 2 s K s p = &#160; P b 2 + &#160; 2 C l - 2 K s p = 4 s 3 &#160; = &#160; 32 &#215; 10 - 9 s 3 &#160; = &#160; 8 &#215; 10 - 9 s = 2 &#215; 10 - 3 M w M . w &#215; 1 V L = 2 &#215; 10 - 3 0.1 278 &#215; 1 V L = 2 &#215; 10 - 3 V L = 0.1 &#215; 1000 278 &#215; 2 = 0.18 &#160; L",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-minimum-volume-of-water-required-to-dissolve-648b5a65417cc3fb48d6633f"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66336",
+   "no": 72,
+   "q": "Which of the following is a Lewis acid?",
+   "o": [
+    "PH 3",
+    "NF 3",
+    "NaH",
+    "B ( CH 3 ) 3"
+   ],
+   "a": 4,
+   "s": "As boron has vacant p-orbital (electron-deficient species), it will behave like a Lewis acid.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-is-a-lewis-acid-648b5a65417cc3fb48d66336"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6628b",
+   "no": 73,
+   "q": "The minimum volume of water required to dissolve $0.1 \\mathrm{~g}$ lead (II) chloride to get a saturated solution $\\left(K_{\\mathrm{SP}}\\right.$ of $\\mathrm{PbCl}_2=3.2 \\times 10^{-8}$ ; atomic mass of $\\mathrm{Pb}=207 \\mathrm{~u})$ is :",
+   "o": [
+    "$1.798 \\mathrm{~L}$",
+    "$0.36 \\mathrm{~L}$",
+    "$17.95 \\mathrm{~L}$",
+    "$0.18 \\mathrm{~L}$"
+   ],
+   "a": 4,
+   "s": "$\\left(\\mathrm{K}_{\\mathrm{sp}}\\right)_{\\mathrm{PbCl}_2}=3.2 \\times 10^{-8}=32 \\times 10^{-9}$ $\\mathrm{PbCl}_2 \\rightleftharpoons\\underset{\\mathrm{s}}{\\mathrm{Pb}^{2+}}+\\underset{2 \\mathrm{s}}{2 \\mathrm{Cl}^{-}}$ $\\mathrm{K}_{\\mathrm{sp}}=\\left[\\mathrm{Pb}^{2+}\\right]\\left[\\mathrm{Cl}^{-}\\right]^2$ $\\mathrm{~K}_{\\mathrm{sp}}=4 \\mathrm{s}^3=32 \\times 10^{-9}$ $\\mathrm{~s}^3=8 \\times 10^{-9}$ $\\mathrm{~s}=2 \\times 10^{-3} \\mathrm{M}$ $\\frac{\\mathrm{w}}{\\mathrm{M} . \\mathrm{W}.} \\times \\frac{1}{\\mathrm{~V}_{\\mathrm{L}}}=2 \\times 10^{-3}$ $\\frac{0.1}{278} \\times \\frac{1}{\\mathrm{~V}_{\\mathrm{L}}}=2 \\times 10^{-3}$ $\\mathrm{~V}_{\\mathrm{L}}=\\frac{0.1 \\times 1000}{278 \\times 2}=0.18 \\mathrm{~L}$",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-minimum-volume-of-water-required-to-dissolve-648b5a65417cc3fb48d6628b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66282",
+   "no": 74,
+   "q": "Which of the following is a Lewis acid?",
+   "o": [
+    "$\\mathrm{PH}_3$",
+    "$\\mathrm{NF}_3$",
+    "$\\mathrm{NaH}$",
+    "$\\mathrm{B}\\left(\\mathrm{CH}_3\\right)_3$"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-is-a-lewis-acid-648b5a65417cc3fb48d66282"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66554",
+   "no": 75,
+   "q": "20 &#8201; ml of 0.1&#8201;M&#8201;H 2 SO 4 &#8201; solution is added to 30 &#8201; mL of 0 .2 &#8201; M &#8201; NH 4 OH solution. The pH of the resultant mixture is: pk b &#160; of &#160; NH 4 OH = 4 .7",
+   "o": [
+    "5.0",
+    "5.2",
+    "9.4",
+    "9.0"
+   ],
+   "a": 4,
+   "s": "Millimoles of H 2 S O 4 = 20 &#215; 0.1 = 2 Millimoles of N H 4 O H = 30 &#215; 0.2 = 6 Hence, the solution will act as a basic buffer. p O H = p K b + l o g s a l t B a s e N H 4 + = 2 &#215; N H 4 2 S O 4 ; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; N H 4 + = 4 p O H = p K b + l o g N H 4 + N H 3 = 4.7 + l o g 4 2 = 4.7 + 0.3010 = 5.010 p H = 14 - p O H = 9",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/20-ml-of-0-1-m-h-2-so-648b5a66417cc3fb48d66554"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d666bc",
+   "no": 76,
+   "q": "A mixture of 100 &#160; m &#160; mol of Ca ( OH ) 2 and 2 &#160; g of sodium sulphate was dissolved in water and the volume was made up to 100 &#160; mL . What is the mass of calcium sulphate formed and the concentration of OH - in resulting solution, respectively? (Molar mass of Ca OH 2 , &#160; Na 2 SO 4 and CaSO 4 are 74 , &#160; 143 &#160; and 136 &#160; g &#8201; mol - 1 , respectively; K sp of Ca OH 2 &#160; is &#8201; 5 .5 &#215; 10 - 6 )",
+   "o": [
+    "1 .9 &#8201; g , &#8201; 0 .14 &#8201; mol &#8201; L - 1",
+    "13 .6 &#8201; g , &#8201; 0 .28 &#8201; mol &#8201; L - 1",
+    "1 .9 &#8201; g , &#8201; 0 .28 &#8201; mol &#8201; L - 1",
+    "13 .6 &#8201; g , &#8201; 0 .14 &#8201; mol &#8201; L - 1"
+   ],
+   "a": 3,
+   "s": "Mass of CaSO 4 = 14 &#215; 136 1000 = 1 .9 &#160; g CaSO 4 = 14 &#215; 136 1000 = 1 .9 &#160; g OH - = 28 100 = 0 .28 &#160; M",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-mixture-of-100-m-mol-of-ca-648b5a66417cc3fb48d666bc"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66762",
+   "no": 77,
+   "q": "The amphoteric hydroxide is:",
+   "o": [
+    "$\\mathrm{Be}(\\mathrm{OH})_{2}$",
+    "$\\mathrm{Ca}(\\mathrm{OH})_{2}$",
+    "$\\mathrm{Mg}(\\mathrm{OH})_{2}$",
+    "$\\operatorname{Sr}(\\mathrm{OH})$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{Be}(\\mathrm{OH})$ , is amphoteric in nature.",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-amphoteric-hydroxide-is-648b5a67417cc3fb48d66762"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66500",
+   "no": 78,
+   "q": "In an acid-base titration, 0.1 &#160; M &#160; H C l solution was added to the N a O H solution of unknown strength. Which of the following correctly shown the change of p H of the titration mixture in this experiment?",
+   "o": [
+    "A",
+    "B",
+    "D",
+    "C"
+   ],
+   "a": 1,
+   "s": "For titration of strong base with strong acid p H changes sharply near equivalence point and at equivalent point p H sharply decreases because strong base & strong acid dissociate completely. H C l S A &#8201; + &#8201; N a O H S B &#8594; N aCl + &#8201; H 2 O l at equivalent point p H = 7 and at endpoint solution will be neutral.",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-an-acid-base-titration-0-1-m-h-c-648b5a66417cc3fb48d66500"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663fa",
+   "no": 79,
+   "q": "If solubility product of Z r 3 ( P O 4 ) 4 is denoted by K s p and its molar solubility is denoted by S , then which of the following relation between S and K s p is correct?",
+   "o": [
+    "S = K s p 144 1 6",
+    "S = K s p 6912 1 7",
+    "S = K s p 929 1 9",
+    "S = K s p 216 1 7"
+   ],
+   "a": 2,
+   "s": "Z r 3 P O 4 4 s &#8652; 3 Z r + 4 3 s a q + 4 P O 4 3 - 4 s a q K s p = Z r + 4 3 P O 4 3 - 4 = 3 s 3 4 s 4 K s p = 6912 &#160; S 7 s = K s p / 6912 1 7",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/if-solubility-product-of-z-r-3-648b5a66417cc3fb48d663fa"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66933",
+   "no": 80,
+   "q": "If K sp of Ag 2 CO 3 is 8 &#215; 10 - 12 , the molar solubility of Ag 2 CO 3 in 0 .1 &#8201; M &#8201; AgNO 3 is:",
+   "o": [
+    "8 x 10 - 13 M",
+    "8 x 10 - 11 M",
+    "8 x 10 - 12 M",
+    "8 x 10 - 10 M"
+   ],
+   "a": 4,
+   "s": "(i) (ii) K s p = 8 &#215; 10 &#8722; 12 = ( 2 S &#8242; + 0.1 ) 2 S &#8242; or S &#8242; = 8 &#215; 10 &#8722; 10 M",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/if-k-sp-of-ag-2-co-3-648b5a67417cc3fb48d66933"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6666e",
+   "no": 81,
+   "q": "The p H of a 0.02 &#160; M N H 4 C l solution will be [Given: K b N H 4 O H = 10 - 5 and log &#8289; 2 = 0.301 ]",
+   "o": [
+    "4.65",
+    "2.65",
+    "4.35",
+    "5.35"
+   ],
+   "a": 4,
+   "s": "N H 4 C l is a salt of a strong acid and a weak base. pH = 1 2 pK w - pK b - logC = 1 2 14 - 5 - log &#8289; 2 &#215; 10 - 2 = 1 2 9 - log &#8289; 2 - log &#8289; 10 - 2 = 1 2 9 - log &#8289; 2 + 2 = 10.7 2 = 5.35",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-p-h-of-a-0-02-m-n-648b5a66417cc3fb48d6666e"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66616",
+   "no": 82,
+   "q": "Consider the following statements ( a ) The pH of a mixture containing 400 &#160; m L of 0.1 &#160; M &#160; H 2 S O 4 and 400 &#160; m L of 0.1 &#160; M &#160; N a O H will be approximately 1.3 . ( b ) Ionic product of water is temperature dependent. ( c ) A monobasic acid with K a = 10 - 5 has a p H = 5 . The degree of dissociation of this acid is 50 % . ( d ) The Le Chatelier's principle is not applicable to common-ion effect. The correct statements are:",
+   "o": [
+    "( b ) and ( c )",
+    "( a ) , ( b ) and ( d )",
+    "( a ) and ( b )",
+    "( a ) , ( b ) and ( c )"
+   ],
+   "a": 4,
+   "s": "Strong acid + Strong base mixture n H 2 S O 4 > n [ N a O H ] So H + will be more H + = 2 × 0.1 × 400 - 0.1 × 400 800 = 0.05 p H = - log ⁡ H + = - log ⁡ 0.05 = 1.3 (b) The ionic product of water is temperature dependent (c) H C O O H ⇌ H + + H C O O - (weak acid) k a = C α 2 1 - α k a = C α . α 1 - α k a = H + α 1 - α 10 - 5 = 10 - 5 × α 1 - α 1 - α = α α = 1 2 = 0.5 (d) Le-Chatelier’s Principle in applicable on Common Ion Effect",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-statements-a-the-648b5a66417cc3fb48d66616"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662d5",
+   "no": 83,
+   "q": "Following four solutions are prepared by mixing different volumes of $\\mathrm{NaOH}$ and $\\mathrm{HCl}$ of different concentrations, $\\mathrm{pH}$ of which one of them will be equal to 1 ?",
+   "o": [
+    "$55 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{HCl}+45 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{NaOH}$",
+    "$75 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{HCl}+25 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{NaOH}$",
+    "$100 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{HCl}+100 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{NaOH}$",
+    "$60 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{HCl}+40 \\mathrm{~mL} \\frac{\\mathrm{M}}{10} \\mathrm{NaOH}$"
+   ],
+   "a": 2,
+   "s": "$75 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{HCl}+25 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{NaOH}$ $25 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{NaOH}$ will neutralise $25 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{HCl}$ $75-25=50 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{HCl}$ will remain. Total volume will be $75+25=100 \\mathrm{~mL}$ $50 \\mathrm{~mL} \\frac{\\mathrm{M}}{5} \\mathrm{HCl}$ is diluted to $100 \\mathrm{~mL}$ $\\left[\\mathrm{H}^{+}\\right]=[\\mathrm{HCl}]=\\frac{\\mathrm{M}}{5} \\times \\frac{50}{100}=\\frac{\\mathrm{M}}{10}$ $$ \\mathrm{pH}=-\\log _{10}\\left[\\mathrm{H}^{+}\\right]=-\\log _{10} \\frac{\\mathrm{M}}{10}=1 $$",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/following-four-solutions-are-prepared-by-mixing-different-648b5a65417cc3fb48d662d5"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66877",
+   "no": 84,
+   "q": "The molar solubility of C d O H 2 is 1.84 &#215; 10 - 5 M in water. The expectes solunility of C d O H 2 in a buffer solution of p H = 12 is:",
+   "o": [
+    "2.49 × 10 - 10 M",
+    "2.49 1.84 × 10 - 9 M",
+    "1.84 × 10 - 9 M",
+    "6.23 × 10 - 11 M"
+   ],
+   "a": 1,
+   "s": "K s p = 4 s 3 = 4 &#215; 1.84 &#215; 10 - 5 3 C d S ' O H 2 &#8652; C d + 2 S ' + 2 O H - 10 - 2 + S ' &#8771; 10 - 2 S ' &#215; 10 - 2 2 = 4 &#215; 1.84 &#215; 10 - 5 3 S ' = 4 &#215; 1.84 3 &#215; 10 - 11 ( S ' ) = 2.491 &#215; 10 - 10 M",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-solubility-of-c-d-o-h-648b5a67417cc3fb48d66877"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66829",
+   "no": 85,
+   "q": "What is the molar solubility of A I O H 3 in 0.2 M &#160; N a O H solution? Given that, solubility product of Al O H 3 = 2.4 &#215; 10 - 24 :",
+   "o": [
+    "3 × 10 - 19",
+    "12 × 10 - 21",
+    "12 × 10 - 23",
+    "3 × 10 - 22"
+   ],
+   "a": 4,
+   "s": "Concept of common - i o n will be applicable for O H - group. Al OH 3 &#8652; A l 3+ &#160; S&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#160; + 3 O H - 3 s + 0.2 K s p for A l O H 3 = 2.4 &#215; 10 - 24 = s 3 s + 0.2 3 Looking at K s p , it is clear that s will be much lesser than 0.2 . Or, s &#8810; 0.2 s &#215; 0.2 3 = 2.4 &#215; 10 - 24 &#8658; s = 2.4 &#215; 10 - 24 / 0.008 or, s = 3 &#215; 10 - 22",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-molar-solubility-of-a-i-648b5a67417cc3fb48d66829"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d56",
+   "no": 86,
+   "q": "For the following Assertion and Reason, the correct option is: Assertion: The p H of water increases with increase in temperature. Reason: The dissociation of water into H + and O H - is an exothermic reaction.",
+   "o": [
+    "Both assertion and reason are true, and the reason is the correct explanation for the assertion.",
+    "Both assertion and reason are false.",
+    "Both assertion and reason are true, but the reason is not the correct explanation for the assertion.",
+    "Assertion is not true, but reason is true."
+   ],
+   "a": 2,
+   "s": "H 2 O ( l ) &#8652; H ( aq ) + + OH ( aq ) &#8722; For ionization of H 2 O: &#916; H&#62;O &#8658; Endothermic on temperature increase reaction shifts forward &#8658; both H + and H - increase &#8658; pH & pOH decreases.",
+   "c": "Ionic Equilibrium",
+   "topic": "Ionic Product of Water",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-the-following-assertion-and-reason-the-correct-648b5a69417cc3fb48d66d56"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66d06",
+   "no": 87,
+   "q": "The stoichiometry and solubility product of a salt with the solubility curve given below is, respectively:",
+   "o": [
+    "X 2 Y , 2 × 10 - 9 M 3",
+    "X Y 2 , 4 × 10 - 9 M 3",
+    "X Y 2 , 1 × 10 - 9 M 3",
+    "X Y , 2 × 10 - 6 M 3"
+   ],
+   "a": 2,
+   "s": "X Y 2 s &#8594; X + a q 10 &#8722; 3 + 2 Y &#8722; a q 2 &#215; 10 &#8722; 3 K sp = X + Y &#8722; 2 K sp = 10 &#8722; 3 2 &#215; 10 &#8722; 3 2 K sp = 4 &#215; 10 &#8722; 9 M 3",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-stoichiometry-and-solubility-product-of-a-salt-648b5a68417cc3fb48d66d06"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ddf",
+   "no": 88,
+   "q": "The solubility product of C r ( O H ) 3 at 298 K is 6.0 &#215; 10 - 31 . The concentration of hydroxide ions in a saturated solution of C r O H 3 will be",
+   "o": [
+    "2.22 × 10 - 31 1 4",
+    "18 × 10 - 31 1 4",
+    "18 × 10 - 31 1 2",
+    "4.86 × 10 - 29 1 4"
+   ],
+   "a": 2,
+   "s": "C r O H 3 → C r + 3 + 3 O - K s p = s . 3 S 3 &#8658; 6 × 10 - 31 = 27 . 3 s 4 &#8658; s = 6 27 × 10 - 31 1 / 4 O H - = 3 s = 3 × 6 27 × 10 - 31 14 = 18 × 10 - 31 1 / 4 M",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-product-of-c-r-o-648b5a69417cc3fb48d66ddf"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d92",
+   "no": 89,
+   "q": "The K s p for the following dissociation is 1.6 &#215; 10 - 5 P b C l 2 s &#8652; P b a q 2 + + 2 C l a q - Which of the following choices is correct for a mixture of 300 &#160; m L&#160; 0.134&#160; M &#160; P b N O 3 2 and 100 &#160; m L 0.4&#160; M&#160; N a C l ?",
+   "o": [
+    "Not enough data provided",
+    "Q < K s p",
+    "Q > K s p",
+    "Q = K s p"
+   ],
+   "a": 3,
+   "s": "Q = P b 2 + C l - 2 = 300 &#215; 0.134 400 &#215; 100 &#215; 0.4 400 2 = 3 &#215; 0.134 4 &#215; 0.1 2 = 0.105 &#215; 10 - 2 = 1.005 &#215; 10 - 3 Q &#62; K s p",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-k-s-p-for-the-following-dissociation-648b5a69417cc3fb48d66d92"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a14",
+   "no": 90,
+   "q": "An acidic buffer is obtained on mixing:",
+   "o": [
+    "100 mL &#8201; of &#8201; 0 .1 MCH 3 COOH &#8201; and &#8201; 100 mL &#8201; of &#8201; 0 .1 MNaOH",
+    "100 mL &#8201; of &#8201; 0 .1 MHCl &#160; and &#8201; 200 mL &#8201; of &#8201; 0 .1 MNaCl",
+    "100 mL &#8201; o f &#8201; 0 .1 M C H 3 C O O H &#8201; a n d &#8201; 200 mL &#8201; o f &#8201; 0 .1 M N a O H",
+    "100 mL &#8201; of &#8201; 0 .1 MHCl &#160; and &#8201; 200 mL &#8201; of &#8201; 0 .1 MCH 3 COONa"
+   ],
+   "a": 4,
+   "s": "Mixture of weak acid and its salt with strong base acts as buffer solution.",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-acidic-buffer-is-obtained-on-mixing-648b5a68417cc3fb48d66a14"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6726e",
+   "no": 91,
+   "q": "The solubility of AgCN in a buffer solution of pH = 3 is x . The value of x is: [Assume : No cyano complex is formed ; K sp AgCN = 2 . 2 &#215; 10 - 16 and K a HCN = 6 . 2 &#215; 10 - 10 ]",
+   "o": [
+    "1 . 9 &#215; 10 - 5",
+    "2 . 2 &#215; 10 - 16",
+    "0 . 625 &#215; 10 - 6",
+    "1 . 6 &#215; 10 - 6"
+   ],
+   "a": 1,
+   "s": "Let, the solubility be x Given that, K sp AgCN = 2 . 2 &#215; 10 - 16 and K a HCN = 6 . 2 &#215; 10 - 10 AgCN &#8652; Ag + x + CN - x &#160;&#160; K sp = 2 . 2 &#215; 10 - 16 H + + CN - &#8652; HCN &#160;&#160; K = 1 &#160; K a = 1 6 . 2 &#215; 10 - 10 K sp &#215; 1 &#160; K a = Ag + CN - &#215; [ HCN ] H + CN - 2 . 2 &#215; 10 - 16 &#215; 1 6 . 2 &#215; 10 - 10 = [ S ] [ S ] 10 - 3 S 2 = 2 . 2 6 . 2 &#215; 10 - 9 S 2 = 3 . 55 &#215; 10 - 10 S = 3 . 55 &#215; 10 - 10 S = 1 . 88 &#215; 10 - 5 &#8658; 1 . 9 &#215; 10 - 5",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-of-agcn-in-a-buffer-solution-648b5a6a417cc3fb48d6726e"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66bd6",
+   "no": 92,
+   "q": "Arrange the following solutions in the decreasing order of pOH : (A) 0 . 01 &#160; MHCl (B) 0 . 01 &#160; MNaOH (C) 0 . 01 &#160; MCH 3 COONa (D) 0 . 01 &#160; MNaCl",
+   "o": [
+    "( A ) &#62; ( C ) &#62; ( D ) &#62; ( B )",
+    "( A ) &#62; ( D ) &#62; ( C ) &#62; ( B )",
+    "( B ) &#62; ( C ) &#62; ( D ) &#62; ( A )",
+    "( B ) &#62; ( D ) &#62; ( C ) &#62; ( A )"
+   ],
+   "a": 2,
+   "s": "&#160;&#160; pH 0 . 01 MHCl = 2 pH of 0 . 01 MNaOH = 12 pH of 0 . 01 MCH 3 COONa &#62; 7 pH of 0 . 01 MNaCl = 7 So the order of pH : B &#62; C &#62; D &#62; A So the order of pOH : &#160; &#160; B &#60; C &#60; D &#60; A",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-solutions-in-the-decreasing-order-648b5a68417cc3fb48d66bd6"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672bf",
+   "no": 93,
+   "q": "The solubility of Ca OH 2 in water is : [Given : The solubility product of Ca OH 2 in water = 5 . 5 &#215; 10 - 6 ]",
+   "o": [
+    "1 . 77 &#215; 10 - 2",
+    "1 . 77 &#215; 10 - 6",
+    "1 . 11 &#215; 10 - 2",
+    "1 . 11 &#215; 10 - 6"
+   ],
+   "a": 3,
+   "s": "Given that, The solubility product of Ca OH 2 in water = 5 . 5 &#215; 10 - 6 Ca OH 2 &#8652; Ca 2 + aq s + 2 OH - aq 2 s k sp = s 2 &#160; s 2 &#8658; 5 . 5 &#215; 10 - 6 = 4 &#160; s 3 4 s 3 = 5 . 5 &#215; 10 - 6 s = 5 . 5 4 1 / 3 &#215; 10 - 2 s = 1 . 11 &#215; 10 - 2",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-of-ca-oh-2-in-water-648b5a6a417cc3fb48d672bf"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f43",
+   "no": 94,
+   "q": "Which of the following compound CANNOT act as a Lewis base?",
+   "o": [
+    "NF 3",
+    "PCl 5",
+    "SF 4",
+    "ClF 3"
+   ],
+   "a": 2,
+   "s": "Lewis base: Chemical species which has capability to donate electron pair. In NF 3 , &#160; SF 4 , &#160; ClF 3 central atom (i.e. N , S , Cl ) having lone pair therefore act as Lewis base. In PCl 5 , central atom P does not have lone pair therefore does not act as Lewis base.",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-compound-cannot-act-as-648b5a69417cc3fb48d66f43"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67102",
+   "no": 95,
+   "q": "A solution is 0 . 1 M in Cl - and 0 . 001 M in CrO 4 2 - . Solid AgNO 3 is gradually added to it Assuming that the addition does not change in volume and K sp ( AgCl ) = 1 . 7 &#215; 10 - 10 M 2 and K sp Ag 2 CrO 4 = 1 . 9 &#215; 10 - 12 M 3 . Select correct statement from the following:",
+   "o": [
+    "AgCl precipitates first because its K sp is high.",
+    "Ag 2 CrO 4 precipitates first as its K sp is low.",
+    "Ag 2 CrO 4 precipitates first because the amount of Ag + needed is low.",
+    "AgCl will precipitate first as the amount of Ag + needed to precipitate is low."
+   ],
+   "a": 4,
+   "s": "i &#160; Ag + required to ppt AgCl s Ksp = IP = Ag + Cl - = 1 . 7 &#215; 10 - 10 Ag + = 1 . 7 &#215; 10 - 9 ii &#160; Ag + required to ppt Ag 2 CrO 4 s Ksp = IP = [ Ag + ] 2 CrO 4 - 2 = 1 . 9 &#215; 10 - 12 Ag + = 4 . 3 &#215; 10 - 5 Ag + required to ppt AgCl is low so AgCl will ppt 1 st .",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-solution-is-0-1-m-in-648b5a6a417cc3fb48d67102"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673d8",
+   "no": 96,
+   "q": "Given below are two statements: Statement I : In the titration between strong acid and weak base methyl orange is suitable as an indicator. Statement II : For titration of acetic acid with $\\mathrm{NaOH}$ phenolphthalein is not a suitable indicator. In the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false"
+   ],
+   "a": 4,
+   "s": "(1) MeOH is suitable indicator for titration of strong acid and weak base. (2) Acetic acid is weak acid and NaOH is strong base. Phenolphthalein is suitable indicator for titration of weak acid and strong base.",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a6b417cc3fb48d673d8"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6791a",
+   "no": 97,
+   "q": "Assertion: The amphoteric behaviour of water is explained by Lewis acid base theory Reason: water acts as acid with NH 3 and base with H 2 S",
+   "o": [
+    "Both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+    "Both Assertion and Reason are true but Reason is NOT the correct explanation of Assertion.",
+    "Assertion is true but Reason is false.",
+    "Assertion is false but Reason is true."
+   ],
+   "a": 4,
+   "s": "H 2 O &#9183; Acid + N &#168; H 3 &#9183; Base &#8594; OH - + NH 4 + H 2 O &#9183; Base &#160; + H 2 S Acid &#10230; H 3 O + + HS &#8854; The amphoteric behaviour of H 2 O is explained by Br&oslash;nsted theory not the Lewis acid base theory. So, we can say Assertion is false, but reason is true.",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/assertion-the-amphoteric-behaviour-of-water-is-explained-648b5a6c417cc3fb48d6791a"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67916",
+   "no": 98,
+   "q": "The K sp for bismuth sulphide Bi 2 S 3 is 1 . 08 &#215; 10 - 73 . The solubility of Bi 2 S 3 in molL - 1 at 298 &#160; K is",
+   "o": [
+    "1 . 0 &#215; 10 - 15",
+    "2 . 7 &#215; 10 - 12",
+    "3 . 2 &#215; 10 - 10",
+    "4 . 2 &#215; 10 - 8"
+   ],
+   "a": 1,
+   "s": "Bi 2 S 3 will get dissociated as: Bi 2 S 3 &#8652; 2 Bi + 3 + 3 S - 2 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; 2 s &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; 3 s Here, K sp = 2 s 2 3 s 3 = 108 &#160; s 5 s = K sp 108 1 5 s = 1 . 08 &#215; 10 - 73 108 1 5 s = 10 - 15 &#160; mol &#160; L - 1",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-k-sp-for-bismuth-sulphide-bi-2-648b5a6c417cc3fb48d67916"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d4e",
+   "no": 99,
+   "q": "A student needs to prepare a buffer solution of propanoic acid and its sodium salt with pH 4 . The ratio of CH 3 CH 2 COO - CH 3 CH 2 COOH required to make buffer is Given : K a CH 3 CH 2 COOH = 1 . 3 &#215; 10 - 5",
+   "o": [
+    "0 . 03",
+    "0 . 13",
+    "0 . 23",
+    "0 . 33"
+   ],
+   "a": 2,
+   "s": "Henderson's equation for calculating p H of acidic buffer solutions is given as pH = pK a + log Salt Acid pH = pK a + log CH 3 COO - CH 3 COOH 4 = 5 - log ( 1 . 3 ) + log CH 3 COO - CH 3 COOH log 1 . 3 &#215; 10 - 1 = log CH 3 COO - CH 3 COOH CH 3 COO - CH 3 COOH = 0 . 13",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-student-needs-to-prepare-a-buffer-solution-648b5a6e417cc3fb48d67d4e"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e5c",
+   "no": 100,
+   "q": "The solubility of AgCl will be maximum in which of the following?",
+   "o": [
+    "0 . 01 &#160; M &#160; HCl",
+    "0 . 01 &#160; M &#160; KCl",
+    "Deionised water",
+    "0 . 01 M &#160; AgNO 3"
+   ],
+   "a": 3,
+   "s": "Due to the common ion effect of chloride, the solubility of silver chloride is less in HCl and KCl , compared to solubility in water. In deionized water no common ion effect will take place so maximum solubility AgCl ( s ) &#8652; Ag + ( aq ) + Cl - ( aq )",
+   "c": "Ionic Equilibrium",
+   "topic": "Solubility",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-solubility-of-agcl-will-be-maximum-in-648b5a6e417cc3fb48d67e5c"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67872",
+   "no": 101,
+   "q": "In base vs. Acid titration, at the end point methyl orange is present as",
+   "o": [
+    "quinonoid form",
+    "heterocyclic form",
+    "phenolic form",
+    "benzenoid form"
+   ],
+   "a": 1,
+   "s": "Methyl orange is a popular pH indicator that is used in the acid base titration.Unlike a universal indicator, methyl orange does not have a full spectrum of color change, but it has a sharp end point.The colour of the solution changes from yellow to red when methyl orange is used as an indicator.That means in acidic medium it is red and exists in quinonoid form",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/in-base-vs-acid-titration-at-the-end-648b5a6c417cc3fb48d67872"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67808",
+   "no": 102,
+   "q": "20 &#160; mL of 0 . 1 M &#160; NH 4 OH is mixed with 40 &#160; mL of 0 . 05 &#160; M &#160; HCl . The pH of the mixture is nearest to: (Given: K b NH 4 OH = 1 &#215; 10 - 5 , &#160; log 2 = 0 . 30 , log 3 = 0 . 48 , &#160; log 5 = 0 . 69 , &#160; log 7 = 0 . 84 , log 11 = 1 . 04 )",
+   "o": [
+    "3 . 2",
+    "4 . 2",
+    "5 . 2",
+    "6 . 2"
+   ],
+   "a": 3,
+   "s": "&#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; NH 4 OH + HCl &#8594; NH 4 Cl + H 2 O mmole &#160; &#160; 2 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; 2 after &#160; reaction &#160; - &#160; &#160; &#160; &#160; - &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; 2 &#160; milimoles NH 4 + = 2 &#160; mmole 60 &#160; ml = 1 30 M pH = pK w - pK b - logC 2 = 14 - 5 + 1 . 48 2 = 5 . 24",
+   "c": "Ionic Equilibrium",
+   "topic": "Salt Hydrolysis",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/20-ml-of-0-1-m-nh-648b5a6c417cc3fb48d67808"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67861",
+   "no": 103,
+   "q": "Ka 1 , Ka 2 and Ka 3 are the respective ionization constants for the following reactions a , b and c . (a) H 2 C 2 O 4 &#8652; H + + HC 2 O 4 - (b) HC 2 O 4 - &#8652; H + + HC 2 O 4 2 - (c) H 2 C 2 O 4 &#8652; 2 H + + C 2 O 4 2 - The relationship between K a 1 , &#160; K a 2 and K a 3 is given as",
+   "o": [
+    "K a 3 = K a 1 + K a 2",
+    "K a 3 = K a 1 K a 2",
+    "K a 3 = K a 1 - K a 2",
+    "K a 3 = K a 1 &#215; K a 2"
+   ],
+   "a": 4,
+   "s": "H 2 C 2 O 4 &#8652; H + + HC 2 O 4 - K a 1 H 2 C 2 O 4 - &#8652; H + + C 2 O 4 2 - K a 2 H 2 C 2 O 4 &#8652; 2 H + + C 2 O 4 2 - &#160; &#160; &#160; K a 3 On adding equation 1 and equation 2 we get equation 3 . So, K a 3 = K a 1 &#215; K a 2 .",
+   "c": "Ionic Equilibrium",
+   "topic": "Theories of Acids and Bases",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/ka-1-ka-2-and-ka-3-648b5a6c417cc3fb48d67861"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d679c9",
+   "no": 104,
+   "q": "Class XII students were asked to prepare one litre of buffer solution of pH &#160; 8 . 26 by their chemistry teacher. The amount of ammonium chloride to be dissolved by the student in 0 . 2 M ammonia solution to make one litre of the buffer is (Given pK b NH 3 = 4 . 74 ; Molar mass of NH 3 = 17 &#160; g &#160; mol - 1 . Molar mass of NH 4 Cl = 53 . 5 &#160; g &#160; mol - 1 )",
+   "o": [
+    "53 . 5 &#160; g",
+    "72 . 3 &#160; g",
+    "107 &#160; g",
+    "126 g"
+   ],
+   "a": 3,
+   "s": "A mixture of NH 3 and NH 4 Cl will form a basic buffer. pH of final solution = 8 . 26 pOH of final solution = 14 - 8 . 26 = 5 . 74 Let the number of moles of NH 4 Cl added to 1 &#160; L solution of be x . Using Henderson&rsquo;s equation. pOH = pK b + log NH 4 Cl NH 3 5 . 74 = 4 . 74 + log x 0 . 2 &#8756; &#160; x = 2 The amount of ammonium chloride to be dissolved by the student in 0 . 2 M ammonia solution to make one litre of buffer = 2 &#215; 53 . 5 = 107 g",
+   "c": "Ionic Equilibrium",
+   "topic": "Buffer solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/class-xii-students-were-asked-to-prepare-one-648b5a6d417cc3fb48d679c9"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e02",
+   "no": 105,
+   "q": "200 &#160; mL of 0 . 01 MHCl is mixed with 400 &#160; mL of 0 . 01 MH 2 SO 4 . The pH of the mixture is",
+   "o": [
+    "1 . 14",
+    "1 . 78",
+    "2 . 34",
+    "3 . 02"
+   ],
+   "a": 2,
+   "s": "pH of a mixture of HCl + H 2 SO 4 has to calculated The number of equivalents of HCl is equal to 0 . 02 &#160; equivalents The number of equivalents of H 2 SO 4 given is equal to 0 . 008 equivalents Hydrogen ion concentration of the resultant mixture is equal to H + = 0 . 01 &#215; 200 + 0 . 01 &#215; 2 &#215; 400 600 = 2 + 8 600 = 10 600 = 1 60 pH = - log 1 60 = 1 . 78",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/200-ml-of-0-01-mhcl-is-648b5a6e417cc3fb48d67e02"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680d3",
+   "no": 106,
+   "q": "When the hydrogen ion concentration H + changes by a factor of 1000 , the value of pH of the solution",
+   "o": [
+    "increases by 1000 units",
+    "decreases by 3 units",
+    "decreases by 2 units",
+    "increases by 2 units"
+   ],
+   "a": 2,
+   "s": "Let the initial concentration of H + be 1 &#8756; &#160; H + i &#160; = &#160; 1 &#160; &#8658; &#160; pH &#160; = &#160; 0 It changes by 1000 units &#8756; &#160; H + f &#160; = &#160; 10 3 &#160; &#8658; &#160; pH &#160; = &#160; - 3 So, pH decreases by 3 units.",
+   "c": "Ionic Equilibrium",
+   "topic": "PH of solutions",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/when-the-hydrogen-ion-concentration-h-changes-648b5a6f417cc3fb48d680d3"
+  }
+ ]
+}

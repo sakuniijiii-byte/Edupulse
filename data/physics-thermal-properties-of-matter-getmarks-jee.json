@@ -1,0 +1,2071 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Thermal Properties of Matter",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8074681239f6567c4f3d3",
+   "no": 1,
+   "q": "The temperature of a metal strip having coefficient of linear expansion $\\alpha$ is increased from $T_1$ to $T_2$ resulting in increase of its length by $\\Delta L_1$ . The temperature is further increased from $T_2$ to $T_3$ such that the increase in its length is $\\Delta L_2$ . Given $T_3+T_1=2T_2$ and $T_2-T_1=\\Delta T$ , the value of $\\Delta L_2$ is ______.",
+   "o": [
+    "$\\Delta L_1[1+2\\alpha^2(\\Delta T)^2]$",
+    "$\\Delta L_1[1+\\alpha^2(\\Delta T)^2]$",
+    "$\\Delta L_1[1+2\\alpha\\Delta T]$",
+    "$\\Delta L_1[1+\\alpha\\Delta T]$"
+   ],
+   "a": 4,
+   "s": "Let the length of the metal strip at temperature $T_1$ be $L_1$ . When the temperature is increased from $T_1$ to $T_2$ , the new length $L_2$ is given by: $L_2 = L_1(1 + \\alpha \\Delta T)$ where $\\Delta T = T_2 - T_1$ . The increase in length is: $\\Delta L_1 = L_2 - L_1 = L_1 \\alpha \\Delta T$ When the temperature is further increased from $T_2$ to $T_3$ , the new length $L_3$ is: $L_3 = L_2(1 + \\alpha \\Delta T')$ where $\\Delta T' = T_3 - T_2$ . Given $T_3 + T_1 = 2T_2$ , we have $T_3 - T_2 = T_2 - T_1 = \\Delta T$ . Thus, $\\Delta T' = \\Delta T$ . The increase in length for this second temperature change is: $\\Delta L_2 = L_3 - L_2 = L_2 \\alpha \\Delta T$ Substituting $L_2 = L_1(1 + \\alpha \\Delta T)$ into the equation for $\\Delta L_2$ : $\\Delta L_2 = L_1(1 + \\alpha \\Delta T) \\alpha \\Delta T$ $\\Delta L_2 = (L_1 \\alpha \\Delta T)(1 + \\alpha \\Delta T)$ Since $\\Delta L_1 = L_1 \\alpha \\Delta T$ , substituting this gives: $\\Delta L_2 = \\Delta L_1(1 + \\alpha \\Delta T)$ Answer: $\\Delta L_1[1+\\alpha\\Delta T]$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-temperature-of-a-metal-strip-having-coefficient-69d8074681239f6567c4f3d3"
+  },
+  {
+   "id": "gm-6983c1ac8bfdbb24356397ab",
+   "no": 2,
+   "q": "10 kg of ice at $-10^{\\circ} \\mathrm{C}$ is added to 100 kg of water to lower its temperature from 25 ${ }^{\\circ} \\mathrm{C}$ . Consider no heat exchange to surroundings. The decrement to the temperature of water is $\\_\\_\\_\\_$ ${ }^{\\circ} \\mathrm{C}$ . (specific heat of ice $=2100 \\mathrm{~J} / \\mathrm{Kg}.{ }^{\\circ} \\mathrm{C}$ , specific heat of water $=4200 \\mathrm{~J} / \\mathrm{Kg}.{ }^{\\circ} \\mathrm{C}$ , latent heat of fusion of ice $=3.36 \\times 10^{5} \\mathrm{~J} / \\mathrm{Kg}$ )",
+   "o": [
+    "6.67",
+    "11.6",
+    "15",
+    "10"
+   ],
+   "a": 4,
+   "s": "Heat available from water cooling 25°C to 0°C: $Q_{available} = 100 \\times 4200 \\times 25 = 10.5 \\times 10^6$ J. Heat to warm ice from -10°C to 0°C: $Q_1 = 10 \\times 2100 \\times 10 = 0.21 \\times 10^6$ J. Heat to melt ice at 0°C: $Q_2 = 10 \\times 3.36 \\times 10^5 = 3.36 \\times 10^6$ J. Total needed: $0.21 + 3.36 = 3.57 \\times 10^6$ J. Since available heat exceeds required heat, all ice melts. Remaining heat: $10.5 - 3.57 = 6.93 \\times 10^6$ J warms 110 kg water: $\\Delta T = \\frac{6.93 \\times 10^6}{110 \\times 4200} = 15$ °C. Final temperature: 15°C. Decrement in water temperature: $25 - 15 = 10$ °C.",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/10-kg-of-ice-at-is-added-to-6983c1ac8bfdbb24356397ab"
+  },
+  {
+   "id": "gm-6983c1888bfdbb24356395ee",
+   "no": 3,
+   "q": "Rods $x$ and $y$ of equal dimensions but of different materials are joined as shown in figure. Temperatures of end points $A$ and $F$ are maintained at $100^{\\circ} \\mathrm{C}$ and $40^{\\circ} \\mathrm{C}$ respectively. Given the thermal conductivity of $\\operatorname{rod} x$ is three times of that of $\\operatorname{rod} y$ , the temperature at junction points $B$ and $E$ are (close to):",
+   "o": [
+    "$80^{\\circ} \\mathrm{C}$ and $70^{\\circ} \\mathrm{C}$ respectively",
+    "$80^{\\circ} \\mathrm{C}$ and $60^{\\circ} \\mathrm{C}$ respectively",
+    "$60^{\\circ} \\mathrm{C}$ and $45^{\\circ} \\mathrm{C}$ respectively",
+    "$89^{\\circ} \\mathrm{C}$ and $73^{\\circ} \\mathrm{C}$ respectively"
+   ],
+   "a": 4,
+   "s": "Let $\\left[ R = \\dfrac{\\ell}{3KA} \\right]$ $\\left[ H = \\dfrac{100 - 40}{\\dfrac{11R}{2}} \\right]$ ...(1) $H = \\dfrac{100 - T_B}{R}$ .....(2) $H = \\dfrac{T_E - 40}{3R}$ .....(3) using (1) and (2) $120 = 1100 - 11T_A$ $T_B = 89°C$ using (1) and (3) $T_E = 73°C$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/rods-and-of-equal-dimensions-but-of-different-6983c1888bfdbb24356395ee"
+  },
+  {
+   "id": "gm-6983c1a08bfdbb243563971e",
+   "no": 4,
+   "q": "A brass wire of length 2 m and radius 1 mm at $27^{\\circ} \\mathrm{C}$ is held taut between two rigid supports. Initially it was cooled to a temperature of $-43^{\\circ} \\mathrm{C}$ creating a tension $T$ in the wire. The temperature to which the wire has to be cooled in order to increase the tension in it to $1.4 T$ , is $\\_\\_\\_\\_$ ${ }^{\\circ} \\mathrm{C}$ .",
+   "o": [
+    "-86",
+    "-65",
+    "-71",
+    "-80"
+   ],
+   "a": 3,
+   "s": "Thermal stress in the wire is caused by contraction. At -43°C, the temperature drop from 27°C is $\\Delta T_1 = 70°C$ It creates tension $T = YA\\alpha\\Delta T_1$ where $Y$ is Young's modulus and $\\alpha$ is linear expansion coefficient. For tension to increase to $1.4T$ , the new temperature drop must be: $\\Delta T_2 = 1.4 \\times 70 = 98°C$ . Required temperature: $T_3 = 27 - 98 = -71°C$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-brass-wire-of-length-2-m-and-6983c1a08bfdbb243563971e"
+  },
+  {
+   "id": "gm-6983c17b8bfdbb2435639555",
+   "no": 5,
+   "q": "An aluminium and steel rods having same lengths and cross-sections are joined to make total length of 120 cm at $30^{\\circ} \\mathrm{C}$ . The coefficient of linear expansion of aluminium and steel are $24 \\times 10^{-6} /{ }^{\\circ} \\mathrm{C}$ and $1.2 \\times 10^{-5} /{ }^{\\circ} \\mathrm{C}$ , respectively. The length of this composite rod when its temperature is raised to $100^{\\circ} \\mathrm{C}$ , is $\\_\\_\\_\\_$ cm.",
+   "o": [
+    "120.20",
+    "120.15",
+    "120.06",
+    "120.03"
+   ],
+   "a": 2,
+   "s": "Total length at 30°C = 120 cm, each rod = 60 cm $\\alpha_{Al} = 24 \\times 10^{-6}$ /°C, $\\alpha_{Steel} = 1.2 \\times 10^{-5}$ /°C $\\Delta T = 100 - 30 = 70$ °C $\\Delta L_{Al} = 60 \\times 24 \\times 10^{-6} \\times 70 = 0.1008$ cm $\\Delta L_{Steel} = 60 \\times 1.2 \\times 10^{-5} \\times 70 = 0.0504$ cm Total expansion $= 0.1008 + 0.0504 = 0.1512$ cm Final length $= 120 + 0.1512 = 120.15$ cm",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-aluminium-and-steel-rods-having-same-lengths-6983c17b8bfdbb2435639555"
+  },
+  {
+   "id": "gm-68542c667c09d044e4c1a1cb",
+   "no": 6,
+   "q": "Water falls from a height of 200 m into a pool. Calculate the rise in temperature of the water assuming no heat dissipation from the water in the pool. $\\left(\\right.$ Take $g=10 \\mathrm{~m} / \\mathrm{s}^2$ , specific heat of water $\\left.=4200 \\mathrm{~J} /(\\mathrm{kg} \\mathrm{K})\\right)$",
+   "o": [
+    "0.23 K",
+    "0.36 K",
+    "0.14 K",
+    "0.48 K"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{mgh}=\\mathrm{ms} \\Delta \\mathrm{T} \\\\ & \\Delta \\mathrm{T}=\\frac{\\mathrm{gh}}{\\mathrm{s}}=\\frac{10 \\times 200}{4200} \\mathrm{~K}=\\frac{10}{21} \\mathrm{~K}\\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/water-falls-from-a-height-of-200-m-68542c667c09d044e4c1a1cb"
+  },
+  {
+   "id": "gm-6983c17b8bfdbb2435639556",
+   "no": 7,
+   "q": "A gas based geyser heats water flowing at the rate of 5.0 litres per minute from $27^{\\circ} \\mathrm{C}$ to $87^{\\circ} \\mathrm{C}$ . The rate of consumption of the gas is $\\_\\_\\_\\_$ $\\mathrm{g} / \\mathrm{s}$ . (Take heat of combustion of gas $=5.0 \\times 10^{4} \\mathrm{~J} / \\mathrm{g}$ ) specific heat capacity of water $=4200 \\mathrm{~J} / \\mathrm{kg} \\cdot{ }^{\\circ} \\mathrm{C}$",
+   "o": [
+    "0.42",
+    "2.1",
+    "0.21",
+    "4.2"
+   ],
+   "a": 1,
+   "s": "Flow rate = 5.0 L/min = 5.0 kg/min, $\\Delta T = 87 - 27 = 60$ °C Heat required per minute: $Q = mc\\Delta T = 5.0 \\times 4200 \\times 60 = 1.26 \\times 10^6$ J/min If m grams of gas consumed per minute: $m \\times 5.0 \\times 10^4 = 1.26 \\times 10^6$ $m = \\frac{1.26 \\times 10^6}{5.0 \\times 10^4} = 25.2$ g/min Rate $= \\frac{25.2}{60} = 0.42$ g/s",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-gas-based-geyser-heats-water-flowing-at-6983c17b8bfdbb2435639556"
+  },
+  {
+   "id": "gm-68542c667c09d044e4c1a1ca",
+   "no": 8,
+   "q": "Consider a rectangular sheet of solid material of length $\\ell=9 \\mathrm{~cm}$ and width $\\mathrm{d}=4 \\mathrm{~cm}$ . The coefficient of linear expansion is $\\alpha=3.1 \\times 10^{-5} \\mathrm{~K}^{-1}$ at room temperature and one atmospheric pressure. The mass of sheet $\\mathrm{m}=0.1 \\mathrm{~kg}$ and the specific heat capacity $\\mathrm{C}_{\\mathrm{v}}=900 \\mathrm{~J} \\mathrm{~kg}^{-1} \\mathrm{~K}^{-1}$ . If the amount of heat supplied to the material is $8.1 \\times 10^2 \\mathrm{~J}$ then change in area of the rectangular sheet is :-",
+   "o": [
+    "$2.0 \\times 10^{-6} \\mathrm{~m}^2$",
+    "$3.0 \\times 10^{-7} \\mathrm{~m}^2$",
+    "$6.0 \\times 10^{-7} \\mathrm{~m}^2$",
+    "$4.0 \\times 10^{-7} \\mathrm{~m}^2$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\Delta \\mathrm{Q}=\\mathrm{ms} \\Delta \\mathrm{T} \\\\ & 8.1 \\times 10^2=0.1 \\times 900 \\times \\Delta \\mathrm{T} \\\\ & \\Delta \\mathrm{A}=\\mathrm{A}_0 2 \\alpha \\Delta \\mathrm{~T}=2.0 \\times 10^{-6} \\mathrm{~m}^2\\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-rectangular-sheet-of-solid-material-of-68542c667c09d044e4c1a1ca"
+  },
+  {
+   "id": "gm-67a2eed7c8b73881fdaea35a",
+   "no": 9,
+   "q": "A cup of coffee cools from $90^{\\circ} \\mathrm{C}$ to $80^{\\circ} \\mathrm{C}$ in t minutes when the room temperature is $20^{\\circ} \\mathrm{C}$ . The time taken by the similar cup of coffee to cool from $80^{\\circ} \\mathrm{C}$ to $60^{\\circ} \\mathrm{C}$ at the same room temperature is :",
+   "o": [
+    "$\\frac{13}{10} \\mathrm{t}$",
+    "$\\frac{10}{13} \\mathrm{t}$",
+    "$\\frac{5}{13} \\mathrm{t}$",
+    "$\\frac{13}{5} \\mathrm{t}$"
+   ],
+   "a": 4,
+   "s": "By using average form of Newton's law of cooling $\\begin{aligned} & \\frac{90-80}{\\mathrm{t}}=\\mathrm{k}\\left(\\frac{90+80}{2}-20\\right) \\\\ & \\frac{80-60}{\\mathrm{t}^{\\prime}}=\\mathrm{k}\\left(\\frac{80+60}{2}-20\\right) \\end{aligned}$ $\\begin{aligned} & \\text { (i)/(ii) } \\\\ & \\frac{10 \\times \\mathrm{t}^{\\prime}}{\\mathrm{t} \\times 20}=\\frac{65}{50} \\\\ & \\mathrm{t}^{\\prime}=\\frac{65}{50} \\times 2 \\mathrm{t}=\\frac{65}{25} \\mathrm{t}=\\frac{13}{5} \\mathrm{t} \\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-cup-of-coffee-cools-from-to-in-67a2eed7c8b73881fdaea35a"
+  },
+  {
+   "id": "gm-67a2ee99c8b73881fdaea14b",
+   "no": 10,
+   "q": "A gun fires a lead bullet of temperature 300 K into a wooden block. The bullet having melting temperature of 600 K penetrates into the block and melts down. If the total heat required for the process is 625 J , then the mass of the bullet is $\\qquad$ grams. (Latent heat of fusion of lead $=2.5 \\times 10^4 \\mathrm{JKg}^{-1}$ and specific heat capacity of lead $=125 \\mathrm{JKg}^{-1}$ $\\left.\\mathrm{K}^{-1}\\right)$",
+   "o": [
+    "$10$",
+    "$20$",
+    "$5$",
+    "$15$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & 625=\\mathrm{ms} \\Delta \\mathrm{T}+\\mathrm{mL} \\\\ & 625=\\mathrm{m}\\left[125 \\times 300+2.5 \\times 10^4\\right] \\\\ & 625=\\mathrm{m}[37500+25000] \\\\ & 625=\\mathrm{m}[62500] \\\\ & \\mathrm{m}=\\frac{1}{100} \\mathrm{~kg} \\\\ & \\mathrm{M}=10 \\text { grams }\\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-gun-fires-a-lead-bullet-of-temperature-67a2ee99c8b73881fdaea14b"
+  },
+  {
+   "id": "gm-67a2eeb4c8b73881fdaea22f",
+   "no": 11,
+   "q": "The temperature of a body in air falls from $40^{\\circ} \\mathrm{C}$ to $24^{\\circ} \\mathrm{C}$ in 4 minutes. The temperature of the air is $16^{\\circ} \\mathrm{C}$ . The temperature of the body in the next 4 minutes will be:",
+   "o": [
+    "$\\frac{14}{3}{ }^{\\circ} \\mathrm{C}$",
+    "$\\frac{42}{3}^{\\circ} \\mathrm{C}$",
+    "$\\frac{28}{3}{ }^{\\circ} \\mathrm{C}$",
+    "$\\frac{56}{3}{ }^{\\circ} \\mathrm{C}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\Delta T=T_2-T_1=16^{\\circ} \\mathrm{C} \\\\ & \\text { And } T_0=16^{\\circ} \\mathrm{C} \\\\ & \\frac{\\Delta T}{t_1}=-k\\left(32-16^{\\circ}\\right)...(i) \\\\ & \\frac{\\left(24-T_3\\right)}{4}=-k\\left(\\frac{24+T_3}{2}-16\\right) ....(ii) \\\\ & \\frac{16}{4}=-k(16) \\\\ & \\Rightarrow \\frac{\\left(24-T_3\\right)}{4}=-k\\left(12+\\frac{T_3}{2}-16\\right) \\\\ & \\Rightarrow \\frac{16}{24-T_3}=\\frac{16}{T_3} T_2 \\\\ & \\Rightarrow \\frac{T_3}{2}-4=24-T_3 \\\\ & \\Rightarrow \\frac{3 T_3}{2}=28 \\\\ & \\Rightarrow T_3=\\frac{56}{3}{ }^{\\circ} \\mathrm{C} \\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-temperature-of-a-body-in-air-falls-67a2eeb4c8b73881fdaea22f"
+  },
+  {
+   "id": "gm-67a2ee87c8b73881fdaea0ac",
+   "no": 12,
+   "q": "An amount of ice of mass $10^{-3} \\mathrm{~kg}$ and temperature $-10^{\\circ} \\mathrm{C}$ is transformed to vapour of temperature $110^{\\circ} \\mathrm{C}$ by applying heat. The total amount of work required for this conversion is, (Take, specific heat of ice $=2100 \\mathrm{Jkg}^{-1} \\mathrm{~K}^{-1}$ , specific heat of water $=4180 \\mathrm{Jkg}^{-1} \\mathrm{~K}^{-1}$ , specific heat of steam $=1920 \\mathrm{Jkg}^{-1} \\mathrm{~K}^{-1}$ , Latent heat of ice $=3.35 \\times 10^5 \\mathrm{Jkg}^{-1}$ and Latent heat of steam $=2.25 \\times 10^6$ $\\mathrm{Jkg}^{-1}$ )",
+   "o": [
+    "3043 J",
+    "3024 J",
+    "3003 J",
+    "3022 J"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\Delta \\mathrm{Q}_1=\\mathrm{m} \\times \\mathrm{S}_1 \\times \\Delta \\mathrm{T}=10^{-3} \\times 2100 \\times 10=21 \\mathrm{~J} \\\\ & \\Delta \\mathrm{Q}_2=\\mathrm{m} \\times \\mathrm{L}_{\\mathrm{f}}=10^{-3} \\times 3.35 \\times 10^5=335 \\mathrm{~J} \\\\ & \\Delta \\mathrm{Q}_3=\\mathrm{m} \\times \\mathrm{S}_{\\mathrm{w}} \\times \\Delta \\mathrm{T}=10^{-3} \\times 4180 \\times 100=418 \\mathrm{~J} \\\\ & \\Delta \\mathrm{Q}_4=\\mathrm{m} \\times \\mathrm{L}_{\\mathrm{v}}=10^{-3} \\times 2.25 \\times 10^6=2250 \\mathrm{~J} \\\\ & \\Delta \\mathrm{Q}_5=\\mathrm{m} \\times \\mathrm{S}_{\\mathrm{v}} \\times \\Delta \\mathrm{T}=10^{-3} \\times 1920 \\times 10=19.2 \\mathrm{~J} \\\\ & \\Delta \\mathrm{Q}_{\\mathrm{net}}=3043.2 \\mathrm{~J}\\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-amount-of-ice-of-mass-and-temperature-67a2ee87c8b73881fdaea0ac"
+  },
+  {
+   "id": "gm-67a2ee88c8b73881fdaea0b8",
+   "no": 13,
+   "q": "Two spherical bodies of same materials having radii 0.2 m and 0.8 m are placed in same atmosphere. The temperature of the smaller body is 800 K and temperature of the bigger body is 400 K . If the energy radiated from the smaller body is E, the energy radiated from the bigger body is (assume, effect of the surrounding temperature to be negligible),",
+   "o": [
+    "16 E",
+    "E",
+    "64 E",
+    "256 E"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\frac{\\mathrm{d} \\theta}{\\mathrm{dt}}=\\sigma \\mathrm{eAT}^4 \\Rightarrow \\mathrm{P} \\propto \\mathrm{AT}^4 \\\\ & \\frac{\\mathrm{P}_{\\text {smaller }}}{\\mathrm{P}_{\\text {larger }}}=\\frac{(0.2)^2 \\times 800^4}{(0.8)^2 \\times 400^4} \\\\ & \\frac{1}{16} \\times 16=1 \\\\ & \\therefore \\mathrm{P}_{\\text {larger }}=\\mathrm{P}_{\\text {smaller }}\\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-spherical-bodies-of-same-materials-having-radii-67a2ee88c8b73881fdaea0b8"
+  },
+  {
+   "id": "gm-66446703970e6e9ab542cf64",
+   "no": 14,
+   "q": "The resistances of the platinum wire of a platinum resistance thermometer at the ice point and steam point are $8 \\Omega$ and $10 \\Omega$ respectively. After inserting in a hot bath of temperature $400^{\\circ} \\mathrm{C}$ , the resistance of platinum wire is :",
+   "o": [
+    "$10 \\Omega$",
+    "$8 \\Omega$",
+    "$16 \\Omega$",
+    "$2 \\Omega$"
+   ],
+   "a": 3,
+   "s": "Given $R_0=8 \\Omega, R_{100}=10 \\Omega$ $\\therefore \\mathrm{R}_{100}=\\mathrm{R}_0(1+\\alpha \\Delta \\mathrm{T})$ Also, $R_{400}=R_0\\left(1+\\alpha \\Delta \\mathrm{T}^1\\right)$ $\\begin{aligned} & \\therefore 10=8(1+\\alpha \\times 100) \\Rightarrow 100 \\alpha=\\frac{1}{4} \\\\ & \\therefore \\mathrm{R}_{400}=8(1+400 \\alpha)=8(1+1)=16 \\Omega \\end{aligned}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-resistances-of-the-platinum-wire-of-a-66446703970e6e9ab542cf64"
+  },
+  {
+   "id": "gm-66446703970e6e9ab542cf65",
+   "no": 15,
+   "q": "On celcius scale the temperature of body increases by $40^{\\circ} \\mathrm{C}$ . The increase in temperature on Fahrenheit scale is :",
+   "o": [
+    "$68^{\\circ} \\mathrm{F}$",
+    "$75^{\\circ} \\mathrm{F}$",
+    "$72^{\\circ} \\mathrm{F}$",
+    "$70^{\\circ} \\mathrm{F}$"
+   ],
+   "a": 3,
+   "s": "We know that per ${ }^{\\circ} \\mathrm{C}$ change is equivalent to $1.8^{\\circ}$ change in ${ }^{\\circ} \\mathrm{F}$ . $\\therefore 40^{\\circ}$ change on celcius scale will corresponds to $72^{\\circ}$ change on Fahrenheit scale. Hence option (3)",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/on-celcius-scale-the-temperature-of-body-increases-66446703970e6e9ab542cf65"
+  },
+  {
+   "id": "gm-6682bd70ba0e94a3c4025ca7",
+   "no": 16,
+   "q": "Two conductors have the same resistances at 0 ° C but their temperature coefficients of resistance are α 1 and α 2 . The respective temperature coefficients for their series and parallel combinations are :",
+   "o": [
+    "α 1 + α 2 , α 1 + α 2 2",
+    "α 1 + α 2 2 , α 1 + α 2 2",
+    "α 1 + α 2 , α 1 α 2 α 1 + α 2",
+    "α 1 + α 2 2 , α 1 + α 2"
+   ],
+   "a": 2,
+   "s": "Change in resistance due to temperature is given by, R ' = R 1 + α ∆ T For Series Combination: R e q = R 1 + R 2 ⇒ 2 R 1 + α e q ∆ T = R 1 + α 1 ∆ T + R 1 + α 2 ∆ T ⇒ 2 R 1 + α e q ∆ T = 2 R + α 1 + α 2 R ∆ T ⇒ α e q = α 1 + α 2 2 For Parallel Combination: 1 R e q = 1 R 1 + 1 R 2 ⇒ 1 R 2 1 + α e q ∆ T = 1 R 1 + α 1 ∆ T + 1 R 1 + α 2 ∆ T ⇒ 2 1 + α e q ∆ T = 1 1 + α 1 ∆ T + 1 1 + α 2 ∆ T ⇒ 2 1 + α e q ∆ T = 1 + α 2 ∆ T + 1 + α 1 ∆ T 1 + α 1 ∆ T 1 + α 2 ∆ T ⇒ 2 1 + α 1 ∆ T 1 + α 2 ∆ T = 2 + α 1 + α 2 ∆ T 1 + α e q ∆ T ⇒ 2 1 + α 1 ∆ T + α 2 ∆ T + α 1 α 2 ∆ T = 2 + 2 α e q ∆ T + α 1 + α 2 ∆ T + α e q α 1 + α 2 ∆ T 2 Neglecting small terms 2 + 2 α 1 + α 2 ∆ T = 2 + 2 α e q ∆ T + α 1 + α 2 ∆ T ⇒ α 1 + α 2 ∆ T = 2 α e q ∆ T ⇒ α e q = α 1 + α 2 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/two-conductors-have-the-same-resistances-at-0-6682bd70ba0e94a3c4025ca7"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685fe",
+   "no": 17,
+   "q": "A body cools from 80 o C to 60 o in 5 minutes. The temperature for the surrounding is 20 o C . The time it takes to cool from 60 o C to 40 o C is",
+   "o": [
+    "450 &#160; s",
+    "420 &#160; s",
+    "500 &#160; s",
+    "25 3 &#160; s"
+   ],
+   "a": 3,
+   "s": "The formula to calculate the rate of cooling of the object is given by d T d t = K T f + T i 2 - T 0 &#160; &#160; &#160; . . . 1 For the first case, it can be written, using equation (1) that 80 - 60 5 = K 80 + 60 2 - 20 4 = 50 K &#160; &#160; &#160; . . . 2 If t is the required time for the second case, from equation (1), it can be written that 60 - 40 t = K 60 + 40 2 - 20 20 t = 30 K &#160; &#160; &#160; . . . 3 Divide equation (2) by equation (3) and solve to calculate the required time. 4 20 t = 50 K 30 K &#8658; t 5 = 5 3 &#8658; t = 25 3 &#160; min = 500 &#160; s",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-body-cools-from-80-o-c-to-648b5a71417cc3fb48d685fe"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6854e",
+   "no": 18,
+   "q": "1 &#160; kg of water at 100 &#176; C is converted into steam at 100 &#176; C by boiling at atmospheric pressure. The volume of water changes from 1 . 00 &#215; 10 - 3 &#160; m 3 as a liquid to 1 . 671 &#160; m 3 as steam. The change in internal energy of the system during the process will be (Given latent heat of vaporisation = 2257 &#160; kJ / kg , Atmospheric pressure = 1 &#215; 10 5 &#160; Pa",
+   "o": [
+    "- 2426 &#160; kJ",
+    "+ 2090 &#160; kJ",
+    "- 2090 &#160; kJ",
+    "+ 2476 &#160; kJ"
+   ],
+   "a": 2,
+   "s": "The work to be done in the process is given by d W = P d V = 1 &#215; 10 5 &#160; Pa &#215; ( 1 . 671 - 0 . 001 ) &#160; m 3 = 1 . 670 &#215; 10 5 &#160; J The change in heat energy during the vaporisation process can be calculated as follows- &#916; Q supplied&#160; = 2257 &#215; 1 &#215; 10 3 &#160; J = 22 . 57 &#215; 10 5 &#160; J Hence, the change in internal energy in the process is given by &#916; U = &#916; Q supplied - &#916; W = ( 22 . 57 - 1 . 67 ) &#215; 10 5 &#160; J = 20 . 9 &#215; 10 5 &#160; J = 2090 &#160; kJ",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/1-kg-of-water-at-100-c-is-648b5a70417cc3fb48d6854e"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6854f",
+   "no": 19,
+   "q": "On a temperature scale ' X ', the boiling point of water is 65 &#176; X and the freezing point is - 15 &#176; X . Assuming that the X scale is linear. The equivalent temperature corresponding to - 95 &#176; X on the Fahrenheit scale would be",
+   "o": [
+    "- 112 &#176; F",
+    "- 48 &#176; F",
+    "- 148 &#176; F",
+    "- 63 &#176; F"
+   ],
+   "a": 3,
+   "s": "The relation between two temperature scales can be written as follows 65 - x 65 - - 15 = 212 - F 180 &#160; &#160; &#160; . . . 1 Substitute the values of the known parameters in to equation (1) and sole to calculate the required temperature in Fahrenheit scale. 65 + 95 80 = 212 - F 180 &#8658; 2 &#215; 180 = 212 - F &#8658; F = 212 - 360 = - 148 &#176; F",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/on-a-temperature-scale-x-the-boiling-648b5a70417cc3fb48d6854f"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68394",
+   "no": 20,
+   "q": "A body cools in 7 minutes from 60 o C to 40 o C . The temperature of the surrounding is 10 o C . The temperature of the body after the next 7 minutes will be",
+   "o": [
+    "30 o C",
+    "32 o C",
+    "34 o C",
+    "28 o C"
+   ],
+   "a": 4,
+   "s": "Newton's law of cooling states that T 1 - T 2 t = K T 1 + T 2 2 - T 0 &#160; &#160; &#160; . . . ( i ) where T 0 is the temperature of the surrounding. From equation (i), 60 - 40 7 &#215; 60 = K 60 + 40 2 - 10 &#8658; 20 7 &#215; 60 = 40 K &#8658; K = 20 7 &#215; 60 &#215; 40 Let the temperature of the body after the given time be x &#160; &#176; C . By Newton's law of cooling, 40 - x 7 &#215; 60 = K 40 + x 2 - 10 &#8658; 40 - x 7 &#215; 60 = 1 14 &#215; 60 ( 20 + x 2 ) &#8658; 160 - 4 x = 20 + x &#8658; x = 28 &#160; &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-body-cools-in-7-minutes-from-60-648b5a70417cc3fb48d68394"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68171",
+   "no": 21,
+   "q": "Heat energy of 184 &#160; kJ is given to ice of mass 600 &#160; g at - 12 &#160; &#176; C , Specific heat of ice is 2222 . 3 &#160; J &#160; kg &#8211; 1 &#160; &#176; C &#8211; 1 and latent heat of ice is 336 &#160; kJ &#160; kg &#8211; 1 . (A) Final temperature of system will be 0 &#160; &#176; C (B) Final temperature of the system will be greater than 0 &#160; &#176; C (C) The final system will have a mixture of ice and water in the ratio of 5 &#160; : &#160; 1 (D) The final system will have a mixture of ice and water in the ratio of 1 &#160; : &#160; 5 (E) The final system will have water only Choose the correct answer from the options given below :",
+   "o": [
+    "A and D only",
+    "B and D only",
+    "A and E only",
+    "A and C only"
+   ],
+   "a": 1,
+   "s": "Given: &#8710; Q = 184 &#215; 10 3 &#160; J , m = 0 . 600 &#160; kg &#160; at &#160; - 12 &#160; &#176; C , S = 2222 . 3 &#160; J &#160; kg &#8211; 1 &#160; &#176; C &#8211; 1 and L = 336 &#215; 10 3 J &#160; kg - 1 Heat required to convert ice from &#8211; 12 &#160; &#176; C to ice at 0 &#160; &#176; C will be, Q 1 = 0 . 600 &#215; 2222 . 3 &#215; 12 = 16000 . 56 &#160; J Remaining heat Q = 184000 - 16000 . 56 = &#160; 167999 . 44 &#160; J Heat required to melt ice completely at 0 &#160; &#176; C , Q 2 &#160; = &#160; 0 . 600 &#160; &#215; &#160; 336000 &#160; = &#160; 201600 &#160; J needed which is more than Q , so 100 % ice is not melted. For amount of melted ice, we can write 167999 . 44 = m &#215; 336000 &#8658; m = &#160; 0 . 4999 &#160; kg &#8756; mass of water = 0 . 4999 &#160; k g Mass of ice remaining = &#160; 0 . 1001 &#8756; Ratio = 0 . 1001 0 . 4999 &#8776; 1 : 5",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/heat-energy-of-184-kj-is-given-to-648b5a6f417cc3fb48d68171"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680ba",
+   "no": 22,
+   "q": "According to law of equipartition of energy the molar specific heat of a diatomic gas at constant volume where the molecule has one additional vibrational mode is :-",
+   "o": [
+    "9 2 R",
+    "5 2 R",
+    "3 2 R",
+    "7 2 R"
+   ],
+   "a": 4,
+   "s": "A diatomic gas has 5 degrees of freedom apart from vibrational degree of freedom. For each additional vibrational mode, degree of freedom is increased by 2 . So new degree of freedom, f = 5 + 2 = 7 Therefore, we require molar specific heat capacity at constant volume, which is given by C v = f 2 R = 7 2 R",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/according-to-law-of-equipartition-of-energy-the-648b5a6f417cc3fb48d680ba"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d6805d",
+   "no": 23,
+   "q": "A bowl filled with very hot soup cools from 98 &#176; C to $86^{\\circ} \\mathrm{C}$ in 2 minutes when the room temperature is $22^{\\circ} \\mathrm{C}$ . How long it will take to cool from $75^{\\circ} \\mathrm{C}$ to $69^{\\circ} \\mathrm{C}$ ?",
+   "o": [
+    "2 minute",
+    "1 . 4 minute",
+    "0 . 5 minute",
+    "1 minute"
+   ],
+   "a": 2,
+   "s": "From Newton's law of cooling, we have &#916; Q &#916; t = - K T avg - T 0 Where, Q = m s &#8710; T , m is the mass, s is the specific heat and &#8710; T is the temperature change. Case 1 : &#8710; t = 2 &#160; minutes , &#160; T 0 = 22 &#176; C m s &#215; 12 2 = - K 98 + 86 2 - 22 6 = - K m s 70 &#160; &#160; &#160; &#160; . . . 1 Case 2 : m s &#215; 6 &#916; t = - K 75 + 69 2 - 22 6 &#916; t = - K m s ( 50 ) &#160; &#160; &#160; . . . 2 Dividing (2) by (1), we get &#8658; 6 &#916; t ( 6 ) = 50 70 &#8658; &#916; t = 7 5 = 1 . 4 &#160; min",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-bowl-filled-with-very-hot-soup-cools-648b5a6f417cc3fb48d6805d"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680c3",
+   "no": 24,
+   "q": "The graph between two temperature scales P and Q is shown in the figure. Between upper fixed point and lower fixed point there are 150 equal divisions of scale P and 100 divisions on scale Q . The relationship for conversion between the two scales is given by : .",
+   "o": [
+    "t Q 150 = t P - 180 100",
+    "t Q 100 = t P - 30 150",
+    "t P 180 = t Q - 40 100",
+    "t Q 100 = t P - 180 150"
+   ],
+   "a": 2,
+   "s": "From the graph For scale P , Lower fixed point = 180 - 150 = 30 &#176; P Upper fixed point = 180 &#176; P For scale Q , Lower fixed point = 0 &#176; Q Upper fixed point = 100 &#176; Q Thus, the relationship between the two scales P and Q is given by t P - 30 180 - 30 = t Q - 0 100 - 0 &#8658; t P - 30 150 = t Q 100",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-graph-between-two-temperature-scales-p-and-648b5a6f417cc3fb48d680c3"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d92",
+   "no": 25,
+   "q": "Two metallic wires of identical dimensions are connected is series. If &#963; 1 and &#963; 2 are the conductivities of the these wires respectively, the effective conductivity of the combination is :",
+   "o": [
+    "&#963; 1 &#963; 2 &#963; 1 + &#963; 2",
+    "2 &#963; 1 &#963; 2 &#963; 1 + &#963; 2",
+    "&#963; 1 + &#963; 2 2 &#963; 1 &#963; 2",
+    "&#963; 1 + &#963; 2 &#963; 1 &#963; 2"
+   ],
+   "a": 2,
+   "s": "Let length of wire be l , Area of wire as A For equivalent wire length = 2 l & area will be A As the wires are connected in series combination, the thermal resistance R e q = R 1 + R 2 &#8658; 2 l &#963; eq &#160; A = l &#963; 1 &#160; A + l &#963; 1 &#160; A &#8658; 2 &#963; eq &#160; = 1 &#963; 1 + 1 &#963; 2 &#8658; &#963; eq &#160; = 2 &#963; 1 &#963; 2 &#963; 1 + &#963; 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-metallic-wires-of-identical-dimensions-are-connected-648b5a6e417cc3fb48d67d92"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67abd",
+   "no": 26,
+   "q": "If K 1 and K 2 are the thermal conductivities L 1 and L 2 are the lengths and A 1 and A 2 are the cross sectional areas of steel and copper rods respectively such that K 2 K 1 = 9 , A 1 A 2 = 2 , L 1 L 2 = 2 . Then, for the arrangement as shown in the figure. The value of temperature T of the steel - copper junction in the steady state will be",
+   "o": [
+    "18 &#176; C",
+    "14 &#176; C",
+    "45 &#176; C",
+    "150 &#176; C"
+   ],
+   "a": 3,
+   "s": "At steady state, the heat conducted by both the rods will be the same. The rate of heat conduction is given by, d Q d t = K A l &#8710; T . Therefore, if the temperature of the junction is T , K 1 &#160; A 1 l 1 T 1 - T = K 2 &#160; A 2 l 2 T - T 2 &#8658; 450 - T T - 0 = K 2 &#160; A 2 l 1 &#160; K 1 &#160; A 1 l 2 = 9 &#215; 1 2 &#215; 2 &#8658; 450 - T = 9 &#160; T &#8658; T = 45 &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-k-1-and-k-2-are-the-648b5a6d417cc3fb48d67abd"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d679b3",
+   "no": 27,
+   "q": "An ice cube of dimensions 60 &#160; cm &#215; 50 &#160; cm &#215; 20 &#160; cm is placed in an insulation box of wall thickness 1 &#160; cm . The box keeping the ice cube at 0 &#176; C of temperature is brought to a room of temperature 40 &#176; C . The rate of melting of ice is approximately: (Latent heat of fusion of ice is 3 . 4 &#215; 10 5 &#160; J &#160; kg - 1 and thermal conducting of insulation wall is 0 . 05 &#160; W &#160; m - 1 &#160; &#176; C - 1 )",
+   "o": [
+    "61 &#215; 10 - 1 &#160; kg &#160; s - 1",
+    "61 &#215; 10 - 5 &#160; kg &#160; s - 1",
+    "208 &#160; kg &#160; s - 1",
+    "30 &#215; 10 - 5 &#160; kg &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "Using the equation of conduction, d Q d t = K A &#916; T l Now the total area of the box will be, A = 2 0 . 6 &#215; 0 . 5 + 0 . 5 &#215; 0 . 2 + 0 . 2 &#215; 0 . 6 A = 2 0 . 3 + 0 . 1 + 0 . 12 A = 2 0 . 52 = 1 . 04 &#160; m 2 Therefore, d Q d t = K A &#916; T l = 0 . 05 &#215; 1 . 04 &#215; 40 0 . 01 = 208 &#160; J &#160; s - 1 This heat will melt the ice. Therefore, d Q d t = d m d t L &#8658; 208 = d m d t &#215; 3 . 4 &#215; 10 5 &#8658; d m d t = 61 &#215; 10 - 5 &#160; kg &#160; s - 1",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-ice-cube-of-dimensions-60-cm-50-648b5a6d417cc3fb48d679b3"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e3f",
+   "no": 28,
+   "q": "A cylinder of fixed capacity of 44 . 8 litres contains helium gas at standard temperature and pressure. The amount of heat needed to raise the temperature of gas in the cylinder by 20 . 0 &#176; C will be (Given gas constant R = 8 . 3 &#160; J &#160; K - 1 &#160; mol - 1 )",
+   "o": [
+    "249 &#160; J",
+    "415 &#160; J",
+    "498 &#160; J",
+    "830 &#160; J"
+   ],
+   "a": 3,
+   "s": "At STP volume occupied by one mole of a gas is 22 . 4 &#160; L . Therefore, number of moles are, n = 44 . 8 22 . 4 = 2 &#160; mol . The process is isochoric process as the volume of the cylinder remains fixed and helium is a monatomic gas. Therefore, amount of heat needed will be, Q = n Cv &#916; T = 2 3 2 R 20 = 3 &#215; 8 . 3 &#215; 20 = 498 &#160; J",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-cylinder-of-fixed-capacity-of-44-648b5a6e417cc3fb48d67e3f"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e96",
+   "no": 29,
+   "q": "At what temperature a gold ring of diameter 6 . 230 &#160; cm be heated so that it can be fitted on a wooden bangle of diameter 6 . 241 &#160; cm ? Both the diameters have been measured at room temperature 27 &#176; C . (Given: coefficient of linear thermal expansion of gold &#945; L = 1 . 4 &#215; 10 - 5 &#160; K - 1 )",
+   "o": [
+    "125 . 7 &#176; C",
+    "91 . 7 &#176; C",
+    "425 . 7 &#176; C",
+    "152 . 7 &#176; C"
+   ],
+   "a": 4,
+   "s": "To fit gold ring of diameter 5 . 230 &#160; cm over wooden bangle of diameter 6 . 241 &#160; cm , gold ring expansion is required. So, l = l 0 1 + &#945; &#916; T &#8658; 6 . 241 = 6 . 230 1 + 1 . 4 &#215; 10 - 5 T - 27 &#8658; 6 . 241 6 . 230 - 1 = 1 . 4 &#215; 10 - 5 T - 27 &#8658; T = 152 . 7 &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/at-what-temperature-a-gold-ring-of-diameter-648b5a6e417cc3fb48d67e96"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d37",
+   "no": 30,
+   "q": "Resistance of the wire is measured as 2 &#160; &#937; and 3 &#160; &#937; at 10 &#176; C and 30 &#176; C respectively. Temperature coefficient of resistance of the material of the wire is",
+   "o": [
+    "0 . 033 C &#8728; - 1",
+    "- 0 . 033 C &#8728; - 1",
+    "0 . 011 C &#8728; - 1",
+    "0 . 055 &#176; C - 1"
+   ],
+   "a": 1,
+   "s": "Resistance of a material is related to temperature by expression R = R 0 1 + &#945; &#916; T Here, at 10 &#176; C , we have 2 = R 0 1 + 10 &#945; &#160; &#160; &#160; . . . i And at 30 &#176; C , we have 3 = R 0 1 + 30 &#945; &#160; &#160; &#160; &#160; . . . i i From equation i , R 0 = 2 1 + 10 &#945; &#160; Putting this value in equation i i , 3 = 2 1 + 10 &#945; 1 + 30 &#945; &#8658; 3 + 30 &#945; = 2 + 60 &#945; &#8658; 1 = 30 &#945; Hence, temperature coefficient of the material of wire is &#945; = 1 30 = 0 . 033 &#176; C - 1",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/resistance-of-the-wire-is-measured-as-2-648b5a6e417cc3fb48d67d37"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67bcd",
+   "no": 31,
+   "q": "A lead bullet penetrates into a solid object and melts. Assuming that 40 % of its kinetic energy is used to heat it, the initial speed of bullet is (Given, initial temperature of the bullet = 127 &#176; C , Melting point of the bullet = 327 &#176; C , Latent heat of fusion of lead = 2 . 5 &#215; 10 4 &#160; J &#160; kg - 1 , Specific heat capacity of lead = 125 &#160; J &#160; kg &#160; K - 1 )",
+   "o": [
+    "125 &#160; m &#160; s - 1",
+    "500 &#160; m &#160; s - 1",
+    "250 &#160; m &#160; s - 1",
+    "600 &#160; m &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "Loss of kinetic energy of the lead bullet = Heat generated to raise its temperature from 127 &#160; &#176; C to 327 &#160; &#176; C . 40 &#160; % loss of the kinetic energy of the lead bullet = Heat gained by the lead bullet to raise its temperature. 0 . 4 1 2 m v 2 = m &#215; S Pb &#215; &#8710; T + m &#215; L Pb 0 . 4 &#215; 1 2 m v 2 = m S Pb T 2 - t 1 + m L Pb 0 . 2 m v 2 = m &#215; 125 &#215; 327 - 127 + 2 . 5 &#215; 10 4 v 2 = 5 &#215; 125 &#215; 200 + 2 . 5 &#215; 10 4 v 2 = 5 &#215; 25000 + 25000 v = 500 &#160; m &#160; s - 1",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-lead-bullet-penetrates-into-a-solid-object-648b5a6d417cc3fb48d67bcd"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653a6",
+   "no": 32,
+   "q": "Which of the following is more closed to a black body?",
+   "o": [
+    "black board paint",
+    "green leaves",
+    "black holes",
+    "red roses"
+   ],
+   "a": 1,
+   "s": "Black body also emits radiation whereas nothing escapes a black hole.",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-is-more-closed-to-648b5a61417cc3fb48d653a6"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653ce",
+   "no": 33,
+   "q": "If $\\theta_i$ , is the inversion temperature, $\\theta_n$ is the neutral temperature, $\\theta_c$ is the temperature of the cold junction, then",
+   "o": [
+    "$\\theta_i+\\theta_c=\\theta_n$",
+    "$\\theta_{\\mathrm{i}}-\\theta_c=2 \\theta_n$",
+    "$\\frac{\\theta_i+\\theta_c}{2}=\\theta_n$",
+    "$\\theta_c-\\theta_i=2 \\theta_n$"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/if-is-the-inversion-temperature-is-the-648b5a61417cc3fb48d653ce"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653c6",
+   "no": 34,
+   "q": "Two spheres of the same material have radii $1 \\mathrm{~m}$ and $4 \\mathrm{~m}$ and temperatures $4000 \\mathrm{~K}$ and $2000 \\mathrm{~K}$ respectively. The ratio of the energy radiated per second by the first sphere to that by the second is",
+   "o": [
+    "1 : 1",
+    "16 : 1",
+    "4 : 1",
+    "5 : 3"
+   ],
+   "a": 1,
+   "s": "Energy radiated $\\alpha R^2 T^4$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/two-spheres-of-the-same-material-have-radii-648b5a61417cc3fb48d653c6"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6539a",
+   "no": 35,
+   "q": "Heat given to a body which raises its temperature by $1^{\\circ} \\mathrm{C}$ is",
+   "o": [
+    "water equivalent",
+    "thermal capacity",
+    "specific heat",
+    "temperature gradient"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/heat-given-to-a-body-which-raises-its-648b5a61417cc3fb48d6539a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654ae",
+   "no": 36,
+   "q": "According to Newton's law of cooling, the rate of cooling of a body is proportional to $(\\Delta \\theta)^{\\mathrm{n}}$ , where $\\Delta \\theta$ is the difference of the temperature of the body and the surroundings, and $n$ is equal to",
+   "o": [
+    "two",
+    "three",
+    "four",
+    "one"
+   ],
+   "a": 4,
+   "s": "$\\frac{\\mathrm{dH}}{\\mathrm{dt}} \\propto\\left(\\theta_2-\\theta_1\\right)=(\\Delta \\theta)^{\\mathrm{n}} \\Rightarrow \\mathrm{n}=1$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/according-to-newton-s-law-of-cooling-the-rate-648b5a61417cc3fb48d654ae"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654ac",
+   "no": 37,
+   "q": "The earth radiates in the infra-red region of the spectrum. The spectrum is correctly given by",
+   "o": [
+    "Rayleigh Jeans law",
+    "Planck's law of radiation",
+    "Stefan's law of radiation",
+    "Wien's law"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-earth-radiates-in-the-infra-red-region-of-648b5a61417cc3fb48d654ac"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65578",
+   "no": 38,
+   "q": "Time taken by a $836 \\mathrm{~W}$ heater to heat one litre of water from $10^{\\circ} \\mathrm{C}$ to $40^{\\circ} \\mathrm{C}$ is",
+   "o": [
+    "$50 \\mathrm{~s}$",
+    "$100 \\mathrm{~s}$",
+    "$150 \\mathrm{~s}$",
+    "$200 \\mathrm{~s}$"
+   ],
+   "a": 3,
+   "s": "Let $\\mathrm{t}$ be the time taken, then $$ \\begin{aligned} & \\frac{836 \\times t}{4.2}=1000 \\times 1 \\times(40-10)[\\text { using } Q=m s t] \\\\ & \\Rightarrow t=150 \\text { sec. } \\end{aligned} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/time-taken-by-a-heater-to-heat-one-648b5a61417cc3fb48d65578"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65577",
+   "no": 39,
+   "q": "The thermistors are usually made of",
+   "o": [
+    "metals with low temperature coefficient of resistivity",
+    "metals with high temperature coefficient of resistivity",
+    "metal oxides with high temperature coefficient of resistivity \"",
+    "semiconducting materials having low temperature coefficient of resistivity."
+   ],
+   "a": 3,
+   "s": "These are devices whose resistance varies quite markedly with temperature mean having high-temperature coefficient of resistivity. [Their name are derived from thermal resistors]. Depending on their composition they can have either negative temperature coefficient or positive temperature coefficient or positive temperature coefficient or positive temperature coefficient characteristics. The negative temperature coefficient type consists of a mixture of oxides of iron, nickel, and cobalt with small amounts of other substances. The positive temperature coefficient types are based on barium titanate.",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-thermistors-are-usually-made-of-648b5a61417cc3fb48d65577"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65569",
+   "no": 40,
+   "q": "The temperature of two outer surfaces of a composite slab, consisting of two materials having coefficients of thermal conductivity $K$ and $2 K$ and thickness $x$ and $4 x$ , respectively are $T_2$ and $T_1\\left(T_2>T_1\\right)$ . The rate of heat transfer through the slab, in a steady state is $\\left(\\frac{A\\left(T_2-T_1\\right) K}{x}\\right) f$ , with $f$ equal to",
+   "o": [
+    "1",
+    "$1 / 2$",
+    "$2 / 3$",
+    "$1 / 3$"
+   ],
+   "a": 4,
+   "s": "$\\Delta \\mathrm{q}=\\frac{\\mathrm{kA}}{\\mathrm{x}}\\left[\\mathrm{T}_2-\\frac{2 \\mathrm{~T}_2-\\mathrm{T}_1}{3}\\right]$ $=\\frac{\\mathrm{kA}}{3 \\mathrm{x}}\\left[\\mathrm{T}_2-\\mathrm{T}_1\\right]$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-temperature-of-two-outer-surfaces-of-a-648b5a61417cc3fb48d65569"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65565",
+   "no": 41,
+   "q": "If the temperature of the sun were to increase from $T$ to $2 T$ and its radius from $R$ to $2 R$ , then the ratio of the radiant energy received on earth to what it was previously will be",
+   "o": [
+    "4",
+    "16",
+    "32",
+    "64"
+   ],
+   "a": 4,
+   "s": "According to stefan's law, $P \\propto A T^4$ and $A \\propto r^2$ $P \\propto r^2 T^4$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/if-the-temperature-of-the-sun-were-to-648b5a61417cc3fb48d65565"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65579",
+   "no": 42,
+   "q": "The thermo emf of a thermocouple varies with the temperature $\\theta$ of the hot junction as $\\mathrm{E}=\\mathrm{a} \\theta+\\mathrm{b} \\theta^2$ in volts where the ratio $\\mathrm{a} / \\mathrm{b}$ is $700^{\\circ} \\mathrm{C}$ . If the cold junction is kept at $0^{\\circ} \\mathrm{C}$ , then the neutral temperature is",
+   "o": [
+    "$700^{\\circ} \\mathrm{C}$",
+    "$350^{\\circ} \\mathrm{C}$",
+    "$1400^{\\circ} \\mathrm{C}$",
+    "no neutral temperature is possible for this thermocouple."
+   ],
+   "a": 4,
+   "s": "$E=a \\theta+b \\theta^2$ At neutral temperature $\\mathrm{dE} / \\mathrm{d} \\theta=0$ $\\therefore \\frac{\\mathrm{dE}}{\\mathrm{d} \\theta}=\\mathrm{a}+2 \\mathrm{~b} \\theta_{\\mathrm{n}}=0 ; \\theta_{\\mathrm{n}}=-\\frac{\\mathrm{a}}{2 \\mathrm{~b}}$ Now $\\frac{a}{b}=700^{\\circ} \\mathrm{C}$ (given) $\\theta_n=-700 / 2=-350^{\\circ} \\mathrm{C}$ Now $\\theta_c=0^{\\circ} \\mathrm{C}$ . So, $\\theta_n>0^{\\circ} \\mathrm{C}$ But mathematically $\\theta_{\\mathrm{n}} < 0^{\\circ} \\mathrm{C}$ .",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-thermo-emf-of-a-thermocouple-varies-with-648b5a61417cc3fb48d65579"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65648",
+   "no": 43,
+   "q": "The figure shows a system of two concentric spheres of radii $r_1$ and $r_2$ and kept at temperatures $T_1$ and $T_2$ respectively. The radial rate of flow of heat in a substance between the two concentric sphere is proportional to",
+   "o": [
+    "$\\frac{r_2-r_1}{r_1 r_2}$",
+    "$\\ln \\left(\\frac{r_2}{r_1}\\right)$",
+    "$\\frac{r_1 r_2}{r_2-r_1}$",
+    "$\\ln \\left(r_2-r_1\\right)$"
+   ],
+   "a": 3,
+   "s": "$\\left(\\frac{\\mathrm{dQ}}{\\mathrm{dt}}\\right)=\\left(\\mathrm{T}_1-\\mathrm{T}_2\\right) \\frac{4 \\pi \\mathrm{r}_1 \\mathrm{r}_2 \\mathrm{~K}}{\\left(\\mathrm{r}_2-\\mathrm{r}_1\\right)}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-a-system-of-two-concentric-648b5a62417cc3fb48d65648"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65719",
+   "no": 44,
+   "q": "Assuming the sun to be a spherical body of radius $\\mathrm{R}$ at a temperature of $\\mathrm{T} \\mathrm{K}$ , evaluate the total radiant power, incident on Earth, at a distance $r$ from the Sun.",
+   "o": [
+    "$\\frac{\\mathrm{R}^2 \\sigma \\mathrm{T}^4}{\\mathrm{r}^2}$",
+    "$\\frac{4 \\pi r_0^2 R^2 \\sigma T^4}{r^2}$",
+    "$\\frac{\\pi r_0^2 R^2 \\sigma T^4}{r^2}$",
+    "$\\frac{r_0^2 R^2 \\sigma T^4}{4 \\pi r^2}$"
+   ],
+   "a": 3,
+   "s": "$\\frac{\\pi r_0^2}{4 \\pi r^2}\\left(\\sigma \\mathrm{T}^4 \\cdot 4 \\pi \\mathrm{R}^2\\right)=\\frac{\\sigma \\pi \\mathrm{T}^4 \\mathrm{R}^2 \\mathrm{r}_0^2}{\\mathrm{r}^2}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/assuming-the-sun-to-be-a-spherical-body-648b5a62417cc3fb48d65719"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657b5",
+   "no": 45,
+   "q": "One end of a thermally insulated rod is kept at a temperature $T_1$ and the other at $T_2$ . The rod is composed of two sections of lengths $\\ell_1$ and $\\ell_2$ and thermal conductivities $k_1$ and $k_2$ respectively. The temperature at the interface of the two sections is",
+   "o": [
+    "$\\left(\\mathrm{k}_2 \\ell_2 \\mathrm{T}_1+\\mathrm{k}_1 \\ell_1 \\mathrm{T}_2\\right) /\\left(\\mathrm{k}_1 \\ell_1+\\mathrm{k}_2 \\ell_2\\right)$",
+    "$\\left(\\mathrm{k}_2 \\ell_1 \\mathrm{T}_1+\\mathrm{k}_1 \\ell_1 \\mathrm{T}_2\\right) /\\left(\\mathrm{k}_2 \\ell_1+\\mathrm{k}_1 \\ell_2\\right)$",
+    "$\\left(\\mathrm{k}_1 \\ell_2 \\mathrm{T}_1+\\mathrm{k}_2 \\ell_1 \\mathrm{T}_2\\right) /\\left(\\mathrm{k}_1 \\ell_2+\\mathrm{k}_2 \\ell_1\\right)$",
+    "$\\left(\\mathrm{k}_1 \\ell_1 \\mathrm{T}_1+\\mathrm{k}_2 \\ell_2 \\mathrm{T}_2\\right) /\\left(\\mathrm{k}_1 \\ell_1+\\mathrm{k}_2 \\ell_2\\right)$"
+   ],
+   "a": 3,
+   "s": "$\\frac{\\left(\\mathrm{T}_1-\\mathrm{T}\\right) \\mathrm{k}_1}{\\ell_1}=\\frac{\\left(\\mathrm{T}-\\mathrm{T}_2\\right) \\mathrm{k}_2}{\\ell_2}$ $\\mathrm{~T}=\\frac{\\mathrm{T}_1 \\mathrm{k}_1 \\ell_2+\\mathrm{T}_2 \\mathrm{k}_2 \\ell_1}{\\mathrm{k}_1 \\ell_2+\\mathrm{k}_2 \\ell_1}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/one-end-of-a-thermally-insulated-rod-is-648b5a62417cc3fb48d657b5"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658ee",
+   "no": 46,
+   "q": "Two conductors have the same resistance at $0^{\\circ} \\mathrm{C}$ but their temperature coefficients of resistance are $\\alpha_1$ and $\\alpha_2$ . The respective temperature coefficients of their series and parallel combinations are nearly",
+   "o": [
+    "$\\frac{\\alpha_1+\\alpha_2}{2}, \\alpha_1+\\alpha_2$",
+    "$\\alpha_1+\\alpha_2, \\frac{\\alpha_1+\\alpha_2}{2}$",
+    "$\\alpha_1+\\alpha_2, \\frac{\\alpha_1 \\alpha_2}{\\alpha_1+\\alpha_2}$",
+    "$\\frac{\\alpha_1+\\alpha_2}{2}, \\frac{\\alpha_1+\\alpha_2}{2}$"
+   ],
+   "a": 4,
+   "s": "Let $R_0$ be the initial resistance of both conductors $\\therefore \\quad$ At temperature $\\theta$ their resistance will be, $R_1=R_0\\left(1+\\alpha_1 \\theta\\right)$ and $R_2=R_0\\left(1+\\alpha_2 \\theta\\right)$ for, series combination, $\\mathrm{R}_{\\mathrm{s}}=\\mathrm{R}_1+\\mathrm{R}_2$ $R_{s 0}\\left(1+\\alpha_s \\theta\\right)=R_0\\left(1+\\alpha_1 \\theta\\right)+R_0\\left(1+\\alpha_2 \\theta\\right)$ where $\\mathrm{R}_{\\mathrm{s} 0}=\\mathrm{R}_0+\\mathrm{R}_0=2 \\mathrm{R}_0$ $\\therefore \\quad 2 \\mathrm{R}_0\\left(1+\\alpha_s \\theta\\right)=2 \\mathrm{R}_0+\\mathrm{R}_0 \\theta\\left(\\alpha_1+\\alpha_2\\right)$ or $\\quad \\alpha_s=\\frac{\\alpha_1+\\alpha_2}{2}$ for parallel combination, $$ R_p=\\frac{R_1 R_2}{R_1+R_2} $$ where, $R_{p 0}=\\frac{R_0 R_0}{R_0+R_0}=\\frac{R_0}{2}$ $\\therefore \\quad \\frac{\\mathrm{R}_0}{2}\\left(1+\\alpha_{\\mathrm{p}} \\theta\\right)=\\frac{\\mathrm{R}_0^2\\left(1+\\alpha_1 \\theta+\\alpha_2 \\theta+\\alpha_1 \\alpha_2 \\theta\\right)}{\\mathrm{R}_0\\left(2+\\alpha_1 \\theta+\\alpha_2 \\theta\\right)}$ as $\\alpha_1$ and $\\alpha_2$ are small quantities $\\therefore \\quad \\alpha_1 \\alpha_2$ is negligible or $\\quad \\alpha_{\\mathrm{p}}=\\frac{\\alpha_1+\\alpha_2}{2+\\left(\\alpha_1+\\alpha_2\\right) \\theta}=\\frac{\\alpha_1+\\alpha_2}{2}\\left[1-\\left(\\alpha_1+\\alpha_2\\right) \\theta\\right]$ as $\\left(\\alpha_1+\\alpha_2\\right)^2$ is negligible $\\therefore \\quad \\alpha_p=\\frac{\\alpha_1+\\alpha_2}{2}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/two-conductors-have-the-same-resistance-at-but-648b5a62417cc3fb48d658ee"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6594e",
+   "no": 47,
+   "q": "$100 \\mathrm{~g}$ of water is heated from $30^{\\circ} \\mathrm{C}$ to $50^{\\circ} \\mathrm{C}$ . Ignoring the slight expansion of the water, the change in its internal energy is (specific heat of water is $4148 \\mathrm{~J} / \\mathrm{kg} / \\mathrm{K}$ ):",
+   "o": [
+    "$8.4 \\mathrm{~kJ}$",
+    "$84 \\mathrm{~kJ}$",
+    "$2.1 \\mathrm{~kJ}$",
+    "$4.2 \\mathrm{~kJ}$"
+   ],
+   "a": 1,
+   "s": "$\\Delta \\mathrm{Q}=\\Delta \\mathrm{U}+\\Delta \\mathrm{W}$ (ignoring expansion) $\\Delta \\mathrm{U}=\\mathrm{ms} \\Delta \\mathrm{T}=0.1 \\times 4.184 \\times 20=8.368 \\mathrm{~kJ}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/of-water-is-heated-from-to-ignoring-648b5a62417cc3fb48d6594e"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65af5",
+   "no": 48,
+   "q": "A wooden wheel of radius $\\mathrm{R}$ is made of two semicircular parts (see figure); The two parts are held together by a ring made of a metal strip of cross sectional area S and length $L$ . $L$ is slightly less than $2 \\pi R$ . To fit the ring on the wheel, it is heated so that its temperature rises by $\\Delta \\mathrm{T}$ and it just steps over the wheel. As it cools down to surrounding temperature, it presses the semicircular parts together. If the coefficient of linear expansion of the metal is $\\alpha$ , and its Youngs' modulus is $Y$ , the force that one part of the wheel applies on the other part is :",
+   "o": [
+    "$\\mathrm{2 \\pi S Y \\alpha \\Delta T}$",
+    "$\\mathrm{S Y \\alpha \\Delta T}$",
+    "$\\mathrm{\\pi S Y \\alpha \\Delta T}$",
+    "$\\mathrm{2 S Y \\alpha \\Delta T}$"
+   ],
+   "a": 4,
+   "s": "If temperature increases by $\\Delta \\mathrm{T}$ , Increase in length $\\mathrm{L}, \\Delta \\mathrm{L}=\\mathrm{L} \\alpha \\Delta \\mathrm{T}$ $\\therefore \\quad \\frac{\\Delta \\mathrm{L}}{\\mathrm{L}}=\\alpha \\Delta \\mathrm{T}$ Let tension developed in the ring is $\\mathrm{T}$ . $\\therefore \\quad \\frac{\\mathrm{T}}{\\mathrm{S}}=\\mathrm{Y} \\frac{\\Delta \\mathrm{L}}{\\mathrm{L}}=\\mathrm{Y} \\alpha \\Delta \\mathrm{T}$ $\\therefore \\quad \\mathrm{T}=\\mathrm{S} \\mathrm{Y} \\alpha \\Delta \\mathrm{T}$ From FBD of one part of the wheel, $\\mathrm{F}=2 \\mathrm{T}$ Where, $F$ is the force that one part of the wheel applies on the other part. $\\therefore \\mathrm{F}=2 \\mathrm{SY} \\alpha \\Delta \\mathrm{T}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-wooden-wheel-of-radius-is-made-of-648b5a63417cc3fb48d65af5"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a49",
+   "no": 49,
+   "q": "A large cylindrical rod of length $L$ is made by joining two identical rods of copper and steel of length $\\left(\\frac{L}{2}\\right)$ each. The rods are completely insulated from the surroundings. If the free end of copper rod is maintained at $100^{\\circ} \\mathrm{C}$ and that of steel at $0^{\\circ} \\mathrm{C}$ then the temperature of junction is (Thermal conductivity of copper is 9 times that of steel)",
+   "o": [
+    "$90^{\\circ} \\mathrm{C}$",
+    "$50^{\\circ} \\mathrm{C}$",
+    "$10^{\\circ} \\mathrm{C}$",
+    "$67^{\\circ} \\mathrm{C}$"
+   ],
+   "a": 1,
+   "s": "Let conductivity of steel $K_{\\text {steel }}=k$ then from question Conductivity of copper $K_{\\text {copper }}=9 k$ $$ \\begin{aligned} & \\theta_{\\text {copper }}=100^{\\circ} \\mathrm{C} \\\\ & \\theta_{\\text {steel }}=0^{\\circ} \\mathrm{C} \\\\ & l_{\\text {steel }}=l_{\\text {copper }}=\\frac{L}{2} \\end{aligned} $$ From formula temperature of junction; $$ \\begin{aligned} \\theta & =\\frac{K_{\\text {copper }} \\theta_{\\text {copper }} l_{\\text {steel }}+K_{\\text {steel }} \\theta_{\\text {steel }} l_{\\text {copper }}}{K_{\\text {copper }} l_{\\text {steel }}+K_{\\text {steel }} l_{\\text {copper }}} \\\\ & =\\frac{9 k \\times 100 \\times \\frac{L}{2}+k \\times 0 \\times \\frac{L}{2}}{9 k \\times \\frac{L}{2}+k \\times \\frac{L}{2}} \\\\ & =\\frac{\\frac{900}{2} k L}{\\frac{10 k L}{2}}=90^{\\circ} \\mathrm{C} \\end{aligned} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-large-cylindrical-rod-of-length-is-made-648b5a63417cc3fb48d65a49"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65992",
+   "no": 50,
+   "q": "The heat radiated per unit area in 1 hour by a furnace whose temperature is $3000 \\mathrm{~K}$ is $(\\sigma=5.7 \\times$ $10^{-8} \\mathrm{~W} \\mathrm{~m}^{-2} \\mathrm{~K}^{-4}$ )",
+   "o": [
+    "$1.7 \\times 10^{10} \\mathrm{~J}$",
+    "$1.1 \\times 10^{12} \\mathrm{~J}$",
+    "$2.8 \\times 10^8 \\mathrm{~J}$",
+    "$4.6 \\times 10^6 \\mathrm{~J}$"
+   ],
+   "a": 1,
+   "s": "According to Stefan's law $$ E=\\sigma T^4 $$ Heat radiated per unit area in 1 hour ( $3600 \\mathrm{~s})$ is $$ =5.7 \\times 10^{-8} \\times(300)^4 \\times 3600=1.7 \\times 10^{10} \\mathrm{~J} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-heat-radiated-per-unit-area-in-1-648b5a62417cc3fb48d65992"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c20",
+   "no": 51,
+   "q": "Given that $1 \\mathrm{~g}$ of water in liquid phase has volume $1 \\mathrm{~cm}^3$ and in vapour phase $1671 \\mathrm{~cm}^3$ at atmospheric pressure and the latent heat of vaporization of water is $2256 \\mathrm{~J} / \\mathrm{g}$ ; the change in the internal energy in joules for $1 \\mathrm{~g}$ of water at $373 \\mathrm{~K}$ when it changes from liquid phase to vapour phase at the same temperature is :",
+   "o": [
+    "2256",
+    "167",
+    "2089",
+    "1"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/given-that-of-water-in-liquid-phase-has-648b5a63417cc3fb48d65c20"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65baf",
+   "no": 52,
+   "q": "On a linear temperature scale $\\mathrm{Y}$ , water freezes at $-160^{\\circ} \\mathrm{Y}$ and boils at $-50^{\\circ} \\mathrm{Y}$ . On this $\\mathrm{Y}$ scale, a temperature of $340 \\mathrm{~K}$ would be read as : (water freezes at $273 \\mathrm{~K}$ and boils at $373 \\mathrm{~K}$ )",
+   "o": [
+    "$-73.7^{\\circ} \\mathrm{Y}$",
+    "$-233.7^{\\circ} \\mathrm{Y}$",
+    "$-86.3^{\\circ} \\mathrm{Y}$",
+    "$-106.3^{\\circ} \\mathrm{Y}$"
+   ],
+   "a": 3,
+   "s": "Reading on any scale - LFP UFP - LFP $=$ constant for all scales $\\frac{340-273}{373-273}=\\frac{{ }^{\\circ} \\mathrm{y}-(-160)}{-50-(-160)}$ $\\Rightarrow \\frac{67}{100}=\\frac{\\mathrm{y}+160}{110}$ $\\therefore \\quad y=-86.3^{\\circ} \\mathrm{y}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/on-a-linear-temperature-scale-water-freezes-648b5a63417cc3fb48d65baf"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c69",
+   "no": 53,
+   "q": "$500 \\mathrm{~g}$ of water and $100 \\mathrm{~g}$ of ice at $0^{\\circ} \\mathrm{C}$ are in a calorimeter whose water equivalent is $40 \\mathrm{~g} .10 \\mathrm{~g}$ of steam at $100^{\\circ} \\mathrm{C}$ is added to it. Then water in the calorimeter is : (Latent heat of ice $=80 \\mathrm{cal} / \\mathrm{g}$ , Latent heat of steam $=540 \\mathrm{cal} / \\mathrm{g}$ )",
+   "o": [
+    "$580 \\mathrm{~g}$",
+    "$590 \\mathrm{~g}$",
+    "$600 \\mathrm{~g}$",
+    "$610 \\mathrm{~g}$"
+   ],
+   "a": 2,
+   "s": "As $1 \\mathrm{~g}$ of steam at $100^{\\circ} \\mathrm{C}$ melts $8 \\mathrm{~g}$ of ice at $0^{\\circ} \\mathrm{C}$ . $10 \\mathrm{~g}$ of steam will melt $8 \\times 10 \\mathrm{~g}$ of ice at $0^{\\circ} \\mathrm{C}$ Water in calorimeter $=500+80+10 \\mathrm{~g}=590 \\mathrm{~g}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/of-water-and-of-ice-at-are-in-648b5a63417cc3fb48d65c69"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c5d",
+   "no": 54,
+   "q": "The ratio of the coefficient of volume expansion of a glass container to that of a viscous liquid kept inside the container is $1: 4$ . What fraction of the inner volume of the container should the liquid occupy so that the volume of the remaining vacant space will be same at all temperatures ?",
+   "o": [
+    "$2: 5$",
+    "$1: 4$",
+    "$1: 64$",
+    "$1: 8$"
+   ],
+   "a": 2,
+   "s": "When there is no change in liquid level in vessel then $\\gamma_{\\text {real }}^{\\prime}=\\gamma^{\\prime}$ vessel Change in volume in liquid relative to vessel $$ \\Delta \\mathrm{V}_{\\mathrm{app}}=\\mathrm{V} \\gamma_{\\text {app }}^{\\prime} \\Delta \\theta=\\mathrm{V}\\left(\\gamma_{\\text {real }}^{\\prime}-\\gamma_{\\text {vessel }}^{\\prime}\\right) $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-the-coefficient-of-volume-expansion-648b5a63417cc3fb48d65c5d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cb7",
+   "no": 55,
+   "q": "A mass of $50 \\mathrm{~g}$ of water in a closed vessel, with surroundings at a constant temperature takes 2 minutes to cool from $30^{\\circ} \\mathrm{C}$ to $25^{\\circ} \\mathrm{C}$ . A mass of $100 \\mathrm{~g}$ of another liquid in an identical vessel with identical surroundings takes the same time to cool from $30^{\\circ} \\mathrm{C}$ to $25^{\\circ} \\mathrm{C}$ . The specific heat of the liquid is : (The water equivalent of the vessel is $30 \\mathrm{~g}$ .)",
+   "o": [
+    "$2.0 \\mathrm{kcal} / \\mathrm{kg}$",
+    "$7 \\mathrm{kcal} / \\mathrm{kg}$",
+    "$3 \\mathrm{kcal} / \\mathrm{kg}$",
+    "$0.5 \\mathrm{kcal} / \\mathrm{kg}$"
+   ],
+   "a": 4,
+   "s": "As the surrounding is identical, vessel is identical time taken to cool both water and liquid (from $30^{\\circ} \\mathrm{C}$ to $25^{\\circ} \\mathrm{C}$ ) is same 2 minutes, therefore $$ \\left(\\frac{\\mathrm{dQ}}{\\mathrm{dt}}\\right)_{\\text {water }}=\\left(\\frac{\\mathrm{dQ}}{\\mathrm{dt}}\\right)_{\\text {liquid }} $$ or, $\\frac{\\left(\\mathrm{m}_{\\mathrm{W}} \\mathrm{C}_{\\mathrm{W}}+\\mathrm{W}\\right) \\Delta \\mathrm{T}}{\\mathrm{t}}=\\frac{\\left(\\mathrm{m}_{\\ell} \\mathrm{C}_{\\ell}+\\mathrm{W}\\right) \\Delta \\mathrm{T}}{\\mathrm{t}}$ $(\\mathrm{W}=$ water equivalent of the vessel $)$ or, $\\mathrm{m}_{\\mathrm{w}} \\mathrm{C}_{\\mathrm{w}}=\\mathrm{m}_{\\ell} \\mathrm{C}_{\\ell}$ $\\therefore$ Specific heat of liquid, $\\mathrm{C}_{\\ell}=\\frac{\\mathrm{m}_{\\mathrm{W}} \\mathrm{C}_{\\mathrm{W}}}{\\mathrm{m}_{\\ell}}$ $$ =\\frac{50 \\times 1}{100}=0.5 \\mathrm{kcal} / \\mathrm{kg} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-of-of-water-in-a-closed-648b5a63417cc3fb48d65cb7"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d18",
+   "no": 56,
+   "q": "The pressure that has to be applied to the ends of a steel wire of length 10 &#160; cm to keep its length constant when its temperature is raised by 100 &#160; &#176; C is : (For steel, Young's modulus is 2 &#215; 10 11 &#160; N &#160; m - 2 and coefficient of thermal expansion is 1 . 1 &#215; 10 - 5 &#160; K - 1 )",
+   "o": [
+    "2 .2 &#215; 10 8 &#160; Pa",
+    "2 .2 &#215; 10 9 &#160; Pa",
+    "2 .2 &#215; 10 7 &#160; Pa",
+    "2 .2 &#215; 10 6 &#160; Pa"
+   ],
+   "a": 1,
+   "s": "Young's modulus, Y = F A L &#916; L &#8756; F A = Y &#916; L L = Y &#945; &#916; T &#8756; P = 2 &#215;&#8203; 10 11 &#215; 1 .1 &#215; 10 - 5 &#215; 10 2 &#8756; &#160; P = 2 . 2 &#215; 10 8 &#160; Pa",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-pressure-that-has-to-be-applied-to-648b5a64417cc3fb48d65d18"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d1b",
+   "no": 57,
+   "q": "Three rods of Copper, Brass and Steel are welded together to form a Y-shaped structure. Area of cross-section of each rod is 4 &#160; cm 2 . End of copper rod is maintained at 100 &#176; C . Where as ends of brass and steel are kept at 0 &#176; C . Lengths of the copper, brass and steel rods are 46 , &#160; 13 &#160; and 12 &#160; cms respectively. The rods are thermally insulated from surroundings except at ends. Thermal conductivities of copper, brass and steel are 0 . 92 , &#160; 0 . 26 and 0 . 12 CGS units respectively. Rate of heat flow through copper rod is :",
+   "o": [
+    "1 . 2 &#160; Cal / s",
+    "2 . 4 &#160; Cal / s",
+    "4 . 8 &#160; Cal / s",
+    "6 . 0 &#160; Cal / s"
+   ],
+   "a": 3,
+   "s": "L C u &#160; = &#160; 46 &#160; cm ; &#160; L B &#160; = &#160; 13 &#160; cm &#160; &#38; &#160; L S = 12 &#160; cm . K C u = 0 .92 K B = 0 .26 K S = 0 .12 } C G S unit We know that R = L K A R C u = 46 0 .92 &#215; 4 = 12 .5 R B = 13 0 .26 &#215; 4 = 12 .5 R S = 12 0 .12 &#215; 4 = 25 Now, if T is temperature of junction then 100 - T R C u = T - 0 R B + T - 0 R S 100 - T 12 .5 = T 12 .5 + T 25 &#8756; 100 - T 12 .5 = 3 T 25 200 = 5 T &#8756; T =40 &#8728; &#8658; Q C u = 100 - T R C u = 100 - 40 12 .5 = 60 12 .5 &#8658; Q C u = 4 .8&#160; Cal / s",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/three-rods-of-copper-brass-and-steel-are-648b5a64417cc3fb48d65d1b"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d77",
+   "no": 58,
+   "q": "Water of volume 2 L in a closed container is heated with a coil of 1 kW. While water is heated, the container loses energy at a rate of 160 J/s. In how much time will the temperature of water rise from 27 o C to 77 o C ? (Specific heat of water is 4.2 kJ/kg and that of the container is negligible).",
+   "o": [
+    "8 min 20 s",
+    "7 min",
+    "14 min",
+    "6 min 2 s"
+   ],
+   "a": 1,
+   "s": "P = 1 0 0 0 &#160;watt &#8756;&#160;&#160;&#160; P in = 1 0 0 0 - 1 6 0 &#160; J/s = 8 4 0 &#160;J/s Now, d Q dt = ms dT dt &#8756;&#160;&#160;&#160;&#160; 8 4 0 = ms dT dt &#8756;&#160;&#160;&#160; dt = ms 8 4 0 dT Integrating both sides we have; t = ms 8 4 0 &#8747; dT = 2 &#215; 1 0 0 0 &#215; 1 0 - 6 &#215; 1 0 0 0 &#215; 4.2 &#215; 1 0 0 0 8 4 0 &#215; 5 0 = 5 0 0 sec = 8&#160; min 2 0 sec",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/water-of-volume-2-l-in-a-closed-648b5a64417cc3fb48d65d77"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e29",
+   "no": 59,
+   "q": "Hot water cools from $60^{\\circ} \\mathrm{C}$ to $50^{\\circ} \\mathrm{C}$ in the first 10 minutes and to $42^{\\circ} \\mathrm{C}$ in the next 10 minutes. The temperature of the surroundings is:",
+   "o": [
+    "$25^{\\circ} \\mathrm{C}$",
+    "$10^{\\circ} \\mathrm{C}$",
+    "$15^{\\circ} \\mathrm{C}$",
+    "$20^{\\circ} \\mathrm{C}$"
+   ],
+   "a": 2,
+   "s": "By Newton's law of cooling $$ \\frac{\\theta_1-\\theta_2}{\\mathrm{t}}=-\\mathrm{K}\\left[\\frac{\\theta_1+\\theta_2}{2}-\\theta_0\\right] $$ where $\\theta_0$ is the temperature of surrounding. Now, hot water cools from $60^{\\circ} \\mathrm{C}$ to $50^{\\circ} \\mathrm{C}$ in 10 minutes, $$ \\frac{60-50}{10}=-K\\left[\\frac{60+50}{2}-\\theta_0\\right] $$ Again, it cools from $50^{\\circ} \\mathrm{C}$ to $42^{\\circ} \\mathrm{C}$ in next 10 minutes. $$ \\frac{50-42}{10}=-\\mathrm{K}\\left[\\frac{50+42}{2}-\\theta_0\\right] $$ Dividing equations (i) by (ii) we get $$ \\begin{aligned} &\\frac{1}{0.8}=\\frac{55-\\theta_0}{46-\\theta_0} \\\\ &\\frac{10}{8}=\\frac{55-\\theta_0}{46-\\theta_0} \\\\ &460-10 \\theta_0=440-8 \\theta_0 \\\\ &2 \\theta_0=20 \\\\ &\\theta_0=10^{\\circ} \\mathrm{c} \\end{aligned} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/hot-water-cools-from-to-in-the-first-648b5a64417cc3fb48d65e29"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dcf",
+   "no": 60,
+   "q": "A hot body, obeying Newton's law of cooling is cooling down from its peak value $80^{\\circ} \\mathrm{C}$ to an ambient temperature of $30^{\\circ} \\mathrm{C}$ . It takes 5 minutes in cooling down from $80^{\\circ} \\mathrm{C}$ to $40^{\\circ} \\mathrm{C}$ . How much time will it take to cool down from $62^{\\circ} \\mathrm{C}$ to $32^{\\circ} \\mathrm{C}$ ? (Given $\\operatorname{In} 2=0.693$ , In $5=1.609$ )",
+   "o": [
+    "$3.75$ minutes",
+    "$8.6$ minutes",
+    "$9.6$ minutes",
+    "$6.5$ minutes"
+   ],
+   "a": 2,
+   "s": "From Newton's law of cooling, $$ t=\\frac{1}{k} \\log _e\\left(\\frac{\\theta_2-\\theta_0}{\\theta_1-\\theta_0}\\right) $$ From question and above equation, $$ 5=\\frac{1}{k} \\log _e \\frac{(40-30)}{(80-30)} $$ And, $t=\\frac{1}{k} \\log _e \\frac{(32-30)}{(62-30)}$ Dividing equation (2) by (1), $$ \\frac{t}{5}=\\frac{\\frac{1}{k} \\log _e \\frac{(32-30)}{(62-30)}}{\\frac{1}{k} \\log _e \\frac{(40-30)}{(80-30)}} $$ On solving we get, time taken to cool down from $62^{\\circ} \\mathrm{C}$ to $32^{\\circ} \\mathrm{C}$ , $t=8.6$ minutes.",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-hot-body-obeying-newton-s-law-of-cooling-648b5a64417cc3fb48d65dcf"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ffe",
+   "no": 61,
+   "q": "A pendulum clock loses 12 s a day if the temperature is 40 o C and gains 4s a day if the temperature is 20 o C. The temperature at which the clock will show correct time, and the co-efficient of linear expansion &#945; of the metal of the pendulum shaft are respectively:",
+   "o": [
+    "30 o C ; α = 1.85 × 10 - 3 / o C",
+    "55 o C ; α = 1.85 × 10 - 2 / o C",
+    "25 o C ; α = 1.85 × 10 - 5 / o C",
+    "60 o C ; α = 1.85 × 10 - 4 / o C"
+   ],
+   "a": 3,
+   "s": "&#8710; T T = 1 2 &#8710; l l = 1 2 &#945; &#8710; &#952; &#160; 12 4 = 40 - &#952; &#952; - 20 3 &#952; - 60 = 40 - &#952; 4 &#952; = 100 &#952; = 25 o C Also, &#8710; T = 1 2 &#945; &#160; &#8710; &#952; &#215; T 4 = 1 2 &#945; &#160; 5 &#215; 86400 8 5 &#215; 86400 = &#945; &#945; = 1.85 &#215; 10 - 5 / o C &#160; &#160;",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-pendulum-clock-loses-12-s-a-day-648b5a64417cc3fb48d65ffe"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e95",
+   "no": 62,
+   "q": "A black coloured solid sphere of radius R and mass M is inside a cavity with a vacuum inside. The walls of the cavity are maintained at temperature T 0 . The initial temperature of the sphere is 3 T 0 . If the specific heat of the material of the sphere varies as &#945; T 3 per unit mass with the temperature T of the sphere, where &#945; is a constant, then the time taken for the sphere to cool down to temperature 2 T 0 will be ( &#963; is Stefan Boltzmann constant)",
+   "o": [
+    "M &#945; 16 &#960; R 2 &#963; ln 3 2",
+    "M &#945; 16 &#960; R 2 &#963; ln 16 3",
+    "M &#945; 4 &#960; R 2 &#963; ln 3 2",
+    "M &#945; 4 &#960; R 2 &#963; ln 16 3"
+   ],
+   "a": 2,
+   "s": "d &#952; d t = - &#963; A e M s &#952; 4 - &#952; 0 4 d &#952; d t = - &#963; A e M &#945; &#952; 3 &#952; 4 - &#952; 0 4 &#8747; &#952; 3 &#952; 4 - &#952; 0 4 d &#952; = - &#963; A e M &#945; &#8747; d t Let &#952; 4 - &#952; 0 4 = x 4 &#952; 3 d &#952; = d x &#8747; d x 4 x = - &#963; A e M &#945; t 0 t 1 4 ln x = M &#963; A e M &#945; t 0 t 1 4 ln &#952; 4 - &#952; 0 4 2 T 0 3 T 0 = - &#963; A e M &#945; t 1 4 ln 2 T 0 4 - T 0 4 3 T 0 4 - T 0 4 = - &#963; A e M &#945; t t = - &#945; M 4 &#963; A e ln 15 T 0 4 80 T 0 4 = - &#945; M 4 &#963; A e ln 3 16 = - &#945; M 4 &#963; 4 &#960; R 2 e ln 3 16 where e = 1 t = &#945; M 16 &#960; &#963; R 2 ln 16 3",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-black-coloured-solid-sphere-of-radius-r-648b5a64417cc3fb48d65e95"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f9b",
+   "no": 63,
+   "q": "An experiment takes 10 &#160; min to raise the temperature of water in a container from 0 o C to 100 o C and another 55 &#160; min to convert it totally into steam by a heater supplying heat at a uniform rate. Neglecting the specific heat of the container and taking specific heat of the water to be 1 &#160; cal &#160; g &#8728; C - 1 , the heat of vaporization according to this experiment will come out to be:",
+   "o": [
+    "530 &#160; cal &#160; g - 1",
+    "550 &#160; cal &#160; g - 1",
+    "540 &#160; cal &#160; g - 1",
+    "560 &#160; cal &#160; g - 1"
+   ],
+   "a": 2,
+   "s": "Let the constant state of supply of heat per unit time = &#955; . So according to the first condition. &#955; t 1 = m c &#215; 100 &#160; &#8658; &#955; m = 100 C t 1 &#160; &#160; &#160; . . . ( i ) , and according to the second condition, &#955; t 2 = m L f &#8658; &#955; m = L f t 2 &#160; . . . ( ii ) . By ( i ) and ( ii ) 100 C t 1 = L f t 2 &#8658; 1 cal &#215; 100 10 = L f 55 &#8658; L f = 550 &#160; cal &#160; g - 1",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/an-experiment-takes-10-min-to-raise-the-648b5a64417cc3fb48d65f9b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66055",
+   "no": 64,
+   "q": "A simple pendulum made of a bob of mass m and a metallic wire of a negligible mass has a time period of 2 &#160; s at T = 0 &#176; C . If the temperature of the wire is increased, and the corresponding change in its time period is plotted against its temperature, the resulting graph is a line of slope S . If the coefficient of linear expansion of metal is &#945; , then the value of S is",
+   "o": [
+    "&#945; 2",
+    "2 α",
+    "α",
+    "1 α"
+   ],
+   "a": 3,
+   "s": "&#9651; T T = 1 2 &#9651; l l = 1 2 &#945; &#8710; &#952; &#8658;&#8710; T = 1 2 T &#945; &#8710; &#952; &#8710; T &#8710; &#952; = T 2 &#945; But, T = 2 s &#8710; T &#8710; &#952; = &#945;",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-pendulum-made-of-a-bob-of-648b5a65417cc3fb48d66055"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660f5",
+   "no": 65,
+   "q": "A copper ball of mass 100 &#8201; g is at a temperature T . It is dropped in a copper calorimeter of mass 100 &#8201; g, filled with 170 &#8201; g of water at room temperature. Subsequently, the temperature of the system is found to be 75 &#176; C . T is given by: (Given: room temperature = 30 &#176; C , specific heat of copper = 0.1 &#8201; cal &#160; g - 1 &#160; &#176; C - 1 )",
+   "o": [
+    "825 &#176; C",
+    "800 &#176; C",
+    "885 &#176; C",
+    "1250 &#176; C"
+   ],
+   "a": 3,
+   "s": "m c b = 100 &#160; g , &#160; T o C m c = 100 &#160; g , &#160; 30 o C m w = 170 &#160; g , &#160; 30 o C Net heat loss = Net heat gain &#8658; 100 &#215; 0.1 &#215; T - 75 = 100 &#215; 0.1 &#215; 75 - 30 + 170 &#215; 1 &#215; 75 - 30 &#8658; T - 75 = 45 + 17 &#215; 45 &#8658; T = 885 &#176; C .",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-copper-ball-of-mass-100-g-is-648b5a65417cc3fb48d660f5"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6610a",
+   "no": 66,
+   "q": "An external pressure P is applied on a cube at 0 &#176; C so that it is equally compressed from all sides. K is the bulk modulus of the material of the cube and &#945; is its coefficient of linear expansion. Suppose we want to bring the cube to its original size by heating. The temperature should be raised by:",
+   "o": [
+    "3 P K α",
+    "P 3 α K",
+    "P α K",
+    "3 α P K"
+   ],
+   "a": 2,
+   "s": "B = - P d V V d V V = - P B d V = - P V B &#916; V = V &#947; &#916; T &#916; V V = &#947; &#916; T &#916; V V = 3 &#945; &#916; T K = P &#916; V V = P 3 &#945; &#916; T &#916; T = P 3 &#945; k",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/an-external-pressure-p-is-applied-on-a-648b5a65417cc3fb48d6610a"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6615b",
+   "no": 67,
+   "q": "In an experiment, a sphere of aluminium of mass 0 . 20 &#160; kg is heated up to 150 &#176; C . Immediately, it is put into water of volume 150 &#160; cc &#160; at 27 o C kept in a calorimeter of water equivalent to &#160; 0 . 025 &#160; kg . The final temperature of the system is 40 o C . The specific heat of the aluminium is(take 4 . 2 &#160; Joule = 1 &#160; calorie )",
+   "o": [
+    "434&#160; J&#160;kg - 1 &#160; o C",
+    "378&#160; J&#160;kg - 1 &#176; C",
+    "315&#160; &#160; J&#160;kg - 1 &#160; o C",
+    "476&#160; &#160; J&#160;kg - 1 &#160; o C"
+   ],
+   "a": 1,
+   "s": "Let S be the specific heat of aluminium Q given = Q used &#8658; 1000 &#215; 0.2 &#215; S &#215; ( 150 &#8722; 40 ) = 150 &#215; 1 &#215; ( 40 &#8722; 27 ) + 25 &#215; 1 &#215; ( 40 &#8722; 27 ) &#8658; 200 &#215; S &#215; 110 = 150 &#215; 13 + 25 &#215; 13 &#8658; S = 13 &#215; 175 200 &#215; 110 = 0.1034 &#8201; cal &#160; g - 1 &#8201; &#176; C &#8658; S = 103.4 &#160; &#215; 4.2 &#160; J &#160; kg - 1 &#160; &#176; C = 434 &#160; J &#160; kg - 1 &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-a-sphere-of-aluminium-of-648b5a65417cc3fb48d6615b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6614e",
+   "no": 68,
+   "q": "A compressive force, F is applied at the two ends of a long thin steel rod. It is heated, simultaneously, such that its temperature increases by &#916; T . The net change in its length is zero. Let l be the length of the rod, A its area of cross-section, Y its Young's modulus, and &#945; its coefficient of linear expansion. Then, F is equal to:",
+   "o": [
+    "l A Y &#945; &#160; &#916; T",
+    "A Y α Δ T",
+    "AY α Δ T",
+    "l 2 Y α Δ T"
+   ],
+   "a": 2,
+   "s": "Net change in length = 0 Thermal expansion. Δ l = l α Δ t Y= F A Δ l l Δ l l = F AY Δ l = F l AY F l AY = l α Δ t F = AY α Δ t",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-compressive-force-f-is-applied-at-the-648b5a65417cc3fb48d6614e"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661a7",
+   "no": 69,
+   "q": "A steel rail of length 5 &#160; m and area of cross section 40 &#160; cm 2 is prevented from expanding along its length while the temperature rises by 10 &#176; C . If coefficient of linear expansion and Young's modulus of steel are 1.2 &#215; 10 - 5 &#160; &#160; K - 1 and 2 &#215; 10 11 &#160; N &#160; m - 2 respectively, the force developed in the rail is approximately:",
+   "o": [
+    "2 &#215; 10 7 &#160; N",
+    "2 &#215; 10 9 &#160; N",
+    "3 &#215; 10 - 5 &#160; N",
+    "1 &#215; 10 5 &#160; N"
+   ],
+   "a": 4,
+   "s": "F = Y A &#945; &#916; t &#8658; F = 2 &#215; 10 11 &#215; 40 &#215; 10 - 4 &#215; 1.2 &#215; 10 - 5 &#215; 10 &#8658; F = 9.6 &#215; 10 4 &#8776; 1 &#215; 10 5 &#160; N .",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-steel-rail-of-length-5-m-and-648b5a65417cc3fb48d661a7"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662c9",
+   "no": 70,
+   "q": "A body takes 10 minutes to cool from $60^{\\circ} \\mathrm{C}$ to $50^{\\circ} \\mathrm{C}$ . The temperature of surroundings is constant at $25^{\\circ} \\mathrm{C}$ . Then, the temperature of the body after next 10 minutes will be approximately",
+   "o": [
+    "$43^{\\circ} \\mathrm{C}$",
+    "$47^{\\circ} \\mathrm{C}$",
+    "$41^{\\circ} \\mathrm{C}$",
+    "$45^{\\circ} \\mathrm{C}$"
+   ],
+   "a": 1,
+   "s": "According to Newton's law of cooling, $$ \\begin{aligned} &\\left(\\frac{\\theta_1-\\theta_2}{t}\\right)=K\\left(\\frac{\\theta_1+\\theta_2}{2}-\\theta_0\\right) \\\\ &\\left(\\frac{60-50}{10}\\right)=K\\left(\\frac{60+50}{2}-25\\right) \\\\ &\\text { and, }\\left(\\frac{50-\\theta}{10}\\right)=K\\left(\\frac{50+\\theta}{2}-25\\right) \\end{aligned} $$ Dividing eq. (i) by (ii), $$ \\frac{10}{(50-\\theta)}=\\frac{60}{\\theta} \\Rightarrow \\theta=42.85^{\\circ} \\mathrm{C} \\cong 43^{\\circ} \\mathrm{C} $$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-body-takes-10-minutes-to-cool-from-648b5a65417cc3fb48d662c9"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66692",
+   "no": 71,
+   "q": "A heat source at T = 10 3 &#160; K is connected to another heat reservoir at T = 10 2 &#160; K by a copper slab which is 1 &#160; m thick. Given that the thermal conductivity of copper is 0 .1 &#160; W &#160; K - 1 &#160; m - 1 , the energy flux through it in the steady-state is:",
+   "o": [
+    "65 &#160; W &#160; m - 2",
+    "120 &#160; W &#160; m - 2",
+    "90 &#160; W &#160; m - 2",
+    "200 &#160; W &#160; m - 2"
+   ],
+   "a": 3,
+   "s": "Given, Temperature of heat source, T H = 10 3 &#160; K , Temperature of heat reservoir, T L = 10 2 &#160; K , Conductivity of copper K = 0 . 1 &#160; W &#160; K - 1 m - 1 From the equation of steady-state heat flow, d Q d t = K A &#8710; T L Heat energy flux can be defined as the rate of heat energy transfer through a given surface. 1 A d Q d t = K &#215; 1000 - 100 1 = 90 &#160; W &#160; m - 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-heat-source-at-t-10-3-648b5a66417cc3fb48d66692"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66534",
+   "no": 72,
+   "q": "Temperature difference of 120 o C is maintained between two ends of a uniform rod A B of length 2 L . Another bent rod P Q , of same cross-section as A B and length 3 L 2 , is connected across A B (See figure). In steady state, temperature difference between P and Q will be close to:",
+   "o": [
+    "45 o C",
+    "35 o C",
+    "60 o C",
+    "75 o C"
+   ],
+   "a": 1,
+   "s": "T 1 - T 2 = 120 o C We define thermal resistance R = L K A Given circuit can be reduced to Equivalent resistance R e q = 8 R 5 Thermal current i = T 1 - T 2 8 R 5 T P - T Q = T 1 - T 2 8 R 5 &#160; 3 R 5 = 3 8 &#215; 120 = 45",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/temperature-difference-of-120-o-c-is-maintained-648b5a66417cc3fb48d66534"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6679e",
+   "no": 73,
+   "q": "Two rods $A$ and $B$ of identical dimensions are at temperature $30^{\\circ} \\mathrm{C}$ . If $\\mathrm{A}$ is heated upto $180^{\\circ} \\mathrm{C}$ and $\\mathrm{B}$ upto $\\mathrm{T}^{\\circ} \\mathrm{C},$ then the new lengths are the same. If the ratio of the coefficients of linear expansion of $\\mathrm{A}$ and $\\mathrm{B}$ is $4: 3,$ then the value of $T$ is",
+   "o": [
+    "$230^{\\circ} \\mathrm{C}$",
+    "$270^{\\circ} \\mathrm{C}$",
+    "$200^{\\circ} \\mathrm{C}$",
+    "$250^{\\circ} \\mathrm{C}$"
+   ],
+   "a": 1,
+   "s": "Change in length in both rods are same i.e. $\\Delta \\ell_{1}=\\Delta \\ell_{2}$ $\\ell \\alpha_{1} \\Delta \\theta_{1}=\\ell \\alpha_{2} \\Delta \\theta_{2}$ $\\begin{array}{l} \\frac{\\alpha_{1}}{\\alpha_{2}}=\\frac{\\Delta \\theta_{2}}{\\Delta \\theta_{1}} \\quad\\left[\\because \\frac{\\alpha_{1}}{\\alpha_{2}}=\\frac{4}{3}\\right] \\\\ \\frac{4}{3}=\\frac{\\theta-30}{180-30} \\end{array}$ $\\theta=230^{\\circ} \\mathrm{C}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-rods-and-of-identical-dimensions-are-at-648b5a67417cc3fb48d6679e"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6679f",
+   "no": 74,
+   "q": "A thermometer graduated according to a linear scale reads a value $x_{0}$ when in contact with boiling water, and $x_{0} / 3$ when in contact with ice. What is the temperature of an object in ${ }^{\\circ} \\mathrm{C}$ , if this thermometer in the contact with the object reads $x_{0} / 2 ?$",
+   "o": [
+    "25",
+    "60",
+    "40",
+    "35"
+   ],
+   "a": 1,
+   "s": "Let required temperature $=\\mathrm{T}^{\\circ} \\mathrm{C}$ $\\Rightarrow \\mathrm{T}^{\\circ} \\mathrm{C}=\\frac{\\mathrm{x}_{0}}{2}-\\frac{\\mathrm{x}_{0}}{3}=\\frac{\\mathrm{x}_{0}}{6}$ $\\&\\left(\\mathrm{x}_{0}-\\frac{\\mathrm{x}_{0}}{3}\\right)=\\left(100-0^{\\circ} \\mathrm{C}\\right)$ $\\Rightarrow \\frac{2 \\mathrm{x}_{0}}{3}=100 \\Rightarrow \\mathrm{x}_{0}=\\frac{300}{2}$ $\\Rightarrow \\mathrm{T}^{\\circ} \\mathrm{C}=\\frac{\\mathrm{x}_{0}}{6}=\\frac{150}{6}=25^{\\circ} \\mathrm{C}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-thermometer-graduated-according-to-a-linear-scale-648b5a67417cc3fb48d6679f"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668bb",
+   "no": 75,
+   "q": "A cylinder of radius R is surrounded by a cylindrical shell of inner radius R and outer radius 2 R . The thermal conductivity of the material of the inner cylinder is K 1 and that of the outer cylinder is K 2 . Assuming no loss of heat, the effective thermal conductivity of the system for heat flowing along the length of the cylinder is:",
+   "o": [
+    "2 K 1 + 3 K 2 5",
+    "K 1 + K 2 2",
+    "K 1 + K 2",
+    "K 1 + 3 K 2 4"
+   ],
+   "a": 4,
+   "s": "Let q 1 and q 2 be the rate of flow of heat through inner part from outer part respecting net flow of heat q = q 1 + q 2 = K 1 &#960; R 2 l . &#916; T + K 2 . &#960; 2 R 2 - R 2 l . &#916; T = &#960; R 2 l &#916; T K 1 + 3 K 2 If the cylinder is replaced by a single material of thermal conductivity K then q = K . 2 R 2 l . &#916; T On comparison, K = K 1 + 3 K 2 4 .",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-cylinder-of-radius-r-is-surrounded-by-648b5a67417cc3fb48d668bb"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66744",
+   "no": 76,
+   "q": "Ice at $-20^{\\circ} \\mathrm{C}$ is added to $50 \\mathrm{~g}$ of water at $40^{\\circ} \\mathrm{C}$ , When the temperature of the mixture reaches $0^{\\circ} \\mathrm{C},$ it is found that 20 $\\mathrm{g}$ of ice is still unmelted. The amount of ice added to the water was close to (Specific heat of water $=4.2 \\mathrm{~J} / \\mathrm{g} /{ }^{\\circ} \\mathrm{C}$ Specific heat of Ice $=2.1 \\mathrm{~J} / \\mathrm{g} /{ }^{\\circ} \\mathrm{C}$ Heat of fusion of water at $\\left.0^{\\circ} \\mathrm{C}=334 \\mathrm{~J} / \\mathrm{g}\\right)$",
+   "o": [
+    "$50 \\mathrm{~g}$",
+    "$100 \\mathrm{~g}$",
+    "$60 \\mathrm{~g}$",
+    "$40 \\mathrm{~g}$"
+   ],
+   "a": 4,
+   "s": "Let m gram of ice is added. From principal of calorimeter heat gained (by ice) $=$ heat lost (by water) $\\begin{array}{l} \\therefore 20 \\times 2.1 \\times \\mathrm{m}+(\\mathrm{m}-20) \\times 334 \\\\ =50 \\times 4.2 \\times 40 \\\\ 376 \\mathrm{~m}=8400+6680 \\\\ \\mathrm{~m}=40.1 \\end{array}$",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/ice-at-is-added-to-of-water-at-648b5a67417cc3fb48d66744"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664d1",
+   "no": 77,
+   "q": "Two materials having coefficients of thermal conductivity 3 K and K and thickness d and 3 d respectively, are joined to form a slab as shown in the figure. The temperatures of the outer surfaces are θ 2 and θ 1 respectively, θ 2 > θ 1 . The temperature at the interface is",
+   "o": [
+    "&#952; 2 + &#952; 1 2",
+    "θ 1 6 + 5 θ 2 6",
+    "θ 1 3 + 2 θ 2 3",
+    "θ 1 10 + 9 θ 2 10"
+   ],
+   "a": 4,
+   "s": "Let the temperature of the junction T ° C . Rate of heat flow in Rod 1 = rate of heat flow in Rod 2 3 kA d θ 2 - T = kA 3 d T - θ 1 ⇒ 9 θ 2 - T = T - θ 1 ⇒ 10 T = 9 θ 2 + θ 1 ⇒ T = 9 θ 2 + θ 1 10 = θ 1 10 + 9 θ 2 10",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-materials-having-coefficients-of-thermal-conductivity-3-648b5a66417cc3fb48d664d1"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663c0",
+   "no": 78,
+   "q": "A thermally insulated vessel contains 150 &#160; g of water at 0 &#176; C . Then the air from the vessel is pumped out adiabatically. A fraction of water turns into ice and the rest evaporates at 0 &#176; C itself. The mass of evaporated water will be closest to: (Latent heat of vaporization of water = 2.10 &#215; 10 6 &#160; J &#160; k g - 1 and Latent heat of Fusion of water = 3.36 &#215; 10 5 &#160; J &#160; k g - 1 )",
+   "o": [
+    "35 g",
+    "20 g",
+    "130 g",
+    "150 g"
+   ],
+   "a": 2,
+   "s": "Suppose m grams of water evaporate. Then, heat required Δ Q r e q = m L v Mass that converts into ice = 150 - m Heat released in the process, Δ Q r e l = 150 - m L f Now, Δ Q r e l = Δ Q r e q 150 - m L f = m L v m L f + L v = 150 L f m = 150 L f L f + L v m = 20 g",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-thermally-insulated-vessel-contains-150-g-of-648b5a66417cc3fb48d663c0"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6686d",
+   "no": 79,
+   "q": "1 &#160; kg of water, at 20 &#160; &#176; C is heated in an electric kettle whose heating element has a mean (temperature averaged) resistance of 20 &#8201; &#937; . The rms voltage in the mains is 200 &#160; V . Ignoring heat loss from the kettle, time taken for water to evaporate fully is close to [ Specific heat of water = 4200 &#160; J &#160; kg - 1 &#160; &#176; C - 1 Latent heat of water = 2260 &#160; k J &#160; k g - 1 ]",
+   "o": [
+    "3 &#160; min",
+    "16 &#160; min",
+    "22 &#160; min",
+    "10 &#160; min"
+   ],
+   "a": 3,
+   "s": "Given specific heat of the water 4200 &#160; J &#160; kg - 1 &#160; &#176; C - 1 Latent heat of the water = 2260 &#160; &#8201; k J &#160; k g - 1 &#160; &#160; Q = P &#215; t Q = m c &#916; T + m L &#8658; P &#215; t = m c &#916; T + m L &#8658; V r m s 2 R &#215; t = m c &#916; T + m L &#8658; 200 2 20 &#215; t = 4200 &#215; 80 + 2260 &#215; 10 3 &#8658; t = 1298 &#8201;s &#8771; 22 &#8201; m i n",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/1-kg-of-water-at-20-c-is-648b5a67417cc3fb48d6686d"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66864",
+   "no": 80,
+   "q": "A uniform cylindrical rod of length L and radius r, is made from a material whose Young&rsquo;s modulus of Elasticity equals Y . When this rod is heated by temperature T and simultaneously subjected to a net longutudinal compressional force F, its length remains unchanged. The coefficient of volume expansion, of the material of the rod, is (nearly) equal to:",
+   "o": [
+    "F / 3 π r 2 Y T",
+    "9 F / π r 2 Y T",
+    "6 F / π r 2 Y T",
+    "3 F / ( π r 2 Y T )"
+   ],
+   "a": 4,
+   "s": "Stress = F A Y α T = F A α = F A Y T γ = 3 α = 3 F A Y T γ = 3 F π r 2 Y T",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-cylindrical-rod-of-length-l-and-648b5a67417cc3fb48d66864"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6680c",
+   "no": 81,
+   "q": "When M 1 gram of ice at - 10 o C (specific heat = 0.5 &#160; c a l &#160; g - 1 &#160; &#8451; - 1 ) is added to M 2 gram of water at 50 &#160; o C , finally no ice is left and the water is at 0 &#160; o C . The value of latent heat of ice, in c a l &#160; g - 1 is:",
+   "o": [
+    "50 M 2 M 1",
+    "5 M 1 M 2 - 50",
+    "5 M 2 M 1 - 5",
+    "5 0 M 2 M 1 - 5"
+   ],
+   "a": 4,
+   "s": "Principle of calorimetry M 1 S i c e 0 - - 10 + M 1 L f = M 2 S w a t e r 50 - 0 M 1 0.5 10 + M 1 L f = M 2 50 5 M 1 + M 1 L f = M 2 50 L f = 50 M 2 M 1 - 5",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/when-m-1-gram-of-ice-at-648b5a67417cc3fb48d6680c"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66806",
+   "no": 82,
+   "q": "At 40 &#176; C , a brass wire of 1 &#160; m m radius is hung from the ceiling. A small mass, M is hung from the free end of the wire. When the wire is cooled down from 40 &#176; C &#160; to 20 &#176; C it regains its original length of 0.2 &#160; m . The value of M is close to: (Coefficient of linear expansion and Young&rsquo;s modulus of brass are 10 - 5 / &#176; C and 10 11 &#160; N / m 2 , respectively; g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "0.9 k g",
+    "0.5 k g",
+    "1.5 k g",
+    "9 k g"
+   ],
+   "a": 4,
+   "s": "M g = A Y l Δ l Δ l l = α Δ T M g = A Y α Δ T M = A Y α Δ T g = π × 0.001 2 × 10 11 × 10 - 5 × 20 10 = 2 π Closest value of M is 9 kg.",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/at-40-c-a-brass-wire-of-648b5a67417cc3fb48d66806"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669af",
+   "no": 83,
+   "q": "When the temperature of a metal wire is increased from 0 &#186; C &#160; to &#160; 10 &#186; C , its length increases by 0 . 02 % .The percentage change in its mass density will be closed to:",
+   "o": [
+    "0 . 06",
+    "2 . 3",
+    "0 . 008",
+    "0 . 8"
+   ],
+   "a": 1,
+   "s": "&#916; &#8467; = &#8467; &#945; &#916; t &#945; = &#916; &#8467; &#8467; &#916; T = 0 . 02 100 &#215; 10 ; &#160;&#160; &#945; = 2 &#215; 10 - 5 &#947; = 3 &#945; = 6 &#215; 10 - 5 &#916; V V = &#947; &#215; &#916; T ; &#160;&#160; &#916; V V &#215; 100 = 6 &#215; 10 - 5 &#215; 10 &#215; 100 = 6 &#215; 10 - 2 Volume increase by 0 . 06 % therefore density decrease by 0 . 06 %",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/when-the-temperature-of-a-metal-wire-is-648b5a67417cc3fb48d669af"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a4d",
+   "no": 84,
+   "q": "A calorimeter of water equivalent 20 &#160; g contains 180 &#160; g of water at 25 &#176; C . m ' ' ' grams of steam at 100 &#176; C is mixed in it till the temperature of the mixture is 31 &#176; C . The value of m ' ' is close to (Latent heat of water &#160; = 540 &#160; cal &#160; g - 1 , specific heat of water = 1 &#160; cal &#160; g - 1 &#176; C - 1 )",
+   "o": [
+    "2",
+    "4",
+    "3 . 2",
+    "2 . 6"
+   ],
+   "a": 1,
+   "s": "200 31 - 25 = m &#215; 540 + m 1 69 1200 = m 609 m &#8776; 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-calorimeter-of-water-equivalent-20-g-contains-648b5a68417cc3fb48d66a4d"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a46",
+   "no": 85,
+   "q": "A metallic sphere cools from 50 &#160; &#176; C to 40 &#160; &#176; C in 300 &#160; s . If atmospheric temperature around is 20 &#160; &#176; C , then the sphere's temperature after the nest 5 minutes will be close to:",
+   "o": [
+    "31 &#160; &#176; C",
+    "33 &#160; &#176; C",
+    "28 &#160; &#176; C",
+    "35 &#160; &#176; C"
+   ],
+   "a": 2,
+   "s": "Using Newton's Law of cooling 50 - 40 5 &#160; min = K 50 + 40 2 - 20 ......(i) Next 5 &#160; min . 40 - &#952; 5 = K 40 + &#952; 2 - 20 .....(ii) Dividing (ii)/(i) 40 - &#952; 10 = 40 + &#952; - 40 50 + 40 - 40 = &#952; 50 40 - &#952; = &#952; 5 200 - 5 &#952; = &#952; &#8756; &#160; &#160; &#160; &#952; = 200 6 = 33 . 3 &#160; &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-metallic-sphere-cools-from-50-c-to-648b5a68417cc3fb48d66a46"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b73",
+   "no": 86,
+   "q": "Two different wires having lengths L 1 and L 2 and respective temperature coefficient of linear expansion &#945; 1 and &#945; 2 , are joined end-to-end. Then the effective temperature coefficient of linear expansion is :",
+   "o": [
+    "&#945; 1 L 1 + &#945; 2 L 2 L 1 + L 2",
+    "2 &#945; 1 &#945; 2",
+    "&#945; 1 + &#945; 2 2",
+    "4 &#945; 1 &#945; 2 &#945; 1 + &#945; 2 L 2 L 1 L 2 + L 1 2"
+   ],
+   "a": 1,
+   "s": "The wire are joined end-to-end, so they are in series combination, then total length of wire is given by L = L 1 + L 2 &#160; &#160; . . . ( 1 ) When the temperature is increase by &#8710; &#952; , then its final length is given by using concept of linear expansion, L ' = L ( 1 + &#945; &#8710; &#952; ) &#160; &#160; . . . ( 2 ) Using equation ( 1 ) and ( 2 ) for the series combination of wires, final length is given by L ' = L 1 ' + L 2 ' &#160; &#160; . . . ( 3 ) &#8658; L 1 + L 2 ( 1 + &#945; eff &#8710; &#952; ) = L 1 ( 1 + &#945; 1 &#8710; &#952; ) + L 2 ( 1 + &#945; 2 &#8710; &#952; ) &#8658; &#945; eff = L 1 &#945; 1 + L 2 &#945; 2 L 1 + L 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-different-wires-having-lengths-l-1-and-648b5a68417cc3fb48d66b73"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a8d",
+   "no": 87,
+   "q": "The specific heat of water = 4200 &#160;J kg &#8211; 1 &#160;K &#8211; 1 and the latent heat of ice = 3.4 &#215; 10 5 &#160;J k g &#8211; 1 . 100 grams of ice at 0 &#160; o C is placed in 200 &#160;g of water at 25 &#160; o C . The amount of ice that will melt as the temperature of water reaches 0 &#160; o C is close to (in grams)",
+   "o": [
+    "61.7",
+    "63 . 8",
+    "69 . 3",
+    "64 . 6"
+   ],
+   "a": 1,
+   "s": "MS&#916;T = M l 200 1000 &#215; 4200 &#215; 25 = m &#215; 340 &#215; 10 3 m = 61 . 7",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-specific-heat-of-water-4200-j-648b5a68417cc3fb48d66a8d"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c04",
+   "no": 88,
+   "q": "Three rods of identical cross-section and length are made of three different materials of thermal conductivity K 1 , &#160; K 2 and K 3 , respectively. They are joined together at their ends to make a long rod (see figure). One end of the long rod is maintained at 100 &#176; C and the other at 0 &#176; C (see figure). If the joints of the rod are at 70 &#176; C and 20 &#176; C in steady and there is no loss of energy from the surface of the rod, the correct relationship between K 1 , &#160; K 2 and K 3 is :",
+   "o": [
+    "K 1 : K 3 = 2 : 3 , K 2 : K 3 = 2 : 5",
+    "K 1 &#60; K 2 &#60; K 3",
+    "K 1 : K 2 = 5 : 2 , K 1 : K 3 = 3 : 5",
+    "K 1 &#62; K 2 &#62; K 3"
+   ],
+   "a": 1,
+   "s": "K 1 ( 100 - 70 ) = K 2 ( 70 - 20 ) = K 3 ( 20 - 0 ) K 1 30 = K 2 ( 50 ) = K 3 ( 20 ) &#8658; K 1 : K 2 : K 3 = 10 : 6 : 15 K 1 : K 3 = 2 : 3",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/three-rods-of-identical-cross-section-and-length-are-648b5a68417cc3fb48d66c04"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67248",
+   "no": 89,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R . Assertion A : When a rod lying freely is heated, no thermal stress is developed in it. Reason R : On heating, the length of the rod increases. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Both A and R are true and R is the correct explanation of A",
+    "A is false but R is true",
+    "Both A and R are true but R is NOT the correct explanation of A",
+    "A is true but R is false"
+   ],
+   "a": 3,
+   "s": "Thermal stress is mechanical stress created by any change in temperature of a material. When the body is under some constraints, thermal stress is generated. But if it is lying freely, no thermal stress is developed. The increase in length of a body with temperature is given by &#8710; L = L &#945; &#8710; T So, with the increase in temperature, the length of the rod increases. A and R are true but R is not the correct explanation of A .",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a6a417cc3fb48d67248"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671a6",
+   "no": 90,
+   "q": "Each side of a box made of metal sheet in cubic shape is a at room temperature T , the coefficient of linear expansion of the metal sheet is &#945; . The metal sheet is heated uniformly, by a small temperature &#916; T , so that its new temperature is T + &#916; T . Calculate the increase in the volume of the metal box.",
+   "o": [
+    "4 a 3 &#945; &#916; T",
+    "3 a 3 &#945; &#916; T",
+    "4 &#960; a 3 &#945; &#916; T",
+    "4 3 &#960; a 3 &#945; &#916; T"
+   ],
+   "a": 2,
+   "s": "&#916; V = V &#947; &#916; T &#916; V = 3 a 3 &#945; &#916; T",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/each-side-of-a-box-made-of-metal-648b5a6a417cc3fb48d671a6"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f22",
+   "no": 91,
+   "q": "Two identical metal wires of thermal conductivities K 1 and K 2 respectively are connected in series. The effective thermal conductivity of the combination is:",
+   "o": [
+    "2 &#160; K 1 &#160; K 2 &#160; K 1 + K 2",
+    "K 1 + K 2 2 &#160; K 1 &#160; K 2",
+    "K 1 + K 2 &#160; K 1 &#160; K 2",
+    "K 1 &#160; K 2 &#160; K 1 + K 2"
+   ],
+   "a": 1,
+   "s": "R e f f = l &#160; K 1 &#160; A + l &#160; K 2 &#160; A = 2 l &#160; K e q A K e q = 2 &#160; K 1 &#160; K 2 &#160; K 1 + K 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-metal-wires-of-thermal-conductivities-k-648b5a69417cc3fb48d66f22"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ecf",
+   "no": 92,
+   "q": "A bimetallic strip consists of metals A and B . It is mounted rigidly as shown. The metal A has higher coefficient of expansion compared to that of metal B . When the bimetallic strip is placed in a cold both, it will :",
+   "o": [
+    "Bend towards the right",
+    "Not bend but shrink",
+    "Neither bend nor shrink",
+    "Bend towards the left"
+   ],
+   "a": 4,
+   "s": "&#945; A &#62; &#945; B Length of both strips will decrease &#916; L A &#62; &#916; L B",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-bimetallic-strip-consists-of-metals-a-and-648b5a69417cc3fb48d66ecf"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67471",
+   "no": 93,
+   "q": "The temperature &#952; at the junction of two insulating sheets, having thermal resistances R 1 and R 2 as well as top and bottom temperatures &#952; 1 and &#952; 2 (as shown in figure) is given by :",
+   "o": [
+    "&#952; 1 R 2 - &#952; 2 R 1 R 2 - R 1",
+    "&#952; 2 R 2 - &#952; 1 R 1 R 2 - R 1",
+    "&#952; 1 R 2 + &#952; 2 R 1 R 1 + R 2",
+    "&#952; 1 R 1 + &#952; 2 R 2 R 1 + R 2"
+   ],
+   "a": 3,
+   "s": "Heat flow rate will be same through both &#8756; &#160; &#952; 1 - &#952; R 1 = &#952; - &#952; 2 R 2 R 2 &#952; 1 - R 2 &#952; = R 1 &#952; - R 1 &#952; 2 &#952; = R 2 &#952; 1 + R 1 &#952; 2 R 1 + R 2",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-temperature-at-the-junction-of-two-insulating-648b5a6b417cc3fb48d67471"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675de",
+   "no": 94,
+   "q": "A body takes 4 &#160; min to cool from 61 &#176; C to 59 &#176; C . If the temperature of the surroundings is 30 &#176; C , the time taken by the body to cool from 51 &#176; C to 49 &#176; C is:",
+   "o": [
+    "4 &#160; min .",
+    "3 &#160; min .",
+    "8 &#160; min .",
+    "6 &#160; min ."
+   ],
+   "a": 4,
+   "s": "&#916; T &#916; t = K T t - T S &#160; T t = average temperature T S = surrounding temperature 61 - 59 4 = K 61 + 59 2 - 30 &#160; . . . ( i ) 51 - 49 t = K 51 + 49 2 - 30 &#160; &#160; . . . ii Divide ( 1 ) and ( 2 ) t 4 = 60 - 30 50 - 30 = 30 20 So, t = 6 min",
+   "c": "Thermal Properties of Matter",
+   "topic": "Radiation",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-body-takes-4-min-to-cool-from-648b5a6b417cc3fb48d675de"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67309",
+   "no": 95,
+   "q": "Two different metal bodies A and B of equal mass are heated at a uniform rate under similar conditions. The variation of temperature of the bodies is graphically represented as shown in the figure. The ratio of specific heat capacities is:",
+   "o": [
+    "8 3",
+    "3 8",
+    "3 4",
+    "4 3"
+   ],
+   "a": 2,
+   "s": "&#916; Q &#916; t A = &#916; Q &#916; t B m S A &#916; T &#916; t A = m S B &#916; T &#916; t B S A S B = &#916; T &#916; t A &#916; T &#916; t B = 90 / 6 120 / 3 = 15 40 = 3 8",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermometry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-different-metal-bodies-a-and-b-of-648b5a6a417cc3fb48d67309"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6740e",
+   "no": 96,
+   "q": "The temperature of equal masses of three different liquids x , &#160; y and z are 10 &#176; C , &#160; 20 &#176; C and 30 &#176; C respectively. The temperature of mixture when x is mixed with y is 16 &#176; C and that when y is mixed with z is 26 &#176; C . The temperature of mixture when x and z are mixed will be :",
+   "o": [
+    "25 . 62 &#176; C",
+    "20 . 28 &#176; C",
+    "28 . 32 &#176; C",
+    "23 . 84 &#176; C"
+   ],
+   "a": 4,
+   "s": "When A &#38; B are mixed m 1 &#160; S 1 ( 16 - 10 ) = m 2 &#160; S 2 ( 20 - 16 ) 6 &#160; m 1 &#160; S 1 = 4 &#160; m 2 &#160; S 2 &#160; &#160; &#160; &#160; . . . . . . . ( 1 ) When B &#38; C are mixed m 2 &#160; S 2 ( 26 - 20 ) = m 3 &#160; S 3 ( 30 - 26 ) 6 &#160; m 2 &#160; S 2 = 4 &#160; m 3 &#160; S 3 &#160; . . . . . . . . . . . ( 2 ) From equation ( 1 ) and ( 2 ) 9 &#160; m 1 &#160; S 1 = 4 &#160; m 3 &#160; S 3 When A &#38; C are mixed m 1 &#160; S 1 ( &#160; T - 10 ) = m 3 &#160; S 3 ( 30 - T ) T = 30 m 3 S 3 + 10 m 1 S 1 m 1 S 1 + m 3 S 3 T = 10 3 m 3 S 3 + m 1 S 1 m 3 S 3 + m 1 S 1 T = 10 3 m 3 &#160; S 3 + 4 9 &#160; m 3 &#160; S 3 m 3 &#160; S 3 + 4 9 &#160; m 3 &#160; S 3 T = 10 &#215; 31 13 = 23 . 84 &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-temperature-of-equal-masses-of-three-different-648b5a6b417cc3fb48d6740e"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6751f",
+   "no": 97,
+   "q": "An ideal gas is expanding such that P T 3 = constant. The coefficient of volume expansion of the gas is:",
+   "o": [
+    "2 T",
+    "3 T",
+    "1 T",
+    "4 T"
+   ],
+   "a": 4,
+   "s": "&#947; = 1 V d V d t P T 3 = constant T V T 3 = Constant T 4 &#160; V - 1 = C V - 1 4 &#160; T 3 &#160; d T + T 4 - 1 &#160; V 2 &#160; d &#160; V = 0 d V d T = 4 T 3 / V T 4 / V 2 = 4 V T &#160;&#160; &#8756; &#947; = 4 T",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-is-expanding-such-that-p-648b5a6b417cc3fb48d6751f"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676dc",
+   "no": 98,
+   "q": "Two thin metallic spherical shells of radii r 1 and r 2 r 1 &#60; r 2 are placed with their centres coinciding. A material of thermal conductivity K is filled in the space between the shells. The inner shell is maintained at temperature &#952; 1 and the outer shell at temperature &#952; 2 &#952; 1 &#60; &#952; 2 . The rate at which heat flows radially through the material is :",
+   "o": [
+    "K &#952; 2 - &#952; 1 r 2 - r 1",
+    "K &#952; 2 - &#952; 1 r 2 - r 1 4 &#960; r 1 r 2",
+    "&#960; K r 1 r 2 &#952; 2 - &#952; 1 r 2 - r 1",
+    "4 &#960; K r 1 r 2 &#952; 2 - &#952; 1 r 2 - r 1"
+   ],
+   "a": 4,
+   "s": "Equivalent resistance ( R ) = r 2 - r 1 &#160; K 4 &#960; r 2 r 1 Thus, Heat flow = 4 &#960; K r 1 r 2 &#952; 2 - &#952; 1 r 2 - r 1",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-thin-metallic-spherical-shells-of-radii-r-648b5a6c417cc3fb48d676dc"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e13",
+   "no": 99,
+   "q": "Due to cold weather, a 1 &#160; m water pipe of cross-sectional area 1 &#160; cm 2 is filled with ice at - 10 &#160; &#176; C . Resistive heating is used to melt the ice. Current of 0 . 5 &#160; A is passed through 4 &#160; k&#937; resistance. Assuming that all the heat produced is used for melting, what is the minimum time required? (Given latent heat of fusion for water/ice = 3 . 33 &#215; 10 5 &#160; J &#160; kg - 1 , specific heat of ice = 2 &#215; 10 3 &#160; J &#160; kg - 1 &#160; &#176; C - 1 and density of ice = 10 3 &#160; kg &#160; m - 3 &#160; )",
+   "o": [
+    "3 . 53 &#160; s",
+    "0 . 353 &#160; s",
+    "35 . 3 &#160; s",
+    "70 . 6 &#160; s"
+   ],
+   "a": 3,
+   "s": "The mass of ice, m = &#961; A L = 10 3 &#215; 10 - 4 &#215; 1 = 10 - 1 &#160; kg , Energy required to melt the ice, = m S &#916; T + m L , &#8658; i 2 R t = m S &#916; T + m L &#8658; ( 1 ) 2 &#215; 10 3 &#215; t = 10 3 &#215; 1 &#215; 10 - 4 &#215; 2000 &#215; 10 + 10 3 &#215; 1 &#215; 10 - 4 &#215; 330 &#215; 10 3 &#8658; ( 1 ) 2 &#215; 10 3 &#215; t = 3 . 53 &#215; 10 4 &#8658; t = 35 . 3 &#160; s",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/due-to-cold-weather-a-1-m-water-648b5a69417cc3fb48d66e13"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6779a",
+   "no": 100,
+   "q": "A 100 &#160; g of iron nail is hit by a 1 . 5 &#160; kg hammer striking at a velocity of 60 &#160; ms - 1 . What will be the rise in the temperature of the nail if one fourth of energy of the hammer goes into heating the nail ? [Specific heat capacity of iron = 0 . 42 Jg - 1 C &#8728; - 1 ]",
+   "o": [
+    "16 . 07 &#176; C",
+    "6 . 75 &#176; C",
+    "1600 &#176; C",
+    "675 &#176; C"
+   ],
+   "a": 1,
+   "s": "If we heat-up an object, then, the energy is used to either change the temperature of the body or to change the state of the body. If it changes the temperature, then, Q &#160; = &#160; m S &#8710; T where, Q is the heat given, m is the mass and &#8710; T is the change in temperature. We know that a moving object has an energy in the form of kinetic energy, i.e., K E = 1 2 m v 2 When that moving object strikes another object, it loses some energy which changes into the heat energy and this heat energy increases the temperature of the object. Given a hammer of 1 . 5 &#160; kg is moving with 60 &#160; m &#160; s - 1 . Kinetic energy = 1 2 m v 2 &#160; = &#160; 1 2 ( 1 . 5 ) &#160; ( 60 ) 2 &#160; = &#160; 2700 &#160; J One-fourth of kinetic energy changes into heat energy. &#8658; &#160; &#160; &#160; 1 4 ( K E ) &#160; = Heat energy &#8658; &#160; &#160; &#160; 1 4 ( K E ) &#160; = &#160; m ( S ) ( &#8710; T ) &#8658; &#160; &#160; &#160; 1 4 ( 2700 ) &#160; = ( 100 ) &#160; ( 0 . 42 ) &#160; ( &#8710; T ) &#8658; &#160; &#160; &#160; &#8710; T = 16 . 07 &#176; C",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-100-g-of-iron-nail-is-hit-648b5a6c417cc3fb48d6779a"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67746",
+   "no": 101,
+   "q": "Two metallic blocks M 1 and M 2 of same area of cross-section are connected to each other (as shown in figure). If the thermal conductivity of M 2 is K then the thermal conductivity of M 1 will be : [Assume steady state heat conduction]",
+   "o": [
+    "10 K",
+    "8 K",
+    "12 . 5 K",
+    "2 K"
+   ],
+   "a": 2,
+   "s": "Let thermal conductivity of M 1 be K ' . Using heat current relation for steady state conduction, K ' A 100 - 80 16 = K A 80 - 0 8 &#8658; K ' &#215; 20 16 = K &#215; 80 8 &#8658; K ' = 8 K",
+   "c": "Thermal Properties of Matter",
+   "topic": "Conduction",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-metallic-blocks-m-1-and-m-2-648b5a6c417cc3fb48d67746"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678f9",
+   "no": 102,
+   "q": "A copper block of mass 5 . 0 &#160; kg is heated to a temperature of 500 &#176; C and is placed on a large ice block. What is the maximum amount of ice that can melt? [Specific heat of copper : 0 . 39 Jg - 1 C &#8728; - 1 and latent heat of fusion of water : 335 &#160; Jg - 1 ]",
+   "o": [
+    "1 . 5 &#160; kg",
+    "5 . 8 &#160; kg",
+    "2 . 9 &#160; kg",
+    "3 . 8 &#160; kg"
+   ],
+   "a": 3,
+   "s": "Given, mass of copper block m = 5 &#160; kg Change in temperature &#916; t = 5 0 0 &#176; C Specific heat s = 0 . 39 &#160; J &#160; ( g - &#176; C ) - 1 Latent heat of fusion of water L = 335 &#160; J &#160; g - 1 Heat energy absorbed by copper block, Q 1 = ms &#916; t Let m ' kg &#160; of ice be melted. Heat energy required to melt ice, Q 2 = m ' L But heat energy absorbed by copper block is heat energy utilised by ice in melting, &#160; Q 1 = Q 2 . ms &#916; t = m ' L or m ' = ms &#160; &#916; t L = 5 &#215; 0 . 3 9 &#215; 5 0 0 3 3 5 = 2 . 9 &#160; kg",
+   "c": "Thermal Properties of Matter",
+   "topic": "Calorimetry",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-copper-block-of-mass-5-0-648b5a6c417cc3fb48d678f9"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678f8",
+   "no": 103,
+   "q": "A solid metallic cube having total surface area 24 &#160; m 2 is uniformly heated. If its temperature is increased by 10 &#176; C , calculate the increase in volume of the cube. (Given &#945; = 5 . 0 &#215; 10 - 4 C &#8728; - 1 ).",
+   "o": [
+    "2 . 4 &#215; 10 6 &#160; cm 3",
+    "1 . 2 &#215; 10 5 &#160; cm 3",
+    "6 &#215; 10 4 &#160; cm 3",
+    "4 . 8 &#215; 10 5 &#160; cm 3"
+   ],
+   "a": 2,
+   "s": "Total surface area of a cube is 6 a 2 = 24 &#160; m 2 &#8658; a 2 = 4 &#8658; a = 2 &#160; m Volume of a cube V = a 3 = 8 &#160; m 3 Change in volume is given by, &#916; V = V 0 &#947; &#916; T , where &#947; = 3 &#945; &#916; V = 8 &#215; 1 . 5 &#215; 10 - 4 &#215; 10 &#160; m 3 &#8658; &#916; V = 1 . 2 &#215; 10 5 &#160; cm 3",
+   "c": "Thermal Properties of Matter",
+   "topic": "Thermal Expansion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-solid-metallic-cube-having-total-surface-area-648b5a6c417cc3fb48d678f8"
+  }
+ ]
+}

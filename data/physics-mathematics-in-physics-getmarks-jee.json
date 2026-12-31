@@ -1,0 +1,1911 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Mathematics in Physics",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6983c1948bfdbb2435639681",
+   "no": 1,
+   "q": "Four persons measure the length of a rod as $20.00 \\mathrm{~cm}, 19.75 \\mathrm{~cm}, 17.01 \\mathrm{~cm}$ and 18.25 cm. The relative error in the measurement of average length of the rod is :",
+   "o": [
+    "0.08",
+    "0.06",
+    "0.18",
+    "0.24"
+   ],
+   "a": 2,
+   "s": "Mean $= \\frac{20.00+19.75+17.01+18.25}{4} = \\frac{75.01}{4} = 18.7525$ cm. Absolute errors: $|20.00-18.7525|=1.2475$ , $|19.75-18.7525|=0.9975$ , $|17.01-18.7525|=1.7425$ , $|18.25-18.7525|=0.5025$ . Mean absolute error $= \\frac{1.2475+0.9975+1.7425+0.5025}{4} = \\frac{4.49}{4} = 1.1225$ . Relative error $= \\frac{1.1225}{18.7525} \\approx 0.06$ .",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/four-persons-measure-the-length-of-a-rod-6983c1948bfdbb2435639681"
+  },
+  {
+   "id": "gm-69d8074c81239f6567c4f416",
+   "no": 2,
+   "q": "The density $\\rho$ of a uniform cylinder is determined by measuring its mass $m$ , length $l$ and diameter $d$ . The measured values of $m$ , $l$ and $d$ are $97.42 \\pm 0.02$ g, $8.35 \\pm 0.05$ mm and $20.20 \\pm 0.02$ mm, respectively. Calculated percentage fractional error in $\\rho$ is _______.",
+   "o": [
+    "$0.63\\%$",
+    "$0.82\\%$",
+    "$0.72\\%$",
+    "$0.25\\%$"
+   ],
+   "a": 2,
+   "s": "The density of a uniform cylinder is given by $\\rho = \\dfrac{m}{V} = \\dfrac{4m}{\\pi d^2 l}$ The percentage fractional error in density is given by: $\\dfrac{\\Delta \\rho}{\\rho} \\times 100 = \\left( \\dfrac{\\Delta m}{m} + 2\\dfrac{\\Delta d}{d} + \\dfrac{\\Delta l}{l} \\right) \\times 100$ Substituting the given values: $\\dfrac{\\Delta \\rho}{\\rho} \\times 100 = \\left( \\dfrac{0.02}{97.42} + 2 \\times \\dfrac{0.02}{20.20} + \\dfrac{0.05}{8.35} \\right) \\times 100$ $\\dfrac{\\Delta \\rho}{\\rho} \\times 100 = \\left( 0.000205 + 0.00198 + 0.005988 \\right) \\times 100$ $\\dfrac{\\Delta \\rho}{\\rho} \\times 100 = 0.008173 \\times 100 = 0.8173\\%$ Rounding off to two decimal places, the percentage error is $0.82\\%$ . Answer: $0.82\\%$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-density-of-a-uniform-cylinder-is-determined-69d8074c81239f6567c4f416"
+  },
+  {
+   "id": "gm-6983c17b8bfdbb2435639557",
+   "no": 3,
+   "q": "In an experiment the values of two spring constants were measured as $k_{1}=(10 \\pm 0.2) \\mathrm{N} / \\mathrm{m}$ and $k_{2}=(20 \\pm 0.3) \\mathrm{N} / \\mathrm{m}$ . If these springs are connected in parallel, then the percentage error in equivalent spring constant is :",
+   "o": [
+    "1.33%",
+    "1.67%",
+    "2.67%",
+    "2.33%"
+   ],
+   "a": 2,
+   "s": "For parallel combination: $k_{eq} = k_1 + k_2 = 10 + 20 = 30$ N/m For sum, absolute errors add: $\\Delta k_{eq} = \\Delta k_1 + \\Delta k_2 = 0.2 + 0.3 = 0.5$ N/m Percentage error $= \\frac{\\Delta k_{eq}}{k_{eq}} \\times 100 = \\frac{0.5}{30} \\times 100 = 1.67\\%$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-the-values-of-two-spring-6983c17b8bfdbb2435639557"
+  },
+  {
+   "id": "gm-68542c577c09d044e4c1a17a",
+   "no": 4,
+   "q": "A quantity Q is formulated as $\\mathrm{X}^{-2} \\mathrm{Y}^{+\\frac{3}{2}} \\mathrm{Z}^{-\\frac{2}{5}} \\cdot \\mathrm{X}, \\mathrm{Y}$ and Z are independent parameters which have fractional errors of $0.1,0.2$ and 0.5 , respectively in measurement. The maximum fractional error of Q is",
+   "o": [
+    "0.1",
+    "0.8",
+    "0.7",
+    "0.6"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\text { Fractional error }=2 \\frac{\\Delta X}{X}+\\frac{3}{2} \\frac{\\Delta Y}{Y}+\\frac{2}{5} \\frac{\\Delta Z}{Z} \\\\ & =2(0.1)+\\frac{3}{2}(0.2)+\\frac{2}{5}(0.5) \\\\ & =0.2+0.3+0.2=0.7\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-quantity-q-is-formulated-as-and-z-68542c577c09d044e4c1a17a"
+  },
+  {
+   "id": "gm-67a2eeacc8b73881fdaea1e8",
+   "no": 5,
+   "q": "For an experimental expression $y=\\frac{32.3 \\times 1125}{27.4}$ , where all the digits are significant. Then to report the value of $y$ we should write",
+   "o": [
+    "$y=1326.19$",
+    "$y=1330$",
+    "$y=1326.186$",
+    "$y=1326.2$"
+   ],
+   "a": 2,
+   "s": "$y=\\frac{32.3 \\times 1125}{27.4}=1326.18$ So we need to report to three significant digit. So, $y=1330$",
+   "c": "Mathematics in Physics",
+   "topic": "Significant numbers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/for-an-experimental-expression-where-all-the-67a2eeacc8b73881fdaea1e8"
+  },
+  {
+   "id": "gm-67a2eea2c8b73881fdaea19b",
+   "no": 6,
+   "q": "The energy of a system is given as $\\mathrm{E}(\\mathrm{t})=\\alpha^3 \\mathrm{e}^{-\\beta t}$ , where t is the time and $\\beta=0.3 \\mathrm{~s}^{-1}$ . The errors in the measurement of $\\alpha$ and $t$ are $1.2 \\%$ and $1.6 \\%$ , respectively. At $t=5 \\mathrm{~s}$ , maximum percentage error in the energy is :",
+   "o": [
+    "$6 \\%$",
+    "$8.4 \\%$",
+    "$11.6 \\%$",
+    "$4 \\%$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & d E=3 \\alpha^2 d \\alpha e^{-\\beta t}+\\alpha^3 e^{-\\beta t}(-\\beta) d t \\\\ & \\frac{d E}{E}=\\frac{3 d \\alpha}{\\alpha}+(-\\beta) d t \\\\ & \\frac{\\Delta E}{E}=\\frac{3 \\Delta \\alpha}{\\alpha}+\\beta \\Delta t \\end{aligned}$ (\\%) $\\Delta t=1.6 \\% \\times 5=8 \\%$ $\\%\\left(\\frac{3 \\Delta \\alpha}{\\alpha}\\right)=3 \\times 1.2 \\%=3.6 \\%$ Putting values we get $\\Rightarrow 3.6+8 \\times 0.3=6 \\%$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-of-a-system-is-given-as-67a2eea2c8b73881fdaea19b"
+  },
+  {
+   "id": "gm-67a2ee91c8b73881fdaea105",
+   "no": 7,
+   "q": "The maximum percentage error in the measurment of density of a wire is [Given, mass of wire $=(0.60 \\pm 0.003) \\mathrm{g}$ radius of wire $=(0.50 \\pm 0.01) \\mathrm{cm}$ length of wire $=(10.00 \\pm 0.05) \\mathrm{cm}]$",
+   "o": [
+    "8",
+    "5",
+    "4",
+    "7"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{d}=\\frac{\\mathrm{m}}{\\text { vol. }}=\\frac{\\mathrm{m}}{\\pi \\mathrm{R}^2 \\ell} \\Rightarrow \\frac{\\mathrm{~d} \\rho}{\\rho}=\\frac{\\mathrm{dm}}{\\mathrm{m}}+\\frac{2 \\mathrm{dR}}{\\mathrm{R}}+\\frac{\\mathrm{d} \\ell}{\\ell} \\\\ & \\Rightarrow \\frac{\\mathrm{d} \\rho}{\\rho}=\\left(\\frac{0.003}{0.6}+\\frac{2 \\times 0.01}{0.5}+\\frac{0.05}{10}\\right) 100=5 \\%\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-percentage-error-in-the-measurment-of-67a2ee91c8b73881fdaea105"
+  },
+  {
+   "id": "gm-6644673d970e6e9ab542d179",
+   "no": 8,
+   "q": "In an expression $a \\times 10^{\\mathrm{b}}$ ;",
+   "o": [
+    "$b$ is order of magnitude for $a \\geq 5$",
+    "$b$ is order of magnitude for $a \\leq 5$",
+    "$a$ is order of magnitude for $b \\leq 5$",
+    "$b$ is order of magnitude for $5 < a \\leq 10$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & a \\times 10^b \\\\ & \\text { if } a \\leq 5 \\text { order is } b \\\\ & a>5 \\text { order is } b+1\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-an-expression-6644673d970e6e9ab542d179"
+  },
+  {
+   "id": "gm-6644673d970e6e9ab542d17f",
+   "no": 9,
+   "q": "Young's modulus is determined by the equation given by $\\mathrm{Y}=49000 \\frac{\\mathrm{m}}{\\mathrm{l}} \\frac{\\mathrm{dyn}}{\\mathrm{cm}^2}$ where $M$ is the mass and $l$ is the extension of wire used in the experiment. Now error in Young modules $(Y)$ is estimated by taking data from $M-l$ plot in graph paper. The smallest scale divisions are $5 \\mathrm{~g}$ and $0.02 \\mathrm{~cm}$ along load axis and extension axis respectively. If the value of $M$ and $l$ are $500 \\mathrm{~g}$ and $2 \\mathrm{~cm}$ respectively then percentage error of $Y$ is :",
+   "o": [
+    "$0.5 \\%$",
+    "$2 \\%$",
+    "$0.02 \\%$",
+    "$0.2 \\%$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} \\frac{\\Delta \\mathrm{Y}}{\\mathrm{Y}} & =\\frac{\\Delta \\mathrm{m}}{\\mathrm{m}}+\\frac{\\Delta \\ell}{\\ell} \\\\ & =\\frac{5}{500}+\\frac{0.02}{2}=0.01+0.01 \\\\ \\frac{\\Delta \\mathrm{Y}}{\\mathrm{Y}} & =0.02 \\Rightarrow \\% \\frac{\\Delta \\mathrm{Y}}{\\mathrm{Y}}=2 \\%\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/young-s-modulus-is-determined-by-the-equation-given-6644673d970e6e9ab542d17f"
+  },
+  {
+   "id": "gm-6644672a970e6e9ab542d0c9",
+   "no": 10,
+   "q": "To find the spring constant $(k)$ of a spring experimentally, a student commits $2 \\%$ positive error in the measurement of time and $1 \\%$ negative error in measurement of mass. The percentage error in determining value of $k$ is :",
+   "o": [
+    "$5 \\%$",
+    "$1 \\%$",
+    "$3 \\%$",
+    "$4 \\%$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{T}=2 \\pi \\sqrt{\\frac{\\mathrm{m}}{\\mathrm{k}}} \\\\ & \\mathrm{T}^2 \\propto \\frac{\\mathrm{m}}{\\mathrm{k}} \\\\ & \\frac{2 \\Delta \\mathrm{T}}{\\mathrm{T}} \\%=\\frac{\\Delta \\mathrm{m}}{\\mathrm{m}} \\%-\\frac{\\Delta \\mathrm{k}}{\\mathrm{k}} \\% \\\\ & \\frac{\\Delta \\mathrm{k}}{\\mathrm{k}} \\%=\\frac{\\Delta \\mathrm{m}}{\\mathrm{m}} \\%-\\frac{2 \\Delta \\mathrm{T}}{\\mathrm{T}} \\% \\\\ & \\frac{\\Delta \\mathrm{k}}{\\mathrm{k}} \\%=(-1) \\%-2(2) \\%=|-5 \\%|=5 \\%\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/to-find-the-spring-constant-of-a-spring-6644672a970e6e9ab542d0c9"
+  },
+  {
+   "id": "gm-66446716970e6e9ab542d013",
+   "no": 11,
+   "q": "Time periods of oscillation of the same simple pendulum measured using four different measuring clocks were recorded as $4.62 \\mathrm{~s}, 4.632 \\mathrm{~s}, 4.6 \\mathrm{~s}$ and $4.64 \\mathrm{~s}$ . The arithmetic mean of these readings in correct significant figure is :",
+   "o": [
+    "$5 \\mathrm{~s}$",
+    "$4.623 \\mathrm{~s}$",
+    "$4.6 \\mathrm{~s}$",
+    "$4.62 \\mathrm{~s}$"
+   ],
+   "a": 3,
+   "s": "Sum of number by considering significant digi $\\text {sum }=4.6+4.6+4.6+4.6=18.4$ Arithmetic Mean $=\\frac{\\text { sum }}{4}=\\frac{18.4}{4}=4.6$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/time-periods-of-oscillation-of-the-same-simple-66446716970e6e9ab542d013"
+  },
+  {
+   "id": "gm-66446715970e6e9ab542d008",
+   "no": 12,
+   "q": "The angle between vector $\\vec{Q}$ and the resultant of $(2 \\vec{Q}+2 \\vec{P})$ and $(2 \\vec{Q}-2 \\vec{P})$ is :",
+   "o": [
+    "$\\tan ^{-1} \\frac{(2 \\vec{Q}-2 \\vec{P})}{2 \\vec{Q}+2 \\vec{P}}$",
+    "$0^{\\circ}$",
+    "$\\tan ^{-1}(\\mathrm{P} / \\mathrm{Q})$",
+    "$\\tan ^{-1}(2 \\mathrm{Q} / \\mathrm{P})$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\overrightarrow{\\mathrm{R}}=(2 \\overrightarrow{\\mathrm{Q}}+2 \\overrightarrow{\\mathrm{P}})+(2 \\overrightarrow{\\mathrm{Q}}-2 \\overrightarrow{\\mathrm{P}}) \\\\ & \\overrightarrow{\\mathrm{R}}=4 \\overrightarrow{\\mathrm{Q}} \\end{aligned}$ Angle between $\\vec{Q}$ and $\\vec{R}$ is zero.",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-angle-between-vector-and-the-resultant-of-66446715970e6e9ab542d008"
+  },
+  {
+   "id": "gm-6644671f970e6e9ab542d067",
+   "no": 13,
+   "q": "A particle moves in $x-y$ plane under the influence of a force $\\vec{F}$ such that its linear momentum is $\\overrightarrow{\\mathrm{p}}(\\mathrm{t})=\\hat{i} \\cos (\\mathrm{kt})-\\hat{j} \\sin (\\mathrm{kt})$ . If $\\mathrm{k}$ is constant, the angle between $\\overrightarrow{\\mathrm{F}}$ and $\\overrightarrow{\\mathrm{p}}$ will be :",
+   "o": [
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{2}$",
+    "$\\frac{\\pi}{3}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\overrightarrow{\\mathrm{P}}=\\cos (\\mathrm{kt}) \\hat{\\mathrm{i}}-\\sin (\\mathrm{kt}) \\hat{\\mathrm{j}} ;|\\overrightarrow{\\mathrm{P}}|=1 \\\\ & \\because \\overrightarrow{\\mathrm{P}}=\\mathrm{m} \\overrightarrow{\\mathrm{v}} \\\\ & \\therefore \\hat{\\mathrm{P}}=\\hat{\\mathrm{v}} \\\\ & \\Rightarrow \\hat{\\mathrm{v}}=\\cos (\\mathrm{kt}) \\hat{\\mathrm{i}}-\\sin (\\mathrm{kt}) \\hat{\\mathrm{j}} \\\\ & \\hat{\\mathrm{a}}=\\frac{-\\mathrm{k} \\sin (\\mathrm{kt}) \\hat{\\mathrm{i}}-\\mathrm{k} \\cos (\\mathrm{kt}) \\hat{\\mathrm{j}}}{\\mathrm{k}} \\\\ & \\Rightarrow \\hat{\\mathrm{a}}=-\\sin k t \\hat{\\mathrm{i}}-\\cos \\mathrm{kt} \\hat{\\mathrm{j}} \\\\ & \\because \\hat{\\mathrm{F}}=\\hat{\\mathrm{a}}=-\\sin \\mathrm{kt} \\hat{\\mathrm{i}}-\\cos \\mathrm{kt} \\hat{\\mathrm{j}} \\\\ & \\cos \\theta=\\frac{\\hat{\\mathrm{F}} \\cdot \\hat{\\mathrm{P}}}{|\\hat{\\mathrm{F}}||\\hat{\\mathrm{P}}|}=-\\frac{\\sin \\mathrm{kt} \\cos \\mathrm{t}+\\sin \\mathrm{kt} \\cos \\mathrm{t}}{1 \\times 1}=0 \\\\ & \\Rightarrow \\theta=\\frac{\\pi}{2}\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-in-plane-under-the-influence-6644671f970e6e9ab542d067"
+  },
+  {
+   "id": "gm-66446702970e6e9ab542cf5b",
+   "no": 14,
+   "q": "In an experiment to measure focal length $(f)$ of convex lens, the least counts of the measuring scales for the position of object $(\\mathrm{u})$ and for the position of image $(\\mathrm{v})$ are $\\Delta \\mathrm{u}$ and $\\Delta \\mathrm{v}$ , respectively. The error in the measurement of the focal length of the convex lens will be:",
+   "o": [
+    "$2 f\\left[\\frac{\\Delta \\mathrm{u}}{\\mathrm{u}}+\\frac{\\Delta \\mathrm{v}}{\\mathrm{v}}\\right]$",
+    "$\\frac{\\Delta \\mathrm{u}}{\\mathrm{u}}+\\frac{\\Delta \\mathrm{v}}{\\mathrm{v}}$",
+    "$f^2\\left[\\frac{\\Delta \\mathrm{u}}{\\mathrm{u}^2}+\\frac{\\Delta \\mathrm{v}}{\\mathrm{v}^2}\\right]$",
+    "$f\\left[\\frac{\\Delta \\mathrm{u}}{\\mathrm{u}}+\\frac{\\Delta \\mathrm{v}}{\\mathrm{v}}\\right]$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{f}^{-1}=\\mathrm{v}^{-1}-\\mathrm{u}^{-1} \\\\ & -\\mathrm{f}^{-2} \\mathrm{df}=-\\mathrm{v}^{-2} \\mathrm{dv}-\\mathrm{u}^{-2} \\mathrm{du} \\\\ & \\frac{\\mathrm{df}}{\\mathrm{f}^2}=\\frac{\\mathrm{dv}}{\\mathrm{v}^2}+\\frac{\\mathrm{du}}{\\mathrm{u}^2} \\\\ & \\mathrm{df}=\\mathrm{f}^2\\left[\\frac{\\mathrm{dv}}{\\mathrm{v}^2}+\\frac{\\mathrm{du}}{\\mathrm{u}^2}\\right]\\end{aligned}$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-to-measure-focal-length-of-66446702970e6e9ab542cf5b"
+  },
+  {
+   "id": "gm-6682bd61ba0e94a3c4025c46",
+   "no": 15,
+   "q": "The radius r , length l and resistance R of a metal wire was measured in the laboratory as r = 0 .35 ± 0 .05 cm , R = 100 ± 10 ohm , l = 15 ± 0 .2 cm The percentage error in resistivity of the material of the wire is :",
+   "o": [
+    "25 . 6 %",
+    "39 .9 %",
+    "37 . 3 %",
+    "35 .6 %"
+   ],
+   "a": 2,
+   "s": "The resistance of the wire is given as, R = ρ l A Therefore, ρ = R A l ρ = R π r 2 l For percentage error, we can write Δ ρ ρ = Δ R R + 2 Δ r r + Δ l l Δ ρ ρ × 100 = Δ R R × 100 + 2 Δ r r × 100 + Δ l l × 100 = 10 100 + 2 × 0 .05 0 .35 + 0 .2 15 × 100 = 1 10 + 2 7 + 1 75 × 100 Hence, Δ ρ ρ = 39 .9 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-radius-r-length-l-and-resistance-6682bd61ba0e94a3c4025c46"
+  },
+  {
+   "id": "gm-6682bd60ba0e94a3c4025c42",
+   "no": 16,
+   "q": "If the percentage errors in measuring the length and the diameter of a wire are 0 . 1 % each. The percentage error in measuring its resistance will be:",
+   "o": [
+    "0 . 2 %",
+    "0 . 3 %",
+    "0 . 1 %",
+    "0 . 144 %"
+   ],
+   "a": 2,
+   "s": "Resistance of the wire in terms of the diameter can be written as, R = ρ L π d 2 4 Hence, percentage error relation will be, ∆ R R × 100 = ∆ L L × 100 + 2 ∆ d d × 100 Given: ∆ L L = 0 . 1 % and ∆ d d = 0 . 1 % Therefore, ∆ R R = 0 . 3 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-the-percentage-errors-in-measuring-the-length-6682bd60ba0e94a3c4025c42"
+  },
+  {
+   "id": "gm-6682bd60ba0e94a3c4025c41",
+   "no": 17,
+   "q": "If two vectors A → and B → having equal magnitude R are inclined at an angle θ , then",
+   "o": [
+    "A → − B → = 2 R sin θ 2",
+    "A → + B → = 2 R sin θ 2",
+    "A → + B → = 2 R cos θ 2",
+    "A → − B → = 2 R cos θ 2"
+   ],
+   "a": 3,
+   "s": "The magnitude of resultant vector A → + B → is given by, R ' = A 2 + B 2 + 2 A B cos θ Here A = B = R Then R ' = R 2 + R 2 + 2 R 2 cos θ = R 2 1 + cos θ = 2 R 2 cos 2 θ 2 = 2 R cos θ 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-two-vectors-a-and-b-6682bd60ba0e94a3c4025c41"
+  },
+  {
+   "id": "gm-6682bd60ba0e94a3c4025c43",
+   "no": 18,
+   "q": "Match List - I with List - II. List - I (Number) List - II (Signficant figure) (A) 1001 (I) 3 (B) 010 . 1 (II) 4 (C) 100 . 100 (III) 5 (D) 0 . 0010010 (IV) 6 Choose the correct answer from the options given below:",
+   "o": [
+    "(A)-(III), (B)-(IV), (C)-(II), (D)-(I)",
+    "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+    "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+    "(A)-(I), (B)-(II), (C)-(III), (D)-(IV)"
+   ],
+   "a": 3,
+   "s": "Rules for significant figures: 1. All non-zero numbers are significant 2. Zeros between two non-zero digits are significant 3. Leading zeros are not significant 4. Trailing zeros to the right of the decimal are significant 5. Trailing zeros in a whole number with the decimal shown are significant 6. Trailing zeros in a whole number with no decimal shown are not significant From above rule, we get (A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-6682bd60ba0e94a3c4025c43"
+  },
+  {
+   "id": "gm-6682bd61ba0e94a3c4025c44",
+   "no": 19,
+   "q": "The resistance R = V I , where V = ( 200 ± 5 ) V and I = ( 20 ± 0 . 2 ) A , the percentage error in the measurement of R is :",
+   "o": [
+    "3 . 5 %",
+    "7 %",
+    "3 %",
+    "5 . 5 %"
+   ],
+   "a": 1,
+   "s": "Given that, R = V I According to error analysis d R R = d V V + d I I ⇒ d R R = 5 200 + 0 . 2 20 ⇒ d R R = 7 200 Thus, the percentage error can be calculated as follows: % error = d R R × 100 = 7 200 × 100 = 3 . 5 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-resistance-r-v-i-where-6682bd61ba0e94a3c4025c44"
+  },
+  {
+   "id": "gm-6682bd61ba0e94a3c4025c45",
+   "no": 20,
+   "q": "A physical quantity Q is found to depend on quantities a , b , c by the relation Q = a 4 b 3 c 2 . The percentage error in a , b and c are 3 % , 4 % and 5 % respectively. Then, the percentage error in Q is:",
+   "o": [
+    "66 %",
+    "43 %",
+    "34 %",
+    "14 %"
+   ],
+   "a": 3,
+   "s": "Given quantity is Q = a 4 b 3 c 2 . The relative error in measuring Q is given by Δ Q Q = 4 Δ a a + 3 Δ b b + 2 Δ c c . . . 1 Hence, the required percentage error is given by Δ Q Q × 100 = 4 Δ a a × 100 + 3 Δ b b × 100 + 2 Δ c c × 100 = 4 × 3 % + 3 × 4 % + 2 × 5 % = 12 % + 12 % + 10 % = 34 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-q-is-found-to-depend-6682bd61ba0e94a3c4025c45"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68711",
+   "no": 21,
+   "q": "A vector in x - y plane makes an angle of 30 o with y -axis. The magnitude of y -component of vector is 2 3 . The magnitude of x -component of the vector will be :",
+   "o": [
+    "1 3",
+    "6",
+    "2",
+    "3"
+   ],
+   "a": 3,
+   "s": "The angle made by the vector on x &#160; axis is &#952; = 90 &#176; - 30 &#176; = 60 &#176; Let the vector be a &#8594; . It is given that a y = 2 3 &#8658; a sin 60 &#176; = 2 3 &#8658; a 3 2 = 2 3 &#8658; a = 4 x component is a x = a cos 60 &#176; &#8658; a x = 4 &#215; 1 2 = 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-vector-in-x-y-plane-makes-648b5a71417cc3fb48d68711"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68604",
+   "no": 22,
+   "q": "Three forces F 1 = 10 &#160; N , &#160; F 2 = 8 &#160; N , &#160; F 3 = 6 &#160; N are acting on a particle of mass 5 &#160; kg . The forces F 2 and F 3 are applied perpendicularly so that particle remains at rest. If the force F 1 is removed, then the acceleration of the particle is",
+   "o": [
+    "7 &#160; m &#160; s &#8211; 2",
+    "0 . 5 &#160; m &#160; s &#8211; 2",
+    "4 . 8 &#160; m &#160; s &#8211; 2",
+    "2 &#160; m &#160; s &#8211; 2"
+   ],
+   "a": 4,
+   "s": "When the force F 1 is removed, the particle starts accelerating because of the resultant force between F 2 and F 3 . The resultant force can be calculated as follows: F = F 2 2 + F 3 2 = 10 &#160; N Hence, the acceleration of the particle is given by a = 10 &#160; N 5 &#160; kg = 2 &#160; m &#160; s &#8211; 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/three-forces-f-1-10-n-648b5a71417cc3fb48d68604"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685a4",
+   "no": 23,
+   "q": "When vector A &#8594; = 2 i ^ + 3 j ^ + 2 k ^ is subtracted from vector B &#8594; , it gives a vector equal to 2 j ^ . Then the magnitude of vector B &#8594; will be:",
+   "o": [
+    "5",
+    "3",
+    "6",
+    "33"
+   ],
+   "a": 4,
+   "s": "It is given that A &#8594; = 2 i ^ + 3 j ^ + 2 k ^ . By the given condition, B &#8594; - ( 2 i ^ + 3 j ^ + 2 k ^ ) = 2 j ^ &#8658; B &#8594; = 2 i ^ + 5 j ^ + 2 k ^ The magnitude is given by the formula, B &#8594; = B 2 x + B 2 y + B 2 z &#8658; | B &#8594; | = 4 + 25 + 4 = 33",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/when-vector-a-2-i-648b5a71417cc3fb48d685a4"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d683e0",
+   "no": 24,
+   "q": "A cylindrical wire of mass &#160; ( 0 . 4 &#160; &#177; &#160; 0 . 01 ) &#160; g has length ( 8 &#160; &#177; &#160; 0 . 04 ) &#160; cm and radius ( 6 &#160; &#177; &#160; 0 . 03 ) &#160; mm . The maximum error in its density will be",
+   "o": [
+    "3 . 5 %",
+    "5 %",
+    "1 %",
+    "4 %"
+   ],
+   "a": 4,
+   "s": "The formula to calculate the density of the material of the wire is given by &#961; = M &#960;R 2 L &#160; &#160; &#160; . . . 1 Hence, the formula to calculate the percentage error in calculating the density of the material can be written as d &#961; &#961; &#215; 100 = d M M + 2 d R R + d L L &#215; 100 &#160; &#160; &#160; . . . 2 Substitute the values of the known parameters into equation (2) to calculate the required percentage error. = 0 . 01 0 . 4 + 2 &#215; 0 . 03 6 + 0 . 04 8 &#215; 100 = 4 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-wire-of-mass-0-648b5a70417cc3fb48d683e0"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68490",
+   "no": 25,
+   "q": "A physical quantity P is given as P = a 2 b 3 c d . The percentage error in the measurement of a , &#160; b , &#160; c and d are 1 % , &#160; 2 % , &#160; 3 % and 4 % respectively. The percentage error in the measurement of quantity P will be",
+   "o": [
+    "13 %",
+    "16 %",
+    "12 %",
+    "14 %"
+   ],
+   "a": 1,
+   "s": "The given quantity is P = a 2 b 3 c d . The percentage error for a quantity can be given by the formula &#8710; x x &#215; 100 . Relation of the relative errors will be, &#916; P P = 2 &#916; a a + 3 &#916; b b + &#916; c c + 1 2 &#916; d d Hence, the percentage error is calculated by substituting the values, &#916; P P &#215; 100 = 2 &#215; 1 + 3 &#215; 2 + 3 + 1 2 &#215; 4 = 13 % .",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-p-is-given-as-p-648b5a70417cc3fb48d68490"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d683ea",
+   "no": 26,
+   "q": "Two forces having magnitude A and A 2 are perpendicular to each other. The magnitude of their resultant is:",
+   "o": [
+    "5 A 4",
+    "5 A 2",
+    "5 A 2",
+    "5 A 2 2"
+   ],
+   "a": 2,
+   "s": "Using parallelogram law of vector addition, the formula can be written as A net = A 1 2 + A 2 2 + 2 A 1 A 2 cos &#952; The data given is A 1 &#8594; = A , &#160; A 2 &#8594; = A 2 Since the vectors are perpendicular cos 90 &#176; = 0 &#8658; F net = A 2 + A 2 4 = 5 A 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-forces-having-magnitude-a-and-a-2-648b5a70417cc3fb48d683ea"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68330",
+   "no": 27,
+   "q": "Two resistance are given as R 1 = ( 10 &#177; 0 . 5 ) &#160; &#937; and R 2 = ( 15 &#177; 0 . 5 ) &#160; &#937; . The percentage error in the measurement of equivalent resistance when they are connected in parallel is",
+   "o": [
+    "6 . 33",
+    "2 . 33",
+    "5 . 33",
+    "4 . 33"
+   ],
+   "a": 4,
+   "s": "For a parallel combination the equivalent resistance is 1 R = 1 R 1 + 1 R 2 &#160; &#160; &#160; . . . ( i ) A general expression for error can be written as x &#177; &#8710; x Differentiating equation (i) d R R 2 = d R 1 R 1 2 + d R 2 R 2 2 &#160; &#160; &#160; . . . ( i i ) The equivalent resistance with R 1 = 10 &#160; &#937; &#160; &#38; &#160; R 2 = 15 &#160; &#937; is 1 R = 1 10 + 1 15 &#8658; R = 150 25 = 6 &#937; Substituting the above value in equation (ii) d R = 36 0 . 5 100 + 0 . 5 15 &#215; 15 = 0 . 26 &#8658; R = 6 &#177; 0 . 26 Hence, the percentage error is d R R &#215; 100 = 0 . 26 6 &#215; 100 = 4 . 33 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-resistance-are-given-as-r-1-648b5a70417cc3fb48d68330"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68008",
+   "no": 28,
+   "q": "If two vectors P &#8594; = i ^ + 2 m j ^ + m k ^ and Q &#8594; = 4 i ^ - 2 j ^ + m k ^ are perpendicular to each other. Then, the value of m will be",
+   "o": [
+    "- 1",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 2,
+   "s": "For two vectors to be perpendicular, their dot product is equal to zero. So, P &#8594; &#183; Q &#8594; = 0 &#8658; i ^ + 2 m j ^ + m k ^ &#183; 4 i ^ - 2 j ^ + m k ^ = 0 &#8658; 4 - 4 m + m 2 = 0 &#8658; m - 2 2 = 0 &#8658; m = 2",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/if-two-vectors-p-i-648b5a6f417cc3fb48d68008"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67ab7",
+   "no": 29,
+   "q": "A torque meter is calibrated to reference standards of mass, length and time each with 5 % accuracy. After calibration, the measured torque with this torque meter will have net accuracy of",
+   "o": [
+    "15 %",
+    "25 %",
+    "75 %",
+    "5 %"
+   ],
+   "a": 2,
+   "s": "Dimensional formula for Torque &#964; = ML 2 &#160; T - 2 Now the percentage error in torque can be calculated by &#964; % = 1 &#215; &#8710; M M + 2 &#215; &#8710; L L + 2 &#215; &#8710; T T &#215; 100 &#8658; &#964; % = 25 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-torque-meter-is-calibrated-to-reference-standards-648b5a6d417cc3fb48d67ab7"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d677e9",
+   "no": 30,
+   "q": "A person moved from A to B on a circular path as shown in figure. If the distance travelled by him is 60 &#160; m , then the magnitude of displacement would be : (Given cos 135 &#176; = - 0 . 7 )",
+   "o": [
+    "42 &#160; m",
+    "47 &#160; m",
+    "19 &#160; m",
+    "40 &#160; m"
+   ],
+   "a": 2,
+   "s": "The distance travelled by the person d will be equal to the arch length. &#8658; d = R &#952; &#8658; 60 = R 3 &#960; 4 &#8658; R = 60 &#215; 4 3 &#960; = 80 &#960; m Now the magnitude of displacement can be found using subtraction of vectors. Therefore, s = R 2 2 + R 1 2 - 2 R 1 R 2 cos &#952; &#8658; s = R 2 + R 2 - 2 R 2 cos 135 &#176; &#8658; 2 R 2 - 2 R 2 - 0 . 7 &#8658; 3 . 4 R 2 = 3 . 4 80 &#960; 2 &#8658; R = 47 &#160; m",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-person-moved-from-a-to-b-on-648b5a6c417cc3fb48d677e9"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d682d3",
+   "no": 31,
+   "q": "A body is moving with constant speed, in a circle of radius 10 &#160; m . The body completes one revolution in 4 &#160; s . At the end of 3 r d second, the displacement of body (in m ) from its starting point is:",
+   "o": [
+    "30",
+    "15 &#160; &#960;",
+    "5 &#160; &#960;",
+    "10 2"
+   ],
+   "a": 4,
+   "s": "Give: r = 10 &#160; m , T = 4 &#160; s . Displacement is defined to be the change in position of an object. As we can see from the above figure, displacement will be d = r 2 + r 2 &#8658; d = 10 2 &#160; m",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-body-is-moving-with-constant-speed-in-648b5a70417cc3fb48d682d3"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67853",
+   "no": 32,
+   "q": "The maximum error in the measurement of resistance, current and time for which current flows in an electrical circuit are 1 % , 2 % and 3 % respectively. The maximum percentage error in the detection of the dissipated heat will be:",
+   "o": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "a": 4,
+   "s": "Heat generated through resistance is given by, H = i 2 R t Therefore, the percentage error in the calculation can be found by, &#8658; &#916; H H &#215; 100 = 2 &#215; &#916; i i &#215; 100 + &#916; R R &#215; 100 + &#916; t t &#215; 100 &#8658; &#916; H H &#215; 100 = 4 % + 1 % + 3 % &#8658; &#916; H H &#215; 100 = 8 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-error-in-the-measurement-of-resistance-648b5a6c417cc3fb48d67853"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6548a",
+   "no": 33,
+   "q": "The length of a simple pendulum executing simple harmonic motion is increased by $21 \\%$ . The percentage increase in the time period of the pendulum of increased length is",
+   "o": [
+    "$11 \\%$",
+    "$21 \\%$",
+    "$42 \\%$",
+    "$10 \\%$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{T}=2 \\pi \\sqrt{\\frac{\\mathrm{l}}{\\mathrm{g}}} ; \\log \\mathrm{T}=\\log (2 \\pi)+\\frac{1}{2} \\log \\left(\\frac{\\mathrm{l}}{\\mathrm{g}}\\right) \\Rightarrow \\log \\mathrm{T}=\\log (2 \\pi)+\\frac{1}{2} \\log (1)-\\frac{1}{2} \\log (\\mathrm{g})$ Differentiating $\\frac{\\Delta \\mathrm{T}}{\\mathrm{T}}=0+\\frac{1}{2} \\times \\frac{\\Delta \\mathrm{l}}{\\mathrm{l}}-0 \\Rightarrow \\frac{\\Delta \\mathrm{T}}{\\mathrm{T}} \\times 100=\\frac{1}{2} \\times \\frac{\\Delta \\mathrm{l}}{\\mathrm{l}} \\times 100$ $=\\frac{1}{2} \\times 21=10.5 \\approx 10 \\%$ Note: In this method, the $\\%$ error obtained is an approximate value on the higher side. Exact value is less than the obtained one.",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-length-of-a-simple-pendulum-executing-simple-648b5a61417cc3fb48d6548a"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e47",
+   "no": 34,
+   "q": "Two vectors A &#8594; and B &#8594; have equal magnitudes. If magnitude of A &#8594; + B &#8594; is equal to two times the magnitude of A &#8594; - B &#8594; , then the angle between A &#8594; and B &#8594; will be",
+   "o": [
+    "cos - 1 3 5",
+    "cos - 1 1 3",
+    "sin - 1 1 3",
+    "sin - 1 3 5"
+   ],
+   "a": 1,
+   "s": "Given: A &#8594; + B &#8594; = 2 A &#8594; - B &#8594; We have, A 2 + A 2 + 2 A 2 cos &#952; = 4 A 2 + A 2 - 2 A 2 cos &#952; Simplifying we get 2 A 2 + 2 A 2 cos &#952; = 8 A 2 - 8 A 2 cos &#952; &#8658; 1 + cos &#952; = 4 - 4 cos &#952; &#8658; 5 cos &#952; = 3 &#8658; cos &#952; = 3 5 &#8658; &#952; = cos - 1 3 5",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-vectors-a-and-b-have-equal-magnitudes-648b5a6e417cc3fb48d67e47"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65549",
+   "no": 35,
+   "q": "If $\\vec{A} \\times \\vec{B}=\\vec{B} \\times \\vec{A}$ , then the angle between $A$ and $B$ is",
+   "o": [
+    "$\\pi$",
+    "$\\pi / 3$",
+    "$\\pi / 2$",
+    "$\\pi / 4$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/if-then-the-angle-between-and-is-648b5a61417cc3fb48d65549"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6562f",
+   "no": 36,
+   "q": "A particle is moving eastwards with a velocity of $5 \\mathrm{~m} / \\mathrm{s}$ in 10 seconds the velocity changes to $5 \\mathrm{~m} / \\mathrm{s}$ northwards. The average acceleration in this time is",
+   "o": [
+    "$\\frac{1}{\\sqrt{2}} \\mathrm{~m} / \\mathrm{s}^2$ towards north-east",
+    "$\\frac{1}{2} \\mathrm{~m} / \\mathrm{s}^2$ towards north.",
+    "zero",
+    "$\\frac{1}{\\sqrt{2}} \\mathrm{~m} / \\mathrm{s}^2$ towards north-west"
+   ],
+   "a": 4,
+   "s": "$\\overrightarrow{\\mathrm{a}}=\\frac{\\overrightarrow{\\mathrm{V}}_{\\mathrm{f}}-\\overrightarrow{\\mathrm{V}}_{\\mathrm{i}}}{\\mathrm{t}}$ $=\\frac{5 \\hat{\\mathrm{j}}-5 \\hat{\\mathrm{i}}}{10}=\\frac{1}{2}(\\hat{\\mathrm{j}}-\\hat{\\mathrm{i}})$ $\\therefore \\mathrm{a}=\\frac{1}{\\sqrt{2}} \\mathrm{~ms}^{-2}$ towards north west",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-eastwards-with-a-velocity-648b5a62417cc3fb48d6562f"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653c0",
+   "no": 37,
+   "q": "Two forces are such that the sum of their magnitudes is $18 \\mathrm{~N}$ and their resultant is $12 \\mathrm{~N}$ which is perpendicular to the smaller force. Then the magnitudes of the forces are",
+   "o": [
+    "$12 \\mathrm{~N}, 6 \\mathrm{~N}$",
+    "$13 \\mathrm{~N}, 5 \\mathrm{~N}$",
+    "$10 \\mathrm{~N}, 8 \\mathrm{~N}$",
+    "$16 \\mathrm{~N}, 2 \\mathrm{~N}$"
+   ],
+   "a": 2,
+   "s": "Use $\\tan \\alpha=\\frac{P \\sin \\theta}{Q+P \\cos \\theta} \\Rightarrow \\tan 90^{\\circ}=\\frac{P \\sin \\theta}{Q+P \\cos \\theta}=\\infty$ $\\therefore Q+P \\cos \\theta=0 \\Rightarrow P \\cos \\theta=-Q$ $\\mathrm{R}=\\sqrt{\\mathrm{P}^2+\\mathrm{Q}^2+2 \\mathrm{PQ} \\cos \\theta} \\mathrm{R}=\\sqrt{\\mathrm{P}^2+\\mathrm{Q}^2-2 \\mathrm{Q}^2}$ or $\\mathrm{R}=\\sqrt{\\mathrm{P}^2-\\mathrm{Q}^2}=12$ $144=(\\mathrm{P}+\\mathrm{Q})(\\mathrm{P}-\\mathrm{Q})$ or $\\mathrm{P}-\\mathrm{Q}=144 / 18=8 \\quad \\therefore \\mathrm{P}=13 \\mathrm{~N}$ and $\\mathrm{Q}=5 \\mathrm{~N}$",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/two-forces-are-such-that-the-sum-of-648b5a61417cc3fb48d653c0"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658e9",
+   "no": 38,
+   "q": "The respective number of significant figures for the numbers $23.023,0.0003$ and $2.1 \\times 10^{-3}$ are",
+   "o": [
+    "$5,1,2$",
+    "$5,1,5$",
+    "$5,5,2$",
+    "$4,4,2$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-respective-number-of-significant-figures-for-the-648b5a62417cc3fb48d658e9"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65948",
+   "no": 39,
+   "q": "If a wire is stretched to make it $0.1 \\%$ longer, its resistance will :",
+   "o": [
+    "increase by $0.2 \\%$",
+    "decrease by $0.2 \\%$",
+    "decrease by $0.05 \\%$",
+    "increases by $0.05 \\%$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{R} \\propto \\ell^2$ (for a given volume) $$ \\Rightarrow \\frac{\\Delta \\mathrm{R}}{\\mathrm{R}} \\%=\\frac{2 \\Delta \\ell}{\\ell} \\% $$ Thus when wire is stretched by $0.1 \\%$ resistance increases by $0.2 \\%$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/if-a-wire-is-stretched-to-make-it-648b5a62417cc3fb48d65948"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b02",
+   "no": 40,
+   "q": "Resistance of a given wire is obtained by measuring the current flowing in it and the voltage difference applied across it. If the percentage errors in the measurement of the current and the voltage difference are $3 \\%$ each, then error in the value of resistance of the wire is",
+   "o": [
+    "$6 \\%$",
+    "zero",
+    "$1 \\%$",
+    "$3 \\%$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{R}=\\frac{\\mathrm{V}}{\\mathrm{i}}$ $\\Rightarrow \\quad\\left|\\frac{\\Delta \\mathrm{R}}{\\mathrm{R}}\\right|=\\left|\\frac{\\Delta \\mathrm{V}}{\\mathrm{V}}\\right|+\\left|\\frac{\\Delta \\mathrm{i}}{\\mathrm{i}}\\right|$ $\\frac{\\Delta \\mathrm{V}}{\\mathrm{V}} \\times 100=3$ $\\Rightarrow \\quad \\frac{\\Delta \\mathrm{V}}{\\mathrm{V}}=0.03$ Similarly, $\\frac{\\Delta i}{i}=0.03$ Hence $\\frac{\\Delta \\mathrm{R}}{\\mathrm{R}}=0.06$ So percentage error is $\\frac{\\Delta \\mathrm{R}}{\\mathrm{R}} \\times 100=6 \\%$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/resistance-of-a-given-wire-is-obtained-by-648b5a63417cc3fb48d65b02"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d11",
+   "no": 41,
+   "q": "The current voltage relation of diode is given by I = (e 1000 V/T - 1) mA, where the applied voltage V is in volts and the temperature T is in degree Kelvin. If a student makes an error measuring &#177; 0.01 V while measuring the current of 5 mA at 300 K, what will be the error in the value of current in mA ?",
+   "o": [
+    "0.2 mA",
+    "0.02 mA",
+    "0.5 mA",
+    "0.05 mA"
+   ],
+   "a": 1,
+   "s": "I = e 1000 V / T - 1 mA When I = 5 mA , e 1000 V / T = 6 mA Also, dI = e 1000 V / T &times; 1000 T &middot; dV = 6 mA &times; 1000 300 &times; 0.01 = 0.2 mA",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-current-voltage-relation-of-diode-is-given-648b5a64417cc3fb48d65d11"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a46",
+   "no": 42,
+   "q": "The amount of heat produced in an electric circuit depends upon the current $(I)$ , resistance $(R)$ and time $(t)$ . If the error made in the measurements of the above quantities are $2 \\%, 1 \\%$ and $1 \\%$ respectively then the maximum possible error in the total heat produced will be",
+   "o": [
+    "$1 \\%$",
+    "$2 \\%$",
+    "$6 \\%$",
+    "$3 \\%$"
+   ],
+   "a": 3,
+   "s": "Given : $\\frac{\\Delta I}{I} \\times 100=2 \\%$ ; $\\frac{\\Delta R}{R} \\times 100=1 \\%$ and $\\frac{\\Delta t}{t} \\times 100=1 \\%$ Heat produced, $H=I^2 R t$ Maximum possible error in heat produced, $$ \\begin{aligned} & =\\frac{\\Delta H}{H} \\times 100 \\\\ & =2\\left(\\frac{\\Delta I}{I} \\times 100\\right)+\\frac{\\Delta R}{R} \\times 100+\\frac{\\Delta t}{t} \\times 100 \\\\ & =2 \\times 2 \\%+1 \\%+1 \\%=6 \\% \\end{aligned} $$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-amount-of-heat-produced-in-an-electric-648b5a63417cc3fb48d65a46"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d7a",
+   "no": 43,
+   "q": "An experiment is performed to obtain the value of acceleration due to gravity g by using a simple pendulum of length L. In this experiment time for 100 oscillations is measured by using a watch of 1 second least count and the value is 90.0 seconds. The length L is measured by using a meter scale of least count 1 mm and the value is 20.0 cm. The error in the determination of g would be :",
+   "o": [
+    "4.4%",
+    "2.27%",
+    "1.7%",
+    "2.7%"
+   ],
+   "a": 4,
+   "s": "T = 2 &pi; L g &there4; T 2 = 4 &pi; 2 L g &there4; g = 4 &pi; 2 L T 2 % Error in g = &Delta; L L 0 &times; 1 0 0 + 2 &Delta; T T 0 &times; 1 0 0 = 1 &times; 1 0 - 3 0.20 &times; 1 0 0 + 2 1 9 0 &times; 1 0 0 = 0.5 + 2 1 0 9 = 0.5 + 2 0 9 = 0.5 + 2.22 = 2.7%",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/an-experiment-is-performed-to-obtain-the-value-648b5a64417cc3fb48d65d7a"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ed6",
+   "no": 44,
+   "q": "The period of oscillation of a simple pendulum is T = 2 &#960; l g . &#160; Measured value of l is 20 . 0 &#160; cm , known to 1 &#160; mm accuracy and time for 100 &#160; oscillations of the pendulum is found to be 90 &#160; s using a wristwatch of 1 &#160; s resolution. The accuracy in the determination of g is",
+   "o": [
+    "5 %",
+    "4 %",
+    "3 %",
+    "1 %"
+   ],
+   "a": 3,
+   "s": "&#8756; T = 2 &#960; l g &#8658; g = 4 &#960; 2 l T 2 &#8756; Error in g can be calculated as &#916; g g = &#916; l l + 2 &#916; T T . &#8756; Total time for n &#160; oscillation is t = n T where T = time for oscillation. &#8658; &#916; t t = &#916; T T &#8658; &#916; g g = &#916; l l + 2 &#916; t t Given that &#916; l = 1 &#160; mm = 10 - 3 &#160; m , &#160; l = 20 &#215; 10 - 2 &#160; m &#916; t = 1 &#160; s , &#160;t = 90 &#160; s . % &#160; e r r o r &#160; i n &#160; g &#160;is &#916; g g &#215; 100 = &#916; l l + 2 &#916; t t &#215; 100 = 10 - 3 20 &#215; 10 - 2 + 2 &#215; 1 90 &#215; 100 = 1 2 + 20 9 = 0.5 + 2.22 = 2.72 % &#8773; 3 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-period-of-oscillation-of-a-simple-pendulum-648b5a64417cc3fb48d65ed6"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65fe3",
+   "no": 45,
+   "q": "A student measures the time period of 100 oscillations of a simple pendulum four times. The data set is 90 s, 91 s, 95 s and 92 s. If the minimum division in the measuring clock is 1 s, then the reported mean time should be:",
+   "o": [
+    "92 ± 1.8 s",
+    "92 ± 3 s",
+    "92 ± 2 s",
+    "92 ± 5.0 s"
+   ],
+   "a": 3,
+   "s": "T T s T i - T t 1 90 - 2 t 2 91 - 1 t 3 95 3 t 4 92 0 T i 92 &#931; |T i - T| N = 1.5 T r = 9 2 &#177; 1.5 T r = 9 2 &#177; 2 Because least count of clock is 1s",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-student-measures-the-time-period-of-100-648b5a64417cc3fb48d65fe3"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66097",
+   "no": 46,
+   "q": "A thin 1 &#160; m long rod has a radius of 5 &#160; mm . A force of 50 &#960;&#215;10 3 &#160; N is applied at one end to determine its Young's modulus. Assume that the force is exactly known. If the least count in the measurement of all lengths is 0 . 01 &#160; mm , which of the following statements is false?",
+   "o": [
+    "The maximum value of Y that can be determined is 2 &#215; 10 14 &#160; N &#160; m - 2",
+    "∆ Y Y gets minimum contribution from the uncertainty in the length.",
+    "∆ Y Y gets its maximum contribution from the uncertainty in strain.",
+    "The figure of merit is the largest for the length of the rod."
+   ],
+   "a": 1,
+   "s": "Given, l = 1 &#160; m , r = 5 &#215; 1 0 - 3 &#160; m and F = 5 0 &#960; &#215; 1 0 3 &#160; N . Least count in length is = 0 . 01 &#160; mm = 0.01 &#215; 10 - 3 &#160; m Young's modulus is given by Y = F A &#8710; l l For, &#8710; l &#8594; Min , Y &#8594; Max &#8658; Y &#916; l l = F A Y = 5 0 &#960; &#215; 1 0 3 &#960; &#215; 5 &#215; 1 0 - 3 2 &#215; l &#916; l Y = 5 0 &#215; 1 0 3 2 5 &#215; 1 0 - 6 &#215; 1 &#916; l &#8658; Y = 2 &#215; 1 0 9 &#916; l Here &#916; l is unknown so we can not find the Y The change in young&rsquo;s modulus ratio is &#8710; Y Y = 2 &#8710; r r + &#8710; l l . As seen from above, the minimum contribution to change in young&rsquo;s modulus is given by the uncertainty in the length and the maximum contributing to the uncertainty in young&rsquo;s modulus is given by uncertainty in radius. Hence, correct option is A .",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-1-m-long-rod-has-a-648b5a65417cc3fb48d66097"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f8f",
+   "no": 47,
+   "q": "A vector A &#8594; is rotated by a small angle &#8710; &#952; radians &#8710; &#952; &#8810; 1 to get a new vector B &#8594; . In that case B &#8594; - A &#8594; is :",
+   "o": [
+    "A &#8594; 1 - &#8710; &#952; 2 2",
+    "0",
+    "A &#8594; &#8710; &#952;",
+    "B &#8594; &#8710; &#952; - A &#8594;"
+   ],
+   "a": 3,
+   "s": "B &#8594; = A &#8594; B &#8594; - A &#8594; = A &#8594; 2 + A &#8594; 2 + 2 A &#8594; A &#8594; cos 180 &#176; - &#8710; &#952; = A &#8594; 2 + A &#8594; 2 - 2 A &#8594; 2 cos &#8710; &#952; = 2 A &#8594; 2 - 2 A &#8594; 2 cos &#8710; &#952; = 2 A &#8594; 2 1 - cos &#8710; &#952; &#8757; 1 - cos &#8710; &#952; = 2 sin 2 &#8710; &#952; 2 = 2 A &#8594; 2 &#215; 2 sin 2 &#8710; &#952; 2 = 2 A &#8594; sin &#8710; &#952; 2 For small &#8710; &#952; , &#160; sin &#8710; &#952; 2 &#8771; &#8710; &#952; 2 B &#8594; - A &#8594; = 2 A &#8594; &#8710; &#952; 2 = A &#8594; &#160; &#8710; &#952;",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-vector-a-is-rotated-by-a-small-648b5a64417cc3fb48d65f8f"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660f0",
+   "no": 48,
+   "q": "The following observations were taken for determining surface tension T of water by capillary method: diameter of capillary, D = 1.25 &#215; 10 - 2 &#160; m rise of water, h = 1.45 &#215; 10 - 2 &#160; m Using g = 9.80 &#160; m &#160; s - 2 and the simplified relation T = r h g 2 &#215; 10 3 &#160; N &#160; m - 1 the possible error in surface tension is closest to:",
+   "o": [
+    "10 %",
+    "0 . 15 %",
+    "1 . 5 %",
+    "2 . 4 %"
+   ],
+   "a": 3,
+   "s": "Percentage error in surface tension &#8710; T T = &#8710; r r + &#8710; h h &#8710; r r = &#8710; D D = 0.01 1 .25 &#8710; h h = 0.01 1.45 &#8756; % &#160; e r r o r &#160; i n &#160; T = &#8710; T T &#215; 100 = 0.01 1.25 + 0.01 1.45 &#215; 100 = 1.489 &#8776; 1.5",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-following-observations-were-taken-for-determining-surface-648b5a65417cc3fb48d660f0"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661bd",
+   "no": 49,
+   "q": "A physical quantity P is described by the relation P = a 1 2 &#160; b 2 &#160; c 3 d - 4 . If the relative errors in the measurement of a , b , c and d respectively, are 2 % , 1 % , 3 % and 5 % . Then the relative error in P will be:",
+   "o": [
+    "12 %",
+    "8 %",
+    "25 %",
+    "32 %"
+   ],
+   "a": 4,
+   "s": "P = a 1 2 &#160; b 2 c 3 d - 4 &#8710; p p m a x = 1 2 &#160; &#8710; a a + 2 &#8710; b b + 3 &#8710; c c + 4 &#8710; d d 100 &#215; &#8710; P P = 1 2 &#160; &#8710; a a + 2 &#8710; b b + 3 &#8710; c c + 4 &#8710; d d &#215; 100 % &#160;error&#160;in &#160; P = 1 2 &#215; 2 + 2 &#215; 1 + 3 &#160; &#215; 3 + 4 &#160; &#215; 5 = 32 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-p-is-described-by-the-648b5a65417cc3fb48d661bd"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6620c",
+   "no": 50,
+   "q": "The density of a material, in the shape of a cube, is determined by measuring three sides of the cube and its mass. If the relative errors in measuring the mass and length are 1 . 5 % and 1 % , respectively, the maximum error in determining the density is:",
+   "o": [
+    "6 &#160; %",
+    "2.5 &#160; %",
+    "3.5 &#160; %",
+    "4.5 %"
+   ],
+   "a": 4,
+   "s": "&#961; = M L 3 &#8658; &#916; &#961; &#961; = &#916; M M + 3 &#916; L L &#8658; &#916; &#961; &#961; &#215; 100 = 1.5 + 3 &#215; 1 % relative error, = 4.5 &#160; %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-density-of-a-material-in-the-shape-648b5a65417cc3fb48d6620c"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66323",
+   "no": 51,
+   "q": "The relative error in the determination of the surface area of a sphere is α . The relative error in the determination of its volume is",
+   "o": [
+    "3 2 α",
+    "2 3 α",
+    "α",
+    "5 2 α"
+   ],
+   "a": 1,
+   "s": "&#916; s s = 2 &#215; &#916; r r &#8658; &#916; V V = 3 &#215; &#916; r r &#8756; &#8201;&#8201; &#8201; &#916; V V &#8201;&#8201; = &#8201;&#8201; 3 2 &#8201;&#8201; &#916; s s &#916; V V &#8201; &#8201; = &#8201; &#8201; 3 2 &#8201; &#945;",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-relative-error-in-the-determination-of-the-648b5a65417cc3fb48d66323"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66257",
+   "no": 52,
+   "q": "The relative error in the determination of the surface area of a sphere is $\\alpha$ . Then the relative error in the determination of its volume is",
+   "o": [
+    "$\\frac{2}{3} \\alpha$",
+    "$\\frac{2}{3} \\alpha$",
+    "$\\frac{3}{2} \\alpha$",
+    "$\\alpha$"
+   ],
+   "a": 3,
+   "s": "Relative error in Surface area, $\\frac{\\Delta \\mathrm{s}}{\\mathrm{s}}=2 \\times \\frac{\\Delta \\mathrm{r}}{\\mathrm{r}}=\\alpha$ and relative error in volume, $\\frac{\\Delta \\mathrm{v}}{\\mathrm{v}}=3 \\times \\frac{\\Delta \\mathrm{r}}{\\mathrm{r}}$ $\\therefore$ Relative error in volume w.r.t. relative error in area, $$ \\frac{\\Delta \\mathrm{v}}{\\mathrm{v}}=\\frac{3}{2} \\alpha $$",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-relative-error-in-the-determination-of-the-648b5a65417cc3fb48d66257"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6637b",
+   "no": 53,
+   "q": "Let A &#8594; = i ^ &#160; + &#160; j ^ &#160; a n d &#160; B &#8594; = ( 2 i ^ - &#160; j ^ ) . The magnitude of a coplanar vector C &#8594; such that A &#8594; &#160; . &#160; C &#8594; = B &#8594; . &#160; C &#8594; = &#160; A &#8594; &#160; . &#160; B &#8594; is given by:",
+   "o": [
+    "9 12",
+    "20 9",
+    "5 9",
+    "10 9"
+   ],
+   "a": 3,
+   "s": "If C &#8594; = a i ^ &#160; + &#160; b j ^ then, A &#8594; &#160; . &#160; C &#8594; = A &#8594; &#160; . &#160; B &#8594; &#160; a + b = 1 &#160; &#160; . . . . . . . ( i ) B &#8594; . &#160; C &#8594; = &#160; A &#8594; &#160; . &#160; B &#8594; 2 a - b = 1 &#160; &#160; . . . . . . ( ii ) solving equations ( i ) and ( ii ) we get, a = 1 3 , &#160; b = 2 3 C &#8594; = &#160; 1 9 + 4 9 = &#160; 5 9",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/let-a-i-j-648b5a65417cc3fb48d6637b"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6658f",
+   "no": 54,
+   "q": "The position co-ordinates of a particle moving in a 3 D coordinate system is given by x = a cos &#8289; &#969; t y = a sin &#8289; &#969; t and z = a &#969; t The speed of the particle is:",
+   "o": [
+    "2 a ω",
+    "a ω",
+    "2 a ω",
+    "3 a ω"
+   ],
+   "a": 1,
+   "s": "x = a cos ⁡ ω t y = a sin ⁡ ω t z = a ω t v x = - a ω sin ⁡ ω t v y = a ω cos ⁡ ω t v 2 = a ω v = v x 2 + v y 2 + v z 2 = - a ω sin ⁡ ω t 2 + a ω cos ⁡ ω t 2 + a ω 2 = a ω 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-position-co-ordinates-of-a-particle-moving-in-648b5a66417cc3fb48d6658f"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66380",
+   "no": 55,
+   "q": "The percentage errors in quantities P , Q , R and S are 0 . 5 % , 1 % , 3 % and 1 . 5 % respectively in the measurement of a physical quantity A= P 3 Q 2 R S . The maximum percentage error in the value of A will be:",
+   "o": [
+    "6.5 %",
+    "7.5 %",
+    "6.0 %",
+    "8.5 %"
+   ],
+   "a": 1,
+   "s": "100 &#215; &#8710; A A = 3 &#8710; P P + 2 &#8710; Q Q + 1 2 &#8710; R R + &#8710; S S &#160; &#215; 100 max percentage error, A &#160;= 3 &#160; &#215; 0.5 + 2 &#160; &#215; 1 + 1 2 &#160; &#215; 3 + 1.5 = 1.5 + 2 + 1.5 + 1.5 =&#160; 6.5 &#160; %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-percentage-errors-in-quantities-p-q-648b5a65417cc3fb48d66380"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66527",
+   "no": 56,
+   "q": "A particle is moving with a velocity v &#8594; = K y i ^ + x j ^ , where K is a constant. The general equation for its path is:",
+   "o": [
+    "y 2 = x + c o n s t a n t",
+    "x y = c o n s t a n t",
+    "y = x 2 + c o n s t a n t",
+    "y 2 = x 2 + c o n s t a n t"
+   ],
+   "a": 4,
+   "s": "v &#8594; = K y i ^ + x j ^ v x = y = d x d t v y = x = d y d t d x d y = y x &#8747; x &#8201; d x = &#8747; y &#8201; d y x 2 2 = y 2 2 + C or y 2 = x 2 + c o n s t a n t",
+   "c": "Mathematics in Physics",
+   "topic": "Fundamentals of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-with-a-velocity-v-648b5a66417cc3fb48d66527"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6653f",
+   "no": 57,
+   "q": "A copper wire is stretched to make it 0.5 % longer. The percentage change in its electrical resistance if its volume remains unchanged is:",
+   "o": [
+    "2.5 %",
+    "1.0 %",
+    "2.0 %",
+    "0.5 %"
+   ],
+   "a": 2,
+   "s": "Volume, V = A . l In differential form, d V V = d A A + d l l 0 = d A A + d l l &#8658; d A A = - d l l Also resistance of wire is as follows R = &#961; l A diffrentiation formula for resistance is as follows d R R = d l l - d A A d R R = d l l - ( - d l l ) &#160; &#160; &#160; &#160; &#160; &#160; d R R = 2 &#183; d l l d R R &#215; 100 = 2 &#183; d l l &#215; 100 d R R % = 2 &#215; 0 . 5 % d R R % = 1 % &#8756; % change in R = 2 &#215; 0.5 % = 1 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-copper-wire-is-stretched-to-make-it-648b5a66417cc3fb48d6653f"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66706",
+   "no": 58,
+   "q": "Two forces P and Q , of magnitude 2 F and 3 F , respectively, are at an angle &#952; with each other. If the force Q is doubled, then their resultant also gets doubled. Then, the angle &#952; is:",
+   "o": [
+    "120 &#176;",
+    "60 &#176;",
+    "30 &#176;",
+    "90 &#176;"
+   ],
+   "a": 1,
+   "s": "P &#8594; = 2 F , Q &#8594; = 3 F R &#8594; = P 2 + Q 2 + 2 P Q c o s &#952; = 4 F 2 + 9 F 2 + 12 F 2 c o s &#952; = F 13 + 12 c o s &#952; If Q is doubled 2 R &#8594; = 4 F 2 + 36 F 2 + 24 F 2 c o s &#952; = F 40 + 24 c o s &#952; 4 13 + 12 c o s &#952; = 40 + 24 c o s &#952; 12 = - 24 c o s &#952; c o s &#952; = - 1 2 &#952; = 120 &#176;",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-forces-p-and-q-of-magnitude-648b5a67417cc3fb48d66706"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d666a3",
+   "no": 59,
+   "q": "In the cube of side 'a' shown in the figure, the vector from the central point of the face A B O D to the central point of the face B E F O will be:",
+   "o": [
+    "1 2 a k ^ - i ^",
+    "1 2 a i ^ - k ^",
+    "1 2 a j ^ - i ^",
+    "1 2 a j ^ - k ^"
+   ],
+   "a": 3,
+   "s": "r B A &#8594; = r &#8594; B - r &#8594; A = - a 2 i ^ + a 2 j",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-cube-of-side-a-shown-in-648b5a66417cc3fb48d666a3"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66705",
+   "no": 60,
+   "q": "Two vectors A &#8594; and B &#8594; have equal magnitudes. The magnitude of A &#8594; + B &#8594; is ' n ' times the magnitude of A &#8594; - B &#8594; . The angle between A &#8594; and B &#8594; is:",
+   "o": [
+    "c o s - 1 n 2 - 1 n 2 + 1",
+    "s i n - 1 n - 1 n + 1",
+    "c o s - 1 n - 1 n + 1",
+    "s i n - 1 n 2 - 1 n 2 + 1"
+   ],
+   "a": 1,
+   "s": "Given: A &#8594; + B &#8594; = n A &#8594; - B &#8594; , so, the magnitudes of this will be given as, A 2 + B 2 + 2 A B c o s &#952; = n A 2 + B 2 - 2 A B c o s &#952; ;where &#952; is the angle between A &#8594; and B &#8594; . Also, A &#8594; = B &#8594; , 2 A 2 + 2 A 2 c o s &#952; = n 2 A 2 - 2 A 2 c o s &#952; Squaring both sides: 2 A 2 1 + c o s &#952; = n 2 2 A 2 1 - c o s &#952; c o s &#952; = n 2 - 1 n 2 + 1 i.e., &#952; = c o s - 1 n 2 - 1 n 2 + 1",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-vectors-a-and-b-have-equal-magnitudes-648b5a67417cc3fb48d66705"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66704",
+   "no": 61,
+   "q": "The diameter and height of a cylinder are measured by a meter scale to be 12.6 &#177; 0.1 &#8201; c m and 34.2 &#177; 0.1 &#8201; c m , respectively. What will be the value of its volume in appropriate significant figures?",
+   "o": [
+    "4264 ± 81 c m 3",
+    "4264.4 ± 81.0 c m 3",
+    "4260 ± 80 c m 3",
+    "4300 ± 80 c m 3"
+   ],
+   "a": 3,
+   "s": "V = &#960; d 2 h 4 = &#960; 4 12.6 2 34.2 &#160; c m 3 d V V = 2 d d d + d h h Converting to errors &#8710; V V = 2 &#8710; d d + &#8710; h h &#8710; V 4260 = 2 0.1 12.6 + 0.1 34.2 &#8658; &#8710; V = 80 &#160; c m 3 V = 4260 &#177; 80 &#160; c m 3",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-diameter-and-height-of-a-cylinder-are-648b5a67417cc3fb48d66704"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668b3",
+   "no": 62,
+   "q": "A person standing on an open ground hears the sound of a jet aeroplane, coming from north at an angle 60 o with ground level, but he finds the aeroplane right vertically above his position. If v is the speed of sound, speed of the plane is:",
+   "o": [
+    "2 v 3",
+    "v",
+    "v 2",
+    "3 2 v"
+   ],
+   "a": 3,
+   "s": "d v s = d c o s 60 o v a v a = v s 2 = v 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-person-standing-on-an-open-ground-hears-648b5a67417cc3fb48d668b3"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667b6",
+   "no": 63,
+   "q": "A particle moves from the point $(2.0 \\hat{i}+4.0 \\hat{j}) \\mathrm{m},$ at $\\mathrm{t}=0$ , with an initial velocity $(5.0 \\hat{i}+4.0 \\hat{j}) \\mathrm{ms}^{-1} .$ It is acted upon by a constant force which produces a constant acceleration $(4.0 \\hat{i}+4.0 \\hat{j}) \\mathrm{ms}^{-2} .$ What is the distance of the particle from the origin at time $2 \\mathrm{~s} ?$",
+   "o": [
+    "$15 \\mathrm{~m}$",
+    "$20 \\sqrt{2} \\mathrm{~m}$",
+    "$5 \\mathrm{~m}$",
+    "$10 \\sqrt{2} \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "As $\\overrightarrow{\\mathrm{S}}=\\overrightarrow{\\mathrm{ut}}+\\frac{1}{2} \\overrightarrow{\\mathrm{a}} \\mathrm{t}^{2}$ $\\overrightarrow{\\mathrm{S}}=(5 \\hat{i}+4 \\hat{j}) 2+\\frac{1}{2}(4 \\hat{i}+4 \\hat{j}) 4$ $=10 \\hat{i}+8 \\hat{j}+8 \\hat{i}+8 \\hat{j}$ $\\overrightarrow{\\mathrm{r}}_{\\mathrm{f}}-\\overrightarrow{\\mathrm{r}}_{\\mathrm{i}}=18 \\hat{\\mathrm{i}}+16 \\hat{\\mathrm{j}}$ $\\left[\\mathrm{as} \\overrightarrow{\\mathrm{s}}=\\right.$ change in position $\\left.=\\overrightarrow{\\mathrm{r}}_{\\mathrm{f}}-\\overrightarrow{\\mathrm{r}}_{\\mathrm{i}}\\right]$ $\\overrightarrow{\\mathrm{r}}_{\\mathrm{r}}=20 \\hat{\\mathrm{i}}+20 \\hat{\\mathrm{j}}$ $\\left|\\overrightarrow{\\mathrm{r}}_{\\mathrm{r}}\\right|=20 \\sqrt{2}$",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-from-the-point-at-648b5a67417cc3fb48d667b6"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66432",
+   "no": 64,
+   "q": "In a simple pendulum experiment for determination of acceleration due to gravity ( g ) , time taken for 20 oscillations is measures by using a watch of 1 second least count. The mean value of time taken comes out to be 30 s . The length of the pendulum is measured by using a meter scale of least count 1 m m and the value obtained is 55.0 c m . The percentage error in the determination of g is close to",
+   "o": [
+    "0.2 %",
+    "6.8 %",
+    "3.5 %",
+    "0.7 %"
+   ],
+   "a": 2,
+   "s": "g = 4 &#960; 2 l T 2 &#8710; g g = &#8710; l l + 2 &#8710; T T = 0.1 55 + 2 &#215; 1 30 = 0.06848 Percentage error &#8776; 6.8 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-a-simple-pendulum-experiment-for-determination-of-648b5a66417cc3fb48d66432"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66420",
+   "no": 65,
+   "q": "Let A 1 &#8594; = 3 , &#160; A 2 &#8594; = 5 &#160; and A 1 &#8594; + A 2 &#8594; = 5 . The value of 2 A 1 &#8594; + 3 A 2 &#8594; &#8729; 3 A 1 &#8594; - 2 A 2 &#8594; is:",
+   "o": [
+    "- 112.5",
+    "- 118.5",
+    "- 106.5",
+    "- 99.5"
+   ],
+   "a": 2,
+   "s": "A → 1 + A → 2 = 5 A → 1 + A → 2 2 = 25 A → 1 2 + A → 2 2 + 2 A → 1 A → 2 = 25 9 + 25 + 2 A → 1 ∙ A → 2 = 25 A → 1 . A → 2 = - 9 2 Now, 2 A → 1 + 3 A → 2 ∙ 3 A → 1 - 2 A → 2 = 6 A → 1 2 - 4 A → 1 A → 2 + 9 A → 1 A → 2 - 6 A → 2 2 = 6 . A → 1 2 + 5 A → 1 A → 2 - 6 A → 2 2 = 6 × 9 + 5 - 9 2 - 6 × 25 = 54 - 45 2 - 150 = - 118.5",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/let-a-1-3-a-2-648b5a66417cc3fb48d66420"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664de",
+   "no": 66,
+   "q": "The area of a square is 5.29 &#160; c m 2 . The area of 7 such squares taking into account the significant figures is:",
+   "o": [
+    "37.03 c m 2",
+    "37.030 c m 2",
+    "37.0 c m 2",
+    "37 c m 2"
+   ],
+   "a": 1,
+   "s": "Given, Area of square = 5.29 c m 2 Area of 7 square = 5.29 + 5.29 + 5.29 + 5.29 + 5.29 + 5.29 + 5.29 = 37.03 c m 2 {5.29 has 2 significant digits after decimal. Accordingly, the answer should also have two significant digits after decimal}.",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-area-of-a-square-is-5-29-c-648b5a66417cc3fb48d664de"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663d6",
+   "no": 67,
+   "q": "Ship A is sailing towards north-east with velocity) v &#8594; = 30 i ^ + 50 j ^ &#160; km &#160; h - 1 &#160; where i ^ points east and j ^ , north. The ship B is at a distance of 80 &#160; k m east and 150 &#160; k m north of Ship A and is sailing towards the west at 10 &#160; k m &#160; h - 1 . A will be at the minimum distance from B in:",
+   "o": [
+    "4.2 h",
+    "3.2 h",
+    "2.6 h",
+    "2.2 h"
+   ],
+   "a": 3,
+   "s": "v &#8594; r e l = v &#8594; 1 - v 2 = 40 i + 50 j r &#8594; r e l = r &#8594; 1 - r &#8594; 2 = - 80 i - 150 j t m i n = v &#8594; r e l &#183; &#8201; r &#8594; r e l v &#8594; r e l 2 = - 3200 - 7500 40 2 + 50 2 2 t m i n = 10700 4100 = 107 41 = 2.6 &#8201; h",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/ship-a-is-sailing-towards-north-east-with-velocity-648b5a66417cc3fb48d663d6"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6648e",
+   "no": 68,
+   "q": "In the density measurement of a cube, the mass and edge length are measured as 10.00 ± 0.10 k g and 0.10 ± 0.01 m , respectively. The error in the measurement of density is:",
+   "o": [
+    "0.31",
+    "0.10",
+    "0.07",
+    "0.01"
+   ],
+   "a": 1,
+   "s": "Density ρ = m a s s v o l u m e ∆ ρ ρ = ∆ m m + ∆ V V = ∆ m m + 3 ∆ a a ∵ V = a 3 = 0.1 10 + 3 0.01 0.1 = 0.01 + 3 0.1 = 0.31",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-density-measurement-of-a-cube-the-648b5a66417cc3fb48d6648e"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d3a",
+   "no": 69,
+   "q": "A simple pendulum is being used to determine the value of gravitational acceleration g at a certain place. The length of the pendulum is 25.0 &#160; c m and a stopwatch with 1 &#160; s resolution measures the time taken for 40 oscillations to be 50 &#160; s . The accuracy in g is:",
+   "o": [
+    "5.40 %",
+    "3.40 %",
+    "4.40 %",
+    "2.40 %"
+   ],
+   "a": 3,
+   "s": "Time period of the simple pendulum, T = 2 &#960; l g &#160; &#8658; g = 4 &#960; 2 l T 2 &#8710; g g = 2 &#8710; T T + &#8710; L L &#8658; &#8710; g g = 2 1 50 + 0.1 25.0 &#8658; &#8710; g g = 4.4 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-pendulum-is-being-used-to-determine-648b5a69417cc3fb48d66d3a"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dd0",
+   "no": 70,
+   "q": "For the four sets of three measured physical quantities as given below. Which of the following options is correct? i A 1 = 24.36 , B 1 = 0.0724 , C 1 = 256.2 i i A 2 = 24.44 , B 2 = 16.082 , C 2 = 240.2 i i i A 3 = 25.2 , B 3 = 19.2812 , C 3 = 236.183 i v A 4 = 25 , B 4 = 236.191 , C 4 = 19.5",
+   "o": [
+    "A 4 + B 4 + C 4 &#60; A 1 + B 1 + C 1 &#60; A 3 + B 3 + C 3 &#60; A 2 + B 2 + C 2",
+    "A 1 + B 1 + C 1 = A 2 + B 2 + C 2 = A 3 + B 3 + C 3 = A 4 + B 4 + C 4",
+    "A 1 + B 1 + C 1 &#60; A 2 + B 2 + C 2 = A 3 + B 3 + C 3 &#60; A 4 + B 4 + C 4",
+    "A 1 + B 1 + C 1 &#60; A 3 + B 3 + C 3 &#60; A 2 + B 2 + C 2 &#60; A 4 + B 4 + C 4"
+   ],
+   "a": 3,
+   "s": "In addition or subtractions, final answer must contain the equal numbers of digits after decimal as the adding or subtracting quantities among which is having the lowest numbers of digits after decimal. A 1 + B 1 + C 1 = 24.36 + 0.0724 + 256.2 = 280.6324 = 280 . 6 The Least number of significant digit after decimal in the above expression is 1 So, Sum should conatian 1 significant digit after decimal. A 2 + B 2 + C 2 = 24.44 + 16.082 + 240.2 = 280.722 = 280.7 The Least number of significant digit after decimal in the above expression is 1 So, Sum should conatian 1 significant digit after decimal A 3 + B 3 + C 3 = 25.2 + 19.2812 + 236.183 = 280.6642 = 280 . 7 The Least number of significant digit after decimal in the above expression is 1 So, Sum should conatian 1 significant digit after decimal A 4 + B 4 + C 4 = 25 + 236.191 + 19.5 = 280.691 = 281 The Least number of significant digit after decimal in the above expression is 0 So, Sum should conatian 0 significant digit after decimal Answer should be A 1 + B 1 + C 1 &#60; A 2 + B 2 + C 2 = A 3 + B 3 + C 3 &#60; A 4 + B 4 + C 4",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-the-four-sets-of-three-measured-physical-648b5a69417cc3fb48d66dd0"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b30",
+   "no": 71,
+   "q": "A physical quantity z depends on four observables a , &#160; b , &#160; c and d , as z = a 2 b 2 / 3 c d 3 . The percentage of error in the measurement of a , &#160; b , &#160; c and d are 2 % , 1 . 5 % , 4 % and 2 . 5 % respectively. The percentage of error in z is :",
+   "o": [
+    "12 . 25 %",
+    "16 . 5 %",
+    "13 . 5 %",
+    "14 . 5 %"
+   ],
+   "a": 4,
+   "s": "&#916; t t = 2 &#916; a a + 2 3 &#916; b b + 1 2 &#916; c c + 3 &#916; d d = 2 &#215; 2 + 2 3 &#215; 1 . 5 + 1 2 &#215; 4 + 3 &#215; 2 . 5 = 4 + 1 + 2 + 7 . 5 = 14 . 5 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-z-depends-on-four-observables-648b5a68417cc3fb48d66b30"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671ed",
+   "no": 72,
+   "q": "The period of oscillation of a simple pendulum is T = 2 &#960; L g . Measured value of L is 1 . 0 &#160; m from meter scale having a minimum division of 1 &#160; mm and time of one complete oscillation is 1 . 95 &#160; s measured from stopwatch of 0 . 01 &#160; s resolution. The percentage error in the determination of ' g ' will be:",
+   "o": [
+    "1 . 03 %",
+    "1 . 33 %",
+    "1 . 30 %",
+    "1 . 13 %"
+   ],
+   "a": 4,
+   "s": "T = 2 &#960; &#8467; g g = 4 &#960; 2 &#8467; T 2 &#916; g g = &#916; &#8467; &#8467; + 2 &#916; T T &#916; g g = 1 &#215; 10 - 3 1 + 2 &#215; 0 . 01 1 . 95 &#916; g g = 0 . 0113 or 1 . 13 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-period-of-oscillation-of-a-simple-pendulum-648b5a6a417cc3fb48d671ed"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d674cd",
+   "no": 73,
+   "q": "A wire of 1 &#160; &#937; has a length of 1 &#160; m . It is stretched till its length increases by 25 % . The percentage change in resistance to the nearest integer is :",
+   "o": [
+    "12 . 5 %",
+    "76 %",
+    "25 %",
+    "56 %"
+   ],
+   "a": 4,
+   "s": "R 0 = 1 &#160; &#937; &#160;&#160; R 1 = &#8467; 0 = 1 &#160; m &#160;&#160; &#8467; 1 = 1 . 25 &#160; m A 0 = A As volume of wire remains constant so A 0 &#8467; 0 = A 1 &#8467; 1 &#8658; A 1 = &#8467; 0 &#160; A 0 &#8467; 1 Now, Resistance R = &#961; &#8467; A R 0 R 1 = &#8467; 0 / A 0 &#961; &#8467; 1 / A 1 1 R 1 = &#8467; 0 &#160; A 0 &#8467; 0 &#160; A 0 &#8467; 1 &#215; &#8467; 1 R 1 = &#8467; 1 2 &#8467; 0 2 = 1 . 5625 &#160; &#937; So % change in resistance = R 1 - R 0 R 0 &#215; 100 % = 1 . 5625 - 1 1 &#215; 100 % = 56 . 25 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-wire-of-1-has-a-length-of-648b5a6b417cc3fb48d674cd"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6724d",
+   "no": 74,
+   "q": "In an octagon A B C D E F G H of equal side, what is the sum of A B &#8594; + A C &#8594; + A D &#8594; + A E &#8594; + A F &#8594; + A G &#8594; + A H &#8594; , if, AO &#8594; = 2 i ^ + 3 j ^ - 4 k ^",
+   "o": [
+    "16 i ^ + 24 j ^ - 32 k ^",
+    "16 i ^ - 24 j ^ + 32 k ^",
+    "16 i ^ + 24 j ^ + 32 k ^",
+    "- 16 i ^ - 24 j ^ + 32 k ^"
+   ],
+   "a": 1,
+   "s": "We know, &#8757; &#160; &#160; OA &#8594; + OB &#8594; + OC &#8594; + OD &#8594; + OE &#8594; + OF &#8594; + OG &#8594; + OH &#8594; = 0 &#8594; By triangle law of vector addition, we can write AB &#8594; = AO &#8594; + OB &#8594; ; AC &#8594; = AO &#8594; + OC &#8594; AD &#8594; = AO &#8594; + OD &#8594; ; AE &#8594; = AO &#8594; + OE &#8594; AF &#8594; = AO &#8594; + OF &#8594; &#160;&#160; ; AG &#8594; = AO &#8594; + OG &#8594; AH &#8594; = AO &#8594; + OH &#8594; Now AB &#8594; + AC &#8594; + AD &#8594; + AE &#8594; + AF &#8594; + AG &#8594; + AH &#8594; = 7 AO &#8594; + OB &#8594; + OC &#8594; + OD &#8594; + OE &#8594; + OF &#8594; + OG &#8594; + OH &#8594; = 7 AO &#8594; + 0 &#8594; - OA &#8594; = 7 AO &#8594; + AO &#8594; = 8 AO &#8594; = 8 2 i ^ + 3 j ^ - 4 k ^ = 16 i ^ + 24 j ^ - 32 k ^",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-an-octagon-a-b-c-d-e-648b5a6a417cc3fb48d6724d"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ece",
+   "no": 75,
+   "q": "In order to determine the Young's Modulus of a wire of radius 0 . 2 &#160; cm (measured using a scale of least count = 0 . 001 &#160; cm ) and length 1 &#160; m (measured using a scale of least count = 1 &#160; mm ), a weight of mass 1 &#160; kg (measured using a scale of least count = 1 &#160; g ) was hanged to get the elongation of 0 . 5 &#160; cm (measured using a scale of least count 0 . 001 &#160; cm ). What will be the fractional error in the value of Young's Modulus determined by this experiment?",
+   "o": [
+    "0 . 14 %",
+    "0 . 9 %",
+    "9 %",
+    "1 . 4 %"
+   ],
+   "a": 4,
+   "s": "Y = Stress Strain = F L A l = m g L &#960; R 2 l &#916; Y Y = &#916; m m + &#916; L L + 2 &#916; R R + &#916;l l &#916; Y Y &#215; 100 = 100 1 1000 + 1 1000 + 2 0 . 001 0 . 2 + 0 . 001 0 . 5 = 1 10 + 1 10 + 1 + 1 5 = 14 10 = 1 . 4 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-order-to-determine-the-young-s-modulus-648b5a69417cc3fb48d66ece"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66fd7",
+   "no": 76,
+   "q": "The time period of a simple pendulum is given by T = 2 &#960; l g . The measured value of the length of the pendulum is 10 &#160; cm known to a 1 &#160; mm accuracy. The time for 200 oscillations of the pendulum is found to be 100 second using a clock of 1 s resolution. The percentage accuracy in the determination of g using this pendulum is x . The value of x to the nearest integer is:-",
+   "o": [
+    "2 %",
+    "3 %",
+    "5 %",
+    "4 %"
+   ],
+   "a": 2,
+   "s": "g = 4 &#960; 2 l T 2 &#916; g g = &#916; l l + 2 &#916; T T = 0 . 1 10 + 2 1 200 0 . 5 &#916; g g = 1 100 + 1 50 &#916; g g &#215; 100 = 3 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-time-period-of-a-simple-pendulum-is-648b5a69417cc3fb48d66fd7"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670f0",
+   "no": 77,
+   "q": "Two vectors P &#8594; and Q &#8594; have equal magnitudes. If the magnitude of P &#8594; + Q &#8594; is n times the magnitude of P &#8594; - Q &#8594; , then angle between P &#8594; and Q &#8594; is",
+   "o": [
+    "sin - 1 n - 1 n + 1",
+    "cos - 1 n - 1 n + 1",
+    "sin - 1 n 2 - 1 n 2 + 1",
+    "cos - 1 n 2 - 1 n 2 + 1"
+   ],
+   "a": 4,
+   "s": "| P &#8594; | = | Q &#8594; | = x &#160; &#160; &#8230; i | P &#8594; + Q &#8594; | = n | P &#8594; - Q &#8594; | P 2 + Q 2 + 2 P Q cos &#952; = n 2 P 2 + Q 2 - 2 P Q cos &#952; Using &#160; ( i ) in above equation, cos &#952; = n 2 - 1 1 + n 2 &#952; = cos - 1 n 2 - 1 n 2 + 1",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-vectors-p-and-q-have-equal-magnitudes-648b5a6a417cc3fb48d670f0"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6713b",
+   "no": 78,
+   "q": "What will be the projection of vector A &#8594; = i ^ + j ^ + k ^ on vector B &#8594; = i ^ + j ^ &#160; ?",
+   "o": [
+    "2 ( i ^ + j ^ + k ^ )",
+    "2 i ^ + j ^ + k ^",
+    "2 ( i ^ + j ^ )",
+    "( i ^ + j ^ )"
+   ],
+   "a": 4,
+   "s": "A cos &#952; B ^ = A A &#8594; &#183; B &#8594; A B B ^ = A &#8594; &#183; B &#8594; B B ^ = 2 2 i ^ + j ^ 2 = i ^ + j ^",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/what-will-be-the-projection-of-vector-a-648b5a6a417cc3fb48d6713b"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6708d",
+   "no": 79,
+   "q": "If A &#8594; and B &#8594; are two vectors satisfying the relation A &#8594; &#183; B &#8594; = | A &#8594; &#215; B &#8594; | . Then the value of | A &#8594; - B &#8594; | will be:",
+   "o": [
+    "A 2 + B 2",
+    "A 2 + B 2 + 2 A B",
+    "A 2 + B 2 + 2 A B",
+    "A 2 + B 2 - 2 A B"
+   ],
+   "a": 4,
+   "s": "A &#8594; &#183; B &#8594; = | A &#8594; &#215; B &#8594; | A B cos&#952; = A B sin&#952; &#8658; &#952; = 45 &#176; | A &#8594; - B &#8594; | = A 2 + B 2 - 2 A B cos 45 &#176; = A 2 + B 2 - 2 A B Hence option ( 4 ) .",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-a-and-b-are-two-vectors-satisfying-648b5a6a417cc3fb48d6708d"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67368",
+   "no": 80,
+   "q": "Two vectors X &#8594; and Y &#8594; have equal magnitude. The magnitude of ( X &#8594; - Y &#8594; ) is n times the magnitude of ( X &#8594; + Y &#8594; ) . The angle between X &#8594; and Y &#8594; is :",
+   "o": [
+    "cos - 1 - n 2 - 1 n 2 - 1",
+    "cos - 1 n 2 - 1 - n 2 - 1",
+    "cos - 1 n 2 + 1 - n 2 - 1",
+    "cos - 1 n 2 + 1 n 2 - 1"
+   ],
+   "a": 2,
+   "s": "Given X = Y X 2 + Y 2 - 2 &#215; Y cos &#952; = n X 2 + Y 2 + 2 &#215; Y cos &#952; Square both sides 2 X 2 ( 1 - cos &#952; ) = n 2 &#183; 2 X 2 ( 1 + cos &#952; ) 1 - cos &#952; = n 2 + n 2 cos &#952; cos &#952; = 1 - n 2 1 + n 2 &#952; = cos - 1 n 2 - 1 - n 2 - 1",
+   "c": "Mathematics in Physics",
+   "topic": "Fundamentals of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-vectors-x-and-y-have-equal-magnitude-648b5a6a417cc3fb48d67368"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67301",
+   "no": 81,
+   "q": "Match List I with List II. List I List II (a) C &#8594; - A &#8594; - B &#8594; = 0 (i) (b) A &#8594; - C &#8594; - B &#8594; = 0 (ii) (c) B &#8594; - A &#8594; - C &#8594; = 0 (iii) (d) A &#8594; + B &#8594; = - C &#8594; (iv) Choose the correct answer from the options given below:",
+   "o": [
+    "(a) &#8594; ( iv ) , (b) &#8594; ( i ) , (c) &#8594; ( iii ) , (d) &#8594; (ii)",
+    "(a) &#8594; (iv), (b) &#8594; (iii), (c) &#8594; (i), (d) &#8594; (ii)",
+    "(a) &#8594; (iii), (b) &#8594; (ii), (c) &#8594; (iv), (d) &#8594; (i)",
+    "(a) &#8594; (i), (b) &#8594; (iv), (c) &#8594; (ii), (d) &#8594; (iii)"
+   ],
+   "a": 2,
+   "s": "(a) C &#8594; = A &#8594; + B &#8594; Option (iv) (b) A &#8594; = B &#8594; + C &#8594; = C &#8594; + B &#8594; Option (iii) (c) B &#8594; = A &#8594; + C &#8594; Option (i) (d) A &#8594; + B &#8594; + C &#8594; = 0 Option (ii)",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-648b5a6a417cc3fb48d67301"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67634",
+   "no": 82,
+   "q": "A physical quantity y is represented by the formula y = m 2 r - 4 &#160; g x l - 3 2 If the percentage errors found in y , &#160; m , &#160; r , &#160; l and g are 18 , &#160; 1 , &#160; 0 . 5 , &#160; 4 and p respectively, then find the value of x and p .",
+   "o": [
+    "5 and &#177; 2",
+    "4 and &#177; 3",
+    "16 3 and &#177; 3 2",
+    "8 and &#177; 2"
+   ],
+   "a": 3,
+   "s": "&#916; y y = 2 &#916; m m + 4 &#916; r r + x &#916; g g + 3 2 &#916; l l 18 = 2 ( 1 ) + 4 ( 0 . 5 ) + x p + 3 2 ( 4 ) 8 = x p By checking from options. x = 16 3 , &#160; p = &#177; 3 2",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-y-is-represented-by-the-648b5a6b417cc3fb48d67634"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67413",
+   "no": 83,
+   "q": "The angle between vector ( A &#8594; ) and ( A &#8594; - B &#8594; ) is :",
+   "o": [
+    "tan - 1 B cos &#952; A - B sin &#952;",
+    "tan - 1 3 &#160; B 2 &#160; A - B",
+    "tan - 1 - B 2 A - B 3 2",
+    "tan - 1 A 0 . 7 B"
+   ],
+   "a": 2,
+   "s": "tan &#981; = B sin 60 &#176; A - B cos 60 &#176; &#981; = tan - 1 B sin 60 &#176; A - B cos 60 &#176; = tan - 1 3 B 2 A - B",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-angle-between-vector-a-and-648b5a6b417cc3fb48d67413"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d5",
+   "no": 84,
+   "q": "Assertion &#160; A : If A , &#160; B , &#160; C , &#160; D are four points on a semi-circular arc with a centre at O such that | A B &#8594; | = | B C &#8594; | = | C D &#8594; | . Then, A B &#8594; + A C &#8594; + A D &#8594; = 4 A O &#8594; + O B &#8594; + O C &#8594; Reason &#160; R : Polygon law of vector addition yields A B &#8594; + B C &#8594; + C D &#8594; + A D &#8594; = 2 A O &#8594; In the light of the above statements, choose the most appropriate answer from the options given below.",
+   "o": [
+    "A is correct but R is not correct.",
+    "A is not correct but R is correct.",
+    "Both A and R are correct and R is the correct explanation of A .",
+    "Both A and R are correct but R is not the correct explanation of A ."
+   ],
+   "a": 4,
+   "s": "Polygon law is applicable in both but the equation given in the reason is not useful in explaining the assertion.",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/assertion-a-if-a-b-648b5a6b417cc3fb48d675d5"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6740c",
+   "no": 85,
+   "q": "If the length of the pendulum in pendulum clock increases by 0 . 1 % , then the error in time per day is:",
+   "o": [
+    "43 . 2 &#160; s",
+    "8 . 64 &#160; s",
+    "86 . 4 &#160; s",
+    "4 . 32 &#160; s"
+   ],
+   "a": 1,
+   "s": "T = 2 &#960; l g T &#8733; l 1 2 &#916; T T = 1 2 &#916; l l &#916; T 24 &#215; 3600 = 1 2 &#215; 0 . 1 100 &#916; T = 1 2 &#215; 0 . 1 100 &#215; 24 &#215; 3600 &#916; T = 43 . 2 &#160; s",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-the-length-of-the-pendulum-in-pendulum-648b5a6b417cc3fb48d6740c"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673be",
+   "no": 86,
+   "q": "The magnitude of vectors OA &#8594; , &#160; OB &#8594; and OC &#8594; in the given figure are equal. The direction of OA &#8594; + OB &#8594; - OC &#8594; with x - axis will be:",
+   "o": [
+    "tan &#8722; 1 &#8289; ( 3 &#8722; 1 + 2 ) ( 1 + 3 &#8722; 2 )",
+    "tan &#8722; 1 &#8289; ( 1 &#8722; 3 &#8722; 2 ) ( 1 + 3 + 2 )",
+    "tan &#8722; 1 &#8289; ( 3 &#8722; 1 + 2 ) ( 1 &#8722; 3 + 2 )",
+    "tan &#8722; 1 &#8289; ( 1 + 3 &#8722; 2 ) ( 1 &#8722; 3 &#8722; 2 )"
+   ],
+   "a": 2,
+   "s": "From the above diagram, the equations are, OA &#8594; = R cos 30 &#8728; i ^ + sin 30 &#8728; j ^ OB &#8594; = R cos 60 &#8728; i ^ - sin 60 &#176; j ^ OC &#8594; = R - cos 45 &#176; i ^ + sin 45 &#176; j ^ &#8658; OA &#8594; + OB &#8594; &#8722; OC &#8594; = R 1 2 + 3 2 + 1 2 i ^ + R 1 2 &#8722; 3 2 &#8722; 1 2 j ^ , angle with the x - axis. &#8658; tan &#945; = 1 2 &#8722; 3 2 &#8722; 1 2 1 2 + 3 2 + 1 2 = 1 &#8722; 3 &#8722; 2 1 + 3 + 2 &#8658; &#945; = tan &#8722; 1 1 &#8722; 3 &#8722; 2 1 + 3 + 2 .",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-magnitude-of-vectors-oa-ob-and-648b5a6b417cc3fb48d673be"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676ea",
+   "no": 87,
+   "q": "Statement-I : Two forces P &#8594; + Q &#8594; and P &#8594; - Q &#8594; where P &#8594; &#8869; Q &#8594; , when act at an angle &#952; 1 each other, the magnitude of their resultant is 3 P 2 + Q 2 , when they act at an angle &#952; 2 , the magnitude of their resultant becomes 2 P 2 + Q 2 . This is possible only when &#952; 1 &#60; &#952; 2 . Statement-II : In the situation given above. &#952; 1 = 60 &#176; and &#952; 2 = 90 &#176; In the light of the above statement, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Statement I is false but Statement II is true.",
+    "Both Statement I and Statement II are true.",
+    "Both Statement I and Statement II are false.",
+    "Statement I is true but Statement II is false."
+   ],
+   "a": 2,
+   "s": "F &#8594; 1 and F &#8594; 2 at &#952; 1 F n e t &#160; 1 = P 2 + Q 2 + P 2 + Q 2 + 2 P 2 + Q 2 cos &#952; 1 F n e t &#160; 2 = P 2 + Q 2 + P 2 + Q 2 + 2 P 2 + Q 2 cos &#952; 2 If F n e t &#160; 1 = 3 P 2 + Q 2 = 2 P 2 + Q 2 + 2 P 2 + Q 2 cos &#952; 1 &#8658; &#160; cos &#952; 1 = P 2 + Q 2 2 P 2 + Q 2 &#8658; &#160; &#952; 1 = 60 &#176; F n e t &#160; 2 = 2 P 2 + Q 2 = 2 P 2 + Q 2 + 2 P 2 + Q 2 cos &#952; 2 &#8658; &#160; cos &#952; 2 = 0 &#160;&#160; &#8658; &#160;&#160; &#952; 2 = 90 &#176;",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/statement-i-two-forces-p-q-and-648b5a6c417cc3fb48d676ea"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e14",
+   "no": 88,
+   "q": "A student determined Young's Modulus of elasticity using the formula Y = M g L 3 4 bd 3 &#948; . The value of g is taken to be 9 . 8 &#160; m &#160; s - 2 without any significant error, his observations are as following. Physical Quantity Least count of the Equipment used for measurement Observed Value Mass ( M ) 1 &#160; g 2 &#160; kg Length of bar ( L ) 1 &#160; mm 1 &#160; m Breadth of bar ( b ) 0 . 1 &#160; mm 4 &#160; cm Thickness of bar &#160; ( d ) 0 . 01 &#160; mm 0 . 4 &#160; cm Depression ( &#948; ) 0 . 01 &#160; mm 5 &#160; mm Then the fractional error in the measurement of Y is :",
+   "o": [
+    "0 . 155",
+    "0 . 0083",
+    "0 . 083",
+    "0 . 0155"
+   ],
+   "a": 4,
+   "s": "Y = M g L 3 4 bd 3 &#948; &#8710; Y Y = &#8710; M M + 3 &#8710; l 1 + &#8710; b b + 3 &#8710; d d + &#8710; &#948; &#948; &#8658; &#8710; Y Y = 0 . 0005 + 3 &#215; 0 . 001 + 0 . 0025 + 3 &#215; 0 . 0025 + 0 . 002 = 0 . 0155",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-student-determined-young-s-modulus-of-elasticity-648b5a69417cc3fb48d66e14"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67529",
+   "no": 89,
+   "q": "The resultant of these forces O P &#8594; , O Q &#8594; , O R &#8594; , O S &#8594; and O T &#8594; is approximately ______ N . [Take 3 = 1 . 7 , 2 = 1 . 4 Given i ^ and j ^ unit vectors along x , &#160; y axis]",
+   "o": [
+    "- 1 . 5 i ^ - 15 . 5 j ^",
+    "9 . 25 i ^ + 5 j ^",
+    "3 i ^ + 15 j ^",
+    "2 . 5 i ^ - 14 . 5 j ^"
+   ],
+   "a": 2,
+   "s": "Resultant ( R &#8594; ) = i ^ 10 cos 30 &#176; + 20 cos 60 &#176; - 15 cos 30 &#176; - 15 cos 45 &#176; + 20 cos 45 &#176; + j ^ 10 sin 30 &#176; + 20 sin 60 &#176; + 15 sin 30 &#176; - 15 sin 45 &#176; - 20 cos 45 &#176; = 9 . 25 i ^ + 5 j ^",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-resultant-of-these-forces-o-p-648b5a6b417cc3fb48d67529"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676db",
+   "no": 90,
+   "q": "Statement I: If three forces F &#8594; 1 , &#160; F &#8594; 2 and F &#8594; 3 are represented by three sides of a triangle and F 1 &#8594; + F 2 &#8594; = - F &#8594; 3 , then these three forces are concurrent forces and satisfy the condition for equilibrium. Statement II: A triangle made up of three forces F 1 &#8594; , &#160; F 2 &#8594; and F 3 &#8594; as its sides were taken in the same order, satisfies the condition for translatory equilibrium. In the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Both Statement I and Statement II are true.",
+    "Statement I is true but Statement II is false.",
+    "Both Statement I and Statement II are false.",
+    "Statement I is false but Statement II is true."
+   ],
+   "a": 1,
+   "s": "Use triangle law of vector addition, here, F &#8594; 1 + F &#8594; 2 + F &#8594; 3 = 0 , since net force is zero it means the body is in equilibrium so both the statements are correct.",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/statement-i-if-three-forces-f-1-648b5a6c417cc3fb48d676db"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6789b",
+   "no": 91,
+   "q": "If Z = A 2 B 3 C 4 , then the relative error in Z will be",
+   "o": [
+    "2 &#916; A A + 3 &#916; B B + 4 &#916; C C",
+    "&#916; A A + &#916; B B + &#916; C C",
+    "2 &#916; A A + 3 &#916; B B - 4 &#916; C C",
+    "&#916; A A + &#916; B B - &#916; C C"
+   ],
+   "a": 1,
+   "s": "Given: Z = A 2 B 3 C 4 When quantities are multiplied or divided, the relative error in the result is the sum of the relative errors in the multipliers. So, &#8710; Z Z = &#8710; A A + &#8710; A A + &#8710; B B + &#8710; B B + &#8710; B B + &#8710; C C + &#8710; C C + &#8710; C C + &#8710; C C Thus, relative error is &#8710; Z Z = 2 &#215; &#8710; A A + 3 &#215; &#8710; B B + 4 &#215; &#8710; C C",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-z-a-2-b-3-c-648b5a6c417cc3fb48d6789b"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6789c",
+   "no": 92,
+   "q": "A &#8594; is a vector quantity such that A &#8594; = non-zero constant. Which of the following expression is true for A &#8594; ?",
+   "o": [
+    "A &#8594; &#183; A &#8594; = 0",
+    "A &#8594; &#215; A &#8594; &#60; 0",
+    "A &#8594; &#215; A &#8594; = 0",
+    "A &#8594; &#215; A &#8594; &#62; 0"
+   ],
+   "a": 3,
+   "s": "Since both the vectors are same, they will be parallel to each other. We know that vector product of two parallel vectors is zero. Hence, A &#8594; &#215; A &#8594; = 0 is the correct answer.",
+   "c": "Mathematics in Physics",
+   "topic": "Multiplication of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-is-a-vector-quantity-such-that-a-648b5a6c417cc3fb48d6789c"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6789d",
+   "no": 93,
+   "q": "Which of the following relations is true for two unit vector A ^ and B ^ making an angle &#952; to each other?",
+   "o": [
+    "A ^ + B ^ = A ^ - B ^ tan &#952; 2",
+    "A ^ - B ^ = A ^ + B ^ tan &#952; 2",
+    "A ^ + B ^ = A ^ - B ^ cos &#952; 2",
+    "A ^ - B ^ = A ^ + B ^ cos &#952; 2"
+   ],
+   "a": 2,
+   "s": "We know, 1 - &#160; cos &#160; &#952; = 2 sin 2 &#952; 2 1 + &#160; cos &#160; &#952; = 2 cos 2 &#952; 2 Now, a &#8594; + b &#8594; &#183; a &#8594; + b &#8594; = a &#8594; 2 + 2 a &#8594; &#183; b &#8594; + b &#8594; 2 &#8658; a &#8594; + b &#8594; &#183; a &#8594; + b &#8594; = 1 2 + 2 &#215; 1 &#215; 1 &#215; cos &#952; + 1 2 &#160; &#8658; a &#8594; + b &#8594; &#183; a &#8594; + b &#8594; = 2 1 + cos &#952; &#8658; a &#8594; + b &#8594; 2 = 4 cos 2 &#952; 2 &#8658; a &#8594; + b &#8594; = 2 cos &#952; 2 &#160; &#160; . . . ( 1 ) Similarly, a &#8594; - b &#8594; &#183; a &#8594; - b &#8594; = a &#8594; 2 - 2 a &#8594; &#183; b &#8594; + b &#8594; 2 &#8658; a &#8594; - b &#8594; &#183; a &#8594; - b &#8594; = 1 2 - 2 &#215; 1 &#215; 1 &#215; cos &#952; + 1 2 &#8658; a &#8594; - b &#8594; &#183; a &#8594; - b &#8594; = 2 1 - cos &#952; &#8658; a &#8594; - b &#8594; 2 = 4 sin 2 &#952; 2 &#8658; a &#8594; - b &#8594; = 2 sin &#160; &#952; 2 &#160; &#160; . . . ( 2 ) Therefore, A ^ - B ^ = A ^ + B ^ tan &#952; 2",
+   "c": "Mathematics in Physics",
+   "topic": "Addition and Subtraction of Vectors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-relations-is-true-for-648b5a6c417cc3fb48d6789d"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67bc6",
+   "no": 94,
+   "q": "The distance of the Sun from earth is 1 . 5 &#215; 10 11 &#160; m and its angular diameter is 2000 '' when observed from the earth. The diameter of the Sun will be",
+   "o": [
+    "2 . 45 &#215; 10 10 &#160; m",
+    "1 . 45 &#215; 10 10 &#160; m",
+    "1 . 45 &#215; 10 9 &#160; m",
+    "0 . 14 &#215; 10 9 &#160; m"
+   ],
+   "a": 3,
+   "s": "Diameter of Sun is D = r &#952; = 1.5 &#215; 10 11 &#215; ( 2000 ) &#215; 1 3600 &#215; &#960; 180 = 1.45 &#215; 10 9 &#160; m",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-distance-of-the-sun-from-earth-is-648b5a6d417cc3fb48d67bc6"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b6d",
+   "no": 95,
+   "q": "A silver wire has a mass 0 . 6 &#177; 0 . 006 g , radius 0 . 5 &#177; 0 . 005 mm and length 4 &#177; 0 . 04 cm . The maximum percentage error in the measurement of its density will be",
+   "o": [
+    "7 %",
+    "3 %",
+    "4 %",
+    "6 %"
+   ],
+   "a": 3,
+   "s": "Volume of the wire is V = &#960; r 2 l . Density of the wire is &#961; = m &#960; r 2 l Relative error in measurement of density &#8658; &#916; &#961; &#961; = &#916; m m + 2 &#215; &#916; r r + &#916; l l = 0 . 006 0 . 6 + 2 &#215; 0 . 005 0 . 5 + 0 . 04 4 = 0 . 01 + 0 . 02 + 0 . 01 = 0 . 04 &#8756; Percentage error in &#961; = 0 . 04 &#215; 100 = 4 %",
+   "c": "Mathematics in Physics",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-silver-wire-has-a-mass-0-648b5a6d417cc3fb48d67b6d"
+  }
+ ]
+}

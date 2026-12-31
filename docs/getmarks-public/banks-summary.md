@@ -1,7 +1,7 @@
-# MARKS public-page banks — 2026-12-31T17:27:03.327Z
+# MARKS public-page banks — 2026-12-31T17:28:33.067Z
 
-- source records: 20581 · chapters written: 137 · questions written: 13027 (NEET cap 8000, JEE cap 6000, min 5/chapter) · pruned stale banks: 24
-- NEET: 103 banks / 7027 questions · JEE Main: 34 banks / 6000 questions
+- source records: 20581 · chapters written: 168 · questions written: 15835 (NEET cap 8000, JEE cap 14000, min 5/chapter) · pruned stale banks: 0
+- NEET: 103 banks / 7027 questions · JEE Main: 65 banks / 8808 questions
 
 | file | family | subject | chapter | questions | available |
 |---|---|---|---|---|---|
@@ -141,4 +141,35 @@
 | `data/chemistry-s-block-elements-getmarks-jee.json` | jee | chemistry | s Block Elements | 126 | 126 |
 | `data/physics-capacitance-getmarks-jee.json` | jee | physics | Capacitance | 125 | 125 |
 | `data/physics-motion-in-one-dimension-getmarks-jee.json` | jee | physics | Motion In One Dimension | 123 | 123 |
-| `data/chemistry-solutions-getmarks-jee.json` | jee | chemistry | Solutions | 77 | 123 |
+| `data/chemistry-solutions-getmarks-jee.json` | jee | chemistry | Solutions | 123 | 123 |
+| `data/chemistry-chemical-kinetics-getmarks-jee.json` | jee | chemistry | Chemical Kinetics | 121 | 121 |
+| `data/chemistry-some-basic-concepts-of-chemistry-getmarks-jee.json` | jee | chemistry | Some Basic Concepts of Chemistry | 119 | 119 |
+| `data/physics-atomic-physics-getmarks-jee.json` | jee | physics | Atomic Physics | 118 | 118 |
+| `data/chemistry-general-principles-and-processes-of-isolation-of-metals-getmarks-jee.json` | jee | chemistry | General Principles and Processes of Isolation of Metals | 115 | 115 |
+| `data/chemistry-haloalkanes-and-haloarenes-getmarks-jee.json` | jee | chemistry | Haloalkanes and Haloarenes | 112 | 112 |
+| `data/chemistry-environmental-chemistry-getmarks-jee.json` | jee | chemistry | Environmental Chemistry | 111 | 111 |
+| `data/chemistry-hydrocarbons-getmarks-jee.json` | jee | chemistry | Hydrocarbons | 110 | 111 |
+| `data/chemistry-amines-getmarks-jee.json` | jee | chemistry | Amines | 108 | 110 |
+| `data/chemistry-ionic-equilibrium-getmarks-jee.json` | jee | chemistry | Ionic Equilibrium | 106 | 106 |
+| `data/physics-thermal-properties-of-matter-getmarks-jee.json` | jee | physics | Thermal Properties of Matter | 103 | 103 |
+| `data/chemistry-surface-chemistry-getmarks-jee.json` | jee | chemistry | Surface Chemistry | 102 | 102 |
+| `data/physics-center-of-mass-momentum-and-collision-getmarks-jee.json` | jee | physics | Center of Mass Momentum and Collision | 101 | 101 |
+| `data/physics-motion-in-two-dimensions-getmarks-jee.json` | jee | physics | Motion In Two Dimensions | 101 | 101 |
+| `data/chemistry-alcohols-phenols-and-ethers-getmarks-jee.json` | jee | chemistry | Alcohols Phenols and Ethers | 99 | 99 |
+| `data/physics-electromagnetic-induction-getmarks-jee.json` | jee | physics | Electromagnetic Induction | 98 | 98 |
+| `data/physics-mathematics-in-physics-getmarks-jee.json` | jee | physics | Mathematics in Physics | 95 | 95 |
+| `data/chemistry-p-block-elements-group-13-14-getmarks-jee.json` | jee | chemistry | p Block Elements (Group 13 & 14) | 91 | 91 |
+| `data/chemistry-hydrogen-getmarks-jee.json` | jee | chemistry | Hydrogen | 90 | 90 |
+| `data/physics-communication-system-getmarks-jee.json` | jee | physics | Communication System | 88 | 88 |
+| `data/chemistry-chemistry-in-everyday-life-getmarks-jee.json` | jee | chemistry | Chemistry in Everyday Life | 84 | 85 |
+| `data/chemistry-chemical-equilibrium-getmarks-jee.json` | jee | chemistry | Chemical Equilibrium | 83 | 83 |
+| `data/chemistry-polymers-getmarks-jee.json` | jee | chemistry | Polymers | 76 | 76 |
+| `data/physics-mechanical-properties-of-solids-getmarks-jee.json` | jee | physics | Mechanical Properties of Solids | 75 | 75 |
+| `data/chemistry-aldehydes-and-ketones-getmarks-jee.json` | jee | chemistry | Aldehydes and Ketones | 72 | 74 |
+| `data/physics-magnetic-properties-of-matter-getmarks-jee.json` | jee | physics | Magnetic Properties of Matter | 71 | 71 |
+| `data/chemistry-redox-reactions-getmarks-jee.json` | jee | chemistry | Redox Reactions | 65 | 65 |
+| `data/chemistry-solid-state-getmarks-jee.json` | jee | chemistry | Solid State | 59 | 59 |
+| `data/physics-experimental-physics-getmarks-jee.json` | jee | physics | Experimental Physics | 57 | 57 |
+| `data/chemistry-states-of-matter-getmarks-jee.json` | jee | chemistry | States of Matter | 55 | 55 |
+| `data/chemistry-carboxylic-acid-derivatives-getmarks-jee.json` | jee | chemistry | Carboxylic Acid Derivatives | 43 | 43 |
+| `data/chemistry-practical-chemistry-getmarks-jee.json` | jee | chemistry | Practical Chemistry | 34 | 34 |

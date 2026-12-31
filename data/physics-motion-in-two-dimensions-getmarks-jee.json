@@ -1,0 +1,2031 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Motion In Two Dimensions",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8073981239f6567c4f33a",
+   "no": 1,
+   "q": "Two identical bodies, projected with the same speed at two different angles cover the same horizontal range $R$ . If the time of flight of these bodies are $5$ s and $10$ s, respectively, then the value of $R$ is ________ m. (Take $g=10$ m/s $^2$ )",
+   "o": [
+    "$250$",
+    "$25$",
+    "$500$",
+    "$125$"
+   ],
+   "a": 1,
+   "s": "For two projectiles to have the same horizontal range $R$ with the same initial speed $u$ , their angles of projection must be complementary, i.e., $\\theta$ and $90^\\circ - \\theta$ . The times of flight for these two angles are given by: $t_1 = \\dfrac{2u \\sin \\theta}{g}$ $t_2 = \\dfrac{2u \\cos \\theta}{g}$ Multiplying $t_1$ and $t_2$ , we get: $t_1 t_2 = \\left(\\dfrac{2u \\sin \\theta}{g}\\right) \\left(\\dfrac{2u \\cos \\theta}{g}\\right) = \\dfrac{2}{g} \\left(\\dfrac{u^2 (2 \\sin \\theta \\cos \\theta)}{g}\\right)$ Since the horizontal range is $R = \\dfrac{u^2 \\sin 2\\theta}{g}$ , we can write: $t_1 t_2 = \\dfrac{2R}{g}$ Given $t_1 = 5$ s, $t_2 = 10$ s, and $g = 10$ m/s $^2$ , substituting these values: $5 \\times 10 = \\dfrac{2R}{10}$ $50 = \\dfrac{2R}{10}$ $2R = 500 \\Rightarrow R = 250$ m Answer: $250$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-bodies-projected-with-the-same-speed-69d8073981239f6567c4f33a"
+  },
+  {
+   "id": "gm-69d8075381239f6567c4f466",
+   "no": 2,
+   "q": "Two projectiles are projected with the same initial velocities at the $15^\\circ$ and $30^\\circ$ with respect to the horizontal. The ratio of their ranges is $1:x$ . The value of $x$ is:",
+   "o": [
+    "$\\sqrt{2}$",
+    "$\\sqrt{3}$",
+    "$2\\sqrt{3}$",
+    "$\\dfrac{1}{\\sqrt{2}}$"
+   ],
+   "a": 2,
+   "s": "The horizontal range of a projectile is given by the formula $R = \\dfrac{u^2 \\sin(2\\theta)}{g}$ . For the first projectile, the angle of projection is $\\theta_1 = 15^\\circ$ . $R_1 = \\dfrac{u^2 \\sin(2 \\times 15^\\circ)}{g} = \\dfrac{u^2 \\sin(30^\\circ)}{g} = \\dfrac{u^2}{2g}$ For the second projectile, the angle of projection is $\\theta_2 = 30^\\circ$ . $R_2 = \\dfrac{u^2 \\sin(2 \\times 30^\\circ)}{g} = \\dfrac{u^2 \\sin(60^\\circ)}{g} = \\dfrac{\\sqrt{3}u^2}{2g}$ The ratio of their ranges is: $\\dfrac{R_1}{R_2} = \\dfrac{\\dfrac{u^2}{2g}}{\\dfrac{\\sqrt{3}u^2}{2g}} = \\dfrac{1}{\\sqrt{3}}$ Given that the ratio is $1:x$ , we get $x = \\sqrt{3}$ . Answer: $\\sqrt{3}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-are-projected-with-the-same-initial-69d8075381239f6567c4f466"
+  },
+  {
+   "id": "gm-69d8073881239f6567c4f337",
+   "no": 3,
+   "q": "A car moving with a speed of $54$ km/h takes a turn of radius $20$ m. A simple pendulum is suspended from the ceiling of the car. Determine the angle made by the string of the pendulum with the vertical during the turning. (Take $g=10$ m/s $^2$ )",
+   "o": [
+    "$\\tan^{-1}(0.5)$",
+    "$\\tan^{-1}(0.75)$",
+    "$\\tan^{-1}(1.125)$",
+    "$\\tan^{-1}(0.25)$"
+   ],
+   "a": 3,
+   "s": "Speed of the car, $v = 54 \\times \\dfrac{5}{18} = 15$ m/s. In the frame of the car, the pendulum bob experiences a pseudo force (centrifugal force) horizontally outwards and the gravitational force downwards. Let $T$ be the tension in the string and $\\theta$ be the angle it makes with the vertical. For equilibrium in the car's frame, the horizontal and vertical forces balance: $T \\sin \\theta = \\dfrac{mv^2}{r}$ $T \\cos \\theta = mg$ Dividing the two equations, we get: $\\tan \\theta = \\dfrac{v^2}{rg}$ Substituting the given values $v = 15$ m/s, $r = 20$ m, and $g = 10$ m/s $^2$ : $\\tan \\theta = \\dfrac{(15)^2}{20 \\times 10} = \\dfrac{225}{200} = 1.125$ $\\theta = \\tan^{-1}(1.125)$ Answer: $\\tan^{-1}(1.125)$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-car-moving-with-a-speed-of-km-h-69d8073881239f6567c4f337"
+  },
+  {
+   "id": "gm-69d8074581239f6567c4f3ce",
+   "no": 4,
+   "q": "If $x$ and $y$ coordinates of a projectile as a function of time $(t)$ are given as $24t$ and $43.6t-4.9t^2$ , respectively, then the angle (in degrees) made by the projectile with horizontal when $t=2$ s is ______.",
+   "o": [
+    "$60$",
+    "$45$",
+    "$30$",
+    "$75$"
+   ],
+   "a": 2,
+   "s": "The velocity components of the projectile are given by the derivatives of the position coordinates with respect to time. $v_x = \\dfrac{dx}{dt} = \\dfrac{d}{dt}(24t) = 24$ $v_y = \\dfrac{dy}{dt} = \\dfrac{d}{dt}(43.6t - 4.9t^2) = 43.6 - 9.8t$ At $t = 2$ s, the velocity components are: $v_x = 24$ $v_y = 43.6 - 9.8(2) = 43.6 - 19.6 = 24$ The angle $\\theta$ made by the velocity vector with the horizontal is given by: $\\tan \\theta = \\dfrac{v_y}{v_x} = \\dfrac{24}{24} = 1$ $\\theta = 45^{\\circ}$ Answer: $45$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/if-and-coordinates-of-a-projectile-as-a-69d8074581239f6567c4f3ce"
+  },
+  {
+   "id": "gm-6983c1a08bfdbb243563971c",
+   "no": 5,
+   "q": "A boy throws a ball into air at $45^{\\circ}$ from the horizontal to land it on a roof of a building of height $H$ . If the ball attains maximum height in 2 s and lands on the building in 3 s after launch, then value of $H$ is $\\_\\_\\_\\_$ m. $\\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^{2}\\right)$",
+   "o": [
+    "15",
+    "20",
+    "25",
+    "10"
+   ],
+   "a": 1,
+   "s": "For projectile motion at 45°, vertical component of initial velocity: $v_{0y} = v_0 \\sin 45° = \\frac{v_0}{\\sqrt{2}}$ Maximum height occurs at $t = 2$ s when $v_y = 0$ : $0 = v_{0y} - gt$ $\\Rightarrow v_{0y} = 10 \\times 2 = 20$ m/s Thus $\\frac{v_0}{\\sqrt{2}} = 20$ , so $v_0 = 20\\sqrt{2}$ m/s Height at landing time $t = 3$ s: $H = v_{0y}t - \\frac{1}{2}gt^2 = 20 \\times 3 - \\frac{1}{2} \\times 10 \\times 9$ $= 60 - 45 = 15$ m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-throws-a-ball-into-air-at-6983c1a08bfdbb243563971c"
+  },
+  {
+   "id": "gm-6983c1888bfdbb24356395eb",
+   "no": 6,
+   "q": "A projectile is thrown upward at an angle $60^{\\circ}$ with the horizontal. The speed of the projectile is $20 \\mathrm{~m} / \\mathrm{s}$ when its direction of motion is $45^{\\circ}$ with the horizontal. The initial speed of the projectile is $\\_\\_\\_\\_$ $\\mathrm{m} / \\mathrm{s}$ .",
+   "o": [
+    "$20 \\sqrt{2}$",
+    "40",
+    "$40 \\sqrt{2}$",
+    "$20 \\sqrt{3}$"
+   ],
+   "a": 1,
+   "s": "Horizontal velocity is constant: $v_x = u\\cos 60° = \\frac{u}{2}$ . When direction is $45°$ with horizontal and speed is 20 m/s: $v_x = 20\\cos 45° = \\frac{20}{\\sqrt{2}}$ . $\\frac{u}{2} = \\frac{20}{\\sqrt{2}} \\Rightarrow u = \\frac{40}{\\sqrt{2}} = 20\\sqrt{2}$ m/s.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-is-thrown-upward-at-an-angle-6983c1888bfdbb24356395eb"
+  },
+  {
+   "id": "gm-6983c1948bfdbb2435639683",
+   "no": 7,
+   "q": "An object is projected with kinetic energy $K$ from a point $A$ at an angle $60^{\\circ}$ with the horizontal. The ratio of the difference in kinetic energies at points $B$ and $C$ to that at point $A$ (see figure), in the absence of air friction is :",
+   "o": [
+    "$1: 4$",
+    "$2: 3$",
+    "$3: 4$",
+    "$1: 2$"
+   ],
+   "a": 3,
+   "s": "At A: $KE_A = K$ , $v_A = v$ , angle $= 60°$ . At B (highest point): $v_B = v\\cos 60° = v/2$ , so $KE_B = K/4$ . At C (same level as A): by energy conservation, $KE_C = K$ . $|KE_B - KE_C| = |K/4 - K| = 3K/4$ . Ratio $= \\frac{3K/4}{K} = \\frac{3}{4}$ , i.e., $3:4$ .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-object-is-projected-with-kinetic-energy-from-6983c1948bfdbb2435639683"
+  },
+  {
+   "id": "gm-6983c1828bfdbb243563959c",
+   "no": 8,
+   "q": "A river of width 200 m is flowing from west to east with a speed of $18 \\mathrm{~km} / \\mathrm{h}$ . A boat, moving with speed of $36 \\mathrm{~km} / \\mathrm{h}$ in still water, is made to travel one-round trip (bank to bank of the river). Minimum time taken by the boat for this journey and also the displacement along the river bank are $\\_\\_\\_\\_$ and $\\_\\_\\_\\_$ respectively.",
+   "o": [
+    "20 s and 100 m",
+    "40 s and 0 m",
+    "40 s and 200 m",
+    "40 s and 100 m"
+   ],
+   "a": 3,
+   "s": "Width of the river $d = 200$ m. Speed of river $v_r = 18$ km/h $= 18 \\times \\frac{5}{18} = 5$ m/s. Speed of boat in still water $v_b = 36$ km/h $= 36 \\times \\frac{5}{18} = 10$ m/s. For minimum time to cross the river, the boat must head perpendicular to the river flow (at $90^\\circ$ to the bank). Time taken to cross once $t = \\frac{d}{v_b} = \\frac{200}{10} = 20$ s. For a round trip (bank to bank and back), the total minimum time is $T = 2t = 2 \\times 20 = 40$ s. During the first crossing, the drift (displacement along the bank) is $x_1 = v_r \\times t = 5 \\times 20 = 100$ m. During the return trip, to minimize time, the boat again heads perpendicular to the flow relative to the water. The river continues to flow in the same direction, so the drift is again in the same direction as the first trip. Return drift $x_2 = v_r \\times t = 5 \\times 20 = 100$ m. Total displacement along the river bank $= x_1 + x_2 = 100 + 100 = 200$ m. Thus, minimum time is $40$ s and displacement is $200$ m.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-river-of-width-200-m-is-flowing-6983c1828bfdbb243563959c"
+  },
+  {
+   "id": "gm-68542c5c7c09d044e4c1a193",
+   "no": 9,
+   "q": "Two balls with same mass and initial velocity, are projected at different angles in such a way that maximum height reached by first ball is 8 times higher than that of the second ball. $T_1$ and $T_2$ are the total flying times of first and second ball, respectively, then the ratio of $T_1$ and $T_2$ is :",
+   "o": [
+    "$2 \\sqrt{2}: 1$",
+    "$2: 1$",
+    "$\\sqrt{2}: 1$",
+    "$4: 1$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\text { Given, }\\left(\\mathrm{H}_{\\max }\\right)_1=8 \\times\\left(\\mathrm{H}_{\\max }\\right)_2 \\\\ & \\frac{\\mathrm{u}^2 \\sin ^2 \\theta_1}{2 \\mathrm{~g}}=8 \\times \\frac{\\mathrm{u}^2 \\sin ^2 \\theta_2}{2 \\mathrm{~g}} \\\\ & \\Rightarrow \\sin \\theta_1=2 \\sqrt{2} \\sin \\theta_2 \\\\ & \\frac{\\mathrm{~T}_1}{\\mathrm{~T}_2}=\\frac{2 \\mathrm{u} \\sin \\theta_1 / \\mathrm{g}}{2 \\mathrm{u} \\sin \\theta_2 / \\mathrm{g}}=\\frac{\\sin \\theta_1}{\\sin \\theta_2}=2 \\sqrt{2}\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-balls-with-same-mass-and-initial-velocity-68542c5c7c09d044e4c1a193"
+  },
+  {
+   "id": "gm-68542c5c7c09d044e4c1a192",
+   "no": 10,
+   "q": "Two projectiles are fired from ground with same initial speeds from same point at angles $\\left(45^{\\circ}+\\alpha\\right)$ and $\\left(45^{\\circ}-\\alpha\\right)$ with horizontal direction. The ratio of their times of flights is",
+   "o": [
+    "1",
+    "$\\frac{1-\\tan \\alpha}{1+\\tan \\alpha}$",
+    "$\\frac{1+\\sin 2 \\alpha}{1-\\sin 2 \\alpha}$",
+    "$\\frac{1+\\tan \\alpha}{1-\\tan \\alpha}$"
+   ],
+   "a": 4,
+   "s": "$\\theta_1=45+\\alpha ; \\theta_2=45-\\alpha$ Time of flight, $\\mathrm{T}=\\frac{2 \\mathrm{v} \\sin \\theta}{\\mathrm{g}}$ $\\frac{\\mathrm{T}_1}{\\mathrm{~T}_2}=\\frac{\\sin (45+\\alpha)}{\\sin (45-\\alpha)}$ $\\frac{\\mathrm{T}_1}{\\mathrm{~T}_2}=\\frac{\\frac{1}{\\sqrt{2}} \\cos \\alpha+\\frac{1}{\\sqrt{2}} \\sin \\alpha}{\\frac{1}{\\sqrt{2}} \\cos \\alpha-\\frac{1}{\\sqrt{2}} \\sin \\alpha}$ $\\frac{\\mathrm{T}_1}{\\mathrm{~T}_2}=\\frac{\\cos \\alpha+\\sin \\alpha}{\\cos \\alpha-\\sin \\alpha}=\\frac{1+\\tan \\alpha}{1-\\tan \\alpha}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-are-fired-from-ground-with-same-68542c5c7c09d044e4c1a192"
+  },
+  {
+   "id": "gm-67a2eeb3c8b73881fdaea221",
+   "no": 11,
+   "q": "The position vector of a moving body at any instant of time is given as $\\vec{r}=\\left(5 t^2 \\hat{i}-5 t \\hat{j}\\right) \\mathrm{m}$ . The magnitude and direction of velocity at $t=2 \\mathrm{~s}$ is,",
+   "o": [
+    "$5 \\sqrt{15} \\mathrm{~m} / \\mathrm{s}$ , making an angle of $\\tan ^{-1} 4$ with - ve $Y$ axis",
+    "$5 \\sqrt{15} \\mathrm{~m} / \\mathrm{s}$ , making an angle of $\\tan ^{-1} 4$ with + ve X axis",
+    "$5 \\sqrt{17} \\mathrm{~m} / \\mathrm{s}$ , making an angle of $\\tan ^{-1} 4$ with + ve $X$ axis",
+    "$5 \\sqrt{17} \\mathrm{~m} / \\mathrm{s}$ , making an angle of $\\tan ^{-1} 4$ with - ve $Y$ axis"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\overrightarrow{\\mathrm{r}}=5 t^2 \\hat{\\mathrm{i}}-5 \\mathrm{t}_{\\mathrm{j}} \\\\ & \\overrightarrow{\\mathrm{v}}=10 \\hat{\\mathrm{i}}-5 \\hat{\\mathrm{j}} \\\\ & \\overrightarrow{\\mathrm{v}}=20 \\hat{\\mathrm{i}}-5 \\hat{\\mathrm{j}} \\quad \\text { at } \\mathrm{t}=2 \\mathrm{sec}\\end{aligned}$ $\\begin{aligned} & \\tan \\theta=\\frac{20}{5}=4 \\\\ & \\theta=\\tan ^{-1} 4 \\\\ & \\text { From -veY-axis }\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-position-vector-of-a-moving-body-at-67a2eeb3c8b73881fdaea221"
+  },
+  {
+   "id": "gm-68542c5c7c09d044e4c1a194",
+   "no": 12,
+   "q": "A river is flowing from west to east direction with speed of $9 \\mathrm{~km} \\mathrm{~h}^{-1}$ . If a boat capable of moving at a maximum speed of $27 \\mathrm{~km} \\mathrm{~h}^{-1}$ in still water, crosses the river in half a minute, while moving with maximum speed at an angle of $150^{\\circ}$ to direction of river flow, then the width of the river is :",
+   "o": [
+    "300 m",
+    "112.5 m",
+    "75 m",
+    "$112.5 \\times \\sqrt{3} \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "$\\therefore \\mathrm{V}_{\\perp}=$ river flow $=27 \\times \\cos 60^{\\circ}=\\frac{27}{2} \\mathrm{~km} / \\mathrm{hr}$ . Time taken $=30 \\mathrm{sec}$ . $\\therefore \\mathrm{S}=\\mathrm{Vt}=\\frac{27}{2} \\times \\frac{5}{18} \\times 30 \\mathrm{~m}=112.5 \\mathrm{~m}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-river-is-flowing-from-west-to-east-68542c5c7c09d044e4c1a194"
+  },
+  {
+   "id": "gm-68542c5c7c09d044e4c1a191",
+   "no": 13,
+   "q": "A particle is projected with velocity $u$ so that its horizontal range is three times the maximum height attained by it. The horizontal range of the projectile is given as $\\frac{n u^2}{25 g}$ , where value of $n$ is : (Given ' $g$ ' is the acceleration due to gravity).",
+   "o": [
+    "$6$",
+    "$18$",
+    "$12$",
+    "$24$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\text { Range }=3 \\mathrm{H}_{\\max } \\\\ & \\frac{\\mathrm{u}^2 \\sin 2 \\theta}{\\mathrm{~g}}=\\frac{3 \\mathrm{u}^2 \\sin ^2 \\theta}{2 \\mathrm{~g}}\\end{aligned}$ $2 \\sin \\theta \\cos \\theta=\\frac{3}{2} \\sin ^2 \\theta$ $\\tan \\theta=\\frac{4}{3} \\Rightarrow \\theta=53^{\\circ}$ $\\mathrm{R}=\\frac{\\mathrm{u}^2\\left(2 \\times \\frac{3}{5} \\times \\frac{4}{5}\\right)}{\\mathrm{g}} \\Rightarrow \\frac{24 \\mathrm{u}^2}{25 \\mathrm{~g}}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-projected-with-velocity-so-that-68542c5c7c09d044e4c1a191"
+  },
+  {
+   "id": "gm-67a2eecdc8b73881fdaea306",
+   "no": 14,
+   "q": "Two projectiles are fired with same initial speed from same point on ground at angles of \\(\\left(45^{\\circ}-\\alpha\\right)\\) and \\(\\left(45^{\\circ}+\\alpha\\right)\\) , respectively, with the horizontal direction. The ratio of their maximum heights attained is :",
+   "o": [
+    "\\(\\frac{1-\\tan \\alpha}{1+\\tan \\alpha}\\)",
+    "\\(\\frac{1-\\sin 2 \\alpha}{1+\\sin 2 \\alpha}\\)",
+    "\\(\\frac{1+\\sin 2 \\alpha}{1-\\sin 2 \\alpha}\\)",
+    "\\(\\frac{1+\\sin \\alpha}{1-\\sin \\alpha}\\)"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{H}_{\\mathrm{Max}}=\\frac{(\\mathrm{u} \\sin \\theta)^2}{2 \\mathrm{~g}} \\\\ & \\frac{\\left(\\mathrm{H}_{\\max }\\right)_1}{\\left(\\mathrm{H}_{\\max }\\right)_2}=\\frac{\\mathrm{u}^2 \\sin ^2(45-\\alpha)}{\\mathrm{u}^2 \\sin ^2(45+\\alpha)} \\\\ & =\\frac{\\left(\\frac{1}{\\sqrt{2}} \\cos \\alpha-\\frac{1}{\\sqrt{2}} \\sin \\alpha\\right)^2}{\\left(\\frac{1}{\\sqrt{2}} \\cos \\alpha+\\frac{1}{\\sqrt{2}} \\sin \\alpha\\right)^2} \\\\ & =\\frac{1-\\sin 2 \\alpha}{1+\\sin 2 \\alpha}\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-are-fired-with-same-initial-speed-67a2eecdc8b73881fdaea306"
+  },
+  {
+   "id": "gm-67a2ee90c8b73881fdaea0fe",
+   "no": 15,
+   "q": "A ball of mass 100 g is projected with velocity $20 \\mathrm{~m} / \\mathrm{s}$ at $60^{\\circ}$ with horizontal. The decrease in kinetic energy of the ball during the motion from point of projection to highest point is",
+   "o": [
+    "5 J",
+    "15 J",
+    "20 J",
+    "zero"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{k}_{\\mathrm{i}}=\\frac{1}{2} \\mathrm{mv}^2 \\\\ & \\mathrm{k}_{\\mathrm{f}}=\\frac{1}{2} \\mathrm{~m}\\left(\\mathrm{v} \\cos 60^{\\circ}\\right)^2=\\frac{1}{8} m v^2 \\\\ & \\Delta \\mathrm{k}=\\mathrm{k}_{\\mathrm{i}}-\\mathrm{k}_{\\mathrm{f}}=\\frac{3}{8} \\mathrm{mv}^2=\\frac{3}{8} \\times 0.1 \\times 400=15 \\mathrm{~J}\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-of-mass-100-g-is-projected-67a2ee90c8b73881fdaea0fe"
+  },
+  {
+   "id": "gm-66446745970e6e9ab542d1cc",
+   "no": 16,
+   "q": "The angle of projection for a projectile to have same horizontal range and maximum height is :",
+   "o": [
+    "$\\tan ^{-1}(4)$",
+    "$\\tan ^{-1}\\left(\\frac{1}{4}\\right)$",
+    "$\\tan ^{-1}\\left(\\frac{1}{2}\\right)$",
+    "$\\tan ^{-1}(2)$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\frac{\\mathrm{u}^2 \\sin 2 \\theta}{\\mathrm{g}}=\\frac{\\mathrm{u}^2 \\sin ^2 \\theta}{2 \\mathrm{~g}} \\\\ & 4 \\sin \\theta \\cos \\theta=\\sin ^2 \\theta \\\\ & 4=\\tan \\theta\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-angle-of-projection-for-a-projectile-to-66446745970e6e9ab542d1cc"
+  },
+  {
+   "id": "gm-6644671f970e6e9ab542d06b",
+   "no": 17,
+   "q": "A man carrying a monkey on his shoulder does cycling smoothly on a circular track of radius $9 \\mathrm{~m}$ and completes 120 resolutions in 3 minutes. The magnitude of centripetal acceleration of monkey is $\\left(\\right.$ in $\\mathrm{m} / \\mathrm{s}^2$ ) :",
+   "o": [
+    "$57600 \\pi^2 \\mathrm{~ms}^{-2}$",
+    "Zero",
+    "$4 \\pi^2 \\mathrm{~ms}^{-2}$",
+    "$16 \\pi^2 \\mathrm{~ms}^{-2}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\text { Given : } \\mathrm{R}=9 \\mathrm{~m}, \\\\ & 120 \\text { revolution in } 3 \\mathrm{~min} \\\\ & \\omega=\\frac{120 \\mathrm{Rev} .}{3 \\mathrm{~min} .}=\\frac{120 \\times 2 \\pi \\mathrm{rad}}{3 \\times 60 \\mathrm{sec}}=\\frac{4 \\pi}{3} \\mathrm{rad} / \\mathrm{s} \\\\ & \\mathrm{a}_{\\text {centripetal }}=\\omega^2 \\mathrm{R}=\\left(\\frac{4 \\pi}{3}\\right)^2 \\times 9=16 \\pi^2 \\mathrm{~m} / \\mathrm{s}^2\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-man-carrying-a-monkey-on-his-shoulder-6644671f970e6e9ab542d06b"
+  },
+  {
+   "id": "gm-66446703970e6e9ab542cf63",
+   "no": 18,
+   "q": "The co-ordinates of a particle moving in $x-y$ plane are given by : $x=2+4 \\mathrm{t}, y=3 \\mathrm{t}+8 \\mathrm{t}^2$ . The motion of the particle is :",
+   "o": [
+    "uniformly accelerated having motion along a parabolic path.",
+    "uniform motion along a straight line.",
+    "uniformly accelerated having motion along a straight line.",
+    "non-uniformly accelerated."
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & x=2+4 t \\\\ & \\frac{d x}{d t}=v_x=4 \\\\ & \\frac{d v_x}{d t}=a_x=0 \\\\ & y=3 t+8 t^2 \\\\ & \\frac{d y}{d t}=v_y=3+16 t \\\\ & \\frac{d v_y}{d t}=a_y=16 \\end{aligned}$ the motion will be uniformly accelerated motion. For path $\\begin{aligned} & \\mathrm{x}=2+4 \\mathrm{t} \\\\ & \\frac{(\\mathrm{x}-2)}{4}=\\mathrm{t} \\end{aligned}$ Put this value of $t$ is equation of $y$ $y=3\\left(\\frac{x-2}{4}\\right)+8\\left(\\frac{x-2}{4}\\right)^2$ this is a quadratic equation so path will be parabola.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-co-ordinates-of-a-particle-moving-in-plane-66446703970e6e9ab542cf63"
+  },
+  {
+   "id": "gm-6682bd65ba0e94a3c4025c5e",
+   "no": 19,
+   "q": "A particle moving in a circle of radius R with uniform speed takes time T to complete one revolution. If this particle is projected with the same speed at an angle θ to the horizontal, the maximum height attained by it is equal to 4 R . The angle of projection θ is then given by :",
+   "o": [
+    "sin − 1 2 g T 2 π 2 R 1 2",
+    "sin − 1 π 2 R 2 g T 2 1 2",
+    "cos − 1 2 g T 2 π 2 R 1 2",
+    "cos − 1 π R 2 g T 2 1 2"
+   ],
+   "a": 1,
+   "s": "Time period of circular motion is given by, 2 π R v = T ⇒ v = 2 π R T Now, maximum height H = v 2 sin 2 θ 2 g ⇒ 4 R = 4 π 2 R 2 T 2 sin 2 θ 2 g ⇒ sin θ = 2 g T 2 π 2 R ⇒ θ = sin − 1 2 g T 2 π 2 R 1 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moving-in-a-circle-of-radius-6682bd65ba0e94a3c4025c5e"
+  },
+  {
+   "id": "gm-6682bd64ba0e94a3c4025c5c",
+   "no": 20,
+   "q": "Projectiles A and B are thrown at angles of 45 ° and 60 ° with vertical respectively from top of a 400 m high tower. If their times of flight are same, the ratio of their speeds of projection v A : v B is:",
+   "o": [
+    "1 : 3",
+    "2 : 1",
+    "1 : 2",
+    "1 : 2"
+   ],
+   "a": 4,
+   "s": "For same time of flight, vertical component of velocity of projection must be same. Therefore, v A sin 45 ° = v B sin 30 ° ⇒ v A v B = 1 2 1 2 ⇒ v A v B = 1 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/projectiles-a-and-b-are-thrown-at-angles-6682bd64ba0e94a3c4025c5c"
+  },
+  {
+   "id": "gm-6682bd64ba0e94a3c4025c5a",
+   "no": 21,
+   "q": "If the radius of curvature of the path of two particles of same mass are in the ratio 3 : 4 , then in order to have constant centripetal force, their velocities will be in the ratio of:",
+   "o": [
+    "3 : 2",
+    "1 : 3",
+    "3 : 1",
+    "2 : 3"
+   ],
+   "a": 1,
+   "s": "Given m 1 = m 2 and r 1 r 2 = 3 4 As centripetal force is given by F = m v 2 r , in order to have the same centripetal force, we can write F 1 = F 2 ⇒ m 1 v 1 2 r 1 = m 2 v 2 2 r 2 ⇒ v 1 v 2 = r 1 r 2 = 3 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-the-radius-of-curvature-of-the-path-6682bd64ba0e94a3c4025c5a"
+  },
+  {
+   "id": "gm-6682bd64ba0e94a3c4025c5b",
+   "no": 22,
+   "q": "A particle of mass m projected with a velocity u making an angle of 30 ° with the horizontal. The magnitude of angular momentum of the projectile about the point of projection when the particle is at its maximum height h is :",
+   "o": [
+    "3 16 m u 3 g",
+    "3 2 m u 2 g",
+    "m u 3 2 g",
+    "zero"
+   ],
+   "a": 1,
+   "s": "Angular momentum at maximum height will be, L = m u cos θ h , where h = maximum height Therefore, L = m u cos θ × u 2 sin 2 θ 2 g = m u 3 2 g × 3 2 × 1 2 2 = 3 m u 3 16 g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-m-projected-with-a-6682bd64ba0e94a3c4025c5b"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68651",
+   "no": 23,
+   "q": "A disc is rolling without slipping on a surface. The radius of the disc is R . At t = 0 , the top most point on the disc is A as shown in figure. When the disc completes half of its rotation, the displacement of point A from its initial position is",
+   "o": [
+    "2 R",
+    "R &#960; 2 + 4",
+    "R &#960; 2 + 1",
+    "2 R 1 + 4 &#960; 2"
+   ],
+   "a": 2,
+   "s": "The displacement is the hypotenuse of the diameter and the distance travelled for half the rotation &#960; R . By using Pythagoras theorem, Displacement of A = ( 2 R ) 2 + ( &#960; R ) 2 = R &#960; 2 + 4",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-disc-is-rolling-without-slipping-on-a-648b5a71417cc3fb48d68651"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686b1",
+   "no": 24,
+   "q": "A vehicle of mass 200 &#160; kg is moving along a levelled curved road of radius 70 &#160; m with angular velocity of 0 . 2 &#160; rad &#160; s - 1 . The centripetal force acting on the vehicle is:",
+   "o": [
+    "560 &#160; N",
+    "2800 &#160; N",
+    "2240 &#160; N",
+    "14 &#160; N"
+   ],
+   "a": 1,
+   "s": "The centripetal force is given by F = M v 2 R = M R &#969; 2 The given data is M = 200 &#160; kg R = 70 &#160; m &#969; = 0 . 2 &#160; rad &#160; s - 1 The magnitude of the force is F = 200 &#215; 70 &#215; 0 . 2 2 &#160; N &#8658; F = 560 &#160; N",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-vehicle-of-mass-200-kg-is-moving-648b5a71417cc3fb48d686b1"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685a5",
+   "no": 25,
+   "q": "A projectile is projected at 30 &#176; from horizontal with initial velocity 40 &#160; m &#160; s - 1 . The velocity of the projectile at t = 2 &#160; s from the start will be:",
+   "o": [
+    "40 3 &#160; m &#160; s - 1",
+    "Zero",
+    "20 &#160; m &#160; s - 1",
+    "20 3 &#160; m &#160; s - 1"
+   ],
+   "a": 4,
+   "s": "It is given that v = 40 &#160; m &#160; s - 1 . The components of the velocity will be v y = v sin 30 &#176; = 40 &#160; m &#160; s - 1 2 = 20 &#160; m &#160; s - 1 v x = v cos 30 &#176; = 40 3 2 &#160; m &#160; s - 1 = 20 3 &#160; &#160; m &#160; s - 1 The time taken to reach maximum height is T = u sin 30 &#176; g = 20 &#160; m &#160; s - 1 10 &#160; m &#160; s - 2 = 2 &#160; s Hence, at T = 2 &#160; s , &#160; as &#160; v y = 0 &#160; m &#160; s - 1 &#160; therefore &#160; v n e t = v x = 20 3 &#160; m &#160; s - 1 .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-is-projected-at-30-from-horizontal-648b5a71417cc3fb48d685a5"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6849b",
+   "no": 26,
+   "q": "The range of the projectile projected at an angle of 15 &#8728; with horizontal is 50 &#160; m . If the projectile is projected with same velocity at an angle of 45 &#8728; with horizontal, then its range will be",
+   "o": [
+    "100 &#160; m",
+    "100 2 &#160; m",
+    "50 2 &#160; m",
+    "50 &#160; m"
+   ],
+   "a": 1,
+   "s": "The data given is &#952; 1 = 15 &#176; &#952; 2 = 45 &#176; R 1 = 50 &#160; m The formula for range of a projectile is given by R = u 2 &#160; sin 2 &#952; g &#160; &#160; &#160; . . . ( i ) Substituting the values in equation (i) R 1 = u 2 sin 2 &#952; 1 g &#8658; 50 = u 2 sin 30 &#176; g &#8658; u 2 g = 100 Let the new range be R 2 . The magnitude of the range is R 2 = u 2 sin 2 &#952; 2 g &#8658; R 2 = u 2 g sin 90 &#176; &#8658; R 2 = 100 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-range-of-the-projectile-projected-at-an-648b5a70417cc3fb48d6849b"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684ea",
+   "no": 27,
+   "q": "Two projectiles are projected at 30 &#176; and 60 &#176; with the horizontal with the same speed. The ratio of the maximum height attained by the two projectiles respectively is:",
+   "o": [
+    "3 &#160; : &#160; 1",
+    "1 &#160; : &#160; 3",
+    "2 &#160; : &#160; 3",
+    "1 &#160; : &#160; 3"
+   ],
+   "a": 4,
+   "s": "The maximum height is given by, H = u 2 sin 2 &#952; 2 g . The given data is &#952; 1 = 30 &#176; &#952; 2 = 60 &#176; u 1 = u 2 Therefore, H 1 max H 2 max = u 1 2 sin 2 &#952; 1 u 2 2 sin 2 &#952; 2 = sin 30 &#176; sin 60 &#176; 2 = 1 2 3 2 2 = 1 3",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-are-projected-at-30-and-60-648b5a70417cc3fb48d684ea"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68437",
+   "no": 28,
+   "q": "The trajectory of projectile, projected from the ground is given by y = x - x 2 20 . Where x and y are measured in meter. The maximum height attained by the projectile will be.",
+   "o": [
+    "200 &#160; m",
+    "10 &#160; m",
+    "5 &#160; m",
+    "10 2 &#160; m"
+   ],
+   "a": 3,
+   "s": "The trajectory of a projectile is parabolic in nature. At maximum height, it can be written that d y d x = 0 &#160; &#160; &#160; . . . 1 Substitute the expression for trajectory into equation (1) and solve to calculate the horizontal distance, for which the projectile attains the maximum height. d d x x - x 2 20 = 0 &#8658; 1 - x 10 = 0 &#8658; x = 10 &#160; m Substitute the value of x in the given expression for the trajectory to obtain the maximum height. y = 10 - 10 2 20 &#160; m = &#160; 5 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-trajectory-of-projectile-projected-from-the-ground-648b5a70417cc3fb48d68437"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d683db",
+   "no": 29,
+   "q": "Two projectiles A and B are thrown with initial velocities of 40 &#160; m &#160; s - 1 and 60 &#160; m &#160; s - 1 at angles 30 &#176; and 60 &#176; with the horizontal respectively. The ratio of their ranges respectively is ( g &#160; = &#160; 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "4 &#160; : &#160; 9",
+    "2 &#160; : &#160; 3",
+    "3 : &#160; 2",
+    "1 &#160; : &#160; 1"
+   ],
+   "a": 1,
+   "s": "The range R 1 of the first projectile is given by R 1 = u 1 2 sin 2 &#952; 1 g &#160; &#160; &#160; . . . ( 1 ) The range R 2 of the second projectile is given by R 2 = u 2 2 sin 2 &#952; 2 g &#160; &#160; &#160; . . . ( 2 ) Divide equation (1) by equation (2) and simplify to obtain the ratio of the ranges. R 1 R 2 = u 1 2 sin 2 &#952; 1 g u 2 2 sin 2 &#952; 2 g = &#160; u 1 2 sin 2 &#952; 1 u 2 2 sin 2 &#952; 2 &#160; &#160; &#160; . . . 3 Substitute the values of the known parameters into equation (3) to calculate the required ratio. R 1 R 2 = 40 2 &#215; sin 60 &#176; 60 2 &#215; sin 120 &#176; = 4 9",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-a-and-b-are-thrown-with-648b5a70417cc3fb48d683db"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68327",
+   "no": 30,
+   "q": "A particle is moving with constant speed in a circular path. When the particle turns by an angle 90 &#176; , the ratio of instantaneous velocity to its average velocity is &#960; : x 2 . The value of x will be",
+   "o": [
+    "2",
+    "5",
+    "1",
+    "7"
+   ],
+   "a": 1,
+   "s": "In circular motion with constant speed, magnitude of instantaneous velocity, v i n s = &#969; r . Time taken to turn by 90 &#176; will be = &#960; 2 &#969; = &#960; 2 &#969; . Displacement will be equal to the length of A B = r 2 + r 2 = r 2 Average velocity v a v g = displacement time = r 2 &#215; 2 &#969; &#960; = 2 2 &#960; &#969; r Hence, required ratio v ins&#160; v avg&#160; = &#969; r &#960; 2 2 &#969; r = &#960; 2 2 Therefore, x = 2 .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-with-constant-speed-in-648b5a70417cc3fb48d68327"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6832d",
+   "no": 31,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R . Assertion A : When a body is projected at an angle 45 &#176; , its range is maximum. Reason R : For maximum range, the value of sin 2 &#952; should be equal to one. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "A is false but R is true",
+    "A is true but R is false",
+    "Both A and R are correct and R is the correct explanation of A",
+    "Both A and R are correct but R is NOT the correct explanation of A"
+   ],
+   "a": 3,
+   "s": "Horizontal range of a projectile from a horizontal plane is given by, R = u 2 sin 2 &#952; g . Clearly for maximum range, sin 2 &#952; = 1 . Therefore, &#952; = 45 &#176; .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a70417cc3fb48d6832d"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6838c",
+   "no": 32,
+   "q": "A child of mass 5 &#160; kg is going round a merry-go-round that makes 1 rotation in 3 . 14 &#160; s . The radius of the merry-go-round is 2 &#160; m . The centrifugal force on the child will be",
+   "o": [
+    "80 &#160; N",
+    "40 &#160; N",
+    "100 &#160; N",
+    "50 &#160; N"
+   ],
+   "a": 2,
+   "s": "The angular speed &#969; of the child can be calculated as follows: &#969; = 2 &#960; 3 . 14 = 2 &#160; rad &#160; s - 1 The formula to calculate the centrifugal force on the child is given by F r = m &#969; 2 r &#160; &#160; &#160; . . . ( 1 ) Substitute the values of the known parameters into equation (1) to calculate the required centrifugal force. F r = 5 &#160; kg &#215; 2 &#160; rad &#160; s - 1 2 &#215; 2 &#160; m = 40 &#160; N",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-child-of-mass-5-kg-is-going-648b5a70417cc3fb48d6838c"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67ef0",
+   "no": 33,
+   "q": "A child stands on the edge of the cliff 10 &#160; m above the ground and throws a stone horizontally with an initial speed of 5 &#160; m &#160; s &#8211; 1 . Neglecting the air resistance, the speed with which the stone hits the ground will be _____ m &#160; s &#8211; 1 (given, g &#160; = &#160; 10 &#160; m &#160; s &#8211; 2 &#160; ).",
+   "o": [
+    "20",
+    "15",
+    "30",
+    "25"
+   ],
+   "a": 2,
+   "s": "Given here, u = 5 &#160; m &#160; s - 1 , &#160; h = 10 &#160; m Using v y 2 = u y 2 + 2 g h in vertical direction, we have the velocity of stone in vertical direction as v y = 2 g h = 200 &#160; m &#160; s - 1 (since, u y = 0 ). The final velocity along the horizontal direction is the same as the initial horizontal velocity as there is no acceleration along the x-axis. The speed with which the stone hits the ground is v n e t = v x 2 + v y 2 = 25 + 200 = 15 &#160; m &#160; s - 1",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-child-stands-on-the-edge-of-the-648b5a6e417cc3fb48d67ef0"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d682e0",
+   "no": 34,
+   "q": "A stone of mass 1 kg is tied to end of a massless string of length 1 &#160; m . If the breaking tension of the string is 400 &#160; N , then maximum linear velocity, the stone can have without breaking the string, while rotating in horizontal plane, is:",
+   "o": [
+    "20 &#160; m &#160; s - 1",
+    "&#160; 40 &#160; m &#160; s - 1",
+    "400 &#160; m &#160; s - 1",
+    "10 &#160; m &#160; s - 1"
+   ],
+   "a": 1,
+   "s": "In horizontal circle, tension towards the centre of the circular path at any moment will provide the required centripetal force. Therefore, T m a x = m v 2 r &#8658; 400 = 1 &#215; v 2 1 &#8658; v = 20 &#160; m &#160; s - 1",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-stone-of-mass-1-kg-is-tied-648b5a70417cc3fb48d682e0"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68276",
+   "no": 35,
+   "q": "The initial speed of a projectile fired from ground is u . At the highest point during its motion, the speed of projectile is 3 2 u . The time of flight of the projectile is:",
+   "o": [
+    "u 2 g",
+    "u g",
+    "2 u g",
+    "3 u g"
+   ],
+   "a": 2,
+   "s": "At maximum height, only horizontal velocity of the particle remains. Let the angle of project be &#952; . The horizontal velocity of the particle will remain same, therefore u cos &#952; = 3 u 2 &#8658; &#952; = 30 &#176; Now, time of flight of projectile is T = 2 u sin &#952; g = u g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-initial-speed-of-a-projectile-fired-from-648b5a6f417cc3fb48d68276"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68112",
+   "no": 36,
+   "q": "A stone is projected at angle 30 &#176; to the horizontal. The ratio of kinetic energy of the stone at point of projection to its kinetic energy at the highest point of flight will be :",
+   "o": [
+    "1 &#160; : &#160; 2",
+    "1 &#160; : &#160; 4",
+    "4 &#160; : &#160; 1",
+    "4 &#160; : &#160; 3"
+   ],
+   "a": 4,
+   "s": "Let stone is projected with initial velocity v . Kinetic energy of the stone at point of projection is K E 1 = 1 2 m v 2 . Now, velocity of stone at maximum height is = v cos 30 &#176; , so kinetic energy at that point is K E 2 = 1 2 m v cos 30 &#176; 2 Hence, the ratio K E 1 K E 2 = 1 2 m v 2 1 2 m v cos 30 &#176; 2 = 4 3",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-stone-is-projected-at-angle-30-to-648b5a6f417cc3fb48d68112"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68174",
+   "no": 37,
+   "q": "An object moves at a constant speed along a circular path in a horizontal plane with centre at the origin. When the object is at x = + 2 &#160; m , its velocity is - 4 j ^ &#160; m &#160; s - 1 . The object&rsquo;s velocity ( v ) and acceleration ( a ) at x = &#8211; 2 &#160; m will be",
+   "o": [
+    "v = 4 i ^ &#160; m &#160; s - 1 , &#160; a = 8 j ^ &#160; m &#160; s - 2",
+    "v = 4 j ^ &#160; m &#160; s - 1 , &#160; a = 8 i ^ &#160; m &#160; s - 2",
+    "v = - 4 j ^ &#160; m &#160; s - 1 , &#160; a = 8 i ^ &#160; m &#160; s - 2",
+    "v = - 4 i ^ &#160; m &#160; s - 1 , &#160; a = - 8 j ^ &#160; m &#160; s - 2"
+   ],
+   "a": 2,
+   "s": "As the speed is constant, only centripetal acceleration will act(towards the centre of the circular path), a c = v 2 r = 4 2 2 = 8 &#160; m &#160; s - 2 towards the centre which at the given time will be towards right, hence a &#8594; c = 8 i ^ &#160; m &#160; s - 2 . Velocity of the particle at this instant will in upward direction and hence v &#8594; = 4 j ^ &#160; m &#160; s - 1 .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/an-object-moves-at-a-constant-speed-along-648b5a6f417cc3fb48d68174"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654b1",
+   "no": 38,
+   "q": "Two stones are projected from the top of a cliff $\\mathrm{h}$ metres high, with the same speed $\\mathrm{u}$ , so as to hit the ground at the same spot. If one of the stones is projected at an angle $\\theta$ to the horizontal then the $\\theta$ equals",
+   "o": [
+    "$\\mathrm{u} \\sqrt{\\frac{2}{\\mathrm{gh}}}$",
+    "$\\sqrt{\\frac{2 \\mathrm{u}}{\\mathrm{gh}}}$",
+    "$2 \\mathrm{~g} \\sqrt{\\frac{\\mathrm{u}}{\\mathrm{h}}}$",
+    "$2 \\mathrm{~h} \\sqrt{\\frac{\\mathrm{u}}{\\mathrm{g}}}$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{R}=\\mathrm{u} \\sqrt{\\frac{2 \\mathrm{~h}}{\\mathrm{~g}}}=(\\mathrm{u} \\cos \\theta) \\times \\mathrm{t}$ $t=\\frac{1}{\\cos \\theta} \\sqrt{\\frac{2 h}{g}}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/two-stones-are-projected-from-the-top-of-648b5a61417cc3fb48d654b1"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6547a",
+   "no": 39,
+   "q": "A boy playing on the roof of a $10 \\mathrm{~m}$ high building throws a ball with a speed of $10 \\mathrm{~m} / \\mathrm{s}$ at an angle of $30^{\\circ}$ with the horizontal. How far from the throwing point will the ball be at the height of $10 \\mathrm{~m}$ from the ground? $$ \\left[\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2, \\sin 30^{\\circ}=\\frac{1}{2}, \\cos 30^{\\circ}=\\frac{\\sqrt{3}}{2}\\right] $$",
+   "o": [
+    "$5.20 \\mathrm{~m}$",
+    "$4.33 \\mathrm{~m}$",
+    "$2.60 \\mathrm{~m}$",
+    "$8.66 \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "From, the question if the horizontal distance is none other than the horizontal range on the level of the roof of building $$ \\text { Range }=\\frac{\\mathrm{u}^2 \\sin 2 \\theta}{\\mathrm{g}}=\\frac{(10)^2 \\sin (2 \\times 30)}{\\mathrm{g}}=\\frac{10 \\times 10 \\times \\sqrt{3}}{2 \\times 10}=8.66 $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-playing-on-the-roof-of-a-648b5a61417cc3fb48d6547a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6554a",
+   "no": 40,
+   "q": "A projectile can have the same range $R$ for two angles of projection. If $T_1$ and $T_2$ be the time of flights in the two cases, then the product of the two time of flights is directly proportional to",
+   "o": [
+    "$1 / R^2$",
+    "$1 / \\mathrm{R}$",
+    "$\\mathrm{R}$",
+    "$\\mathrm{R}^2$"
+   ],
+   "a": 3,
+   "s": "Range is same for complimentary angles. $\\mathrm{T}_1=\\frac{2 \\mathrm{u} \\sin \\theta}{\\mathrm{g}}$ and $\\mathrm{T}_2=\\frac{2 \\mathrm{u} \\sin (90-\\theta)}{\\mathrm{g}}$ and $R=\\frac{u^2 \\sin 2 \\theta}{\\mathrm{g}}$ $$ \\therefore \\mathrm{T}_1 \\mathrm{~T}_2=\\frac{2 \\mathrm{u} \\sin \\theta}{\\mathrm{g}} \\times \\frac{2 \\mathrm{u} \\cos \\theta}{\\mathrm{g}}=\\frac{2 \\mathrm{R}}{\\mathrm{g}} \\text {. } $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-can-have-the-same-range-for-648b5a61417cc3fb48d6554a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65591",
+   "no": 41,
+   "q": "If $t_1$ and $t_2$ are the times of flight of two particles having the same initial velocity $u$ and range $\\mathrm{R}$ on the horizontal, then $\\mathrm{t}_1^2+\\mathrm{t}_2^2$ is equal to",
+   "o": [
+    "$\\frac{u^2}{g}$",
+    "$\\frac{4 u^2}{g^2}$",
+    "$\\frac{u^2}{2 g}$",
+    "1"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{t}_1=\\frac{2 \\mathrm{u} \\sin \\alpha}{\\mathrm{g}}, \\mathrm{t}_2=\\frac{2 \\mathrm{u} \\sin \\beta}{\\mathrm{g}}$ where $\\alpha+\\beta=90^{\\circ}$ $\\therefore \\mathrm{t}_1^2+\\mathrm{t}_2^2=\\frac{4 \\mathrm{u}^2}{\\mathrm{~g}^2}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/if-and-are-the-times-of-flight-of-648b5a61417cc3fb48d65591"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65674",
+   "no": 42,
+   "q": "A particle is projected from a point $\\mathrm{O}$ with velocity $u$ at an angle of $60^{\\circ}$ with the horizontal. When it is moving in a direction at right angles to its direction at $O$ , its velocity then is given by",
+   "o": [
+    "$\\frac{u}{3}$",
+    "$\\frac{\\mathrm{u}}{2}$",
+    "$\\frac{2 u}{3}$",
+    "$\\frac{\\mathrm{u}}{\\sqrt{3}}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{u} \\cos 60^{\\circ}=\\mathrm{v} \\cos 30^{\\circ}$ $$ v=\\frac{4}{\\sqrt{3}} $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-projected-from-a-point-with-648b5a62417cc3fb48d65674"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65627",
+   "no": 43,
+   "q": "A projectile can have the same range $\\mathrm{R}$ for two angles of projection. If $\\mathrm{t}_1$ and $\\mathrm{t}_2$ be the times of flights in the two cases, then the product of the two time of flights is proportional to",
+   "o": [
+    "$\\mathrm{R}^2$",
+    "$1 / R^2$",
+    "$1 / \\mathrm{R}$",
+    "$\\mathrm{R}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{t}_1 \\mathrm{t}_2=\\frac{2 \\mathrm{u}^2 \\sin 2 \\theta}{\\mathrm{g}^2}=\\frac{2 \\mathrm{R}}{\\mathrm{g}}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-can-have-the-same-range-for-648b5a62417cc3fb48d65627"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657c7",
+   "no": 44,
+   "q": "A particle just clears a wall of height $b$ at distance $a$ and strikes the ground at a distance $c$ from the point of projection. The angle of projection is",
+   "o": [
+    "$\\tan ^{-1} \\frac{b}{a c}$",
+    "$45^{\\circ}$",
+    "$\\tan ^{-1} \\frac{b c}{a(c-a)}$",
+    "$\\tan ^{-1} \\frac{b c}{a}$"
+   ],
+   "a": 3,
+   "s": "$a=(u \\cos \\alpha) t$ and $b=(u \\sin \\alpha) t-\\frac{1}{2} g t^2$ $b=a \\tan \\alpha-\\frac{1}{2} g \\frac{a^2}{u^2 \\cos ^2 \\alpha}$ also, $c=\\frac{u^2 \\sin 2 \\alpha}{g}$ $b=a \\tan \\alpha-\\frac{a^2 g}{2}\\left(\\frac{\\sin 2 \\alpha}{c g}\\right) \\sec ^2 \\alpha$ $b=a \\tan \\alpha-\\frac{a^2}{2 c} 2 \\tan \\alpha$ $\\Rightarrow\\left(a-\\frac{a^2}{c}\\right) \\tan \\alpha=b$ $\\tan \\alpha=\\frac{b c}{a(c-a)}$ .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-just-clears-a-wall-of-height-648b5a62417cc3fb48d657c7"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657c1",
+   "no": 45,
+   "q": "A particle is projected at $60^{\\circ}$ to the horizontal with a kinetic energy $\\mathrm{K}$ . The kinetic energy at the highest point is",
+   "o": [
+    "$\\mathrm{K}$",
+    "Zero",
+    "$\\mathrm{K} / 2$",
+    "$\\mathrm{K} / 4$"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-projected-at-to-the-horizontal-648b5a62417cc3fb48d657c1"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658f5",
+   "no": 46,
+   "q": "A small particle of mass $m$ is projected at an angle $\\theta$ with the $\\mathrm{x}$ -axis with an initial velocity $\\mathrm{v}_0$ in the $\\mathrm{x}-\\mathrm{y}$ plane as shown in the figure. At a time $t < \\frac{v_0 \\sin \\theta}{g}$ , the angular momentum of the particle is where $\\hat{\\mathrm{i}}, \\hat{\\mathrm{j}}$ and $\\hat{\\mathrm{k}}$ are unit vectors along $\\mathrm{x}, \\mathrm{y}$ and $\\mathrm{z}$ -axis respectively.",
+   "o": [
+    "$-\\operatorname{mgv}_0 \\mathrm{t}^2 \\cos \\theta \\hat{\\mathrm{j}}$",
+    "$\\operatorname{mgv}_0 t \\cos \\theta \\hat{\\mathrm{k}}$",
+    "$-\\frac{1}{2} m g v_0 t^2 \\cos \\theta \\hat{k}$",
+    "$\\frac{1}{2} m g v_0 t^2 \\cos \\theta \\hat{i}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} \\overrightarrow{\\mathrm{L}} & =m(\\vec{r} \\times \\overrightarrow{\\mathrm{v}}) \\\\ \\overrightarrow{\\mathrm{L}} & =m\\left[\\mathrm{v}_0 \\cos \\theta t \\hat{\\mathrm{i}}+\\left(\\mathrm{v}_0 \\sin \\theta \\mathrm{t}-\\frac{1}{2} g \\mathrm{t}^2\\right) \\hat{\\mathrm{j}}\\right] \\times\\left[\\mathrm{v}_0 \\cos \\theta \\hat{\\mathrm{i}}+\\left(\\mathrm{v}_0 \\sin \\theta-g \\mathrm{~g}\\right) \\hat{\\mathrm{j}}\\right] \\\\ & =m \\mathrm{v}_0 \\cos \\theta \\mathrm{t}\\left[-\\frac{1}{2} g \\mathrm{~g}\\right] \\hat{\\mathrm{k}} \\\\ & =-\\frac{1}{2} m g \\mathrm{v}_0 \\mathrm{t}^2 \\cos \\theta \\hat{\\mathrm{k}}\\end{aligned}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-small-particle-of-mass-is-projected-at-648b5a62417cc3fb48d658f5"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658de",
+   "no": 47,
+   "q": "A particle is moving with velocity $\\overrightarrow{\\mathrm{v}}=\\mathrm{K}(\\mathrm{y} \\hat{\\mathrm{i}}+\\mathrm{x} \\hat{\\mathrm{j}})$ , where $\\mathrm{K}$ is a constant. The general equation for its path is",
+   "o": [
+    "$y=x^2+$ constant",
+    "$y^2=x+$ constant",
+    "$x y=$ constant",
+    "$y^2=x^2+$ constant"
+   ],
+   "a": 4,
+   "s": "$\\vec{v}=K y \\hat{i}+K x \\hat{j}$ $\\frac{d x}{d t}=K y, \\quad \\frac{d y}{d t}=K x$ $\\frac{d y}{d x}=\\frac{d y}{d t} \\times \\frac{d t}{d x}=\\frac{K x}{K y}$ $y d y=x d x$ $y^2=x^2+c$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-with-velocity-where-648b5a62417cc3fb48d658de"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6594d",
+   "no": 48,
+   "q": "A water fountain on the ground sprinkles water all around it. If the speed of water coming out of the fountain is $\\mathrm{v}$ , the total area around the fountain that gets wet is :",
+   "o": [
+    "$\\pi \\frac{v^4}{g^2}$",
+    "$\\frac{\\pi}{2} \\frac{v^4}{g^2}$",
+    "$\\pi \\frac{v^2}{g^2}$",
+    "$\\pi \\frac{v^4}{g}$"
+   ],
+   "a": 1,
+   "s": "Max. range $=\\frac{u^2}{\\mathrm{~g}}$ i.e., $\\frac{v^2}{\\mathrm{~g}}$ (radius of circle) $$ \\text { Area occupied }=\\pi\\left(\\frac{\\mathrm{v}^2}{\\mathrm{~g}}\\right)^2=\\frac{\\pi \\mathrm{v}^4}{\\mathrm{~g}^2} $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-water-fountain-on-the-ground-sprinkles-water-648b5a62417cc3fb48d6594d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b03",
+   "no": 49,
+   "q": "A boy can throw a stone up to a maximum height of $10 \\mathrm{~m}$ . The maximum horizontal distance that the boy can throw the same stone up to will be",
+   "o": [
+    "$20 \\sqrt{2} \\mathrm{~m}$",
+    "$10 \\mathrm{~m}$",
+    "$10 \\sqrt{2} \\mathrm{~m}$",
+    "$20 \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "maximum vertical height $=\\frac{u^2}{2 g}=10 \\mathrm{~m}$ Horizontal range of a projectile $=\\frac{u^2 \\sin 2 \\theta}{\\mathrm{g}}$ Range is maximum when $\\theta=45^{\\circ}$ Maximum horizontal range $=\\frac{\\mathrm{u}^2}{\\mathrm{~g}}$ Hence maximum horizontal distance $=20 \\mathrm{~m}$ .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-can-throw-a-stone-up-to-648b5a63417cc3fb48d65b03"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b60",
+   "no": 50,
+   "q": "A projectile is given an initial velocity of i ^ + 2 j ^ &#160; m &#160; s - 1 , where i ^ is along the ground and j ^ is along the vertical upward. If g = 10 &#160; m &#160; s - 2 , the equation of its trajectory is :",
+   "o": [
+    "4 y = 2 x - 5 x 2",
+    "4 y = 2 x - 25 x 2",
+    "y = x - 5 x 2",
+    "y = 2 x - 5 x 2"
+   ],
+   "a": 4,
+   "s": "v &rarr; = i ^ + 2 j ^ &rArr; x = t ..... (i) y = 2 t - 1 2 1 0 t 2 ..... (ii) From (i) and (ii) y = 2 x - 5 x 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-is-given-an-initial-velocity-of-648b5a63417cc3fb48d65b60"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c15",
+   "no": 51,
+   "q": "A ball projected from ground at an angle of $45^{\\circ}$ just clears a wall in front. If point of projection is $4 \\mathrm{~m}$ from the foot of wall and ball strikes the ground at a distance of $6 \\mathrm{~m}$ on the other side of the wall, the height of the wall is :",
+   "o": [
+    "$4.4 \\mathrm{~m}$",
+    "$2.4 \\mathrm{~m}$",
+    "$3.6 \\mathrm{~m}$",
+    "$1.6 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "As ball is projected at an angle $45^{\\circ}$ to the horizontal therefore Range $=4 \\mathrm{H}$ or $10=4 \\mathrm{H} \\Rightarrow \\mathrm{H}=\\frac{10}{4}=2.5 \\mathrm{~m}$ $(\\because$ Range $=4 \\mathrm{~m}+6 \\mathrm{~m}=10 \\mathrm{~m})$ Maximum height, $\\mathrm{H}=\\frac{\\mathrm{u}^2 \\sin ^2 \\theta}{2 \\mathrm{~g}}$ $\\therefore \\mathrm{u}^2=\\frac{\\mathrm{H} \\times 2 \\mathrm{~g}}{\\sin ^2 \\theta}=\\frac{2.5 \\times 2 \\times 10}{\\left(\\frac{1}{\\sqrt{2}}\\right)^2}=100$ or, $\\mathrm{u}=\\sqrt{100}=10 \\mathrm{~ms}^{-1}$ Height of wall PA $$ \\begin{aligned} & =\\mathrm{OA} \\tan \\theta-\\frac{1}{2} \\frac{\\mathrm{g}(\\mathrm{OA})^2}{\\mathrm{u}^2 \\cos ^2 \\theta} \\\\ & =4-\\frac{1}{2} \\times \\frac{10 \\times 16}{10 \\times 10 \\times \\frac{1}{\\sqrt{n}} \\times \\frac{1}{\\sqrt{0}}}=2.4 \\mathrm{~m} \\end{aligned} $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-projected-from-ground-at-an-angle-648b5a63417cc3fb48d65c15"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d76",
+   "no": 52,
+   "q": "The position of a projectile launched from the origin at t = 0 is given by r &#8594; = 4 0&#160; i &#8289; ^ + 5 0&#160; j &#8289; ^ m at t = 2s. If the projectile was launched at an angle &#952; from the horizontal, then &#952; is (take g = 10 ms -2 ).",
+   "o": [
+    "tan - 1 3 2",
+    "tan - 1 2 3",
+    "tan - 1 7 4",
+    "tan - 1 4 5"
+   ],
+   "a": 3,
+   "s": "From question, Horizontal velocity (initial), u x = 40 2 = 20 &#160; m / s Vertical velocity (initial), 50 = u y t + 1 2 g t 2 &#8658; 50 = &#160; u y &#215; 2 + 1 2 ( - 10 ) &#215; 4 50 = 2 u y - 20 u y = 70 2 = 35 &#160; m / s &#8756; &#160;&#160; tan &#952; = u y u x = 35 20 = 7 4 &#8658; &#952; = tan - 1 7 4",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-position-of-a-projectile-launched-from-the-648b5a64417cc3fb48d65d76"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cbd",
+   "no": 53,
+   "q": "The maximum range of a bullet fired from a toy pistol mounted on a car at rest is $R_0=40 \\mathrm{~m}$ . What will be the acute angle of inclination of the pistol for maximum range when the car is moving in the direction of firing with uniform velocity $\\mathrm{v}=20 \\mathrm{~m} / \\mathrm{s}$ on a horizontal surface? $\\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2\\right)$",
+   "o": [
+    "$30^{\\circ}$",
+    "$60^{\\circ}$",
+    "$75^{\\circ}$",
+    "$45^{\\circ}$"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-range-of-a-bullet-fired-from-648b5a63417cc3fb48d65cbd"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66585",
+   "no": 54,
+   "q": "In a car race on straight road, car A takes a time t less than car B at the finish and passes finishing point with a speed v more than that of car B . Both the cars start from rest and travel with constant acceleration a 1 and a 2 respectively. Then v is equal to:",
+   "o": [
+    "2 a 1 a 2 a 1 + a 2 t",
+    "a 1 + a 2 2 t",
+    "a 1 a 2 t",
+    "2 a 1 a 2 t"
+   ],
+   "a": 3,
+   "s": "Given, Initially both car is at rest, so u 1 = u 2 = 0 Acceleration of car A &#160; &#38; &#160; B is a 1 &#160; &#38; &#8201; a 2 Let us assume, Time of reach to destination of car A is, t 1 = t 0 Time of reach to destination of car B is, t 2 = t 0 + t Using second equation of motion, we have u 1 t + 1 2 a 1 t 1 2 = u 2 t + 1 2 a 2 t 2 2 &#8658; 0 &#215; t + 1 2 a 1 t 0 2 = 0 &#215; t + 1 2 a 2 t 0 + t 2 &#8658; a 1 a 2 t 0 = t 0 + t &#8658; t 0 = t a 1 a 2 - 1 From first equation of motion, we have v 1 = a 1 t 0 &#160; &#38; v 2 = a 2 t 0 + t &#8658; v = v 1 - v 2 = a 1 - a 2 t 0 - a 2 t &#8658; v = a 1 - a 2 t a 1 a 2 - 1 - a 2 t &#8658; v = t a 1 a 2 a 1 - a 2 - a 2 a 2 a 1 - a 2 - a 2 &#8658; v = t a 1 a 2 - a 2 a 1 a 1 - a 2 &#8658; v = a 1 . a 2 &#160; t",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-a-car-race-on-straight-road-car-648b5a66417cc3fb48d66585"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6668f",
+   "no": 55,
+   "q": "Two guns A and B can fire bullets at speeds 1 &#160; k m / s and 2 &#160; k m / s respectively. From a point on a horizontal ground, they are fired in all possible directions. The ratio of maximum areas covered by the bullets fired by the two guns, on the ground is:",
+   "o": [
+    "1 : 16",
+    "1 : 2",
+    "1 : 4",
+    "1 : 8"
+   ],
+   "a": 1,
+   "s": "A 1 A 2 = π R m a x 1 2 π R m a x 2 2 = u 1 4 u 2 4 = 1 16 ∵ m a x . R a n g e = u 2 g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-guns-a-and-b-can-fire-bullets-648b5a66417cc3fb48d6668f"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dc6",
+   "no": 56,
+   "q": "The initial speed of a bullet fired from a rifle is $630 \\mathrm{~m} / \\mathrm{s}$ . The rifle is fired at the centre of a target $700 \\mathrm{~m}$ away at the same level as the target. How far above the centre of the target ?",
+   "o": [
+    "$1.0 \\mathrm{~m}$",
+    "$4.2 \\mathrm{~m}$",
+    "$6.1 \\mathrm{~m}$",
+    "$9.8 \\mathrm{~m}$"
+   ],
+   "a": 3,
+   "s": "Let ' $t$ ' be the time taken by the bullet to hit the target. $$ \\begin{aligned} &\\therefore \\quad 700 \\mathrm{~m}=630 \\mathrm{~ms}^{-1} t \\\\ &\\Rightarrow t=\\frac{700 \\mathrm{~m}}{630 \\mathrm{~ms}^{-1}}=\\frac{10}{9} \\mathrm{sec} \\end{aligned} $$ For vertical motion, Here, $u=0$ $$ \\begin{aligned} &\\therefore h=\\frac{1}{2} g t^2 \\\\ &=\\frac{1}{2} \\times 10 \\times\\left(\\frac{10}{9}\\right)^2 \\end{aligned} $$ $$ =\\frac{500}{81} \\mathrm{~m}=6.1 \\mathrm{~m} $$ Therefore, the rifle must be aimed $6.1 \\mathrm{~m}$ above the centre of the target to hit the target.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-initial-speed-of-a-bullet-fired-from-648b5a64417cc3fb48d65dc6"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662c3",
+   "no": 57,
+   "q": "A man in a car at location Q on a straight highway is moving with speed $\\mathrm{v}$ . He decides to reach a point $P$ in a field at a distance $d$ from highway (point $M$ ) as shown in the figure.Speed of the car in the field is half to that on the highway. What should be the distance RM, so that the time taken to reach $P$ is minimum?",
+   "o": [
+    "$\\frac{\\mathrm{d}}{\\sqrt{3}}$",
+    "$\\frac{\\mathrm{d}}{2}$",
+    "$\\frac{\\mathrm{d}}{\\sqrt{2}}$",
+    "$\\mathrm{d}$"
+   ],
+   "a": 1,
+   "s": "Let the car turn of the highway at a distance ' $x$ ' from the point $\\mathrm{M}$ . So, $\\mathrm{RM}=x$ And if speed of car in field is $v$ , then time taken by the car to cover the distance $Q R=$ $Q M-x$ on the highway, $$ t_1=\\frac{Q M-x}{2 v} $$ Time taken to travel the distance ' $R P^{\\prime}$ in the field $$ t_2=\\frac{\\sqrt{d^2+x^2}}{v} $$ Total time elapsed to move the car from $Q$ to $P$ $$ t=t_1+t_2=\\frac{Q M-x}{2 v}+\\frac{\\sqrt{d^2+x^2}}{v} $$ $$ \\text { or } x=\\frac{d}{\\sqrt{2^2-1}}=\\frac{d}{\\sqrt{3}} $$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-man-in-a-car-at-location-q-648b5a65417cc3fb48d662c3"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66759",
+   "no": 58,
+   "q": "A body is projected at $t=0$ with a velocity $10 \\mathrm{~ms}^{-1}$ at an angle of $60^{\\circ}$ with the horizontal. The radius of curvature of its trajectory at $t=1$ s is $R$ . Neglecting air resistance and taking acceleration due to gravity $\\mathrm{g}=10 \\mathrm{~ms}^{-2}$ , the value of $R$ is:",
+   "o": [
+    "$10.3 \\mathrm{~m}$",
+    "$2.8 \\mathrm{~m}$",
+    "$2.5 \\mathrm{~m}$",
+    "$5.1 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "Horizontal component of velocity $\\mathrm{v}_{x}=10 \\cos 60^{\\circ}=5 \\mathrm{~m} / \\mathrm{s}$ vertical component of velocity $v_{y}=10 \\cos 30^{\\circ}=5 \\sqrt{3} \\mathrm{~m} / \\mathrm{s}$ After $\\mathrm{t}=1 \\mathrm{sec}$ Horizontal component of velocity $\\mathrm{v}_{x}=5 \\mathrm{~m} / \\mathrm{s}$ Vertical component of velocity $v_{y}=|(5 \\sqrt{3}-10)| \\mathrm{m} / \\mathrm{s}=10-5 \\sqrt{3}$ Centripetal, acceleration $\\mathrm{a}_{\\mathrm{n}}=\\frac{\\mathrm{v}^{2}}{\\mathrm{R}}$ $\\Rightarrow \\mathrm{R}=\\frac{\\mathrm{v}_{\\mathrm{x}}^{2}+\\mathrm{v}_{\\mathrm{y}}^{2}}{\\mathrm{a}_{\\mathrm{n}}}=\\frac{25+100+75-100 \\sqrt{3}}{10 \\cos \\theta}$ From figure (using (i)) $\\tan \\theta=\\frac{10-5 \\sqrt{3}}{5}=2-\\sqrt{3} \\Rightarrow \\theta=15^{\\circ}$ $\\mathrm{R}=\\frac{100(2-\\sqrt{3})}{10 \\cos 15}=2.8 \\mathrm{~m}$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-body-is-projected-at-with-a-velocity-648b5a67417cc3fb48d66759"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66905",
+   "no": 59,
+   "q": "Two particles A , &#160; B are moving on two concentric circles of radii R 1 and R 2 with equal angular speed &#969; . At t = 0 , their positions and direction of motion are shown in the figure: The relative velocity V A &#8594; - V B &#8594; at t = &#960; 2 &#969; is given by:",
+   "o": [
+    "- &#969; R 1 + R 2 i ^",
+    "&#969; R 1 + R 2 i ^",
+    "&#969; R 1 - R 2 i ^",
+    "&#969; R 2 - R 1 i ^"
+   ],
+   "a": 4,
+   "s": "t = &#960; 2 &#969; V &#8594; A = &#969; R 1 - i ^ V &#8594; B = &#969; R 2 - i ^ V A &#8594; - V B &#8594; = &#969; R 2 - R 1 i ^",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-a-b-are-moving-on-648b5a67417cc3fb48d66905"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66745",
+   "no": 60,
+   "q": "A particle is moving along a circular path with a constant speed of $10 \\mathrm{~ms}^{-1}$ . What is the magnitude of the change in velocity of the particle, when it moves through an angle of $60^{\\circ}$ around the centre of the circle?",
+   "o": [
+    "$10 \\sqrt{3} \\mathrm{~m} / \\mathrm{s}$",
+    "zero",
+    "$10 \\sqrt{2} \\mathrm{~m} / \\mathrm{s}$",
+    "$10 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 4,
+   "s": "Change in velocity, $$<br>\\begin{array}{l}<br>|\\Delta \\overline{\\mathrm{v}}|=\\sqrt{\\mathrm{v}_{1}^{2}+\\mathrm{v}_{2}^{2}+2 \\mathrm{v}_{1} \\mathrm{v}_{2} \\cos (\\pi-\\theta)} \\\\<br>=2 \\mathrm{v} \\sin \\frac{\\theta}{2} \\quad\\left(\\because\\left|\\overrightarrow{\\mathrm{v}}_{1}\\right|=\\left|\\overrightarrow{\\mathrm{v}}_{2}\\right|\\right)=\\mathrm{v} \\\\<br>=(2 \\times 10) \\times \\sin \\left(30^{\\circ}\\right)=2 \\times 10 \\times \\frac{1}{2} \\\\<br>=10 \\mathrm{~m} / \\mathrm{s}<br>\\end{array}<br>$$",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-along-a-circular-path-648b5a67417cc3fb48d66745"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6648f",
+   "no": 61,
+   "q": "The stream of a river is flowing with a speed of 2 k m h - 1 . A swimmer can swim at a speed of 4 km h - 1 . The direction of the swimmer with respect to the flow of the river, to cross the river straight, is",
+   "o": [
+    "150 °",
+    "90 &#176;",
+    "120 °",
+    "60 °"
+   ],
+   "a": 3,
+   "s": "To reach the point directly opposite to the starting point, the resultant velocity of swimmer should be as shown in figure. From figure sin ⁡ θ = 2 4 = 1 2 θ = 30 ° Angle with flow = 90 ° + 30 ° = 120 °",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-stream-of-a-river-is-flowing-with-648b5a66417cc3fb48d6648f"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668c2",
+   "no": 62,
+   "q": "A passenger train of length 60 &#160; m travels at a speed of 80 &#160; km / hr . Another freight train of length 120 &#160; m travels at a speed of 30 &#160; km / hr . The ratio of times taken by the passenger train to completely cross the freight train when: (i) they are moving in the same direction, and (ii) in the opposite directions is:",
+   "o": [
+    "5 2",
+    "3 2",
+    "11 5",
+    "25 11"
+   ],
+   "a": 3,
+   "s": "t 1 = 2 60 + 120 80 - 30 t 2 = 2 60 + 120 80 + 30 t 1 t 2 = 11 5",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-passenger-train-of-length-60-m-travels-648b5a67417cc3fb48d668c2"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6664a",
+   "no": 63,
+   "q": "A plane is inclined at an angle &#945; = 30 &#176; with respect to the horizontal. A particle is projected with a speed &#160; u = 2 &#160; m &#160; s - 1 , from the base of the plane, making an angle &#952; = 15 &#176; with respect to the plane as shown in the figure. The distance from the base, at which the particle hits the plane is close to: (Take &#160; g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "20 c m",
+    "18 c m",
+    "14 c m",
+    "26 c m"
+   ],
+   "a": 1,
+   "s": "Range = 2 u 2 s i n &#945; cos &#8289; &#945; + &#952; g cos 2 &#8289; &#952; &#945; = a n g l e &#160; o f &#160; i n c l i n a t i o n = 30 &#176; &#952; = a n g l e &#160; o f &#160; p r o j e c t i o n &#160; f r o m &#160; i n c l i n a t i o n = 15 &#176; u = 2 &#160; m / s R = 2 2 2 s i n 15 &#176; cos &#8289; 15 &#176; + 30 &#176; g cos 2 &#8289; 30 &#176; = 8 sin &#8289; 15 &#176; c o s 45 &#176; g &#160; c o s 2 30 &#176; &#160; s i n 15 &#176; = 3 - 1 2 2 R = 4 5 3 - 1 &#160; 3 &#8776; 0.2 &#160; m R &#8776; 20 &#160; c m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-is-inclined-at-an-angle-648b5a66417cc3fb48d6664a"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665de",
+   "no": 64,
+   "q": "A particle of mass m is moving along a trajectory given by x = x 0 + a &#160; c o s &#969; 1 t y = y 0 + b &#160; s i n &#969; 2 t The torque, acting on the particle about the origin, at t = 0 is:",
+   "o": [
+    "+ m y 0 a ω 1 2 k ^",
+    "- m x 0 b ω 2 2 - y 0 a ω 1 2 k ^",
+    "Zero",
+    "m - x 0 b + y 0 a ω 1 2 k ^"
+   ],
+   "a": 1,
+   "s": "x = x 0 + a c o s ω 1 t y = y 0 + b s i n ω 2 t a x = - a ω 1 2 c o s ω 1 t a y = - b ω 2 2 s i n ω 2 t At t = 0 , F → = m a → = - a ω 1 2 i ^ And r → = x 0 + a i ^ + y 0 j ^ Torque, τ = r → × F → τ = x 0 + a i ^ + y 0 j ^ × - a ω 1 2 i ^ = m y 0 a ω 1 2 k ^",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-m-is-moving-along-648b5a66417cc3fb48d665de"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6680f",
+   "no": 65,
+   "q": "A shell is fired from a fixed artillery gun with an initial speed u such that it hits the target on the ground at a distance R from it. If t 1 and t 2 are the values of the time taken by it to hit the target in two possible ways, the product t 1 t 2 is:",
+   "o": [
+    "R / 2 g",
+    "R / g",
+    "2 R / g",
+    "R / 4 g"
+   ],
+   "a": 3,
+   "s": "We know for complementary angle range is same for same projection speed. t 1 = 2 u s i n ( &#952; ) g ….. (i) t 2 = 2 u s i n ( 90 - &#952; ) g ….. (ii) R = 2 u 2 s i n&#952;c o s &#952; g .… (iii) From equation (i) and (ii) t 1 t 2 = 4 &#8201; U 2 s i n &#952; &#8201; c o s &#952; g 2 (Using the value of R from equation iii) t 1 t 2 = 2 R g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-shell-is-fired-from-a-fixed-artillery-648b5a67417cc3fb48d6680f"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66869",
+   "no": 66,
+   "q": "Two particles are projected from the same point with the same speed u such that they have the same range R, but different maximum heights, h 1 and h 2 . Which of the following is correct?",
+   "o": [
+    "R 2 = h 1 h 2",
+    "R 2 = 4 h 1 h 2",
+    "R 2 = 2 h 1 h 2",
+    "R 2 = 16 h 1 h 2"
+   ],
+   "a": 4,
+   "s": "We get same range for angle of projections θ and 90 - θ . h = u 2 s i n 2 θ 2 g ⇒ h 1 = u 2 s i n 2 θ 2 g , h 2 = u 2 c o s 2 θ 2 g h 1 h 2 = u 4 s i n 2 θ c o s 2 θ 4 g 2 = 4 u 4 s i n 2 θ c o s 2 θ 16 g 2 = u 2 s i n 2 θ g 2 1 16 = R 2 16 ∴ R 2 = 16 h 1 h 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-are-projected-from-the-same-point-648b5a67417cc3fb48d66869"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66808",
+   "no": 67,
+   "q": "The trajectory of a projectile near the surface of the earth is given as y = 2 x - 9 x 2 . If it were launched at an angle &#952; 0 with speed v 0 then g = 10 &#160; m&#160; s - 2 :",
+   "o": [
+    "θ 0 = cos - 1 ⁡ 1 5 and v 0 = 5 3 m s - 1",
+    "θ 0 = cos - 1 ⁡ 2 5 and v 0 = 3 5 m s - 1",
+    "θ 0 = sin - 1 ⁡ 1 5 and v 0 = 5 3 m s - 1",
+    "θ 0 = sin - 1 ⁡ 2 5 and v 0 = 3 5 m s - 1"
+   ],
+   "a": 1,
+   "s": "y = 2 x - 9 x 2 Comparing above equation with general equation of trajectory of projectile y = x tan &#8289; &#952; 1 - x R t a n &#160; &#952; = 2 &#8658; s i n &#160; &#952; = 2 5 or c o s &#160; &#952; = 1 5 &#952; = s i n - 1 2 5 or &#952; = c o s - 1 1 5 And R = 2/9 R = v 0 2 sin &#8289; 2 &#952; g = 2 9 After substituting the value for g and sin 2&theta;. We get v 0 = 3 5 m/s",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-trajectory-of-a-projectile-near-the-surface-648b5a67417cc3fb48d66808"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dd6",
+   "no": 68,
+   "q": "A particle starts from the origin at t = 0 with an initial velocity of 3.0 i ^ m / s and moves in the x - y plane with a constant acceleration 6.0 i ^ + 4.0 j ^ m / s 2 . The x - coordinate of the particle at the instant when its y - coordinate is 32 m is D meters. The value of D is:",
+   "o": [
+    "32",
+    "50",
+    "60",
+    "40"
+   ],
+   "a": 3,
+   "s": "S y = u y t + 1 2 a y t 2 32 = 0 + 1 2 &#215; 4 t 2 &#8658; t = 4 &#160; s S x = u x t + 1 2 a x t 2 = 3 &#215; 4 + 1 2 &#215; 6 &#215; 16 = 60 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-starts-from-the-origin-at-t-648b5a69417cc3fb48d66dd6"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d3d",
+   "no": 69,
+   "q": "A particle moves such that its position vector r &#8594; t = cos &#8289; &#969; t i ^ + sin &#8289; &#969; t j ^ where &#969; is a constant and t is time. Then which of the following statements is true for the velocity v &#8594; t and acceleration a &#8594; t of the particle:",
+   "o": [
+    "v → is perpendicular to r → and a → is directed away from the origin",
+    "v → and a → both are perpendicular to r →",
+    "v → and a → both are parallel to r →",
+    "v → is perpendicular to r → and a → is directed towards the origin"
+   ],
+   "a": 4,
+   "s": "r → = cos ⁡ ω t i ^ + sin ⁡ ω t j ^ v → = d r → d t = ω - sin ⁡ ω t i ^ + cos ⁡ ω t j ^ a → = d v → d t = - ω 2 cos ⁡ ω t i ^ + sin ⁡ ω t j ^ a → = - ω 2 r → ∴ a → is antiparallel to r → v → . r → = ω - sin ⁡ ω t cos ⁡ ω t + cos ⁡ ω t sin ⁡ ω t = 0 So v → ⊥ r →",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-such-that-its-position-vector-648b5a69417cc3fb48d66d3d"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dcc",
+   "no": 70,
+   "q": "A spring mass system (mass m , spring constant k and natural length l ) rests in equilibrium on a horizontal disc. The free end of the spring is fixed at the centre of the disc. If the disc together with spring mass system rotates about it's axis with an angular velocity &#969; , k &#62; &#62; m &#969; 2 the relative change in the length of the spring is best given by the option:",
+   "o": [
+    "2 3 m ω 2 k",
+    "2 m ω 2 k",
+    "m ω 2 k",
+    "m ω 2 3 k"
+   ],
+   "a": 3,
+   "s": "m &#969; 2 l 0 + x = k x l 0 x + 1 = k m &#969; 2 x = l 0 m &#969; 2 k - m &#969; 2 k &#8811; m &#969; 2 So, x l 0 is equal to m &#969; 2 k",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-spring-mass-system-mass-m-spring-648b5a69417cc3fb48d66dcc"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66963",
+   "no": 71,
+   "q": "A bead of mass m stays at point P a , &#160; b on a wire bent in the shape of a parabola y = 4 C x 2 and rotating with angular speed &#969; (see figure). The value of &#969; is (neglect friction)",
+   "o": [
+    "2 2 g C",
+    "2 g C",
+    "2 g C a b",
+    "2 g C"
+   ],
+   "a": 1,
+   "s": "m &#969; 2 acos &#952; = mgsin &#952; &#969; = g tan &#952; a y = 4 c x 2 tan &#952; = d y d x = 8 x C ( tan &#952; ) a , b = 8 a C &#969; = g &#215; 8 ac a = 2 2 g C",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-bead-of-mass-m-stays-at-point-648b5a67417cc3fb48d66963"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6696f",
+   "no": 72,
+   "q": "A uniform cylinder of mass M and radius R is to be pulled over a step of height a a &#160; &#60; R by applying a force F at its centre ' O ' perpendicular to the plane through the axes of the cylinder on the edge of the step (see figure). The minimum value of F required is :",
+   "o": [
+    "Mg 1 - R - a R 2",
+    "Mg R R - a 2 - 1",
+    "Mg a R",
+    "Mg 1 - a 2 R 2"
+   ],
+   "a": 1,
+   "s": "Mg 1 - R - a R 2 F R &#62; M g c o s &#952; &#160; R F &#62; M gcos &#952; F &#62; M g R 2 - ( R - a ) 2 R . &#8658; Mg 1 - R - a R 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-cylinder-of-mass-m-and-radius-648b5a67417cc3fb48d6696f"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671f6",
+   "no": 73,
+   "q": "A particle is projected with velocity v 0 along x -axis. A damping force is acting on the particle which is proportional to the square of the distance from the origin i.e. m a = - &#945; x 2 . The distance at which the particle stops:",
+   "o": [
+    "2 v 0 3 &#945; 1 3",
+    "3 m v 0 2 2 &#945; 1 3",
+    "3 v 0 2 2 &#945; 1 2",
+    "2 v 0 2 3 &#945; 1 2"
+   ],
+   "a": 2,
+   "s": "F = - &#945; x 2 m a = - &#945; x 2 a = - &#945; x 2 &#160; m v d v d x = - &#945; m x 2 &#8747; v 0 0 v d v = &#8747; 0 x - &#945; m x 2 d x v 2 2 v 0 0 = - &#945; m x 3 3 0 x - v 0 2 2 = - &#945; m x 3 3 x = 3 m v 0 2 2 &#945; 1 3",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-projected-with-velocity-v-0-648b5a6a417cc3fb48d671f6"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66bc4",
+   "no": 74,
+   "q": "A clock has a continuously moving second's hand of 0 . 1 m length. The average acceleration of the tip of the hand (in units of ms - 2 ]) is of the order of :",
+   "o": [
+    "10 - 3",
+    "10 - 4",
+    "10 - 2",
+    "10 - 1"
+   ],
+   "a": 1,
+   "s": "The instantaneous acceleration of tip is given by ac = &#969; 2 R = 2 &#960; 60 2 &#215; 0 . 1 = 1 900 &#8776; 10 - 3",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-clock-has-a-continuously-moving-second-s-648b5a68417cc3fb48d66bc4"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d674bd",
+   "no": 75,
+   "q": "The trajectory of a projectile in a vertical plane is y = &#945; x - &#946; x 2 , where &#945; and &#946; are constants and x &#160; &#38; &#160; y are respectively the horizontal and vertical distances of the projectile from the point of projection. The angle of projection &#952; and the maximum height attained H are respectively given by",
+   "o": [
+    "tan - 1 &#945; , 4 &#945; 2 &#946;",
+    "tan - 1 &#946; &#945; , &#945; 2 &#946;",
+    "tan - 1 &#946; , &#945; 2 2 &#946;",
+    "tan - 1 &#945; , &#945; 2 4 &#946;"
+   ],
+   "a": 4,
+   "s": "y = &#945; x - &#946; x 2 comparing with trajectory equation y = x tan &#952; - 1 2 g x 2 u 2 cos 2 &#952; tan &#952; = &#945; &#8658; &#952; = tan - 1 &#945; &#946; = 1 2 g u 2 cos 2 &#952; u 2 = g 2 &#946; cos 2 &#952; Maximum height : H H = u 2 sin 2 &#952; 2 &#160; g = g 2 &#946; cos 2 &#952; sin 2 &#952; 2 &#160; g H = tan 2 &#952; 4 &#946; = &#945; 2 4 &#946;",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-trajectory-of-a-projectile-in-a-vertical-648b5a6b417cc3fb48d674bd"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e7b",
+   "no": 76,
+   "q": "A block of 200 &#160; g mass moves with a uniform speed in a horizontal circular groove, with vertical side walls of radius 20 &#160; cm . If the block takes 40 &#160; s to complete one round, the normal force by the side walls of the groove is:",
+   "o": [
+    "0 . 0314 &#160; N",
+    "9 . 859 &#215; 10 - 2 &#160; N",
+    "6 . 28 &#215; 10 - 3 &#160; N",
+    "9 . 859 &#215; 10 - 4 &#160; N"
+   ],
+   "a": 4,
+   "s": "N = m &#969; 2 R Given m = 0 . 2 &#160; kg , T = 40 &#160; S , R = 0 . 2 &#160; m Put values in equation 1 N = 9 . 859 &#215; 10 - 4 &#160; N",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-200-g-mass-moves-with-648b5a69417cc3fb48d66e7b"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d67034",
+   "no": 77,
+   "q": "If the angular velocity of earth's spin is increased such that the bodies at the equator start floating, the duration of the day would be approximately : (Take : g = 10 &#160; ms - 2 , the radius of earth, R = 6400 &#215; 10 3 &#160; m , Take &#960; = 3 . 14 )",
+   "o": [
+    "60 minutes",
+    "does not change",
+    "1200 minutes",
+    "84 minutes"
+   ],
+   "a": 4,
+   "s": "For objects to float, m g = m &#969; 2 R &#969; = angular velocity of the earth. R = Radius of earth &#969; = g R &#160; &#160; &#160; . . . 1 Duration of day = T T = 2 &#960; &#969; &#160; &#160; &#160; . . . 2 &#8658; T = 2 &#960; R g = 2 &#960; 6400 &#215; 10 3 10 &#8658; T 60 = 83 . 775 minutes &#8771; 84 minutes",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-the-angular-velocity-of-earth-s-spin-648b5a69417cc3fb48d67034"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f25",
+   "no": 78,
+   "q": "A modern grand-prix racing car of mass m is travelling on a flat track in a circular arc of radius R with a speed v . If the coefficient of static friction between the tyres and the track is &#956; s , then the magnitude of negative lift F L acting downwards on the car is:",
+   "o": [
+    "m v 2 &#956; s R + g",
+    "m v 2 &#956; s R - g",
+    "m g - v 2 &#956; s R",
+    "- m g + v 2 &#956; s R"
+   ],
+   "a": 2,
+   "s": "&#956; s N = m v 2 R N = m v 2 &#956; s R = m g + F L F L = m v 2 &#956; s R - m g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-modern-grand-prix-racing-car-of-mass-m-648b5a69417cc3fb48d66f25"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670e0",
+   "no": 79,
+   "q": "A boy reaches the airport and finds that the escalator is not working. He walks up the stationary escalator in time t 1 . If he remains stationary on a moving escalator then the escalator takes him up in time t 2 . The time taken by him to walk up on the moving escalator will be:",
+   "o": [
+    "t 1 t 2 t 2 - t 1",
+    "t 1 + t 2 2",
+    "t 1 t 2 t 2 + t 1",
+    "t 2 - t 1"
+   ],
+   "a": 3,
+   "s": "L = Length of escalator V b / ecc = L t 1 When only escalator is moving, V esc = L t 2 when both are moving, V b / g = V b / esc + V esc V b / g = L t 1 + L t 2 &#8658; t = L V b / g = t 1 t 2 t 1 + t 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-reaches-the-airport-and-finds-that-648b5a6a417cc3fb48d670e0"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67093",
+   "no": 80,
+   "q": "A butterfly is flying with a velocity 4 2 &#160; m &#160; s - 1 in north-east direction. Wind is slowly blowing at 1 &#160; m &#160; s - 1 from north to south. The resultant displacement of the butterfly in 3 seconds is:",
+   "o": [
+    "3 &#160; m",
+    "20 &#160; m",
+    "12 2 &#160; m",
+    "15 &#160; m"
+   ],
+   "a": 4,
+   "s": "V &#8594; BW = 4 2 cos 4 5 i ^ + 4 2 sin 4 5 j ^ = 4 i ^ + 4 j ^ V &#8594; w = - j ^ V &#8594; B = V &#8594; BW + V &#8594; w = 4 i ^ + 3 j ^ S &#8594; B = V &#8594; B &#215; t = ( 4 i ^ + 3 j ^ ) &#215; 3 = 12 i ^ + 9 j ^ S &#8594; B = ( 12 ) 2 + ( 9 ) 2 = 15 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-butterfly-is-flying-with-a-velocity-4-648b5a6a417cc3fb48d67093"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67419",
+   "no": 81,
+   "q": "A bomb is dropped by a fighter plane flying horizontally. To an observer sitting in the plane, the trajectory of the bomb is a :",
+   "o": [
+    "straight line vertically down the plane",
+    "parabola in a direction opposite to the motion of plane",
+    "parabola in the direction of motion of plane",
+    "hyperbola"
+   ],
+   "a": 1,
+   "s": "The bomb after being dropped from the plane will have only horizontal velocity but zero vertical velocity. This scenario is as same as if a body is horizontally projected from the top of a tower, and it hits the ground tracing a parabolic path. Hence, the trajectory of the bomb is also a parabola, in the direction of motion of the plane. But if we look the trajectory with respect to observer sitting in the plane then this looks like straight line vertically down the plane due to same horizontal velocity.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-bomb-is-dropped-by-a-fighter-plane-648b5a6b417cc3fb48d67419"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67410",
+   "no": 82,
+   "q": "A particle of mass m is suspended from a ceiling through a string of length L . The particle moves in a horizontal circle of radius r such that r = L 2 . The speed of particle will be :",
+   "o": [
+    "r g",
+    "2 r g",
+    "r g 2",
+    "2 r g"
+   ],
+   "a": 1,
+   "s": "sin &#952; = 1 2 &#952; = 45 &#176; tan &#952; = m v 2 r m g = v 2 r g = 1 v 2 = rg v = r g",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-m-is-suspended-from-648b5a6b417cc3fb48d67410"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67577",
+   "no": 83,
+   "q": "A player kicks a football with an initial speed of 25 &#160; m &#160; s - 1 at an angle of 45 &#176; from the ground. What are the maximum height and the time taken by the football to reach at the highest point during motion? (Take g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "h max = 15 . 625 &#160; m , &#160; T = 1 . 77 &#160; s",
+    "h max = 3 . 54 &#160; m , &#160; T = 0 . 125 &#160; s",
+    "h max = 10 &#160; m , &#160; T = 2 . 5 &#160; s",
+    "h max = 15 . 625 &#160; m , &#160; T = 3 . 54 &#160; s"
+   ],
+   "a": 1,
+   "s": "&#952; = 45 &#176; H = u 2 sin 2 &#952; 2 g = ( 25 ) 2 &#215; 1 2 2 &#215; 10 = 125 8 &#160; m and time t = T 2 = u sin &#952; g = 25 1 2 10 = 25 10 2 = 5 2 2 s",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-player-kicks-a-football-with-an-initial-648b5a6b417cc3fb48d67577"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e11",
+   "no": 84,
+   "q": "The ranges and heights for two projectiles projected with the same initial velocity at angles 42 &#176; and 48 &#176; with the horizontal are R 1 , &#160; R 2 and H 1 , &#160; H 2 respectively. Choose the correct option:",
+   "o": [
+    "R 1 = R 2 and H 1 = H 2",
+    "R 1 = R 2 and H 1 &#60; H 2",
+    "R 1 &#62; R 2 and H 1 = H 2",
+    "R 1 &#60; R 2 and H 1 &#60; H 2"
+   ],
+   "a": 2,
+   "s": "Range R = u 2 sin 2 &#952; g and same for &#952; and 90 - &#952; . So, same for 42 &#176; and 48 &#176; Maximum height H = u 2 sin 2 &#952; 2 g , so height is high for higher &#952; . So, H for 48 &#176; is higher than H for 42 &#176; .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-ranges-and-heights-for-two-projectiles-projected-648b5a69417cc3fb48d66e11"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6767f",
+   "no": 85,
+   "q": "A helicopter is flying horizontally with a speed v at an altitude h has to drop a food packet for a man on the ground. What is the distance of helicopter from the man when the food packet is dropped ?",
+   "o": [
+    "2 g h v 2 + 1 &#160; h 2",
+    "2 g h v 2 + h 2",
+    "2 g h v 2 + h 2",
+    "2 v 2 &#160; h &#160; g + h 2"
+   ],
+   "a": 4,
+   "s": "The aeroplane imparts v velocity to the food packet horizontally when dropping. Horizontal range of food packet = v &#215; 2 h g Also, Horizontal distance, travelled by aeroplane = v &#215; 2 h g thus, vertical distance between aeroplane and person = h distance = 2 v 2 &#160; h &#160; g + h 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-helicopter-is-flying-horizontally-with-a-speed-648b5a6b417cc3fb48d6767f"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678f5",
+   "no": 86,
+   "q": "Given below are two statements. One is labelled as Assertion A and the other is labelled as Reason R. Assertion A: Two identical balls A and B thrown with same velocity ' u ' at two different angles with horizontal attained the same range R . If A and B reached the maximum height h 1 and h 2 respectively, then R = 4 h 1 h 2 Reason R: Product of said heights. h 1 h 2 = u 2 sin 2 &#952; 2 g &#183; u 2 cos 2 &#952; 2 g",
+   "o": [
+    "Both A and R are true and R is the correct explanation of A.",
+    "Both A and R are true but R is NOT the correct explanation of A.",
+    "A is true but R is false.",
+    "A is false but R is true."
+   ],
+   "a": 1,
+   "s": "Range of two balls are R 1 = u 2 sin 2 &#952; 1 g = R 2 = u 2 sin 2 &#952; 2 g . Now, maximum height by both balls are h 1 = u 2 sin 2 &#952; 1 2 g and h 2 = u 2 cos 2 &#952; 2 2 g &#8756; h 1 h 2 = u 2 sin 2 &#952; 2 g u 2 cos 2 &#952; 2 g = u 2 sin &#952; cos &#952; 2 g = R 4 &#8658; R = 4 h 1 h 2 Hence, both A and R are true and R is the correct explanation of A.",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a6c417cc3fb48d678f5"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67739",
+   "no": 87,
+   "q": "A boy ties a stone of mass 100 &#160; g to the end of a 2 &#160; m long string and whirls it around in a horizontal plane. The string can withstand the maximum tension of 80 &#160; N . If the maximum speed with which the stone can revolve is K &#960; &#160; rev &#160; min - 1 . The value of K is : (Assume the string is massless and un-stretchable)",
+   "o": [
+    "400",
+    "300",
+    "600",
+    "800"
+   ],
+   "a": 3,
+   "s": "The maximum angular velocity of the stone is &#969; = r p m &#215; 2 &#960; 60 = K 30 &#160; rad &#160; s - 1 The tension in the string will provide the required centripetal force. Therefore, T = m &#969; 2 l &#8658; 80 = 0 . 1 &#215; K 30 2 &#215; 2 &#8658; K 2 = 360000 &#8658; K = 600",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-ties-a-stone-of-mass-100-648b5a6c417cc3fb48d67739"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b6c",
+   "no": 88,
+   "q": "A girl standing on road holds her umbrella at 45 &#176; with the vertical to keep the rain away. If she starts running without umbrella with a speed of 15 2 &#160; km &#160; h - 1 , the rain drops hit her head vertically. The speed of rain drops with respect to the moving girl is",
+   "o": [
+    "30 &#160; km &#160; h - 1",
+    "25 2 &#160; km &#160; h - 1",
+    "30 2 &#160; km &#160; h - 1",
+    "25 &#160; km &#160; h - 1"
+   ],
+   "a": 3,
+   "s": "v &#8594; r g = v &#8594; r - v &#8594; g From the above diagram, velocity of the raindrop wrt ground will be, v &#8594; r = 15 2 2 + 15 2 2 = 30 &#160; km &#160; h - 1 And velocity of the raindrop wrt the moving girl will be, v &#8594; r g = 15 2 = 30 2 &#160; km &#160; h - 1",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-girl-standing-on-road-holds-her-umbrella-648b5a6d417cc3fb48d67b6c"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67737",
+   "no": 89,
+   "q": "A projectile is projected with velocity of 25 &#160; m &#160; s - 1 at an angle &#952; with the horizontal. After t seconds its inclination with horizontal becomes zero. If R represents horizontal range of the projectile, the value of &#952; will be : [use use &#160; g = 10 &#160; m &#160; s - 2 ]",
+   "o": [
+    "1 2 sin - 1 5 t 2 4 R",
+    "1 2 sin - 1 4 R 5 t 2",
+    "tan - 1 4 t 2 5 R",
+    "cot - 1 R 20 t 2"
+   ],
+   "a": 4,
+   "s": "From the information given in the question, after time t the inclination of the projectile becomes zero i.e. the projectile is at the highest point. Therefore, t = T 2 = u sin &#952; g . The rang of the projectile R = 2 u 2 sin &#952; cos &#952; g . Now, R t 2 = 2 u 2 sin &#952; cos &#952; g &#215; g 2 u 2 sin 2 &#952; = 2 g cot &#952; &#8658; &#952; = cot - 1 R 20 t 2",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-is-projected-with-velocity-of-25-648b5a6c417cc3fb48d67737"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b6b",
+   "no": 90,
+   "q": "A projectile is launched at an angle &#945; with the horizontal with a velocity 20 &#160; m &#160; s - 1 . After 10 &#160; s , its inclination with horizontal is &#946; . The value of tan &#946; will be : g = 10 &#160; m &#160; s - 2 .",
+   "o": [
+    "tan &#945; + 5 sec &#945;",
+    "tan &#945; - 5 sec &#945;",
+    "2 tan &#945; - 5 sec &#945;",
+    "2 tan &#945; + 5 sec &#945;"
+   ],
+   "a": 2,
+   "s": "Component of velocity in horizontal direction, v x = 20 cos &#945; = v 2 cos &#946; Component of velocity in vertical direction, v y = 20 sin &#945; - g &#215; 10 = v 2 sin &#946; &#8658; tan &#946; = 20 sin &#945; - 100 20 cos &#945; &#8658; tan &#946; = tan &#945; - 5 cos &#945; &#8658; tan &#946; = tan &#945; - 5 sec &#945;",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-projectile-is-launched-at-an-angle-with-648b5a6d417cc3fb48d67b6b"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d2e",
+   "no": 91,
+   "q": "A ball is spun with angular acceleration &#945; = 6 t 2 - 2 t where t is in second and &#945; is in rad &#160; s - 2 . At t = 0 , the ball has angular velocity of 10 &#160; rad &#160; s - 1 and angular position of 4 &#160; rad . The most appropriate expression for the angular position of the ball is",
+   "o": [
+    "3 2 t 4 - t 2 + 10 t",
+    "t 4 2 - t 3 3 + 10 t + 4",
+    "2 t 4 3 - t 3 6 + 10 t + 12",
+    "2 t 4 - t 3 2 + 5 t + 4"
+   ],
+   "a": 2,
+   "s": "Given: &#945; = 6 t 2 - 2 t Using relation &#945; = d &#969; d t = 6 t 2 - 2 t Integrating the above, &#8747; 10 &#969; d &#969; = &#8747; 0 t 6 t 2 - 2 t d t &#8658; &#969; - 10 = 2 t 3 - t 2 Now, &#969; = d &#952; d t = 10 + 2 t 3 - t 2 &#8747; 4 &#952; d &#952; = &#8747; 0 t 10 + 2 t 3 - t 2 d t Integrating the above relation, &#952; - 4 = 10 t + t 4 2 - t 3 3 Thus, angular position of the ball is &#952; = t 4 2 - t 3 3 + 10 t + 4 .",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-spun-with-angular-acceleration-648b5a6e417cc3fb48d67d2e"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67ea8",
+   "no": 92,
+   "q": "A person can throw a ball upto a maximum range of 100 &#160; m . How high above the ground he can throw the same ball?",
+   "o": [
+    "25 &#160; m",
+    "50 &#160; m",
+    "100 &#160; m",
+    "200 &#160; m"
+   ],
+   "a": 2,
+   "s": "Horizontal range is maximum if the angle of projection is 45 &#176; and is given by R max = u 2 g Here, R m a x = 100 &#160; m Then, 100 = u 2 g &#160; &#160; &#8943; 1 If the ball is thrown vertically upward, then the ball will attain the maximum height from the ground as H max = u 2 2 g H max = 100 2 = 50 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-person-can-throw-a-ball-upto-a-648b5a6e417cc3fb48d67ea8"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67852",
+   "no": 93,
+   "q": "A ball is projected from the ground with a speed 15 &#160; m &#160; s - 1 at an angle &#952; with horizontal so that its range and maximum height are equal, then tan &#952; will be equal to",
+   "o": [
+    "1 4",
+    "1 2",
+    "2",
+    "4"
+   ],
+   "a": 4,
+   "s": "The range and the maximum height of the projectile are given as below, R = u 2 sin 2 &#952; g = 2 u 2 sin &#952; cos &#952; g H = u 2 sin 2 &#952; 2 g Therefore, As H = R &#8658; tan &#952; = 4",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-projected-from-the-ground-with-648b5a6c417cc3fb48d67852"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d679a9",
+   "no": 94,
+   "q": "Two projectiles are thrown with same initial velocity making an angle of 45 &#176; and 30 &#176; with the horizontal respectively. The ratio of their respective ranges will be",
+   "o": [
+    "1 : 2",
+    "2 : 1",
+    "2 : 3",
+    "3 : 2"
+   ],
+   "a": 3,
+   "s": "Let projection speed is u , The formula for the range of the projectile is given by, R = u 2 sin 2 &#952; g . Therefore, R 1 = u 2 sin 90 &#176; g ; &#160; R 2 = u 2 sin 60 &#176; g R 1 R 2 = sin 90 &#176; sin 60 &#176; = 2 3",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-projectiles-are-thrown-with-same-initial-velocity-648b5a6d417cc3fb48d679a9"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67961",
+   "no": 95,
+   "q": "Two projectile thrown at 30 &#176; and 45 &#176; with the horizontal respectively, reach the maximum height in same time. The ratio of their initial velocities is",
+   "o": [
+    "1 : 2",
+    "2 : 1",
+    "2 : 1",
+    "1 : 2"
+   ],
+   "a": 3,
+   "s": "Time taken to reach maximum height is given by t = u sin &#952; g , where, u is initial velocity. Here, t 1 = t 2 &#8756; u 1 sin &#952; 1 g = u 2 sin &#952; 2 g &#8658; u 1 sin 30 = u 2 sin 45 &#8658; u 1 u 2 = 1 2 1 2 = 2 1 = 2 : 1",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-projectile-thrown-at-30-and-45-with-648b5a6c417cc3fb48d67961"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b12",
+   "no": 96,
+   "q": "A body of mass 10 &#160; kg is projected at an angle of 45 &#176; with the horizontal. The trajectory of the body is observed to pass through a point 20 , 10 . If T is the time of flight, then its momentum vector, at time t = T 2 , is _____ . [Take g = 10 &#160; m &#160; s - 2 ]",
+   "o": [
+    "100 i ^ + 100 2 - 200 j ^ &#160; N &#160; s",
+    "100 2 i ^ + 100 - 200 2 j ^ &#160; N &#160; s",
+    "100 i ^ + 100 - 200 2 j ^ &#160; N &#160; s",
+    "100 2 i ^ + 100 2 - 200 j ^ &#160; N &#160; s"
+   ],
+   "a": 4,
+   "s": "It is given that the projectile passes through 20 , 10 and angle of projection is &#952; = 45 &#176; . Using the trajectory equation, y = x tan &#952; - g x 2 2 u 2 cos 2 &#952; &#8658; 10 = 20 - 10 100 u 2 &#8658; u = 20 &#160; m &#160; s - 1 Now the time of flight of projectile, T = 2 u sin &#952; g &#8658; T = 2 20 2 10 = 2 2 &#160; s &#8658; T 2 = 2 &#160; s Now velocity of the projectile at any time t can be written as, v &#8594; = u cos &#952; i ^ + u sin &#952; - g t j ^ &#8658; v &#8594; = 10 2 i ^ + ( 10 2 - 10 2 ] j ^ &#160; m &#160; s - 1 Therefore, momentum p &#8594; = M v &#8594; = 100 2 i ^ + 100 2 - 200 j ^ &#160; N &#160; s",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-10-kg-is-projected-648b5a6d417cc3fb48d67b12"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c7a",
+   "no": 97,
+   "q": "At time t = 0 a particle starts travelling from a height 7 z ^ &#160; cm in a plane keeping z coordinate constant. At any instant of time, it's position along the x and y directions are defined as 3 t and 5 t 3 respectively. At t = 1 &#160; s acceleration of the particle will be",
+   "o": [
+    "- 30 y",
+    "30 y",
+    "3 x + 15 y",
+    "3 x + 15 y + 7 z ^"
+   ],
+   "a": 2,
+   "s": "The position vector of the particle can be written as, r &#8594; = 3 t i ^ + 5 t 3 j ^ + 7 k ^ The velocity of the particle will be, v &#8594; = d r &#8594; d t = 3 i ^ + 15 t 2 j ^ Now the acceleration of the particle will be, a &#8594; = d v &#8594; d t = d 2 r &#8594; d t 2 = 30 t j ^ At t = 1 &#160; s &#8658; d 2 r d t 2 = 30 j ^",
+   "c": "Motion In Two Dimensions",
+   "topic": "Relative motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/at-time-t-0-a-particle-starts-648b5a6d417cc3fb48d67c7a"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67fb2",
+   "no": 98,
+   "q": "The maximum vertical height to which a man can throw a ball is 136 &#160; m . The maximum horizontal distance upto which he can throw the same ball is",
+   "o": [
+    "192 &#160; m",
+    "136 &#160; m",
+    "272 &#160; m",
+    "68 &#160; m"
+   ],
+   "a": 3,
+   "s": "Maximum height is achieved when the projection is along the vertical direction, H m a x = v 2 2 &#160; g = 136 &#160; m Now, for maximum range, angle of projection should be 45 &#176; . Therefore, R m a x = v 2 &#160; g = 2 H m a x = 2 136 = 272 &#160; m",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-vertical-height-to-which-a-man-648b5a6e417cc3fb48d67fb2"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680b7",
+   "no": 99,
+   "q": "Two objects are projected with same velocity u however at different angles &#945; and &#946; with the horizontal. If &#945; &#160; + &#946; = &#160; 90 &#176; , the ratio of horizontal range of the first object to the 2 nd object will be :",
+   "o": [
+    "4 &#160; : &#160; 1 &#160;",
+    "2 &#160; : &#160; 1",
+    "1 &#160; : &#160; 2",
+    "&#160; 1 &#160; : &#160; 1"
+   ],
+   "a": 4,
+   "s": "Given: &#945; + &#946; = 90 &#176; Range of the first projectile: R 1 = u 2 sin 2 &#945; g Range of the second projectile: R 2 = u 2 sin 2 &#946; g = u 2 sin ( 180 &#176; - 2 &#945; ) g = u 2 sin 2 &#945; g As we can see, both are equal. R 1 = R 2 Therefore, R 1 : R 2 = 1 : 1",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-objects-are-projected-with-same-velocity-u-648b5a6f417cc3fb48d680b7"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d8b",
+   "no": 100,
+   "q": "A ball is projected with kinetic energy E , at an angle of 60 &#176; to the horizontal. The kinetic energy of this ball at the highest point of its flight will become :",
+   "o": [
+    "Zero",
+    "E 2",
+    "E 4",
+    "E"
+   ],
+   "a": 3,
+   "s": "E = 1 2 m u 2 At the Highest point, velocity is equal to the horizontal component of the velocity of projection. Therefore, v = u cos 60 &#176; = u 2 &#8756; Kinetic energy at the topmost point = 1 2 &#160; m u 2 2 = E 4",
+   "c": "Motion In Two Dimensions",
+   "topic": "Projectile motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-projected-with-kinetic-energy-e-648b5a6e417cc3fb48d67d8b"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68061",
+   "no": 101,
+   "q": "A car is moving with a constant speed of 20 &#160; m &#160; s - 1 in a circular horizontal track of radius 40 &#160; m . A bob is suspended from the roof of the car by a massless string. The angle made by the string with the vertical will be : (Take g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "&#960; 6",
+    "&#960; 2",
+    "&#960; 4",
+    "&#960; 3"
+   ],
+   "a": 3,
+   "s": "Let the frame of reference to be attached to the car with x-axis along horizontal direction and y-axis along vertical direction. Since the frame of reference is a rotating frame, a centrifugal force term should be added while applying Newton's second law. Let &#952; be the angle made by the pendulum with the vertical. Applying Newton's second law for horizontal direction: T sin &#952; &#160; - m v 2 R = 0 (since the acceleration of the pendulum in the rotating frame is 0). &#8756; T sin &#952; &#160; = m v 2 R ..........(1) Applying Newton's second law for vertical direction: T cos &#952; - m g = 0 &#8658; T cos &#952; = m g ..........(2) Dividing equation 1 by equation 2: tan &#952; = v 2 R g = 20 2 40 10 = 1 &#8658; &#952; = &#960; 4",
+   "c": "Motion In Two Dimensions",
+   "topic": "Uniform Circular Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-car-is-moving-with-a-constant-speed-648b5a6f417cc3fb48d68061"
+  }
+ ]
+}
