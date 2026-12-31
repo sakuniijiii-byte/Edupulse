@@ -129,7 +129,11 @@ HC Verma (20), AR & Other Type (19), Exemplar (13), NEET 2025 Level (25),
 JEE-Mains (160), Past-Year splits 2019+ (21) / 2016–18 (5) / 2006–15 (14) /
 1998–2005 (12). Level 0.5 first question: `Question:41999` — tags
 `PMT 1985` + `NCERT`, `topics` populated (Electric Charges and Fields →
-Physics), `correctOptionIndex: 2`, `explanationWithoutAudio` just `"(3)"`.
+Physics), `correctOptionIndex: 2`, `explanationWithoutAudio` just `"(3)"`. The first 13 usable questions
+(source Q2/Q5 excluded — figure-only options) were imported into EduPulse's
+own Practice section as `data/physics-electric-charges-and-fields-neetprep-level05.json`
+(source: NEETprep · Level 0.5 partial; index regenerated, chapter count
+1358 → 1371). The remaining 70 need figure extraction from the source.
 
 ## Lecture videos / YouTube links (Score Booster follow-up)
 
