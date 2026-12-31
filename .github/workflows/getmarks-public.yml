@@ -18,8 +18,11 @@ on:
   workflow_dispatch:
     inputs:
       max:
-        description: Max public question pages to crawl
-        default: '200'
+        description: Max NEET public question pages to crawl (total records incl. resumed)
+        default: '7500'
+      jee_max:
+        description: Max total records after the JEE Main crawl (NEET records + JEE)
+        default: '14000'
       listings:
         description: Max chapter-listing pages to crawl (each seeds many questions)
         default: '40'
@@ -36,6 +39,7 @@ on:
       - scripts/getmarks-public-probe.mjs
       - scripts/getmarks-ncert-content.mjs
       - docs/getmarks-public/probe-guesses-r*.txt
+      - docs/getmarks-public/seeds-jee-main-chapters.txt
 
 permissions:
   contents: write
@@ -51,6 +55,7 @@ jobs:
     env:
       MAX: ${{ inputs.max || '7500' }}
       LISTINGS: ${{ inputs.listings || '120' }}
+      JEE_MAX: ${{ inputs.jee_max || '14000' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -130,10 +135,20 @@ jobs:
             --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a'
           head -30 docs/getmarks-public/public-questions.md
 
+      - name: Crawl JEE Main question pages (chapter listings)
+        run: |
+          # JEE Main has no questions sitemap, but its 99 chapter listing pages carry the
+          # chapter's ids in the flight payload and the same /exams/questions/<id> route serves them.
+          node scripts/getmarks-public-questions.mjs --out docs/getmarks-public \
+            --seeds docs/getmarks-public/seeds-jee-main-chapters.txt \
+            --resume docs/getmarks-public/public-questions.json \
+            --max "$JEE_MAX" --listings 120 --concurrency 6 --gap 120
+          head -8 docs/getmarks-public/public-questions.md
+
       - name: Build practice banks from the crawl
         run: |
           node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data \
-            --min 5 --max-chapters 120 --max-questions 8000 --prune
+            --min 5 --max-chapters 120 --max-questions 8000 --max-questions-jee 6000 --prune
           node scripts/generate-practice-bank-index.mjs --write || echo "index step skipped"
           git status --short data | head -20
 

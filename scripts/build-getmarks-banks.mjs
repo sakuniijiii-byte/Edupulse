@@ -22,7 +22,8 @@ const SRC = opt('src', 'docs/getmarks-public/public-questions.json');
 const OUT = opt('out', 'data');
 const MIN = Number(opt('min', '5'));
 const MAX_CHAPTERS = Number(opt('max-chapters', '40'));
-const MAX_QUESTIONS = Number(opt('max-questions', '600'));
+const MAX_QUESTIONS = Number(opt('max-questions', '600'));      // NEET bank budget
+const MAX_QUESTIONS_JEE = Number(opt('max-questions-jee', String(MAX_QUESTIONS))); // JEE Main bank budget
 const DRY = args.includes('--dry-run');
 const PRUNE = args.includes('--prune'); // delete existing *-getmarks.json banks that this run does not rewrite
 
@@ -40,8 +41,11 @@ for (const r of records) {
   if (!subject) continue; // only Physics / Chemistry / Biology map to the site's banks
   const chapter = (r.chapter || '').trim();
   if (!chapter) continue;
-  const key = `${subject}|${slug(chapter)}|${chapter}`;
-  if (!groups.has(key)) groups.set(key, { subject, chapter, items: [] });
+  // exam family decides the bank: NEET banks keep the historical `-getmarks` name,
+  // JEE Main questions go to a separate `-getmarks-jee` source so the two never mix
+  const family = /^JEE/i.test(String(r.exam || '')) ? 'jee' : 'neet';
+  const key = `${subject}|${slug(chapter)}|${chapter}|${family}`;
+  if (!groups.has(key)) groups.set(key, { subject, chapter, family, items: [] });
   groups.get(key).items.push(r);
 }
 
@@ -53,9 +57,12 @@ const chapters = [...groups.values()]
 
 const written = [];
 let total = 0;
+const familyTotal = { neet: 0, jee: 0 };
 for (const g of chapters) {
-  const budget = Math.min(g.items.length, MAX_QUESTIONS - total);
-  if (budget <= 0) break;
+  // each family gets its own budget so a big JEE crawl cannot starve the NEET banks
+  const cap = g.family === 'jee' ? MAX_QUESTIONS_JEE : MAX_QUESTIONS;
+  const budget = Math.min(g.items.length, cap - familyTotal[g.family]);
+  if (budget <= 0) continue;
   const items = g.items.slice(0, budget);
   const questions = items.map((r, i) => {
     const opts = r.options.slice(0, 4);
@@ -70,7 +77,7 @@ for (const g of chapters) {
       c: g.chapter,
       topic: r.topic || '',
       section: 'pyq',
-      source: 'getmarks',
+      source: g.family === 'jee' ? 'getmarks-jee' : 'getmarks',
       exam: r.exam ? `${r.examName || r.exam},${r.year || ''}`.replace(/,$/, '') : '',
       year: r.year || null,
       url: r.url,
@@ -78,19 +85,21 @@ for (const g of chapters) {
   }).filter((q) => q.a);
   if (!questions.length) continue;
 
+  const jee = g.family === 'jee';
   const bank = {
-    sourceId: 'getmarks',
-    sourceLabel: 'MARKS (getmarks.app)',
+    sourceId: jee ? 'getmarks-jee' : 'getmarks',
+    sourceLabel: jee ? 'MARKS JEE Main (getmarks.app)' : 'MARKS (getmarks.app)',
     exercise: 'pyq',
-    exerciseLabel: 'Previous Year Questions',
+    exerciseLabel: jee ? 'JEE Main Previous Year Questions' : 'Previous Year Questions',
     chapter: g.chapter,
     subject: g.subject,
     importSource: 'https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)',
     questions,
   };
-  const file = path.join(OUT, `${g.subject}-${slug(g.chapter)}-getmarks.json`);
+  const file = path.join(OUT, `${g.subject}-${slug(g.chapter)}-getmarks${jee ? '-jee' : ''}.json`);
+  familyTotal[g.family] += questions.length;
   if (!DRY) await writeFile(file, JSON.stringify(bank, null, 1) + '\n');
-  written.push({ file, subject: g.subject, chapter: g.chapter, questions: questions.length, available: g.items.length });
+  written.push({ file, subject: g.subject, chapter: g.chapter, family: g.family, questions: questions.length, available: g.items.length });
   total += questions.length;
 }
 
@@ -99,7 +108,7 @@ const pruned = [];
 if (PRUNE && !DRY) {
   const keep = new Set(written.map((w) => path.resolve(w.file)));
   for (const f of await readdir(OUT)) {
-    if (!f.endsWith('-getmarks.json')) continue;
+    if (!/-getmarks(-jee)?\.json$/.test(f)) continue;
     if (keep.has(path.resolve(path.join(OUT, f)))) continue;
     await unlink(path.join(OUT, f));
     pruned.push(f);
@@ -109,11 +118,12 @@ if (PRUNE && !DRY) {
 const md = [
   `# MARKS public-page banks — ${new Date().toISOString()}`,
   '',
-  `- source records: ${records.length} · chapters written: ${written.length} · questions written: ${total} (cap ${MAX_QUESTIONS}, min ${MIN}/chapter) · pruned stale banks: ${pruned.length}`,
+  `- source records: ${records.length} · chapters written: ${written.length} · questions written: ${total} (NEET cap ${MAX_QUESTIONS}, JEE cap ${MAX_QUESTIONS_JEE}, min ${MIN}/chapter) · pruned stale banks: ${pruned.length}`,
+  `- NEET: ${written.filter((w) => w.family === 'neet').length} banks / ${familyTotal.neet} questions · JEE Main: ${written.filter((w) => w.family === 'jee').length} banks / ${familyTotal.jee} questions`,
   '',
-  '| file | subject | chapter | questions | available |',
-  '|---|---|---|---|---|',
-  ...written.map((w) => `| \`${w.file}\` | ${w.subject} | ${w.chapter.replace(/\|/g, '\\|')} | ${w.questions} | ${w.available} |`),
+  '| file | family | subject | chapter | questions | available |',
+  '|---|---|---|---|---|---|',
+  ...written.map((w) => `| \`${w.file}\` | ${w.family} | ${w.subject} | ${w.chapter.replace(/\|/g, '\\|')} | ${w.questions} | ${w.available} |`),
   '',
 ].join('\n');
 if (!DRY) { await mkdir('docs/getmarks-public', { recursive: true }); await writeFile('docs/getmarks-public/banks-summary.md', md); }
