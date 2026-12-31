@@ -1,0 +1,2951 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Thermodynamics (C)",
+ "subject": "chemistry",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8074e81239f6567c4f433",
+   "no": 1,
+   "q": "Arrange the following isothermal processes in order of the magnitude of the work ( $p - V$ ) involved between states $1$ and $2$ . A. Expansion in single stage $w_A$ B. Expansion in multi stages $w_B$ C. Compression in single stage $w_C$ D. Compression in multi stages $w_D$ Choose the correct option.",
+   "o": [
+    "$|w_B| > |w_A| > |w_C| > |w_D|$",
+    "$|w_C| > |w_D| > |w_A| > |w_B|$",
+    "$|w_C| > |w_D| > |w_B| > |w_A|$",
+    "$|w_B| > |w_A| > |w_D| > |w_C|$"
+   ],
+   "a": 3,
+   "s": "Let State $1$ have pressure $P_1$ and volume $V_1$ , and State $2$ have pressure $P_2$ and volume $V_2$ . For an isothermal expansion, $V_2 > V_1$ and $P_1 > P_2$ . For expansion from State $1$ to State $2$ : In a single-stage expansion, the external pressure is constant at the final pressure $P_2$ . The magnitude of work is $|w_A| = P_2(V_2 - V_1)$ . In a multi-stage expansion, the external pressure is reduced in steps, keeping it closer to the internal pressure of the gas. The work done by the gas increases with the number of stages, reaching a maximum for a reversible process ( $|w_{rev}|$ ). Thus, $|w_{rev}| > |w_B| > |w_A|$ . For compression from State $2$ to State $1$ : In a single-stage compression, the external pressure is constant at the final pressure $P_1$ . The magnitude of work is $|w_C| = P_1(V_2 - V_1)$ . In a multi-stage compression, the external pressure is increased in steps. The work done on the gas decreases with the number of stages, reaching a minimum for a reversible process ( $|w_{rev}|$ ). Thus, $|w_C| > |w_D| > |w_{rev}|$ . Since $P_1 > P_2$ , the single-stage compression work $|w_C|$ is the largest, and the single-stage expansion work $|w_A|$ is the smallest. The reversible work magnitude $|w_{rev}|$ is the same for both expansion and compression between the same states. Combining these inequalities, we get: $|w_C| > |w_D| > |w_{rev}| > |w_B| > |w_A|$ Therefore, the correct order of the magnitude of work is $|w_C| > |w_D| > |w_B| > |w_A|$ . Answer: $|w_C| > |w_D| > |w_B| > |w_A|$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-isothermal-processes-in-order-of-69d8074e81239f6567c4f433"
+  },
+  {
+   "id": "gm-69d8074181239f6567c4f39c",
+   "no": 2,
+   "q": "Match List - I with List - II. Given $V_1$ and $V_2$ are initial and final volumes respectively. List - I (Isothermal process) List - II (Expression) A. Reversible expansion I. $q = 0$ B. Free expansion II. $q = nRT \\ln\\dfrac{V_2}{V_1}$ C. Irreversible Compression III. $w = -p_{ext}(V_1 - V_2)$ D. Cyclic reversible IV. $\\dfrac{q_{rev}}{T} = 0$ Choose the correct answer from the options given below :",
+   "o": [
+    "A-II, B-III, C-I, D-IV",
+    "A-II, B-I, C-IV, D-III",
+    "A-II, B-I, C-III, D-IV",
+    "A-I, B-II, C-III, D-IV"
+   ],
+   "a": 3,
+   "s": "For an isothermal reversible expansion, the change in internal energy $\\Delta U = 0$ . From the first law of thermodynamics, $q = -w$ . The work done is $w = -nRT \\ln\\left(\\dfrac{V_2}{V_1}\\right)$ , which gives $q = nRT \\ln\\left(\\dfrac{V_2}{V_1}\\right)$ . Thus, A matches II. For free expansion, the external pressure is zero ( $p_{ext} = 0$ ), so the work done $w = 0$ . Since the process is isothermal, $\\Delta U = 0$ . Therefore, the heat exchanged $q = 0$ . Thus, B matches I. For an irreversible compression, the work done against a constant external pressure is given by $w = -p_{ext}\\Delta V$ . This corresponds to the expression in III. Thus, C matches III. For a cyclic reversible process, the initial and final states are the same, so the change in entropy $\\Delta S = 0$ . Since $\\Delta S = \\dfrac{q_{rev}}{T}$ , we get $\\dfrac{q_{rev}}{T} = 0$ . Thus, D matches IV. The correct matching is A-II, B-I, C-III, D-IV. Answer: A-II, B-I, C-III, D-IV",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-69d8074181239f6567c4f39c"
+  },
+  {
+   "id": "gm-69d8076181239f6567c4f513",
+   "no": 3,
+   "q": "Consider the following data for the reaction $X_2(g) + Y_2(g) \\rightleftharpoons 2XY(g)$ at $600\\text{ K}$ . The $\\Delta_r G^\\circ$ (in kJ mol $^{-1}$ ) for the reaction is : Compound $\\Delta_f H^\\circ_{600K}$ (kJ mol $^{-1}$ ) $S^\\circ_{600K}$ (J mol $^{-1}$ K $^{-1}$ ) $XY(g)$ $42$ $200$ $X_2(g)$ $8$ $140$ $Y_2(g)$ $80$ $250$",
+   "o": [
+    "$-21000$",
+    "$-10$",
+    "$-1000$",
+    "$-9.012$"
+   ],
+   "a": 2,
+   "s": "The given reaction is $X_2(g) + Y_2(g) \\rightleftharpoons 2XY(g)$ . The standard enthalpy of reaction, $\\Delta_r H^\\circ$ , is calculated as: $\\Delta_r H^\\circ = \\sum \\Delta_f H^\\circ(\\text{products}) - \\sum \\Delta_f H^\\circ(\\text{reactants})$ $\\Delta_r H^\\circ = 2 \\Delta_f H^\\circ(XY) - [\\Delta_f H^\\circ(X_2) + \\Delta_f H^\\circ(Y_2)]$ $\\Delta_r H^\\circ = 2(42) - (8 + 80) = 84 - 88 = -4 \\text{ kJ mol}^{-1}$ The standard entropy of reaction, $\\Delta_r S^\\circ$ , is calculated as: $\\Delta_r S^\\circ = \\sum S^\\circ(\\text{products}) - \\sum S^\\circ(\\text{reactants})$ $\\Delta_r S^\\circ = 2 S^\\circ(XY) - [S^\\circ(X_2) + S^\\circ(Y_2)]$ $\\Delta_r S^\\circ = 2(200) - (140 + 250) = 400 - 390 = 10 \\text{ J K}^{-1} \\text{ mol}^{-1}$ Converting $\\Delta_r S^\\circ$ to $\\text{kJ K}^{-1} \\text{ mol}^{-1}$ : $\\Delta_r S^\\circ = \\dfrac{10}{1000} = 0.01 \\text{ kJ K}^{-1} \\text{ mol}^{-1}$ Now, using the Gibbs free energy equation: $\\Delta_r G^\\circ = \\Delta_r H^\\circ - T \\Delta_r S^\\circ$ $\\Delta_r G^\\circ = -4 - 600 \\times 0.01$ $\\Delta_r G^\\circ = -4 - 6 = -10 \\text{ kJ mol}^{-1}$ Answer: $-10$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-data-for-the-reaction-at-69d8076181239f6567c4f513"
+  },
+  {
+   "id": "gm-69d8076181239f6567c4f514",
+   "no": 4,
+   "q": "The correct order of molar heat capacities measured at $298\\text{ K}$ and $1\\text{ bar}$ is :",
+   "o": [
+    "Copper(s) > Bromine(l) > Helium(g)",
+    "Bromine(l) > Copper(s) > Helium(g)",
+    "Helium(g) > Bromine(l) > Copper(s)",
+    "Helium(g) > Bromine(l) = Copper(s)"
+   ],
+   "a": 2,
+   "s": "The molar heat capacity of Helium (a monatomic gas) at constant pressure is $C_p = \\dfrac{5}{2}R \\approx 20.8 \\text{ J K}^{-1} \\text{ mol}^{-1}$ . The molar heat capacity of Copper (a solid) follows the Dulong-Petit law, which gives $C_p \\approx 3R \\approx 24.9 \\text{ J K}^{-1} \\text{ mol}^{-1}$ . The molar heat capacity of Bromine (a diatomic liquid) is significantly higher due to translational, rotational, and vibrational degrees of freedom along with intermolecular interactions in the liquid state, having $C_p \\approx 75.7 \\text{ J K}^{-1} \\text{ mol}^{-1}$ . Therefore, the correct order of molar heat capacities is Bromine(l) > Copper(s) > Helium(g). Answer: Bromine(l) > Copper(s) > Helium(g)",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-order-of-molar-heat-capacities-measured-69d8076181239f6567c4f514"
+  },
+  {
+   "id": "gm-69d8075481239f6567c4f47d",
+   "no": 5,
+   "q": "Given below are two statements: Statement I: For an ideal gas, heat capacity at constant volume is always greater than the heat capacity at constant pressure. Statement II: In a constant volume process, no work is produced and all the heat withdrawn goes into the chaotic motion and is reflected by a temperature increase of the ideal gas. In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true"
+   ],
+   "a": 4,
+   "s": "For an ideal gas, the relationship between heat capacity at constant pressure ( $C_p$ ) and heat capacity at constant volume ( $C_v$ ) is given by Mayer's relation: $C_p - C_v = R$ Since the universal gas constant $R$ is a positive value, $C_p > C_v$ . Thus, Statement I is false. In a constant volume (isochoric) process, the change in volume $\\Delta V = 0$ . Work done, $W = P\\Delta V = 0$ . According to the first law of thermodynamics: $\\Delta U = q + W$ Since $W = 0$ , we get $\\Delta U = q_v$ . This means that in a constant volume process, no work is produced and all the heat absorbed by the system (withdrawn from the surroundings) goes entirely into increasing the internal energy (chaotic motion of the molecules). This increase in internal energy is reflected by an increase in the temperature of the ideal gas. Thus, Statement II is true. Therefore, Statement I is false but Statement II is true. Answer: Statement I is false but Statement II is true",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-for-69d8075481239f6567c4f47d"
+  },
+  {
+   "id": "gm-69d8075b81239f6567c4f4c8",
+   "no": 6,
+   "q": "Consider the following data. (i) $2Al(s) + 6HCl(aq) \\rightarrow Al_2Cl_6(aq) + 3H_2(g) + 1200$ kJ/mol (ii) $H_2(g) + Cl_2(g) \\rightarrow 2HCl(g) + 164$ kJ/mol (iii) $HCl(g) + aq \\rightarrow HCl(aq) + 83$ kJ/mol (iv) $Al_2Cl_6(s) + aq \\rightarrow Al_2Cl_6(aq) + 663$ kJ/mol The enthalpy of formation of anhydrous solid $Al_2Cl_6$ is :",
+   "o": [
+    "$-648$ kJ mol $^{-1}$",
+    "$-1350$ kJ mol $^{-1}$",
+    "$-2002$ kJ mol $^{-1}$",
+    "$-1527$ kJ mol $^{-1}$"
+   ],
+   "a": 4,
+   "s": "The given reactions with their enthalpy changes are: (i) $2Al(s) + 6HCl(aq) \\rightarrow Al_2Cl_6(aq) + 3H_2(g)$ , $\\Delta H_1 = -1200$ kJ/mol (ii) $H_2(g) + Cl_2(g) \\rightarrow 2HCl(g)$ , $\\Delta H_2 = -164$ kJ/mol (iii) $HCl(g) + aq \\rightarrow HCl(aq)$ , $\\Delta H_3 = -83$ kJ/mol (iv) $Al_2Cl_6(s) + aq \\rightarrow Al_2Cl_6(aq)$ , $\\Delta H_4 = -663$ kJ/mol The required reaction for the enthalpy of formation of anhydrous solid $Al_2Cl_6$ is: $2Al(s) + 3Cl_2(g) \\rightarrow Al_2Cl_6(s)$ This target equation can be obtained by applying the following algebraic operations on the given equations: Equation (i) $+ 3 \\times$ Equation (ii) $+ 6 \\times$ Equation (iii) $-$ Equation (iv) Let us verify by adding the modified equations: $2Al(s) + 6HCl(aq) \\rightarrow Al_2Cl_6(aq) + 3H_2(g)$ $3H_2(g) + 3Cl_2(g) \\rightarrow 6HCl(g)$ $6HCl(g) + aq \\rightarrow 6HCl(aq)$ $Al_2Cl_6(aq) \\rightarrow Al_2Cl_6(s) + aq$ Summing the above reactions and canceling common terms on both sides, we get: $2Al(s) + 3Cl_2(g) \\rightarrow Al_2Cl_6(s)$ The enthalpy of formation is calculated as: $\\Delta H_f = \\Delta H_1 + 3\\Delta H_2 + 6\\Delta H_3 - \\Delta H_4$ $\\Delta H_f = -1200 + 3(-164) + 6(-83) - (-663)$ $\\Delta H_f = -1200 - 492 - 498 + 663$ $\\Delta H_f = -2190 + 663 = -1527$ kJ/mol Answer: $-1527$ kJ mol $^{-1}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-data-i-kj-mol-ii-kj-mol-69d8075b81239f6567c4f4c8"
+  },
+  {
+   "id": "gm-69d8072e81239f6567c4f2bb",
+   "no": 7,
+   "q": "Gas 'A' undergoes change from state 'X' to state 'Y'. In this process, the heat absorbed and work done by the gas is $10$ J and $18$ J respectively. Now gas is brought back to state 'X' by another process during which $6$ J of heat is evolved. In the reverse process of 'Y' to 'X',",
+   "o": [
+    "$18$ J of the work is done by the gas 'A'.",
+    "$2$ J of the work is done by the gas 'A'.",
+    "$12$ J of the work is done on the gas 'A' by the surrounding.",
+    "$14$ J of the work is done on the gas 'A' by the surrounding."
+   ],
+   "a": 4,
+   "s": "Using the first law of thermodynamics, $\\Delta U = q + w$ . For the process from state X to state Y: Heat absorbed by the gas, $q_{X \\to Y} = +10$ J Work done by the gas, $w_{X \\to Y} = -18$ J Change in internal energy, $\\Delta U_{X \\to Y} = q_{X \\to Y} + w_{X \\to Y} = 10 - 18 = -8$ J For the reverse process from state Y to state X: Change in internal energy, $\\Delta U_{Y \\to X} = -\\Delta U_{X \\to Y} = +8$ J Heat evolved by the gas, $q_{Y \\to X} = -6$ J Let the work done on the gas be $w_{Y \\to X}$ . $\\Delta U_{Y \\to X} = q_{Y \\to X} + w_{Y \\to X}$ $8 = -6 + w_{Y \\to X}$ $w_{Y \\to X} = +14$ J Since the work done is positive, $14$ J of work is done on the gas by the surrounding. Answer: $14$ J of the work is done on the gas 'A' by the surrounding.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/gas-a-undergoes-change-from-state-x-to-69d8072e81239f6567c4f2bb"
+  },
+  {
+   "id": "gm-6983c1ad8bfdbb24356397c1",
+   "no": 8,
+   "q": "$20.0 \\mathrm{dm}^{3}$ of an ideal gas ' X ' at 600 K and 0.5 MPa undergoes isothermal reversible expansion until pressure of the gas is 0.2 MPa. Which of the following option is correct? (Given: $\\log 2=0.3010$ and $\\log 5=0.6989$ )",
+   "o": [
+    "$\\mathrm{w}=-9.1 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0, \\mathrm{q}=9.1 \\mathrm{~kJ}$",
+    "$\\mathrm{w}=+4.1 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=-4.1 \\mathrm{~kJ}$",
+    "$\\mathrm{w}=9.1 \\mathrm{~J}, \\Delta \\mathrm{U}=9.1 \\mathrm{~J}, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=0$",
+    "$\\mathrm{w}=-3.9 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=3.9 \\mathrm{~kJ}$"
+   ],
+   "a": 1,
+   "s": "For isothermal reversible process $\\Delta U = \\Delta H = 0$ $w_{iso} = -p_1 v_1 \\ln \\dfrac{P_1}{P_2}$ $w_{iso} = -0.5 \\times 10^6 \\times 20 \\times 10^{-3} \\ln \\dfrac{0.5}{0.2}$ $w_{iso} = -0.5 \\times 10^6 \\times 20 \\times 10^{-3} \\times 2.303 \\times (.6989 - .3010)$ $w \\simeq -9.1 \\text{ kJ}$ $q = -w = 9.1 \\text{ kJ}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/of-an-ideal-gas-x-at-6983c1ad8bfdbb24356397c1"
+  },
+  {
+   "id": "gm-6983c1b48bfdbb2435639816",
+   "no": 9,
+   "q": "The plot of $\\log _{10} \\mathrm{~K}$ vs $\\frac{1}{\\mathrm{~T}}$ gives a straight line. The intercept and slope respectively are (where K is equilibrium constant).",
+   "o": [
+    "$\\frac{\\Delta \\mathrm{S}^{\\mathrm{o}}}{2 \\cdot 303 \\mathrm{R}},-\\frac{\\Delta \\mathrm{H}^{\\mathrm{o}}}{2 \\cdot 303 \\mathrm{R}}$",
+    "$-\\frac{\\Delta \\mathrm{S}^{\\circ} \\mathrm{R}}{2 \\cdot 303}, \\frac{\\Delta \\mathrm{H}^{\\circ} \\mathrm{R}}{2 \\cdot 303}$",
+    "$\\frac{2 \\cdot 303 \\mathrm{R}}{\\Delta \\mathrm{H}^{\\mathrm{o}}}, \\frac{2 \\cdot 303 \\mathrm{R}}{\\Delta \\mathrm{~S}^{\\mathrm{o}}}$",
+    "$-\\frac{\\Delta \\mathrm{H}^{\\mathrm{o}}}{2 \\cdot 303 \\mathrm{R}}, \\frac{\\Delta \\mathrm{~S}^{\\mathrm{o}}}{2 \\cdot 303 \\mathrm{R}}$"
+   ],
+   "a": 1,
+   "s": "The relationship between the standard Gibbs free energy change and the equilibrium constant is given by $\\Delta G^o = -RT \\ln K$ . We also know that $\\Delta G^o = \\Delta H^o - T\\Delta S^o$ . Equating the two expressions: $-RT \\ln K = \\Delta H^o - T\\Delta S^o$ . Dividing by $-RT$ , we get: $\\ln K = -\\frac{\\Delta H^o}{RT} + \\frac{\\Delta S^o}{R}$ . To convert natural log to base 10, use $\\ln K = 2.303 \\log_{10} K$ : $2.303 \\log_{10} K = -\\frac{\\Delta H^o}{RT} + \\frac{\\Delta S^o}{R}$ . Dividing by $2.303$ : $\\log_{10} K = -\\frac{\\Delta H^o}{2.303RT} + \\frac{\\Delta S^o}{2.303R}$ . Rearranging in the form of a straight line equation $y = mx + c$ where $y = \\log_{10} K$ and $x = \\frac{1}{T}$ : $\\log_{10} K = \\left( -\\frac{\\Delta H^o}{2.303R} \\right) \\frac{1}{T} + \\frac{\\Delta S^o}{2.303R}$ . Comparing the terms: Intercept ( $c$ ) = $\\frac{\\Delta S^o}{2.303R}$ Slope ( $m$ ) = $-\\frac{\\Delta H^o}{2.303R}$ .",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-plot-of-vs-gives-a-straight-line-6983c1b48bfdbb2435639816"
+  },
+  {
+   "id": "gm-6983c1a18bfdbb2435639724",
+   "no": 10,
+   "q": "Match the LIST-I with LIST-II \\(\\begin{array}{|l|l|c|l|} \\hline \\text{List-I} & \\text{Isothermal process} \\\\ & \\text{for ideal gas system} & \\text{List-II} & \\text{Work done } (V_f > V_i) \\\\ \\hline \\text{A.} & \\text{Reversible expansion} & \\text{I.} & w = 0 \\\\ \\hline \\text{B.} & \\text{Free expansion} & \\text{II.} & w = -nRT \\ln \\dfrac{V_f}{V_i} \\\\ \\hline \\text{C.} & \\text{Irreversible expansion} & \\text{III.} & w = -p_{\\text{ex}}(V_f - V_i) \\\\ \\hline \\text{D.} & \\text{Irreversible compression} & \\text{IV.} & w = -p_{\\text{ex}}(V_i - V_f) \\\\ \\hline \\end{array}\\) Choose the correct answer from the options given below:",
+   "o": [
+    "A-I, B-III, C-II, D-IV",
+    "A-II, B-I, C-III, D-IV",
+    "A-IV, B-I, C-III, D-II",
+    "A-IV, B-II, C-III, D-I"
+   ],
+   "a": 2,
+   "s": "Matching isothermal processes with work expressions: A. Reversible expansion: In a reversible isothermal expansion from $V_i$ to $V_f$ (where $V_f > V_i$ ), the gas does work against external pressure equal to the surroundings. The work is $w = nRT \\ln \\frac{V_f}{V_i}$ , matching II. B. Free expansion: The gas expands into a vacuum with no external pressure opposition. No work is done: $w = 0$ , matching I. C. Irreversible expansion: Isothermal expansion from $V_i$ to $V_f$ against constant external pressure $p_{ex}$ . Work done is $w = -p_{ex}(V_f - V_i)$ , matching III. D. Irreversible compression: Isothermal compression from $V_i$ to $V_f$ (where $V_f < V_i$ ) against constant external pressure. Work is $w = -p_{ex}(V_i - V_f)$ , matching IV. The correct pairings are A-II, B-I, C-III, D-IV.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-the-list-i-with-list-ii-array-l-l-c-l-list-i-6983c1a18bfdbb2435639724"
+  },
+  {
+   "id": "gm-6983c1a78bfdbb2435639774",
+   "no": 11,
+   "q": "The heat of atomisation of methane and ethane are ' x ' $\\mathrm{kJ} \\mathrm{mol}^{-1}$ and ' y ' $\\mathrm{kJ} \\mathrm{mol}^{-1}$ respectively. The longest wavelength $(\\lambda)$ of light capable of breaking the $\\mathrm{C}-\\mathrm{C}$ bond can be expressed in SI unit as:",
+   "o": [
+    "$\\frac{\\mathrm{N}_{\\mathrm{A}} \\mathrm{hc}}{250(4 y-6 x)}$",
+    "$\\frac{\\mathrm{hc}}{1000}\\left(\\frac{y-6 x}{4}\\right)^{-1}$",
+    "$\\frac{\\mathrm{N}_{\\mathrm{A}} \\mathrm{hc}}{250(y-6 x)}$",
+    "$\\mathrm{N}_{\\text {A }} \\mathrm{hc}\\left(y-\\frac{6 x}{4}\\right)^{-1}$"
+   ],
+   "a": 1,
+   "s": "Heat of atomization: CH₄ has x kJ/mol (4 C-H bonds), C₂H₆ has y kJ/mol (1 C-C + 6 C-H bonds) Let C-H bond energy = a, C-C bond energy = b Then: x = 4a and y = b + 6a Solving: a = x/4, so b = y - 6x/4 = (4y - 6x)/4 kJ/mol Converting to J/mol: b = (4y - 6x) × 250 J/mol Using $E = \\frac{hc}{\\lambda}$ and $\\lambda = \\frac{hc}{E}$ : $\\lambda = \\frac{N_A hc}{250(4y - 6x)}$ (in SI units)",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-heat-of-atomisation-of-methane-and-ethane-6983c1a78bfdbb2435639774"
+  },
+  {
+   "id": "gm-6983c1968bfdbb243563969e",
+   "no": 12,
+   "q": "A cup of water at $5^{\\circ} \\mathrm{C}$ (system) is placed in a microwave oven and the oven is turned on for one minute during which the water begins to boil. Which of the following option is true ?",
+   "o": [
+    "$\\mathrm{q}=+\\mathrm{ve}, \\mathrm{w}=0, \\Delta \\mathrm{U}=-\\mathrm{ve}$",
+    "$\\mathrm{q}=+\\mathrm{ve}, \\mathrm{w}=-\\mathrm{ve}, \\Delta \\mathrm{U}=-\\mathrm{ve}$",
+    "$\\mathrm{q}=-\\mathrm{ve}, \\mathrm{w}=-\\mathrm{ve}, \\Delta \\mathrm{U}=-\\mathrm{ve}$",
+    "$\\mathrm{q}=+\\mathrm{ve}, \\mathrm{w}=-\\mathrm{ve}, \\Delta \\mathrm{U}=+\\mathrm{ve}$"
+   ],
+   "a": 4,
+   "s": "For water heating in a microwave: Heat (q): The microwave radiates electromagnetic energy that is absorbed by water molecules, so q = +ve Work (w): As water heats and boils, it expands against atmospheric pressure. The system does work on the surroundings, so w = -ve Internal Energy (ΔU): From the first law, ΔU = q + w. Since heat absorbed (+ve) is much larger in magnitude than work done against atmosphere (-ve), the net change is ΔU = +ve (confirmed by temperature increase from 5°C to boiling) Therefore: q = +ve, w = -ve, ΔU = +ve",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-cup-of-water-at-system-is-placed-6983c1968bfdbb243563969e"
+  },
+  {
+   "id": "gm-6983c18a8bfdbb2435639600",
+   "no": 13,
+   "q": "Match the LIST-I with LIST-II \\(\\begin{array}{|c|l|c|c|} \\hline & \\textbf{List-I (Thermodynamic Process)} & & \\textbf{List-II} \\\\ & & & \\textbf{(Magnitude in kJ)} \\\\ \\hline A. & \\begin{array}{l} \\text{Work done in reversible,} \\\\ \\text{isothermal expansion of }\\\\ \\text{2 mol ideal gas from } 2\\,\\mathrm{dm}^3 \\\\ \\text{ to } 20\\,\\mathrm{dm}^3 \\text{ at } 300\\,\\mathrm{K} \\end{array} & I. & 4 \\\\ \\hline B. & \\begin{array}{l} \\text{Work done in irreversible} \\\\ \\text{isothermal expansion of }\\\\ 1 \\text{ mol ideal gas from } 1\\,\\mathrm{m}^3 \\text{ to } 3\\,\\mathrm{m}^3 \\\\ \\text{at } 300\\,\\mathrm{K} \\text{ against} \\\\ \\text{constant pressure } 3\\,\\mathrm{kPa} \\end{array} & II. & 11.5 \\\\ \\hline C. & \\begin{array}{l} \\text{Change in internal energy} \\\\ \\text{for adiabatic expansion of }\\\\ 1 \\text{ mol ideal gas, } \\Delta T = 320\\,\\mathrm{K}, \\; \\\\ \\overline{C}_V=\\dfrac{3}{2}R \\end{array} & III. & 6 \\\\ \\hline D. & \\begin{array}{l} \\text{Change in enthalpy at constant} \\\\ \\text{pressure of }\\\\ 1 \\text{ mol ideal gas, } \\Delta T = 337\\,\\mathrm{K}, \\; \\\\ \\overline{C}_p=\\dfrac{5}{2}R \\end{array} & IV. & 7 \\\\ \\hline \\end{array}\\) Choose the correct answer from the options given below:",
+   "o": [
+    "A-II, B-III, C-I, D-IV",
+    "A-III, B-II, C-IV, D-I",
+    "A-II, B-I, C-III, D-IV",
+    "A-I, B-II, C-III, D-IV"
+   ],
+   "a": 1,
+   "s": "Calculate each thermodynamic quantity: A. Reversible isothermal expansion (2 mol, 2→20 dm³, 300 K): $W = nRT\\ln(V_2/V_1) = 2 \\times 8.314 \\times 300 \\times \\ln(10) = 2 \\times 8.314 \\times 300 \\times 2.303 = 11,481$ J ≈ 11.5 kJ → II B. Irreversible isothermal expansion (1 mol, 1→3 m³, 3 kPa constant pressure): $W = P_{ext}\\Delta V = 3000 \\times (3-1) = 6000$ J = 6 kJ → III C. Adiabatic expansion (1 mol, $\\Delta T$ = -320 K, $C_V = \\frac{3}{2}R$ ): $\\Delta U = nC_V|\\Delta T| = 1 \\times \\frac{3}{2} \\times 8.314 \\times 320 = 3,991$ J ≈ 4 kJ → I D. Enthalpy change (1 mol, $\\Delta T$ = 337 K, $C_p = \\frac{5}{2}R$ ): $\\Delta H = nC_p\\Delta T = 1 \\times \\frac{5}{2} \\times 8.314 \\times 337 = 7,016$ J ≈ 7 kJ → IV Matching: A-II, B-III, C-I, D-IV",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-the-list-i-with-list-ii-array-c-l-c-c-6983c18a8bfdbb2435639600"
+  },
+  {
+   "id": "gm-6983c1848bfdbb24356395bb",
+   "no": 14,
+   "q": "Consider the following data: $\\Delta_{f} \\mathrm{H}^{\\ominus}$ (methane, g $)=-\\mathrm{X} \\mathrm{kJ} \\mathrm{mol}{ }^{-1}$ Enthalpy of sublimation of graphite $=\\mathrm{Y} \\mathrm{kJ} \\mathrm{mol}^{-1}$ Dissociation enthalpy of $\\mathrm{H}_{2}=\\mathrm{Z} \\mathrm{kJ} \\mathrm{mol}{ }^{-1}$ The bond enthalpy of $\\mathrm{C}-\\mathrm{H}$ bond is given by :",
+   "o": [
+    "$\\frac{-X+Y+Z}{4}$",
+    "$\\frac{X+Y+4 Z}{2}$",
+    "$\\frac{X+Y+2 Z}{4}$",
+    "$X+Y+Z$"
+   ],
+   "a": 3,
+   "s": "For methane formation: $\\text{C(g)} + 2\\text{H}_2(g) \\rightarrow \\text{CH}_4(g)$ . Using enthalpy balance: $\\Delta_f H° = \\text{Bonds broken} - \\text{Bonds formed}$ . Breaking: sublimation of C (Y) and 2 H-H bonds (2Z); Forming: 4 C-H bonds. Energy equation: $-X = Y + 2Z - 4B$ where B is C-H bond enthalpy. Solving: $4B = X + Y + 2Z$ , so $B = \\frac{X + Y + 2Z}{4}$ .",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-data-methane-g-enthalpy-of-6983c1848bfdbb24356395bb"
+  },
+  {
+   "id": "gm-68542cc67c09d044e4c1a3be",
+   "no": 15,
+   "q": "Total enthalpy change for freezing of 1 mol of water at $10^{\\circ} \\mathrm{C}$ to ice at $-10^{\\circ} \\mathrm{C}$ is ____ (Given : $\\Delta_{\\text {fus }} H=x \\mathrm{~kJ} / \\mathrm{mol}$ ) $\\begin{aligned} & \\mathrm{C}_{\\mathrm{p}}\\left[\\mathrm{H}_2 \\mathrm{O}(\\mathrm{l})\\right]=\\mathrm{y} \\mathrm{J} \\mathrm{mol}^{-1} \\mathrm{~K}^{-1} \\\\ & \\mathrm{C}_{\\mathrm{p}}\\left[\\mathrm{H}_2 \\mathrm{O}(\\mathrm{s})\\right]=\\mathrm{z} \\mathrm{J} \\mathrm{mol}^{-1} \\mathrm{~K}^{-1}\\end{aligned}$",
+   "o": [
+    "$-x-10 y-10 z$",
+    "$-10(100 x+y+z)$",
+    "$10(100 x+y+z)$",
+    "$x-10 y-10 z$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\Delta H=1 \\times y(0-10)-x \\times 1000+1 \\times z\\left(-10^{\\circ}-0^{\\circ}\\right) \\\\ & \\Delta H=-10(100 x+y+z) \\text { Joule. }\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/total-enthalpy-change-for-freezing-of-1-mol-68542cc67c09d044e4c1a3be"
+  },
+  {
+   "id": "gm-68542cc47c09d044e4c1a3b5",
+   "no": 16,
+   "q": "The hydration energies of $\\mathrm{K}^{+}$ and $\\mathrm{Cl}^{-}$ are -x and -y $\\mathrm{kJ} / \\mathrm{mol}$ respectively. If lattice energy of KCl is -z $\\mathrm{kJ} / \\mathrm{mol}$ , then the heat of solution of KCl is :",
+   "o": [
+    "$+x-y-z$",
+    "$x+y+z$",
+    "$z-(x+y)$",
+    "$-\\mathrm{z}-(\\mathrm{x}+\\mathrm{y})$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} \\Delta \\mathrm{H}_{\\text {Sol}^{\\mathrm{n}}.} & =\\mathrm{L} \\cdot \\mathrm{E} \\cdot+(\\mathrm{H} \\cdot \\mathrm{E})_{\\mathrm{K}_{(\\mathrm{g})}^{+}}+(\\mathrm{HE})_{\\mathrm{Cl}_{(\\mathrm{g})}^{-1}} \\\\ & =\\mathrm{Z}-\\mathrm{x}-\\mathrm{y} \\\\ & =\\mathrm{z}-(\\mathrm{x}+\\mathrm{y})\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-hydration-energies-of-and-are-x-and-68542cc47c09d044e4c1a3b5"
+  },
+  {
+   "id": "gm-68542cc57c09d044e4c1a3b8",
+   "no": 17,
+   "q": "One mole of an ideal gas expands isothermally and reversibly from $10 \\mathrm{dm}^3$ to $20 \\mathrm{dm}^3$ at $300 \\mathrm{~K}. \\Delta \\mathrm{U}$ , q and work done in the process respectively are : Given : $\\mathrm{R}=8.3 \\mathrm{JK}^{-1}$ and $\\mathrm{mol}^{-1}$ $\\begin{aligned}<br />& \\text { In } 10=2.3 \\\\<br>& \\log 2=0.30 \\\\<br>& \\log 3=0.48<br />\\end{aligned}$",
+   "o": [
+    "$0,21.84 \\mathrm{~kJ},-1.26 \\mathrm{~kJ}$",
+    "$0,-17.18 \\mathrm{~kJ}, 1.718 \\mathrm{~J}$",
+    "$0,21.84 \\mathrm{~kJ}, 21,84 \\mathrm{~kJ}$",
+    "$0,178 \\mathrm{~kJ},-1.718 \\mathrm{~kJ}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & (10 \\mathrm{~L}, 300 \\mathrm{~K}) \\xrightarrow{\\mathrm{n}=1}(20 \\mathrm{~L}, 300 \\mathrm{~K}) \\\\ & -\\mathrm{q}=\\mathrm{w}=-\\mathrm{nRT} \\ln \\frac{\\mathrm{V}_2}{\\mathrm{~V}_1} \\\\ & =-8.3 \\times 300 \\times \\ln \\left(\\frac{20}{10}\\right) \\\\ & =-1.718 \\mathrm{~kJ} \\\\ & \\Rightarrow \\mathrm{q}=1.718 \\mathrm{~kJ} \\\\ & \\mathrm{w}=-1.718 \\mathrm{~kJ} \\\\ & \\Delta \\mathrm{U}=0(\\because \\Delta \\mathrm{~T}=0)\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/one-mole-of-an-ideal-gas-expands-isothermally-68542cc57c09d044e4c1a3b8"
+  },
+  {
+   "id": "gm-68542cc67c09d044e4c1a3bf",
+   "no": 18,
+   "q": "The correct statement amongst the following is :",
+   "o": [
+    "The term 'standard state' implies that the temperature is $0^{\\circ} \\mathrm{C}$",
+    "The standard state of pure gas is the pure gas at a pressure of 1 bar and temperature 273 K",
+    "$\\Delta_{\\mathrm{f}} \\mathrm{H}_{298}^\\theta$ is zero for $\\mathrm{O}(\\mathrm{g})$",
+    "$\\Delta_{\\mathrm{f}} \\mathrm{H}_{500}^\\theta$ is zero for $\\mathrm{O}_2(\\mathrm{~g})$"
+   ],
+   "a": 4,
+   "s": "For standard state $\\Rightarrow$ pressure $=1$ bar and temperature is specified only $\\Rightarrow\\left(\\Delta \\mathrm{H}_{\\mathrm{f}}^{\\mathrm{o}}\\right)_{\\mathrm{O}_{2,(\\mathrm{~g})}}=0$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-statement-amongst-the-following-is-68542cc67c09d044e4c1a3bf"
+  },
+  {
+   "id": "gm-68542cc57c09d044e4c1a3bd",
+   "no": 19,
+   "q": "Consider the given data : (a) $\\mathrm{HCl}(\\mathrm{g})+10 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{l}) \\rightarrow \\mathrm{HCl}.10 \\mathrm{H}_2 \\mathrm{O}$ $\\Delta \\mathrm{H}=-69.01 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ (b) $\\mathrm{HCl}(\\mathrm{g})+40 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{l}) \\rightarrow \\mathrm{HCl}.40 \\mathrm{H}_2 \\mathrm{O}$ $\\Delta \\mathrm{H}=-72.79 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ Choose the correct statement :",
+   "o": [
+    "Dissolution of gas in water is an endothermic process",
+    "The heat of solution depends on the amount of solvent.",
+    "The heat of dilution for the $\\mathrm{HCl}\\left(\\mathrm{HCl} \\cdot 10 \\mathrm{H}_2 \\mathrm{O}\\right.$ to $\\left.\\mathrm{HCl}.40 \\mathrm{H}_2 \\mathrm{O}\\right)$ is $3.78 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ .",
+    "The heat of formation of HCl solution is represented by both (a) and (b)"
+   ],
+   "a": 2,
+   "s": "From the given information $\\Delta \\mathrm{H}$ is negative so it means dissolution of gas $\\mathrm{HCl}(\\mathrm{g})$ is exothermic. $\\mathrm{HCl}(\\mathrm{g})+10 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{l}) \\rightarrow \\mathrm{HCl}.10 \\mathrm{H}_2 \\mathrm{O}$ ...(1) $\\Delta \\mathrm{H}_1=-69.01 \\frac{\\mathrm{~kJ}}{\\mathrm{~mol}}$ $\\mathrm{HCl}(\\mathrm{g})+40 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{l}) \\rightarrow \\mathrm{HCl}.40 \\mathrm{H}_2 \\mathrm{O}$ ...(2) $\\Delta \\mathrm{H}_2=-72.79 \\frac{\\mathrm{~kJ}}{\\mathrm{~mol}}$ Hence heat of solution depends upon amount of solvent By equation..(2) - equation $\\mathrm{HCl}.10 \\mathrm{H}_2 \\mathrm{O}+30 \\mathrm{H}_2 \\mathrm{O}(\\ell) \\rightarrow \\mathrm{HCl} \\cdot 40 \\mathrm{H}_2 \\mathrm{O}$ So Heat of dilution $=-72.79-(-69.01)$ $=-3.78 \\frac{\\mathrm{~kJ}}{\\mathrm{~mol}}$ Hence option (3) is incorrect. For heat of formation reactant should be in elemental form hence option (4) is incorrect",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-given-data-a-b-choose-68542cc57c09d044e4c1a3bd"
+  },
+  {
+   "id": "gm-68542cc57c09d044e4c1a3b9",
+   "no": 20,
+   "q": "Let us consider a reversible reaction at temperature, T. In this reaction, both $\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{S}$ were observed to have positive values. If the equilibrium temperature is Te , then the reaction becomes spontaneous at :",
+   "o": [
+    "$\\mathrm{T}=\\mathrm{Te}$",
+    "$\\mathrm{Te} \\gt \\mathrm{T}$",
+    "$\\mathrm{T} \\gt \\mathrm{Te}$",
+    "$\\mathrm{Te}=5 \\mathrm{~T}$"
+   ],
+   "a": 3,
+   "s": "For reaction to be spontaneous according to $2^{\\text {nd }}$ law: $\\begin{aligned}<br />& \\Delta \\mathrm{G} \\lt 0 \\\\<br>& \\Rightarrow \\Delta \\mathrm{H}-\\mathrm{T} \\Delta \\mathrm{~S} \\lt 0 \\\\<br>& \\Rightarrow \\mathrm{~T} \\gt \\left(\\frac{\\Delta \\mathrm{H}}{\\Delta \\mathrm{~S}}\\right)=\\mathrm{T}_{\\mathrm{e}} \\\\<br>& \\Rightarrow \\mathrm{~T} \\gt \\mathrm{T}_{\\mathrm{e}}<br />\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/let-us-consider-a-reversible-reaction-at-temperature-68542cc57c09d044e4c1a3b9"
+  },
+  {
+   "id": "gm-68542cc47c09d044e4c1a3b4",
+   "no": 21,
+   "q": "Which of the following properties will change when system containing solution 1 will become solution 2?",
+   "o": [
+    "Molar heat capacity",
+    "Density",
+    "Concentration",
+    "Gibbs free energy"
+   ],
+   "a": 4,
+   "s": "Both solutions are having same composition, which is 1 mole of ' $x$ ' in 1 ' $\\ell$ ' water, so all the intensive properties will remain same, but as total amount is greater in solution ' 1 ' compared to solution ' 2 '. So extensive properties will be different hence Gibbs free energy will be different.",
+   "c": "Thermodynamics (C)",
+   "topic": "System and surrounding",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-properties-will-change-when-68542cc47c09d044e4c1a3b4"
+  },
+  {
+   "id": "gm-68542cc57c09d044e4c1a3bb",
+   "no": 22,
+   "q": "Given below are two statements : Statement I : When a system containing ice in equilibrium with water (liquid) is heated, heat is absorbed by the system and there is no change in the temperature of the system until whole ice gets melted. Statement II : At melting point of ice, there is absorption of heat in order to overcome intermolecular forces of attraction within the molecules of water in ice and kinetic energy of molecules is not increased at melting point. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true",
+    "Statement I is false but Statement II is true"
+   ],
+   "a": 3,
+   "s": "At melting point when ice melts, supplied heat is utilised to overcome intermolecular attraction within the molecules so temperature remain constant.",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-68542cc57c09d044e4c1a3bb"
+  },
+  {
+   "id": "gm-68542cc67c09d044e4c1a3c1",
+   "no": 23,
+   "q": "Two vessels A and B are connected via stopcock. The vessel A is filled with a gas at a certain pressure. The entire assembly is immersed in water and is allowed to come to thermal equilibrium with water. After opening the stopcock the gas from vessel A expands into vessel B and no change in temperature is observed in the thermometer. Which of the following statement is true?",
+   "o": [
+    "\\(d w \\neq 0\\)",
+    "\\(\\mathrm{dq} \\neq 0\\)",
+    "\\(\\mathrm{dU} \\neq 0\\)",
+    "The pressure in the vessel \\(B\\) before opening the stopcock is zero."
+   ],
+   "a": 4,
+   "s": "It is free expansion of gas \\(\\Rightarrow P_{\\text {ext }}=0\\) Where \\(\\mathrm{w}=0, \\mathrm{q}=0\\) and \\(\\Delta \\mathrm{U}=0\\)",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-vessels-a-and-b-are-connected-via-68542cc67c09d044e4c1a3c1"
+  },
+  {
+   "id": "gm-68542cc47c09d044e4c1a3b6",
+   "no": 24,
+   "q": "Arrange the following in order of magnitude of work done by the system / on the system at constant temperature : (a) $\\left|\\mathrm{w}_{\\text {reversible }}\\right|$ for expansion in infinite stage. (b) $\\left|w_{\\text {irreversible }}\\right|$ for expansion in single stage. (c) $\\left|w_{\\text {reversible }}\\right|$ for compression in infinite stage. (d) $\\left|w_{\\text {irreversible }}\\right|$ for compression in single stage. Choose the correct answer from the options given below:",
+   "o": [
+    "$a \\gt b \\gt c \\gt d$",
+    "$d \\gt c=a \\gt b$",
+    "$c=a \\gt d \\gt b$",
+    "$a \\gt c \\gt b \\gt d$"
+   ],
+   "a": 2,
+   "s": "For isothermal process $\\begin{aligned}<br />& \\left|\\mathrm{W}_{\\text {reversible }}\\right|_{\\text {expansion }}=\\left|\\mathrm{W}_{\\text {reversible }}\\right|_{\\text {compression }} \\\\<br>& =-\\mathrm{nRT} \\ln \\frac{\\mathrm{~V}_{\\mathrm{f}}}{\\mathrm{~V}_{\\mathrm{i}}} \\\\<br>& \\left|\\mathrm{~W}_{\\text {irreversible }}\\right|_{\\text {expansion }} \\lt \\left|\\mathrm{W}_{\\text {irreversible }}\\right|_{\\text {compression }} \\\\<br>& \\mathrm{d} \\gt \\mathrm{c}=\\mathrm{a} \\gt \\mathrm{b} \\\\<br>& \\left|\\mathrm{~W}_{\\text {irreversible }}\\right|_{\\text {expansion }}=-\\mathrm{P}_{\\text {ext }}\\left(\\mathrm{V}_{\\mathrm{f}}-\\mathrm{V}_{\\mathrm{i}}\\right)<br />\\end{aligned}$ We can compare work by area of PV graph",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-in-order-of-magnitude-of-68542cc47c09d044e4c1a3b6"
+  },
+  {
+   "id": "gm-67a2eed0c8b73881fdaea31b",
+   "no": 25,
+   "q": "500 J of energy is transferred as heat to 0.5 mol of Argon gas at 298 K and 1.00 atm. The final temperature and the change in internal energy respectively are: Given : \\(\\mathrm{R}=8.3 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\)",
+   "o": [
+    "378 K and 500 J",
+    "368 K and 500 J",
+    "348 K and 300 J",
+    "378 K and 300 J"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{q}_{\\mathrm{p}}=\\mathrm{n} \\times \\mathrm{c}_{\\mathrm{p}} \\times \\Delta \\mathrm{T} \\\\ & \\Rightarrow 500=0.5 \\times \\frac{5}{2} \\times 8.3\\left(\\mathrm{~T}_{\\mathrm{f}}-298\\right) \\\\ & \\Rightarrow \\mathrm{T}_{\\mathrm{f}} \\simeq 346.2 \\mathrm{~K} \\\\ & \\frac{\\Delta \\mathrm{H}}{\\Delta \\mathrm{U}}=\\frac{\\mathrm{C}_{\\mathrm{p}}}{\\mathrm{C}_{\\mathrm{v}}}=\\left(\\frac{5}{3}\\right) \\\\ & \\Rightarrow \\Delta \\mathrm{U}=\\frac{3}{5} \\times 500=300 \\mathrm{~J}\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/500-j-of-energy-is-transferred-as-heat-67a2eed0c8b73881fdaea31b"
+  },
+  {
+   "id": "gm-67a2eedac8b73881fdaea378",
+   "no": 26,
+   "q": "If $\\quad C$ (diamond $) \\rightarrow C$ (graphite $)+\\mathrm{X} \\mathrm{kJ} \\mathrm{mol}^{-1}$ $\\mathrm{C}($ diamond $)+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{CO}_2(\\mathrm{~g})+\\mathrm{Y} \\mathrm{kJ} \\mathrm{mol}^{-1}$ C (graphite) $+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{CO}_2(\\mathrm{~g})+\\mathrm{Z} \\mathrm{kJ} \\mathrm{mol}^{-1}$ at constant temperature. Then",
+   "o": [
+    "X=-Y+Z",
+    "-X=Y+Z",
+    "X=Y+Z",
+    "X=Y-Z"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/if-diamond-graphite-diamond-c-graphite-at-constant-67a2eedac8b73881fdaea378"
+  },
+  {
+   "id": "gm-67a2eec0c8b73881fdaea295",
+   "no": 27,
+   "q": "Ice and water are placed in a closed container at a pressure of 1 atm and temperature 273.15 K . If pressure of the system is increased 2 times, keeping temperature constant, then identify correct observation from following",
+   "o": [
+    "Volume of system increases .",
+    "The solid phase (ice) disappears completely.",
+    "Liquid phase disappears completely.",
+    "The amount of ice decreases."
+   ],
+   "a": 2,
+   "s": "If pressure is made two time then mixture of ice and water will completely convert into water (liquid) form.",
+   "c": "Thermodynamics (C)",
+   "topic": "System and surrounding",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/ice-and-water-are-placed-in-a-closed-67a2eec0c8b73881fdaea295"
+  },
+  {
+   "id": "gm-67a2eec9c8b73881fdaea2df",
+   "no": 28,
+   "q": "An ideal gas undergoes a cyclic transformation starting from the point $A$ and coming back to the same point by tracing the path $\\mathrm{A} \\rightarrow \\mathrm{B} \\rightarrow \\mathrm{C} \\rightarrow \\mathrm{D} \\rightarrow \\mathrm{A}$ as shown in the three cases above. Choose the correct option regarding $\\Delta \\mathrm{U}$ :",
+   "o": [
+    "$\\Delta \\mathrm{U}($ Case-I $)=\\Delta \\mathrm{U}($ Case-II $)=\\Delta \\mathrm{U}($ Case-III $)$",
+    "$\\Delta \\mathrm{U}($ Case-I $)\\gt\\Delta \\mathrm{U}($ Case-III $)\\gt\\Delta \\mathrm{U}($ Case-II $)$",
+    "$\\Delta \\mathrm{U}($ Case-III $)\\gt\\Delta \\mathrm{U}($ Case-II $)\\gt\\Delta \\mathrm{U}($ Case-I $)$",
+    "$\\Delta \\mathrm{U}($ Case-I $)\\gt\\Delta \\mathrm{U}($ Case-II $)\\gt\\Delta \\mathrm{U}($ Case-III $)$"
+   ],
+   "a": 1,
+   "s": "As internal energy ' $U$ ' is a state function, its cyclic integral must be zero in a cyclic process $\\therefore \\Delta U \\text { case }(I)=\\Delta U \\text { case }(\\text { II })=\\Delta U \\text { case }(\\text { III })$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-a-cyclic-transformation-starting-67a2eec9c8b73881fdaea2df"
+  },
+  {
+   "id": "gm-67a2eeb7c8b73881fdaea24b",
+   "no": 29,
+   "q": "Which of the following mixing of 1 M base and 1 M acid leads to the largest increase in temperature?",
+   "o": [
+    "$30 \\mathrm{~mL} \\mathrm{CH}_3 \\mathrm{COOH}$ and 30 mL NaOH",
+    "45 mL $\\mathrm{CH}_3$ COOH and 25 mL NaOH",
+    "30 mL HCl and 30 mL NaOH",
+    "50 mL HCl and 20 mL NaOH"
+   ],
+   "a": 3,
+   "s": "The rise in temperature of neutralization reaction will be maximum for maximum number of moles of strong acid and strong base neutralized and lower volume of final solution. (3) $\\mathrm{HCl}+\\mathrm{NaOH} \\rightarrow \\mathrm{NaCl}+\\mathrm{H}_2 \\mathrm{O}$ mmol $30 \\quad 30$ Final volume of solution $=60 \\mathrm{~mL}$ Option (1) and (2) have weak acids and in option (4) only 20 mmol of HCl will be neutralized with 70 mL final volume.",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-mixing-of-1-m-67a2eeb7c8b73881fdaea24b"
+  },
+  {
+   "id": "gm-67a2eeb8c8b73881fdaea24c",
+   "no": 30,
+   "q": "$\\begin{aligned} & \\mathrm{S}(\\mathrm{~g})+\\frac{3}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{SO}_3(\\mathrm{~g})+2 x \\mathrm{kcal} \\\\ & \\mathrm{SO}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{SO}_3(\\mathrm{~g})+y \\mathrm{kcal} \\end{aligned}$ The heat of formation of $\\mathrm{SO}_2(\\mathrm{~g})$ is given by :",
+   "o": [
+    "$x+y \\mathrm{kcal}$",
+    "$y-2 x \\mathrm{kcal}$",
+    "$\\frac{2 x}{y} \\mathrm{kcal}$",
+    "$2 x+y \\mathrm{kcal}$"
+   ],
+   "a": 2,
+   "s": "(i) $\\mathrm{S}(\\mathrm{g})+\\frac{3}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{SO}_3(\\mathrm{~g})+2 x$ kcal $\\Delta \\mathrm{H}_1$ (ii) $\\mathrm{SO}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{SO}_3(\\mathrm{~g})+y$ kcal $\\Delta \\mathrm{H}_2$ (i) - (ii) $\\begin{aligned} & \\mathrm{S}(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{SO}_2(\\mathrm{~g}) \\Delta \\mathrm{H} \\\\ & \\Delta \\mathrm{H}=\\Delta \\mathrm{H}_1-\\Delta \\mathrm{H}_2 \\\\ & =-2 x-(-y)=(y-2 x) \\mathrm{kcal} \\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-heat-of-formation-of-is-given-by-67a2eeb8c8b73881fdaea24c"
+  },
+  {
+   "id": "gm-67a2eeadc8b73881fdaea1f3",
+   "no": 31,
+   "q": "Let us consider an endothermic reaction which is non-spontaneous at the freezing point of water. However, the reaction is spontaneous at boiling point of water. Choose the correct option.",
+   "o": [
+    "Both $\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{S}$ are (-ve)",
+    "$\\Delta \\mathrm{H}$ is (-ve) but $\\Delta \\mathrm{S}$ is (+ve)",
+    "$\\Delta \\mathrm{H}$ is $(+\\mathrm{ve})$ but $\\Delta \\mathrm{S}$ is $(-\\mathrm{ve})$",
+    "Both $\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{S}$ are (+ve)"
+   ],
+   "a": 4,
+   "s": "On increasing temperature, the given endothermic reaction becomes spontaneous. $\\Delta G=\\Delta H-T \\Delta S$ For spontaneity, $\\Delta \\mathrm{G} < 0$ Given, $\\Delta \\mathrm{H}>0$ So, $\\Delta \\mathrm{S}$ should be +ve.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/let-us-consider-an-endothermic-reaction-which-is-67a2eeadc8b73881fdaea1f3"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65415",
+   "no": 32,
+   "q": "The heat required to raise the temperature of body by 1 K is called",
+   "o": [
+    "specific heat",
+    "thermal capacity",
+    "water equivalent",
+    "none of these"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/the-heat-required-to-raise-the-temperature-of-648b5a61417cc3fb48d65415"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653e0",
+   "no": 33,
+   "q": "If an endothermic reaction is non- spantaneous at freezing point of water and becomes feasible at its boiling point, then",
+   "o": [
+    "$\\Delta \\mathrm{H}$ is - ve, $\\Delta \\mathrm{S}$ is + ve",
+    "$\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{S}$ both are $+$ ve",
+    "$\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{S}$ both are $-$ ve",
+    "$\\Delta \\mathrm{H}$ is $+$ ve, $\\Delta \\mathrm{S}$ is $-\\mathrm{ve}$"
+   ],
+   "a": 2,
+   "s": "$\\Delta \\mathrm{H}$ +ve at low temperature and $\\Delta \\mathrm{S}$ +ve at low temperature shows that reaction is non spontaneous At high temperature (boiling point) becomes feasible",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/if-an-endothermic-reaction-is-non-spantaneous-at-648b5a61417cc3fb48d653e0"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653e1",
+   "no": 34,
+   "q": "A heat engine absorbs heat $Q_1$ at temperature $T_1$ and heat $Q_2$ at temperature $T_2$ . Work done by the engine is $J\\left(Q_1+Q_2\\right)$ . This data",
+   "o": [
+    "violates $1^{\\text {st }}$ law of thermodynamics",
+    "violates $1^{\\text {st }}$ law of thermodynamics if $Q_1$ is $-v e$",
+    "violates $1^{\\text {st }}$ law of thermodynamics if $Q_2$ is $-$ ve",
+    "does not violate $1^{\\text {st }}$ law of thermodynamics"
+   ],
+   "a": 1,
+   "s": "Some mechanical energy is always converted (lost) to other forms of energy.",
+   "c": "Thermodynamics (C)",
+   "topic": "Carnot engine",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/a-heat-engine-absorbs-heat-at-temperature-and-648b5a61417cc3fb48d653e1"
+  },
+  {
+   "id": "gm-67a2eea4c8b73881fdaea1a5",
+   "no": 35,
+   "q": "The effect of temperature on spontaneity of reactions are represented as :",
+   "o": [
+    "(B) and (C) only",
+    "(B) and (D) only",
+    "(A) and (D) only",
+    "(A) and (C) only"
+   ],
+   "a": 1,
+   "s": "$\\because \\Delta \\mathrm{G}=\\Delta \\mathrm{H}-\\mathrm{T} \\Delta \\mathrm{~S}$ For spontaneity of reaction: $\\Delta \\mathrm{G}=-\\mathrm{ve}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-effect-of-temperature-on-spontaneity-of-reactions-67a2eea4c8b73881fdaea1a5"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654f2",
+   "no": 36,
+   "q": "The enthalpy change for a reaction does not depend upon",
+   "o": [
+    "use of different reactants for the same product",
+    "the nature of intermediate reaction steps",
+    "the differences in initial or final temperatures of involved substances",
+    "the physical states of reactants and products"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpy-change-for-a-reaction-does-not-648b5a61417cc3fb48d654f2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654ef",
+   "no": 37,
+   "q": "The correct relationship between free energy change in a reaction and the corresponding equilibrium constant $\\mathrm{K}_{\\mathrm{c}}$ is",
+   "o": [
+    "$-\\Delta \\mathrm{G}=\\mathrm{RT} \\ln \\mathrm{K}_{\\mathrm{c}}$",
+    "$\\Delta \\mathrm{G}^0=\\mathrm{RT} \\ln \\mathrm{K}_{\\mathrm{c}}$",
+    "$-\\Delta \\mathrm{G}^0=\\mathrm{RT}$ In $\\mathrm{K}_{\\mathrm{c}}$",
+    "$\\Delta \\mathrm{G}=\\mathrm{RT} \\ln \\mathrm{K}_{\\mathrm{c}}$"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-relationship-between-free-energy-change-in-648b5a61417cc3fb48d654ef"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654b9",
+   "no": 38,
+   "q": "If at $298 \\mathrm{~K}$ the bond energies of $\\mathrm{C}-\\mathrm{H}, \\mathrm{C}-\\mathrm{C}, \\mathrm{C}=\\mathrm{C}$ and $\\mathrm{H}-\\mathrm{H}$ bonds are respectively $414,347,615$ and $435 \\mathrm{~kJ}$ $\\mathrm{mol}^{-1}$ , the value of enthalpy change for the reaction $\\mathrm{H}_2 \\mathrm{C}=\\mathrm{CH}_2(\\mathrm{~g})+\\mathrm{H}_2(\\mathrm{~g}) \\rightarrow \\mathrm{H}_3 \\mathrm{C}-\\mathrm{CH}_3(\\mathrm{~g})$ at $298 \\mathrm{~K}$ will be",
+   "o": [
+    "$-250 \\mathrm{~kJ}$",
+    "$+125 \\mathrm{~kJ}$",
+    "$-125 \\mathrm{~kJ}$",
+    "$+250 \\mathrm{~kJ}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{CH}_2=\\mathrm{CH}_2(\\mathrm{~g})+\\mathrm{H}_2(\\mathrm{~g}) \\rightarrow \\mathrm{CH}_3-\\mathrm{CH}_3$ $\\Delta H=1(\\mathrm{C}=\\mathrm{C})+4(\\mathrm{C}-\\mathrm{H})+1(\\mathrm{H}-\\mathrm{H})-1(\\mathrm{C}-\\mathrm{C})-6(\\mathrm{C}-\\mathrm{H})=1(\\mathrm{C}=\\mathrm{C})+1(\\mathrm{H}-\\mathrm{H})-1(\\mathrm{C}-\\mathrm{C})-2(\\mathrm{C}-\\mathrm{H})$ $=615+435-347-2 \\times 414=1050-1175=-125 \\mathrm{~kJ}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/if-at-the-bond-energies-of-and-bonds-648b5a61417cc3fb48d654b9"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654d2",
+   "no": 39,
+   "q": "In an irreversible process taking place at constant $\\mathrm{T}$ and $\\mathrm{P}$ and in which only pressure-volume work is being done, the change in Gibbs free energy (dG) and change in entropy (dS), satisfy the criteria",
+   "o": [
+    "$(\\mathrm{dS})_{\\mathrm{V}, \\mathrm{E}}>0,(\\mathrm{dG})_{\\mathrm{T}, \\mathrm{P}} < 0$",
+    "$(\\mathrm{dS})_{\\mathrm{V}: \\mathrm{E}}=0,(\\mathrm{dG})_{\\mathrm{TPP}}=0$",
+    "$(\\mathrm{dS})_{\\mathrm{V}, \\mathrm{E}}=0,(\\mathrm{dG})_{\\mathrm{T}, \\mathrm{P}}>0$",
+    "$(\\mathrm{dS})_{\\mathrm{V}, \\mathrm{E}} < 0,(\\mathrm{dG})_{\\mathrm{T}, \\mathrm{P}} < 0$"
+   ],
+   "a": 1,
+   "s": "For spontaneous reaction, $d S>0$ an $\\Delta \\mathrm{G}$ and $\\mathrm{dG}$ should be negative i.e. $ < 0$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/in-an-irreversible-process-taking-place-at-constant-648b5a61417cc3fb48d654d2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654b8",
+   "no": 40,
+   "q": "The internal energy change when a system goes from state $\\mathrm{A}$ to $\\mathrm{B}$ is $40 \\mathrm{~kJ} / \\mathrm{mole}$ . If the system goes from $\\mathrm{A}$ to $\\mathrm{B}$ by a reversible path and retums to state $\\mathrm{A}$ by an irreversible path what would be the net change in internalenergy?",
+   "o": [
+    "$>40 \\mathrm{~kJ}$",
+    "$ < 40 \\mathrm{~kJ}$",
+    "Zero",
+    "$40 \\mathrm{~kJ}$"
+   ],
+   "a": 3,
+   "s": "For a cyclic process the net change in the internal energy is zero because the change in internal energy does not depend on the path.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-internal-energy-change-when-a-system-goes-648b5a61417cc3fb48d654b8"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655aa",
+   "no": 41,
+   "q": "An ideal gas expands in volume from $1 \\times 10^{-3} \\mathrm{~m}^3$ to $1 \\times 10^{-2} \\mathrm{~m}^3$ at $300 \\mathrm{~K}$ against a constant pressure of $1 \\times 10^5 \\mathrm{Nm}^{-2}$ . The work done is",
+   "o": [
+    "$-900 \\mathrm{~J}$",
+    "$900 \\mathrm{~kJ}$",
+    "$2780 \\mathrm{~kJ}$",
+    "$-900 \\mathrm{~kJ}$"
+   ],
+   "a": 1,
+   "s": "Work done $=-P(\\Delta V)$ $$ =-1 \\times 10^5\\left[10^{-2}-10^{-3}\\right]=-900 \\mathrm{~J} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-expands-in-volume-from-to-648b5a61417cc3fb48d655aa"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6559a",
+   "no": 42,
+   "q": "The formation of the oxide ion $\\mathrm{O}^{2-}(\\mathrm{g})$ requires first an exothermic and then an endothermic step as shown below $\\mathrm{O}(\\mathrm{g})+\\mathrm{e}^{-} \\mathrm{O}^{-}(\\mathrm{g}) \\Delta \\mathrm{H}^{\\circ}=-142 \\mathrm{kJmol}^{-1}$ $\\mathrm{O}^{-}(\\mathrm{g})+\\mathrm{e}^{-} \\mathrm{O}^{2-}(\\mathrm{g}) \\Delta \\mathrm{H}^{\\circ}=844 \\mathrm{kJmol}^{-1}$",
+   "o": [
+    "Oxygen is more electronegative",
+    "$\\mathrm{O}^{-}$ ion has comparatively larger size than oxygen atom",
+    "$\\mathrm{O}^{-}$ ion will tend to resist the addition of another electron",
+    "Oxygen has high electron affinity"
+   ],
+   "a": 3,
+   "s": "$$ \\mathrm{O}^{-1}(\\mathrm{~g})+\\mathrm{e} \\longrightarrow \\mathrm{O}^{-2}(\\mathrm{~g}) $$ Due to the electronic repulsion, amount of the energy is needed to add electron",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-formation-of-the-oxide-ion-requires-first-648b5a61417cc3fb48d6559a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655b4",
+   "no": 43,
+   "q": "The enthalpies of combustion of carbon and carbon monoxide are $-393.5$ and $-283 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ respectively. The enthalpy of formation of carbon monoxide per mole is",
+   "o": [
+    "$110.5 \\mathrm{~kJ}$",
+    "$-110.5 \\mathrm{~kJ}$",
+    "$-676.5$ kJ",
+    "$676.5 \\mathrm{~kJ}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{array}{ll}\\mathrm{C}+\\mathrm{O}_2 \\longrightarrow \\mathrm{CO}_2 & \\Delta \\mathrm{H}=-393.5 \\mathrm{~kJ} \\\\ 2 \\mathrm{CO}+1 / 2 \\mathrm{O}_2 \\longrightarrow 2 \\mathrm{CO}_2 & \\Delta \\mathrm{H}=-283 \\mathrm{~kJ} \\\\ 2 \\mathrm{C}+\\mathrm{O}_2 \\longrightarrow 2 \\mathrm{CO} & \\Delta \\mathrm{H}=-110 \\mathrm{~kJ}\\end{array}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpies-of-combustion-of-carbon-and-carbon-648b5a61417cc3fb48d655b4"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65688",
+   "no": 44,
+   "q": "The exothermic formation of $\\mathrm{ClF}_3$ is represented by the equation: $$ \\mathrm{Cl}_{2(g)}+3 \\mathrm{~F}_{2(g)} \\rightleftharpoons 2 \\mathrm{ClF}_{3(g)} ; \\Delta \\mathrm{r} \\mathrm{H}=-329 \\mathrm{~kJ} $$ Which of the following will increase the quantity of $\\mathrm{ClF}_3$ in an equilibrium mixture of $\\mathrm{Cl}_2, \\mathrm{~F}_2$ and $\\mathrm{ClF}_3$ ?",
+   "o": [
+    "Increasing the temperature",
+    "Removing $\\mathrm{Cl}_2$",
+    "Increasing the volume of the container",
+    "Adding $\\mathrm{F}_2$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{M}_3 \\mathrm{~V}_3=\\mathrm{M}_1 \\mathrm{~V}_2+\\mathrm{M}_2 \\mathrm{~V}_2$ $\\mathrm{M}=\\frac{480(1.5)+520(1.2)}{1000}=1.344 \\mathrm{M}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-exothermic-formation-of-is-represented-by-the-648b5a62417cc3fb48d65688"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d656bd",
+   "no": 45,
+   "q": "If the bond dissociation energies of $X Y, X_2$ and $Y_2$ (all diatomic molecules) are in the ratio of 1:1:0.5 and $\\Delta_t \\mathrm{H}$ for the formation of $X Y$ is $-200 \\mathrm{~kJ} \\mathrm{~mole}^{-1}$ . The bond dissociation energy of $\\mathrm{X}_2$ will be",
+   "o": [
+    "$100 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$200 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$300 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "None of these"
+   ],
+   "a": 4,
+   "s": "$$ \\begin{aligned} & X Y \\longrightarrow X_{(g)}+Y_{(g)} ; \\quad \\Delta \\mathrm{H}=+\\mathrm{a} \\mathrm{kJ} / \\mathrm{mole} \\ldots \\ldots \\ldots \\ldots . .(\\mathrm{i}) \\\\ & \\mathrm{X}_2 \\longrightarrow 2 \\mathrm{X} ; \\quad \\Delta \\mathrm{H}=+\\mathrm{a} \\mathrm{kJ} / \\mathrm{mole} \\ldots \\ldots \\ldots \\ldots \\ldots \\text { (ii) } \\\\ & \\mathrm{Y}_2 \\longrightarrow 2 \\mathrm{Y} ; \\quad \\Delta \\mathrm{H}=+0.5 \\mathrm{a} \\mathrm{kJ} / \\mathrm{mole} \\ldots \\ldots \\ldots \\ldots . \\text { (iii) } \\\\ & \\frac{1}{2} \\times\\left. \\text { (ii) }+\\frac{1}{2} \\times \\text { (iii) }-\\right.\\text { (i), Gives } \\\\ & \\frac{1}{2} \\mathrm{X}_2+\\frac{1}{2} \\mathrm{Y}_2 \\longrightarrow \\mathrm{XY} ; \\quad \\Delta \\mathrm{H}=\\left(+\\frac{\\mathrm{a}}{2}+\\frac{0.5}{2} \\mathrm{a}-\\mathrm{a}\\right) \\mathrm{kJ} / \\mathrm{mole} \\\\ & +\\frac{\\mathrm{a}}{2}+\\frac{0.5 \\mathrm{a}}{2}-\\mathrm{a}=-200 \\\\ & \\mathrm{a}=800 . \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/if-the-bond-dissociation-energies-of-and-all-648b5a62417cc3fb48d656bd"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65683",
+   "no": 46,
+   "q": "Consider the reaction: $\\mathrm{N}_2+3 \\mathrm{H}_2 \\longrightarrow 2 \\mathrm{NH}_3$ carried out at constant temperature and pressure. If $\\Delta \\mathrm{H}$ and $\\Delta \\mathrm{U}$ are the enthalpy and internal energy changes for the reaction, which of the following expressions is true?",
+   "o": [
+    "$\\Delta \\mathrm{H}=0$",
+    "$\\Delta \\mathrm{H}=\\Delta \\mathrm{U}$",
+    "$\\Delta \\mathrm{H} < \\Delta \\mathrm{U}$",
+    "$\\Delta \\mathrm{H}>\\Delta \\mathrm{U}$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} & \\Delta \\mathrm{H}=\\Delta \\mathrm{U}+\\Delta \\mathrm{nRT} \\\\ & \\Delta \\mathrm{n}=-2 \\\\ & \\Delta \\mathrm{H}=\\Delta \\mathrm{U}-2 \\mathrm{RT} \\\\ & \\Delta \\mathrm{H} < \\Delta \\mathrm{U} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-reaction-carried-out-at-constant-temperature-648b5a62417cc3fb48d65683"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65776",
+   "no": 47,
+   "q": "$(\\Delta \\mathrm{H}-\\Delta \\mathrm{U})$ for the formation of carbon monoxide (CO) from its elements at $298 \\mathrm{~K}$ is $\\left(\\mathrm{R}=8.314 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\right)$",
+   "o": [
+    "$-1238.78 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$1238.78 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$-2477.57 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$2477.57 \\mathrm{~J} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} \\Delta \\mathrm{H}-\\Delta \\mathrm{U} & =\\Delta \\mathrm{n}_g \\mathrm{RT} \\\\ & =-\\frac{1}{2} \\times 8.314 \\times 298 \\\\ & =-1238.78 \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/for-the-formation-of-carbon-monoxide-co-from-648b5a62417cc3fb48d65776"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65772",
+   "no": 48,
+   "q": "The enthalpy changes for the following processes are listed below: $\\begin{array}{ll}\\mathrm{Cl}_2(\\mathrm{~g})=2 \\mathrm{Cl}(\\mathrm{g}), & 242.3 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ \\mathrm{I}_2(\\mathrm{~g})=2 \\mathrm{I}(\\mathrm{g}), & 151.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ \\mathrm{ICl}(\\mathrm{g})=\\mathrm{I}(\\mathrm{g})+\\mathrm{Cl}(\\mathrm{g}), & 211.3 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ \\mathrm{I}_2(\\mathrm{~s})=\\mathrm{I}_2(\\mathrm{~g}), & 62.76 \\mathrm{~kJ} \\mathrm{~mol}^{-1}\\end{array}$ Given that the standard states for iodine and chlorine are $\\mathrm{I}_2(\\mathrm{~s})$ and $\\mathrm{Cl}_2(\\mathrm{~g})$ , the standard enthalpy of formation for $\\mathrm{ICl}(\\mathrm{g})$ is",
+   "o": [
+    "$-14.6 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-16.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+16.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+244.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} & \\frac{1}{2} \\mathrm{I}_2(\\mathrm{~s})+\\frac{1}{2} \\mathrm{Cl}_2 \\longrightarrow \\mathrm{ICl}(\\mathrm{g}) \\\\ & \\Delta \\mathrm{H}=\\left[\\frac{1}{2} \\Delta \\mathrm{H}_{\\mathrm{b}_2(s) \\rightarrow k_2(g)}+\\frac{1}{2} \\mu_{1-1}+\\frac{1}{2} \\mu_{\\mathrm{cl}-\\mathrm{cl}}\\right]-\\left[\\mu_{1-a}\\right] \\\\ & =\\left(\\frac{1}{2} \\times 62.76+\\frac{1}{2} \\times 151.0+\\frac{1}{2} \\times 242.3\\right)-(211.3) \\\\ & =228.03-211.3 \\\\ & \\Delta \\mathrm{H}=16.73 \\\\ & \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpy-changes-for-the-following-processes-are-648b5a62417cc3fb48d65772"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65682",
+   "no": 49,
+   "q": "Consider an endothermic reaction, $X \\longrightarrow Y$ with the activation energies $E_b$ and $E_f$ for the backward and forward reactions, respectively. In general",
+   "o": [
+    "$\\mathrm{E}_{\\mathrm{b}} < \\mathrm{E}_{\\mathrm{f}}$",
+    "$E_b>E_f$",
+    "$E_b=E_f$",
+    "There is no definite relation between $E_b$ and $E_f$"
+   ],
+   "a": 1,
+   "s": "$\\Delta \\mathrm{H}=\\mathrm{E}_{\\mathrm{f}}-\\mathrm{E}_{\\mathrm{b}}$ For $\\Delta H=$ Positive, $E_b < E_f$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/consider-an-endothermic-reaction-with-the-activation-energies-648b5a62417cc3fb48d65682"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65760",
+   "no": 50,
+   "q": "An ideal gas is allowed to expand both reversibly and irreversibly in an isolated system. If $T_i$ is the initial temperature and $T_f$ is the final temperature, which of the following statements is correct?",
+   "o": [
+    "$\\left(T_f\\right)_{\\text {irev }}>\\left(T_f\\right)_{\\text {rev }}$",
+    "$T_f>T_i$ for reversible process but $T_f=T_i$ for irreversible process",
+    "$\\left(T_{\\mathrm{f}}\\right)_{\\text {rev }}=\\left(T_{\\mathrm{f}}\\right)$ irrev",
+    "$T_f=T_i$ for both reversible and irreversible processes"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-is-allowed-to-expand-both-648b5a62417cc3fb48d65760"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65753",
+   "no": 51,
+   "q": "The standard enthalpy of formation $\\left(\\Delta_{\\mathrm{f}} \\mathrm{H}^{\\circ}\\right)$ at $298 \\mathrm{~K}$ for methane, $\\mathrm{CH}_4(\\mathrm{~g})$ , is $-74.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . The additional information required to determine the average energy for $\\mathrm{C}-\\mathrm{H}$ bond formation would be",
+   "o": [
+    "the dissociation energy of $\\mathrm{H}_2$ and enthalpy of sublimation of carbon",
+    "latent heat of vapourization of methane",
+    "the first four ionization energies of carbon and electron gain enthalpy of hydrogen",
+    "the dissociation energy of hydrogen molecule, $\\mathrm{H}_2$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-enthalpy-of-formation-at-for-methane-648b5a62417cc3fb48d65753"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657ef",
+   "no": 52,
+   "q": "In conversion of lime-stone to lime, $\\mathrm{CaCO}_3(\\mathrm{~s}) \\longrightarrow \\mathrm{CaO}(\\mathrm{s})+\\mathrm{CO}_2(\\mathrm{~g})$ the vales of $\\Delta \\mathrm{H}^{\\circ}$ and $\\Delta \\mathrm{S}^{\\circ}$ are $+179.1 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ and $160.2 \\mathrm{~J} / \\mathrm{K}$ respectively at $298 \\mathrm{~K}$ and $1\\mathrm{~bar}$ . Assuming that $\\Delta \\mathrm{H}^{\\circ}$ do not change with temperature, temperature above which conversion of limestone to lime will be spontaneous is",
+   "o": [
+    "$1008 \\mathrm{~K}$",
+    "$1200$",
+    "$845 \\mathrm{~K}$",
+    "$1118 \\mathrm{~K}$"
+   ],
+   "a": 4,
+   "s": "We know, $\\Delta \\mathrm{G}=\\Delta \\mathrm{H}-\\mathrm{T} \\Delta \\mathrm{S}$ So, lets find the equilibrium temperature, i.e. at which $\\begin{aligned} & \\Delta \\mathrm{G}=0 \\\\ & \\Delta \\mathrm{H}=\\mathrm{T} \\Delta \\mathrm{S} \\\\ & \\mathrm{T}=\\frac{179.1 \\times 1000}{160.2} \\\\ & =1118 \\mathrm{~K} \\end{aligned}$ So, at temperature above this, the reaction will become spontaneous. Hence, (D) is correct answer.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/in-conversion-of-lime-stone-to-lime-the-vales-648b5a62417cc3fb48d657ef"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657d8",
+   "no": 53,
+   "q": "Assuming that water vapour is an ideal gas, the internal energy $(\\Delta \\mathrm{U})$ when $1\\mathrm{~mol}$ of water is vapourised at $1 \\mathrm{~bar}$ pressure and $100^{\\circ} \\mathrm{C}$ , (Given: Molar enthalpy of vapourization of water at $1 \\mathrm{~bar}$ and $373 \\mathrm{~K}=41 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ and $\\mathrm{R}=8.3 \\mathrm{~J} \\mathrm{~mol}^{-1} \\mathrm{~K}^{-1}$ ) will be",
+   "o": [
+    "$4.100 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$3.7904 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$37.904 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$41.00 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{H}_2 \\mathrm{O}(\\ell) \\stackrel{\\text { vaporisation }}{\\longrightarrow} \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\\\ & \\Delta \\mathrm{n}_{\\mathrm{g}}=1-0=1 \\\\ & \\Delta \\mathrm{H}=\\Delta \\mathrm{U}+\\Delta \\mathrm{n}_{\\mathrm{g}} \\mathrm{RT} \\\\ & \\Delta \\mathrm{U}=\\Delta \\mathrm{H}-\\Delta \\mathrm{n}_{\\mathrm{g}} \\mathrm{RT} \\\\ & =41-8.3 \\times 10^{-3} \\times 373 \\\\ & =37.9 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned}$ Hence, (C) is correct.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/assuming-that-water-vapour-is-an-ideal-gas-648b5a62417cc3fb48d657d8"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6584b",
+   "no": 54,
+   "q": "Standard entropy of $X_2, Y_2$ and $X Y_3$ are 60,40 and $50 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$ , respectively. For the reaction, $\\frac{1}{2} X_2+\\frac{3}{2} Y_2 \\rightarrow X Y_3, \\Delta \\mathrm{H}=-30 \\mathrm{~kJ}$ , to be at equilibrium, the temperature will be",
+   "o": [
+    "$1250 \\mathrm{~K}$",
+    "$500 \\mathrm{~K}$",
+    "$750 \\mathrm{~K}$",
+    "$1000 \\mathrm{~K}$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} & \\frac{1}{2} X_2+\\frac{3}{2} Y_2 \\longrightarrow X Y_3 \\\\ & \\Delta S_{\\text {reaction }}=50-\\left(\\frac{3}{2} \\times 40+\\frac{1}{2} \\times 60\\right)=-40 \\mathrm{Jmol}^{-1} \\\\ & \\Delta G=\\Delta H-T \\Delta S \\\\ & \\text { at equilibrium } \\Delta G=0 \\end{aligned} $$ $$ \\begin{aligned} & \\Delta \\mathrm{H}=\\mathrm{T} \\Delta \\mathrm{S} \\\\ & 30 \\times 10^3=\\mathrm{T} \\times 40 \\\\ & \\Rightarrow \\mathrm{T}=750 \\mathrm{~K} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/standard-entropy-of-and-are-60-40-and-648b5a62417cc3fb48d6584b"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657e2",
+   "no": 55,
+   "q": "Identify the correct statement regarding a spontaneous process",
+   "o": [
+    "For a spontaneous process in an isolated system, the change in entropy is positive",
+    "Endothermic processes are never spontaneous",
+    "Exothermic processes are always spontaneous",
+    "Lowering of energy in the reaction process is the only criterion for spontaneity"
+   ],
+   "a": 1,
+   "s": "For a spontaneous process in an isolated system, the change in entropy is positive. Hence, (A) is correct.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/identify-the-correct-statement-regarding-a-spontaneous-process-648b5a62417cc3fb48d657e2"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658aa",
+   "no": 56,
+   "q": "On the basis of the following thermochemical data: $\\left(\\Delta \\mathrm{fG}^{\\circ} \\mathrm{H}_{\\text {(aq) }}^{+}=0\\right)$ $$ \\begin{aligned} & \\mathrm{H}_2 \\mathrm{O}(\\ell) \\rightarrow \\mathrm{H}^{+}(\\mathrm{aq})+\\mathrm{OH}^{-}(\\mathrm{aq}) ; \\Delta \\mathrm{H}=57.32 \\mathrm{~kJ} \\\\ & \\mathrm{H}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{H}_2 \\mathrm{O}(\\ell) ; \\Delta \\mathrm{H}=-286.20 \\mathrm{~kJ} \\end{aligned} $$ The value of enthalpy of formation of $\\mathrm{OH}^{-}$ ion at $25^{\\circ} \\mathrm{C}$ is:",
+   "o": [
+    "$-22.88 \\mathrm{~kJ}$",
+    "$-228.88 \\mathrm{~kJ}$",
+    "$+228.88 \\mathrm{~kJ}$",
+    "$-343.52 \\mathrm{~kJ}$"
+   ],
+   "a": 2,
+   "s": "By adding the two given equations, we have $$ \\mathrm{H}_{2(\\mathrm{~g})}+\\frac{1}{2} \\mathrm{O}_{2(\\mathrm{~g})} \\rightarrow \\mathrm{H}_{(\\mathrm{aq})}^{+}+\\mathrm{OH}_{(\\mathrm{aq})}^{-} ; \\Delta \\mathrm{H}=-228.88 \\mathrm{Kj} $$ Here $\\Delta \\mathrm{H}_{\\mathrm{f}}^{\\circ}$ of $\\mathrm{H}_{(\\mathrm{aq})}^{+}=0$ $\\therefore \\Delta \\mathrm{H}_{\\mathrm{f}}^{\\circ}$ of $\\mathrm{OH}^{-}=-228.88 \\mathrm{~kJ}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/on-the-basis-of-the-following-thermochemical-data-648b5a62417cc3fb48d658aa"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65844",
+   "no": 57,
+   "q": "Oxidising power of chlorine in aqueous solution can be determined by the parameters indicated below: $$ \\frac{1}{2} \\mathrm{Cl}_2(\\mathrm{~g}) \\stackrel{\\frac{1}{2} \\Delta_{\\mathrm{ass}} \\mathrm{H}^{\\ominus}}{\\longrightarrow} \\mathrm{Cl}(\\mathrm{g}) \\stackrel{\\Delta_{\\mathrm{eg} H^{\\ominus}}}{\\longrightarrow} \\mathrm{Cl}^{-}(\\mathrm{g}) \\stackrel{\\Delta_{\\mathrm{m} \\mathrm{on}^{H^{\\ominus}}}^{\\longrightarrow}}{\\longrightarrow} \\mathrm{Cl}^{-}(\\mathrm{aq}) . $$ The energy involved in the conversion of $\\frac{1}{2} \\mathrm{Cl}_2(\\mathrm{~g})$ to $\\mathrm{Cl}^{-}(\\mathrm{g})$ (using the data, $\\left.\\Delta_{\\text {diss }} H_{\\mathrm{Cl}_2}^{\\ominus}=240 \\mathrm{kJmol}^{-1}, \\Delta_{\\mathrm{eg}} H_{\\mathrm{cl}}^{\\ominus}=-349 \\mathrm{kJmol}^{-1}, \\Delta_{\\mathrm{hyd}} \\mathrm{H}_{\\mathrm{Cl}}^{\\ominus}=-381 \\mathrm{kJmol}^{-1}\\right)$ will be",
+   "o": [
+    "$+152 \\mathrm{kJmol}^{-1}$",
+    "$-610 \\mathrm{kJmol}^{-1}$",
+    "$-850 \\mathrm{kJmol}^{-1}$",
+    "$+120 \\mathrm{kJmol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} & \\text { For the process } \\frac{1}{2} \\mathrm{Cl}_2(\\mathrm{~g}) \\longrightarrow \\mathrm{Cl}_{\\mathrm{aq}}^{-} \\\\ & \\Delta \\mathrm{H}=\\frac{1}{2} \\Delta \\mathrm{H}_{\\text {diss }} \\text { of } \\mathrm{Cl}_2+\\Delta_{\\mathrm{eg}} \\mathrm{Cl}+\\Delta_{\\mathrm{hyd}} \\mathrm{Cl}^{-} \\\\ & =+\\frac{240}{2}-349-381 \\\\ & =-610 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/oxidising-power-of-chlorine-in-aqueous-solution-can-648b5a62417cc3fb48d65844"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65914",
+   "no": 58,
+   "q": "For a particular reversible reaction at temperature $T, \\Delta H$ and $\\Delta S$ were found to be both $+v e$ . If $T_e$ is the temperature at equilibrium, the reaction would be spontaneous when",
+   "o": [
+    "$T_e>T$",
+    "$\\mathrm{T}>\\mathrm{T}_{\\mathrm{e}}$",
+    "$T_e$ is 5 times $T$",
+    "$T =T_e$"
+   ],
+   "a": 2,
+   "s": "$$ \\Delta \\mathrm{G}=\\Delta \\mathrm{H}-\\mathrm{T} \\Delta \\mathrm{S} $$ at equilibrium, $\\Delta \\mathrm{G}=0$ for a reaction to be spontaneous $\\Delta$ G should be negative $$ \\therefore \\mathrm{T}>\\mathrm{T}_{\\mathrm{e}} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/for-a-particular-reversible-reaction-at-temperature-and-648b5a62417cc3fb48d65914"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65901",
+   "no": 59,
+   "q": "The energy required to break one mole of $\\mathrm{Cl}-\\mathrm{Cl}$ bonds in $\\mathrm{Cl}_2$ is $242 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . The longest wavelength of light capable of breaking a single $\\mathrm{Cl}-\\mathrm{Cl}$ bond is $\\left(\\mathrm{c}=3 \\times 10^8 \\mathrm{~ms}^{-1}\\right.$ and $\\left.\\mathrm{N}_{\\mathrm{A}}=6.02 \\times 10^{23} \\mathrm{~mol}^{-1}\\right)$",
+   "o": [
+    "$594 \\mathrm{~nm}$",
+    "$640 \\mathrm{~nm}$",
+    "$700 \\mathrm{~nm}$",
+    "$494 \\mathrm{~nm}$"
+   ],
+   "a": 4,
+   "s": "Energy required for $1 \\mathrm{Cl}_2$ molecule $=\\frac{242 \\times 10^3}{\\mathrm{~N}_{\\mathrm{A}}}$ Joules. This energy is contained in photon of wavelength ' $\\lambda$ '. $$ \\begin{aligned} & \\frac{\\mathrm{hc}}{\\lambda}=\\mathrm{E} \\Rightarrow \\frac{6.626 \\times 10^{-34} \\times 3 \\times 10^8}{\\lambda}=\\frac{242 \\times 10^3}{6.022 \\times 10^{23}} \\\\ & \\lambda=4947 Å \\approx 494 \\mathrm{~nm} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-required-to-break-one-mole-of-648b5a62417cc3fb48d65901"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658f7",
+   "no": 60,
+   "q": "The standard enthalpy of formation of $\\mathrm{NH}_3$ is $-46.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . If the enthalpy of formation of $\\mathrm{H}_2$ from its atoms is $-436 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ and that of $\\mathrm{N}_2$ is $-712 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ , the average bond enthalpy of $\\mathrm{N}-\\mathrm{H}$ bond in $\\mathrm{NH}_3$ is",
+   "o": [
+    "$-964 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+352 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+1056 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-1102 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "Enthalpy of formation of $\\mathrm{NH}_3=-46 \\mathrm{~kJ} / \\mathrm{mole}$ $$ \\therefore \\mathrm{N}_2+3 \\mathrm{H}_2 \\rightarrow 2 \\mathrm{NH}_3 \\quad \\Delta \\mathrm{H}_{\\mathrm{f}}=-2 \\times 46 \\mathrm{~kJ} \\mathrm{~mol} $$ Bond breaking is endothermic and Bond formation is exothermic Assuming ' $\\mathrm{x}$ ' is the bond energy of $\\mathrm{N}-\\mathrm{H}$ bond $\\left(\\mathrm{kJ} \\mathrm{mol}^{-1}\\right)$ $$ \\begin{aligned} & \\therefore 712+(3 \\times 436)-6 \\mathrm{x}=-46 \\times 2 \\\\ & \\therefore \\mathrm{x}=352 \\mathrm{~kJ} / \\mathrm{mol} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-enthalpy-of-formation-of-is-648b5a62417cc3fb48d658f7"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6596d",
+   "no": 61,
+   "q": "The entropy change involved in the isothermal reversible expansion of 2 moles of an ideal gas from a volume of $10 \\mathrm{dm}^3$ to a volume of $100 \\mathrm{dm}^3$ at $27^{\\circ} \\mathrm{C}$ is :",
+   "o": [
+    "$35.8 \\mathrm{~J} \\mathrm{~mol}^{-1} \\mathrm{~K}^{-1}$",
+    "$32.3 \\mathrm{~J} \\mathrm{~mol}{ }^{-1} \\mathrm{~K}^{-1}$",
+    "$42.3 \\mathrm{~J} \\mathrm{~mol}^{-1} \\mathrm{~K}^{-1}$",
+    "$38.3 \\mathrm{~J} \\mathrm{~mol}^{-1} \\mathrm{~K}^{-1}$"
+   ],
+   "a": 4,
+   "s": "For an ideal gas, for isothermal reversible process, $$ \\begin{aligned} & \\Delta S=2.303 \\mathrm{nR} \\log \\left(\\frac{\\mathrm{v}_2}{\\mathrm{v}_1}\\right) \\\\ & =2.303 \\times 2 \\times 8.314 \\times \\log \\left(\\frac{100}{10}\\right) \\\\ & =38.3 \\mathrm{~J} \\mathrm{~mol}^{-1} \\cdot \\mathrm{k}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/the-entropy-change-involved-in-the-isothermal-reversible-648b5a62417cc3fb48d6596d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659b3",
+   "no": 62,
+   "q": "The entropy of a sample of a certain substance increases by $0.836 \\mathrm{~J} \\mathrm{~K}^{-1}$ on adding reversibly $0.3344 \\mathrm{~J}$ of heat at constant temperature. The temperature of the sample is:",
+   "o": [
+    "$2.5 \\mathrm{~K}$",
+    "$0.3 \\mathrm{~K}$",
+    "$0.016 \\mathrm{~K}$",
+    "$0.4 \\mathrm{~K}$"
+   ],
+   "a": 4,
+   "s": "$\\Delta S=\\frac{\\Delta H}{T} ; T=\\frac{\\Delta H}{\\Delta S}=\\frac{0.3344}{0.836}=0.4 \\mathrm{~K}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-entropy-of-a-sample-of-a-certain-648b5a63417cc3fb48d659b3"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659b4",
+   "no": 63,
+   "q": "The electron affinity of chlorine is $3.7 \\mathrm{eV} .1$ gram of chlorine is completely converted to $\\mathrm{Cl}^{-}$ ion in a gaseous state. $\\left(1 \\mathrm{eV}=23.06 \\mathrm{kcal} \\mathrm{mol}^{-1}\\right)$ . Energy released in the process is",
+   "o": [
+    "$4.8 \\mathrm{kcal}$",
+    "$7.2 \\mathrm{kcal}$",
+    "$8.2 \\mathrm{kcal}$",
+    "$2.4 \\mathrm{kcal}$"
+   ],
+   "a": 4,
+   "s": "Number of moles $=\\frac{1}{35.5}$ Given, $1 \\mathrm{eV}=23.06 \\mathrm{kcal} \\mathrm{mol}^{-1}$ $3.7 \\mathrm{eV}=3.7 \\times 23.06 \\mathrm{kcal} \\mathrm{mol}^{-1}$ i.e. 1 mole realease energy $=3.7 \\times 23.06 \\mathrm{kcal}$ $\\therefore$ Energy released $$ =\\frac{1}{35.5} \\times 3.7 \\times 23.06 \\mathrm{kcal}=2.4 \\mathrm{kcal} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-electron-affinity-of-chlorine-is-gram-of-648b5a63417cc3fb48d659b4"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b18",
+   "no": 64,
+   "q": "The incorrect expression among the following is :",
+   "o": [
+    "$\\frac{\\Delta \\mathrm{G}_{\\text {system }}}{\\Delta \\mathrm{S}_{\\text {total }}}=-T$",
+    "In isothermal process $w_{\\text {reversible }}=-n R T \\ln \\frac{V_f}{V_i}$",
+    "$\\ln \\mathrm{K}=\\frac{\\Delta \\mathrm{H}^0-\\mathrm{T} \\Delta \\mathrm{S}^0}{\\mathrm{RT}}$",
+    "$\\mathrm{K}=\\mathrm{e}^{-\\Delta \\mathrm{G}^0 / \\mathrm{RT}}$"
+   ],
+   "a": 3,
+   "s": "$\\Delta \\mathrm{G}^{\\circ}=-\\mathrm{RT} \\ln \\mathrm{K}$ and $\\Delta \\mathrm{G}^0=\\Delta \\mathrm{H}^0-\\mathrm{T} \\Delta \\mathrm{S}^0$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-expression-among-the-following-is-648b5a63417cc3fb48d65b18"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a1e",
+   "no": 65,
+   "q": "The difference between the reaction enthalpy change $\\left(\\Delta_{\\mathrm{r}} \\mathrm{H}\\right)$ and reaction internal energy change $\\left(\\Delta_{\\mathrm{r}} \\mathrm{U}\\right)$ for the reaction: $$ 2 \\mathrm{C}_6 \\mathrm{H}_6(\\mathrm{l})+15 \\mathrm{O}_2(\\mathrm{~g}) \\longrightarrow $$ at $300 \\mathrm{~K}$ is $\\left(\\mathrm{R}=8.314 \\mathrm{~J} \\mathrm{~mol}^{-1} \\mathrm{~K}^{-1}\\right)$",
+   "o": [
+    "$0 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$2490 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$-2490 \\mathrm{~J} \\mathrm{~mol}^{-1}$",
+    "$-7482 \\mathrm{~J} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 4,
+   "s": "$\\Delta H=\\Delta U+\\Delta n_{\\mathrm{g}} R T$ For the reaction $\\Delta n_{\\mathrm{g}}=12-15=-3$ $$ \\begin{aligned} \\Delta H-\\Delta U & =-3 \\times 8.314 \\times 300 \\\\ & =-7482 \\mathrm{~J} \\mathrm{~mol}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-difference-between-the-reaction-enthalpy-change-and-648b5a63417cc3fb48d65a1e"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ad1",
+   "no": 66,
+   "q": "One mole of an ideal gas is expanded isothermally and reversibly to half of its initial pressure. $\\Delta S$ for the process in $\\mathrm{J} \\mathrm{K}^{-1} \\mathrm{~mol}^{-1}$ is $[\\ln 2=0.693$ and $R=8.314, \\mathrm{~J} /(\\mathrm{mol} \\mathrm{K})]$",
+   "o": [
+    "$6.76$",
+    "$5.76$",
+    "$10.76$",
+    "$8.03$"
+   ],
+   "a": 2,
+   "s": "For isothermal process $(\\Delta T=0)$ $$ \\begin{aligned} \\Delta S & =R \\ell \\mathrm{n} \\frac{P_1}{P_2}=8.314 \\ell \\mathrm{n} 2 \\\\ & =8.314 \\times 0.693=5.76 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/one-mole-of-an-ideal-gas-is-expanded-648b5a63417cc3fb48d65ad1"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a78",
+   "no": 67,
+   "q": "The enthalpy of neutralisation of $\\mathrm{NH}_4 \\mathrm{OH}$ with $\\mathrm{HCl}$ is $-51.46 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ and the enthalpy of neutralisation of $\\mathrm{NaOH}$ with $\\mathrm{HCl}$ is $-55.90 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . The enthalpy of ionisation of $\\mathrm{NH}_4 \\mathrm{OH}$ is",
+   "o": [
+    "$-107.36 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-4.44 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+107.36 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+4.44 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{HCl} \\longrightarrow \\mathrm{H}^{+}+\\mathrm{Cl}^{-}$ Strong acid (Complete ionisation) $$ \\mathrm{NH}_4 \\mathrm{OH} \\rightleftharpoons \\mathrm{NH}_4^{+}+\\mathrm{OH}^{-} $$ Weak base $\\Delta \\mathrm{H}=x \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ $$ \\begin{gathered} \\mathrm{H}^{+}+\\mathrm{OH}^{-} \\longrightarrow \\mathrm{H}_2 \\mathrm{O} \\\\ \\Delta \\mathrm{H}=-55.90 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{gathered} $$ (from neutralisation of strong acid and strong base) From equation (i), (ii) and (iii) $$ \\begin{aligned} & \\mathrm{NH}_4 \\mathrm{OH}+\\mathrm{HCl} \\longrightarrow \\mathrm{NH}_4^{+}+\\mathrm{Cl}^{-}+\\mathrm{H}_2 \\mathrm{O} \\\\ & \\Delta \\mathrm{H}=-51.46 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ \\therefore \\quad & x+(-55.90)=-51.46 \\\\ & x=-51.46+55.90 \\\\ & =4.44 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned} $$ $\\therefore$ Enthalpy of ionisation of $$ \\mathrm{NH}_4 \\mathrm{OH}=4.44 \\mathrm{~kJ} \\mathrm{~mol}^{-1} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpy-of-neutralisation-of-with-is-and-648b5a63417cc3fb48d65a78"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bd3",
+   "no": 68,
+   "q": "Given: $\\mathrm{(I)}$ $\\begin{aligned} & \\mathrm{H}_2(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{g}) \\rightarrow \\mathrm{H}_2 \\mathrm{O}(l) ; \\\\ & \\Delta \\mathrm{H}^{\\circ}{ }_{298 \\mathrm{~K}}=-285.9 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned}$ $\\mathrm{(II)}$ $\\begin{aligned} & \\mathrm{H}_2(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{g}) \\rightarrow \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}); \\\\ & \\Delta \\mathrm{H}^{\\circ}{ }_{298 \\mathrm{~K}}=-241.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned}$ The molar enthalpy of vapourisation of water will be :",
+   "o": [
+    "$241.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$22.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$44.1 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$527.7 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 1,
+   "s": "Given $\\mathrm{H}_2(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(g) \\longrightarrow \\mathrm{H}_2 \\mathrm{O}(l)$ ; $\\Delta \\mathrm{H}^{\\circ}=-285.9 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\quad \\dots(1)$ $\\mathrm{H}_2(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(g) \\longrightarrow \\mathrm{H}_2 \\mathrm{O}(g)$ ; $\\Delta \\mathrm{H}^{\\circ}=-241.8 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\quad \\dots(2)$ We have to calculate $\\mathrm{H}_2 \\mathrm{O}(l) \\longrightarrow \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) ; \\Delta \\mathrm{H}^{\\circ}=\\text { ? }$ On substracting eqn. $(2)$ from eqn. $(1)$ we get $\\mathrm{H}_2 \\mathrm{O}(l) \\longrightarrow \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g})$ ; $\\Delta \\mathrm{H}^{\\circ}=-241.8-(-285.9)$ $=44.1 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/given-the-molar-enthalpy-of-vapourisation-of-water-648b5a63417cc3fb48d65bd3"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b7f",
+   "no": 69,
+   "q": "A piston filled with 0.04 mol of an ideal gas expands reversibly from 50.0 mL to 375 mL at a constant temperature of 3 7 . 0 &#8728; C . As it does so, it absorbs 208 J of heat. The values of q and w for the process will be (R = 8.314 J/mol K) (ln7.5 = 2.01)",
+   "o": [
+    "q = - 2 0 8 J , w = + 2 0 8 J",
+    "q = + 2 0 8 J , w ⁡ = + 2 0 8 J",
+    "q = + 2 0 8 J , w ⁡ = - 2 0 8 J",
+    "q = - 2 0 8 J , w ⁡ = - 2 0 8 J"
+   ],
+   "a": 3,
+   "s": "Since, temperature remains constant, the process will be isothermal by nature. For Isothermal reversible expansion: &#916; E = 0 = q + w q = - w q = + 2 0 8&#160; J &#160;&#160; {heat absorbed so +ve} w = - 2 0 8&#160; J {expansion so work done is -ve}",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-piston-filled-with-0-04-mol-of-an-648b5a63417cc3fb48d65b7f"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c27",
+   "no": 70,
+   "q": "The reaction $\\mathrm{X} \\rightarrow \\mathrm{Y}$ is an exothermic reaction. Activation energy of the reaction for $\\mathrm{X}$ into $\\mathrm{Y}$ is $150 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . Enthalpy of reaction is $135 \\mathrm{~kJ}$ $\\mathrm{mol}^{-1}$ . The activation energy for the reverse reaction, $\\mathrm{Y} \\rightarrow \\mathrm{X}$ will be :",
+   "o": [
+    "$280 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$285 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$270 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$15 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$X \\longrightarrow Y ; \\Delta \\mathrm{H}=-135 \\mathrm{~kJ} / \\mathrm{mol}$ , $\\mathrm{E}_a=150 \\mathrm{~kJ} / \\mathrm{mol}$ For an exothermic reaction $$ \\begin{aligned} & \\mathrm{E}_{a(\\mathrm{~F} . \\mathrm{R} .)}=\\Delta \\mathrm{H}+\\mathrm{E}_{a(\\mathrm{~B} . \\mathrm{R} .)}^{\\prime} \\\\ & 150=-135+\\mathrm{E}_{a a \\text { (B.R.) }}^{\\prime} \\\\ & \\mathrm{E}_{a(\\mathrm{~B} . \\mathrm{R})}^{\\prime}=285 \\mathrm{~kJ} / \\mathrm{mol} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-reaction-is-an-exothermic-reaction-activation-energy-648b5a63417cc3fb48d65c27"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c23",
+   "no": 71,
+   "q": "Given Reaction Energy Change $\\begin{array}{ll} & \\text { (in kJ) } \\\\ \\mathrm{Li}(\\mathrm{s}) \\rightarrow \\mathrm{Li}(\\mathrm{g}) & 161 \\\\ \\mathrm{Li}(\\mathrm{g}) \\rightarrow \\mathrm{Li}^{+}(\\mathrm{g}) & 520 \\\\ \\frac{1}{2} \\mathrm{~F}_2(\\mathrm{~g}) \\rightarrow \\mathrm{F}(\\mathrm{g}) & 77 \\\\ \\mathrm{~F}(\\mathrm{~g})+\\mathrm{e}^{-} \\rightarrow \\mathrm{F}^{-}(\\mathrm{g}) & \\begin{array}{l}\\text { (Electron gain } \\\\ \\text { enthalpy) }\\end{array} \\\\ \\mathrm{Li}^{+}(\\mathrm{g})+\\mathrm{F}^{-}(\\mathrm{g}) \\rightarrow \\mathrm{LiF}(\\mathrm{s}) & -1047 \\\\ \\mathrm{Li}(\\mathrm{s})+\\frac{1}{2} \\mathrm{~F}_2(\\mathrm{~g}) \\rightarrow \\mathrm{LiF}(\\mathrm{s}) & -617\\end{array}$ Based on data provided, the value of electron gain enthalpy of fluorine would be :",
+   "o": [
+    "$-300 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-350 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-328 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-228 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 3,
+   "s": "Applying Hess's Law $$ \\begin{aligned} \\Delta_{\\mathrm{f}} \\mathrm{H}^{\\circ}= & \\Delta_{\\text {sub }} \\mathrm{H}+\\frac{1}{2} \\Delta_{\\text {diss }} \\mathrm{H}+\\text { I.E. }+\\text { E.A }+\\Delta_{\\text {lattice }} \\mathrm{H} \\\\ & -617=161+520+77+\\text { E.A. }+(-1047) \\\\ & \\text { E.A. }=-617+289=-328 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ & \\therefore \\text { electron affinity of fluorine } \\\\ & =-328 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/given-reaction-energy-change-based-on-data-provided-648b5a63417cc3fb48d65c23"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c93",
+   "no": 72,
+   "q": "Which of the following statements/relationships is not correct in thermodynamic changes ?",
+   "o": [
+    "$\\Delta \\mathrm{U}=0$ (isothermal reversible expansion of a gas)",
+    "$\\mathrm{w}=-\\mathrm{nRT} \\ln \\frac{\\mathrm{V}_2}{\\mathrm{~V}_1}$ (isothermal reversible expansion of an ideal gas)",
+    "$\\mathrm{w}=\\mathrm{nRT} \\ln \\frac{\\mathrm{V}_2}{\\mathrm{~V}_1}$ (isothermal reversible expansion of an ideal gas)",
+    "For a system of constant volume heat involved directly changes to internal energy."
+   ],
+   "a": 3,
+   "s": "For isothermal reversible expansion. $$ w=-n R T \\ln \\frac{V_2}{V_1} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statements-relationships-is-not-correct-648b5a63417cc3fb48d65c93"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ce1",
+   "no": 73,
+   "q": "Given that: (i) $\\Delta_{\\mathrm{f}} \\mathrm{H}^{\\circ}$ of $\\mathrm{N}_2 \\mathrm{O}$ is $82 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ (ii) Bond energies of $\\mathrm{N} \\equiv \\mathrm{N}, \\mathrm{N}=\\mathrm{N}, \\mathrm{O}=\\mathrm{O}$ and $\\mathrm{N}=\\mathrm{O}$ are $946,418,498$ and $607 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ respectively, The resonance energy of $\\mathrm{N}_2 \\mathrm{O}$ is :",
+   "o": [
+    "$-88 \\mathrm{~kJ}$",
+    "$-66 \\mathrm{~kJ}$",
+    "$-62 \\mathrm{~kJ}$",
+    "$-44 \\mathrm{~kJ}$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{N}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2 \\rightarrow \\mathrm{N}_2 \\mathrm{O}(\\mathrm{g})$ $\\begin{aligned} \\Delta \\mathrm{H}_{\\mathrm{f}}{ }^{\\mathrm{o}}= & {[\\text { Energy required for breaking of bonds }] } \\\\ & -[\\text { Energy released for forming of bonds }] \\\\ = & \\left(\\Delta \\mathrm{H}_{\\mathrm{N} \\equiv \\mathrm{N}}+\\frac{1}{2} \\Delta \\mathrm{H}_{\\mathrm{O}=\\mathrm{O}}-\\left(\\Delta \\mathrm{H}_{\\mathrm{N}=\\mathrm{N}}+\\Delta \\mathrm{H}_{\\mathrm{N}=\\mathrm{O}}\\right)\\right. \\\\ = & \\left(946+\\frac{1}{2} \\times 498\\right)-(418+607)=170 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ & \\text { Resonance energy }=170-82=88 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/given-that-i-of-is-ii-bond-energies-648b5a63417cc3fb48d65ce1"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cd6",
+   "no": 74,
+   "q": "In which of the following exothermic reactions, the heat liberated per mole is the highest ?",
+   "o": [
+    "$\\mathrm{CaO}+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{Ca}(\\mathrm{OH})_2$",
+    "$\\mathrm{SrO}+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{Sr}(\\mathrm{OH})_2$",
+    "$\\mathrm{BaO}+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{Ba}(\\mathrm{OH})_2$",
+    "$\\mathrm{MgO}+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{Mg}(\\mathrm{OH})_2$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-which-of-the-following-exothermic-reactions-the-648b5a63417cc3fb48d65cd6"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d34",
+   "no": 75,
+   "q": "For complete combustion of ethanol, C 2 H 5 OH l + 3 O 2 g &#8594; 2 CO 2 g + 3 H 2 O l , the amount of heat produced as measured in bomb calorimeter, is 1364.47 kJ mol -1 at 2 5 &#8451; . Assuming ideality the Enthalpy of combustion, &#916; c H , for the reaction will be: R = 8.314 kJ mol -1",
+   "o": [
+    "- 1366.95 kJ mol -1",
+    "- 1361.95 kJ mol -1",
+    "- 1460.50 kJ mol -1",
+    "- 1350.50 kJ mol -1"
+   ],
+   "a": 1,
+   "s": "Δ n g = Gaseous moles products - Gaseous moles reactants = 2 - 3 = -1 mole Δ H = Δ E + Δ n g RT = - 1364.47 - 1 × 8.314 × 1 0 - 3 × 2 9 8 [The value of R must be converted into kJ, so it is multiplied by 10 -3 ] = - 1364.47 - 2.49 = - 1366.96 kJ m -1",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/for-complete-combustion-of-ethanol-c-2-h-648b5a64417cc3fb48d65d34"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65da1",
+   "no": 76,
+   "q": "The standard enthalpy of formation of &#160; NH 3 is - &#160; 46 . 0 &#160; kJ / mol . If bond enthalpy of H 2 is - 436 &#160; kJ / mol and that of N 2 is - 712 &#160; kJ / mol , the average bond enthalpy of N - H bond in NH 3 is :",
+   "o": [
+    "- &#160; 964 &#160; kJ / mol",
+    "- &#160; 1102 &#160; kJ / mol",
+    "+ &#160; 1056 &#160; kJ / mol",
+    "+ &#160; 352 &#160; kJ / mol"
+   ],
+   "a": 4,
+   "s": "For The Reaction 1 2 N 2 g + 3 2 H 2 g → NH 3 g ; Δ H f ∘ = - 4 6 KJ mol - 1 Δ H f ∘ = - 4 6 = ∑ B.E - ∑ B.E Reactants Product ∑ B.E = ∑ B.E + 4 6 Product Reactants = 1 2 7 1 2 + 3 2 4 3 6 + 4 6 = 356 + 654 + 46 = 1056 Averge B.E for N-H Bond = 1 0 5 6 3 = 3 5 2 KJ mol - 1",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-enthalpy-of-formation-of-nh-3-648b5a64417cc3fb48d65da1"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65deb",
+   "no": 77,
+   "q": "The molar heat capacity $\\left(\\mathrm{C}_{\\mathrm{p}}\\right)$ of $\\mathrm{CD}_2 \\mathrm{O}$ is 10 cals at $1000 \\mathrm{~K}$ . The change in entropy associated with cooling of $32 \\mathrm{~g}$ of $\\mathrm{CD}_2 \\mathrm{O}$ vapour from $1000 \\mathrm{~K}$ to $100 \\mathrm{~K}$ at constant pressure will be: $(\\mathrm{D}=$ deuterium, atomic mass $=2 \\mathrm{u})$",
+   "o": [
+    "$23.03 \\mathrm{cal} \\mathrm{deg}^{-1}$",
+    "$-23.03 \\mathrm{cal} \\mathrm{deg}^{-1}$",
+    "$2.303 \\mathrm{cal} \\mathrm{deg}^{-1}$",
+    "$-2.303 \\mathrm{cal} \\mathrm{deg}^{-1}$"
+   ],
+   "a": 2,
+   "s": "Given, $C_p=10$ cals at $1000 \\mathrm{~K}$ $$ \\begin{aligned} &T_1=1000 \\mathrm{~K} . T_2=100 \\mathrm{~K} \\\\ &m=32 \\mathrm{~g} \\end{aligned} $$ $$ \\Delta S=? $$ at constant pressure $$ \\begin{aligned} &\\triangle S=C_p \\ln \\frac{T_2}{T_1} \\\\ &=2.303 \\times C_p \\log \\frac{T_2}{T_1} \\\\ &=2.303 \\times 10 \\log \\frac{100}{1000} \\\\ &=-23.03 \\mathrm{cal} \\mathrm{deg}^{-1} \\end{aligned} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-heat-capacity-of-is-10-cals-648b5a64417cc3fb48d65deb"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e46",
+   "no": 78,
+   "q": "The standard enthalpy of formation $\\left(\\Delta_f \\mathrm{H}^{\\circ}{ }_{298}\\right)$ for methane, $\\mathrm{CH}_4$ is $-74.9 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . In order to calculate the average energy given out in the formation of a $\\mathrm{C}-\\mathrm{H}$ bond from this it is necessary to know which one of the following?",
+   "o": [
+    "The dissociation energy of the hydrogen molecule, $\\mathrm{H}_2$ .",
+    "The first four ionisation energies of carbon.",
+    "The dissociation energy of $\\mathrm{H}_2$ and enthalpy and sublimation of carbon (graphite).",
+    "The first four ionisation energies of carbon and electron affinity of hydrogen."
+   ],
+   "a": 1,
+   "s": "To calculate average enthalpy of $\\mathrm{C}-\\mathrm{H}$ bond in methane following informations are needed (i) dissociation energy of $\\mathrm{H}_2$ i.e. $$ \\frac{1}{2} \\mathrm{H}_2(g) \\longrightarrow \\mathrm{H}(\\mathrm{g}) ; \\Delta \\mathrm{H}=x(\\text { suppose } \\quad) $$ (ii) Sublimation energy of $\\mathrm{C}$ (graphite) to $\\mathrm{C}(g)$ $\\mathrm{C}($ graphite $) \\longrightarrow \\mathrm{C}(g) ; \\Delta \\mathrm{H}=y$ (Suppose) Given $\\mathrm{C}($ graphite $)+2 \\mathrm{H}_2(\\mathrm{~g}) \\longrightarrow \\mathrm{CH}_4(\\mathrm{~g}) ; \\Delta \\mathrm{H}=75 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-enthalpy-of-formation-for-methane-is-648b5a64417cc3fb48d65e46"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e43",
+   "no": 79,
+   "q": "The $\\left(\\mathrm{S}^{\\circ}\\right)$ of the following substances are: $\\left.\\mathrm{CH}_4 \\mathrm{~g}\\right) 186.2 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$ $\\mathrm{O}_2$ (g) $205.2 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$ $\\mathrm{CO}_2(\\mathrm{~g}) 213.6 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$ $\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g})$ 69.9.JK ${ }^{-1} \\mathrm{~mol}^{-1}$ The entropy change $\\left(\\Delta \\mathrm{S}^{\\circ}\\right)$ for the reaction $\\mathrm{CH}_4(\\mathrm{~g})+2 \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{CO}_2(\\mathrm{~g})+2 \\mathrm{H}_2 \\mathrm{O}$ (l) is:",
+   "o": [
+    "$-312.5 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}$",
+    "$-242.8 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$",
+    "$-108.1 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$",
+    "$-37.6 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$\\Delta \\mathrm{S}^{\\circ}=\\mathrm{S}^{\\circ}{ }_{\\mathrm{CO}_2}+2 \\times \\mathrm{S}^{\\circ}{ }_{\\mathrm{H}_2 \\mathrm{O}}-\\left(\\mathrm{S}^{\\circ} \\mathrm{CH}_4+2 \\times \\mathrm{S}_{\\mathrm{O}_2}^{\\circ}\\right)$ $=(213.6+2 \\times 69.9)-(186.2+2 \\times 205.2)$ $=-242.8 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-of-the-following-substances-are-g-69-9-jk-648b5a64417cc3fb48d65e43"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f66",
+   "no": 80,
+   "q": "The heat of atomization of methane and ethane are 360 &#160; kJ &#160; mol - 1 and 620 &#160; kJ &#160; mol - 1 , respectively. The longest wavelength of light capable of breaking the C - C bond is (Avogadro's number = 6.023 &#215; 10 23 , &#160; h = 6.62 &#215; 10 - 34 &#160; J &#160; s )",
+   "o": [
+    "2.48 × 10 4 n m",
+    "1.49 × 10 4 n m",
+    "2.48 × 10 3 n m",
+    "1.49 × 10 3 n m"
+   ],
+   "a": 4,
+   "s": "4 &#160; B . E &#160; ( C - H ) bond = 360 &#160; kJ &#160; mol - 1 . B . E &#160; ( C - H ) bond = 90 &#160; kJ &#160; mol - 1 . In C 2 H 6 , &#160; B . E C - C + 6 &#215; B . E C - H = 620 &#160; k J , B . E C - C bond = 620 - 6 &#215; 90 = 80 &#160; kJ &#160; mol - 1 , B . E C - C bond = 80 96 .48 = 0 .83 &#160; eV &#160; bond - 1 . &#955; ( P h o t o n &#160; i n &#160; &#8491; ) for rupture of E = hc &#955; The wave length required to break C - C bond = 12408 0 .83 = 14950 &#8491; , = 1495 &#160; n m , &#8776; 1.49 &#215; 10 3 &#160; n m .",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-heat-of-atomization-of-methane-and-ethane-648b5a64417cc3fb48d65f66"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ef9",
+   "no": 81,
+   "q": "The following reaction is performed at 298 &#160; K . 2 N O g + O 2 g &#8652; 2 N O 2 g The standard free energy of the formation of N O g is 86 . 6 &#160; kJ &#160; mol - 1 at 298 &#160; K . What is the standard free energy of the formation of N O 2 g at 298 &#160; K ? ( K P = 1.6 &#215; 10 12 )",
+   "o": [
+    "0.5 [ 2 &#215; 86,600 - R 298 ln &#8289; ( 1.6 &#215; 10 12 ) ]",
+    "R 298 ln ⁡ 1.6 × 10 12 -86,600",
+    "86,600 + R 298 ln ⁡ ( 1.6 × 10 12 )",
+    "86,600 - ln ⁡ ( 1.6 × 10 12 ) R ( 298 )"
+   ],
+   "a": 1,
+   "s": "&#916; G reac &#8728; = - 2.303 RT log K P = - RT ln K P = - R 2 9 8 ln&#160; 1.6 &#215; 1 0 1 2 &#916; G reac &#8728; = 2 &#916; G f NO 2 &#8728; - 2 &#916; G f NO &#8728; &#8658; - R 298 ln&#160; 1.6 &#215; 10 12 = 2 &#916; G f NO 2 &#8728; - 2 &#215; 86.6 &#215; 1 0 3 &#8658; 2 &#916; G f NO 2 &#8728; = - R 2 9 8 ln 1.6 &#215; 1 0 1 2 + 2 &#215; 86,600 &#916; G f NO 2 &#8728; = 86,600 - R 2 9 8 2 ln 1.6 &#215; 1 0 1 2 = 0.5 2 &#215; 86,600 - R 2 9 8 ln 1.6 &#215; 1 0 1 2",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-following-reaction-is-performed-at-298-k-648b5a64417cc3fb48d65ef9"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66075",
+   "no": 82,
+   "q": "A reaction at 1 bar is non-spontaneous at low temperature but becomes spontaneous at high temperature. Identify the correct statement about the reaction among the following:",
+   "o": [
+    "∆ H is negative while ∆ S is positive",
+    "Both ∆ H and ∆ S are negative",
+    "∆ H is positive while ∆ S is negative",
+    "Both ∆ H and ∆ S are positive"
+   ],
+   "a": 4,
+   "s": "&#8710; G &#160; = &#160; &#8710; H &#160; &#8211; &#160; T &#8710; S (For Spontaneity) ( &#8710; G &#160; &#60; &#160; 0 ) So If &#8710; H &#160; &#62; &#160; 0 &#160; &#160; and &#160; &#160; &#8710; S &#160; &#62; &#160; 0 &#160; for spontaneity then the process is feasible at high temperature and non-feasible at low temperature.",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-reaction-at-1-bar-is-non-spontaneous-at-648b5a65417cc3fb48d66075"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66074",
+   "no": 83,
+   "q": "For the reaction, A g + B g &#8594; C g + D g , &#160; &#8710; H o and &#8710; S o are, respectively, - 29.8 &#160; k J &#160; m o l - 1 and - 0.100 &#160; k J &#160; K - 1 &#160; m o l - 1 at 298 K. The equilibrium constant for the reaction at 298 k is:",
+   "o": [
+    "1.0 × 10 - 10",
+    "10",
+    "1",
+    "1.0 × 10 10"
+   ],
+   "a": 3,
+   "s": "&#8710; G &#176; = &#160; &#8710; H &#176; - T &#8710; S &#176; &#8710; G &#176; = - 29 .8 &#160; kJmol - 1 + 0 .1 &#215; 298 &#160; kJmol - 1 = 0 &#8710; G = &#160; &#8710; G &#176; + R T l n Q &#160; &#160; a t &#160; E q u i l i b r i u m &#160; &#8710; G = 0 &#160; &#38; &#160; Q = k &#8710; G &#176; = - R T l n( k) i f &#160; l n( k) = 0 , &#160; &#160; k = e 0 &#8756; K = 1",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-a-g-b-g-648b5a65417cc3fb48d66074"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65fb5",
+   "no": 84,
+   "q": "The increase of pressure on i c e &#160; &#8652; w a t e r system at constant temperature will lead to:",
+   "o": [
+    "A decrease in the entropy of the system",
+    "An increase in the Gibbs energy of the system",
+    "A shift of the equilibrium in the forward direction",
+    "No effect on the equilibrium"
+   ],
+   "a": 3,
+   "s": "H 2 O s &#8652; H 2 O ( l ) At melting point of H 2 O at (273 K = T) dG = VdP - SdT At constant temperature d &#8710; G = &#8710; V d P = M &#961; L - M &#961; S d P &#961; L = D e n s i t y &#160; o f &#160; L i q . &#160; H 2 O &#961; S = D e n s i t y &#160; o f &#160; i c e d &#8710; G = M &#961; S &#160; - &#160; &#961; L &#961; L &#160; &#8901; &#160; &#961; S d P Integrating &#8710; G = M &#961; S &#160; - &#160; &#961; L &#961; L &#160; &#8901; &#160; &#961; S ( P - 1 ) Pressure increased from 1 atm to P atm &#961; S &#60; &#961; L &#160; , &#160; P &#62; 1 &#8710; G is -ve, so melting in forward direction spontaneous. Method 2 : I c e &#8652; W a t e r On Increasing P : Molecule Come closer & density increasing; water is formed; Ice &rarr; Water; Since S i c e &#60; &#8201; &#8201; S w a t e r &#8757;Process From Ice to water is spontaneous; &#916; G &#60; 0 In physical equilibrium, on increasing pressure, equilibrium shift toward more density side.",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-increase-of-pressure-on-i-c-e-648b5a64417cc3fb48d65fb5"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d66004",
+   "no": 85,
+   "q": "The heats of combustion of carbon and carbon monoxide are - 393.5 &#160; a n d - 283.5 &#160; k J &#160; m o l - 1 , respectively. The heat of formation in &#160; kJ of carbon monoxide per mole is:",
+   "o": [
+    "- 676.5",
+    "- 110",
+    "110.5",
+    "676.5"
+   ],
+   "a": 2,
+   "s": "Given: Heat of combustion of carbon and carbon monoxide are - 393.5 &#160; a n d - 283.5 &#160; k J &#160; m o l - 1 , respectively. (i) C + O 2 &#8594; C O 2 ; &#160; &#160; &#160; &#160; &#160; &#8710; H 1 = - 393.5 &#160; k J &#160; m o l - 1 (ii) C O + 1 2 O 2 &#160; &#160; &#8594; C O 2 ; &#160; &#160; &#160; &#160; &#160; &#8710; H 2 = - 283.5 &#160; k J &#160; m o l - 1 To find the heat of formation of CO per mole. C + 1 2 O 2 &#8594; C O &#916; H f of CO From equations (i) and (ii), =-393.5- - 283 .5 = - 1 1 0 kJ &#160; mol - 1",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-heats-of-combustion-of-carbon-and-carbon-648b5a64417cc3fb48d66004"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660ca",
+   "no": 86,
+   "q": "If &#160; 100 &#160; mole of H 2 O 2 decompose at 1 &#160; bar and 300 &#160; K , the work is done ( kJ ) by one mole of O 2 ( g ) as it expands against 1 &#160; bar pressure is: 2 H 2 O 2 l &#8652; 2 H 2 O l + O 2 ( g ) R = 8 .3 &#160; J &#160; K - 1 &#160; mol - 1",
+   "o": [
+    "124 . 50",
+    "249 . 00",
+    "498 . 00",
+    "62 . 25"
+   ],
+   "a": 1,
+   "s": "Irreversible process W = P &#8710; V = nRT 2 H 2 O 2 100 &#160; mol l &#8652; 2 H 2 O l + O 2 &#8201; &#8201;&#8201; 50 &#160; mol g &#8756; 100 &#160; mol &#160; H 2 O 2 on decomposition will give 50 &#160; mol &#160; O 2 = 50 &#215; 8.3 &#215; 300 = 124500 &#160; J =124.50 &#160; kJ",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/if-100-mole-of-h-2-o-2-648b5a65417cc3fb48d660ca"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66111",
+   "no": 87,
+   "q": "Δ U is equal to:",
+   "o": [
+    "Isobaric work",
+    "Adiabatic work",
+    "Isothermal work",
+    "Isochoric work"
+   ],
+   "a": 2,
+   "s": "From the 1st law of Thermodynamics Δ U = q + w For adiabatic process q=0, So, ΔU=W",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/u-is-equal-to-648b5a65417cc3fb48d66111"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6610e",
+   "no": 88,
+   "q": "Given: C graphite + O 2 g &#8594; CO 2 g &#160; ; &#916; r H o = &#8722; 393 .5 &#160; kJ &#160; mol &#8722; 1 H 2 g + 1 2 O 2 g &#8594; H 2 O l ; &#916; r H o = - 285 .8 &#160; kJ &#160; mol - 1 CO 2 g + 2 H 2 O l &#8594; CH 4 g + 2 O 2 g ; &#916; r H o = + 890 .3 &#160; kJ &#160; mol - 1 Based on the above thermochemical equations, the value of &#916; r H o at 298 &#160; K for the reaction C graphite + 2 H 2 g &#8594; CH 4 g will be:",
+   "o": [
+    "+ 144 .0 &#160; kJ &#160; mol - 1",
+    "- 74 .8 &#160; kJ &#160; mol - 1",
+    "- 144 .0 &#160; kJ &#160; mol - 1",
+    "+ 74 .8 &#160; kJ &#160; mol - 1"
+   ],
+   "a": 2,
+   "s": "The standard enthalpy of formation is defined as the change in enthalpy when one mole of a substance in the standard state (1 atm of pressure and 298.15 K) is formed from its pure elements under the same conditions. The enthalpy of combustion of a substance is defined as the heat energy given out when one mole of a substance burns completely in oxygen. The formation reaction of methane is C graphite + 2 H 2 g &#8594; CH 4 g The heat of combustion data for C ( graphite ) , &#160; H 2 g &#160; and &#160; CH 4 g &#8710; H f o = &#8721; &#8710; H Combustion reactants - &#8721; &#8710; H Combustion products &#8710; H f o CH 4 = &#8710; H C o C graphite + 2 &#215; &#8710; H C o H 2 g - &#8710; H C o CH 4 g &#8710; H f o CH 4 = - 393 . 5 - 2 &#215; 285 . 8 + 890 . 3 &#916; f H o of CH 4 &#160; ( g ) = &#8722; 74 .8 &#160; kJ / mol",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/given-c-graphite-o-2-g-co-648b5a65417cc3fb48d6610e"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66181",
+   "no": 89,
+   "q": "For a reaction, A g &#8594; A l ; &#160; &#916;H = - 3 RT . The correct statement for the reaction is",
+   "o": [
+    "&#916;H = &#916;U = O",
+    "&#916;H &#60; &#916;U",
+    "&#916;H &#62; &#916;U",
+    "&#916;H = &#916;U &#8800; O"
+   ],
+   "a": 3,
+   "s": "&#8710; &#160; H = &#8710; &#160; U + &#8710; n g RT &#8710; &#160; n g = n p - n r = 0 - 1 = - 1 &#8710; &#160; H = &#8710; &#160; U + - 1 RT &#8710; &#160; H = &#8710; &#160; U - RT Given, &#8710; H = - 3 RT - 3 RT = &#160; &#8710; &#160; U + - 1 RT &#8710; &#160; U = - 3 RT + RT = - 2 RT &#8710; &#160; H &#62; &#8710; &#160; U",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/for-a-reaction-a-g-a-l-648b5a65417cc3fb48d66181"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661d2",
+   "no": 90,
+   "q": "A gas undergoes change from state A to state B . In this process, the heat absorbed and work done by the gas is 5 &#160; J &#160; and &#160; 8 &#160; J , respectively. Now gas is brought back to A by another process during which 3 &#160; J of heat is evolved. In this reverse process of B &#160; to &#160; A .",
+   "o": [
+    "6 &#160; J &#160; of the work will be done by the gas",
+    "6 &#160; J of the work will be done by the surroundings on gas",
+    "10 &#160; J of the work will be done by the surroundings on gas",
+    "10 &#160; J of the work will be done by the gas"
+   ],
+   "a": 2,
+   "s": "for &#160; A &#160; to &#160; B q = 5 W = &#160; &#8722; 8 &#160; J , &#916;U AB = dq + dw = 5 &#8722; 8 &#916;U AB = &#8722; 3 for &#160; B &#160; to &#160; A &#916;U BA = dq + dw &#916;U BA = &#160; + 3 3 = - 3 &#160; + W BA &#160; &#160; &#160; &#160; &#160; &#160; &#160; W BA = 6 &#160; J",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-gas-undergoes-change-from-state-a-to-648b5a65417cc3fb48d661d2"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66169",
+   "no": 91,
+   "q": "The enthalpy change on freezing of 1 &#160; mol of water at 5 &#176; C to ice at - 5 &#176; C is: (Given &#916; fus &#160; H = 6 &#160; kJ &#160; mol - 1 at 0 &#176; C , C p H 2 O , &#160; l = 75 .3 &#160; J &#160; mol - 1 K - 1 C p H 2 O , &#160; s = 36 .8 &#160; J &#160; mol - 1 K - 1 )",
+   "o": [
+    "6 .00 &#160; kJ &#160; mol - 1",
+    "5 .81 &#160; kJ &#160; mol - 1",
+    "5 .44 &#160; kJ &#160; mol - 1",
+    "6 .56 &#160; kJ &#160; mol - 1"
+   ],
+   "a": 4,
+   "s": "In order to calculate the enthalpy change for H 2 O at 5 &#176; C to ice at - 5 &#176; C , we need to calculate the enthalpy change of all the transformation involved in the process. (a) Energy change of 1 &#160; mol , &#160; H 2 O l , at 5 &#176; C &#8594; 1 &#160; mol , &#160; H 2 O &#160; l , &#160; 0 &#176; C (b) Energy change of 1 &#160; mol , H 2 O &#160; l at 0 &#176; C &#8594; 1 &#160; mol , &#160; H 2 O &#160; s &#160; ice , &#160; 0 &#176; C (c) Energy change of 1 &#160; mol , Ice s , at 0 &#176; C &#8594; 1 &#160; mol , Ice ( s ) , &#160; - 5 &#176; C Total &#916;H = C P H 2 O ( l ) &#916;T + &#916;H freezing + C P H 2 O ( s ) &#916;T = 75 . 3 &#160; J &#160; mol - 1 &#160; K - 1 ( - 5 ) K + - 6 &#215; 10 3 &#160; J &#160; mol - 1 + 36 . 8 &#160; J &#160; mol - 1 &#160; K - 1 ( - 5 ) K &#916;H = - 6 . 56 &#160; kJ &#160; mol - 1 (exothermic process) So, &#916;H = 6 . 56 &#160; kJ &#160; mol - 1 .",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpy-change-on-freezing-of-1-mol-648b5a65417cc3fb48d66169"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66228",
+   "no": 92,
+   "q": "The combustion of benzene l gives CO 2 g and H 2 O l . Given that heat of combustion of benzene at constant volume is - 3263 .9 &#160; kJ &#160; mol - 1 at 25 &#176; C ; the heat of combustion in &#160; kJ &#160; mol - 1 of benzene at constant pressure will be R = 8 .314 &#160; JK - 1 &#160; mol - 1",
+   "o": [
+    "- 3267.6",
+    "4152.6",
+    "- 452.46",
+    "3260"
+   ],
+   "a": 1,
+   "s": "C 6 H 6 l + 15 2 O 2 g &#8594; 6 CO 2 g + 3 H 2 O ( I ) &#160;&#160;&#160;&#160;&#8756;&#160;&#160; &#8710; n g = &#160; - 3 2 Use, &#916;H = &#916;U + &#916;n g RT = - 3263.5 &#215; 10 3 - 3 2 &#215; 8.314 &#215; 298 &#215; 10 - 3 &#160; = - 3267 .6 &#160; kJ &#160; mol - 1",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-combustion-of-benzene-l-gives-co-2-648b5a65417cc3fb48d66228"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6633b",
+   "no": 93,
+   "q": "An ideal gas undergoes a cyclic process as shown in the figure &#8710; U BC = - 5 KJmol - 1 , q AB = 2 KJmol - 1 W AB = - 5 KJmol - 1 , W CA = 3 KJmol - 1 &#160; Heat absorbed by the system during process CA &#160; is",
+   "o": [
+    "- 5 KJmol - 1",
+    "+ 5 KJmol - 1",
+    "- 18 KJmol - 1",
+    "18 KJmol - 1"
+   ],
+   "a": 2,
+   "s": "AB &#8594; isobaric BC &#8594; isochoric CA &#8594; not defined For cyclic process, &Delta;U=0 &#8710; U AB = q + W = 2 - 5 = - 3 &#8710; U ABC = &#8710; U AB + &#8710; U BC = - 3 - 5 = - 8 &#160; KJ &#8710; U CA = + 8 = Q + &#160; W 8 = Q + 3 Q = + 5 &#160; kJ Therefore, the heat absorbed by the system during process CA is + 5 &#160; KJmol &#8722; 1 .",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-a-cyclic-process-as-648b5a65417cc3fb48d6633b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6632b",
+   "no": 94,
+   "q": "For which of the following reactions, &#8710; H is equal to &#8710; U ?",
+   "o": [
+    "N 2 &#160; g + 3 H 2 &#160; g &#8594; 2 NH 3 &#160; g",
+    "2 HI &#160; g &#8594; H 2 g + I 2 g",
+    "2 SO 2 &#160; g + O 2 &#160; g &#8594; 2 SO 3 &#160; g",
+    "2 NO 2 &#160; g &#8594; N 2 O 4 &#160; g"
+   ],
+   "a": 2,
+   "s": "&#8710; H = &#8710; U + &#8710; n g RT 2 HI &#160; ( g ) &#8594; H 2 &#160; ( g ) + I 2 &#160; ( g ) &#8710; n g = 1 + 1 - 2 = 0 so, &#8710; H = &#8710; U .",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/for-which-of-the-following-reactions-h-is-648b5a65417cc3fb48d6632b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662d6",
+   "no": 95,
+   "q": "Given (i) $2 \\mathrm{Fe}_2 \\mathrm{O}_3(\\mathrm{~s}) \\rightarrow 4 \\mathrm{Fe}(\\mathrm{s})+3 \\mathrm{O}_2(\\mathrm{~g})$ ; $$ \\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}=+1487.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1} $$ (ii) $2 \\mathrm{CO}(\\mathrm{g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow 2 \\mathrm{CO}_2(\\mathrm{~g})$ ; $$ \\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}=-514.4 \\mathrm{~kJ} \\mathrm{~mol}^{-1} $$ Free energy change, $\\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}$ for the reaction $2 \\mathrm{Fe}_2 \\mathrm{O}_3(\\mathrm{~s})+6 \\mathrm{CO}(\\mathrm{g}) \\rightarrow 4 \\mathrm{Fe}(\\mathrm{s})+6 \\mathrm{CO}_2(\\mathrm{~g})$ will be:",
+   "o": [
+    "$-112.4 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-56.2 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-208.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-168.2 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "(i) $2 \\mathrm{Fe}_2 \\mathrm{O}_3(\\mathrm{~s}) \\rightarrow 4 \\mathrm{Fe}(\\mathrm{s})+3 \\mathrm{O}_2(\\mathrm{~g})$ ; $\\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}=+1487.0 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ (ii) $2 \\mathrm{CO}(\\mathrm{g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow 2 \\mathrm{CO}_2$ (g) $\\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}=-514.4 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ Multiple reaction (ii) with 3 , we get (iii) $6 \\mathrm{CO}(\\mathrm{g})+3 \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow 6 \\mathrm{CO}_2(\\mathrm{~g})$ ; $\\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}=3 \\times-514.4=-1543.2 \\mathrm{kJmol}^{-1}$ When we add reaction (i) and reaction (iii), we get reaction (iv) (iv) $2 \\mathrm{Fe}_2 \\mathrm{O}_3(\\mathrm{~s})+6 \\mathrm{CO}(\\mathrm{g}) \\longrightarrow$ $4 \\mathrm{Fe}(\\mathrm{s})+6 \\mathrm{CO}_2(\\mathrm{~g})$ Free energy change, $\\Delta_r G^{\\circ}$ for the reaction will be $$ 1487.0-1543.2=-56.2 \\mathrm{~kJ} \\mathrm{~mol}^{-1} $$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/given-i-ii-free-energy-change-648b5a65417cc3fb48d662d6"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662d2",
+   "no": 96,
+   "q": "$\\Delta_{\\mathrm{f}} \\mathrm{G}^{\\circ}$ at $500 \\mathrm{~K}$ for substance ' $\\mathrm{S}$ ' in liquid state and gaseous state are $+100.7 \\mathrm{kcal} \\mathrm{mol}^{-1}$ and $+103$ $\\mathrm{kcal} \\mathrm{mol}^{-1}$ , respectively. Vapour pressure of liquid ' $\\mathrm{S}$ ' at $500 \\mathrm{~K}$ is approximately equal to: $$ \\left(\\mathrm{R}=2 \\mathrm{cal} \\mathrm{K}^{-1} \\mathrm{~mol}^{-1}\\right) \\text {. } $$",
+   "o": [
+    "$100 \\mathrm{~atm}$",
+    "$1 \\mathrm{~atm}$",
+    "$10 \\mathrm{~atm}$",
+    "$0.1 \\mathrm{~atm}$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} &\\Delta \\mathrm{G}_{\\mathrm{rxn}}^{\\mathrm{o}}=\\Delta_{\\mathrm{f}} \\mathrm{G}^{\\circ} \\text { (vapour) }-\\Delta_{\\mathrm{f}} \\mathrm{G}^{\\circ} \\text { (liquid) } \\\\ &\\Delta \\mathrm{G}_{\\mathrm{rxn}}^{\\mathrm{o}}=103-100.7=2.3 \\mathrm{kcal} / \\mathrm{mol} \\\\ &=2300 \\mathrm{cal} / \\mathrm{mol} \\\\ &\\Delta \\mathrm{G}_{\\mathrm{rxn}}^{\\mathrm{o}}=-\\mathrm{RT} \\ln \\mathrm{K} \\\\ &2300 \\mathrm{cal} / \\mathrm{mol}=-2 \\mathrm{cal} / \\mathrm{mol} \\mathrm{K} \\times 500 \\mathrm{~K} \\times \\ln \\mathrm{K} \\\\ &\\quad \\ln \\mathrm{K}=2.3 \\\\ &\\mathrm{~K}=10 \\mathrm{~atm}=\\text { Vapour pressure of liquid ' } \\mathrm{S} \\text { ' } \\end{aligned} $$ $\\therefore \\quad$ Vapour pressure of liquid ' $\\mathrm{S}$ ' at $500 \\mathrm{~K}$ is approximately equal to $10 \\mathrm{~atm}$ .",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/at-for-substance-in-liquid-state-648b5a65417cc3fb48d662d2"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66277",
+   "no": 97,
+   "q": "For which of the following reactions, $\\Delta \\mathrm{H}$ is equal to $\\Delta \\mathrm{U}$ ?",
+   "o": [
+    "$\\mathrm{N}_2(\\mathrm{g})+3 \\mathrm{H}_2(\\mathrm{g}) \\rightarrow 2 \\mathrm{NH}_3(\\mathrm{g})$",
+    "$2 \\mathrm{HI}(\\mathrm{g}) \\rightarrow \\mathrm{H}_2(\\mathrm{g})+\\mathrm{I}_2(\\mathrm{g})$",
+    "$2 \\mathrm{SO}_2$ (g) $+\\mathrm{O}_2(\\mathrm{g}) \\rightarrow 2 \\mathrm{SO}_3(\\mathrm{g})$",
+    "$2 \\mathrm{NO}_2(\\mathrm{g}) \\rightarrow \\mathrm{N}_2 \\mathrm{O}_4(\\mathrm{g})$"
+   ],
+   "a": 2,
+   "s": "$\\Delta \\mathrm{H}=\\Delta \\mathrm{U}+\\Delta \\mathrm{n}_{\\mathrm{g}} \\mathrm{RT}$ $\\begin{aligned} &2 \\mathrm{HI}(\\mathrm{g}) \\rightarrow \\mathrm{H}_2(\\mathrm{g})+\\mathrm{I}_2(\\mathrm{g}) ; \\Delta \\mathrm{n}_{\\mathrm{g}}=(1+1)-2=0 \\\\ &\\therefore \\Delta \\mathrm{H}=\\Delta \\mathrm{U}+0 \\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/for-which-of-the-following-reactions-is-equal-648b5a65417cc3fb48d66277"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66287",
+   "no": 98,
+   "q": "An ideal gas undergoes a cyclic process as shown in Figure. $\\begin{aligned} &\\Delta \\mathrm{U}_{\\mathrm{BC}}=-5 \\mathrm{~kJ} \\mathrm{~mol}^{-1}, \\mathrm{q}_{\\mathrm{AB}}=2 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\\\ &\\mathrm{~W}_{\\mathrm{AB}}=-5 \\mathrm{~kJ} \\mathrm{~mol}^{-1}, \\mathrm{~W}_{\\mathrm{CA}}=3 \\mathrm{~kJ} \\mathrm{~mol}^{-1} \\end{aligned}$ Heat absorbed by the system during process CA is:",
+   "o": [
+    "$-5 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+5 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$18 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-18 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$\\Delta \\mathrm{U}_{\\mathrm{AB}}=\\mathrm{q}_{\\mathrm{AB}}+\\mathrm{W}_{\\mathrm{AB}}=2+(-5)=-3 \\mathrm{~kJ} / \\mathrm{mol}$ $\\Delta \\mathrm{U}_{\\mathrm{BC}}=-5 \\mathrm{~kJ} / \\mathrm{mol}$ For cyclic process, $\\Delta \\mathrm{U}=0$ $\\begin{aligned} &\\Delta \\mathrm{U}_{\\mathrm{AB}}+\\Delta \\mathrm{U}_{\\mathrm{BC}}+\\Delta \\mathrm{U}_{\\mathrm{CA}}=0 \\\\ &\\Delta \\mathrm{U}_{\\mathrm{CA}}=-\\Delta \\mathrm{U}_{\\mathrm{AB}}-\\Delta \\mathrm{U}_{\\mathrm{BC}} \\\\ &\\Delta \\mathrm{U}_{\\mathrm{CA}}=-(-3)-(-5)=8 \\mathrm{~kJ} / \\mathrm{mol} \\\\ &\\Delta \\mathrm{U}_{\\mathrm{CA}}=\\mathrm{q}_{\\mathrm{CA}}+\\mathrm{W}_{\\mathrm{CA}} \\\\ &8=\\mathrm{q}_{\\mathrm{CA}}+3 \\\\ &\\mathrm{q}_{\\mathrm{CA}}=+5 \\mathrm{~kJ} / \\mathrm{mol} \\end{aligned}$ Heat absorbed has positive sign.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-a-cyclic-process-as-648b5a65417cc3fb48d66287"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66393",
+   "no": 99,
+   "q": "For which of the following processes, &#8710; S is negative?",
+   "o": [
+    "C &#160; diamond &#8594; C &#160; ( graphite )",
+    "N 2 g , 1 atm &#8594; N 2 ( g , &#160; 5 &#160; atm )",
+    "N 2 g , &#160; 273 K &#8594; N 2 ( g , &#160; 300 K )",
+    "H 2 g &#8594; 2 H ( g )"
+   ],
+   "a": 2,
+   "s": "N 2 &#160; g , &#160; 1 &#160; atm &#8594; &#160; N 2 &#160; ( g , &#160; 5 &#160; atm ) &#8710; S = nC v ln T 2 T 1 + nRln V 2 V 1 For isothermal process T 1 = &#160; T 2 and &#160; V 2 V 1 = &#160; P 1 P 2 = 0 + nRln &#8289; P 1 P 2 = nRln &#8289; 1 5 &#8710; S &#60; 0",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/for-which-of-the-following-processes-s-is-648b5a65417cc3fb48d66393"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661ce",
+   "no": 100,
+   "q": "An ideal gas undergoes isothermal expansion at constant pressure. During the process:",
+   "o": [
+    "Enthalpy remains constant but entropy increases",
+    "Enthalpy decreases but entropy increases",
+    "Enthalpy increases but entropy decreases",
+    "Both enthalpy and entropy remain constant"
+   ],
+   "a": 1,
+   "s": "&#x0394;H &#x2004; = &#x2004; nC p &#x2004; &#x0394;T &#x2004; = &#x2004; 0, &#x2004; &#x2004; &#x2004; &#x2004; &#x2234; &#x2004; &#x0394;T &#x2004; = &#x2004; 0 ∴ P ext = defined so process is irreversible. &#x0394;S &#x2004; = &#x2004; nRln&#x00A0; V f /V i &#x2265; 0",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-isothermal-expansion-at-constant-648b5a65417cc3fb48d661ce"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665b8",
+   "no": 101,
+   "q": "The entropy change associated with the conversion of 1 &#160; k g of ice at 273 &#160; K to water vapours at 383 &#160; K is: (Specific heat of water liquid and water vapour are 4.2 &#160; k J &#160; K - and 2.0 &#160; k J &#160; K - 1 k g - 1 ; heat of liquid fusion and vaporization of water are 334 &#160; k J &#160; k g - 1 and 2491 &#160; k J &#160; k g - 1 , respectively). ( l o g 273 = 2.436 , log &#8289; 373 = 2.572 , log &#8289; 383 = 2.583 )",
+   "o": [
+    "9.26 k J k g - 1 K - 1",
+    "2.64 k J k g - 1 K - 1",
+    "8.49 k J k g - 1 K - 1",
+    "7.90 k J k g - 1 K - 1"
+   ],
+   "a": 1,
+   "s": "( i ) Phase change H 2 O ( l ) &#8594; H 2 O ( s ) So ( i i ) Temperature change phase same (fusion) H 2 O ( l ) &#8594; &#916; S 2 &#916; H 2 O ( l ) &#916; S 2 = &#8201;mS&#8201; ln &#8201; T 2 T 1 = 1 &#215; 4 .2 &#8201; ln &#8201; 373 273 = 1 .31 ( i i i ) Phase change (vapourisation) &#916; S 3 = &#916; H v a p 373 = 2491 373 = 6.67 ( i v ) Temperature change phase same H 2 O ( g ) 373 &#8201; K &#8594; &#916; S 4 H 2 O ( g ) 383 &#8201; K &#916; S 4 = 2 &#8201; l n 383 373 = 0.0529 &#916; S &#8201;&#8201; total = &#916; S 1 + &#916; S 2 + &#916; S 3 + &#916; S 4 = 1 .223 + 1 .31 + 6 .67 + 0 .0529 = 9 .26 &#8201;&#8201; kJ / kg &#8201; K",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-entropy-change-associated-with-the-conversion-of-648b5a66417cc3fb48d665b8"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6638f",
+   "no": 102,
+   "q": "At 320 K, a gas A 2 is 20 % dissociated to A ( g ) . The standard Gibbs free energy change at 320 &#160; K &#160; a n d &#160; 1 &#160; a t m &#160; i n &#160; J &#160; m o l &#8211; 1 is approximately: ( R &#160; = &#160; 8 .314 &#160; JK &#8211; 1 &#160; mol &#8211; 1 &#160; ; ln 2 &#160; = &#160; 0 .693 &#160; ; ln 3 &#160; = &#160; 1 .098 )",
+   "o": [
+    "1844",
+    "2068",
+    "4281",
+    "4763"
+   ],
+   "a": 4,
+   "s": "Let assume initial moles is 1 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;A 2 &#8594; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; 2 A t=0 1 t=t 1 -0 . 2 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160;0 . 2 &#215; 2 P a r t i a l &#160; p r e s s u r e &#160; o f &#160; A 2 = 0. 8 1.2 &#215; 1 &#160; P a r t i a l &#160; p r e s s u r e &#160; o f &#160; A = 0. 4 1.2 &#215; 1 &#160; k p = 0.4 1.2 2 &#215; 1 0.8 1.2 &#215; 1 &#160; = 1 6 &#8710; G &#176; = &#160; - R T l n k = -8.314&#215;320 &#160; l n 1 6 = 8.314&#215;320 &#160; 0.693 + 1.098 &#8909; 4763 &#160; J / m o l e",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/at-320-k-a-gas-a-2-is-648b5a65417cc3fb48d6638f"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666c8",
+   "no": 103,
+   "q": "A process has &#916; H = 200 &#8201; J &#8201; m o l - 1 and &#916; S = 40 &#8201; J K - 1 m o l - 1 . Out of the values given below choose the minimum temperature above which the process will be spontaneous:",
+   "o": [
+    "20 K",
+    "5 K",
+    "12 K",
+    "4 K"
+   ],
+   "a": 2,
+   "s": "∆ G = ∆ H - T ∆ S ....... (Gibbs Helmholtz Equation) For a reaction to be spontaneous, ∆ G < 0 So, ∆ H - T ∆ S < 0 ∆ H < T ∆ S ∆ H ∆ S < T i.e. Minimum temp. should be &#x21D2; ∆ H ∆ S = 200 40 = 5 K",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-process-has-h-200-j-m-648b5a67417cc3fb48d666c8"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66711",
+   "no": 104,
+   "q": "The process with negative entropy change is:",
+   "o": [
+    "Synthesis of ammonia from N 2 and H 2 .",
+    "Dissolution of iodine in water.",
+    "Dissociation of CaSO 4 &#160; s to CaO &#160; s and SO 3 &#160; g .",
+    "Sublimation of dry ice."
+   ],
+   "a": 1,
+   "s": "If a process leads to the arrangement in a system, it will have a negative entropy, whereas if disorder increases, the entropy will be positive. When the number of moles of a gas increases, or ice melts, the disorder increases. Freezing of water, crystallization, combination reactions etc, leads to an arrangement. CO 2 &#160; s &#8594; CO 2 &#160; g ; &#160; &#8710; S = + ve &#160; &#8710; n g &#62; 0 N 2 &#160; ( g ) + 3 H 2 &#160; ( g ) &#8594; 2 NH 3 ( g ) ; &#160; &#8710; S = - ve &#160; &#8710; n g = - ve CaCO 3 ( s ) &#8594; CaO ( s ) + CO 2 ( g ) ; &#160; &#8710; S = + ve &#160; &#8710; n g &#62; 0 Dissolution of I 2 in H 2 O ; &#160; &#916;S = + ve .",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-process-with-negative-entropy-change-is-648b5a67417cc3fb48d66711"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66717",
+   "no": 105,
+   "q": "An ideal gas undergoes isothermal compression from 5 &#160; m 3 to 1 &#160; m 3 against a constant external pressure of 4 &#160; N &#160; m - 2 . The heat released in this process is 24 &#160; J &#160; mol - 1 K - 1 and is used to increase the pressure of 1 mole of Al . The temperature of Al increases by:",
+   "o": [
+    "2 3 &#160; K",
+    "1 &#160; K",
+    "3 2 &#160; K",
+    "2 &#160; K"
+   ],
+   "a": 1,
+   "s": "Work done on isothermal irreversible compression for an ideal gas: W = - 4 &#160; 1 - 5 = 16 &#160; J For an isothermal process, &#8710;U = 0 q = - 16 J ; heat released is 16 &#160; J . q = nC m &#916;T 16 = 1 &#215; 24 &#215; &#8710; T &#8710; T = 2 3 &#160; K",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-isothermal-compression-from-5-648b5a67417cc3fb48d66717"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667d7",
+   "no": 106,
+   "q": "For the equilibrium $2 \\mathrm{H}_{2} \\mathrm{O} \\rightleftharpoons \\mathrm{H}_{3} \\mathrm{O}^{+}+\\mathrm{OH}^{-} ;$ the value of $\\Delta \\mathrm{G}^{\\circ}$ at $298 \\mathrm{~K}$ is approximately:",
+   "o": [
+    "$100 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-80 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$80 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-100 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 3,
+   "s": "$\\Delta G=\\Delta G^{\\circ}+R T \\ln Q$ At equilibrium; $\\Delta G=0$ and $Q=K_{\\mathrm{eq}}$ $$ \\begin{array}{l} \\Rightarrow \\Delta G^{\\circ}=-2.303 \\mathrm{RT} \\log \\mathrm{K}_{\\mathrm{w}} \\\\ =-2.303 \\times 8.314 \\times 298 \\times \\log 10^{-14} \\end{array} $$ $=79.9 \\mathrm{~kJ} / \\mathrm{mol} \\approx 80 \\mathrm{~kJ} / \\mathrm{mol}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-the-equilibrium-the-value-of-at-is-648b5a67417cc3fb48d667d7"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667d6",
+   "no": 107,
+   "q": "The standard reaction Gibbs energy for a chemical reaction at an absolute temperature $\\mathrm{T}$ is given by $\\Delta \\mathrm{G}^{\\circ}=\\mathrm{A}-\\mathrm{BT}$ where A and $B$ are non-zero constants. Which of the following is true about this reaction?",
+   "o": [
+    "Exothermic if $B < 0$",
+    "Endothermic if $\\mathrm{A}>0$",
+    "Endothermic if $\\mathrm{A} < 0$ and $\\mathrm{B}>0$",
+    "Exothermic if $\\mathrm{A}>0$ and $\\mathrm{B} < 0$"
+   ],
+   "a": 2,
+   "s": "$\\Delta G^{\\circ}=A-B T$ A and B are non-zero constants $\\therefore \\Delta G^{\\circ}=\\Delta H^{\\circ}-T \\Delta S^{\\circ}=A-B T$ $\\therefore$ Reaction will be endothermic if $\\Delta \\mathrm{G}^{\\circ}>0 .$ Hence, $\\mathrm{A}>0$ and $\\mathrm{B} < 0$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-reaction-gibbs-energy-for-a-chemical-648b5a67417cc3fb48d667d6"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667d5",
+   "no": 108,
+   "q": "The reaction $\\mathrm{MgO}(\\mathrm{s})+\\mathrm{C}(\\mathrm{s}) \\rightarrow \\mathrm{Mg}(\\mathrm{s})+\\mathrm{CO}(\\mathrm{g}),$ for which $\\Delta \\mathrm{H}^{\\circ}=+491.1 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ and $\\Delta \\mathrm{S}^{\\circ}=198.0 \\mathrm{JK}^{-1} \\mathrm{~mol}^{-1}$ is not feasible at $298 \\mathrm{~K}$ . Temperature above which reaction will be feasible is",
+   "o": [
+    "$2040.5 \\mathrm{~K}$",
+    "$1890.0 \\mathrm{~K}$",
+    "$2480.3 \\mathrm{~K}$",
+    "$2380.5 \\mathrm{~K}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{MgO}(\\mathrm{s})+\\mathrm{C}(\\mathrm{s}) \\rightarrow \\mathrm{Mg}(\\mathrm{s})+\\mathrm{CO}(\\mathrm{g})$ For a reaction to be spontaneous $\\Delta \\mathrm{G} < 0$ $\\Delta \\mathrm{H}^{\\circ}-\\mathrm{T} \\Delta \\mathrm{S}^{\\circ} < 0$ $\\Rightarrow \\mathrm{T}>\\frac{\\Delta \\mathrm{H}^{\\circ}}{\\Delta \\mathrm{S}^{\\circ}}$ $\\mathrm{T}>\\frac{491.1 \\times 1000}{198}$ $\\mathrm{T}>2480.3 \\mathrm{~K}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-reaction-for-which-and-is-not-feasible-648b5a67417cc3fb48d667d5"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6677a",
+   "no": 109,
+   "q": "For the chemical reaction $\\mathrm{X} \\rightleftharpoons \\mathrm{Y},$ the standard reaction Gibbs energy depends on temperature $T$ (in $K$ ) as $\\Delta_{\\mathrm{r}} \\mathrm{G}^{\\circ}\\left(\\right.$ in $\\left.\\mathrm{kJ} \\mathrm{mol}^{-1}\\right)=120-\\frac{3}{8} \\mathrm{~T}$ The major component of the reaction mixture at $\\mathrm{T}$ is :",
+   "o": [
+    "$Y$ if $T=300 K$",
+    "$\\mathrm{Y}$ if $\\mathrm{T}=280 \\mathrm{~K}$",
+    "X if $T=350 \\mathrm{~K}$",
+    "$X$ if $T=315 K$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{At} 315 \\mathrm{~K} ; \\Delta \\mathrm{G}^{\\circ}=120-\\frac{3}{8} \\mathrm{~T}$ $\\Delta G^{\\circ}=120-118.125=$ positive Since $\\Delta \\mathrm{G}^{\\circ}$ is positive then $\\mathrm{K}_{\\mathrm{eq}} < 1$ So $\\frac{[\\mathrm{Y}]}{[\\mathrm{X}]} < 1$ $\\therefore[\\mathrm{X}]>[\\mathrm{Y}]$",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-the-chemical-reaction-the-standard-reaction-gibbs-648b5a67417cc3fb48d6677a"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66779",
+   "no": 110,
+   "q": "Two blocks of the same metal having same mass and at temperature $\\mathrm{T}_{1},$ and $\\mathrm{T}_{2}$ , respectively, are brought in contact with each other and allowed to attain thermal equilibrium at constant pressure. The change in entropy, $\\Delta \\mathrm{S}$ , for this process is :",
+   "o": [
+    "$\\mathrm{C}_{\\mathrm{P}} \\ln \\left[\\frac{\\left(\\mathrm{T}_{1}+\\mathrm{T}_{2}\\right)^{2}}{4 \\mathrm{~T}_{1} \\mathrm{~T}_{2}}\\right]$",
+    "$2 C_{p} \\ln \\left[\\frac{\\left(T_{1}+T_{2}\\right)^{\\frac{1}{2}}}{T_{1} T_{2}}\\right]$",
+    "$2 \\mathrm{C}_{\\mathrm{P}} \\ln \\left(\\frac{\\mathrm{T}_{1}+\\mathrm{T}_{2}}{4 \\mathrm{~T}_{1} \\mathrm{~T}_{2}}\\right)$",
+    "$2 \\mathrm{C}_{\\mathrm{P}} \\ln \\left[\\frac{\\mathrm{T}_{1}+\\mathrm{T}_{2}}{2 \\mathrm{~T}_{1} \\mathrm{~T}_{2}}\\right]$"
+   ],
+   "a": 1,
+   "s": "Final temperature $=\\frac{\\mathrm{T}_{1}+\\mathrm{T}_{2}}{2},$ let $\\mathrm{T}_{2}>\\mathrm{T}$ $\\therefore \\mathrm{dS}=\\frac{\\mathrm{dq}}{\\mathrm{T}}=\\frac{\\mathrm{C}_{\\mathrm{p}} \\mathrm{dT}}{\\mathrm{T}}$ $\\therefore \\Delta \\mathrm{S}=\\mathrm{C}_{\\mathrm{p}} \\ln \\left(\\frac{\\mathrm{T}_{\\mathrm{f}}}{\\mathrm{T}_{\\mathrm{i}}}\\right)$ $\\therefore \\Delta \\mathrm{S}_{\\text {Total }}=\\mathrm{C}_{\\mathrm{p}} \\ln \\left(\\frac{\\mathrm{T}_{1}+\\mathrm{T}_{2}}{2 \\mathrm{~T}_{1}}\\right)+\\mathrm{C}_{\\mathrm{p}} \\ln \\left(\\frac{\\mathrm{T}_{1}+\\mathrm{T}_{2}}{2 \\mathrm{~T}_{2}}\\right)$ $\\quad=\\mathrm{C}_{\\mathrm{p}} \\ln \\left[\\frac{\\left(\\mathrm{T}_{1}+\\mathrm{T}_{2}\\right)^{2}}{4 \\mathrm{~T}_{1} \\mathrm{~T}_{2}}\\right]$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-blocks-of-the-same-metal-having-same-648b5a67417cc3fb48d66779"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6692d",
+   "no": 111,
+   "q": "Given: i C graphite + O 2 g &#8594; CO 2 g ; &#916;rH &#920; = x &#160; kJ &#160; mol - 1 ii C graphite + 1 2 O 2 g &#8594; CO g &#160;; &#916;rH &#920; = y &#160; kJ &#160; mol - 1 iii &#160; CO g + 1 2 O 2 g &#8594; CO 2 g ; &#916;rH &#920; = z &#160; kJ &#160; mol - 1 Based on the above thermochemical equations, find out which one of the following algebraic relationships is correct?",
+   "o": [
+    "x = y + z",
+    "z = x + y",
+    "y = 2 z - x",
+    "x = y - z"
+   ],
+   "a": 1,
+   "s": "C + O 2 &#8594; CO 2 , &#160; &#916;H = x We get the above equation by adding ( 2 ) and ( 3 ) C + 1 2 O 2 &#8594; CO &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#916;H = y CO + 1 2 O 2 &#8594; CO 2 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#916;H = z C + O 2 &#8594; CO 2 &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#916;H = x x = y + z",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/given-i-c-graphite-o-2-g-648b5a67417cc3fb48d6692d"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6693a",
+   "no": 112,
+   "q": "The combination of plots which does not represent isothermal expansion of an ideal gas is ( A ) ( B ) C ( D )",
+   "o": [
+    "A and D",
+    "B and C",
+    "B and D",
+    "A and C"
+   ],
+   "a": 3,
+   "s": "PV = constant (isothermal expansion) P &#8733; 1 V . The graph will be a straight line, y = mx + c . So, the above graph is correct. PV = constant (isothermal expansion) On increasing or decreasing P , PV becomes constant. So, the above graph is correct. A , &#160; C graphs are correct. PV = constant (isothermal expansion) P &#8733; 1 V . The graph will be a straight line, y = mx + c . So, the above graph is incorrect. &#916;U = nC v dT and for isothermal process, &#916;U = 0 . So, the above graph is incorrect. Options B , &#160; D are incorrect.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-combination-of-plots-which-does-not-represent-648b5a67417cc3fb48d6693a"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6644d",
+   "no": 113,
+   "q": "5 moles of an ideal gas at 100 &#160; K are allowed to undergo reversible compression till its temperature becomes 200 &#160; K . If C V = 28 &#160; J &#160; K - 1 , calculate &#8710; U and &#8710; p V for the process. ( R = 8.0 &#160; J &#160; K - 1 &#160; m o l - 1 )",
+   "o": [
+    "∆ U = 14 J ; ∆ p V = 0.8 J",
+    "&#8710; U = 14 &#160; kJ ; &#160; &#8710; p V = 18 &#160; kJ",
+    "&#8710; U = 14 &#160; kJ ; &#160; &#8710; p V = 4 &#160; kJ",
+    "&#8710; U = 2.8 &#160; kJ ; &#160; &#8710; p V = 0.8 &#160; kJ"
+   ],
+   "a": 3,
+   "s": "&#916; U = n C V &#916; T = 5 &#215; 28 &#215; 100 = 14000 &#8201; J = 14 &#8201; kJ &#916; ( P V ) = n R &#916; T = 5 &#215; 8 &#215; 100 = 4000 &#8201; J = 4 &#8201; k J",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/5-moles-of-an-ideal-gas-at-100-648b5a66417cc3fb48d6644d"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663e1",
+   "no": 114,
+   "q": "For silver, C p ( J K - 1 m o l - 1 ) = 23 + 0.01 T . If the temperature T of 3 moles of silver is raised from 300 &#160; K &#160; t o &#160; 1000 &#160; K &#160; a t &#160; 1 &#160; a t m pressure, the value of &#916; H will be close to:",
+   "o": [
+    "16 k J",
+    "62 k J",
+    "13 k J",
+    "21 k J"
+   ],
+   "a": 2,
+   "s": "&#916; H = &#8747; T 1 T 2 C p , m d T = 3 &#215; &#8747; 300 1000 23 + 0.01 &#160; T d T = 3 23 1000 - 300 + 0.01 2 1000 2 - 300 2 = 61950 &#8201; J &#8776; 62 &#8201; k J .",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-silver-c-p-j-k-648b5a66417cc3fb48d663e1"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663dd",
+   "no": 115,
+   "q": "Which one of the following equations does not correctly represent the first law of thermodynamics for the given processes involving an ideal gas? (Assume non- expansion work is zero)",
+   "o": [
+    "Isochoric process : Δ U = q",
+    "Isochoric process : q = – w",
+    "Cyclic process : q = – w",
+    "Adiabatic process : Δ U = - w"
+   ],
+   "a": 4,
+   "s": "For cyclic process: Δ U = 0 ⇒ q = - w For isothermal process: Δ U = 0 ⇒ q = - w For adiabatic process: q = 0 ⇒ Δ U = w For isochoric process: w = 0 ⇒ Δ U = q",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-equations-does-not-648b5a66417cc3fb48d663dd"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664f1",
+   "no": 116,
+   "q": "During compression of a spring the work done is 10 &#160; k J and 2 &#160; k J escaped to the surroundings as heat. The change in internal energy, &#916; U i n &#8201; k J is:",
+   "o": [
+    "- 8",
+    "8",
+    "12",
+    "- 12"
+   ],
+   "a": 2,
+   "s": "From the first Law of Thermodynamics, &#8710; U = q + W &#160; &#160; &#8710; U = - 2 + 10 &#160; &#160; &#160; &#160; q = - 2 &#160; k J ; &#160; Heat released &#160; W = + 10 &#160; k J ; work done on the system &#160; &#8710; U = 8 &#160; k J &#160; &#160;",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/during-compression-of-a-spring-the-work-done-648b5a66417cc3fb48d664f1"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66496",
+   "no": 117,
+   "q": "Among the following, the set of parameters that represents path functions, is: i) q + w ii) q iii) w iv) H - T S",
+   "o": [
+    "( i i ) and ( i i i )",
+    "( i ) , ( i i ) , and ( i i i )",
+    "( i i ) , ( i i i ) and ( i v )",
+    "( i ) and ( i v )"
+   ],
+   "a": 1,
+   "s": "State function: It is a property of which value does not depend on the path only depends upon the initial and final point Like: Internal energy U , Gibb's free energy G Path function: Does not depend upon the initial and final point like heat energy q and work done w . A &#160; &#160; &#160; &#160; &#160; q + w = &#916; U &#8592; definite&#8201;quantity B &#160; &#160; &#160; &#160; &#160; q &#8594; Path function C &#160; &#160; &#160; &#160; &#160; w &#8594; Path function D &#160; &#160; &#160; &#160; &#160; &#160; H - T S = G &#8594; State function. &#8756; Answer is 1",
+   "c": "Thermodynamics (C)",
+   "topic": "System and surrounding",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/among-the-following-the-set-of-parameters-that-648b5a66417cc3fb48d66496"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66664",
+   "no": 118,
+   "q": "The difference between &#8710; H and &#8710; U is &#8710; H - &#8710; U , when the combustion of one mole of heptane l is carried out at a temperature T , is equal to:",
+   "o": [
+    "- 4 R T",
+    "3 R T",
+    "4 R T",
+    "- 3 R T"
+   ],
+   "a": 1,
+   "s": "Combustion of heptane C 7 H 16 l + 11 O 2 g &#10230; 7 C O 2 g + 8 H 2 O l &#8710; H = &#8710; U + &#8710; n g R T &#8710; H - &#8710; U = &#8710; n g R T &#8756; &#8710; n g = 7 - 11 = - 4 = - 4 &#215; R T",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-difference-between-h-and-u-is-h-648b5a66417cc3fb48d66664"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66603",
+   "no": 119,
+   "q": "A process will be spontaneous at all temperatures if:",
+   "o": [
+    "∆ H < 0 and ∆ S < 0",
+    "∆ H < 0 and ∆ S > 0",
+    "∆ H > 0 and ∆ S > 0",
+    "∆ H > 0 and ∆ S < 0"
+   ],
+   "a": 2,
+   "s": "For a spontaneous process at all temperature Δ G should be less than zero at all temperature ∆ G < 0 ∆ G = ∆ H - T ∆ S ∆ H < 0 and ∆ S > 0 will make Δ G < 0 ; at all temperature.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-process-will-be-spontaneous-at-all-temperatures-648b5a66417cc3fb48d66603"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66825",
+   "no": 120,
+   "q": "Enthalpy of sublimation of iodine is 24 &#160; c a l &#160; g - 1 at &#160; 200 &#176; C . If specific heat of I 2 (s) and I 2 (vap) are 0.055 and 0.031 &#160; c a l &#160; g - 1 K - 1 respectively, then enthalpy of sublimation of iodine at 250 &#176; C in c a l &#160; g - 1 is:",
+   "o": [
+    "11.4",
+    "2.85",
+    "22.8",
+    "5.7"
+   ],
+   "a": 3,
+   "s": "I 2 s &#8594; I 2 g &#916; H 250 o C - &#916; H 200 o C = &#916; C p m T 2 - T 1 &#916; H 250 o C - 24 = 0.013 - 0.055 &#215; 50 &#916; H 250 o C - 24 = - 1.2 ( &#916; H ) 250 o C = 22.8 &#8201; J / g m",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/enthalpy-of-sublimation-of-iodine-is-24-c-648b5a67417cc3fb48d66825"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66880",
+   "no": 121,
+   "q": "The incorrect match in the following is:",
+   "o": [
+    "Δ G 0 < 0 , K > 1",
+    "Δ G 0 > 0 , K < 1",
+    "Δ G 0 = 0 , K = 1",
+    "Δ G 0 < 0 , K < 1"
+   ],
+   "a": 4,
+   "s": "We know that &#916; G &#176; = - R T l n K &#916; G &#176; = - 2.303 &#160; R T log &#8289; K so for k = 1 , log &#8289; K = 0 hence &#916; G &#176; = 0 &#160; ; for k &#62; 1 , log &#8289; K &#62; 0 &#160; &#916; G &#176; = - v e for k &#60; 1 , log &#8289; K &#60; 0 &#916; G &#176; &#62; 0",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-match-in-the-following-is-648b5a67417cc3fb48d66880"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66822",
+   "no": 122,
+   "q": "An ideal gas is allowed to expand from 1 &#160; L to 10 &#160; L against a constant external pressure of 1 bar. The work done in k J is:",
+   "o": [
+    "+ 10.0",
+    "- 2.0",
+    "- 0.9",
+    "- 9.0"
+   ],
+   "a": 3,
+   "s": "w - P e x t v 2 - v 1 &#8658; - 1 bar 10 L - 1 L &#8658; - 9 L &#160; bar &#8756; 1 L &#160; bar &#160; = 100 &#160; J &#8658; - 900 &#8201; J &#8658; - 0.90 &#8201; k J",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-is-allowed-to-expand-from-648b5a67417cc3fb48d66822"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d9d",
+   "no": 123,
+   "q": "If enthalpy of atomization for B r 2 ( l ) is x&#160; k J / m o l and bond enthalpy for B r 2 is y&#160; k J / m o l , the relation between them",
+   "o": [
+    "is x = y .",
+    "does not exist.",
+    "is x &#62; y .",
+    "is x &#60; y ."
+   ],
+   "a": 3,
+   "s": "&#8710; H atomisation = &#8710; H Vap + Bond &#160; E nergy Hence x &#62; y Enthalpy of atomization is enthalpy change involved when one mole of gaseous atom is formed from a substance in an elemental state (Elemental state of Bromine is Br 2 ( l ) ). While, bond energy is energy required to break one mole of bonds in gaseous state to form separated atoms.",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/if-enthalpy-of-atomization-for-b-r-2-648b5a69417cc3fb48d66d9d"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dee",
+   "no": 124,
+   "q": "The true statement amongst the following is:",
+   "o": [
+    "Both Δ S and S are functions of temperature.",
+    "Both S and Δ S are not functions of temperature",
+    "S is not a function of temperature but Δ S is a function of temperature",
+    "S is a function of temperature but Δ S is not a function of temperature"
+   ],
+   "a": 1,
+   "s": "The change in entropy and entropy at the absolute scale of the temperature are the function of the temperature. The entropy change is defined as the heat change at the constant temeprature. &#916;S = &#8747; dq T S T = &#8747; 0 T ncdT T",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-true-statement-amongst-the-following-is-648b5a69417cc3fb48d66dee"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66af9",
+   "no": 125,
+   "q": "Five moles of an ideal gas at 1 bar and 298 &#160; K is expanded into vacuum to double the volume. The work done is :",
+   "o": [
+    "C v T 2 - T 1",
+    "- RT V 2 - V 1",
+    "- RT &#160; ln &#160; V 2 / V 1",
+    "Zero"
+   ],
+   "a": 4,
+   "s": "W = - P ext&#160; &#916;V In expansion against vacuum P ext = 0 So work done is zero.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/five-moles-of-an-ideal-gas-at-1-648b5a68417cc3fb48d66af9"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66aa8",
+   "no": 126,
+   "q": "For one mole of an ideal gas, which of these statements must be true? (a) Internal energy ( U ) and enthalpy ( H ) each depends on temperature. (b) Compressibility factor Z is not equal to 1 (c) C P , &#160; m &#160; &#8211; C V , &#160; m = R (d) dU = C v dT for any process",
+   "o": [
+    "(a) and (c)",
+    "(b), (c) and (d)",
+    "(c) and (d)",
+    "(a), (c) and (d)"
+   ],
+   "a": 4,
+   "s": "(a) For ideal gas, U and H are functions of temperature U = f 2 RT where f is total degree of freedom. (b) Compressibility factor (Z) is equal to 1 for ideal gas. (c) C P , m &#8722; C V , m = R (d) &#916;U = C v dT for all processes",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-one-mole-of-an-ideal-gas-which-648b5a68417cc3fb48d66aa8"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b90",
+   "no": 127,
+   "q": "Lattice enthalpy and enthalpy of solution of NaCl are 788 kJmol - 1 and 4 k J m o l &#160; - 1 , respectively. The hydration enthalpy of N a C l &#160; is:",
+   "o": [
+    "- 780 kJmol - 1",
+    "780 kJmol - 1",
+    "- 784 kJmol - 1",
+    "784 kJmol - 1"
+   ],
+   "a": 3,
+   "s": "Enthalpy of solution= Lattice enthalpy + enthalpy of hydration 4 = 788 + &#160; &#8710; H hydration &#8658; &#8710; H hydration = - 784 &#160; KJ / mol",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/lattice-enthalpy-and-enthalpy-of-solution-of-nacl-648b5a68417cc3fb48d66b90"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c1b",
+   "no": 128,
+   "q": "For a reaction 4 &#160; M s + nO 2 g &#8594; 2 M 2 O n s The free energy change is plotted as a function of temperature. The temperature below which the oxide is stable could be inferred from the plot as the point at which :",
+   "o": [
+    "the slope change from negative to positive",
+    "the free energy change show a change from negative to positive value",
+    "the slope changes from positive to negative",
+    "the slope changes from positive to zero"
+   ],
+   "a": 2,
+   "s": "For oxide to be stable its &#916;G of formation value should be negative. Gibbs free energy, also known as the Gibbs function, Gibbs energy, or free enthalpy, is a quantity that is used to measure the maximum amount of work done in a thermodynamic system when the temperature and pressure are kept constant.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-a-reaction-4-m-s-no-648b5a68417cc3fb48d66c1b"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66bde",
+   "no": 129,
+   "q": "The variation of equilibrium constant with temperature is given below : Temperature EquilibriumConstant T 1 = 25 &#176; C K 1 = 10 T 2 = 100 &#176; C K 2 = 100 The values of &#916;H &#176; , &#160; &#916;G &#176; at T 1 and &#916; G &#176; at T 2 (in kJ &#160; mol - 1 ) respectively, are close to [use R = 8 . 314 JK - 1 mol - 1 ]",
+   "o": [
+    "28 . 4 , - 7 . 14 &#160;and&#160; - 5 . 71",
+    "0 . 64 , - 7 . 14 &#160;and&#160; - 5 . 71",
+    "28 . 4 , - 5 . 71 &#160;and&#160; - 14 . 29",
+    "0 . 64 , - 5 . 71 &#160; and &#160; - 14 . 29"
+   ],
+   "a": 1,
+   "s": "&#160;&#160; T 1 = 323 K &#160;&#160; T 2 = 373 K k 1 = 10 &#160;&#160; k 2 = 100 log k 2 k 1 = &#916; H 2 . 303 R 1 T 1 - 1 T 2 log 100 10 = &#916; H 2 . 303 &#215; 8 . 314 1 298 - 1 373 log 10 = &#916; H 2 . 303 &#215; 8 . 314 75 298 &#215; 373 &#916; H = 2 . 303 &#215; 8 . 314 &#215; 298 &#215; 373 75 = 28 . 4 KJ At T 1 = 25 &#176; C = 298 K , K 1 = 10 &#916; G = - 2 . 303 RT 1 logk&#160; 1 = - 2 . 303 &#215; 8 . 314 &#215; 298 &#215; log ( 10 ) = - 2 . 303 &#215; 8 . 314 &#215; 298 &#215; 1 = - 5 . 7 KJ At T 2 = 100 &#176; C = 373 K &#160;&#160; K 2 = 100 &#916; G = - 2 . 303 RT 2 logK 2 = - 2 . 303 &#215; 8 . 314 &#215; 373 &#215; log ( 10 ) 2 = - 2 . 303 &#215; 2 &#215; 8 . 314 &#215; 373 &#215; 1 = - 14283 . 7 J = - 14 . 29 KJ",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-variation-of-equilibrium-constant-with-temperature-is-648b5a68417cc3fb48d66bde"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66fa8",
+   "no": 130,
+   "q": "During which of the following processes, does entropy decrease ? (A) Freezing of water to ice at 0 &#176; C (B) Freezing of water to ice at - 10 &#176; C (C) N 2 ( &#160; g ) + 3 H 2 ( &#160; g ) &#8594; 2 NH 3 ( &#160; g ) (D) Adsorption of CO ( g ) and lead surface (E) Dissolution of NaCl in water",
+   "o": [
+    "(A), (B),(C) and (D) only",
+    "(B) and (C) only",
+    "(A) and (E) only",
+    "(A), (C) and (E) only"
+   ],
+   "a": 1,
+   "s": "(A) Water &#10230; 0 &#176; C ice; &#916; S = - ve (B) Water &#10230; - 10 &#176; C ice; &#916; S = - ve (C) N 2 ( &#160; g ) + 3 H 2 ( &#160; g ) &#8594; 2 NH 3 ( &#160; g ) ; &#916; S = - ve (D) Adsorption; &#916; S = - ve (E) NaCl ( s ) &#8594; Na + ( aq ) + Cl - ( aq ) ; &#916; S = + ve",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/during-which-of-the-following-processes-does-entropy-648b5a69417cc3fb48d66fa8"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6731e",
+   "no": 131,
+   "q": "At 298 . 2 &#160; K the relationship between enthalpy of bond dissociation (in kJ &#160; mol - 1 ) for hydrogen E H and its isotope, deuterium E D , is best described by:",
+   "o": [
+    "E H = 1 2 E D",
+    "E H = E D",
+    "E H = E D - 7 . 5",
+    "E H = 2 E D"
+   ],
+   "a": 3,
+   "s": "Enthalpy of bond dissociation kJ / mole at 298 . 2 &#160; K For, hydrogen = 435 . 88 For, Deuterium = 443 . 35 &#8756; &#160; E H &#8771; E D - 7 . 5",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/at-298-2-k-the-relationship-between-648b5a6a417cc3fb48d6731e"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676f7",
+   "no": 132,
+   "q": "The incorrect expression among the following is :",
+   "o": [
+    "For isothermal process w reversible&#160; = - nRT &#160; ln V f &#160; V i",
+    "lnK = &#916;H &#176; - T&#916;S &#176; RT",
+    "&#916;G System&#160; &#916;S Total&#160; = - T (at constant P)",
+    "K = e - &#916;G &#176; / RT"
+   ],
+   "a": 2,
+   "s": "&#916;G = &#916;G &#176; + RT &#160; lnQ at equilibrium Q = K eq and &#916;G = 0 &#916;G &#176; = - RT &#160; lnK eq and &#916;G &#176; = &#916;H &#176; - T&#916;S &#176; &#916;H &#176; - T&#916;S &#176; = - RTlnK eq So, lnKeq = - &#916;H &#176; - T&#916;S &#176; RT = - &#916;H &#176; + T&#916;S &#176; RT",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-expression-among-the-following-is-648b5a6c417cc3fb48d676f7"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d677ae",
+   "no": 133,
+   "q": "At 25 &#160; &#176; C and 1 atm pressure, the enthalpies of combustion are as given below: Substance H 2 C (graphite) C 2 H 6 g &#916; c H &#920; kJmol - 1 - 286 . 0 - 394 . 0 - 1560 . 0 The enthalpy of formation of ethane is",
+   "o": [
+    "+ 54 . 0 &#160; kJ &#160; mol - 1",
+    "- 68 . 0 &#160; kJ &#160; mol - 1",
+    "- 86 . 0 &#160; kJ &#160; mol - 1",
+    "+ 97 . 0 &#160; kJ &#160; mol - 1"
+   ],
+   "a": 3,
+   "s": "Given (i) C 2 H 6 g + 7 2 O 2 g &#10230; 2 CO 2 g + 3 H 2 O l &#916;H comb &#176; = - 1560 . 0 &#160; kJ / mole (ii) C s + O 2 g &#10230; CO 2 g &#916;H comb &#176; = - 394 . 0 &#160; kJ / mole (ii) H 2 g + 1 2 O 2 g &#10230; H 2 O g &#916;H comb &#176; = - 286 . 0 &#160; kJ / mole Target 2 C s + 3 H 2 g &#10230; C 2 H 6 g &#916;H rx &#176; = &#916;H f &#176; C 2 H 6 , &#160; g &#916;H r &#176; = &#916;H c &#176; reactant - &#916;H c &#176; Product = 2 &#215; - 394 + 3 - 286 - - 1560 = - 788 - 858 + 1560 = - 86 . 0 KJ / mole",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/at-25-c-and-1-atm-pressure-the-648b5a6c417cc3fb48d677ae"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67914",
+   "no": 134,
+   "q": "At 25 &#160; &#176; C and 1 &#160; atm pressure, the enthalpy of combustion of benzene 1 and acetylene g are - 3268 &#160; kJ &#160; mol - 1 and - 1300 &#160; kJ &#160; mol - 1 , respectively. The change in enthalpy for the reaction 3 C 2 H 2 g &#8594; C 6 H 6 l , is",
+   "o": [
+    "+ 324 &#160; kJ &#160; mol - 1",
+    "+ 632 &#160; kJ &#160; mol - 1",
+    "- 632 &#160; kJ &#160; mol - 1",
+    "- 732 &#160; kJ &#160; mol - 1"
+   ],
+   "a": 3,
+   "s": "Standard enthalpy of combustion is defined as the enthalpy change when one mole of a compound is completely burnt in oxygen with all the reactants and products in their standard state under standard conditions (298K and 1 bar pressure) &#916;H r = &#916;H C reactant - &#916;H C product = 3 &#916;Hc c C 2 H 2 , g - &#916;H c C 6 H 6 , l = 3 &#215; - 1300 - - 3268 = - 3900 + 3268 = - 632 &#160; kJ / mole",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/at-25-c-and-1-atm-pressure-the-648b5a6c417cc3fb48d67914"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b8b",
+   "no": 135,
+   "q": "Match List - I with List - II. List-I List-II A Spontaneous process I &#916;H &#60; 0 B Process with &#916;P = 0 , &#916;T = 0 II &#916;G T , P &#60; 0 C &#916;H reaction III Isothermal and isobaric process D Exothermic Process IV [Bond energies of molecules in reactants] - [Bond energies of product molecules] Choose the correct answer from the options given below",
+   "o": [
+    "A - III , B - II , C - IV , D - I",
+    "A - II , B - III , C - IV , D - I",
+    "A - II , B - III , C - I , D - IV",
+    "A - II , B - I , C - III , D - IV"
+   ],
+   "a": 2,
+   "s": "(A) For a spontaneous process &#916;G T , P &#60; 0 (B) &#916;P = 0 &#8594; Isobaric process(pressure is constant in this process) &#916;T = 0 &#8594; Isothermal process(Temperature is constant in this process). (C) &#916;H reaction = ( &#931; Bond energies of reactants)- ( &#931; bond energies of products) (D) &#916;H &#60; 0 is for exothermic reaction",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-648b5a6d417cc3fb48d67b8b"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c99",
+   "no": 136,
+   "q": "Given below are two statements: One is labelled as Assertion A and the other is labelled as Reason R Assertion A : The reduction of a metal oxide is easier if the metal formed is in liquid state than solid state. Reason R : The value of &#916;G &#920; becomes more on negative side as entropy is higher in liquid state than solid state. In the light of the above statements. Choose the most appropriate answer from the options given below",
+   "o": [
+    "Both A and R are correct and R is the correct explanation of A",
+    "Both A and R are correct but R is NOT the correct explanation of A",
+    "A is correct but R is not correct",
+    "A is not correct but R is correct"
+   ],
+   "a": 1,
+   "s": "The entropy is higher if the metal is in liquid state than when it is in solid state. The value of entropy change ( &#8710; S ) of the reduction process is more on positive side when the metal formed is in liquid state and the metal oxide being reduced is in solid state. Thus the value of &#8710; f G becomes more on negative side and the reduction becomes easier. &#916;G = &#916;H - T&#916;S &#8757; Entropy of liquid is more than solid &#8756; on melting the entropy increases and &#916;G becomes more negative and hence it becomes easier to reduce metal.",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a6d417cc3fb48d67c99"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c3e",
+   "no": 137,
+   "q": "Which of the following relation is not correct?",
+   "o": [
+    "&#916;H = &#916;U - P&#916;V",
+    "&#916;U = q + W",
+    "&#916;S sys + &#916;S surr &#8805; 0",
+    "&#916;G = &#916;H - T&#916;S"
+   ],
+   "a": 1,
+   "s": "Enthalpy, in a thermodynamic system, is the measure of its energy which is equal to the sum of the internal energy and the product of its pressure and volume. H &#160; = &#160; U + PV (By definition) &#916;H = &#916;U + &#916; PV or &#160; &#916;H = &#916;U + V&#916;P + &#160; P&#916;V at constant pressure &#916;H = &#916;U + P&#916;V So, option A is incorrect. &#916;U = q + W First law of thermodynamics. &#916;S sys + &#916;S surr &#8805; 0 &#160; or &#160; &#916;S Universe &#160; &#8805; 0 A form of second law of thermodynamics. &#916;G = &#916;H - T&#916;S Second law of thermodynamics.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-relation-is-not-correct-648b5a6d417cc3fb48d67c3e"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d6818b",
+   "no": 138,
+   "q": "Which of the following relations are correct? (A) &#916;U = q + p&#916;V (B) &#916;G = &#916;H - T&#916;S (C) &#916;S = q rev T (D) &#916;H = &#916;U - &#916;nRT Choose the most appropriate answer from the options given below :",
+   "o": [
+    "C and D only",
+    "B and C only",
+    "A and B only",
+    "B and D only"
+   ],
+   "a": 2,
+   "s": "The Gibbs free energy can be written as a function of enthalpy and entropy as follows, (B) G = H - TS At constant T &#916;G = &#916;H - T&#916;S (A) According to first law of thermodynamics, &#916;U = Q + W If we apply constant P and reversible work. W = - P &#8710; V &#916;U = Q - P&#916;V (C) By definition of entropy change dS = dq rev T At constant T &#916;S = q rev T Enthalpy can be written as a function of internal energy, pressure and volume as follows, (D) H = U + PV For ideal gas equation, PV = nRT H = U + nRT At constant T &#916;H = &#916;U + &#916;nRT",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-relations-are-correct-a-648b5a6f417cc3fb48d6818b"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68516",
+   "no": 139,
+   "q": "Gibbs energy vs T plot for the formation of oxides is given below. For the given diagram, the correct statement is-",
+   "o": [
+    "At 600 &#176; C , CO cannot reduce FeO",
+    "At 600 &#176; C , CO can reduce ZnO",
+    "At 600 &#176; C , C can reduce ZnO",
+    "At 600 &#176; C , C can reduce FeO"
+   ],
+   "a": 4,
+   "s": "Ellingham diagrams are a particular graphical form of the principle that the thermodynamic feasibility of a reaction depends on the sign of &#916;G , the Gibbs free energy change, which is equal to &#916;H &#160; &#8722; &#160; T&#916;S , where &#916;H is the enthalpy change and &#916;S is the entropy change. Hence, element below in Ellingham diagram can reduce oxide of element above it. C can reduce FeO at 600 &#160; &#186; C .",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/gibbs-energy-vs-t-plot-for-the-formation-648b5a70417cc3fb48d68516"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684ba",
+   "no": 140,
+   "q": "Given (A) 2 CO g + O 2 g &#8594; 2 CO 2 g &#160; &#916;H 1 o = - x &#160; kJ &#160; mol - 1 (B) C graphite + O 2 g &#8594; CO 2 g &#160; &#916;H 2 o = - y &#160; kJ &#160; mol - 1 The &#8710; H o for the reaction C graphite + 1 2 O 2 g &#8594; CO g is",
+   "o": [
+    "2 x - y 2",
+    "x + 2 y 2",
+    "x - 2 y 2",
+    "2 y - x"
+   ],
+   "a": 3,
+   "s": "(A) 2 CO g + O 2 g &#8594; 2 CO 2 g &#160; &#916;H 1 o = - x &#160; kJ &#160; mol - 1 (B) C graphite + O 2 g &#8594; CO 2 g &#160; &#916;H 2 o = - y &#160; kJ &#160; mol - 1 If the equation is multiplied the value n , then the enthalpy change value also multiplied by factor n . If the enthalpy is positive in one direction, it is negative in other direction. Multiply equation B by 2 and subtract equation A from it 2 C graphite + O 2 g &#8594; 2 CO g &#160; &#916;H &#8728; = x - 2 y C graphite + 1 2 O 2 &#8594; CO ; &#160; &#160; &#916;H &#8728; = x - 2 y 2",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-a-2-co-g-o-2-648b5a70417cc3fb48d684ba"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684b1",
+   "no": 141,
+   "q": "The enthalpy change for the adsorption process and micelle formation respectively are",
+   "o": [
+    "&#916;H ads &#62; 0 and &#916;H mic &#60; 0",
+    "&#916;H ads &#62; 0 and &#916;H mic &#62; 0",
+    "&#916;H ads &#60; 0 and &#916;H mic &#62; 0",
+    "&#916;H ads &#60; 0 and &#916;H mic &#60; 0"
+   ],
+   "a": 3,
+   "s": "Adsorption is exothermic process due to decrease in surface energy. Micelle formation is endothermic, it is due to For any spontaneous process entropy should always increase, hence, &#916;S &#62; 0 for micelle formation and micelle formation decreases the stability of the colloidal solution so, energy of the mixture should increase which means &#916;H &#62; 0 . The adsorption process &#8710; H = &#8211; ve . For micelle formation &#8710; H is + ve and &#8710; S is + ve .",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-enthalpy-change-for-the-adsorption-process-and-648b5a70417cc3fb48d684b1"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686ce",
+   "no": 142,
+   "q": "What happens when methane undergoes combustion in systems A and B respectively?",
+   "o": [
+    "System A System B Temperature rises Temperature remains same",
+    "System A System B Temperature remains same Temperature rises",
+    "System A System B Temperature falls Temperature remains same",
+    "System A System B Temperature falls Temperature rises"
+   ],
+   "a": 1,
+   "s": "For an adiabatic free expansion of an ideal gas, the gas is kept in an insulated container and then permitted to enlarge in a vacuum. Since there is no external pressure for the gas to enlarge against, the work done by or on the system is zero. Since this process does not involve any exchange of heat transfer or work, heat will not escape and temperature of system will rise. For diathermic container, heat will escape the container and hence temperature of container will remain same.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/what-happens-when-methane-undergoes-combustion-in-systems-648b5a71417cc3fb48d686ce"
+  },
+  {
+   "id": "gm-6682bd09ba0e94a3c4025a1f",
+   "no": 143,
+   "q": "Which of the following is not correct?",
+   "o": [
+    "ΔG is negative for a spontaneous reaction",
+    "ΔG is positive for a spontaneous reaction",
+    "ΔG is zero for a reversible reaction",
+    "ΔG is positive for a non-spontaneous reaction"
+   ],
+   "a": 2,
+   "s": "∆ G can be expressed as: ∆ G = ∆ H - T ∆ S where ∆ G is the change in free energy ∆ H is the change in enthalpy T is the temperature ∆ S is the change in entropy. Conditions for spontaneous and non spontaneous reactions in terms of free energy change are as follows, ΔG >0 for non-sponateneous reaction ΔG < 0 for spontaneous reaction. ΔG = 0 for equilibrium reaction ( ΔG ) P , T = ( + ) ve for non-spontaneous process Hence option B is the answer.",
+   "c": "Thermodynamics (C)",
+   "topic": "Third law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-is-not-correct-6682bd09ba0e94a3c4025a1f"
+  },
+  {
+   "id": "gm-6682bd09ba0e94a3c4025a1e",
+   "no": 144,
+   "q": "Choose the correct option for free expansion of an ideal gas under adiabatic condition from the following :",
+   "o": [
+    "q = 0 , ΔT ≠ 0 , w = 0",
+    "q = 0 , ΔT < 0 , w ≠ 0",
+    "q ≠ 0 , ΔT < 0 , w = 0",
+    "q = 0 , ΔT = 0 , w = 0"
+   ],
+   "a": 4,
+   "s": "For an adiabatic free expansion of an ideal gas, the gas is kept in an insulated container and then permitted to enlarge in a vacuum. Since there is no external pressure for the gas to enlarge against, the work done by or on the system is zero. Since this process does not involve any exchange of heat transfer or work, the first law of thermodynamics states that the net internal energy change of the system is zero. For a free expansion, the work done will be zero. w = 0 For an adiabatic process, the heat will be zero. q = 0 And from the first law of thermodynamics, ∆ T = 0 or ∆ S = 0 Hence option D is the answer.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/choose-the-correct-option-for-free-expansion-of-6682bd09ba0e94a3c4025a1e"
+  },
+  {
+   "id": "gm-66446719970e6e9ab542d02c",
+   "no": 145,
+   "q": "Given below are two statements : One is labelled as Assertion (A) and the other is labelled as Reason (R) Assertion (A) : Enthalpy of neutralisation of strong monobasic acid with strong monoacidic base is always \\(-57 \\mathrm{~kJ} \\mathrm{~mol}^{-1}\\) . Reason (R) : Enthalpy of neutralisation is the amount of heat liberated when one mole of \\(\\mathrm{H}^{+}\\) ions furnished by acid combine with one mole of \\(\\mathrm{OH}^{-}\\) ions furnished by base to form one mole of water. In the light of the above statements, choose the correct answer from the options given below.",
+   "o": [
+    "(A) is true but (R) is false",
+    "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+    "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+    "(A) is false but (R) is true"
+   ],
+   "a": 3,
+   "s": "Enthalpy of neutralization of SA & SB is always $-57 \\mathrm{~kJ} / \\mathrm{mol}$ because strong monoacid gives one mole of $\\mathrm{H}^{+}$ and strong mono base gives one mole of $\\mathrm{OH}^{-}$ which form one mole of water.",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-66446719970e6e9ab542d02c"
+  },
+  {
+   "id": "gm-67a2ee93c8b73881fdaea116",
+   "no": 146,
+   "q": "Match List - I with List - II. Choose the correct answer from the options given below :",
+   "o": [
+    "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)",
+    "(A)-(I), (B)-(II), (C)-(IV), (D)-(III)",
+    "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+    "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\because \\quad \\mathrm{dH}=\\mathrm{dq} \\text { (at } \\mathrm{P}=\\text { constant) } \\\\ & \\mathrm{dH}=\\mathrm{CpdT}^{\\mathrm{dT}} \\\\ & \\left(\\frac{\\mathrm{dH}}{\\mathrm{dT}}\\right)_{\\mathrm{P}}=\\mathrm{C}_{\\mathrm{P}} \\\\ & \\mathrm{dU}=\\mathrm{dq} \\quad \\text { (at } \\mathrm{V}=\\text { constant) } \\\\ & \\mathrm{dU}=\\mathrm{C}_{\\mathrm{V}} \\mathrm{dT} \\\\ & \\left(\\frac{\\mathrm{dU}}{\\mathrm{dT}}\\right)_{\\mathrm{V}}=\\mathrm{C}_{\\mathrm{V}} \\\\ & \\because \\mathrm{dG}=\\mathrm{VdP}-\\mathrm{SdT} \\\\ & \\text { at } \\mathrm{P}=\\text { constant, } \\mathrm{dP}=0\\end{aligned}$ $\\left(\\frac{d G}{d T}\\right)_P=-S$ at $\\mathrm{T}=$ constant $\\left(\\frac{\\mathrm{dG}}{\\mathrm{dP}}\\right)_{\\mathrm{T}}=\\mathrm{V}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-67a2ee93c8b73881fdaea116"
+  },
+  {
+   "id": "gm-67a2ee89c8b73881fdaea0c4",
+   "no": 147,
+   "q": "A liquid when kept inside a thermally insulated closed vessel at $25^{\\circ} \\mathrm{C}$ was mechanically stirred from outside. What will be the correct option for the following thermodynamic parameters ?",
+   "o": [
+    "$\\Delta \\mathrm{U} \\lt 0, \\mathrm{q}=0, \\mathrm{w}\\gt0$",
+    "$\\Delta \\mathrm{U}=0, \\mathrm{q}=0, \\mathrm{w}=0$",
+    "$\\Delta \\mathrm{U}\\gt0, \\mathrm{q}=0, \\mathrm{w}\\gt0$",
+    "$\\Delta \\mathrm{U}=0, \\mathrm{q} \\lt 0, \\mathrm{w}\\gt0$"
+   ],
+   "a": 3,
+   "s": "Thermally insulated $\\Rightarrow q=0$ from $\\mathrm{I}^{\\text {st }}$ law $\\begin{aligned} & \\Delta \\mathrm{U}=\\mathrm{q}+\\mathrm{w} \\\\ & \\Delta \\mathrm{U}=\\mathrm{w} \\\\ & \\mathrm{w}>0, \\Delta \\mathrm{U}>0 \\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-liquid-when-kept-inside-a-thermally-insulated-67a2ee89c8b73881fdaea0c4"
+  }
+ ]
+}

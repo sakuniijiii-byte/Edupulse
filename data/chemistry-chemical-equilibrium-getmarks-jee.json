@@ -1,0 +1,1671 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Chemical Equilibrium",
+ "subject": "chemistry",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8073b81239f6567c4f352",
+   "no": 1,
+   "q": "Consider the following reactions in which all the reactants and products are present in gaseous state $2xy \\rightleftharpoons x_2 + y_2 \\quad K_1 = 2.5\\times 10^5$ $xy + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz \\quad K_2 = 5\\times 10^{-3}$ The value of $K_3$ for the equilibrium $\\dfrac{1}{2}x_2 + \\dfrac{1}{2}y_2 + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz$ is:",
+   "o": [
+    "$2.5\\times 10^{-3}$",
+    "$2.5\\times 10^{3}$",
+    "$1.0\\times 10^{-5}$",
+    "$5\\times 10^{-3}$"
+   ],
+   "a": 3,
+   "s": "The given reactions are: $2xy \\rightleftharpoons x_2 + y_2 \\quad K_1 = 2.5 \\times 10^5$ $xy + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz \\quad K_2 = 5 \\times 10^{-3}$ We need to find the equilibrium constant $K_3$ for the reaction: $\\dfrac{1}{2}x_2 + \\dfrac{1}{2}y_2 + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz$ Reversing the first reaction and multiplying it by $\\dfrac{1}{2}$ , we get: $\\dfrac{1}{2}x_2 + \\dfrac{1}{2}y_2 \\rightleftharpoons xy$ The equilibrium constant for this modified reaction is: $K' = \\left(\\dfrac{1}{K_1}\\right)^{\\dfrac{1}{2}} = \\dfrac{1}{\\sqrt{K_1}}$ Adding this modified reaction to the second reaction: $\\dfrac{1}{2}x_2 + \\dfrac{1}{2}y_2 \\rightleftharpoons xy \\quad (K')$ $xy + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz \\quad (K_2)$ --------------------------------------------------- $\\dfrac{1}{2}x_2 + \\dfrac{1}{2}y_2 + \\dfrac{1}{2}z_2 \\rightleftharpoons xyz$ The equilibrium constant $K_3$ for the overall reaction is the product of the equilibrium constants of the added reactions: $K_3 = K' \\times K_2 = \\dfrac{K_2}{\\sqrt{K_1}}$ Substituting the given values: $K_3 = \\dfrac{5 \\times 10^{-3}}{\\sqrt{2.5 \\times 10^5}}$ $K_3 = \\dfrac{5 \\times 10^{-3}}{\\sqrt{25 \\times 10^4}}$ $K_3 = \\dfrac{5 \\times 10^{-3}}{5 \\times 10^2}$ $K_3 = 1.0 \\times 10^{-5}$ Answer: $1.0\\times 10^{-5}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-reactions-in-which-all-the-69d8073b81239f6567c4f352"
+  },
+  {
+   "id": "gm-69d8074e81239f6567c4f435",
+   "no": 2,
+   "q": "One mole each of He and $A(g)$ are taken in a $10$ L closed flask and heated to $400$ K to establish the following equilibrium. $A(g) \\rightleftharpoons B(g)$ . $K_c$ for this reaction at $400$ K is $4.0$ . The partial pressures (in atm) of He and $B(g)$ are respectively (at equilibrium) (Assume He, $A(g)$ and $B(g)$ behave as ideal gases) (Given: $R = 0.082$ L atm K $^{-1}$ mol $^{-1}$ )",
+   "o": [
+    "$3.28, 2.624$",
+    "$2.624, 3.28$",
+    "$3.28, 0.656$",
+    "$0.656, 6.56$"
+   ],
+   "a": 1,
+   "s": "The given reaction is $A(g) \\rightleftharpoons B(g)$ . Let the initial moles of $A$ be $1$ and at equilibrium, let $x$ moles of $A$ dissociate. Moles at equilibrium: $n_A = 1 - x$ $n_B = x$ Since $\\Delta n_g = 0$ , the equilibrium constant $K_c$ can be written in terms of moles: $K_c = \\dfrac{n_B}{n_A} = \\dfrac{x}{1 - x} = 4.0$ $x = 4 - 4x \\Rightarrow 5x = 4 \\Rightarrow x = 0.8$ At equilibrium, the moles of the gases are: $n_{He} = 1$ $n_B = 0.8$ Using the ideal gas equation $P = \\dfrac{nRT}{V}$ , the partial pressures are calculated as follows: Partial pressure of He: $P_{He} = \\dfrac{1 \\times 0.082 \\times 400}{10} = 3.28$ atm Partial pressure of $B(g)$ : $P_B = \\dfrac{0.8 \\times 0.082 \\times 400}{10} = 2.624$ atm Answer: $3.28, 2.624$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/one-mole-each-of-he-and-are-taken-69d8074e81239f6567c4f435"
+  },
+  {
+   "id": "gm-69d8076281239f6567c4f515",
+   "no": 3,
+   "q": "The reaction $A(g) \\rightleftharpoons B(g) + C(g)$ was initiated with the amount ' $a$ ' of $A(g)$ . At equilibrium it is found that the amount of $A(g)$ remaining is $(a - x)$ at a total pressure of $p$ . The equilibrium constant $K_p$ of the reaction can be calculated from the expression :",
+   "o": [
+    "$\\dfrac{x^2}{a^2 + x^2} \\times p$",
+    "$\\dfrac{x^2}{a^2 - x^2} \\times p$",
+    "$\\dfrac{a + x^2}{x^2} \\times p$",
+    "$\\dfrac{a^2 - x^2}{x^2} \\times p$"
+   ],
+   "a": 2,
+   "s": "The reaction is $A(g) \\rightleftharpoons B(g) + C(g)$ Initial moles: $a$ for $A$ , $0$ for $B$ , $0$ for $C$ Moles at equilibrium: $(a - x)$ for $A$ , $x$ for $B$ , $x$ for $C$ Total moles at equilibrium $= (a - x) + x + x = a + x$ Partial pressures at equilibrium: $p_A = \\dfrac{a - x}{a + x} p$ $p_B = \\dfrac{x}{a + x} p$ $p_C = \\dfrac{x}{a + x} p$ The equilibrium constant $K_p$ is given by: $K_p = \\dfrac{p_B \\cdot p_C}{p_A}$ $K_p = \\dfrac{\\left(\\dfrac{x}{a + x} p\\right) \\left(\\dfrac{x}{a + x} p\\right)}{\\dfrac{a - x}{a + x} p}$ $K_p = \\dfrac{x^2}{(a + x)(a - x)} p$ $K_p = \\dfrac{x^2}{a^2 - x^2} p$ Answer: $\\dfrac{x^2}{a^2 - x^2} \\times p$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-reaction-was-initiated-with-the-amount-69d8076281239f6567c4f515"
+  },
+  {
+   "id": "gm-69d8075581239f6567c4f47e",
+   "no": 4,
+   "q": "At $T(K)$ , the equilibrium constant of $A_2(g) + B_2(g) \\rightleftharpoons C(g)$ is $2.7 \\times 10^{-5}$ . What is the equilibrium constant for $\\dfrac{1}{3}A_2(g) + \\dfrac{1}{3}B_2(g) \\rightleftharpoons \\dfrac{1}{3}C(g)$ at the same temperature?",
+   "o": [
+    "$(2.7 \\times 10^{-5})^3$",
+    "$6 \\times 10^{-2}$",
+    "$\\sqrt{2.7 \\times 10^{-5}}$",
+    "$3 \\times 10^{-2}$"
+   ],
+   "a": 4,
+   "s": "For the reaction $A_2(g) + B_2(g) \\rightleftharpoons C(g)$ , the equilibrium constant is $K_1 = 2.7 \\times 10^{-5}$ . When a reaction is multiplied by a factor $n$ , the new equilibrium constant becomes $K^n$ . The given reaction is multiplied by $\\dfrac{1}{3}$ to obtain the reaction $\\dfrac{1}{3}A_2(g) + \\dfrac{1}{3}B_2(g) \\rightleftharpoons \\dfrac{1}{3}C(g)$ . The new equilibrium constant $K_2$ is given by: $K_2 = (K_1)^{1/3}$ $K_2 = (2.7 \\times 10^{-5})^{1/3}$ $K_2 = (27 \\times 10^{-6})^{1/3}$ $K_2 = 3 \\times 10^{-2}$ Answer: $3 \\times 10^{-2}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/at-the-equilibrium-constant-of-is-69d8075581239f6567c4f47e"
+  },
+  {
+   "id": "gm-6983c1a88bfdbb243563977d",
+   "no": 5,
+   "q": "Consider the following gaseous equilibrium in a closed container of volume ' V ' at $\\mathrm{T}(\\mathrm{K})$ . $\\mathrm{P}_{2}(\\mathrm{~g})+\\mathrm{Q}_{2}(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{PQ}(\\mathrm{g})$ 2 moles each of $\\mathrm{P}_{2}(\\mathrm{~g}), \\mathrm{Q}_{2}(\\mathrm{~g})$ and $\\mathrm{PQ}(\\mathrm{g})$ are present at equilibrium. Now one mole each of ' $\\mathrm{P}_{2}$ ' and ' $\\mathrm{Q}_{2}$ ' are added to the equilibrium keeping the temperature at $\\mathrm{T}(\\mathrm{K})$ . The number of moles of $P_{2}, Q_{2}$ and $P Q$ at the new equilibrium, respectively, are",
+   "o": [
+    "$1.66,1.66,1.66$",
+    "$2.56,1.62,2.24$",
+    "$2.67,2.67,2.67$",
+    "$1.21,2.24,1.56$"
+   ],
+   "a": 3,
+   "s": "Initial equilibrium: 2 moles each of $P_2$ , $Q_2$ , $PQ$ with $K = \\frac{[PQ]^2}{[P_2][Q_2]} = \\frac{4}{4} = 1$ . After adding 1 mole each of $P_2$ and $Q_2$ : initial composition is $(3, 3, 2)$ . Reaction quotient $Q = \\frac{4}{9} < K$ , so reaction shifts right. Let x moles of reactants combine: $\\frac{(2+2x)^2}{(3-x)^2} = 1$ $2+2x = 3-x$ $3x = 1$ → $x = \\frac{1}{3}$ Final moles: $P_2 = 3 - \\frac{1}{3} = 2.67$ , $Q_2 = 2.67$ , $PQ = 2 + \\frac{2}{3} = 2.67$",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-gaseous-equilibrium-in-a-closed-6983c1a88bfdbb243563977d"
+  },
+  {
+   "id": "gm-6983c1b38bfdbb243563980a",
+   "no": 6,
+   "q": "Observe the following equilibrium in a 1 L flask. $\\mathrm{A}(\\mathrm{~g}) \\rightleftharpoons \\mathrm{B}(\\mathrm{~g})$ At $\\mathrm{T}(\\mathrm{K})$ , the equilibrium concentrations of A and B are 0.5 M and 0.375 M respectively. 0.1 moles of A is added into the flask and heated to $\\mathrm{T}(\\mathrm{K})$ to establish the equilibrium again. The new equilibrium concentrations (in M) of A and B are respectively",
+   "o": [
+    "$0.53,0.4$ .",
+    "$0.742,0.557$ .",
+    "$0.557,0.418$ .",
+    "$0.367,0.275$ ."
+   ],
+   "a": 3,
+   "s": "Initial equilibrium: [A]=0.5 M, [B]=0.375 M; $K_c=\\frac{0.375}{0.5}=0.75$ After adding 0.1 mol A: [A]=0.6 M, [B]=0.375 M; Q=0.625 Q $\\frac{0.375+x}{0.6-x}=0.75$ 0.375+x=0.45-0.75x 1.75x=0.075; x≈0.0429 New [A]=0.6-0.0429=0.557 M; [B]=0.375+0.0429=0.418 M",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/observe-the-following-equilibrium-in-a-1-l-6983c1b38bfdbb243563980a"
+  },
+  {
+   "id": "gm-6983c1958bfdbb2435639691",
+   "no": 7,
+   "q": "Consider the general reaction given below at 400 K $x \\mathrm{~A}(\\mathrm{~g}) \\rightleftharpoons y \\mathrm{~B}(\\mathrm{~g})$ The values of $\\mathrm{K}_{\\mathrm{p}}$ and $\\mathrm{K}_{\\mathrm{c}}$ are studied under the same condition of temperature but variation in $x$ and $y$ . (i) $\\mathrm{K}_{\\mathrm{p}}=85.87$ and $\\mathrm{K}_{\\mathrm{c}}=2.586$ appropriate units (ii) $\\mathrm{K}_{\\mathrm{p}}=0.862$ and $\\mathrm{K}_{\\mathrm{c}}=28.62$ appropriate units. The values of $x$ and $y$ in (i) and (ii) respectively are:",
+   "o": [
+    "\\(\\begin{array}{c} \\text {(i)} & \\text {(ii)} \\\\ 1,3 & 2,1 \\end{array}\\)",
+    "\\(\\begin{array}{c} \\text {(i)} & \\text {(ii)} \\\\ 4,1 & 4,1 \\end{array}\\)",
+    "\\(\\begin{array}{c} \\text {(i)} & \\text {(ii)} \\\\ 3,1 & 3,1 \\end{array}\\)",
+    "\\(\\begin{array}{c} \\text {(i)} & \\text {(ii)} \\\\ 1,2 & 2,1 \\end{array}\\)"
+   ],
+   "a": 4,
+   "s": "The relationship between $K_p$ and $K_c$ is given by $K_p = K_c(RT)^{\\Delta n_g}$ , where $\\Delta n_g = y - x$ . Given $T = 400$ K and $R = 0.0821$ L atm K $^{-1}$ mol $^{-1}$ . The value of $RT = 0.0821 \\times 400 = 32.84$ . For case (i): $K_p = 85.87$ and $K_c = 2.586$ . $\\frac{K_p}{K_c} = \\frac{85.87}{2.586} \\approx 33.2$ . Since $33.2 \\approx 32.84^1$ , we have $\\Delta n_g = y - x = 1$ . Checking options for (i): (1) $y-x = 3-1 = 2$ (2) $y-x = 1-4 = -3$ (3) $y-x = 1-3 = -2$ (4) $y-x = 2-1 = 1$ . This matches. For case (ii): $K_p = 0.862$ and $K_c = 28.62$ . $\\frac{K_p}{K_c} = \\frac{0.862}{28.62} \\approx 0.0301$ . Since $0.0301 \\approx \\frac{1}{32.84} = 32.84^{-1}$ , we have $\\Delta n_g = y - x = -1$ . Checking option (4) for (ii): $y-x = 1-2 = -1$ . This also matches. Thus, for (i) $x=1, y=2$ and for (ii) $x=2, y=1$ .",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-general-reaction-given-below-at-400-6983c1958bfdbb2435639691"
+  },
+  {
+   "id": "gm-68542ca57c09d044e4c1a313",
+   "no": 8,
+   "q": "Given below are two statements Statement I : A catalyst cannot alter the equilibrium constant $\\left(\\mathrm{K}_{\\mathrm{c}}\\right)$ of the reaction, temperature remaining constant Statement II : A homogenous catalyst can change the equilibrium composition of a system temperature remaining constant In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II is false",
+    "Statement I is true but Statement II is false"
+   ],
+   "a": 2,
+   "s": "A catalyst can change equilibrium composition if it is added at constant pressure, but it can not change equilibrium constant.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-68542ca57c09d044e4c1a313"
+  },
+  {
+   "id": "gm-68542ca57c09d044e4c1a314",
+   "no": 9,
+   "q": "In the following system, $\\mathrm{PCl}_5(\\mathrm{~g}) \\rightleftharpoons \\mathrm{PCl}_3(\\mathrm{~g})+\\mathrm{Cl}_2(\\mathrm{~g})$ at equilibrium, upon addition of xenon gas at constant $\\mathrm{T} \\& \\mathrm{p}$ , the concentration of",
+   "o": [
+    "$\\mathrm{PCl}_5$ will increase",
+    "$\\mathrm{Cl}_2$ will decrease",
+    "$\\mathrm{PCl}_5, \\mathrm{PCl}_3 \\& \\mathrm{Cl}_2$ remain constant",
+    "$\\mathrm{PCl}_3$ will increase"
+   ],
+   "a": 2,
+   "s": "On addition of inert gas at constant P \\& T, reaction moves in the direction of greater no. of moles so it will shift in forward direction, so $\\left[\\mathrm{PCl}_5\\right]$ decrease and $\\left[\\mathrm{PCl}_3\\right] \\&\\left[\\mathrm{Cl}_2\\right]$ will increase.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/in-the-following-system-at-equilibrium-upon-addition-68542ca57c09d044e4c1a314"
+  },
+  {
+   "id": "gm-68542ca67c09d044e4c1a316",
+   "no": 10,
+   "q": "Consider the following chemical equilibrium of the gas phase reaction at a constant temperature : $\\mathrm{A}(\\mathrm{~g}) \\rightleftharpoons \\mathrm{B}(\\mathrm{~g})+\\mathrm{C}(\\mathrm{~g})$ If $p$ being the total pressure, $K_p$ is the pressure equilibrium constant and $\\alpha$ is the degree of dissociation, then which of the following is true at equilibrium?",
+   "o": [
+    "If p value is extremely high compared to $\\mathrm{K}_{\\mathrm{p}}, \\alpha \\approx 1$",
+    "When $p$ increases $\\alpha$ decreases",
+    "If $k_p$ value is extremely high compared to $p, \\alpha$ becomes much less than unity",
+    "When $p$ increases $\\alpha$ increases"
+   ],
+   "a": 2,
+   "s": "a moles of $A(g)$ taken initially and at time Now moles fraction of $\\mathrm{A}(\\mathrm{g}), \\mathrm{B}(\\mathrm{g})$ and $\\mathrm{C}(\\mathrm{g})$ are $\\begin{aligned}<br />& X_A=\\frac{a-a \\alpha}{a+a \\alpha}=\\frac{1-\\alpha}{1+\\alpha} \\\\<br>& X_B=\\frac{a \\alpha}{a+a \\alpha}=\\frac{\\alpha}{1+\\alpha} \\\\<br>& X_C=\\frac{a \\alpha}{a+a \\alpha}=\\frac{\\alpha}{1+\\alpha}<br />\\end{aligned}$ Now if $P$ is total pressure then partial pressure o $\\mathrm{A}(\\mathrm{g}), \\mathrm{B}(\\mathrm{g})$ and $\\mathrm{C}(\\mathrm{g})$ are $\\begin{aligned}<br />& \\mathrm{P}_{\\mathrm{A}}=\\left(\\frac{1-\\alpha}{1+\\alpha}\\right) \\mathrm{P} \\\\<br>& \\mathrm{P}_{\\mathrm{B}}=\\left(\\frac{\\alpha}{1+\\alpha}\\right) \\mathrm{P} \\\\<br>& \\mathrm{P}_{\\mathrm{C}}=\\left(\\frac{\\alpha}{1+\\alpha}\\right) \\mathrm{P} \\\\<br>& \\mathrm{~K}_{\\mathrm{P}}=\\frac{\\left(\\frac{\\alpha}{1+\\alpha}\\right) \\mathrm{P}\\left(\\frac{\\alpha}{1+\\alpha}\\right) \\mathrm{P}}{\\left(\\frac{1-\\alpha}{1+\\alpha}\\right) \\mathrm{P}} \\\\<br>& \\mathrm{~K}_{\\mathrm{P}}=\\frac{\\alpha^2 \\mathrm{P}}{1-\\alpha^2}<br />\\end{aligned}$ As $K_P$ is only function of temperature. So as P $\\uparrow \\quad \\alpha \\downarrow$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-chemical-equilibrium-of-the-gas-68542ca67c09d044e4c1a316"
+  },
+  {
+   "id": "gm-6983c17e8bfdbb2435639572",
+   "no": 11,
+   "q": "For the reaction, $\\mathrm{N}_{2} \\mathrm{O}_{4} \\rightleftharpoons 2 \\mathrm{NO}_{2}$ , graph is plotted as shown below. Identify correct statements. A. Standard free energy change for the reaction is $-5.40 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . B. As $\\Delta \\mathrm{G}^{\\ominus}$ in graph is positive, $\\mathrm{N}_{2} \\mathrm{O}_{4}$ will not dissociate into $\\mathrm{NO}_{2}$ at all. C. Reverse reaction will go to completion. D. When 1 mole of $\\mathrm{N}_{2} \\mathrm{O}_{4}$ changes into equilibrium mixture, value of $\\Delta \\mathrm{G}^{\\ominus}=-0.84 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ E. When 2 mole of $\\mathrm{NO}_{2}$ changes into equilibrium mixture, $\\Delta \\mathrm{G}^{\\ominus}$ for equilibrium mixture is $-6.24 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$ . Choose the correct answer from the options given below :",
+   "o": [
+    "D and E only",
+    "A and D only",
+    "B and C only",
+    "C and E only"
+   ],
+   "a": 1,
+   "s": "From the graph of G vs fraction of $N_2O_4$ dissociated: At $x = 0$ (pure $N_2O_4$ ): $G = 0$ At equilibrium ( $x \\approx 0.4$ ): $G = -0.84$ kJ/mol (minimum) At $x = 1$ (complete dissociation): $G = 5.40$ kJ/mol Statement A: $\\Delta G° = 5.40$ kJ/mol (positive), not $-5.40$ kJ/mol. False. Statement B: Even with positive $\\Delta G°$ , equilibrium is established with partial dissociation. False. Statement C: Reverse reaction reaches equilibrium, not completion. False. Statement D: $\\Delta G = G_{eq} - G_{N_2O_4} = -0.84 - 0 = -0.84$ kJ/mol. True. Statement E: $\\Delta G = G_{eq} - G_{NO_2} = -0.84 - 5.40 = -6.24$ kJ/mol. True.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-graph-is-plotted-as-6983c17e8bfdbb2435639572"
+  },
+  {
+   "id": "gm-67a2eed0c8b73881fdaea31c",
+   "no": 12,
+   "q": "At temperature T, compound \\(\\mathrm{AB}_{2(\\mathrm{~g})}\\) dissociates as \\(\\mathrm{AB}_{2(\\mathrm{~g})} \\rightleftharpoons \\mathrm{AB}_{(\\mathrm{g})}+\\frac{1}{2} \\mathrm{~B}_{2(\\mathrm{~g})}\\) having degree of dissociation \\(x\\) (small compared to unity). The correct expression for \\(x\\) in terms of \\(\\mathrm{K}_{\\mathrm{p}}\\) and p is",
+   "o": [
+    "\\(\\sqrt[4]{\\frac{2 K_p}{p}}\\)",
+    "\\(\\sqrt[3]{\\frac{2 K_{\\mathrm{p}}}{\\mathrm{p}}}\\)",
+    "\\(\\sqrt[3]{\\frac{2 \\mathrm{~K}_{\\mathrm{p}}^2}{\\mathrm{p}}}\\)",
+    "\\(\\sqrt{K_p}\\)"
+   ],
+   "a": 3,
+   "s": "\\(\\begin{array}{lcc} & \\mathrm{AB}_2(\\mathrm{g}) & \\rightleftharpoons & \\mathrm{AB}(\\mathrm{g}) & + & \\frac{1}{2} \\mathrm{~B}_2(\\mathrm{g}) \\\\ t=0 & p_0 & \\\\ t=t_{\\text {eq }} & p_0(1-x) & & p_0 x & & \\frac{p_0 x}{2} \\end{array}\\) \\(\\mathrm{p}=\\mathrm{p}_0 \\mathrm{x}-\\mathrm{p}_0 \\mathrm{x}+\\mathrm{p}_0 \\mathrm{x}+\\frac{\\mathrm{p}_0 \\mathrm{x}}{2}\\) $\\begin{gathered}p=p_0\\left(1+\\frac{x}{2}\\right) \\\\ p_0=\\frac{p}{\\left(1+\\frac{x}{2}\\right)} \\\\ K_p=\\frac{\\left(p_{A B}\\right)\\left(p_{B_2}\\right)^{1 / 2}}{\\left(p_{\\mathrm{AB}_2}\\right)} \\\\ K_p=\\frac{\\left(p_0 x\\right)\\left(\\frac{p_0 x}{2}\\right)^{1 / 2}}{p_0(1-x)}\\end{gathered}$ $\\mathrm{K}_{\\mathrm{p}}=\\frac{\\frac{\\mathrm{px}}{\\left(1+\\frac{x}{2}\\right)}\\left(\\frac{\\mathrm{p}}{1+\\frac{x}{2}} \\times \\frac{\\mathrm{x}}{2}\\right)^{1 / 2}}{\\frac{\\mathrm{p}(1-\\mathrm{x})}{\\left(1+\\frac{x}{2}\\right)}}$ Since $x \\ll 1$ $\\begin{aligned} & K_p=\\frac{\\mathrm{p}^{1 / 2} \\mathrm{x}^{3 / 2}}{2^{1 / 2}} \\\\ & \\mathrm{x}=\\sqrt[3]{\\frac{2 \\mathrm{~K}_{\\mathrm{p}}^2}{\\mathrm{p}}} \\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/at-temperature-t-compound-ab-2-g-dissociates-67a2eed0c8b73881fdaea31c"
+  },
+  {
+   "id": "gm-67a2eed8c8b73881fdaea365",
+   "no": 13,
+   "q": "Consider the equilibrium $\\mathrm{CO}(\\mathrm{~g})+3 \\mathrm{H}_2(\\mathrm{~g}) \\rightleftharpoons \\mathrm{CH}_4(\\mathrm{~g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{~g})$ If the pressure applied over the system increases by two fold at constant temperature then (A) Concentration of reactants and products increases. (B) Equilibrium will shift in forward direction. (C) Equilibrium constant increases since concentration of products increases. (D) Equilibrium constant remains unchanged as concentration of reactants and products remain same. Choose the correct answer from the options given below :",
+   "o": [
+    "(A), (B) and (C) only",
+    "(A) and (B) only",
+    "(A), (B) and (D) only",
+    "(B) and (C) only"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{CO}(\\mathrm{g})+3 \\mathrm{H}_2 \\rightleftharpoons \\mathrm{CH}_4(\\mathrm{~g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\\\ & \\Delta \\mathrm{n}_{\\mathrm{g}}=-2\\end{aligned}$ If pressure of system increases then according to Le-Chatelier's principle reaction will move in forward direction. Concentration of reactant and products both increases but concentration of product increases more.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-equilibrium-if-the-pressure-applied-over-67a2eed8c8b73881fdaea365"
+  },
+  {
+   "id": "gm-67a2eea4c8b73881fdaea1a7",
+   "no": 14,
+   "q": "Consider the reaction $\\mathrm{X}_2 \\mathrm{Y}(\\mathrm{~g})=\\mathrm{X}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{Y}_2(\\mathrm{~g})$ The equation representing correct relationship between the degree of dissociation (x) of $\\mathrm{X}_2 \\mathrm{Y}(\\mathrm{g})$ with its equilibrium constant Kp is ______ . Assume $x$ to be very very small.",
+   "o": [
+    "$x=\\sqrt[3]{\\frac{2 \\mathrm{Kp}}{\\mathrm{p}}}$",
+    "$x=\\sqrt[3]{\\frac{2 \\mathrm{Kp}^2}{\\mathrm{p}}}$",
+    "$x=\\sqrt[3]{\\frac{\\mathrm{Kp}}{\\mathrm{p}}}$",
+    "$x=\\sqrt[3]{\\frac{K \\mathrm{p}}{2 \\mathrm{p}}}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & 1 \\mathrm{~mol} \\\\ & \\mathrm{X}_2 \\mathrm{Y}(\\mathrm{g}) \\rightarrow \\underset{\\mathrm{x}}{\\mathrm{X}} \\mathrm{X}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{Y}_2(\\mathrm{~g}) \\\\ & \\frac{\\mathrm{x}}{2} \\\\ & \\therefore \\quad P_{\\mathrm{x}_2 \\mathrm{y}} \\\\ & =\\frac{1-\\mathrm{x}}{1+\\frac{x}{2}} \\times \\mathrm{p} \\\\ & P_{x_2}=\\frac{x}{1+\\frac{x}{2}} \\times p\\end{aligned}$ $\\begin{aligned} & P_{y_2}=\\frac{x / 2}{1+\\frac{x}{2}} \\times p \\\\ \\therefore \\quad K_p= & \\frac{\\left(\\frac{x}{1+\\frac{x}{2}} p\\right)\\left(\\frac{x}{2\\left(1+\\frac{x}{2}\\right)} p\\right)^{1 / 2}}{\\left(\\frac{1-x}{1+\\frac{x}{2}}\\right) \\times p} \\\\ \\therefore \\quad & K_p=\\left(\\frac{x}{1-x}\\right)\\left(\\frac{x}{2\\left(1+\\frac{x}{2}\\right)}\\right)^{1 / 2} \\times p^{1 / 2} \\end{aligned}$ $\\therefore \\quad \\mathrm{x}$ to be very small $\\begin{aligned} \\therefore & K_p=\\frac{x^{3 / 2}}{2^{(1 / 2)}} \\times p^{1 / 2} \\\\ \\therefore & x^{3 / 2}=\\frac{K_p \\times 2^{1 / 2}}{p^{1 / 2}} \\\\ & x^3=\\frac{K_p^2 \\times 2}{p} \\\\ & x=\\left(\\frac{K_p^2 \\times 2}{p}\\right)^{1 / 3} \\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-reaction-the-equation-representing-correct-relationship-67a2eea4c8b73881fdaea1a7"
+  },
+  {
+   "id": "gm-67a2ee8bc8b73881fdaea0d0",
+   "no": 15,
+   "q": "A vessel at 1000 K contains $\\mathrm{CO}_2$ with a pressure of 0.5 atm . Some of $\\mathrm{CO}_2$ is converted into CO on addition of graphite. If total pressure at equilibrium is 0.8 atm , then Kp is :",
+   "o": [
+    "1.8 atm",
+    "0.3 atm",
+    "3 atm",
+    "0.18 atm"
+   ],
+   "a": 1,
+   "s": "$\\begin{array}{lc}\\mathrm{CO}_2(\\mathrm{~g})+\\mathrm{C}(\\mathrm{s}) \\rightleftharpoons & 2 \\mathrm{CO}(\\mathrm{g}) \\\\ 0.5 & - \\\\ 0.5-\\mathrm{x} & 2 \\mathrm{x}\\end{array}$ $\\begin{aligned}\\mathrm{P}_{\\text {total }}=0.5+\\mathrm{x}=0.8 \\\\ \\mathrm{x}=0.3 \\\\ \\mathrm{~K}_{\\mathrm{P}}=\\frac{(0.6)^2}{0.2}=1.8\\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-vessel-at-1000-k-contains-with-a-67a2ee8bc8b73881fdaea0d0"
+  },
+  {
+   "id": "gm-66446740970e6e9ab542d19e",
+   "no": 16,
+   "q": "For the given hypothetical reactions, the equilibrium constants are as follows : \\(\\begin{aligned} & \\mathrm{X} \\rightleftharpoons \\mathrm{Y} ; \\mathrm{K}_1=1.0 \\\\ & \\mathrm{Y} \\rightleftharpoons \\mathrm{Z} ; \\mathrm{K}_2=2.0 \\\\ & \\mathrm{Z} \\rightleftharpoons \\mathrm{W} ; \\mathrm{K}_3=4.0 \\end{aligned}\\) The equilibrium constant for the reaction \\(\\mathrm{X} \\rightleftharpoons \\mathrm{W}\\) is",
+   "o": [
+    "6.0",
+    "12.0",
+    "7.0",
+    "8.0"
+   ],
+   "a": 4,
+   "s": "$\\begin{array}{ll} \\mathrm{X} \\rightleftharpoons \\mathrm{Y} & \\mathrm{k}_1=1 \\\\ \\mathrm{Y} \\rightleftharpoons \\mathrm{Z} & \\mathrm{k}_2=2 \\\\ \\mathrm{Z} \\rightleftharpoons \\omega & \\mathrm{k}_3=4 \\\\ \\mathrm{X} \\rightleftharpoons \\omega & \\mathrm{k}_1 \\cdot \\mathrm{k}_2 \\cdot \\mathrm{k}_3 \\\\ & \\mathrm{k}=1 \\times 2 \\times 4 \\\\ & \\mathrm{k}=8 \\end{array}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-hypothetical-reactions-the-equilibrium-constants-66446740970e6e9ab542d19e"
+  },
+  {
+   "id": "gm-66446749970e6e9ab542d1eb",
+   "no": 17,
+   "q": "The equilibrium \\(\\mathrm{Cr}_2 \\mathrm{O}_7^{2-} \\rightleftharpoons 2 \\mathrm{CrO}_4^{2-}\\) is shifted to the right in :",
+   "o": [
+    "an acidic medium",
+    "a basic medium",
+    "a neutral medium",
+    "a weakly acidic medium"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{Cr}_2 \\mathrm{O}_7^{2-} \\stackrel{\\mathrm{OH}^{-}}{\\rightleftharpoons} 2 \\mathrm{HrO}_4^{2-}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-cr-2-o-7-2-2-cro-4-2-is-66446749970e6e9ab542d1eb"
+  },
+  {
+   "id": "gm-6644672c970e6e9ab542d0e4",
+   "no": 18,
+   "q": "At \\(-20^{\\circ} \\mathrm{C}\\) and \\(1 \\mathrm{~atm}\\) pressure, a cylinder is filled with equal number of \\(\\mathrm{H}_2, \\mathrm{I}_2\\) and \\(\\mathrm{HI}\\) molecules for the reaction \\(\\mathrm{H}_2(\\mathrm{~g})+\\mathrm{I}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{HI}(\\mathrm{g})\\) , the \\(\\mathrm{K}_{\\mathrm{p}}\\) for the process is \\(x \\times 10^{-1}\\) . \\(\\mathrm{x}=\\) _____ [Given : \\(\\mathrm{R}=0.082 \\mathrm{~L} \\mathrm{~atm} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\) ]",
+   "o": [
+    "0.01",
+    "10",
+    "2",
+    "1"
+   ],
+   "a": 2,
+   "s": "$\\begin{array}{ll}\\Delta \\mathrm{n}_{\\mathrm{g}}=0 & \\mathrm{~K}_{\\mathrm{p}}=\\frac{\\left(\\mathrm{n}_{\\mathrm{HI}}\\right)^2}{\\mathrm{n}_{\\mathrm{H}_2} \\mathrm{n}_{\\mathrm{I}_2}}\\left(\\frac{\\mathrm{P}_{\\mathrm{T}}}{\\mathrm{n}_{\\mathrm{T}}}\\right)^{\\Delta \\mathrm{n}_{\\mathrm{g}}} \\\\ \\mathrm{n}_{\\mathrm{HI}}=\\mathrm{n}_{\\mathrm{H}_2}=\\mathrm{n}_{\\mathrm{I}_2} & \\text { so } \\mathrm{K}_{\\mathrm{P}}=1 \\\\ 1=\\mathrm{x} \\times 10^{-1} & \\mathrm{x}=10\\end{array}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/at-20-c-and-1-atm-pressure-6644672c970e6e9ab542d0e4"
+  },
+  {
+   "id": "gm-66446719970e6e9ab542d034",
+   "no": 19,
+   "q": "The following reaction occurs in the Blast furnance where iron ore is reduced to iron metal \\(\\mathrm{Fe}_2 \\mathrm{O}_{3(\\mathrm{~s})}+3 \\mathrm{CO}_{(\\mathrm{g})} \\rightleftharpoons \\mathrm{Fe}_{(\\mathrm{l})}+3 \\mathrm{CO}_{2(\\mathrm{~g})}\\) Using the Le-chatelier's principle, predict which one of the following will not disturb the equilibrium.",
+   "o": [
+    "Addition of \\(\\mathrm{CO}_2\\)",
+    "Removal of \\(\\mathrm{CO}_2\\)",
+    "Addition of \\(\\mathrm{Fe}_2 \\mathrm{O}_3\\)",
+    "Removal of CO"
+   ],
+   "a": 3,
+   "s": "When solid added no effect on equilibrium.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-following-reaction-occurs-in-the-blast-furnance-66446719970e6e9ab542d034"
+  },
+  {
+   "id": "gm-6644670e970e6e9ab542cfcf",
+   "no": 20,
+   "q": "The equilibrium constant for the reaction \\(\\mathrm{SO}_3(\\mathrm{g}) \\rightleftharpoons \\mathrm{SO}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g})\\) is \\(\\mathrm{K}_{\\mathrm{c}}=4.9 \\times 10^{-2}\\) . The value of \\(\\mathrm{K}_{\\mathrm{c}}\\) for the reaction given below is \\(2 \\mathrm{SO}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{SO}_3(\\mathrm{~g})\\) is :",
+   "o": [
+    "4.9",
+    "49",
+    "41.6",
+    "416"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{K}_{\\mathrm{C}}^{\\prime}=\\left(\\frac{1}{\\mathrm{~K}_{\\mathrm{C}}}\\right)^2=\\left(\\frac{1}{4.9 \\times 10^{-2}}\\right)^2 \\\\ & \\mathrm{~K}_{\\mathrm{C}}^{\\prime}=416.49\\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constant-for-the-reaction-so-3-6644670e970e6e9ab542cfcf"
+  },
+  {
+   "id": "gm-6682bd0bba0e94a3c4025a2a",
+   "no": 21,
+   "q": "For the given reaction, choose the correct expression of K C from the following: Fe 3 + aq + SCN - aq ⇌ ( FeSCN ) 2 + aq",
+   "o": [
+    "K C = F e S C N 2 + F e 3 + S C N -",
+    "K C = F e 3 + S C N - F e S C N 2 +",
+    "K C = F e S C N 2 + F e 3 + 2 S C N - 2",
+    "K C = F e S C N 2 + 2 F e 3 + S C N -"
+   ],
+   "a": 1,
+   "s": "The equilibrium constant of a chemical reaction (usually denoted by the symbol K) provides insight into the relationship between the products and reactants when a chemical reaction reaches equilibrium. For example, the equilibrium constant of concentration (denoted by K c ) of a chemical reaction at equilibrium can be defined as the ratio of the concentration of products to the concentration of the reactants, each raised to their respective stoichiometric coefficients. It is important to note that there are different types of equilibrium constants that provide relationships between the products and the reactants of equilibrium reactions in terms of different units. Equilibrium Constant Formula K eqb = K f K b = C c D d A a B b = K c Where K c indicates the equilibrium constant measured in moles per litre. K C = Products Reactants K C = FeSCN 2 + Fe 3 + SCN - Hence, the answer is option A.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-reaction-choose-the-correct-expression-6682bd0bba0e94a3c4025a2a"
+  },
+  {
+   "id": "gm-66446736970e6e9ab542d138",
+   "no": 22,
+   "q": "The ratio \\(\\frac{K_P}{K_C}\\) for the reaction : \\(\\mathrm{CO}_{(\\mathrm{g})}+\\frac{1}{2} \\mathrm{O}_{2(\\mathrm{~g})} \\rightleftharpoons \\mathrm{CO}_{2(\\mathrm{~g})}\\) is :",
+   "o": [
+    "\\(\\frac{1}{\\sqrt{\\mathrm{RT}}}\\)",
+    "\\((\\mathrm{RT})^{1 / 2}\\)",
+    "\\(\\mathrm{RT}\\)",
+    "1"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{CO}(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons \\mathrm{CO}_2(\\mathrm{~g}) \\\\ & \\Delta \\mathrm{n}_{\\mathrm{g}}=1-\\left(1+\\frac{1}{2}\\right)=-\\frac{1}{2} \\\\ & \\frac{\\mathrm{K}_{\\mathrm{p}}}{\\mathrm{K}_{\\mathrm{C}}}=(\\mathrm{RT})^{\\Delta \\mathrm{n}_{\\mathrm{g}}}=\\frac{1}{\\sqrt{\\mathrm{RT}}}\\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-k-p-k-c-for-the-reaction-66446736970e6e9ab542d138"
+  },
+  {
+   "id": "gm-6682bd0bba0e94a3c4025a2b",
+   "no": 23,
+   "q": "A g ⇌ B g + C 2 g . The correct relationship between K P , α and equilibrium pressure P is",
+   "o": [
+    "K P = α 1 2 P 1 2 2 + α 1 2",
+    "K P = α 3 2 P 1 2 2 + α 1 2 1 − α",
+    "K P = α 1 2 P 3 2 2 + α 3 2",
+    "K P = α 1 2 P 1 2 2 + α 3 2"
+   ],
+   "a": 2,
+   "s": "A g ⇌ B g + 1 2 C g at t = 0 1 0 0 at eq . 1 - α α α 2 Total moles at equilibrium: = 1 - α + α + α 2 = 1 + α 2 P B = α 1 + α 2 p P c = α 2 1 + α 2 p P A = 1 - α 1 + α 2 p K p = P B × P C 1 2 P A = α 1 + α 2 p α 2 1 + α 2 p 1 2 1 - α 1 + α 2 p K p = α 3 2 p 1 2 2 1 2 ( 1 - α ) 1 + α 2 1 2 K p = α 3 2 p 1 2 1 - α 2 + α 1 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-g-b-g-c-2-6682bd0bba0e94a3c4025a2b"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67f6f",
+   "no": 24,
+   "q": "The effect of addition of helium gas to the following reaction in equilibrium state at constant volume, is : PCI 5 ( &#160; g ) &#8652; PCl 3 ( &#160; g ) + Cl 2 ( &#160; g )",
+   "o": [
+    "the equilibrium will shift in the forward direction and more of Cl 2 and PCl 3 gases will be produced.",
+    "the equilibrium will go backward due to suppression of dissociation of PCl 5 .",
+    "helium will deactivate PCl 5 and reaction will stop.",
+    "addition of helium will not affect the equilibrium."
+   ],
+   "a": 4,
+   "s": "PCI 5 ( &#160; g ) &#8652; PCl 3 ( &#160; g ) + Cl 2 ( &#160; g ) In the above reaction vessel, when helium(an inert gas) is added following cases can happen for isobaric and isochoric processes respectively: Case 1 : At constant P - volume will increase so reaction will shift in forward direction then answer will be A Case 2 : At constant volume no change in active mass so reaction will not shift in any direction then answer will be D. Thus, at constant volume, addition of helium will not have any impact on the equilibrium.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-effect-of-addition-of-helium-gas-to-648b5a6e417cc3fb48d67f6f"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68354",
+   "no": 25,
+   "q": "For a concentrated solution of a weak electrolyte ( K eq = equilibrium constant) A 2 B 3 of concentration &#8216; C &#8217; , the degree of dissociation &#8216; &#945; &#8217; is",
+   "o": [
+    "K eq 5 c 4 1 5",
+    "K eq 108 c 4 1 5",
+    "K eq 25 c 2 1 5",
+    "K eq 6 c 5 1 5"
+   ],
+   "a": 2,
+   "s": "Given that concentration of A 2 B 3 is C and degree of dissociation is &#945; The equilibrium reaction of weak electrolyte A 2 B 3 is A 2 &#160; B 3 &#8652; 2 &#160; A 3 + + 3 &#160; B 2 - C - - &#8595; &#8595; &#8595; C ( 1 - &#945; ) 2 C &#945; 3 C &#945; Now, The equilibrium constant is the ratio of the concentrations of reactants and products raised to the stoichiometric coefficients. K eq = ( 2 C&#945; ) 2 ( 3 C&#945; ) 3 C ( 1 - &#945; ) = 108 C 4 &#945; 5 K eq 108 C 4 = &#945; 5 &#8658; &#945; = K eq 108 C 4 1 5",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-a-concentrated-solution-of-a-weak-electrolyte-648b5a70417cc3fb48d68354"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67eb6",
+   "no": 26,
+   "q": "4 . 0 moles of argon and 5 . 0 moles of PCl 5 are introduced into an evacuated flask of 100 litre capacity at 610 &#160; K . The system is allowed to equilibrate. At equilibrium, the total pressure of mixture was found to be 6 . 0 &#160; atm . The K p for the reaction is [Given : R = 0 . 082 &#160; L atm K - 1 &#160; mol - 1 ]",
+   "o": [
+    "2 . 25",
+    "6 . 24",
+    "12 . 13",
+    "15 . 24"
+   ],
+   "a": 1,
+   "s": "PCl 5 = 5 mole Ar = 4 mole P Total = 9 &#215; 0 . 082 &#215; 610 100 = 4 . 5 &#160; atm P PCl 5 = 5 &#215; 4 . 5 9 = 2 . 5 ; &#160; P Ar = 4 &#215; 4 . 5 9 = 2 PCl 5 &#8652; PCl 3 + Cl 2 2 . 5 - P &#160; P &#160; &#160; &#160; &#160; &#160; P P total = 2 . 5 - P + P + P + P Ar = 6 P = 1 . 5 K p = 1 . 5 &#215; 1 . 5 1 = 2 . 25",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/4-0-moles-of-argon-and-5-648b5a6e417cc3fb48d67eb6"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6541a",
+   "no": 27,
+   "q": "For the reaction $\\mathrm{CO}(\\mathrm{g})+(1 / 2) \\mathrm{O}_2(\\mathrm{~g})=\\mathrm{CO}_2(\\mathrm{~g}), \\mathrm{K}_{\\mathrm{p}} / \\mathrm{K}_{\\mathrm{c}}$ is",
+   "o": [
+    "$\\mathrm{RT}$",
+    "$(\\mathrm{RT})^{-1}$",
+    "$(R T)^{-1 / 2}$",
+    "$(R T)^{1 / 2}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{K}_{\\mathrm{p}}=\\mathrm{K}_{\\mathrm{c}}(\\mathrm{RT})^{\\Delta n} ; \\Delta \\mathrm{n}=1-\\left(1+\\frac{1}{2}\\right)=1-\\frac{3}{2}=-\\frac{1}{2}$ $\\therefore \\frac{\\mathrm{K}_{\\mathrm{p}}}{\\mathrm{K}_{\\mathrm{c}}}=(\\mathrm{RT})^{-1 / 2}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-is-648b5a61417cc3fb48d6541a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653fa",
+   "no": 28,
+   "q": "Change in volume of the system does not alter the number of moles in which of the following equilibria ?",
+   "o": [
+    "$\\mathrm{N}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g})$",
+    "$\\mathrm{PCl}_5(\\mathrm{~g}) \\rightleftharpoons \\mathrm{PCl}_3(\\mathrm{~g})+\\mathrm{Cl}_2(\\mathrm{~g})$",
+    "$\\mathrm{N}_2(\\mathrm{~g})+3 \\mathrm{H}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NH}_3(\\mathrm{~g})$",
+    "$\\mathrm{SO}_2 \\mathrm{Cl}_2(\\mathrm{~g}) \\rightleftharpoons \\mathrm{SO}_2(\\mathrm{~g})+\\mathrm{Cl}_2(\\mathrm{~g})$"
+   ],
+   "a": 1,
+   "s": "In this reaction the ratio of number of moles of reactants to products is same i.e. 2 : 2, hence change in volume will not alter the number of moles.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/change-in-volume-of-the-system-does-not-648b5a61417cc3fb48d653fa"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654d6",
+   "no": 29,
+   "q": "Consider the reaction equilibrium $2 \\mathrm{SO}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{SO}_3(\\mathrm{~g}) ; \\Delta \\mathrm{H}^0=-198 \\mathrm{~kJ}$ . On the basis of Le Chatelier's principle, the condition favourable for the forward reaction is",
+   "o": [
+    "increasing temperature as well as pressure",
+    "lowering the temperature and increasing the pressure",
+    "any value of temperature and pressure",
+    "lowering of temperature as well as pressure"
+   ],
+   "a": 2,
+   "s": "Due to exothermicity of reaction low or optimum temperature will be required. Since 3 moles are changing to 2 moles. $\\therefore$ High pressure will be required.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-reaction-equilibrium-on-the-basis-648b5a61417cc3fb48d654d6"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655af",
+   "no": 30,
+   "q": "The equilibrium constant for the reaction $\\mathrm{N}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g})$ at temperature $\\mathrm{T}$ is $4 \\times 10^{-4}$ . The value of $\\mathrm{Kc}$ for the reaction $\\mathrm{NO}(\\mathrm{g}) \\rightleftharpoons \\frac{1}{2} \\mathrm{~N}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g})$ at the same temperature is",
+   "o": [
+    "$2.5 \\times 10^2$",
+    "$0.02$",
+    "$4 \\times 10^{-4}$",
+    "50"
+   ],
+   "a": 4,
+   "s": "As per property of equilibria reverse the equation \\& divide it by 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constant-for-the-reaction-at-temperature-648b5a61417cc3fb48d655af"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654d5",
+   "no": 31,
+   "q": "For the reaction equilibrium $\\mathrm{N}_2 \\mathrm{O}_4(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}_2(\\mathrm{~g})$ the concentrations of $\\mathrm{N}_2 \\mathrm{O}_4$ and $\\mathrm{NO}_2$ at equilibrium are $4.8 \\times 10^{-2}$ and $1.2 \\times 10^{-2} \\mathrm{~mol} \\mathrm{~L}^{-1}$ respectively. The value of $\\mathrm{K}_{\\mathrm{c}}$ for the reaction is",
+   "o": [
+    "$3 \\times 10^{-1} \\mathrm{~mol} \\mathrm{~L}^{-1}$",
+    "$3 \\times 10^{-3} \\mathrm{~mol} \\mathrm{~L}^{-1}$",
+    "$3 \\times 10^3 \\mathrm{~mol} \\mathrm{~L}^{-1}$",
+    "$3.3 \\times 10^2 \\mathrm{~mol} \\mathrm{~L}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{K}_{\\mathrm{C}}=\\frac{\\left[\\mathrm{NO}_2\\right]^2}{\\left[\\mathrm{~N}_2 \\mathrm{O}_4\\right]}=\\frac{\\left[1.2 \\times 10^{-2}\\right]^2}{\\left[4.8 \\times 10^{-2}\\right]}=3 \\times 10^{-3} \\mathrm{~mol} / \\mathrm{L}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-equilibrium-the-concentrations-of-and-648b5a61417cc3fb48d654d5"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65410",
+   "no": 32,
+   "q": "In which of the following reactions, increase in the volume at constant temperature does not affect the number of moles at equilibrium",
+   "o": [
+    "$2 \\mathrm{NH}_3 \\rightarrow \\mathrm{N}_2+3 \\mathrm{H}_2$",
+    "$\\mathrm{C}(\\mathrm{g})+(1 / 2) \\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{CO}(\\mathrm{g})$",
+    "$\\mathrm{H}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow \\mathrm{H}_2 \\mathrm{O}_2(\\mathrm{~g})$",
+    "none of these"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/in-which-of-the-following-reactions-increase-in-648b5a61417cc3fb48d65410"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655ae",
+   "no": 33,
+   "q": "For the reaction, $\\mathrm{CO}(\\mathrm{g})+\\mathrm{Cl}_2(\\mathrm{~g}) \\rightleftharpoons \\mathrm{COCl}_2(\\mathrm{~g})$ the $\\frac{\\mathrm{K}_{\\mathrm{p}}}{\\mathrm{K}_{\\mathrm{c}}}$ is equal to",
+   "o": [
+    "$\\frac{1}{\\mathrm{RT}}$",
+    "$1.0$",
+    "$\\sqrt{R T}$",
+    "$\\mathrm{RT}$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{Kp}=\\mathrm{Kc}(\\mathrm{RT})^{\\Delta \\mathrm{n}}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-the-is-equal-to-648b5a61417cc3fb48d655ae"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d656bf",
+   "no": 34,
+   "q": "An amount of solid $\\mathrm{NH}_4 \\mathrm{HS}$ is placed in a flask already containing ammonia gas at a certain temperature and $0.50 \\mathrm{~atm}$ . Pressure. Ammonium hydrogen sulphide decomposes to yield $\\mathrm{NH}_3$ and $\\mathrm{H}_2 \\mathrm{~S}$ gases in the flask. When the decomposition reaction reaches equilibrium, the total pressure in the flask rises to $0.84 \\mathrm{~atm}$ . The equilibrium constant for $\\mathrm{NH}_4 \\mathrm{HS}$ decomposition at this temperature is",
+   "o": [
+    "$0.30$",
+    "$0.18$",
+    "$0.17$",
+    "$0.11$"
+   ],
+   "a": 4,
+   "s": "Total pressure $=0.5+2 \\mathrm{x}=0.84$ i.e., $\\mathrm{x}=0.17$ $\\mathrm{~K}_{\\mathrm{p}}=\\mathrm{p}_{\\mathrm{NH}_3} \\cdot \\mathrm{p}_{\\mathrm{H}_2 \\mathrm{~s}}$ $=(0.67) .(0.17)$ $\\quad=0.1139$ .",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/an-amount-of-solid-is-placed-in-a-648b5a62417cc3fb48d656bf"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65691",
+   "no": 35,
+   "q": "A schematic plot of ln $\\mathrm{K}_{\\text {eq }}$ versus inverse of temperature for a reaction is shown below The reaction must be",
+   "o": [
+    "exothermic",
+    "endothermic",
+    "one with negligible enthalpy change",
+    "highly spontaneous at ordinary temperature"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{K}_{\\mathrm{eq}}=\\mathrm{A} \\mathrm{e}^{-\\frac{\\Delta \\mathrm{H}}{\\mathrm{RT}}}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-schematic-plot-of-ln-versus-inverse-of-648b5a62417cc3fb48d65691"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6576a",
+   "no": 36,
+   "q": "The equilibrium constant for the reaction $$ \\mathrm{SO}_3(\\mathrm{~g}) \\rightleftharpoons \\mathrm{SO}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) $$ is $\\mathrm{K}_{\\mathrm{c}}=4.9 \\times 10^{-2}$ . The value of $\\mathrm{K}_{\\mathrm{c}}$ for the reaction $$ 2 \\mathrm{SO}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{SO}_3(\\mathrm{~g}) $$ will be",
+   "o": [
+    "416",
+    "$2.40 \\times 10^{-3}$",
+    "$9.8 \\times 10^{-2}$",
+    "$4.9 \\times 10^{-2}$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} \\mathrm{K}_{\\mathrm{c}}^{\\prime} & =\\left(\\frac{1}{4.9 \\times 10^{-2}}\\right)^2 \\\\ & =\\frac{10^4}{4.9 \\times 4.9}=\\frac{100 \\times 100}{24.01} \\\\ & =4.1649 \\times 100 \\\\ & =416.49\\end{aligned}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constant-for-the-reaction-is-648b5a62417cc3fb48d6576a"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d655ad",
+   "no": 37,
+   "q": "What is the equilibrium expression for the reaction $\\mathrm{P}_{4(\\mathrm{~s})}+5 \\mathrm{O}_{2(\\mathrm{~g})} \\rightleftharpoons \\mathrm{P}_4 \\mathrm{O}_{10(\\mathrm{~s}}$ ?",
+   "o": [
+    "$\\left.\\mathrm{Kc}=\\left[\\mathrm{P}_4 \\mathrm{O}_{10}\\right] / \\mathrm{P}_4\\right]\\left[\\mathrm{O}_2\\right]^5$",
+    "$\\mathrm{Kc}=1 /\\left[\\mathrm{O}_2\\right]^5$",
+    "$\\mathrm{Kc}=\\left[\\mathrm{O}_2\\right]^5$",
+    "$\\mathrm{Kc}=\\left[\\mathrm{P}_4 \\mathrm{O}_{10}\\right] / 5\\left[\\mathrm{P}_4\\right]\\left[\\mathrm{O}_2\\right]$"
+   ],
+   "a": 2,
+   "s": "Applying law of mass action",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-equilibrium-expression-for-the-reaction-648b5a61417cc3fb48d655ad"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6568a",
+   "no": 38,
+   "q": "For the reaction $$ \\begin{aligned} & 2 \\mathrm{NO}_{2(\\mathrm{~g})} \\rightleftharpoons 2 \\mathrm{NO}_{(\\mathrm{g})}+\\mathrm{O}_{2(\\mathrm{~g})} \\text {, } \\\\ & \\left(\\mathrm{K}_{\\mathrm{c}}=1.8 \\times 10^{-6} \\text {at } 184 \\mathrm{C}\\right) \\\\ & (\\mathrm{R}=0.0831 \\mathrm{~kJ} /(\\mathrm{mol} . \\mathrm{K}) \\end{aligned} $$ When $\\mathrm{K}_{\\mathrm{p}}$ and $\\mathrm{K}_{\\mathrm{c}}$ are compared at $184^{\\circ} \\mathrm{C}$ , it is found that",
+   "o": [
+    "$\\mathrm{K}_{\\mathrm{p}}$ is greater than $\\mathrm{K}_{\\mathrm{c}}$",
+    "$\\mathrm{K}_{\\mathrm{p}}$ is less than $\\mathrm{K}_{\\mathrm{c}}$",
+    "$\\mathrm{K}_{\\mathrm{p}}=\\mathrm{K}_{\\mathrm{c}}$",
+    "Whether $\\mathrm{K}_{\\mathrm{p}}$ is greater than, less than or equal to $\\mathrm{K}_{\\mathrm{c}}$ depends upon the total gas pressure"
+   ],
+   "a": 1,
+   "s": "$$ \\mathrm{Kp}=\\mathrm{Kc} \\mathrm{RT} ^{\\Delta n}, \\quad \\Delta \\mathrm{n}=1 $$ $$ \\mathrm{Kp}>\\mathrm{Kc} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-when-and-are-compared-at-648b5a62417cc3fb48d6568a"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65847",
+   "no": 39,
+   "q": "For the following three reactions $a, b$ and $c$ , equilibrium constants are given: a. $\\mathrm{CO}(\\mathrm{g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\rightleftharpoons \\mathrm{CO}_2(\\mathrm{~g})+\\mathrm{H}_2(\\mathrm{~g}) ; \\quad \\mathrm{K}_1$ b. $\\mathrm{CH}_4(\\mathrm{~g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\rightleftharpoons \\mathrm{CO}(\\mathrm{g})+3 \\mathrm{H}_2(\\mathrm{~g}) ; \\quad \\mathrm{K}_2$ c. $\\mathrm{CH}_4(\\mathrm{~g})+2 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\rightleftharpoons \\mathrm{CO}_2(\\mathrm{~g})+4 \\mathrm{H}_2(\\mathrm{~g}) ; \\mathrm{K}_3$ Which of the following relations is correct?",
+   "o": [
+    "$\\mathrm{K}_1 \\sqrt{\\mathrm{K}_2}=\\mathrm{K}_3$",
+    "$\\mathrm{K}_2 \\mathrm{~K}_3=\\mathrm{K}_1$",
+    "$\\mathrm{K}_3=\\mathrm{K}_1 \\mathrm{~K}_2$",
+    "$\\mathrm{K}_3 \\cdot \\mathrm{K}_2^3=\\mathrm{K}_1^2$"
+   ],
+   "a": 3,
+   "s": "Equation (c) = equation (a) + equation (b) Thus $\\mathrm{K}_3=\\mathrm{K}_1 \\cdot \\mathrm{K}_2$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/for-the-following-three-reactions-and-equilibrium-648b5a62417cc3fb48d65847"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65843",
+   "no": 40,
+   "q": "The equilibrium constants $K_{P_1}$ and $K_{P_2}$ for the reactions $X \\rightleftharpoons 2 Y$ and $Z \\rightleftharpoons P+Q$ , respectively are in the ratio of $1: 9$ . If the degree of dissociation of $X$ and $Z$ be equal then the ratio of total pressure at these equilibria is",
+   "o": [
+    "$1 : 36$",
+    "$1 : 1$",
+    "$1 : 3$",
+    "$1 : 9$"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} & X \\rightleftharpoons 2 Y \\\\ & 10 \\\\ & (1-x) \\quad 2 x \\\\ & k_{p_1}=\\frac{(2 x)^2}{(1-x)}\\left(\\frac{P_1}{1+x}\\right)^1 \\\\ & Z \\rightleftharpoons P+Q \\\\ & 100 \\\\ & (1-x) \\quad x \\quad x \\\\ & \\mathrm{k}_{\\mathrm{p}_2}=\\frac{\\mathrm{x}^2}{(1-\\mathrm{x})}\\left(\\frac{\\mathrm{P}_2}{1+\\mathrm{x}}\\right)^1 \\\\ & \\frac{4 \\times \\mathrm{P}_1}{\\mathrm{P}_2}=\\frac{1}{9} \\Rightarrow \\frac{\\mathrm{P}_1}{\\mathrm{P}_2}=\\frac{1}{36} \\\\ & \\end{aligned} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constants-and-for-the-reactions-and-648b5a62417cc3fb48d65843"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65908",
+   "no": 41,
+   "q": "In aqueous solution the ionization constants for carbonic acid are $\\mathrm{K}_1=4.2 \\times 10^{-7}$ and $\\mathrm{K}_2=4.8 \\times 10^{-11}$ Select the correct statement for a saturated $0.034 \\mathrm{M}$ solution of the carbonic acid.",
+   "o": [
+    "The concentration of $\\mathrm{CO}_3^{2-}$ is $0.034 \\mathrm{M}$ .",
+    "The concentration of $\\mathrm{CO}_3^{2-}$ is greater than that of $\\mathrm{HCO}_3^{-}$ .",
+    "The concentration of $\\mathrm{H}^{+}$ and $\\mathrm{HCO}_3^{-}$ are approximately equal.",
+    "The concentration of $\\mathrm{H}^{+}$ is double that of $\\mathrm{CO}_3^{2-}$ ."
+   ],
+   "a": 3,
+   "s": "$\\begin{array}{lll}\\mathrm{A} \\rightarrow & \\mathrm{H}_2 \\mathrm{CO}_3 \\rightleftharpoons \\mathrm{H}^{+}+\\mathrm{HCO}_3^{-} & \\mathrm{K}_1=4.2 \\times 10^{-7} \\\\ \\mathrm{~B} \\rightarrow & \\mathrm{HCO}_3^{-} \\rightleftharpoons \\mathrm{H}^{+}+\\mathrm{CO}_3^{-2} & \\mathrm{~K}_2=4.8 \\times 10^{-11}\\end{array}$ As $\\mathrm{K}_2 \\ll \\mathrm{K}_1$ All major $\\left[\\mathrm{H}^{+}\\right]_{\\text {todal }} \\approx\\left[\\mathrm{H}^{+}\\right]_{\\mathrm{A}}$ and from I equilibrium, $\\left[\\mathrm{H}^{+}\\right]_{\\mathrm{A}} \\approx\\left[\\mathrm{HCO}_3^{-}\\right] \\approx\\left[\\mathrm{H}^{+}\\right]_{\\text {tocal }}$ $\\left[\\mathrm{CO}_3^{-2}\\right]$ is negligible compared to $\\left[\\mathrm{HCO}_3^{-}\\right]$ or $\\left[\\mathrm{H}^{+}\\right]_{\\text {total }}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/in-aqueous-solution-the-ionization-constants-for-carbonic-648b5a62417cc3fb48d65908"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b1e",
+   "no": 42,
+   "q": "The equilibrium constant $\\left(\\mathrm{K}_{\\mathrm{c}}\\right)$ for the reaction $\\mathrm{N}_2(\\mathrm{g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightarrow 2 \\mathrm{NO}(\\mathrm{g})$ at temperature $\\mathrm{T}$ is $4 \\times 10^{-4}$ . The value of $\\mathrm{K}_{\\mathrm{c}}$ for the reaction, $\\mathrm{NO}(\\mathrm{g}) \\rightarrow{1 / 2} \\mathrm{~N}_2(\\mathrm{g})+{1 / 2} \\mathrm{~O}_2(\\mathrm{g})$ at the same temperature is :",
+   "o": [
+    "$0.02$",
+    "$2.5 \\times 10^2$",
+    "$4 \\times 10^{-4}$",
+    "$50.0$"
+   ],
+   "a": 4,
+   "s": "$\\begin{array}{ll}\\mathrm{N}_2+\\mathrm{O}_2 \\rightleftharpoons 2 \\mathrm{NO} & \\mathrm{K}_{\\mathrm{C}}=4 \\times 10^{-4} \\\\ \\mathrm{NO} \\rightleftharpoons \\frac{1}{2} \\mathrm{~N}_2+\\frac{1}{2} \\mathrm{O}_2 & \\mathrm{~K}_{\\mathrm{C}}^1=\\sqrt{\\frac{1}{\\mathrm{~K}_{\\mathrm{C}}}} \\\\ \\mathrm{K}_{\\mathrm{C}}^1=\\frac{1}{\\sqrt{4 \\times 10^{-4}}}=50 & \\end{array}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constant-for-the-reaction-at-temperature-648b5a63417cc3fb48d65b1e"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65959",
+   "no": 43,
+   "q": "A vessel at $1000 \\mathrm{~K}$ contains $\\mathrm{CO}_2$ with a pressure of $0.5 \\mathrm{~atm}$ . Some of the $\\mathrm{CO}_2$ is converted into $\\mathrm{CO}$ on the addition of graphite. If the total pressure at equilibrium is $0.8 \\mathrm{~atm}$ , the value of $\\mathrm{K}$ is",
+   "o": [
+    "$3 \\mathrm{~atm}$",
+    "$0.3 \\mathrm{~atm}$",
+    "$0.18 \\mathrm{~atm}$",
+    "$1.8 \\mathrm{~atm}$"
+   ],
+   "a": 4,
+   "s": "Total pressure at equilibrium $=0.8 \\mathrm{~atm}$ ; Total no.of moles $=p+x$ . Therefore $\\mathrm{p} \\propto \\mathrm{n} ; \\frac{0.5}{0.8}=\\frac{\\mathrm{p}}{\\mathrm{p}+\\mathrm{x}} \\Rightarrow \\mathrm{x}=0.3$ $$ \\mathrm{K}_{\\mathrm{p}}=\\frac{\\mathrm{P}_{\\mathrm{CO}}^2}{\\mathrm{P}_{\\mathrm{CO}_2}}=\\frac{0.6 \\times 0.6}{0.2}=1.8 \\mathrm{~atm} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-vessel-at-contains-with-a-pressure-of-648b5a62417cc3fb48d65959"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a1c",
+   "no": 44,
+   "q": "Given (i) $\\operatorname{HCN}(a q)+\\mathrm{H}_2 \\mathrm{O}(b) \\rightleftharpoons \\mathrm{H}_3 \\mathrm{O}^{+}(a q)+\\mathrm{CN}^{-}(a q)$ $K_{\\mathrm{a}}=6.2 \\times 10^{-10}$ (ii) $\\mathrm{CN}^{-}(a q)+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{l}) \\rightleftharpoons \\mathrm{HCN}(a q)+\\mathrm{OH}^{-}(a q)$ $K_{\\mathrm{b}}=1.6 \\times 10^{-5}$ . These equilibria show the following order of the relative base strength,",
+   "o": [
+    "$\\mathrm{OH}^{-}>\\mathrm{H}_2 \\mathrm{O}>\\mathrm{CN}^{-}$",
+    "$\\mathrm{OH}^{-}>\\mathrm{CN}^{-}>\\mathrm{H}_2 \\mathrm{O}$",
+    "$\\mathrm{H}_2 \\mathrm{O}>\\mathrm{CN}^{-}>\\mathrm{OH}$",
+    "$\\mathrm{CN}^{-}>\\mathrm{H}_2 \\mathrm{O}>\\mathrm{OH}^{-}$"
+   ],
+   "a": 2,
+   "s": "The more is the value of equilibrium constant, the more is the completion of reaction or more is the concentration of products i.e. the order of relative strength would be $$ \\mathrm{OH}^{-}>\\mathrm{CN}^{-}>\\mathrm{H}_2 \\mathrm{O} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/given-i-ii-these-equilibria-show-the-648b5a63417cc3fb48d65a1c"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a1a",
+   "no": 45,
+   "q": "$8 \\mathrm{~mol}$ of $A B_3(\\mathrm{~g})$ are introduced into a $1.0 \\mathrm{dm}^3$ vessel. If it dissociates as $2 \\mathrm{AB}_3(g) \\rightleftharpoons A_2(g)+3 B_2(g)$ . At equilibrium, $2 \\mathrm{~mol}$ of $A_2$ are found to be present. The equilibrium constant of this reaction is",
+   "o": [
+    "2",
+    "3",
+    "27",
+    "36"
+   ],
+   "a": 3,
+   "s": "$2 A B_3(g) \\leftrightharpoons A_2(g)+3 B_2(g)$ at $t=0 \\quad 8 \\quad 0 \\quad 0$ at eq. $(8-2 \\times 2) \\quad 2 \\quad 3 \\times 2$ $=4 \\quad 2 \\quad 6$ now $K_C=\\frac{\\left[A_2\\right]\\left[B_2\\right]^3}{\\left[A B_3\\right]^2}=\\frac{2 / 1 \\times[6 / 1]^3}{[4 / 1]^2}=27$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/of-are-introduced-into-a-vessel-if-it-648b5a63417cc3fb48d65a1a"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a62",
+   "no": 46,
+   "q": "The value of $K_p$ for the equilibrium reaction $\\mathrm{N}_2 \\mathrm{O}_4(g) \\rightleftharpoons 2 \\mathrm{NO}_2(g)$ is 2 . The percentage dissociation of $\\mathrm{N}_2 \\mathrm{O}_4(g)$ at a pressure of $0.5 \\mathrm{~atm}$ is",
+   "o": [
+    "25",
+    "88",
+    "50",
+    "71"
+   ],
+   "a": 4,
+   "s": "$\\begin{array}{llcc}\\text { } & \\mathrm{N}_2 \\mathrm{O}_4(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}_2(\\mathrm{~g}) \\\\ & \\text { Initial moles } & 1 & 0 \\\\ & \\text { Moles of equil. } & (1-\\alpha) & 2 \\alpha\\end{array}$ ( $\\alpha=$ degree of dissociation $)$ Total number of moles at equil. $$ \\begin{aligned} & =(1-\\alpha)+2 \\alpha \\\\ & =(1+\\alpha) \\\\ p_{N_2 \\mathrm{O}_4} & =\\frac{(1-\\alpha)}{(1+\\alpha)} \\times P \\\\ p_{N O_2} & =\\frac{2 \\alpha}{(1+\\alpha)} \\times P \\\\ K_P & =\\frac{\\left(p_{N_O}\\right)^2}{p_{N_2 O_4}}=\\frac{\\left(\\frac{2 \\alpha}{(1+\\alpha)} \\times P\\right)^2}{\\left(\\frac{1-\\alpha}{1+\\alpha}\\right) \\times P}=\\frac{4 \\alpha^2 P}{1-\\alpha^2} \\end{aligned} $$ $$ \\begin{aligned} & \\text { Given, } K_P=2, P=0.5 \\mathrm{~atm} \\\\ & \\therefore \\quad K_P=\\frac{4 \\alpha^2 P}{1-\\alpha^2} \\\\ & =\\frac{4 \\alpha^2 \\times 0.5}{1-\\alpha^2} \\\\ & \\alpha=0.707 \\approx 0.71 \\\\ & \\therefore \\quad \\text { Percentage dissociation } \\\\ & =0.71 \\times 100=71 \\end{aligned} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-value-of-for-the-equilibrium-reaction-is-648b5a63417cc3fb48d65a62"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ad6",
+   "no": 47,
+   "q": "One mole of $\\mathrm{O}_{2(\\mathrm{~g})}$ and two moles of $\\mathrm{SO}_{2(\\mathrm{~g})}$ were heated in a closed vessel of one-litre capacity at $1098 \\mathrm{~K}$ . At equilibrium $1.6$ moles of $\\mathrm{SO}_{3(\\mathrm{~g})}$ were found. The equilibrium constant $K_c$ of the reaction would be",
+   "o": [
+    "30",
+    "40",
+    "80",
+    "60"
+   ],
+   "a": 3,
+   "s": "$\\quad \\mathrm{O}_2+2 \\mathrm{SO}_2 \\rightleftharpoons 2 \\mathrm{SO}_3$ at $\\mathrm{t}=0 \\quad 1 \\quad 2 \\quad 0$ at equil. $(1-\\alpha) 2(1-\\alpha) \\quad 2 \\alpha$ Given at equilibrium $$ \\begin{aligned} & 2 \\alpha=1.6 \\\\ & K_{\\mathrm{C}}=\\frac{(2 \\alpha)^2}{(1-\\alpha)(2-2 \\alpha)^2}=\\frac{\\begin{array}{c} \\alpha=0.8 \\\\ (0.8)^2 \\end{array}}{(1-0.8)(1-0.8)^2} \\\\ & =\\frac{0.64}{0.002} \\\\ & K_{\\mathrm{C}}=80 \\\\ & \\end{aligned} $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/one-mole-of-and-two-moles-of-were-648b5a63417cc3fb48d65ad6"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c85",
+   "no": 48,
+   "q": "(1) $\\mathrm{N}_2(\\mathrm{~g})+3 \\mathrm{H}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NH}_3(\\mathrm{~g}), \\mathrm{K}_1$ (2) $\\mathrm{N}_2(\\mathrm{~g})+\\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g}), \\mathrm{K}_2$ (3) $\\mathrm{H}_2(\\mathrm{~g})+\\frac{1}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}), \\mathrm{K}_3$ The equation for the equilibrium constant of the reaction $$ 2 \\mathrm{NH}_3(\\mathrm{~g})+\\frac{5}{2} \\mathrm{O}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g})+3 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) \\text {, } $$ $\\left(K_4\\right)$ in terms of $\\mathrm{K}_1, \\mathrm{~K}_2$ and $\\mathrm{K}_3$ is :",
+   "o": [
+    "$\\frac{\\mathrm{K}_1 \\cdot \\mathrm{K}_2}{\\mathrm{~K}_3}$",
+    "$\\frac{\\mathrm{K}_1 \\cdot \\mathrm{K}_3^2}{\\mathrm{~K}_2}$",
+    "$\\mathrm{K}_1 \\mathrm{~K}_2 \\mathrm{~K}_3$",
+    "$\\frac{\\mathrm{K}_2 \\cdot \\mathrm{K}_3^3}{\\mathrm{~K}_1}$"
+   ],
+   "a": 4,
+   "s": "To calculate the value of $\\mathrm{K}_4$ in the given equation we should apply : eqn. (2) $+$ eqn. $(3) \\times 3-$ eqn. (1) hence $\\mathrm{K}_4=\\frac{\\mathrm{K}_2 \\mathrm{~K}_3^3}{\\mathrm{~K}_1}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/1-2-3-the-equation-for-the-equilibrium-648b5a63417cc3fb48d65c85"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cde",
+   "no": 49,
+   "q": "The ratio $\\frac{K_p}{K_c}$ for the reaction $\\mathrm{CO}(g)+\\frac{1}{2} O_2(g) \\rightleftharpoons C O_2(g)$ is:",
+   "o": [
+    "$\\frac{1}{\\sqrt{R T}}$",
+    "$(R T)^{1 / 2}$",
+    "$\\mathrm{RT}$",
+    "$1$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{K}_{\\mathrm{P}}=\\mathrm{K}_{\\mathrm{C}}(\\mathrm{RT})^{\\Delta \\mathrm{n}_{\\mathrm{g}}}$ For the reaction $\\begin{aligned} & \\mathrm{CO}(\\mathrm{g})+\\frac{1}{2} \\mathrm{O}_2(g) \\leftrightharpoons \\mathrm{CO}_2(\\mathrm{~g}) \\\\ & \\Delta n_g=1-\\left(1+\\frac{1}{2}\\right)=-\\frac{1}{2} \\end{aligned}$ $\\therefore K_{\\mathrm{P}}=\\frac{\\mathrm{K}_{\\mathrm{C}}}{\\sqrt{\\mathrm{RT}}} ; \\quad \\frac{\\mathrm{K}_{\\mathrm{P}}}{\\mathrm{K}_{\\mathrm{C}}}=\\frac{1}{\\sqrt{R T}}$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-for-the-reaction-is-648b5a63417cc3fb48d65cde"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bcb",
+   "no": 50,
+   "q": "In reaction $\\mathrm{A}+2 \\mathrm{~B} \\rightleftharpoons 2 \\mathrm{C}+\\mathrm{D}$ , initial concentration of $\\mathrm{B}$ was $1.5$ times of $\\mathrm{[A]}$ , but at equilibrium the concentrations of $\\mathrm{A}$ and $\\mathrm{B}$ became equal. The equilibrium constant for the reaction is :",
+   "o": [
+    "$8$",
+    "$4$",
+    "$12$",
+    "$6$"
+   ],
+   "a": 2,
+   "s": "Hence $\\mathrm{K}_{\\mathrm{C}}=\\frac{(2 x)^2 \\times x}{(a-x)(1.5 a-2 x)^2}$ Given, at equilibrium $\\begin{array}{ll}\\therefore & (a-x)=(1.5 a-2 x) \\\\ \\therefore & a=2 x\\end{array}$ On solving $K_C=4$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-reaction-initial-concentration-of-was-times-648b5a63417cc3fb48d65bcb"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d37",
+   "no": 51,
+   "q": "For the reaction SO 2 g + 1 2 O 2 g ⇌ SO 3 g , if K P = K C RT x where the symbols have usual meaning then the value of x is: (assuming ideality)",
+   "o": [
+    "- 1",
+    "- 1 2",
+    "1 2",
+    "1"
+   ],
+   "a": 2,
+   "s": "K P = K C RT Δ n g SO 2 ( g ) + 1 2 O 2 ( g ) &#x21CC; SO 3 g Δ n g = 1 − ( 1 + 1 2 ) = - 1 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-so-2-g-1-648b5a64417cc3fb48d65d37"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65da2",
+   "no": 52,
+   "q": "At a certain temperature, only 50% HI is dissociated into H 2 and I 2 at equilibrium. The equilibrium constant is :",
+   "o": [
+    "0.5",
+    "4.0",
+    "1.0",
+    "0.25"
+   ],
+   "a": 4,
+   "s": "2 H I g &#8652; H 2 g + I 2 g Moles 1 - &#945; &#945; 2 &#945; 2 Concentration 1 - &#945; V &#945; 2V &#945; 2V K C = H 2 I 2 H I 2 = &#945; 2V &#945; 2V 1 - &#945; V 2 &#8756; &#945; = 0.50 &#945; 2 = 0.25 = &#945; 2 4 1 - &#945; 2 = 0 .50 &#215; 0 .50 4 &#215;0.50 &#215; 0 .50 = 1 4 K C = 0.25",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/at-a-certain-temperature-only-50-hi-is-648b5a64417cc3fb48d65da2"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e3f",
+   "no": 53,
+   "q": "What happens when an inert gas is added to an equilibrium keeping volume unchanged?",
+   "o": [
+    "More product will form",
+    "Less product will form",
+    "More reactant will form",
+    "Equilibrium will remain unchanged"
+   ],
+   "a": 4,
+   "s": "On adding inert gas at constant volume the total pressure of the system is increased, but the partial pressure of each reactant and product remains the same. Hence no effect on the state of equilibrium.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/what-happens-when-an-inert-gas-is-added-648b5a64417cc3fb48d65e3f"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f08",
+   "no": 54,
+   "q": "The standard Gibbs energy change at 300 K for the reaction 2 A &#8652; B + C is 2494.2 J. At a given time, the composition of the reaction mixture is A = 1 2 , &#160; B = 2 and C = 1 2 . The reaction proceeds in the: [ R = 8.314 &#160; J / K - m o l &#160; , &#160; &#160; e = 2.718 ]&#160; {Given antilog (-0.44)=0.36}",
+   "o": [
+    "Reverse direction because Q < K C",
+    "Forward direction because Q > K C",
+    "Reverse direction because Q > K C",
+    "Forward direction because Q < K C"
+   ],
+   "a": 3,
+   "s": "&#916; G &#8728; = - RT ln K C 2494.2 = - 8.314 &#215; 300 ln K C 2494.2 = - 8.314 &#215; 300 &#215; 2.303 log K C - 2494.2 2.303 &#215; 300 &#215; 8.314 = - 0.44 = log K C log K C = - 0.44 K C = 0.36 Q = [ B ] [ C ] [ A ] 2 = 2 &#215; 1 2 1 2 2 = 4 Q &#62; K C , reaction will shift in reverse direction.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-gibbs-energy-change-at-300-k-648b5a64417cc3fb48d65f08"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ea5",
+   "no": 55,
+   "q": "For the decomposition of the compound, represented as NH 2 COONH 4 s &#8652; 2 NH 3 g + CO 2 g the K p = 2 .9 &#215; 10 - 5 atm 3 . If the reaction is started with 1 mole of the compound, the total pressure at equilibrium would be :",
+   "o": [
+    "7 .66 &#215; 1 0 - 2 atm",
+    "38 .8 &#215; 1 0 - 2 atm",
+    "5 .82 &#215; 1 0 - 2 atm",
+    "1 .94 &#215; 10 - 2 &#160; atm"
+   ],
+   "a": 3,
+   "s": "In case of heterogeneous equilibrium. The achive mass of solid is unit so not consider in the expression of K p &#8196; and &#8196; K c NH 2 COONH 4 s &#8652; 2 NH 3 g + CO 2 g At equilibrium &#8658; 2 p and p will be partial pressures of ammonia and carbon dioxide gas respectively. K P &#8196; = &#8196; P NH 3 2 P CO 2 &#8196; = &#8196; 2P 2 P &#8196; = &#8196; 4P 3 4 P 3 = 2 &#183; 9 &#215; 1 0 - 5 atm 3 P 3 = 0 &#183; 7 2 5 &#215; 1 0 - 5 atm 3 = 7 &#183; 2 5 &#215; 1 0 - 6 atm 3 P = 7 &#183; 2 5 &#215; 1 0 - 6 3 = 1 &#183; 9 4 &#215; 1 0 - 2 atm &#931; P = P Total equilibrium = 2 P + P = 3 P = 3 &#215; 1 &#183; 9 4 &#215; 1 0 - 2 atm = 5 &#183; 8 2 &#215; 1 0 - 2 atm",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/for-the-decomposition-of-the-compound-represented-as-648b5a64417cc3fb48d65ea5"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f4e",
+   "no": 56,
+   "q": "Gaseous N 2 O 4 dissociates into gaseous N O 2 according to the reaction N 2 O 4 g &#8652; 2 N O 2 g At 300 &#160; K and 1 &#160; atm pressure, the degree of dissociation of N 2 O 4 is 0 . 2 . If one mole of N 2 O 4 gas is contained in a vessel, then the density of the equilibrium mixture is :",
+   "o": [
+    "3 . 11 &#160; g / L",
+    "1 . 56 &#160; g / L",
+    "4 . 56 &#160; g / L",
+    "6 . 22 &#160; g / L"
+   ],
+   "a": 1,
+   "s": "N 2 O 4 &#8652; 2 N O 2 1 - &#945; 2 &#945; Total moles at equilibrium = 1 - &#945; + 2 &#945; = 1 + &#945; = 1.2 M a v g for equilibrium mixture = 0.8 &#215; 92 + 0.4 &#215; 46 1.2 &#160;&#160; = &#160; 76 . 67 &#160; g / mol d a v e r a g e &#160; = P M a v g R T = 1 &#215; 76.67 0.082 &#215; 300 = 76.67 24.6 = 3.11 &#160; g L - 1",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/gaseous-n-2-o-4-dissociates-into-gaseous-648b5a64417cc3fb48d65f4e"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65df3",
+   "no": 57,
+   "q": "Consider the following equilibrium $$ \\mathrm{AgCl} \\downarrow+2 \\mathrm{NH}_3 \\rightleftharpoons\\left[\\mathrm{Ag}\\left(\\mathrm{NH}_3 2_2\\right]^{+}+\\mathrm{Cl}^{-}\\right. $$ White precipitate of $\\mathrm{AgCl}$ appears on adding which of the following?",
+   "o": [
+    "$\\mathrm{NH}_3$",
+    "aqueous $\\mathrm{NaCl}$",
+    "aqueous $\\mathrm{HNO}_3$",
+    "aqueous $\\mathrm{NH}_4 \\mathrm{Cl}$"
+   ],
+   "a": 3,
+   "s": "$2 \\mathrm{HNO}_3(\\mathrm{aq})+\\left[\\mathrm{Ag}\\left(\\mathrm{NH}_3\\right)_2\\right]^{+}+\\mathrm{Cl}^{-}$ $$ \\longrightarrow \\mathrm{AgCl}(\\mathrm{s}) \\downarrow+2 \\mathrm{NH}_4+2 \\mathrm{NO}_3^{-} $$ When nitric acid is added to amine solution, solution is made acidic and the complex ion dissociates and liberate silver ion to recombine with chloride ion. This is the conformatory test for silver in group 1 .",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-equilibrium-white-precipitate-of-appears-648b5a64417cc3fb48d65df3"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d66005",
+   "no": 58,
+   "q": "The equilibrium constant at 298 &#160; K for a reaction A + B &#8652; C + D is 100 . If the initial concentration of all the four species were 1 &#160; M each, then the equilibrium concentration of D (in mol L - 1 ) will be:",
+   "o": [
+    "1 . 818",
+    "1 . 182",
+    "0 . 182",
+    "0 . 818"
+   ],
+   "a": 1,
+   "s": "K at 298 &#160; K for the reaction A + B &#160; &#8652; C + D is 100 . Given: The initial concentration of all four species is 1 &#160; M . A + B &#8652; C + D t = 0 1 1 1 1 at &#160; equilbrium 1 - x 1 - x 1 + x 1 + x K = 1 + x &#160; 1 + x 1 - x &#160; 1 - x = 100 &#8658; 1 + x 1 - x = 10 &#8658; x = 9 11 = 0.818 &#8658; D = 1 + x = 1 + 0.818 = 1.818",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-constant-at-298-k-for-a-648b5a64417cc3fb48d66005"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660c9",
+   "no": 59,
+   "q": "A solid XY &#160; kept in an evacuated sealed container undergoes decomposition to form a mixture of gases X &#160; and &#160; Y at temperature T . The equilibrium pressure is 10 &#160; bar in this vessel. K p for this reaction is?",
+   "o": [
+    "25",
+    "100",
+    "10",
+    "5"
+   ],
+   "a": 1,
+   "s": "XY &#8652; X ( S ) ( g ) &#160;&#160; &#160;&#160; &#160; + Y ( g ) P eq = P x + P x = 10 &#8658; P x = 5 K p = P x . ( P y ) = 5 &#215; 5 = 25",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-solid-xy-kept-in-an-evacuated-sealed-648b5a65417cc3fb48d660c9"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661cb",
+   "no": 60,
+   "q": "The following reaction occurs in the Blast Furnace where iron ore is reduced to iron metal: F e 2 O 3 s + 3 C O g ⇌ 2 F e l + 3 C O 2 g Using the Le Chatelier's principle, predict which one of the following will not disturb the equilibrium?",
+   "o": [
+    "Addition of C O 2",
+    "Removal of C O 2",
+    "Addition of F e 2 O 3",
+    "Removal of CO"
+   ],
+   "a": 3,
+   "s": "It is heterogeneous equilibrium Fe is liquid Fe 2 O 3 is solid whose active mass is taken to be unity so, it will not be considered in k p , k c ,& k x expresssion. So, it will not disturb the equilibrium",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-following-reaction-occurs-in-the-blast-furnace-648b5a65417cc3fb48d661cb"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66234",
+   "no": 61,
+   "q": "An aqueous solution contains 0 . 10 &#160; M &#160; H 2 S and 0 . 20 &#160; M &#160; HCl . If the equilibrium constant for the formation of HS - from H 2 S is 1.0 &#215; 10 - 7 and that of S 2 - from HS - ions is 1.2 &#215; 10 - 13 , then, the concentration of S 2 - ions in the aqueous solution is:",
+   "o": [
+    "5 × 10 - 19",
+    "5 × 10 - 8",
+    "3 × 10 - 20",
+    "6 × 10 - 21"
+   ],
+   "a": 3,
+   "s": "HCl &#8594; H + + Cl - 0 . 2 + x + y 0 . 2 H 2 S &#8652; H + + HS - 0 . 1 - x 0 . 2 + x + y x - y ; &#160; K a 1 = 10 - 7 HS - &#8594; H + + S 2 - x - y 0 . 2 + x + y y ; &#160; K a 2 = 1 . 2 &#215; 10 - 13 H + = 0 . 2 + x + y M = 0 . 2 M K a 1 = H + HS - H 2 S = 0 . 2 &#215; HS - 0 . 1 - x = 0 . 2 HS - 0 . 1 ( x = negligible) HS - = K a 1 &#215; 0 . 1 0 . 2 = 1 2 &#215; 10 - 7 K a 2 = H + S 2 - HS - = 0 . 2 &#160; M S 2 - 1 2 &#215; 10 - 7 S 2 - = K a 2 &#215; 1 2 &#215; 10 - 7 0 . 2 = 1 . 2 &#215; 10 - 13 &#215; 1 2 &#215; 10 - 7 0 . 2 = 3 &#215; 10 - 20 &#160; M",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-aqueous-solution-contains-0-10-m-648b5a65417cc3fb48d66234"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66222",
+   "no": 62,
+   "q": "Which of the following lines correctly show the temperature dependence of equilibrium constant K , for an exothermic reaction?",
+   "o": [
+    "A &#160; &#38; &#160; D",
+    "A &#160; &#38; &#160; B",
+    "B &#160; &#38; &#160; C",
+    "C &#160; &#38; &#160; D"
+   ],
+   "a": 2,
+   "s": "The Arrhenius equation in Logarithmic form: In &#160; K = - &#8710; H RT + ln &#160; A On comparing with y = mx + c , &#160; m = - &#8710; H R and c = ln &#160; A . For an exothermic reaction, the value of &#8710; H &#60; 0 , slope will be positive and the intercept can be either positive or negative.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-lines-correctly-show-the-648b5a65417cc3fb48d66222"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662d7",
+   "no": 63,
+   "q": "At a certain temperature in a 5L vessel, 2 moles of carbon monoxide and 3 moles of chlorine were allowed to reach equilibrium according to the reaction, $\\mathrm{CO}+\\mathrm{Cl}_2 \\rightleftharpoons \\mathrm{COCl}_2$ . At equilibrium, if one mole of $\\mathrm{CO}$ is present then equilibrium constant $\\left(K_{\\mathrm{c}}\\right)$ for the reaction is:",
+   "o": [
+    "$2.5$",
+    "4",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "s": "Initially 2 moles of $\\mathrm{CO}$ are present. At equilibrium, 1 mole of $\\mathrm{CO}$ is present Hence, $2-1=1$ moles of $\\mathrm{CO}$ has reacted. 1 mole of CO will react with 1 mole of $\\mathrm{Cl}_2$ to form 1 mole of $\\mathrm{COCl}_2$ . $3-1=2$ moles of $\\mathrm{Cl}_2$ remains at equilibrium The equilibrium constant $$ K_{\\mathrm{c}}=\\frac{\\left[\\mathrm{COCl}_2\\right]}{[\\mathrm{CO}]\\left[\\mathrm{Cl}_2\\right]}=\\frac{\\frac{1 \\mathrm{~mol}}{5 \\mathrm{~L}}}{\\frac{1 \\mathrm{~mol}}{5 \\mathrm{~L}} \\times \\frac{2 \\mathrm{~mol}}{5 \\mathrm{~L}}}=2.5 $$",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/at-a-certain-temperature-in-a-5l-vessel-648b5a65417cc3fb48d662d7"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66340",
+   "no": 64,
+   "q": "In which of the following reactions, an increase in the volume of the container will favour the formation of products?",
+   "o": [
+    "4 NH 3 &#160; g + &#160; 5 O 2 &#160; g &#8652; &#160; 4 NO g + &#160; 6 H 2 O ( l )",
+    "2 NO 2 &#160; ( g ) &#160; &#8652; &#160; 2 NO ( g ) &#160; + &#160; O 2 ( g )",
+    "3 O 2 ( g ) ⇌ 2 O 3 ( g )",
+    "H 2 ( g ) + I 2 ( g ) ⇌ 2 H I ( g )"
+   ],
+   "a": 2,
+   "s": "Volume &#8593; &#160; &#160; &#160; &#160; P &#8595; reaction proceed in the direction where number of gaseous moles increase. 2 N O 2 &#160; g &#8652; &#160; 2 N O g + &#160; O 2 &#160; g &#160; &#160; &#160; &#160; &#8710; n g = 2 + 1 - 2 = 1",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-which-of-the-following-reactions-an-increase-648b5a65417cc3fb48d66340"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6628c",
+   "no": 65,
+   "q": "In which of the following reactions, an increase in the volume of the container will favour the formation of products?",
+   "o": [
+    "$4 \\mathrm{NH}_3(\\mathrm{g})+5 \\mathrm{O}_2(\\mathrm{g}) \\rightleftharpoons 4 \\mathrm{NO}$ (g) $+6 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{l})$",
+    "$2 \\mathrm{NO}_2(\\mathrm{g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g})+\\mathrm{O}_2$ (g)",
+    "$3 \\mathrm{O}_2 \\rightleftharpoons 2 \\mathrm{O}_3(\\mathrm{g})$",
+    "$\\mathrm{H}_2(\\mathrm{g})+\\mathrm{I}_2(\\mathrm{g}) \\rightleftharpoons 2 \\mathrm{HI}(\\mathrm{g})$"
+   ],
+   "a": 2,
+   "s": "Volume $\\uparrow P \\downarrow$ , reaction proceeds in which direction where the number of moles of gases increases. $2 \\mathrm{NO}_2(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NO}(\\mathrm{g})+\\mathrm{O}_2(\\mathrm{~g})$ $\\Delta \\mathrm{n}_{\\mathrm{g}}=(2+1)-2=1$",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-which-of-the-following-reactions-an-increase-648b5a65417cc3fb48d6628c"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6639a",
+   "no": 66,
+   "q": "The gas phase reaction 2 NO 2 g &#160; &#8594; &#160; N 2 O 4 &#160; g is an exothermic reaction. The decomposition of N 2 O 4 , in equilibrium mixture of NO 2 &#160; g &#160; and &#160; N 2 O 4 &#160; ( g ) can be increased by:",
+   "o": [
+    "Addition of an inert gas at constant pressure",
+    "Lowering the temperature",
+    "Increasing the pressure",
+    "Addition of an inert gas at constant volume"
+   ],
+   "a": 1,
+   "s": "2 &#160; NO 2 g &#8594; &#160; N 2 O 4 &#160; g &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#160;&#160; &#8710; H = ( - ) ve By addition of inert gas at constant pressure, volume increases and thus, the pressure decreases. The reaction now moves in backward direction as this would increase pressure and hence, decomposition of N 2 O 4 increases.",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-gas-phase-reaction-2-no-2-g-648b5a65417cc3fb48d6639a"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66716",
+   "no": 67,
+   "q": "5 .1 &#160; g &#160; NH 4 SH is introduced in 3 .0 &#160; L evacuated flask at 327 o C . 30 % of the solid NH 4 SH is decomposed to NH 3 and H 2 S as gases. The K P of the reaction at 327 o C is R = 0 .082 &#160; L &#160; atm &#160; mol - 1 K - 1 , &#160; Molar &#160; mass &#160; of &#160; S = 32 &#160; g &#160; mol - 1 , &#160; Molar &#160; mass &#160; of &#160; N = 14 &#160; g &#160; mol - 1",
+   "o": [
+    "0 .242 &#160; atm 2",
+    "0 .242 &#215; 10 - 4 &#160; atm 2",
+    "1 &#215; 10 - 4 &#160; atm 2",
+    "4 .9 &#215; 10 - 3 &#160; atm 2"
+   ],
+   "a": 1,
+   "s": "NH 4 SH &#160; s &#8652; NH 3 &#160; g + H 2 S &#160; g Number of moles = 5 .1 51 = 0 .1 &#160; mol NH 4 SH NH 3 H 2 S Initial concentration 0 . 1 &#160; mol 0 0 Equilibrium concentration 0 . 1 1 - &#945; 0 . 1 &#945; 0 . 1 &#945; &#945; = 30 % = 0 .3 = Degree of dissociation So, number of moles at equilibrium, NH 3 = H 2 S = 0 . 1 &#215; 0 . 3 = 0 . 03 NH 4 SH is not considered as it is a solid. K c = NH 3 H 2 S K c = 0 . 03 3 0 . 03 3 = 10 - 4 K p = 10 - 4 &#160; 0 . 082 &#215; 600 2 K p = 0 .242 &#160; atm 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/5-1-g-nh-4-sh-is-introduced-648b5a67417cc3fb48d66716"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66383",
+   "no": 68,
+   "q": "For standardizing NaOH solution, which of the following is used as a primary standard?",
+   "o": [
+    "Sodium tetra borate",
+    "Ferrous Ammonium sulphate",
+    "Oxalic acid",
+    "Dil. HCl"
+   ],
+   "a": 3,
+   "s": "A primary standard in metrology is a standard that is sufficiently accurate such that it is not calibrated by or subordinate to other standards. Primary standards are defined via other quantities like length, mass and time. Primary standards are used to calibrate other standards referred to as working standards. Oxalic acid is used as a primary standard for NaOH standardization.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/for-standardizing-naoh-solution-which-of-the-following-648b5a65417cc3fb48d66383"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d666b9",
+   "no": 69,
+   "q": "What are the values of K p K c for the following reactions at 300 &#8201; K respectively? (At 300 &#8201; K , &#8201; RT = 24 .62 &#8201; dm 2 atm &#8201; mol - 1 ) N 2 &#160; g + O 2 &#160; g &#8652; 2 NO &#160; g N 2 O 4 &#160; g &#8652; 2 NO &#160; g N 2 &#160; g + 3 H 2 &#160; g &#8652; 2 NH 3 &#160; g",
+   "o": [
+    "24 .63 &#8201; dm 3 atm &#8201; mol - 1 , 606 .0&#160; dm 6 atm 2 mol - 2 , 1 .65 &#215; 10 - 3 dm - 6 atm - 2 mol 2",
+    "1 ,24.62&#160; dm 6 atm 3 mol - 1 606 .0&#160; dm 6 atm 2 mol - 2",
+    "1 ,24.62&#160; dm 3 atm &#8201; mol - 1 1 .65 &#215; 10 - 3 dm - 6 atm - 2 mol 2",
+    "1 , 4.1 &#215; 10 - 2 dm - 3 atm - 1 mol , 606 &#8201; dm 6 atm 2 mol - 2"
+   ],
+   "a": 3,
+   "s": "&#8757; &#8201; K P = K C RT &#916;ng K P K C = RT &#916;ng (i) N 2 + O 2 &#8652; 2 NO &#8201; &#916;ng = 0 &#8756; K P K C = 1 (ii) N 2 O 4 &#8652; 2 Na 2 &#160; &#916;ng = 1 &#160; &#8756; K P K C = RT 1 = 24 .62 1 (iii) N 2 + 3 H 2 &#8652; 2 &#160; NH 3 &#160; &#916;ng = - 2 &#8756; K P K C = RT - 2 = 24 .62 - 2 = 1 .659 &#215; 10 - 3 &#8771; 1.65 &#215; 10 &#8722; 3",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/what-are-the-values-of-k-p-k-648b5a66417cc3fb48d666b9"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668d9",
+   "no": 70,
+   "q": "Two solids dissociate as follows: A &#160; s &#8652; B &#160; g + C &#160; g ; &#8201; K P 1 = x &#8201;&#8201; atm 2 D &#160; s &#8652; C &#160; g + E &#160; g ; &#8201; K P 2 = y &#8201;&#8201; atm 2 The total pressure when both the solids dissociate simultaneously is:",
+   "o": [
+    "x + y &#160; atm",
+    "x 2 + y 2 &#160; atm",
+    "x + y &#160; atm",
+    "2 x + y &#160; atm"
+   ],
+   "a": 4,
+   "s": "k p 1 = P 1 P 1 + P 2 k p 2 = P 2 ( P 1 + P 2 ) k P 1 + k P 2 = ( P 1 + P 2 ) 2 x + y = ( P 1 + P 2 ) 2 P 1 + P &#160; 2 = x + y 2 ( P 1 + P 2 ) = 2 x + y P Total = P B + P C + P E = 2 ( P 1 + P 2 ) = 2 x + y",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-solids-dissociate-as-follows-a-s-b-648b5a67417cc3fb48d668d9"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668d3",
+   "no": 71,
+   "q": "In a chemical reaction, A + 2 B &#8652; K 2 C + D , the initial concentration of B was 1.5 times of the concentration of A , but the equilibrium concentrations of A and B were found to be equal. The equilibrium constant K for the chemical reaction is:",
+   "o": [
+    "1",
+    "4",
+    "1 4",
+    "16"
+   ],
+   "a": 2,
+   "s": "A + 2 B ⇌ 2 C + D Initial conc. of [A] = a , [B] = 1.5a , [C] = 0 and [D] = 0 At equilibrium [A] = (a - x) , [B] = 1.5(a - 2x) , [C] = 2x and [D] = x At equilibrium a - x = 1.5 a - 2 x 0.5 a = x a = 2 x k C = 2 x 2 x a - x 1.5 a - 2 x 2 = 4 x 2 . x x x 2 = 4",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-a-chemical-reaction-a-2-b-648b5a67417cc3fb48d668d3"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6677b",
+   "no": 72,
+   "q": "Consider the reaction $\\mathrm{N}_{2}(\\mathrm{~g})+3 \\mathrm{H}_{2}(\\mathrm{~g}) \\rightleftharpoons 2 \\mathrm{NH}_{3}(\\mathrm{~g})$ The equilibrium constant of the above reaction is $\\mathrm{K}_{\\mathrm{P}}$ . If pure ammonia is left to dissociate, the partial pressure of ammonia at equilibrium is given by (Assume that $\\mathrm{P}_{\\mathrm{NH}_{3}}< < \\mathrm{P}_{\\text {total }}$ at equilibrium)",
+   "o": [
+    "$\\frac{3^{3 / 2} \\mathrm{~K}_{\\mathrm{P}}^{1 / 2} \\mathrm{P}^{2}}{16}$",
+    "$\\frac{\\mathrm{K}_{\\mathrm{P}}^{1 / 2 \\mathrm{P}^{2}}}{16}$",
+    "$\\frac{\\mathrm{K}_{\\mathrm{P}}^{1 / 2 \\mathrm{P}^{2}}}{4}$",
+    "$\\frac{3^{3 / 2} \\mathrm{~K}_{\\mathrm{P}}^{1 / 2} \\mathrm{P}^{2}}{4}$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-reaction-the-equilibrium-constant-of-the-648b5a67417cc3fb48d6677b"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66438",
+   "no": 73,
+   "q": "For the following reaction, equilibrium constant are given: S s + O 2 g &#8652; S O 2 g ; &#160; K 1 = 10 52 2 S s + 3 O 2 g &#8652; 2 S O 3 g ; &#160; K 2 = 10 129 The equilibrium constant for the reaction, 2 S O 2 g + O 2 g &#8652; 2 S O 3 g is:",
+   "o": [
+    "10 154",
+    "10 25",
+    "10 181",
+    "10 77"
+   ],
+   "a": 2,
+   "s": "S s + O 2 g &#8652; S O 2 g ; &#160; k 1 = 10 52 ……(i) 2 S s + 3 O 2 g &#8652; S O 2 g ; k 2 = 10 129 ……(ii) 2 S O 2 g + O 2 g &#8652; 2 S O 3 g ; k eq = ? k e q = S O 3 2 S O 2 2 O 2 k 1 = S O 2 O 2 = 10 52 k 2 = S O 3 2 O 2 3 = 10 129 k e q = k 2 k 1 2 = 10 129 10 52 2 = 10 25",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-the-following-reaction-equilibrium-constant-are-given-648b5a66417cc3fb48d66438"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66657",
+   "no": 74,
+   "q": "For the reaction, 2 S O 2 g + O 2 g &#8652; 2 S O 3 g , &#8710; H = - 57.2 &#160; k J &#160; m o l - 1 &#160; a n d &#160; K c = 1.7 &#215; 10 16 . Which of the following statements is incorrect?",
+   "o": [
+    "The equilibrium constant is large suggestive of reaction going to completion and so, no catalyst is required.",
+    "The equilibrium will shift in forward direction as the pressure increases.",
+    "The equilibrium constant decreases as the temperature increases.",
+    "The addition of inert gas at constant volume will not affect the equilibrium constant."
+   ],
+   "a": 1,
+   "s": "In option B - &Delta; n g is - ve therefore, increase in pressure will bring reaction in forward direction. In option C - as the reaction is exothermic therefore, increase in temperature will decrease the equilibrium constant. In option D - Equilibrium constant changes only with temperature. Hence, option B , C and D are correct. Therefore, option A is incorrect choice.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-2-s-o-2-g-648b5a66417cc3fb48d66657"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6687b",
+   "no": 75,
+   "q": "In which one of the following equilibria, K p &#8800; K c ?",
+   "o": [
+    "2 H I g ⇌ H 2 g + I 2 g",
+    "2 C s + O 2 g ⇌ 2 C O g",
+    "2 N O g ⇌ N 2 g + O 2 g",
+    "N O 2 g + S O 2 g ⇌ N O g + S O 3 g"
+   ],
+   "a": 2,
+   "s": "k p = k c R T &#916; n g &#160; &#160; ( i ) &#160; 2 HI g &#8652; H 2 g + I 2 g &#916; n g = 1 + 1 - 2 = 0 S o &#160; &#160; &#160; k p = k c (ii) 2 N O g &#8652; N 2 g + O 2 g &#916; n g = 2 - 2 = 0 S o &#160; &#160; &#160; k p = k c (iii) N O 2 g + S O 2 g &#8652; N O g + S O 3 g &#916; n g = 2 - 2 = 0 S o &#160; &#160; &#160; k p = k c (iv) 2 s + O 2 g &#8652; 2 C O g &#916; n g = 2 - 1 = 1 k p = k c RT &#916; n &#8658; k p = k c RT k p &#62; k c",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-which-one-of-the-following-equilibria-k-648b5a67417cc3fb48d6687b"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66de7",
+   "no": 76,
+   "q": "In the figure shown below reactant A (represented by square) is in equilibrium with product B (represented by circle). The equilibrium constant is (approx):",
+   "o": [
+    "4",
+    "8",
+    "1",
+    "2"
+   ],
+   "a": 4,
+   "s": "Bonus (no reaction is given) A &#x21CC; B (Assume reaction) K = [ B ] [ A ] = 11 6 &#x2243; 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-the-figure-shown-below-reactant-a-represented-648b5a69417cc3fb48d66de7"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66985",
+   "no": 77,
+   "q": "An open beaker of water in equilibrium with water vapour is in a sealed container. When a few grams of glucose are added to the beaker of water, the rate at which water molecules :",
+   "o": [
+    "leaves the vapour increases",
+    "leaves the solution increases",
+    "leaves the solution decreases",
+    "leaves the vapour decreases"
+   ],
+   "a": 1,
+   "s": "The vapour pressure of solution will be less than vapour pressure of pure solvent, so some vapour molecules will get condensed to maintain new equilibrium.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-open-beaker-of-water-in-equilibrium-with-648b5a67417cc3fb48d66985"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66983",
+   "no": 78,
+   "q": "For the following Assertion and Reason, the correct option is Assertion (A) : When Cu (II) and sulphide ions are mixed, they react together extremely quickly to give a solid. Reason (R) : The equilibrium constant of Cu 2 + aq + S 2 - aq &#8652; Cus s is high because the solubility product is low.",
+   "o": [
+    "(A) is false and (R) is true.",
+    "Both (A) and (R) are false.",
+    "Both (A) and (R) are true but (R) is not the explanation for (A).",
+    "Both (A) and (R) are true and (R) is the explanation for (A)."
+   ],
+   "a": 3,
+   "s": "Rate of chemical reaction has nothing to do with value of equilibrium constant.",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-the-following-assertion-and-reason-the-correct-648b5a67417cc3fb48d66983"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66af5",
+   "no": 79,
+   "q": "If the equilibrium constant for A &#8652; B + C is K eq ( 1 ) and that of B + C &#8652; P is K eq ( 2 ) , the equilibrium constant for A &#8652; P is :",
+   "o": [
+    "K eq ( 1 ) / K eq ( 2 )",
+    "K eq ( 2 ) - K eq ( 1 )",
+    "K eq ( 1 ) + K eq ( 2 )",
+    "K eq ( 1 ) K eq ( 2 )"
+   ],
+   "a": 4,
+   "s": "On adding Reaction 1 st and Reaction 2 nd we get. A &#8652; P &#160;&#160; K eq = K eq ( 1 ) &#183; K eq &#160; ( 2 )",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/if-the-equilibrium-constant-for-a-b-648b5a68417cc3fb48d66af5"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b3c",
+   "no": 80,
+   "q": "Consider the following reaction: N 2 O 4 ( g ) = 2 NO 2 ( g ) : &#160; &#916; H 0 = + 58 k For each of the following cases ( a , &#160; b ) , the direction in which the equilibrium shifts is: (a) Temperature is decreased. (b) Pressure is increased by adding N 2 at constant T.",
+   "o": [
+    "(a) towards product, (b) towards reactant",
+    "(a) towards reactant, (b) towards product",
+    "(a) towards reactant, (b) no change",
+    "(a) towards product, (b) no change"
+   ],
+   "a": 3,
+   "s": "(i) As reaction is endothermic so on decrease in temperature equilibrium shift in reactant side. (ii) On increase in pressure by adding inert gas at same temperature, no shifting will take place",
+   "c": "Chemical Equilibrium",
+   "topic": "Le chatelier's principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-reaction-n-2-o-4-648b5a68417cc3fb48d66b3c"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66be0",
+   "no": 81,
+   "q": "For the reaction Fe 2 N s + 3 2 H 2 g &#8652; 2 Fe s + NH 3 g",
+   "o": [
+    "K c = K p ( RT )",
+    "K c = K p ( RT ) - 1 / 2",
+    "K c = K p ( RT ) 1 / 2",
+    "K c = K p ( RT ) 3 / 2"
+   ],
+   "a": 3,
+   "s": "K P = K C RT &#916;ng K P = K C RT 1 - 3 2 K C = K P RT 1 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-the-reaction-fe-2-n-s-648b5a68417cc3fb48d66be0"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c1e",
+   "no": 82,
+   "q": "The value of K c &#160; us &#160; 64 &#160; at &#160; 800 &#160; K for the reaction N 2 g + 3 H 2 g &#8594; 2 &#160; NH 3 &#160; g The value of K c for the following reaction is : NH 3 &#160; g &#8594; 1 2 &#160; N 2 &#160; g + 3 2 &#160; H 2 &#160; ( g )",
+   "o": [
+    "1 / 64",
+    "8",
+    "1 / 4",
+    "1 / 8"
+   ],
+   "a": 4,
+   "s": "N 2 g + 3 H 2 g &#8652; 2 NH 3 g K C = NH 3 2 N 2 H 2 3 = 64 For the reaction NH 3 g &#8652; 1 2 N 2 g + 3 2 H 2 g K ' C = N 2 1 / 2 H 2 3 / 2 NH 3 = 1 K C = 1 64 = 1 8",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-value-of-k-c-us-64-at-648b5a68417cc3fb48d66c1e"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67754",
+   "no": 83,
+   "q": "For a reaction at equilibrium A g &#8652; B g + 1 2 C g the relation between dissociation constant K , degree of dissociation &#945; and equilibrium pressure p is given by :",
+   "o": [
+    "K = &#945; 3 2 p 1 2 2 + &#945; 1 2 1 - &#945;",
+    "K = &#945; 1 2 p 3 2 1 + 3 2 &#945; 1 2 1 - &#945;",
+    "K = &#945;p 3 2 1 + 3 2 &#945; 1 2 1 - &#945;",
+    "K = &#945;p 3 2 1 + &#945; 1 - &#945; 1 2"
+   ],
+   "a": 1,
+   "s": "A g &#8652; B g + 1 2 C g at &#160; t = 0 1 0 0 at &#160; eq . 1 - &#945; &#945; &#945; 2 total moles at eq. = 1 - &#945; + &#945; + &#945; 2 = 1 + &#945; 2 P B = &#945; 1 + &#945; 2 p &#160; &#160; &#160; &#160; &#160; &#160; &#160; P c = &#945; 2 1 + &#945; 2 p &#160; &#160; &#160; &#160; &#160; &#160; P A = 1 - &#945; 1 + &#945; 2 p K p = P B &#215; P C 1 2 P A = &#945; 1 + &#945; 2 p &#945; 2 1 + &#945; 2 p 1 2 1 - &#945; 1 + &#945; 2 p K p = &#945; 3 2 p 1 2 2 1 2 ( 1 - &#945; ) 1 + &#945; 2 1 2 k p = &#945; 3 2 p 1 2 1 - &#945; 2 + &#945; 1 2",
+   "c": "Chemical Equilibrium",
+   "topic": "Law of Mass Action, Equilibrium Constant (Kc and Kp) and its Application",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/for-a-reaction-at-equilibrium-a-g-b-648b5a6c417cc3fb48d67754"
+  }
+ ]
+}
