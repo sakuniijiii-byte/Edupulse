@@ -1,7 +1,7 @@
-# MARKS public question crawl — 2026-12-31T16:00:13.387Z
+# MARKS public question crawl — 2026-12-31T16:04:47.776Z
 
 - seeds: 113 · pages fetched: 7236 · fully parsed (stem + ≥2 options + answer): **7032** · errors: 0
-- parse source: {"semantic-html":7236}
+- parse source: {"undefined":7236}
 - figure images: 1447 questions carry cdn-question-pool images
 - exams: {"NEET 2021":200,"NEET 2020 (Phase 1)":180,"NEET 2025":180,"NEET 2024":200,"NEET 2023 (All India)":200,"NEET 2020 (Phase 2)":180,"NEET 2022 (Phase 2)":200,"NEET 2026 (Cancelled)":180,"NEET 2022 (Phase 1)":200,"NEET 2017":180,"NEET 2016 (Phase 1)":180,"NEET 2026 (Re-NEET)":180,"NEET 2019 (All India)":180,"NEET 2023 (Manipur)":200,"NEET 2018":180,"NEET 2016 (Phase 2)":180,"NEET 2024 (Re-NEET)":200,"NEET 2013 (All India)":180,"NEET 2004":200,"NEET 2007":200,"NEET 2003":200,"NEET 2002":200,"NEET 2015 (Phase 2)":180,"NEET 2019 (Odisha)":180,"NEET 2010 (Screening)":200,"NEET 2015 (Phase 1)":180,"NEET 2012 (Screening)":200,"NEET 2011 (Mains)":120,"NEET 2013 (Karnataka)":180,"NEET 2011 (Screening)":200,"NEET 2014":180,"NEET 2009 (Mains)":197,"NEET 2009 (Screening)":200,"NEET 2008 (Mains)":199,"NEET 2008 (Screening)":200,"NEET 2012 (Mains)":120,"NEET 2005":200,"NEET 2010 (Mains)":120,"NEET 2006":200}
 - subjects: {"Physics":1800,"Chemistry":1821,"Zoology":1853,"Botany":1757,"Biology":5}
