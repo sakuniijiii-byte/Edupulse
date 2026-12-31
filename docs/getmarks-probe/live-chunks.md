@@ -1,4 +1,4 @@
-# getmarks live chunk recon — 2026-12-31T14:27:24.140Z
+# getmarks live chunk recon — 2026-12-31T14:40:15.286Z
 
 Base `https://web.getmarks.app` · buildId `DgSioHixVf-Z89RfPE73K` · 78 chunk entries from _buildManifest.js
 
@@ -15,8 +15,8 @@ Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distin
 
 | host | found in |
 |---|---|
-| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/7455-75c07ea2d9f05e63.js`, `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
-| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js`, `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js`, `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/3758-38cf8a6da5ae4ebb.js`, `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js`, `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js`, `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
 | `https://getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
 | `https://cdn-question-pool.getmarks.app` | `_next/static/chunks/pages/park-4ae27aaf1685f7ac.js` |
 | `https://prod-tracker-api.getmarks.app` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
@@ -41,7 +41,6 @@ Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distin
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `witter:creator",content:"@getmarks_app"}),(0,n.jsx)("meta",{name:"twitter:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `eta",{property:"og:type",content:"Article"}),(0,n.jsx)("meta",{property:"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.a` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
-- `_next/static/chunks/7455-75c07ea2d9f05e63.js` … `v9)(e=>e.user);return(0,s.useEffect)(()=>{!g&&(null==v?void 0:v._id)&&o.Z.post("".concat("https://production.getmarks.app/api/v4","/daily-dose/challenge/").concat(v._id,"/video-see` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `)))return;let e=F===m.C6.DARK?m.C6.LIGHT:m.C6.DARK;if(_){let t=await a.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{..._.settings,theme:e,darkM` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `t=Array(e),l=0;l<e;l++)t[l]=arguments[l];return t.filter(Boolean).join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmar` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `.join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmarks.app/api/v4","/user/profile/options"),Z="".concat("https://prod` …
@@ -51,9 +50,10 @@ Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distin
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `r.hasLoaded&&!t?Promise.resolve(r.notifications):(r.isLoading=!0,c(),d=n.Z.get("".concat("https://production.getmarks.app/api/v1","/notification/all"),{headers:{Authorization:"Bear` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `urn;let s=e===c.SYSTEM?"dark"===l:e===c.DARK;try{var r,o;let t=await n.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{...C.settings,theme:e,darkM` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:null,l=n(e),i=n("".concat("https://production.getmarks.app/api/v4","/auth/discourse/sso"));if(!l||!i||l.origin!==i.or` …
-- `_next/static/chunks/6999-a4f98227f1455193.js` … `(0,i.useEffect)(()=>{(async function(){if(p&&y)try{var e,t;let l=await n.Z.get("".concat("https://production.getmarks.app/api/v4","/courses/").concat(p,"/details"),{headers:{Author` …
-- `_next/static/chunks/6999-a4f98227f1455193.js` … `)(w,E,{type:"spring",stiffness:600,damping:40});try{var e;let t=await n.Z.post("".concat("https://production.getmarks.app/api/v4","/courses/").concat(p,"/pledge?platform=web"),{},{` …
 - `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `return r}});var n=a(87066);let r=async e=>{let{token:t}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/landing"),{headers:{Authorization:"Bearer ".c` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `er ".concat(t)}})},o=async e=>{let{token:t,subjectId:a}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/analysis"),{headers:{Au` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t)}})},s=async e=>{let{token:t,subjectId:a,chapterId:r}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r),{h` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `oken:t,subjectId:a,chapterId:r,topicId:o,category:s=""}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
 
 ## API paths by prefix
 
@@ -486,7 +486,7 @@ Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distin
 | ? | `https://production.getmarks.app/api/v4/leaderboard/achievements` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
 | ? | `https://production.getmarks.app/api/v4/leaderboard/ranking` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
 | ? | `https://production.getmarks.app/api/v4/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
-| ? | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection/legacy-checkout-a2ce6eadfb512c16.js` |
+| ? | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
 | ? | `https://production.getmarks.app/api/v4/marks-selected/dashboard` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
 | ? | `https://production.getmarks.app/api/v4/marks-selected/exam/` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
 | ? | `https://production.getmarks.app/api/v4/my-exams` | `_next/static/chunks/pages/exam-information-be3655b48586334c.js` |
@@ -578,7 +578,7 @@ Chunks: 102 queued, 102 downloaded · 58 distinct API path strings · 231 distin
 | GET | `https://production.getmarks.app/api/v4/drill/chapters` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
 | GET | `https://production.getmarks.app/api/v4/drill/chapters/` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
 | GET | `https://production.getmarks.app/api/v4/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
-| GET | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection/legacy-checkout-a2ce6eadfb512c16.js` |
+| GET | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
 | GET | `https://production.getmarks.app/api/v4/marks-selected/dashboard` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
 | GET | `https://production.getmarks.app/api/v4/marks-selected/exam/` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
 | GET | `https://production.getmarks.app/api/v4/my-exams/preview` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
