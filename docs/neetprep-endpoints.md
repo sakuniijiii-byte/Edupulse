@@ -104,3 +104,11 @@ network that can reach neetprep.com — useful because some sandboxes block the 
 - `essential.neetprep.com` returning HTTP 500 may be geo/IP-based; inconclusive.
 - Hostnames from `chakravartyharish/NEETCLAUDE` (api/staging/grafana/…) are
   almost certainly synthetic and were not corroborated — do not rely on them.
+
+## 8. Target Batch follow-up
+
+Probed separately — see **`docs/neetprep-target-batch.md`**. Highlights: product
+`/newui/product/5931` (Vital) and `/8405-…` (Ascend) map 1:1 to GraphQL
+`course(id:"Q291cnNlOjU5MzE=")` / `"Q291cnNlOjg0MDU="`; pricing, offers,
+subjects, topic counts and test lists are all readable anonymously via GET.
+Ascend returns `public: false` despite a live product page.

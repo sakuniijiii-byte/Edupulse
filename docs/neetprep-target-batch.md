@@ -1,0 +1,80 @@
+# NEETprep Target Batch — endpoint probe
+
+**Date probed:** 2026-12-31 · **Method:** live unauthenticated GET probes
+(page-fetch tool; sandbox direct egress to neetprep.com is blocked) + the public
+FlutterFlow app's query shapes. Read-only — no login, no enrolment, no question
+bodies fetched. See `docs/neetprep-endpoints.md` for the general API surface.
+
+## TL;DR
+
+- The URL product ID **is** the GraphQL course ID: `/newui/product/5931` ↔ `Course:5931`.
+- IDs must be Relay global IDs (`base64("Course:5931")` = `Q291cnNlOjU5MzE=`).
+  A raw `"5931"` is base64-decoded into garbage and fails Postgres int parsing —
+  the error message leaks, same class as `question(id:)` from the earlier probe.
+- **Anonymous GET access is deep:** name, fees, discount %, all offers, subjects,
+  topic counts, test lists, and question-set structure all return without any
+  Authorization header.
+
+## Products found
+
+| | Target Batch Vital (5931) | Target Batch Ascend (8405) |
+|---|---|---|
+| URL | `/newui/product/5931` | `/newui/product/8405-target-batch-ascend-in-cbt-mode-neet27` |
+| Global ID | `Q291cnNlOjU5MzE=` (`Course:5931`) | `Q291cnNlOjg0MDU=` (`Course:8405`) |
+| Eligibility (page) | Class XII – XII Passout | Class XII Passout |
+| Enrolled / rating (page) | 3,309 · 4.9 (1,621) | 25,580 · 4.8 (2,430) |
+| Base price | ₹5,998 → **₹2,700** (54% off, incl. GST) | ₹5,998 → **₹2,700** (54% off, incl. GST) |
+| `public` / `bestSeller` | `true` / `false` | **`false`** / `true` ⚠️ |
+| `expiryAt` | Tue May 04 2027 18:30 UTC | Sun May 09 2027 18:30 UTC |
+| Tests | e.g. “NEET Level Test – 08-Jun”, “STOP & CHECK #1/2” (page) | 30 tests total (GraphQL `tests{total}`) |
+
+⚠️ Ascend has `public: false` in GraphQL yet its product page serves fine and is
+linked from the homepage — `public` apparently isn't visibility in the catalogue
+(maybe direct-link/app-listing gating).
+
+### Offers (GraphQL `allOffers`, anonymous)
+
+| Course | Offer (global ID) | Fee → discounted | % off |
+|---|---|---|---|
+| 5931 | TARGET BATCH LEAP (`CourseOffer:14606408`) | ₹14,998 → ₹6,498 | 56 |
+| 5931 | Target Batch + PYQs Book (`CourseOffer:22903797`) | ₹5,999 → ₹4,200 | 29 |
+| 8405 | TARGET BATCH LEAP (`CourseOffer:14711052`) | ₹14,998 → ₹7,498 | 50 |
+| 8405 | Ascend Target Batch + Ascend Classroom Test Series (`CourseOffer:14743232`) | ₹24,999 → ₹12,499 | 50 |
+
+All offers share `expiryAt` 2027-05-04 18:30 UTC; `durationInDays` is null.
+Page note: “Custom course offers are available when you log in” — logged-in
+pricing may differ from the anonymous defaults above.
+
+## Structure (course 5931, anonymous)
+
+Subjects (global IDs): `Subject:4980` Zoology · `4981` Physics · `4982` Chemistry ·
+`4983` Botany. Topic totals: Zoology 15, Physics 29, Chemistry 24, Botany 17 (85).
+
+Tests are full-length: `Test:5376961` “NEET Level Test – 08-Jun (Only ONLINE)”,
+180 Q / 180 min, `free: false`.
+
+Question sets are `Test` nodes too: Zoology → Biomolecules →
+`Test:1155398` “Recommended MCQs – 230 Questions”. So the QB is modelled as
+subject → topic → questionSets (tests). Actual question bodies were **not**
+fetched in this probe.
+
+## Working probe snippets (all GET, no auth)
+
+```
+https://www.neetprep.com/graphql?query={course(id:"Q291cnNlOjU5MzE="){id name fee discountedFee discountPercentage public bestSeller expiryAt}}
+https://www.neetprep.com/graphql?query={course(id:"Q291cnNlOjU5MzE="){allOffers(first:3){edges{node{id title fee discountedFee discountPercentage expiryAt}}}}}
+https://www.neetprep.com/graphql?query={course(id:"Q291cnNlOjU5MzE="){subjects{edges{node{id name topics{total}}}}}}
+https://www.neetprep.com/graphql?query={course(id:"Q291cnNlOjU5MzE="){tests(first:2){edges{node{id name numQuestions durationInMin free}}}}}
+```
+
+Field names (`fee`, `allOffers`, addons/complimentaryAddons, `neet25Offers`…)
+come from the app's `GetCourseDetail` query; the minimal set above is verified
+live. Swap `Q291cnNlOjU5MzE=` → `Q291cnNlOjg0MDU=` for Ascend.
+
+## Not probed
+
+- Purchase/enrol flow (needs OTP login; payment via known
+  `POST /api/v1/generate_txn_token` + `/reflex_payment_response.json`).
+- Whether individual question text/answers are readable anonymously inside a
+  question set (structure is; bodies intentionally not pulled).
+- Bare `/newui/product/8405` (only the slug form was probed).

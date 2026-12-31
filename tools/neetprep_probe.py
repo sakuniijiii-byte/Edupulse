@@ -29,6 +29,14 @@ GET_PROBES = [
     ("payment callback",    f"{BASE}/reflex_payment_response.json"),
     ("mib courses.json",    "https://mib.neetprep.com/files/courses.json"),
     ("essential root",      "https://essential.neetprep.com/"),
+    # Target Batch (see docs/neetprep-target-batch.md)
+    ("product 5931 Vital",  f"{BASE}/newui/product/5931"),
+    ("product 8405 Ascend", f"{BASE}/newui/product/8405-target-batch-ascend-in-cbt-mode-neet27"),
+    ("tb5931 course+price", f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7Bid%20name%20fee%20discountedFee%20discountPercentage%20public%20expiryAt%7D%7D"),
+    ("tb8405 course+price", f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjg0MDU%3D%22)%7Bid%20name%20fee%20discountedFee%20discountPercentage%20public%20expiryAt%7D%7D"),
+    ("tb5931 offers",       f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7BallOffers(first%3A3)%7Bedges%7Bnode%7Bid%20title%20fee%20discountedFee%20discountPercentage%7D%7D%7D%7D%7D"),
+    ("tb5931 subjects",     f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7Bsubjects%7Bedges%7Bnode%7Bid%20name%20topics%7Btotal%7D%7D%7D%7D%7D%7D"),
+    ("tb5931 tests",        f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7Btests(first%3A2)%7Bedges%7Bnode%7Bid%20name%20numQuestions%20durationInMin%20free%7D%7D%7D%7D%7D"),
 ]
 
 POST_PROBES = [
