@@ -7115,7 +7115,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
 function normalizeQuestions(raw, subj, chapterName) {
   const before = EP_BANK_ISSUES.length;
   const out = raw.map((q, i) => normalizeQuestion(q, i, chapterName, subj)).filter(Boolean);
-  const seen = new Set(); out.forEach(q => { if (seen.has(q.qKey)) q.qKey += '~' + seen.size; seen.add(q.qKey); });
+  const seen = new Set(); out.forEach(q => { if (seen.has(q.qKey) && !/^neetprep-q\d+$/.test(q.qKey)) q.qKey += '~' + seen.size; seen.add(q.qKey); }); // neetprep-q<id> keys are global question identities: never rename, so attempts sync across banks
   const bad = EP_BANK_ISSUES.length - before;
   if (bad) { console.warn('[EduPulse] Skipped invalid questions:\n' + EP_BANK_ISSUES.slice(before).join('\n')); try { showToast(`${bad} question(s) in ${chapterName} skipped: invalid format (see console)`, 'warning'); } catch (e) {} }
   return out;
@@ -23738,7 +23738,7 @@ function normalizeQuestion(q, i, chapterName, subj) {
 function normalizeQuestions(raw, subj, chapterName) {
   const before = EP_BANK_ISSUES.length;
   const out = raw.map((q, i) => normalizeQuestion(q, i, chapterName, subj)).filter(Boolean);
-  const seen = new Set(); out.forEach(q => { if (seen.has(q.qKey)) q.qKey += '~' + seen.size; seen.add(q.qKey); });
+  const seen = new Set(); out.forEach(q => { if (seen.has(q.qKey) && !/^neetprep-q\d+$/.test(q.qKey)) q.qKey += '~' + seen.size; seen.add(q.qKey); }); // neetprep-q<id> keys are global question identities: never rename, so attempts sync across banks
   const bad = EP_BANK_ISSUES.length - before;
   if (bad) { console.warn('[EduPulse] Skipped invalid questions:\n' + EP_BANK_ISSUES.slice(before).join('\n')); try { showToast(`${bad} question(s) in ${chapterName} skipped: invalid format (see console)`, 'warning'); } catch (e) {} }
   return out;
