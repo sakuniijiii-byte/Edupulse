@@ -1,4 +1,4 @@
-# MARKS public-page banks — 2026-12-31T16:08:19.921Z
+# MARKS public-page banks — 2026-12-31T16:13:03.460Z
 
 - source records: 7032 · chapters written: 103 · questions written: 7027 (cap 8000, min 5/chapter) · pruned stale banks: 0
 
