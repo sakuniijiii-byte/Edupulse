@@ -190,6 +190,14 @@ Series (Hindi) (₹5,085), Achiever Offline Test Series (₹9,010),
 Achiever Online Test Series (₹6,120), Achiever Self-Study PRO
 (Offline) (₹14,160), Achiever Self-Study PRO (Online) (₹10,160).
 
+The Achiever Online Test Series detail page
+(`/neet/achiever-online-test-series-for-droppers`, "NEET Achiever
+Online Test Series: Target 2027", Class 12 Plus, tests from
+27 Dec 2026) offers upgrade tiers on the same 20 online tests:
+Base ₹6,120; Plus ₹9,775 (+ recorded full-syllabus lectures,
+one-shot revision videos); Pro ₹10,160 (+ study modules delivered
+at home — same price/offering as Achiever Self-Study PRO Online).
+
 ## Other allen.in endpoints probed
 
 Confirmed:
