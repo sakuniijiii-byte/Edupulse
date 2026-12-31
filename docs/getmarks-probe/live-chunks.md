@@ -1,8 +1,8 @@
-# getmarks live chunk recon — 2026-12-31T14:21:16.082Z
+# getmarks live chunk recon — 2026-12-31T14:23:04.486Z
 
 Base `https://web.getmarks.app` · buildId `DgSioHixVf-Z89RfPE73K` · 78 chunk entries from _buildManifest.js
 
-Chunks: 105 queued, 27 downloaded · 103 distinct path strings · 43 call sites
+Chunks: 102 queued, 102 downloaded · 0 distinct API path strings · 231 distinct call sites
 
 ## Entry pages
 
@@ -15,9 +15,12 @@ Chunks: 105 queued, 27 downloaded · 103 distinct path strings · 43 call sites
 
 | host | found in |
 |---|---|
-| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/3758-38cf8a6da5ae4ebb.js`, `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
-| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| `https://production.getmarks.app` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js`, `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/7455-75c07ea2d9f05e63.js`, `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| `https://cdn-assets.getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js`, `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js`, `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js`, `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
 | `https://getmarks.app` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| `https://cdn-question-pool.getmarks.app` | `_next/static/chunks/pages/park-4ae27aaf1685f7ac.js` |
+| `https://prod-tracker-api.getmarks.app` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
+| `https://tracker.getmarks.app` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
 
 ### Host context (90 chars each side)
 
@@ -38,427 +41,450 @@ Chunks: 105 queued, 27 downloaded · 103 distinct path strings · 43 call sites
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `witter:creator",content:"@getmarks_app"}),(0,n.jsx)("meta",{name:"twitter:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `eta",{property:"og:type",content:"Article"}),(0,n.jsx)("meta",{property:"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.a` …
 - `_next/static/chunks/pages/_app-3360116ba205f2b7.js` … `"og:url",content:"https://getmarks.app/"}),(0,n.jsx)("meta",{property:"og:image",content:"https://getmarks.app/wp-content/uploads/2022/01/social-preview.png"}),(0,n.jsx)("meta",{pr` …
+- `_next/static/chunks/7455-75c07ea2d9f05e63.js` … `v9)(e=>e.user);return(0,s.useEffect)(()=>{!g&&(null==v?void 0:v._id)&&o.Z.post("".concat("https://production.getmarks.app/api/v4","/daily-dose/challenge/").concat(v._id,"/video-see` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `return r}});var n=a(87066);let r=async e=>{let{token:t}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/landing"),{headers:{Authorization:"Bearer ".c` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `er ".concat(t)}})},o=async e=>{let{token:t,subjectId:a}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/analysis"),{headers:{Au` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t)}})},s=async e=>{let{token:t,subjectId:a,chapterId:r}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r),{h` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `oken:t,subjectId:a,chapterId:r,topicId:o,category:s=""}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `let{token:t,subjectId:a,chapterId:r,topicId:o,cardId:s}=e;return await n.Z.get("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t,subjectId:a,chapterId:r,topicId:o,cardId:s,params:c}=e;return await n.Z.post("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
+- `_next/static/chunks/2625-2f03ff061ab0a6d5.js` … `t,subjectId:a,chapterId:r,topicId:o,cardId:s,status:c}=e;return await n.Z.post("".concat("https://production.getmarks.app/api/v2","/fc/subject/").concat(a,"/chapter/").concat(r,"/t` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `)))return;let e=F===m.C6.DARK?m.C6.LIGHT:m.C6.DARK;if(_){let t=await a.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{..._.settings,theme:e,darkM` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `t=Array(e),l=0;l<e;l++)t[l]=arguments[l];return t.filter(Boolean).join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmar` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `.join(" ")},M="".concat("https://production.getmarks.app/api/v4","/user/me"),H="".concat("https://production.getmarks.app/api/v4","/user/profile/options"),Z="".concat("https://prod` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `="".concat("https://production.getmarks.app/api/v4","/user/profile/options"),Z="".concat("https://production.getmarks.app/api/v1","/classes"),N="".concat("https://production.getmar` …
 - `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `e/options"),Z="".concat("https://production.getmarks.app/api/v1","/classes"),N="".concat("https://production.getmarks.app/api/v1","/content/examCategory"),V="edit-profile",E=functi` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `nc(t,n)=>{let i={...w,[t]:n};if(y(i),x)try{var s,r;k(!0);let t=await a.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{...null==l?void 0:l.setting` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `r.hasLoaded&&!t?Promise.resolve(r.notifications):(r.isLoading=!0,c(),d=n.Z.get("".concat("https://production.getmarks.app/api/v1","/notification/all"),{headers:{Authorization:"Bear` …
-- `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` … `urn;let s=e===c.SYSTEM?"dark"===l:e===c.DARK;try{var r,o;let t=await n.Z.patch("".concat("https://production.getmarks.app/api/v4","/user/me"),{settings:{...C.settings,theme:e,darkM` …
 
-## Versioned / resource paths by prefix
+## API paths by prefix
 
-### `/allQsBank`
+## App route / resource strings (not API)
 
 - `/allQsBank`
-
-### `/allQsBank/exam`
-
-- `/allQsBank/exam`
-
-### `/assignments/student/instructions`
-
+- `/allQsBank/exam/`
+- `/assignment`
+- `/assignment/student/`
+- `/assignment/student/dashboard?type=`
+- `/assignment/student/id/`
+- `/assignment/subjects`
+- `/assignment/teacher/dashboard?type=`
+- `/assignments/student/`
 - `/assignments/student/instructions`
-
-### `/assignments/student/view`
-
 - `/assignments/student/view`
-
-### `/assignments/teacher/create`
-
+- `/assignments/teacher/`
 - `/assignments/teacher/create`
-
-### `/assignments/teacher/instructions`
-
 - `/assignments/teacher/instructions`
-
-### `/assignments/teacher/view`
-
 - `/assignments/teacher/view`
-
-### `/cpyqb`
-
+- `/auth/discourse/sso`
+- `/auth/google`
+- `/auth/send-otp`
+- `/auth/verify-otp`
+- `/classes`
+- `/community-solutions/user`
+- `/community-solutions/user/draft`
+- `/community-solutions/user?from=profile`
+- `/content/examCategory`
+- `/content/metadata`
 - `/cpyqb`
-
-### `/cpyqb/bucket`
-
+- `/cpyqb/`
 - `/cpyqb/bucket`
-
-### `/cpyqb/chapter`
-
+- `/cpyqb/bucket/`
 - `/cpyqb/chapter`
-
-### `/cpyqb/exam`
-
-- `/cpyqb/exam`
-
-### `/cpyqb/subject`
-
-- `/cpyqb/subject`
-
-### `/cpyqbV3`
-
+- `/cpyqb/chapter-wise`
+- `/cpyqb/chapter/`
+- `/cpyqb/exam/`
+- `/cpyqb/subject/`
 - `/cpyqbV3`
-
-### `/cpyqbV3/exam`
-
-- `/cpyqbV3/exam`
-
-### `/custom-tests`
-
+- `/cpyqbV3/exam/`
+- `/custom-test/chapters?listItemId=`
+- `/custom-test/exams`
+- `/custom-test/students`
+- `/custom-test/tests`
+- `/custom-test/tests/`
 - `/custom-tests`
-
-### `/custom-tests/generate`
-
+- `/custom-tests/`
 - `/custom-tests/generate`
-
-### `/custom-tests/selectedTest`
-
-- `/custom-tests/selectedTest`
-
-### `/dashboard/items`
-
+- `/custom-tests/selectedTest/`
 - `/dashboard/items`
-
-### `/dashboard/league-leaderboard`
-
 - `/dashboard/league-leaderboard`
-
-### `/dashboard/platform`
-
-- `/dashboard/platform`
-
-### `/dashboard/points`
-
+- `/dashboard/platform/`
 - `/dashboard/points`
-
-### `/dpp-neet`
-
+- `/dashboard/settings`
 - `/dpp-neet`
-
-### `/marks-selected`
-
+- `/dpp-neet/`
+- `/dpp/`
+- `/dpp/assignment/`
+- `/dpp/landing/web?platform=web`
+- `/dpp/quiz/`
+- `/dpp/subjects/`
+- `/icons/custom-test-create.svg`
+- `/icons/no-notification.svg`
 - `/marks-selected`
-
-### `/marks-selected/dashboard`
-
+- `/marks-selected/`
 - `/marks-selected/dashboard`
-
-### `/marks-selected/exam`
-
-- `/marks-selected/exam`
-
-### `/marks-selected/exams`
-
+- `/marks-selected/exam/`
 - `/marks-selected/exams`
-
-### `/medical-pyq`
-
+- `/marks-selected/exams/`
 - `/medical-pyq`
-
-### `/ncertQsBank`
-
+- `/medical-pyq/`
 - `/ncertQsBank`
-
-### `/ncertQsBank/bookmark`
-
-- `/ncertQsBank/bookmark`
-
-### `/ncertQsBankV3`
-
+- `/ncertQsBank/`
+- `/ncertQsBank/bookmark/`
 - `/ncertQsBankV3`
-
-### `/ncertQsBankV3/question`
-
-- `/ncertQsBankV3/question`
-
-### `/neet-bookBundle`
-
+- `/ncertQsBankV3/`
+- `/ncertQsBankV3/question/`
 - `/neet-bookBundle`
-
-### `/neet/analysis`
-
-- `/neet/analysis`
-
-### `/neet/count`
-
+- `/neet-bookBundle/`
+- `/neet/analysis/`
+- `/neet/books`
 - `/neet/count`
-
-### `/neet/dashboard?platform=web`
-
 - `/neet/dashboard?platform=web`
-
-### `/neet/ncert/subject`
-
-- `/neet/ncert/subject`
-
-### `/neet/progress/ncertBasedQs`
-
+- `/neet/ncert/subject/`
 - `/neet/progress/ncertBasedQs`
-
-### `/neet/subject`
-
-- `/neet/subject`
-
-### `/neet/subjects?module=levelTwoQs`
-
+- `/neet/revision/intro-seen`
+- `/neet/subject/`
+- `/neet/subject/68942eace8ab0dbd011ac238/quick-revision?platform=web`
+- `/neet/subjects`
 - `/neet/subjects?module=levelTwoQs`
-
-### `/neet/subjects?module=ncertBasedQs`
-
 - `/neet/subjects?module=ncertBasedQs`
-
-### `/notebooks`
-
+- `/notebook`
+- `/notebook/`
+- `/notebook/landing?platform=web`
 - `/notebooks`
-
-### `/notebooks/my-notes`
-
 - `/notebooks/my-notes`
-
-### `/notebooks/mynotebooks`
-
 - `/notebooks/mynotebooks`
-
-### `/notebooks/smart-notebooks`
-
+- `/notebooks/mynotebooks/`
 - `/notebooks/smart-notebooks`
-
-### `/pyq-marked-ncert`
-
+- `/notification/all`
+- `/notification/remove`
+- `/notifications`
 - `/pyq-marked-ncert`
-
-### `/targets`
-
+- `/pyq-marked-ncert/`
+- `/pyq-mock`
+- `/revision/ncert/`
 - `/targets`
-
-### `/targets/heatmap?month=`
-
 - `/targets/heatmap?month=`
-
-### `/targets/history?range=`
-
 - `/targets/history?range=`
-
-### `/targets/overview`
-
 - `/targets/overview`
-
-### `/video-solutions`
-
+- `/tbs/dashboard/details`
+- `/tbs/dashboard/last-seen-books`
+- `/user/examCategory`
+- `/user/me`
+- `/user/profile/options`
+- `/user/purchases`
 - `/video-solutions`
-
-### `dashboard-container`
-
+- `/video-solutions/`
+- `Montjoie-en-Couserans`
+- `align-content`
+- `api/v4/neet/ncert/subject/`
+- `content-length`
+- `content-type`
+- `custom-tests_active__ghjj2`
+- `custom-tests_cardSubTitle__OR_St`
+- `custom-tests_cardTitle__n6p0M`
+- `custom-tests_ctExamQuesAndTimings__voWxQ`
+- `custom-tests_ctExamSubjects__TCMFu`
+- `custom-tests_customTests__Q0JgY`
+- `custom-tests_restrictedModeList__CKIEp`
+- `custom-tests_restricted__SeuH0`
+- `custom-tests_subtitle__6_gKW`
+- `custom-tests_title__YoYUw`
 - `dashboard-container`
-
-### `dashboard-container-header`
-
 - `dashboard-container-header`
-
-### `marks-selected`
-
+- `data-notebook-menu`
+- `data-tooltip-content`
+- `first-contentful-paint`
+- `largest-contentful-paint`
+- `main-content`
 - `marks-selected`
-
-### `neet-assignments`
-
+- `max-content`
 - `neet-assignments`
-
-### `neet-daily-dose-module`
-
 - `neet-daily-dose-module`
-
-### `neet-dpps`
-
 - `neet-dpps`
-
-### `neet-dpps-banner`
-
 - `neet-dpps-banner`
-
-### `neet-formula-cards`
-
 - `neet-formula-cards`
-
-### `neet-level-two-banner`
-
 - `neet-level-two-banner`
-
-### `neet-level-two-qs`
-
 - `neet-level-two-qs`
-
-### `neet-marks-assignments`
-
 - `neet-marks-assignments`
-
-### `neet-marks-selected`
-
 - `neet-marks-selected`
-
-### `neet-ncert-banner`
-
 - `neet-ncert-banner`
-
-### `neet-ncert-qs-bank`
-
 - `neet-ncert-qs-bank`
-
-### `neet-practice-pyqs`
-
 - `neet-practice-pyqs`
-
-### `neet-pyq-bank`
-
 - `neet-pyq-bank`
-
-### `neet-pyq-ncert-grid`
-
 - `neet-pyq-ncert-grid`
-
-### `neet-pyqs-grid`
-
 - `neet-pyqs-grid`
-
-### `neet-qb-grid`
-
 - `neet-qb-grid`
-
-### `neet-question-poll`
-
 - `neet-question-poll`
-
-### `neet-quick-concepts`
-
 - `neet-quick-concepts`
-
-### `neet-quick-revision`
-
 - `neet-quick-revision`
-
-### `neet-quick-revision-banner`
-
 - `neet-quick-revision-banner`
-
-### `neet-revision-flash-cards`
-
 - `neet-revision-flash-cards`
-
-### `static/chunks/pages/assignments`
-
+- `proxy-authorization`
+- `react-tooltip-content-wrapper`
 - `static/chunks/pages/assignments/student/instructions-1995a423583b258f.js`
 - `static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js`
 - `static/chunks/pages/assignments/teacher/create-78139bb610d57970.js`
 - `static/chunks/pages/assignments/teacher/instructions-2bb0b20a3993dfae.js`
 - `static/chunks/pages/assignments/teacher/view-e69e9faa78b96413.js`
-
-### `static/chunks/pages/cpyqbV3-d9f8cb2ea7a0e164.js`
-
+- `static/chunks/pages/community-solutions/user-e5151512aa991d38.js`
+- `static/chunks/pages/community-solutions/user/draft-1a99004cec424217.js`
 - `static/chunks/pages/cpyqbV3-d9f8cb2ea7a0e164.js`
-
-### `static/chunks/pages/custom-tests`
-
-- `static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js`
-
-### `static/chunks/pages/custom-tests-a6c05f162a5f8348.js`
-
 - `static/chunks/pages/custom-tests-a6c05f162a5f8348.js`
-
-### `static/chunks/pages/dpp-41c74654349e3841.js`
-
+- `static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js`
 - `static/chunks/pages/dpp-41c74654349e3841.js`
-
-### `static/chunks/pages/dpp-neet-36d011acef46a359.js`
-
 - `static/chunks/pages/dpp-neet-36d011acef46a359.js`
-
-### `static/chunks/pages/marks-selected`
-
-- `static/chunks/pages/marks-selected/exams-27680583a275956f.js`
-
-### `static/chunks/pages/marks-selected-6fc68242971ce78a.js`
-
 - `static/chunks/pages/marks-selected-6fc68242971ce78a.js`
-
-### `static/chunks/pages/ncertQsBank-cd5f7772ed2a4bd5.js`
-
+- `static/chunks/pages/marks-selected/exams-27680583a275956f.js`
 - `static/chunks/pages/ncertQsBank-cd5f7772ed2a4bd5.js`
-
-### `static/chunks/pages/ncertQsBankV3-789c49f909984d69.js`
-
 - `static/chunks/pages/ncertQsBankV3-789c49f909984d69.js`
-
-### `static/chunks/pages/neet-bookBundle-8cb08aafeaeb361b.js`
-
 - `static/chunks/pages/neet-bookBundle-8cb08aafeaeb361b.js`
-
-### `static/chunks/pages/notebooks`
-
+- `static/chunks/pages/notebooks-6b03e1b03d175697.js`
 - `static/chunks/pages/notebooks/my-notes-05c9be33ad153028.js`
 - `static/chunks/pages/notebooks/mynotebooks-21e50c0e02750bd7.js`
 - `static/chunks/pages/notebooks/smart-notebooks-0e7121b43fbdce35.js`
-
-### `static/chunks/pages/notebooks-6b03e1b03d175697.js`
-
-- `static/chunks/pages/notebooks-6b03e1b03d175697.js`
-
-### `static/chunks/pages/pyq-marked-ncert-280f13f50ef83874.js`
-
+- `static/chunks/pages/notifications-e9e85f1c9e624a52.js`
 - `static/chunks/pages/pyq-marked-ncert-280f13f50ef83874.js`
-
-### `static/chunks/pages/video-solutions-fb3547ff2bdc0841.js`
-
 - `static/chunks/pages/video-solutions-fb3547ff2bdc0841.js`
-
-### `top-dashboard-header`
-
 - `top-dashboard-header`
+- `user-agent`
+- `user-blocked`
+- `user-pic`
+- `video-solutions_examIcon__1dCrp`
+- `video-solutions_lockIcon__w2pql`
+- `video-solutions_subIcon__esudX`
+- `video-solutions_videoIcon___5SL5`
 
-## Call sites (method + path)
+## Call sites (method + full URL)
 
-| method | path | chunk |
+| method | url | chunk |
 |---|---|---|
-| GET | `sso` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
-| GET | `sig` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
-| GET | `redirect_to` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
-| GET | `sig` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
+| ? | `https://production.getmarks.app/api/v1/auth/google` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
+| ? | `https://production.getmarks.app/api/v1/classes` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| ? | `https://production.getmarks.app/api/v1/content/examCategory` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| ? | `https://production.getmarks.app/api/v1/cpyqb/chapter-wise` | `_next/static/chunks/pages/cpyqbV3-d9f8cb2ea7a0e164.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/chapters?listItemId=` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/exams` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/students` | `_next/static/chunks/pages/custom-tests-a6c05f162a5f8348.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| ? | `https://production.getmarks.app/api/v1/custom-test/tests/` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| ? | `https://production.getmarks.app/api/v1/dashboard/items` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v1/notification/all` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| ? | `https://production.getmarks.app/api/v1/notification/remove` | `_next/static/chunks/pages/notifications-e9e85f1c9e624a52.js` |
+| ? | `https://production.getmarks.app/api/v1/tbs/dashboard/details` | `_next/static/chunks/pages/textbook-a815fd934e06c72b.js` |
+| ? | `https://production.getmarks.app/api/v1/tbs/dashboard/last-seen-books` | `_next/static/chunks/pages/textbook-a815fd934e06c72b.js` |
+| ? | `https://production.getmarks.app/api/v1/tq/batch` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
+| ? | `https://production.getmarks.app/api/v1/tq/batch/` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
+| ? | `https://production.getmarks.app/api/v1/user/examCategory` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v1/user/me` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| ? | `https://production.getmarks.app/api/v1/user/purchases` | `_next/static/chunks/pages/profile/purchases-65ddf948caa58037.js` |
+| ? | `https://production.getmarks.app/api/v1/version/update?currentVersion=` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification-d924f2301f163a30.js` |
+| ? | `https://production.getmarks.app/api/v2/auth/verify-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
+| ? | `https://production.getmarks.app/api/v2/fc/landing` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| ? | `https://production.getmarks.app/api/v2/fc/subject/` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| ? | `https://production.getmarks.app/api/v2/questions/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v2/user/me` | `_next/static/chunks/pages/login/finish-fe37dfc790bad30b.js` |
+| ? | `https://production.getmarks.app/api/v2/vs/question/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v3/cs/question/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v3/dashboard/platform/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v3/dpp/assignment/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| ? | `https://production.getmarks.app/api/v3/dpp/landing/web?platform=web` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| ? | `https://production.getmarks.app/api/v3/dpp/quiz/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| ? | `https://production.getmarks.app/api/v3/dpp/subjects/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| ? | `https://production.getmarks.app/api/v3/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v3/pyq-mock` | `_next/static/chunks/pages/pyq-mt-9783aa33574ba2a5.js` |
+| ? | `https://production.getmarks.app/api/v3/question-poll/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v3/tests/platform/web` | `_next/static/chunks/pages/tests-fc28c34a4ace6e4e.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment` | `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment/student/` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment/student/dashboard?type=` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment/student/id/` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment/subjects` | `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| ? | `https://production.getmarks.app/api/v4/assignment/teacher/dashboard?type=` | `_next/static/chunks/pages/assignments/teacher/view-e69e9faa78b96413.js` |
+| ? | `https://production.getmarks.app/api/v4/auth/discourse/sso` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| ? | `https://production.getmarks.app/api/v4/bpyqb/board-wise` | `_next/static/chunks/pages/board-pyq/exams-f29dd1f7ced8eb99.js` |
+| ? | `https://production.getmarks.app/api/v4/content/metadata` | `_next/static/chunks/pages/login/profile-d6898758298af408.js` |
+| ? | `https://production.getmarks.app/api/v4/courses` | `_next/static/chunks/pages/courses-6583c2a9b10bc5a0.js` |
+| ? | `https://production.getmarks.app/api/v4/courses/` | `_next/static/chunks/6999-a4f98227f1455193.js` |
+| ? | `https://production.getmarks.app/api/v4/cpyqb/exam/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/daily-dose/challenge/` | `_next/static/chunks/7455-75c07ea2d9f05e63.js` |
+| ? | `https://production.getmarks.app/api/v4/dashboard/league-leaderboard` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/dashboard/points` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/dashboard/settings` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/dpp/assignment/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| ? | `https://production.getmarks.app/api/v4/dpp/quiz/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| ? | `https://production.getmarks.app/api/v4/dpp/subjects/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| ? | `https://production.getmarks.app/api/v4/drill/chapters` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| ? | `https://production.getmarks.app/api/v4/drill/chapters/` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| ? | `https://production.getmarks.app/api/v4/drill/events` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| ? | `https://production.getmarks.app/api/v4/html-banners/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v4/leaderboard/achievements` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/leaderboard/ranking` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/marks-selected/dashboard` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
+| ? | `https://production.getmarks.app/api/v4/marks-selected/exam/` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
+| ? | `https://production.getmarks.app/api/v4/my-exams` | `_next/static/chunks/pages/exam-information-be3655b48586334c.js` |
+| ? | `https://production.getmarks.app/api/v4/my-exams/preview` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/books` | `_next/static/chunks/pages/neet-bookBundle-8cb08aafeaeb361b.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/count` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/dashboard?platform=web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/revision/intro-seen` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/subject/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/subject/68942eace8ab0dbd011ac238/quick-revision?platform=web` | `_next/static/chunks/pages/quick-revision-a85dc76f89f28e4f.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/subjects` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/neet/subjects?module=ncertBasedQs` | `_next/static/chunks/pages/ncertQsBank-cd5f7772ed2a4bd5.js` |
+| ? | `https://production.getmarks.app/api/v4/notebook` | `_next/static/chunks/pages/notebooks/mynotebooks-21e50c0e02750bd7.js` |
+| ? | `https://production.getmarks.app/api/v4/notebook/` | `_next/static/chunks/pages/notebooks/mynotebooks-21e50c0e02750bd7.js` |
+| ? | `https://production.getmarks.app/api/v4/notebook/landing?platform=web` | `_next/static/chunks/pages/notebooks-6b03e1b03d175697.js` |
+| ? | `https://production.getmarks.app/api/v4/payment/checkout/order` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/payment/checkout/order/status/mark?orderId=` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/payment/checkout/order/status?orderId=` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/payment/checkout/prefetch?` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| ? | `https://production.getmarks.app/api/v4/questions/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/referrals/` | `_next/static/chunks/pages/login/profile-d6898758298af408.js` |
+| ? | `https://production.getmarks.app/api/v4/survey` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/survey/` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| ? | `https://production.getmarks.app/api/v4/targets` | `_next/static/chunks/1009-3a7ef094a12024ee.js` |
+| ? | `https://production.getmarks.app/api/v4/targets/heatmap?month=` | `_next/static/chunks/1009-3a7ef094a12024ee.js` |
+| ? | `https://production.getmarks.app/api/v4/targets/history?range=` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| ? | `https://production.getmarks.app/api/v4/targets/overview` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| ? | `https://production.getmarks.app/api/v4/user/me` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| ? | `https://production.getmarks.app/api/v4/user/profile/options` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
 | DELETE | `b` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
-| GET | `c` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
-| GET | `a` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
-| GET | `content-type` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
+| DELETE | `https://production.getmarks.app/api/v1/notification/remove` | `_next/static/chunks/pages/notifications-e9e85f1c9e624a52.js` |
+| DELETE | `token` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `--smooth-corners` | `_next/static/chunks/2194-1268781bf3188e5a.js` |
+| GET | `Authorization` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
 | GET | `X-Request-URL` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
-| PUT | `/` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| PUT | `/` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| PUT | `/` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-nextjs-rewrite` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-nextjs-matched-path` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-matched-path` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-nextjs-redirect` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-middleware-cache` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `x-middleware-skip` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `[]` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
 | GET | `[...]` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
 | GET | `[[...]]` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
-| GET | `mp_optout` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| GET | `token` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| DELETE | `token` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| GET | `Authorization` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| GET | `content-type` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
-| GET | `content-length` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `[]` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `a` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
 | GET | `action` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `controlled` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `index` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `lifecycle` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `origin` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `size` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `status` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
-| GET | `steps` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `amount` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `api/v4/neet/ncert/subject/` | `_next/static/chunks/pages/ncertQsBank-cd5f7772ed2a4bd5.js` |
+| GET | `c` | `_next/static/chunks/polyfills-78c92fac7aa8fdd8.js` |
+| GET | `content-length` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
 | GET | `content-type` | `_next/static/chunks/3852-8cc65fa2c75ae899.js` |
-| GET | `--smooth-corners` | `_next/static/chunks/2194-1268781bf3188e5a.js` |
-| GET | `sso` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
-| GET | `sig` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| GET | `controlled` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `coupon` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://prod-tracker-api.getmarks.app/api/tracker/exams` | `_next/static/chunks/pages/preparation-trackers-c1b8040b3f833be6.js` |
+| GET | `https://production.getmarks.app/api/v1/content/examCategory` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `https://production.getmarks.app/api/v1/cpyqb/chapter-wise` | `_next/static/chunks/pages/cpyqbV3-d9f8cb2ea7a0e164.js` |
+| GET | `https://production.getmarks.app/api/v1/custom-test/chapters?listItemId=` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| GET | `https://production.getmarks.app/api/v1/custom-test/exams` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| GET | `https://production.getmarks.app/api/v1/custom-test/students` | `_next/static/chunks/pages/custom-tests-a6c05f162a5f8348.js` |
+| GET | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests-a6c05f162a5f8348.js` |
+| GET | `https://production.getmarks.app/api/v1/custom-test/tests/` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| GET | `https://production.getmarks.app/api/v1/dashboard/items` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `https://production.getmarks.app/api/v1/notification/all` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| GET | `https://production.getmarks.app/api/v1/tbs/dashboard/details` | `_next/static/chunks/pages/textbook-a815fd934e06c72b.js` |
+| GET | `https://production.getmarks.app/api/v1/tbs/dashboard/last-seen-books` | `_next/static/chunks/pages/textbook-a815fd934e06c72b.js` |
+| GET | `https://production.getmarks.app/api/v1/tq/batch` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
+| GET | `https://production.getmarks.app/api/v1/tq/batch/` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
+| GET | `https://production.getmarks.app/api/v1/user/me` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `https://production.getmarks.app/api/v1/user/purchases` | `_next/static/chunks/pages/profile/purchases-65ddf948caa58037.js` |
+| GET | `https://production.getmarks.app/api/v1/version/update?currentVersion=` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `https://production.getmarks.app/api/v2/fc/landing` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| GET | `https://production.getmarks.app/api/v2/fc/subject/` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| GET | `https://production.getmarks.app/api/v2/questions/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v3/cs/question/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v3/dashboard/platform/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| GET | `https://production.getmarks.app/api/v3/dpp/landing/web?platform=web` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| GET | `https://production.getmarks.app/api/v3/dpp/quiz/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| GET | `https://production.getmarks.app/api/v3/dpp/subjects/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| GET | `https://production.getmarks.app/api/v3/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| GET | `https://production.getmarks.app/api/v3/tests/platform/web` | `_next/static/chunks/pages/tests-fc28c34a4ace6e4e.js` |
+| GET | `https://production.getmarks.app/api/v4/assignment/student/` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| GET | `https://production.getmarks.app/api/v4/assignment/student/dashboard?type=` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| GET | `https://production.getmarks.app/api/v4/assignment/student/id/` | `_next/static/chunks/pages/assignments/student/view-6f468b5eb5d058ff.js` |
+| GET | `https://production.getmarks.app/api/v4/assignment/subjects` | `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| GET | `https://production.getmarks.app/api/v4/assignment/teacher/dashboard?type=` | `_next/static/chunks/pages/assignments/teacher/view-e69e9faa78b96413.js` |
+| GET | `https://production.getmarks.app/api/v4/bpyqb/board-wise` | `_next/static/chunks/pages/board-pyq/exams-f29dd1f7ced8eb99.js` |
+| GET | `https://production.getmarks.app/api/v4/content/metadata` | `_next/static/chunks/pages/login/profile-d6898758298af408.js` |
+| GET | `https://production.getmarks.app/api/v4/courses` | `_next/static/chunks/pages/courses-6583c2a9b10bc5a0.js` |
+| GET | `https://production.getmarks.app/api/v4/courses/` | `_next/static/chunks/6999-a4f98227f1455193.js` |
+| GET | `https://production.getmarks.app/api/v4/cpyqb/exam/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v4/dashboard/points` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `https://production.getmarks.app/api/v4/dashboard/settings` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| GET | `https://production.getmarks.app/api/v4/dpp/quiz/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| GET | `https://production.getmarks.app/api/v4/dpp/subjects/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| GET | `https://production.getmarks.app/api/v4/drill/chapters` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| GET | `https://production.getmarks.app/api/v4/drill/chapters/` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| GET | `https://production.getmarks.app/api/v4/marks-premium/platform/web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| GET | `https://production.getmarks.app/api/v4/marks-premium/selection?platform=web` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| GET | `https://production.getmarks.app/api/v4/marks-selected/dashboard` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
+| GET | `https://production.getmarks.app/api/v4/marks-selected/exam/` | `_next/static/chunks/pages/marks-selected/exams-27680583a275956f.js` |
+| GET | `https://production.getmarks.app/api/v4/my-exams/preview` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/count` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/dashboard?platform=web` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/subject/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/subject/68942eace8ab0dbd011ac238/quick-revision?platform=web` | `_next/static/chunks/pages/quick-revision-a85dc76f89f28e4f.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/subjects` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v4/neet/subjects?module=ncertBasedQs` | `_next/static/chunks/pages/ncertQsBank-cd5f7772ed2a4bd5.js` |
+| GET | `https://production.getmarks.app/api/v4/notebook` | `_next/static/chunks/pages/notebooks/mynotebooks-21e50c0e02750bd7.js` |
+| GET | `https://production.getmarks.app/api/v4/notebook/landing?platform=web` | `_next/static/chunks/pages/notebooks-6b03e1b03d175697.js` |
+| GET | `https://production.getmarks.app/api/v4/payment/checkout/order/status?orderId=` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| GET | `https://production.getmarks.app/api/v4/payment/checkout/prefetch?` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| GET | `https://production.getmarks.app/api/v4/questions/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `https://production.getmarks.app/api/v4/survey` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `https://production.getmarks.app/api/v4/targets/heatmap?month=` | `_next/static/chunks/1009-3a7ef094a12024ee.js` |
+| GET | `https://production.getmarks.app/api/v4/targets/history?range=` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| GET | `https://production.getmarks.app/api/v4/targets/overview` | `_next/static/chunks/pages/profile-d65983711a48ed0a.js` |
+| GET | `https://production.getmarks.app/api/v4/user/me` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `index` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `itemTitle` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `item_id` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `lifecycle` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `mp_optout` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `origin` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `originalAmount` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
 | GET | `redirect_to` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
 | GET | `sig` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
-| GET | `item_id` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
-| GET | `item_id` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| GET | `size` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `sso` | `_next/static/chunks/3758-38cf8a6da5ae4ebb.js` |
+| GET | `status` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `steps` | `_next/static/chunks/3496-654d3f1cbd7c7439.js` |
+| GET | `token` | `_next/static/chunks/pages/_app-3360116ba205f2b7.js` |
+| GET | `utm_medium` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `utm_source` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| GET | `v` | `_next/static/chunks/pages/exam-information-be3655b48586334c.js` |
+| GET | `x-matched-path` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `x-middleware-cache` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `x-middleware-skip` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `x-nextjs-matched-path` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `x-nextjs-redirect` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| GET | `x-nextjs-rewrite` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
+| PATCH | `https://production.getmarks.app/api/v1/user/examCategory` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| PATCH | `https://production.getmarks.app/api/v2/user/me` | `_next/static/chunks/pages/login/finish-fe37dfc790bad30b.js` |
+| PATCH | `https://production.getmarks.app/api/v3/dpp/assignment/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| PATCH | `https://production.getmarks.app/api/v3/question-poll/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| PATCH | `https://production.getmarks.app/api/v4/notebook/` | `_next/static/chunks/pages/notebooks/mynotebooks-21e50c0e02750bd7.js` |
+| PATCH | `https://production.getmarks.app/api/v4/targets` | `_next/static/chunks/1009-3a7ef094a12024ee.js` |
+| PATCH | `https://production.getmarks.app/api/v4/user/me` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| POST | `https://production.getmarks.app/api/v1/auth/google` | `_next/static/chunks/pages/login-67a1015b6fd3c26c.js` |
+| POST | `https://production.getmarks.app/api/v1/custom-test/tests` | `_next/static/chunks/pages/custom-tests/generate-fb2656dc8e113068.js` |
+| POST | `https://production.getmarks.app/api/v1/tq/batch/` | `_next/static/chunks/pages/top-500-2f61028c53e83924.js` |
+| POST | `https://production.getmarks.app/api/v2/auth/send-otp` | `_next/static/chunks/pages/login/phone-verification-d924f2301f163a30.js` |
+| POST | `https://production.getmarks.app/api/v2/auth/verify-otp` | `_next/static/chunks/pages/login/phone-verification/otp-14d643c1b03ab6f6.js` |
+| POST | `https://production.getmarks.app/api/v2/fc/subject/` | `_next/static/chunks/2625-2f03ff061ab0a6d5.js` |
+| POST | `https://production.getmarks.app/api/v2/questions/` | `_next/static/chunks/pages/community-solutions/share-a1ad54ccefce3ef6.js` |
+| POST | `https://production.getmarks.app/api/v2/vs/question/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| POST | `https://production.getmarks.app/api/v3/dpp/assignment/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| POST | `https://production.getmarks.app/api/v3/dpp/quiz/` | `_next/static/chunks/pages/dpp-41c74654349e3841.js` |
+| POST | `https://production.getmarks.app/api/v4/assignment` | `_next/static/chunks/pages/assignments/teacher/create-78139bb610d57970.js` |
+| POST | `https://production.getmarks.app/api/v4/courses/` | `_next/static/chunks/6999-a4f98227f1455193.js` |
+| POST | `https://production.getmarks.app/api/v4/daily-dose/challenge/` | `_next/static/chunks/7455-75c07ea2d9f05e63.js` |
+| POST | `https://production.getmarks.app/api/v4/dpp/assignment/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| POST | `https://production.getmarks.app/api/v4/dpp/quiz/` | `_next/static/chunks/pages/dpp-neet-36d011acef46a359.js` |
+| POST | `https://production.getmarks.app/api/v4/drill/chapters/` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| POST | `https://production.getmarks.app/api/v4/drill/events` | `_next/static/chunks/pages/speed-drill/leaderboard-967d1e67c3b41f56.js` |
+| POST | `https://production.getmarks.app/api/v4/html-banners/` | `_next/static/chunks/pages/premium-module-fbca7137832381a8.js` |
+| POST | `https://production.getmarks.app/api/v4/neet/revision/intro-seen` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| POST | `https://production.getmarks.app/api/v4/payment/checkout/order` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| POST | `https://production.getmarks.app/api/v4/payment/checkout/order/status/mark?orderId=` | `_next/static/chunks/pages/premium-module/module-selection-613c597bd73eec93.js` |
+| POST | `https://production.getmarks.app/api/v4/questions/` | `_next/static/chunks/pages/revision/questions-20206e067bc7d38a.js` |
+| POST | `https://production.getmarks.app/api/v4/referrals/` | `_next/static/chunks/pages/login/profile-d6898758298af408.js` |
+| POST | `https://production.getmarks.app/api/v4/survey/` | `_next/static/chunks/pages/index-f97a4c6b56a3bd1d.js` |
+| POST | `https://production.getmarks.app/api/v4/targets` | `_next/static/chunks/1009-3a7ef094a12024ee.js` |
+| PUT | `/` | `_next/static/chunks/main-6f7c19e3f4a3d11d.js` |
