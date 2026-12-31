@@ -251,6 +251,35 @@ require a student Bearer token; logged-in calls may also send
 - `POST /api/v1/tests/{test_id}/syllabus?test_id={test_id}`
 - `GET /api/v1/tests/{test_id}/result-insights?attempt=0`
 
+### Test-endpoint guess probe (2026-12-31, unauthenticated)
+
+`scripts/guess-test-endpoints.py` (run from a GitHub runner with
+Chrome TLS impersonation) guessed REST paths and `getPage` catalog
+pages. Verdicts — 401/405 means the route exists behind auth:
+
+| Probe | Result |
+| --- | --- |
+| `GET api.allen-live.in/api/v1/tests/student-tests:byCompletionStatus` | 401 `Empty auth header found` (known route) |
+| `GET api.allen-live.in/api/v1/tests/student-tests` | 401 `user not logged In` |
+| `GET api.allen-live.in/api/v1/tests/list` | 401 `user not logged In` |
+| `GET api.allen-live.in/api/v1/tests/achiever` | 401 `user not logged In` |
+| `GET api.allen-live.in/api/v1/tests/1/result-insights?attempt=0` | 401 `Empty auth header found` |
+| `POST api.allen-live.in/api/v1/tests/probe123/syllabus?test_id=probe123` | 401 `Empty auth header found` |
+| `GET api.allen-live.in/api/v1/tests` | **405 Method Not Allowed** (route exists; not a GET) |
+| `GET .../test-series`, `.../online-test-series`, `.../mock-tests`, `.../user/tests`, `.../student/tests` | 404 `Not Found` |
+| `api.allen.in/api/v1/tests...` | DNS does not resolve — host not live |
+| `allen.in/api/tests`, `/api/test-series`, … (6 guesses) | inconclusive: runner got HTTP 202 bot-challenge on every path incl. the `/api/health` control |
+
+Catalog pages via `POST pages/getPage` — HTTP 200 (page exists):
+`/online-test-series`, `/test-series/neet/class-11` (guess),
+`/test-series/neet/class-12`, `/test-series/neet/droppers`,
+`/neet/online-test-series` (guess/alias),
+`/neet/achiever-online-test-series-for-droppers`,
+`/neet/achiever-cbt-test-series-for-droppers`,
+`/neet/major-online-test-series-for-droppers`,
+`/neet/major-test-series-for-droppers`.
+404 `page not found`: `/test-series`, `/test-series/neet/class-12-plus`.
+
 Certificate-transparency data also shows live subdomains
 `api.allen.in`, `api.allen-live.in`, `asset.allen.in` (course imagery),
 `assetpvt.allen.in`, `content.allen.in`, `comms-content.allen.in`,
