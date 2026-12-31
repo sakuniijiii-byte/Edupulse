@@ -13,6 +13,8 @@ served by web.getmarks.app; see GETMARKS-PROBE-REPORT.md):
   NEET Book Bundle (API v4, Bearer)
     GET /api/v4/neet/books
     GET /api/v4/neet/books/{bookId}/subjects
+    GET /api/v4/neet/subject/{subjectId}?platform=web&limit=100&offset=0
+        &module=booksBundle&moduleId={bookId}   (chapter titles only)
     GET /api/v4/neet/progress/books/{bookId}
     GET /api/v4/neet/dashboard?platform=web
     GET /api/v4/neet/subjects?module=booksBundle

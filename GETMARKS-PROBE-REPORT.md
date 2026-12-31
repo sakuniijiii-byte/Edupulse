@@ -11,8 +11,9 @@
 
 ## TL;DR verdict
 
-**HC Verma's presence under NEET UG on GetMarks can neither be confirmed
-nor denied without a logged-in token.**
+**HC Verma is demonstrably in MARKS' book ecosystem (public store
+screenshots), but its current listing under NEET UG on the web client
+still cannot be confirmed without a logged-in token.**
 
 - Every web route (including `/neet-bookBundle` and `/textbook`)
   redirects unauthenticated visitors to `/login/`.
@@ -96,11 +97,16 @@ The subject view inside a book receives the prop
 fetching reuses the generic NEET endpoints with
 `module=booksBundle&moduleId=…` appended (same pattern as the
 `ncertBasedQs` / `levelTwoQs` modules in the central registry, §3).
-The exact chapter-listing call lives in a shared chunk that was not
-isolated in this pass; the script in §6 therefore relies on the two
-confirmed book endpoints (`/neet/books`, `…/subjects`) for the
-HC Verma yes/no, which is sufficient — the book's title and ID are
-returned by `/neet/books` itself.
+This component is webpack module **43759** in chunk
+`6190-7267fb75f6f847df.js` (located and verified 2026-12-31, round 2):
+it fetches filters from `/neet/subject/{id}/filters?module=…`, then
+the chapter list from
+`/neet/subject/{id}?{filters}&platform=web&limit=25&offset=0&module=booksBundle&moduleId={bookId}`
+(paginated, 25 per page; `data.chapters.{data,total,showing}`), and
+on chapter click requires the chapter object's `neetModuleId` +
+`neetQuestionSetId` before calling the questionset endpoint. The
+probe script in §6 uses the book endpoints plus this chapter list
+(titles/counts only) for matches.
 
 ### B. Textbook Solutions (TBS)
 
@@ -193,24 +199,40 @@ bodies):
 | `GET /api/v1/`, `/api/v1/tbs/dashboard/details`, `/api/v1/tbs/dashboard/last-seen-books`, `/api/v1/tbs/section/filters` | 404 `notFoundError` — "Can't find … on this server!" |
 | `GET /api/v2/` | 404 `notFoundError` (root only; v2 sub-routes exist in JS) |
 
+Round-2 probes (2026-12-31, deep catalogue pass):
+
+| Request | Result |
+|---|---|
+| `GET web.getmarks.app/_next/data/<buildId>/neet-bookBundle.json` , `…/textbook.json` | fetch failed (login redirect / non-2xx) — no public page-props payload |
+| `GET tracker.getmarks.app/` , `/exams` | 200 SPA shell ("Marks Tracker"; "Please select your exam") — no server-rendered catalogue |
+| `GET tracker.getmarks.app/sw.js` , `/manifest.json` , `/robots.txt` | same SPA catch-all shell (no precache manifest to mine) |
+| `GET prod-tracker-api.getmarks.app/` , `/api/tracker/exams` | unreachable from sandbox (DNS `gaierror`); direct fetch failed |
+| DNS: `tracker.getmarks.app` | resolves (66.33.60.193); `tracker-api`/`api-tracker`/`prod-tracker`/`trackerapi.getmarks.app` do not |
+| `GET www.getmarks.app/` (marketing) | 200 hero ("The IIT JEE & NEET Prep App", 1M+ downloads, Play link) — no book list |
+| Google Play listing `com.scoremarks.marks` | 8 unique screenshots; APKPure v1.9.8 changelog announces "MARKS Digital Books" |
+
 Public web search found no indexed GetMarks page for HC Verma
 (`site:web.getmarks.app` returns only the homepage) — consistent with
 the catalogue being login-walled rather than public.
 
 ## 5. So, is HC Verma in the NEET UG category?
 
-**Unknown from outside a login — by design of their API.** What is
-proven:
+**Proven in public, unproven on web — split verdict.** What is proven:
 
-1. If GetMarks offers HC Verma for NEET UG on web, it will be returned
-   by `GET /api/v4/neet/books` (title + `_id` + banner) under the
-   NEET Book Bundle catalogue, and/or as a `bookId.fullName` inside a
-   TBS section (`/api/v1/tbs/section/{sectionId}`).
-2. Neither list is readable unauthenticated (401 / 404 above), and no
-   public page, sitemap, or indexed URL exposes a book ID for it.
-3. HC Verma is a canonical "must-do" NEET physics book, so inclusion
-   in a "Must-Do Digital Books" bundle is plausible — but plausibility
-   is not evidence. Run §6 for the definitive list.
+1. **HC Verma is in MARKS' book ecosystem.** Current Play Store /
+   Indus Appstore screenshots show *Concepts of Physics* — H C Verma
+   as the first cover in the Digital Book Tracking "Books" row
+   (§2C), and APKPure's v1.9.8 changelog announces the "MARKS Digital
+   Books" feature. This is no longer mere plausibility.
+2. If HC Verma is offered for NEET UG on web, it will be returned by
+   `GET /api/v4/neet/books` (title + `_id` + banner) under the NEET
+   Book Bundle catalogue, and/or as a `bookId.fullName` inside a TBS
+   section (`/api/v1/tbs/section/{sectionId}`).
+3. Neither web list is readable unauthenticated (401 / 404 above),
+   no `_next/data` payload, sitemap, tracker-app shell, or indexed
+   URL exposes a live web `bookId` for it, and the screenshot itself
+   is marketing imagery for a feature then marked "to be released
+   soon". Run §6 for the definitive web list.
 
 ## 6. Confirm it yourself (1 minute, your own token)
 
