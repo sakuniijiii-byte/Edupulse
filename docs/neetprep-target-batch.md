@@ -96,6 +96,14 @@ Field quirks:
   via the same path; offset-5 likewise substantive.
   `ncertSentences{sentenceUrl, fullSentenceUrl}` return sentence text
   (misnamed fields — values are sentences, not URLs).
+- **No video/YouTube field found.** The app's question queries only ever
+  request `explanation` / `explanationWithoutAudio`; candidate fields
+  (`videoUrl`, `youtubeLink`, `explanationVideoUrl`, `solutionVideo`, `video`,
+  `audioUrl`, `solution`) all failed with validation-style errors.
+  `sentenceHtml` returned plain sentence text (no links). The media that does
+  exist is embedded `<audio>` (voice explanation) inside the `explanation`
+  HTML — fallback text visible in renders, `src` attributes stripped by our
+  fetch tool, and raw-HTML retrieval proved unreliable this round.
 - `tags` (both paths, on 3551): `[{tag:"NCERT", seqId:0, public:true}]`.
   `topics(first:1)` returned empty edges either way; `ncert: true`.
 - Question IDs are sequential integers inside the base64 global ID, so direct
