@@ -75,6 +75,6 @@ live. Swap `Q291cnNlOjU5MzE=` → `Q291cnNlOjg0MDU=` for Ascend.
 
 - Purchase/enrol flow (needs OTP login; payment via known
   `POST /api/v1/generate_txn_token` + `/reflex_payment_response.json`).
-- Whether individual question text/answers are readable anonymously inside a
-  question set (structure is; bodies intentionally not pulled).
+- Bulk question export — deliberately not performed; only the single-question
+  samples above were fetched to verify access.
 - Bare `/newui/product/8405` (only the slug form was probed).

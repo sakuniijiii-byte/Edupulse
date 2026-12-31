@@ -112,3 +112,14 @@ Probed separately — see **`docs/neetprep-target-batch.md`**. Highlights: produ
 `course(id:"Q291cnNlOjU5MzE=")` / `"Q291cnNlOjg0MDU="`; pricing, offers,
 subjects, topic counts and test lists are all readable anonymously via GET.
 Ascend returns `public: false` despite a live product page.
+
+## 9. Questions-endpoint access (follow-up)
+
+Actual question content **is** readable anonymously: both
+`test(id)→questions(first:1)` (via a Target Batch question set) and direct
+`question(id:"UXVlc3Rpb246MQ==")` (i.e. `Question:1`) returned the full stem
+**and `correctOptionIndex`** with no auth. `options` holds only `["(1)"…"(4)"]`
+labels (option text is inside the stem); `explanation` came back `""` /
+`explanationWithoutAudio: null` on the two samples. Question IDs are sequential
+inside the base64 global ID, so enumeration is trivial — not performed beyond
+2-sample verification. Details in `docs/neetprep-target-batch.md` §Questions access.
