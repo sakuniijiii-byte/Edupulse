@@ -1,0 +1,311 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Magnetic Properties of Matter",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-66bcc0b0ae81d148616b2b50",
+   "no": 1,
+   "q": "Match List-I with List-II. $\\begin{array}{ll|rl} & \\text{List-I} & & \\begin{array}{l} \\text{List-II} \\\\ \\text{(Susceptibility } (\\chi))\\end{array} \\\\ \\hline A. & \\text{Diamagnetic} & I. & \\chi=0 \\\\ B. & \\text{Ferromagnetic} & II. & 0 \\gt \\chi \\geq-1 \\\\ C. & \\text{Paramagnetic} & III. & \\chi \\gt \\gt 1 \\\\ D. & \\text{Non-magnetic} & IV. & 0 \\lt \\chi \\lt \\varepsilon \\text{(a small positive number)} \\end{array}$ Choose the correct answer from the options given below",
+   "o": [
+    "A-II, B-I, C-III, D-IV",
+    "A-III, B-II, C-I, D-IV",
+    "A-IV, B-III, C-III, D-I",
+    "Correct answer A-II, B-III, C-IV, D-I"
+   ],
+   "a": 4,
+   "s": "$\\begin{array}{l|rl} \\text{(Material)} & & \\text{(Susceptibility } (\\chi)) \\\\ \\hline \\text{Diamagnetic} & (II) & 0 \\gt \\chi \\geq-1 \\\\ \\text{Ferromagnetic} & (III) & \\chi \\gt \\gt 1 \\\\ \\text{Paramagnetic} & (IV) & 0 \\lt \\chi \\lt \\varepsilon \\\\ \\text{Non-magnetic} & (I) & \\chi=0\\end{array}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-choose-the-correct-answer-66bcc0b0ae81d148616b2b50"
+  },
+  {
+   "id": "gm-66bcc099ae81d148616b2a94",
+   "no": 2,
+   "q": "If the ratio of relative permeability and relative permittivity of a uniform medium is $1: 4$ . The ratio of the magnitudes of electric field intensity $(E)$ to the magnetic field intensity $(H)$ of an EM wave propagating in that medium is (Given that $\\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}=120 \\pi$ )",
+   "o": [
+    "$30 \\pi: 1$",
+    "$1: 120 \\pi$",
+    "Correct answer $60 \\pi: 1$",
+    "$120 \\pi: 1$"
+   ],
+   "a": 3,
+   "s": "$\\frac{\\mu_r}{E_r}=\\frac{1}{4}$ $\\frac{E}{H}=\\frac{E \\mu}{B}=v \\mu$ $=\\frac{1}{\\sqrt{\\mu \\varepsilon}} \\mu=\\sqrt{\\frac{\\mu}{\\varepsilon}}=\\sqrt{\\frac{\\mu_0 \\mu_r}{\\varepsilon_0 \\varepsilon_r}}$ $=\\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} \\sqrt{\\frac{\\mu_r}{\\varepsilon_r}}$ $=120 \\pi\\left(\\frac{1}{2}\\right)$ $=\\frac{60 \\pi}{1}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-the-ratio-of-relative-permeability-and-relative-66bcc099ae81d148616b2a94"
+  },
+  {
+   "id": "gm-66bcc095ae81d148616b2a74",
+   "no": 3,
+   "q": "The incorrect relation for a diamagnetic material (all the symbols carry their usual meaning and $\\varepsilon$ is a small positive number) is",
+   "o": [
+    "$\\mu \\lt \\mu_0$",
+    "$0 \\leq \\mu_r \\lt 1$",
+    "$-1 \\leq \\chi \\lt 0$",
+    "Correct answer $1 \\lt \\mu_r \\lt 1+\\varepsilon$"
+   ],
+   "a": 4,
+   "s": "For diamagnetic material, $0 \\leq \\mu_r \\lt 1$ $\\chi=\\mu_r-1$ $\\Rightarrow-1 \\leq \\chi \\lt 0$ $\\mu_r=\\frac{\\mu}{\\mu_0}$ $\\Rightarrow \\mu \\lt \\mu_0 \\quad\\left(\\because \\mu_r \\lt 1\\right)$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-relation-for-a-diamagnetic-material-all-66bcc095ae81d148616b2a74"
+  },
+  {
+   "id": "gm-66bcbfaaae81d148616b2320",
+   "no": 4,
+   "q": "A thin diamagnetic rod is placed vertically between the poles of an electromagnet. When the current in the electromagnet is switched on, then the diamagnetic rod is pushed up, out of the horizontal magnetic field. Hence, the rod gains gravitational potential energy. The work required to do this comes from",
+   "o": [
+    "The lattice structure of the material of the rod",
+    "The magnetic field",
+    "Correct answer The current source",
+    "The induced electric field due to the changing magnetic field"
+   ],
+   "a": 3,
+   "s": "The work required to lift must be coming from the current source which is causing the current to blow through electromagnet.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-diamagnetic-rod-is-placed-vertically-between-66bcbfaaae81d148616b2320"
+  },
+  {
+   "id": "gm-66bcbeb5ae81d148616b1b76",
+   "no": 5,
+   "q": "There are four light-weight-rod samples $A, B, C$ , $D$ separately suspended by threads. A bar magnet is slowly brought near each sample and the following observations are noted (i) $A$ is feebly repelled (ii) $B$ is feebly attracted (iii) $C$ is strongly attracted (iv) $D$ remains unaffected Which one of the following is true?",
+   "o": [
+    "$C$ is of a diamagnetic material",
+    "$D$ is of a ferromagnetic material",
+    "$A$ is of a non-magnetic material",
+    "Correct answer $B$ is of a paramagnetic material"
+   ],
+   "a": 4,
+   "s": "Paramagnetic materials will be feebly attract, dimagnetic material will be feebly repelled and Ferromagnetic material will be strongly attracted.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/there-are-four-light-weight-rod-samples-separately-suspended-66bcbeb5ae81d148616b1b76"
+  },
+  {
+   "id": "gm-66bcbe7dae81d148616b19b6",
+   "no": 6,
+   "q": "The magnetic moment of a diamagnetic atom is",
+   "o": [
+    "much greater than one",
+    "one",
+    "between zero and one",
+    "Correct answer equal to zero"
+   ],
+   "a": 4,
+   "s": "Atoms which have paired electrons have the magnetic moment zero. Because diamagnetism is the intrinsic property of every material and it is generated due to mutual interaction between the applied magnetic field and orbital motion of electrons. So, the magnetic moment of a diamagnetic atom is equal to zero.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-moment-of-a-diamagnetic-atom-is-66bcbe7dae81d148616b19b6"
+  },
+  {
+   "id": "gm-66bcbe8dae81d148616b1a3a",
+   "no": 7,
+   "q": "Electromagnets are made of soft iron because soft iron has",
+   "o": [
+    "low retentivity and high coercive force",
+    "high retentivity and high coercive force",
+    "Correct answer low retentivity and low coercive force",
+    "high retentivity and low coercive force"
+   ],
+   "a": 3,
+   "s": "Electromagnets are made of soft iron because soft iron has low retentivity and low coercive force or low coercivity Soft iron is a soft magnetic material.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/electromagnets-are-made-of-soft-iron-because-soft-66bcbe8dae81d148616b1a3a"
+  },
+  {
+   "id": "gm-66bcbe4dae81d148616b1836",
+   "no": 8,
+   "q": "If a diamagnetic substance is brought near the north or the south pole of a bar magnet, it is :",
+   "o": [
+    "Attracted by both the poles",
+    "Correct answer Repelled by both the poles",
+    "Repelled by the north pole and attracted by the south pole",
+    "Attracted by the north pole and repelled by the south pole"
+   ],
+   "a": 2,
+   "s": "As diamagnetic substances have negative intensity of magnetisation, they are weekly repelled by the external field.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Materials and their Properties",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-a-diamagnetic-substance-is-brought-near-the-66bcbe4dae81d148616b1836"
+  },
+  {
+   "id": "gm-66bcc0b3ae81d148616b2b65",
+   "no": 9,
+   "q": "A sheet is placed on a horizontal surface in front of a strong magnetic pole. A force is needed to: A. hold the sheet there if it is magnetic. B. hold the sheet there if it is non-magnetic. C. move the sheet away from the pole with uniform velocity if it is conducting. D. move the sheet away from the pole with uniform velocity if it is both, non-conducting and non-polar. Choose the correct statement(s) from the options given below:",
+   "o": [
+    "Correct answer A and C only",
+    "A, C and D only",
+    "C only",
+    "B and D only"
+   ],
+   "a": 1,
+   "s": "A. A magnetic pole will repel or attract magnetic sheet so force is need. B. If sheet is non-magnetic, no force needed. C. If it is conducting, then there will be addy current in sheet, which opposes the motion. So forces is needed move sheet with uniform speed. D. The non-conducting and non-polar sheet do not interact with magnetic field of magnet.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-sheet-is-placed-on-a-horizontal-surface-66bcc0b3ae81d148616b2b65"
+  },
+  {
+   "id": "gm-66bcbfedae81d148616b253a",
+   "no": 10,
+   "q": "An iron rod of susceptibility 599 is subjected to a magnetising field of 1200 &#160; A &#160; m &#8211; 1 . The permeability of the material of the rod is: &#956; 0 = 4 &#960; &#215; 10 &#8722; 7 &#160; T &#160; m &#160; A &#8722; 1",
+   "o": [
+    "8.0 &#215; 10 &#8722; 5 &#160; T &#160; m &#160; A &#8722; 1",
+    "2.4 &#960; &#215; 10 &#8722; 5 &#160; T &#160; m &#160; A &#8722; 1",
+    "2.4 &#960; &#215; 10 &#8722; 7 &#160; T &#160; m &#160; A &#8722; 1",
+    "Correct answer 2.4 &#960; &#215; 10 &#8722; 4 &#160; T &#160; m &#160; A &#8722; 1"
+   ],
+   "a": 4,
+   "s": "&#956; r = x m + 1 = 599 + 1 = 600 &#956; = &#956; o &#956; r = 4 &#960; &#215; 10 &#8722; 7 &#215; 600 = 2 . 4 &#960; &#215; 10 &#8722; 4 Tm A",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-iron-rod-of-susceptibility-599-is-subjected-66bcbfedae81d148616b253a"
+  },
+  {
+   "id": "gm-66bcbf66ae81d148616b2103",
+   "no": 11,
+   "q": "The magnetic susceptibility is negative for:",
+   "o": [
+    "Correct answer diamagnetic material only",
+    "paramagnetic material only",
+    "ferromagnetic material only",
+    "paramagnetic and ferromagnetic materials"
+   ],
+   "a": 1,
+   "s": "As we know the relation between the magnetic permeability and susceptibility of material is, &#956; r = 1 + &#967; m &#8230; ( i ) &#8757; For diamagnetic substances, &#956; r &#60; 1 So, according to Eq. (i), the magnetic susceptibility &#967; m of diamagnetic substance will be negative. While in case of para and ferromagnetic substances subsceptibility is positive.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-susceptibility-is-negative-for-66bcbf66ae81d148616b2103"
+  },
+  {
+   "id": "gm-66bcbef6ae81d148616b1d80",
+   "no": 12,
+   "q": "A bar magnet of length $l$ and magnetic dipole moment $M$ is bent in the form of an arc as shown in figure. The new magnetic dipole moment will be",
+   "o": [
+    "$M$",
+    "Correct answer $\\frac{3}{\\pi} M$",
+    "$\\frac{2}{\\pi} M$",
+    "$\\frac{M}{2}$"
+   ],
+   "a": 2,
+   "s": "Given, \\(\\theta=60^{\\circ}=\\frac{\\pi}{3} \\mathrm{rad}\\) The new magnetic length of the dipole will be, \\(I^{\\prime}=r\\) Now, \\(M=m \\cdot I\\) and \\(M^{\\prime}=m \\cdot I^{\\prime}\\) \\(\\therefore \\frac{\\mathrm{M}}{\\mathrm{M}^{\\prime}}=\\frac{\\mathrm{I}}{\\mathrm{I}^{\\prime}} \\ldots \\quad (1)\\) Now, angle in radians \\(=\\frac{\\text { arc length }}{\\text { radius }}\\) \\(\\therefore \\frac{\\pi}{3}=\\frac{1}{r} \\Rightarrow 1=\\frac{\\pi r}{3}\\) In the equilateral triangle, marked by dotted lines, \\(I^{\\prime}=r\\) \\(\\therefore \\frac{1}{I^{\\prime}}=\\frac{\\pi}{3} \\ldots \\quad (2)\\) From and, we get, \\(\\begin{aligned} & \\frac{M}{M^{\\prime}}=\\frac{\\pi}{3} \\\\ & \\therefore M^{\\prime}=\\frac{3 M}{\\pi} \\end{aligned}\\) Hence, \\((C)\\) is the correct answer. Alternative method: Using the short cut formula about bending of a bar magnet, \\(M=\\frac{2 M \\sin \\left(\\frac{\\theta}{2}\\right)}{\\theta}\\) \\(=\\frac{2 M \\sin 30^{\\circ}}{\\frac{\\pi}{3}}=\\frac{3 M}{\\pi}\\) Hence, (C) is the correct answer.",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-bar-magnet-of-length-and-magnetic-dipole-66bcbef6ae81d148616b1d80"
+  },
+  {
+   "id": "gm-66bcbea3ae81d148616b1aec",
+   "no": 13,
+   "q": "A short bar magnet of magnetic moment $0.4 \\mathrm{~J} \\mathrm{~T}^{-1}$ is place in a uniform magnetic field of $0.16 \\mathrm{~T}$ . The magnet is stable equilibrium when the potential energy is",
+   "o": [
+    "$-0.64 \\mathrm{~J}$",
+    "zero",
+    "$-0.082 \\mathrm{~J}$",
+    "Correct answer $0.064 \\mathrm{~J}$"
+   ],
+   "a": 4,
+   "s": "We know that $U=-M B \\cos \\theta$ For stable equilibrium $\\theta=0^{\\circ}$ $\\begin{aligned} U & =-M B \\\\ & =-(0.4)(0.16)=-0.064 \\mathrm{~J} \\end{aligned}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-short-bar-magnet-of-magnetic-moment-is-66bcbea3ae81d148616b1aec"
+  },
+  {
+   "id": "gm-66bcc096ae81d148616b2a82",
+   "no": 14,
+   "q": "The magnetic moment and moment of inertia of a magnetic needle as shown are, respectively, $1.0 \\times 10^{-2} \\mathrm{~A} \\mathrm{~m}$ and $\\frac{10^{-6}}{\\pi^2} \\mathrm{~kg} \\mathrm{~m}^2$ . If it completes 10 oscillations in 10 s , the magnitude of the magnetic field is",
+   "o": [
+    "0.4 T",
+    "4 T",
+    "Correct answer 0.4 mT",
+    "4 mT"
+   ],
+   "a": 3,
+   "s": "Time period of oscillation of magnet inside the magnetic field $T=2 \\pi \\sqrt{\\frac{1}{M B}}$ $T=\\frac{t}{n}=\\frac{10}{10}=1 \\mathrm{~s}$ $1=2 \\pi \\sqrt{\\frac{10^{-6}}{\\pi^2 \\times 1.0 \\times 10^{-2} \\times B}}$ $\\frac{1}{4}=\\frac{10^{-4}}{B} \\Rightarrow B=0.4 \\mathrm{mT}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Equipments",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-moment-and-moment-of-inertia-of-66bcc096ae81d148616b2a82"
+  },
+  {
+   "id": "gm-66bcc09aae81d148616b2a9d",
+   "no": 15,
+   "q": "The magnetic moment of an iron bar is $M$ . It is now bent in such a way that it forms an arc section of a circle subtending an angle of $60^{\\circ}$ at the centre. The magnetic moment of this arc section is",
+   "o": [
+    "Correct answer $\\frac{3 M}{\\pi}$",
+    "$\\frac{4 M}{\\pi}$",
+    "$\\frac{M}{\\pi}$",
+    "$\\frac{2 M}{\\pi}$"
+   ],
+   "a": 1,
+   "s": "$M=m \\cdot L$ $R \\theta=L$ $\\frac{R \\pi}{3}=L$ $R=\\frac{3 L}{\\pi}$ $M^{\\prime}=m(2 R) \\sin 30^{\\circ}$ $=m(2) \\frac{3 L}{\\pi} \\times \\frac{1}{2}=\\frac{3}{\\pi} m L=\\frac{3 M}{\\pi}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetism and Properties of Magnet",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-moment-of-an-iron-bar-is-66bcc09aae81d148616b2a9d"
+  }
+ ]
+}
