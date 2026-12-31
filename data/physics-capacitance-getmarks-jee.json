@@ -1,0 +1,2511 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Capacitance",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8075381239f6567c4f46f",
+   "no": 1,
+   "q": "A parallel plate air capacitor is connected to a battery. The plates are pulled apart at uniform speed $v$ . If $x$ is the separation between the plates at any instant, then the time rate of change of electrostatic energy of the capacitor is proportional to $x^\\alpha$ , where $\\alpha$ is _____.",
+   "o": [
+    "$-2$",
+    "$1$",
+    "$-1$",
+    "$2$"
+   ],
+   "a": 1,
+   "s": "The electrostatic energy of a parallel plate capacitor is given by $U = \\dfrac{1}{2} C V^2$ . For a parallel plate capacitor, the capacitance is $C = \\dfrac{\\varepsilon_0 A}{x}$ , where $x$ is the separation between the plates. Since the capacitor remains connected to the battery, the potential difference $V$ across the plates is constant. Substituting $C$ into the energy equation gives: $U = \\dfrac{\\varepsilon_0 A V^2}{2x}$ Differentiating $U$ with respect to time $t$ to find the time rate of change of electrostatic energy: $\\dfrac{dU}{dt} = \\dfrac{d}{dt} \\left( \\dfrac{\\varepsilon_0 A V^2}{2x} \\right) = -\\dfrac{\\varepsilon_0 A V^2}{2x^2} \\dfrac{dx}{dt}$ Given that the plates are pulled apart at a uniform speed $v$ , we have $\\dfrac{dx}{dt} = v$ . $\\dfrac{dU}{dt} = -\\dfrac{\\varepsilon_0 A V^2 v}{2x^2}$ From the above expression, it is clear that $\\dfrac{dU}{dt} \\propto x^{-2}$ . Comparing this with $x^\\alpha$ , we get $\\alpha = -2$ . Answer: $-2$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-air-capacitor-is-connected-to-69d8075381239f6567c4f46f"
+  },
+  {
+   "id": "gm-69d8075381239f6567c4f471",
+   "no": 2,
+   "q": "Consider a circuit consisting of a capacitor ( $20\\ \\mu$ F), resistor ( $100\\ \\Omega$ ) and two identical diodes as shown in figure. The resistance of diode under forward biasing condition is $10\\ \\Omega$ . The time constant of the circuit is $\\alpha \\times 10^{-3}$ s. The value of $\\alpha$ is _____",
+   "o": [
+    "$2.2$",
+    "$2.0$",
+    "$2.1$",
+    "$2.4$"
+   ],
+   "a": 1,
+   "s": "From the given circuit diagram, the battery is connected such that its positive terminal is upwards. This means the current will flow in the clockwise direction during the charging of the capacitor. In the parallel combination of the two diodes, the left diode is pointing downwards (in the direction of the current) and will be forward-biased. The right diode is pointing upwards (opposite to the current) and will be reverse-biased. The reverse-biased diode offers infinite resistance and acts as an open circuit. The forward-biased diode offers a resistance of $10\\ \\Omega$ . The total equivalent resistance of the circuit is the sum of the resistor $R$ and the resistance of the forward-biased diode: $R_{eq} = 100\\ \\Omega + 10\\ \\Omega = 110\\ \\Omega$ The time constant $\\tau$ of the $RC$ circuit is given by: $\\tau = R_{eq}C$ $\\tau = 110 \\times 20 \\times 10^{-6}\\ \\text{s}$ $\\tau = 2200 \\times 10^{-6}\\ \\text{s} = 2.2 \\times 10^{-3}\\ \\text{s}$ Comparing this with the given time constant $\\alpha \\times 10^{-3}\\ \\text{s}$ , we get: $\\alpha = 2.2$ Answer: $2.2$",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-circuit-consisting-of-a-capacitor-69d8075381239f6567c4f471"
+  },
+  {
+   "id": "gm-69d8074681239f6567c4f3d6",
+   "no": 3,
+   "q": "From the circuit given below, the capacitance between terminals $A$ and $B$ shown in the circuit is ______ $\\mu$ F. (take $C_1=C_2=C_3=1$ $\\mu$ F and $C_4=2$ $\\mu$ F.)",
+   "o": [
+    "$2$",
+    "$7/2$",
+    "$7/3$",
+    "$5/2$"
+   ],
+   "a": 1,
+   "s": "Let the nodes in the circuit be labeled to identify the connections: - Let the input terminal be Node A. - Let the junction between $C_1$ and $C_2$ be Node X. - The top wire connects Node A to the junction between $C_2$ and $C_3$ . Thus, this junction is also at the potential of Node A. - The bottom wire connects Node X to the output terminal Node B, with capacitor $C_4$ in this path. Based on these nodes, the connections of each capacitor are as follows: - $C_1$ is connected between Node A and Node X. - $C_2$ is connected between Node X and Node A. - $C_3$ is connected between Node A and Node B. - $C_4$ is connected between Node X and Node B. We can now simplify the circuit step-by-step: Capacitors $C_1$ and $C_2$ are in parallel between nodes A and X. Their equivalent capacitance is: $C_{12} = C_1 + C_2 = 1\\,\\mu\\text{F} + 1\\,\\mu\\text{F} = 2\\,\\mu\\text{F}$ This equivalent capacitor $C_{12}$ is in series with $C_4$ (which is connected between X and B). The equivalent capacitance of this branch is: $C_{AXB} = \\dfrac{C_{12} \\times C_4}{C_{12} + C_4} = \\dfrac{2 \\times 2}{2 + 2} = 1\\,\\mu\\text{F}$ Finally, this branch is in parallel with $C_3$ (which is connected directly between A and B). The total equivalent capacitance between A and B is: $C_{AB} = C_{AXB} + C_3 = 1\\,\\mu\\text{F} + 1\\,\\mu\\text{F} = 2\\,\\mu\\text{F}$ Answer: $2$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/from-the-circuit-given-below-the-capacitance-between-69d8074681239f6567c4f3d6"
+  },
+  {
+   "id": "gm-69d8074081239f6567c4f38e",
+   "no": 4,
+   "q": "A sphere of capacitance $100$ pF is charged to a potential of $100$ V. Another identical uncharged metal sphere is brought in contact with the charged sphere, then the change in the total energy stored on these spheres, when they touch is $\\alpha \\times 10^{-7}$ J. The value of $\\alpha$ is __________. (combined capacitance of spheres is $200$ pF)",
+   "o": [
+    "$5$",
+    "$\\dfrac{5}{2}$",
+    "$\\dfrac{7}{2}$",
+    "$\\dfrac{9}{2}$"
+   ],
+   "a": 2,
+   "s": "Initial energy of the charged sphere is given by: $U_i = \\dfrac{1}{2} C V^2$ $U_i = \\dfrac{1}{2} \\times 100 \\times 10^{-12} \\times (100)^2 = 5 \\times 10^{-7}$ J When the identical uncharged sphere is brought in contact, the charge is shared equally and the common potential becomes: $V' = \\dfrac{V}{2} = 50$ V Final total energy of the two spheres is: $U_f = 2 \\times \\left( \\dfrac{1}{2} C V'^2 \\right) = C V'^2$ $U_f = 100 \\times 10^{-12} \\times (50)^2 = 2.5 \\times 10^{-7}$ J Change in energy is the loss of energy during charge sharing: $\\Delta U = U_i - U_f = 5 \\times 10^{-7} - 2.5 \\times 10^{-7} = 2.5 \\times 10^{-7}$ J $\\Delta U = \\dfrac{5}{2} \\times 10^{-7}$ J Comparing with $\\alpha \\times 10^{-7}$ J, we get $\\alpha = \\dfrac{5}{2}$ . Answer: $\\dfrac{5}{2}$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-sphere-of-capacitance-pf-is-charged-to-69d8074081239f6567c4f38e"
+  },
+  {
+   "id": "gm-69d8075981239f6567c4f4ac",
+   "no": 5,
+   "q": "The dimensional formula of $\\dfrac{1}{2}\\epsilon_0 E^2$ ( $\\epsilon_0$ = permittivity of vacuum and $E$ = electric field) is $M^a L^b T^c$ . The value of $2a - b + c = $ _______.",
+   "o": [
+    "$0$",
+    "$1$",
+    "$-1$",
+    "$2$"
+   ],
+   "a": 2,
+   "s": "The quantity $\\dfrac{1}{2}\\epsilon_0 E^2$ represents the energy density of an electric field. Energy density is defined as energy per unit volume. Dimensional formula of energy is $[M L^2 T^{-2}]$ . Dimensional formula of volume is $[L^3]$ . Dimensional formula of energy density $= \\dfrac{[M L^2 T^{-2}]}{[L^3]} = [M L^{-1} T^{-2}]$ . Comparing this with $M^a L^b T^c$ , we get: $a = 1$ $b = -1$ $c = -2$ The value of $2a - b + c = 2(1) - (-1) + (-2) = 2 + 1 - 2 = 1$ . Answer: $1$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-dimensional-formula-of-permittivity-of-69d8075981239f6567c4f4ac"
+  },
+  {
+   "id": "gm-69d8075981239f6567c4f4b2",
+   "no": 6,
+   "q": "A parallel plate air capacitor has a capacitance $C$ . When it is half filled as show in figure with a dielectric constant $K = 5$ , the percentage increase in the capacitance is _______.",
+   "o": [
+    "$33.34$",
+    "$66.67$",
+    "$200$",
+    "$400$"
+   ],
+   "a": 2,
+   "s": "Initial capacitance of the air capacitor is given by: $C = \\dfrac{\\epsilon_0 A}{d}$ When the capacitor is half-filled with a dielectric of thickness $d/2$ , it can be considered as two capacitors connected in series. Capacitance of the dielectric-filled part: $C_1 = \\dfrac{K \\epsilon_0 A}{d/2} = \\dfrac{2K \\epsilon_0 A}{d} = 2KC$ Capacitance of the air-filled part: $C_2 = \\dfrac{\\epsilon_0 A}{d/2} = \\dfrac{2 \\epsilon_0 A}{d} = 2C$ The equivalent capacitance $C_{eq}$ of the series combination is: $C_{eq} = \\dfrac{C_1 C_2}{C_1 + C_2} = \\dfrac{(2KC)(2C)}{2KC + 2C} = \\dfrac{2K}{K+1} C$ Substituting $K = 5$ : $C_{eq} = \\dfrac{2(5)}{5+1} C = \\dfrac{10}{6} C = \\dfrac{5}{3} C$ The increase in capacitance is: $\\Delta C = C_{eq} - C = \\dfrac{5}{3} C - C = \\dfrac{2}{3} C$ The percentage increase in capacitance is: $\\% \\text{ increase} = \\dfrac{\\Delta C}{C} \\times 100 = \\dfrac{2}{3} \\times 100 \\approx 66.67\\%$ Answer: $66.67$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-air-capacitor-has-a-capacitance-69d8075981239f6567c4f4b2"
+  },
+  {
+   "id": "gm-6983c1b28bfdbb24356397ff",
+   "no": 7,
+   "q": "Identify the correct statements : A. Effective capacitance of a series combination of capacitors is always smaller than the smallest capacitance of the capacitor in the combination. B. When a dielectric medium is placed between the charged plates of a capacitor, displacement of charges cannot occur due to insulation property of dielectric. C. Increasing of area of capacitor plate or decreasing of thickness of dielectric is an alternate method to increase the capacitance. D. For a point charge, concentric spherical shells centered at the location of the charge are equipotential surfaces. Choose the correct answer from the options given below :",
+   "o": [
+    "B and D Only",
+    "A, B and C Only",
+    "C and D Only",
+    "A, C and D Only"
+   ],
+   "a": 4,
+   "s": "A. Effective capacitance of series combination is always smaller than the smallest capacitance - TRUE. For series: $\\frac{1}{C_{eff}} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\ldots$ , therefore $C_{eff} < C_{min}$ B. Dielectric prevents charge displacement - FALSE. A dielectric allows polarization (displacement of bound charges) but prevents free charge movement. It does not prevent displacement of bound charges. C. Increasing area or decreasing thickness increases capacitance - TRUE. From $C = \\frac{\\varepsilon_0 \\varepsilon_r A}{d}$ , increasing $A$ or decreasing $d$ increases $C$ . D. Concentric spherical shells centered at a point charge location are equipotential surfaces - TRUE. For a point charge, the potential at distance $r$ is $V = \\frac{kq}{r}$ , which depends only on distance, making concentric spheres equipotential surfaces. Correct statements: A, C, D",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/identify-the-correct-statements-a-effective-capacitance-6983c1b28bfdbb24356397ff"
+  },
+  {
+   "id": "gm-6983c1998bfdbb24356396c6",
+   "no": 8,
+   "q": "A parallel plate capacitor with plate separation 5 mm is charged by a battery. On introducing a mica sheet of 2 mm and maintaining the connections of the plates with the terminals of the battery, it is found that it draws $25 \\%$ more charge from the battery. The dielectric constant of mica is $\\_\\_\\_\\_$ .",
+   "o": [
+    "1.0",
+    "2.5",
+    "2.0",
+    "1.5"
+   ],
+   "a": 3,
+   "s": "Initial capacitor has plate separation 5 mm with capacitance $C_1 = \\epsilon_0 A / 5$ . After inserting 2 mm mica sheet, the gap remaining is 3 mm of air. The effective separation becomes: $d_{eff} = 3 + 2/k$ where $k$ is the dielectric constant of mica. New capacitance: $C_2 = \\frac{\\epsilon_0 A}{3 + 2/k}$ Since battery remains connected, voltage is constant. The charge is: $Q = CV$ Ratio of charges: $\\frac{Q_2}{Q_1} = \\frac{C_2}{C_1} = \\frac{\\epsilon_0 A/(3 + 2/k)}{\\epsilon_0 A/5} = \\frac{5}{3 + 2/k}$ Given that charge increases by 25%: $Q_2 = 1.25 Q_1$ $\\frac{5}{3 + 2/k} = 1.25$ $5 = 1.25(3 + 2/k)$ $5 = 3.75 + 2.5/k$ $1.25 = 2.5/k$ $k = 2$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-plate-separation-5-6983c1998bfdbb24356396c6"
+  },
+  {
+   "id": "gm-6983c1a68bfdbb2435639768",
+   "no": 9,
+   "q": "Three parallel plate capacitors each with area $A$ and separation $d$ are filled with two dielectric ( $k_{1}$ and $k_{2}$ ) in the following fashion. Which of the following is true? $\\left(k_{1}>k_{2}\\right)$",
+   "o": [
+    "$C_{C}>C_{A}>C_{B}$",
+    "$C_{C}>C_{B}>C_{A}$",
+    "$C_{A}>C_{C}>C_{B}$",
+    "$C_{B}>C_{C}>C_{A}$"
+   ],
+   "a": 3,
+   "s": "For $C_A$ Let $\\dfrac{\\varepsilon_0 A}{d} = C$ $\\therefore C_A = \\dfrac{K_1 C}{2} + \\dfrac{K_1 K_2 C}{K_1 + K_2}$ $= K_1 C \\left[ \\dfrac{K_1 + 2K_2}{2(K_1 + K_2)} \\right]$ For $C_B$ $C_B = \\dfrac{K_2 C}{2} + \\dfrac{K_1 K_2 C}{K_1 + K_2}$ $= K_2 C \\left[ \\dfrac{K_1 + 2K_2}{2(K_1 + K_2)} \\right]$ For $C_C$ $\\therefore C_C = \\dfrac{2K_1 K_2 C}{K_1 + K_2}$ $C_A > C_C > C_B$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/three-parallel-plate-capacitors-each-with-area-and-6983c1a68bfdbb2435639768"
+  },
+  {
+   "id": "gm-6983c17a8bfdbb243563954d",
+   "no": 10,
+   "q": "A parallel plate capacitor has capacitance $C$ , when there is vacuum within the parallel plates. A sheet having thickness $\\left(\\frac{1}{3}\\right)^{\\mathrm{rd}}$ of the separation between the plates and relative permittivity $K$ is introduced between the plates. The new capacitance of the system is :",
+   "o": [
+    "$\\frac{4 K C}{3 K-1}$",
+    "$\\frac{3 C K^{2}}{(2 K+1)^{2}}$",
+    "$\\frac{3 K C}{2 K+1}$",
+    "$\\frac{C K}{2+K}$"
+   ],
+   "a": 3,
+   "s": "Original capacitance: $C = \\frac{\\varepsilon_0 A}{d}$ After inserting dielectric of thickness $\\frac{d}{3}$ , system becomes two capacitors in series. Vacuum region: $C_1 = \\frac{\\varepsilon_0 A}{2d/3} = \\frac{3C}{2}$ Dielectric region: $C_2 = \\frac{K\\varepsilon_0 A}{d/3} = 3KC$ Equivalent capacitance: $\\frac{1}{C_{new}} = \\frac{1}{C_1} + \\frac{1}{C_2} = \\frac{2}{3C} + \\frac{1}{3KC} = \\frac{2K+1}{3KC}$ $C_{new} = \\frac{3KC}{2K+1}$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-capacitance-when-6983c17a8bfdbb243563954d"
+  },
+  {
+   "id": "gm-6983c1828bfdbb24356395a1",
+   "no": 11,
+   "q": "The charge stored by the capacitor $C$ in the given circuit in the steady state is $\\_\\_\\_\\_$ $\\mu \\mathrm{C}$ .",
+   "o": [
+    "5",
+    "12.5",
+    "10",
+    "7.5"
+   ],
+   "a": 3,
+   "s": "In steady state: $i = 2.5/5 = 0.5$ A $V_c = 4 \\times 0.5$ $V_c = 2V$ charge $Q = CV_c$ $= 5 \\times 2$ $= 10 \\, \\mu C$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-charge-stored-by-the-capacitor-in-the-6983c1828bfdbb24356395a1"
+  },
+  {
+   "id": "gm-68542c497c09d044e4c1a130",
+   "no": 12,
+   "q": "Three parallel plate capacitors $\\mathrm{C}_1, \\mathrm{C}_2$ and $\\mathrm{C}_3$ each of capacitance $5 \\mu \\mathrm{~F}$ are connected as shown in figure. The effective capacitance between points A and B, when the space between the parallel plates of $C_1$ capacitor is filled with a dielectric medium having dielectric constant of 4, is :",
+   "o": [
+    "$22.5 \\mu \\mathrm{~F}$",
+    "$7.5 \\mu \\mathrm{~F}$",
+    "$9 \\mu \\mathrm{~F}$",
+    "$30 \\mu \\mathrm{~F}$"
+   ],
+   "a": 3,
+   "s": "After dielectric $\\begin{aligned}<br/>& \\mathrm{C}_1=4 \\mathrm{C} \\\\ & \\mathrm{C}_1=4 \\times 5=20 \\mu \\mathrm{~F} \\\\ & \\mathrm{C}_2=\\mathrm{C}_3=5 \\mu \\mathrm{~F}<br/>\\end{aligned}$ $\\mathrm{C}_1 \\& \\mathrm{C}_2$ are in series which is parallel to $\\mathrm{C}_3$ So $\\begin{aligned}<br/>& C_{c q}=\\frac{C_1 C_2}{C_1+C_2}+C_3 \\Rightarrow \\frac{20 \\times 5}{20+5}+5 \\\\ & =4+5=9 \\mu \\mathrm{~F}<br/>\\end{aligned}$ Correct Option (3)",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/three-parallel-plate-capacitors-and-each-of-capacitance-68542c497c09d044e4c1a130"
+  },
+  {
+   "id": "gm-68542c497c09d044e4c1a12e",
+   "no": 13,
+   "q": "A parallel plate capacitor is filled equally (half) with two dielectrics of dielectric constant $\\varepsilon_1$ and $\\varepsilon_2$ , as shown in figures. The distance between the plates is d and area of each plate is A. If capacitance in first configuration and second configuration are $C_1$ and $C_2$ respectively, then $\\frac{C_1}{C_2}$ is :",
+   "o": [
+    "$\\frac{\\varepsilon_1 \\varepsilon_2^2}{\\left(\\varepsilon_1+\\varepsilon_2\\right)^2}$",
+    "$\\frac{4 \\varepsilon_1 \\varepsilon_2}{\\left(\\varepsilon_1+\\varepsilon_2\\right)^2}$",
+    "$\\frac{\\varepsilon_1 \\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}$",
+    "$\\frac{\\varepsilon_0\\left(\\varepsilon_1+\\varepsilon_2\\right)}{2}$"
+   ],
+   "a": 2,
+   "s": "Area of plate is $A$ . then $\\begin{aligned}<br/>& \\mathrm{C}=\\frac{\\varepsilon_2 \\varepsilon_0 \\mathrm{~A}}{\\mathrm{~d} / 2}=\\frac{2 \\varepsilon_2 \\varepsilon_0 \\mathrm{~A}}{\\mathrm{~d}} \\\\ & \\mathrm{C}^{\\prime}=\\frac{\\varepsilon_1 \\varepsilon_0 \\mathrm{~A}}{\\mathrm{~d} / 2}=\\frac{2 \\varepsilon_1 \\varepsilon_0 \\mathrm{~A}}{\\mathrm{~d}}<br/>\\end{aligned}$ Let $\\mathrm{C}_0=\\frac{\\varepsilon_0 \\mathrm{~A}}{\\mathrm{~d}}$ $\\begin{aligned}<br/>& \\mathrm{C}=2 \\varepsilon_2 \\mathrm{C}_0 \\\\ & \\mathrm{C}^{\\prime}=2 \\varepsilon_1 \\mathrm{C}_0<br/>\\end{aligned}$ $\\mathrm{C} \\& \\mathrm{C}^{\\prime}$ are in series $\\mathrm{C}_1=\\frac{\\mathrm{CC}^{\\prime}}{\\mathrm{C}+\\mathrm{C}^{\\prime}}=\\frac{4 \\varepsilon_2 \\varepsilon_1 \\mathrm{C}_0^2}{2 \\mathrm{C}_0\\left(\\varepsilon_2+\\varepsilon_1\\right)}$ $=\\frac{2 \\varepsilon_2 \\varepsilon_1 \\mathrm{C}_0}{\\left(\\varepsilon_2+\\varepsilon_1\\right)}$ Here $\\mathrm{C}=\\frac{\\varepsilon_1 \\varepsilon_0 \\mathrm{~A}}{2 \\mathrm{~d}}=\\frac{\\varepsilon_1 \\mathrm{C}_0}{2}$ $\\mathrm{C}^{\\prime}=\\frac{\\varepsilon_2 \\mathrm{C}_0}{2}$ $\\mathrm{C} \\& \\mathrm{C}^{\\prime}$ are inparallel $\\mathrm{C}_2=\\mathrm{C}^{\\prime}+\\mathrm{C}=\\left(\\varepsilon_1+\\varepsilon_2\\right) \\frac{\\mathrm{C}_0}{2}$ Thus $\\frac{\\mathrm{C}_1}{\\mathrm{C}_2}=\\frac{2 \\varepsilon_2 \\varepsilon_1 \\mathrm{C}_0}{\\left(\\varepsilon_2+\\varepsilon_1\\right)} \\times \\frac{2}{\\left(\\varepsilon_1+\\varepsilon_2\\right) \\mathrm{C}_0}$ $=\\frac{4 \\varepsilon_2 \\varepsilon_1}{\\left(\\varepsilon_2+\\varepsilon_1\\right)^2}$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-filled-equally-half-68542c497c09d044e4c1a12e"
+  },
+  {
+   "id": "gm-67a2eed7c8b73881fdaea358",
+   "no": 14,
+   "q": "A capacitor, $C_1=6 \\mu \\mathrm{~F}$ is charged to a potential difference of $\\mathrm{V}_0=5 \\mathrm{~V}$ using a 5 V battery. The battery is removed and another capacitor, $\\mathrm{C}_2=12 \\mu \\mathrm{~F}$ is inserted in place of the battery. When the switch 'S' is closed, the charge flows between the capacitors for some time until equilibrium condition is reached. What are the charges $\\left(q_1\\right.$ and $\\left.q_2\\right)$ on the capacitors $C_1$ and $C_2$ when equilibrium condition is reached.",
+   "o": [
+    "$q_1=10 \\mu \\mathrm{C}, \\mathrm{q}_2=20 \\mu \\mathrm{C}$",
+    "$\\mathrm{q}_1=30 \\mu \\mathrm{C}, \\mathrm{q}_2=15 \\mu \\mathrm{C}$",
+    "$\\mathrm{q}_1=20 \\mu \\mathrm{C}, \\mathrm{q}_2=10 \\mu \\mathrm{C}$",
+    "$\\mathrm{q}_1=15 \\mu \\mathrm{C}, \\mathrm{q}_2=30 \\mu \\mathrm{C}$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{q}_1^{\\prime}=6 \\times 5=30 \\mu \\mathrm{C}$ Finally $\\begin{aligned} & 6 \\mathrm{~V}_{\\mathrm{C}}+12 \\mathrm{~V}_{\\mathrm{c}}=30+0 \\\\ & 18 \\mathrm{~V}_{\\mathrm{C}}=30 \\\\ & \\mathrm{~V}_{\\mathrm{C}}=\\frac{30}{18}=\\frac{5}{3} \\mathrm{Volt} \\\\ & \\Rightarrow \\mathrm{q}_1=\\frac{6 \\times 5}{3}=10 \\mu \\mathrm{C} \\\\ & \\Rightarrow \\mathrm{q}_2=\\frac{12 \\times 5}{3}=20 \\mu \\mathrm{C}\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-charged-to-a-potential-difference-67a2eed7c8b73881fdaea358"
+  },
+  {
+   "id": "gm-68542c487c09d044e4c1a12d",
+   "no": 15,
+   "q": "Using a battery, a 100 pF capacitor is charged to 60 V and then the battery is removed. After that, a second uncharged capacitor is connected to the first capacitor in parallel. If the final voltage across the second capacitor is 20 V, its capacitance is : (in pF)",
+   "o": [
+    "$600$",
+    "$200$",
+    "$400$",
+    "$100$"
+   ],
+   "a": 2,
+   "s": "New potential $=\\frac{\\mathrm{C}_0 \\mathrm{~V}_0}{\\mathrm{C}_0+\\mathrm{C}}=\\frac{\\mathrm{V}_0}{3}$ $\\begin{aligned} & 3 \\mathrm{C}_0 \\mathrm{~V}_0=\\mathrm{C}_0 \\mathrm{~V}_0+\\mathrm{CV}_0 \\\\ & 2 \\mathrm{C}_0 \\mathrm{~V}_0=\\mathrm{CV}_0 \\\\ & \\mathrm{C} \\Rightarrow 2 \\mathrm{C}_0\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/using-a-battery-a-100-pf-capacitor-is-68542c487c09d044e4c1a12d"
+  },
+  {
+   "id": "gm-67a2eec6c8b73881fdaea2c7",
+   "no": 16,
+   "q": "A parallel plate capacitor of capacitance $1 \\mu \\mathrm{~F}$ is charged to a potential difference of 20 V . The distance between plates is $1 \\mu \\mathrm{~m}$ . The energy density between plates of capacitor is.",
+   "o": [
+    "$2 \\times 10^{-4} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$1.8 \\times 10^5 \\mathrm{~J} / \\mathrm{m}^3$",
+    "$1.8 \\times 10^3 \\mathrm{~J} / \\mathrm{m}^3$",
+    "$2 \\times 10^2 \\mathrm{~J} / \\mathrm{m}^3$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} \\text { Energy density } & =\\frac{1}{2} \\varepsilon_0 E^2 \\\\ & =\\frac{1}{2} \\varepsilon_0\\left(\\frac{V}{d}\\right)^2 \\\\ & =\\frac{1}{2}\\left(8.85 \\times 10^{-12}\\right)\\left(\\frac{20}{10^{-6}}\\right)^2 \\mathrm{~J} / \\mathrm{m}^3 \\\\ & \\simeq 1.8 \\times 10^3 \\mathrm{~J} / \\mathrm{m}^3\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-of-capacitance-is-charged-67a2eec6c8b73881fdaea2c7"
+  },
+  {
+   "id": "gm-67a2eebbc8b73881fdaea26d",
+   "no": 17,
+   "q": "Two capacitors $C_1$ and $C_2$ are connected in parallel to a battery. Charge-time graph is shown below for the two capacitors. The energy stored with them are $U_1$ and $U_2$ , respectively. Which of the given statements is true?",
+   "o": [
+    "$\\mathrm{C}_2\\gt\\mathrm{C}_1, \\mathrm{U}_2 \\lt \\mathrm{U}_1$",
+    "$\\mathrm{C}_1\\gt\\mathrm{C}_2, \\mathrm{U}_1\\gt\\mathrm{U}_2$",
+    "$\\mathrm{C}_1\\gt\\mathrm{C}_2, \\mathrm{U}_1 \\lt \\mathrm{U}_2$",
+    "$\\mathrm{C}_2\\gt\\mathrm{C}_1, \\mathrm{U}_2\\gt\\mathrm{U}_1$"
+   ],
+   "a": 4,
+   "s": "For a capacitor at steady state $q=C V \\text { and } U=\\frac{1}{2} C V^2$ Since $C_1$ and $C_2$ are connected in parallel, $V_1=V_2$ . Also from graph $q_1 < q_2$ $\\begin{aligned} & \\Rightarrow \\quad C_1 V_1 < C_2 V_2 \\\\ & \\text { i.e. } C_1 < C_2 \\text { or } C_2>C_1 \\\\ & \\qquad \\frac{U_1}{U_2}=\\frac{C_1 V_1^2}{C_2 V_2^2}=\\frac{C_1}{C_2} < 1 \\end{aligned}$ or $U_1 < U_2$ or $U_2>U_1$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-and-are-connected-in-parallel-to-67a2eebbc8b73881fdaea26d"
+  },
+  {
+   "id": "gm-67a2eeacc8b73881fdaea1e6",
+   "no": 18,
+   "q": "Consider a parallel plate capacitor of area A (of each plate) and separation 'd' between the plates. If $E$ is the electric field and $\\varepsilon_0$ is the permittivity of free space between the plates, then potential energy stored in the capacitor is",
+   "o": [
+    "$\\varepsilon_0 \\mathrm{E}^2 \\mathrm{Ad}$",
+    "$\\frac{1}{2} \\varepsilon_0 \\mathrm{E}^2 \\mathrm{Ad}$",
+    "$\\frac{1}{4} \\varepsilon_0 \\mathrm{E}^2 \\mathrm{Ad}$",
+    "$\\frac{3}{4} \\varepsilon_0 \\mathrm{E}^2 \\mathrm{Ad}$"
+   ],
+   "a": 2,
+   "s": "We know energy density $\\rho_{\\mathrm{av}}=\\frac{1}{2} \\varepsilon_0 E^2$ So potential energy $=\\rho_{a v} \\times$ Volume $\\Rightarrow \\text { P.E. }=\\frac{1}{2} \\varepsilon_0 E^2 A d$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-parallel-plate-capacitor-of-area-a-67a2eeacc8b73881fdaea1e6"
+  },
+  {
+   "id": "gm-67a2eeacc8b73881fdaea1e5",
+   "no": 19,
+   "q": "A parallel plate capacitor was made with two rectangular plates, each with a length of $l=3 \\mathrm{~cm}$ and breath of $\\mathrm{b}=1 \\mathrm{~cm}$ . The distance between the plates is $3 \\mu \\mathrm{~m}$ . Out of the following, which are the ways to increase the capacitance by a factor of 10 ? A. $l=30 \\mathrm{~cm}, \\mathrm{~b}=1 \\mathrm{~cm}, \\mathrm{~d}=1 \\mu \\mathrm{~m}$ B. $l=3 \\mathrm{~cm}, \\mathrm{~b}=1 \\mathrm{~cm}, \\mathrm{~d}=30 \\mu \\mathrm{~m}$ C. $l=6 \\mathrm{~cm}, \\mathrm{~b}=5 \\mathrm{~cm}, \\mathrm{~d}=3 \\mu \\mathrm{~m}$ D. $l=1 \\mathrm{~cm}, \\mathrm{~b}=1 \\mathrm{~cm}, \\mathrm{~d}=10 \\mu \\mathrm{~m}$ E. $l=5 \\mathrm{~cm}, \\mathrm{~b}=2 \\mathrm{~cm}, \\mathrm{~d}=1 \\mu \\mathrm{~m}$ Choose the correct answer from the options given below:",
+   "o": [
+    "A only",
+    "C only",
+    "B and D only",
+    "$C$ and $E$ only"
+   ],
+   "a": 4,
+   "s": "We know $C=\\frac{A \\varepsilon_0}{d}$ $=\\frac{b \\ell \\varepsilon_0}{d}$ So to increase the capacitance by 10 factor $\\left(\\frac{A}{d}\\right)$ has to increase by 10 fator. For option (A) $\\quad C^{\\prime}=\\frac{(30 \\ell) b \\varepsilon_0}{\\left(\\frac{d}{3}\\right)}=30 \\mathrm{C}$ For option (B) $\\quad C^{\\prime}=\\frac{\\ell b \\varepsilon_0}{10 d}=\\frac{C}{10}$ For option (C) $\\quad C^{\\prime}=\\frac{(2 \\ell) 5 b \\varepsilon_0}{d}=10 \\mathrm{C}$ For option (D) $\\quad C^{\\prime}=\\frac{\\left(\\frac{\\ell}{3}\\right) b \\varepsilon_0}{\\left(\\frac{10 d}{3}\\right)}=\\frac{C}{10}$ For option (E) $\\quad C^{\\prime}=\\frac{\\left(\\frac{\\ell}{3}\\right) 5(2 b) \\varepsilon_0}{\\left(\\frac{d}{3}\\right)}=10 C$ Clearly (C) and (E) are the situation for 10 C",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-was-made-with-two-67a2eeacc8b73881fdaea1e5"
+  },
+  {
+   "id": "gm-67a2ee9ac8b73881fdaea151",
+   "no": 20,
+   "q": "Identify the valid statements relevant to the given circuit at the instant when the key is closed. A. There will be no current through resistor $R$ . B. There will be maximum current in the connecting wires. C. Potential difference between the capacitor plates A and B is minimum. D. Charge on the capacitor plates is minimum. Choose the correct answer from the options given below:",
+   "o": [
+    "A, C Only",
+    "A, B, D Only",
+    "C, D Only",
+    "B, C, D Only"
+   ],
+   "a": 4,
+   "s": "Capacitor behaves like closed circuit at $t=0$ and charge is zero. $\\mathrm{A} X, \\mathrm{~B} \\checkmark, \\mathrm{C} \\checkmark, \\mathrm{D} \\checkmark$",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/identify-the-valid-statements-relevant-to-the-given-67a2ee9ac8b73881fdaea151"
+  },
+  {
+   "id": "gm-67a2ee88c8b73881fdaea0bb",
+   "no": 21,
+   "q": "A parallel-plate capacitor of capacitance $40 \\mu \\mathrm{~F}$ is connected to a 100 V power supply. Now the intermediate space between the plates is filled with a dielectric material of dielectric constant $\\mathrm{K}=2$ . Due to the introduction of dielectric material, the extra charge and the change in the electrostatic energy in the capacitor, respectively, are",
+   "o": [
+    "4 mC and 0.2 J",
+    "8 mC and 2.0 J",
+    "2 mC and 0.4 J",
+    "2 mC and 0.2 J"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\Delta \\mathrm{q}=(\\mathrm{KC}-\\mathrm{C}) \\mathrm{V} \\\\ & =40 \\times 10^{-6} \\times 100 \\\\ & =4000 \\times 10^{-3}=4 \\mathrm{mC} \\\\ & \\Delta \\mathrm{U}=\\frac{1}{2} \\mathrm{C}^{\\prime} \\mathrm{V}^2-\\frac{1}{2} \\mathrm{CV}^2=\\frac{1}{2}(\\mathrm{~K}-1) \\mathrm{CV}^2 \\\\ & =\\frac{1}{2} \\mathrm{CV}^2(2-1) \\\\ & =\\frac{1}{2} \\mathrm{CV}^2=\\frac{1}{2} \\times 40 \\times 10^{-6} \\times 10000 \\\\ & =0.2 \\mathrm{~J}\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-of-capacitance-is-connected-to-67a2ee88c8b73881fdaea0bb"
+  },
+  {
+   "id": "gm-66446750970e6e9ab542d22c",
+   "no": 22,
+   "q": "A bulb and a capacitor are connected in series across an ac supply. A dielectric is then placed between the plates of the capacitor. The glow of the bulb:",
+   "o": [
+    "increases",
+    "decreases",
+    "remains same",
+    "becomes zero"
+   ],
+   "a": 1,
+   "s": "$Z=\\sqrt{R^2+X_C^2} \\& X_C=\\frac{1}{W C}$ due to dielectric $\\mathrm{C} \\uparrow \\Rightarrow \\mathrm{X}_{\\mathrm{C}} \\downarrow \\Rightarrow \\mathrm{Z} \\downarrow$ So, current increases $\\&$ thus bulb will glow more brighter.",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-bulb-and-a-capacitor-are-connected-in-66446750970e6e9ab542d22c"
+  },
+  {
+   "id": "gm-66446751970e6e9ab542d235",
+   "no": 23,
+   "q": "A capacitor is made of a flat plate of area A and a second plate having a stair-like structure as shown in figure. If the area of each stair is $\\frac{A}{3}$ and the height is $d$ , the capacitance of the arrangement is :",
+   "o": [
+    "$\\frac{13 \\epsilon_o A}{17 d}$",
+    "$\\frac{11 \\epsilon_{\\mathrm{o}} \\mathrm{A}}{18 \\mathrm{~d}}$",
+    "$\\frac{18 \\epsilon_{\\mathrm{o}} \\mathrm{A}}{11 \\mathrm{~d}}$",
+    "$\\frac{11 \\epsilon_{\\mathrm{o}} \\mathrm{A}}{20 \\mathrm{~d}}$"
+   ],
+   "a": 2,
+   "s": "All capacitor are in parallel combination. Also effective area is common area only $\\begin{aligned} & \\Rightarrow C_{\\text {eq }}=C_1+C_2+C_3 \\\\ & \\Rightarrow C_{\\text {eq }}=\\frac{A \\varepsilon_0}{3 d}+\\frac{A \\varepsilon_0}{3(2 d)}+\\frac{A \\varepsilon_0}{3(3 d)} \\\\ & \\Rightarrow C_{\\text {eq }}=\\frac{A \\varepsilon_0}{3}\\left(\\frac{11}{6 d}\\right) \\\\ & \\Rightarrow C_{\\text {eq }}=\\frac{11 A \\varepsilon_0}{18 d}\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-made-of-a-flat-plate-66446751970e6e9ab542d235"
+  },
+  {
+   "id": "gm-66446747970e6e9ab542d1d9",
+   "no": 24,
+   "q": "A capacitor has air as dielectric medium and two conducting plates of area $12 \\mathrm{~cm}^2$ and they are $0.6 \\mathrm{~cm}$ apart. When a slab of dielectric having area $12 \\mathrm{~cm}^2$ and $0.6 \\mathrm{~cm}$ thickness is inserted between the plates, one of the conducting plates has to be moved by $0.2 \\mathrm{~cm}$ to keep the capacitance same as in previous case. The dielectric constant of the slab is : (Given $\\epsilon_0=8.834 \\times 10^{-12} \\mathrm{~F} / \\mathrm{m}$ )",
+   "o": [
+    "$1$",
+    "$1.33$",
+    "$0.66$",
+    "$1.50$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\frac{\\mathrm{A} \\varepsilon_{\\mathrm{o}}}{\\mathrm{d}}=\\frac{\\mathrm{A} \\varepsilon_{\\mathrm{o}}}{\\left(0.2+\\frac{\\mathrm{d}}{\\mathrm{k}}\\right)} \\\\ & 0.6=0.2+\\frac{0.6}{\\mathrm{k}} \\\\ & \\mathrm{k}=\\frac{3}{2}\\end{aligned}$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-has-air-as-dielectric-medium-and-66446747970e6e9ab542d1d9"
+  },
+  {
+   "id": "gm-6682bd79ba0e94a3c4025cde",
+   "no": 25,
+   "q": "Two identical capacitors have same capacitance C . One of them is charged to the potential V and other to the potential 2 V . The negative ends of both are connected together. When the positive ends are also joined together, the decrease in energy of the combined system is :",
+   "o": [
+    "1 4 C V 2",
+    "2 C V 2",
+    "1 2 C V 2",
+    "3 4 C V 2"
+   ],
+   "a": 1,
+   "s": "The common potential after connection would be, V C = q n e t C n e t = C V + C 2 V 2 C ⇒ V C = 3 V 2 Therefore, loss of energy = 1 2 C V 2 + 1 2 C 2 V 2 − 1 2 2 C 3 V 2 2 = C V 2 4",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-capacitors-have-same-capacitance-c-6682bd79ba0e94a3c4025cde"
+  },
+  {
+   "id": "gm-6682bd78ba0e94a3c4025cda",
+   "no": 26,
+   "q": "A galvanometer G of 2 Ω resistance is connected in the given circuit. The ratio of charge stored in C 1 and C 2 is:",
+   "o": [
+    "2 3",
+    "3 2",
+    "1",
+    "1 2"
+   ],
+   "a": 4,
+   "s": "In steady state: R e q = 12 Ω Current through the branches with resistance, I = 6 12 = 0 . 5 A Now, potential drop across C 1 = 3 V and potential drop C 2 = 4 V Charge on the first capacitor, q 1 = C 1 V 1 = 12 μ C Charge on the second capacitor, q 2 = C 2 V 2 = 24 μ C Therefore, q 1 q 2 = 1 2",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-galvanometer-g-of-2-resistance-is-6682bd78ba0e94a3c4025cda"
+  },
+  {
+   "id": "gm-6682bd79ba0e94a3c4025cdd",
+   "no": 27,
+   "q": "A capacitor of capacitance 100 μF is charged to a potential of 12 V and connected to a 6 . 4 mH inductor to produce oscillations. The maximum current in the circuit would be :",
+   "o": [
+    "3 . 2 A",
+    "1 . 5 A",
+    "2 . 0 A",
+    "1 . 2 A"
+   ],
+   "a": 2,
+   "s": "By energy conservation, it follows that 1 2 C V 2 = 1 2 L I max 2 . . . 1 Equation (1) implies that I max = C L V = 100 × 10 - 6 6 . 4 × 10 - 3 × 12 = 12 8 = 1 . 5 A",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-of-capacitance-100-f-is-charged-6682bd79ba0e94a3c4025cdd"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686b2",
+   "no": 28,
+   "q": "In the network shown below, the charge accumulated in the capacitor in steady state will be:",
+   "o": [
+    "10 . 3 &#160; &#956; C",
+    "4 . 8 &#160; &#956; C",
+    "12 &#160; &#956; C",
+    "7 . 2 &#956; C"
+   ],
+   "a": 4,
+   "s": "In steady state, capacitor behaves as open circuit, so no current will flow. The total resistance of the circuit is, R = 6 + 4 &#160; &#937; = 10 &#160; &#937; The current flowing through the circuit is I = 3 &#160; V 10 &#160; &#937; Potential difference on 6 &#160; &#937; resistor V ' = 3 10 &#215; 6 = 1 . 8 &#160; V The charge on the capacitor is, Q = C V ' = 4 &#160; &#956;F &#215; 1 . 8 &#160; V = 7 . 2 &#160; &#956;C",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-the-network-shown-below-the-charge-accumulated-648b5a71417cc3fb48d686b2"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68547",
+   "no": 29,
+   "q": "The electric field in an electromagnetic wave is given as E &#8594; = 20 sin &#969; t - x c j &#8594; N &#160; C - 1 , where &#969; and c are angular frequency and velocity of electromagnetic wave respectively. The energy contained in a volume of 5 &#215; 10 - 4 &#160; m 3 will be (Given &#949; 0 = 8 . 85 &#215; 10 - 12 C 2 &#160; N - 1 &#160; m - 2 )",
+   "o": [
+    "88 . 5 &#215; 10 - 13 &#160; J",
+    "17 . 7 &#215; 10 - 13 &#160; J",
+    "28 . 5 &#215; 10 - 13 &#160; J",
+    "8 . 85 &#215; 10 - 13 &#160; J"
+   ],
+   "a": 4,
+   "s": "Given that, E &#8594; = 20 sin &#969; t - x c j &#8594; N &#160; C - 1 The average energy density of an electromagnetic wave is 1 2 &#949; 0 E 2 0 . The total energy stored is E total&#160; = 1 2 &#949; 0 E 0 2 &#215; &#160; v o l u m e &#8658; E t o t a l = 1 2 &#215; 8 . 85 &#215; 10 - 12 &#215; ( 20 ) 2 &#215; 5 &#215; 10 - 4 = 8 . 85 &#215; 10 - 13 &#160; J",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-an-electromagnetic-wave-is-648b5a70417cc3fb48d68547"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68555",
+   "no": 30,
+   "q": "A parallel plate capacitor of capacitance 2 &#160; F is charged to a potential V . The energy stored in the capacitor is E 1 . The capacitor is now connected to another uncharged identical capacitor in parallel combination. The energy stored in the combination is E 2 . The ratio E 2 E 1 is",
+   "o": [
+    "2 : &#160; 1",
+    "2 : &#160; 3",
+    "1 : &#160; 2",
+    "1 : &#160; 4"
+   ],
+   "a": 3,
+   "s": "The charge on the plates of the first capacitor when connected against the potential difference V is given by Q = C V = 2 V When both the capacitors are connected, from the conservation of charge, it can be written that 2 V = 2 V ' + 2 V ' &#8658; V ' = 1 2 V where, V ' is the new potential difference across each capacitor. The formula to calculate the energy stored in the first capacitor is given by E 1 = 1 2 &#215; C &#215; V 2 = 1 2 &#215; 2 &#215; V 2 = V 2 &#160; &#160; &#160; . . . 1 For the second case, the energy stored in the combination of capacitor is given by E 2 = 1 2 n C V ' 2 = 1 2 &#215; 2 &#215; V 2 4 &#215; 2 = V 2 2 &#160; &#160; &#160; . . . 2 Divide equation (2) by equation (1) to obtain the required ratio of the stored energy. E 2 E 1 = V 2 2 V 2 = 1 2",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-of-capacitance-2-f-648b5a70417cc3fb48d68555"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653c4",
+   "no": 31,
+   "q": "Capacitance (in $F$ ) of a spherical conductor with radius $1 \\mathrm{~m}$ is",
+   "o": [
+    "$1.1 \\times 10^{-10}$",
+    "$10^{-6}$",
+    "$9 \\times 10^{-9}$",
+    "$10^{-3}$"
+   ],
+   "a": 1,
+   "s": "$4 \\pi \\in_0 R=1.1 \\times 10^{-10}$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/capacitance-in-of-a-spherical-conductor-with-648b5a61417cc3fb48d653c4"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653a5",
+   "no": 32,
+   "q": "If there are n capacitors in parallel connected to V volt source, then the energy stored is equal to",
+   "o": [
+    "$\\mathrm{CV}$",
+    "$\\frac{1}{2} \\mathrm{nCV}^2$",
+    "$\\mathrm{CV}^2$",
+    "$\\frac{1}{2 n} CV^2$"
+   ],
+   "a": 2,
+   "s": "$E=\\sum \\frac{1}{2} C V^2=\\frac{1}{2} n C V^2$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/if-there-are-n-capacitors-in-parallel-connected-648b5a61417cc3fb48d653a5"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65495",
+   "no": 33,
+   "q": "A sheet of aluminium foil of negligible thickness is introduced between the plates of a capacitor. The capacitance of the capacitor",
+   "o": [
+    "decreases",
+    "remains unchanged",
+    "becomes infinite",
+    "increases"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-sheet-of-aluminium-foil-of-negligible-thickness-648b5a61417cc3fb48d65495"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65498",
+   "no": 34,
+   "q": "The work done in placing a charge of $8 \\times 10^{-18}$ coulomb on a condenser of capacity 100 micro-farad is",
+   "o": [
+    "$16 \\times 10^{-32}$ joule",
+    "$3.1 \\times 10^{-26}$ joule",
+    "$4 \\times 10^{-10}$ joule",
+    "$32 \\times 10^{-32}$ joule"
+   ],
+   "a": 4,
+   "s": "Work done $=\\frac{1}{2} \\frac{\\mathrm{q}^2}{\\mathrm{c}}=\\frac{\\left(8 \\times 10^{-18}\\right)^2}{2 \\times 100 \\times 10^{-8}}=32 \\times 10^{-32} \\mathrm{~J}$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-work-done-in-placing-a-charge-of-648b5a61417cc3fb48d65498"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65661",
+   "no": 35,
+   "q": "A parallel plate capacitor is made by stacking n equally spaced plates connected alternatively. If the capacitance between any two adjacent plates is C then the resultant capacitance is",
+   "o": [
+    "$(n-1) C$",
+    "$(n+1) C$",
+    "$C$",
+    "$nC$"
+   ],
+   "a": 1,
+   "s": "$C_{e q}=(n-1) C(\\because$ all capacitors are in parallel $)$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-made-by-stacking-648b5a62417cc3fb48d65661"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658da",
+   "no": 36,
+   "q": "Let $C$ be the capacitance of a capacitor discharging through a resistor R. Suppose $t_1$ is the time taken for the energy stored in the capacitor to reduce to half its initial value and $t_2$ is the time taken for the charge to reduce to one-fourth its initial value. Then the ratio $t_1 / t_2$ will be",
+   "o": [
+    "1",
+    "$\\frac{1}{2}$",
+    "$\\frac{1}{4}$",
+    "2"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{U}=\\frac{1}{2} \\frac{\\mathrm{q}^2}{\\mathrm{C}}=\\frac{1}{2 \\mathrm{C}}\\left(\\mathrm{q}_0 \\mathrm{e}^{-\\mathrm{t} / \\mathrm{T}}\\right)^2=\\frac{\\mathrm{q}_0^2}{2 \\mathrm{C}} \\mathrm{e}^{-2 \\mathrm{t} / \\mathrm{T}} \\quad($ where $\\tau=\\mathrm{CR})$ $\\mathrm{U}=\\mathrm{U}_{\\mathrm{i}} \\mathrm{e}^{-2 \\mathrm{t} / \\mathrm{\\tau}}$ $\\frac{1}{2} \\mathrm{U}_{\\mathrm{i}}=\\mathrm{U}_{\\mathrm{i}} \\mathrm{e}^{-2 \\mathrm{t}_1 / \\mathrm{\\tau}}$ $\\frac{1}{2}=\\mathrm{e}^{-2 \\mathrm{t}_1 / \\tau} \\Rightarrow \\mathrm{t}_1=\\frac{\\mathrm{T}}{2} \\ln 2$ Now $\\quad \\mathrm{q}=\\mathrm{q}_0 \\mathrm{e}^{-\\mathrm{t} / \\mathrm{T}}$ $\\frac{1}{4} \\mathrm{q}_0=\\mathrm{q}_0 \\mathrm{e}^{-\\mathrm{t} / 2 \\mathrm{~T}}$ $\\mathrm{t}_2=\\operatorname{T} \\ln 4=2 \\operatorname{T} \\ln 2$ $\\therefore \\quad \\frac{\\mathrm{t}_1}{\\mathrm{t}_2}=\\frac{1}{4}$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/let-be-the-capacitance-of-a-capacitor-discharging-648b5a62417cc3fb48d658da"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65659",
+   "no": 37,
+   "q": "A fully charged capacitor has a capacitance ' $C$ ' it is discharged through a small coil of resistance wire embedded in a thermally insulated block of specific heat capacity ' $s$ ' and mass ' $\\mathrm{m}$ '. If the temperature of the block is raised by ' $\\Delta \\mathrm{T}$ '. The potential difference $V$ across the capacitance is",
+   "o": [
+    "$\\sqrt{\\frac{2 m C \\Delta T}{s}}$",
+    "$\\frac{\\mathrm{mC} \\Delta \\mathrm{T}}{\\mathrm{s}}$",
+    "$\\frac{\\mathrm{ms} \\Delta \\mathrm{T}}{\\mathrm{c}}$",
+    "$\\sqrt{\\frac{2 m s \\Delta T}{C}}$"
+   ],
+   "a": 4,
+   "s": "Dimensionally only $4^{\\text {th }}$ option is correct.",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-fully-charged-capacitor-has-a-capacitance-648b5a62417cc3fb48d65659"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657a1",
+   "no": 38,
+   "q": "A battery is used to charge a parallel plate capacitor till the potential difference between the plates becomes equal to the electromotive force of the battery. The ratio of the energy stored in the capacitor and the work done by the battery will be",
+   "o": [
+    "$1$",
+    "$2$",
+    "$\\frac{1}{4}$",
+    "$\\frac{1}{2}$"
+   ],
+   "a": 4,
+   "s": "$\\frac{\\frac{1}{2} q v}{q v}=\\frac{1}{2}$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-battery-is-used-to-charge-a-parallel-648b5a62417cc3fb48d657a1"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657bb",
+   "no": 39,
+   "q": "A parallel plate condenser with a dielectric of dielectric constant $\\mathrm{K}$ between the plates has a capacity $\\mathrm{C}$ and is charged to a potential $\\mathrm{~V ~volts}$ . The dielectric slab is slowly removed from between the plates and then reinserted. The net work done by the system in this process is",
+   "o": [
+    "$1 / 2(\\mathrm{~K}-1) \\mathrm{CV}^2$",
+    "$\\mathrm{CV}^2(\\mathrm{~K}-1) / \\mathrm{K}$",
+    "$(\\mathrm{K}-1) \\mathrm{CV}^2$",
+    "zero"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-condenser-with-a-dielectric-of-648b5a62417cc3fb48d657bb"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65946",
+   "no": 40,
+   "q": "A resistor 'R' and $2 \\mu \\mathrm{F}$ capacitor in series is connected through a switch to $200 \\mathrm{~V}$ direct supply. Across the capacitor is a neon bulb that lights up at $120 \\mathrm{~V}$ . Calculate the value of $R$ to make the bulb light up $5 \\mathrm{~s}$ after the switch has been closed. $\\left(\\log _{10} 2.5=0.4\\right)$",
+   "o": [
+    "$1.7 \\times 10^5 \\Omega$",
+    "$2.7 \\times 10^6 \\Omega$",
+    "$3.3 \\times 10^7 \\Omega$",
+    "$1.3 \\times 10^4 \\Omega$"
+   ],
+   "a": 2,
+   "s": "$V_c=E\\left(1-e^{-t / R c}\\right)$ $1-e^{-t / R c}=\\frac{120}{200}=\\frac{3}{5}$ $\\Rightarrow R=\\frac{5}{1.84 \\times 10^{-6}}=2.7 \\times 10^6 \\Omega$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-resistor-r-and-capacitor-in-series-is-648b5a62417cc3fb48d65946"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65822",
+   "no": 41,
+   "q": "A parallel plate capacitor with air between the plates has a capacitance of $9 \\mathrm{pF}$ . The separation between its plates is ' $d$ '. The space between the plates is now filled with two dielectrics. One of the dielectrics has dielectric constant $k_1=3$ and thickness $\\frac{d}{3}$ while the other one has dielectric constant $\\mathrm{k}_2=6$ and thickness $\\frac{2 \\mathrm{~d}}{3}$ . Capacitance of the capacitor is now",
+   "o": [
+    "$1.8 \\mathrm{pF}$",
+    "$45 \\mathrm{pF}$",
+    "$40.5 \\mathrm{pF}$",
+    "$20.25 \\mathrm{pF}$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} & C^{\\prime}=\\frac{A \\varepsilon_0}{\\frac{d_1}{3}+\\frac{d_2}{6}}=\\frac{A \\varepsilon_0}{\\frac{d}{9}+\\frac{2 d}{18}}=\\frac{18 A \\varepsilon_0}{4 d} \\\\ & C^{\\prime}=40.5 \\mathrm{PF} \\end{aligned} $$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-air-between-the-648b5a62417cc3fb48d65822"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65af6",
+   "no": 42,
+   "q": "The figure shows an experimental plot for discharging of a capacitor in an $R-C$ circuit. The time constant $\\tau$ of this circuit lies between:",
+   "o": [
+    "$150 \\mathrm{~sec}$ and $200 \\mathrm{~sec}$",
+    "$0$ and $50 \\mathrm{~sec}$",
+    "$50 \\mathrm{~sec}$ and $100 \\mathrm{~sec}$",
+    "$100 \\mathrm{~sec}$ and $150 \\mathrm{~sec}$"
+   ],
+   "a": 4,
+   "s": "For discharging of an RC circuit, $V=V_0 e^{-t / \\tau}$ So, when $V=\\frac{V_0}{2}$ $\\frac{\\mathrm{V}_0}{2}=\\mathrm{V}_0 \\mathrm{e}^{-\\mathrm{t} / \\tau}$ $\\ln \\frac{1}{2}=-\\frac{\\mathrm{t}}{\\tau} \\Rightarrow \\tau=\\frac{\\mathrm{t}}{\\ln 2}$ From graph when $\\mathrm{V}=\\frac{\\mathrm{V}_0}{2}, \\mathrm{t}=100 \\mathrm{~s} \\quad \\therefore \\tau=\\frac{100}{\\ln 2}=144.3 \\mathrm{~sec}$",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-an-experimental-plot-for-discharging-648b5a63417cc3fb48d65af6"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d6599f",
+   "no": 43,
+   "q": "Two circuits (a) and (b) have charged capacitors of capacitance C, 2C and 3C with open switches. Charges on each of the capacitor are as shown in the figures. On closing the switches Circuit (a) Circuit (b)",
+   "o": [
+    "No charge flows in (a) but charge flows from $R$ to $L$ in (b)",
+    "Charges flow from $L$ to $R$ in both (a) and (b)",
+    "Charges flow from $R$ to $L$ in (a) and from $L$ to $R$ in (b)",
+    "No charge flows in (a) but charge flows from $L$ to $R$ in (b)"
+   ],
+   "a": 3,
+   "s": "Charge (or current) always flows from higher potential to lower potential. Potential $=\\frac{\\text { Charge }}{\\text { Capacitance }}$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/two-circuits-a-and-b-have-charged-capacitors-648b5a63417cc3fb48d6599f"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659fc",
+   "no": 44,
+   "q": "A series combination of $n_1$ capacitors, each of capacity $C_1$ is charged by source of potential difference $4 \\mathrm{~V}$ . When another parallel combination of $n_2$ capacitors each of capacity $C_2$ is charged by a source of potential difference $V$ , it has the same total energy stored in it as the first combination has. The value of $C_2$ in terms of $C_1$ is then",
+   "o": [
+    "$16 \\frac{n_2}{n_1} C_1$",
+    "$\\frac{2 C_1}{n_1 n_2}$",
+    "$2 \\frac{n_2}{n_1} C_1$",
+    "$\\frac{16 C_1}{n_1 n_2}$"
+   ],
+   "a": 4,
+   "s": "Equivalent capacitance of $n_2$ number of capacitors each of capacitance $\\mathrm{C}_2$ in parallel $=n_2 C_2$ Equivalent capacitance of $n_1$ number of capacitors each of capacitances $\\mathrm{C}_1$ in series. Capacitance of each is $C_1=\\frac{C_1}{n_1}$ According to question, total energy stored in both the combinations are same $$ \\begin{aligned} & \\text { i.e., } \\frac{1}{2}\\left(\\frac{C_1}{n_1}\\right)(4 V)^2=\\frac{1}{2}\\left(n_2 C_2 \\text { b }^2\\right. \\\\ & \\therefore C_2=\\frac{16 C_1}{n_1 n_2} \\\\ & \\end{aligned} $$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-series-combination-of-capacitors-each-of-capacity-648b5a63417cc3fb48d659fc"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65aa1",
+   "no": 45,
+   "q": "This question has Statement 1 and Statement 2 . Of the four choices given after the Statements, choose the one that best describes the two Statements. Statement 1: It is not possible to make a sphere of capacity 1 farad using a conducting material. Statement 2: It is possible for earth as its radius is $6.4 \\times 10^6 \\mathrm{~m}$ .",
+   "o": [
+    "Statement 1 is true, Statement 2 is true, Statement 2 is the correct explanation of Statement 1.",
+    "Statement 1 is false, Statement 2 is true.",
+    "Statement 1 is true, Statement 2 is true, Statement 2 is not the correct explanation of Statement 1.",
+    "Statement 1 is true, Statement 2 is false."
+   ],
+   "a": 4,
+   "s": "Capacitance of sphere is given by: $C=4 \\pi \\epsilon_0 r$ If, $C=1 \\mathrm{~F}$ then radius of sphere needed: $r=\\frac{C}{4 \\pi \\epsilon_0}=\\frac{1}{4 \\pi \\times 8.85 \\times 10^{-12}}$ or, $r=\\frac{10^{12}}{4 \\pi \\times 8.85}=9 \\times 10^9 \\mathrm{~m}$ $9 \\times 10^9 \\mathrm{~m}$ is very large, it is not possible to obtain such a large sphere. Infact earth has radius $6.4 \\times 10^6 \\mathrm{~m}$ only and capacitance of earth is $711 \\mu \\mathrm{F}$ .",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/this-question-has-statement-1-and-statement-2-648b5a63417cc3fb48d65aa1"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b61",
+   "no": 46,
+   "q": "Two capacitors C 1 and C 2 are charged to 120 V and 200 V respectively. It is found that by connecting them together the potential on each one can be made zero. Then:",
+   "o": [
+    "3 C 1 + 5 C 2 = 0",
+    "9 C 1 = 4 C 2",
+    "5 C 1 = 3 C 2",
+    "3 C 1 = 5 C 2"
+   ],
+   "a": 4,
+   "s": "For potential to be made zero, after connection 120 C 1 = 200 C 2 &#8658; 3 C 1 = 5 C 2",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-c-1-and-c-2-are-648b5a63417cc3fb48d65b61"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ab8",
+   "no": 47,
+   "q": "The capacitor of an oscillatory circuit is enclosed in a container. When the container is evacuated, the resonance frequency of the circuit is $10 \\mathrm{kHz}$ . When the container is filled with a gas, the resonance frequency changes by $50 \\mathrm{~Hz}$ . The dielectric constant of the gas is",
+   "o": [
+    "$1.001$",
+    "$2.001$",
+    "$1.01$",
+    "$3.01$"
+   ],
+   "a": 3,
+   "s": "The dielectric constant of the gas is $1.01$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-capacitor-of-an-oscillatory-circuit-is-enclosed-648b5a63417cc3fb48d65ab8"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b4f",
+   "no": 48,
+   "q": "In an LCR circuit as shown below both switches are open initially. Now switch S 1 is closed, S 2 kept open. ( q is charge on the capacitor and &#964; = RC &#160; is capacitive time constant). Which of the following statement is correct?",
+   "o": [
+    "At t = 2 &tau; , q = CV 1 - e - 2",
+    "At t = &#964; 2 ,&#160; q = CV&#160; 1 - e -1",
+    "Work done by the battery is half of the energy dissipated in the resistor",
+    "At t = &tau; , q = CV / 2"
+   ],
+   "a": 1,
+   "s": "q = CV 1 - e t / &tau; At t = 2 &tau; q = CV 1 - e - 2",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-an-lcr-circuit-as-shown-below-both-648b5a63417cc3fb48d65b4f"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c73",
+   "no": 49,
+   "q": "A parallel plate capacitor of area $60 \\mathrm{~cm}^2$ and separation $3 \\mathrm{~mm}$ is charged initially to $90 \\mu \\mathrm{C}$ . If the medium between the plate gets slightly conducting and the plate loses the charge initially at the rate of $2.5 \\times 10^{-8} \\mathrm{C} / \\mathrm{s}$ , then what is the magnetic field between the plates ?",
+   "o": [
+    "$2.5 \\times 10^{-8} \\mathrm{~T}$",
+    "$2.0 \\times 10^{-7} \\mathrm{~T}$",
+    "$1.63 \\times 10^{-11} \\mathrm{~T}$",
+    "Zero"
+   ],
+   "a": 4,
+   "s": "Magnetic field between the plates in this case is zero.",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-of-area-and-separation-648b5a63417cc3fb48d65c73"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c17",
+   "no": 50,
+   "q": "To establish an instantaneous current of $2 \\mathrm{~A}$ through a $1 \\mu \\mathrm{F}$ capacitor ; the potential difference across the capacitor plates should be changed at the rate of:",
+   "o": [
+    "$2 \\times 10^4 \\mathrm{~V} / \\mathrm{s}$",
+    "$4 \\times 10^6 \\mathrm{~V} / \\mathrm{s}$",
+    "$2 \\times 10^6 \\mathrm{~V} / \\mathrm{s}$",
+    "$4 \\times 10^4 \\mathrm{~V} / \\mathrm{s}$"
+   ],
+   "a": 3,
+   "s": "As, C $=\\frac{\\mathrm{Q}}{\\mathrm{V}}=\\frac{\\mathrm{It}}{\\mathrm{V}}$ $$ \\begin{aligned} & \\Rightarrow \\frac{\\mathrm{V}}{\\mathrm{t}}=\\frac{\\mathrm{I}}{\\mathrm{C}}=\\frac{2}{1 \\times 10^{-6}} \\\\ & =2 \\times 10^6 \\mathrm{~V} / \\mathrm{s} \\end{aligned} $$",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/to-establish-an-instantaneous-current-of-through-a-648b5a63417cc3fb48d65c17"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d21",
+   "no": 51,
+   "q": "A parallel plate capacitor is made of two circular plates separated by a distance of 5 mm and with a dielectric of dielectric constant 2.2 between them. When the electric field in the dielectric is 3 &#215; 1 0 4 &#160;V/m , the charge density of the positive plate will be close to :",
+   "o": [
+    "6 × 1 0 - 7 C / m 2",
+    "3 &times; 1 0 - 7 C / m 2",
+    "3 &times; 1 0 4 C / m 2",
+    "6 &times; 1 0 4 C / m 2"
+   ],
+   "a": 1,
+   "s": "E = 3 &#215; 1 0 4 &#160;V/m We know that Q = CV = k &#949; 0 A d &#183; E &#183; d = k &#949; 0 AE Q A = k &#949; 0 E = 2.2 &#215; 8.85 &#215; 10 - 12 &#215; 3 &#215; 10 4 = 58.41 &#215; 10 - 8 = 5.84 &#215; 10 - 7 &#8776; 6 &#215; 10 - 7 C / m 2",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-made-of-two-648b5a64417cc3fb48d65d21"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d82",
+   "no": 52,
+   "q": "Three capacitances, each of 3 &#956; F , are provided. These cannot be combined to provide the resultant capacitance of :",
+   "o": [
+    "2 &mu; F",
+    "6 μ F",
+    "1.5 μ F",
+    "1 &mu; F"
+   ],
+   "a": 2,
+   "s": "Equivalent capacitance will be maximum for parallel combination and Minimum for series combination ∴ Possibilities are 1) C = 1 μ F 2) C = 9 μ F 3) 1 C = 1 6 + 1 3 = 3 6 ∴ C = 2 μ F 4) ​ C = C 2 + C = 3 2 × C = 3 2 = 1.5 μ F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/three-capacitances-each-of-3-f-are-648b5a64417cc3fb48d65d82"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dd5",
+   "no": 53,
+   "q": "A parallel plate capacitor is made of two plates of length 1 , width $w$ and separated by distance $d$ . A dielectric slab (dielectric constant $\\mathrm{K}$ ) that fits exactly between the plates is held near the edge of the plates. It is pulled into the capacitor by a force $\\mathrm{F}=-\\frac{\\partial \\mathrm{U}}{\\partial \\mathrm{x}}$ where $\\mathrm{U}$ is the energy of the capacitor when dielectric is inside the capacitor up to distance $x$ (See figure). If the charge on the capacitor is Q then the force on the dielectric when it is near the edge is:",
+   "o": [
+    "$\\frac{\\mathrm{Q}^2 \\mathrm{~d}}{2 \\mathrm{wl}^2 \\varepsilon_{\\mathrm{o}}} \\mathrm{K}$",
+    "$\\frac{\\mathrm{Q}^2 \\mathrm{~W}}{2 \\mathrm{dl}^2 \\varepsilon_0}(\\mathrm{~K}-1)$",
+    "$\\frac{\\mathrm{Q}^2 \\mathrm{~d}}{2 \\mathrm{wl}^2 \\varepsilon_{\\mathrm{o}}}(\\mathrm{K}-1)$",
+    "$\\frac{\\mathrm{Q}^2 \\mathrm{w}}{2 \\mathrm{dl}^2 \\varepsilon_{\\mathrm{o}}} \\mathrm{K}$"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-made-of-two-648b5a64417cc3fb48d65dd5"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ccc",
+   "no": 54,
+   "q": "A parallel plate capacitor having a separation between the plates $\\mathrm{d}$ , plate area $\\mathrm{A}$ and material with dielectric constant $\\mathrm{K}$ has capacitance $\\mathrm{C}_0$ . Now one-third of the material is replaced by another material with dielectric constant $2 \\mathrm{~K}$ , so that effectively there are two capacitors one with area $\\frac{1}{3} \\mathrm{~A}$ , dielectric constant $2 \\mathrm{~K}$ and another with area $\\frac{2}{3} \\mathrm{~A}$ and dielectric constant $\\mathrm{K}$ . If the capacitance of this new capacitor is $\\mathrm{C}$ then $\\frac{\\mathrm{C}}{\\mathrm{C}_0}$ is",
+   "o": [
+    "$1$",
+    "$\\frac{4}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{1}{3}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{C}_0=\\frac{\\mathrm{k} \\in_0 \\mathrm{~A}}{\\mathrm{~d}}$ $\\mathrm{C}=\\frac{\\mathrm{k} \\in_0 2}{3 \\mathrm{~d}}+\\frac{2 \\mathrm{k} \\in_0 \\mathrm{~A}}{3 \\mathrm{~d}}=\\frac{4}{3} \\frac{\\mathrm{k} \\in_0 \\mathrm{~A}}{\\mathrm{~d}}$ $\\therefore \\frac{\\mathrm{C}}{\\mathrm{C}_0}=\\frac{\\frac{4}{3} \\frac{\\mathrm{k} \\in_0 \\mathrm{~A}}{\\mathrm{~d}}}{\\frac{\\mathrm{k} \\in_0 \\mathrm{~A}}{\\mathrm{~d}}}=\\frac{4}{3}$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-having-a-separation-between-648b5a63417cc3fb48d65ccc"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e8e",
+   "no": 55,
+   "q": "The gap between the plates of a parallel plate capacitor of area A and distance between plates d , is filled with a dielectric whose relative permittivity varies linearly from &#1013; 1 at one plate to &#1013; 2 at the other. The capacitance of the capacitor is",
+   "o": [
+    "&#1013; 0 &#8712; 2 - &#8712; 1 A d ln &#8712; 2 / &#8712; 1",
+    "&#1013; 0 &#8712; 2 + &#8712; 1 A 2 d",
+    "&#1013; 0 &#8712; 1 + &#8712; 2 A d",
+    "&#1013; 0 A d ln &#8712; 2 / &#8712; 1"
+   ],
+   "a": 1,
+   "s": "1 d C = d x &#1013; 0 &#1013; A = d x &#1013; 0 &#1013; 1 + &#1013; 2 - &#1013; 1 d x A 1 C = &#8747; 1 d C = 1 &#8712; 0 A &#8747; 0 x d x &#8712; 1 + &#8712; 2 - &#8712; 1 d = ln &#8712; 2 / &#8712; 1 d &#8712; 0 A &#8712; 2 - &#8712; 1 C = &#8712; 0 A &#8712; 2 - &#8712; 1 ln &#8712; 2 / &#8712; 1 &#183; d",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-gap-between-the-plates-of-a-parallel-648b5a64417cc3fb48d65e8e"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e2f",
+   "no": 56,
+   "q": "The space between the plates of a parallel plate capacitor is filled with a 'dielectric' whose 'dielectric constant' varies with distance as per the relation: $$ \\mathrm{K}(\\mathrm{x})=\\mathrm{K}_{\\mathrm{o}}+\\lambda \\mathrm{x}(\\lambda=\\mathrm{a} \\text { constant }) $$ The capacitance $\\mathrm{C}$ , of the capacitor, would be related to its vacuum capacitance $\\mathrm{C}_{\\mathrm{o}}$ for the relation :",
+   "o": [
+    "$\\left.\\mathrm{C}=\\frac{\\lambda \\mathrm{d}}{\\ln \\left(1+\\mathrm{K}_{\\mathrm{o}} \\lambda \\mathrm{d}\\right.} \\mathrm{C}_{\\mathrm{o}}\\right)$",
+    "$\\left.\\mathrm{C}=\\frac{\\lambda}{\\mathrm{d} \\cdot \\ln \\left(1+\\mathrm{K}_{\\mathrm{o}} \\lambda \\mathrm{d}\\right.} \\mathrm{C}_{\\mathrm{o}}\\right)$",
+    "$\\left.\\mathrm{C}=\\frac{\\lambda \\mathrm{d}}{\\ln \\left(1+\\lambda \\mathrm{d} / \\mathrm{K}_{\\mathrm{o}}\\right.} \\mathrm{C}_{\\mathrm{o}}\\right)$",
+    "$\\left.\\mathrm{C}=\\frac{\\lambda}{\\mathrm{d} . \\ln \\left(1+\\mathrm{K}_{\\mathrm{o}} / \\lambda \\mathrm{d}\\right.} \\mathrm{C}_{\\mathrm{o}}\\right)$"
+   ],
+   "a": 3,
+   "s": "The value of dielectric constant is given as, $$ \\begin{aligned} &\\mathrm{K}=\\mathrm{K}_0+\\lambda \\mathrm{x} \\\\ &\\text { And, } \\mathrm{V}=\\int_0^{\\mathrm{d}} \\mathrm{Edr} \\\\ &\\mathrm{V}=\\int_0^{\\mathrm{d}} \\frac{\\sigma}{\\mathrm{K}} \\mathrm{dx} \\end{aligned} $$ $$ \\begin{aligned} &=\\sigma \\int_0^{\\mathrm{d}} \\frac{1}{\\left(\\mathrm{~K}_0+\\lambda \\mathrm{x}\\right.} \\mathrm{dx} \\\\ &=\\frac{\\sigma}{\\lambda}\\left[\\ln \\left(\\mathrm{K}_0+\\lambda \\mathrm{d}-\\ln \\mathrm{K}_0\\right]\\right. \\\\ &=\\frac{\\sigma}{\\lambda} \\ln \\left(1+\\frac{\\lambda \\mathrm{d}}{\\mathrm{K}_0}\\right) \\end{aligned} $$ Now it is given that capacitance of vacuum $=\\mathrm{C}_0$ . Thus, $\\mathrm{C}=\\frac{\\mathrm{Q}}{\\mathrm{V}}$ $$ \\begin{aligned} &=\\frac{\\sigma . \\mathrm{s}}{\\mathrm{v}}(\\text { Let surface area of plates }=\\mathrm{s}) \\\\ &=\\frac{\\sigma . \\mathrm{s}}{\\frac{\\sigma}{\\lambda} \\ln \\left(1+\\frac{\\lambda \\mathrm{d}}{\\mathrm{K}_0}\\right)} \\end{aligned} $$ $=\\mathrm{s} \\lambda \\cdot \\frac{\\mathrm{d}}{\\mathrm{d}} \\frac{1}{\\ln \\left(1+\\frac{\\lambda \\mathrm{d}}{\\mathrm{K}_0}\\right)}\\left(\\because\\right.$ in vacuum $\\left.\\varepsilon_0=1\\right)$ $\\mathrm{c}=\\frac{\\lambda \\mathrm{d}}{\\ln \\left(1+\\frac{\\lambda \\mathrm{d}}{\\mathrm{K}_0}\\right)} \\cdot \\mathrm{C}_0 \\quad\\left(\\right.$ here, $\\left.\\mathrm{C}_0=\\frac{\\mathrm{s}}{\\mathrm{d}}\\right)$",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-space-between-the-plates-of-a-parallel-648b5a64417cc3fb48d65e2f"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ff4",
+   "no": 57,
+   "q": "A combination of capacitors is set up as shown in the figure. The magnitude of the electric field, due to a point charge Q (having a charge equal to the sum of the charges on the 4 &mu; F and 9 &mu; F capacitors), at a point distant 30 m from it, would equal:",
+   "o": [
+    "420 N/C",
+    "480 N/C",
+    "240 N/C",
+    "360 N/C"
+   ],
+   "a": 1,
+   "s": "C e q = 5 &mu; F Potential of 4 &mu;F = 6 volt &there4; charge on 4 &mu;F q 4 = 24 &mu;C Potential of 9 &mu;F = 2 volt &there4; charge on 9 &mu;F q 9 = 18 &mu;C Total charge ( q ) = 42 &mu;C E = k q r 2 = 9 &times; 10 9 &times; 42 &times; 10 - 6 900 = 420 N / C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-combination-of-capacitors-is-set-up-as-648b5a64417cc3fb48d65ff4"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f98",
+   "no": 58,
+   "q": "In the figure is shown a system of four capacitors connected across a 10 &#160; V battery. The charge that will flow from switch S when it is closed is:",
+   "o": [
+    "Zero",
+    "20 &#160; &#956;C from a to b",
+    "5 &#160; &#956;C from b to a",
+    "5 &#160; &#956;C from a to b"
+   ],
+   "a": 3,
+   "s": "Finally when switch is closed, q 1 = 2 &#215; 5 = 10 &#160; &#956;C q 2 = 3 &#215; 5 = 15 &#160; &#956;C The total charge on dotted region = q 2 - q 1 = 15 - 10 = 5 &#160; &#956;C Charge 5 &#160; &#956;C flows from b to a",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/in-the-figure-is-shown-a-system-of-648b5a64417cc3fb48d65f98"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d6603b",
+   "no": 59,
+   "q": "Three capacitors each of 4 &#160; &#956; F are to be connected in such a way that the effective capacitance is 6 &#160; &#956; F . This can be done by connecting them",
+   "o": [
+    "all in series",
+    "all in parallel",
+    "two in parallel and one in series",
+    "two in series and one in parallel"
+   ],
+   "a": 4,
+   "s": "For top branch, 1 C eq = 1 4 + 1 4 &#8658; C eq = 2 &#160; &#956;F For parallel combination, C net = 2 + 4 = 6 &#160; &#956;F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/three-capacitors-each-of-4-f-are-to-648b5a64417cc3fb48d6603b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660a1",
+   "no": 60,
+   "q": "Figure shows a network of capacitors where the number indicates capacitances in micro Farad. The value of capacitance C if the equivalent capacitance between point A and B is to be 1 &#160; &#956; F is :",
+   "o": [
+    "32 23 μ F",
+    "31 23 μ F",
+    "33 23 μ F",
+    "34 23 μ F"
+   ],
+   "a": 1,
+   "s": "C e q of circuit = 32 9 &#160; &#956;F e x c l u d i n g &#160; C Now 32 9 &#160;&#956;F is in series with &#160; C so, 1 C e q = 1 C + 9 32 = 1 &#8658; &#160; &#160; &#160; C = 32 23 &#160; &#956;F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/figure-shows-a-network-of-capacitors-where-the-648b5a65417cc3fb48d660a1"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66102",
+   "no": 61,
+   "q": "In the given circuit diagram, when the current reaches a steady-state in the circuit, the charge on the capacitor of capacitance C will be:",
+   "o": [
+    "C E r 1 r 1 + r",
+    "C E",
+    "C E r 1 r 2 + r",
+    "C E r 2 r + r 2"
+   ],
+   "a": 4,
+   "s": "In steady state, current through capacitor will be zero, so current through r 1 will be zero. Hence, the net current flowing in the circuit will be, I = E r + r 2 The potential difference across the capacitor will be, V 2 = I &#215; r 2 = E r 2 r + r 2 Therefore, charge on the capacitor plate will be, q = C V 2 = C E r 2 r + r 2",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuit-diagram-when-the-current-648b5a65417cc3fb48d66102"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66101",
+   "no": 62,
+   "q": "A capacitance of 2&#160; &#956;F is required in an electrical circuit across a potential difference of 1 . 0 &#160; kV . A large number of 1 &#160; &#956; F capacitors are available which can withstand a potential difference of not more than 3 0 0 &#160; V . The minimum number of capacitors required to achieve this is:",
+   "o": [
+    "32",
+    "2",
+    "16",
+    "24"
+   ],
+   "a": 1,
+   "s": "Let us assume that we connect n (whole number) capacitors in series such that the potential difference across the combination is 1000 &#160; V . This means the potential difference across each capacitor is V c a p a c i t o r = 1000 n &#160; V &#8804; 300 &#160; V n &#10878; 1000 300 = 3 . 333 . n m i n = 4 This means we need to connect at least 4 capacitors in series to make sure that the potential across each one is less than 300 &#160; V . C e q = m n C = 2 &#160; &#956;F m 4 = 2 &#8658; m = 8 &#8756; Minimum no. of capacitors = 8 &#215; 4 = 32",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitance-of-2-f-is-required-in-648b5a65417cc3fb48d66101"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661bf",
+   "no": 63,
+   "q": "A combination of parallel plate capacitors is maintained at a certain potential difference. When a 3 &#160; mm thick slab is introduced between all the plates, in order to maintain the same potential difference, the distance between the plates is increased by 2 . 4 &#160; mm . Find the dielectric constant of the slab.",
+   "o": [
+    "6",
+    "4",
+    "3",
+    "5"
+   ],
+   "a": 4,
+   "s": "Assume initial separation as 3 &#160; mm each capacitance C 1 = &#949; 0 A 3 before C 1 = k &#949; 0 A 3 . &#949; 0 A 2.4 k &#949; 0 A 3 + &#949; 0 A 2.4 to get same capacitance &#949; 0 A 3 = k &#949; 0 A 3 &#160; . &#949; 0 A 2.4 k &#949; 0 A 3 + &#949; 0 A 2.4 3 k = 2.4 k + 3 0.6 k = 3 &#8658; k = 3 0.6 k = 30 6 = 5 .",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-combination-of-parallel-plate-capacitors-is-maintained-648b5a65417cc3fb48d661bf"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6620f",
+   "no": 64,
+   "q": "A parallel plate capacitor of capacitance 90 &#160; pF is connected to a battery of EMF 20 &#160; V . If a dielectric material of dielectric constant K = 5 3 is inserted between the plates, the magnitude of the induced charge will be:",
+   "o": [
+    "0 . 9 &#160; nC",
+    "1 . 2 &#160; nC",
+    "0 . 3 &#160; nC",
+    "2 . 4 &#160; nC"
+   ],
+   "a": 2,
+   "s": "Induced charge on the dielectric, Q i n d u c e d = K C V 1 - 1 k = 5 3 &#215; 90 &#215; 10 - 12 &#215; 20 1 - 3 5 = 1.2 &#160; nC .",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-of-capacitance-90-pf-648b5a65417cc3fb48d6620f"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6630b",
+   "no": 65,
+   "q": "The equivalent capacitance between A and B in the circuit is given below.",
+   "o": [
+    "3 . 6 &#160; &#956;F",
+    "2 . 4 &#160; &#956;F",
+    "4 . 9 &#956; F",
+    "5 . 4 &#956; F"
+   ],
+   "a": 2,
+   "s": "Simplified circuit, &#8658; 1 C e q &#160; &#160; = &#160; 1 6 + 1 12 + 1 6 = 5 12 &#160; &#8658; C eq = &#160; 12 5 = 2.4&#160; &#956; F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-equivalent-capacitance-between-a-and-b-in-648b5a65417cc3fb48d6630b"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662c0",
+   "no": 66,
+   "q": "A capacitor $\\mathrm{C}_1$ is charged up to a voltage $\\mathrm{V}=$ $60 \\mathrm{~V}$ by connecting it to battery $\\mathrm{B}$ through switch (1), Now $\\mathrm{C}_1$ is disconnected from battery and connected to a circuit consisting of two uncharged capacitors $\\mathrm{C}_2=3.0 \\mu \\mathrm{F}$ and $\\mathrm{C}_3=6.0 \\mu \\mathrm{F}$ through a switch $(2)$ as shown in the figure. The sum of final charges on $\\mathrm{C}_2$ and $\\mathrm{C}_3$ is:",
+   "o": [
+    "$36 \\mu \\mathrm{C}$",
+    "$20 \\mu \\mathrm{C}$",
+    "$54 \\mu \\mathrm{C}$",
+    "$40 \\mu \\mathrm{C}$"
+   ],
+   "a": 1,
+   "s": "The sum of final charges on $\\mathrm{C}_2$ and $\\mathrm{C}_3$ is 36 $\\mu \\mathrm{C}$ .",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-charged-up-to-a-voltage-648b5a65417cc3fb48d662c0"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662bb",
+   "no": 67,
+   "q": "A parallel plate capacitor with area $200 \\mathrm{~cm}^2$ and separation between the plates $1.5 \\mathrm{~cm}$ , is connected across a battery of emf V. If the force of attraction between the plates is $25 \\times 10^{-6} \\mathrm{~N}$ , the value of $V$ is approximately: $$ \\left.\\left(\\varepsilon_0=8.85 \\times 10^{-12} \\frac{\\mathrm{C}^2}{\\text { N.m }}\\right)^2\\right) $$",
+   "o": [
+    "$150 \\mathrm{~V}$",
+    "$100 \\mathrm{~V}$",
+    "$250 \\mathrm{~V}$",
+    "$300 \\mathrm{~V}$"
+   ],
+   "a": 3,
+   "s": "Given area of Parallel plate capacitor, $A=$ $200 \\mathrm{~cm}^2$ Separation between the plates, $d=1.5 \\mathrm{~cm}$ Force of attraction between the plates, $F=$ $25 \\times 10^{-6} \\mathrm{~N}$ $F=Q E$ $F=\\frac{Q^2}{2 A \\epsilon_0} \\quad$ (E due to parallel plate $\\left.=\\frac{\\sigma}{2 \\epsilon_0}=\\frac{Q}{A 2 \\epsilon_0}\\right)$ But $Q=C V=\\frac{\\in_0 A(V)}{d}$ $$ \\begin{gathered} \\left.\\therefore F=\\frac{\\left(\\epsilon_0 A V^2\\right)}{\\mathrm{d}^2 \\times 2 \\mathrm{~A} \\epsilon_0}\\right) \\\\ =\\frac{\\left(\\epsilon_0 A\\right)^2 \\times V^2}{d^2 \\times 2 \\times\\left(A \\epsilon_0\\right)}=\\frac{\\left(\\epsilon_0 A\\right) \\times V^2}{d^2 \\times 2} \\\\ \\text { or, } 25 \\times 10^{-6}=\\frac{\\left(8.85 \\times 10^{-12}\\right) \\times\\left(200 \\times 10^{-4}\\right) \\times V^2}{2.25 \\times 10^{-4} \\times 2} \\\\ \\Rightarrow V=\\frac{25 \\times 10^{-6} \\times 2.25 \\times 10^{-4} \\times 2}{8.85 \\times 10^{-12} \\times 200 \\times 10^{-4}} \\approx 250 \\mathrm{~V} \\end{gathered} $$",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-area-and-separation-648b5a65417cc3fb48d662bb"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66265",
+   "no": 68,
+   "q": "The equivalent capacitance between $A$ and $B$ in the circuit given below is:",
+   "o": [
+    "$4.9 \\mu \\mathrm{F}$",
+    "$3.6 \\mu \\mathrm{F}$",
+    "$5.4 \\mu \\mathrm{F}$",
+    "$2.4 \\mu \\mathrm{F}$"
+   ],
+   "a": 4,
+   "s": "The simplified circuit of the circuit given in question as follows: The equivalent capacitance between C \\& D capacitors of $2 \\mu \\mathrm{F}, 5 \\mu \\mathrm{F}$ and $5 \\mu \\mathrm{F}$ are in parallel. $\\therefore \\quad \\mathrm{C}_{\\mathrm{CD}}=2+5+5=12 \\mu \\mathrm{F}(\\because$ In parallel grouping $\\mathrm{C}_{\\mathrm{eq}}=\\mathrm{C}_1+\\mathrm{C}_2+\\ldots .+\\mathrm{C}_{\\mathrm{n}}$ ) Similarly equivalent capacitance between $\\mathrm{E}$ $\\& \\mathrm{BC}_{\\mathrm{EB}}$ $=4+2=6 \\mu \\mathrm{F}$ Now equivalent capacitance between A \\& B $\\frac{1}{\\mathrm{C}_{\\mathrm{eq}}}=\\frac{1}{6}+\\frac{1}{12}+\\frac{1}{6}=\\frac{5}{12}$ $\\Rightarrow \\mathrm{C}_{\\mathrm{eq}}=\\frac{12}{5}=2.4 \\mu \\mathrm{F}(\\because$ In series grouping, $\\frac{1}{\\mathrm{C}_{\\mathrm{eq}}}=\\frac{1}{\\mathrm{C}_1}+\\frac{1}{\\mathrm{C}_2}+\\ldots \\ldots \\ldots+\\frac{1}{\\mathrm{C}_{\\mathrm{n}}}$ )",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-equivalent-capacitance-between-and-in-the-circuit-648b5a65417cc3fb48d66265"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6637a",
+   "no": 69,
+   "q": "In the following circuit the switch S is closed at t &#160; = 0 . The charge on the capacitor C 1 as a function of time will be given by C e q = &#160; C 1 C 2 C 1 + &#160; C 2",
+   "o": [
+    "C 1 E 1 - exp ⁡ - t R C 1",
+    "C e q E e x p - t R C e q",
+    "C e q E 1 - exp ⁡ - t R C e q",
+    "C 2 E 1 - exp ⁡ - t R C 2"
+   ],
+   "a": 3,
+   "s": "In given circuit capacitors C 1 and C 2 are connected in series , so equivalent capacitance will be 1 C e q = 1 C 1 &#160; + 1 C 2 &#160; &#8658; C e q = C 1 C 2 C 1 + C 2 &#160; at t &#160; = &#160; 0 , the switch is closed and capacitors start charged, at time t charge on the capacitor is given by q = &#160; q 0 &#160; 1 - e - t / &#964; where q 0 is the maximum charge on the capacitor at steady state and &#964; is the time constant. and q 0 &#160; = C e q E and &#964; &#160; = &#160; R C e q Then from the above equation q = &#160; C e q E &#160; 1 - e - t / R C e q &#8756; q = &#160; C e q E &#160; 1 - e x p t R C e q Both capacitor will have same charge as they are connected in series",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-the-following-circuit-the-switch-s-is-648b5a65417cc3fb48d6637a"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66598",
+   "no": 70,
+   "q": "A parallel plate capacitor with square plates is filled with four dielectrics of dielectric constants K 1 , &#160; K 2 , &#160; K 3 , &#160; K 4 arranged as shown in the figure. The effective dielectric constant K will be:",
+   "o": [
+    "K = K 1 K 2 K 1 + K 2 + K 3 . K 4 K 3 + K 4",
+    "K = K 1 + K 2 K 3 + K 4 2 K 1 + K 2 + K 3 + K 4",
+    "K = ( K 1 + K 4 ) ( K 2 + K 3 ) 2 K 1 + K 2 + K 3 + K 4",
+    "K = K 1 + K 2 ( K 3 + K 4 ) K 1 + K 2 + K 3 + K 4"
+   ],
+   "a": 1,
+   "s": "C 1 and C 2 are in series. The equivalent capacitance of C 1 and C 2 is C 12 = &#8712; 0 A 2 d 2 K 1 + d 2 K 2 = &#8712; 0 A d K 1 K 2 K 1 + K 2 C 3 &#160; and &#160; C 4 &#160; are&#160;in&#160;series C 34 = &#8712; 0 A 2 d 2 K 3 + d 2 K 4 = &#8712; 0 A d K 3 K 4 K 3 + K 4 C e q = C 12 + C 34 = &#8712; 0 A d K 1 K 2 K 1 + K 2 + K 3 K 4 K 3 + K 4 &#8756; K e q = K 1 K 2 K 1 + K 2 + K 3 . K 4 K 3 + K 4",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-square-plates-is-648b5a66417cc3fb48d66598"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66537",
+   "no": 71,
+   "q": "A parallel plate capacitor is made of two square plates of side a , separated by a distance d &#160; d &#8810; a . The lower triangular portion filled with a dielectric of dielectric constant K , as shown in the figure. Capacitance of this capacitor is:",
+   "o": [
+    "K ε 0 a 2 2 d K + 1",
+    "K ε 0 a 2 d K - 1 ln ⁡ K",
+    "K ε 0 a 2 d ln ⁡ K",
+    "1 2 K ε 0 a 2 d"
+   ],
+   "a": 2,
+   "s": "Consider a small element at a distance x. It is a two capacitors in series. d c = d c 1 &#215; d c 2 d c 1 + d c 2 d c = &#949; 0 . a d x x t a n &#952; k + d - x t a n &#952; 1 &#8756; d c = &#949; 0 K . a d x - x tan &#8289; &#952; K - 1 + d . k &#8756; C = &#8747; 0 a &#949; 0 K . a d x - x tan &#8289; &#952; K - 1 + d . k = &#949; 0 k . a tan &#8289; &#952; ( K - 1 ) l n &#8201; - a tan &#8289; &#952; K - 1 &#160; + d . k d . K = &#949; 0 K a 2 d K - 1 l n &#8201; K",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-made-of-two-648b5a66417cc3fb48d66537"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d666a5",
+   "no": 72,
+   "q": "A parallel plate capacitor is of area 6 &#160; c m 2 and a separation 3 &#160; m m . The gap is filled with three dielectric materials of equal thickness (see figure) with dielectric constant K 1 = 10 , &#160; K 2 = 12 and K 3 = 14 . The dielectric constant of a material which when fully inserted in above capacitor, gives same capacitance would be:",
+   "o": [
+    "4",
+    "36",
+    "14",
+    "12"
+   ],
+   "a": 4,
+   "s": "C = ∈ 0 A d C 1 = K 1 ∈ 0 A 3 d = K 1 C 3 C 2 = K 2 C 3 C 3 = K 3 C 3 C e q = K e q C = C 3 ( K 1 + K 2 + K 3 ) K e q = K 1 + K 2 + K 3 3 = 36 3 = 12",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-of-area-6-648b5a66417cc3fb48d666a5"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666ea",
+   "no": 73,
+   "q": "A parallel plate capacitor having capacitance 12 &#8201; pF is charged by a battery to a potential difference of 10 &#8201; V between its plates. The charging battery is now disconnected and a porcelain slab of dielectric constant 6.5 is slipped between the plates. The work done by the capacitor on the slab is",
+   "o": [
+    "&#160; 560 &#160; pJ",
+    "600 &#160; pJ",
+    "508 &#160; pJ",
+    "692 &#160; pJ"
+   ],
+   "a": 3,
+   "s": "Initial energy of capacitor U i = 1 2 q 2 c = 1 2 &#215; 120 &#215; 120 12 = 600 &#160; pJ Since battery is disconnected so charge remain same. Final energy of capacitor U f = 1 2 q 2 c &#160; k = 1 2 &#215; 120 &#215; 120 12 &#215; 6 . 5 = 92 &#160; pJ W + U f = U i &#160; W = 508 &#160; pJ",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-having-capacitance-12-pf-648b5a67417cc3fb48d666ea"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6674b",
+   "no": 74,
+   "q": "In the figure shown below, the charge on the left plate of the 10F capacitor is -30C. The charge on the right plate of the 6F capacitor is:",
+   "o": [
+    "$-12 \\mu \\mathrm{C}$",
+    "$+12 \\mu \\mathrm{C}$",
+    "$-18 \\mu \\mathrm{C}$",
+    "$+18 \\mu \\mathrm{C}$"
+   ],
+   "a": 4,
+   "s": "As given in the figure, $6 \\mu \\mathrm{F}$ and $4 \\mu \\mathrm{F}$ are in parallel. Now using charge conservation Charge on $6 \\mu F$ capacitor $=\\frac{6}{6+4} \\times 30=18 \\mu C$ Since charge is asked on right plate therefore is $+18 \\mu C$",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-figure-shown-below-the-charge-on-648b5a67417cc3fb48d6674b"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66915",
+   "no": 75,
+   "q": "In the circuit shown, find C if the effective capacitance of the whole circuit is to be 0.5 &#160; &#956; F . All values in the circuit are in &#956; F .",
+   "o": [
+    "7 10 μ F",
+    "4 μ F",
+    "7 11 &#956; F",
+    "6 5 μ F"
+   ],
+   "a": 3,
+   "s": "Let us take the equivalent circuit one by one. &#8756; C e q = C &#160; &#215; 7 3 C + 7 3 = 0.5 &#8658; 7 3 C = C 2 + 7 6 &#8658; 11 6 C = 7 6 &#160; &#8658; C = 7 11 &#160; &#956; F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-find-c-if-the-648b5a67417cc3fb48d66915"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668ad",
+   "no": 76,
+   "q": "The figure shows a capacitor of capacitance C connected to a battery via a switch, having a total charge Q on it, in steady-state. When the switch S is turned from position A to position B , the energy dissipated in the circuit is",
+   "o": [
+    "1 8 Q 2 C",
+    "3 8 Q 2 C",
+    "3 4 Q 2 C",
+    "5 8 Q 2 C"
+   ],
+   "a": 2,
+   "s": "Q 0 = C &#949; Q 1 C = Q 2 3 C &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; Q 1 + Q 2 = Q 0 &#8658; Q 1 = Q 0 4 ; &#160; Q 2 = 3 Q 0 4 Energy dissipated, E = 1 2 Q 0 &#160; 2 C - 1 2 Q 1 &#160; 2 C - 1 2 Q 2 &#160; 2 3 C = 1 2 C Q 0 2 - Q 0 2 16 - 9 Q 0 2 3 &#215; 16 = Q 0 2 32 C 16 - 1 - 3 = 3 8 Q 0 2 C",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-a-capacitor-of-capacitance-c-648b5a67417cc3fb48d668ad"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66422",
+   "no": 77,
+   "q": "A parallel plate capacitor has 1 &#956; F capacitance. One of its two plates is given + 2 &#956; C charge and the other plate, + 4 &#160; &#956; C charge. The potential difference developed across the capacitor is:",
+   "o": [
+    "1 V",
+    "2 V",
+    "3 V",
+    "5 V"
+   ],
+   "a": 1,
+   "s": "Charge inside capacitor = 1 μ C V = Q C = 1 × 10 - 6 1 × 10 - 6 = 1 volt",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-1-f-capacitance-648b5a66417cc3fb48d66422"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663db",
+   "no": 78,
+   "q": "Voltage rating of a parallel plate capacitor is 500 &#160; V . Its dielectric can withstand a maximum electric field of 10 6 V / m . The plate area is 10 - 4 &#160; m 2 . What is the dielectric constant if the capacitance is 15 &#160; p F ? g i v e n &#8201; &#1013; 0 = 8.86 &#215; 10 - 12 C 2 / N m 2",
+   "o": [
+    "3.8",
+    "8.5",
+    "4.5",
+    "6.2"
+   ],
+   "a": 2,
+   "s": "Electric field inside capacitor = V d = V d A k ε 0 A k ε 0 = V C A k ε 0 ∵ k A ε 0 d = C 10 6 = 500 × 15 × 10 - 12 10 - 4 × k × 8.85 × 10 - 12 k = 15 × 500 8.85 × 10 - 4 × 10 6 = 75 8.85 k = 8.47 ≈ 8.5",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/voltage-rating-of-a-parallel-plate-capacitor-is-648b5a66417cc3fb48d663db"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66473",
+   "no": 79,
+   "q": "A capacitor with capacitance 5 &#160; &#956; F is charged to 5 &#160; &#956; C . If the plates are pulled apart to reduce the capacitance to 2 &#160; &#956; F , how much work is done?",
+   "o": [
+    "6.25 × 10 – 6 J",
+    "2.55 × 10 – 6 J",
+    "2.16 × 10 – 6 J",
+    "3.75 × 10 – 6 J"
+   ],
+   "a": 4,
+   "s": "U i n i t i a l = Q 2 2 C 1 U f i n a l = Q 2 2 C 2 Work done = U f i n a l - U i n i t i a l = Q 2 2 C 2 - Q 2 2 C 1 = 5 × 10 - 6 2 2 × 2 × 10 - 6 - 5 × 10 - 6 2 2 × 5 × 10 - 6 = 25 4 - 5 2 × 10 - 6 = 15 4 × 10 - 6 = 3.75 × 10 - 6 J",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-with-capacitance-5-f-is-charged-648b5a66417cc3fb48d66473"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664d0",
+   "no": 80,
+   "q": "The parallel combination of two air filled parallel plate capacitors of capacitance C and n C is connected to a battery of voltage, V . When the capacitors are fully charged, the battery is removed and after that a dielectric material of dielectric constant K is placed the two plates of the first capacitor. The new potential difference of the combined system is:",
+   "o": [
+    "n + 1 V K + n",
+    "n V K + n",
+    "V K + n",
+    "V"
+   ],
+   "a": 1,
+   "s": "i) ii) Battery disconnected after full charge, Total charge of the system, = C V + n C V = n + 1 C V iii) Inserting dielectric of constant K Common potential, V C = t o t a l &#8201; c h a r g e t o t a l &#8201; c a p a c i t a n c e = n + 1 C V K C + n C = n + 1 V K + n",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-parallel-combination-of-two-air-filled-parallel-648b5a66417cc3fb48d664d0"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6686b",
+   "no": 81,
+   "q": "In the given circuit, the charge on 4 &#8201; &#956; F capacitor will be:",
+   "o": [
+    "9.6 μ C",
+    "5.4 μ C",
+    "24 μ C",
+    "13.4 μ C"
+   ],
+   "a": 3,
+   "s": "The given circuit can be redrawn as: Charge on 4 &#160; &#956; F capacitor: Q = 4 &#215; 6 4 + 6 &#215; 10 Q = 24 &#160; &#956;C in series combination charge remains same. so, Q 4 &#956; F = Q 6 &#956; F = 24 &#160; &#956; C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuit-the-charge-on-4-648b5a67417cc3fb48d6686b"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665f5",
+   "no": 82,
+   "q": "Figure shows charge ( q ) versus voltage ( V ) graph for series and parallel combination of two given capacitors. The capacitances are:",
+   "o": [
+    "60 μ F and 40 μ F",
+    "50 μ F and 30 μ F",
+    "20 μ F and 30 μ F",
+    "40 μ F and 10 μ F"
+   ],
+   "a": 4,
+   "s": "Q = C V The slope of graph will give the equivalent capacitance of the combination. From graph A : C 1 + C 2 = 500 10 = 50 …(i) From graph B : C 1 C 2 C 1 + C 2 = 80 10 = 8 …(ii) From equation (i) & (ii) C 1 C 2 = 400 …(iii) C 1 + 400 C 1 = 50 ⇒ C 1 2 - 50 C 1 + 400 = 0 C 1 = 50 ± 2500 - 1600 2 = 50 ± 30 2 = 10 μ F , 40 μ F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/figure-shows-charge-q-versus-voltage-648b5a66417cc3fb48d665f5"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66800",
+   "no": 83,
+   "q": "Two identical parallel plate capacitors, of capacitance C each, have plates of area A , separated by a distance d . The space between the plates of the two capacitors, is filled with three dielectrics, of equal thickness and dielectric constants K 1 , &#160; K 2 and K 3 . The first capaciitor is filled as shown in figure I , and the second one is filled as shown in figure I I . If these two modified capacitors are charged by the same potential V , the ratio of the energy stored in the two, would be ( E 1 refers to capacitor I and E 2 to capacitor ( I I ) ):",
+   "o": [
+    "E 1 E 2 = 9 K 1 K 2 K 3 ( K 1 K 2 K 3 ) ( K 2 K 3 + K 3 K 1 K 1 + K 1 K 2 )",
+    "E 1 E 2 = ( K 1 K 2 K 3 ) ( K 2 K 3 + K 3 K 1 K 1 + K 1 K 2 ) K 1 K 2 K 3",
+    "E 1 E 2 = ( K 1 K 2 K 3 ) ( K 2 K 3 + K 3 K 1 K 1 + K 1 K 2 ) 9 K 1 K 2 K 3",
+    "E 1 E 2 = K 1 K 2 K 3 ( K 1 K 2 K 3 ) ( K 2 K 3 + K 3 K 1 K 1 + K 1 K 2 )"
+   ],
+   "a": 1,
+   "s": "Energy stored in a capacitor E = 1 2 C V 2 &#8658; E 1 E 2 = C 1 C 2 C 1 = d 3 &#8201; &#949; 0 k 1 A + d 3 &#949; 0 A k 2 + d 3 &#949; 0 A k 3 - 1 = d 3 A &#949; 0 - 1 1 k 1 + 1 k 2 + 1 k 3 - 1 = d 3 A &#949; 0 - 1 k 1 k 2 + k 2 k 3 + k 3 k 1 k 1 k 2 k 3 - 1 C 1 = 3 A &#949; 0 d k 1 k 2 k 3 k 1 k 2 + k 2 k 3 + k 3 k 1 C 2 = &#949; 0 A 3 k 1 d + &#949; 0 A 3 k 2 d + &#949; 0 A 3 k 3 d &#8756; C 1 C 2 = E 1 E 2 = 9 &#8201; k 1 k 2 k 3 k 1 + k 2 + k 3 k 1 k 2 + k 2 k 3 + k 3 k 1",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-parallel-plate-capacitors-of-capacitance-c-648b5a67417cc3fb48d66800"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d3e",
+   "no": 84,
+   "q": "A capacitor is made of two square plates each of side &lsquo; a &rsquo; making a very small angle &#945; between them, as shown in figure. The capacitance will be close to:",
+   "o": [
+    "∈ 0 a 2 d 1 - α a 2 d",
+    "∈ 0 a 2 d 1 - α a 4 d",
+    "∈ 0 a 2 d 1 + α a d",
+    "∈ 0 a 2 d 1 - 3 α a 2 d"
+   ],
+   "a": 1,
+   "s": "d c = &#8712; 0 a d x d + &#945; x &#8658; c = &#8712; 0 a &#945; I n d + &#945; x 0 a = &#8712; 0 a &#945; I n 1 + &#945; a d &#8776; &#8712; 0 a 2 d 1 - &#945; a 2 b",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-made-of-two-square-plates-648b5a69417cc3fb48d66d3e"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c5a",
+   "no": 85,
+   "q": "A parallel plate capacitor has plates of area A separated by distance d between them. It is filled with a dielectric which has a dielectric constant that varies as K x = K 0 1 + &#945; x where x is the distance measured from one of the plates. If &#945; d &#60; &#60; 1 , the total capacitance of the system is best given by the expression:",
+   "o": [
+    "A K 0 &#949; 0 d 1 + &#945; d 2",
+    "A K 0 &#949; 0 d 1 + &#945; d 2 2",
+    "A K 0 &#949; 0 d 1 + &#945; 2 d 2 2",
+    "A K 0 &#949; 0 d 1 + &#945; d"
+   ],
+   "a": 1,
+   "s": "Capacitance of element, d C = K 0 1 + &#945; x &#949; 0 A d x &#8747; 1 d C = &#8747; 0 d d x K 0 &#949; 0 A 1 + &#945; x &#8658; 1 C = 1 K 0 &#949; 0 A &#945; ln 1 + &#945; d Given &#945; d &#8810; 1 &#8658; 1 C = 1 K 0 &#949; 0 A &#945; &#945; d - &#945; 2 d 2 2 &#8658; 1 C = d K 0 &#949; 0 A 1 - &#945; d 2 &#8658; C = K 0 &#949; 0 A d 1 + &#945; d 2",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-plates-of-area-648b5a68417cc3fb48d66c5a"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669b0",
+   "no": 86,
+   "q": "A 10 &#160; &#956;F capacitor is fully charged to a potential difference of 50 &#160; V After removing the source voltage it is connected to an uncharged capacitor in parallel. Now the potential difference across them becomes 20 &#160; V . The capacitance of the second capacitor is :",
+   "o": [
+    "15 &#160; &#956;F",
+    "30 &#160; &#956;F",
+    "20 &#160; &#956;F",
+    "10 &#160; &#956;F"
+   ],
+   "a": 1,
+   "s": "V = C 1 V 1 + C 2 V 2 C 1 + C 2 20 = 10 &#215; 50 + 0 20 + C C = 15 &#956; F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-10-f-capacitor-is-fully-charged-to-648b5a67417cc3fb48d669b0"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ce4",
+   "no": 87,
+   "q": "Effective capacitance of parallel combination of two capacitors C 1 and C 2 is 10 &#956; F . When these capacitors are individually connected to a voltage source of 1 V , the energy stored in the capacitor C 2 is 4 times that of C 1 . If these capacitors are connected in series, their effective capacitance will be:",
+   "o": [
+    "4.2 μ F",
+    "3.2 μ F",
+    "1.6 μ F",
+    "8.4 μ F"
+   ],
+   "a": 3,
+   "s": "Given C 1 + C 2 = 10 μ F ...(i) 4 1 2 C 1 V 2 = 1 2 C 2 V 2 ⇒ 4 C 1 = C 2 ...(ii) From equation (i) and (ii) C 1 = 2 μ F C 2 = 8 μ F If they are in series C e q = C 1 C 2 C 1 + 2 = 1.6 μ F",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/effective-capacitance-of-parallel-combination-of-two-capacitors-648b5a68417cc3fb48d66ce4"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66a00",
+   "no": 88,
+   "q": "In the circuit shown in the figure, the total charge is 750 &#160; &#956; C and the voltage across capacitor C 2 is 20 &#160; V . Then the charge on capacitor C 2 is :",
+   "o": [
+    "450 &#160; &#956; C",
+    "590 &#160; &#956; C",
+    "160 &#160; &#956; C",
+    "650 &#160; &#956; C"
+   ],
+   "a": 2,
+   "s": "Applying Kirchoff's law we get, q 2 + q 3 = 750 q 2 + 160 = 750 q 2 = 590 &#160; &#956;C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-in-the-figure-the-648b5a67417cc3fb48d66a00"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66add",
+   "no": 89,
+   "q": "A capacitor C is fully charged with voltage V 0 . After disconnecting the voltage source, it is connected in parallel with another uncharged capacitor of capacitance C 2 . The energy loss in the process after the charge is distributed between the two capacitors is :",
+   "o": [
+    "1 2 C V 0 2",
+    "1 3 C V 0 2",
+    "1 4 C V 0 2",
+    "1 6 C V 0 2"
+   ],
+   "a": 4,
+   "s": "Heat Loss is given by, H = C 1 C 2 2 C 1 + C 2 V 1 - V 2 2 V 1 is initial voltage of capacitor C = V 0 V 2 is the initial voltage of capacitor C 2 = 0 = c &#215; c 2 2 c + c 2 V 0 - 0 2 = C 6 V 0 2 H = 1 6 C 0 V 0 2",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-c-is-fully-charged-with-voltage-648b5a68417cc3fb48d66add"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b76",
+   "no": 90,
+   "q": "A parallel plate capacitor has plate of length l , width w and separation of plates is d . It is connected to a battery of emf V . A dielectric slab of the same thickness d and of dielectric constant K = 4 is being inserted between the plates of the capacitor. At what length of the slab inside plates, will the energy stored in the capacitor be two times the initial energy stored?",
+   "o": [
+    "2 l 3",
+    "l 3",
+    "l 4",
+    "l 2"
+   ],
+   "a": 2,
+   "s": "Given, Length of plate of parallel plate capacitor is l Width of plate is w Separation of plates is d . Emf of battery is V Thickness of dielectric slab is d Dielectric constant of slab is K &#160; = &#160; 4 Capacitance of capacitor before the insertion of dielectric slab is C 0 = A &#949; 0 d = w l &#949; 0 d &#160; &#160; . . . ( 1 ) Energy stored in the capacitor before the insertion of dielectrics is given by, U 0 = 1 2 C 0 V 2 = 1 2 w l &#949; 0 d V 2 &#160; &#160; . . . ( 2 ) Suppose that, the slab is inside the plate at y distance, therefore, it becomes the combination of two capacitors one with air with length ( l - y ) and another with dielectric with length y as shown in diagram. Now the capacitance of capacitor in parallel combination is given by, C = C 1 + C 2 &#160; &#160; . . . ( 3 ) Where, C 1 = w ( l - y ) &#949; 0 d &#160; &#160; . . . ( 4 ) C 1 = w y K &#949; 0 d &#160; &#160; . . . ( 5 ) Now energy stored in this combination of capacitor is given by U = 1 2 ( C 1 + C 2 ) V 2 &#160; &#160; . . . ( 6 ) Now according to the given condition, 2 U 0 = U &#8658; 2 1 2 C 0 V 2 = 1 2 C 1 + C 2 V 2 &#8658; 2 C 0 = C 1 + C 2 &#8658; 2 &#1013; 0 w l d = &#1013; 0 K w y d + &#1013; 0 w ( l - y ) d &#8658; 2 l = K y + l - y &#8658; l = 4 y - y = 3 y &#8658; y = l 3",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-plate-of-length-648b5a68417cc3fb48d66b76"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b6f",
+   "no": 91,
+   "q": "In the circuit shown, charge on the 5 &#956; F capacitor is :",
+   "o": [
+    "18 . 00 &#956; C",
+    "10 . 90 &#956; C",
+    "16 . 36 &#956; C",
+    "5 . 45 &#956; C"
+   ],
+   "a": 4,
+   "s": "V B = 6 &#160;&#160; V C = x &#160;&#160; V D = 6 - 91 + 92 + 93 = 0 - 2 ( 6 - x ) + 4 ( x - 6 ) + 5 ( x - 0 ) = 0 - 12 + 2 &#160; x + 4 &#160; x - 24 + 5 &#160; x = 0 11 x = 36 &#8658; x = 36 11 ; q 3 = 5 &#215; 36 11 = 180 11 &#956; C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-charge-on-the-5-648b5a68417cc3fb48d66b6f"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b27",
+   "no": 92,
+   "q": "Two capacitors of capacitances C and 2 C are charged to potential differences V and 2 V , respectively. These are then connected in parallel in such a manner that the positive terminal of one is connected to the negative terminal of the other. The final energy of this configuration is :",
+   "o": [
+    "25 6 C V 2",
+    "3 2 C V 2",
+    "zero",
+    "9 2 C V 2"
+   ],
+   "a": 2,
+   "s": "Charge on C = C V Charge on 2 C = 2 C 2 V From charge conservation, 2 C ( 2 V ) - C V = ( C + 2 C ) V ' Common potential, V ' = V Final energy, U f = 1 2 C V 2 + 1 2 &#215; 2 C V 2 = 3 2 C V 2",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-of-capacitances-c-and-2-c-648b5a68417cc3fb48d66b27"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67197",
+   "no": 93,
+   "q": "Two equal capacitors are first connected in series and then in parallel. The ratio of the equivalent capacities in the two cases will be:",
+   "o": [
+    "1 : 2",
+    "1 : 4",
+    "4 : 1",
+    "2 : 1"
+   ],
+   "a": 2,
+   "s": "For series combination, 1 C e q 1 = 1 C + 1 C &#8658; C e q 1 = C 2 For parallel combination, C e q 2 = C + C &#8658; C e q 2 = 2 C &#8658; C e q 1 C e q 2 = C / 2 2 C = 1 4 = 1 : 4",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-equal-capacitors-are-first-connected-in-series-648b5a6a417cc3fb48d67197"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6746f",
+   "no": 94,
+   "q": "Consider the combination of two capacitors C 1 and C 2 , with C 2 &#62; C 1 , when connected in parallel, the equivalent capacitance is 10 times the equivalent capacitance of the same connected in series. Calculate the ratio of capacitors, C 2 C 1 .",
+   "o": [
+    "4 + 15",
+    "2 + 15",
+    "9",
+    "15 4"
+   ],
+   "a": 1,
+   "s": "When connected in parallel C e q = C 1 + C 2 When in series C eq ' = C 1 C 2 C 1 + C 2 C 1 + C 2 = 10 C 1 C 2 C 1 + C 2 C 1 + C 2 2 = 10 C 1 C 2 C 1 2 + C 2 2 - 8 C 1 C 2 = 0 dividing by C 1 2 C 2 C 1 2 - 8 C 2 C 1 + 1 = 0 Let C 2 C 1 = x x 2 - 8 x + 1 = 0 x = 8 &#177; 64 - 4 2 = 4 + 15 This question was Bonus in JEE Main 2021 exam because of incorrect data in original question.",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-combination-of-two-capacitors-c-1-648b5a6b417cc3fb48d6746f"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e6a",
+   "no": 95,
+   "q": "For changing the capacitance of a given paralle plate capacitor, a dielectric material of dielectric constant K is used, which has the same area as the plates of the capacitor. The thickness of the dielectric slab is 3 4 d , where d is the separation between the plates of parallel plate capacitor. The new capacitance C ' in terms of original capacitance C 0 is given by the following relation :",
+   "o": [
+    "C ' = 3 + K 4 K C 0",
+    "C ' = 4 + K 3 C 0",
+    "C ' = 4 K &#160; K + 3 C 0",
+    "C ' = 4 3 + K C 0"
+   ],
+   "a": 3,
+   "s": "C 0 = &#1013; 0 A &#160; d C ' = C 1 and C 2 in series. i.e. 1 C ' = 1 C 1 + 1 C 2 1 C ' = 3 d / 4 &#1013; 0 K A + d / 4 &#1013; 0 &#160; A 1 C ' = d 4 &#1013; 0 A 3 + K K C ' = 4 K C 0 3 + K",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-changing-the-capacitance-of-a-given-paralle-648b5a69417cc3fb48d66e6a"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6735e",
+   "no": 96,
+   "q": "If q f is the free charge on the capacitor plates and q b is the bound charge on the dielectric slab of dielectric constant k placed between the capacitor plates, then bound charge q b can be expressed as :",
+   "o": [
+    "q b = q f 1 - 1 k",
+    "q b = q i 1 - 1 k",
+    "q b = q f 1 + 1 k",
+    "q b = q f 1 + 1 k"
+   ],
+   "a": 2,
+   "s": "When a dielectric is inserted in a capacitor, q b = q i 1 - 1 k",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-q-f-is-the-free-charge-on-648b5a6a417cc3fb48d6735e"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67302",
+   "no": 97,
+   "q": "A parallel plate capacitor with plate area ' A ' and distance of separation ' d ' is filled with a dielectric. What is the capacity of the capacitor when permittivity of the dielectric varies as: &#949; x = &#949; 0 + k x , for 0 &#60; x &#8804; d 2 &#949; x = &#949; 0 + k d - x , for d 2 &#8804; x &#8804; d",
+   "o": [
+    "&#949; 0 + k d 2 2 / k A",
+    "k A 2 l n 2 &#949; 0 + k d 2 &#949; 0",
+    "0",
+    "k A 2 ln 2 &#949; 0 2 &#949; 0 - k d"
+   ],
+   "a": 2,
+   "s": "Taking an element of width dx at a distance x x &#60; d / 2 from left plate d c = ( &#949; 0 + k x ) A d x Capacitance of half of the capacitor 1 C = &#8747; 0 d / 2 1 d c = 1 &#160; A &#8747; 0 d / 2 d x &#949; 0 + k x 1 C = 1 k A l n &#949; 0 + k d / 2 &#949; 0 Capacitance of second half will be same C e q = C 2 = k A 2 l n 2 &#949; 0 + k d 2 &#949; 0",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-plate-area-a-648b5a6a417cc3fb48d67302"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d9",
+   "no": 98,
+   "q": "Two capacitors of capacities 2 C and C are joined in parallel and charged up to potential V . The battery is removed and the capacitor of capacity C is filled completely with a medium of dielectric constant K . The potential difference across the capacitors will now be:",
+   "o": [
+    "V K + 2",
+    "V K",
+    "3 V K + 2",
+    "3 V &#160; K"
+   ],
+   "a": 3,
+   "s": "Now, V C = 2 C V + C V K C + 2 C = 3 V &#160; K + 2",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-of-capacities-2-c-and-c-648b5a6b417cc3fb48d675d9"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67411",
+   "no": 99,
+   "q": "A parallel-plate capacitor with plate area A has separation d between the plates. Two dielectric slabs of dielectric constant K 1 and K 2 of same area A 2 and thickness d 2 are inserted in the space between the plates. The capacitance of the capacitor will be given by :",
+   "o": [
+    "&#949; 0 &#160; A &#160; d 1 2 + K 1 &#160; K 2 &#160; K 1 + K 2",
+    "&#949; 0 &#160; A &#160; d 1 2 + 2 &#160; K 1 + K 2 K 1 &#160; K 2",
+    "&#949; 0 &#160; A &#160; d 1 2 + K 1 + K 2 &#160; K 1 &#160; K 2",
+    "&#949; 0 &#160; A &#160; d 1 2 + K 1 &#160; K 2 2 &#160; K 1 + K 2"
+   ],
+   "a": 1,
+   "s": "C eq = C 1 + C 2 C 3 C 2 + C 3 C eq = A &#949; 0 2 &#160; d + K 1 &#160; A &#949; 0 &#160; d &#215; K 2 &#160; A &#949; 0 &#160; d K 1 &#160; A &#949; 0 &#160; d + K 2 &#160; A &#949; 0 &#160; d C eq = A &#949; 0 2 &#160; d + A &#949; 0 &#160; d K 1 &#160; K 2 &#160; K 1 + K 2 = A &#949; 0 &#160; d 1 2 + K 1 &#160; K 2 &#160; K 1 + K 2",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-plate-area-a-has-648b5a6b417cc3fb48d67411"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d1",
+   "no": 100,
+   "q": "In the reported figure, a capacitor is formed by placing a compound dielectric between the plates of parallel plate capacitor. The expression for the capacity of the said capacitor will be: (Given the area of the plate = A )",
+   "o": [
+    "15 34 K &#949; 0 &#160; A &#160; d",
+    "15 6 K &#949; 0 &#160; A &#160; d",
+    "25 6 K &#949; 0 &#160; A &#160; d",
+    "9 6 K &#949; 0 &#160; A &#160; d"
+   ],
+   "a": 1,
+   "s": "1 C eff = d K &#8712; 0 A + 2 d 3 K &#8712; 0 A + 3 d 5 &#8712; 0 A C eff = 15 K &#8712; 0 A 34 d",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-the-reported-figure-a-capacitor-is-formed-648b5a6b417cc3fb48d675d1"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d0",
+   "no": 101,
+   "q": "A capacitor of capacitance C = 1 &#160; &#956; F is suddenly connected to a battery of 100 &#160; V through a resistance R = 100 &#160; &#937; . The time taken for the capacitor to be charged to get 50 &#160; V is: (Take ln 2 = 0 . 69 )",
+   "o": [
+    "1 . 44 &#215; 10 - 4 &#160; s",
+    "3 . 33 &#215; 10 - 4 &#160; s",
+    "0 . 69 &#215; 10 - 4 &#160; s",
+    "0 . 30 &#215; 10 - 4 &#160; s"
+   ],
+   "a": 3,
+   "s": "V = V 0 1 - e - t R C 50 = 100 1 - e - t R C t = 0 . 69 &#215; 10 - 4 &#160; sec .",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-of-capacitance-c-1-f-648b5a6b417cc3fb48d675d0"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673bf",
+   "no": 102,
+   "q": "The material filled between the plates of a parallel plate capacitor has resistivity 200 &#160; &#937; &#160; m . The value of capacitance of the capacitor is 2 &#160; pF . If a potential difference of 40 &#160; V is applied across the plates of the capacitor, then the value of leakage current flowing out of the capacitor is: (given the value of relative permittivity of material is 50 )",
+   "o": [
+    "0.9 &#160; mA",
+    "9.0 &#160; mA",
+    "9.0 &#160; &#956; A",
+    "0.9 &#160; &#956; A"
+   ],
+   "a": 1,
+   "s": "&#961; = 200 &#160; &#937;m K = 50 C = &#1013; 0 KA d = 2 &#215; 10 &#8722; 12 &#160; F R = &#961; d A I = V R = AV &#961; d = V &#961; &#8901; C &#1013; 0 K = 40 200 &#215; 2 &#215; 10 &#8722; 12 8.85 &#215; 10 &#8722; 12 &#215; 50 = 0.9 mA",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-material-filled-between-the-plates-of-a-648b5a6b417cc3fb48d673bf"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6757d",
+   "no": 103,
+   "q": "Three capacitors C 1 = 2 &#160; &#956; F , &#160; C 2 = 6 &#160; &#956; F and C 3 = 12 &#160; &#956; F are connected as shown in the figure. Find the ratio of the charges on capacitors C 1 , &#160; C 2 and C 3 respectively.",
+   "o": [
+    "3 : 4 : 4",
+    "2 : 3 : 3",
+    "2 : 1 : 1",
+    "1 : 2 : 2"
+   ],
+   "a": 4,
+   "s": "From the above circuit diagram, the equivalent capacitance of the combination of capacitors is, C eq = C 1 + C 2 C 3 C 2 C 3 , C eq = 2 + 6 &#215; 12 6 + 12 = 6 &#160; &#956; F Then, Q C 1 Q C 2 = C 1 V C 2 C 3 C 2 + C 3 V = 2 &#215; ( 6 + 12 ) 6 &#215; 12 = 1 2 and Q C 2 = Q C 3 So, the ratio of charges are, 1 : 2 : 2 .",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/three-capacitors-c-1-2-f-648b5a6b417cc3fb48d6757d"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67517",
+   "no": 104,
+   "q": "Calculate the amount of charge on capacitor of 4 &#160; &#956;F . The internal resistance of battery is 1 &#937; :",
+   "o": [
+    "4 &#160; &#956;C",
+    "8 &#160; &#956;C",
+    "16 &#160; &#956;C",
+    "zero"
+   ],
+   "a": 2,
+   "s": "Using i = 5 4 + 1 = 1 &#160; A &#8756; V A B = i &#215; 4 = 4 &#160; V &#160; &#8756; V A C = V C B = 2 Volt &#8756; q on 4 &#956; F = C V A C = 8 &#956; C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/calculate-the-amount-of-charge-on-capacitor-of-648b5a6b417cc3fb48d67517"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6779b",
+   "no": 105,
+   "q": "If the charge on a capacitor is increased by 2 C , the energy stored in it increases by 44 % . The original charge on the capacitor is (in C )",
+   "o": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "a": 1,
+   "s": "Energy stored in a capacitor is given by E = Q 2 2 C . Let initial charge be Q 0 . Then, 1 . 44 Q 0 2 2 C = Q 0 + 2 2 2 C &#8658; 1 . 2 Q 0 = Q 0 + 2 Q 0 = 2 0 . 2 = 10 &#160; C",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-the-charge-on-a-capacitor-is-increased-648b5a6c417cc3fb48d6779b"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e20",
+   "no": 106,
+   "q": "A capacitor is connected to a 20 &#160; V battery through a resistance of 10 &#937; . It is found that the potential difference across the capacitor rises to 2 &#160; V in 1 &#160; &#956;s . The capacitance of the capacitor is _ _ _ _ _ _ _ _ &#956;F . Given In 10 9 = 0 . 105",
+   "o": [
+    "0 . 95",
+    "9 . 52",
+    "1 . 85",
+    "0 . 105"
+   ],
+   "a": 1,
+   "s": "V = V 0 1 - e - t / R C 2 = 20 1 - e - 1 &#956; s 10 C 1 10 = 1 - e - 1 &#215; 10 - 6 10 C e - 1 &#215; 10 - 6 10 C = 9 10 1 &#215; 10 - 6 10 C = ln 10 9 C = 1 &#215; 10 - 6 10 &#215; ln 10 9 = 10 - 7 1 . 05 = 1 1 . 05 &#956;F = 100 105 &#956;F = 0 . 95 &#956;F",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-connected-to-a-20-v-648b5a69417cc3fb48d66e20"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67744",
+   "no": 107,
+   "q": "A parallel plate capacitor is formed by two plates each of area 30 &#960; cm 2 separated by 1 &#160; mm . A material of dielectric strength 3 . 6 &#215; 10 7 &#160; V &#160; m - 1 is filled between the plates. If the maximum charge that can be stored on the capacitor without causing any dielectric breakdown is 7 &#215; 10 - 6 &#160; C , the value of dielectric constant of the material is : [Use 1 4 &#960; &#949; o = 9 &#215; 10 9 &#160; N &#160; m 2 &#160; C - 2 ]",
+   "o": [
+    "1 . 66",
+    "1 . 75",
+    "2 . 25",
+    "2 . 33"
+   ],
+   "a": 4,
+   "s": "The dielectric strength given is 3 . 6 &#215; 10 7 &#160; V &#160; m - 1 .and the separation is 1 &#160; mm . Therefore, maximum potential difference that can be applied will be, V m a x = 3 . 6 &#215; 10 7 &#215; d . Now, C = q m a x V m a x &#8658; k &#949; 0 A d = 7 &#215; 10 - 7 3 . 6 &#215; 10 7 &#215; d k = d &#949; 0 &#215; 30 &#960; &#215; 10 - 4 &#215; 7 &#215; 10 - 7 3 . 6 &#215; 10 7 &#215; d = 2 . 33",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-is-formed-by-two-648b5a6c417cc3fb48d67744"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678fc",
+   "no": 108,
+   "q": "Two metallic plates form a parallel plate capacitor. The distance between the plate is ' d '. A metal sheet of thickness d 2 and of area equal to area of each plate is introduced between the plates. What will be the ratio of the new capacitance to the original capacitance of the capacitor?",
+   "o": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 4",
+    "4 : 1"
+   ],
+   "a": 2,
+   "s": "Before the metal sheet is inserted, capacitance is given by C = &#949; 0 A d . After the sheet is inserted, the system is equivalent to two capacitors in series, each of capacitance C ' = &#949; 0 A d 4 = 4 C . The equivalent capacity is now 1 C ' = 1 4 C + 1 4 C &#8658; C ' = 2 C . The ratio is C C ' = 1 2 = 1 : 2",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-metallic-plates-form-a-parallel-plate-capacitor-648b5a6c417cc3fb48d678fc"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a65",
+   "no": 109,
+   "q": "A parallel plate capacitor with plate area A and plate separation d = 2 &#160; m has a capacitance of 4 &#160; &#956;F . The new capacitance of the system if half of the space between them is filled with a dielectric material of dielectric constant K = 3 (as shown in figure) will be",
+   "o": [
+    "2 &#160; &#956;F",
+    "32 &#160; &#956;F",
+    "6 &#160; &#956;F",
+    "8 &#160; &#956;F"
+   ],
+   "a": 3,
+   "s": "This parallel plate capacitor can be divided into two capacitors. One with dielectric C 1 and other without dielectric C 2 . The two capacitors will be in series. Initially C = &#949; 0 A d = 4 &#160; &#956;F Now, C 1 = k &#949; 0 A d 2 = 2 &#215; 3 &#215; &#949; 0 A d = 24 &#160; &#956;F and C 2 = &#949; 0 A d 2 = 2 &#215; &#949; 0 A d = 8 &#160; &#956;F Finally C ' = C 1 C 2 C 1 + C 2 = 24 &#215; 8 24 + 8 = 6 &#160; &#956;F",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-with-plate-area-a-648b5a6d417cc3fb48d67a65"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a64",
+   "no": 110,
+   "q": "The charge on capacitor of capacitance 15 &#956; F in the figure given below is",
+   "o": [
+    "60 &#160; &#956;C",
+    "130 &#160; &#956;C",
+    "260 &#160; &#956;C",
+    "585 &#160; &#956;C"
+   ],
+   "a": 1,
+   "s": "As we know, Q = C V Here all capacitors are connected in series. Thus, equivalent capacitance is C e q = 1 10 + 1 15 + 1 20 - 1 = 6 + 4 + 3 60 - 1 = 60 13 &#160; &#956;F Therefore, charge Q = 60 13 &#215; 13 = 60 &#160; &#956;C . As the capacitors are connected in series, charge on each capacitor wil be same.",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-charge-on-capacitor-of-capacitance-15-f-648b5a6d417cc3fb48d67a64"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a0c",
+   "no": 111,
+   "q": "Two capacitors having capacitance C 1 and C 2 respectively are connected as shown in figure. Initially, capacitor C 1 is charged to a potential difference V volt by a battery. The battery is then removed and the charged capacitor C 1 is now connected to uncharged capacitor C 2 by closing the switch S . The amount of charge on the capacitor C 2 , after equilibrium, is",
+   "o": [
+    "C 1 C 2 C 1 + C 2 V",
+    "C 1 + C 2 C 1 C 2 V",
+    "C 1 + C 2 V",
+    "C 1 - C 2 V"
+   ],
+   "a": 1,
+   "s": "The initial charge on the capacitor C 1 will be Q = C 1 V . If after closing the switch the charge flown through the circuit is q , the charge on C 2 will be q and C 1 will be Q - q . The potential across the capacitors will be same. Hence, Q - q C 1 = q C 2 &#8658; q = C 2 Q C 1 + C 2 &#8658; q = C 1 C 2 C 1 + C 2 V",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-having-capacitance-c-1-and-c-648b5a6d417cc3fb48d67a0c"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b78",
+   "no": 112,
+   "q": "A force of 10 &#160; N acts on a charged particle placed between two plates of a charged capacitor. If one plate of capacitor is removed, then the force acting on that particle will be.",
+   "o": [
+    "5 &#160; N",
+    "10 &#160; N",
+    "20 &#160; N",
+    "Zero"
+   ],
+   "a": 1,
+   "s": "Electric field due to each plate, E 1 = E 2 = &#963; 2 &#949; 0 = Q 2 A &#949; 0 Net electric field between the plates, E net = E 1 + E 2 = Q A &#949; 0 Force on charged particle between the plates, F 1 = q E n e t = q Q A &#949; 0 = 10 &#160; N Now, in second case, the net electric field, E = &#963; 2 &#949; 0 &#160; = Q 2 A &#949; 0 = 5 &#160; N Force on charged particle, F 2 = q E = q Q 2 A &#949; 0 = 5 &#160; N",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-force-of-10-n-acts-on-a-648b5a6d417cc3fb48d67b78"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e9b",
+   "no": 113,
+   "q": "A capacitor is discharging through a resistor R . Consider in time t 1 , the energy stored in the capacitor reduces to half of its initial value and in time t 2 , the charge stored reduces to one eighth of its initial value. The ratio t 1 t 2 will be",
+   "o": [
+    "1 2",
+    "1 3",
+    "1 4",
+    "1 6"
+   ],
+   "a": 4,
+   "s": "We know that in the discharging circuit the charge is given by, q = q 0 e - t R C &#8658; t R C = ln q 0 q In time t 1 the energy stored reduces to half. Hence, q 1 2 2 C = 1 2 &#215; q 0 2 2 C &#8658; q 0 q 1 = 2 . Therefore, t 1 R C = ln 2 = 1 2 ln 2 . In time t 2 the charge stored reduces to 1 8 th of initial value. Hence, q 2 q 0 = 1 8 . Therefore, t 2 R C = ln 8 = 3 ln 2 . Hence, t 1 t 2 = 1 2 ln 2 3 ln 2 = 1 6",
+   "c": "Capacitance",
+   "topic": "Charging and Discarging of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-discharging-through-a-resistor-r-648b5a6e417cc3fb48d67e9b"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e4b",
+   "no": 114,
+   "q": "A parallel plate capacitor filled with a medium of dielectric constant 10 , is connected across a battery and is charged. The dielectric slab is replaced by another slab of dielectric constant 15 . Then the energy of capacitor will",
+   "o": [
+    "increase by 50 %",
+    "decrease by 15 %",
+    "increase by 25 %",
+    "increase by 33 %"
+   ],
+   "a": 1,
+   "s": "When a dielectric of dielectric constant K is inserted between the plates of a capacitor C 0 , the capacitance becomes K C 0 . Energy stored in a capacitor is given by, U = 1 2 C V 2 . Now, U i = 1 2 K 1 C 0 V 2 and U f = 1 2 K 2 C 0 V 2 &#8658; &#916; U = U f - U i = 1 2 K 2 - K 1 C 0 V 2 Percentage change in the energy will be, &#916; U U i &#215; 100 = 1 2 &#215; 5 &#215; C 0 2 1 2 &#215; 10 &#215; C 0 2 &#215; 100 = 50 %",
+   "c": "Capacitance",
+   "topic": "Force and Energy stored in capacitor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-filled-with-a-medium-648b5a6e417cc3fb48d67e4b"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d679b7",
+   "no": 115,
+   "q": "A source of potential difference V is connected to the combination of two identical capacitors as shown in the figure. When key K is closed, the total energy stored across the combination is E 1 . Now key K is opened and dielectric of dielectric constant 5 is introduced between the plates of the capacitors. The total energy stored across the combination is now E 2 . The ratio E 1 E 2 will be",
+   "o": [
+    "1 10",
+    "2 5",
+    "5 13",
+    "5 26"
+   ],
+   "a": 3,
+   "s": "(i) When the switch is closed C eq = 2 C Charge on each capacitor will be q = C V . Energy E 1 = 1 2 C eq V 2 = 1 2 2 C &#215; V 2 E 1 = C V 2 (ii) When the switch is opened charge on the right capacitor remain C V while the potential on the left capacitor remains the same. Dielectric k = 5 C ' = k C C ' = 5 C Now to calculate E 2 , E 2 = 1 2 C ' V 2 + q 2 2 C ' &#8658; E 2 = 1 2 5 C V 2 + C V 2 2 5 C &#8658; E 2 = 5 C V 2 2 + C V 2 10 &#8658; E 2 = 13 C V 2 5 &#8658; E 1 E 2 = 5 13",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-source-of-potential-difference-v-is-connected-648b5a6d417cc3fb48d679b7"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67959",
+   "no": 116,
+   "q": "The total charge on the system of capacitance C 1 = 1 &#956;F , C 2 = 2 &#956;F , C 3 = 4 &#956;F and C 4 = 3 &#956;F connected in parallel is (Assume a battery of 20 &#160; V is connected to the combination)",
+   "o": [
+    "200 &#956; C",
+    "200 C",
+    "10 &#956; C",
+    "10 C"
+   ],
+   "a": 1,
+   "s": "As the given capacitors are in parallel combination, therefore, C eq = 1 + 2 + 3 + 4 &#160; &#956;F = 10 &#160; &#956;F Hence, charge flown through the switch &#8756; &#160; Q = 20 &#160; V &#215; 10 &#160; &#956;F = 200 &#160; &#956; C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-total-charge-on-the-system-of-capacitance-648b5a6c417cc3fb48d67959"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67846",
+   "no": 117,
+   "q": "Capacitance of an isolated conducting sphere of radius R 1 becomes n times when it is enclosed by a concentric conducting sphere of radius R 2 connected to earth. The ratio of their radii R 2 R 1 is:",
+   "o": [
+    "n n - 1",
+    "2 n 2 n + 1",
+    "n + 1 n",
+    "2 n + 1 n"
+   ],
+   "a": 1,
+   "s": "Capacitance of isolated conducting sphere C = 4 &#960; &#949; 0 R 1 By enclosing inside another sphere of radius R 2 , new capacitance C ' = 4 &#960; &#949; 0 R 1 R 2 R 2 - R 1 Given: 4 &#960; &#949; 0 R 1 R 2 R 2 - R 1 = n &#215; 4 &#960; &#949; 0 R 1 &#8658; R 2 R 2 - R 1 = n &#8658; R 2 R 1 R 2 R 1 - 1 = n &#8658; R 2 R 1 = n R 2 R 1 - n &#8658; R 2 R 1 = n n - 1",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/capacitance-of-an-isolated-conducting-sphere-of-radius-648b5a6c417cc3fb48d67846"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c81",
+   "no": 118,
+   "q": "A slab of dielectric constant K has the same crosssectional area as the plates of a parallel plate capacitor and thickness 3 4 d , where d is the separation of the plates. The capacitance of the capacitor when the slab is inserted between the plates will be : (Given C 0 = capacitance of capacitor with air as medium between plates.)",
+   "o": [
+    "4 K C 0 3 + K",
+    "3 K C 0 3 + K",
+    "3 + K 4 K C 0",
+    "K 4 + K"
+   ],
+   "a": 1,
+   "s": "From the above diagram, we can write, x + y + 3 d 4 = d x + y = d 4 Initially, when there is no dielectric inserted between the plates the capacitance will be, C 0 = &#1013; 0 A &#160; d . When the dielectric slab is inserted, we can assume there are 3 capacitors that are connected in series. C 1 = &#1013; 0 A x , C 2 = 4 K &#1013; 0 A 3 d and C 3 = &#1013; 0 A y The equivalent capacitance, 1 C = 1 C 1 + 1 C 2 + 1 C 3 &#8658; 1 C = 1 &#1013; 0 A x + 3 d 4 K + y &#8658; 1 C = 1 &#1013; 0 A d 4 + 3 d 4 K &#8658; C = 4 &#1013; 0 A K d 3 + K &#8658; C = 4 K C 0 3 + K",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-slab-of-dielectric-constant-k-has-the-648b5a6d417cc3fb48d67c81"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c28",
+   "no": 119,
+   "q": "Two capacitors, each having capacitance 40 &#956; F are connected in series. The space between one of the capacitors is filled with dielectric material of dielectric constant K such that the equivalence capacitance of the system became 24 &#956; F . The value of K will be :",
+   "o": [
+    "1 . 5",
+    "2 . 5",
+    "1 . 2",
+    "3"
+   ],
+   "a": 1,
+   "s": "When a dielectric is inserted between the sheets of a capacitor, its capacitance becomes K C . Now the equivalent capacitance in series combination will be, C eq = C &#215; K C C 1 + K &#8658; 24 = 40 K 1 + K &#8658; K = 1 . 5",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-capacitors-each-having-capacitance-40-f-are-648b5a6d417cc3fb48d67c28"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67de3",
+   "no": 120,
+   "q": "Two identical thin metal plates has charge q 1 and q 2 respectively such that q 1 &#62; q 2 . The plates were brought close to each other to form a parallel plate capacitor of capacitance C . The potential difference between them is :",
+   "o": [
+    "q 1 + q 2 C",
+    "q 1 - q 2 C",
+    "q 1 - q 2 2 C",
+    "2 q 1 - q 2 C"
+   ],
+   "a": 3,
+   "s": "On bringing the charged metal plates closer, electric field E &#8594; in the intervening space is E &#8594; = E 1 &#8594; + E 2 &#8594; Where Intensity of field due plate charged by q 1 is E 1 &#8594; &#160; = &#963; 1 2 &#949; 0 &#160; = &#160; q 1 2 &#949; 0 A (directed rightwards) And Intensity of field due to plate charged by q 2 is E 2 &#8594; &#160; = &#963; 2 2 &#949; 0 &#160; = &#160; q 2 2 &#949; 0 A (directed leftwards) So, Net field is given by E &#8594; = E 1 &#8594; + E 2 &#8594; &#160; &#8658; &#160; E &#160; = &#160; E 1 - &#160; E 2 &#8756; &#160; E &#160; = q 1 2 &#949; 0 A - q 2 2 &#949; 0 A = q 1 - q 2 2 &#949; 0 A &#160; &#160; &#160; . . . 1 For parallel plate capacitor C &#160; = &#160; &#949; 0 A d &#160; &#160; &#160; . . . 2 From above two equations E = q 1 - q 2 2 C d &#160; &#160; &#160; . . . 3 &#160; &#8757; &#160; Relation between intensity of field E and potential difference V between the plates is E &#160; = &#160; V d &#160; &#160; &#160; . . . 4 From equation 3 and 4 V &#160; = &#160; q 1 - q 2 2 C",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-thin-metal-plates-has-charge-q-648b5a6e417cc3fb48d67de3"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68069",
+   "no": 121,
+   "q": "A parallel plate capacitor has plate area 40 &#160; cm 2 and plates separation 2 &#160; mm . The space between the plates is filled with a dielectric medium of a thickness 1 &#160; mm and dielectric constant 5 . The capacitance of the system is:",
+   "o": [
+    "24 &#949; 0 &#160; F",
+    "3 10 &#949; 0 &#160; F",
+    "10 3 &#949; 0 &#160; F",
+    "10 &#949; 0 &#160; F"
+   ],
+   "a": 3,
+   "s": "With insertion of dielectric, the system can be considered as combination of two capacitors in series. Thus, equivalent capacitance of the system is 1 C eq = 1 C 1 + 1 C 2 = 1 K &#949; 0 &#160; A t + 1 &#949; 0 &#160; A &#160; d - t = t K &#949; 0 &#160; A + d - t &#949; 0 &#160; A = 1 &#215; 10 - 3 5 &#949; 0 &#215; 40 &#215; 10 - 4 + 1 &#215; 10 - 3 &#949; 0 &#215; 40 &#215; 10 - 4 &#8658; 1 C eq = 1 20 &#949; 0 + 1 4 &#949; 0 &#8658; C eq = 20 &#215; 4 &#949; 0 24 = 10 &#949; 0 3 &#160; F .",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-plate-area-40-648b5a6f417cc3fb48d68069"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67f4b",
+   "no": 122,
+   "q": "Given below are two statements : One is labelled as Assertion A and the other is labelled as Reason R. Assertion A : Two metallic spheres are charged to the same potential. One of them is hollow and another is solid, and both have the same radii. Solid sphere will have lower charge than the hollow one. Reason R : Capacitance of metallic spheres depend on the radii of spheres. In the light of the above statements, choose the correct answer from the options given below.",
+   "o": [
+    "A is false but R is true",
+    "Both A and R are true and R is the correct explanation of A",
+    "A is true but R is false",
+    "Both A and R are true but R is not the correct explanation of A"
+   ],
+   "a": 1,
+   "s": "Potential of a conducting sphere is given by V = K Q R As in case of metallic sphere either solid or hollow, the charge will reside on the surface of the sphere. Since both spheres have same surface area, so they can hold equal charge. &#8756; Q 1 = Q 2 The capacitance of a metallic sphere depends only on its radius. It does not matter whether the sphere is hollow or solid. Hence, A is false but R is true.",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-648b5a6e417cc3fb48d67f4b"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684f9",
+   "no": 123,
+   "q": "The distance between two plates of a capacitor is d and its capacitance is C 1 , when air is the medium between the plates. If a metal sheet of thickness 2 d 3 and of the same area as plate is introduced between the plates, the capacitance of the capacitor becomes C 2 . The ratio C 2 C 1 is",
+   "o": [
+    "3 &#160; : &#160; 1 &#160;",
+    "2 &#160; : &#160; 1 &#160;",
+    "4 &#160; : &#160; 1 &#160;",
+    "1 &#160; : &#160; 1 &#160;"
+   ],
+   "a": 1,
+   "s": "The formula of capacitance is C 1 = &#949; 0 A d The dielectric constant of metal sheet is K m e t a l = &#8734; The new value of capacitance is C 2 = &#949; 0 A d - t + t K m e t a l = &#949; 0 A d - 2 d 3 + 0 = 3 C 1 Clearly, the ratio, C 2 C 1 = 3 C 1 C 1 = 3 : 1",
+   "c": "Capacitance",
+   "topic": "Capacitors with Dielectric",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-distance-between-two-plates-of-a-capacitor-648b5a70417cc3fb48d684f9"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6848f",
+   "no": 124,
+   "q": "The equivalent capacitance of the combination shown is",
+   "o": [
+    "2 &#160; C",
+    "5 3 &#160; C",
+    "C 2",
+    "4 &#160; C"
+   ],
+   "a": 1,
+   "s": "The potential difference across the branches E F &#160; &#38; &#160; G H is zero. So, the equivalent capacitance will be only due to the combination of two capacitors in parallel. C eq = C + C &#8658; C e q = 2 &#160; C",
+   "c": "Capacitance",
+   "topic": "Grouping of capacitors",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-equivalent-capacitance-of-the-combination-shown-is-648b5a70417cc3fb48d6848f"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6859e",
+   "no": 125,
+   "q": "A capacitor of capacitance C is charged to a potential V . The flux of the electric field through a closed surface enclosing the positive plate of the capacitor is:",
+   "o": [
+    "CV &#949; 0",
+    "Zero",
+    "2 CV &#949; 0",
+    "CV 2 &#949; 0"
+   ],
+   "a": 1,
+   "s": "The charge enclosed is given by q i n c = C V Gauss' law states that the flux through any closed surface is equal to the charge enclosed by the surface. Using Gauss' law the flux is, &#981; = q inc&#160; &#949; 0 = C V &#949; 0",
+   "c": "Capacitance",
+   "topic": "Capacitance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-of-capacitance-c-is-charged-to-648b5a70417cc3fb48d6859e"
+  }
+ ]
+}

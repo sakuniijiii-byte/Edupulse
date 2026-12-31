@@ -1,0 +1,2691 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Alternating Current",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8074d81239f6567c4f429",
+   "no": 1,
+   "q": "A LCR series circuit driven with $E_{rms} = 90$ V at frequency $f_d = 30$ Hz has resistance $R = 80\\,\\Omega$ , an inductance with inductive reactance $X_L = 20.0\\,\\Omega$ and capacitance with capacitive reactance $X_C = 80.0\\,\\Omega$ . The power factor of the circuit is _______.",
+   "o": [
+    "$0.8$",
+    "$0.64$",
+    "$0.9$",
+    "$0.5$"
+   ],
+   "a": 1,
+   "s": "The impedance of the LCR series circuit is given by $Z = \\sqrt{R^2 + (X_C - X_L)^2}$ . Substituting the given values: $Z = \\sqrt{80^2 + (80 - 20)^2}$ $Z = \\sqrt{80^2 + 60^2}$ $Z = \\sqrt{6400 + 3600} = \\sqrt{10000} = 100\\,\\Omega$ The power factor of the circuit is given by $\\cos \\phi = \\dfrac{R}{Z}$ . $\\cos \\phi = \\dfrac{80}{100} = 0.8$ Answer: $0.8$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-lcr-series-circuit-driven-with-v-at-69d8074d81239f6567c4f429"
+  },
+  {
+   "id": "gm-69d8073381239f6567c4f2fc",
+   "no": 2,
+   "q": "An a.c. source of angular frequency $\\omega$ is connected across a resistor $R$ and a capacitor $C$ in series. The current is observed as $I$ . Now the frequency of the source is changed to $\\omega/4$ , (keeping the voltage unchanged) the current is found to be $I/3$ . The ratio of resistance to reactance at frequency $\\omega$ is",
+   "o": [
+    "$\\sqrt{\\dfrac{6}{7}}$",
+    "$\\sqrt{\\dfrac{3}{5}}$",
+    "$\\sqrt{\\dfrac{7}{8}}$",
+    "$\\sqrt{\\dfrac{3}{4}}$"
+   ],
+   "a": 3,
+   "s": "The current in the RC circuit at frequency $\\omega$ is given by $I = \\dfrac{V}{\\sqrt{R^2 + X_C^2}}$ where $X_C = \\dfrac{1}{\\omega C}$ is the capacitive reactance. When the frequency is changed to $\\omega/4$ , the new reactance becomes $X_C' = \\dfrac{1}{(\\omega/4)C} = 4X_C$ . The new current is given as $I/3$ , so $\\dfrac{I}{3} = \\dfrac{V}{\\sqrt{R^2 + (4X_C)^2}}$ Substituting the expression for $I$ , we get $\\dfrac{V}{3\\sqrt{R^2 + X_C^2}} = \\dfrac{V}{\\sqrt{R^2 + 16X_C^2}}$ Squaring both sides, we obtain $\\dfrac{1}{9(R^2 + X_C^2)} = \\dfrac{1}{R^2 + 16X_C^2}$ $9R^2 + 9X_C^2 = R^2 + 16X_C^2$ $8R^2 = 7X_C^2$ $\\dfrac{R^2}{X_C^2} = \\dfrac{7}{8}$ $\\dfrac{R}{X_C} = \\sqrt{\\dfrac{7}{8}}$ Answer: $\\sqrt{\\dfrac{7}{8}}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-a-c-source-of-angular-frequency-is-connected-69d8073381239f6567c4f2fc"
+  },
+  {
+   "id": "gm-69d8072d81239f6567c4f2af",
+   "no": 3,
+   "q": "The figure given below shows an $LCR$ series circuit with two switches $S_1$ and $S_2$ . When switch $S_1$ is closed keeping $S_2$ open, the phase difference $(\\phi)$ between the current and source voltage is $30°$ and phase difference is $60°$ when $S_2$ is closed keeping $S_1$ open. The value of $(3L_1 - L_2)$ is _______ H.",
+   "o": [
+    "$\\dfrac{9}{2}$",
+    "$\\dfrac{2}{9}$",
+    "$\\dfrac{1}{3}$",
+    "$3$"
+   ],
+   "a": 2,
+   "s": "From the source $v = V_0 \\sin(300t)$ , the angular frequency is $\\omega = 300\\text{ rad/s}$ . Capacitance $C = 100\\ \\mu\\text{F} = 10^{-4}\\text{ F}$ , so $X_C = \\dfrac{1}{\\omega C}$ . Case 1 ( $S_1$ closed, $S_2$ open): Closing $S_1$ short-circuits $L_2$ , leaving an LCR series circuit with $C$ , $R$ and $L_1$ . With phase difference $\\phi_1 = 30^\\circ$ : $\\tan 30^\\circ = \\dfrac{\\omega L_1 - X_C}{R}$ $\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\omega L_1 - X_C}{R} \\Rightarrow R = \\sqrt{3}\\,(\\omega L_1 - X_C)$ ... (1) Case 2 ( $S_2$ closed, $S_1$ open): Closing $S_2$ short-circuits $L_1$ , leaving an LCR series circuit with $C$ , $R$ and $L_2$ . With phase difference $\\phi_2 = 60^\\circ$ : $\\tan 60^\\circ = \\dfrac{\\omega L_2 - X_C}{R}$ $\\sqrt{3} = \\dfrac{\\omega L_2 - X_C}{R} \\Rightarrow \\omega L_2 - X_C = R\\sqrt{3}$ ... (2) Substituting $R$ from (1) into (2): $\\omega L_2 - X_C = \\sqrt{3}\\,(\\omega L_1 - X_C) \\cdot \\sqrt{3}$ $\\omega L_2 - X_C = 3\\omega L_1 - 3X_C$ $2X_C = 3\\omega L_1 - \\omega L_2 = \\omega(3L_1 - L_2)$ Therefore: $3L_1 - L_2 = \\dfrac{2X_C}{\\omega} = \\dfrac{2}{\\omega^2 C}$ Substituting $\\omega = 300\\text{ rad/s}$ and $C = 10^{-4}\\text{ F}$ : $\\omega^2 C = (300)^2 \\cdot 10^{-4} = 9 \\times 10^4 \\cdot 10^{-4} = 9$ $3L_1 - L_2 = \\dfrac{2}{9}\\text{ H}$ Hence, the correct option is $(2)\\ \\dfrac{2}{9}$ .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-given-below-shows-an-series-circuit-69d8072d81239f6567c4f2af"
+  },
+  {
+   "id": "gm-6983c1ac8bfdbb24356397ac",
+   "no": 4,
+   "q": "The electric current in the circuit is given as $i=i_{\\mathrm{o}}(t / T)$ . The r.m.s current for the period $t=0$ to $t=T$ is $\\_\\_\\_\\_$ .",
+   "o": [
+    "$i_{\\mathrm{o}}$",
+    "$\\frac{i_{o}}{\\sqrt{6}}$",
+    "$\\frac{i_{o}}{\\sqrt{3}}$",
+    "$\\frac{i_{\\mathrm{o}}}{\\sqrt{2}}$"
+   ],
+   "a": 3,
+   "s": "The RMS current is calculated using $I_{rms} = \\sqrt{\\frac{1}{T}\\int_0^T i^2 dt}$ . Given $i = i_0(t/T)$ : $I_{rms} = \\sqrt{\\frac{1}{T}\\int_0^T i_0^2\\left(\\frac{t}{T}\\right)^2 dt} = \\sqrt{\\frac{i_0^2}{T^3}\\int_0^T t^2 dt} = \\sqrt{\\frac{i_0^2}{T^3} \\cdot \\frac{T^3}{3}}$ $= \\sqrt{\\frac{i_0^2}{3}} = \\frac{i_0}{\\sqrt{3}}$ .",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-current-in-the-circuit-is-given-6983c1ac8bfdbb24356397ac"
+  },
+  {
+   "id": "gm-6983c19f8bfdbb243563970f",
+   "no": 5,
+   "q": "For the series $L C R$ circuit connected with $220 \\mathrm{~V}, 50 \\mathrm{~Hz}$ a.c source as shown in the figure, the power factor is $\\frac{\\alpha}{10}$ . The value of $\\alpha$ is $\\_\\_\\_\\_$ .",
+   "o": [
+    "10",
+    "4",
+    "6",
+    "8"
+   ],
+   "a": 3,
+   "s": "Net reactance: $X = X_C - X_L = 150 - 70 = 80Ω$ . Impedance: $Z = \\sqrt{R^2 + X^2} = \\sqrt{60^2 + 80^2} = \\sqrt{10000} = 100Ω$ . Power factor: $\\cos\\phi = R/Z = 60/100 = 0.6$ . Since power factor is $\\alpha/10$ , we have $0.6 = \\alpha/10$ , so $\\alpha = 6$",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-the-series-circuit-connected-with-a-c-source-6983c19f8bfdbb243563970f"
+  },
+  {
+   "id": "gm-6983c1828bfdbb24356395a4",
+   "no": 6,
+   "q": "A capacitor $C$ is first charged fully with potential difference of $V_{0}$ and disconnected from the battery. The charged capacitor is connected across an inductor having inductance $L$ . In $t \\mathrm{~s} \\ 25 \\%$ of the initial energy in the capacitor is transferred to the inductor. The value of $t$ is $\\_\\_\\_\\_$ s.",
+   "o": [
+    "$\\frac{\\pi \\sqrt{L C}}{3}$",
+    "$\\frac{\\pi \\sqrt{L C}}{6}$",
+    "$\\frac{\\pi \\sqrt{L C}}{2}$",
+    "$\\pi \\sqrt{\\frac{L C}{2}}$"
+   ],
+   "a": 2,
+   "s": "In an LC circuit, energy oscillates sinusoidally. Initial energy in capacitor is $E_0 = \\frac{1}{2}CV_0^2$ . When 25% is transferred to the inductor, 75% remains in the capacitor. Since energy in capacitor varies as $E_C(t) = E_0\\cos^2(\\omega t)$ , we need $\\cos^2(\\omega t) = 0.75$ . This gives $\\sin^2(\\omega t) = 0.25$ , so $\\sin(\\omega t) = 0.5$ , yielding $\\omega t = \\frac{\\pi}{6}$ . With $\\omega = \\frac{1}{\\sqrt{LC}}$ , we get $t = \\frac{\\pi\\sqrt{LC}}{6}$ seconds.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-is-first-charged-fully-with-potential-6983c1828bfdbb24356395a4"
+  },
+  {
+   "id": "gm-68542c467c09d044e4c1a122",
+   "no": 7,
+   "q": "An ac current is represented as $\\mathrm{i}=5 \\sqrt{2}+10 \\cos \\left(650 \\pi \\mathrm{t}+\\frac{\\pi}{6}\\right) \\mathrm{Amp}$ The r.m.s value of the current is",
+   "o": [
+    "50 Amp",
+    "100 Amp",
+    "10 Amp",
+    "$5 \\sqrt{2} \\mathrm{Amp}$"
+   ],
+   "a": 3,
+   "s": "$i=5 \\sqrt{2}+10 \\cos \\left(650 \\pi t+\\frac{\\pi}{6}\\right)$ $\\mathrm{i}^2=50+100 \\cos ^2\\left(650 \\pi \\mathrm{t}+\\frac{\\pi}{6}\\right)$ $+(2)(5 \\sqrt{2})(10) \\cos \\left(650 \\pi t+\\frac{\\pi}{6}\\right)$ $\\left\\langle\\mathrm{i}^2\\right\\rangle=50+\\frac{100}{2}+0$ $\\left. \\lt \\mathrm{i}^2\\right\\rangle=100$ $ \\lt \\mathrm{i} \\gt =10 \\mathrm{Amp}$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-ac-current-is-represented-as-the-r-m-s-68542c467c09d044e4c1a122"
+  },
+  {
+   "id": "gm-68542c467c09d044e4c1a121",
+   "no": 8,
+   "q": "An alternating current is represented by the equation, $i=100 \\sqrt{2} \\sin (100 \\pi t)$ ampere. The RMS value of current and the frequency of the given alternating current are",
+   "o": [
+    "$100 \\sqrt{2} \\mathrm{~A}, 100 \\mathrm{~Hz}$",
+    "$\\frac{100}{\\sqrt{2}} \\mathrm{~A}, 100 \\mathrm{~Hz}$",
+    "$100 \\mathrm{~A}, 50 \\mathrm{~Hz}$",
+    "$50 \\sqrt{2} \\mathrm{~A}, 50 \\mathrm{~Hz}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{i}_{\\mathrm{r}}=\\frac{\\mathrm{i}_0}{\\sqrt{2}}=100 \\mathrm{~A} \\\\ & \\mathrm{f}=\\frac{\\mathrm{w}}{2 \\pi}=\\frac{100 \\pi}{2 \\pi}=50 \\mathrm{~Hz}\\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-current-is-represented-by-the-equation-68542c467c09d044e4c1a121"
+  },
+  {
+   "id": "gm-68542c467c09d044e4c1a120",
+   "no": 9,
+   "q": "An electric bulb rated as $100 \\mathrm{~W}-220 \\mathrm{~V}$ is connected to an ac source of rms voltage 220 V. The peak value of current through the bulb is :",
+   "o": [
+    "$0.64\\mathrm{~A}$",
+    "$0.45\\mathrm{~A}$",
+    "$2.2\\mathrm{~A}$",
+    "$0.32\\mathrm{~A}$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{P}=\\mathrm{v}_{\\mathrm{rms}} \\mathrm{i}_{\\mathrm{rms}} \\\\ & \\mathrm{i}_{\\mathrm{rms}}=\\frac{100}{220} \\\\ & \\mathrm{i}_0=\\sqrt{2} \\mathrm{i}_{\\mathrm{rms}}=0.64 \\mathrm{~A}\\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-electric-bulb-rated-as-is-connected-to-68542c467c09d044e4c1a120"
+  },
+  {
+   "id": "gm-67a2eecdc8b73881fdaea303",
+   "no": 10,
+   "q": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Choke coil is simply a coil having a large inductance but a small resistance. Choke coils are used with fluorescent mercury-tube fittings. If household electric power is directly connected to a mercury tube, the tube will be damaged. Reason (R): By using the choke coil, the voltage across the tube is reduced by a factor \\(\\left(R / \\sqrt{R^2+\\omega^2 L^2}\\right)\\) , where \\(\\omega\\) is frequency of the supply across resistor \\(R\\) and inductor L . If the choke coil were not used, the voltage across the resistor would be the same as the applied voltage. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "\\((A)\\) is true but (R) is false",
+    "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+    "(A) is false but (R) is true",
+    "Both \\((\\mathbf{A})\\) and \\((\\mathbf{R})\\) are true but \\((\\mathbf{R})\\) is not the correct explanation of \\((\\mathbf{A})\\)"
+   ],
+   "a": 2,
+   "s": "$I=\\frac{V}{\\sqrt{R^2+\\omega^2 L^2}}$ $V_R=\\frac{R}{\\sqrt{R^2+\\omega^2 L^2}} V$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-67a2eecdc8b73881fdaea303"
+  },
+  {
+   "id": "gm-67a2eeaac8b73881fdaea1d7",
+   "no": 11,
+   "q": "An alternating current is given by $\\mathrm{I}=\\mathrm{I}_{\\mathrm{A}} \\sin \\omega \\mathrm{t}+\\mathrm{I}_{\\mathrm{B}} \\cos \\omega \\mathrm{t}$ . The r.m.s current will be",
+   "o": [
+    "$\\frac{\\left|\\mathrm{I}_{\\mathrm{A}}+\\mathrm{I}_{\\mathrm{B}}\\right|}{\\sqrt{2}}$",
+    "$\\sqrt{\\frac{\\mathrm{I}_{\\mathrm{A}}^2+\\mathrm{I}_{\\mathrm{B}}^2}{2}}$",
+    "$\\sqrt{\\mathrm{I}_{\\mathrm{A}}^2+\\mathrm{I}_{\\mathrm{B}}^2}$",
+    "$\\frac{\\sqrt{\\mathrm{I}_{\\mathrm{A}}^2+\\mathrm{I}_{\\mathrm{B}}^2}}{2}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & I=I_{\\mathrm{A}} \\sin \\omega t+I_B \\cos \\omega t \\\\ & I_{\\mathrm{ma}}=\\sqrt{I_A^2+I_B^2} \\\\ & \\text { So, } I_{\\mathrm{RMS}}=\\sqrt{\\frac{I_A^2+I_B^2}{2}}\\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-current-is-given-by-the-67a2eeaac8b73881fdaea1d7"
+  },
+  {
+   "id": "gm-67a2ee91c8b73881fdaea101",
+   "no": 12,
+   "q": "A series LCR circuit is connected to an alternating source of emf E. The current amplitude at resonant frequency is $I_0$ . If the value of resistance R becomes twice of its initial value then amplitude of current at resonance will be",
+   "o": [
+    "$2 \\mathrm{I}_0$",
+    "$I_0$",
+    "$\\frac{\\mathrm{I}_0}{2}$",
+    "$\\frac{\\mathrm{I}_0}{\\sqrt{2}}$"
+   ],
+   "a": 3,
+   "s": "Initially, $\\mathrm{I}_0=\\frac{\\varepsilon_{\\mathrm{m}}}{\\mathrm{R}}$ Finally, $\\mathrm{I}_0^1=\\frac{\\varepsilon_{\\mathrm{m}}}{2 \\mathrm{R}}=\\frac{\\mathrm{I}_0}{2}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-series-lcr-circuit-is-connected-to-an-67a2ee91c8b73881fdaea101"
+  },
+  {
+   "id": "gm-6644673d970e6e9ab542d180",
+   "no": 13,
+   "q": "A LCR circuit is at resonance for a capacitor $C$ , inductance $L$ and resistance $R$ . Now the value of resistance is halved keeping all other parameters same. The current amplitude at resonance will be now:",
+   "o": [
+    "Zero",
+    "same",
+    "halved",
+    "double"
+   ],
+   "a": 4,
+   "s": "In resonance $Z=R$ $\\begin{aligned} & \\mathrm{I}=\\frac{\\mathrm{V}}{\\mathrm{R}} \\\\ & \\mathrm{R} \\rightarrow \\text { halved } \\\\ & \\Rightarrow \\mathrm{I} \\rightarrow 2 \\mathrm{I}\\end{aligned}$ I becomes doubled.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-lcr-circuit-is-at-resonance-for-a-6644673d970e6e9ab542d180"
+  },
+  {
+   "id": "gm-66446746970e6e9ab542d1d3",
+   "no": 14,
+   "q": "A coil of negligible resistance is connected in series with $90 \\Omega$ resistor across $120 \\mathrm{~V}, 60 \\mathrm{~Hz}$ supply. A voltmeter reads $36 \\mathrm{~V}$ across resistance. Inductance of the coil is :",
+   "o": [
+    "$0.286 \\mathrm{H}$",
+    "$0.76 \\mathrm{H}$",
+    "$2.86 \\mathrm{H}$",
+    "$0.91 \\mathrm{H}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & 36=I_{\\mathrm{rms}} \\mathrm{R} \\\\ & 36=\\frac{120}{\\sqrt{\\mathrm{X}_{\\mathrm{L}}^2+\\mathrm{R}^2}} \\times \\mathrm{R} \\\\ & \\mathrm{R}=90 \\Omega \\Rightarrow 36=\\frac{120 \\times 90}{\\sqrt{\\mathrm{X}_{\\mathrm{L}}^2+90^2}} \\\\ & \\sqrt{\\mathrm{X}_{\\mathrm{L}}^2+90^2}=300 \\\\ & \\mathrm{X}_{\\mathrm{L}}^2=81900 \\\\ & \\mathrm{X}_{\\mathrm{L}}=286.18 \\\\ & \\omega \\mathrm{L}=286.18 \\\\ & \\mathrm{~L}=\\frac{286.18}{376.8} \\\\ & \\mathrm{~L}=0.76 \\mathrm{H}\\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-coil-of-negligible-resistance-is-connected-in-66446746970e6e9ab542d1d3"
+  },
+  {
+   "id": "gm-66446729970e6e9ab542d0c6",
+   "no": 15,
+   "q": "Given below are two statements: Statement I: In an LCR series circuit, current is maximum at resonance. Statement II: Current in a purely resistive circuit can never be less than that in a series LCR circuit when connected to same voltage source. In the light of the above statements, choose the correct from the options given below:",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 3,
+   "s": "Statement-I $I_m=\\frac{V_m}{\\sqrt{R^2+\\left(X_L-X_C\\right)^2}}$ at resonance $X_L=X_C$ Thus, $I_m=\\frac{V_m}{R}$ $\\because$ Impendence is minimum therefore $I$ is maximum at resonance. Statement-II $\\mathrm{I}=\\left(\\frac{\\mathrm{V}}{\\mathrm{R}}\\right)$ in purely resistive circuit.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-in-66446729970e6e9ab542d0c6"
+  },
+  {
+   "id": "gm-66446720970e6e9ab542d06f",
+   "no": 16,
+   "q": "A series LCR circuit is subjected to an ac signal of $200 \\mathrm{~V}, 50 \\mathrm{~Hz}$ . If the voltage across the inductor $(\\mathrm{L}=10 \\mathrm{mH})$ is $31.4 \\mathrm{~V}$ , then the current in this circuit is _____ .",
+   "o": [
+    "$68 \\mathrm{~A}$",
+    "$63 \\mathrm{~A}$",
+    "$10 \\mathrm{~A}$",
+    "$10 \\mathrm{~mA}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\text { Voltage across inductor } \\mathrm{V}_{\\mathrm{L}}=\\mathrm{IX}_{\\mathrm{L}} \\\\ & 31.4=\\mathrm{I}[\\mathrm{L} \\omega] \\\\ & 31.4=\\mathrm{I}[\\mathrm{L}(2 \\pi \\mathrm{f})] \\\\ & 31.4=\\mathrm{I}\\left[10 \\times 10^{-3}(2 \\times 3.14) \\times 50\\right. \\\\ & \\Rightarrow \\mathrm{I}=10 \\mathrm{~A}\\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-series-lcr-circuit-is-subjected-to-an-66446720970e6e9ab542d06f"
+  },
+  {
+   "id": "gm-66446702970e6e9ab542cf5c",
+   "no": 17,
+   "q": "In an ac circuit, the instantaneous current is zero, when the instantaneous voltage is maximum. In this case, the source may be connected to : A. pure inductor. B. pure capacitor. C. pure resistor. D. combination of an inductor and capacitor. Choose the correct answer from the options given below :",
+   "o": [
+    "A, B and C only",
+    "A and B only",
+    "B, C and D only",
+    "A, B and D only"
+   ],
+   "a": 4,
+   "s": "This is possible when phase difference is $\\frac{\\pi}{2}$ between current and voltage so correct answer will be (4)",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-an-ac-circuit-the-instantaneous-current-is-66446702970e6e9ab542cf5c"
+  },
+  {
+   "id": "gm-6644670c970e6e9ab542cfb5",
+   "no": 18,
+   "q": "Match List I with List II $\\text { Choose the correct answer from the options given below: }$",
+   "o": [
+    "A-I. B-IV, C-II, D-III",
+    "A-IV. B-I. C-II. D-III",
+    "A-IV. B-I, C-III, D-II",
+    "A-I. B-IV, C-III, D-II"
+   ],
+   "a": 1,
+   "s": "A - V lags by $90^{\\circ}$ from I hence option (I) is correct. B - V lead by $90^{\\circ}$ from I hence option (IV) is correct $\\mathrm{C}-\\mathrm{In} \\mathrm{LCR}$ resonance $\\mathrm{X}_{\\mathrm{L}}=\\mathrm{X}_{\\mathrm{C}}$ . Hence circuit is purely resistive so option (II) is correct D - In LCR series V is at some angle from I hence (III) is correct.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-6644670c970e6e9ab542cfb5"
+  },
+  {
+   "id": "gm-6682bd83ba0e94a3c4025d1a",
+   "no": 19,
+   "q": "In series LCR circuit, the capacitance is changed from C to 4 C . To keep the resonance frequency unchanged, the new inductance should be :",
+   "o": [
+    "reduced by 1 4 L",
+    "increased by 2 L",
+    "reduced by 3 4 L",
+    "increased to 4 L"
+   ],
+   "a": 3,
+   "s": "As resonance frequency remains unchanged, therefore ω ' = ω ⇒ 1 L ' C ' = 1 L C ⇒ L ' C ' = L C ⇒ L ' 4 C = L C ⇒ L ' = L 4 ∵ Inductance must be decreased by 3 L 4 .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-series-lcr-circuit-the-capacitance-is-changed-6682bd83ba0e94a3c4025d1a"
+  },
+  {
+   "id": "gm-6682bd82ba0e94a3c4025d15",
+   "no": 20,
+   "q": "A transformer has an efficiency of 80 % and works at 10 V and 4 kW . If the secondary voltage is 240 V , then the current in the secondary coil is:",
+   "o": [
+    "1 . 59 A",
+    "13 . 33 A",
+    "1 . 33 A",
+    "15 . 1 A"
+   ],
+   "a": 2,
+   "s": "Efficiency η = P o u t p u t P i n p u t = E S I S E P I P ⇒ 0 . 8 = 240 I S 4000 ⇒ I S = 3200 240 = 13 . 33 A",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-transformer-has-an-efficiency-of-80-6682bd82ba0e94a3c4025d15"
+  },
+  {
+   "id": "gm-6682bd82ba0e94a3c4025d18",
+   "no": 21,
+   "q": "An AC voltage V = 20 sin 200 π t is applied to a series LCR circuit which drives a current I = 10 sin 200 π t + π 3 . The average power dissipated is:",
+   "o": [
+    "21 . 6 W",
+    "200 W",
+    "173 . 2 W",
+    "50 W"
+   ],
+   "a": 4,
+   "s": "The average power dissipated is, < P > = I V cos ϕ = 10 2 × 20 2 × cos 60 ° = 50 W",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-ac-voltage-v-20-sin-200-6682bd82ba0e94a3c4025d18"
+  },
+  {
+   "id": "gm-6682bd82ba0e94a3c4025d14",
+   "no": 22,
+   "q": "A parallel plate capacitor has a capacitance C = 200 pF . It is connected to 230 V ac supply with an angular frequency 300 rad s - 1 . The rms value of conduction current in the circuit and displacement current in the capacitor respectively are :",
+   "o": [
+    "1 .38 μA and 1 .38 μA",
+    "14 .3 μA and 143 μA",
+    "13 .8 μA and 138 μA",
+    "13 .8 μA and 13 .8 μA"
+   ],
+   "a": 4,
+   "s": "By Maxwell's equation for a time varying voltage (AC voltage), both conduction and displacement currents are the same. Therefore, I d i s p l a c e m e n t = I c o n d u c t i o n = V r m s X C = V r m s 1 ω C = 230 × 300 × 200 × 10 − 12 = 13 .8 μA",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-parallel-plate-capacitor-has-a-capacitance-c-6682bd82ba0e94a3c4025d14"
+  },
+  {
+   "id": "gm-6682bd83ba0e94a3c4025d1c",
+   "no": 23,
+   "q": "A series L R circuit connected with an ac source E = ( 25 sin 1000 t ) V has a power factor of 1 2 . If the source of emf is changed to E = ( 20 sin 2000 t ) V , the new power factor of the circuit will be :",
+   "o": [
+    "1 2",
+    "1 3",
+    "1 5",
+    "1 7"
+   ],
+   "a": 3,
+   "s": "For L R circuit, cos ϕ = R X L 2 + R 2 = 1 2 ⇒ R = X L Now, ω ' = 2 ω Therefore, X L ' = ω ' L = 2 ω L = 2 X L Hence, cos ϕ ' = R 2 X L 2 + R 2 = 1 5",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-series-l-r-circuit-connected-with-an-6682bd83ba0e94a3c4025d1c"
+  },
+  {
+   "id": "gm-6682bd83ba0e94a3c4025d1e",
+   "no": 24,
+   "q": "Primary coil of a transformer is connected to 220 V A C . Primary and secondary turns of the transforms are 100 and 10 respectively. Secondary coil of transformer is connected to two series resistances as shown in figure. The output voltage V 0 is :",
+   "o": [
+    "7 V",
+    "15 V",
+    "44 V",
+    "22 V"
+   ],
+   "a": 1,
+   "s": "Ratio of EMF developed will be given by, ε p ε s = N p N s = 100 10 ⇒ ε s = 22 V Therefore, current in secondary circuit will be I = 22 22 × 10 3 = 1 mA Hence, potential drop across 7 kΩ will be V 0 = I × 7 kΩ = 7 V",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/primary-coil-of-a-transformer-is-connected-to-6682bd83ba0e94a3c4025d1e"
+  },
+  {
+   "id": "gm-6682bd82ba0e94a3c4025d17",
+   "no": 25,
+   "q": "An alternating voltage V ( t ) = 220 sin 100 π t volt is applied to a purely resistive load of 50 Ω . The time taken for the current to rise from half of the peak value to the peak value is:",
+   "o": [
+    "5 ms",
+    "3 . 3 ms",
+    "7 . 2 ms",
+    "2 . 2 ms"
+   ],
+   "a": 2,
+   "s": "Time taken to change current value from half of the peak value to the peak value is, t = T 6 ⇒ t = 2 π 6 ω = π 3 ω = π 300 π = 1 300 = 3 . 33 ms",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-voltage-v-t-6682bd82ba0e94a3c4025d17"
+  },
+  {
+   "id": "gm-6682bd82ba0e94a3c4025d16",
+   "no": 26,
+   "q": "In an a.c. circuit, voltage and current are given by: V = 100 sin ( 100 t ) V and I = 100 sin 100 t + π 3 mA respectively. The average power dissipated in one cycle is :",
+   "o": [
+    "5 W",
+    "10 W",
+    "2 . 5 W",
+    "25 W"
+   ],
+   "a": 3,
+   "s": "Standard expression of voltage is given by, V = V 0 sin ω t and for current is given by, I = I 0 sin ω t + ϕ . Clearly, ϕ is the phase difference here. From the given expression, ϕ = π 3 . Average power dissipated in one cycle is given by, P a v g = V r m s I r m s cos ( ϕ ) = 100 2 × 100 × 10 - 3 2 × cos π 3 = 10 4 2 × 10 - 3 × 1 2 = 10 4 = 2 . 5 W",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-an-a-c-circuit-voltage-and-current-are-6682bd82ba0e94a3c4025d16"
+  },
+  {
+   "id": "gm-6682bd83ba0e94a3c4025d1d",
+   "no": 27,
+   "q": "The primary side of a transformer is connected to 230 V , 50 Hz supply. The turn ratio of primary to secondary winding is 10 : 1 . Load resistance connected to the secondary side is 46 Ω . The power consumed in it is:",
+   "o": [
+    "12 . 5 W",
+    "10 . 0 W",
+    "11 . 5 W",
+    "12 . 0 W"
+   ],
+   "a": 3,
+   "s": "The voltages associated with the primary and the secondary side of the transformer are related to the turn ratio as follows: V 1 V 2 = N 1 N 2 . . . 1 From equation (1), it follows that 230 V 2 = 10 1 V 2 = 23 V Hence, the power consumed can be calculated as follows P = V 2 2 R = 23 × 23 46 = 11 . 5 W",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-primary-side-of-a-transformer-is-connected-6682bd83ba0e94a3c4025d1d"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6849d",
+   "no": 28,
+   "q": "Given below are two statements: Statement I: Maximum power is dissipated in a circuit containing an inductor, a capacitor and a resistor connected in series with an A C source, when resonance occurs. Statement II: Maximum power is dissipated in a circuit containing pure resistor due to zero phase difference between current and voltage. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 2,
+   "s": "The formula for impedance is given by Z = R 2 + X L - X C 2 At resonance, X L = X C . So, Z m i n = R Power will be maximum when impedance is minimum. Thus the maximum power occurs in a purely resistive circuit.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-maximum-648b5a70417cc3fb48d6849d"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68551",
+   "no": 29,
+   "q": "As per the given graph, choose the correct representation for curve A and curve B {Where X C = Reactance of pure capacitive circuit connected with A.C. source X L = Reactance of pure inductive circuit connected with A.C. source R = Impedance of pure resistive circuit connected with A.C. source Z = Impedance of the L C R series circuit }",
+   "o": [
+    "A = X C , B = R",
+    "A = X L , B = R",
+    "A = X L , B = Z",
+    "A = X C , B = X L"
+   ],
+   "a": 4,
+   "s": "The formula to calculate the inductive reactance is X L = &#969; L &#160; &#160; &#160; . . . 1 The formula to calculate capacitive reactance is X C = 1 &#969; C &#160; &#160; &#160; . . . 2 As can be seen from equation (1), the inductive reactance varies directly with the frequency and equation (2) indicates that capacitive reactance varies inversely with the frequency. Hence, curve A represents the capacitive reactance and curve B represents the inductive reactance.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/as-per-the-given-graph-choose-the-correct-648b5a70417cc3fb48d68551"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686b3",
+   "no": 30,
+   "q": "Given below are two statements: Statement I : An AC circuit undergoes electrical resonance if it contains either a capacitor or an inductor. Statement II: An AC circuit containing a pure capacitor or a pure inductor consumes high power due to its non-zero power factor. In the light of above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Statement I is false but statement II is true",
+    "Statement I is true but statement II is false",
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 3,
+   "s": "For resonance to occur the condition is X L = X C . So, both inductor and capacitor is required. The power factor is given by cos &#981; . For an inductor the power factor is zero-lagging, cos 90 &#176; = 0 . The angle between the voltage and current is 90 &#176; . For a capacitor the power factor is zero-leading. Hence, both statements are false.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a71417cc3fb48d686b3"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68606",
+   "no": 31,
+   "q": "Given below are two statements: Statement I : When the frequency of an AC source in a series LCR circuit increases, the current in the circuit first increases, attains a maximum value and then decreases. Statement II : In a series LCR circuit, the value of power factor at resonance is one. In the light of given statements, choose the most appropriate answer from the options given below.",
+   "o": [
+    "Statement I is incorrect but Statement II is true",
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true",
+    "Statement I is correct but Statement II is false"
+   ],
+   "a": 3,
+   "s": "When an a.c. voltage is applied in a series LCR circuit, the current is increased first, attains a maximum and then decreases. The formula to calculate the power factor is given by cos &#981; = R R 2 + X L 2 - X C 2 &#160; &#160; &#160; . . . 1 At resonance, X L = X C , Hence, cos &#981; resonance = 1 Thus, both the statements are true.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a71417cc3fb48d68606"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6549e",
+   "no": 32,
+   "q": "A metal wire of linear mass density of $9.8 \\mathrm{~g} / \\mathrm{m}$ is stretched with a tension of $10 \\mathrm{~kg}$ -wt between two rigid supports 1 metre apart. The wire passes at its middle point between the poles of a permanent magnet, and it vibrates in resonance when carrying an alternating current of frequency $n$ . The frequency $n$ of the alternating source is",
+   "o": [
+    "$50 \\mathrm{~Hz}$",
+    "$100 \\mathrm{~Hz}$",
+    "$200 \\mathrm{~Hz}$",
+    "$25 \\mathrm{~Hz}$"
+   ],
+   "a": 1,
+   "s": "$n=\\frac{1}{2 l} \\sqrt{\\frac{T}{\\mu}} ; \\quad I=1 m$ $\\mathrm{T}=10 \\mathrm{Kg}$ wt. $=10 \\times 10=100 \\mathrm{~N}$ $\\mu=9.8 \\mathrm{~g} / \\mathrm{m}=9.8 \\times 10^{-3} \\mathrm{~kg} / \\mathrm{m} \\quad \\mathrm{n}=50 \\mathrm{hz}$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-metal-wire-of-linear-mass-density-of-648b5a61417cc3fb48d6549e"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6548e",
+   "no": 33,
+   "q": "The core of any transformer is laminated so as to",
+   "o": [
+    "reduce the energy loss due to eddy currents",
+    "make it light weight",
+    "make it robust and strong",
+    "increase the secondary voltage"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-core-of-any-transformer-is-laminated-so-648b5a61417cc3fb48d6548e"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653bc",
+   "no": 34,
+   "q": "In a transformer, number of turns in the primary coil are 140 and that in the secondary coil are 280. If current in primary coil is $4 \\mathrm{~A}$ , then that in the secondary coil is",
+   "o": [
+    "4 A",
+    "2 A",
+    "6 A",
+    "10 A"
+   ],
+   "a": 2,
+   "s": "$I_1 N_1=I_2 N_2 \\Rightarrow I_2=\\frac{4 \\times 140}{280}=2 \\mathrm{~A}$",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/in-a-transformer-number-of-turns-in-the-648b5a61417cc3fb48d653bc"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65386",
+   "no": 35,
+   "q": "The power factor of an $A C$ circuit having resistance $(R)$ and inductance $(L)$ connected in series and an angular velocity $\\omega$ is",
+   "o": [
+    "$\\mathrm{R} / \\omega \\mathrm{L}$",
+    "$\\mathrm{R} /\\left(\\mathrm{R}^2+\\omega^2 L^2\\right)^{1 / 2}$",
+    "$\\omega \\mathrm{L} / \\mathrm{R}$",
+    "$R /\\left(R^2-\\omega^2 L^2\\right)^{1 / 2}$"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/the-power-factor-of-an-circuit-having-resistance-648b5a61417cc3fb48d65386"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6548d",
+   "no": 36,
+   "q": "In an oscillating LC circuit the maximum charge on the capacitor is Q. The charge on the capacitor when the energy is stored equally between the electric and magnetic field is",
+   "o": [
+    "$\\frac{Q}{2}$",
+    "$\\frac{\\mathrm{Q}}{\\sqrt{3}}$",
+    "$\\frac{Q}{\\sqrt{2}}$",
+    "$Q$"
+   ],
+   "a": 3,
+   "s": "$q=\\frac{Q}{\\sqrt{2}}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/in-an-oscillating-lc-circuit-the-maximum-charge-648b5a61417cc3fb48d6548d"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65584",
+   "no": 37,
+   "q": "In a LCR circuit capacitance is changed from $C$ to $2 C$ . For the resonant frequency to remain unchanged, the inductance should be changed from $L$ to",
+   "o": [
+    "$4 \\mathrm{~L}$",
+    "$2 \\mathrm{~L}$",
+    "L/2",
+    "L/4"
+   ],
+   "a": 3,
+   "s": "$$ \\omega_{\\text {res }}=\\frac{1}{\\sqrt{L C}} $$ if $\\omega_{\\text {res }}$ is to remain same, the product LC should also not change. $$ \\begin{aligned} & \\Rightarrow \\mathrm{LC}=\\mathrm{L}^{\\prime} \\mathrm{C}^{\\prime} \\\\ & \\Rightarrow \\mathrm{LC}=\\mathrm{L}^{\\prime} 2 \\mathrm{C} \\\\ & \\Rightarrow \\mathrm{L}^{\\prime}=\\mathrm{L}^2 2 \\end{aligned} $$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/in-a-lcr-circuit-capacitance-is-changed-from-648b5a61417cc3fb48d65584"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65572",
+   "no": 38,
+   "q": "Alternating current can not be measured by D.C. ammeter because",
+   "o": [
+    "A.C. cannot pass through D.C.",
+    "A.C. changes direction",
+    "average value of current for complete cycle is zero",
+    "D.C. ammeter will get damaged."
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/alternating-current-can-not-be-measured-by-d-c-648b5a61417cc3fb48d65572"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6566c",
+   "no": 39,
+   "q": "The phase difference between the alternating current and emf is $\\pi / 2$ . Which of the following cannot be the constituent of the circuit?",
+   "o": [
+    "C alone",
+    "R.L",
+    "L.C",
+    "L alone"
+   ],
+   "a": 2,
+   "s": "$0 < $ phase difference for $R-L$ circuit $ < \\pi / 2$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-phase-difference-between-the-alternating-current-and-648b5a62417cc3fb48d6566c"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65581",
+   "no": 40,
+   "q": "In an LCR series a.c. circuit, the voltage across each of the components, $L, C$ and $R$ is $50 \\mathrm{~V}$ . The voltage across the LC combination will be",
+   "o": [
+    "$50 \\mathrm{~V}$",
+    "$50 \\sqrt{2} \\mathrm{~V}$",
+    "$100 \\mathrm{~V}$",
+    "$0 \\mathrm{~V}$ (zero)"
+   ],
+   "a": 4,
+   "s": "In series LCR circuit, the voltage across the inductor $(L)$ and the capacitor $(C)$ are in opposite phase.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/in-an-lcr-series-a-c-circuit-the-voltage-648b5a61417cc3fb48d65581"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6566b",
+   "no": 41,
+   "q": "A circuit has a resistance of $12 \\Omega$ and an impedance of $15 \\Omega$ . The power factor of the circuit will be",
+   "o": [
+    "0.8",
+    "0.4",
+    "1.25",
+    "0.125"
+   ],
+   "a": 1,
+   "s": "$\\cos \\phi=\\frac{R}{Z}=\\frac{12}{15}=\\frac{4}{5}=0.8$",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-circuit-has-a-resistance-of-and-an-648b5a62417cc3fb48d6566b"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6571d",
+   "no": 42,
+   "q": "In a series resonant LCR circuit, the voltage across $R$ is 100 volts and $R=1 \\mathrm{k} \\Omega$ with $C=2 \\mu \\mathrm{F}$ . The resonant frequency $\\omega$ is $200 \\mathrm{rad} / \\mathrm{s}$ . At resonance the voltage across $L$ is",
+   "o": [
+    "$4 \\times 10^{-3} \\mathrm{~V}$",
+    "$2.5 \\times 10^{-2} \\mathrm{~V}$",
+    "$40 \\mathrm{~V}$",
+    "$250 \\mathrm{~V}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{i}=\\frac{100}{1000}=0.1 \\mathrm{~A}$ $V_L=V_C=\\frac{0.1}{200 \\times 2 \\times 10^{-6}}=250 \\mathrm{~V}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/in-a-series-resonant-lcr-circuit-the-voltage-648b5a62417cc3fb48d6571d"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6579f",
+   "no": 43,
+   "q": "In an a.c. circuit the voltage applied is $\\mathrm{E}=\\mathrm{E}_0 \\sin \\omega \\mathrm{t}$ . The resulting current in the circuit is $\\mathrm{I}=\\mathrm{I}_0 \\sin \\left(\\omega \\mathrm{t}-\\frac{\\pi}{2}\\right)$ . The power consumption in the circuit is given by",
+   "o": [
+    "$\\mathrm{P}=\\frac{\\mathrm{E}_0 \\mathrm{I}_0}{\\sqrt{2}}$",
+    "$\\mathrm{P}=$ zero",
+    "$\\mathrm{P}=\\frac{\\mathrm{E}_0 \\mathrm{I}_0}{2}$",
+    "$\\mathrm{P} \\sqrt{2} \\mathrm{E}_0 \\mathrm{I}_0$"
+   ],
+   "a": 2,
+   "s": "$\\cos \\phi=0$ So power $=0$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/in-an-a-c-circuit-the-voltage-applied-is-648b5a62417cc3fb48d6579f"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6573e",
+   "no": 44,
+   "q": "An inductor $(L=100 \\mathrm{mH})$ , a resistor $(R=100 \\Omega)$ and a battery $(E=100 \\mathrm{~V})$ are initially connected in series as shown in the figure. After a long time the battery is disconnected after short circuiting the points $A$ and $B$ . The current in the circuit $1 \\mathrm{~mm}$ after the circuit is",
+   "o": [
+    "$1 \\mathrm{~A}$",
+    "$1 / \\mathrm{e} \\mathrm{A}$",
+    "$e \\mathrm{~A}$",
+    "$0.1 \\mathrm{~A}$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{I}=\\mathrm{I}_0 \\mathrm{e}^{-\\mathrm{Rt} / \\mathrm{L}}=\\frac{1}{\\mathrm{e}} \\mathrm{A}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/an-inductor-a-resistor-and-a-battery-648b5a62417cc3fb48d6573e"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658ea",
+   "no": 45,
+   "q": "In a series LCR circuit $R=200 \\Omega$ and the voltage and the frequency of the main supply is $220 \\mathrm{~V}$ and $50 \\mathrm{~Hz}$ respectively. On taking out the capacitance from the circuit the current lags behind the voltage by $30^{\\circ}$ . On taking out the inductor from the circuit the current leads the voltage by $30^{\\circ}$ . The power dissipated in the LCR circuit is",
+   "o": [
+    "$305 \\mathrm{~W}$",
+    "$210 \\mathrm{~W}$",
+    "Zero W",
+    "$242 \\mathrm{~W}$"
+   ],
+   "a": 4,
+   "s": "The given circuit is under resonance as $X_L=X_C$ Hence power dissipated in the circuit is $$ \\mathrm{P}=\\frac{\\mathrm{V}^2}{\\mathrm{R}}=242 \\mathrm{~W} $$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/in-a-series-lcr-circuit-and-the-voltage-648b5a62417cc3fb48d658ea"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6593d",
+   "no": 46,
+   "q": "A fully charged capacitor $C$ with initial charge $q_0$ is connected to a coil of self inductance $L$ at $t=0$ . The time at which the energy is stored equally between the electric and the magnetic field is :",
+   "o": [
+    "$\\frac{\\pi}{4} \\sqrt{L C}$",
+    "$2 \\pi \\sqrt{L C}$",
+    "$\\sqrt{L C}$",
+    "$\\pi \\sqrt{L C}$"
+   ],
+   "a": 1,
+   "s": "Charge oscillates simple harmonic motion $q=q_0 \\sin \\omega t, U=\\frac{1}{2} \\frac{q^2}{C}$ $$ \\begin{aligned} & q=\\frac{q_0}{\\sqrt{2}} \\Rightarrow \\omega t=\\frac{\\pi}{4} \\\\ & \\Rightarrow t=\\frac{T}{8}=\\frac{2 \\pi}{8} \\sqrt{L C}=\\frac{\\pi}{4} \\sqrt{L C} \\end{aligned} $$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-fully-charged-capacitor-with-initial-charge-is-648b5a62417cc3fb48d6593d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659a0",
+   "no": 47,
+   "q": "In an $L C R$ circuit shown in the following figure, what will be the readings of the voltmeter across the resistor and ammeter if an a.c. source of $220 \\mathrm{~V}$ and $100 \\mathrm{~Hz}$ is connected to it as shown?",
+   "o": [
+    "$800 \\mathrm{~V}, 8 \\mathrm{~A}$",
+    "$110 \\mathrm{~V}, 1.1 \\mathrm{~A}$",
+    "$300 \\mathrm{~V}, 3 \\mathrm{~A}$",
+    "$220 \\mathrm{~V}, 2.2 \\mathrm{~A}$"
+   ],
+   "a": 4,
+   "s": "In case of series RLC circuit, Equation of voltage is given by $$ \\mathrm{V}^2=V_R^2+\\left(V_L-V_C^2\\right) $$ Here, $V=220 V ; V_L=V_C=300 \\mathrm{~V}$ $$ \\therefore V_R=\\sqrt{V^2}=220 \\mathrm{~V} $$ Current $i=\\frac{V}{R}=\\frac{220}{100}=2.2 \\mathrm{~A}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/in-an-circuit-shown-in-the-following-figure-648b5a63417cc3fb48d659a0"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659e9",
+   "no": 48,
+   "q": "A resistance $R$ and a capacitance $C$ are connected in series to a battery of negligible internal resistance through a key. The key is closed at $t=$ 0 . If after $t$ sec the voltage across the capacitance was seven times the voltage across $\\mathrm{R}$ , the value of $\\mathrm{t}$ is",
+   "o": [
+    "$3 R C \\ell n 2$",
+    "$2 R C \\ell n 2$",
+    "$2 R C \\ln 7$",
+    "$3 R C \\ell n 7$"
+   ],
+   "a": 1,
+   "s": "$t=3 R C \\ln 2$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-resistance-and-a-capacitance-are-connected-in-648b5a63417cc3fb48d659e9"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b69",
+   "no": 49,
+   "q": "The amplitude of a damped oscillator decreases to 0.9 times its original magnitude in 5s. In another 10s it will decrease to &#945; times its original magnitude, where &#945; equals :",
+   "o": [
+    "0.729",
+    "0.6",
+    "0.7",
+    "0.81"
+   ],
+   "a": 1,
+   "s": "A = A 0 &#160;e - bt 2 m After 5 second 0.9 A 0 = A 0 &#160;e - b 5 2 m ...... (i) After 10 more second A = A 0 &#160;e - b 1 5 2 m ...... (ii) From (i) and (ii) A = 0.729 A 0",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-amplitude-of-a-damped-oscillator-decreases-to-648b5a63417cc3fb48d65b69"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bc3",
+   "no": 50,
+   "q": "In the circuit shown here, the voltage across $\\mathrm{E}$ and $\\mathrm{C}$ are respectively $300 \\mathrm{~V}$ and $400 \\mathrm{~V}$ . The voltage $\\mathrm{E}$ of the ac source is :",
+   "o": [
+    "$400$ Volt",
+    "$500$ Volt",
+    "$100$ Volt",
+    "$700$ Volt"
+   ],
+   "a": 3,
+   "s": "Voltage $E$ of the ac source $\\begin{aligned} & E=V_C-V_L \\\\ & =400 \\mathrm{~V}-300 \\mathrm{~V}=100 \\mathrm{~V} \\end{aligned}$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-here-the-voltage-across-648b5a63417cc3fb48d65bc3"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c11",
+   "no": 51,
+   "q": "In a series $\\mathrm{L}-\\mathrm{C}-\\mathrm{R}$ circuit, $\\mathrm{C}=10^{-11}$ Farad, $\\mathrm{L}=10^{-}$ ${ }^5$ Henry and $\\mathrm{R}=100 \\mathrm{Ohm}$ , when a constant D.C. voltage $\\mathrm{E}$ is applied to the circuit, the capacitor acquires a charge $10^{-9}$ C. The D.C. source is replaced by a sinusoidal voltage source in which the peak voltage $\\mathrm{E}_0$ is equal to the constant D.C. voltage E. At resonance the peak value of the charge acquired by the capacitor will be :",
+   "o": [
+    "$10^{-15} \\mathrm{C}$",
+    "$10^{-6} \\mathrm{C}$",
+    "$10^{-10} \\mathrm{C}$",
+    "$10^{-8} \\mathrm{C}$"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-a-series-circuit-farad-henry-and-648b5a63417cc3fb48d65c11"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c05",
+   "no": 52,
+   "q": "An LCR circuit as shown in the figure is connected to a voltage source $\\mathrm{V}_{\\mathrm{ac}}$ whose frequency can be varied. The frequency, at which the voltage across the resistor is maximum, is :",
+   "o": [
+    "$902 \\mathrm{~Hz}$",
+    "$143 \\mathrm{~Hz}$",
+    "$23 \\mathrm{~Hz}$",
+    "$345 \\mathrm{~Hz}$"
+   ],
+   "a": 3,
+   "s": "Frequency $\\mathrm{f}=\\frac{1}{2 \\pi \\sqrt{\\mathrm{LC}}}$ $$ \\begin{aligned} & =\\frac{1}{2 \\times 3.4 \\sqrt{24 \\times 2 \\times 10^{-6}}} \\\\ & \\simeq 23 \\mathrm{~Hz} \\end{aligned} $$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/an-lcr-circuit-as-shown-in-the-figure-648b5a63417cc3fb48d65c05"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c66",
+   "no": 53,
+   "q": "The plot given below is of the average power delivered to an LRC circuit versus frequency. The quality factor of the circuit is :",
+   "o": [
+    "$5.0$",
+    "$2.0$",
+    "$2.5$",
+    "$0.4$"
+   ],
+   "a": 2,
+   "s": "Quality factor of the circuit $$ =\\frac{\\omega_0}{\\omega_2-\\omega_1}=\\frac{5}{2.5}=2.0 $$",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-plot-given-below-is-of-the-average-648b5a63417cc3fb48d65c66"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ccd",
+   "no": 54,
+   "q": "A series $\\mathrm{LR}$ circuit is connected to an ac source of frequency $\\omega$ and the inductive reactance is equal to $2 \\mathrm{R}$ . A capacitance of capacitive reactance equal to $\\mathrm{R}$ is added in series with $\\mathrm{L}$ and $\\mathrm{R}$ . The ratio of the new power factor to the old one is :",
+   "o": [
+    "$\\sqrt{\\frac{2}{3}}$",
+    "$\\sqrt{\\frac{2}{5}}$",
+    "$\\sqrt{\\frac{3}{2}}$",
+    "$\\sqrt{\\frac{5}{2}}$"
+   ],
+   "a": 4,
+   "s": "Power factor ${ }_{\\text {(old) }}$ $=\\frac{\\mathrm{R}}{\\sqrt{\\mathrm{R}^2+\\mathrm{X}_{\\mathrm{L}}{ }^2}}=\\frac{\\mathrm{R}}{\\sqrt{\\mathrm{R}^2+(2 \\mathrm{R})^2}}=\\frac{\\mathrm{R}}{\\sqrt{5} \\mathrm{R}}$ Power factor ${ }_{\\text {(new) }}$ $=\\frac{\\mathrm{R}}{\\sqrt{\\mathrm{R}^2+\\left(X_L-X_C\\right)^2}}=\\frac{R}{\\sqrt{R^2+(2 R-R)^2}}$ $=\\frac{R}{\\sqrt{2} R}$ $\\therefore \\frac{\\text { New power factor }}{\\text { Old power factor }}=\\frac{\\frac{\\mathrm{R}}{\\sqrt{2} \\mathrm{R}}}{\\frac{\\mathrm{R}}{\\sqrt{5} \\mathrm{R}}}=\\sqrt{\\frac{5}{2}}$",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-series-circuit-is-connected-to-an-ac-648b5a63417cc3fb48d65ccd"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cca",
+   "no": 55,
+   "q": "When resonance is produced in a series LCR circuit, then which of the following is not correct?",
+   "o": [
+    "Current in the circuit is in phase with the applied voltage.",
+    "Inductive and capacitive reactances are equal.",
+    "If $\\mathrm{R}$ is reduced, the voltage across capacitor will increase.",
+    "Impedance of the circuit is maximum."
+   ],
+   "a": 4,
+   "s": "Impedance $(Z)$ of the series LCR circuit is $Z=\\sqrt{R^2+\\left(X_L-X_C\\right)^2}$ At resonance, $\\mathrm{X}_{\\mathrm{L}}=\\mathrm{X}_{\\mathrm{C}}$ Therefore, $Z_{\\text {minimum }}=R$",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/when-resonance-is-produced-in-a-series-lcr-648b5a63417cc3fb48d65cca"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d72",
+   "no": 56,
+   "q": "When the rms voltages V L , &#8201; V C and V R are measured respectively across the inductor L , the capacitor C and the resistor R in a series L C R circuit connected to an A C source, it is found that the ratio V L : V C : V R = 1 : 2 : 3. If the rms voltage of the A C source is 100 &#8201; V , then V R is close to :",
+   "o": [
+    "50 &#8201; V",
+    "70 &#8201; V",
+    "100 &#8201; V",
+    "90 &#8201; V"
+   ],
+   "a": 4,
+   "s": "V L : V C : V R = 1 : 2 : 3 V rms = 100 &#8201; V then V R = ? Let V L = x , then V C = 2 x and V R = 3 x using V = V R 2 + ( V c &#8722; V L ) 2 1 0 0 = 3 x 2 + 2 x - x 2 1 0 0 = 1 0 x 2 x = 1 0 0 1 0 = 10 10 &#8756;&#160;&#160;&#160; V R = 3 x &#160;&#160; =&#160; 30 10 &#8776; 90 &#160;V",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/when-the-rms-voltages-v-l-v-648b5a64417cc3fb48d65d72"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d25",
+   "no": 57,
+   "q": "In the circuit shown here, the point ' C ' is kept connected to point A '' till the current flowing through the circuit becomes constant. Afterward, suddenly, point ' C ' is disconnected from point A '' and connected to point ' B ' at time t = 0 . Ratio of the voltage across resistance and the inductor at t = L R will be equal to :",
+   "o": [
+    "e 1 - e",
+    "1",
+    "- 1",
+    "1 - e e"
+   ],
+   "a": 3,
+   "s": "Applying Kirchhoff's law in closed loop, - V R - V L = 0 &#8658; &#160; V R &#160; &#160; V L &#160; = - &#160; 1 &#160;",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-here-the-point-c-648b5a64417cc3fb48d65d25"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e33",
+   "no": 58,
+   "q": "A sinusoidal voltage $\\mathrm{V}(\\mathrm{t})=100 \\sin (500 \\mathrm{t})$ is applied across a pure inductance of $L=0.02 \\mathrm{H}$ . The current through the coil is:",
+   "o": [
+    "$10 \\cos (500 \\mathrm{t})$",
+    "$-10 \\cos (500 \\mathrm{t})$",
+    "$10 \\sin (500 t)$",
+    "$-10 \\sin (500 t)$"
+   ],
+   "a": 2,
+   "s": "In a pure inductive circuit current always lags behind the emf by $\\frac{\\pi}{2}$ . If $\\mathrm{v}(\\mathrm{t})=\\mathrm{v}_0 \\sin \\omega \\mathrm{t}$ then $I=I_0 \\sin \\left(\\omega t-\\frac{\\pi}{2}\\right)$ Now, given $v(t)=100 \\sin (500 t)$ and $\\mathrm{I}_0=\\frac{\\mathrm{E}_0}{\\omega \\mathrm{L}}=\\frac{100}{500 \\times 0.02}[\\because \\mathrm{L}=0.02 \\mathrm{H}]$ $\\mathrm{I}_0=10 \\sin \\left(500 \\mathrm{t}-\\frac{\\pi}{2}\\right)$ $\\mathrm{I}_0=-10 \\cos (500 \\mathrm{t})$",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-sinusoidal-voltage-is-applied-across-a-pure-648b5a64417cc3fb48d65e33"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ee8",
+   "no": 59,
+   "q": "An inductor ( L = 0.03 &#8201; H ) and a resistor ( R = 0.15 &#160; &#8201; k&#937; ) are connected in series to a battery of 15 &#8201; V E.M.F. in a circuit shown below. The key K 1 has been kept closed for a long time. Then at t = 0 , K 1 is opened and key K 2 is closed simultaneously. At t = 1 &#8201; ms , the current in the circuit will be : Take , &#160; e 5 &#8776; 150",
+   "o": [
+    "0 . 67 &#160; mA",
+    "100 &#160; mA",
+    "67 &#160; mA",
+    "6 . 7 &#160; mA"
+   ],
+   "a": 1,
+   "s": "Case I: K 1 is closed for long time, for a long time, the inductor acts as a conducting wire, &#8658; current in the circuit = V R = 1 5 1 5 0 &#8658; i 0 = 0.1 A Case II: K 1 is open and K 2 is closed Current in the circuit, i = i 0 e - t &#964; ;&#160;&#160; &#964; = L R After t = 1 &#160; ms = 1 0 - 3 &#160; s &#8658; i = i 0 e - 1 0 - 3 &#215; 1 5 0 3 &#215; 1 0 - 2 = 0.1 e - 1 5 3 = 0.1 1 e 5 = 0.1 1 5 0 &#160; A = 0.67&#160; mA .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/an-inductor-l-0-03-h-648b5a64417cc3fb48d65ee8"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65fa0",
+   "no": 60,
+   "q": "For the LCR circuit, shown here, the current is observed to lead the applied voltage. An additional capacitor C &#8242; , when joined with the capacitor C present in the circuit, makes the power factor of the circuit unity. The capacitor C &#8242; , must have been connected in:",
+   "o": [
+    "Parallel with C and has a magnitude 1 - ω 2 L C ω 2 L",
+    "Series with C and has a magnitude 1 - ω 2 L C ω 2 L",
+    "Series with C and has a magnitude C ω 2 L C - 1",
+    "Parallel with C and has a magnitude C ω 2 L C - 1"
+   ],
+   "a": 1,
+   "s": "Current is leading, it means inductive reactance is more than capacitive reactance For making power factor to be unity the value of C is to be increased. &#8658; another capacitor C &#8242; should be connected in parallel. So in that condition X L = X C &#8658; &#969; L = 1 &#969; C e q &#8658; C e q = 1 &#969; 2 L &#8658; C + C &#8242; = 1 &#969; 2 L &#8658; C &#8242; = 1 &#969; 2 L - C &#8658; C &#8242; = 1 - &#969; 2 L C &#969; 2 L",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/for-the-lcr-circuit-shown-here-the-current-648b5a64417cc3fb48d65fa0"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f8c",
+   "no": 61,
+   "q": "The AC voltage across a resistance can be measured using a:",
+   "o": [
+    "Moving magnet galvanometer",
+    "Moving coil galvanometer",
+    "Hot wire voltmeter",
+    "Potentiometer"
+   ],
+   "a": 3,
+   "s": "The AC voltage can be measured by hot wire voltmeter. It uses the heating effect of the current.",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-ac-voltage-across-a-resistance-can-be-648b5a64417cc3fb48d65f8c"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65feb",
+   "no": 62,
+   "q": "An arc lamp requires a direct current of 10 A at 80 V to function. If it is connected to a 220 V (rms), 50 Hz AC supply, the series inductor needed for it to work is close to:",
+   "o": [
+    "0.044 H",
+    "0.065 H",
+    "80 H",
+    "0.08 H"
+   ],
+   "a": 2,
+   "s": "Given that the lamp draws a current of 10 &#160; A upon a 80 &#160; V D.C. supply, the resistance is, R &#160; = &#160; 80 10 &#160; = &#160; 8 &#160; &#937; When connected to an AC supply with an inductor in series, as shown in the figure above, the current, I &#160; = &#160; 10 &#160; A and the voltage drop over the lamp is 80 &#160; V and V L over the inductance. Applying the rules of L - R circuit, V L 2 + 80 2 = 220 2 &#8658; V L = 48400 - 6400 = 210 V The Inductive reactance of the given inductor of inductance L , for the frequency of supply f , X L = 2 &#960;fL &#160; &#160; . . . ( 1 ) The voltage drop across the inductance, V L = &#160;I &#160; X L = 210 &#8658; X L = 2 &#960; f L = V L I = 210 10 = 21 &#160; &#937; Substituting values in equation ( 1 ) L = 21 2 &#960; f = 21 2 &#960; &#215; 50 = 21 100 &#160; &#960; = 0.065 &#160; H",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/an-arc-lamp-requires-a-direct-current-of-648b5a64417cc3fb48d65feb"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661ab",
+   "no": 63,
+   "q": "A sinusoidal voltage of peak value 283 &#160; V and angular frequency 320 &#160; s - 1 is applied to a series L C R circuit. Given that R = 5&#160; &#937; , &#160; L = 25 &#160; mH and C = 1000 &#160; &#956;F . The total impedance and phase difference between the voltage across the source and the current will respectively be-",
+   "o": [
+    "10&#160; &#937; &#160; a n d&#160; tan - 1 &#8289; 5 3",
+    "7 Ω a n d 45 o",
+    "7 Ω a n d tan - 1 ⁡ 5 3",
+    "10 Ω a n d tan - 1 ⁡ 8 3"
+   ],
+   "a": 2,
+   "s": "&#949; 0 = 283 &#160; volt , &#160; &#160; &#969; = 320&#160; s - 1 X L = 320 &#215; 25 &#215; 10 - 3 = 8 &#160; &#937; X C = 1 &#969; C = 1 320 &#215; 1000 &#215; 10 - 6 X C = 10000 320 = 3.1 &#160; &#937; R = 5 &#937; Z = &#160; R 2 + X L - X C 2 = &#160; 50&#160; &#8776; 7 &#937; tan &#8289; &#981; = X L - X C R = 1 &#10233; &#981; = 45 o",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-sinusoidal-voltage-of-peak-value-283-v-648b5a65417cc3fb48d661ab"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66207",
+   "no": 64,
+   "q": "In an A.C. circuit, the instantaneous e.m.f. and current are given by, E = 100 sin 30 t , I = 20 sin 30 t - &#960; 4 . In one cycle of A.C. , the average power consumed by the circuit (in watt) and the watt-less current (in ampere) are, respectively:",
+   "o": [
+    "50, 0",
+    "50, 10",
+    "1000 2 , 10",
+    "50 2 , 0"
+   ],
+   "a": 3,
+   "s": "Instantaneous emf and current is given by, E = 100 sin 30 t , I = 20 sin 30 t - &#960; 4 . Phase difference between emf and current is &#981; = 30 t - 30 t - &#960; 4 = &#960; 4 Average power is given by, P av = E rms I rms cos&#981; = 100 2 &#215; 20 2 &#215; 1 2 = 1000 2 Watt-less current is given by, I WL = I rms sin&#981; = I o &#8730; 2 sin 45 &#176; &#8658; I WL = 20 2 . 1 2 = 10 &#160; A .",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-an-a-c-circuit-the-instantaneous-e-m-f-and-648b5a65417cc3fb48d66207"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66202",
+   "no": 65,
+   "q": "For an RLC circuit driven with voltage of amplitude v m and frequency &#969; 0 = 1 L C the current exhibits resonance. The quality factor, Q is given by",
+   "o": [
+    "C R ω 0",
+    "ω 0 L R",
+    "ω 0 R L",
+    "R ( ω 0 C )"
+   ],
+   "a": 2,
+   "s": "The quality factor of an L.C.R. circuit is given by, (Quality factor) Q = 1 R L C . . . ( i ) Where L , R , C are the inductance, resistance, and conductance of the L.C.R. circuit. The given resonance frequency is, &#969; 0 = 1 L C &#8658; C = 1 &#969; 0 L &#160; &#160; . . . ( ii ) From ( i ) and ( ii ) &#8658; Q = 1 R L &#215; &#969; 0 L &#8658; Q = &#969; 0 L R",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/for-an-rlc-circuit-driven-with-voltage-of-648b5a65417cc3fb48d66202"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6631d",
+   "no": 66,
+   "q": "An ideal capacitor of capacitance 0 .2 &#160; &#956;F is charged to a potential difference of 10 &#160; V . The charging battery is then disconnected. The capacitor is then connected to an ideal inductor of self inductance 0 . 5 &#160; mH . The current at a time when the potential difference across the capacitor is 5 &#160; V is:",
+   "o": [
+    "0 . 15 &#160; A",
+    "0 . 17 &#160; A",
+    "0 . 34 &#160; A",
+    "0 . 25 &#160; A"
+   ],
+   "a": 2,
+   "s": "The energy stored in the capacitor is given by, U c = 1 2 C V 2 . The energy stored in the inductor is given by. U L = 1 2 L I 2 . In L C circuit there is no loss of energy in the form of heat so, using energy conservation, U c i + U L i = U c f + U L f &#8658; &#160; 1 2 &#215; 0.2 &#215; 10 - 6 &#215; 10 2 + 0 = 1 2 &#215; 0.2 &#215; 10 - 6 &#215; 5 2 + 1 2 &#215; 0.5 &#215; 10 - 3 I 2 I = &#160; 3 &#215; 10 - 1 A = 0 .17 &#160; A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-capacitor-of-capacitance-0-2-f-648b5a65417cc3fb48d6631d"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6636d",
+   "no": 67,
+   "q": "A power transmission line feeds input power at &#160; 2300 &#160; V to a step-down transformer with its primary windings having 4000 &#160; turns giving the output power at 230 &#160; V . If the current in the primary coil of the transformer is 5 &#160; A and its efficiency is 90 &#160; % , the output current would be:",
+   "o": [
+    "45 &#160; A",
+    "50 &#160; A",
+    "20 &#160; A",
+    "25 &#160; A"
+   ],
+   "a": 1,
+   "s": "Efficiency, &#951; = 0.9 = P s P p V s I s = 0.9 &#160; &#215; &#160; V p I p I s = 0.9 &#160; &#215; 2300 &#160; &#215; 5 230 = 45 &#160; A",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-power-transmission-line-feeds-input-power-at-648b5a65417cc3fb48d6636d"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66599",
+   "no": 68,
+   "q": "A series A C circuit containing an inductor 20 &#160; mH , a capacitor 120 &#160;&#956; F and a resistor 60 &#160; &#937; is driven by an A C source of 24 &#160; V / 50 &#160; Hz . The energy dissipated in the circuit in 60 &#160; s is:",
+   "o": [
+    "5.17 &#215; 10 2 &#160; J",
+    "3.39 &#215; 10 3 &#160; J",
+    "2.26 &#215; 10 3 &#160; J",
+    "5.65 &#215; 10 2 &#160; J"
+   ],
+   "a": 1,
+   "s": "(Power factor), P f = cos &#8289; &#981; = R Z Where R , &#160; Z are the resistance and impedance respectively. (Energy dissipated) E = V r m s 2 Z &#215; cos &#981; &#215; t &#8658; E = V r m s 2 Z &#215; R Z &#215; t &#8658; E = V r m s 2 Z 2 &#215; R &#215; t V r m s , &#160; t are the RMS voltage and time respectively. We know that the Impedance of a LCR circuit is given by the formula, &#160; &#160; &#160; &#160; &#160; Z 2 = R 2 + &#969; L - 1 &#969; C 2 &#8658; Z 2 = 60 2 + 2 &#960; &#215; 50 &#215; 20 &#215; 10 - 3 - 1 2 &#960; &#215; 50 &#215; 120 &#215; 10 - 6 2 Where &#969; , &#160; L , &#160; C are the angular frequency, inductance and capacitance in the circuit respectively. &#8658; Z 2 = 60 2 + 2 &#960; - 1000 12 &#960; 2 &#8658; Z 2 = 4009 . 7 &#8756; E = 24 2 4009 . 7 &#215; 60 &#215; 60 &#160; J = 517 . 14 &#160; J = 5.17 &#215; 10 2 &#160; J",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-series-a-c-circuit-containing-an-inductor-648b5a66417cc3fb48d66599"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6691b",
+   "no": 69,
+   "q": "In the above circuit, C = 3 2 &#956; F , &#8201; R 2 = 20 &#160;&#937; , &#8201; &#8201; L = 3 10 H and R 1 = 10 &#160;&#937; . Current in L - R 1 path is I 1 and in C - R 2 path it is I 2 . The voltage of AC source is given by, V = 200 2 &#8201; sin ( 100 &#8201; t ) volts. The phase difference between I 1 and I 2 is:",
+   "o": [
+    "60 o",
+    "0 o",
+    "30 o",
+    "150 o"
+   ],
+   "a": 4,
+   "s": "Inductive reactance X L = &#969; L = 100 3 10 &#160; &#937; = 10 &#8201; 3 &#8201; &#937; Capacitive reactance X c = 1 &#969; C = 1 100 &#215; 3 2 &#215; 10 - 6 &#160; &#937; = 20000 3 &#160; &#937; For i 1 , phase difference between i 1 & voltage t a n &#981; 1 &#8201; = x L R = 10 3 10 = 3 &#8658; &#8201; &#981; 1 &#8201; = &#8201; 60 o , &#8201; current lagging For i 2 , phase difference t a n &#981; 2 = X C R = 20000 3 &#215; 20 = 1000 3 &#8658; &#8201;&#8201; &#981; 1 &#8201; &#8776; &#8201; 90 o , &#8201;&#8201;current&#160;leading &#8756; difference in phase = 90 o + 60 o = 150 o",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-above-circuit-c-3-2-648b5a67417cc3fb48d6691b"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66591",
+   "no": 70,
+   "q": "A power transmission line feeds input power at 2300 V to a step down transformer with its primary windings having 4000 turns. The output power is delivered at 230 V by the transformer. If the current in the primary of the transformer is 5 A and its efficiency is 90 % , the output current would be:",
+   "o": [
+    "35 &#160; A",
+    "25 &#160; A",
+    "50 &#160; A",
+    "45 &#160; A"
+   ],
+   "a": 4,
+   "s": "Efficiency n = 90 % &#8658; 0.9 &#215; p o w e r &#160; i n = P o w e r &#160; o u t 0.9 &#215; 2300 &#215; 5 = 230 &#215; I o u t I o u t = 45 &#160; A",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-power-transmission-line-feeds-input-power-at-648b5a66417cc3fb48d66591"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668c3",
+   "no": 71,
+   "q": "In the figure shown, a circuit contains two identical resistors with resistance R = 5 &#8201; &#937; and an inductance with L = 2 &#8201; m H . An ideal battery of 15 V is connected in the circuit. What will be the current through the battery long after the switch is closed?",
+   "o": [
+    "5.5 A",
+    "6 A",
+    "3 A",
+    "7.5 A"
+   ],
+   "a": 2,
+   "s": "After a long time, when the growth of current in the circuit has stopped, the inductor will work as a conductor. Therefore the effective resistance of the circuit will be, R = 5 2 = 2 . 5 &#160; &#937; Hence, the current through the circuit will be, I = V R = 15 2.5 = 6 A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/in-the-figure-shown-a-circuit-contains-two-648b5a67417cc3fb48d668c3"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6642a",
+   "no": 72,
+   "q": "A circuit connected to an ac source of emf e = e 0 sin &#8289; 100 t with t in seconds, gives a phase difference of &#960; 4 between the emf &#160; e and current i . Which of the following circuits will exhibit this?",
+   "o": [
+    "R C circuit with R = 1 k Ω and C = 1 μ F",
+    "R L circuit with R = 1 k Ω and L = 1 m H",
+    "R L circuit with R = 1 k Ω and L = 10 m H",
+    "R C circuit with R = 1 k Ω and C = 10 μ F"
+   ],
+   "a": 4,
+   "s": "&#969; = 100 rad/sec phase difference between e and i is given by tan &#952; = X R &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#8756; &#952; = &#960; 4 so tan &#952; = tan &#960; 4 = 1 in case of R L circuit X = X L = &#969; L And in case of R C circuit X = X c = 1 &#969; c For option A : R = 1000 &#160; &#937; and X C = 1 &#969; C = 1 100 1 &#215; 10 - 6 = 10000 &#160; &#937; tan &#8289; &#952; = X C R &#8800; 1 For option B : R = 10 3 &#160; &#937; and X L = L &#969; = 10 - 3 100 = 0.1 &#160; &#937; tan &#8289; &#952; = X L R &#8800; 1 For option C : R = 1000 &#160; &#937; and X L = &#969; L = 100 10 = 1000 &#160; &#937; tan &#8289; &#952; = X L R &#8800; 1 For option D : R = 1 &#160; k &#937; = 1000 &#160; &#937; and X C = 1 &#969; C = 1 100 10 &#215; 10 - 6 = 1000 &#160; &#937; tan &#8289; &#952; = X C R = 1 ; &#952; = 45 o",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-circuit-connected-to-an-ac-source-of-648b5a66417cc3fb48d6642a"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663c6",
+   "no": 73,
+   "q": "An alternating voltage V ( t ) = 220 sin 100 &#960; t volt is applied to a purely resistive load of 50 &#160; &#937; . The time taken for the current to rise from half of the peak value to the peak value is:",
+   "o": [
+    "&#160; 7.21 &#160; m s",
+    "&#160; 5 . 25 &#160; m s",
+    "&#160; 2.24 &#160; m s",
+    "&#160; 3.33 &#160; m s"
+   ],
+   "a": 4,
+   "s": "i = V R = 220 50 sin &#8289; 100 &#960; t i = i m a x sin &#8289; 100 &#960; t For i = i m a x 2 : &#160; i m a x 2 = i m a x sin &#8289; 100 &#960;t sin &#8289; 100 &#960; t = 1 2 &#160; &#8658; 100 &#960; t = &#960; 6 t = 1 600 &#160; &#160; s For i = i m a x : &#160; i m a x = i m a x sin &#8289; 100 &#960;t sin &#8289; 100 &#960; t = 1 &#160; &#8658; 100 &#960; t = &#960; 2 &#8658; t = 1 200 &#160; s so time for &#160; i m a x 2 &#160; t o &#160; i m a x is t ( i m a x ) - t i max 2 = 1 200 - 1 600 = 1 300 = 3.33 &#160; m s",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-voltage-v-t-648b5a66417cc3fb48d663c6"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663c1",
+   "no": 74,
+   "q": "A 20 H inductor coil is connected to a 10 &#937; resistance in series as shown in figure. The time at which rate of dissipation of energy (Joule's heat) across resistance is equal to the rate at which magnetic energy is stored in the inductor, is:",
+   "o": [
+    "1 2 ln 2",
+    "2 ln 2",
+    "2 ln 2",
+    "ln 2"
+   ],
+   "a": 2,
+   "s": "Rate of dissipation of energy in resistor = i 2 R Rate of energy stored in inductor = d d t 1 2 L i 2 = L i d i d t i 2 R = L i d i d t d i d t = i R L &#160; &#160; &#160; &#160; &#160; &#160; &#8230; i In L - R &#160; circuit: i = i 0 1 - e - t &#964; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; ( &#8756; &#160; &#964; = L R = 2 ) d i d t = i 0 &#964; e - t / &#964; From equation (i), i 0 &#964; e - t / &#964; = i 0 1 - e - t &#964; R L e - t / &#964; = 1 - e - t / &#964; e - t &#964; = 1 2 &#160; &#160; &#8658; t = &#964; &#160; ln 2 = 2 &#160; ln 2",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-20-h-inductor-coil-is-connected-to-648b5a66417cc3fb48d663c1"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665f2",
+   "no": 75,
+   "q": "A transformer consisting of 300 turns in the primary and 150 turns in the secondary gives output power of &#160; 2.2 &#160; k W . If the current in the secondary coil is &#160; 10 &#160; A , then the input voltage and current in the primary coil are:",
+   "o": [
+    "440 V and 20 A",
+    "220 V and 20 A",
+    "440 V and 5 A",
+    "220 V and 10 A"
+   ],
+   "a": 3,
+   "s": "Assuming 100% efficiency, V 2 V 1 = i 1 i 2 = N 2 N 1 i 1 i 2 = N 2 N 1 i 1 10 = 150 300 i 1 = 5 &#160; A P = V I 2200 = 5 &#215; V 1 V 1 = 440 &#160; V",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-transformer-consisting-of-300-turns-in-the-648b5a66417cc3fb48d665f2"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66866",
+   "no": 76,
+   "q": "Consider the LR circuit shown in the figure. If the switch S is closed at t = 0 then the amount of charge that passes through the battery between t = 0 and t = L R is:",
+   "o": [
+    "7.3 E L R 2",
+    "E L 7.3 R 2",
+    "2.7 E L R 2",
+    "E L 2.7 R 2"
+   ],
+   "a": 4,
+   "s": "The current in the LR circuit at any time t is I = E R 1 - e - R t L Where E , &#160; R , &#160; L , &#160; I are the EMF, resistance, inductance and the current respectively. &#8756; Charge flown through the circuit from time 0 to L R is (charge) &#8710; q = &#8747; 0 L R I . d t = &#8747; 0 L R E R 1 - e - R t L d t &#8658; &#8710; q = E R t + L R &#160; e - R t L 0 L R &#8658; &#8710; q = E R L R + L R e - 1 - L R &#8658; &#8710; q = E R &#215; L e R &#8658; &#8710; q = E L e R 2 = E L 2.7 R 2",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-lr-circuit-shown-in-the-figure-648b5a67417cc3fb48d66866"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ca0",
+   "no": 77,
+   "q": "An emf of 20 &#160; V is applied at time t = 0 to a circuit containing in series 10 &#160; m H inductor and 5 &#160; &#937; resistor. The ratio of the currents at time t = &#8734; and at t = 40 &#160; s is close to: (Take e 2 = 7.389 )",
+   "o": [
+    "1.06",
+    "1.15",
+    "1.46",
+    "0.84"
+   ],
+   "a": 1,
+   "s": "i = i 0 1 - e - t L / R = 20 5 1 - e - t 0.01 / 5 = 4 1 - e - 500 t now at t = &#8734; i &#8734; = 4 at t = 40 &#160;s i 40 = 4 1 - e - 500 &#215; 40 = 4 1 - 1 e 2 10000 = 4 1 - 1 7.29 10000 i &#8734; i 40 &#8776; 1 Slightly greater then one.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-emf-of-20-v-is-applied-at-648b5a68417cc3fb48d66ca0"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c53",
+   "no": 78,
+   "q": "A L C R circuit behaves like a clamped harmonic oscillator. Comparing it with a physical spring-mass damped oscillator having damping constant ' b ' , the correct equivalence would be:",
+   "o": [
+    "L ↔ m , C ↔ k , R ↔ b",
+    "L ↔ 1 b , C ↔ 1 m , R ↔ 1 k",
+    "L ↔ k , C ↔ b , R ↔ m",
+    "L ↔ m , C ↔ 1 k , R ↔ b"
+   ],
+   "a": 4,
+   "s": "In damped oscillation m a + b v + k x = 0 m d 2 x d t 2 + b d x d t + k x = 0 &#8230; . . i In the circuit - i R - L d i d t - q c = 0 L d 2 q d t 2 + R d q d t + 1 c . q = 0 . . i i Comparing equation (i) and (ii) m = L , b = R , k = 1 c",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-l-c-r-circuit-behaves-like-a-648b5a68417cc3fb48d66c53"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d3b",
+   "no": 79,
+   "q": "As shown in the figure, a battery of emf &#8712; is connected to an inductor L and resistance R in series. The switch is closed at t = 0 . The total charge that flows from the battery, between t = 0 and t = t c ( t c is the time constant of the circuit) is:",
+   "o": [
+    "∈ L e R 2",
+    "∈ L R 2 1 - 1 e",
+    "∈ L R 2",
+    "∈ R e L 2"
+   ],
+   "a": 1,
+   "s": "q = &#8747; 0 T c i d t = &#8712; R t - e - t T c - 1 T c 0 T c = &#8712; R T c + T c e - 1 - T c = &#8712; R &#215; 1 e &#215; L R q = &#8712; L R 2 e",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/as-shown-in-the-figure-a-battery-of-648b5a69417cc3fb48d66d3b"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66960",
+   "no": 80,
+   "q": "Magnetic materials used for making permanent magnets P and magnets in a transformer T have different properties of the following, which property best matches for the type of magnet required?",
+   "o": [
+    "T &#160; : Large retentivity, small coercivity",
+    "P &#160; : small retentivity, large coercivity",
+    "T &#160; : Large retentivity, large coercivity",
+    "P : large retentivity, large coercivity"
+   ],
+   "a": 4,
+   "s": "As per the properties of Magnetic substances, materials favorable for permanent magnets should have high retentivity, large coercivity and high permeability.",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/magnetic-materials-used-for-making-permanent-magnets-p-648b5a67417cc3fb48d66960"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669fd",
+   "no": 81,
+   "q": "A 750 &#160; Hz , &#160; 20 &#160; V rms source is connected to a resistance of 100 &#160; &#937; , an inductance of 0 . 1803 &#160; H and a capacitance of 10 &#160; &#956; F all in series. The time in which the resistance (heat capacity 2 &#160; J / &#176; C ) will get heated by 10 &#176; C . (assume no loss of heat to the surroundings) is close to :",
+   "o": [
+    "418 &#160; s",
+    "245 &#160; s",
+    "365 &#160; s",
+    "348 &#160; s"
+   ],
+   "a": 4,
+   "s": "The AC circuit is shown below. Here, R = 100 , &#160; X L = L &#969; = 0 . 1803 &#215; 750 &#215; 2 &#960; = 850 &#937; The capacitive reactance X c = 1 C&#969; = 1 10 - 5 &#215; 2 &#960; &#215; 750 = 21 . 23 &#160; &#937; Total impedance Z = R 2 + X L - X C 2 = 100 2 + 850 - 21 . 23 2 = 834 . 77 &#8776; 835 The heat loss H = i rms 2 Rt = ms &#8710; t 20 835 &#215; 20 835 &#215; 100 t = 2 &#215; 10 t = 348 . 61 &#160; sec",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-750-hz-20-v-rms-source-648b5a67417cc3fb48d669fd"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dc7",
+   "no": 82,
+   "q": "In L C circuit the inductance L = 40 &#160; mH and capacitance C = 100 &#160; &#956;F . If a voltage V t = 10 s i n 314 t is applied to the circuit, the current in the circuit is given as:",
+   "o": [
+    "0.52 cos &#8289; 314 t",
+    "10 cos &#8289; 314 t",
+    "5.2 cos &#8289; 314 t",
+    "0.52 sin &#8289; 314 t"
+   ],
+   "a": 1,
+   "s": "z = R 2 + X C - X L 2 R = 0 Z = X C - X L = 1 &#969; C - &#969; L = 1 314 &#215; 100 &#215; 10 - 6 - 314 &#215; 40 &#215; 10 - 3 = 31.84 - 12.56 = 19.28 &#160; &#937; i = V 0 Z sin &#8289; 314 t + &#960; 2 &#8756; i = V 0 Z cos &#8289; 314 t &#8658; i = 10 19.28 cos &#8289; 314 t &#8658; i = 0.52 cos &#8289; 314 t",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-l-c-circuit-the-inductance-l-648b5a69417cc3fb48d66dc7"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dc9",
+   "no": 83,
+   "q": "Two identical capacitors A and B , charged to the same potential 5 V are connected in two different circuits as shown below at time t = 0 . If the charge on capacitors A and B at time t = C R is Q A and Q B respectively, then (Here e is the base of natural logarithm)",
+   "o": [
+    "Q A = V C e , Q B = C V 2",
+    "Q A = V C , Q B = C V",
+    "Q A = V C , Q B = V C e",
+    "Q A = C V 2 , Q B = V C e"
+   ],
+   "a": 3,
+   "s": "Charge on capacitor after charging with a battery of potential V , Q = C V Now, capacitor A is connected as shown in the figure. As diode is in reverse bias, so capacitor charge remains same after time t = C R . &#8756; &#160; Q A = C V In case B , capacitor is connected as shown in the figure. Here, diode is in forward bias, so capacitor discharges and its charge decays as Q B = Q &#183; e - t R C where, t = R C",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-capacitors-a-and-b-charged-648b5a69417cc3fb48d66dc9"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ad7",
+   "no": 84,
+   "q": "A series L - R circuit is connected to a battery of emf V . If the circuit is switched on at t = 0 , then the time at which the energy stored in the inductor reaches 1 n times of its maximum value, is :",
+   "o": [
+    "L R ln n n - 1",
+    "L R ln n + 1 n - 1",
+    "L R ln n n + 1",
+    "L R ln n - 1 n"
+   ],
+   "a": 1,
+   "s": "Potential energy stored in inductor is given by U = 1 2 L 2 &#8746; &#8733; l 2 U U 0 = 1 I 0 2 1 n = 1 I 0 2 1 I 0 = 1 - e - RT / L = 1 n t = L R ln n n - 1",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-series-l-r-circuit-is-connected-648b5a68417cc3fb48d66ad7"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66bbb",
+   "no": 85,
+   "q": "An AC circuit has R = 100 &#937; , C = 2 &#956; F and L = 80 mH , connected in series. The quality factor of the circuit is :",
+   "o": [
+    "2",
+    "0.5",
+    "20",
+    "400"
+   ],
+   "a": 1,
+   "s": "The quality factor of LCR circuit is given by Q = &#969; L R = 1 R L C = 1 100 80 &#215; 10 - 3 2 &#215; 10 - 6 = 2",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-ac-circuit-has-r-100-648b5a68417cc3fb48d66bbb"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671fe",
+   "no": 86,
+   "q": "The figure shows a circuit that contains four identical resistors with resistance R = 2 . 0 &#160; &#937; , two identical inductors with inductance L = 2 . 0 &#160; mH and an ideal battery with E.M.F. E = 9 &#160; V . The current i just after the switch S is closed will be:",
+   "o": [
+    "9 &#160; A",
+    "3 . 37 &#160; A",
+    "2 . 25 &#160; A",
+    "3 . 0 &#160; A"
+   ],
+   "a": 3,
+   "s": "Just after the switch is closed, inductor will behave like infinite resistance (open circuit) so the circuit will look like i = 9 R + R = 9 4 = 2 . 25 &#160; A",
+   "c": "Alternating Current",
+   "topic": "Parallel AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-a-circuit-that-contains-four-648b5a6a417cc3fb48d671fe"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672a4",
+   "no": 87,
+   "q": "An L . C . R . circuit contains resistance of 110 &#160; &#937; and a supply of 220 &#160; V at 300 &#160; rad &#160; s - 1 angular frequency. If only capacitance is removed from the circuit, current lags behind the voltage by 45 &#176; . If on the other hand, the only the inductor is removed the current leads by 45 &#176; with the applied voltage. The R . M . S . current flowing in the circuit will be:",
+   "o": [
+    "2 . 5 &#160; A",
+    "2 &#160; A",
+    "1 &#160; A",
+    "1 . 5 &#160; A"
+   ],
+   "a": 2,
+   "s": "tan 45 &#176; = 1 &#969; C R = &#969; L R &#8658; X L = X C &#8658; resonance i = V R = 220 110 = 2 &#160; A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-l-c-r-circuit-648b5a6a417cc3fb48d672a4"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67256",
+   "no": 88,
+   "q": "The angular frequency of alternating current in a L-C-R circuit is 100 &#160; rad &#160; s - 1 . The components connected are shown in the figure. Find the value of inductance of the coil and capacity of condenser.",
+   "o": [
+    "1 . 33 &#160; H and 150 &#160; &#956; F",
+    "0 . 8 &#160; H and 150 &#160; &#956; F",
+    "1 . 33 &#160; H and 250 &#160; &#956; F",
+    "0 . 8 &#160; H and 250 &#160; &#956; F"
+   ],
+   "a": 4,
+   "s": "Current through 60 &#160; &#937; resistance = 15 60 = 1 4 A thus capacitor current = 1 4 &#160; A &#8757; &#160; &#160; V C = I &#160; X C 10 = 1 4 &#215; 1 &#969; C &#8756; &#160; C = 1 40 &#969; = 1 4000 = 250 &#160; &#956; F Now, current through 40 &#160; &#937; resistance = 20 40 = 1 2 &#160; A thus current through inductor = 1 2 - 1 4 = 1 4 &#160; A V L = I X L = 1 4 &#215; &#969; L 20 = 1 4 &#215; 100 &#215; L &#8658; L = 0 . 8 &#160; H",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-angular-frequency-of-alternating-current-in-a-648b5a6a417cc3fb48d67256"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672a1",
+   "no": 89,
+   "q": "Match List I with List II. List I List II (a) Rectifier (i) Used either for stepping up or stepping down the A.C. voltage (b) Stabilizer (ii) Used to convert A.C. voltage into D.C. voltage (c) Transformer (iii) Used to remove any ripple in the rectified output voltage (d) Filter (iv) Used for constant output voltage even when the input voltage or load current change Choose the correct answer from the options given below:",
+   "o": [
+    "a - ii , &#160; b - iv , &#160; c - i , &#160; d - iii",
+    "a - ii , &#160; b - i , &#160; c - iv , &#160; d - iii",
+    "a - ii , &#160; b - i , &#160; c - iii , &#160; d - iv",
+    "a - iii , &#160; b - iv , &#160; c - i , &#160; d - ii"
+   ],
+   "a": 1,
+   "s": "(a) Rectifier &#8594; A . C . to D . C . (b) Stabilizer &#8594; used for constant output voltage even when input voltage or current change. (c) Transformer &#8594; Step- up or step - down A.C. voltage. (d) Filter &#8594; used to remove any ripple in the rectified output voltage.",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-648b5a6a417cc3fb48d672a1"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67249",
+   "no": 90,
+   "q": "The current ( i ) at time t = 0 and t = &#8734; respectively for the given circuit is :",
+   "o": [
+    "5 E 18 , 18 E 55",
+    "5 E 18 , 10 E 33",
+    "10 E 33 , 5 E 18",
+    "18 E 55 , 5 E 18"
+   ],
+   "a": 2,
+   "s": "At t = 0 , current through inductor is zero, hence R eq = 5 + 1 &#8214; 5 + 4 = 18 5 i 1 = E 18 / 5 = 5 E 18 At t = &#8734; , inductor becomes a simple wire and now the circuit will be as shown in figure hence R eq = 5 &#8741; 5 + 4 &#8741; 1 = 33 10 ; ( &#8741; &#8658; parallel) i 2 = E 33 / 10 = 10 E 33",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-current-i-at-time-t-648b5a6a417cc3fb48d67249"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d674c1",
+   "no": 91,
+   "q": "Find the peak current and resonant frequency of the following circuit (as shown in figure).",
+   "o": [
+    "2 &#160; A and 50 &#160; Hz",
+    "0 . 2 &#160; A and 100 &#160; Hz",
+    "2 &#160; A and 100 &#160; Hz",
+    "0 . 2 &#160; A and 50 &#160; Hz"
+   ],
+   "a": 4,
+   "s": "as given Z = X L - X C 2 + R 2 X L = &#969; L = 100 &#215; 100 &#215; 10 - 3 = 10 &#160; &#937; X C = 1 &#969; C = 1 100 &#215; 100 &#215; 10 - 6 = 100 &#160; &#937; Z = 10 - 100 2 + R 2 = 90 2 + 120 2 = 30 &#215; 5 = 150 &#160; &#937; i peak &#160; = V peak z = 30 150 = 1 5 &#160; amp = 0 . 2 &#160; amp &#38; For resonant frequency &#8658; &#969; L = 1 &#969; C &#8658; &#969; 2 = 1 L C &#8658; &#969; = 1 L C &#38; &#160; f = 1 2 &#960; L C &#8658; 1 2 &#960; 100 &#215; 10 - 3 &#215; 100 &#215; 10 - 6 = 100 10 2 &#960; = 100 &#960; 2 &#960; = 50 &#160; Hz as 10 &#8776; &#960;",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/find-the-peak-current-and-resonant-frequency-of-648b5a6b417cc3fb48d674c1"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67475",
+   "no": 92,
+   "q": "An alternating current is given by the equation i = i 1 sin &#969; t + i 2 cos &#969; t . The rms current will be:",
+   "o": [
+    "1 2 i 1 + i 2 2",
+    "1 2 i 1 + i 2",
+    "1 2 i 1 2 + i 2 2 1 2",
+    "1 2 i 1 2 + i 2 2 1 2"
+   ],
+   "a": 4,
+   "s": "i = i 1 sin &#969; t + i 2 sin &#969; t + 90 i = i 1 2 + i 2 2 sin &#969; t + &#981; i rms = i 0 2 = i 1 2 + i 2 2 2",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-current-is-given-by-the-equation-648b5a6b417cc3fb48d67475"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66eca",
+   "no": 93,
+   "q": "For the given circuit, comment on the type of transformer used :",
+   "o": [
+    "Auxilliary transformer",
+    "Auto transformer",
+    "Step-up transformer",
+    "Step down transformer"
+   ],
+   "a": 3,
+   "s": "V S = P i = 60 0 . 11 = 545 . 45 V P = 220 V S &#62; V P &#8658; Step up transformer",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-circuit-comment-on-the-type-648b5a69417cc3fb48d66eca"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f85",
+   "no": 94,
+   "q": "Match List-I with List-II List-i List-II a Phase difference between current and voltage in a purely resistive AC circuit i &#960; 2 ; current leads voltage b Phase difference between current and voltage in a pure inductive AC circuit ii zero c Phase difference between current and voltage in a pure capacitive AC circuit iii &#960; 2 ; current lags voltage d Phase difference between current and voltage in an LCR series circuit iv tan - 1 X C - X L R Choose the most appropriate answer from the options given below :",
+   "o": [
+    "( a ) - ( i ) , ( b ) - ( iii ) , ( c ) - ( iv ) , ( d ) - ( ii )",
+    "( a ) - ( ii ) , ( b ) - ( iv ) , ( c ) - ( iii ) , ( d ) - ( i )",
+    "( a ) - ( ii ) , ( b ) - ( iii ) , ( c ) - ( iv ) , ( d ) - ( i )",
+    "( a )-( ii )&#160; , ( b ) - ( iii ) , ( c ) - ( i ) , ( d ) - ( iv )"
+   ],
+   "a": 4,
+   "s": "(d) tan &#981; = V L - V C V R = X L - X C R",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-list-ii-a-phase-648b5a69417cc3fb48d66f85"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f89",
+   "no": 95,
+   "q": "What happens to the inductive reactance and the current in a purely inductive circuit if the frequency is halved ?",
+   "o": [
+    "Both, inductive reactance and current will be halved.",
+    "Inductive reactance will be halved and current will be doubled..",
+    "Inductive reactance will be doubled and current will be halved.",
+    "Both, inducting reactance and current will be doubled"
+   ],
+   "a": 2,
+   "s": "X L = &#969; L i = v 0 &#969; L",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/what-happens-to-the-inductive-reactance-and-the-648b5a69417cc3fb48d66f89"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d6703a",
+   "no": 96,
+   "q": "The time taken for the magnetic energy to reach 25 % of its maximum value, when a solenoid of resistance R , inductance L is connected to a battery, is :",
+   "o": [
+    "L R l n 5",
+    "infinite",
+    "L R l n 2",
+    "L R l n 10"
+   ],
+   "a": 3,
+   "s": "Magnetic energy = 1 2 L i 2 = 25 % M E &#8658; 25 % &#8658; i = i 0 2 i = i 0 1 - R - R t / L for charging t = L R l n 2",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-time-taken-for-the-magnetic-energy-to-648b5a69417cc3fb48d6703a"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f24",
+   "no": 97,
+   "q": "An A C current is given by I = I 1 s i n &#969; t + I 2 c o s &#969; t . A hot wire ammeter will give a reading:",
+   "o": [
+    "I 1 2 - I 2 2 2",
+    "I 1 2 + I 2 2 2",
+    "I 1 + I 2 2",
+    "I 1 + I 2 2 2"
+   ],
+   "a": 2,
+   "s": "I = I 1 s i n &#969; t + I 2 c o s &#969; t &#8756; I 0 = I 1 2 + I 2 2 &#8756; I r m s = I 0 2 = I 1 2 + I 2 2 2",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-a-c-current-is-given-by-i-648b5a69417cc3fb48d66f24"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d67036",
+   "no": 98,
+   "q": "In a series LCR circuit, the inductive reactance X L is 10 &#160; &#937; and the capacitive reactance X C is 4 &#160; &#937; . The resistance ( R ) in the circuit is 6 &#160; &#937; . The power factor of the circuit is :",
+   "o": [
+    "1 2",
+    "1 2 2",
+    "1 2",
+    "3 2"
+   ],
+   "a": 3,
+   "s": "We know that power factor is cos &#981; , cos &#981; = R Z &#160; &#160; &#160; . . . 1 Z = R 2 + X L - X C 2 &#160; &#160; &#160; . . . 2 &#8658; Z = 6 2 + ( 10 - 4 ) 2 &#8658; Z = 6 2 &#8739; cos &#981; = 6 6 2 cos &#981; = 1 2",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-a-series-lcr-circuit-the-inductive-reactance-648b5a69417cc3fb48d67036"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66fe1",
+   "no": 99,
+   "q": "An A C source rated 220 &#160; V , 50 &#160; Hz is connected to a resistor. The time taken by the current to change from its maximum to the rms value is :",
+   "o": [
+    "2 . 5 &#160; ms",
+    "25 &#160; ms",
+    "2 . 5 &#160; s",
+    "0 . 25 &#160; ms"
+   ],
+   "a": 1,
+   "s": "i = i 0 cos ( &#969; t ) i = i 0 at t = 0 i = i 0 2 at &#969; t = &#960; 4 t = &#960; 4 &#969; = &#960; 4 ( 2 &#960; f ) = 1 8 f t = 1 400 = 2 . 5 &#160; ms",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-a-c-source-rated-220-v-648b5a69417cc3fb48d66fe1"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66fe0",
+   "no": 100,
+   "q": "In a scries L C R resonance circuit, if we change the resistance only, from a lower to higher value :",
+   "o": [
+    "The bandwidth of resonance circuit will increase.",
+    "The resonance frequency will increase.",
+    "The quality factor will increase.",
+    "The quality factor and the resonance frequency will remain constant."
+   ],
+   "a": 1,
+   "s": "The bandwidth of resonance circuit will increase. As we know that Bandwidth = R / L . Bandwidth &#8733; R . So, bandwidth will increase.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-a-scries-l-c-r-resonance-circuit-648b5a69417cc3fb48d66fe0"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670e5",
+   "no": 101,
+   "q": "For a series LCR circuit with R = 100 &#160; &#937; , &#160; L = 0 . 5 &#160; mH and C = 0 . 1 &#160; pF connected across 220 &#160; V - 50 &#160; Hz AC supply, the phase angle between current and supplied voltage and the nature of the circuit is:",
+   "o": [
+    "0 &#176; , resistive circuit",
+    "&#8776; 90 &#176; , predominantly inductive circuit",
+    "0 &#176; , resonance circuit",
+    "&#8776; 90 &#176; , predominantly capacitive circuit"
+   ],
+   "a": 4,
+   "s": "R = 100 &#160; &#937; X L = &#969; L = 50 &#960; &#215; 10 - 3 X C = 1 &#969; C = 10 11 100 &#960; X C &#8811; X L and X C - X L &#8811; R",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-a-series-lcr-circuit-with-r-648b5a6a417cc3fb48d670e5"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67089",
+   "no": 102,
+   "q": "A C voltage V ( t ) = 20 &#160; sin &#969; t of frequency 50 &#160; Hz is applied to a parallel plate capacitor. The separation between the plates is 2 &#160; mm and the area is 1 &#160; m 2 . The amplitude of the oscillating displacement current for the applied A C voltage is Take&#160; &#949; 0 = 8 . 85 &#215; 10 - 12 &#160; F &#160; m - 1",
+   "o": [
+    "21 . 14 &#160; &#956;A",
+    "83 . 37 &#160; &#956;A",
+    "27 . 79 &#160; &#956;A",
+    "55 . 58 &#160; &#956;A"
+   ],
+   "a": 3,
+   "s": "From the given information, C = &#8712; 0 &#160; A &#160; d = &#1013; 0 &#215; 1 2 &#215; 10 - 3 &#160; F &#8756; &#160; X C = 1 &#969; C = 2 &#215; 10 - 3 2 &#215; 50 &#960; &#215; &#8712; 0 = 2 &#215; 10 - 3 25 &#215; 4 &#960; &#8712; 0 &#160; &#937; &#8756; &#160; X C = 2 &#215; 10 - 3 25 &#215; 9 &#215; 10 9 = 18 25 &#215; 10 6 &#160; &#937; &#8756; &#160; i 0 = V 0 X C = 20 &#215; 25 18 &#215; 10 - 6 &#160; A = 27 . 47 &#160; &#956;A . The value of amplitude of displacement current will be same as value of amplitude of conventional current. Hence option 3 .",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-c-voltage-v-t-648b5a6a417cc3fb48d67089"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67146",
+   "no": 103,
+   "q": "Match List-I with List-II. List - I List - II (a) &#969; L &#62; 1 &#969; C (i) Current is in phase with emf (b) &#969; L = 1 &#969; C (ii) Current lags behind the applied emf (c) &#969; L &#60; 1 &#969; C (iii) Maximum current occurs (d) Resonant frequency (iv) Current leads the emf Choose the correct answer from the options given below.",
+   "o": [
+    "(a) - (ii) ; (b) - (i) ; (c) - (iv) ; (d) - (iii)",
+    "(a) - (ii) ; (b) - (i) ; (c) - (iii) ; (d) - (iv)",
+    "(a) - (iii) ; (b) - (i) ; (c) - (iv); (d) - (ii)",
+    "(a) - (iv) ; (b) - (iii) ; (c) - (ii); (d) - (i)"
+   ],
+   "a": 1,
+   "s": "(a) For x L &#62; x C , voltage leads the current (ii) (b) For x L = x C , voltage &#38; current are in same phase (i) (c) For x L &#60; x C , current leads the voltage (iv) (d) For resonant frequency x L = x C , current is maximum (iii)",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-list-648b5a6a417cc3fb48d67146"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6735c",
+   "no": 104,
+   "q": "A 10 &#160; &#937; resistance is connected across 220 &#160; V - 50 &#160; Hz AC supply. The time taken by the current to change from its maximum value to the rms value is:",
+   "o": [
+    "2 . 5 &#160; ms",
+    "1 . 5 &#160; ms",
+    "3 . 0 &#160; ms",
+    "4 . 5 &#160; ms"
+   ],
+   "a": 1,
+   "s": "&#8658; i = i 0 sin &#969; t When i = i 0 i 0 = i 0 sin &#969; t 1 &#8658; &#969; t 1 = &#960; 2 &#160; &#8230; ( 1 ) When i = i 0 2 i 0 2 = i 0 sin &#969; t 2 &#8658; &#969; t 2 = &#960; 4 &#160; &#8230; ( 2 ) Time taken by current from maximum value to rms value, &#8658; t 1 - t 2 = &#960; 2 &#969; - &#960; 4 &#969; = &#960; 4 &#969; = &#960; 4 &#215; 2 &#960; f = 1 8 &#215; 50 = 1 400 sec = 2 . 5 &#160; ms",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-10-resistance-is-connected-across-220-v-648b5a6a417cc3fb48d6735c"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6762c",
+   "no": 105,
+   "q": "A 100 &#937; resistance, a 0 . 1 &#956; F capacitor and an inductor are connected in series across a 250 &#160; V supply at variable frequency. Calculate the value of inductance of inductor at which resonance will occur. Given that the resonant frequency is 60 &#160; Hz .",
+   "o": [
+    "0 . 70 H",
+    "70 . 3 mH",
+    "7 . 03 &#215; 10 - 5 H",
+    "70 . 3 &#160; H"
+   ],
+   "a": 4,
+   "s": "C = 0 . 1 &#956; F = 10 - 7 &#160; F Resonant frequency = 60 &#160; Hz &#969; o = 1 LC 2 &#960; f 0 = 1 L C &#8658; L = 1 4 &#960; 2 f 0 2 C by putting values L &#8771; 70 . 3 &#160; Hz .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-100-resistance-a-0-1-f-648b5a6b417cc3fb48d6762c"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675db",
+   "no": 106,
+   "q": "A 0 . 07 &#160; H inductor and a 12 &#160; &#937; resistor are connected in series to a 220 &#160; V , &#160; 50 &#160; Hz AC source. The approximate current in the circuit and the phase angle between current and source voltage are respectively. [Take &#960; as 22 7",
+   "o": [
+    "8 . 8 &#160; A and tan - 1 11 6",
+    "88 &#160; A and tan - 1 11 6",
+    "0 . 88 &#160; A and tan - 1 11 6",
+    "8 . 8 &#160; A and tan - 1 6 11"
+   ],
+   "a": 1,
+   "s": "&#981; = tan - 1 X L R X L = &#969; L &#160; X L = 2 &#215; 22 7 &#215; 50 &#215; 0 . 07 = 22 &#160; &#937; &#981; = tan - 1 22 12 &#160;&#160; R = 12 &#160; &#937; &#981; = tan - 1 11 6 Z = X L 2 + R 2 = 25 . 059 I = V Z = 220 25 . 059 = 8 . 77 &#160; A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-0-07-h-inductor-and-a-648b5a6b417cc3fb48d675db"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673bb",
+   "no": 107,
+   "q": "An inductor coil stores 64 &#160; J of magnetic field energy and dissipates energy at the rate of 640 &#160; W when a current of 8 &#160; A is passed through it. If this coil is joined across an ideal battery, find the time constant of the circuit (in s ).",
+   "o": [
+    "0 . 4",
+    "0 . 2",
+    "0 . 125",
+    "0 . 8"
+   ],
+   "a": 2,
+   "s": "Energy stored in an inductor, U = 1 2 L I 2 &#8658; 64 = 1 2 L ( 8 ) 2 &#160; &#8658; L = 2 &#160; H and power dissipated in a resistor, P = I 2 R &#8658; 640 = ( 8 ) 2 R &#160; &#8658; R = 10 &#160; &#937; Time constant of the L R &#160; D C circuit is, &#964; = L R = 2 10 = 0 . 2 &#160; s",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-inductor-coil-stores-64-j-of-magnetic-648b5a6b417cc3fb48d673bb"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673b6",
+   "no": 108,
+   "q": "A series LCR circuit driven by 300 &#160; V at a frequency of 50 &#160; Hz contains a resistance R = 3 &#160; k&#937; , an inductor of inductive reactance X L = 250 &#960; &#160; &#937; and an unknown capacitor. The value of capacitance to maximise the average power should be: take &#160; &#960; 2 = 10",
+   "o": [
+    "400 &#160; &#956;F",
+    "4 &#160; &#956; F",
+    "40 &#160; &#956; F",
+    "25 &#160; &#956; F"
+   ],
+   "a": 2,
+   "s": "Angular frequency, &#969; = 2 &#960; f = 2 &#960; &#215; 50 = 100 &#960; &#160; rad &#160; s - 1 At resonance, X C = X L &#8658; 1 &#969;C = &#969;L &#8658; 1 &#969;C = 250 &#960; &#8658; C = 1 100 &#960; &#215; 250 &#960; &#160; F = 4 &#160; &#956;F",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-series-lcr-circuit-driven-by-300-v-648b5a6b417cc3fb48d673b6"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6740f",
+   "no": 109,
+   "q": "In the given circuit the AC source has &#969; = 100 &#160; rad &#160; s - 1 . Considering the inductor and capacitor to be ideal, what will be the current I flowing through the circuit?",
+   "o": [
+    "5 . 9 &#160; A",
+    "6 &#160; A",
+    "0 . 94 &#160; A",
+    "3 . 16 &#160; A"
+   ],
+   "a": 4,
+   "s": "Z C = 1 &#969; C 2 + R 2 = 1 100 &#215; 100 &#215; 10 - 6 2 + 100 2 = 100 2 + 100 2 = 100 2 &#160; &#937; Z L = ( &#969; L ) 2 + R 2 = ( 100 &#215; 0 . 5 ) 2 + 50 2 = 50 2 &#160; &#937; i L = 200 Z L = 200 50 2 = 4 2 = 2 2 &#160; A i C = 200 Z C = 200 100 2 = 2 &#160; A cos &#981; 1 = 100 100 2 = 1 2 , &#160; &#981; 1 = 45 &#176; cos &#981; 2 = 50 50 2 = 1 2 , &#160; &#981; 2 = 45 &#176; I = I C 2 + I L 2 ; &#160;&#160; I = 8 + 2 ; &#160;&#160; I = 10 = 3 . 16 &#160; A This question is bonus as the correct answer was not available for students to mark as option in original paper by NTA.",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuit-the-ac-source-has-648b5a6b417cc3fb48d6740f"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67688",
+   "no": 110,
+   "q": "In an ac circuit, an inductor, a capacitor and a resistor are connected in series with X L = R = X C . Impedance of this circuit is :",
+   "o": [
+    "Zero",
+    "R",
+    "R 2",
+    "2 R 2"
+   ],
+   "a": 2,
+   "s": "Recall the formula of impedance is in terms of resistance, Z = X L - X C 2 + R 2 , here, the condition of resonance, X L = X C , it means, Z = X L - X L 2 + R 2 = R",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-an-ac-circuit-an-inductor-a-capacitor-648b5a6b417cc3fb48d67688"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67796",
+   "no": 111,
+   "q": "Given below are two statements : Statement-I: The reactance of an ac circuit is zero. It is possible that the circuit contains a capacitor and an inductor. Statement-II: In ac circuit, the average power delivered by the source never becomes zero. In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both Statement I and Statement II are true.",
+    "Both Statement I and Statement II are false.",
+    "Statement I is true but Statement II is false.",
+    "Statement I is false but Statement II is true."
+   ],
+   "a": 3,
+   "s": "The reactance of a circuit containing a capacitor and an inductor is given by X = X L - X C = &#969; L - 1 &#969; C . An AC circuit has zero reactance at resonance, i.e., when, X L = X C . So, first statement is true. The power consumption in an AC circuit is zero when circuit contains only inductance or capacitance since average power consumed in a cycle is zero for inductance or capacitance. So, second statement is false.",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-the-648b5a6c417cc3fb48d67796"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6773d",
+   "no": 112,
+   "q": "A resistance of 40 &#160; &#937; is connected to a source of alternating current rated 220 &#160; V , 50 &#160; Hz . Find the time taken by the current to change from its maximum value to the rms value :",
+   "o": [
+    "2 . 5 &#160; ms",
+    "1 . 25 &#160; ms",
+    "2 . 5 &#160; s",
+    "0 . 25 &#160; s"
+   ],
+   "a": 1,
+   "s": "The current in AC is of the form of i = i 0 sin &#969; t . The maximum current is i 0 and rms current is i 0 2 . The change in the phase when current change from maximum to rms value is &#960; 4 &#160; rad . Therefore, the time taken for the same will be, t = &#8710; &#981; &#969; = &#960; 4 &#215; 2 &#960; &#215; 50 = 2 . 5 &#160; ms .",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-resistance-of-40-is-connected-to-a-648b5a6c417cc3fb48d6773d"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67900",
+   "no": 113,
+   "q": "A sinusoidal voltage V t = 210 sin 3000 t volt is applied to a series LCR circuit in which L = 10 &#160; mH , C = 25 &#160; &#956;F and R = 100 &#937; . The phase difference &#934; between the applied voltage and resultant current will be",
+   "o": [
+    "tan - 1 0 . 17",
+    "tan - 1 9 . 46",
+    "tan - 1 0 . 30",
+    "tan - 1 13 . 33"
+   ],
+   "a": 1,
+   "s": "Capacitive reactance is X C = 1 &#969; C = 1 3000 &#215; 25 &#215; 10 - 6 = 40 3 &#937; Inductive reactance is X L = &#969; L = 3000 &#215; 10 &#215; 10 - 3 = 30 &#937; Now, total reactance is X = X L - X C = 30 - 40 3 = 50 3 &#937; tan &#981; = X R = 50 3 100 = 1 6 tan &#981; = 1 6 = 0 . 17 Hence, the phase difference between the applied voltage and resultant current is tan - 1 0 . 17 .",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-sinusoidal-voltage-v-t-210-sin-648b5a6c417cc3fb48d67900"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678a3",
+   "no": 114,
+   "q": "Match List - I with List - II. List-I List-II (A) AC generator (I) Detects the presence of current in the circuit (B) Galvanometer (II) Converts mechanical energy into electrical energy (C) Transformer (III) Works on the principle of resonance in AC circuit (D) Metal detector (IV) Changes an alternating voltage for smaller or greater value",
+   "o": [
+    "A - II , B - I , C - IV , D - III",
+    "A - II , B - I , C - III , D - IV",
+    "A - III , B - IV , C - II , D - I",
+    "A - III , B - I , C - II , D - IV"
+   ],
+   "a": 1,
+   "s": "AC generator-- Converts mechanical energy into electrical energy. A &#8594; I I . Galvanometer-- Detects the presence of current in the circuit B - I . Transformer-- Changes an alternating voltage for smaller or greater value C - I V . Metal detector-- Works on the principle of resonance in AC circuit D - I I I .",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-648b5a6c417cc3fb48d678a3"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678a5",
+   "no": 115,
+   "q": "If wattless current flows in the AC circuit, then the circuit is :",
+   "o": [
+    "Purely Resistive circuit",
+    "Purely Inductive circuit",
+    "LCR series circuit",
+    "RC series circuit only"
+   ],
+   "a": 2,
+   "s": "The current in an AC circuit containing only either a capacitor or an inductor is said to be wattless as the average power is zero. As wattless current has phase difference of &#981; = 90 &#176; with voltage, therefore power factor cos &#981; will be zero.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-wattless-current-flows-in-the-ac-circuit-648b5a6c417cc3fb48d678a5"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b75",
+   "no": 116,
+   "q": "The current flowing through an ac circuit is given by I = 5 sin 120 &#960; t &#160; A . How long will the current take to reach the peak value starting from zero?",
+   "o": [
+    "1 60 &#160; s",
+    "60 &#160; s",
+    "1 120 &#160; s",
+    "1 240 &#160; s"
+   ],
+   "a": 4,
+   "s": "If initial value of current is zero, then it will take T 4 time to reach the peak value, where T = time period. As we know, &#969; = 120 &#960; Therefore, t = T 4 = 2 &#960; &#969; 4 = &#960; 2 &#969; = &#960; 2 &#215; 120 &#960; = 1 240 &#160; s",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-current-flowing-through-an-ac-circuit-is-648b5a6d417cc3fb48d67b75"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d677f4",
+   "no": 117,
+   "q": "The RMS value of conduction current in a parallel plate capacitor is 6 . 9 &#160; &#956; A . The capacity of this capacitor, if it is connected to 230 &#160; V AC supply with an angular frequency of 600 &#160; rad &#160; s - 1 , will be",
+   "o": [
+    "5 pF",
+    "50 pF",
+    "100 pF",
+    "200 pF"
+   ],
+   "a": 2,
+   "s": "I rms = 6 . 9 &#160; &#956;A ; &#160; V rms = 230 &#160; V ; &#160; &#969; = 600 &#160; rad &#160; s - 1 Current in capacitor I rms = V rms X C , where, X C is capacitive reactance given by X C = 1 &#969; C Now, current, I rms = V rms &#215; &#969; C So, capacitance is C = I rms V rms &#969; = 6 . 9 &#215; 10 - 6 230 &#215; 600 = 50 &#160; pF",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-rms-value-of-conduction-current-in-a-648b5a6c417cc3fb48d677f4"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6784a",
+   "no": 118,
+   "q": "When you walk through a metal detector carrying a metal object in your pocket, it raises an alarm. This phenomenon works on",
+   "o": [
+    "Electromagnetic induction",
+    "Resonance in ac circuits",
+    "Mutual induction in ac circuits",
+    "interference of electromagnetic waves"
+   ],
+   "a": 2,
+   "s": "Metal detector works on the principle of transmitting an electromagnetic signal and analyses a return signal from the target. So it works on the principle of resonance in AC circuit. When the LC circuit detects any resonating frequency from any metal which is near to it, electric field will be created which will lead to induces current in the coil and changes in the signal flow through the coil.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/when-you-walk-through-a-metal-detector-carrying-648b5a6c417cc3fb48d6784a"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d677f2",
+   "no": 119,
+   "q": "To increase the resonant frequency in series LCR circuit,",
+   "o": [
+    "Source frequency should be increased",
+    "Another resistance should be added in series with the first resistance.",
+    "Another capacitor should be added in series with the first capacitor",
+    "The source frequency should be decreased"
+   ],
+   "a": 3,
+   "s": "The resonant frequency of an LCR circuit is given by f = 1 2 &#960; L C . It does not depend on the source frequency as well as the resistance of the circuit. Therefore, to increase the resonating frequency product of L and C should decrease. By joining another capacitor in series, the equivalent capacitor will decrease. Hence, option C is correct option.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/to-increase-the-resonant-frequency-in-series-lcr-648b5a6c417cc3fb48d677f2"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b1e",
+   "no": 120,
+   "q": "A series LCR circuit has L = 0 . 01 &#160; H , R = 10 &#160; &#937; and C = 1 &#160; &#956; F and it is connected to ac voltage of amplitude V m &#160; 50 &#160; V . At frequency 60 % lower than resonant frequency, the amplitude of current will be approximately",
+   "o": [
+    "466 &#160; mA",
+    "312 &#160; mA",
+    "238 &#160; mA",
+    "196 &#160; mA"
+   ],
+   "a": 3,
+   "s": "For an LCR circuit. the resonant angular frequency is given by, &#969; 0 = 1 L C = 10 4 &#160; rad &#160; s - 1 The given frequency is 60 % lower than resonant frequency. Therefore, &#969; ' = 0 . 4 &#215; 10 4 = 4000 &#160; rad &#160; s - 1 Reactance of the capacitor at given frequency, X C = &#969; ' C - 1 = 250 &#160; &#937; . Reactance of the inductor at given frequency, X L = &#969; ' L = 40 &#160; &#937; Now the amplitude of the current in the given circuit will be, i 0 = V 0 R 2 + X C ' - X L ' 2 = 50 10 2 + 250 - 40 2 = 238 &#160; mA",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-series-lcr-circuit-has-l-0-648b5a6d417cc3fb48d67b1e"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67e44",
+   "no": 121,
+   "q": "For a series L C R circuit, I vs &#969; curve is shown (a) To the left of &#969; r , the circuit is mainly capacitive. (b) To the left of &#969; r , the circuit is mainly inductive. (c) At &#969; r , impedance of the circuit is equal to the resistance of the circuit. (d) At &#969; r , impedance of the circuit is 0 . Choose the most appropriate answer from the options given below.",
+   "o": [
+    "(a) and (d) only",
+    "(b) and (d) only",
+    "(a) and (c) only",
+    "(b) and (c) only"
+   ],
+   "a": 3,
+   "s": "The impedance of an AC circuit is given by, Z = R 2 + X C - X L 2 . For current to be maximum Z should be minimum. The value of Z will be minimum when X C - X L = 0 . Therefore, the value of Z = R . Hence, statement C is correct and statement D is wrong. To the left of &#969; r i.e. when &#969; &#60; &#969; r , X C &#62; X L . Therefore, the circuit is mainly capacitive. Hence, statement A is correct and statement B is wrong.",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/for-a-series-l-c-r-circuit-i-648b5a6e417cc3fb48d67e44"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67ac4",
+   "no": 122,
+   "q": "A direct current of 4 &#160; A and an alternating current of peak value 4 &#160; A flow through resistance of 3 &#160; &#937; and 2 &#160; &#937; respectively. The ratio of heat produced in the two resistances in same interval of time will be :",
+   "o": [
+    "3 : 2",
+    "3 : 1",
+    "3 : 4",
+    "4 : 3"
+   ],
+   "a": 2,
+   "s": "Heat produced in resistor when direct current flows is H 1 = i 2 R 1 t H 1 = 4 2 3 t = 16 3 t Heat produced in resistor when alternating current flows is H 2 = i rms 2 R 2 t &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; i rms = i 0 2 H 2 = i 0 2 2 R 2 t H 2 = 4 2 2 &#215; 2 t = 16 t Thus, the ratio is H 1 : H 2 = 3 : 1",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-direct-current-of-4-a-and-an-648b5a6d417cc3fb48d67ac4"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c2c",
+   "no": 123,
+   "q": "The equation of current in a purely inductive circuit is 5 sin 49 &#960; t - 30 &#176; . If the inductance is 30 mH then the equation for the voltage across the inductor, will be",
+   "o": [
+    "1 . 47 sin 49 &#960; t - 30 &#176;",
+    "1 . 47 sin 49 &#960; t + 60 &#176;",
+    "23 . 1 sin 49 &#960; t - 30 &#176;",
+    "23 . 1 sin 49 &#960; t + 60 &#176;"
+   ],
+   "a": 4,
+   "s": "In inductive circuit, the voltage leads the current by 90 &#176; . Therefore, &#981; 0 V - &#981; 0 I = 90 &#176; &#8658; &#981; 0 V = 60 &#176; From the given equation 5 sin 49 &#960; t - 30 &#176; , angular frequency &#969; = 49 &#960; &#160; rad &#160; s - 1 The amplitude of the voltage across the inductor will be, V 0 = i 0 X L &#8658; V 0 = i 0 &#969; L &#8658; V 0 = 5 49 &#960; 30 &#215; 10 - 3 = 23 . 1 &#8658; V = 23 . 1 sin 49 &#960; t + 60 &#176;",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-equation-of-current-in-a-purely-inductive-648b5a6d417cc3fb48d67c2c"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c86",
+   "no": 124,
+   "q": "A transformer operating at primary voltage 8 kV and secondary voltage 160 &#160; V serves a load of 80 &#160; kW . Assuming the transformer to be ideal with purely resistive load and working on unity power factor, the loads in the primary and secondary circuit would be",
+   "o": [
+    "800 &#160; &#937; and 1 . 06 &#160; &#937;",
+    "10 &#160; &#937; and 500 &#160; &#937;",
+    "800 &#160; &#937; and 0 . 32 &#160; &#937;",
+    "1 . 06 &#160; &#937; and 500 &#160; &#937;"
+   ],
+   "a": 3,
+   "s": "Since the transformer is assumed to be purely resistive, the power of the transformer can be calculated with P = V 2 R . Therefore, For the primary coil, P = 8 &#215; 10 3 2 R P = 80 &#215; 10 3 &#160; W &#8658; R P = 800 &#160; &#937; For the secondary coil, P = 160 2 R S = 80 &#215; 10 3 &#160; W &#8658; R S = 0 . 32 &#937;",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-transformer-operating-at-primary-voltage-8-kv-648b5a6d417cc3fb48d67c86"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67de8",
+   "no": 125,
+   "q": "A circuit element X when connected to an AC supply of peak voltage 100 &#160; V gives a peak current of 5 &#160; A which is in phase with the voltage. A second element Y when connected to the same AC supply also gives the same value of peak current which lags behind the voltage by &#960; 2 . If X and Y are connected in series to the same supply, what will be the rms value of the current in ampere?",
+   "o": [
+    "10 2",
+    "5 2",
+    "5 2",
+    "5 2"
+   ],
+   "a": 4,
+   "s": "As current is in phase with the applied voltage, element X should be resistive with R = V 0 I 0 = 100 5 = 20 &#160; &#937; . As current lags behind voltage by 90 &#176; , element Y should be inductive with X L = V 0 I 0 = 100 5 = 20 &#160; &#937; When X and Y are connector in series, Impedance, Z = X L 2 + R 2 = 20 2 + 20 2 = 20 2 &#160; &#937; Now, peak current, I 0 = V 0 Z = 100 20 2 = 5 2 &#160; A Thus, the rms value of current is I rms = I 0 2 = 5 2 &#160; A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-circuit-element-x-when-connected-to-an-648b5a6e417cc3fb48d67de8"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d94",
+   "no": 126,
+   "q": "A coil of inductance 1 &#160; H and resistance 100 &#160; &#937; is connected to a battery of 6 &#160; V . Determine approximately : (a) The time elapsed before the current acquires half of its steady-state value (b) The energy stored in the magnetic field associated with the coil at an instant 15 &#160; ms after the circuit is switched on. (Given ln 2 = 0 . 693 , e - 3 2 = 0 . 25 )",
+   "o": [
+    "t = 10 &#160; ms ; U = 2 &#160; mJ",
+    "t = 10 &#160; ms ; U = 1 &#160; mJ",
+    "t = 7 &#160; ms ; U = 1 &#160; mJ",
+    "t = 7 &#160; ms ; U = 2 &#160; mJ"
+   ],
+   "a": 3,
+   "s": "Given circuit is R - L growth circuit The current is the circuit is given by, i = E R 1 - e - t &#964; For current to be half of the peak value, i = E 2 R = E R 1 - e - t &#964; Solving t = &#964; ln 2 t = L R ln 2 = 1 100 0 . 693 = 0 . 00693 &#8771; 7 &#160; ms At time t = 15 &#160; ms , i 15 &#160; ms = E R 1 - e - 15 10 &#8658; i = 6 100 1 - 1 4 = 3 4 &#215; 6 100 = 0 . 045 &#160; A &#8658; U = 1 2 L i 2 by solving we get U = 1 &#160; mJ .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-coil-of-inductance-1-h-and-resistance-648b5a6e417cc3fb48d67d94"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d93",
+   "no": 127,
+   "q": "An alternating emf E = 440 sin 100 &#960; t is applied to a circuit containing an inductance of 2 &#960; H . If an a.c. ammeter is connected in the circuit, its reading will be :",
+   "o": [
+    "4 . 4 &#160; A",
+    "1 . 55 &#160; A",
+    "2 . 2 &#160; A",
+    "3 . 11 &#160; A"
+   ],
+   "a": 3,
+   "s": "Given that E = 440 sin 100 &#960; t , &#160; L = 2 &#960; H Angular frequency of the source is &#969; = 100 &#960; &#160; rad &#160; s - 1 . Now the reactance of the inductor will be, X L = &#969; L = 100 &#960; 2 &#960; = 100 2 &#160; &#937; Therefore, the peak current I 0 = E 0 X L = 440 100 2 = 2 . 2 2 &#160; A A C ammeter reads RMS value therefore reading will be I rms &#160; I rms = I 0 2 = 2 . 2 &#160; A",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-emf-e-440-sin-100-648b5a6e417cc3fb48d67d93"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d6805c",
+   "no": 128,
+   "q": "In an LC oscillator, if values of inductance and capacitance become twice and eight times, respectively, then the resonant frequency of oscillator becomes x times its initial resonant frequency &#969; 0 . The value of x is:",
+   "o": [
+    "1 4",
+    "16",
+    "1 16",
+    "4"
+   ],
+   "a": 1,
+   "s": "Resonance frequency of an LC oscillations circuit is stated as &#969; 0 = 1 L C , here, L &#160; and &#160; C represents inductance and capacitance of circuit. Now, when inductance and capacitance changes, i.e., L ' = 2 L and C ' = 8 C Then, resonant frequency is &#969; = 1 2 L &#215; 8 C = 1 4 L C &#8658; &#969; = &#969; 0 4 Thus, the value of x = 1 4 .",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-an-lc-oscillator-if-values-of-inductance-648b5a6f417cc3fb48d6805c"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68165",
+   "no": 129,
+   "q": "For the given figures, choose the correct options:",
+   "o": [
+    "The rms current in circuit (b) can never be larger than that in (a)",
+    "The rms current in figure (a) is always equal to that in figure (b)",
+    "The rms current in circuit (b) can be larger than that in (a)",
+    "At resonance, current in (b) is less than that in (a)"
+   ],
+   "a": 1,
+   "s": "For the circuit(a), Z = R = 40 &#160; &#937; . Hence, I r m s = 220 40 = 5 . 5 &#160; A X L = 2 &#960; f L = 2 &#960; &#215; 50 &#215; 50 &#215; 10 - 3 = 15 . 7 &#160; &#937; and X C = 1 2 &#960; f C = 1 2 &#960; &#215; 50 &#215; 0 . 5 &#215; 10 - 6 = 6369 &#160; &#937; For the circuit(b), Z = R 2 + X L - X C 2 &#62; 40 &#160; &#937; as X L is not equal to X C . So rms current in (b) can never be larger than (a)",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-figures-choose-the-correct-options-648b5a6f417cc3fb48d68165"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68222",
+   "no": 130,
+   "q": "In the given circuit, r m s value of current I r m s through the resistor R is :",
+   "o": [
+    "2 &#160; A",
+    "1 2 &#160; A",
+    "20 &#160; A",
+    "2 2 &#160; A"
+   ],
+   "a": 1,
+   "s": "Impedance of the given LCR circuit will be, Z = R 2 + X L - X C 2 &#8658; Z = 100 2 + 200 - 100 2 = 100 2 &#937; Therefore, RMS current can be written as, I r m s = V r m s Z = 200 2 100 2 = 2 &#160; A",
+   "c": "Alternating Current",
+   "topic": "AC Circuits",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuit-r-m-s-value-648b5a6f417cc3fb48d68222"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d681cf",
+   "no": 131,
+   "q": "In a series L R circuit with X L = R , power factor is P 1 . If a capacitor of capacitance C with X C = X L is added to the circuit the power factor becomes P 2 . The ratio of P 1 to P 2 will be :",
+   "o": [
+    "1 : 3",
+    "1 : 2",
+    "1 : 1",
+    "1 : 2"
+   ],
+   "a": 2,
+   "s": "In case of L R circuit: Given: X L = R P 1 = cos &#981; = R Z = R R 2 + X L 2 = 1 2 In case of L C R circuit: P 2 = cos &#981; = R Z = R R 2 + X L - X C 2 = 1 Therefore, P 1 P 2 = 1 : 2",
+   "c": "Alternating Current",
+   "topic": "Quality and Power Factor",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-a-series-l-r-circuit-with-x-648b5a6f417cc3fb48d681cf"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d682ce",
+   "no": 132,
+   "q": "An alternating voltage source V = 260 sin ( 628 t ) is connected across a pure inductor of 5 &#160; mH . Inductive reactance in the circuit is:",
+   "o": [
+    "3 . 14 &#8486;",
+    "6 . 28 &#8486;",
+    "0 . 5 &#8486;",
+    "0 . 318 &#8486;"
+   ],
+   "a": 1,
+   "s": "Comparing the given equation of AC voltage with standard expression, V = V 0 sin &#969; t , we get &#969; = 628 &#160; rad &#160; s - 1 . Inductive reactance is given by, X L = &#969; L . = 628 &#215; 5 &#215; 10 - 3 = 3 . 14 &#160; &#937;",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-voltage-source-v-260-sin-648b5a70417cc3fb48d682ce"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68384",
+   "no": 133,
+   "q": "A capacitor of capacitance 150 . 0 &#160; &#956; F is connected to an alternating source of emf given by E = 36 &#160; sin 120 &#960; t &#160; V . The maximum value of current in the circuit is approximately equal to:",
+   "o": [
+    "2 &#160; A",
+    "2 &#160; A",
+    "2 2 &#160; A",
+    "1 2 &#160; A"
+   ],
+   "a": 1,
+   "s": "The formula for maximum current is given by I m a x = &#969; C V m &#160; &#160; &#160; . . . ( i ) The given data is &#969; = 120 &#960; V m = 36 &#160; V C = 150 &#160; &#956;F Substituting the values in equation (i) I max = 120 &#960; &#215; 150 &#215; 10 - 6 &#215; 36 = 2 . 036 &#160; A &#8776; 2 &#160; A",
+   "c": "Alternating Current",
+   "topic": "Alternating Current, Voltage and Power",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-capacitor-of-capacitance-150-0-f-648b5a70417cc3fb48d68384"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67efd",
+   "no": 134,
+   "q": "Match the List-I with List-II. List I List II A AC generator I Presence of both L and C B Transformer II Electromagnetic Induction C Resonance phenomenon to occur III Quality factor D Sharpness of resonance IV Mutual Inductance Choose the correct answer from the options given below:",
+   "o": [
+    "A-IV, B-II, C-I, D-III",
+    "A-II, B-I, C-III, D-IV",
+    "A-II, B-IV, C-I, D-III",
+    "A-IV, B-III, C-I, D-II"
+   ],
+   "a": 3,
+   "s": "(A) An AC generator works on the electromagnetic induction principle. So, A &#8594; I I (B) The transformer works on the principle of mutual induction. So, B &#8594; I V (C) Resonance occurs when the value of inductive and capacitive reactance have equal magnitude but a phase difference of 180 &#176; . So, C &#8594; I (D) The sharpness of resonance is defined using the quality factor which explains how fast energy decay in an oscillating system. D &#8594; I I I",
+   "c": "Alternating Current",
+   "topic": "Transformers",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/match-the-list-i-with-list-ii-list-i-list-648b5a6e417cc3fb48d67efd"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
-# MARKS public-page banks — 2026-12-31T17:10:49.510Z
+# MARKS public-page banks — 2026-12-31T17:19:37.663Z
 
-- source records: 11815 · chapters written: 136 · questions written: 11205 (NEET cap 8000, JEE cap 6000, min 5/chapter) · pruned stale banks: 0
-- NEET: 103 banks / 7027 questions · JEE Main: 33 banks / 4178 questions
+- source records: 16609 · chapters written: 142 · questions written: 11863 (NEET cap 8000, JEE cap 6000, min 5/chapter) · pruned stale banks: 0
+- NEET: 103 banks / 7027 questions · JEE Main: 39 banks / 4836 questions
 
 | file | family | subject | chapter | questions | available |
 |---|---|---|---|---|---|
@@ -118,10 +118,13 @@
 | `data/chemistry-biomolecules-getmarks-jee.json` | jee | chemistry | Biomolecules | 163 | 163 |
 | `data/chemistry-thermodynamics-c-getmarks-jee.json` | jee | chemistry | Thermodynamics (C) | 147 | 147 |
 | `data/chemistry-electrochemistry-getmarks-jee.json` | jee | chemistry | Electrochemistry | 145 | 145 |
+| `data/physics-alternating-current-getmarks-jee.json` | jee | physics | Alternating Current | 134 | 134 |
 | `data/chemistry-s-block-elements-getmarks-jee.json` | jee | chemistry | s Block Elements | 126 | 126 |
+| `data/physics-capacitance-getmarks-jee.json` | jee | physics | Capacitance | 125 | 125 |
 | `data/chemistry-solutions-getmarks-jee.json` | jee | chemistry | Solutions | 123 | 123 |
 | `data/chemistry-chemical-kinetics-getmarks-jee.json` | jee | chemistry | Chemical Kinetics | 121 | 121 |
 | `data/chemistry-some-basic-concepts-of-chemistry-getmarks-jee.json` | jee | chemistry | Some Basic Concepts of Chemistry | 119 | 119 |
+| `data/physics-atomic-physics-getmarks-jee.json` | jee | physics | Atomic Physics | 118 | 118 |
 | `data/chemistry-general-principles-and-processes-of-isolation-of-metals-getmarks-jee.json` | jee | chemistry | General Principles and Processes of Isolation of Metals | 115 | 115 |
 | `data/chemistry-haloalkanes-and-haloarenes-getmarks-jee.json` | jee | chemistry | Haloalkanes and Haloarenes | 112 | 112 |
 | `data/chemistry-environmental-chemistry-getmarks-jee.json` | jee | chemistry | Environmental Chemistry | 111 | 111 |
@@ -129,9 +132,12 @@
 | `data/chemistry-amines-getmarks-jee.json` | jee | chemistry | Amines | 108 | 110 |
 | `data/chemistry-ionic-equilibrium-getmarks-jee.json` | jee | chemistry | Ionic Equilibrium | 106 | 106 |
 | `data/chemistry-surface-chemistry-getmarks-jee.json` | jee | chemistry | Surface Chemistry | 102 | 102 |
+| `data/physics-center-of-mass-momentum-and-collision-getmarks-jee.json` | jee | physics | Center of Mass Momentum and Collision | 101 | 101 |
 | `data/chemistry-alcohols-phenols-and-ethers-getmarks-jee.json` | jee | chemistry | Alcohols Phenols and Ethers | 99 | 99 |
+| `data/physics-current-electricity-getmarks-jee.json` | jee | physics | Current Electricity | 92 | 92 |
 | `data/chemistry-p-block-elements-group-13-14-getmarks-jee.json` | jee | chemistry | p Block Elements (Group 13 & 14) | 91 | 91 |
 | `data/chemistry-hydrogen-getmarks-jee.json` | jee | chemistry | Hydrogen | 90 | 90 |
+| `data/physics-communication-system-getmarks-jee.json` | jee | physics | Communication System | 88 | 88 |
 | `data/chemistry-chemistry-in-everyday-life-getmarks-jee.json` | jee | chemistry | Chemistry in Everyday Life | 84 | 85 |
 | `data/chemistry-chemical-equilibrium-getmarks-jee.json` | jee | chemistry | Chemical Equilibrium | 83 | 83 |
 | `data/chemistry-polymers-getmarks-jee.json` | jee | chemistry | Polymers | 76 | 76 |
