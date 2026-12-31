@@ -84,6 +84,9 @@
     .sb-practice { margin-top: 12px; text-align: left; }
     .sb-setrow { display: flex; gap: 10px; align-items: flex-start; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-top: 6px; }
     .sb-free { flex: none; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; color: #fff; background: #16a34a; }
+    .sb-legacy { margin-top: 10px; text-align: left; }
+    .sb-legacy-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 900; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--teal); text-decoration: none; }
+    .sb-legacy-btn:hover { text-decoration: underline; }
     .sb-player-wrap { position: relative; aspect-ratio: 16/9; background: #020617; border-radius: 20px; overflow: hidden; }
     .sb-player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .sb-facade { position: absolute; inset: 0; cursor: pointer; }
@@ -267,6 +270,96 @@
       }
     };
 
+    // Legacy catalogue IDs (Vital > Study > Video Lectures), probed 2026-12-31 from the public
+    // /neet-course/6194-Score-Booster- footer links: [legacySubjectId, legacyChapterId]. 82 of 85 chapters
+    // mapped; missing (no legacy chapter): Chemistry Reaction Mechanism, Differentiations & Conversions, Salt Analysis.
+    // The /video-classes listing filters client-side (server ignores subjectId/chapterId params in SSR
+    // fetches) and its player is gated to Video Course students; Chapter Journey pages are public.
+    var LEGACY_MAP = {
+      "Physics|Work,Energy and Power": [55, 680],
+      "Physics|Motion in A Plane": [55, 678],
+      "Physics|Thermal Properties of Matter": [55, 686],
+      "Physics|Moving Charges and Magnetism": [55, 694],
+      "Physics|Atoms": [55, 702],
+      "Physics|Laws of Motion": [55, 679],
+      "Physics|Thermodynamics": [55, 687],
+      "Physics|Magnetism and Matter": [55, 695],
+      "Physics|Nuclei": [55, 703],
+      "Physics|Kinetic Theory of Gases": [55, 688],
+      "Physics|Electromagnetic Induction": [55, 696],
+      "Physics|Semiconductor Electronics": [55, 704],
+      "Physics|Oscillations": [55, 689],
+      "Physics|Alternating Current": [55, 697],
+      "Physics|Systems of Particles and Rotational Motion": [55, 681],
+      "Physics|Gravitation": [55, 682],
+      "Physics|Waves": [55, 690],
+      "Physics|Electromagnetic Waves": [55, 698],
+      "Physics|Units and Measurement": [55, 675],
+      "Physics|Electric Charges and Fields": [55, 691],
+      "Physics|Ray Optics and Optical Instruments": [55, 699],
+      "Physics|Mathematical Tools": [55, 676],
+      "Physics|Mechanical Properties of Solids": [55, 684],
+      "Physics|Electrostatic Potential and Capacitance": [55, 692],
+      "Physics|Wave Optics": [55, 700],
+      "Physics|Current Electricity": [55, 693],
+      "Physics|Mechanical Properties of Fluids": [55, 685],
+      "Physics|Dual Nature of Radiation and Matter": [55, 701],
+      "Physics|Motion in A Straight Line": [55, 677],
+      "Chemistry|Chemical Bonding and Molecular Structure": [54, 648],
+      "Chemistry|Structure of Atom": [54, 646],
+      "Chemistry|Chemical Kinetics": [54, 662],
+      "Chemistry|Aldehydes, Ketones and Carboxylic Acids": [54, 670],
+      "Chemistry|Classification of Elements and Periodicity in Properties": [54, 647],
+      "Chemistry|The p-Block Elements (XI)": [54, 655],
+      "Chemistry|Amines": [54, 671],
+      "Chemistry|Biomolecules": [54, 672],
+      "Chemistry|Organic Chemistry - Some Basic Principles And Techniques": [54, 656],
+      "Chemistry|Hydrocarbons": [54, 657],
+      "Chemistry|The p-Block Elements (XII)": [54, 665],
+      "Chemistry|Thermodynamics": [54, 650],
+      "Chemistry|The d and f Block Elements": [54, 666],
+      "Chemistry|Coordination Compounds": [54, 667],
+      "Chemistry|Equilibrium": [54, 651],
+      "Chemistry|Redox Reactions": [54, 652],
+      "Chemistry|Solutions": [54, 660],
+      "Chemistry|Some Basic Concepts Of Chemistry": [54, 645],
+      "Chemistry|Electrochemistry": [54, 661],
+      "Chemistry|Alcohols,Phenols and Ethers": [54, 669],
+      "Chemistry|Haloalkanes and Haloarenes": [54, 668],
+      "Botany|Photosynthesis in Higher Plants": [53, 632],
+      "Botany|Organisms and Populations": [53, 641],
+      "Botany|Ecosystem": [53, 642],
+      "Botany|Biodiversity and Conservation": [53, 643],
+      "Botany|Plant Growth and Development": [53, 634],
+      "Botany|Cell Cycle and Cell Division": [53, 629],
+      "Botany|Cell - The unit of Life": [53, 627],
+      "Botany|Respiration in Plants": [53, 633],
+      "Botany|Molecular Basis of Inheritance": [53, 637],
+      "Botany|Biological Classification": [53, 623],
+      "Botany|Principles of Inheritance & Variation": [53, 636],
+      "Botany|Morphology of Flowering Plants": [53, 625],
+      "Botany|Plant Kingdom": [53, 624],
+      "Botany|Anatomy of Flowering Plants": [53, 626],
+      "Botany|Sexual Reproduction in Flowering Plants": [53, 635],
+      "Botany|The Living World": [53, 622],
+      "Botany|Microbes in Human Welfare": [53, 720],
+      "Zoology|Biomolecules": [56, 628],
+      "Zoology|Biotechnology and its Application": [56, 640],
+      "Zoology|Animal Kingdom": [56, 706],
+      "Zoology|Structural Organisation in Animals": [56, 707],
+      "Zoology|Biotechnology Principles and Processes": [56, 639],
+      "Zoology|Human Reproduction": [56, 716],
+      "Zoology|Excretory Products and their Elimination": [56, 711],
+      "Zoology|Neural Control and Coordination": [56, 713],
+      "Zoology|Body Fluids and Circulation": [56, 710],
+      "Zoology|Breathing and Exchange of Gases": [56, 709],
+      "Zoology|Human Health and Disease": [56, 719],
+      "Zoology|Reproductive Health": [56, 717],
+      "Zoology|Chemical Coordination and Integration": [56, 714],
+      "Zoology|Locomotion and Movement": [56, 712],
+      "Zoology|Evolution": [56, 718],
+    };
+
     var PLAYABLE = [];
     SUBJECTS.forEach(function (s) {
       s.chapters.forEach(function (ch) {
@@ -293,6 +386,18 @@
     function keyOf(s, ch) { return s + "|" + ch; }
     function lecturesOf(s, ch) { return LECTURE_MAP[keyOf(s, ch)] || []; }
     function practiceOf(s, ch) { return PRACTICE_MAP[keyOf(s, ch)] || null; }
+    function legacyOf(s, ch) { return LEGACY_MAP[keyOf(s, ch)] || null; }
+    function legacyHtml(s, ch, lg) {
+      var sid = lg[0], cid = lg[1];
+      return '<div class="sb-legacy">' +
+        '<span class="text-[11px] font-black tracking-widest uppercase sb-muted">NEETprep Study · Video Lectures</span>' +
+        '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
+          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/video-classes?subjectId=' + sid + '&chapterId=' + cid + '"><i class="fa-solid fa-video"></i> Video Lectures</a>' +
+          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/section/chapter/' + cid + '"><i class="fa-solid fa-route"></i> Chapter Journey</a>' +
+        '</div>' +
+        '<p class="text-[11px] font-semibold sb-muted mt-1.5">Opens NEETprep\'s catalogue for this chapter (player gated to Video Course students).</p>' +
+      '</div>';
+    }
     function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
     function practiceHtml(s, ch, pr) {
       var rows = pr.questionSets.map(function (q) {
@@ -378,6 +483,8 @@
         '</div>';
       }
       if (pr) body += practiceHtml(s, ch, pr);
+      var lg = legacyOf(s.name, ch);
+      if (lg) body += legacyHtml(s, ch, lg);
       return '<div class="sb-acc ' + (isOpen ? 'open ' : '') + (lecs.length ? 'has-videos' : '') + '" id="sb-' + slug(s.name) + '-' + slug(ch) + '" data-key="' + esc(key) + '">' + head + '<div class="sb-body space-y-1.5">' + body + '</div></div>';
     }
 

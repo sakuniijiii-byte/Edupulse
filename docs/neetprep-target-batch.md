@@ -248,6 +248,30 @@ Physics 55 · Zoology 56; chapters 622+ (Physics > Electric Charges and Fields =
 The course-comparison page lists Score Booster at ₹9,997 (from ₹12,999) as
 weak-area DPPs / diagnostics: https://www.neetprep.com/newui/courseComparison
 
+### Vital > Study > Video Lectures (legacy catalogue)
+
+Screenshot-verified in-app path (2026-12-31): **Video Lectures** page with
+"Subject & Chapter" and "Video Language" dropdown filters; default list is
+Chemistry > Some Basic Concepts Of Chemistry #1... (same as the SSR default).
+
+- Filter mechanics re-probed: `?subject=55&chapter=691`,
+  `?subjectId=&chapterId=`, snake_case, subject-only, and `?page=2` all return the
+  identical default list server-side; `/video-classes.json` fails. Filtering is
+  client-side JS — the underlying AJAX endpoint is not identifiable through the
+  text fetch tool (scripts stripped), and GitHub code search found no scrapers
+  using it. A guessed S3 thumbnail path for Physics/Electric Charges also failed
+  (inconclusive).
+- **Chapter Journey** is public and useful: `/section/chapter/<legacyChapterId>`
+  (Electric Charges & Fields = 691) renders the chapter's section list (15 sections
+  + Mindmap, sectionIds 139–153/779) with NCERT / PYQ Marked / Audio /
+  Youtube Videos / AI Notes tabs. `?group=youtube` rendered no video list in a
+  text fetch (JS/iframe-loaded).
+- EduPulse's `score-booster.html` now carries `LEGACY_MAP` (legacy subject/chapter
+  IDs from the public footer links; **82/85 chapters** — unmapped: Chemistry
+  Reaction Mechanism, Differentiations & Conversions, Salt Analysis, which have no
+  legacy chapter) and renders **Video Lectures** (filtered catalogue link) +
+  **Chapter Journey** links in every mapped chapter panel.
+
 ### Bottom line
 
 No additional unauthenticated lecture endpoint was found. Lecture access paths are:
