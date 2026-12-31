@@ -1,0 +1,2951 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Electromagnetic Waves",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8073981239f6567c4f341",
+   "no": 1,
+   "q": "A monochromatic source of light operating at $15$ kW emits $2.5\\times 10^{22}$ photons/s. The region of an electromagnetic spectrum to which the emitted electromagnetic radiation belongs to ________. (Take $h=6.6\\times 10^{-34}$ J·s and $c=3\\times 10^8$ m/s).",
+   "o": [
+    "Microwave",
+    "Infrared",
+    "Visible",
+    "Ultraviolet"
+   ],
+   "a": 4,
+   "s": "Power of the source, $P = 15 \\text{ kW} = 15 \\times 10^3 \\text{ J/s}$ Number of photons emitted per second, $n = 2.5 \\times 10^{22} \\text{ s}^{-1}$ Energy of one photon, $E = \\dfrac{P}{n} = \\dfrac{15 \\times 10^3}{2.5 \\times 10^{22}} = 6 \\times 10^{-19} \\text{ J}$ Using $E = \\dfrac{hc}{\\lambda}$ , we get $\\lambda = \\dfrac{hc}{E}$ $\\lambda = \\dfrac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{6 \\times 10^{-19}} = 3.3 \\times 10^{-7} \\text{ m} = 330 \\text{ nm}$ The wavelength $330 \\text{ nm}$ lies in the ultraviolet region of the electromagnetic spectrum. Answer: Ultraviolet",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-monochromatic-source-of-light-operating-at-kw-69d8073981239f6567c4f341"
+  },
+  {
+   "id": "gm-69d8074d81239f6567c4f424",
+   "no": 2,
+   "q": "A point light source emits E.M. waves in free space. A detector, placed at a distance of $L$ m, measures the intensity as $I_o$ . The detector is now shifted to another location on the same spherical surface ensuring the angle between original location and new location as $45°$ . The measured intensity at new location will be _______.",
+   "o": [
+    "$\\dfrac{I_o}{4}$",
+    "$I_o$",
+    "$\\dfrac{I_o}{\\sqrt{2}}$",
+    "$\\dfrac{I_o}{2}$"
+   ],
+   "a": 2,
+   "s": "For a point light source, the intensity of electromagnetic waves at a distance $r$ is given by $I = \\dfrac{P}{4\\pi r^2}$ , where $P$ is the power of the source. Since the detector is moved to a new location on the same spherical surface, the distance from the source remains $L$ . The emission from a point source is isotropic, meaning the intensity depends only on the radial distance from the source and is independent of the angular position. Therefore, the intensity at the new location remains unchanged, which is $I_o$ . Answer: $I_o$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-point-light-source-emits-e-m-waves-in-69d8074d81239f6567c4f424"
+  },
+  {
+   "id": "gm-69d8073f81239f6567c4f385",
+   "no": 3,
+   "q": "For an electromagnetic wave propagating through vacuum, $\\vec{k}$ , $\\vec{E}$ and $\\omega$ represent propagation vector, electric field and angular frequency, respectively. The magnetic field associated with this wave is represented by :",
+   "o": [
+    "$\\dfrac{\\vec{E} \\times \\vec{k}}{\\omega}$",
+    "$\\dfrac{\\vec{k} \\times \\vec{E}}{\\omega}$",
+    "$\\omega(\\vec{E} \\times \\vec{k})$",
+    "$\\omega(\\vec{k} \\times \\vec{E})$"
+   ],
+   "a": 2,
+   "s": "For an electromagnetic wave, the direction of wave propagation $\\hat{k}$ is along the direction of $\\vec{E} \\times \\vec{B}$ . Since $\\vec{E}$ , $\\vec{B}$ , and $\\vec{k}$ form a mutually perpendicular right-handed system, the direction of the magnetic field is given by $\\hat{B} = \\hat{k} \\times \\hat{E}$ . The magnitudes of the electric and magnetic fields are related by $B = \\dfrac{E}{c}$ . Using the relation for the speed of light $c = \\dfrac{\\omega}{k}$ , we get $B = \\dfrac{kE}{\\omega}$ . Combining the magnitude and direction gives: $\\vec{B} = B\\hat{B} = \\dfrac{kE}{\\omega} (\\hat{k} \\times \\hat{E})$ Since $\\vec{k} = k\\hat{k}$ and $\\vec{E} = E\\hat{E}$ , this simplifies to: $\\vec{B} = \\dfrac{\\vec{k} \\times \\vec{E}}{\\omega}$ Answer: $\\dfrac{\\vec{k} \\times \\vec{E}}{\\omega}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-an-electromagnetic-wave-propagating-through-vacuum-69d8073f81239f6567c4f385"
+  },
+  {
+   "id": "gm-69d8073381239f6567c4f2f5",
+   "no": 4,
+   "q": "A displacement current of $4.0$ A can be set up in the space between two parallel plates of $6$ $\\mu$ F capacitor. The rate of change of potential difference across the plates of the capacitor is nearly $\\alpha \\times 10^6$ V/s. The value of $\\alpha$ is __________.",
+   "o": [
+    "$0.58$",
+    "$0.67$",
+    "$0.82$",
+    "$0.75$"
+   ],
+   "a": 2,
+   "s": "The displacement current $I_d$ between the plates of a capacitor is given by the formula: $I_d = C \\dfrac{dV}{dt}$ Substituting the given values of displacement current and capacitance: $4.0 = 6 \\times 10^{-6} \\times \\dfrac{dV}{dt}$ $\\dfrac{dV}{dt} = \\dfrac{4.0}{6 \\times 10^{-6}}$ $\\dfrac{dV}{dt} = \\dfrac{2}{3} \\times 10^6 \\approx 0.67 \\times 10^6$ V/s Comparing this with the given rate of change of potential difference $\\alpha \\times 10^6$ V/s, we get $\\alpha = 0.67$ . Answer: $0.67$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-displacement-current-of-a-can-be-set-69d8073381239f6567c4f2f5"
+  },
+  {
+   "id": "gm-69d8074681239f6567c4f3d9",
+   "no": 5,
+   "q": "A magnetic field vector in an electromagnetic wave is represented by $\\vec{B}=B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{j}$ . Its associated electric field vector is ______.",
+   "o": [
+    "$\\vec{E}=-v\\lambda B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{k}$",
+    "$\\vec{E}=-v\\lambda B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{i}$",
+    "$\\vec{E}=v\\lambda B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{k}$",
+    "$\\vec{E}=v\\lambda B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{i}$"
+   ],
+   "a": 1,
+   "s": "The direction of propagation of the electromagnetic wave is determined by the phase term $2\\pi vt - \\dfrac{2\\pi x}{\\lambda}$ , which indicates that the wave is travelling along the $+x$ direction ( $\\hat{i}$ ). The direction of the magnetic field $\\vec{B}$ is given as $\\hat{j}$ . In an electromagnetic wave, the direction of propagation is given by the direction of the cross product $\\vec{E} \\times \\vec{B}$ . Let the direction of the electric field $\\vec{E}$ be $\\hat{n}$ . $\\hat{n} \\times \\hat{j} = \\hat{i}$ Since $(-\\hat{k}) \\times \\hat{j} = \\hat{i}$ , the direction of the electric field must be $-\\hat{k}$ . The amplitude of the electric field is related to the magnetic field by $E_0 = c B_0$ , where $c$ is the speed of the wave. The speed of the wave is $c = v \\lambda$ , where $v$ is the frequency. $E_0 = v \\lambda B_0$ Therefore, the electric field vector is $\\vec{E} = -v \\lambda B_0 \\sin\\left(2\\pi vt - \\dfrac{2\\pi x}{\\lambda}\\right) \\hat{k}$ . Answer: $\\vec{E}=-v\\lambda B_0\\sin\\left(2\\pi vt-\\dfrac{2\\pi x}{\\lambda}\\right)\\hat{k}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-magnetic-field-vector-in-an-electromagnetic-wave-69d8074681239f6567c4f3d9"
+  },
+  {
+   "id": "gm-69d8075a81239f6567c4f4bd",
+   "no": 6,
+   "q": "An electromagnetic wave travelling in $x$ -direction is described by field equation $E_y = 300\\sin\\omega\\left(t - \\dfrac{x}{c}\\right)$ . If the electron is restricted to move in $y$ -direction only with speed of $1.5 \\times 10^6$ m/s then ratio of maximum electric and magnetic forces acting on the electron is _______.",
+   "o": [
+    "$200$",
+    "$150$",
+    "$400$",
+    "$300$"
+   ],
+   "a": 1,
+   "s": "The maximum electric force acting on the electron is $F_e = eE_0$ . The maximum magnetic force acting on the electron is $F_m = evB_0$ , where $v$ is the speed of the electron and $B_0$ is the maximum magnetic field. The ratio of the maximum electric force to the maximum magnetic force is given by $\\dfrac{F_e}{F_m} = \\dfrac{eE_0}{evB_0} = \\dfrac{E_0}{vB_0}$ . For an electromagnetic wave, the ratio of the amplitudes of the electric and magnetic fields is $\\dfrac{E_0}{B_0} = c$ , where $c$ is the speed of light in vacuum. Substituting this into the ratio of forces yields $\\dfrac{F_e}{F_m} = \\dfrac{c}{v}$ . Given $c = 3 \\times 10^8$ m/s and $v = 1.5 \\times 10^6$ m/s, we get $\\dfrac{F_e}{F_m} = \\dfrac{3 \\times 10^8}{1.5 \\times 10^6} = 200$ . Answer: $200$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-travelling-in-direction-is-described-69d8075a81239f6567c4f4bd"
+  },
+  {
+   "id": "gm-6983c1ac8bfdbb24356397b2",
+   "no": 7,
+   "q": "The electric field of an electromagnetic wave travelling through a medium is given by $\\vec{E}(x, t)=25 \\sin \\left(2.0 \\times 10^{15} t-10^{7} x\\right) \\hat{n}$ then the refractive index of the medium is $\\_\\_\\_\\_$ . (All given measurement are in SI units)",
+   "o": [
+    "1.5",
+    "1.2",
+    "1.7",
+    "2"
+   ],
+   "a": 1,
+   "s": "The electric field is $E(x,t) = 25\\sin(2.0 \\times 10^{15}t - 10^7 x)$ V/m. This is in the standard form $E = E_0\\sin(\\omega t - kx)$ where angular frequency $\\omega = 2.0 \\times 10^{15}$ rad/s and wave number $k = 10^7$ rad/m. The speed of the wave in the medium is $v = \\frac{\\omega}{k} = \\frac{2.0 \\times 10^{15}}{10^7} = 2.0 \\times 10^8$ m/s. The refractive index is defined as $n = \\frac{c}{v}$ where $c = 3.0 \\times 10^8$ m/s is the speed of light in vacuum. Therefore, $n = \\frac{3.0 \\times 10^8}{2.0 \\times 10^8} = 1.5$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-an-electromagnetic-wave-travelling-6983c1ac8bfdbb24356397b2"
+  },
+  {
+   "id": "gm-6983c1b18bfdbb24356397f3",
+   "no": 8,
+   "q": "A plane electromagnetic wave is moving in free space with velocity $c=3 \\times 10^{8} \\mathrm{~m} / \\mathrm{s}$ and its electric field is given as $\\vec{E}=54 \\sin (k z-\\omega t) \\hat{j} \\mathrm{~V} / \\mathrm{m}$ , where $\\hat{j}$ is the unit vector along $y$ -axis. The magnetic field vector $\\vec{B}$ of the wave is:",
+   "o": [
+    "$+1.8 \\times 10^{-7} \\sin (k z-\\omega t) \\hat{i} \\mathrm{~T}$",
+    "$1.4 \\times 10^{-7} \\sin (k z-\\omega t) \\hat{k} \\mathrm{~T}$",
+    "$-1.8 \\times 10^{-7} \\sin (k z-\\omega t) \\hat{i} \\mathrm{~T}$",
+    "$1.4 \\times 10^{-7} \\sin (k z-\\omega t) \\hat{i} \\mathrm{~T}$"
+   ],
+   "a": 3,
+   "s": "For an electromagnetic wave, the relationship between electric and magnetic field amplitudes is $B_0 = \\frac{E_0}{c}$ . Here $E_0 = 54$ V/m and $c = 3 \\times 10^8$ m/s. So, $B_0 = \\frac{54}{3 \\times 10^8} = 1.8 \\times 10^{-7}$ T. The electric field is along the $\\hat{j}$ direction. Since the wave travels in the $+z$ direction, the magnetic field direction is determined by $\\vec{E} \\times \\vec{B}$ pointing in the $+z$ direction. Using the right-hand rule: $\\hat{j} \\times (-\\hat{i}) = \\hat{k}$ (positive $z$ direction), confirming the magnetic field is in the $-\\hat{i}$ direction. Therefore, $\\vec{B} = -1.8 \\times 10^{-7}\\sin(kz - \\omega t)\\hat{i}$ T.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-is-moving-in-free-6983c1b18bfdbb24356397f3"
+  },
+  {
+   "id": "gm-69d8072c81239f6567c4f2aa",
+   "no": 9,
+   "q": "An electromagnetic wave travels in free space along the $x$ -direction. At a particular point in space and time, $\\vec{B} = 2 \\times 10^{-7} \\hat{j}$ T is associated with this wave. The value of corresponding electric field $\\vec{E}$ at this point is _______ V/m.",
+   "o": [
+    "$60 \\hat{k}$",
+    "$-60 \\hat{k}$",
+    "$30 \\hat{k}$",
+    "$-600 \\hat{k}$"
+   ],
+   "a": 2,
+   "s": "The direction of propagation of an electromagnetic wave is given by the direction of $\\vec{E} \\times \\vec{B}$ . Given that the wave travels along the $x$ -direction, the direction of propagation is $\\hat{i}$ . The magnetic field is given as $\\vec{B} = 2 \\times 10^{-7} \\hat{j}$ T, so its direction is $\\hat{j}$ . Let the direction of the electric field be $\\hat{n}$ . We must have: $\\hat{n} \\times \\hat{j} = \\hat{i}$ Since $(-\\hat{k}) \\times \\hat{j} = \\hat{i}$ , the direction of the electric field is $-\\hat{k}$ . The magnitude of the electric field is related to the magnetic field by $E = cB$ , where $c = 3 \\times 10^8$ m/s is the speed of light in free space. $E = (3 \\times 10^8) \\times (2 \\times 10^{-7}) = 60$ V/m Therefore, the electric field vector is $\\vec{E} = -60 \\hat{k}$ V/m. Answer: $-60 \\hat{k}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-travels-in-free-space-along-69d8072c81239f6567c4f2aa"
+  },
+  {
+   "id": "gm-6983c1a08bfdbb243563971b",
+   "no": 10,
+   "q": "Match the LIST-I with LIST-II \\(\\begin{array}{|l|l|l|l|} \\hline & \\text{List-I} & & \\text{List-II} \\\\ \\hline \\text{A.} & \\text{Radio-wave} & \\text{I.} & \\text{is produced by Magnetron valve} \\\\ \\hline \\text{B.} & \\text{Micro-wave} & \\text{II.} & \\text{due to change in the vibrational modes of atoms} \\\\ \\hline \\text{C.} & \\text{Infrared-wave} & \\text{III.} & \\text{due to inner shell electrons moving from higher to lower energy level} \\\\ \\hline \\text{D.} & \\text{X-ray} & \\text{IV.} & \\text{due to rapid acceleration of electrons} \\\\ \\hline \\end{array}\\) Choose the correct answer from the options given below:",
+   "o": [
+    "A-IV, B-II, C-I, D-III",
+    "A-IV, B-I, C-II, D-III",
+    "A-IV, B-III, C-I, D-II",
+    "A-II, B-IV, C-III, D-I"
+   ],
+   "a": 2,
+   "s": "Matching electromagnetic wave sources: Radio-wave (A) - produced by rapid acceleration of electrons in antennas and transmitters, matches IV. Micro-wave (B) - produced by Magnetron valve, matches I. Infrared-wave (C) - due to change in vibrational modes of atoms and molecules, matches II. X-ray (D) - due to inner shell electrons moving from higher to lower energy levels, matches III. Correct pairing: A-IV, B-I, C-II, D-III",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-the-list-i-with-list-ii-array-l-l-l-l-6983c1a08bfdbb243563971b"
+  },
+  {
+   "id": "gm-6983c1948bfdbb2435639680",
+   "no": 11,
+   "q": "Match List - I with List - II. $\\begin{array}{l} \\text{List - I} & \\text{List - II} \\\\ \\text{Relation} & \\text{Law} \\\\ \\text{A. } \\oint \\vec{E} \\cdot \\overrightarrow{d l}=-\\frac{d}{d t} \\oint \\vec{B} \\cdot \\overrightarrow{d a} & \\text{I. Ampere's circuital law} \\\\ \\text{B. } \\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_{0}\\left(I+\\epsilon_{0} \\frac{d \\phi_{E}}{d t}\\right) & \\text{II. Faraday's laws of} \\\\ & \\text{electromagnetic induction} \\\\ \\text{C. } \\oint \\vec{E} \\cdot \\overrightarrow{d a}=\\frac{1}{\\epsilon_{0}} \\int_{\\mathrm{V}} \\rho \\mathrm{dv} & \\text{III. Ampere - Maxwell law} \\\\ \\text{D. } \\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_{0} I & \\text{IV. Gauss's law of electrostatics} \\end{array}$ Choose the correct answer from the options given below :",
+   "o": [
+    "A-II, B-III, C-I, D-IV",
+    "A-II, B-III, C-IV, D-I",
+    "A-I, B-IV, C-III, D-II",
+    "A-IV, B-I, C-II, D-III"
+   ],
+   "a": 2,
+   "s": "Theoretical A-II, B-III, C-IV, D-I A. $\\oint \\vec{E} \\cdot d\\vec{l} = -\\frac{d}{dt} \\oint \\vec{B} \\cdot d\\vec{a}$ → Faraday's law of electromagnetic induction (II) B. $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 \\left(I + \\epsilon_0 \\frac{d\\Phi_E}{dt}\\right)$ → Ampere-Maxwell law (III) C. $\\oint \\vec{E} \\cdot d\\vec{a} = \\frac{1}{\\epsilon_0} \\int \\rho \\, dv$ → Gauss's law of electrostatics (IV) D. $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I$ → Ampere's circuital law (I)",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-6983c1948bfdbb2435639680"
+  },
+  {
+   "id": "gm-6983c19a8bfdbb24356396ce",
+   "no": 12,
+   "q": "The ratio of speeds of electromagnetic waves in vacuum and a medium, having dielectric constant $k=3$ and permeability of $\\mu=2 \\mu_{0}$ , is ( $\\mu_{0}=$ permeability of vacuum)",
+   "o": [
+    "$36: 1$",
+    "$3: 2$",
+    "$6: 1$",
+    "$\\sqrt{6}: 1$"
+   ],
+   "a": 4,
+   "s": "Speed of electromagnetic wave in vacuum: $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}$ Speed in a medium with permeability $\\mu = 2\\mu_0$ and dielectric constant $k = 3$ : $v = \\frac{1}{\\sqrt{\\mu \\epsilon}} = \\frac{1}{\\sqrt{2\\mu_0 \\times 3\\epsilon_0}} = \\frac{1}{\\sqrt{6\\mu_0\\epsilon_0}}$ $v = \\frac{1}{\\sqrt{6}} \\times \\frac{1}{\\sqrt{\\mu_0\\epsilon_0}} = \\frac{c}{\\sqrt{6}}$ Ratio of speeds: $\\frac{c}{v} = \\sqrt{6}$ Therefore: $c : v = \\sqrt{6} : 1$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-speeds-of-electromagnetic-waves-in-6983c19a8bfdbb24356396ce"
+  },
+  {
+   "id": "gm-6983c18f8bfdbb243563963d",
+   "no": 13,
+   "q": "A laser beam has intensity of $4.0 \\times 10^{14} \\mathrm{~W} / \\mathrm{m}^{2}$ . The amplitude of magnetic field associated with beam is $\\_\\_\\_\\_$ T. (Take $\\epsilon_{\\mathrm{o}}=8.85 \\times 10^{-12} \\mathrm{C}^{2} / \\mathrm{Nm}^{2}$ and $\\mathrm{c}=3 \\times 10^{8} \\mathrm{~m} / \\mathrm{s}$ )",
+   "o": [
+    "18.3",
+    "1.83",
+    "5.5",
+    "2.0"
+   ],
+   "a": 2,
+   "s": "The intensity of an electromagnetic wave is $I = \\frac{1}{2} \\epsilon_0 c E_0^2$ . From the relation $E_0 = c B_0$ , we get $I = \\frac{1}{2} \\epsilon_0 c^3 B_0^2$ . Solving for magnetic field amplitude: $B_0 = \\sqrt{\\frac{2I}{\\epsilon_0 c^3}} = \\sqrt{\\frac{2 \\times 4.0 \\times 10^{14}}{8.85 \\times 10^{-12} \\times (3 \\times 10^8)^3}} = \\sqrt{\\frac{8.0 \\times 10^{14}}{2.39 \\times 10^{14}}}$ $= \\sqrt{3.347} = 1.83$ T.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-laser-beam-has-intensity-of-the-6983c18f8bfdbb243563963d"
+  },
+  {
+   "id": "gm-6983c17c8bfdbb243563955a",
+   "no": 14,
+   "q": "The electric field in a plane electromagnetic wave is given by : $E_{y}=69 \\sin \\left[0.6 \\times 10^{3} x-1.8 \\times 10^{11} t\\right] \\mathrm{V} / \\mathrm{m}$ . The expression for magnetic field associated with this electromagnetic wave is $\\_\\_\\_\\_$ T.",
+   "o": [
+    "$B_{z}=2.3 \\times 10^{-7} \\sin \\left[0.6 \\times 10^{3} x-1.8 \\times 10^{11} t\\right]$",
+    "$B_{z}=2.3 \\times 10^{-7} \\sin \\left[0.6 \\times 10^{3} x+1.8 \\times 10^{11} t\\right]$",
+    "$B_{y}=69 \\sin \\left[0.6 \\times 10^{3} x+1.8 \\times 10^{11} t\\right]$",
+    "$B_{y}=2.3 \\times 10^{-7} \\sin \\left[0.6 \\times 10^{3} x-1.8 \\times 10^{11} t\\right]$"
+   ],
+   "a": 1,
+   "s": "Given $E_y = 69 \\sin[0.6 \\times 10^3 x - 1.8 \\times 10^{11} t]$ V/m Wave propagates along +x (form $kx - \\omega t$ ), $\\vec{E}$ is along y. For EM wave: $\\vec{E} \\times \\vec{B}$ = direction of propagation $\\hat{j} \\times \\hat{k} = \\hat{i}$ , so $\\vec{B}$ is along z-direction. $B_0 = \\frac{E_0}{c} = \\frac{69}{3 \\times 10^8} = 2.3 \\times 10^{-7}$ T E and B are in phase for plane EM wave. $B_z = 2.3 \\times 10^{-7} \\sin[0.6 \\times 10^3 x - 1.8 \\times 10^{11} t]$ T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-a-plane-electromagnetic-wave-6983c17c8bfdbb243563955a"
+  },
+  {
+   "id": "gm-68542c4d7c09d044e4c1a147",
+   "no": 15,
+   "q": "Two plane polarized light waves combine at a certain point whose electric field components are $\\begin{aligned} & \\mathrm{E}_1=\\mathrm{E}_0 \\sin \\omega \\mathrm{t} \\\\ & \\mathrm{E}_2=\\mathrm{E}_0 \\sin \\left(\\omega \\mathrm{t}+\\frac{\\pi}{3}\\right)\\end{aligned}$ Find the amplitude of the resultant wave.",
+   "o": [
+    "0.9 E",
+    "$\\mathrm{E}_0$",
+    "$1.7 \\mathrm{E}_0$",
+    "$3.4 \\mathrm{E}_0$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{E}=\\sqrt{\\left(\\mathrm{E}_0\\right)^2+\\left(\\mathrm{E}_0\\right)^2+2\\left(\\mathrm{E}_0\\right)\\left(\\mathrm{E}_0\\right) \\cos \\frac{\\pi}{3}}$ $\\mathrm{E}=\\sqrt{2 \\mathrm{E}_0^2+\\mathrm{E}_0^2}=\\sqrt{3} \\mathrm{E}_0=1.73 \\mathrm{E}_0$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-plane-polarized-light-waves-combine-at-a-68542c4d7c09d044e4c1a147"
+  },
+  {
+   "id": "gm-68542c4e7c09d044e4c1a148",
+   "no": 16,
+   "q": "The unit of $\\sqrt{\\frac{2 \\mathrm{I}}{\\epsilon_0 c}}$ is : (I = intensity of an electromagnetic wave, $\\mathrm{c}:$ speed of light)",
+   "o": [
+    "Vm",
+    "NC",
+    "Nm",
+    "$\\mathrm{NC}^{-1}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned}<br/>& \\mathrm{I}=\\frac{1}{2} \\epsilon_0 \\mathrm{E}_0^2 \\times \\mathrm{C} \\\\ & \\mathrm{E}_0=\\sqrt{\\frac{2 \\mathrm{I}}{\\epsilon_0 \\mathrm{C}}}<br/>\\end{aligned}$ $E_0$ : electric field N/C",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-unit-of-is-i-intensity-68542c4e7c09d044e4c1a148"
+  },
+  {
+   "id": "gm-67a2eecdc8b73881fdaea305",
+   "no": 17,
+   "q": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Electromagnetic waves carry energy but not momentum. Reason ( \\(\\mathbf{R}\\) ): Mass of a photon is zero. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Both (A) and (R) are true and (R) is the correct explanation of \\((\\mathbf{A})\\)",
+    "Both \\((\\mathbf{A})\\) and \\((\\mathbf{R})\\) are true but \\((\\mathbf{R})\\) is not the correct explanation of \\((\\mathbf{A})\\)",
+    "(A) is false but (R) is true",
+    "(A) is true but ( \\(\\mathbf{R}\\) ) is false"
+   ],
+   "a": 3,
+   "s": "EM wave carry both energy and momentum. Rest mass of photon is zero.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-67a2eecdc8b73881fdaea305"
+  },
+  {
+   "id": "gm-67a2eed7c8b73881fdaea359",
+   "no": 18,
+   "q": "A plane electromagnetic wave propagates along the $+x$ direction in free space. The components of the electric field, $\\vec{E}$ and magnetic field, $\\vec{B}$ vectors associated with the wave in Cartesian frame are",
+   "o": [
+    "$\\mathrm{E}_x, \\mathrm{~B}_y$",
+    "$\\mathrm{E}_y, \\mathrm{~B}_z$",
+    "$\\mathrm{E}_z, \\mathrm{~B}_y$",
+    "$\\mathrm{E}_y, \\mathrm{~B}_x$"
+   ],
+   "a": 2,
+   "s": "Direction of propagation $=\\overrightarrow{\\mathrm{E}} \\times \\overrightarrow{\\mathrm{B}}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-propagates-along-the-direction-67a2eed7c8b73881fdaea359"
+  },
+  {
+   "id": "gm-67a2eebdc8b73881fdaea277",
+   "no": 19,
+   "q": "Due to presence of an em-wave whose electric component is given by $\\mathrm{E}=100 \\sin (\\omega \\mathrm{t}-\\mathrm{kx}) \\mathrm{NC}^{-1}$ , a cylinder of length 200 cm holds certain amount of em-energy inside it. If another cylinder of same length but half diameter than previous one holds same amount of em-energy, the magnitude of the electric field of the corresponding em-wave should be modified as",
+   "o": [
+    "$400 \\sin (\\omega \\mathrm{t}-\\mathrm{kx}) \\mathrm{NC}^{-1}$",
+    "$200 \\sin (\\omega t-k x) \\mathrm{NC}^{-1}$",
+    "$50 \\sin (\\omega \\mathrm{t}-\\mathrm{kx}) \\mathrm{NC}^{-1}$",
+    "$25 \\sin (\\omega \\mathrm{t}-\\mathrm{kx}) \\mathrm{NC}^{-1}$"
+   ],
+   "a": 2,
+   "s": "Energy density of an $E M_{\\text {wave }}=\\frac{1}{2} \\varepsilon E_0^2$ , whare $E_0$ is the amplitude of the wave. Since total energy is same for both cylinders $\\begin{aligned} & \\left(\\frac{1}{2} \\varepsilon E_1^2\\right) \\pi R_1^2 L_1=\\left(\\frac{1}{2} \\varepsilon E_2^2\\right) \\pi R_2^2 L_2 \\\\ & \\Rightarrow E_1^2 R_1^2 L_1=E_2^2 R_2^2 L_2 \\\\ & \\text { or } E_2=\\frac{E_1 R_1}{R_2} \\sqrt{\\frac{L_1}{L_2}}=\\frac{100 \\mathrm{~d}}{(\\mathrm{~d} / 2)} \\sqrt{\\frac{L_1}{L 1}}=200 \\mathrm{~N} / \\mathrm{C} \\\\ & \\qquad \\quad\\left[\\because L_1=L_2=200 \\mathrm{~cm}\\right] \\end{aligned}$ $\\Rightarrow$ The amplitude of corresponding $E M$ wave is 200 N/C or the wave is $E=200 \\sin (\\omega t-k x) \\mathrm{NC}^{-1}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/due-to-presence-of-an-em-wave-whose-electric-67a2eebdc8b73881fdaea277"
+  },
+  {
+   "id": "gm-67a2eec5c8b73881fdaea2c2",
+   "no": 20,
+   "q": "The magnetic field of an E.M. wave is given by $\\overrightarrow{\\mathrm{B}}=\\left(\\frac{\\sqrt{3}}{2} \\hat{i}+\\frac{1}{2} \\hat{j}\\right) 30 \\sin \\left[\\omega\\left(\\mathrm{t}-\\frac{z}{\\mathrm{c}}\\right)\\right]$ (S.I. Units). The corresponding electric field in S.I. units is :",
+   "o": [
+    "$\\overrightarrow{\\mathrm{E}}=\\left(\\frac{1}{2} \\hat{i}-\\frac{\\sqrt{3}}{2} \\hat{j}\\right) 30 \\mathrm{c} \\sin \\left[\\omega\\left(\\mathrm{t}-\\frac{z}{\\mathrm{c}}\\right)\\right]$",
+    "$\\overrightarrow{\\mathrm{E}}=\\left(\\frac{3}{4} \\hat{i}+\\frac{1}{4} \\hat{j}\\right) 30 \\mathrm{c} \\cos \\left[\\omega\\left(\\mathrm{t}-\\frac{z}{\\mathrm{c}}\\right)\\right]$",
+    "$\\overrightarrow{\\mathrm{E}}=\\left(\\frac{1}{2} \\hat{i}+\\frac{\\sqrt{3}}{2} \\hat{j}\\right) 30 \\mathrm{c} \\sin \\left[\\omega\\left(\\mathrm{t}+\\frac{z}{\\mathrm{c}}\\right)\\right]$",
+    "$\\overrightarrow{\\mathrm{E}}=\\left(\\frac{\\sqrt{3}}{2} \\hat{i}-\\frac{1}{2} \\hat{j}\\right) 30 \\mathrm{c} \\sin \\left[\\omega\\left(\\mathrm{t}+\\frac{z}{\\mathrm{c}}\\right)\\right]$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\overrightarrow{\\mathrm{B}}=\\left(\\frac{\\sqrt{3}}{2} \\hat{\\mathrm{i}}+\\frac{1}{2} \\hat{\\mathrm{j}}\\right) 30 \\sin \\left[\\omega\\left(\\mathrm{t}-\\frac{\\mathrm{z}}{\\mathrm{c}}\\right)\\right] \\\\ & \\overrightarrow{\\mathrm{E}}=\\overrightarrow{\\mathrm{B}} \\times \\overrightarrow{\\mathrm{c}} \\text { and } \\mathrm{E}=\\mathrm{B}_0 \\mathrm{c} \\end{aligned}$ Here $\\overrightarrow{\\mathrm{E}}\\left(\\frac{\\sqrt{3}}{2}(-\\hat{\\mathrm{j}})+\\frac{1}{2} \\hat{\\mathrm{i}}\\right)$ $\\begin{aligned} & \\mathrm{E}_0=30 \\mathrm{c} \\\\ & \\overrightarrow{\\mathrm{E}}=\\left(\\frac{1}{2} \\hat{\\mathrm{i}}-\\frac{\\sqrt{3}}{2} \\hat{\\mathrm{j}}\\right) 30 \\mathrm{c} \\sin \\left[\\omega\\left(\\mathrm{t}-\\frac{\\mathrm{z}}{\\mathrm{c}}\\right)\\right] \\end{aligned}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-of-an-e-m-wave-is-67a2eec5c8b73881fdaea2c2"
+  },
+  {
+   "id": "gm-67a2ee99c8b73881fdaea14a",
+   "no": 21,
+   "q": "The electric field of an electromagnetic wave in free space is $\\overrightarrow{\\mathrm{E}}=57 \\cos \\left[7.5 \\times 10^6 \\mathrm{t}-5 \\times 10^{-3}(3 x+4 y)\\right](4 \\hat{i}-3 \\hat{j}) N / C$ . The associated magnetic field in Tesla is",
+   "o": [
+    "$\\stackrel{\\rightharpoonup}{\\mathrm{B}}=\\frac{57}{3 \\times 10^8} \\cos \\left[7.5 \\times 10^6 \\mathrm{t}-5 \\times 10^{-3}(3 x+4 y)\\right](\\hat{k})$",
+    "$\\overrightarrow{\\mathrm{B}}=-\\frac{57}{3 \\times 10^8} \\cos \\left[7.5 \\times 10^6 \\mathrm{t}-5 \\times 10^{-3}(3 x+4 y)\\right](\\hat{k})$",
+    "$\\overrightarrow{\\mathrm{B}}=-\\frac{57}{3 \\times 10^8} \\cos \\left[7.5 \\times 10^6 \\mathrm{t}-5 \\times 10^{-3}(3 x+4 y)\\right](5 \\hat{k})$",
+    "$\\overrightarrow{\\mathrm{B}}=\\frac{57}{3 \\times 10^8} \\cos \\left[7.5 \\times 10^6 \\mathrm{t}-5 \\times 10^{-3}(3 x+4 y)\\right](5 \\hat{k})$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\overrightarrow{\\mathrm{K}}=3 \\hat{\\mathrm{i}}+4 \\hat{\\mathrm{j}} \\\\ & \\hat{\\mathrm{K}}=\\frac{3 \\hat{\\mathrm{i}}+4 \\hat{\\mathrm{j}}}{5} \\\\ & \\hat{\\mathrm{E}}=\\frac{4 \\hat{\\mathrm{i}}-3 \\hat{\\mathrm{j}}}{5} \\\\ & \\hat{\\mathrm{~B}}=\\hat{\\mathrm{K}} \\times \\hat{\\mathrm{E}} \\\\ & \\hat{\\mathrm{B}}=-\\hat{\\mathrm{Z}} \\\\ & \\mathrm{B}_0=\\frac{\\mathrm{E}_0}{\\mathrm{C}}=\\frac{57}{3 \\times 10^8}\\end{aligned}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-an-electromagnetic-wave-in-67a2ee99c8b73881fdaea14a"
+  },
+  {
+   "id": "gm-67a2eea2c8b73881fdaea196",
+   "no": 22,
+   "q": "A plane electromagnetic wave of frequency 20 MHz travels in free space along the $+x$ direction. At a particular point in space and time, the electric field vector of the wave is $\\mathrm{E}_y=9.3 \\mathrm{Vm}^{-1}$ . Then, the magnetic field vector of the wave at that point is",
+   "o": [
+    "$\\mathrm{B}_z=6.2 \\times 10^{-8} \\mathrm{~T}$",
+    "$\\mathrm{B}_z=3.1 \\times 10^{-8} \\mathrm{~T}$",
+    "$\\mathrm{B}_z=1.55 \\times 10^{-8} \\mathrm{~T}$",
+    "$\\mathrm{B}_z=9.3 \\times 10^{-8} \\mathrm{~T}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{E}=\\mathrm{BC} \\\\ & 9.3=\\mathrm{B} \\times 3 \\times 10^8 \\\\ & \\mathrm{~B}=\\frac{9.3}{3 \\times 10^8}=3.1 \\times 10^{-8} \\mathrm{~T}\\end{aligned}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-20-mhz-67a2eea2c8b73881fdaea196"
+  },
+  {
+   "id": "gm-6644674f970e6e9ab542d225",
+   "no": 23,
+   "q": "A plane EM wave is propagating along $x$ direction. It has a wavelength of $4 \\mathrm{~mm}$ . If electric field is in $y$ direction with the maximum magnitude of $60 \\mathrm{Vm}^{-1}$ , the equation for magnetic field is :",
+   "o": [
+    "$\\mathrm{B}_z=2 \\times 10^{-7} \\sin \\left[\\frac{\\pi}{2} \\times 10^3\\left(x-3 \\times 10^8 \\mathrm{t}\\right)\\right] \\hat{\\mathrm{k}} \\mathrm{T}$",
+    "$\\mathrm{B}_z=60 \\sin \\left[\\frac{\\pi}{2}\\left(x-3 \\times 10^8 \\mathrm{t}\\right)\\right] \\hat{\\mathrm{k}} \\mathrm{T}$",
+    "$\\mathrm{B}_x=60 \\sin \\left[\\frac{\\pi}{2}\\left(x-3 \\times 10^8 \\mathrm{t}\\right)\\right] \\hat{\\mathrm{i} ~ T}$",
+    "$\\mathrm{B}_z=2 \\times 10^{-7} \\sin \\left[\\frac{\\pi}{2}\\left(x-3 \\times 10^8 \\mathrm{t}\\right)\\right] \\hat{\\mathrm{k}} \\mathrm{T}$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{E}=\\mathrm{BC} \\Rightarrow 60=\\mathrm{B} \\times 3 \\times 10^8$ $\\Rightarrow \\mathrm{B}=2 \\times 10^{-7}$ Also $\\quad \\mathrm{C}=\\mathrm{f} \\lambda$ $\\begin{aligned} & \\Rightarrow 3 \\times 10^8=\\mathrm{f} \\times 4 \\times 10^{-3} \\\\ & \\Rightarrow \\mathrm{f}=\\frac{3}{4} \\times 10^{11} \\\\ & \\Rightarrow \\omega=2 \\pi \\mathrm{f}=\\frac{3}{4} \\times 2 \\pi \\times 10^{11} \\\\ & \\Rightarrow \\omega=\\frac{\\pi}{2} \\times 10^3 \\mathrm{C}\\end{aligned}$ $\\Rightarrow \\quad$ Electric field $\\Rightarrow y$ direction Propagation $\\Rightarrow \\mathrm{x}$ direction Magnetic field $\\Rightarrow \\mathrm{z}$ -direction",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-em-wave-is-propagating-along-direction-6644674f970e6e9ab542d225"
+  },
+  {
+   "id": "gm-66446729970e6e9ab542d0c1",
+   "no": 24,
+   "q": "Electromagnetic waves travel in a medium with speed of $1.5 \\times 10^8 \\mathrm{~m} \\mathrm{~s}^{-1}$ . The relative permeability of the medium is 2.0 . The relative permittivity will be:",
+   "o": [
+    "2",
+    "4",
+    "5",
+    "1"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\frac{\\varepsilon_{\\mathrm{m}} \\times \\mu_{\\mathrm{m}}}{\\varepsilon_0 \\times \\mu_0}=\\frac{\\frac{1}{\\mathrm{v}^2}}{\\frac{1}{\\mathrm{c}^2}} \\\\ & \\varepsilon_{\\mathrm{r}} \\times \\mu_{\\mathrm{r}}=\\frac{\\mathrm{c}^2}{\\mathrm{v}^2} \\\\ & \\varepsilon_{\\mathrm{r}} \\times 2=\\frac{\\left(3 \\times 10^8\\right)^2}{\\left(1.5 \\times 10^8\\right)^2} \\\\ & \\varepsilon_{\\mathrm{r}} \\times 2=4 \\\\ & \\varepsilon_{\\mathrm{r}}=2\\end{aligned}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/electromagnetic-waves-travel-in-a-medium-with-speed-66446729970e6e9ab542d0c1"
+  },
+  {
+   "id": "gm-66446733970e6e9ab542d124",
+   "no": 25,
+   "q": "In the given electromagnetic wave $\\mathrm{E}_{\\mathrm{y}}=600 \\sin (\\omega \\mathrm{t}-\\mathrm{kx}) \\mathrm{Vm}^{-1}$ , intensity of the associated light beam is (in $\\mathrm{W} / \\mathrm{m}^2$ : (Given $\\epsilon_0=9 \\times 10^{-12} \\mathrm{C}^2 \\mathrm{~N}^{-1} \\mathrm{~m}^{-2}$ )",
+   "o": [
+    "243",
+    "729",
+    "972",
+    "486"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} \\text { Intensity } & =\\frac{1}{2} \\varepsilon_0 \\mathrm{E}_0^2 \\mathrm{c} \\\\ & =\\frac{1}{2} \\times 9 \\times 10^{-12} \\times(600)^2 \\times 3 \\times 10^8 \\\\ & =\\frac{9}{2} \\times 36 \\times 3=486 \\mathrm{w} / \\mathrm{m}^2\\end{aligned}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-electromagnetic-wave-intensity-of-66446733970e6e9ab542d124"
+  },
+  {
+   "id": "gm-66446716970e6e9ab542d016",
+   "no": 26,
+   "q": "An alternating voltage of amplitude $40 \\mathrm{~V}$ and frequency $4 \\mathrm{kHz}$ is applied directly across the capacitor of $12 \\mu \\mathrm{F}$ . The maximum displacement current between the plates of the capacitor is nearly :",
+   "o": [
+    "$10 \\mathrm{~A}$",
+    "$12 \\mathrm{~A}$",
+    "$8 \\mathrm{~A}$",
+    "$13 \\mathrm{~A}$"
+   ],
+   "a": 2,
+   "s": "Displacement current is same as conduction current in capacitor. $\\begin{aligned} & X_C=\\frac{1}{\\omega \\mathrm{C}}=\\frac{1}{2 \\pi \\mathrm{fC}} \\\\ & =\\frac{1}{2 \\pi \\times 4 \\times 10^3 \\times 12 \\times 10^{-6}}=3.317 \\Omega \\end{aligned}$ $I=\\frac{V}{X_C}=\\frac{40}{3.317}=12 \\mathrm{~A}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-alternating-voltage-of-amplitude-and-frequency-is-66446716970e6e9ab542d016"
+  },
+  {
+   "id": "gm-66446701970e6e9ab542cf57",
+   "no": 27,
+   "q": "The electric field in an electromagnetic wave is given by $\\overrightarrow{\\mathrm{E}}=\\hat{i} 40 \\cos \\omega(\\mathrm{t}-z / \\mathrm{c}) \\mathrm{NC}^{-1}$ . The magnetic field induction of this wave is (in SI unit) :",
+   "o": [
+    "$\\overrightarrow{\\mathrm{B}}=\\hat{k} \\frac{40}{\\mathrm{C}} \\cos \\omega(\\mathrm{t}-z / \\mathrm{c})$",
+    "$\\vec{B}=\\hat{j} 40 \\cos \\omega(t-z / c)$",
+    "$\\overrightarrow{\\mathrm{B}}=\\hat{i} \\frac{40}{\\mathrm{C}} \\cos \\omega(\\mathrm{t}-z / \\mathrm{c})$",
+    "$\\overrightarrow{\\mathrm{B}}=\\hat{j} \\frac{40}{\\mathrm{C}} \\cos \\omega(\\mathrm{t}-z / \\mathrm{c})$"
+   ],
+   "a": 4,
+   "s": "$\\overrightarrow{\\mathrm{E}}=\\hat{\\mathrm{i}} 40 \\cos \\omega\\left(\\mathrm{t}-\\frac{\\mathrm{z}}{\\mathrm{c}}\\right)$ $\\overrightarrow{\\mathrm{E}}$ is along $+\\mathrm{x}$ direction $\\overrightarrow{\\mathrm{v}}$ is along $+\\mathrm{z}$ direction So direction of $\\vec{B}$ will be along +y and magnitude of $B$ will be $\\frac{E}{c}$ So answer is $\\frac{40}{c} \\cos \\omega\\left(t-\\frac{z}{c}\\right) \\hat{j}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-an-electromagnetic-wave-is-66446701970e6e9ab542cf57"
+  },
+  {
+   "id": "gm-6644675a970e6e9ab542d285",
+   "no": 28,
+   "q": "The magnetic field in a plane electromagnetic wave is $\\mathrm{B}_{\\mathrm{y}}=\\left(3.5 \\times 10^{-7}\\right) \\sin \\left(1.5 \\times 10^3 x+0.5 \\times 10^{11} t\\right) \\mathrm{T}$ . The corresponding electric field will be :",
+   "o": [
+    "$E_y=10.5 \\sin \\left(1.5 \\times 10^3 x+0.5 \\times 10^{11} t\\right) \\mathrm{Vm}^{-1}$",
+    "$E_z=1.17 \\sin \\left(1.5 \\times 10^3 x+0.5 \\times 10^{11} t\\right) \\mathrm{Vm}^{-1}$",
+    "$E_y=1.17 \\sin \\left(1.5 \\times 10^3 x+0.5 \\times 10^{11} t\\right) \\mathrm{Vm}^{-1}$",
+    "$E_z=105 \\sin \\left(1.5 \\times 10^3 x+0.5 \\times 10^{11} t\\right) \\mathrm{Vm}^{-1}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned}& \\mathrm{E}_0=\\mathrm{B}_0 \\mathrm{C} \\\\& \\mathrm{E}_0=3 \\times 10^8 \\times\\left(3.5 \\times 10^{-7}\\right) \\sin \\left(1.5 \\times 10^3 \\mathrm{x}+0.5 \\times 10^{11} \\mathrm{t}\\right) \\\\& \\mathrm{E}_0=105 \\sin \\left(1.5 \\times 10^3 \\mathrm{x}+0.5 \\times 10^{11} \\mathrm{t}\\right) \\mathrm{Vm}^{-1} \\end{aligned}$ Data inconsistent while calculating speed of wave. You can challenge for data.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-in-a-plane-electromagnetic-wave-6644675a970e6e9ab542d285"
+  },
+  {
+   "id": "gm-66446720970e6e9ab542d06d",
+   "no": 29,
+   "q": "Match List-I with List-II : $\\begin{array}{|c|c|c|c|} \\hline & \\text { List-I } & & \\text { List-II } \\\\ \\hline & \\text { EM-Wave } & & \\text { Wavelength Range } \\\\ \\hline \\text { (A) } & \\text { Infra-red } & \\text { (I) } & < 10^{-3} \\mathrm{~nm} \\\\ \\hline \\text { (B) } & \\text { Ultraviolet } & \\text { (II) } & 400 \\mathrm{~nm} \\text { to } 1 \\mathrm{~nm} \\\\ \\hline \\text { (C) } & \\text { X-rays } S & \\text { (III) } & 1 \\mathrm{~mm} \\text { to } 700 \\mathrm{~nm} \\\\ \\hline \\text { (D) } & \\text { Gamma rays } & \\text { (IV) } & 1 \\mathrm{~nm} \\text { to } 10^{-3} \\mathrm{~nm} \\\\ \\hline \\end{array}$",
+   "o": [
+    "(A)-(III), (B)-(II), (C)-(IV), (D)-(I)",
+    "(A)-(II), (B)-(I), (C)-(IV), (D)-(III)",
+    "(A)-(IV), (B)-(III), (C)-(II), (D)-(I)",
+    "(A)-(I), (B)-(III), (C)-(II), (D)-(IV)"
+   ],
+   "a": 1,
+   "s": "Infrared is the least energetic thus having biggest wavelength $(\\lambda) \\&$ gamma rays are most energetic thus having smallest wavelength $(\\lambda)$ .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-66446720970e6e9ab542d06d"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d22",
+   "no": 30,
+   "q": "If frequency of electromagnetic wave is 60 MHz and it travels in air along z direction then the corresponding electric and magnetic field vectors will be mutually perpendicular to each other and the wavelength of the wave in m is :",
+   "o": [
+    "2 . 5",
+    "10",
+    "5",
+    "2"
+   ],
+   "a": 3,
+   "s": "As speed of electromagnetic wave is given by, c = f λ . Therefore, λ = c f = 3 × 10 8 60 × 10 6 = 5 m .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-frequency-of-electromagnetic-wave-is-60-mhz-6682bd84ba0e94a3c4025d22"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d26",
+   "no": 31,
+   "q": "In a plane EM wave, the electric field oscillates sinusoidally at a frequency of 5 × 10 10 Hz and an amplitude of 50 V m – 1 . The total average energy density of the electromagnetic field of the wave is : [Use ε 0 = 8 . 85 × 10 – 12 C 2 N - 1 m - 2 ]",
+   "o": [
+    "1 . 106 × 10 – 8 J m – 3",
+    "4 . 425 × 10 – 8 J m – 3",
+    "2 . 212 × 10 – 8 J m – 3",
+    "2 . 212 × 10 – 10 J m – 3"
+   ],
+   "a": 1,
+   "s": "Total average energy density of the electromagnetic field is given by, U E = 1 2 ε 0 E 0 2 . ⇒ U E = 1 2 × 8 . 85 × 10 - 12 × 50 2 = 1 . 106 × 10 – 8 J m – 3",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-a-plane-em-wave-the-electric-field-6682bd84ba0e94a3c4025d26"
+  },
+  {
+   "id": "gm-6644670c970e6e9ab542cfb7",
+   "no": 32,
+   "q": "Arrange the following in the ascending order of wavelength: A. Gamma rays $\\left(\\lambda_1\\right)$ B. $x$ - rays $\\left(\\lambda_2\\right)$ C. Infrared waves $\\left(\\lambda_3\\right)$ D. Microwaves $\\left(\\lambda_4\\right)$ Choose the most appropriate answer from the options given below",
+   "o": [
+    "$\\lambda_4 < \\lambda_3 < \\lambda_1 < \\lambda_2$",
+    "$\\lambda_2 < \\lambda_1 < \\lambda_4 < \\lambda_3$",
+    "$\\lambda_1 < \\lambda_2 < \\lambda_3 < \\lambda_4$",
+    "$\\lambda_4 < \\lambda_3 < \\lambda_2 < \\lambda_1$"
+   ],
+   "a": 3,
+   "s": "$\\lambda_1 < \\lambda_2 < \\lambda_3 < \\lambda_4$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-in-the-ascending-order-of-6644670c970e6e9ab542cfb7"
+  },
+  {
+   "id": "gm-6682bd85ba0e94a3c4025d27",
+   "no": 33,
+   "q": "Given below are two statements: Statement I: Electromagnetic waves carry energy as they travel through space and this energy is equally shared by the electric and magnetic fields. Statement II: When electromagnetic waves strike a surface, a pressure is exerted on the surface. In the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Statement I is incorrect but Statement II is correct",
+    "Both Statement I and Statement II are correct",
+    "Both Statement I and Statement II are incorrect",
+    "Statement I is correct but Statement II is incorrect"
+   ],
+   "a": 2,
+   "s": "Electromagnetic wave carries energy shared equally in magnetic and electric field which is given by, = 1 2 ε 0 E 2 = B 2 2 μ 0 , as E = c B and c 2 = 1 μ 0 ε 0 . Also, Electromagnetic wave carries momentum and therefore exerts force when it strikes a surface.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-electromagnetic-6682bd85ba0e94a3c4025d27"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d24",
+   "no": 34,
+   "q": "The electric field of an electromagnetic wave in free space is represented as E → = E 0 cos ( ω t - k z ) i ^ . The corresponding magnetic induction vector will be :",
+   "o": [
+    "B → = E 0 C cos ( ω t - k z ) j ^",
+    "B → = E 0 C cos ( ω t - k z ) j ^",
+    "B → = E 0 C cos ( ω t + k z ) j ^",
+    "B → = E 0 C cos ( ω t + k z ) j ^"
+   ],
+   "a": 2,
+   "s": "Given E → = E 0 cos ( ω t - k z ) i ^ : Clearly, ( ω t - k z ) term represents, electromagnetic wave is travelling along + z direction or along k ^ . Now, in vector form, direction of electromagnetive wave is given by C ^ = E ^ × B ^ . Therefore, magnetic field is along j ^ . Also, we know that B 0 = E 0 C , where C is speed of light. Therefore, B → = E 0 C cos ( ω t - k z ) j ^ .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-an-electromagnetic-wave-in-6682bd84ba0e94a3c4025d24"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d25",
+   "no": 35,
+   "q": "Match List I with List II List I List II A. Gauss’s law of magnetostatics i. ∮ E → · d a → = 1 ε 0 ∫ ρ d V B. Faraday’s law of electro magnetic induction ii. ∮ B → · d a → = 0 C. Ampere’s law iii. ∮ E → · d l → = - d d t ∫ B → · d a → D. Gauss’s law of electrostatics iv. ∮ B → · d l → = μ 0 I Choose the correct answer from the options given below:",
+   "o": [
+    "A-I, B-III, C-IV, D-II",
+    "A-III, B-IV, C-I, D-II",
+    "A-IV, B-II, C-III, D-I",
+    "A-II, B-III, C-IV, D-I"
+   ],
+   "a": 4,
+   "s": "Gauss’s law of magnetostatics: ∮ B → · d a → = 0 Faraday’s law of electro magnetic induction: ∮ E → · d l → = - d d t ∫ B → · d a → Ampere’s law: ∮ B → · d l → = μ 0 I Gauss’s law of electrostatics: ∮ E → · d a → = 1 ε 0 ∫ ρ d V",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-6682bd84ba0e94a3c4025d25"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d21",
+   "no": 36,
+   "q": "A plane electromagnetic wave of frequency 35 MHz travels in free space along the X -direction. At a particular point (in space and time) E → = 9 . 6 j ^ V m - 1 . The value of magnetic field at this point is:",
+   "o": [
+    "3 . 2 × 10 - 8 k ^ T",
+    "3 . 2 × 10 - 8 i ^",
+    "9 . 6 j ^ T",
+    "9 . 6 × 10 - 8 k ^ T"
+   ],
+   "a": 1,
+   "s": "At every instant, the ratio of the magnitude of the electric field to the magnitude of the magnetic field in an electromagnetic wave equals the speed of light. Therefore, E B = c ⇒ E B = 3 × 10 8 ⇒ B = E 3 × 10 8 = 9 . 6 3 × 10 8 ⇒ B = 3 . 2 × 10 - 8 T Now, direction of magnetic field can be calculated as B ^ = v ^ × E ^ = i ^ × j ^ = k ^ So, B → = 3 . 2 × 10 - 8 k ^ T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-35-mhz-6682bd84ba0e94a3c4025d21"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d23",
+   "no": 37,
+   "q": "An object is placed in a medium of refractive index 3 . An electromagnetic wave of intensity 6 × 10 8 W m - 2 falls normally on the object and it is absorbed completely. The radiation pressure on the object would be (speed of light in free space = 3 × 10 8 m s - 1 ):",
+   "o": [
+    "36 N m - 2",
+    "18 N m - 2",
+    "6 N m - 2",
+    "2 N m - 2"
+   ],
+   "a": 3,
+   "s": "The formula to calculate the radiation pressure is given by P = I v . . . 1 Also, the velocity of the electromagnetic wave can be expressed as μ = c v . . . 2 Equations (1) and (2) imply that P = I · μ c = 6 × 10 8 × 3 3 × 10 8 = 6 N m - 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-object-is-placed-in-a-medium-of-6682bd84ba0e94a3c4025d23"
+  },
+  {
+   "id": "gm-6682bd84ba0e94a3c4025d20",
+   "no": 38,
+   "q": "A plane electromagnetic wave propagating in x -direction is described by E y = 200 V m - 1 sin 1 . 5 × 10 7 t - 0 . 05 x ; The intensity of the wave is : (Use ϵ 0 = 8 . 85 × 10 - 12 C 2 N - 1 m - 2 )",
+   "o": [
+    "35 . 4 W m - 2",
+    "53 . 1 W m - 2",
+    "26 . 6 W m - 2",
+    "106 . 2 W m - 2"
+   ],
+   "a": 2,
+   "s": "The magnitude of the electric field component of the electromagnetic wave is given by E 0 = 200 V m - 1 The formula to calculate the intensity of the electromagnetic wave is given by I = 1 2 ε 0 c E 0 2 . . . 1 From equation (1), it follows that I = 1 2 × 8 . 85 × 10 - 12 × 3 × 10 8 × 200 2 W m - 2 = 53 . 1 W m - 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-propagating-in-x-direction-6682bd84ba0e94a3c4025d20"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d6870a",
+   "no": 39,
+   "q": "Match List-I with List II of Electromagnetic waves with corresponding wavelength range: List I List II (A) Microwave (I) 400 &#160; nm to 1 &#160; nm (B) Ultraviolet (II) 1 &#160; nm to 10 &#8211; 3 &#160; nm (C) X -Ray (III) 1 &#160; mm to 700 &#160; nm (D) Infra-red (IV) 0 . 1 &#160; m to 1 &#160; mm Choose the correct answer from the options given below:",
+   "o": [
+    "A - IV , &#160; B - I , &#160; C - II , &#160; D - III",
+    "A - IV , &#160; B - I , &#160; C - III , &#160; D - II",
+    "A - IV , &#160; B - II , &#160; C - I , &#160; D - III",
+    "A - I , &#160; B - IV , &#160; C - II , &#160; D - III"
+   ],
+   "a": 1,
+   "s": "The electromagnetic spectrum is the range of all types of EM radiation. Radiation is energy that travels and spreads out with different energies. In the daily life, two commonly known EM waves are the light wave and the radio wave. The other types of EM radiation that make up the electromagnetic spectrum are microwaves, infrared light, ultraviolet light, X-rays and gamma-rays. The wavelengths of different parts of the electromagnetic spectrum are related by the following relation: &#955; X &#60; &#955; UV &#60; &#955; IR &#60; &#955; MW",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-of-electromagnetic-waves-648b5a71417cc3fb48d6870a"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686ab",
+   "no": 40,
+   "q": "Given below are two statements: Statement I : Out of microwaves, infrared rays and ultraviolet rays, ultraviolet rays are the most effective for the emission of electrons from a metallic surface Statement II : Above the threshold frequency, the maximum kinetic energy of photoelectrons is inversely proportional to the frequency of the incident light In the light of above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 2,
+   "s": "Out of the three types of radiation, UV rays would be having highest frequency. The maximum kinetic energy is K max = h f - &#981; Clearly, the maximum kinetic energy is dependant on the frequency of the incident radiation and the work function of the metal. From the given spectrums UV rays have the highest energy. Hence, this option is the correct one.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a71417cc3fb48d686ab"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68663",
+   "no": 41,
+   "q": "Which of the following Maxwell&rsquo;s equation is valid for time varying conditions but not valid for static conditions:",
+   "o": [
+    "&#8750; B &#8594; &#183; d l &#8594; = &#956; 0 I",
+    "&#8750; E &#8594; &#183; d l &#8594; = 0",
+    "&#8750; D &#8594; &#183; d A &#8594; = Q",
+    "&#8750; E &#8594; &#183; d l &#8594; = - &#8706; &#981; B &#8706; t"
+   ],
+   "a": 4,
+   "s": "Maxwell&rsquo;s four equations describe the electric and magnetic fields arising from distributions of electric charges and currents, and how those fields change in time. The equations are as follows: &#8750; E &#8594; &#183; d A &#8594; = q &#949; 0 &#160; &#160; &#160; . . . 1 &#8750; B &#8640; &#183; d A &#8640; = 0 &#160; &#160; &#160; . . . 2 &#8750; E &#8640; &#183; d l &#8640; = - &#8706; &#981; B &#8706; t &#160; &#160; &#160; . . . 3 &#8750; B &#8640; &#183; d l &#8640; = &#956; 0 I &#160; &#160; &#160; . . . 4 From the above set of equations, it is clear that only the third equation is valid for time varying field. Hence, this is the correct option.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-maxwell-s-equation-is-648b5a71417cc3fb48d68663"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686bb",
+   "no": 42,
+   "q": "In an electromagnetic wave, at an instant and at a particular position, the electric field is along the negative z-axis and magnetic field is along the positive x-axis. Then the direction of propagation of electromagnetic wave is:",
+   "o": [
+    "positive z-axis",
+    "positive y-axis",
+    "at 45 &#176; angle from positive y -axis",
+    "negative y-axis"
+   ],
+   "a": 4,
+   "s": "Direction of propagation of the electromagnetic wave is along E &#160; &#8594; &#215; B &#8594; Thus, n &#8594; = E - k ^ &#215; B i ^ Therefore, n ^ = - k ^ &#215; i ^ = - j ^",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-an-electromagnetic-wave-at-an-instant-and-648b5a71417cc3fb48d686bb"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685f8",
+   "no": 43,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion A : EM waves used for optical communication have longer wavelengths than that of microwave, employed in Radar technology. Reason R : Infrared EM waves are more energetic than microwaves, (used in Radar) In the light of given statements, choose the correct answer from the options given below.",
+   "o": [
+    "Both A and R are true but R is NOT the correct explanation of A",
+    "A is false but R is true",
+    "A is true but R is false",
+    "Both A and R are true and R is the correct explanation of A"
+   ],
+   "a": 2,
+   "s": "An optical telecommunication is communication at a distance using light to carry information. It can be performed visually or by using electronic devices. The wavelength of the microwaves are greater than that of the common optical light waves. Hence, the Assertion is not correct. But, because of the small wavelength, the electromagnetic waves are more energetic than the microwaves. Hence, the reason is true.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a71417cc3fb48d685f8"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685a7",
+   "no": 44,
+   "q": "A plane electromagnetic wave of frequency 20 &#160; MHz propagates in free space along x -direction. At a particular space and time E &#8594; = 6 . 6 j &#160; ^ &#160; V &#160; m - 1 . What is B &#8594; at this point?",
+   "o": [
+    "2 . 2 &#215; 10 - 8 k ^ T",
+    "- 2 . 2 &#215; 10 - 8 i ^ T",
+    "- 2 . 2 &#215; 10 - 8 k ^ T",
+    "2 . 2 &#215; 10 - 8 i &#160; ^ T"
+   ],
+   "a": 1,
+   "s": "It is given that E &#8594; = 6 . 6 j ^ ( &#160; V &#160; m - 1 ) . The relation between the electric, magnetic field and speed of light is E &#8594; &#215; B &#8594; = c &#8594; . Clearly, B &#8594; = B 0 ( k ^ ) Using the relation, c B 0 = E &#8658; B 0 = E c = 6 . 6 3 &#215; 10 8 = 2 . 2 &#215; 10 - 8 &#160; T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-20-mhz-648b5a71417cc3fb48d685a7"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684ec",
+   "no": 45,
+   "q": "The amplitude of magnetic field in an electromagnetic wave propagating along y -axis is 6 . 0 &#160; &#215; &#160; 10 &#8211; 7 &#160; T . The maximum value of electric field in the electromagnetic wave is",
+   "o": [
+    "2 &#215; 10 15 &#160; V &#160; m &#8211; 1",
+    "180 &#160; V &#160; m &#8211; 1",
+    "6 . 0 &#160; &#215; &#160; 10 &#8211; 7 &#160; V &#160; m &#8211; 1",
+    "5 &#215; 10 14 &#160; V &#160; m &#8211; 1"
+   ],
+   "a": 2,
+   "s": "The relation between the electric field and magnetic field is given by E 0 &#160; = &#160; c B 0 &#160; . The given data is B 0 = 6 &#215; 10 - 7 &#160; T c = 3 &#215; 10 8 &#160; m &#160; s - 1 Thus, the maximum value of the electric field is E 0 = &#160; 3 &#215; 10 8 &#215; 6 &#215; 10 &#8211; 7 = 180 &#160; V &#160; m - 1 .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-amplitude-of-magnetic-field-in-an-electromagnetic-648b5a70417cc3fb48d684ec"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653a2",
+   "no": 46,
+   "q": "Infra red radiation is detected by",
+   "o": [
+    "spectrometer",
+    "pyrometer",
+    "nanometer",
+    "photometer"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/infra-red-radiation-is-detected-by-648b5a61417cc3fb48d653a2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653cc",
+   "no": 47,
+   "q": "Which of the following are not electromagnetic waves?",
+   "o": [
+    "cosmic rays",
+    "gamma rays",
+    "$\\beta$ -rays",
+    "X- rays"
+   ],
+   "a": 3,
+   "s": "$\\beta$ - rays are the beam of fast moving electrons",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-are-not-electromagnetic-waves-648b5a61417cc3fb48d653cc"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6556e",
+   "no": 48,
+   "q": "An electromagnetic wave of frequency $v=3.0 \\mathrm{MHz}$ passes from vacuum into a dielectric medium with permittivity $\\varepsilon=4.0$ . Then",
+   "o": [
+    "wavelength is doubled and the frequency remains unchanged",
+    "wavelength is doubled and frequency becomes half",
+    "wavelength is halved and frequency remains unchanged",
+    "wavelength and frequency both remain unchanged."
+   ],
+   "a": 3,
+   "s": "Refractive index, $\\mu=\\sqrt{\\frac{\\varepsilon}{\\varepsilon_0}}=2$ Speed and wavelength of wave will becomes half, the frequency remaining unchanged (frequency of a wave depends on the source as due to refraction, it is assumed that the energy is conserved. hv remains the same)",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-of-frequency-passes-from-vacuum-648b5a61417cc3fb48d6556e"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6539c",
+   "no": 49,
+   "q": "Electromagnetic waves are transverse in nature is evident by",
+   "o": [
+    "polarization",
+    "interference",
+    "reflection",
+    "diffraction"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/electromagnetic-waves-are-transverse-in-nature-is-evident-648b5a61417cc3fb48d6539c"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65730",
+   "no": 50,
+   "q": "The rms value of the electric field of the light coming from the Sun is $720 \\mathrm{~N} / \\mathrm{C}$ . The average total energy density of the electromagnetic wave is",
+   "o": [
+    "$3.3 \\times 10^{-3} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$4.58 \\times 10^{-6} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$6.37 \\times 10^{-9} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$81.35 \\times 10^{-12} \\mathrm{~J} / \\mathrm{m}^3$"
+   ],
+   "a": 2,
+   "s": "$U_{a v}=\\varepsilon_0 E_{\\text {rs }}^2=4.58 \\times 10^{-6} \\mathrm{~J} / \\mathrm{m}^3$ $E_{\\text {rms }}=4.58 \\times 10^{-6} \\mathrm{~J} / \\mathrm{m}^3$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-rms-value-of-the-electric-field-of-648b5a62417cc3fb48d65730"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d658e8",
+   "no": 51,
+   "q": "If a source of power $4 \\mathrm{~kW}$ produces $10^{20}$ photons/second, the radiation belong to a part of the spectrum called",
+   "o": [
+    "X-rays",
+    "ultraviolet rays",
+    "microwaves",
+    "$\\gamma$ -rays"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} & 4 \\times 10^3=10^{20} \\mathrm{xhf} \\\\ & f=\\frac{4 \\times 10^3}{10^{20} \\times 6.023 \\times 10^{-34}} \\\\ & f=6.03 \\times 10^{16} \\mathrm{~Hz} \\end{aligned} $$ The obtained frequency lies in the band of X-rays.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/if-a-source-of-power-produces-photons-second-the-648b5a62417cc3fb48d658e8"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65af8",
+   "no": 52,
+   "q": "An electromagnetic wave in vacuum has the electric and magnetic fields $\\vec{E}$ and $\\vec{B}$ , which are always perpendicular to each other. The direction of polarization is given by $\\vec{X}$ and that of wave propagation by $\\overrightarrow{\\mathrm{k}}$ . Then :",
+   "o": [
+    "$\\vec{X} \\| \\vec{B}$ and $\\vec{k} \\| \\vec{B} \\times \\vec{E}$",
+    "$\\vec{X} \\| \\vec{E}$ and $\\vec{k} \\| \\vec{E} \\times \\vec{B}$",
+    "$\\vec{X} \\| \\vec{B}$ and $\\vec{k} \\| \\vec{E} \\times \\vec{B}$",
+    "$\\vec{X} \\| \\vec{E}$ and $\\vec{k} \\| \\vec{B} \\times \\vec{E}$"
+   ],
+   "a": 3,
+   "s": "Direction of polarization is parallel to magnetic field, $\\therefore \\quad \\overrightarrow{\\mathrm{X}} \\| \\overrightarrow{\\mathrm{B}}$ and direction of wave propagation is parallel to $\\overrightarrow{\\mathrm{E}} \\times \\overrightarrow{\\mathrm{B}}$ $\\therefore \\quad \\overrightarrow{\\mathrm{K}} \\| \\overrightarrow{\\mathrm{E}} \\times \\overrightarrow{\\mathrm{B}}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-in-vacuum-has-the-electric-648b5a63417cc3fb48d65af8"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a56",
+   "no": 53,
+   "q": "An electromagnetic wave with frequency $\\omega$ and wavelength $\\lambda$ travels in the $+y$ direction. Its magnetic field is along $+x$ -axis. The vector equation for the associated electric field (of amplitude $E_0$ ) is",
+   "o": [
+    "$\\vec{E}=-E_0 \\cos \\left(\\omega t+\\frac{2 \\pi}{\\lambda} y\\right) \\hat{x}$",
+    "$\\vec{E}=E_0 \\cos \\left(\\omega t-\\frac{2 \\pi}{\\lambda} y\\right) \\hat{x}$",
+    "$\\vec{E}=E_0 \\cos \\left(\\omega t-\\frac{2 \\pi}{\\lambda} y\\right) \\hat{z}$",
+    "$\\vec{E}=-E_0 \\cos \\left(\\omega t+\\frac{2 \\pi}{\\lambda} y\\right) \\hat{z}$"
+   ],
+   "a": 3,
+   "s": "In an electromagnetic wave electric field and magnetic field are perpendicular to the direction of propagation of wave. The vector equation for the electric field is $$ \\vec{E}=E_0 \\cos \\left(\\omega t-\\frac{2 \\pi}{\\lambda} y\\right) \\hat{z} $$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-with-frequency-and-wavelength-travels-648b5a63417cc3fb48d65a56"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65aa5",
+   "no": 54,
+   "q": "The frequency of $X$ -rays; $\\gamma$ -rays and ultraviolet rays are respectively $a, b$ and $c$ then",
+   "o": [
+    "$a < b ; b>c$",
+    "$a>b ; b>c$",
+    "$a < b < c$",
+    "$a=b=c$"
+   ],
+   "a": 1,
+   "s": "Frequency range of $\\gamma$ -ray, $b=10^{18}-10^{23} \\mathrm{~Hz}$ Frequency range of X-ray, $a=10^{16}-10^{20} \\mathrm{~Hz}$ Frequency range of ultraviolet ray, $c=10^{15}-10^{17} \\mathrm{~Hz}$ $\\therefore a < b ; b>c$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-frequency-of-rays-rays-and-ultraviolet-rays-648b5a63417cc3fb48d65aa5"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a9e",
+   "no": 55,
+   "q": "A radio transmitter transmits at $830 \\mathrm{kHz}$ . At a certain distance from the transmitter magnetic field has amplitude $4.82 \\times 10^{-11} \\mathrm{~T}$ . The electric field and the wavelength are respectively",
+   "o": [
+    "$0.014 \\mathrm{~N} / \\mathrm{C}, 36 \\mathrm{~m}$",
+    "$0.14 \\mathrm{~N} / \\mathrm{C}, 36 \\mathrm{~m}$",
+    "$0.14 \\mathrm{~N} / \\mathrm{C}, 360 \\mathrm{~m}$",
+    "$0.014 \\mathrm{~N} / \\mathrm{C}, 360 \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "Frequency of EM wave $v=830 \\mathrm{KHz}$ $=830 \\times 10^3 \\mathrm{~Hz}$ . Magnetic field, $B=4.82 \\times 10^{-11} \\mathrm{~T}$ As we know, frequency, $v=\\frac{c}{\\lambda}$ $$ \\begin{aligned} \\text { or } \\lambda & =\\frac{c}{v}=\\frac{3 \\times 10^8}{830 \\times 10^3} \\\\ \\lambda & \\simeq 360 \\mathrm{~m} \\\\ \\text { And, } E & =B C=4.82 \\times 10^{-11} \\times 3 \\times 10^8 \\\\ & =0.014 \\mathrm{~N} / \\mathrm{C} \\end{aligned} $$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-radio-transmitter-transmits-at-at-a-648b5a63417cc3fb48d65a9e"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bb1",
+   "no": 56,
+   "q": "Photons of an electromagnetic radiation has an energy $11 \\mathrm{keV}$ each. To which region of electromagnetic spectrum does it belong ?",
+   "o": [
+    "X-ray region",
+    "Ultra violet region",
+    "Infrared region",
+    "Visible region"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{E}=\\frac{\\mathrm{hc}}{\\lambda} \\Rightarrow \\lambda=\\frac{\\mathrm{hc}}{\\mathrm{E}}$ $\\Rightarrow \\lambda=\\frac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{11 \\times 1000 \\times 1.6 \\times 10^{-19}}$ $=12.4 Å$ wavelength range of visible region is $4000 Å$ to $7800 Å$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/photons-of-an-electromagnetic-radiation-has-an-energy-648b5a63417cc3fb48d65bb1"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b6b",
+   "no": 57,
+   "q": "The magnetic field in a travelling electromagnetic wave has a peak value of 20 &#160; nT . The peak value of electric field strength is :",
+   "o": [
+    "9 &#160; V &#160; m - 1",
+    "12 &#160; V &#160; m - 1",
+    "3 &#160; V &#160; m - 1",
+    "6 &#160; V &#160; m - 1"
+   ],
+   "a": 4,
+   "s": "&#160; E &#160; = &#160; B &#160; c = 20 &#215; 10 - 9 &#215; 3 &#215; 10 8 =&#160; 6 V/m",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-in-a-travelling-electromagnetic-wave-648b5a63417cc3fb48d65b6b"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c16",
+   "no": 58,
+   "q": "A plane electromagnetic wave in a non-magnetic dielectric medium is given by $\\vec{E}=\\vec{E}_0\\left(4 \\times 10^{-7} x-50 t\\right)$ with distance being in meter and time in seconds. The dielectric constant of the medium is :",
+   "o": [
+    "$2.4$",
+    "$5.8$",
+    "$8.2$",
+    "$4.8$"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-in-a-non-magnetic-dielectric-648b5a63417cc3fb48d65c16"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d26",
+   "no": 59,
+   "q": "During the propagation of electromagnetic wave in a particular medium :-",
+   "o": [
+    "Electric energy density is double of the magnetic energy density",
+    "Electric energy density is half of the magnetic energy density",
+    "Electric energy density is equal to the magnetic energy density",
+    "Both electric and magnetic energy densities are zero"
+   ],
+   "a": 3,
+   "s": "U V elec = 1 2 &#8712; 0 E 2 ....(i) U V mag = 1 2 B 2 / &#956; 0 ....(ii) B = E C (for EMW) ....(iii) and C = 1 &#956; 0 &#949; 0 .....(iv) &there4; devide eq n (i) by (ii) ( U / V ) e l e c ( U / V ) m a g = 1 2 &#949; 0 E 2 1 2 B 2 / &#956; 0 = ( E B ) 2 &#956; 0 &#949; 0 by using eq (iii) & (iv) = C 2 C 2 = 1 &#8658; ( U / V ) e l e c . = ( U V ) m a g",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/during-the-propagation-of-electromagnetic-wave-in-a-648b5a64417cc3fb48d65d26"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c79",
+   "no": 60,
+   "q": "Select the correct statement from the following :",
+   "o": [
+    "Electromagnetic waves cannot travel in vacuum.",
+    "Electromagnetic waves are longitudinal waves.",
+    "Electromagnetic waves are produced by charges moving with uniform velocity.",
+    "Electromagnetic waves carry both energy and momentum as they propagate through space."
+   ],
+   "a": 4,
+   "s": "Electromagnetic waves do not required any medium to propagate. They can travel in vacuum. They are transverse in nature like light. They carry both energy and momentum. A changing electric field produces a changing magnetic field and vice-versa. Which gives rise to a transverse wave known as electromagnetic wave.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/select-the-correct-statement-from-the-following-648b5a63417cc3fb48d65c79"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d2d",
+   "no": 61,
+   "q": "Match List - I (Electromagnetic wave type) with List - II (Its association/application) and select the correct option from the choices given below the lists : List - I List - II (a) Infrared waves (i) To treat muscular strain (b) Radio waves (ii) For broadcasting (c) X - rays (iii) To detect fracture of bones (d) Ultraviolet rays (iv) Absorbed by the ozone layer of the atmosphere",
+   "o": [
+    "a b c d iv iii ii i",
+    "a b c d i ii iv iii",
+    "a b c d iii ii i iv",
+    "a b c d i ii iii iv"
+   ],
+   "a": 4,
+   "s": "Infrared &#8594; Muscular treatment Radio wave &#8594; Broadcasting X-Rays &#8594; To detect fracture of bones UV Rays &#8594; Absorbed by the ozone layer of the atmosphere",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-electromagnetic-wave-type-with-648b5a64417cc3fb48d65d2d"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d6d",
+   "no": 62,
+   "q": "Match List I (Wavelength range of electromagnetic spectrum) with List II (Method of production of these waves) and select the correct option from the options given below the lists. List I List II (a) 700 &#160; nm to 1 &#160; mm (i) Vibration of atoms and molecules. (b) 1 &#160; nm to 400 &#160; nm (ii) Inner shell electrons in atoms moving from one energy level to a lower level. (c) &#60; &#160; 10 - 3 &#160; nm (iii) Radioactive decay of the nucleus. (d) 1 &#160; mm to 0 . 1 &#160; m (iv) Magnetron valve.",
+   "o": [
+    "(a) - (iii), (b) - (iv), (c) - (i), (d) - (ii)",
+    "(a) - (i), (b) - (ii), (c) - (iii), (d) - (iv)",
+    "(a) - (iv), (b) - (iii), (c) - (ii), (d) - (i)",
+    "(a) - (ii), (b) - (iii), (c) - (iv), (d) - (i)"
+   ],
+   "a": 2,
+   "s": "We know, the range of wavelengths between 700 &#160; nm &#160;to &#160; 1 &#160; mm , is referred as Infrared rays. These are produced by heating an object to such an extent that the molecules start vibrating and it radiates infrared waves. When the object is not hot enough such that it can emit visible light, therefore, it radiates Infrared waves. Thus, option (a) in list I matches with Option (i) in list II. The range of wavelengths between 1 &#160; nm &#160;to &#160; 400 &#160; nm , is referred to as ultraviolet rays. Ultraviolet rays are produced due to atomic excitation in a gaseous discharge tube. This atomic excitation occurs when an atom from one energy level jumps to a lower energy level. Thus, option (b) in list I matches with Option (ii) in list II. The range of wavelengths &#60; 10 - 3 &#160; nm are known as the Gamma rays. Some of the radioactive substances, when decay releases a spectrum, which falls in the range of &#60; 10 - 3 &#160; nm , they emit electromagnetic waves called the gamma rays. Thus, we can say, Thus, option (c) in list I matches with Option (iii) in list II. We know again, the range of wavelength 1 &#160; mm &#160;to &#160; 0 . 1 &#160; m , is referred to as microwaves, and they are produced inside an oven in a tube like structure, called the magnetron. Thus, we can say, option (d) in list I matches with Option (iv) in list II.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-wavelength-range-of-electromagnetic-spectrum-648b5a64417cc3fb48d65d6d"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dda",
+   "no": 63,
+   "q": "An electromagnetic wave of frequency $1 \\times 10^{14}$ hertz is propagating along $\\mathrm{z}$ -axis. The amplitude of electric field is $4 \\mathrm{~V} / \\mathrm{m}$ . If $\\varepsilon_0=8.8 \\times 10^{-12} \\mathrm{C}^2 / \\mathrm{N}-$ $\\mathrm{m}^2$ , then average energy density of electric field will be:",
+   "o": [
+    "$35.2 \\times 10^{-10} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$35.2 \\times 10^{-11} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$35.2 \\times 10^{-12} \\mathrm{~J} / \\mathrm{m}^3$",
+    "$35.2 \\times 10^{-13} \\mathrm{~J} / \\mathrm{m}^3$"
+   ],
+   "a": 3,
+   "s": "Given: Amplitude of electric field, $$ E_0=4 \\mathrm{v} / \\mathrm{m} $$ Absolute permitivity, $$ \\varepsilon_0=8.8 \\times 10^{-12} \\mathrm{c}^2 / \\mathrm{N}-\\mathrm{m}^2 $$ Average energy density $u_E=$ ? Applying formula, Average energy density $u_E=\\frac{1}{4} \\varepsilon_0 E^2$ $$ \\begin{aligned} &\\Rightarrow \\quad u_E=\\frac{1}{4} \\times 8.8 \\times 10^{-12} \\times(4)^2 \\\\ &=35.2 \\times 10^{-12} \\mathrm{~J} / \\mathrm{m}^3 \\end{aligned} $$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-of-frequency-hertz-is-propagating-648b5a64417cc3fb48d65dda"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e34",
+   "no": 64,
+   "q": "A lamp emits monochromatic green light uniformly in all directions. The lamp is $3 \\%$ efficient in converting electrical power to electromagnetic waves and consumes $100 \\mathrm{~W}$ of power. The amplitude of the electric field associated with the electromagnetic radiation at a distance of $5 \\mathrm{~m}$ from the lamp will be nearly:",
+   "o": [
+    "$1.34 \\mathrm{~V} / \\mathrm{m}$",
+    "$2.68 \\mathrm{~V} / \\mathrm{m}$",
+    "$4.02 \\mathrm{~V} / \\mathrm{m}$",
+    "$5.36 \\mathrm{~V} / \\mathrm{m}$"
+   ],
+   "a": 2,
+   "s": "Wavelength of monochromatic green light $$ \\begin{aligned} &=5.5 \\times 10^{-5} \\mathrm{~cm} \\\\ &\\text { Intensity I }=\\frac{\\text { Power }}{\\text { Area }} \\\\ &=\\frac{100 \\times(3 / 100)}{4 \\pi(5)^2} \\\\ &=\\frac{3}{100 \\pi} \\mathrm{Wm}^{-2} \\end{aligned} $$ Now, half of this intensity (I) belongs to electric field and half of that to magnetic field, therefore, $$ \\begin{aligned} &\\frac{\\mathrm{I}}{2}=\\frac{1}{4} \\varepsilon_0 \\mathrm{E}_0^2 \\mathrm{C} \\\\ &\\text { or } \\mathrm{E}_0=\\sqrt{\\frac{2 \\mathrm{I}}{\\varepsilon_0 \\mathrm{C}}} \\end{aligned} $$ $$ \\begin{aligned} &=\\sqrt{\\frac{2 \\times\\left(\\frac{3}{100} \\pi\\right)}{\\left(\\frac{1}{4 \\pi \\times 9 \\times 10^9}\\right) \\times\\left(3 \\times 10^8\\right.}} \\\\ &=\\sqrt{\\frac{6}{25} \\times 30}=\\sqrt{7.2} \\\\ &\\therefore \\mathrm{E}_0=2.68 \\mathrm{~V} / \\mathrm{m} \\end{aligned} $$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-lamp-emits-monochromatic-green-light-uniformly-in-648b5a64417cc3fb48d65e34"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e7e",
+   "no": 65,
+   "q": "If microwaves, X &#8208; rays, infrared, gamma rays, ultraviolet, radio waves and visible parts of the electromagnetic spectrum are denoted respectively by M , X , I , G , U , R and V the following is the arrangement in ascending order of the wavelength",
+   "o": [
+    "I , M , R , U , V , X and G",
+    "R , M , I , V , U , X and G",
+    "M , R , V , X , U , G and I",
+    "G , X , U , V , I , M and R"
+   ],
+   "a": 4,
+   "s": "The electromagnetic (EM) spectrum is the range of all types of EM radiation. The &#947; &#8208; ray has a maximum frequency or minimum wavelength; since the wavelength is inversely proportional to frequency, while radio wave has a minimum frequency and maximum wavelength. The order of wavelength will be; Gamma rays G < X-rays X < Ultra violet U < Visible rays V < Infrared rays I < Microwaves M < Radio waves R .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/if-microwaves-x-rays-infrared-gamma-rays-ultraviolet-648b5a64417cc3fb48d65e7e"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f3a",
+   "no": 66,
+   "q": "An electromagnetic wave travelling in the x - direction has frequency of 2 &#215; 10 14 &#160; H &#160; z and electric field amplitude of 27 &#160; V &#160; m &#8211; 1 oscillates in Y - direction. From the options given below, which one describes the magnetic field for this wave?",
+   "o": [
+    "B &#8594; x , &#160; t = ( 9 &#215; 10 - 8 &#160; T ) j ^ sin 1.5 &#215; 10 - 6 &#160; x - 2 &#215; 10 14 t &#160;",
+    "B &#8594; x , &#160; t = ( 9 &#215; 10 - 8 T ) i ^ sin 2 &#960; 1.5 &#215; 10 - 8 &#160; x - 2 &#215; 10 14 t &#160;",
+    "B &#8594; x , t = 3 &#215; 10 - 8 T j ^ sin 2&#960; x 1.5 &#215; 10 - 8 - 2 &#215; 10 14 t",
+    "B &#8594; x , t = 9 &#215; 10 - 8 T k ^ sin2&#960; x 1.5 &#215; 10 - 6 - 2 &#215; 10 14 t"
+   ],
+   "a": 4,
+   "s": "When undefined Then &#160; B &#160; = &#160; B 0 sin &#8289; &#160; ( k x &#8722; &#969; t ) Of light in travelling along i ^ then B &#8594; in either along j ^ or k ^ . &#8756; speed of light &#160; C = &#160; E 0 B 0 &#160; &#8658; B 0 = &#160; E 0 C &#8658; &#160; &#160; &#160; &#160; &#160; B 0 = &#160; 27 3 &#215; 10 8 = 9 &#160; &#215; 10 - 8 &#160; T also, &#969; = 2 &#960; &#160; f = 2 &#960; &#160; &#215; 2 &#160; &#215; 10 14 = 4 &#160; &#960; &#160; &#215; 10 14 k = &#969; c = 4 &#960; &#215; 10 14 3 &#215; 10 8 = ( 2 &#960; 1.5 &#215; 10 &#8722; 6 ) Looking into the option the correct Answer is B &#8594; = 9 &#215; 10 - 8 sin &#8289; 2 &#960; x 1.5 &#215; 10 - 6 - 2 &#215; 10 14 t k ^",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-travelling-in-the-x-648b5a64417cc3fb48d65f3a"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ed7",
+   "no": 67,
+   "q": "A red L E D emits light at 0 . 1 &#160; watt uniformly around it. The amplitude of the electric field of the light at a distance of 1 &#160; m from the diode is:",
+   "o": [
+    "7 . 75 &#160; V &#160; m - 1",
+    "1 . 73 &#160; V &#160; m - 1",
+    "2 . 45 &#160; V &#160; m - 1",
+    "5 . 48 &#160; V &#160; m - 1"
+   ],
+   "a": 3,
+   "s": "For a point source of power = P, then intensity at a point at a separation x from the source is, I = P o w e r A r e a = P 4 &#960; x 2 &#8757; The average intensity of E.M. wave is given by, I = 1 2 c &#949; 0 E o 2 &#8658; E 0 = 2 P 4 &#960; &#949; 0 c &#160; x 2 &#8757; 1 4 &#960; &#949; 0 = 9 &#215; 10 9 , &#160; P = 0.1 &#160; W , &#160; x = 1 &#160; m , c = 3 &#215; 10 8 &#160; m &#160; s - 1 &#8658; E 0 = 2 &#215; 0.1 &#215; 9 &#215; 10 9 3 &#215; 10 8 &#215; 1 2 = 6 = 2.45 &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-red-l-e-d-emits-light-at-648b5a64417cc3fb48d65ed7"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f9a",
+   "no": 68,
+   "q": "For plane electromagnetic waves propagating in the + z -direction, which one of the following combinations gives the correct possible direction for E &#8594; and B &#8594; field respectively?",
+   "o": [
+    "i ^ + 2 j ^ and 2 i ^ - j",
+    "- 2 i ^ - 3 j ^ and 3 i ^ - 2 j ^",
+    "2 i ^ + 3 j ^ and i ^ + 2 j ^",
+    "3 i ^ + 4 j ^ and 4 i ^ - 3 j ^"
+   ],
+   "a": 2,
+   "s": "The direction of propagation of the electromagnetic waves is along E &#8594; &#215; B &#8594; . Also E &#8594; &#183; B &#8594; = 0 When E &#8594; is along - 2 &#160; i ^ - 3 &#160; j ^ And B &#8594; is along 3 &#160; i ^ - 2 &#160; j ^ Then E &#8594; &#215; B &#8594; = - 2 i ^ - 3 j ^ &#215; 3 i ^ - 2 j ^ = 4 &#160; k ^ + 9 &#160; k ^ = 13 &#160; k ^ is along +ve direction also E &#8594; &#183; B &#8594; = 0",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/for-plane-electromagnetic-waves-propagating-in-the-648b5a64417cc3fb48d65f9a"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65ff0",
+   "no": 69,
+   "q": "Arrange the following electromagnetic radiations per quantum in the order of increasing energy: A : &#160; Blue light B : &#160; Yellow light C : &#160; X-ray D : &#160; Radiowave",
+   "o": [
+    "C, A, B, D",
+    "B, A, D, C",
+    "D, B, A, C",
+    "A, B, D, C"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/arrange-the-following-electromagnetic-radiations-per-quantum-in-648b5a64417cc3fb48d65ff0"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66052",
+   "no": 70,
+   "q": "Microwave oven acts on the principle of:",
+   "o": [
+    "giving rotational energy to water molecules",
+    "giving translational energy to water molecules",
+    "giving vibrational energy to water molecules",
+    "transferring electrons from lower to higher energy levels in water molecule"
+   ],
+   "a": 3,
+   "s": "The food having more content of water cooks faster in the microwave oven. Energy of microwaves lie in the range of vibration energy of water molecules.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/microwave-oven-acts-on-the-principle-of-648b5a65417cc3fb48d66052"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6609a",
+   "no": 71,
+   "q": "Consider an electromagnetic wave propagating in vacuum. Choose the correct statement:",
+   "o": [
+    "For an electromagnetic wave propagating in + y direction the electric field is E &#8594; = 1 2 E y z x , t z ^ and the magnetic field is B &#8594; = 1 2 B z x , t y ^",
+    "For an electromagnetic wave propagating in + y direction the electric field is E → = 1 2 E y z x , t y ^ and the magnetic field is B → = 1 2 B yz x , t z ^",
+    "For an electromagnetic wave propagating in + x direction the electric field is E &#8594; = 1 2 E y z y , &#160; z , &#160; t &#160; y ^ + z ^ and the magnetic field is B &#8594; = 1 2 E y z y , &#160; z , &#160; t &#160; y ^ + z ^",
+    "For an electromagnetic wave propagating in + x direction the electric field is E &#8594; = 1 2 E y z x , t &#160; y ^ - z ^ and the magnetic field is B &#8594; = 1 2 &#160; B y z x , &#160; t y ^ + z ^"
+   ],
+   "a": 4,
+   "s": "Wave in x - direction means E &#8594; and B &#8594; should be function of x and t y ^ - z ^ &#8869; y ^ + z ^ E &#8594; &#160; &#215; B &#8594; | | &#160; x ^ &#160;",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/consider-an-electromagnetic-wave-propagating-in-vacuum-choose-648b5a65417cc3fb48d6609a"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66208",
+   "no": 72,
+   "q": "An EM wave from air enters a medium. The electric fields are E &#8594; 1 = E 01 x ^ cos &#8289; 2 &#960; v z c - t &#160; in air and E &#8594; 2 = E 02 x ^ cos &#8289; k 2 z - c t in medium, where the wave number k and frequency v refer to their values in the air. The medium is non-magnetic. If &#1013; r 1 and &#1013; r 2 refer to relative permittivities of air and medium respectively, which of the following options, is correct?",
+   "o": [
+    "ϵ r 1 ϵ r 2 = 1 2",
+    "ϵ r 1 ϵ r 2 = 4",
+    "ϵ r 1 ϵ r 2 = 2",
+    "ϵ r 1 ϵ r 2 = 1 4"
+   ],
+   "a": 4,
+   "s": "∨ a i r ∨ m e d = c c / 2 = 2 = μ 0 ϵ 0 μ r 2 ϵ r 2 μ 0 ϵ 0 μ r 1 ϵ r 1 ϵ r 1 ϵ r 2 = 1 4",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-em-wave-from-air-enters-a-medium-648b5a65417cc3fb48d66208"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66164",
+   "no": 73,
+   "q": "Magnetic field in a plane electromagnetic wave is given by, B &#8594; = B 0 sin k x + &#969; t j ^ &#160; T . Expression for corresponding electric field will be: (Where c is speed of light)",
+   "o": [
+    "E &#8594; = - B 0 c sin k x + &#969; t k ^ &#160; V &#160; m - 1",
+    "E &#8594; = B 0 c sin k x - &#969; t k ^ &#160; V &#160; m - 1",
+    "E &#8594; = B 0 c sin k x + &#969; t k ^ &#160; V &#160; m - 1",
+    "E &#8594; = B 0 c sin k x + &#969; t k ^ &#160; V &#160; m - 1"
+   ],
+   "a": 3,
+   "s": "For electromagnetic wave speed of light is given by c = E 0 B 0 Electric field is expressed as E 0 = c B 0 &#160; , &#160; E &#8594; &#160; i s &#160; &#8869; &#160; to&#160;direction &#160; x &#160; and&#160;direction &#160; o f &#160; B &#8594; The expression of electric field is E &#8594; = c B 0 &#160; s i n &#8289; ( k x + w t ) k ^ &#160; &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/magnetic-field-in-a-plane-electromagnetic-wave-is-648b5a65417cc3fb48d66164"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661a3",
+   "no": 74,
+   "q": "The electric field component of a monochromatic radiation is given by E &#8594; = 2 E 0 cos k z cos &#969; t &#160; i ^ , Its magnetic field B &#8594; is then given by:",
+   "o": [
+    "2 E 0 c sin k z sin &#969; t &#160; j ^",
+    "2 E 0 c cos k z cos &#969; t &#160; j ^",
+    "2 E 0 c sin k z cos &#969; t &#160; j ^",
+    "-2 E 0 c sin k z sin &#969; t &#160; j ^"
+   ],
+   "a": 1,
+   "s": "d E d z = - d B d t d E d z = - 2 E 0 K sin &#8289; k z cos &#8289; &#969; t = - d B d t d B = + 2 E 0 K sin &#8289; k z cos &#8289; &#969; t &#160; d t B = &#160; + 2 E 0 K sin &#8289; k z &#8747; cos &#8289; &#969; t &#160; d t = + 2 E 0 k &#969; sin &#8289; k z sin &#8289; &#969; t E 0 B 0 = &#969; k = C B = 2 E 0 C sin &#8289; k z sin &#8289; &#969; t Propagation of EM radiation, Electric field oscillation and Magnetic field oscillation are perpendicular to each other. Since propagation of EM radiation is x - axis and electric field oscillation is along z - axis, the Magnetic field oscillation is along y - axis.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-component-of-a-monochromatic-radiation-648b5a65417cc3fb48d661a3"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66315",
+   "no": 75,
+   "q": "A monochromatic beam of light has a frequency v = 3 2 &#960; &#215; 10 12 Hz and is propagating along the direction i ^ + j ^ &#160; 2 . It is polarized along the k ^ direction. The acceptance form the magnetic field is:",
+   "o": [
+    "E 0 C i ^ + j ^ 2 Cos ⁡ 10 4 i ^ + j ^ 2 . r → - 3 × 10 12 t",
+    "E 0 C k ^ Cos ⁡ 10 4 i ^ + j ^ 2 . r → + 3 × 10 12 t",
+    "E 0 C i ^ - j ^ 2 Cos ⁡ 10 4 i ^ + j ^ 2 . r → + 3 × 10 12 t",
+    "E 0 C i ^ + j ^ + k ^ 3 Cos ⁡ 10 4 i ^ + j ^ 2 . r → + 3 × 10 12 t"
+   ],
+   "a": 3,
+   "s": "E ^ &#215; B ^ should have given direction of wave propagation, &#8658; &#160; &#160; K ^ &#215; B ^ &#8741; &#160; i ^ + j ^ &#160; 2 &#160; &#160; K ^ &#215; i ^ + j ^ &#160; 2 = j ^ - - i ^ 2 = i ^ + j ^ &#160; 2 &#160; &#8741; i ^ + j ^ &#160; 2 &#160; &#160; . Wave propagation vector K ^ should be along i ^ + j ^ &#160; 2 .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-monochromatic-beam-of-light-has-a-frequency-648b5a65417cc3fb48d66315"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662b2",
+   "no": 76,
+   "q": "A plane polarized monochromatic EM wave is travelling a vacuum along $z$ direction such that at $\\mathrm{t}=\\mathrm{t}_1$ it is found that the electric field is zero at a spatial point $z_1$ . The next zero that occurs in its neighbourhood is at $z_2$ . The frequency of the electromagnetic wave is:",
+   "o": [
+    "$\\frac{3 \\times 10^8}{\\left|z_2-z_1\\right|}$",
+    "$\\frac{6 \\times 10^8}{\\left|\\mathrm{z}_2-\\mathrm{z}_1\\right|}$",
+    "$\\frac{1.5 \\times 10^8}{\\left|\\mathrm{z}_2-\\mathrm{z}_1\\right|}$",
+    "$\\frac{1}{t_1+\\frac{\\left|z_2-z_1\\right|}{3 \\times 10_8}}$"
+   ],
+   "a": 1,
+   "s": "Using $E=E_0-e^i(k z-\\omega t)$ Given, at $t=t_1, z=z_1, E=0$ the next zero that occurs in it's neighborhood is at $z_2$ , the frequency of the electromagnetic wave at $t_2$ $$ \\begin{aligned} &e^{i\\left(k z_1-\\omega t_1\\right)}=e^{i\\left(k z_2-\\omega t_2\\right)} \\\\ &k z_1-\\omega t_1=k z_2-\\omega t_2 \\\\ &\\left(t_2-t_1\\right) \\omega=k\\left(z-z_1\\right) \\\\ &\\text { where } k=\\frac{2 \\pi}{\\lambda}=2 \\pi v \\\\ &\\left(t_2-t_1\\right)=\\frac{2 \\pi}{\\lambda \\times 2 \\pi v}\\left(z_2-z_1\\right) \\end{aligned} $$ $$ \\begin{aligned} &\\quad=\\frac{1}{x \\times v}\\left(z_2-z_1\\right) \\\\ &\\Rightarrow \\lambda \\times v=\\frac{\\left(z_2-z_1\\right)}{\\left(t_2-t_1\\right)}=C \\\\ &\\quad\\left(t_2-t_1\\right)=\\frac{\\left(z_2-z_1\\right)}{C} \\\\ &\\text { Frequency is } f \\propto \\frac{1}{t} \\text { then } \\frac{1}{\\left(t_2-t_1\\right)}=\\frac{C}{\\left(z_2-z_1\\right)} \\\\ &\\therefore \\text { Frequency, } f=\\frac{3 \\times 10^8}{\\left(z_2-z_1\\right)} \\end{aligned} $$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-polarized-monochromatic-em-wave-is-travelling-648b5a65417cc3fb48d662b2"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66371",
+   "no": 77,
+   "q": "A plane electromagnetic wave of wavelength &#955; has an intensity I . It is propagating along the positive Y - direction. The allowed expressions for the electric and magnetic fields are given by:",
+   "o": [
+    "E &#8594; = &#160; 2 &#160; I &#949; 0 c &#160; cos 2 &#960; &#955; y - c t k ^ , B &#8594; = + 1 c E i ^",
+    "E &#8594; = &#160; &#160; I &#949; 0 c &#160; cos &#8289; 2 &#960; &#955; y - c t k ^ , B &#8594; = + 1 c E i ^",
+    "E &#8594; = &#160; 2 &#160; I &#949; 0 c &#160; cos 2 &#960; &#955; y + c t k ^ , B &#8594; = + 1 c E i ^",
+    "E &#8594; = &#160; I &#949; 0 c &#160; cos 2 &#960; &#955; y - c t i ^ , B &#8594; = + 1 c E k ^"
+   ],
+   "a": 1,
+   "s": "If E 0 is the amplitude of the electric field then the intensity of the electromagnetic wave is given as I = 1 2 &#949; 0 E 0 2 &#215; c . From the above relation, we get E 0 = &#160; 2 &#160; I c &#160; &#949; 0 . The relation between electric and magnetic fields is B 0 = &#160; E 0 c . The direction of E &#8594; &#215; B &#8594; will be along + j ^ .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-wavelength-has-an-648b5a65417cc3fb48d66371"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66539",
+   "no": 78,
+   "q": "A plane electromagnetic wave of frequency 50&#160; M H z travels in free space along the positive x - direction. At a particular point in space and time, E &#8594; = 6.3 &#160; j ^ &#160; V / m , The corresponding magnetic field B , &#8594; at that point will be:",
+   "o": [
+    "2.1 × 10 - 8 k ^ T",
+    "18.9 × 10 8 k ^ T",
+    "18.9 × 10 - 8 k ^ T",
+    "6.3 × 10 - 8 k ^ T"
+   ],
+   "a": 1,
+   "s": "As we know E B = C E = 6.3 V / m B = E C = 6.3 3 &#215; 10 8 T = 2.1 &#215; 10 - 8 T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-50-m-648b5a66417cc3fb48d66539"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66586",
+   "no": 79,
+   "q": "The energy associated with electric field is U E and with magnetic field is U B for an electromagnetic wave in free space. Then:",
+   "o": [
+    "U E > U B",
+    "U E = U B",
+    "U E = U B 2",
+    "U E < U B"
+   ],
+   "a": 2,
+   "s": "The average energy density of electric field is given by u E = 1 2 &#949; E 0 2 Here, E 0 is the maximum value of electric field. The average energy density of magnetic field is given by u B = B 0 2 2 &#956; Here, B 0 is the maximum value of magnetic field. The speed of light is given by c 2 = 1 &#956; &#949; Also, E 0 = c B 0 So, u E = 1 2 c 2 &#956; c B 0 2 = B 0 2 2 &#956; = u B As the energy density of electric field and magnetic field are equal, the energy associated for equal volume will also be equal.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-associated-with-electric-field-is-u-648b5a66417cc3fb48d66586"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66271",
+   "no": 80,
+   "q": "A monochromatic beam of light has a frequency $v=\\frac{3}{2 \\pi} \\times 10^{12} \\mathrm{~Hz}$ and is propagating along the direction $\\frac{\\hat{i}+\\hat{j}}{\\sqrt{2}}$ . It is polarized along the $\\hat{k}$ direction. The acceptable form for the magnetic field is:",
+   "o": [
+    "$\\frac{E_0}{C}\\left(\\frac{\\hat{i}-\\hat{j}}{\\sqrt{2}}\\right) \\cos \\left[10^4\\left(\\frac{\\hat{i}-\\hat{j}}{\\sqrt{2}}\\right) \\cdot \\vec{r}-\\left(3 \\times 10^{12}\\right) t\\right]$",
+    "$\\frac{E_0}{C}\\left(\\frac{\\hat{i}-\\hat{j}}{\\sqrt{2}}\\right) \\cos \\left[10^4\\left(\\frac{\\hat{i}+\\hat{j}}{\\sqrt{2}}\\right) \\cdot \\vec{r}-\\left(3 \\times 10^{12}\\right) t\\right]$",
+    "$\\frac{E_0}{C} \\hat{k} \\cos \\left[10^4\\left(\\frac{\\hat{i}+\\hat{j}}{\\sqrt{2}}\\right) \\vec{r}+\\left(3 \\times 10^{12}\\right) t\\right]$",
+    "$\\frac{E_0}{C} \\frac{(\\hat{i}+\\hat{j}+\\hat{k})}{\\sqrt{3}} \\cos \\left[10^4\\left(\\frac{\\hat{i}+\\hat{j}}{\\sqrt{2}}\\right) \\vec{r}+\\left(3 \\times 10^{12}\\right) t\\right]$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-monochromatic-beam-of-light-has-a-frequency-648b5a65417cc3fb48d66271"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666fd",
+   "no": 81,
+   "q": "The electric field of a plane polarized electromagnetic wave in free space at time t = 0 is given by the expression E &#8594; x , &#8201; y = 10 j ^ c o s 6 x + 8 z . The magnetic field B &#8594; x , &#8201; z , &#8201; t is given by ( c is the velocity of light.)",
+   "o": [
+    "1 c 6 k ^ - 8 i ^ cos 6 x + 8 z + 10 &#8201; c t",
+    "1 c 6 k ^ + 8 i ^ cos 6 x + 8 z - 10 &#8201; c t",
+    "1 c 6 k ^ + 8 i ^ cos 6 x - 8 z + 10 &#8201; c t",
+    "1 c 6 k ^ - 8 i ^ c o s 6 x + 8 z - 10 &#8201; c t"
+   ],
+   "a": 4,
+   "s": "E = E 0 cos &#969; t - K &#160; &#160; &#8594; &#183; &#160; r &#160; &#8594; &#8756; At any time t , K &#8594; = 6 i ^ + 8 k ^ B 0 = E 0 c = 10 c &#955; = 2 &#960; k = 2 &#960; 10 = &#960; 5 Also, E &#8594; &#215; B &#8594; = c &#8594; &#8756; &#969; = 2 &#960; f = 2 &#960; c &#955; i ^ j ^ k ^ 0 1 0 B x B y B z = 6 i ^ + 8 k ^ 10 &#969; = 2 &#960; &#215; c &#960; 5 = 10 c &#8756; i ^ B z - 0 + j ^ 0 + k ^ - B x = 0.6 i ^ - 0.8 k ^ Comparing the coefficients on both sides, &#8756; B z = 0.6 ; &#160; B x = - 0.8 B 0 &#8594; = 10 c - 0.8 i ^ + 0.6 k ^ = - 8 i ^ + 6 k ^ c So the magnetic field, B &#8594; = 1 c - 8 i ^ + 6 k ^ cos &#8289; 6 x + 8 z - 10 c t &#160; tesla",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-a-plane-polarized-electromagnetic-648b5a67417cc3fb48d666fd"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d666a4",
+   "no": 82,
+   "q": "If the magnetic field of a plane electromagnetic wave is given by (The speed of light = 3 &#215; 10 8 &#160; m / s ) B = 100 &#215; 10 - 6 sin &#8289; 2 &#960; &#215; 2 &#215; 10 15 t - x c then the maximum electric field associated with it is:",
+   "o": [
+    "3 &#215; 10 4 &#160; N &#160; C - 1",
+    "4 &#215; 10 4 &#160; N &#160; C - 1",
+    "4.5 &#215; 10 4 &#160; N &#160; C - 1",
+    "6 &#215; 10 4 &#160; N &#160; C - 1"
+   ],
+   "a": 1,
+   "s": "We know that relation between electric field E and magnetic field B is given by: E B = c &#8658; E = B c = 100 &#215; 10 - 6 &#215; 3 &#215; 10 8 &#160; V &#160; m - 1 = 3 &#215; 10 4 &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/if-the-magnetic-field-of-a-plane-electromagnetic-648b5a66417cc3fb48d666a4"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66917",
+   "no": 83,
+   "q": "The mean intensity of radiation on the surface of the Sun is about 10 8 W / m 2 . The rms value of the corresponding magnetic field is closest to:",
+   "o": [
+    "1 T",
+    "10 - 2 T",
+    "10 2 T",
+    "10 - 4 T"
+   ],
+   "a": 4,
+   "s": "I = B 0 &#160; 2 2 &#956; 0 &#215; C B 0 = 2 &#956; 0 I C B r m s = &#956; 0 I C = 4 &#960; &#215; 10 - 7 &#215; 10 8 3 &#215; 10 8 &#8776; 10 - 4 &#160; T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-mean-intensity-of-radiation-on-the-surface-648b5a67417cc3fb48d66917"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667af",
+   "no": 84,
+   "q": "A $27 \\mathrm{~mW}$ laser beam has a cross-sectional area of $10 \\mathrm{~mm}^{2}$ . The magnitude of the maximum electric field in this electromagnetic wave is given by: [Given permittivity of space $\\epsilon_{0}=9 \\times 10^{-12} \\mathrm{SI}$ units, Speed of light $\\left.\\mathrm{c}=3 \\times 10^{8} \\mathrm{~m} / \\mathrm{s}\\right]$",
+   "o": [
+    "$2 \\mathrm{kV} / \\mathrm{m}$",
+    "$0.7 \\mathrm{kV} / \\mathrm{m}$",
+    "$1 \\mathrm{kV} / \\mathrm{m}$",
+    "$1.4 \\mathrm{kV} / \\mathrm{m}$"
+   ],
+   "a": 4,
+   "s": "EM wave intensity $\\Rightarrow \\mathrm{I}=\\frac{\\text { Power }}{\\text { Area }}=\\frac{1}{2} \\varepsilon_{0} \\mathrm{E}_{0}^{2} \\mathrm{c}$ [where $\\mathrm{E}_{0}=$ maximum electric field] $]$ $\\Rightarrow \\frac{27 \\times 10^{-3}}{10 \\times 10^{-6}}=\\frac{1}{2} \\times 9 \\times 10^{-12} \\times \\mathrm{E}_{0}^{2} \\times 3 \\times 10^{8}$ $\\Rightarrow \\mathrm{E}_{0}=\\sqrt{2} \\times 10^{3} \\mathrm{kV} / \\mathrm{m}=1.4 \\mathrm{kV} / \\mathrm{m}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-laser-beam-has-a-cross-sectional-area-of-648b5a67417cc3fb48d667af"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66421",
+   "no": 85,
+   "q": "The magnetic field of an electromagnetic wave is given by: B &#8594; = 1.6 &#215; 10 - 6 cos &#8289; &#160; 2 &#215; 10 7 z + 6 &#215; 10 15 t &#160; 2 i ^ + j ^ W b m 2 &#160; The associated electric field will be:",
+   "o": [
+    "E → = 4.8 × 10 2 c o s 2 × 10 7 z - 6 × 10 15 t - 2 j ^ + i ^ V m",
+    "E → = 4.8 × 10 2 c o s 2 × 10 7 z + 6 × 10 15 t i ^ - 2 j ^ V m",
+    "E → = 4.8 × 10 2 c o s 2 × 10 7 z + 6 × 10 15 t - i ^ + 2 j ^ V m",
+    "E → = 4.8 × 10 2 c o s 2 × 10 7 z - 6 × 10 15 t 2 i ^ + j ^ V m"
+   ],
+   "a": 3,
+   "s": "Given magnetic field, B &#8594; = 1.6 &#215; 10 - 6 c o s 2 &#215; 10 7 z + 6 &#215; 10 15 t 2 i ^ + j ^ W b m 2 The relation between magnetic field and electric field is E = c B = ( 3 &#215; 10 8 ) &#215; ( 1.6 &#215; 10 - 6 &#215; 5 ) = 4.8 &#215; 10 2 &#215; 5 The direction of light propagation will be along E &#8594; &#215; B &#8594; . E &#8594; = 4.8 &#215; 10 2 c o s 2 &#215; 10 7 z + 6 &#215; 10 15 t - i ^ + 2 j ^ V m",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-of-an-electromagnetic-wave-is-648b5a66417cc3fb48d66421"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66751",
+   "no": 86,
+   "q": "An electromagnetic wave of intensity $50 \\mathrm{Wm}^{-2}$ enters in a medium of refractive index 'n' without any loss. The ratio of the magnitudes of electric fields, and the ratio of the magnitudes of magnetic fields of the wave before and after entering into the medium are respectively, given by :",
+   "o": [
+    "$\\left(\\frac{1}{\\sqrt{\\mathrm{n}}}, \\frac{1}{\\sqrt{\\mathrm{n}}}\\right)$",
+    "$(\\sqrt{n}, \\sqrt{n})$",
+    "$\\left(\\sqrt{n}, \\frac{1}{\\sqrt{n}}\\right)$",
+    "$\\left(\\frac{1}{\\sqrt{n}}, \\sqrt{n}\\right)$"
+   ],
+   "a": 3,
+   "s": "The speed of electromagnetic wave in free space is given by $\\mathrm{C}=\\frac{1}{\\sqrt{\\mu_{0} \\epsilon_{0}}}$ In medium, $\\mathbf{v}=\\frac{1}{\\sqrt{\\mathrm{k} \\in_{0} \\mu_{0}}} \\ldots$ (ii) Dividing equation (i) by(ii), we get $\\therefore \\frac{\\mathrm{C}}{\\mathrm{V}}=\\sqrt{\\mathrm{k}}=\\mathrm{n}$ $\\frac{1}{2} \\epsilon_{0} \\mathrm{E}_{0}^{2} \\mathrm{C}=$ intensity $=\\frac{1}{2} \\epsilon_{0} \\mathrm{kE}^{2} \\mathrm{v}$ $\\therefore \\mathrm{E}_{0}^{2} \\mathrm{C}=\\mathrm{kE}^{2} \\mathrm{v}$ $\\Rightarrow \\frac{E_{0}^{2}}{E^{2}}=\\frac{k V}{C}=\\frac{n^{2}}{n} \\Rightarrow \\frac{E_{0}}{E}=\\sqrt{n}$ similarly $\\frac{\\mathrm{B}_{0}^{2} \\mathrm{C}}{2 \\mu_{0}}=\\frac{\\mathrm{B}^{2} \\mathrm{v}}{2 \\mu_{0}} \\Rightarrow \\frac{\\mathrm{B}_{0}}{\\mathrm{~B}}=\\frac{1}{\\sqrt{\\mathrm{n}}}$",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-of-intensity-enters-in-a-648b5a67417cc3fb48d66751"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664df",
+   "no": 87,
+   "q": "Sunlight of intensity 50 &#160; W &#160; m - 2 &#160; is incident normally on the surface of a solar panel. Some part of incident energy ( 25 % ) is reflected from the surface and the rest is absorbed. The force exerted on 1 &#160; m 2 surface area will be close to c = 3 &#215; 10 8 &#160; m &#160; s - 1",
+   "o": [
+    "15 × 10 - 8 N",
+    "20 × 10 - 8 N",
+    "10 × 10 - 8 N",
+    "35 × 10 - 8 N"
+   ],
+   "a": 2,
+   "s": "The pressure exerted by the photons P = 0.75 &#215; I c &#160; + 0.25 &#215; 2 I c ( P = pressure, c = speed of light, I = intensity ) P = 1.25 &#160; &#215; I c We know the force can be computed using F = P &#215; A ( F = force, P = pressure, A = area ) F = 1.25 &#215; 50 &#215; 1 3 &#215; 1 0 8 F = 20.83 &#215; 1 0 - 8 &#160; N",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/sunlight-of-intensity-50-w-m-2-648b5a66417cc3fb48d664df"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663cc",
+   "no": 88,
+   "q": "A plane electromagnetic wave travels in free space along the x-direction. The electric field component of the wave at a particular point of space and time is E = 6 &#160; V &#160; m - 1 along y-direction. Its corresponding magnetic field component, B would be:",
+   "o": [
+    "2 × 10 - 8 T along z-direction",
+    "2 × 10 - 8 T along y-direction",
+    "6 × 10 - 8 T along z-direction",
+    "6 × 10 - 8 T along x-direction"
+   ],
+   "a": 1,
+   "s": "B = E C = 6 3 × 10 8 = 2 × 10 - 8 T E → × B → is along x -direction j ^ × a i ^ + b j ^ + c k ^ = i ^ c = 1 B → is along k ^ B = 2 × 10 - 8 T along z -direction",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-travels-in-free-space-648b5a66417cc3fb48d663cc"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66489",
+   "no": 89,
+   "q": "The magnetic field of a plane electromagnetic wave is given by B &#8594; = B 0 i ^ c o s k z - &#969; t + B 1 j ^ c o s k z + &#969; t , where B 0 = 3 &#215; 10 &#8211; 5 &#160; T and B 1 = 2 &#215; 10 &#8211; 6 &#160; T . The RMS value of the force experienced by a stationary charge Q = 10 &#8211; 4 &#160; C at z = 0 is closest to",
+   "o": [
+    "0.1 N",
+    "0.9 N",
+    "3 × 10 – 2 N",
+    "0.6 N"
+   ],
+   "a": 4,
+   "s": "B &#8594; = B 0 i ^ c o s k z - &#969; t + B 1 j ^ c o s k z + &#969; t B 0 = 3 &#215; 10 - 5 &#160; T &#160; &#38; &#160; &#160; B 1 = 2 &#215; 10 - 6 &#160; T Electric filed associated with it is, E &#8594; = - B 0 c j ^ c o s k z - &#969; t - B 1 c i ^ c o s k z + &#969; t Here, c is the speed of light in vacuum. At z = 0 , F rms = Q B 0 c 2 + Q B 1 c 2 2 Here c is speed of light in vacuum. = 10 - 4 &#215; 3 &#215; 10 - 5 &#215; 3 &#215; 10 8 2 + 10 - 4 &#215; 2 &#215; 10 - 6 &#215; 3 &#215; 10 8 2 2 = 0.81 + 0.0036 2 = 0.6 &#8201; N",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-of-a-plane-electromagnetic-wave-648b5a66417cc3fb48d66489"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665e4",
+   "no": 90,
+   "q": "Given below in the left column are different modes of communication using the kinds of waves given in the right column. (1) Optical Fibre Communication (P) Ultrasound (2) Radar (Q) Infrared Light (3) Sonar (R) Microwaves (4) Mobile Phones (S) Radio Waves From the options given below, find the most appropriate match between entries in the left and the right column.",
+   "o": [
+    "1 - Q , 2 - S , 3 - P , 4 - R",
+    "1 - S , 2 - Q , 3 - R , 4 - P",
+    "1 - Q , 2 - S , 3 - R , 4 - P",
+    "1 - R , 2 - P , 3 - S , 4 - Q"
+   ],
+   "a": 1,
+   "s": "Optical fibre – Infrared light RADAR – Radiowaves SONAR – Ultrasound Mobile Phones – Microwaves",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/given-below-in-the-left-column-are-different-648b5a66417cc3fb48d665e4"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665e6",
+   "no": 91,
+   "q": "The electric field of a plane electromagnetic wave is given by E &#8594; = E 0 i ^ cos &#8289; k z c o s &#8289; ( &#969; t ) The corresponding magnetic field B &#8594; is then given by:",
+   "o": [
+    "B → = E 0 C j ^ cos ⁡ k z s i n ( ω t )",
+    "B → = E 0 C k ^ sin ⁡ k z c o s ( ω t )",
+    "B → = E 0 C j ^ sin ⁡ k z s i n ( ω t )",
+    "B → = E 0 C j ^ sin ⁡ k z c o s ( ω t )"
+   ],
+   "a": 3,
+   "s": "E &#8594; = E 0 &#8201; i ^ &#8201; c o s &#8201; k z &#160; c o s &#969; t E &#8594; = E 0 2 &#8201; i ^ &#8201; c o s &#8201; k z - &#969; t + E 0 2 i ^ &#160; c o s k z + &#969; t B &#8594; = E 0 2 C &#8201; j ^ &#8201; c o s &#8201; k z - &#969; t + E 0 2 C j ^ &#160; c o s k z + &#969; t = E 0 2 C j ^ &#160; 2 &#8201; s i n &#8201; k z s i n &#969; t = E 0 C j ^ &#160; &#8201; s i n &#8201; k z s i n &#969; t",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-a-plane-electromagnetic-wave-648b5a66417cc3fb48d665e6"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66807",
+   "no": 92,
+   "q": "An electromagnetic wave is represented by the electric filed E &#8594; = E 0 n ^ sin &#8289; &#969; t + 6 y - 8 z . Taking unit vectors in x , y and z directions to be i ^ , j ^ , k ^ , &#160; the directions of propogations s ^ , is:",
+   "o": [
+    "s ^ = 3 i ^ - 4 j ^ 5",
+    "s ^ = - 3 i ^ + 4 j ^ 5",
+    "s ^ = 4 i ^ - 3 k ^ 5",
+    "s ^ = - 4 i ^ - 3 k ^ 5"
+   ],
+   "a": 2,
+   "s": "The standard equation of electromagnetic wave E &#8594; = E 0 n ^ sin &#969; t - k x ^ here x ^ &#160; represents the direction of propagation wave. On comparing the given equation with the standard equation, the direction of propagation is along line - 6 y + 8 z . Thus, unit vector along the direction of propagation is, s ^ = - 6 j ^ + 8 k ^ 10 = - 3 5 j ^ + 4 5 k ^",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-is-represented-by-the-electric-648b5a67417cc3fb48d66807"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6686e",
+   "no": 93,
+   "q": "A plane electromagnetic wave having a frequency f = 23.9 &#8201; G H z propagates along the positive z - direction in free space. The peak value of the Electric Field is 60 &#160; V / m . Which among the following is the acceptable magnetic field component in the electromagnetic wave?",
+   "o": [
+    "B → = 2 × 10 - 7 sin ⁡ 0.5 × 10 3 z - 1.5 × 10 11 t i ^",
+    "B → = 2 × 10 - 7 sin ⁡ 1.5 × 10 3 x + 0.5 × 10 11 t j ^",
+    "B → = 2 × 10 7 sin ⁡ 0.5 × 10 3 z + 1.5 × 10 11 t i ^",
+    "B → = 60 sin ⁡ 0.5 × 10 3 x + 1.5 × 10 11 t i ^"
+   ],
+   "a": 1,
+   "s": "B = E c = 60 3 × 10 8 = 2 × 10 - 7 The magnetic field can be written as, k = 2 π λ = 2 π c / f ≈ 500 ω = 2 π f ≈ 1.5 × 10 11 B → = 2 × 10 - 7 sin ⁡ ( 0.5 × 10 3 z - 1.5 × 10 11 t ) i ^",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-having-a-frequency-f-648b5a67417cc3fb48d6686e"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c5f",
+   "no": 94,
+   "q": "If the magnetic field in a plane electromagnetic wave is given by B &#8594; = 3 &#215; 10 - 8 sin &#8289; 1.6 &#215; 10 3 x + 48 &#215; 10 10 t j ^ T , then what will be expression for electric field ?",
+   "o": [
+    "E → = 60 sin ⁡ 1.6 × 10 3 x + 48 × 10 10 t k ^ V m",
+    "E &#8594; = 9 sin &#8289; 1.6 &#215; 10 3 x + 48 &#215; 10 10 t k ^ V m",
+    "E → = 3 × 10 - 8 sin ⁡ 1.6 × 10 3 x + 48 × 10 10 t j ^ V m",
+    "E → = 3 × 10 - 8 sin ⁡ 1.6 × 10 3 x + 48 × 10 10 t i ^ V m"
+   ],
+   "a": 2,
+   "s": "E 0 B 0 = C (speed of light in vacuum) E 0 = B 0 C = 3 &#215; 10 - 8 &#215; 3 &#215; 10 8 = 9 N C So, E = 9 sin &#8289; &#969; t + k x + &#981; E &#8594; = 9 sin &#8289; 1.6 &#215; 10 3 x + 48 &#215; 10 10 t k &#160; ^ V m",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/if-the-magnetic-field-in-a-plane-electromagnetic-648b5a68417cc3fb48d66c5f"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d38",
+   "no": 95,
+   "q": "A plane electromagnetic wave of frequency 25 G H z is propagating in vacuum along the z-direction. At a particular point in space and time, the magnetic filed is given by B &#8594; = 5 &#215; 10 - 8 &#8201; j ^ &#8201; T . The corresponding electric field E &#8594; is (speed of light = 3 &#215; 10 8 &#8201; m &#160; s - 1 )",
+   "o": [
+    "1.66 &#215; 10 - 16 i ^ &#8201; V m",
+    "- 1.66 &#215; 10 - 16 i ^ &#8201; V m",
+    "- 15 i ^ &#8201; V m",
+    "15 i ^ &#8201; V m"
+   ],
+   "a": 4,
+   "s": "Given, the electromagnetic wave is propagating in z i.e., + k ^ direction. The relation between the magnitudes of electric field, magnetic field and the speed of light is given by E B = C &#8658; &#160; E = B &#215; C &#8658; &#160; E = 5 &#215; 10 - 8 &#215; 3 &#215; 10 8 = 15 &#160; V &#160; m - 1 We know that the direction of propagation of electromagnetic wave is along E &#8594; &#215; B &#8594; . So, E &#8594; = 15 &#160; i ^ &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-25-g-648b5a69417cc3fb48d66d38"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dd7",
+   "no": 96,
+   "q": "A plane electromagnetic wave is propagating along the direction i ^ + j ^ 2 , with its polarization along the direction k . ^ The correct form of the magnetic field of the wave would be (here B 0 is an appropriate constant):",
+   "o": [
+    "B 0 i ^ - j ^ 2 c o s ω t - k i ^ + j ^ 2",
+    "B 0 j ^ - i ^ 2 c o s ω t + k i ^ + j ^ 2",
+    "B 0 k ^ c o s ω t - k i ^ + j ^ 2",
+    "B 0 i ^ + j ^ 2 c o s ω t - k i ^ + j ^ 2"
+   ],
+   "a": 1,
+   "s": "Polarization of EM Wave means Direction of Its electric Field Electric field vector is along k ^ So, unit electric filed vector, E &#8594; = k ^ (Given) Direction of wave, c ^ = i ^ + j ^ 2 (Given) B ^ denotes unit magnetic field vector. B ^ = C ^ &#160; &#215; E ^ B ^ = i ^ + j ^ 2 &#215; k ^ = i ^ - j ^ 2 General Form is B = ( B 0 B ^ ) cos &#969; t - c ^ k where B 0 is Magnitude of Magnetic Field S o , &#160; B = B 0 i ^ - j ^ 2 cos &#969; t - k i ^ + j ^ 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-is-propagating-along-the-648b5a69417cc3fb48d66dd7"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669b5",
+   "no": 97,
+   "q": "In a plane electromagnetic wave, the directions of electric field and magnetic field are represented by &#160; k ^ and 2 i ^ - 2 j ^ , respectively. What is the unit vector along direction of propagation of the wave.",
+   "o": [
+    "1 2 ( i ^ + j ^ )",
+    "1 2 ( j ^ + k )",
+    "1 5 ( i ^ + 2 j ^ )",
+    "1 5 ( 2 i ^ + j ^ )"
+   ],
+   "a": 1,
+   "s": "E &#8594; &#215; B &#8594; &#8214; C &#8594; E ^ &#215; B ^ = 1 2 i ^ j ^ k ^ 0 0 1 1 - 1 0 = i ^ + j ^ 2 &#8658; c ^ = i ^ + j ^ 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-a-plane-electromagnetic-wave-the-directions-of-648b5a67417cc3fb48d669b5"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d7e",
+   "no": 98,
+   "q": "The electric fields of two plane electromagnetic plane waves in vacuum are given by E 1 &#8594; = E 0 j ^ cos &#8289; &#969; t - k x and E 2 &#8594; = E 0 k ^ cos &#8289; &#969; t - k y At t = 0 , a particle of charge q is at origin with a velocity v &#8594; = 08 c j ^ ( c is the speed of light in vaccum). The instantaneous force experienced by the particle is:",
+   "o": [
+    "E 0 q 0.8 i ^ - j ^ + 0.4 k ^",
+    "E 0 q 0.4 i ^ - 3 j ^ + 0.8 k ^",
+    "E 0 q - 0.8 i ^ + j ^ + k ^",
+    "E 0 q 0.8 i ^ + j ^ + 0.2 k ^"
+   ],
+   "a": 4,
+   "s": "Magnetic field vectors associated with this electromagnetic wave are given by B → 1 = E 0 c k ^ cos ⁡ k x - ω t & B → 2 = E 0 c i ^ cos ⁡ k y - ω t F → = q E → + q V → × B → = q E → 1 + E → 2 + q V → × B → 1 + B → 2 By putting the value of E → 1 , E → 2 , B → 1 & B → 2 The net Lorentz force on the charged particles is F → = q E 0 0.8 cos ⁡ k x - ω t i ^ + c o s k y - ω t j ^ + 0.2 c o s k y - ω t k ^ At t = 0 and at x = y = 0 F → = q E 0 0.8 i ^ + j ^ + 0.2 k ^",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-fields-of-two-plane-electromagnetic-plane-648b5a69417cc3fb48d66d7e"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6696b",
+   "no": 99,
+   "q": "A plane electromagnetic wave, has frequency of 2 . 0 &#215; 10 10 &#160; Hz and its energy density is 1 . 02 &#215; 10 - 8 &#160; J &#160; m - 3 in vacuum. The amplitude of the magnetic field of the wave is close to 1 4 &#960;&#949; 0 = 9 &#215; 10 9 Nm 2 C 2 and speed of light = 3 &#215; 10 8 &#160; m &#160; s - 1 .",
+   "o": [
+    "150 &#160; nT",
+    "160 &#160; nT",
+    "180 &#160; nT",
+    "190 &#160; nT"
+   ],
+   "a": 2,
+   "s": "Energy Denisty = 1 2 B 2 &#956; 0 B = 2 &#215; &#956; 0 &#215; &#160;Energy density&#160; B = 2 &#215; 4 &#960; &#215; 10 - 7 &#215; 1 . 02 &#215; 10 - 8 = 160 &#215; 10 - 9 = 160 nT",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-has-frequency-of-2-648b5a67417cc3fb48d6696b"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a52",
+   "no": 100,
+   "q": "Two sources of light emit X-rays of wavelength 1 nm and visible light of wavelength 500 nm, respectively. Both the sources emit light of the same power 200 W. The ratio of the number density of photons of X-rays to the number density of photons of the visible light of the given wavelengths is:",
+   "o": [
+    "1 500",
+    "250",
+    "1 250",
+    "500"
+   ],
+   "a": 1,
+   "s": "P s - Power of source P s = n hc &#955; &#160; ; &#160; n = no. of photons emitted/s &#8658; &#160; &#160; n &#8733; &#955; &#160; &#160; &#8658; &#160; &#160; n 2 n 1 = 1 / 500",
+   "c": "Electromagnetic Waves",
+   "topic": "X-Rays",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-sources-of-light-emit-x-rays-of-wavelength-648b5a68417cc3fb48d66a52"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a41",
+   "no": 101,
+   "q": "The electric field of a plane electromagnetic wave propagating along the x direction in vacuum is E &#8594; = E 0 jcos ( &#969; t - kx ) . The magnetic field B &#8594; , at the moment t = 0 is:",
+   "o": [
+    "B &#8594; = E 0 &#956; 0 &#1013; 0 cos ( k x ) k ^",
+    "B &#8594; = E 0 &#956; 0 &#1013; 0 cos ( kx ) j ^",
+    "B &#8594; = E 0 &#956; 0 &#949; 0 cos ( k x ) k ^",
+    "B &#8594; = E 0 &#956; 0 &#1013; 0 cos ( k x ) j ^"
+   ],
+   "a": 3,
+   "s": "B 0 = E 0 C = E 0 1 / &#956; 0 &#949; 0 = E 0 &#956; 0 &#949; 0 As the light is propagating in x direction and E ^ &#215; B ^ &#160; | | &#160; C ^ &#8756; B &#8594; should be in K ^ direction",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-a-plane-electromagnetic-wave-648b5a68417cc3fb48d66a41"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669fe",
+   "no": 102,
+   "q": "The magnetic field of a plane electromagnetic wave is B &#8594; = 3 &#215; 10 - 8 sin 200 &#960; ( y + c t ) i ^ &#160; T . Where, c = 3 &#215; 10 8 &#160; m &#160; s - 1 is the speed of light the corresponding electric filed is :",
+   "o": [
+    "E &#8594; = 9 sin [ 200 &#960; ( y + ct ) k ^ &#160; V / m",
+    "E &#8594; = - 10 - 6 sin [ 200 &#960; ( y + ct ) k ^ &#160; V / m",
+    "E &#8594; = 3 &#215; 10 - 8 sin [ 200 &#960; ( y + ct ) k ^ &#160; V / m",
+    "E &#8594; = - 9 sin [ 200 &#960; ( y + ct ) k ^ &#160; V / m"
+   ],
+   "a": 1,
+   "s": "E 0 = c B 0 &#8756; E &#8594; &#215; B &#8594; &#8214; C &#8594; &#8658; k ^ &#215; i ^ = j ^ E &#8594; = 3 &#215; 10 8 &#215; 3 &#215; 10 - 8 sin [ 200 &#960; y + ct ( - k ^ ) &#160; &#160; = 9 sin [ 200 &#960; y + ct ] ( - k ^ )",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-of-a-plane-electromagnetic-wave-648b5a67417cc3fb48d669fe"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ad9",
+   "no": 103,
+   "q": "The electric field of a plane electromagnetic wave is given by E &#8594; = E 0 x ^ + y ^ sin k z - &#969; t . Its magnetic field will be given by",
+   "o": [
+    "E 0 c - x ^ + y ^ sin k z - &#969; t",
+    "E 0 c x ^ + y ^ sin k z - &#969; t",
+    "E 0 c x ^ - y ^ sin k z - &#969; t",
+    "E 0 c x ^ - y ^ cos k z - &#969; t"
+   ],
+   "a": 1,
+   "s": "As in electromagnetic wave electric field is always perpendicular to the magnetic field and both the fields oscillates perpendicularly to the direction pf propagation so E &#8594; &#215; B &#8594; &#8214; C &#8594;",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-of-a-plane-electromagnetic-wave-648b5a68417cc3fb48d66ad9"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b71",
+   "no": 104,
+   "q": "The correct match between the entries in column I and column II are : I II Radiation Wavelength a Microwave i 100 &#160; m b Gamma rays ii 10 - 15 m c A.M. radio iii 10 - 10 m d X–rays iv 10 - 3 m",
+   "o": [
+    "(a)–(ii), (b) – (i), (c) – (iv), (d) – (iii)",
+    "(a)–(i), (b) – (iii), (c) – (iv), (d) – (ii)",
+    "(a)–(iii), (b) – (ii), (c) – (i), (d) – (iv)",
+    "(a)–(iv), (b) – (ii), (c) – (i), (d) – (iii)"
+   ],
+   "a": 4,
+   "s": "According to the EM Wave Spectrum, wavelength range for, (a) Gamma-rays is fm . (b) X-rays is A 0 (c) Microwave is in mm (d) A. M. radio wave is in m",
+   "c": "Electromagnetic Waves",
+   "topic": "X-Rays",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-match-between-the-entries-in-column-648b5a68417cc3fb48d66b71"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a9c",
+   "no": 105,
+   "q": "Choose the correct option relating wavelengths of different parts of electromagnetic wave spectrum:",
+   "o": [
+    "&#955; visible &#60; &#955; micro &#8201; waves &#60; &#955; radio &#8201; waves &#60; &#955; x-rays",
+    "&#955; radio &#8201; waves &#62; &#955; micro &#8201; waves &#62; &#955; visible &#62; &#955; x-rays",
+    "&#955; x-rays &#60; &#955; micro &#8201; waves &#60; &#955; radio &#8201; waves &#60; &#955; visible",
+    "&#955; visible &#62; &#955; x-rays &#62; &#955; radio &#8201; waves &#62; &#955; micro &#8201; waves"
+   ],
+   "a": 2,
+   "s": "First, recall the spectrum of electromagnetic waves, and we know that in the case of electromagnetic waves the frequency is inversely proportional to wavelength. Now from the above spectrum, we can say that, the relations of wavelength, &#955; radio&#8201;waves &#62; &#955; micro&#8201;waves &#62; &#955; visible &#62; &#955; x-rays .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/choose-the-correct-option-relating-wavelengths-of-different-648b5a68417cc3fb48d66a9c"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c06",
+   "no": 106,
+   "q": "For a plane electromagnetic wave, the magnetic field at a point x and time t is : B &#8594; x , &#8201; t = 1 .2 &#215; 10 &#8722; 7 sin 0 .5 &#215; 10 3 x + 1 .5 &#215; 10 11 t k ^ &#160; T . The instantaneous electric field E &#8594; corresponding to B &#8594; is :",
+   "o": [
+    "E &#8594; x , t = - 36 &#160; sin 0 . 5 &#215; 10 3 x + 1 . 5 &#215; 10 11 t j ^ &#160; V m",
+    "E &#8594; x , t = 36 &#160; sin 1 &#215; 10 3 x + 0 . 5 &#215; 10 11 t j ^ &#160; V m",
+    "E &#8594; x , t = 36 &#160; sin 0 . 5 &#215; 10 3 x + 1 . 5 &#215; 10 11 t k ^ &#160; V m",
+    "E &#8594; x , t = 36 sin 1 &#215; 10 3 x + 15 &#215; 10 11 t i ^ &#160; V m"
+   ],
+   "a": 1,
+   "s": "E 0 = B 0 &#215; C = 1 . 2 &#215; 10 - 7 &#215; 3 &#215; 10 8 = 36 As the light is propagating in x direction. & E ^ &#215; B ^ | | C ^ &#8756; E &#8594; should be in j ^ direction. So electric field E &#8594; = E 0 sin E &#8594; &#183; ( x , t ) = - 36 sin 0 . 5 &#215; 10 3 x + 1 . 5 &#215; 10 11 t j ^ V m",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-a-plane-electromagnetic-wave-the-magnetic-field-648b5a68417cc3fb48d66c06"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671f1",
+   "no": 107,
+   "q": "An X-ray tube is operated at 1 . 24 million volt. The shortest wavelength of the produced photon will be:",
+   "o": [
+    "10 - 3 nm",
+    "10 - 2 nm",
+    "10 - 4 nm",
+    "10 - 1 nm"
+   ],
+   "a": 1,
+   "s": "&#955; min = 1240 &#916; V nm = 1240 1 . 24 &#215; 10 6 = 10 - 3 nm",
+   "c": "Electromagnetic Waves",
+   "topic": "X-Rays",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-x-ray-tube-is-operated-at-1-648b5a6a417cc3fb48d671f1"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671fc",
+   "no": 108,
+   "q": "Match List - I with List - II. List-I List-II (a) Source of microwave frequency (i) Radioactive decay of nucleus (b) Source of infrared frequency (ii) Magnetron (c) Source of Gamma Rays (iii) Inner shell electrons (d) Source of X -rays (iv) Vibration of atoms and molecules (v) LASER (vi) RC circuit Choose the correct answer from the options given below:",
+   "o": [
+    "(a)-(ii), (b)-(iv), (c)-(vi), (d)-(iii)",
+    "(a)-(vi), (b)-(iv), (c)-(i), (d)-(v)",
+    "(a)-(vi), (b)-(v), (c)-(i), (d)-(iv)",
+    "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)"
+   ],
+   "a": 4,
+   "s": "(a) Source of microwave frequency is magnetron. (b) Source of infrared frequency is vibration of atoms and molecules. (c) Source of Gamma rays is radioactive decay of nucleus (d) Source of X-rays inner shell electron transition.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-648b5a6a417cc3fb48d671fc"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e6e",
+   "no": 109,
+   "q": "A plane electromagnetic wave of frequency 500 &#160; MHz is traveling in a vacuum along the y - direction. At a particular point in space and time, B &#8594; = 8 . 0 &#215; 10 - 8 z ^ &#160; T . The value of the electric field at this point is:(speed of light = 3 &#215; 10 8 &#160; ms - 1 ) x ^ , y ^ , z ^ are unit vectors along x , y and z direction.",
+   "o": [
+    "- 24 x ^ &#160; V &#160; m - 1",
+    "2 . 6 x ^ &#160; &#160; V &#160; m - 1",
+    "24 x ^ &#160; &#160; V &#160; m - 1",
+    "- 2 . 6 x ^ &#160; &#160; V &#160; m - 1"
+   ],
+   "a": 1,
+   "s": "f = 5 &#215; 10 8 &#160; Hz EM wave is travelling towards + j ^ B &#8594; = 8 . 0 &#215; 10 - 8 z ^ &#160; T E &#8594; = B &#8594; &#215; C &#8594; = 8 &#215; 10 - 8 z ^ &#215; 3 &#215; 10 8 y ^ = - 24 x ^ &#160; &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-500-mhz-648b5a69417cc3fb48d66e6e"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e78",
+   "no": 110,
+   "q": "For an electromagnetic wave travelling in free space, the relation between average energy densities due to electric U e and magnetic U m fields is :",
+   "o": [
+    "U e = U m",
+    "U e &#62; U m",
+    "U e &#60; U m",
+    "U e &#8800; U m"
+   ],
+   "a": 1,
+   "s": "In EMW , Average energy density due to electric U e and magnetic U m fields is same.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-an-electromagnetic-wave-travelling-in-free-space-648b5a69417cc3fb48d66e78"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ed6",
+   "no": 111,
+   "q": "Red light differs from blue light as they have :",
+   "o": [
+    "Different frequencies and different wavelengths",
+    "Different frequencies and same wavelengths",
+    "Same frequencies and same wavelengths",
+    "Same frequencies and different wavelengths"
+   ],
+   "a": 1,
+   "s": "Red light and blue light have different wavelength and different frequency.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/red-light-differs-from-blue-light-as-they-648b5a69417cc3fb48d66ed6"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d6702f",
+   "no": 112,
+   "q": "A plane electromagnetic wave propagating along y-direction can have the following pair of electric field ( E &#8594; ) and magnetic field ( B &#8594; ) components.",
+   "o": [
+    "E y , B y or E z , B z",
+    "E y , B x or E x , B y",
+    "E x , B z or E z , B x",
+    "E x , B y or E y , B x"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-propagating-along-y-direction-can-648b5a69417cc3fb48d6702f"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670e4",
+   "no": 113,
+   "q": "In an electromagnetic wave, the electric field vector and magnetic field vector are given as E &#8594; = E 0 i ^ and B &#8594; = B 0 k ^ , respectively. The direction of propagation of electromagnetic wave is along:",
+   "o": [
+    "( k ^ )",
+    "J ^",
+    "( - k ^ )",
+    "( - j ^ )"
+   ],
+   "a": 4,
+   "s": "Direction of propagation = E &#8594; &#215; B &#8594; = i ^ &#215; k ^ = - j ^ .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-an-electromagnetic-wave-the-electric-field-vector-648b5a6a417cc3fb48d670e4"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67149",
+   "no": 114,
+   "q": "Intensity of sunlight is observed as 0 . 092 &#160; Wm - 2 at a point in free space. What will be the peak value of magnetic field at that point ? &#949; 0 = 8 . 85 &#215; 10 - 12 &#160; C 2 &#160; N - 1 &#160; m - 2",
+   "o": [
+    "2 . 77 &#215; 10 - 8 &#160; T",
+    "1 . 96 &#215; 10 - 8 &#160; T",
+    "8 . 31 &#160; T",
+    "5 . 88 &#160; T"
+   ],
+   "a": 1,
+   "s": "I avg &#160; = B 0 2 C 2 &#956; 0 &#38; 1 &#956; 0 = &#1013; 0 C 2 I = B 0 2 2 &#1013; 0 C 3 &#160; B 0 = 2 I &#1013; 0 C 3 &#160; B 0 = 2 . 77 &#215; 10 - 8 &#160; T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/intensity-of-sunlight-is-observed-as-0-648b5a6a417cc3fb48d67149"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66fd4",
+   "no": 115,
+   "q": "A plane electromagnetic wave of frequency 100 &#160; MHz is traveling in a vacuum along the x - direction. At a particular point in space and time, B &#8594; = 2 . 0 &#215; 10 - 8 &#160; k ^ T &#183; (where, k ^ is unit vector along z - direction) What is E &#8594; at this point?",
+   "o": [
+    "0 . 6 j ^ &#160; V &#160; m - 1",
+    "6 . 0 k ^ &#160; V &#160; m - 1",
+    "6 . 0 j ^ &#160; V &#160; m - 1",
+    "0 . 6 k ^ &#160; V &#160; m - 1"
+   ],
+   "a": 3,
+   "s": "E = B C = 6 . (Direction of the wave) &#8214; ( E &#8594; &#215; B &#8594; ) &#8658; i ^ = j ^ &#215; k ^ &#8658; E &#8594; = 6 j ^ &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-of-frequency-100-mhz-648b5a69417cc3fb48d66fd4"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6730a",
+   "no": 116,
+   "q": "A linearly polarised electromagnetic wave in vacuum is E = 3 . 1 cos 1 . 8 z - 5 . 4 &#215; 10 6 t i ^ &#160; N &#160; C - 1 is incident normally on a perfectly reflecting wall at z = a . Choose the correct option.",
+   "o": [
+    "The wavelength is 5 . 4 &#160; m .",
+    "The frequency of electromagnetic wave is 54 &#215; 10 4 &#160; Hz .",
+    "The transmitted wave will be 3 . 1 cos 1 . 8 z - 5 . 4 &#215; 10 6 t i ^ &#160; N / C .",
+    "The reflected wave will be 3 . 1 cos 1 . 8 z + 5 . 4 &#215; 10 6 t i ^ &#160; N &#160; C - 1 ."
+   ],
+   "a": 4,
+   "s": "Reflected wave will have direction opposite to incident wave.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-linearly-polarised-electromagnetic-wave-in-vacuum-is-648b5a6a417cc3fb48d6730a"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67415",
+   "no": 117,
+   "q": "A light beam is described by E = 800 sin &#969; t - x c . An electron is allowed to move normal to the propagation of light beam with a speed of 3 &#215; 10 7 &#160; m &#160; s - 1 . What is the maximum magnetic force exerted on the electron?",
+   "o": [
+    "1 . 28 &#215; 10 - 21 &#160; N",
+    "12 . 8 &#215; 10 - 18 &#160; N",
+    "1 . 28 &#215; 10 - 18 &#160; N",
+    "12 . 8 &#215; 10 - 17 &#160; N"
+   ],
+   "a": 2,
+   "s": "E 0 = 800 &#160; V B 0 = E 0 c = 800 3 &#215; 10 8 F m = q v B 0 = 1 . 6 &#215; 10 - 19 &#215; 3 &#215; 10 7 &#215; 800 3 &#215; 10 8 = 12 . 8 &#215; 10 - 18 &#160; N",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-light-beam-is-described-by-e-648b5a6b417cc3fb48d67415"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67525",
+   "no": 118,
+   "q": "The electric field in a plane electromagnetic wave is given by, E = 50 sin 500 x - 10 &#215; 10 10 t &#160; V &#160; m - 1 . The velocity of an electromagnetic wave in this medium is: (Given c = the speed of light in vacuum).",
+   "o": [
+    "3 2 c",
+    "c",
+    "c 2",
+    "2 3 c"
+   ],
+   "a": 4,
+   "s": "The equation of electric field is given in the question, E = 50 sin 500 x - 10 &#215; 10 10 t &#160; V &#160; m - 1 now compare it the equation of electric field in an electromagnetic wave, E = E 0 sin k x - &#969; t &#160; V &#160; m - 1 &#8658; &#969; = 10 10 &#160; rad &#160; s - 1 and, k = 50 &#160; m - 1 , so the velocity of electromagnetic waves is, v = &#969; k = 10 10 50 = 2 &#215; 10 8 = 2 3 c .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-a-plane-electromagnetic-wave-648b5a6b417cc3fb48d67525"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676e5",
+   "no": 119,
+   "q": "The magnetic field vector of an electromagnetic wave is given by B = B 0 i ^ + j ^ 2 cos k z - &#969; t where i ^ , &#160; j ^ represents unit vector along x and y -axis respectively. At t = 0 &#160; s , two electric charges q 1 of 4 &#960; coulomb and q 2 of 2 &#960; coulomb located at 0 , &#160; 0 , &#160; &#960; k and 0 , &#160; 0 , &#160; 3 &#960; k , respectively, have the same velocity of 0 . 5 c i ^ , (where c is the velocity of light ). The ratio of the force acting on charge q 1 to q 2 is :",
+   "o": [
+    "1 &#160; : &#160; 2",
+    "2 2 &#160; : &#160; 1",
+    "2 &#160; : &#160; 1",
+    "2 &#160; : &#160; 1"
+   ],
+   "a": 4,
+   "s": "At t = 0 B at 0 , &#160; 0 , &#160; &#960; k = B 0 i ^ + j ^ 2 cos &#960; B at 0 , &#160; 0 , &#160; 3 &#960; k = B 0 i ^ + j ^ 2 cos 3 &#960; Force on charged particle q 1 F 1 = q 1 V &#8594; 1 &#215; B &#8594; 1 = 4 &#960; 0 . 5 c i ^ &#215; - B 0 i ^ + j ^ 2 = 4 &#960; B 0 c 2 2 - k ^ Force on charged particle q 2 F 2 = q 2 V &#8594; 2 &#215; B &#8594; 2 = 2 &#960; 0 . 5 c i ^ &#215; - B 0 i ^ + j ^ 2 = 2 &#960; B 0 c 2 2 - k ^ &#8658; F 1 F 2 = 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-vector-of-an-electromagnetic-wave-648b5a6c417cc3fb48d676e5"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e1b",
+   "no": 120,
+   "q": "There are two infinitely long straight current-carrying conductors and they are held at right angles to each other so that their common ends meet at the origin as shown in the figure given below. The ratio of current in both conductors is 1 : 1 . The magnetic field at point P is _ _ _ _ _ _ _ _ _ .",
+   "o": [
+    "&#956; 0 I 4 &#960;xy x 2 + y 2 - ( x + y )",
+    "&#956; 0 I x y 4 &#960; x 2 + y 2 - ( x + y )",
+    "&#956; 0 I 4 &#960;xy x 2 + y 2 + ( x + y )",
+    "&#956; 0 I x y 4 &#960; x 2 + y 2 + ( x + y )"
+   ],
+   "a": 3,
+   "s": "B = &#956; 0 I 4 &#960;y 1 + sin &#952; 1 + &#956; 0 I 4 &#960;x 1 + sin &#952; 2 B = &#956; 0 I 4 &#960;y 1 + x x 2 + y 2 + &#956; 0 I 4 &#960;x 1 + y x 2 + y 2 B = &#956; 0 I 4 &#960;x + &#956; 0 I 4 &#960;y + &#956; 0 I 4 &#960; x y x 2 + y 2 + y x x 2 + y 2 &#8658; B = &#956; 0 I 4 &#960; 1 x + 1 y + &#956; 0 I 4 &#960; x 2 + y 2 x y = &#956; 0 I 4 &#960; x + y + x 2 + y 2 x y",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/there-are-two-infinitely-long-straight-current-carrying-conductors-648b5a69417cc3fb48d66e1b"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6779d",
+   "no": 121,
+   "q": "An electric bulb is rated as 200 &#160; W . What will be the peak magnetic field at 4 &#160; m distance produced by the radiations coming from this bulb? Consider this bulb as a point source with 3 . 5 % efficiency.",
+   "o": [
+    "1 . 19 &#215; 10 - 8 T",
+    "1 . 71 &#215; 10 - 8 T",
+    "0 . 84 &#215; 10 - 8 T",
+    "3 . 36 &#215; 10 - 8 T"
+   ],
+   "a": 2,
+   "s": "Intensity of light is I = Power Area = 200 &#215; 3 . 5 100 4 &#960; 4 2 = 0 . 034 &#160; W &#160; m - 2 Using the relation between magnetic field and intensity, I = B 0 2 c 2 &#956; 0 We have, magnetic field as B 0 = I &#215; 2 &#956; 0 c = 0 . 034 &#215; 2 &#215; 4 &#960; &#215; 10 - 7 3 &#215; 10 8 = 1 . 69 &#215; 10 - 8 &#160; T &#8776; 1 . 71 &#215; 10 - 8 &#160; T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-electric-bulb-is-rated-as-200-w-648b5a6c417cc3fb48d6779d"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6773f",
+   "no": 122,
+   "q": "A plane electromagnetic wave travels in a medium of relative permeability 1 . 61 and relative permittivity 6 . 44 . If magnitude of magnetic intensity is 4 . 5 &#215; 10 - 2 &#160; A &#160; m - 1 at a point, what will be the approximate magnitude of electric field intensity at that point ? (Given : Permeability of free space &#956; 0 = 4 &#960; &#215; 10 - 7 &#160; N &#160; A - 2 , speed of light in vacuum c = 3 &#215; 10 8 &#160; m &#160; s - 1 )",
+   "o": [
+    "16 . 96 &#160; V &#160; m - 1",
+    "2 . 25 &#215; 10 - 2 &#160; V &#160; m - 1",
+    "8 . 48 &#160; V &#160; m - 1",
+    "6 . 75 &#215; 10 6 &#160; V &#160; m - 1"
+   ],
+   "a": 3,
+   "s": "The speed of light in a given medium is given by, v = c &#956; r &#949; r Magnetic field is B = &#956; r &#956; 0 H . Also, the relation between the magnetic field and electric field is given by, E = v B &#8658; E = c &#956; r &#949; r &#215; &#956; r &#956; 0 H = c &#949; r &#215; &#956; r &#215; &#956; 0 H &#8658; E = 3 &#215; 10 8 6 . 44 &#215; 1 . 61 &#215; 4 &#960; &#215; 10 - 7 &#215; 4 . 5 &#215; 10 - 2 = 8 . 48 &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-plane-electromagnetic-wave-travels-in-a-medium-648b5a6c417cc3fb48d6773f"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67901",
+   "no": 123,
+   "q": "The electromagnetic waves travel in a medium at a speed of 2 . 0 &#215; 10 8 &#160; m &#160; s - 1 . The relative permeability of the medium is 1 . 0 . The relative permittivity of the medium will be",
+   "o": [
+    "2 . 25",
+    "4 . 25",
+    "6 . 25",
+    "8 . 25"
+   ],
+   "a": 1,
+   "s": "Here, v = 2 &#215; 10 8 &#8201; m &#8201; s &#8722; 1 and &#956; r = 1 The speed of electromagnetic waves in a medium is given by v = 1 &#956; &#949; &#160; &#160; . .. i where &#956; and &#949; are absolute permeability and absolute permittivity of the medium. Now, &#956; = &#956; 0 &#956; r and &#949; = &#949; 0 &#949; r Then, we have, v = 1 &#956; 0 &#956; r &#215; &#949; 0 &#949; r = 1 &#956; 0 &#949; 0 &#215; 1 &#956; r &#949; r = c &#956; r &#949; r o r &#949; r = c 2 v 2 &#956; r = 3 &#215; 10 8 2 2 &#215; 10 8 2 = 9 4 = 2 . 25",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-electromagnetic-waves-travel-in-a-medium-at-648b5a6c417cc3fb48d67901"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678a6",
+   "no": 124,
+   "q": "The electric field in an electromagnetic wave is given by E = 56 . 5 sin &#969; t - x c NC - 1 . Find the intensity of the wave if it is propagating along x -axis in the free space. (Given &#1013; 0 = 8 . 85 &#215; 10 - 12 C 2 &#160; N - 1 &#160; m - 2 )",
+   "o": [
+    "5 . 65 Wm - 2",
+    "1 . 9 &#215; 10 - 7 Wm - 2",
+    "4 . 24 &#160; &#160; Wm - 2",
+    "56 . 5 Wm - 2"
+   ],
+   "a": 3,
+   "s": "Given, E = 56 . 5 sin &#969; t - x c &#160; N &#160; C - 1 Comparing it with the general equation of electromagnetic wave, E = E 0 sin &#160; &#969; t - k x We have, E 0 = 56 . 5 &#160; N &#160; C - 1 So, the intensity will be I = 1 2 &#949; 0 E 0 2 c = 1 2 &#215; 8 . 85 &#215; 10 - 12 &#215; 56 . 5 2 &#215; 3 &#215; 10 8 = 4 . 24 &#160; &#160; W &#160; m - 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-an-electromagnetic-wave-is-648b5a6c417cc3fb48d678a6"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a6b",
+   "no": 125,
+   "q": "Which is the correct ascending order of wavelengths?",
+   "o": [
+    "&#955; visible &#160; &#60; &#955; X - ray &#60; &#955; gamma - ray &#160; &#60; &#955; microwave &#160;",
+    "&#955; gamma - ray &#160; &#60; &#955; X - ray &#60; &#955; visible &#160; &#60; &#955; microwave &#160;",
+    "&#955; X - ray &#60; &#955; gamma - ray &#160; &#60; &#955; visible &#160; &#60; &#955; microwave &#160;",
+    "&#955; microwave &#160; &#60; &#955; visible &#160; &#60; &#955; gamma - ray &#160; &#60; &#955; X - ray"
+   ],
+   "a": 2,
+   "s": "We know that E = h c &#955; &#8658; E &#8733; 1 &#955; . Also, E gamma - ray &#62; E X - ray &#62; E visible &#62; E microwave Therefore, &#955; gamma - ray &#60; &#955; X - ray &#60; &#955; visible &#60; &#955; microwave",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/which-is-the-correct-ascending-order-of-wavelengths-648b5a6d417cc3fb48d67a6b"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a11",
+   "no": 126,
+   "q": "If Electric field intensity of a uniform plane electro magnetic wave is given as E = - 301 . 6 sin k z - &#969; t a ^ x + 452 . 4 sin k z - &#969; t a ^ y &#160; V &#160; m - 1 . Then, magnetic intensity H of this wave in A &#160; m - 1 will be [Given : Speed of light in vacuum c = 3 &#215; 10 8 &#160; m &#160; s - 1 , Permeability of vacuum &#956; 0 = 4 &#960; &#215; 10 - 7 &#160; N &#160; A - 2 ]",
+   "o": [
+    "+ 0 . 8 sin k z - &#969; t a ^ y + 0 . 8 sin k z - &#969; t a ^ x",
+    "+ 1 . 0 &#215; 10 - 6 sin k z - &#969; t a ^ y + 1 . 5 &#215; 10 - 6 k z - &#969; t a ^ x",
+    "- 0 . 8 sin k z - &#969; t a ^ y - 1 . 2 sin k z - &#969; t a ^ x",
+    "- 1 . 0 &#215; 10 - 6 sin k z - &#969; t a ^ y - 1 . 5 &#215; 10 - 6 sin k z - &#969; t a ^ x"
+   ],
+   "a": 3,
+   "s": "The relation between magnetic field and electric field is given by, c = E 0 B 0 &#8658; B 0 = E 0 c And magnetic intensity is given by, H 0 = B 0 &#956; 0 &#8658; H 0 = E 0 c &#956; 0 Also, E &#8594; and B &#8594; are perpendicular to each other. Therefore, H y 0 = 301 . 6 3 &#215; 10 8 &#215; 4 &#960; &#215; 10 - 7 = 0 . 8 &#160; A &#160; m - 1 H x 0 = 452 . 4 3 &#215; 10 8 &#215; 4 &#960; &#215; 10 - 7 = 1 . 2 &#160; A &#160; m - 1 Hence, C is the answer.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-electric-field-intensity-of-a-uniform-plane-648b5a6d417cc3fb48d67a11"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67bd3",
+   "no": 127,
+   "q": "Given below are two statements : Statement I: A time varying electric field is a source of changing magnetic field and vice-versa. Thus a disturbance in electric or magnetic field creates EM waves. Statement II: In a material medium, the EM wave travels with speed v = 1 &#956; 0 &#1013; 0 . In the light of the above statements, choose the correct answer from the options given below.",
+   "o": [
+    "Both statement I and statement II are true",
+    "Both statement I and statement II are false",
+    "Statement I is correct but statement II is false",
+    "Statement I is incorrect but statement II is true"
+   ],
+   "a": 3,
+   "s": "According to the Maxwell&rsquo;s EM theory, the EM waves propagation contains electric and magnetic field vibration in mutually perpendicular direction. Thus, the changing of electric field give rise to magnetic field. Also, time varying magnetic field produces electric field. According to Faradays law, when magnetic flux changes in the region surrounded by conductor, it produces electric field (induced emf) in conductor. In a material medium the EM wave travels with speed given by v = 1 &#956; &#949; v = 1 &#956; 0 &#956; r ( &#949; 0 &#949; r ) Thus, statement I is correct but statement II is false.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a6d417cc3fb48d67bd3"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d3b",
+   "no": 128,
+   "q": "An EM wave propagating in x -direction has a wavelength of 8 &#160; mm . The electric field vibrating y -direction has maximum magnitude of 60 Vm - 1 . Choose the correct equations for electric and magnetic fields if the EM wave is propagating in vacuum :",
+   "o": [
+    "E y = 60 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t j &#160; ^ &#160; V &#160; m - 1 B z = 2 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t k ^ &#160; T",
+    "E y = 60 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t &#160; j ^ &#160; V &#160; m - 1 B z = 2 &#215; 10 - 7 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t k ^ &#160; T",
+    "E y = 2 &#215; 10 - 7 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t j ^ &#160; V &#160; m - 1 B z = 60 sin &#960; 4 &#215; 10 3 x - 3 &#215; 10 8 t k ^ &#160; T",
+    "E y = 2 &#215; 10 - 7 sin &#960; 4 &#215; 10 4 x - 4 &#215; 10 8 t j ^ &#160; V &#160; m - 1 B z = 60 sin &#960; 4 &#215; 10 4 x - 4 &#215; 10 8 t k ^ &#160; T"
+   ],
+   "a": 2,
+   "s": "Using the relation E &#8594; = c B &#8594; , where, c is speed of light in vacuum. After analysing each option, we get option B is the correct option as E &#8594; B &#8594; = 60 2 &#215; 10 - 7 = 3 &#215; 10 8 &#160; m &#160; s - 1 .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-em-wave-propagating-in-x-direction-has-648b5a6e417cc3fb48d67d3b"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b76",
+   "no": 129,
+   "q": "Match List - I with List - II List-I List-II (a) Ultravoilet rays (i) Study crystal structure (b) Microwaves (ii) Greenhouse effect (c) Infrared waves (iii) Sterilizing surgical instrument (d) X -rays (iv) Radar system",
+   "o": [
+    "a - iii , &#160; b iv , &#160; c - ii , &#160; d - i",
+    "a - iii , &#160; b i , &#160; c - ii , &#160; d - iv",
+    "a - iv , &#160; b iii , &#160; c - ii , &#160; d - i",
+    "a - iii , &#160; b iv , &#160; c - i , &#160; d - ii"
+   ],
+   "a": 1,
+   "s": "UV &#8594; For sterilization surgical instruments Microwaves &#8594; Communication (Radar system) Infrared &#8594; Green house effect X-rays &#8594; Study crystal structure",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-648b5a6d417cc3fb48d67b76"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67849",
+   "no": 130,
+   "q": "Light wave travelling in air along x -direction is given by E y = 540 sin &#960; &#215; 10 4 x - c t &#160; V &#160; m - 1 . Then, the peak value of magnetic field of wave will be (Given c = 3 &#215; 10 8 &#160; m &#160; s - 1 )",
+   "o": [
+    "18 &#215; 10 - 7 &#160; T",
+    "54 &#215; 10 - 7 &#160; T",
+    "54 &#215; 10 - 8 &#160; T",
+    "18 &#215; 10 - 8 &#160; T"
+   ],
+   "a": 1,
+   "s": "Given here, E y = 540 sin &#960; &#215; 10 4 x - c t &#160; V &#160; m - 1 Here, peak value of electric field, E 0 = 540 &#160; V &#160; m - 1 Using relation between magnetic and electric field, Peak value of magnetic field is B 0 = E 0 c = 540 3 &#215; 10 8 = 18 &#215; 10 - 7 &#160; T",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/light-wave-travelling-in-air-along-x-direction-648b5a6c417cc3fb48d67849"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d679ae",
+   "no": 131,
+   "q": "The oscillating magnetic field in a plane electromagnetic wave is given by B y = 5 &#215; 10 - 6 sin 1000 &#960; 5 x - 4 &#215; 10 8 t &#160; T . The amplitude of electric field will be",
+   "o": [
+    "15 &#215; 10 2 Vm - 1",
+    "5 &#215; 10 - 6 Vm - 1",
+    "16 &#215; 10 12 Vm - 1",
+    "4 &#215; 10 2 Vm - 1"
+   ],
+   "a": 4,
+   "s": "Given here, B y = 5 &#215; 10 - 6 sin 1000 &#960; 5 x - 4 &#215; 10 8 t &#160; T Here, peak value of magnetic field, B 0 = 5 &#215; 10 - 6 &#160; T Now the speed of the wave v = &#969; k = 1000 &#960; &#215; 4 &#215; 10 8 1000 &#960; &#215; 5 = 8 &#215; 10 7 &#160; m &#160; s - 1 Using relation between magnetic and electric field, Peak value of electric field is E 0 = B 0 v = 5 &#215; 10 - 6 &#215; 8 &#215; 10 7 = 4 &#215; 10 2 &#160; V &#160; m - 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-oscillating-magnetic-field-in-a-plane-electromagnetic-648b5a6d417cc3fb48d679ae"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67954",
+   "no": 132,
+   "q": "The magnetic field of a plane electromagnetic wave is given by B &#8594; = 2 &#215; 10 - 8 sin 0 . 5 &#215; 10 3 x + 1 . 5 &#215; 10 11 t j ^ &#160; T . The amplitude of the electric field would be",
+   "o": [
+    "6 Vm - 1 along x -axis",
+    "3 Vm - 1 along z -axis",
+    "6 Vm - 1 along z -axis",
+    "2 &#215; 10 - 8 Vm - 1 along z -axis"
+   ],
+   "a": 3,
+   "s": "The ratio of electric field amplitude to the magnetic field amplitude of an electromagnetic wave is equal to the speed of light in the medium. Therefore, c = E 0 B 0 &#8658; E 0 = c B 0 &#8658; E 0 = 3 &#215; 10 8 &#215; 2 &#215; 10 - 8 &#8658; E 0 = 6 &#160; V &#160; m - 1 According to the given equation B &#8594; = 2 &#215; 10 - 8 sin 0 . 5 &#215; 10 3 x + 1 . 5 &#215; 10 11 t j ^ &#160; T the wave travels in x direction. As electric field and magnetic field vibrate perpendicular to the velocity of light, electric field can not be along x axis.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-of-a-plane-electromagnetic-wave-648b5a6c417cc3fb48d67954"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b1f",
+   "no": 133,
+   "q": "Identify the correct statements from the following descriptions of various properties of electromagnetic waves. A. In a plane electromagnetic wave electric field and magnetic field must be perpendicular to each other and direction of propagation of wave should be along electric field or magnetic field. B. The energy in electromagnetic wave is divided equally between electric and magnetic fields. C. Both electric field and magnetic field are parallel to each other and perpendicular to the direction of propagation of wave. D. The electric field, magnetic field and direction of propagation of wave must be perpendicular to each other. E. The ratio of amplitude of magnetic field to the amplitude of electric field is equal to speed of light. Choose the most appropriate answer from the options given below:",
+   "o": [
+    "D only",
+    "B and D only",
+    "B, C and E only",
+    "A, B and E only"
+   ],
+   "a": 2,
+   "s": "In an electromagnetic wave electric field magnetic field and the direction of propagation of the wave are mutually perpendicular. Therefore, statement D is correct and statement A and C are incorrect. The energy is equally divided between electric and magnetic field. Therefore, statement B is correct. Speed of light c = E 0 B 0 . Therefore, statement E is incorrect.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/identify-the-correct-statements-from-the-following-descriptions-648b5a6d417cc3fb48d67b1f"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67ac5",
+   "no": 134,
+   "q": "A beam of light travelling along X -axis is described by the electric field E y = 900 sin &#969; t - x c . The ratio of electric force to magnetic force on a charge q moving along Y -axis with a speed of 3 &#215; 10 7 &#160; m &#160; s - 1 will be : [Given speed of light = 3 &#215; 10 8 &#160; m &#160; s - 1 ]",
+   "o": [
+    "1 : 1",
+    "1 : 10",
+    "10 : 1",
+    "1 : 2"
+   ],
+   "a": 3,
+   "s": "Given, E y = 900 sin &#969; t - &#969; x c Here, E 0 = 900 Electric field and electric force are related as F E = q E 0 Magnetic force of a moving charge is given by F B = q v B 0 Thus, the ratio F E F B = E 0 v B 0 Using relation between magnetic and electric field, we have F E F B = c v = 3 &#215; 10 8 3 &#215; 10 7 = 10 : 1",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-beam-of-light-travelling-along-x-axis-648b5a6d417cc3fb48d67ac5"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d95",
+   "no": 135,
+   "q": "Match List - I with List - II List-I List-II (a) UV rays (i) Diagnostic tool in medicine (b) X -rays (ii) Water purification (c) Microwave (iii) Communication, Radar (d) Infrared wave (iv) Improving visibility in foggy days Choose the correct answer from the options given below :",
+   "o": [
+    "a &#8722; iii , b &#8722; ii , c &#8722; i , d &#8722; iv",
+    "a &#8722; ii , b &#8722; i , c &#8722; iii , d &#8722; iv",
+    "a &#8722; ii , b &#8722; iv , c &#8722; iii , d &#8722; i",
+    "a &#8722; iii , b &#8722; i , c &#8722; ii , d &#8722; iv"
+   ],
+   "a": 2,
+   "s": "(a) uv rays - used for water purification (b) x -rays have high penetration power. Therefore, they are used for diagnosing fracture (c) Microwaves are used for mobile and radar communication (d) Infrared waves show less scattering therefore used in foggy days a - ii ,&#160; b - i ,&#160; c - iii ,&#160; d - iv",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-648b5a6e417cc3fb48d67d95"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c87",
+   "no": 136,
+   "q": "Sun light falls normally on a surface of area 36 &#160; cm 2 and exerts an average force of 7 . 2 &#215; 10 - 9 &#160; N within a time period of 20 minutes. Considering a case of complete absorption, the energy flux of incident light is",
+   "o": [
+    "25 . 92 &#215; 10 2 &#160; W &#160; cm - 2",
+    "8 . 64 &#215; 10 - 6 &#160; W &#160; cm - 2",
+    "6 . 0 &#160; W &#160; cm - 2",
+    "0 . 06 &#160; W &#160; cm - 2"
+   ],
+   "a": 4,
+   "s": "The radiation pressure in case of complete absorption is given by, P = I c . Therefore, the force will be, F = I c &#215; A &#8658; I = F c A &#8658; I = 7 . 2 &#215; 10 - 9 &#215; 3 &#215; 10 8 36 &#215; 10 - 4 = 600 &#160; W &#160; m - 2 &#8658; I = 0 . 06 &#160; W &#160; cm - 2",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/sun-light-falls-normally-on-a-surface-of-648b5a6d417cc3fb48d67c87"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68001",
+   "no": 137,
+   "q": "The electric field and magnetic field components of an electromagnetic wave going through vacuum is described by E x = E 0 sin k z - &#969; t B y = B 0 sin k z - &#969; t Then the correct relation between E 0 and B 0 is given by",
+   "o": [
+    "E 0 B 0 = &#969; k",
+    "E 0 = k B 0",
+    "k E 0 = &#969; B 0",
+    "&#969; E 0 = k B 0"
+   ],
+   "a": 3,
+   "s": "As we know, electric field and magnetic field are related as E 0 = c B 0 , where, c is speed of light in vacuum Also &#160; c = &#969; k &#8658; E 0 = &#969; k B 0 &#8658; &#160; &#160; E 0 k = &#969; B 0",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-and-magnetic-field-components-of-648b5a6f417cc3fb48d68001"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67fa9",
+   "no": 138,
+   "q": "If E &#8594; and K &#8594; represent electric field and propagation vectors of the EM waves in vacuum, then magnetic field vector is given by: ( &#969; - angular frequency)",
+   "o": [
+    "1 &#969; K &#8594; &#215; E &#8594;",
+    "&#969; E &#8594; &#215; K &#8594;",
+    "&#969; K &#8594; &#215; E &#8594;",
+    "K &#8594; &#215; E &#8594;"
+   ],
+   "a": 1,
+   "s": "As we know, direction of electromagnetic wave will be in the direction of the vector E &#8594; &#215; B &#8594; . Magnitude of B = E c = K &#969; E &#8658; B &#8594; = 1 &#969; K &#8594; &#215; E &#8594;",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/if-e-and-k-represent-electric-field-and-648b5a6e417cc3fb48d67fa9"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68062",
+   "no": 139,
+   "q": "All electromagnetic wave is transporting energy in the negative z direction. At a certain point and certain time the direction of electric field of the wave is along positive y direction. What will be the direction of the magnetic field of the wave at that point and instant?",
+   "o": [
+    "Positive direction of x",
+    "Positive direction of z",
+    "Negative direction of x",
+    "Negative direction of y"
+   ],
+   "a": 1,
+   "s": "In an electromagnetic wave, the direction of energy flow is along the direction of the wave propagation. Therefore, the wave propagates along negative z direction. Electric field is along the positive y direction and the wave propagates along negative z direction. Thus, magnetic field is in direction perpendicular to both z and y axes. Using vector algebra, ( - k ^ ) = ( + j ^ ) &#215; i ^ Hence, magnetic field is in positive x direction.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/all-electromagnetic-wave-is-transporting-energy-in-the-648b5a6f417cc3fb48d68062"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68178",
+   "no": 140,
+   "q": "Given below are two statements : Statement I : Electromagnetic waves are not deflected by electric and magnetic field. Statement II : The amplitude of electric field and the magnetic field in electromagnetic waves are related to each other as E 0 = &#956; 0 &#949; 0 B 0 . In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Statement I is true but statement II is false",
+    "Both Statement I and Statement II are true",
+    "Statement I is false but statement II is true",
+    "Both Statement I and Statement II are false"
+   ],
+   "a": 1,
+   "s": "Statement-I is correct as Electromagnetic waves are neutral. Statement-II is wrong as c = E 0 B 0 &#8658; 1 &#956; 0 &#949; 0 = E 0 B 0 &#8658; E 0 = 1 &#956; 0 &#949; 0 B 0",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a6f417cc3fb48d68178"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680b5",
+   "no": 141,
+   "q": "Match List I and List II A Gauss&rsquo;s Law in Electrostatics I &#8750; E &#8594; &#183; d l &#8594; = - d &#981; B d t B Faraday's Law II &#8750; B &#8594; &#183; d A &#8594; = 0 C Gauss&rsquo;s Law in Magnetism III &#8750; B &#8594; &#183; d l &#8594; = &#956; 0 i c + &#956; 0 &#8712; 0 d &#981; E d t D Ampere-Maxwell Law IV &#8750; E &#8594; &#183; d s &#8594; = q &#8712; 0 Choose the correct answer from the options given below :",
+   "o": [
+    "A-IV, B-I, C-II, D-III",
+    "A-I, B-II, C-III, D-IV",
+    "A-III, B-IV, C-I, D-II",
+    "A-II, B-III, C-IV, D-I"
+   ],
+   "a": 1,
+   "s": "(A) Gauss law states that the total electric flux out of a closed surface is equal to the charge enclosed divided by the permittivity. So, &#981; = &#8750; E &#8594; &#183; d s &#8594; = q &#8712; 0 (B) Faraday&rsquo;s law explains that the direction of the current will be opposite to the direction of flux that produced it, so &#8750; E &#8594; &#183; d l &#8594; = - d &#981; B d t (C) Gauss's law for magnetism states that the magnetic flux B across any closed surface is zero, so &#8750; B &#8594; &#183; d A &#8594; = 0 (D) Ampere&rsquo;s Maxwell law is stated as &#8750; B &#8594; &#183; d l &#8594; = &#956; 0 i c + &#956; 0 &#8712; 0 d &#981; E d t Where i c = Conduction current and &#8712; 0 d &#981; E d t = Displacement current Thus, A-IV, B-I, C-II, D-III",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-and-list-ii-a-gauss-648b5a6f417cc3fb48d680b5"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68114",
+   "no": 142,
+   "q": "Which of the following are true? A. Speed of light in vacuum is dependent on the direction of propagation. B. Speed of light in a medium is independent of the wavelength of light. C. The speed of light is independent of the motion of the source. D. The speed of light in a medium is independent of intensity. Choose the correct answer from the question given below :",
+   "o": [
+    "A and C only",
+    "B and D only",
+    "B and C only",
+    "C and D only"
+   ],
+   "a": 4,
+   "s": "Speed of light in vaccum is independent of the frequency, wavelength, nature of the source, direction of propagation, motion of the source and intensity of the wave. But it depends on the refractive index of the medium. Therefore, the speed of light in vacuum is a universal constant. Hence, C and D are only correct.",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-are-true-a-speed-648b5a6f417cc3fb48d68114"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d682cd",
+   "no": 143,
+   "q": "Match List I and List II List I List II A Microwaves I Physiotherapy B UV rays II Treatment of cancer C Infra-red rays III Lasik eye surgery D X-rays IV Aircraft navigation Choose the correct answer from the option given below:",
+   "o": [
+    "A-II, B-IV, C-III, D-I",
+    "A-IV, B-I, C-II, D-III",
+    "A-IV, B-III, C-I, D-II",
+    "A-III, B-II, C-I, D-IV"
+   ],
+   "a": 3,
+   "s": "A. Microwave &#8594; IV Microwaves have short wavelength hence low energy dispersion during long distance communication. Thus, they are used in radar system. B. UV rays &#8594; III LASIK uses an excimer laser (an ultraviolet laser) to remove a thin layer of corneal tissue. C. Infra-red &#8594; I Infrared radiation in the device called infrared lamp is used in physiotherapy. This light is useful in reducing pain, decreasing inflammation, and speeding up wound care and tissue repair. D. X -ray &#8594; II Radiation therapy uses high-energy particles or waves, such as x-rays to destroy or damage cancer cells.",
+   "c": "Electromagnetic Waves",
+   "topic": "X-Rays",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-and-list-ii-list-i-648b5a70417cc3fb48d682cd"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67f54",
+   "no": 144,
+   "q": "The ratio of average electric energy density and total average energy density of electromagnetic wave is:",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "1 2"
+   ],
+   "a": 4,
+   "s": "Average electric energy density is stated as u E = 1 2 &#949; 0 E 2 Total average energy density U = &#160; 1 2 &#949; 0 E 2 + 1 2 &#956; 0 B 2 = 1 2 &#949; 0 E 2 + 1 2 &#956; 0 E 2 c 2 (As B = E c ) = 1 2 &#949; 0 E 2 + 1 2 &#956; 0 E 2 &#949; 0 &#956; 0 = 1 2 &#949; 0 E 2 + 1 2 E 2 &#949; 0 = &#949; 0 E 2 Hence, the ratio, u E U = 1 2 .",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-average-electric-energy-density-and-648b5a6e417cc3fb48d67f54"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67ef8",
+   "no": 145,
+   "q": "Match the List-I with List-II: List I List II A Microwaves I Radioactive decay of the nucleus B Gamma rays II Rapid acceleration and deceleration of electron in aerials C Radio waves III Inner shell electrons D X-rays IV Klystron valve Choose the correct answer from the options given below:",
+   "o": [
+    "A-I, B-II, C-III, D-IV",
+    "A-IV, B-I, C-II, D-III",
+    "A-I, B-III, C-IV, D-II",
+    "A-IV, B-III, C-II, D-I"
+   ],
+   "a": 2,
+   "s": "(A) A Klystron valve or the magnetron valve are generally used for the production of electromagnetic waves and that electromagnetic wave is Microwave. So, A &#8594; I V . (B) Gamma rays are produced during the disintegration of radioactive atomic nuclei and the decay of certain subatomic particles.So, B &#8594; I (C) Radio waves can be produced by rapid acceleration and deceleration of electrons in aerials (conductors). These can be detected by receivers of aerials. So, C &#8594; I I (D) X-rays are produced when a metal target or any other element is bombarded with high energy particles such as electrons, photons or ions. When high energy electrons is incident on a bound electron in an atom, then bound electron emits from the inner shell of that atom. So, D &#8594; I I I",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Spectrum",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/match-the-list-i-with-list-ii-list-i-list-648b5a6e417cc3fb48d67ef8"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68385",
+   "no": 146,
+   "q": "The energy density associated with electric field E &#8594; and magnetic field B &#8594; of an electromagnetic wave in free space is given by ( &#949; 0 - permittivity of free space, &#956; 0 - permeability of free space)",
+   "o": [
+    "U E = E 2 2 &#949; 0 , &#160; U B = B 2 2 &#956; 0",
+    "U E = &#949; 0 E 2 2 , &#160; U B = B 2 2 &#956; 0",
+    "U E = &#949; 0 E 2 2 , &#160; U B = &#956; 0 B 2 2",
+    "U E = E 2 2 &#949; 0 , &#160; U B = &#956; 0 B 2 2"
+   ],
+   "a": 2,
+   "s": "When an electromagnetic wave propagates from the source, it transfers energy to the objects in its path. Electric and magnetic fields serve as energy reservoirs for electromagnetic waves. An electromagnetic wave contains the same amount of energy as are contained in the electric and magnetic fields together. In such situation, the energy density of the electromagnetic wave is equal to the sum of the energies of the electric and magnetic fields. The average electric and magnetic energy densities are given by U E = 1 2 &#949; 0 E 2 U B = 1 2 B 2 &#956; 0",
+   "c": "Electromagnetic Waves",
+   "topic": "Electromagnetic Waves and Maxwell's equations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-density-associated-with-electric-field-e-648b5a70417cc3fb48d68385"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68440",
+   "no": 147,
+   "q": "The waves emitted when a metal target is bombarded with high energy electrons are",
+   "o": [
+    "Microwaves",
+    "Infrared rays",
+    "X-rays",
+    "Radio Waves"
+   ],
+   "a": 3,
+   "s": "The bombarding electrons can eject electrons from the inner shells of the atoms of the metal target. Those vacancies will be quickly filled by electrons dropping from higher levels, emitting x-rays with sharply defined frequencies associated with the difference between the atomic energy levels of the target atoms. Hence, X-rays are emitted when a metal target is bombarded with high energy electrons.",
+   "c": "Electromagnetic Waves",
+   "topic": "X-Rays",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-waves-emitted-when-a-metal-target-is-648b5a70417cc3fb48d68440"
+  }
+ ]
+}

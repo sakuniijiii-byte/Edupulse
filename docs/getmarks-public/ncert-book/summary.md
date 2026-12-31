@@ -1,4 +1,4 @@
-# MARKS ncert-book static content — 2026-12-31T17:15:18.474Z
+# MARKS ncert-book static content — 2026-12-31T17:24:01.679Z
 
 - sitemap: `docs/getmarks-public/probe/r4/sitemaps/www-getmarks-app-ncert-book-sitemap-xml.txt` · chapter pages fetched: 70 · failures: 8
 - questions: **9467** unique of 10971 (chapter occurrences) · lines mapped: 16318

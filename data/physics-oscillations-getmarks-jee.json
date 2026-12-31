@@ -1,0 +1,2771 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Oscillations",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8073981239f6567c4f340",
+   "no": 1,
+   "q": "The frequency of oscillation of a mass $m$ suspended by a spring is $v_1$ . If the length of the spring is cut to half, the same mass oscillates with frequency $v_2$ . The value of $v_2/v_1$ is ________.",
+   "o": [
+    "$1$",
+    "$2$",
+    "$\\sqrt{2}$",
+    "$\\sqrt{3}$"
+   ],
+   "a": 3,
+   "s": "The frequency of oscillation of a spring-mass system is given by $v = \\dfrac{1}{2\\pi} \\sqrt{\\dfrac{k}{m}}$ , where $k$ is the spring constant and $m$ is the mass. The spring constant $k$ is inversely proportional to the length of the spring $L$ , so $k \\propto \\dfrac{1}{L}$ . When the length of the spring is cut to half, the new length is $L' = \\dfrac{L}{2}$ . The new spring constant becomes $k' = 2k$ . The new frequency of oscillation is $v_2 = \\dfrac{1}{2\\pi} \\sqrt{\\dfrac{k'}{m}} = \\dfrac{1}{2\\pi} \\sqrt{\\dfrac{2k}{m}} = \\sqrt{2} v_1$ . Therefore, the ratio $\\dfrac{v_2}{v_1} = \\sqrt{2}$ . Answer: $\\sqrt{2}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-frequency-of-oscillation-of-a-mass-suspended-69d8073981239f6567c4f340"
+  },
+  {
+   "id": "gm-69d8074d81239f6567c4f421",
+   "no": 2,
+   "q": "A particle is executing simple harmonic motion. Its amplitude is $A$ and time period is $5$ sec. The time required by it to move from $x = A$ to $x = \\dfrac{A}{\\sqrt{2}}$ is _______ sec.",
+   "o": [
+    "$1/4$",
+    "$5/4$",
+    "$5/8$",
+    "$3/8$"
+   ],
+   "a": 3,
+   "s": "The equation of simple harmonic motion for a particle starting from the extreme position $x = A$ is given by: $x = A \\cos(\\omega t)$ We need to find the time $t$ when the particle reaches $x = \\dfrac{A}{\\sqrt{2}}$ . Substituting this value into the equation: $\\dfrac{A}{\\sqrt{2}} = A \\cos(\\omega t)$ $\\cos(\\omega t) = \\dfrac{1}{\\sqrt{2}}$ $\\omega t = \\dfrac{\\pi}{4}$ Since the angular frequency $\\omega = \\dfrac{2\\pi}{T}$ , we have: $\\dfrac{2\\pi}{T} t = \\dfrac{\\pi}{4}$ $t = \\dfrac{T}{8}$ Given the time period $T = 5$ sec, the required time is: $t = \\dfrac{5}{8}$ sec Answer: $5/8$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-executing-simple-harmonic-motion-its-69d8074d81239f6567c4f421"
+  },
+  {
+   "id": "gm-69d8074081239f6567c4f38a",
+   "no": 3,
+   "q": "A spring stretches by $2$ mm when it is loaded with a mass of $200$ g. From equilibrium position the mass is further pulled down by $2$ mm and released. The frequency associated with the system and maximum energy in the spring are __________ Hz and __________ J, respectively. (Take g $= 10$ m/s $^2$ )",
+   "o": [
+    "$\\dfrac{5\\sqrt{50}}{\\pi}$ and $8 \\times 10^{-3}$",
+    "$\\dfrac{5\\sqrt{50}}{\\pi}$ and $8$",
+    "$10\\sqrt{50}$ and $2 \\times 10^{-3}$",
+    "$\\dfrac{5\\sqrt{50}}{\\pi}$ and $16 \\times 10^{-3}$"
+   ],
+   "a": 1,
+   "s": "At equilibrium, the restoring force of the spring balances the weight of the mass: $mg = kx_0$ $k = \\dfrac{mg}{x_0} = \\dfrac{0.2 \\times 10}{2 \\times 10^{-3}} = 1000$ N/m The frequency of oscillation is given by: $f = \\dfrac{1}{2\\pi} \\sqrt{\\dfrac{k}{m}}$ $f = \\dfrac{1}{2\\pi} \\sqrt{\\dfrac{1000}{0.2}} = \\dfrac{1}{2\\pi} \\sqrt{5000} = \\dfrac{10\\sqrt{50}}{2\\pi} = \\dfrac{5\\sqrt{50}}{\\pi}$ Hz The maximum energy in the spring corresponds to its maximum elastic potential energy, which occurs at the maximum extension. Maximum extension $x_{max} = x_0 + A = 2 \\text{ mm} + 2 \\text{ mm} = 4 \\text{ mm} = 4 \\times 10^{-3}$ m Maximum energy in the spring $U_{max} = \\dfrac{1}{2} k x_{max}^2$ $U_{max} = \\dfrac{1}{2} \\times 1000 \\times (4 \\times 10^{-3})^2$ $U_{max} = 500 \\times 16 \\times 10^{-6} = 8000 \\times 10^{-6} = 8 \\times 10^{-3}$ J Answer: $\\dfrac{5\\sqrt{50}}{\\pi}$ and $8 \\times 10^{-3}$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-spring-stretches-by-mm-when-it-is-69d8074081239f6567c4f38a"
+  },
+  {
+   "id": "gm-69d8076081239f6567c4f500",
+   "no": 4,
+   "q": "Match List-I with List-II. List-I List-II A. $\\sin^2 \\omega t$ I. Periodic with time period $T = \\dfrac{\\pi}{\\omega}$ but not simple harmonic motion (SHM) B. $\\sin^3(2\\omega t)$ II. Periodic with time period $T = \\dfrac{2\\pi}{\\omega}$ but Not SHM C. $\\sin(\\omega t) + \\cos(\\pi \\omega t)$ III. Periodic with time period $T = \\dfrac{\\pi}{\\omega}$ and SHM D. $\\cos\\omega t + \\cos 2\\omega t$ IV. Non-periodic Choose the correct answer from the options given below :",
+   "o": [
+    "A-III, B-I, C-IV, D-II",
+    "A-II, B-I, C-III, D-IV",
+    "A-III, B-II, C-IV, D-I",
+    "A-II, B-I, C-IV, D-III"
+   ],
+   "a": 1,
+   "s": "For A: $y = \\sin^2 \\omega t = \\dfrac{1 - \\cos 2\\omega t}{2} = \\dfrac{1}{2} - \\dfrac{1}{2} \\cos 2\\omega t$ This represents simple harmonic motion (SHM) about the mean position $y = \\dfrac{1}{2}$ with an angular frequency of $2\\omega$ . The time period is $T = \\dfrac{2\\pi}{2\\omega} = \\dfrac{\\pi}{\\omega}$ . Thus, A matches III. For B: $y = \\sin^3(2\\omega t) = \\dfrac{3\\sin 2\\omega t - \\sin 6\\omega t}{4}$ This is a superposition of two SHMs with angular frequencies $2\\omega$ and $6\\omega$ . It is periodic but not SHM. The time period is the LCM of $T_1 = \\dfrac{2\\pi}{2\\omega} = \\dfrac{\\pi}{\\omega}$ and $T_2 = \\dfrac{2\\pi}{6\\omega} = \\dfrac{\\pi}{3\\omega}$ , which is $T = \\dfrac{\\pi}{\\omega}$ . Thus, B matches I. For C: $y = \\sin(\\omega t) + \\cos(\\pi \\omega t)$ The angular frequencies are $\\omega_1 = \\omega$ and $\\omega_2 = \\pi \\omega$ . The ratio $\\dfrac{\\omega_1}{\\omega_2} = \\dfrac{1}{\\pi}$ is an irrational number. Therefore, the function is non-periodic. Thus, C matches IV. For D: $y = \\cos \\omega t + \\cos 2\\omega t$ This is a superposition of two SHMs with angular frequencies $\\omega$ and $2\\omega$ . It is periodic but not SHM. The time period is the LCM of $T_1 = \\dfrac{2\\pi}{\\omega}$ and $T_2 = \\dfrac{2\\pi}{2\\omega} = \\dfrac{\\pi}{\\omega}$ , which is $T = \\dfrac{2\\pi}{\\omega}$ . Thus, D matches II. The correct matching is A-III, B-I, C-IV, D-II. Answer: A-III, B-I, C-IV, D-II",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-list-ii-a-i-69d8076081239f6567c4f500"
+  },
+  {
+   "id": "gm-69d8074681239f6567c4f3d4",
+   "no": 5,
+   "q": "A uniform disc of radius $R$ and mass $M$ is free to oscillate about the axis $A$ as shown in the figure. For small oscillations the time period is ______. ( $g$ is acceleration due to gravity)",
+   "o": [
+    "$2\\pi\\sqrt{\\dfrac{5R}{4g}}$",
+    "$2\\pi\\sqrt{\\dfrac{2R}{3g}}$",
+    "$2\\pi\\sqrt{\\dfrac{3R}{2g}}$",
+    "$2\\pi\\sqrt{\\dfrac{3R}{g}}$"
+   ],
+   "a": 1,
+   "s": "From the given figure, the axis of rotation is a horizontal line passing through the point $A$ on the edge of the disc. The circular arrow around the axis indicates that the disc oscillates out of its plane, meaning the axis of rotation is a tangent to the disc in its own plane. The moment of inertia of a uniform disc about its diameter is $I_{cm} = \\dfrac{1}{4}MR^2$ . Using the parallel axis theorem, the moment of inertia of the disc about the given axis of rotation is: $I = I_{cm} + MR^2 = \\dfrac{1}{4}MR^2 + MR^2 = \\dfrac{5}{4}MR^2$ The distance from the center of mass of the disc to the axis of rotation is $d = R$ . The time period of a physical pendulum is given by: $T = 2\\pi\\sqrt{\\dfrac{I}{Mgd}}$ Substituting the values of $I$ and $d$ : $T = 2\\pi\\sqrt{\\dfrac{\\dfrac{5}{4}MR^2}{MgR}} = 2\\pi\\sqrt{\\dfrac{5R}{4g}}$ Answer: $2\\pi\\sqrt{\\dfrac{5R}{4g}}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-disc-of-radius-and-mass-is-69d8074681239f6567c4f3d4"
+  },
+  {
+   "id": "gm-6983c1b28bfdbb24356397f6",
+   "no": 6,
+   "q": "The time period of a simple harmonic oscillator is $T=2 \\pi \\sqrt{\\frac{k}{m}}$ . Measured value of mass $(m)$ of the object is 10 g with an accuracy of 10 mg and time for 50 oscillations of the spring is found to be 60 s using a watch of 2 s resolution. Percentage error in determination of spring constant $(k)$ is $\\_\\_\\_\\_$ \\%.",
+   "o": [
+    "7.60",
+    "3.35",
+    "3.43",
+    "6.76"
+   ],
+   "a": 4,
+   "s": "The given formula for time period is $T = 2\\pi \\sqrt{\\frac{k}{m}}$ . Squaring both sides, we get $T^2 = 4\\pi^2 \\frac{k}{m}$ , which gives $k = \\frac{4\\pi^2 m}{T^2}$ . The relative error in $k$ is given by $\\frac{\\Delta k}{k} = \\frac{\\Delta m}{m} + 2\\frac{\\Delta T}{T}$ . Given: $m = 10$ g, $\\Delta m = 10$ mg $= 0.01$ g. Total time for $n=50$ oscillations is $t = 60$ s with resolution $\\Delta t = 2$ s. Since $T = t/n$ , the relative error in $T$ is the same as in $t$ : $\\frac{\\Delta T}{T} = \\frac{\\Delta t}{t}$ . Substituting the values: $\\frac{\\Delta k}{k} = \\frac{0.01}{10} + 2\\left(\\frac{2}{60}\\right)$ . $\\frac{\\Delta k}{k} = 0.001 + \\frac{2}{30} = 0.001 + 0.0666...$ Percentage error $= \\left(0.001 + \\frac{1}{15}\\right) \\times 100 = 0.1 + \\frac{100}{15} = 0.1 + 6.666... = 6.766...\\%$ . Rounding to two decimal places, we get $6.76\\%$ .",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-time-period-of-a-simple-harmonic-oscillator-6983c1b28bfdbb24356397f6"
+  },
+  {
+   "id": "gm-6983c1b28bfdbb24356397f9",
+   "no": 7,
+   "q": "As shown in the figure, a spring is kept in a stretched position with some extension by holding the masses 1 kg and 0.2 kg with a separation more than spring natural length and are released. Assuming the horizontal surface to be frictionless, the angular frequency (in SI unit) of the system is : $k=150 \\mathrm{~N} / \\mathrm{m}$",
+   "o": [
+    "5",
+    "27",
+    "20",
+    "30"
+   ],
+   "a": 4,
+   "s": "Two masses (1 kg and 0.2 kg) connected by a spring (k = 150 N/m) on a frictionless surface undergo oscillation about their center of mass. This two-body problem reduces to SHM with reduced mass $\\mu = \\frac{m_1 m_2}{m_1 + m_2} = \\frac{1 \\times 0.2}{1.2} = \\frac{1}{6}$ kg. The angular frequency is $\\omega = \\sqrt{\\frac{k}{\\mu}} = \\sqrt{\\frac{150}{1/6}} = \\sqrt{900} = 30$ rad/s.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/as-shown-in-the-figure-a-spring-is-6983c1b28bfdbb24356397f9"
+  },
+  {
+   "id": "gm-6983c19f8bfdbb2435639712",
+   "no": 8,
+   "q": "A cylindrical block of mass $M$ and area of cross section $A$ is floating in a liquid of density $\\rho$ and with its axis vertical. When depressed a little and released the block starts oscillating. The period of oscillation is $\\_\\_\\_\\_$ .",
+   "o": [
+    "$\\pi \\sqrt{\\frac{2 M}{\\rho A g}}$",
+    "$\\pi \\sqrt{\\frac{\\rho A}{M g}}$",
+    "$2 \\pi \\sqrt{\\frac{\\rho A}{M g}}$",
+    "$2 \\pi \\sqrt{\\frac{M}{\\rho A g}}$"
+   ],
+   "a": 4,
+   "s": "When the block is depressed by distance $x$ , the additional buoyant force is $F = \\rho Agx$ acting upward as restoring force. Equation of motion: $M\\frac{d^2x}{dt^2} = -\\rho Agx$ . This gives $\\omega^2 = \\frac{\\rho Ag}{M}$ . Period of oscillation: $T = \\frac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\frac{M}{\\rho Ag}}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-block-of-mass-and-area-of-6983c19f8bfdbb2435639712"
+  },
+  {
+   "id": "gm-69d8072d81239f6567c4f2b2",
+   "no": 9,
+   "q": "The equation of motion of a particle is given by $x = a \\sin\\left(50t + \\dfrac{\\pi}{3}\\right)$ cm. The particle will come to rest at time $t_1$ and it will have zero acceleration at time $t_2$ . The $t_1$ and $t_2$ respectively are _______.",
+   "o": [
+    "$\\dfrac{\\pi}{300} \\, s, \\dfrac{\\pi}{75} \\, s$",
+    "$\\dfrac{\\pi}{75} \\, s, \\dfrac{\\pi}{300} \\, s$",
+    "$\\dfrac{\\pi}{300} \\, s, \\dfrac{\\pi}{25} \\, s$",
+    "$\\dfrac{\\pi}{50} \\, s, \\dfrac{\\pi}{100} \\, s$"
+   ],
+   "a": 1,
+   "s": "The equation of motion is given by $x = a \\sin\\left(50t + \\dfrac{\\pi}{3}\\right)$ . Velocity is the rate of change of displacement: $v = \\dfrac{dx}{dt} = 50a \\cos\\left(50t + \\dfrac{\\pi}{3}\\right)$ The particle comes to rest when $v = 0$ . For the first time it comes to rest: $\\cos\\left(50t_1 + \\dfrac{\\pi}{3}\\right) = 0$ $50t_1 + \\dfrac{\\pi}{3} = \\dfrac{\\pi}{2}$ $50t_1 = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{3} = \\dfrac{\\pi}{6}$ $t_1 = \\dfrac{\\pi}{300} \\text{ s}$ Acceleration is the rate of change of velocity: $A = \\dfrac{dv}{dt} = -2500a \\sin\\left(50t + \\dfrac{\\pi}{3}\\right)$ The particle has zero acceleration when $A = 0$ . For the first time it has zero acceleration: $\\sin\\left(50t_2 + \\dfrac{\\pi}{3}\\right) = 0$ $50t_2 + \\dfrac{\\pi}{3} = \\pi$ $50t_2 = \\pi - \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3}$ $t_2 = \\dfrac{2\\pi}{150} = \\dfrac{\\pi}{75} \\text{ s}$ Answer: $\\dfrac{\\pi}{300} \\, s, \\dfrac{\\pi}{75} \\, s$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-equation-of-motion-of-a-particle-is-69d8072d81239f6567c4f2b2"
+  },
+  {
+   "id": "gm-6983c1948bfdbb2435639684",
+   "no": 10,
+   "q": "Two blocks with masses 100 g and 200 g are attached to the ends of springs $A$ and $B$ as shown in figure. The energy stored in $A$ is $E$ . The energy stored in $B$ , when spring constants $k_{A}, k_{B}$ of $A$ and $B$ , respectively satisfy the relation $4 k_{A}=3 k_{B^{\\prime}}$ , is :",
+   "o": [
+    "$\\frac{4}{3} E$",
+    "4E",
+    "3E",
+    "$2 E$"
+   ],
+   "a": 3,
+   "s": "For blocks hanging in equilibrium, spring extensions are: $x_A = \\frac{m_A g}{k_A} = \\frac{100g}{k_A}$ and $x_B = \\frac{m_B g}{k_B} = \\frac{200g}{k_B}$ . Energy stored: $E = \\frac{1}{2}k_A x_A^2 = \\frac{5000g^2}{k_A}$ and $U_B = \\frac{1}{2}k_B x_B^2 = \\frac{20000g^2}{k_B}$ . Taking ratio: $\\frac{U_B}{E} = 4 \\cdot \\frac{k_A}{k_B}$ . Given $4k_A = 3k_B$ , we have $\\frac{k_A}{k_B} = \\frac{3}{4}$ . Therefore: $U_B = 4E \\cdot \\frac{3}{4} = 3E$ .",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/two-blocks-with-masses-100-g-and-200-6983c1948bfdbb2435639684"
+  },
+  {
+   "id": "gm-6983c1948bfdbb2435639685",
+   "no": 11,
+   "q": "A simple pendulum of string length 30 cm performs 20 oscillations in 10 s. The length of the string required for the pendulum to perform 40 oscillations in the same time duration is $\\_\\_\\_\\_$ cm. [Assume that the mass of the pendulum remains same.]",
+   "o": [
+    "7.5",
+    "0.75",
+    "120",
+    "15"
+   ],
+   "a": 1,
+   "s": "Period of simple pendulum: $T = \\frac{\\text{time}}{\\text{number of oscillations}}$ Initial period: $T_1 = \\frac{10}{20} = 0.5$ s Required period: $T_2 = \\frac{10}{40} = 0.25$ s Using $T = 2\\pi\\sqrt{\\frac{L}{g}}$ , the ratio is: $\\frac{T_2}{T_1} = \\sqrt{\\frac{L_2}{L_1}}$ $\\frac{0.25}{0.5} = \\sqrt{\\frac{L_2}{30}} \\Rightarrow 0.5 = \\sqrt{\\frac{L_2}{30}}$ $0.25 = \\frac{L_2}{30} \\Rightarrow L_2 = 7.5$ cm",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-pendulum-of-string-length-30-cm-6983c1948bfdbb2435639685"
+  },
+  {
+   "id": "gm-68542c5d7c09d044e4c1a19b",
+   "no": 12,
+   "q": "Two simple pendulums having lengths $l_1$ and $l_2$ with negligible string mass undergo angular displacements $\\theta_1$ and $\\theta_2$ , from their mean positions, respectively. If the angular accelerations of both pendulums are same, then which expression is correct?",
+   "o": [
+    "$\\theta_1 l_2^2=\\theta_2 l_1^2$",
+    "$\\theta_1 l_1=\\theta_2 l_2$",
+    "$\\theta_1 l_1^2=\\theta_2 l_2^2$",
+    "$\\theta_1 l_2=\\theta_2 l_1$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\omega=\\sqrt{\\frac{\\mathrm{g}}{\\ell}} \\\\ & \\alpha=-\\omega^2 \\theta \\\\ & \\therefore \\frac{\\mathrm{~g}}{\\ell_1} \\theta_1=\\frac{\\mathrm{g}}{\\ell_2} \\theta_2 \\\\ & \\Rightarrow \\theta_1 \\ell_2=\\theta_2 \\ell_2\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-simple-pendulums-having-lengths-and-with-negligible-68542c5d7c09d044e4c1a19b"
+  },
+  {
+   "id": "gm-68542c5e7c09d044e4c1a19c",
+   "no": 13,
+   "q": "The amplitude and phase of a wave that is formed by the superposition of two harmonic travelling waves, $\\mathrm{y}_1(\\mathrm{x}, \\mathrm{t})=4 \\sin (\\mathrm{kx}-\\omega \\mathrm{t})$ and $\\mathrm{y}_2(\\mathrm{x}, \\mathrm{t})=2 \\sin \\left(\\mathrm{kx}-\\omega \\mathrm{t}+\\frac{2 \\pi}{3}\\right)$ , are $:$ (Take the angular frequency of initial waves same as $\\omega$ )",
+   "o": [
+    "$\\left[6, \\frac{2 \\pi}{3}\\right]$",
+    "$\\left[6, \\frac{\\pi}{3}\\right]$",
+    "$\\left[\\sqrt{3}, \\frac{\\pi}{6}\\right]$",
+    "$\\left[2 \\sqrt{3}, \\frac{\\pi}{6}\\right]$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\begin{array}{l}\\mathrm{A}=\\sqrt{2^2+4^2+2 \\times 2 \\times 4 \\times \\cos 120^{\\circ}} \\\\ \\quad=\\sqrt{12}=2 \\sqrt{3} \\\\ \\tan \\phi=\\frac{2 \\sin 120^{\\circ}}{4+2 \\cos 120^{\\circ}}=\\frac{\\sqrt{3}}{3}=\\frac{1}{\\sqrt{3}} \\\\ \\phi=\\frac{\\pi}{6}\\end{array}\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Superposition of S.H.M’s and Resonance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-amplitude-and-phase-of-a-wave-that-68542c5e7c09d044e4c1a19c"
+  },
+  {
+   "id": "gm-6983c1828bfdbb24356395a3",
+   "no": 14,
+   "q": "The kinetic energy of a simple harmonic oscillator is oscillating with angular frequency of $176 \\mathrm{rad} / \\mathrm{s}$ . The frequency of this simple harmonic oscillator is $\\_\\_\\_\\_$ Hz. $\\left[\\right.$ take $\\left.\\pi=\\frac{22}{7}\\right]$",
+   "o": [
+    "14",
+    "28",
+    "176",
+    "88"
+   ],
+   "a": 1,
+   "s": "In a simple harmonic oscillator, if the displacement is $x = A \\sin(\\omega t + \\phi)$ , the velocity is $v = A\\omega \\cos(\\omega t + \\phi)$ . The kinetic energy is given by $K = \\frac{1}{2}mv^2 = \\frac{1}{2}m A^2 \\omega^2 \\cos^2(\\omega t + \\phi)$ . Using the identity $\\cos^2 \\theta = \\frac{1 + \\cos 2\\theta}{2}$ , we get $K = \\frac{1}{4}m A^2 \\omega^2 [1 + \\cos(2\\omega t + 2\\phi)]$ . The angular frequency of the kinetic energy oscillation is $\\omega_{KE} = 2\\omega$ , where $\\omega$ is the angular frequency of the SHM. Given $\\omega_{KE} = 176$ rad/s, we have $2\\omega = 176$ , which gives $\\omega = 88$ rad/s. The frequency of the simple harmonic oscillator is $f = \\frac{\\omega}{2\\pi}$ . Substituting the values: $f = \\frac{88}{2 \\times \\frac{22}{7}} = \\frac{88 \\times 7}{44} = 2 \\times 7 = 14$ Hz.",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-kinetic-energy-of-a-simple-harmonic-oscillator-6983c1828bfdbb24356395a3"
+  },
+  {
+   "id": "gm-68542c5e7c09d044e4c1a19d",
+   "no": 15,
+   "q": "Two blocks of masses $m$ and $M,(M \\gt m)$ , are placed on a frictionless table as shown in figure. A massless spring with spring constant k is attached with the lower block. If the system is slightly displaced and released then ( $\\mu=$ coefficient of friction between the two blocks) (A) The time period of small oscillation of the two blocks is $\\mathrm{T}=2 \\pi \\sqrt{\\frac{(\\mathrm{~m}+\\mathrm{M})}{\\mathrm{k}}}$ (B) The acceleration of the blocks is $\\mathrm{a}=\\frac{\\mathrm{kx}}{\\mathrm{M}+\\mathrm{m}}$ ( $\\mathrm{x}=$ displacement of the blocks from the mean position) (C) The magnitude of the frictional force on the upper block is $\\frac{m \\mu|x|}{M+m}$ (D) The maximum amplitude of the upper block, if it does not slip, is $\\frac{\\mu(M+m) g}{k}$ (E) Maximum frictional force can be $\\mu(\\mathrm{M}+\\mathrm{m}) \\mathrm{g}$ . Choose the correct answer from the options given below:",
+   "o": [
+    "A, B, D Only",
+    "B, C, D Only",
+    "C, D, E Only",
+    "A, B, C Only"
+   ],
+   "a": 1,
+   "s": "(A) As both blocks moving together so Time period $=2 \\pi \\sqrt{\\frac{\\mathrm{~m}}{\\mathrm{~K}}} ;$ where $\\mathrm{m}=\\mathrm{M}+\\mathrm{m}$ $\\mathrm{T}=2 \\pi \\sqrt{\\frac{\\mathrm{M}+\\mathrm{m}}{\\mathrm{~K}}}$ (B) Let block is displaced by x in $(+\\mathrm{ve})$ direction so force on block will be in(-ve) direction $\\begin{aligned}<br/>& \\mathrm{F}=-\\mathrm{Kx} \\\\ & (\\mathrm{M}+\\mathrm{m}) \\mathrm{a}=-\\mathrm{Kx} \\\\ & \\mathrm{a}=-\\frac{\\mathrm{Kx}}{(\\mathrm{M}+\\mathrm{m})}<br/>\\end{aligned}$ (C) As upper block is moving due to friction thus $\\mathrm{f}=\\mathrm{ma}=\\frac{\\mathrm{mKx}}{(\\mathrm{M}+\\mathrm{m})}$ (D) This option is like two block problem in friction for maximum amplitude, force on block is also maximum, for which both blocks are moving together. $\\begin{aligned}<br/>& K A=(M+m) a \\\\ & a=\\frac{K A}{(M+m)} \\\\ & f=m a=\\frac{m K A}{(M+m)} \\\\ & f_{\\max }=f_L=\\mu \\mathrm{mg} \\\\ & f=\\mu m g \\\\ & \\frac{m K A}{(M+m)}=\\mu m g \\\\ & A=\\frac{\\mu(M+m) g}{K}<br/>\\end{aligned}$ (E) Maximum friction can be $\\mu \\mathrm{mg}$ as force is acting between blocks \\& normal force here is mg.",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-blocks-of-masses-and-are-placed-68542c5e7c09d044e4c1a19d"
+  },
+  {
+   "id": "gm-68542c5d7c09d044e4c1a19a",
+   "no": 16,
+   "q": "A particle is subjected two simple harmonic motions as : $\\mathrm{x}_1=\\sqrt{7} \\sin 5 \\mathrm{tcm}$ and $x_2=2 \\sqrt{7} \\sin \\left(5 t+\\frac{\\pi}{3}\\right) \\mathrm{cm}$ where x is displacement and $t$ is time in seconds. The maximum acceleration of the particle is $\\mathrm{x} \\times 10^{-2} \\mathrm{~ms}^{-2}$ . The value of x is :",
+   "o": [
+    "$175$",
+    "$25 \\sqrt{7}$",
+    "$5 \\sqrt{7}$",
+    "$125$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{x}_1=\\sqrt{7} \\sin 5 \\mathrm{t} \\\\ & \\mathrm{x}_2=2 \\sqrt{7} \\sin \\left(5 \\mathrm{t}+\\frac{\\pi}{3}\\right)\\end{aligned}$ From phasor, $\\therefore$ Amplitude of resultant $\\mathrm{SHM}=7$ $\\begin{aligned} & \\phi=\\tan ^{-1} \\frac{2 \\sqrt{7} \\times \\sqrt{3} / 2}{\\sqrt{7}+2 \\sqrt{7} \\times \\frac{1}{2}}=\\tan ^{-1} \\frac{\\sqrt{21}}{2 \\sqrt{7}}=\\tan ^{-1} \\frac{\\sqrt{3}}{2} \\\\ & \\therefore \\quad \\mathrm{X}_{\\mathrm{R}}=7 \\sin (5 \\mathrm{t}+\\phi) \\\\ & \\quad \\mathrm{a}_{\\mathrm{R}}=-7 \\times 25 \\sin (5 \\mathrm{t}+\\phi) \\\\ & \\therefore \\mathrm{a}_{\\max }=175 \\mathrm{~cm} / \\mathrm{sec}=175 \\times 10^{-2} \\mathrm{~m} / \\mathrm{sec}\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-subjected-two-simple-harmonic-motions-68542c5d7c09d044e4c1a19a"
+  },
+  {
+   "id": "gm-67a2eecfc8b73881fdaea313",
+   "no": 17,
+   "q": "Given below are two statements : one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Time period of a simple pendulum is longer at the top of a mountain than that at the base of the mountain. Reason (R): Time period of a simple pendulum decreases with increasing value of acceleration due to gravity and vice-versa. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Both \\((\\mathbf{A})\\) and \\((\\mathbf{R})\\) are true and \\((\\mathbf{R})\\) is the correct explanation of \\((\\mathbf{A})\\)",
+    "(A) is true but (R) is false",
+    "(A) is false but (R) is true",
+    "Both \\((\\mathbf{A})\\) and \\((\\mathbf{R})\\) are true but \\((\\mathbf{R})\\) is not the correct explanation of \\((\\mathbf{A})\\)"
+   ],
+   "a": 1,
+   "s": "As h increases, g decreases, T increases $\\begin{aligned} & \\mathrm{T}=2 \\pi \\sqrt{\\frac{\\ell}{\\mathrm{~g}}} \\\\ & \\mathrm{~g}=\\frac{\\mathrm{g}_0 \\mathrm{R}^2}{(\\mathrm{R}+\\mathrm{h})^2} \\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-67a2eecfc8b73881fdaea313"
+  },
+  {
+   "id": "gm-67a2eed6c8b73881fdaea34e",
+   "no": 18,
+   "q": "Two bodies A and B of equal mass are suspended from two massless springs of spring constant $k_1$ and $k_2$ , respectively. If the bodies oscillate vertically such that their amplitudes are equal, the ratio of the maximum velocity of $A$ to the maximum velocity of $B$ is",
+   "o": [
+    "$\\frac{\\mathrm{k}_1}{\\mathrm{k}_2}$",
+    "$\\sqrt{\\frac{\\mathrm{k}_1}{\\mathrm{k}_2}}$",
+    "$\\sqrt{\\frac{\\mathrm{k}_2}{\\mathrm{k}_1}}$",
+    "$\\frac{\\mathrm{k}_2}{\\mathrm{k}_1}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{V}_1=\\mathrm{A}_1 \\omega_1 \\\\ & \\mathrm{~V}_2=\\mathrm{A}_2 \\omega_2 \\\\ & \\mathrm{~A}_1=\\mathrm{A}_2 \\\\ & \\frac{\\mathrm{~V}_1}{\\mathrm{~V}_2}=\\frac{\\omega_1}{\\omega_2}=\\frac{\\sqrt{\\frac{\\mathrm{K}_1}{\\mathrm{~m}}}}{\\sqrt{\\frac{\\mathrm{~K}_2}{\\mathrm{~m}}}} \\\\ & \\frac{\\mathrm{~V}_1}{\\mathrm{~V}_2}=\\sqrt{\\frac{\\mathrm{K}_1}{\\mathrm{~K}_2}}\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-a-and-b-of-equal-mass-67a2eed6c8b73881fdaea34e"
+  },
+  {
+   "id": "gm-67a2eeabc8b73881fdaea1df",
+   "no": 19,
+   "q": "A particle is executing simple harmonic motion with time period 2 s and amplitude 1 cm . If D and d are the total distance and displacement covered by the particle in 12.5 s , then $\\frac{\\mathrm{D}}{\\mathrm{d}}$ is",
+   "o": [
+    "$\\frac{16}{5}$",
+    "$10$",
+    "$\\frac{15}{4}$",
+    "$25$"
+   ],
+   "a": 4,
+   "s": "A = 1 cm $\\begin{aligned} & \\mathrm{n}=\\frac{12.5}{2}=6.25 \\text { cycles } \\\\ & \\therefore \\mathrm{D}=4 \\times 6+1=25 \\\\ & \\mathrm{~d}=1 \\\\ & \\frac{D}{d}=25\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-executing-simple-harmonic-motion-with-67a2eeabc8b73881fdaea1df"
+  },
+  {
+   "id": "gm-67a2eec5c8b73881fdaea2bf",
+   "no": 20,
+   "q": "Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : Knowing initial position $x_0$ and initial momentum $p_0$ is enough to determine the position and momentum at any time $t$ for a simple harmonic motion with a given angular frequency $\\omega$ . Reason (R): The amplitude and phase can be expressed in terms of $x_0$ and $\\mathrm{p}_0$ . In the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "(A) is false but (R) is true",
+    "(A) is true but (R) is false",
+    "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+    "Both $(\\mathbf{A})$ and $(\\mathbf{R})$ are true and $(\\mathbf{R})$ is the correct explanation of $(\\mathbf{A})$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\text { If we express position } x(t)=A \\sin (\\omega t+\\phi) \\\\ & \\text { then } x_0=A \\sin \\phi \\\\ & v_0=A \\omega \\cos \\phi \\\\ & \\Rightarrow \\tan \\phi=\\frac{\\omega x_0}{v_0} \\\\ & A=\\sqrt{x_0^2+\\frac{v_0^2}{\\omega^2}}\\end{aligned}$ Hence both position and linear momentum of a particle can be expressed as a function of time if we know initial momentum and position",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-67a2eec5c8b73881fdaea2bf"
+  },
+  {
+   "id": "gm-67a2ee9ac8b73881fdaea14e",
+   "no": 21,
+   "q": "A light hollow cube of side length 10 cm and mass 10 g , is floating in water. It is pushed down and released to execute simple harmonic oscillations. The time period of oscillations is $y \\pi \\times 10^{-2} \\mathrm{~s}$ , where the value of $y$ is (Acceleration due to gravity, $g=10 \\mathrm{~m} / \\mathrm{s}^2$ , density of water $=10^3 \\mathrm{~kg} / \\mathrm{m}^3$ )",
+   "o": [
+    "$6$",
+    "$2$",
+    "$4$",
+    "$1$"
+   ],
+   "a": 2,
+   "s": "Additional buoyant force $\\begin{aligned} & g \\rho a^2 x=\\sigma a^3 A \\\\ & A=\\frac{\\rho}{\\sigma} \\frac{g}{a} x \\\\ & T=2 \\pi \\sqrt{\\frac{\\sigma a}{\\rho g}} \\end{aligned}$ Now, $\\sigma=\\frac{10 \\times 10^{-3}}{10^{-3}}=10$ $\\begin{aligned} \\Rightarrow \\quad T & =2 \\pi \\sqrt{\\frac{10 \\times 0.1}{10^3 \\times 10}} \\\\ & =2 \\pi \\times 10^{-2}\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-light-hollow-cube-of-side-length-10-67a2ee9ac8b73881fdaea14e"
+  },
+  {
+   "id": "gm-67a2ee90c8b73881fdaea100",
+   "no": 22,
+   "q": "Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A) : A simple pendulum is taken to a planet of mass and radius, 4 times and 2 times, respectively, than the Earth. The time period of the pendulum remains same on earth and the planet. Reason (R): The mass of the pendulum remains unchanged at Earth and the other planet. In the light of the above statements, choose the correct answer from the options given below :",
+   "o": [
+    "$(\\mathbf{A})$ is false but (R) is true",
+    "(A) is true but (R) is false",
+    "Both $(\\mathbf{A})$ and $(\\mathbf{R})$ are true and $(\\mathbf{R})$ is the correct explanation of $(\\mathbf{A})$",
+    "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & g=\\frac{G M}{R^2} \\\\ & g^{\\prime}=\\frac{G(4 M)}{(2 R)^2}=g \\end{aligned}$ A is correct, $R$ is correct ; but since $T=2 \\pi \\sqrt{\\frac{\\ell}{g}}$ doesn't depend on mass ; R doesn't explain A .",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-67a2ee90c8b73881fdaea100"
+  },
+  {
+   "id": "gm-6644670d970e6e9ab542cfbf",
+   "no": 23,
+   "q": "In simple harmonic motion, the total mechanical energy of given system is $E$ . If mass of oscillating particle $P$ is doubled then the new energy of the system for same amplitude is:",
+   "o": [
+    "$E$",
+    "$E / \\sqrt{2}$",
+    "$2 E$",
+    "$E \\sqrt{2}$"
+   ],
+   "a": 1,
+   "s": "$\\text {T.E. }=\\frac{1}{2} \\mathrm{kA}^2$ since A is same T.E. will be same.",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-simple-harmonic-motion-the-total-mechanical-energy-6644670d970e6e9ab542cfbf"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d68714",
+   "no": 24,
+   "q": "In a linear Simple Harmonic Motion (SHM) (A) Restoring force is directly proportional to the displacement. (B) The acceleration and displacement are opposite in direction. (C) The velocity is maximum at mean position. (D) The acceleration is minimum at extreme points. Choose the correct answer from the options given below:",
+   "o": [
+    "C and D only",
+    "A , &#160; C and D only",
+    "A , &#160; B and C only",
+    "A , &#160; B and D only"
+   ],
+   "a": 3,
+   "s": "The equations of SHM is given by F = &#8211; k x &#8658; a = &#8211; &#969; 2 x Velocity is given by, v = &#969; A 2 - x 2 . Clearly, velocity is maximum at mean position and acceleration is maximum at extreme positions. Hence, this is the correct option.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/in-a-linear-simple-harmonic-motion-shm-a-648b5a71417cc3fb48d68714"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686b4",
+   "no": 25,
+   "q": "A particle executes SHM of amplitude &#160; A . The distance from the mean position when its kinetic energy becomes equal to its potential energy is:",
+   "o": [
+    "1 2 A",
+    "2 A",
+    "2 A",
+    "1 2 A"
+   ],
+   "a": 1,
+   "s": "The potential energy is given by U = m &#969; 2 x 2 2 The kinetic energy is given by K = m &#969; 2 ( A 2 - x 2 ) 2 . Using the condition that K = U , 1 2 m &#969; 2 A 2 - x 2 = 1 2 m &#969; 2 x 2 &#8658; x = A 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-shm-of-amplitude-a-648b5a71417cc3fb48d686b4"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685fb",
+   "no": 26,
+   "q": "A particle is executing simple harmonic motion (SHM). The ratio of potential energy and kinetic energy of the particle when its displacement is half of its amplitude will be",
+   "o": [
+    "1 &#160; : &#160; 1",
+    "1 &#160; : &#160; 3",
+    "2 &#160; : &#160; 1",
+    "1 &#160; : &#160; 4"
+   ],
+   "a": 2,
+   "s": "The formula to calculate the potential energy of the particle executing SHM is given by P = 1 2 m &#969; 2 x 2 &#160; &#160; &#160; . . . 1 The formula to calculate the kinetic energy of the same particle is given by K = 1 2 m &#969; 2 A 2 - x 2 &#160; &#160; &#160; . . . 2 Divide equation (1) by equation (2) to obtain the required ratio. P K = 1 2 m &#969; 2 x 2 1 2 m &#969; 2 A 2 - x 2 = x 2 A 2 - x 2 &#160; &#160; &#160; . . . 3 Substitute A 2 for x into equation (3) to calculate the required ratio. P K = A 2 2 A 2 - A 2 2 = &#160; 1 3",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-executing-simple-harmonic-motion-shm-648b5a71417cc3fb48d685fb"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68499",
+   "no": 27,
+   "q": "A particle executes S.H.M. of amplitude A along x -axis. At t = 0 , the position of the particle is x = A 2 and it moves along positive x -axis. The displacement of particle in time t is x = A &#160; sin &#969; t &#160; + &#160; &#948; , then the value &#948; will be",
+   "o": [
+    "&#960; 2",
+    "&#960; 6",
+    "&#960; 3",
+    "&#960; 4"
+   ],
+   "a": 2,
+   "s": "Given, the instantaneous equation of motion of the particle is x = A &#160; sin &#969; t + &#948; &#160; &#160; &#160; . . . 1 As the particle is moving along positive x -axis, v = d x d t &#62; 0 . Substitute 0 for t and A 2 for x into equation (1) and solve to calculate the required phase difference. A 2 = A sin &#969; &#215; 0 + &#948; &#8658; sin &#948; = 1 2 = sin &#960; 6 &#8658; &#948; = &#960; 6",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-s-h-m-of-amplitude-a-along-648b5a70417cc3fb48d68499"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684f1",
+   "no": 28,
+   "q": "For a periodic motion represented by the equation y = sin&#969; t + cos&#969; t the amplitude of the motion is",
+   "o": [
+    "1",
+    "0 . 5",
+    "2",
+    "2"
+   ],
+   "a": 4,
+   "s": "Given the equation of motion is y = sin&#969; t + cos&#969; t &#160; &#160; &#160; . . . 1 Simplify equation (1) to obtain the standard form: y = 2 sin &#969; t cos &#960; 4 + cos &#969; t sin &#960; 4 = 2 sin &#969; t + &#960; 4 &#160; &#160; &#160; . . . 2 Comparing equation (2) with standard equation of SHM y = A sin &#969; t + &#981; , we get amplitude of the given oscillation as 2 .",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-a-periodic-motion-represented-by-the-equation-648b5a70417cc3fb48d684f1"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d6843c",
+   "no": 29,
+   "q": "For particle P revolving round the centre O with radius of circular path r and regular velocity &#969; , as shown in below figure, the projection of O P on the x -axis at time t is",
+   "o": [
+    "x ( t ) = r &#160; cos &#969; t - &#960; 6",
+    "x ( t ) = r &#160; cos &#969; t + &#960; 6",
+    "x ( t ) = r &#160; sin &#969; t + &#960; 6",
+    "x ( t ) = r &#160; cos ( &#969; t )"
+   ],
+   "a": 2,
+   "s": "As can be seen from the diagram, the initial phase of the particle is given by &#966; = 30 &#176; = &#160; &#960; 6 The equation of motion of the particle at its initial position at time t = 0 can be written as x t = r cos &#952; &#160; &#160; &#160; . . . ( 1 ) where, &#952; is the angular displacement of the particle at time t = t . Since, the position of the particle at a later instant of time always lags behind its initial position at time t = 0 , the equation of motion of the particle at any instant of time is given by x t = r cos &#952; + &#966; &#160; &#160; &#160; . . . 2 Substitute the values of the known parameters into equation (2) to obtain the required expression x ( t ) = r &#160; cos &#969; t + &#960; 6",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-particle-p-revolving-round-the-centre-o-648b5a70417cc3fb48d6843c"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653b2",
+   "no": 30,
+   "q": "If a spring has time period T, and is cut into n equal parts, then the time period of each part will be",
+   "o": [
+    "$\\mathrm{T} \\sqrt{\\mathrm{n}}$",
+    "$\\mathrm{T} / \\sqrt{\\mathrm{n}}$",
+    "$\\mathrm{nT}$",
+    "$\\mathrm{T}$"
+   ],
+   "a": 2,
+   "s": "Spring constant becomes $n$ times for each piece. $T=2 \\pi \\sqrt{\\mathrm{m} / \\mathrm{k}}$ $$ \\frac{T_1}{T_2}=\\frac{\\sqrt{n K}}{K} \\text { or } T_2=T / \\sqrt{n} $$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/if-a-spring-has-time-period-t-and-648b5a61417cc3fb48d653b2"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65393",
+   "no": 31,
+   "q": "In a simple harmonic oscillator, at the mean position",
+   "o": [
+    "kinetic energy is minimum, potential energy is maximum",
+    "both kinetic and potential energies are maximum",
+    "kinetic energy is maximum, potential energy is minimum",
+    "both kinetic and potential energies are minimum"
+   ],
+   "a": 3,
+   "s": "K.E. is maximum and P.E minimum at mean position",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/in-a-simple-harmonic-oscillator-at-the-mean-648b5a61417cc3fb48d65393"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d653b6",
+   "no": 32,
+   "q": "A child swinging on a swing in sitting position, stands up, then the time period of the swing will",
+   "o": [
+    "increase",
+    "decrease",
+    "remains same",
+    "increases if the child is tall and decreases if the child is short"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{T}=2 \\pi \\sqrt{\\mathrm{l}_{\\mathrm{eff}} / 8} ; \\mathrm{l}_{\\mathrm{eff}}$ decreases when the child stands up.",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/a-child-swinging-on-a-swing-in-sitting-648b5a61417cc3fb48d653b6"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d654a0",
+   "no": 33,
+   "q": "A body executes simple harmonic motion. The potential energy (P.E), the kinetic energy (K.E) and total energy (T.E) are measured as a function of displacement $x$ . Which of the following statements is true?",
+   "o": [
+    "K.E. is maximum when $x=0$",
+    "T.E is zero when $x=0$",
+    "K.E is maximum when $\\mathrm{x}$ is maximum",
+    "P.E. is maximum when $x=0$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-body-executes-simple-harmonic-motion-the-potential-648b5a61417cc3fb48d654a0"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65496",
+   "no": 34,
+   "q": "The displacement of a particle varies according to the relation $x=4(\\cos \\pi t+\\sin \\pi t)$ . The amplitude of the particle is",
+   "o": [
+    "$-4$",
+    "$4$",
+    "$4 \\sqrt{2}$",
+    "$8$"
+   ],
+   "a": 3,
+   "s": "$\\left.x=4(\\cos \\pi t+\\sin \\pi t)=4\\left[\\sin \\left(\\frac{\\pi}{2}-\\pi t\\right)\\right]+\\sin \\pi t\\right]=4\\left[2 \\times \\sin \\left(\\frac{\\pi t-\\frac{\\pi}{2}-\\pi t}{2}\\right) \\cos \\left(\\frac{\\pi \\mathrm{t}-\\frac{\\pi}{2}+\\pi \\mathrm{t}}{2}\\right)\\right]$ $=8\\left[\\sin \\frac{\\pi}{4} \\cdot \\cos \\left(-\\frac{\\pi}{4}+\\pi t\\right)\\right]$ $=\\frac{8}{\\sqrt{2}} \\cdot \\cos \\left[\\pi t-\\frac{\\pi}{4}\\right]=4 \\sqrt{2} \\cos \\left[\\pi t-\\frac{\\pi}{4}\\right]$ Comparing it with standard equation $X=A \\cos (w t-K x) \\quad \\Rightarrow A=4 \\sqrt{2}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-a-particle-varies-according-to-648b5a61417cc3fb48d65496"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65489",
+   "no": 35,
+   "q": "Two particles $\\mathrm{A}$ and $\\mathrm{B}$ of equal masses are suspended from two massless springs of spring constant $\\mathrm{k}_1$ and $\\mathrm{k}_2$ , respectively. If the maximum velocities, during oscillation, are equal, the ratio of amplitude of $A$ and $B$ is",
+   "o": [
+    "$\\sqrt{\\frac{\\mathrm{k}_1}{\\mathrm{k}_2}}$",
+    "$\\frac{\\mathrm{k}_2}{\\mathrm{k}_1}$",
+    "$\\sqrt{\\frac{\\mathrm{k}_2}{\\mathrm{k}_1}}$",
+    "$\\frac{\\mathrm{k}_1}{\\mathrm{k}_2}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{V}_{\\max }=\\omega \\mathrm{A}=\\mathrm{m} \\omega^2 \\mathrm{I}=\\mathrm{k}$ $\\Rightarrow \\omega^2=\\frac{\\mathrm{k}}{\\mathrm{m}} \\Rightarrow \\omega=\\sqrt{\\frac{\\mathrm{k}}{\\mathrm{m}}} \\quad \\Rightarrow \\omega \\propto \\sqrt{\\mathrm{K}} \\quad$ or $\\quad \\frac{\\omega_1}{\\omega_2}=\\sqrt{\\frac{\\mathrm{k}_1}{\\mathrm{k}_2}}$ $\\mathrm{V}_{\\mathrm{A}} \\max =\\mathrm{V}_{\\mathrm{B}} \\max \\quad \\Rightarrow\\left(\\sqrt{\\frac{\\mathrm{k}_1}{\\mathrm{~m}}}\\right)\\left(\\mathrm{A}_1\\right)=\\left(\\sqrt{\\frac{\\mathrm{k}_2}{\\mathrm{~m}}}\\right)\\left(\\mathrm{A}_2\\right) \\Rightarrow \\frac{\\mathrm{A}_1}{\\mathrm{~A}_2}=\\sqrt{\\frac{\\mathrm{k}_2}{\\mathrm{k}_1}}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-and-of-equal-masses-are-suspended-648b5a61417cc3fb48d65489"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65562",
+   "no": 36,
+   "q": "A particle of mass $m$ is attached to a spring (of spring constant $k$ ) and has a natural angular frequency $\\omega_0$ . An external force $F(t)$ proportional to $\\cos \\omega t\\left(\\omega \\neq \\omega_0\\right)$ is applied to the oscillator. The time displacement of the oscillator will be proportional to",
+   "o": [
+    "$\\frac{\\mathrm{m}}{\\omega_0^2-\\omega^2}$",
+    "$\\frac{1}{m\\left(\\omega_0^2-\\omega^2\\right)}$",
+    "$\\frac{1}{m\\left(\\omega_0^2+\\omega^2\\right)}$",
+    "$\\frac{m}{\\omega_0^2+\\omega^2}$"
+   ],
+   "a": 2,
+   "s": "For forced oscillations, the displacement is given by $$ \\mathrm{x}=\\mathrm{A} \\sin (\\omega \\mathrm{t}+\\phi) \\text { with } \\mathrm{A}=\\frac{\\mathrm{F}_0 / \\mathrm{m}}{\\omega_0^2-\\omega^2} $$",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-is-attached-to-a-648b5a61417cc3fb48d65562"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65563",
+   "no": 37,
+   "q": "In forced oscillation of a particle the amplitude is maximum for a frequency $\\omega_1$ of the force, while the energy is maximum for a frequency $\\omega_2$ of the force, then",
+   "o": [
+    "$\\omega_1=\\omega_2$",
+    "$\\omega_1>\\omega_2$",
+    "$\\omega_1 < \\omega_2$ when damping is small and $\\omega_1>\\omega_2$ when damping is large",
+    "$\\omega_1 < \\omega_2$"
+   ],
+   "a": 1,
+   "s": "Both amplitude and energy get maximised when the frequency is equal to the natural frequency. This is the condition of resonance. $$ \\omega_1=\\omega_2 $$",
+   "c": "Oscillations",
+   "topic": "Superposition of S.H.M's and Resonance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/in-forced-oscillation-of-a-particle-the-amplitude-648b5a61417cc3fb48d65563"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65487",
+   "no": 38,
+   "q": "A mass $\\mathrm{M}$ is suspended from a spring of negligible mass. The spring is pulled a little and then released so that the mass executes SHM of time period T. If the mass is increased by $\\mathrm{m}$ , the time period becomes $\\frac{5 \\mathrm{~T}}{3}$ . Then the ratio of $\\frac{\\mathrm{m}}{\\mathrm{M}}$ is",
+   "o": [
+    "$\\frac{3}{5}$",
+    "$\\frac{25}{9}$",
+    "$\\frac{16}{9}$",
+    "$\\frac{5}{3}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{T}=2 \\pi \\sqrt{\\frac{\\mathrm{M}}{\\mathrm{K}}}$ $\\frac{5 \\mathrm{~T}}{3}=2 \\pi \\sqrt{\\frac{\\mathrm{M}+\\mathrm{m}}{\\mathrm{K}}}$ Dividing equation (ii) by equation (i), $\\frac{5}{3}=\\sqrt{\\frac{\\mathrm{M}+\\mathrm{m}}{\\mathrm{M}}}$ . Squaring both the sides $\\frac{25}{9}=\\frac{M+m}{M}=1+\\frac{m}{M} \\Rightarrow \\frac{m}{M}=\\frac{25}{9}-1=\\frac{16}{9}$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-is-suspended-from-a-spring-of-648b5a61417cc3fb48d65487"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65560",
+   "no": 39,
+   "q": "The total energy of particle, executing simple harmonic motion is",
+   "o": [
+    "$\\propto \\mathbf{X}$",
+    "$\\propto x^2$",
+    "independent of $x$",
+    "$\\propto x^{1 / 2}$"
+   ],
+   "a": 3,
+   "s": "In simple harmonic motion, as a particle is displaced from its mean position, its kinetic energy is converted to potential energy and vice versa and total energy remains constant. The total energy of simple harmonic motion is independent of $x$ .",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-total-energy-of-particle-executing-simple-harmonic-648b5a61417cc3fb48d65560"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6555f",
+   "no": 40,
+   "q": "A particle at the end of a spring executes simple harmonic motion with a period $t_1$ , while the corresponding period for another spring is $t_2$ . If the period of oscillation with the two springs in series is $\\mathrm{t}$ , then",
+   "o": [
+    "$\\mathrm{T}=\\mathrm{t}_1+\\mathrm{t}_2$",
+    "$\\propto \\mathrm{x}^2$",
+    "$\\mathrm{T}^{-1}=\\mathrm{t}_1^{-1}+\\mathrm{t}_2^{-1}$",
+    "$\\mathrm{T}^{-2}=\\mathrm{t}_1^2+\\mathrm{t}_2^2$"
+   ],
+   "a": 2,
+   "s": "$t_1^2+t_2^2=T^2$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-at-the-end-of-a-spring-648b5a61417cc3fb48d6555f"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6555e",
+   "no": 41,
+   "q": "The bob of a simple pendulum executes simple harmonic motion in water with a period $t$ , while the period of oscillation of the bob is $t_0$ in air. Neglecting frictional force of water and given that the density of the bob is $\\left(\\frac{4}{3}\\right) \\times 1000 \\mathrm{~kg} / \\mathrm{m}^3$ . What relationship between $t$ and $t_0$ is true?",
+   "o": [
+    "$t=t_0$",
+    "$t=t_0 / 2$",
+    "$t=2 t_0$",
+    "$\\mathrm{t}=4 \\mathrm{t}_0$"
+   ],
+   "a": 3,
+   "s": "$\\frac{\\mathrm{T}}{\\mathrm{T}_0}=\\sqrt{\\frac{1}{\\left(1-\\frac{\\rho^{\\prime}}{\\rho}\\right)}}=\\sqrt{\\frac{1}{1-\\frac{1}{3}}}$ $\\Rightarrow \\frac{\\mathrm{T}}{\\mathrm{T}_0}=2$ or, $\\mathrm{T}=2 \\mathrm{~T}_0$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-bob-of-a-simple-pendulum-executes-simple-648b5a61417cc3fb48d6555e"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6564c",
+   "no": 42,
+   "q": "Two simple harmonic motions are represented by the equation $\\mathrm{y}_1=0.1$ $\\sin \\left(100 \\pi t+\\frac{\\pi}{3}\\right)$ and $y_2=0.1 \\cos \\pi t$ . The phase difference of the velocity of particle 1 w.r.t. the velocity of the particle 2 is",
+   "o": [
+    "$-\\pi / 6$",
+    "$\\pi / 3$",
+    "$-\\pi / 3$",
+    "$\\pi / 6$"
+   ],
+   "a": 1,
+   "s": "Phase difference $(\\phi)=99 \\pi \\mathrm{t}+\\pi / 3-\\pi / 2$ at $t=0, \\phi=-\\pi / 6$ .",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/two-simple-harmonic-motions-are-represented-by-the-648b5a62417cc3fb48d6564c"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65664",
+   "no": 43,
+   "q": "The bob of a simple pendulum is a spherical hollow ball filled with water. A plugged hole near the bottom of the oscillation bob gets suddenly unplugged. During observation, till water is coming out, the time period of oscillation would",
+   "o": [
+    "first increase and then decrease to the original value.",
+    "first decreased then increase to the original value.",
+    "remain unchanged.",
+    "increase towards a saturation value."
+   ],
+   "a": 1,
+   "s": "First CM goes down and then comes to its initial position",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-bob-of-a-simple-pendulum-is-a-648b5a62417cc3fb48d65664"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65663",
+   "no": 44,
+   "q": "If a simple harmonic motion is represented by $\\frac{\\mathrm{d}^2 \\mathrm{x}}{\\mathrm{dt}^2}+\\alpha \\mathrm{x}=0$ , its time period is",
+   "o": [
+    "$\\frac{2 \\pi}{\\alpha}$",
+    "$\\frac{2 \\pi}{\\sqrt{\\alpha}}$",
+    "$2 \\pi \\alpha$",
+    "$2 \\pi \\sqrt{\\alpha}$"
+   ],
+   "a": 2,
+   "s": "$\\omega^2=\\alpha$ $\\omega=\\sqrt{\\alpha}$ $T=\\frac{2 \\pi}{\\sqrt{\\alpha}}$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/if-a-simple-harmonic-motion-is-represented-by-648b5a62417cc3fb48d65663"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6564a",
+   "no": 45,
+   "q": "The function $\\sin ^2(\\omega t)$ represents",
+   "o": [
+    "a periodic, but not simple harmonic motion with a period $2 \\pi / \\omega$",
+    "a periodic, but not simple harmonic motion with a period $\\pi / \\omega$",
+    "a simple harmonic motion with a period $2 \\pi / \\omega$",
+    "a simple harmonic motion with a period $\\pi / \\omega$"
+   ],
+   "a": 4,
+   "s": "$y=\\frac{(1-\\cos 2 \\omega t)}{2}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-function-represents-648b5a62417cc3fb48d6564a"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65717",
+   "no": 46,
+   "q": "The maximum velocity of a particle, executing simple harmonic motion with an amplitude $7 \\mathrm{~mm}$ , is $4.4 \\mathrm{~m} / \\mathrm{s}$ . The period of oscillation is",
+   "o": [
+    "$100 \\mathrm{~s}$",
+    "$0.01 \\mathrm{~s}$",
+    "$10 \\mathrm{~s}$",
+    "$0.1 \\mathrm{~s}$"
+   ],
+   "a": 2,
+   "s": "$A \\omega=V_{\\max }$ $\\mathrm{T}=\\frac{2 \\pi}{\\omega}=\\frac{2 \\pi \\mathrm{A}}{\\mathrm{v}_{\\max }}=0.01 \\mathrm{sec}$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-velocity-of-a-particle-executing-simple-648b5a62417cc3fb48d65717"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65731",
+   "no": 47,
+   "q": "A coin is placed on a horizontal platform which undergoes vertical simple harmonic motion of angular frequency $\\omega$ . The amplitude of oscillation is gradually increased. The coin will leave contact with the platform for the first time",
+   "o": [
+    "at the highest position of the platform",
+    "at the mean position of the platform",
+    "for an amplitude of $\\frac{\\mathrm{g}}{\\omega^2}$",
+    "for an amplitude of $\\frac{\\mathrm{g}^2}{\\omega^2}$"
+   ],
+   "a": 3,
+   "s": "$A \\omega^2=g$ $\\Rightarrow A=g / \\omega^2$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-coin-is-placed-on-a-horizontal-platform-648b5a62417cc3fb48d65731"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65716",
+   "no": 48,
+   "q": "Starting from the origin, a body oscillates simple harmonically with a period of $2 \\mathrm{~s}$ . After what time will its kinetic energy be $75 \\%$ of the total energy?",
+   "o": [
+    "$\\frac{1}{12} \\mathrm{~s}$",
+    "$\\frac{1}{6} \\mathrm{~s}$",
+    "$\\frac{1}{4} \\mathrm{~s}$",
+    "$\\frac{1}{3} s$"
+   ],
+   "a": 2,
+   "s": "$\\frac{1}{2} m v^2=\\frac{3}{4}\\left(\\frac{1}{2} m v_{\\max }^2\\right)$ $\\mathrm{A}^2 \\omega^2 \\cos ^2 \\omega \\mathrm{t} \\Rightarrow \\frac{3}{4} \\mathrm{~A}^2 \\omega^2$ $\\cos \\omega \\mathrm{t}=\\frac{\\sqrt{3}}{2}$ $\\omega t=\\frac{\\pi}{6} \\Rightarrow t=\\frac{1}{6}$ sec",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/starting-from-the-origin-a-body-oscillates-simple-648b5a62417cc3fb48d65716"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657c3",
+   "no": 49,
+   "q": "Two springs, of force constants $k_1$ and $k_2$ , are connected to a mass $\\mathrm{m}$ as shown. The frequency of oscillation of the mass is $\\mathrm{f}$ . If both $k_1$ and $k_2$ are made four times their original values, the frequency of oscillation becomes",
+   "o": [
+    "$\\mathrm{f / 2}$",
+    "$\\mathrm{f / 4}$",
+    "$4 \\mathrm{f}$",
+    "$2 \\mathrm{f}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} f & =\\frac{1}{2 \\pi} \\sqrt{\\frac{k_1+k_2}{m}} \\\\ f^{\\prime} & =\\frac{1}{2 \\pi} 2 \\sqrt{\\frac{k_1+k_2}{m}}=2 f\\end{aligned}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/two-springs-of-force-constants-and-are-648b5a62417cc3fb48d657c3"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657c5",
+   "no": 50,
+   "q": "A particle of mass $m$ executes simple harmonic motion with amplitude ' $a$ ' and frequency ' $v$ '. The average kinetic energy during its motion from the position of equilibrium to the end is",
+   "o": [
+    "$\\pi^2 \\mathrm{ma}^2 v^2$",
+    "$\\frac{1}{4} \\pi^2 m a^2 v^2$",
+    "$4 \\pi^2 \\mathrm{ma}^2 \\mathrm{v}^2$",
+    "$2 \\pi^2 m a^2 v^2$"
+   ],
+   "a": 1,
+   "s": "$\\frac{1}{4} m a^2 \\omega^2=\\pi^2 f^2 m a^2$",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-executes-simple-harmonic-motion-648b5a62417cc3fb48d657c5"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d657ab",
+   "no": 51,
+   "q": "A point mass oscillates along the $x$ -axis according to the law $\\mathrm{x=x_0 \\cos (\\omega t-\\pi / 4)}$ . If the acceleration of the particle is written as $\\mathrm{a=A \\cos (\\omega t+\\delta)}$",
+   "o": [
+    "$\\mathrm{A}=\\mathrm{x}_0, \\delta=-\\pi / 4$",
+    "$\\mathrm{A}=\\mathrm{x}_0 \\omega^2, \\delta=-\\pi / 4$",
+    "$\\mathrm{A}=\\mathrm{x}_0 \\omega^2, \\delta=-\\pi / 4$",
+    "$\\mathrm{A=x_0 \\omega^2, \\delta=3 \\pi / 4}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{v=-x_0 \\omega \\sin (\\omega t-\\pi / 4)}$ $\\mathrm{a=-x_0 \\omega^2 \\cos \\left(\\omega t+\\pi-\\frac{\\pi}{4}\\right)}$ $\\mathrm{a=A \\cos (\\omega t+\\delta)}$ $\\mathrm{A=x_0 \\omega^2 ; \\quad \\delta=\\frac{3 \\pi}{4}}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-point-mass-oscillates-along-the-axis-according-648b5a62417cc3fb48d657ab"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6579e",
+   "no": 52,
+   "q": "The displacement of an object attached to a spring and executing simple harmonic motion is given by $x=2 \\times 10^{-2} \\cos \\pi t$ metres. The time at which the maximum speed first occurs is",
+   "o": [
+    "$0.5 \\mathrm{~s}$",
+    "$0.75 \\mathrm{~s}$",
+    "$0.125 \\mathrm{~s}$",
+    "$0.25 \\mathrm{~s}$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{x}=2 \\times 10^{-2} \\cos \\pi t \\\\ & \\mathrm{v}=-0.02 \\pi \\sin \\pi t \\end{aligned}$ $\\mathrm{v}$ is maximum at $\\mathrm{t}=\\frac{1}{2}=0.5 \\mathrm{~sec}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-an-object-attached-to-a-648b5a62417cc3fb48d6579e"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65883",
+   "no": 53,
+   "q": "If $x, v$ and a denote the displacement, the velocity and the acceleration of a particle executing simple harmonic motion of time period $\\mathrm{T}$ , then, which of the following does not change with time?",
+   "o": [
+    "$a^2 T^2+4 \\pi^2 v^2$",
+    "$\\frac{a T}{x}$",
+    "$a T+2 \\pi v$",
+    "$\\frac{a T}{v}$"
+   ],
+   "a": 2,
+   "s": "$$ \\frac{\\text { aT }}{\\mathrm{X}}=\\frac{\\omega^2 \\mathrm{XT}}{\\mathrm{X}}=\\frac{4 \\pi^2}{\\mathrm{~T}^2} \\times \\mathrm{T}=\\frac{4 \\pi^2}{\\mathrm{~T}}=\\text { constant. } $$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-and-a-denote-the-displacement-the-velocity-648b5a62417cc3fb48d65883"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65938",
+   "no": 54,
+   "q": "Two particles are executing simple harmonic motion of the same amplitude $\\mathrm{A}$ and frequency $\\omega$ along the $x$ -axis. Their mean position is separated by distance $X_0\\left(X_0>A\\right)$ . If the maximum separation between them is $\\left(X_0+A\\right)$ , the phase difference between their motion is :",
+   "o": [
+    "$\\frac{\\pi}{3}$",
+    "$\\frac{\\pi}{4}$",
+    "$\\frac{\\pi}{6}$",
+    "$\\frac{\\pi}{2}$"
+   ],
+   "a": 4,
+   "s": "$\\phi_1=0$ $\\phi_2=\\frac{\\pi}{2}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-are-executing-simple-harmonic-motion-of-648b5a62417cc3fb48d65938"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65af9",
+   "no": 55,
+   "q": "If a simple pendulum has significant amplitude (up to a factor of $1 / e$ of original) only in the period between $t=0s$ to $t=\\tau s$ , then $\\tau$ may be called the average life of the pendulum. When the spherical bob of the pendulum suffers a retardation (due to viscous drag) proportional to its velocity, with ' $b$ ' as the constant of proportionality, the average life time of the pendulum is (assuming damping is small) in seconds:",
+   "o": [
+    "$\\frac{0.693}{b}$",
+    "$b$",
+    "$\\frac{1}{b}$",
+    "$\\frac{2}{b}$"
+   ],
+   "a": 4,
+   "s": "As retardation $=\\mathrm{bv}$ $\\therefore$ retarding force $=\\mathrm{mbv}$ $\\therefore$ net restoring torque when angular displacement is $\\theta$ is given by $=-\\operatorname{mg} \\ell \\sin \\theta+\\operatorname{mbv} \\ell$ $\\therefore \\quad \\mathrm{I} \\alpha=-m g \\ell \\sin \\theta+\\operatorname{mbv} \\ell$ where, $\\mathrm{I}=\\mathrm{m} \\ell^2$ $\\therefore \\quad \\frac{\\mathrm{d}^2 \\theta}{\\mathrm{dt}^2}=\\alpha=-\\frac{\\mathrm{g}}{\\ell} \\sin \\theta+\\frac{\\mathrm{bv}}{\\ell}$ for small damping, the solution of the above differential equation will be $\\therefore \\quad \\theta=\\theta_0 \\mathrm{e}^{-\\frac{\\mathrm{bt}}{2}} \\sin (w t+\\phi)$ $\\therefore \\quad$ angular amplitude will be $=\\theta . e^{\\frac{-b t}{2}}$ According to question, in $\\tau$ time (average life-time), angular amplitude drops to $\\frac{1}{e}$ value of its original value $(\\theta)$ $\\therefore \\quad \\frac{\\theta_0}{\\mathrm{e}}=\\theta_0 \\mathrm{e}^{-\\frac{6 \\tau}{2}}$ $\\frac{6 \\tau}{2}=1$ $\\therefore \\quad \\tau=\\frac{2}{b}$",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/if-a-simple-pendulum-has-significant-amplitude-up-648b5a63417cc3fb48d65af9"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65941",
+   "no": 56,
+   "q": "A mass $M$ , attached to a horizontal spring, executes S.H.M. with amplitude $A_1$ . When the mass $M$ passes through its mean position then a smaller mass $\\mathrm{m}$ is placed over it and both of them move together with amplitude $A_2$ . The ratio of $\\left(\\frac{A_1}{A_2}\\right)$ is :",
+   "o": [
+    "$\\frac{M+m}{M}$",
+    "$\\left(\\frac{M}{M+m}\\right)^{1 / 2}$",
+    "$\\left(\\frac{\\mathrm{M}+\\mathrm{m}}{\\mathrm{M}}\\right)^{1 / 2}$",
+    "$\\frac{M}{M+m}$"
+   ],
+   "a": 3,
+   "s": "Energy of simple harmonic oscillator is constant. $$ \\begin{aligned} & \\Rightarrow \\frac{1}{2} M \\omega^2 A_1^2=\\frac{1}{2}(m+M) \\omega^2 A_2^2 \\\\ & \\frac{A_1^2}{A_2^2}=\\frac{M+m}{M} \\\\ & \\therefore \\frac{A_1}{A_2}=\\sqrt{\\frac{M+m}{M}} \\end{aligned} $$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-attached-to-a-horizontal-spring-648b5a62417cc3fb48d65941"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a5a",
+   "no": 57,
+   "q": "A ring is suspended from a point $S$ on its rim as shown in the figure. When displaced from equilibrium, it oscillates with time period of 1 second. The radius of the ring is (take $g=\\pi^2$ )",
+   "o": [
+    "$0.15 \\mathrm{~m}$",
+    "$1.5 \\mathrm{~m}$",
+    "$1.0 \\mathrm{~m}$",
+    "$0.5 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-ring-is-suspended-from-a-point-on-648b5a63417cc3fb48d65a5a"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b63",
+   "no": 58,
+   "q": "An ideal gas enclosed in a vertical cylindrical container supports a freely moving piston of mass M . The piston and the cylinder have equal cross-sectional area A . When the piston is in equilibrium, the volume of the gas is V 0 and its pressure is M 0 . The piston is slightly displaced from the equilibrium position and released. Assuming that the system is completely isolated from its surrounding, the piston executes a simple harmonic motion with frequency [Assume the system is in space.]",
+   "o": [
+    "1 2 &#960; A 2 &#947; P 0 MV 0 .",
+    "1 2 &#960; MV 0 A &#947; P 0 .",
+    "1 2 &#960; A &#947; P 0 V 0 M",
+    "1 2 &#960; V 0 MP 0 A 2 &#947; ."
+   ],
+   "a": 1,
+   "s": "For an adiabatic process, Pv &#947; = constant Differentiating with respect to v , dP dv v &#947; + P &#947; v &#947; - 1 = 0 dP = - &#947;P v dv = - &#947;P v Adx Thus, the acceleration, a = dF M = &#947; PA 2 MV dx Comparing with , a = - &#969; 2 dx , we get, &#969; = &#947; P 0 A 2 M V 0 = 2 &#960; f f = 1 2 &#960; &#947; P 0 A 2 M V 0",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-enclosed-in-a-vertical-cylindrical-648b5a63417cc3fb48d65b63"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b53",
+   "no": 59,
+   "q": "Two charges, each equal to q , are kept at x = - a and x &#160;=&#160; a on the x-axis. A particle of mass m and charge q 0 = - q 2 is placed at the origin. If charge q 0 is given a small displacement (y &#60;&#60; a) along the y-axis, the net force acting on the particle is proportional to :",
+   "o": [
+    "1 y",
+    "- 1 y",
+    "-y",
+    "y"
+   ],
+   "a": 3,
+   "s": "&#8658; F net = 2Fcos &#952; F net = 2 k q q 2 y 2 + a 2 2 y y 2 + a 2 F n e t = 2 k q q 2 y y 2 + a 2 3 / 2 &#8776; k q 2 a 3 y &#8658; F &#8733; - y Net force F is opposite the direction of displacement y . Hence, negative sign is used.",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/two-charges-each-equal-to-q-are-648b5a63417cc3fb48d65b53"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c1d",
+   "no": 60,
+   "q": "A mass $m=1.0 \\mathrm{~kg}$ is put on a flat pan attached to a vertical spring fixed on the ground. The mass of the spring and the pan is negligible. When pressed slightly and released, the mass executes simple harmonic motion. The spring constant is $500 \\mathrm{~N} / \\mathrm{m}$ . What is the amplitude A of the motion, so that the mass $m$ tends to get detached from the pan ? (Take $g=10 \\mathrm{~m} / \\mathrm{s}^2$ ). The spring is stiff enough so that it does not get distorted during the motion.",
+   "o": [
+    "$\\mathrm{A}>2.0 \\mathrm{~cm}$",
+    "$\\mathrm{A}=2.0 \\mathrm{~cm}$",
+    "$\\mathrm{A} < 2.0 \\mathrm{~cm}$",
+    "$\\mathrm{A}=1.5 \\mathrm{~cm}$"
+   ],
+   "a": 3,
+   "s": "As $\\mathrm{F}=-\\mathrm{kx}$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-is-put-on-a-flat-pan-648b5a63417cc3fb48d65c1d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c65",
+   "no": 61,
+   "q": "Bob of a simple pendulum of length $l$ is made of iron. The pendulum is oscillating over a horizontal coil carrying direct current. If the time period of the pendulum is $\\mathrm{T}$ then :",
+   "o": [
+    "$T < 2 \\pi \\sqrt{\\frac{l}{g}}$ and damping is smaller than in air alone.",
+    "$T=2 \\pi \\sqrt{\\frac{l}{g}}$ and damping is larger than in air alone.",
+    "$T>2 \\pi \\sqrt{\\frac{l}{g}}$ and damping is smaller than in air alone.",
+    "$T < 2 \\pi \\sqrt{\\frac{l}{g}}$ and damping is larger than in air alone."
+   ],
+   "a": 4,
+   "s": "When the pendulum is oscillating over a current carrying coil, and when the direction of oscillating pendulum bob is opposite to the direction of current. Its instantaneous acceleration increases. Hence time period $\\mathrm{T} < 2 \\pi \\sqrt{\\frac{\\ell}{\\mathrm{g}}}$ and damping is larger than in air alone due energy dissipation.",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/bob-of-a-simple-pendulum-of-length-is-648b5a63417cc3fb48d65c65"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d1e",
+   "no": 62,
+   "q": "A particle moves with simple harmonic motion in a straight line. In first &#964; s , after starting from rest it travels a distance a, and in next &#964; s it travels 2a, in same direction, then :",
+   "o": [
+    "Amplitude of motion is 3a",
+    "Time period of oscillations is 8 &tau;",
+    "Amplitude of motion is 4a",
+    "Time period of oscillations is 6 &tau;"
+   ],
+   "a": 4,
+   "s": "x = - A cos &#969; t - A + a = - A cos &#969; &#964; ...(i) - A + 3 a = - A cos &#969; 2 &#964; ...(ii) &#8756;&#160;&#160;&#160; - 1 + a A = - cos &#969; &#964; ...(iii) and - 1 + 3 a A = - cos 2 &#969; &#964; ...(iv) Adding (iii) and (iv) 2 = 3 &#160;cos &#969; &#964; - 2 &#160;cos 2 &#969; &#964; + 1 &#8756;&#160;&#160;&#160; 2 &#160;cos 2 &#969; &#964; - 3 &#160;cos &#969; &#964; + 1 = 0 &#8756;&#160;&#160;&#160; cos &#969; &#964; = 1 2 &#8756;&#160;&#160;&#160;&#160;&#160;&#160;&#160; &#969; &#964; = &#960; 3 &#8756;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; T = 6 &#964;",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-with-simple-harmonic-motion-in-648b5a64417cc3fb48d65d1e"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bb6",
+   "no": 63,
+   "q": "Two simple pendulums of length $1 \\mathrm{~m}$ and $4 \\mathrm{~m}$ respectively are both given small displacement in the same direction at the same instant. They will be again in phase after the shorter pendulum has completed number of oscillations equal to:",
+   "o": [
+    "2",
+    "7",
+    "5",
+    "3"
+   ],
+   "a": 1,
+   "s": "Let $T_1$ and $T_2$ be the time period of the two pendulums $\\mathrm{T}_1=2 \\pi \\sqrt{\\frac{1}{\\mathrm{~g}}}$ and $\\mathrm{T}_2=2 \\pi \\sqrt{\\frac{4}{\\mathrm{~g}}}$ As $\\ell_1 < \\ell_2$ therefore $\\mathrm{T}_1 < \\mathrm{T}_2$ Let at $\\mathrm{t}=0$ they start swinging together. Since their time periods are different, the swinging will not be in unison always. Only when number of completed oscillations differ by an integer, the two pendulums will again begin to swing together Let longer length pendulum complete $\\mathrm{n}$ oscillation and shorter length pendulum complete $(n+1)$ oscillation. For unison swinging $$ \\begin{aligned} & (n+1) T_1=n_2 \\\\ & (n+1) \\times 2 \\pi \\sqrt{\\frac{1}{g}}=(n) \\times 2 \\pi \\sqrt{\\frac{4}{g}} \\\\ & \\Rightarrow n=1 \\\\ & \\therefore n+1=1+1=2 \\end{aligned} $$",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/two-simple-pendulums-of-length-and-respectively-are-648b5a63417cc3fb48d65bb6"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65cb8",
+   "no": 64,
+   "q": "A uniform cylinder of length $\\mathrm{L}$ and mass $M$ having cross-sectional area $\\mathrm{A}$ is suspended, with its length vertical, from a fixed point by a massless spring, such that it is half submerged in a liquid of density $\\sigma$ at equilibrium position. When the cylinder is given a downward push and released, it starts oscillating vertically with a small amplitude. The time period $\\mathrm{T}$ of the oscillations of the cylinder will be :",
+   "o": [
+    "Smaller than $2 \\pi\\left[\\frac{M}{(k+A \\sigma g)}\\right]^{1 / 2}$",
+    "$2 \\pi \\sqrt{\\frac{M}{k}}$",
+    "Larger than $2 \\pi\\left[\\frac{M}{(k+A \\sigma g)}\\right]^{1 / 2}$",
+    "$2 \\pi\\left[\\frac{M}{(k+A \\sigma g)}\\right]^{1 / 2}$"
+   ],
+   "a": 1,
+   "s": "",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-cylinder-of-length-and-mass-having-648b5a63417cc3fb48d65cb8"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d75",
+   "no": 65,
+   "q": "The amplitude of a simple pendulum, oscillating in air with a small spherical bob, decreases from 10 cm to 8 cm in 40 seconds. Assuming that Stokes law is valid, and ratio of the coefficient of viscosity of air to that of carbon dioxide is 1.3, the time in which amplitude of this pendulum will reduce from 10 cm to 5 cm in carbondioxide will be close to (ln 5 = 1.601, ln 2 = 0.693).",
+   "o": [
+    "231 s",
+    "142 s",
+    "208 s",
+    "161 s"
+   ],
+   "a": 4,
+   "s": "A = A 0 e − b t 2 m b is related to viscosity 8 = 10 e − b a 40 2 m 5 = 10 e − b C o 2 t 2 m ln 5 4 ln 2 = 40 t × 1.3 t = 40 × ( ln 2 ) × 1.3 ln 5 − 2 ln 2 = 40 × 0.693 × 1.3 1.601 − 2 × 0.693 ≃ 161 sec",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-amplitude-of-a-simple-pendulum-oscillating-in-648b5a64417cc3fb48d65d75"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d73",
+   "no": 66,
+   "q": "Two bodies of masses 1 &#160; kg and 4 &#160; kg are connected to a vertical spring, as shown in the figure. The smaller mass executes simple harmonic motion of angular frequency 25 &#160; rad &#160; s - 1 , and amplitude 1 . 6 &#160; cm while the bigger mass remains stationary on the ground. The maximum force exerted by the system on the floor is (take g &#160; = &#160; 10 &#160; m &#160; s - 2 ).",
+   "o": [
+    "20 &#160; N",
+    "60 &#160; N",
+    "40 &#160; N",
+    "10 &#160; N"
+   ],
+   "a": 2,
+   "s": "Given &#969; = 2 5 rad/s and A = 1.6 cm &#8756;&#160;&#160;&#160; &#969; = k m = 2 5 &#8658; k = 25 2 Maximum compression in the spring = x o + A = mg k + A &#8756; &#160; F m a x = 4 g &#160; + &#160; k ( x 0 &#160; + &#160; A ) F m a x &#160; = 4 g + k mg k + A &#160; &#160; = &#160; 40 &#160; + &#160; 20 &#160; = &#160; 60 &#160; N",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-of-masses-1-kg-and-4-648b5a64417cc3fb48d65d73"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dd2",
+   "no": 67,
+   "q": "The angular frequency of the damped oscillator is given by, $\\omega=\\sqrt{\\left(\\frac{\\mathrm{k}}{\\mathrm{m}}-\\frac{\\mathrm{r}^2}{4 \\mathrm{~m}^2}\\right)}$ where $\\mathrm{k}$ is the spring constant, $\\mathrm{m}$ is the mass of the oscillator and $r$ is the damping constant. If the ratio $\\frac{r^2}{\\mathrm{mk}}$ is $8 \\%$ , the change in time period compared to the undamped oscillator is approximately as follows:",
+   "o": [
+    "increases by $1 \\%$",
+    "increases by $8 \\%$",
+    "decreases by $1 \\%$",
+    "decreases by $8 \\%$"
+   ],
+   "a": 1,
+   "s": "The change in time period compared to the undamped oscillator increases by $1 \\%$ .",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-angular-frequency-of-the-damped-oscillator-is-648b5a64417cc3fb48d65dd2"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e2c",
+   "no": 68,
+   "q": "Which of the following expressions corresponds to simple harmonic motion along a straight line, where $\\mathrm{x}$ is the displacement and $\\mathrm{a}, \\mathrm{b}, \\mathrm{c}$ are positive constants?",
+   "o": [
+    "$a+b x-c x^2$",
+    "$\\mathrm{bx}^2$",
+    "$a-b x+c x^2$",
+    "$-b x$"
+   ],
+   "a": 4,
+   "s": "In linear S.H.M., the restoring force acting on particle should always be proportional to the displacement of the particle and directed towards the equilibrium position. i.e., $\\mathrm{F} \\propto \\mathrm{x}$ or $\\mathrm{F}=-\\mathrm{bx}$ where $\\mathrm{b}$ is a positive constant.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-expressions-corresponds-to-simple-648b5a64417cc3fb48d65e2c"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e85",
+   "no": 69,
+   "q": "A body is in simple harmonic motion with time period T = 0.5 &#8201; s and amplitude A = 1 &#8201; cm . Find the average velocity in the interval in which it moves from equilibrium position to half of its amplitude.",
+   "o": [
+    "16 cm/s",
+    "6 &#x2009; cm/s",
+    "4 &#x2009; cm/s",
+    "12 cm/s"
+   ],
+   "a": 4,
+   "s": "&#8756; x = A sin &#8289; &#969; t A 2 = A sin &#8289; &#969; t &#969; t = &#960; 6 t = &#960; 6 &#969; = &#960; 6 &#215; 2&#960; t = T 12 &#8756; T i m e &#160; t a k e n &#160; t o &#160; r e a c h &#160; f r o m &#160; x = 0 &#160; t o &#160; x = A 2 &#160; i s T 12 &#8756; A v e r a g e &#160; v e l o c i t y = D i s p l a c e m e n t T i m e = A / 2 T / 12 = A T &#215; 6 = 6 &#215; 1 0.5 &#160; = 12 &#160; c m / s",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-body-is-in-simple-harmonic-motion-with-648b5a64417cc3fb48d65e85"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f45",
+   "no": 70,
+   "q": "A simple harmonic oscillator of angular frequency 2 &#160; rad &#160; s - 1 is acted upon by an external force F = sin &#8289; t &#160; N .&#160; If the oscillator is at rest in its equilibrium position at t = 0 , its position at later times is proportional to:",
+   "o": [
+    "sin ⁡ t + 1 2 cos ⁡ 2 t",
+    "c o s t - 1 2 sin ⁡ 2 t",
+    "sin ⁡ t - 1 2 sin ⁡ 2 t",
+    "sin ⁡ t + 1 2 sin ⁡ 2 t"
+   ],
+   "a": 3,
+   "s": "It is given that oscillator at rest at t = 0 i.e. at t = 0 , v = 0 . So, in option, we can check by putting v = d x d t = 0 . (1) I f &#160; x &#8733; sin &#8289; t + 1 2 cos &#8289; 2 t &#10233; v &#8733; cos &#8289; t + 1 2 &#215; 2 &#160; ( - sin &#8289; 2 t ) &#10233; &#160; &#160; a t &#160; t = 0 , &#160; v &#8733; 1 - 0 &#8800; 0 (2) I f &#160; x &#160; &#8733; cos &#8289; t - 1 2 sin &#8289; t &#10233; &#160; &#160; v &#8733; - sin &#8289; t - 1 2 cos &#8289; t &#10233; a t &#160; t = 0 , &#160; v &#8733; - 1 2 &#8800; 0 (3) I f &#160; x &#8733; sin &#8289; t - 1 2 &#160; s i n &#160; 2 t t h e n &#160; &#965; &#8733; cos &#8289; t - 1 2 &#215; 2 cos &#8289; 2 t &#10233; a t &#160; t = 0 , &#160; v &#8733; 1 - 1 = 0 (4) I f &#160; x &#8733; sin &#8289; t + 1 2 sin &#8289; 2 t &#10233; v &#8733; cos &#8289; t + 1 2 &#215; 2 cos &#8289; 2 t &#10233; a t &#160; t = 0 , &#160; v &#8733; 1 + 1 &#10233; &#160; &#160; v &#8733; 2 &#8800; 0 &#8756; &#160; &#160; &#160; i n &#160; o p t i o n &#160; 3 &#160; &#160; v = 0 &#160; &#160; &#160; a t &#160; &#160; &#160; t = 0",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-harmonic-oscillator-of-angular-frequency-2-648b5a64417cc3fb48d65f45"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65fe1",
+   "no": 71,
+   "q": "A particle performs simple harmonic motion with amplitude A. Its speed is tripled at the instant that it is at a distance 2 A 3 from equilibrium position. The new amplitude of the motion is:",
+   "o": [
+    "A 3",
+    "7 A 3",
+    "A 3 41",
+    "3 A"
+   ],
+   "a": 2,
+   "s": "For Original SHM, using v = &#969; A 2 - X 2 &#160; v = &#969; A 2 - 4 A 2 9 = &#969; 5 A 3 New SHM will be, 3 v =&#160; &#969; A N 2 - X N 2 3 &#969; 5 A 3 = &#969; A N 2 - 4 A 2 9 5 A 2 = A N 2 - 4 A 2 9 A N 2 = 49 A 2 9 A N = 7 A 3",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-performs-simple-harmonic-motion-with-amplitude-648b5a64417cc3fb48d65fe1"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f8b",
+   "no": 72,
+   "q": "A cylindrical block of wood (density = 650 &#160; kg &#160; m - 3 ), of base area 30 &#160; cm 2 and height 54 &#160; cm , floats in a liquid of density 900 &#160; kg &#160; m - 3 . The block is depressed slightly and then released. The time period of the resulting oscillations of the block would be equal to that of a simple pendulum of length (nearly) :",
+   "o": [
+    "52 &#160; cm",
+    "26 &#160; cm",
+    "39 &#160; cm",
+    "65 &#160; cm"
+   ],
+   "a": 3,
+   "s": "Case-I In equilibrium F up = mg V i ρ L g = m g A h ρ L g = A L ρ s g … … … 1 Case-II Let block is pressed by x more in liquid F n e t = F u p 1 - m g = V i 1 ρ L g - mg F net = A h + x ρ L g - AL ρ s g F net = Ah ρ L g + Ax ρ L g - AL ρ s g . . . . . . . . . . (2) from equation (1) & (2) F net = Ax ρ L g restoring force in upward direction α = F n e t m = A ρ L g A ρ s L x α = ω 2 x for SHM and ω 2 = g l so g l = ρ L g ρ s L so l = ρ s L ρ L = 650 × 54 900 = 39 cm",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-block-of-wood-density-650-648b5a64417cc3fb48d65f8b"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f89",
+   "no": 73,
+   "q": "A pendulum with the time period of 1 &#160; s is losing energy due to damping. At a certain time, its energy is 45 &#160; J . If after completing 15 oscillations its energy has become 15 &#160; J , then its damping constant (in s - 1 ) will be",
+   "o": [
+    "1 2",
+    "1 15 ln ⁡ 3",
+    "1 30 ln ⁡ 3",
+    "2"
+   ],
+   "a": 3,
+   "s": "Energy of a damping oscillator is E = E 0 e -2 &#947; t at time t where &#947; = damping constant, E ' &#160; = E o e - 2 &#947; t &#8658; 15 = 45 e - 2 &#947; 15 &#8658; &#947; = 1 30 l n &#8289; ( 3 )",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-pendulum-with-the-time-period-of-1-648b5a64417cc3fb48d65f89"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d66041",
+   "no": 74,
+   "q": "Two particles are performing simple harmonic motion in a straight line about the same equilibrium point. The amplitude and time period for both particles are same and equal to A and T , respectively. At time t = 0 one particle has displacement A while the other one has displacement - A 2 and they are moving towards each other. If they cross each other at time t , then t is:",
+   "o": [
+    "5 T 6",
+    "T 3",
+    "T 4",
+    "T 6"
+   ],
+   "a": 4,
+   "s": "Angle covered to meet = 60 o = &#960; 3 r a d Therefore, t = &#952; &#969; = &#960; 3 &#215; T 2 &#960; = T 6",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-are-performing-simple-harmonic-motion-in-648b5a64417cc3fb48d66041"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d660a5",
+   "no": 75,
+   "q": "In an engine the piston undergoes vertical simple harmonic motion with amplitude 7cm. A washer rests on top of the piston and moves with it. The motor speed is slowly increased. The frequency of the piston at which the washer no longer stays in contact with the piston, is close to :",
+   "o": [
+    "0.7 Hz",
+    "1.9 Hz",
+    "1.2 Hz",
+    "0.1 Hz"
+   ],
+   "a": 2,
+   "s": "No contact &#8658; &#160; &#160; &#160; N = 0 &#8658; &#160; &#160; &#160; a m a x = g = w 2 A w = &#160; g A = 10 0.07 f = w 2 &#960; = 1000 7 1 2 &#960; = 1.9 Hz",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/in-an-engine-the-piston-undergoes-vertical-simple-648b5a65417cc3fb48d660a5"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6615a",
+   "no": 76,
+   "q": "A 1 &#160; kg block attached to a spring vibrates with a frequency of 1 &#160; Hz on a frictionless horizontal table. Two springs identical to the original spring are attached in parallel to a &#160; 8 &#160; kg &#160; block placed on the same table. So, the frequency of vibration of the 8 &#160; kg block is",
+   "o": [
+    "2 &#160; Hz",
+    "1 4 &#160; Hz",
+    "1 2 2 &#160; Hz",
+    "1 2 &#160; Hz"
+   ],
+   "a": 4,
+   "s": "The frequency of 1 &#160; kg block is f = 1 2 &#960; k m = 1 &#160; Hz 4 &#960; 2 = k m &#160; &#160; &#160; &#160; ,&#160; &#160; &#160; m = 1 Spring constant, k = 4 &#960; 2 In parallel connection of springs, the equivalent spring constant is k eq = 2 k . f = 1 2 &#960; &#160; K &#215; 2 8 Frequency of 8 &#160; kg block is = 1 2 &#160; Hz",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-1-kg-block-attached-to-a-spring-648b5a65417cc3fb48d6615a"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661b2",
+   "no": 77,
+   "q": "In an experiment to determine the period of a simple pendulum of length 1 &#160; m , it is attached to different spherical bobs of radii r 1 and r 2 . The two spherical bobs have uniform mass distribution. If the relative difference in the periods, is found to be 5 &#215; 10 - 4 &#160; s , the difference in radii, r 1 - r 2 is best-given by",
+   "o": [
+    "0 . 01 &#160; cm",
+    "0 . 05 &#160; cm",
+    "0 . 5 &#160; cm",
+    "1 &#160; cm"
+   ],
+   "a": 2,
+   "s": "T = 2 &#960; &#160; l g T &#8733; l l = 1 &#916; T T = 1 2 &#160; &#916; l l &#160; &#916; l = r 1 - r 2 &#8658; &#160; &#8710; l = 2 &#8710; T T &#215; l = 2 &#215; 5 &#215; 10 - 4 2 &#215; 1 &#160; m = 5 &#215; 10 - 2 &#160; cm = 0.05 &#160; cm",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-to-determine-the-period-of-648b5a65417cc3fb48d661b2"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661a6",
+   "no": 78,
+   "q": "A block of mass 0 . 1 &#160; kg is connected to an elastic spring of spring constant 640 &#160; N &#160; m - 1 and oscillates in a damping medium of damping constant 10 - 2 &#160; kg &#160; s - 1 . The system dissipates its energy gradually. The time taken for its mechanical energy of vibration to drop to half of its initial value, is closest to-",
+   "o": [
+    "2 &#160; s",
+    "5 &#160; s",
+    "3 &#160; s",
+    "7 &#160; s"
+   ],
+   "a": 4,
+   "s": "Given, &#160; E = E o 2 &#160; &#8658; A = A o 2 A m p l i t u d e &#160; o f &#160; d a m p e d &#160; o s c i l l a t i o n = A = A o e - b t 2 m &#8658; A o 2 = A o e - b t 2 m 2 = e b t 2 m &#160; ln&#8289; 2 = b t 2m = 10 - 2 2&#215;0.1 t = 0.1 t 2 t 2 = 10 ln &#8289; 2 = 10 &#215; 1 2 &#215; 0.693 t = 10 &#215; 0.693 = 6.93 t &#8776; 7 &#160; s .",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-0-1-kg-648b5a65417cc3fb48d661a6"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66159",
+   "no": 79,
+   "q": "The ratio of maximum acceleration to maximum velocity in a simple harmonic motion is 10 &#160; s - 1 . At, t = 0 the displacement is 5 &#160; m . What is the maximum acceleration? The initial phase is &#960; 4 .",
+   "o": [
+    "500 &#160; m &#160; s - 2",
+    "750 2 &#160; m &#160; s - 2",
+    "750 &#160; m &#160; s - 2",
+    "500 2 &#160; m &#160; s - 2"
+   ],
+   "a": 4,
+   "s": "In a simple harmonic motion, Maximum acceleration, f m a x = &#969; 2 A Maximum velocity, v max = A &#969; . f max v max = &#969; 2 A A &#969; = &#969; &#969; = 10 Displacement in SHM is x = A sin &#8289; &#969;t + &#960; 4 At t = 0 5 = A sin &#8289; &#960; 4 A = 5 2 . Max acceleration = &#969; 2 A = 100 &#215; 5 2 = 500 2&#160; &#160; m &#160; s - 2",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-maximum-acceleration-to-maximum-velocity-648b5a65417cc3fb48d66159"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66321",
+   "no": 80,
+   "q": "A body of mass M and charge q is connected to a spring of spring constant k . It is oscillating along x -direction about its equilibrium position in the horizontal plane, taken to be at x = 0 , with an amplitude A . An electric field E is applied along the x -direction. Which of the following statements is correct?",
+   "o": [
+    "The total energy of the system is 1 2 m ω 2 A 2 + 1 2 q 2 E 2 k",
+    "The new equilibrium position is at a distance 2 q E k from x = 0",
+    "The new equilibrium position is at a distance q E 2 k from x = 0",
+    "The total energy of the system is 1 2 m ω 2 A 2 - 1 2 q 2 E 2 k ."
+   ],
+   "a": 1,
+   "s": "The equilibrium position will shift to a point where the resultant force is equal to zero. k x e q = q E &#160; &#160; &#8658; x e q = q E k . Energy = 1 2 m &#969; 2 A 2 + q E k 2 = 1 2 m &#969; 2 A 2 + 1 2 q 2 E 2 k .",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-m-and-charge-q-648b5a65417cc3fb48d66321"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6621a",
+   "no": 81,
+   "q": "A silver atom in a solid oscillates in simple harmonic motion in some direction with a frequency of 10 12 &#160; s - 1 . What is the force constant of the bonds connecting one atom with the other? (Mole wt. of silver, = 108 &#160; g &#160; mol - 1 and Avogadro number = 6.02 &#215; 10 23 )",
+   "o": [
+    "5.5 &#160; N &#160; m - 1",
+    "6.4 &#160; N &#160; m - 1",
+    "7 . 1 &#160; N &#160; m - 1",
+    "2.2 &#160; N &#160; m - 1"
+   ],
+   "a": 3,
+   "s": "Given, molecular weight of silver M = 108 &#160; g and Avogadro's number N A = 6 . 02 &#215; 10 23 , frequency f = 10 12 &#160; s . Mass of single silver atom will be given by, m = M N = 108 6 . 02 &#215; 10 23 = 1 . 79 &#215; 10 - 22 &#160; g = 1 . 79 &#215; 10 - 25 &#160; kg The bonds between the atoms can be considered as spring and then using the spring analog, the time period of the oscillation of the atoms is given by, T = 1 f = 2 &#960; m k ; where k is spring constant. 1 10 12 = 2 &#960; 1 . 79 &#215; 10 - 22 &#215; 10 - 3 k k = 7 . 1 &#160; N &#160; m - 1 .",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-silver-atom-in-a-solid-oscillates-in-648b5a65417cc3fb48d6621a"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662c2",
+   "no": 82,
+   "q": "Two simple harmonic motions, as shown, are at right angles. They are combined to form Lissajous figures. $x(t)=A \\sin (a t+\\delta)$ $y(t)=B \\sin (b t)$ Identify the correct match below",
+   "o": [
+    "Parameters: $\\mathrm{A}=\\mathrm{B}, \\mathrm{a}=2 \\mathrm{~b} ; \\delta=\\frac{\\pi}{2}$ ; Curve: Circle",
+    "Parameters: $\\mathrm{A}=\\mathrm{B}, \\mathrm{a}=\\mathrm{b} ; \\delta=\\frac{\\pi}{2} ;$ Curve: Line",
+    "Parameters: $\\mathrm{A} \\neq \\mathrm{B}, \\mathrm{a}=\\mathrm{b} ; \\delta=\\frac{\\pi}{2} ;$ Curve: Ellipse",
+    "Parameters: $\\mathrm{A} \\neq \\mathrm{B}, \\mathrm{a}=\\mathrm{b} ; \\delta=0$ ; Curve: Parabola"
+   ],
+   "a": 3,
+   "s": "From the two mutually perpendicular S.H.M.'s, the general equation of Lissajous figure, $$ \\frac{x^2}{A^2}+\\frac{y^2}{B^2}-\\frac{2 x y}{A B} \\cos \\delta=\\sin ^2 \\delta $$ $$ \\begin{aligned} &x=A \\sin (a t+\\delta) \\\\ &y=B \\sin (b t+r) \\end{aligned} $$ Clearly $A \\neq B$ hence ellipse.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/two-simple-harmonic-motions-as-shown-are-at-648b5a65417cc3fb48d662c2"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d6637c",
+   "no": 83,
+   "q": "A particle executes simple harmonic motion and it is located at x = a , b and c at time t 0 , 2 t 0 a n d 3 t 0 respectively. The frequency of the oscillation is:",
+   "o": [
+    "1 2 π t 0 cos - 1 ⁡ a + c 2 b",
+    "1 2 π t 0 cos - 1 ⁡ a + 2 b 3 c",
+    "1 2 π t 0 cos - 1 ⁡ a + b 2 c",
+    "1 2 π t 0 cos - 1 ⁡ 2 a + 3 c b"
+   ],
+   "a": 1,
+   "s": "a = A sin &#8289; &#969; t 0 ... ( 1 ) b = A sin &#8289; 2 &#969; t 0 ... ( 2 ) c = A sin &#8289; 3 &#969; t 0 ... ( 3 ) adding equation ( 1 ) and ( 3 ) a + c = A sin &#8289; &#969; t 0 + sin &#8289; 3 &#969; t 0 = 2 A sin &#8289; 2 &#969; t 0 cos &#8289; &#969; t 0 ... ( 4 ) &#8757; &#8201; &#8201; sin C + sin D = &#8201;&#8201; 2 sin C + D 2 cos C &#8722; D 2 from equation ( 2 ) and ( 4 ) a + c b = 2 cos &#969; t 0 &#969; = &#160; 1 t 0 cos - 1 &#8289; a + c 2 b &#160; &#8658; f = 1 2 &#960; t 0 cos - 1 &#8289; a + c 2 b",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-simple-harmonic-motion-and-it-648b5a65417cc3fb48d6637c"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66377",
+   "no": 84,
+   "q": "An oscillator of mass M is at rest in its equilibrium position in a potential, V = 1 2 k x &#160; &#8211; X 2 . A particle of mass m comes from the right with speed u and collides completely inelastic with M and sticks to it. This process repeats every time the oscillator crosses its equilibrium position. The amplitude of oscillations after 13 collisions is: M = 10 , &#160; m = 5 , &#160; u = 1 , &#160; k = 1",
+   "o": [
+    "2 3",
+    "1 3",
+    "3 5",
+    "1 2"
+   ],
+   "a": 2,
+   "s": "In the first collision mu momentum will be imparted to the system. In the second collision when the momentum of ( M &#160; + &#160; m ) is in the opposite direction mu momentum of the particle will make its momentum zero. On 13 th collision, Applying momentum conservation m u = ( M + 13 m ) v &#8658; v = m u M + 13 m = u 15 &#8658; M = 2 m &#8658; v = &#160; &#969; A &#8658; u 15 = &#160; K M + 13 m &#215; A &#8658; A = 1 15 75 1 = 1 3",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/an-oscillator-of-mass-m-is-at-rest-648b5a65417cc3fb48d66377"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6659c",
+   "no": 85,
+   "q": "A rod of mass M and length 2 L is suspended at its middle by a wire. It exhibits torsional oscillations. If two masses, each of mass m , are attached at a distance L / 2 from its centre on both sides, it reduces the oscillation frequency by 20 % . The value of ratio m / M is close to",
+   "o": [
+    "0.17",
+    "0.77",
+    "0.57",
+    "0.37"
+   ],
+   "a": 4,
+   "s": "Let C be the torsional constant of the wire. f = 1 2 &#960; C M 2 L 2 12 = 1 2 &#960; 3 C M . &#160; L 2 After masses are attached, f &#8242; = 1 2 &#960; &#160; C M . 2 L 2 12 + m L 2 4 &#215; 2 &#8658; 0.8 f = 1 2 &#960; &#160; C M 3 + m 2 L 2 &#8658; 0.64 &#215; 3 C M = C M 3 + m 2 0.64 M + 0.64 &#215; 3 2 m = M &#8658; m M = 0.37",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-rod-of-mass-m-and-length-2-648b5a66417cc3fb48d6659c"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66589",
+   "no": 86,
+   "q": "A particle is executing simple harmonic motion ( S H M ) of amplitude A , along the x -axis, about x = 0 . When its potential Energy P E equal kinetic energy K E , the position of the particle will be:",
+   "o": [
+    "A",
+    "A 2",
+    "A 2 2",
+    "A 2"
+   ],
+   "a": 4,
+   "s": "P E = 1 2 k x 2 &#38; &#160; K E = 1 2 K A 2 - x 2 As given in question K E = P E &#8658; 1 2 K A 2 - x 2 = 1 2 K x 2 &#8658; 2 x 2 = A 2 &#8658; x = &#177; A 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-executing-simple-harmonic-motion-648b5a66417cc3fb48d66589"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666f9",
+   "no": 87,
+   "q": "A cylindrical plastic bottle of negligible mass is filled with 310 &#8201; m l of water and left floating in a pond with still water. If pressed downward slightly and released, it starts performing simple harmonic motion at angular frequency &#969; . If the radius of the bottle is 2.5 &#8201; c m then &#969; is close to: ( density of water = 10 3 k g / m 3 )",
+   "o": [
+    "5.00 rad sec - 1 ⁡",
+    "2.50 r a d sec - 1 ⁡",
+    "7.9 rad sec - 1 ⁡",
+    "3.75 r a d sec - 1 ⁡"
+   ],
+   "a": 3,
+   "s": "Let at equilibrium, y length of bottle is immerged in water: So, m g = f b u o m g = &#961; A y g ..... ( 1 ) [Equilibrium Condition] Now it is further pushed by distance x F r e s t o r i n g = &#961; [ A x + y ) g - m g m &#969; 2 x = &#961; A x g + &#961; A y g - m g &#969; = &#961; A g m = &#961; A g &#961; V = &#960; r 2 g V =7.9 &#160; r a d / s e c",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-plastic-bottle-of-negligible-mass-is-648b5a67417cc3fb48d666f9"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666ee",
+   "no": 88,
+   "q": "A hoop and a solid cylinder of same mass and radius are made of a permanent magnetic material with their respective axes. But the magnetic moment of hoop is twice of solid cylinder. They are placed in a uniform magnetic field in such a manner that their magnetic moments make a small angle with the field. If the oscillation periods of hoop and cylinder are T h and T c respectively, then:",
+   "o": [
+    "T h = 2 T c",
+    "T h = T c",
+    "T h = 0.5 T c",
+    "T h = 1.5 T c"
+   ],
+   "a": 2,
+   "s": "Time period of any magnetic body place in an external magnetic field is:- T = 2 π I M B T h o o p = 2 π m R 2 M B ...... ( 1 ) I h o o p = m R 2 T c = 2 π m R 2 2 M 2 B ...... ( 2 ) I S o l i d c y l i n d e r = m R 2 2 From ( 1 ) and ( 2 ) T h = T c",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-hoop-and-a-solid-cylinder-of-same-648b5a67417cc3fb48d666ee"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d666ef",
+   "no": 89,
+   "q": "A particle executes simple harmonic motion with an amplitude of 5 &#160; c m . When the particle is at 4 &#160; c m from the mean position, the magnitude of its velocity in S I units is equal to that of its acceleration. Then, its periodic time in seconds is:",
+   "o": [
+    "8 π 3",
+    "3 8 π",
+    "4 π 3",
+    "7 3 π"
+   ],
+   "a": 1,
+   "s": "v = ω 5 2 - 4 2 = 3 ω a = ω 2 × 4 a = v 4 ω 2 = 3 ω ω = 3 4 = 2 π T T = 8 π 3 s e c",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-simple-harmonic-motion-with-an-648b5a67417cc3fb48d666ef"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667a3",
+   "no": 90,
+   "q": "A pendulum is executing simple harmonic motion and its maximum kinetic energy is $\\mathrm{K}_{1}$ . If the length of the pendulum is doubled and it performs simple harmonic motion with the same amplitude as in the first case, its maximum kinetic energy is $\\mathrm{K}_{2}$",
+   "o": [
+    "$K_{2}=2 K_{1}$",
+    "$\\mathrm{K}_{2}=\\frac{\\mathrm{K}_{1}}{2}$",
+    "$\\mathrm{K}_{2}=\\frac{\\mathrm{K}_{1}}{4}$",
+    "$K_{2}=K$"
+   ],
+   "a": 1,
+   "s": "$K=\\frac{1}{2} m \\omega^{2} x^{2}$ $\\Rightarrow K_{\\max }=\\frac{1}{2} m \\omega^{2} A^{2}$ A $=L \\theta$ $\\omega=\\sqrt{\\frac{g}{L}}$ $\\Rightarrow K=\\frac{1}{2} m \\cdot \\frac{g}{L} \\cdot L^{2} \\theta^{2}$ $=\\frac{1}{2} m g L \\theta^{2}$ $\\therefore \\frac{K_{1}}{K_{2}}=\\frac{L}{2 L}=\\frac{1}{2} \\Rightarrow K_{2}=2 K_{1}$ $\\therefore \\frac{\\mathrm{K}_{1}}{\\mathrm{~K}_{2}}=\\frac{\\mathrm{L}}{2 \\mathrm{~L}}=\\frac{1}{2} \\Rightarrow \\mathrm{K}_{2}=2 \\mathrm{~K}_{1}$",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-pendulum-is-executing-simple-harmonic-motion-and-648b5a67417cc3fb48d667a3"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d667a4",
+   "no": 91,
+   "q": "A simple pendulum of length $1 \\mathrm{~m}$ is oscillating with an angular frequency $10 \\mathrm{rad} / \\mathrm{s}$ . The support of the pendulum starts oscillating up and down with a small angular frequency of $1 \\mathrm{rad} / \\mathrm{s}$ and an amplitude of $10^{-2} \\mathrm{~m}$ . The relative change in the angular frequency of the pendulum is best given by :",
+   "o": [
+    "$10^{-3} \\mathrm{rad} / \\mathrm{s}$",
+    "$1 \\mathrm{rad} / \\mathrm{s}$",
+    "$10^{-1} \\mathrm{rad} / \\mathrm{s}$",
+    "$10^{-5} \\mathrm{rad} / \\mathrm{s}$"
+   ],
+   "a": 1,
+   "s": "Angular frequency of pendulum $\\omega=\\sqrt{\\frac{g}{\\ell}}$ $\\therefore$ relative change in angular frequency $\\frac{\\Delta \\omega}{\\omega}=\\frac{1}{2} \\frac{\\Delta \\mathrm{g}}{\\mathrm{g}}[$ as length remains constant $]$ $\\Delta g=2 \\mathrm{~A} \\omega_{s}^{2}\\left[\\omega_{s}=\\right.$ angular frequency of support and, $\\mathrm{A}=$ amplitude] $\\frac{\\Delta \\omega}{\\omega}=\\frac{1}{2} \\times \\frac{2 \\mathrm{~A} \\omega_{\\mathrm{S}}^{2}}{\\mathrm{~g}}$ $\\Delta \\omega=\\frac{1}{2} \\times \\frac{2 \\times 1^{2} \\times 10^{-2}}{10}=10^{-3} \\mathrm{rad} / \\mathrm{sec}$",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-pendulum-of-length-is-oscillating-with-648b5a67417cc3fb48d667a4"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66747",
+   "no": 92,
+   "q": "A particle undergoing simple harmonic motion has time dependent displacement given by $x(t)=\\mathrm{A} \\sin \\frac{\\pi t}{90}$ . The ratio of kinetic to potential energy of this particle at $\\mathrm{t}=210 \\mathrm{~s}$ will be",
+   "o": [
+    "$\\frac{1}{9}$",
+    "1",
+    "2",
+    "$\\frac{1}{3}$"
+   ],
+   "a": 4,
+   "s": "Kinetic energy, $\\mathrm{k}=\\frac{1}{2} \\mathrm{~m} \\omega^{2} \\mathrm{~A}^{2} \\cos ^{2} \\omega \\mathrm{t}$ Potential energy, $U=\\frac{1}{2} m \\omega^{2} A^{2} \\sin ^{2} \\omega t$ $\\frac{k}{U}=\\cot ^{2} \\omega t=\\cot ^{2} \\frac{\\pi}{90}(210)=\\frac{1}{3}$",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-undergoing-simple-harmonic-motion-has-time-648b5a67417cc3fb48d66747"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6691e",
+   "no": 93,
+   "q": "A simple harmonic motion is represented by: y = 5 sin 3 &#960; t + 3 cos 3 &#960; t &#160; cm The amplitude and time period of the motion are:",
+   "o": [
+    "5 &#8201; cm , &#8201; 2 3 &#160; s",
+    "10 &#8201; cm , &#8201; 2 3 &#160; s",
+    "5 &#8201; cm , &#8201; 3 2 &#160; s",
+    "10 &#8201; cm , &#8201; 3 2 &#160; s"
+   ],
+   "a": 2,
+   "s": "y = 5 sin 3 &#960; t + 5 3 cos 3 &#960; t A 2 = 5 2 + 5 3 2 = 10 2 A = 10 &#160; cm &#969; = 3 &#960; T = 2 &#960; &#969; = 2 3 &#160; s",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-harmonic-motion-is-represented-by-y-648b5a67417cc3fb48d6691e"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d668ab",
+   "no": 94,
+   "q": "Two light identical springs of spring constant k are attached horizontally at the two ends of a uniform horizontal rod A B of length l and mass m . The rod is pivoted at its center ' O ' and can rotate freely in horizontal plane. The other ends of the two springs are fixed to rigid supports as shown in figure. The rod is gently pushed through a small angle and released. The frequency of resulting oscillation is:",
+   "o": [
+    "1 2 π 3 k m",
+    "1 2 π k m",
+    "1 2 π 6 k m",
+    "1 2 π 2 k m"
+   ],
+   "a": 3,
+   "s": "Torque on the rod about O , τ = k x . l 2 × 2 I α​ = k . l 2 . θ . l 2 × 2 I α​ = k l 2 2 . θ ∴ ω 2 = k l 2 2 M l 2 12 = 6 k M f = 1 2 π 6 k M",
+   "c": "Oscillations",
+   "topic": "Angular oscillations",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-light-identical-springs-of-spring-constant-k-648b5a67417cc3fb48d668ab"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6641d",
+   "no": 95,
+   "q": "A damped harmonic oscillator has a frequency of 5 oscillations per second. The amplitude drops to half its value for every 10 oscillations. The time it will take to drop to 1 1000 of the original amplitude is close to:",
+   "o": [
+    "50 s",
+    "100 s",
+    "20 s",
+    "10 s"
+   ],
+   "a": 3,
+   "s": "f = 5 So, T = 1 5 Time taken for amplitude to drop to half: 10 T = 10 5 = 2 s Now, A 0 1000 = A 0 ( 2 ) t 2 ( 2 ) t 2 = 1000 t 2 l o g 2 = 3 t = 6 l o g 2 ≈ 20 s",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-damped-harmonic-oscillator-has-a-frequency-of-648b5a66417cc3fb48d6641d"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66481",
+   "no": 96,
+   "q": "A simple pendulum oscillating in air has period T . The bob of the pendulum is completely immersed in a non-viscous liquid. The density of the liquid is 1 16 t h of the material of the bob. If the bob is inside liquid all the time, its period of oscillation in this liquid is:",
+   "o": [
+    "2 T 1 10",
+    "2 T 1 14",
+    "4 T 1 15",
+    "4 T 1 14"
+   ],
+   "a": 3,
+   "s": "Let the density of bob is &#963; & density of liquid is &#160; &#963; 16 . Now, Net downward force on bob = Weight - Buoyancy = &#963; V g - &#963; 16 V g &#160; = 15 16 &#963; V g Net effective gravitational acceleration = &#160; 15 16 &#963; V g &#963; V = &#160; 15 16 g Time period T = 2 &#960; l g e f f = 2 &#960; l 15 16 g = 2 &#960; 16 15 l g = 16 15 &#8729; 2 &#960; l g = 4 15 T = 4 T 1 15",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-simple-pendulum-oscillating-in-air-has-period-648b5a66417cc3fb48d66481"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665e2",
+   "no": 97,
+   "q": "The displacement of a damped harmonic oscillator is given by x t = e - 0.1 t cos &#8289; 10 &#960; t + &#966; . Here t is in seconds. The time taken for its amplitude of vibration to drop to half of its initial value is close to:",
+   "o": [
+    "27 s",
+    "4 s",
+    "13 s",
+    "7 s"
+   ],
+   "a": 4,
+   "s": "Amplitude A = A 0 e - k t From given condition, A 0 2 = A 0 e - 0.1 × t ⇒ l n 2 = 0.1 × t t = l n 2 0.1 = 0.693 0.10 = 6.935 ≈ 7 s",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-a-damped-harmonic-oscillator-is-648b5a66417cc3fb48d665e2"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669bb",
+   "no": 98,
+   "q": "The displacement time graph of a particle executing SHM is given in figure: (sketch is schematic and not to scale) Which of the following statements is/are true for this motion? (A) The force is zero at t = 3 T 4 (B) The magnitude of acceleration is maximum at t = T (C) The speed is maximum at t = T 4 (D) The P . E . is equal to K . E . of the oscillation at t = T 2",
+   "o": [
+    "A , B and C",
+    "B , C and D",
+    "A , B and D",
+    "A &#160; and &#160; D"
+   ],
+   "a": 1,
+   "s": "From graph equation of SHM. X = A cos &#969; t (A) at 3 T 4 particle at mean position &#8756; a = 0 F = 0 (B) at T particle again at extreme position so acceleration is maximum (C) at t = T 4 , particle is at mean position so velocity maximum. &#8756; &#160;&#160; a = 0 (D) K E = P E 1 2 k A 2 - x 2 = 1 2 k x 2 A 2 = 2 x 2 x = + A 2 A 2 = A cos &#969; t t = T 8 &#8756; &#160; A , &#160; B and C are correct.",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-time-graph-of-a-particle-executing-648b5a67417cc3fb48d669bb"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a42",
+   "no": 99,
+   "q": "A block of mass m attached to a massless spring is performing oscillatory motion of amplitude 'A' on a frictionless horizontal plane. If half of the mass of the block breaks off when it is passing through its equilibrium point, the amplitude of oscillation for the remaining system become &fnof;A. The value of &fnof; is:",
+   "o": [
+    "1 2",
+    "1",
+    "1 2",
+    "2"
+   ],
+   "a": 4,
+   "s": "Using mometum conservation m 1 v 1 = m 2 v 2 m A &#969; = m 2 A 2 &#969; 2 m A k m = m 2 A 2 k m / 2 A 2 = 2 A &#8658; f = 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-m-attached-to-a-648b5a68417cc3fb48d66a42"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b78",
+   "no": 100,
+   "q": "A ring is hung on a nail. It can oscillate, without slipping or sliding (i) in its plane with a time period T 1 and (ii) back and forth in a direction perpendicular to its plane, with a period T 2 . The ratio T 1 T 2 will be :",
+   "o": [
+    "2 3",
+    "2 3",
+    "3 2",
+    "2 3"
+   ],
+   "a": 1,
+   "s": "The time period of oscillation of physical pendulum is given by T = 2 &#960; I M g l &#160; &#160; . . . ( 1 ) Where, I is the moment of inertia of ring about given axis and l is the distance of centre of mass of ring from the axis of rotation. Moment of inertia of ring in its plane is given by I 1 = I c + &#160; M d 2 = M R 2 + M R 2 = 2 M R 2 Moment of inertia of ring perpendicular to its plane is given by I 2 = I c + &#160; M d 2 = M R 2 2 + M R 2 = 3 2 M R 2 Now the ratio of time period is given by T 1 T 2 = I 1 I 2 &#8658; T 1 T 2 = 2 M R 2 3 2 M R 2 &#8658; T 1 T 2 = 4 3 = 2 3",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-ring-is-hung-on-a-nail-it-648b5a68417cc3fb48d66b78"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c12",
+   "no": 101,
+   "q": "When a particle of mass m is attached to a vertical spring of spring constant k and released, its motion, is described by y t = y 0 sin 2 &#969;t , where ' y ' is measured from the lower end of upstretched spring. Then &#969; is :",
+   "o": [
+    "1 2 g y 0",
+    "g y 0",
+    "g 2 y 0",
+    "2 g y 0"
+   ],
+   "a": 3,
+   "s": "y = y 0 sin 2 &#969;t y = y 0 2 ( 1 - cot 2 &#969;t ) y - y 0 2 = - y 0 2 &#160; cos 2 &#969;t Y = A &#160; cos 2 &#969;t 2 &#969; = k m maximum displacemnet = y 0 = mg k y 0 &#215; ( 2 &#969; ) 2 = 2 g &#969; = g 2 y 0",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/when-a-particle-of-mass-m-is-attached-648b5a68417cc3fb48d66c12"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671fb",
+   "no": 102,
+   "q": "When a particle executes SHM, the nature of graphical representation of velocity as a function of displacement is:",
+   "o": [
+    "straight line",
+    "elliptical",
+    "circular",
+    "parabolic"
+   ],
+   "a": 2,
+   "s": "For a particle executing SHM, x = A sin &#969; t + &#981; v = &#969; A cos &#969; t + &#981; &#8658; v 2 &#969; 2 A 2 + x 2 &#160; A 2 = 1 &#8658; equation of ellipse between v and x",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/when-a-particle-executes-shm-the-nature-of-648b5a6a417cc3fb48d671fb"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d671f3",
+   "no": 103,
+   "q": "In the given figure, a body of mass M is held between two massless springs, on a smooth inclined plane. The free ends of the springs are attached to firm supports. If each spring has spring constant k , the frequency of oscillation of given body is:",
+   "o": [
+    "1 2 &#960; 2 k M g sin &#945;",
+    "1 2 &#960; k M g sin &#945;",
+    "1 2 &#960; k 2 M",
+    "1 2 &#960; 2 k M"
+   ],
+   "a": 4,
+   "s": "K eq = K 1 + K 2 = K + K = 2 K T = 2 &#960; m K eq = 2 &#960; m 2 &#160; K f = 1 &#160; T = 1 2 &#960; 2 K &#160; m",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-figure-a-body-of-mass-648b5a6a417cc3fb48d671f3"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66bc9",
+   "no": 104,
+   "q": "An object of mass m is suspended at the end of a massless wire of length L and area of cross-section, A. Young modulus of the material of the wire is Y . If the mass is pulled down slightly its frequency of oscillation along the vertical direction is :",
+   "o": [
+    "f = 1 2 &#960; m L Y A",
+    "f = 1 2 &#960; Y A m L",
+    "f = 1 2 &#960; m A V L",
+    "f = 1 2 &#960; Y L m A"
+   ],
+   "a": 2,
+   "s": "f = 1 2 &#960; k m = 1 2 &#960; Y A m L f = 1 2 &#960; Y A m L",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-object-of-mass-m-is-suspended-at-648b5a68417cc3fb48d66bc9"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6719f",
+   "no": 105,
+   "q": "In the given figure, a mass M is attached to a horizontal spring which is fixed on one side to a rigid support. The spring constant of the spring is k . The mass oscillates on a frictionless surface with time period T and amplitude A . When the mass is in equilibrium position, as shown in the figure, another mass m is gently fixed upon it. The new amplitude of oscillation will be:",
+   "o": [
+    "A M + m M",
+    "A M M - m",
+    "A M - m M",
+    "A M M + m"
+   ],
+   "a": 4,
+   "s": "Momentum of system remains conserved. p i = p f M A &#969; = m + M A ' &#969; M A k M = m + M A ' k m + M A ' = A M M + m",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-figure-a-mass-m-is-648b5a6a417cc3fb48d6719f"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672ac",
+   "no": 106,
+   "q": "Y = A sin &#969; t + &#981; 0 is the time-displacement equation of a S H M . At t = 0 the displacement of the particle is Y = A 2 and it is moving along negative x -direction. Then the initial phase angle &#981; 0 will be:",
+   "o": [
+    "2 &#960; 3",
+    "&#960; 6",
+    "5 &#960; 6",
+    "&#960; 3"
+   ],
+   "a": 3,
+   "s": "Initial phase &#960; 2 + &#960; 3 = 5 &#960; 6 . Also it can be seen as below The initial phase angle &#981; 0 = &#960; - &#960; 6 = 5 &#960; 6",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/y-a-sin-t-0-is-648b5a6a417cc3fb48d672ac"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672a5",
+   "no": 107,
+   "q": "The point A moves with a uniform speed along the circumference of a circle of radius 0 . 36 &#160; m and covers 30 &#176; in 0 . 1 &#160; s . The perpendicular projection P from A on the diameter M N represents the simple harmonic motion of P . The restoration force per unit mass when P touches M will be :",
+   "o": [
+    "0 . 49 &#160; N",
+    "9 . 87 &#160; N",
+    "50 &#160; N",
+    "100 &#160; N"
+   ],
+   "a": 2,
+   "s": "The point A covers 30 &#176; in 0 . 1 &#160; s . Then, we have &#960; 6 &#160; rad &#10230; 0 . 1 &#160; s . Or 1 &#160; rad &#10230; 0 . 1 &#960; 6 &#160; s Or 2 &#960; &#160; in &#8594; &#160; 0 . 1 &#215; 6 &#960; &#215; 2 &#960; Thus, time taken is T = 1 . 2 &#160; sec . We know that &#969; = 2 &#960; T Then, &#969; = 2 &#960; 1 . 2 Restoration force ( F ) = m&#969; 2 A . Then Restoration force per unit mass F m = &#969; 2 &#160; A F m = 2 &#960; 1 . 2 2 &#215; 0 . 36 &#8773; 9 . 87 &#160; N",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-point-a-moves-with-a-uniform-speed-648b5a6a417cc3fb48d672a5"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d672a2",
+   "no": 108,
+   "q": "Two identical springs of spring constant 2 k are attached to a block of mass m and to fixed support (see figure). When the mass is displaced from equilibrium position on either side, it executes simple harmonic motion. The time period of oscillations of this system is :",
+   "o": [
+    "&#960; m k",
+    "2 &#960; m 2 k",
+    "&#960; m 2 k",
+    "2 &#960; m k"
+   ],
+   "a": 1,
+   "s": "For parallel combination k e q = k 1 + k 2 k e q = 4 k T = 2 &#960; m k e q &#8658; T = 2 &#960; m 4 k &#8658; T = &#960; m k",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-springs-of-spring-constant-2-k-648b5a6a417cc3fb48d672a2"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67252",
+   "no": 109,
+   "q": "If the time period of a two meter long simple pendulum is 2 &#160; s , the acceleration due to gravity at the place where pendulum is executing S.H.M. is:",
+   "o": [
+    "2 &#960; 2 &#160; m &#160; s - 2",
+    "16 &#160; m &#160; s - 2",
+    "&#960; 2 &#160; m &#160; s - 2",
+    "9 . 8 &#160; &#160; m &#160; s - 2"
+   ],
+   "a": 1,
+   "s": "T = 2 &#960; l &#160; g 2 = 2 &#960; 2 g &#8658; g = 2 &#960; 2",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-the-time-period-of-a-two-meter-648b5a6a417cc3fb48d67252"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d674c9",
+   "no": 110,
+   "q": "A particle executes S.H.M., the graph of velocity as a function of displacement is :",
+   "o": [
+    "a circle",
+    "a helix",
+    "a parabola",
+    "an ellipse"
+   ],
+   "a": 4,
+   "s": "v 2 = &#969; 2 A 2 - x 2 v 2 &#969; 2 + x 2 = A 2 v 2 &#969; A 2 + x 2 A 2 = 1 This is an equation of an ellipse.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-s-h-m-the-graph-of-velocity-648b5a6b417cc3fb48d674c9"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d674bf",
+   "no": 111,
+   "q": "Given below are two statements: Statement I : A second's pendulum has a time period of 1 second. Statement II : It takes precisely one second to move between the two extreme positions. In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are False",
+    "Statement I is true but Statement II is false"
+   ],
+   "a": 1,
+   "s": "Second pendulum has a time period of 2 &#160; s so statement 1 is false but from one extreme to other it takes only half the time period so statement 2 is true.",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-648b5a6b417cc3fb48d674bf"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e75",
+   "no": 112,
+   "q": "Time period of a simple pendulum is T inside a lift when the lift is stationary. If the lift moves upwards with an acceleration g 2 , the time period of pendulum will be :",
+   "o": [
+    "3 T",
+    "T 3",
+    "3 2 T",
+    "2 3 T"
+   ],
+   "a": 4,
+   "s": "When lift is stationary T = 2 &#960; L g When lift is moving upwards &#8658; Pseudo force acts downwards &#8658; g eff = g + g 2 = 3 g 2 &#8658; New time period T ' = 2 &#960; L g eff = 2 &#960; 2 L 3 g T ' = 2 3 T",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/time-period-of-a-simple-pendulum-is-t-648b5a69417cc3fb48d66e75"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6746e",
+   "no": 113,
+   "q": "Assume that a tunnel is dug along a chord of the earth, at a perpendicular distance R 2 from the earth's centre, where R is the radius of the earth. The wall of the tunnel is frictionless. If a particle is released in this tunnel, it will execute a simple harmonic motion with a time period:",
+   "o": [
+    "1 2 &#960; g R",
+    "2 &#960; R g",
+    "g 2 &#960; R",
+    "Image is virtual, opposite side of convex mirror."
+   ],
+   "a": 2,
+   "s": "Force along the tunnel F = - G M m r R 3 cos &#952; F = - g m R x G M R 2 = g , &#160; r cos &#952; = x a = - g R x &#969; 2 = g R T = 2 &#960; R g",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/assume-that-a-tunnel-is-dug-along-a-648b5a6b417cc3fb48d6746e"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ed4",
+   "no": 114,
+   "q": "The amplitude of a mass-spring system, which is executing simple harmonic motion decreases with time. If mass = 500 &#160; g , Decay constant = 20 &#160; g &#160; s - 1 then how much time is required for the amplitude of the system to drop to half of its initial value? ln 2 = 0 . 693",
+   "o": [
+    "34 . 65 &#160; s",
+    "17 . 32 &#160; s",
+    "0 . 034 &#160; s",
+    "15 . 1 &#160; s"
+   ],
+   "a": 1,
+   "s": "A = A 0 e - &#947; t = A 0 e - b t 2 m A 0 2 = A 0 e - b t 2 m b t 2 m = ln 2 t = 2 m b ln 2 = 2 &#215; 500 &#215; 0 . 693 20 t = 34 . 65 second.",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-amplitude-of-a-mass-spring-system-which-is-648b5a69417cc3fb48d66ed4"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f84",
+   "no": 115,
+   "q": "Two particles A and B of equal masses are suspended from two massless springs of spring constants K 1 and K 2 respectively.If the maximum velocities during oscillations are equal, the ratio of the amplitude of A and B is",
+   "o": [
+    "K 2 &#160; K 1",
+    "K 1 &#160; K 2",
+    "K 1 &#160; K 2",
+    "K 2 &#160; K 1"
+   ],
+   "a": 4,
+   "s": "A 1 &#969; 1 = A 2 &#969; 2 A 1 k 1 m = A 2 k 2 m A 1 &#160; A 2 = k 2 k 1",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-a-and-b-of-equal-masses-648b5a69417cc3fb48d66f84"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f79",
+   "no": 116,
+   "q": "A block of mass 1 &#160; kg attached to a spring is made to oscillate with an initial amplitude of 12 &#160; cm . After 2 minutes the amplitude decreases to 6 &#160; cm . Determine the value of the damping constant for this motion. (take ln 2 = 0 . 693 )",
+   "o": [
+    "1 . 16 &#215; 10 - 2 &#160; kg &#160; s - 1",
+    "3 . 3 &#215; 10 2 &#160; kg &#160; s - 1",
+    "1 . 16 &#215; 10 2 &#160; kg &#160; s - 1",
+    "5 . 7 &#215; 10 - 3 &#160; kg &#160; s - 1"
+   ],
+   "a": 1,
+   "s": "The amplitude of damped oscillation with time t and damping constant b is given by, A = A 0 e - b t / 2 m &#8658; ln A 0 A = b t 2 m &#8658; ln 2 = b 2 m &#215; 120 ; here t = 2 &#160; min = 120 &#160; s &#8658; 0 . 693 &#215; 2 &#215; 1 120 = b &#8658; b = 1 . 16 &#215; 10 - 2 &#160; kg &#160; s - 1 .",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-1-kg-attached-to-648b5a69417cc3fb48d66f79"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d67038",
+   "no": 117,
+   "q": "The function of time representing a simple harmonic motion with a period of &#960; &#969; is :",
+   "o": [
+    "sin ( &#969; t ) + cos ( &#969; t )",
+    "cos ( &#969; t ) + cos ( 2 &#969; t ) + cos ( 3 &#969; t )",
+    "sin 2 ( &#969; t )",
+    "3 cos &#960; 4 - 2 &#969; t"
+   ],
+   "a": 4,
+   "s": "Time period T = 2 &#960; &#969; ' &#960; &#969; = 2 &#960; &#969; ' &#969; ' = 2 &#969; &#8594; Angular frequency of SHM Option ( 3 ) sin 2 &#969; t = 1 2 2 sin 2 &#969; t = 1 2 1 - cos 2 &#969; t Angular frequency of 1 2 - 1 2 cos 2 &#969; t is 2 &#969; Option ( 4 ) Angular frequency of SHM 3 cos &#960; 4 - 2 &#969; t is 2 &#969; . So option ( 3 ) &#160; &#38; &#160; ( 4 ) both have angular frequency 2 &#969; but option ( 4 ) is direct answer.",
+   "c": "Oscillations",
+   "topic": "Superposition of S.H.M's and Resonance",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-function-of-time-representing-a-simple-harmonic-648b5a69417cc3fb48d67038"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f29",
+   "no": 118,
+   "q": "For what value of displacement the kinetic energy and potential energy of a simple harmonic oscillation become equal?",
+   "o": [
+    "x = 0",
+    "x = &#177; A",
+    "x = &#177; A 2",
+    "x = A 2"
+   ],
+   "a": 3,
+   "s": "K E = P E 1 2 m &#969; 2 A 2 - x 2 = 1 2 m &#969; 2 x 2 A 2 - x 2 = x 2 2 x 2 = A 2 x = &#177; A 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-what-value-of-displacement-the-kinetic-energy-648b5a69417cc3fb48d66f29"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670e7",
+   "no": 119,
+   "q": "A particle is making simple harmonic motion along the X -axis. If at a distances x 1 and x 2 from the mean position the velocities of the particle are v 1 and v 2 , respectively. The time period of its oscillation is given as:",
+   "o": [
+    "T = 2 &#960; x 2 2 + x 1 2 v 1 2 - v 2 2",
+    "T = 2 &#960; x 2 2 + x 1 2 v 1 2 + v 2 2",
+    "T = 2 &#960; x 2 2 - x 1 2 v 1 2 + v 2 2",
+    "T = 2 &#960; x 2 2 - x 1 2 v 1 2 - v 2 2"
+   ],
+   "a": 4,
+   "s": "v 2 = &#969; 2 &#160; A 2 - x 2 A 2 = x 1 2 + v 1 2 &#969; 2 = x 2 2 + v 2 2 &#969; 2 &#969; 2 = v 2 2 - v 1 2 x 1 2 - x 2 2 T = 2 &#960; x 1 2 - x 2 2 v 2 2 - v 1 2",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-making-simple-harmonic-motion-along-648b5a6a417cc3fb48d670e7"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d6713d",
+   "no": 120,
+   "q": "T 0 is the time period of a simple pendulum at a place. If the length of the pendulum is reduced to 1 16 times of its initial value, the modified time period is",
+   "o": [
+    "T 0",
+    "8 &#960; T 0",
+    "4 T 0",
+    "1 4 T 0"
+   ],
+   "a": 4,
+   "s": "T 0 = 2 &#960; &#8467; g New time period, T = = 2 &#960; &#8467; 16 &#160; g = 2 &#960; 4 &#8467; g T = T 0 4",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/t-0-is-the-time-period-of-a-648b5a6a417cc3fb48d6713d"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d67356",
+   "no": 121,
+   "q": "In a simple harmonic oscillation, what fraction of total mechanical energy is in the form of kinetic energy, when the particle is midway between mean and extreme position.",
+   "o": [
+    "1 2",
+    "3 4",
+    "1 3",
+    "1 4"
+   ],
+   "a": 2,
+   "s": "K = 1 2 &#160; m &#969; 2 &#160; A 2 - x 2 = 1 2 &#160; m &#969; 2 &#160; A 2 - A 2 4 = 1 2 &#160; m &#969; 2 3 &#160; A 2 4 K = 3 4 1 2 &#160; m &#969; 2 &#160; A 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-a-simple-harmonic-oscillation-what-fraction-of-648b5a6a417cc3fb48d67356"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67629",
+   "no": 122,
+   "q": "An object of mass 0 . 5 &#160; kg is executing simple harmonic motion. It amplitude is 5 &#160; cm and time period (T) is 0 . 2 &#160; s . What will be the potential energy of the object at an instant t = T 4 &#160; s starting from mean position. Assume that the initial phase of the oscillation is zero.",
+   "o": [
+    "0 . 62 &#160; J",
+    "6 . 2 &#215; 10 - 3 &#160; J",
+    "1 . 2 &#215; 10 3 &#160; J",
+    "6 . 2 &#215; 10 3 &#160; J"
+   ],
+   "a": 1,
+   "s": "T = 2 &#960; m k 0 . 2 = 2 &#960; 0 . 5 k k = 50 &#960; 2 &#8776; 500 x = A sin ( &#969; t + &#981; ) = 5 &#160; cmsin &#969; T 4 + 0 = 5 &#160; cmsin &#960; 2 = 5 &#160; cm PE = 1 2 kx 2 = 1 2 ( 500 ) 5 100 2 = 0 . 6255",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/an-object-of-mass-0-5-kg-648b5a6b417cc3fb48d67629"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675dc",
+   "no": 123,
+   "q": "Two identical tennis balls each having mass m and charge q are suspended from a fixed point by threads of length l . What is the equilibrium separation when each thread makes a small angle &#952; with the vertical?",
+   "o": [
+    "x = q 2 l 2 &#960; &#949; 0 m g 1 2",
+    "x = q 2 l 2 &#960; &#949; 0 m g 1 3",
+    "x = q 2 l 2 2 &#960; &#949; 0 &#160; m 2 &#160; g 1 3",
+    "x = q 2 l 2 2 &#960;&#949; 0 m 2 g 2 1 3"
+   ],
+   "a": 2,
+   "s": "T cos &#952; = m g T sin &#952; = k q 2 x 2 tan &#952; = k q 2 x 2 m g as tan &#952; &#8776; sin &#952; &#8776; x 2 L x 2 L = K q 2 x 2 m g x = q 2 &#160; L 2 &#960; &#949; 0 m g 1 3",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-tennis-balls-each-having-mass-m-648b5a6b417cc3fb48d675dc"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676e7",
+   "no": 124,
+   "q": "For a body executing S.H.M. : (a) Potential energy is always equal to its K . E . (b) Average potential and kinetic energy over any given time interval are always equal. (c) Sum of the kinetic and potential energy at any point of time is constant. (d) Average K . E . in one time period is equal to average potential energy in one time period. Choose the most appropriate option from the options given below :",
+   "o": [
+    "(c) and (d)",
+    "only (c)",
+    "only (b)",
+    "(b) and (c)"
+   ],
+   "a": 1,
+   "s": "The formula of kinetic energy in S.H.M. is, K . E . = 1 2 m &#969; 2 A 2 - x 2 2 , where A is the amplitude of the S.H.M. the formula of potential energy is, P . E . = 1 2 m &#969; 2 x 2 , so the net energy is defined as, T . E . = P . E . + K . E . = 1 2 m &#969; 2 A 2 so the total energy is always constant. Since, energy changes from potential to kinetic and vice-versa the average K . E . in one time period is equal to the average P . E . in one time period.",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/for-a-body-executing-s-h-m-a-potential-648b5a6c417cc3fb48d676e7"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d676e4",
+   "no": 125,
+   "q": "A bob of mass m suspended by a thread of length &#8467; undergoes simple harmonic oscillations with time period T . If the bob is immersed in a liquid that has density 1 4 times that of the bob and the length of the thread is increased by 1 3 r d of the original length, then the time period of the simple harmonic oscillations will be:",
+   "o": [
+    "3 4 T",
+    "4 3 T",
+    "T",
+    "3 2 T"
+   ],
+   "a": 2,
+   "s": "T = 2 &#960; &#8467; g g e f f = g - g 4 = 3 g 4 &#160;&#160; &#8756; &#160; T ' = 2 &#960; 4 &#8467; / 3 3 g / 4 = 2 &#960; 16 &#8467; 9 g T ' = 4 3 &#160; T",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-bob-of-mass-m-suspended-by-a-648b5a6c417cc3fb48d676e4"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d7",
+   "no": 126,
+   "q": "A particle starts executing simple harmonic motion ( SHM ) of amplitude a and total energy E . At any instant, its kinetic energy is 3 E 4 , then its displacement y is given by:",
+   "o": [
+    "y = a",
+    "y = a 2",
+    "y = a 3 2",
+    "y = a 2"
+   ],
+   "a": 4,
+   "s": "E = 1 2 K a 2 3 E 4 = 1 2 &#160; K a 2 - y 2 v 3 4 &#215; 1 2 K a 2 = 1 2 &#160; K a 2 - y 2 y 2 = a 2 - 3 a 2 4 y = a 2",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-starts-executing-simple-harmonic-motion-648b5a6b417cc3fb48d675d7"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e18",
+   "no": 127,
+   "q": "A mass of 5 &#160; kg is connected to a spring. The potential energy curve of the simple harmonic motion executed by the system is shown in the figure. A simple pendulum of length 4 &#160; m has the same period of oscillation as the spring system. What is the value of acceleration due to gravity on the planet where these experiments are performed ?",
+   "o": [
+    "4 &#160; m &#160; s - 2",
+    "8 &#160; m &#160; s - 2",
+    "5 &#160; m &#160; s - 2",
+    "10 &#160; m &#160; s - 2"
+   ],
+   "a": 1,
+   "s": "From the figure, A = 2 &#160; m 1 2 m &#969; 2 A 2 = 10 1 2 m &#969; 2 ( 2 ) 2 = 10 m &#969; 2 = 5 5 &#969; 2 = 5 &#969; 2 = 1 &#969; = 1 T = 2 &#960; &#969; = 2 &#960; 2 &#960; &#8467; g p = 2 &#960; 2 &#960; 4 g p = 2 &#960; g p = 4 m / s 2",
+   "c": "Oscillations",
+   "topic": "Energy of Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-of-5-kg-is-connected-to-648b5a69417cc3fb48d66e18"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67792",
+   "no": 128,
+   "q": "Two massless springs with spring constants 2 k and 9 k , carry 50 &#160; g and 100 &#160; g masses at their free ends. These two masses oscillate vertically such that their maximum velocities are equal. Then, the ratio of their respective amplitudes will be :",
+   "o": [
+    "3 : 2",
+    "1 : 2",
+    "3 : 1",
+    "2 : 3"
+   ],
+   "a": 1,
+   "s": "Maximum velocity is given by v max = &#969; A = k m A Here, k 1 m 1 A 1 = k 2 m 2 A 2 &#8658; 2 k 50 &#215; 10 - 3 A 1 = 9 k 100 &#215; 10 - 3 A 2 &#8658; 2 A 1 = 3 A 2 Thus, ratio of amplitude is A 1 A 2 = 3 2 = 3 : 2 .",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-massless-springs-with-spring-constants-2-k-648b5a6c417cc3fb48d67792"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a0a",
+   "no": 129,
+   "q": "Time period of a simple pendulum in a stationary lift is T . If the lift accelerates with g 6 vertically upwards then the time period will be (Where g = acceleration due to gravity)",
+   "o": [
+    "6 5 T",
+    "5 6 T",
+    "6 7 T",
+    "7 6 T"
+   ],
+   "a": 3,
+   "s": "The time period of a simple pendulum is given by &#160; T = 2 &#960; l g In an upward accelerating frame the effective g e f f = g + a &#8658; T 2 = 2 &#960; l g + a = 2 &#960; l g + g 6 T T 2 = g + g 6 g = 7 6 &#8658; T 2 = 6 7 T",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/time-period-of-a-simple-pendulum-in-a-648b5a6d417cc3fb48d67a0a"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67bce",
+   "no": 130,
+   "q": "The equation of a particle executing simple harmonic motion is given by x = sin &#960; t + 1 3 &#160; m . At t = 1 &#160; s , the speed of particle will be (Given: &#960; = 3 . 14 )",
+   "o": [
+    "157 &#160; cm &#160; s - 1",
+    "0 &#160; cm &#160; s - 1",
+    "272 &#160; cm &#160; s - 1",
+    "314 &#160; cm &#160; s - 1"
+   ],
+   "a": 1,
+   "s": "Given, x = sin &#960; t + &#960; 3 Velocity v = d x d t = &#960; cos &#960; t + &#960; 3 Now, at t = 1 &#160; s , v = &#960; cos &#960; + &#960; 3 v = - &#960; 2 = - 3 . 14 2 = - 1 . 57 &#160; m &#160; s - 1 &#8658; v = 157 &#160; cm &#160; s - 1",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-equation-of-a-particle-executing-simple-harmonic-648b5a6d417cc3fb48d67bce"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b79",
+   "no": 131,
+   "q": "The displacement of simple harmonic oscillator after 3 seconds starting from its mean position is equal to half of its amplitude. The time period of harmonic motion is",
+   "o": [
+    "12 &#160; s",
+    "8 &#160; s",
+    "36 &#160; s",
+    "6 &#160; s"
+   ],
+   "a": 3,
+   "s": "Displacement equation is given by x = A sin &#969; t Now, when amplitude is halved, A 2 = A sin &#969; t Or &#969; t = &#960; 6 At, t = 3 &#160; s , &#969; 3 = &#960; 6 &#8658; &#969; = &#960; 18 Time period, T = 2 &#960; &#969; = 2 &#960; &#960; 18 = 36 &#160; s",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-simple-harmonic-oscillator-after-3-648b5a6d417cc3fb48d67b79"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67ea0",
+   "no": 132,
+   "q": "The motion of a simple pendulum executing S.H.M. is represented by the following equation y = A sin &#960; t + &#981; , where time is measured in second. The length of pendulum is",
+   "o": [
+    "97 . 23 &#160; cm",
+    "25 . 3 &#160; cm",
+    "99 . 4 &#160; cm",
+    "406 . 1 &#160; cm"
+   ],
+   "a": 3,
+   "s": "Comparing the given equation y = A sin &#960; t + &#981; with a standard equation y = A sin &#969; t + &#981; . We have &#969; = &#960; &#160; rad &#160; s - 1 Since time period is T = 2 &#960; &#969; = 2 &#160; s , it is a second's pendulum. T = 2 &#960; L g &#8658; L = g &#960; 2 = 99 . 4 &#160; cm",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-motion-of-a-simple-pendulum-executing-s-h-m-648b5a6e417cc3fb48d67ea0"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d677ef",
+   "no": 133,
+   "q": "In figure (A), mass 2 m is fixed on mass m which is attached to two springs of spring constant k . In figure (B), mass m is attached to two spring of spring constant k and 2 k . If mass m in (A) and (B) are displaced by distance x horizontally and then released, then time period T 1 and T 2 corresponding to (A) and (B) respectively follow the relation.",
+   "o": [
+    "T 1 &#160; T 2 = 3 2",
+    "T 1 &#160; T 2 = 3 2",
+    "T 1 &#160; T 2 = 2 3",
+    "T 1 T 2 = 2 3"
+   ],
+   "a": 1,
+   "s": "The time period of spring block system is given by T = 2 &#960; m k . In both the cases springs are connected in parallel, In case 1 : k e q = 2 k and total mass is 3 m . Therefore, T 1 = 2 &#960; 3 m k e q = 2 &#960; 3 m 2 k In case 2 : &#160; k e q = 3 k and total mass is m . Therefore, T 2 = 2 &#960; m 3 k &#8658; T 1 T 2 = 9 2 = 3 2",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/in-figure-a-mass-2-m-is-fixed-648b5a6c417cc3fb48d677ef"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6795a",
+   "no": 134,
+   "q": "When a particle executes simple Harmonic motion, the nature of graph of velocity as function of displacement will be",
+   "o": [
+    "Circular",
+    "Ellipitical",
+    "Sinusoidal",
+    "Straight line"
+   ],
+   "a": 2,
+   "s": "The displacement equation of a particle is given by x = A sin &#969; t + &#981; &#8658; sin &#969; t + &#981; = x A The velocity equation is given by, v = &#969; A cos &#969; t + &#981; &#8658; cos &#969; t + &#981; = v &#969; A Since, sin 2 &#952; + cos 2 &#952; = 1 &#8658; x 2 A 2 + v 2 &#969; 2 A 2 = 1 The above equation represents an ellipse.",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/when-a-particle-executes-simple-harmonic-motion-the-648b5a6c417cc3fb48d6795a"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d8f",
+   "no": 135,
+   "q": "The time period of oscillation of a simple pendulum of length L suspended from the roof of a vehicle, which moves without friction down an inclined plane of inclination &#945; , is given by :",
+   "o": [
+    "2 &#960; L g cos &#945;",
+    "2 &#960; L g sin &#945;",
+    "2 &#960; L g",
+    "2 &#960; L g tan &#945;"
+   ],
+   "a": 1,
+   "s": "Acceleration of vehicle down the incline will be a = g sin &#945; In the frame of the vehicle, we have to apply pseudo force. The Force diagram is shown in figure. Component of m g along the inclined (i.e. m g sin &#945; ) will balance the pseudo force. Therefore, g e f f = g cos &#945; Hence, T = 2 &#960; L g e f f = 2 &#960; L g cos &#945; .",
+   "c": "Oscillations",
+   "topic": "Time Period and Frequency",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-time-period-of-oscillation-of-a-simple-648b5a6e417cc3fb48d67d8f"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d680b9",
+   "no": 136,
+   "q": "A particle executes simple harmonic motion between x = &#8211; A &#160; and &#160; x = + A . If time taken by particle to go from x &#160; = &#160; 0 to A 2 is 2 &#160; s ; then time taken by particle in going from x = A 2 to A is:",
+   "o": [
+    "3 &#160; s",
+    "2 &#160; s",
+    "1 . 5 &#160; s",
+    "4 &#160; s"
+   ],
+   "a": 4,
+   "s": "The position of a particle performing an SHM is given by: x = A &#160; sin ( &#969; t + &#981; ) Since at t = 0 &#160; s , the particle is at x = 0 , therefore the initial phase &#981; = 0 . At time t = 2 &#160; s , the particle is at x = A 2 . &#8756; &#160; A 2 = A &#160; sin 2 &#969; &#8658; &#969; = &#960; 12 &#160; s - 1 Therefore, time period T = 2 &#960; &#969; = 24 &#160; s The total time taken from x = 0 to x = A is T 4 = 6 &#160; s . Since the time taken from x = 0 to x = A 2 is 2 &#160; s , therefore the time taken from x = A 2 to x = A is 4 &#160; s .",
+   "c": "Oscillations",
+   "topic": "Simple Harmonic Motion",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-executes-simple-harmonic-motion-between-x-648b5a6f417cc3fb48d680b9"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68221",
+   "no": 137,
+   "q": "For a simple harmonic motion in a mass spring system shown, the surface is frictionless. When the mass of the block is 1 &#160; kg , the angular frequency is &#969; 1 . When the mass block is 2 &#160; kg the angular frequency is &#969; 2 . The ratio &#969; 2 &#969; 1 is :",
+   "o": [
+    "2",
+    "1 2",
+    "2",
+    "1 2"
+   ],
+   "a": 2,
+   "s": "In case of SHM in spring-block system, angular frequency is given by, &#969; = k m . Therefore, &#969; 2 &#969; 1 = m 1 m 2 = 1 2",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-a-simple-harmonic-motion-in-a-mass-648b5a6f417cc3fb48d68221"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68277",
+   "no": 138,
+   "q": "The maximum potential energy of a block executing simple harmonic motion is 25 &#160; J . A is amplitude of oscillation. At A 2 , the kinetic energy of the block is",
+   "o": [
+    "37 . 5 &#160; J",
+    "9 . 75 &#160; J",
+    "18 . 75 &#160; J",
+    "12 . 5 &#160; J"
+   ],
+   "a": 3,
+   "s": "The maximum potential energy of a block executing simple harmonic motion is given by U max = 1 2 m &#969; 2 A 2 = 25 &#160; J As, kinetic energy of particle executing SHM is K E = 1 2 m &#969; 2 A 2 - x 2 . So, kinetic energy of block K E &#160; at &#160; A 2 = 1 2 m v 1 2 = 1 2 m &#969; 2 A 2 - A 2 4 &#8658; K E = 1 2 m &#969; 2 3 A 2 4 = 3 4 1 2 m &#969; 2 A 2 &#8658; K E = 3 4 &#215; 25 = 18 . 75 &#160; J",
+   "c": "Oscillations",
+   "topic": "Applications of SHM",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-maximum-potential-energy-of-a-block-executing-648b5a6f417cc3fb48d68277"
+  }
+ ]
+}

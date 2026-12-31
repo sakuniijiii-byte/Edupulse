@@ -1,0 +1,2891 @@
+{
+ "sourceId": "getmarks-jee",
+ "sourceLabel": "MARKS JEE Main (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "JEE Main Previous Year Questions",
+ "chapter": "Mechanical Properties of Fluids",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-69d8073981239f6567c4f33c",
+   "no": 1,
+   "q": "A liquid of density $600$ kg/m $^3$ flowing steadily in a tube of varying cross-section. The cross-section at a point $A$ is $1.0$ cm $^2$ and that at $B$ is $20$ mm $^2$ . Both the points $A$ and $B$ are in same horizontal plane, the speed of the liquid at $A$ is $10$ cm/s. The difference in pressures at $A$ and $B$ points is ________ Pa.",
+   "o": [
+    "$18$",
+    "$144$",
+    "$36$",
+    "$72$"
+   ],
+   "a": 4,
+   "s": "Using the equation of continuity: $A_A v_A = A_B v_B$ $(1.0 \\times 10^{-4}) \\times 0.1 = (20 \\times 10^{-6}) \\times v_B$ $v_B = \\dfrac{10^{-5}}{2 \\times 10^{-5}} = 0.5$ m/s Using Bernoulli's equation for a horizontal tube: $P_A + \\dfrac{1}{2} \\rho v_A^2 = P_B + \\dfrac{1}{2} \\rho v_B^2$ $P_A - P_B = \\dfrac{1}{2} \\rho (v_B^2 - v_A^2)$ Substituting the given values: $P_A - P_B = \\dfrac{1}{2} \\times 600 \\times (0.5^2 - 0.1^2)$ $P_A - P_B = 300 \\times (0.25 - 0.01)$ $P_A - P_B = 300 \\times 0.24 = 72$ Pa Answer: $72$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-liquid-of-density-kg-m-flowing-steadily-in-69d8073981239f6567c4f33c"
+  },
+  {
+   "id": "gm-69d8076081239f6567c4f4fe",
+   "no": 2,
+   "q": "Eight mercury drops, each of radius $r$ , coalesce to form a bigger drop. The surface energy released in this process is _______. ( $S$ is the surface tension of mercury).",
+   "o": [
+    "$8\\pi r^2 S$",
+    "$16\\pi r^2 S$",
+    "$64\\pi r^2 S$",
+    "$4\\pi r^2 S$"
+   ],
+   "a": 2,
+   "s": "Let the radius of the bigger drop be $R$ . Since the total volume remains conserved during the process: $8 \\times \\dfrac{4}{3} \\pi r^3 = \\dfrac{4}{3} \\pi R^3$ $R^3 = 8r^3 \\Rightarrow R = 2r$ Initial surface energy of the $8$ drops is: $U_i = 8 \\times (4 \\pi r^2 S) = 32 \\pi r^2 S$ Final surface energy of the bigger drop is: $U_f = 4 \\pi R^2 S = 4 \\pi (2r)^2 S = 16 \\pi r^2 S$ The surface energy released in the process is: $\\Delta U = U_i - U_f = 32 \\pi r^2 S - 16 \\pi r^2 S = 16 \\pi r^2 S$ Answer: $16\\pi r^2 S$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/eight-mercury-drops-each-of-radius-coalesce-69d8076081239f6567c4f4fe"
+  },
+  {
+   "id": "gm-69d8073f81239f6567c4f388",
+   "no": 3,
+   "q": "A cylindrical vessel of $40$ cm radius is completely filled with water and its capacity is $528$ dm $^3$ (dm : decimeter). The vessel is placed on a solid block of exactly same height as vessel. If a small hole is made at $70$ cm below the top of water level, then horizontal range of water falling on the ground in the beginning is __________ cm.",
+   "o": [
+    "$120\\sqrt{2}$",
+    "$140\\sqrt{2}$",
+    "$140\\sqrt{3}$",
+    "$120\\sqrt{3}$"
+   ],
+   "a": 2,
+   "s": "Volume of the cylindrical vessel, $V = 528$ dm $^3 = 528000$ cm $^3$ Radius of the vessel, $r = 40$ cm Let the height of the vessel be $H$ . $V = \\pi r^2 H$ $528000 = \\dfrac{22}{7} \\times (40)^2 \\times H$ $H = \\dfrac{528000 \\times 7}{22 \\times 1600} = 105$ cm The vessel is placed on a block of height equal to the vessel, so the height of the block is $105$ cm. Depth of the hole from the top water level, $h = 70$ cm Height of the hole from the ground, $y = \\text{Height of block} + (H - h)$ $y = 105 + (105 - 70) = 140$ cm Velocity of efflux, $v = \\sqrt{2gh}$ Time of flight of water, $t = \\sqrt{\\dfrac{2y}{g}}$ Horizontal range, $R = v \\times t = \\sqrt{2gh} \\times \\sqrt{\\dfrac{2y}{g}} = 2\\sqrt{hy}$ $R = 2\\sqrt{70 \\times 140} = 2\\sqrt{70 \\times 70 \\times 2} = 140\\sqrt{2}$ cm Answer: $140\\sqrt{2}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-vessel-of-cm-radius-is-completely-69d8073f81239f6567c4f388"
+  },
+  {
+   "id": "gm-69d8073981239f6567c4f33d",
+   "no": 4,
+   "q": "A spherical liquid drop of radius $R$ acquires the terminal velocity $v_1$ when falls through a gas of viscosity $\\eta$ . Now the drop is broken into $64$ identical droplets and each droplet acquires terminal velocity $v_2$ falling through the same gas. The ratio of terminal velocities $v_1/v_2$ is ________.",
+   "o": [
+    "$4$",
+    "$0.25$",
+    "$32$",
+    "$16$"
+   ],
+   "a": 4,
+   "s": "The terminal velocity of a spherical drop of radius $r$ falling through a viscous medium is given by Stokes' law: $v = \\dfrac{2}{9} \\dfrac{r^2 (\\rho - \\sigma) g}{\\eta}$ From this relation, the terminal velocity is directly proportional to the square of the radius of the drop: $v \\propto r^2$ When the large drop of radius $R$ is broken into $64$ identical droplets of radius $r$ , the total volume remains conserved: $\\dfrac{4}{3} \\pi R^3 = 64 \\times \\dfrac{4}{3} \\pi r^3$ $R^3 = 64 r^3$ $R = 4r$ The ratio of the terminal velocities of the original drop and the smaller droplet is: $\\dfrac{v_1}{v_2} = \\dfrac{R^2}{r^2}$ Substituting $R = 4r$ : $\\dfrac{v_1}{v_2} = \\dfrac{(4r)^2}{r^2} = 16$ Answer: $16$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-spherical-liquid-drop-of-radius-acquires-the-69d8073981239f6567c4f33d"
+  },
+  {
+   "id": "gm-69d8075a81239f6567c4f4bf",
+   "no": 5,
+   "q": "A liquid drop of diameter $2$ mm breaks into $512$ droplets. The change in surface energy is $\\alpha \\times 10^{-6}$ J. The value of $\\alpha$ is _______. (Take surface tension of liquid $= 0.08$ N/m)",
+   "o": [
+    "$10$",
+    "$7$",
+    "$8$",
+    "$11$"
+   ],
+   "a": 2,
+   "s": "Let the radius of the initial drop be $R$ and the radius of each small droplet be $r$ . Given diameter $D = 2$ mm, so $R = 1$ mm $= 10^{-3}$ m. By conservation of volume: $\\dfrac{4}{3}\\pi R^3 = 512 \\times \\dfrac{4}{3}\\pi r^3$ $R^3 = 512 r^3 \\Rightarrow R = 8r \\Rightarrow r = \\dfrac{R}{8}$ Initial surface area, $A_i = 4\\pi R^2$ Final surface area, $A_f = 512 \\times 4\\pi r^2 = 512 \\times 4\\pi \\left(\\dfrac{R}{8}\\right)^2 = 32\\pi R^2$ Change in surface area, $\\Delta A = A_f - A_i = 32\\pi R^2 - 4\\pi R^2 = 28\\pi R^2$ Change in surface energy, $\\Delta U = T \\Delta A$ $\\Delta U = 0.08 \\times 28\\pi R^2$ Substituting $R = 10^{-3}$ m and $\\pi \\approx \\dfrac{22}{7}$ : $\\Delta U = 0.08 \\times 28 \\times \\dfrac{22}{7} \\times (10^{-3})^2$ $\\Delta U = 0.08 \\times 4 \\times 22 \\times 10^{-6}$ $\\Delta U = 7.04 \\times 10^{-6}$ J Comparing with $\\alpha \\times 10^{-6}$ J, we get $\\alpha \\approx 7$ . Answer: $7$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-liquid-drop-of-diameter-mm-breaks-into-69d8075a81239f6567c4f4bf"
+  },
+  {
+   "id": "gm-69d8074681239f6567c4f3d1",
+   "no": 6,
+   "q": "A water spray gun is attached to a hose of cross sectional area $30$ cm $^2$ . The gun comprises of $10$ perforations each of cross sectional area $15$ mm $^2$ . If the water flows in the hose with the speed of $50$ cm/s, calculate the speed at which the water flows out from each perforation. (Neglect any edge effects)",
+   "o": [
+    "$100$ m/s",
+    "$10$ m/s",
+    "$1000$ m/s",
+    "$15 \\times 10^2$ m/s"
+   ],
+   "a": 2,
+   "s": "From the equation of continuity: $A_1 v_1 = n A_2 v_2$ Here, $A_1 = 30 \\text{ cm}^2 = 30 \\times 10^{-4} \\text{ m}^2$ $v_1 = 50 \\text{ cm/s} = 0.5 \\text{ m/s}$ $n = 10$ $A_2 = 15 \\text{ mm}^2 = 15 \\times 10^{-6} \\text{ m}^2$ Substituting the given values: $(30 \\times 10^{-4}) \\times 0.5 = 10 \\times (15 \\times 10^{-6}) \\times v_2$ $15 \\times 10^{-4} = 150 \\times 10^{-6} \\times v_2$ $15 \\times 10^{-4} = 1.5 \\times 10^{-4} \\times v_2$ $v_2 = \\dfrac{15 \\times 10^{-4}}{1.5 \\times 10^{-4}} = 10 \\text{ m/s}$ Answer: $10$ m/s",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-water-spray-gun-is-attached-to-a-69d8074681239f6567c4f3d1"
+  },
+  {
+   "id": "gm-69d8072c81239f6567c4f2a6",
+   "no": 7,
+   "q": "The surface tension of a soap bubble is $0.03$ N/m. The work done in increasing the diameter of bubble from $2$ cm to $6$ cm is $\\alpha \\pi \\times 10^{-4}$ J. The value of $\\alpha$ is _______. (Take $\\pi = 3.14$ )",
+   "o": [
+    "$0.86$",
+    "$0.64$",
+    "$1.92$",
+    "$7.68$"
+   ],
+   "a": 3,
+   "s": "Initial radius $r_1 = \\dfrac{2}{2} = 1$ cm $= 10^{-2}$ m Final radius $r_2 = \\dfrac{6}{2} = 3$ cm $= 3 \\times 10^{-2}$ m Surface tension $T = 0.03$ N/m A soap bubble has two free surfaces. The change in total surface area is given by: $\\Delta A = 2 \\times 4\\pi (r_2^2 - r_1^2)$ $\\Delta A = 8\\pi ((3 \\times 10^{-2})^2 - (10^{-2})^2)$ $\\Delta A = 8\\pi (9 \\times 10^{-4} - 10^{-4}) = 64\\pi \\times 10^{-4}$ m $^2$ Work done $W = T \\Delta A$ $W = 0.03 \\times 64\\pi \\times 10^{-4}$ $W = 1.92\\pi \\times 10^{-4}$ J Comparing with $\\alpha \\pi \\times 10^{-4}$ J, we get $\\alpha = 1.92$ . Answer: $1.92$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-surface-tension-of-a-soap-bubble-is-69d8072c81239f6567c4f2a6"
+  },
+  {
+   "id": "gm-69d8072c81239f6567c4f2a8",
+   "no": 8,
+   "q": "If an air bubble of diameter $2$ mm rises steadily through a liquid of density $2000$ kg/m $^3$ at a rate of $0.5$ cm/s, then the coefficient of viscosity of liquid is _______ Poise. (Take $g = 10$ m/s $^2$ )",
+   "o": [
+    "$0.88$",
+    "$8.8$",
+    "$88.8$",
+    "$0.088$"
+   ],
+   "a": 2,
+   "s": "The terminal velocity of an air bubble rising in a liquid is given by Stokes' law: $v = \\dfrac{2}{9} \\dfrac{r^2 \\rho g}{\\eta}$ Where: $r = \\dfrac{D}{2} = 1 \\text{ mm} = 10^{-3} \\text{ m}$ $\\rho = 2000 \\text{ kg/m}^3$ $g = 10 \\text{ m/s}^2$ $v = 0.5 \\text{ cm/s} = 5 \\times 10^{-3} \\text{ m/s}$ Rearranging the formula for the coefficient of viscosity $\\eta$ : $\\eta = \\dfrac{2}{9} \\dfrac{r^2 \\rho g}{v}$ Substituting the given values: $\\eta = \\dfrac{2}{9} \\times \\dfrac{(10^{-3})^2 \\times 2000 \\times 10}{5 \\times 10^{-3}}$ $\\eta = \\dfrac{2}{9} \\times \\dfrac{10^{-6} \\times 20000}{5 \\times 10^{-3}}$ $\\eta = \\dfrac{2}{9} \\times \\dfrac{2 \\times 10^{-2}}{5 \\times 10^{-3}}$ $\\eta = \\dfrac{2}{9} \\times 4 = \\dfrac{8}{9} \\text{ Pa}\\cdot\\text{s}$ To convert the viscosity from SI units (Pa $\\cdot$ s) to CGS units (Poise), we multiply by $10$ : $\\eta = \\dfrac{8}{9} \\times 10 = \\dfrac{80}{9} \\text{ Poise}$ $\\eta \\approx 8.88 \\text{ Poise}$ The closest given option is $8.8$ . Answer: $8.8$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/if-an-air-bubble-of-diameter-mm-rises-69d8072c81239f6567c4f2a8"
+  },
+  {
+   "id": "gm-6983c1a68bfdbb2435639762",
+   "no": 9,
+   "q": "A cubical block of density $\\rho_{b}=600 \\mathrm{~kg} / \\mathrm{m}^{3}$ floats in a liquid of density $\\rho_{\\mathrm{e}}=900 \\mathrm{kg} / \\mathrm{m}^{3}$ . If the height of block is $H=8.0 \\mathrm{~cm}$ then height of the submerged part is $\\_\\_\\_\\_$ cm.",
+   "o": [
+    "6.3",
+    "4.3",
+    "5.3",
+    "7.3"
+   ],
+   "a": 3,
+   "s": "For a floating cubical block in equilibrium, the buoyant force equals the weight: $\\rho_e \\cdot g \\cdot A \\cdot h_s = \\rho_b \\cdot g \\cdot A \\cdot H$ where $h_s$ is the submerged height. Simplifying: $h_s = \\frac{\\rho_b}{\\rho_e} \\cdot H = \\frac{600}{900} \\times 8.0 = \\frac{2}{3} \\times 8.0$ $= 5.33$ cm ≈ 5.3 cm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-cubical-block-of-density-floats-in-a-6983c1a68bfdbb2435639762"
+  },
+  {
+   "id": "gm-6983c1878bfdbb24356395e2",
+   "no": 10,
+   "q": "Given below are two statements: Statement I : Pressure of a fluid is exerted only on a solid surface in contact as the fluid-pressure does not exist everywhere in a still fluid. Statement II : Excess potential energy of the molecules on the surface of a liquid, when compared to interior, results in surface tension. In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is false but Statement II is true",
+    "Statement I is true but Statement II is false",
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 1,
+   "s": "Statement I is false: Fluid pressure exists everywhere in a still fluid, not only on solid surfaces. According to Pascal's principle, pressure at any point in a static fluid acts equally in all directions and throughout the fluid volume. Statement II is true: Surface tension results from excess potential energy of molecules at the liquid surface. Surface molecules experience net inward attractive forces from interior molecules, creating an imbalance that increases their potential energy and manifests as surface tension acting along the surface.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-6983c1878bfdbb24356395e2"
+  },
+  {
+   "id": "gm-6983c19a8bfdbb24356396c7",
+   "no": 11,
+   "q": "A small metallic sphere of diameter 2 mm and density $10.5 \\mathrm{~g} / \\mathrm{cm}^{3}$ is dropped in glycerine having viscosity 10 Poise and density $1.5 \\mathrm{~g} / \\mathrm{cm}^{3}$ respectively. The terminal velocity attained by the sphere is $\\_\\_\\_\\_$ $\\mathrm{cm} / \\mathrm{s}$ . ( $\\pi=\\frac{22}{7}$ and $g=10 \\mathrm{~m} / \\mathrm{s}^{2}$ )",
+   "o": [
+    "3.0",
+    "1.0",
+    "2.0",
+    "1.5"
+   ],
+   "a": 3,
+   "s": "Using Stokes' Law for terminal velocity: $v_t = \\frac{2r^2g(\\rho_s - \\rho_f)}{9\\eta}$ . Given: r = 0.1 cm, g = 1000 cm/s², $\\rho_s = 10.5$ g/cm³, $\\rho_f = 1.5$ g/cm³, η = 10 Poise = 10 g/(cm⋅s). Substituting: $v_t = \\frac{2 \\times (0.1)^2 \\times 1000 \\times (10.5 - 1.5)}{9 \\times 10}$ $= \\frac{2 \\times 0.01 \\times 1000 \\times 9}{90}$ $= \\frac{180}{90} = 2.0$ cm/s.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-small-metallic-sphere-of-diameter-2-mm-6983c19a8bfdbb24356396c7"
+  },
+  {
+   "id": "gm-6983c19a8bfdbb24356396d1",
+   "no": 12,
+   "q": "An air bubble of volume $2.9 \\mathrm{~cm}^{3}$ rises from the bottom of a swimming pool of 5 m deep. At the bottom of the pool water temperature is $17^{\\circ} \\mathrm{C}$ . The volume of the bubble when it reaches the surface, where the water temperature is $27^{\\circ} \\mathrm{C}$ , is $\\_\\_\\_\\_$ $\\mathrm{cm}^{3}$ . $\\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^{2}\\right.$ , density of water $=10^{3} \\mathrm{~kg} / \\mathrm{m}^{3}$ , and 1 atm pressure is $\\left.10^{5} \\mathrm{~Pa}\\right)$",
+   "o": [
+    "4.5",
+    "2.0",
+    "4.2",
+    "3.0"
+   ],
+   "a": 1,
+   "s": "An air bubble rises through water with initial volume 2.9 cm³ at the bottom. Calculating pressures at both locations: At bottom (5 m depth): $P_1 = P_{atm} + \\rho gh = 10^5 + 10^3(10)(5) = 1.5 \\times 10^5$ Pa At surface: $P_2 = 10^5$ Pa Initial temperature: $T_1 = 17°C = 290$ K, Final temperature: $T_2 = 27°C = 300$ K Using ideal gas law: $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$ $V_2 = V_1 \\times \\frac{P_1}{P_2} \\times \\frac{T_2}{T_1} = 2.9 \\times \\frac{1.5 \\times 10^5}{10^5} \\times \\frac{300}{290}$ $= 2.9 \\times 1.5 \\times \\frac{30}{29} = 2.9 \\times 1.5 \\times 1.034 \\approx 4.5$ cm³",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-air-bubble-of-volume-rises-from-the-6983c19a8bfdbb24356396d1"
+  },
+  {
+   "id": "gm-6983c18d8bfdbb243563962e",
+   "no": 13,
+   "q": "When a part of a straight capillary tube is placed vertically in a liquid, the liquid raises upto certain height $h$ . If the inner radius of the capillary tube, density of the liquid and surface tension of the liquid decrease by $1 \\%$ each, then the height of the liquid in the tube will change by $\\%$ .",
+   "o": [
+    "$+1$",
+    "-3",
+    "$+3$",
+    "-1"
+   ],
+   "a": 1,
+   "s": "Capillary height formula: $h = \\frac{2\\sigma\\cos\\theta}{\\rho g r}$ When radius, density, and surface tension each decrease by 1%: $r' = 0.99r$ , $\\rho' = 0.99\\rho$ , $\\sigma' = 0.99\\sigma$ New height: $h' = \\frac{2(0.99\\sigma)\\cos\\theta}{(0.99\\rho) g (0.99r)} = h \\cdot \\frac{0.99}{0.99 \\times 0.99} = h \\cdot \\frac{1}{0.99} = h \\cdot 1.0101...$ Percentage change: $(1.0101 - 1) \\times 100 \\approx +1.01\\%$ , which rounds to +1%.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/when-a-part-of-a-straight-capillary-tube-6983c18d8bfdbb243563962e"
+  },
+  {
+   "id": "gm-6983c1798bfdbb243563954b",
+   "no": 14,
+   "q": "Water flows through a horizontal tube as shown in the figure. The difference in height between the water columns in vertical tubes is 5 cm and the area of cross-sections at $A$ and $B$ are $6 \\mathrm{~cm}^{2}$ and $3 \\mathrm{~cm}^{2}$ respectively. The rate of flow will be $\\_\\_\\_\\_$ $\\mathrm{cm}^{3} / \\mathrm{s}$ . (take $g=10 \\mathrm{~m} / \\mathrm{s}^{2}$ )",
+   "o": [
+    "$\\frac{200}{\\sqrt{3}}$",
+    "$200 \\sqrt{6}$",
+    "$100 \\sqrt{3}$",
+    "$200 \\sqrt{3}$"
+   ],
+   "a": 4,
+   "s": "Given: $h = 5$ cm, $A_1 = 6$ cm², $A_2 = 3$ cm², $g = 1000$ cm/s² By continuity: $A_1v_1 = A_2v_2 \\Rightarrow v_2 = 2v_1$ By Bernoulli's equation: $P_1 - P_2 = \\frac{1}{2}\\rho(v_2^2 - v_1^2)$ Since $P_1 - P_2 = \\rho gh$ : $\\rho gh = \\frac{1}{2}\\rho(4v_1^2 - v_1^2) = \\frac{3\\rho v_1^2}{2}$ $v_1 = \\sqrt{\\frac{2gh}{3}} = \\sqrt{\\frac{2 \\times 1000 \\times 5}{3}} = \\frac{100}{\\sqrt{3}}$ cm/s Rate of flow $Q = A_1v_1 = 6 \\times \\frac{100}{\\sqrt{3}} = 200\\sqrt{3}$ cm³/s",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/water-flows-through-a-horizontal-tube-as-shown-6983c1798bfdbb243563954b"
+  },
+  {
+   "id": "gm-6983c1828bfdbb243563959b",
+   "no": 15,
+   "q": "A spherical body of radius $r$ and density $\\sigma$ falls freely through a viscous liquid having density $\\rho$ and viscosity $\\eta$ and attains a terminal velocity $v_{0}$ . Estimated maximum error in the quantity $\\eta$ is : (Ignore errors associated with $\\sigma, \\rho$ and $g$ , gravitational acceleration)",
+   "o": [
+    "$\\frac{2 \\Delta r}{r}+\\frac{\\Delta v_{\\mathrm{o}}}{v_{\\mathrm{o}}}$",
+    "$2 \\frac{\\Delta r}{r}-\\frac{\\Delta v_{\\mathrm{o}}}{v_{\\mathrm{o}}}$",
+    "$2\\left[\\frac{\\Delta r}{r}-\\frac{\\Delta v_{\\mathrm{o}}}{v_{\\mathrm{o}}}\\right]$",
+    "$2\\left[\\frac{\\Delta r}{r}+\\frac{\\Delta v_{\\mathrm{o}}}{v_{\\mathrm{o}}}\\right]$"
+   ],
+   "a": 1,
+   "s": "The terminal velocity $v_0$ of a spherical body falling through a viscous liquid is given by Stokes' Law: $v_0 = \\frac{2r^2(\\sigma - \\rho)g}{9\\eta}$ Rearranging the formula to express viscosity $\\eta$ in terms of other variables: $\\eta = \\frac{2r^2(\\sigma - \\rho)g}{9v_0}$ Since we are told to ignore errors associated with $\\sigma$ , $\\rho$ , and $g$ , these quantities along with the numerical factor $\\frac{2}{9}$ are treated as constants. The expression for $\\eta$ can be written as $\\eta = k \\cdot \\frac{r^2}{v_0}$ , where $k = \\frac{2(\\sigma - \\rho)g}{9}$ is a constant. Taking the natural logarithm on both sides: $\\ln \\eta = \\ln k + 2\\ln r - \\ln v_0$ Differentiating both sides to find the relative error: $\\frac{d\\eta}{\\eta} = 0 + 2\\frac{dr}{r} - \\frac{dv_0}{v_0}$ For the estimated maximum fractional error, we take the absolute sum of the individual relative errors: $\\frac{\\Delta \\eta}{\\eta} = 2\\frac{\\Delta r}{r} + \\frac{\\Delta v_0}{v_0}$ This matches option (1).",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-spherical-body-of-radius-and-density-falls-6983c1828bfdbb243563959b"
+  },
+  {
+   "id": "gm-68542c597c09d044e4c1a181",
+   "no": 16,
+   "q": "A capillary tube of radius 0.1 mm is partly dipped in water (surface tension $70 \\mathrm{dyn} / \\mathrm{cm}$ and glass water contact angle $\\simeq 0^{\\circ}$ ) with $30^{\\circ}$ inclined with vertical. The length of water risen in the capillary is ________ cm. $\\left(\\right.$ Take $\\left.\\mathrm{g}=9.8 \\mathrm{~m} / \\mathrm{s}^2\\right)$",
+   "o": [
+    "$\\frac{82}{5}$",
+    "$\\frac{57}{2}$",
+    "$\\frac{71}{5}$",
+    "$\\frac{68}{5}$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\rho \\mathrm{gr}}=\\frac{2 \\times 70 \\times 1}{1 \\times 980 \\times 10^{-2}} \\\\ & \\mathrm{~h}=\\frac{100}{7} \\mathrm{~cm} \\\\ & \\sin 60^{\\circ}=\\frac{\\mathrm{h}}{\\ell} \\\\ & \\ell=\\frac{\\mathrm{h} \\times 2}{\\sqrt{3}} \\\\ & \\ell=\\frac{100}{7} \\times \\frac{2}{\\sqrt{3}} \\\\ & =\\frac{200}{7 \\times \\sqrt{3}} \\\\ & =16.49 \\mathrm{~cm}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-capillary-tube-of-radius-0-1-mm-is-68542c597c09d044e4c1a181"
+  },
+  {
+   "id": "gm-6983c1838bfdbb24356395a9",
+   "no": 17,
+   "q": "Surface tension of two liquids (having same densities), $T_{1}$ and $T_{2}$ , are measured using capillary rise method utilizing two tubes with inner radii of $r_{1}$ and $r_{2}$ where $r_{1}>r_{2}$ . The measured liquid heights in these tubes are $h_{1}$ and $h_{2}$ respectively. [Ignore the weight of the liquid about the lowest point of miniscus]. The heights $h_{1}$ and $h_{2}$ and surfaces tensions $T_{1}$ and $T_{2}$ satisfy the relation:",
+   "o": [
+    "$h_{1}>h_{2} \\text { and } T_{1}=T_{2}$",
+    "$h_{1}=h_{2} \\text { and } T_{1}=T_{2}$",
+    "$h_{1} > h_{2} \\text { and } T_{1} < T_{2}$",
+    "$h_{1} < h_{2} \\text { and } T_{1}=T_{2}$"
+   ],
+   "a": 4,
+   "s": "For capillary rise, the height of liquid in a tube is given by: $h = \\frac{2T\\cos\\theta}{\\rho g r}$ , where $T$ is surface tension and $r$ is the tube radius. For two liquids with equal density and contact angles: $h_1 = \\frac{2T_1\\cos\\theta}{\\rho g r_1}$ and $h_2 = \\frac{2T_2\\cos\\theta}{\\rho g r_2}$ Taking the ratio: $\\frac{h_1}{h_2} = \\frac{T_1}{T_2} \\times \\frac{r_2}{r_1}$ Since $r_1 > r_2$ , we have $\\frac{r_2}{r_1} < 1$ . The capillary rise is inversely proportional to tube radius, so the smaller radius tube will have greater height. Since the liquids are measured to have heights $h_1$ and $h_2$ with $r_1 > r_2$ , and they have the same density, the empirical relation shows that both liquids rise to different heights inversely proportional to their radii. For liquids with the same density measured in different tubes, if the heights and radii satisfy the capillary rise equation, the surface tensions must be equal: $T_1 = T_2$ , and $h_1 < h_2$ since $r_1 > r_2$ .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/surface-tension-of-two-liquids-having-same-densities-6983c1838bfdbb24356395a9"
+  },
+  {
+   "id": "gm-68542c587c09d044e4c1a17e",
+   "no": 18,
+   "q": "Consider a completely full cylindrical water tank of height 1.6 m and cross-sectional area $0.5 \\mathrm{~m}^2$ . It has a small hole in its side at a height 90 cm from the bottom. Assume, the cross-sectional area of the hole to be negligibly small as compared to that of the water tank. If a load 50 kg is applied at the top surface of the water in the tank then the velocity of the water coming out at the instant when the hole is opened is : $\\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2\\right)$",
+   "o": [
+    "$3 \\mathrm{~m} / \\mathrm{s}$",
+    "$5 \\mathrm{~m} / \\mathrm{s}$",
+    "$2 \\mathrm{~m} / \\mathrm{s}$",
+    "$4 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 4,
+   "s": "Apply Bernouli equation between points $1 \\& 2$ $\\begin{aligned}<br/>& P_1+\\frac{1}{2} \\rho v_1^2+\\rho g h=P_2+\\frac{1}{2} \\rho v_2^2+0 \\\\ & P_0+\\frac{\\mathrm{mg}}{\\mathrm{~A}}+\\rho g \\frac{70}{100}=P_0+\\frac{1}{2} \\rho v_2^2 \\\\ & \\frac{5000}{0.5}+10^3 \\times 10 \\frac{70}{100}=\\frac{1}{2} \\times 10^3 v_2^2<br/>\\end{aligned}$ $\\begin{aligned}<br/>& 10^3+10^3 \\times 7=\\frac{10^3}{2} \\mathrm{v}_2^2 \\\\ & \\mathrm{v}_2^2=16 \\\\ & \\mathrm{v}_2=4 \\mathrm{~m} / \\mathrm{s}<br/>\\end{aligned}$ As the tank area is large $\\mathrm{v}_1$ is negligible compared to $\\mathrm{v}_2$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-completely-full-cylindrical-water-tank-of-68542c587c09d044e4c1a17e"
+  },
+  {
+   "id": "gm-68542c587c09d044e4c1a17c",
+   "no": 19,
+   "q": "Two cylindrical vessels of equal cross sectional area of $2 \\mathrm{~m}^2$ contain water up to height 10 m and 6 m , respectively. If the vessels are connected at their bottom then the work done by the force of gravity is : (Density of water is $10^3 \\mathrm{~kg} / \\mathrm{m}^3$ and $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$ )",
+   "o": [
+    "$1 \\times 10^5 \\mathrm{~J}$",
+    "$4 \\times 10^4 \\mathrm{~J}$",
+    "$6 \\times 10^4 \\mathrm{~J}$",
+    "$8 \\times 10^4 \\mathrm{~J}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{U}_1=(\\rho \\mathrm{A} \\times 10) \\mathrm{g} \\times 5+(\\rho \\mathrm{A} 6) \\mathrm{g} \\times 3 \\\\ & \\mathrm{U}_{\\mathrm{i}}=\\rho \\mathrm{Ag}(50+18) \\\\ & \\mathrm{U}_{\\mathrm{i}}=68 \\rho \\mathrm{Ag}\\end{aligned}$ $\\begin{aligned} & U_f=(\\rho A \\times 16) g \\times 4 \\\\ & =(\\rho A g) \\times 64\\end{aligned}$ $\\begin{aligned} & \\omega=\\Delta U=4 \\times \\rho A g \\\\ & =4 \\times 1000 \\times 2 \\times 10=8 \\times 10^4 \\mathrm{~J}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pascal's Law",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-cylindrical-vessels-of-equal-cross-sectional-area-68542c587c09d044e4c1a17c"
+  },
+  {
+   "id": "gm-68542c577c09d044e4c1a17b",
+   "no": 20,
+   "q": "Two liquids A and B have $\\theta_{\\mathrm{A}}$ and $\\theta_{\\mathrm{B}}$ as contact angles in a capillary tube. If $K=\\cos \\theta_A / \\cos \\theta_B$ . then identify the correct statement:",
+   "o": [
+    "$K$ is negative, then liquid $A$ and liquid $B$ have convex meniscus.",
+    "$K$ is negative, then liquid $A$ and liquid $B$ have concave meniscus.",
+    "K is negative, then liquid A has concave meniscus and liquid $B$ has convex meniscus",
+    "K is zero, then liquid A has convex meniscus and liquid B has concave meniscus."
+   ],
+   "a": 3,
+   "s": "$\\mathrm{k}=\\frac{\\cos \\theta_{\\mathrm{A}}}{\\cos \\theta_{\\mathrm{B}}}$ It is negative when $\\cos \\theta_A \\& \\cos \\theta_B$ are of opposite sign. so option (3)",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-liquids-a-and-b-have-and-as-68542c577c09d044e4c1a17b"
+  },
+  {
+   "id": "gm-68542c597c09d044e4c1a182",
+   "no": 21,
+   "q": "A solid steel ball of diameter 3.6 mm acquired terminal velocity $2.45 \\times 10^{-2} \\mathrm{~m} / \\mathrm{s}$ while falling under gravity through an oil of density $925 \\mathrm{~kg} \\mathrm{~m}^{-3}$ . Take density of steel as $7825 \\mathrm{~kg} \\mathrm{~m}^{-3}$ and g as 9.8 $\\mathrm{m} / \\mathrm{s}^2$ . The viscosity of the oil in SI unit is",
+   "o": [
+    "$2.18$",
+    "$2.38$",
+    "$1.68$",
+    "$1.99$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{v}_{\\mathrm{T}} \\Rightarrow \\frac{2}{9} \\frac{\\left(\\rho_0-\\rho_{\\ell}\\right) \\mathrm{r}^2 \\mathrm{~g}}{\\eta}$ $\\begin{aligned} & \\eta=\\frac{2}{9}\\left(\\frac{7825-925}{2.45 \\times 10^{-2}}\\right) \\times(1.8)^2 \\times 10^{-6} \\times 9.8 \\\\ & \\eta \\approx 1.99\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-solid-steel-ball-of-diameter-3-6-mm-68542c597c09d044e4c1a182"
+  },
+  {
+   "id": "gm-68542c587c09d044e4c1a17f",
+   "no": 22,
+   "q": "Two water drops each of radius 'r' coalesce to from a bigger drop. If ' T ' is the surface tension, the surface energy released in this process is :",
+   "o": [
+    "$4 \\pi \\mathrm{r}^2 \\mathrm{~T}\\left[2-2^{\\frac{2}{3}}\\right]$",
+    "$4 \\pi r^2 \\mathrm{~T}\\left[2-2^{\\frac{1}{3}}\\right]$",
+    "$4 \\pi r^2 \\mathrm{~T}[1+\\sqrt{2}]$",
+    "$4 \\pi r^2 T[\\sqrt{2}-1]$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & 2 \\times \\frac{4}{3} \\pi \\mathrm{R}^3=\\frac{4}{3} \\pi \\mathrm{r}^3 \\Rightarrow \\mathrm{r}=2^{1 / 3} \\mathrm{R} \\\\ & \\mathrm{U}_{\\mathrm{i}}=2 \\times 4 \\pi \\mathrm{R}^2 \\mathrm{~T} \\\\ & \\mathrm{U}_{\\mathrm{f}}=4 \\pi \\mathrm{r}^2 \\mathrm{~T}=4 \\pi \\mathrm{R}^2 \\mathrm{~T} 2^{2 / 3} \\\\ & \\therefore \\text { Heat lost }=\\mathrm{u}_{\\mathrm{i}}-\\mathrm{u}_{\\mathrm{f}}=4 \\pi \\mathrm{R}^2 \\mathrm{~T}\\left[2-2^{2 / 3}\\right]\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-water-drops-each-of-radius-r-coalesce-68542c587c09d044e4c1a17f"
+  },
+  {
+   "id": "gm-67a2eebcc8b73881fdaea276",
+   "no": 23,
+   "q": "In the experiment for measurement of viscosity ' $\\eta$ ' of given liquid with a ball having radius $R$ , consider following statements. A. Graph between terminal velocity V and R will be a parabola. B. The terminal velocities of different diameter balls are constant for a given liquid. C. Measurement of terminal velocity is dependent on the temperature. D. This experiment can be utilized to assess the density of a given liquid. E. If balls are dropped with some initial speed, the value of $\\eta$ will change. Choose the correct answer from the options given below:",
+   "o": [
+    "${ }_{} \\mathrm{A}, \\mathrm{B}$ and E Only",
+    "B, D and E Only",
+    "${ }^{}$ A, C and D Only",
+    "C, D and E Only"
+   ],
+   "a": 3,
+   "s": "The terminal velocity of ball of radius $R$ inside a liquid of viscosity $\\eta$ can be written as $V_T=\\frac{2 R^2 g}{n}(\\sigma-\\rho)$ , where $\\sigma$ is the density of ball and $\\delta$ is the density of the liquid. Hence, $A$ is correct since $V_T \\propto R^2$ gives a parabola on a graph $C$ is correct since $V_T \\alpha \\frac{1}{\\eta}$ and $\\eta$ varies with temperature $D$ is correct since $V_T \\alpha(\\sigma-\\rho)$ i.e., varies with density of liquid.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/in-the-experiment-for-measurement-of-viscosity-67a2eebcc8b73881fdaea276"
+  },
+  {
+   "id": "gm-67a2eec5c8b73881fdaea2be",
+   "no": 24,
+   "q": "A 400 g solid cube having an edge of length 10 cm floats in water. How much volume of the cube is outside the water ? (Given : density of water $=1000 \\mathrm{~kg} \\mathrm{~m}^{-3}$ )",
+   "o": [
+    "$1400 \\mathrm{~cm}^3$",
+    "$600 \\mathrm{~cm}^3$",
+    "$4000 \\mathrm{~cm}^3$",
+    "$400 \\mathrm{~cm}^3$"
+   ],
+   "a": 2,
+   "s": "Volume of cube inside water $\\begin{aligned} & =\\left(\\frac{\\text { Denslty of cube }}{\\text { Denslty of water }}\\right) \\times \\text { Volume of cube } \\\\ & =\\frac{\\text { Mass of cube }}{\\text { Denslty of water }} \\\\ & =\\frac{400 \\mathrm{gm}}{1 \\mathrm{gm} / \\mathrm{cm}^3} \\\\ & =400 \\mathrm{~cm}^3 \\end{aligned}$ Volume of cube outside water $\\begin{aligned} & =\\text { Volume of cube }- \\text { Volume of cube inside water } \\\\ & =1000 \\mathrm{~cm}^3-400 \\mathrm{~cm}^3 \\\\ & =600 \\mathrm{~cm}^3 \\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-400-g-solid-cube-having-an-edge-67a2eec5c8b73881fdaea2be"
+  },
+  {
+   "id": "gm-67a2eebdc8b73881fdaea27a",
+   "no": 25,
+   "q": "Consider following statements: A. Surface tension arises due to extra energy of the molecules at the interior as compared to the molecules at the surface, of a liquid. B. As the temperature of liquid rises, the coefficient of viscosity increases. C. As the temperature of gas increases, the coefficient of viscosity increases D. The onset of turbulence is determined by Reynold's number. E. In a steady flow two stream lines never intersect. Choose the correct answer from the options given below:",
+   "o": [
+    "C, D, E Only",
+    "A, D, E Only",
+    "B, C, D Only",
+    "A, B, C Only"
+   ],
+   "a": 1,
+   "s": "Surface tension arises due to extra energy of the molecules at the molecules at the surface as compared at the interior of a liquid. The coefficient of viscosity for a liquid decreases with rise in temperature where as it increases for gases with increase in temperature. The flow is turbulent for a Reynold's number greater than 2000. Stream lines never intersect in a steady flow.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/consider-following-statements-a-surface-tension-arises-due-67a2eebdc8b73881fdaea27a"
+  },
+  {
+   "id": "gm-67a2eeabc8b73881fdaea1e0",
+   "no": 26,
+   "q": "The amount of work done to break a big water drop of radius ' $R$ ' into 27 small drops of equal radius is 10 J . The work done required to break the same big drop into 64 small drops of equal radius will be",
+   "o": [
+    "15 J",
+    "5 J",
+    "20 J",
+    "10 J"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & W_1=s 4 \\pi\\left(\\frac{R}{3}\\right)^2 \\times 27-4 \\pi R^2 \\cdot s \\\\ & \\Rightarrow W_1=4 \\pi R^2 \\cdot s(2)=10 \\text { Joule } \\end{aligned}$ Now, $W_2=s 4 \\pi R^2(4-1)=4 \\pi R^2 s \\times 3$ $\\Rightarrow \\quad W_2=3 \\times \\frac{10}{2}=15 \\text { Joule }$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-amount-of-work-done-to-break-a-67a2eeabc8b73881fdaea1e0"
+  },
+  {
+   "id": "gm-67a2ee98c8b73881fdaea144",
+   "no": 27,
+   "q": "Given below are two statements: Statement I: The hot water flows faster than cold water Statement II: Soap water has higher surface tension as compared to fresh water. In the light above statements, choose the correct answer from the options given below",
+   "o": [
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 1,
+   "s": "Hot water is less viscous then cold water. Surfactant reduces surface tension.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-the-67a2ee98c8b73881fdaea144"
+  },
+  {
+   "id": "gm-67a2eeabc8b73881fdaea1e2",
+   "no": 28,
+   "q": "An air bubble of radius 0.1 cm lies at a depth of 20 cm below the free surface of a liquid of density $1000 \\mathrm{~kg} / \\mathrm{m}^3$ . If the pressure inside the bubble is $2100 \\mathrm{~N} / \\mathrm{m}^2$ greater than the atmospheric pressure, then the surface tension of the liquid in SI unit is (use $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$ )",
+   "o": [
+    "$0.1$",
+    "$0.05$",
+    "$0.02$",
+    "$0.25$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & P_1=P_0+\\rho g h=P_0+1000 \\times 10 \\times \\frac{20}{100} \\\\ & \\Rightarrow P_1=P_0+2000 \\end{aligned}$ So, $P_2-P_1=\\frac{2 S}{R}=\\left(\\frac{2 S}{1 \\times 10^{-3}}\\right)$ $\\Rightarrow P_2=P_0+2100$ (given) $\\begin{aligned} & \\text { So, } P_0+2100-P_0-2000=2 S \\times 10^3 \\\\ & \\Rightarrow 100=2 S \\times 10^3 \\\\ & \\Rightarrow s=\\left(\\frac{1}{20}\\right)=0.05 \\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/an-air-bubble-of-radius-0-1-cm-lies-67a2eeabc8b73881fdaea1e2"
+  },
+  {
+   "id": "gm-67a2eea1c8b73881fdaea190",
+   "no": 29,
+   "q": "Water flows in a horizontal pipe whose one end is closed with a valve. The reading of the pressure gauge attached to the pipe is $P_1$ . The reading of the pressure gauge falls to $P_2$ when the valve is opened. The speed of water flowing in the pipe is proportional to",
+   "o": [
+    "$P_1-P_2$",
+    "$\\left(P_1-P_2\\right)^4$",
+    "$\\left(\\mathrm{P}_1-\\mathrm{P}_2\\right)^2$",
+    "$\\sqrt{\\mathrm{P}_1-\\mathrm{P}_2}$"
+   ],
+   "a": 4,
+   "s": "Using Bernoulli's theorem $\\begin{aligned} & P_1-P_2=\\frac{1}{2} \\rho v^2 \\\\ & v \\propto \\sqrt{P_1-P_2} \\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/water-flows-in-a-horizontal-pipe-whose-one-67a2eea1c8b73881fdaea190"
+  },
+  {
+   "id": "gm-67a2ee8fc8b73881fdaea0f5",
+   "no": 30,
+   "q": "A small rigid spherical ball of mass M is dropped in a long vertical tube containing glycerine. The velocity of the ball becomes constant after some time. If the density of glycerine is half of the density of the ball, then the viscous force acting on the ball will be (consider g as acceleration due to gravity)",
+   "o": [
+    "2 Mg",
+    "Mg",
+    "$\\frac{3}{2} \\mathrm{Mg}$",
+    "$\\frac{\\mathrm{Mg}}{2}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{mg}-\\mathrm{F}_{\\mathrm{B}}-\\mathrm{f}=0 \\\\ & \\Rightarrow \\mathrm{mg}-\\frac{\\mathrm{mg}}{2}-\\mathrm{f}=0 \\\\ & \\therefore \\mathrm{f}=\\frac{\\mathrm{mg}}{2}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-small-rigid-spherical-ball-of-mass-m-67a2ee8fc8b73881fdaea0f5"
+  },
+  {
+   "id": "gm-67a2ee91c8b73881fdaea103",
+   "no": 31,
+   "q": "A tube of length $L$ is shown in the figure. The radius of cross section at the point (1) is 2 cm and at the point (2) is 1 cm , respectively. If the velocity of water entering at point (1) is $2 \\mathrm{~m} / \\mathrm{s}$ , then velocity of water leaving the point (2) will be",
+   "o": [
+    "$4 \\mathrm{~m} / \\mathrm{s}$",
+    "$2 \\mathrm{~m} / \\mathrm{s}$",
+    "$6 \\mathrm{~m} / \\mathrm{s}$",
+    "$8 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} & \\mathrm{A}_1 \\mathrm{~V}_1=\\mathrm{A}_2 \\mathrm{~V}_2 \\Rightarrow 2 \\pi(2 \\mathrm{R})^2=\\mathrm{V}_2 \\pi \\mathrm{R}^2 \\\\ & \\therefore \\mathrm{~V}_2=8 \\mathrm{~m} / \\mathrm{s}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-tube-of-length-is-shown-in-the-67a2ee91c8b73881fdaea103"
+  },
+  {
+   "id": "gm-66446750970e6e9ab542d22f",
+   "no": 32,
+   "q": "A sphere of relative density $\\sigma$ and diameter $D$ has concentric cavity of diameter $d$ . The ratio of $\\frac{D}{d}$ , if it just floats on water in a tank is :",
+   "o": [
+    "$\\left(\\frac{\\sigma-2}{\\sigma+2}\\right)^{1 / 3}$",
+    "$\\left(\\frac{\\sigma}{\\sigma-1}\\right)^{1 / 3}$",
+    "$\\left(\\frac{\\sigma-1}{\\sigma}\\right)^{1 / 3}$",
+    "$\\left(\\frac{\\sigma+1}{\\sigma-1}\\right)^{1 / 3}$"
+   ],
+   "a": 2,
+   "s": "weight $(w)=\\frac{4}{3} \\pi\\left(\\frac{\\mathrm{D}^3-\\mathrm{d}^3}{8}\\right) \\sigma \\mathrm{g}$ Buoyant force $\\left(\\mathrm{F}_{\\mathrm{b}}\\right)=1 \\times \\frac{4}{3} \\pi\\left(\\frac{\\mathrm{D}^3}{8}\\right) \\cdot \\mathrm{g}$ For Just Float $\\Rightarrow \\mathrm{w}=\\mathrm{F}_{\\mathrm{b}}$ $\\begin{aligned} & \\Rightarrow\\left(D^3-d^3\\right) \\sigma=D^3 \\\\ & \\Rightarrow 1-\\frac{d^3}{D^3}=\\frac{1}{\\sigma} \\\\ & \\Rightarrow 1-\\frac{1}{\\sigma}=\\left(\\frac{d}{D}\\right)^3 \\\\ & \\Rightarrow\\left(\\frac{\\sigma}{\\sigma-1}\\right)^{\\frac{1}{3}}=\\left(\\frac{D}{d}\\right)\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-sphere-of-relative-density-and-diameter-has-66446750970e6e9ab542d22f"
+  },
+  {
+   "id": "gm-66446759970e6e9ab542d283",
+   "no": 33,
+   "q": "A spherical ball of radius $1 \\times 10^{-4} \\mathrm{~m}$ and density $10^5 \\mathrm{~kg} / \\mathrm{m}^3$ falls freely under gravity through a distance $h$ before entering a tank of water, If after entering in water the velocity of the ball does not change, then the value of $h$ is approximately: (The coefficient of viscosity of water is $9.8 \\times 10^{-6} \\mathrm{~N} \\mathrm{~s} / \\mathrm{m}^2$ )",
+   "o": [
+    "$2296 \\mathrm{~m}$",
+    "$2518 \\mathrm{~m}$",
+    "$2249 \\mathrm{~m}$",
+    "$2396 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned}& \\mathrm{V}_{\\mathrm{T}}=\\frac{2 \\mathrm{~g}}{9} \\frac{\\mathrm{R}^2\\left[\\rho_{\\mathrm{B}}-\\rho_{\\mathrm{L}}\\right]}{\\eta} \\\\& \\Rightarrow \\mathrm{V}_{\\mathrm{T}}=\\frac{2}{9} \\times \\frac{10 \\times\\left(10^{-4}\\right)^2}{9.8 \\times 10^{-6}}\\left[10^5-10^3\\right] \\\\& \\Rightarrow \\mathrm{V}_{\\mathrm{T}}=224.5\\end{aligned}$ when ball fall from height (h) $\\begin{aligned}& \\mathrm{V}=\\sqrt{2 \\mathrm{gh}} \\\\ & \\mathrm{h}=\\left(\\frac{\\mathrm{V}^2}{2 \\mathrm{~g}}\\right)=2518 \\mathrm{~m}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-spherical-ball-of-radius-and-density-falls-66446759970e6e9ab542d283"
+  },
+  {
+   "id": "gm-66446759970e6e9ab542d281",
+   "no": 34,
+   "q": "The excess pressure inside a soap bubble is thrice the excess pressure inside a second soap bubble. The ratio between the volume of the first and the second bubble is:",
+   "o": [
+    "$1: 9$",
+    "$1: 3$",
+    "$1: 27$",
+    "$1: 81$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{P}_1-\\mathrm{P}_0=\\frac{4 \\mathrm{~T}}{\\mathrm{r}_1} \\qquad \\quad \\quad \\quad\\mathrm{P}_2-\\mathrm{P}_0=\\frac{4 \\mathrm{~T}}{\\mathrm{r}_2}$ $\\begin{aligned} &amp; \\mathrm{P}_1-\\mathrm{P}_0=3\\left(\\mathrm{P}_2-\\mathrm{P}_0\\right) \\\\ &amp; \\frac{4 \\mathrm{~T}}{\\mathrm{r}_1}=3 \\frac{4 \\mathrm{~T}}{\\mathrm{r}_2} \\\\ &amp; \\mathrm{r}_2=3 \\mathrm{r}_1 \\\\ &amp; \\frac{\\mathrm{V}_1}{\\mathrm{~V}_2}=\\frac{\\frac{4}{3} \\pi \\mathrm{r}_1^3}{\\frac{4}{3} \\pi \\mathrm{r}_2^3}=\\frac{1}{27}\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-excess-pressure-inside-a-soap-bubble-is-66446759970e6e9ab542d281"
+  },
+  {
+   "id": "gm-6644673c970e6e9ab542d172",
+   "no": 35,
+   "q": "Correct Bernoulli's equation is (symbols have their usual meaning) :",
+   "o": [
+    "$P+m g h+\\frac{1}{2} m v^2=$ constant",
+    "$P+\\rho g h+\\frac{1}{2} \\rho v^2=$ constant",
+    "$P+\\rho g h+\\rho v^2=$ constant",
+    "$P+\\frac{1}{2} \\rho g h+\\frac{1}{2} \\rho v^2=$ constant"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{P}+\\rho \\mathrm{gh}+\\frac{1}{2} \\rho \\mathrm{V}^2=$ constant",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/correct-bernoulli-s-equation-is-symbols-have-their-usual-6644673c970e6e9ab542d172"
+  },
+  {
+   "id": "gm-66446746970e6e9ab542d1cf",
+   "no": 36,
+   "q": "A cube of ice floats partly in water and partly in kerosene oil. The ratio of volume of ice immersed in water to that in kerosene oil (specific gravity of Kerosene oil $=0.8$ , specific gravity of ice $=0.9$ )",
+   "o": [
+    "$1: 1$",
+    "$5: 4$",
+    "$8: 9$",
+    "$9: 10$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\mathrm{v}_1=\\text { volume immersed in water. } \\\\ & \\mathrm{v}_2=\\text { volume immersed in oil. } \\\\ & \\mathrm{v}_1 \\rho_{\\mathrm{w}} \\mathrm{g}+\\mathrm{v}_2 \\rho_{\\mathrm{o}} \\mathrm{g}=\\left(\\mathrm{v}_1+\\mathrm{v}_2\\right) \\rho_{\\mathrm{c}} \\mathrm{g} \\\\ & \\mathrm{v}_1+\\frac{\\mathrm{v}_2 \\rho_{\\mathrm{o}}}{\\rho_{\\mathrm{w}}}=\\left(\\mathrm{v}_1+\\mathrm{v}_2\\right) \\frac{\\rho_{\\mathrm{c}}}{\\rho_{\\mathrm{w}}} \\\\ & =\\mathrm{v}_1+0.8 \\mathrm{v}_2=0.9 \\mathrm{v}_1+0.9 \\mathrm{v}_2 \\\\ & =0.1 \\mathrm{v}_1=0.1 \\mathrm{v}_2 \\\\ & \\mathrm{v}_1: \\mathrm{v}_2=1: 1\\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-cube-of-ice-floats-partly-in-water-66446746970e6e9ab542d1cf"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d65396",
+   "no": 37,
+   "q": "A cylinder of height $20 \\mathrm{~m}$ is completely filled with water. The velocity of efflux of water (in $\\mathrm{ms}^{-1}$ ) through a small hole on the side wall of the cylinder near its bottom is",
+   "o": [
+    "10",
+    "20",
+    "25.5",
+    "5"
+   ],
+   "a": 2,
+   "s": "$v=\\sqrt{2 g h}=\\sqrt{2 \\times 10 \\times 20}=20 \\mathrm{~m} / \\mathrm{s}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/a-cylinder-of-height-is-completely-filled-with-648b5a61417cc3fb48d65396"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6555d",
+   "no": 38,
+   "q": "If two soap bubbles of different radii are connected by a tube,",
+   "o": [
+    "air flows from the bigger bubble to the smaller bubble till the sizes are interchanged.",
+    "air flows from bigger bubble to the smaller bubble till the sizes are interchanged",
+    "air flows from the smaller bubble to the bigger.",
+    "there is no flow of air."
+   ],
+   "a": 3,
+   "s": "The pressure inside the smaller bubble will be more $\\left(P_i=P_0+\\frac{4 T}{r}\\right)$ Therefore, if the bubbles are connected by a tube, the air will flow from smaller bubble to the bigger.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/if-two-soap-bubbles-of-different-radii-are-648b5a61417cc3fb48d6555d"
+  },
+  {
+   "id": "gm-648b5a61417cc3fb48d6555c",
+   "no": 39,
+   "q": "Spherical balls of radius $R$ are falling in a viscous fluid of viscosity $\\eta$ with a velocity $v$ . The retarding viscous force acting on the spherical ball is",
+   "o": [
+    "directly proportional to $\\mathrm{R}$ but inversely proportional to $\\mathrm{v}$ .",
+    "directly proportional to both radius $R$ and velocity $v$ .",
+    "inversely proportional to both radius $\\mathrm{R}$ and velocity $\\mathrm{v}$ .",
+    "inversely proportional to $\\mathrm{R}$ but directly proportional to velocity $\\mathrm{v}$ ."
+   ],
+   "a": 2,
+   "s": "Retarding viscous force $=6 \\pi \\eta \\mathrm{R} v$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/spherical-balls-of-radius-are-falling-in-a-648b5a61417cc3fb48d6555c"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65638",
+   "no": 40,
+   "q": "A $20 \\mathrm{~cm}$ long capillary tube is dipped in water. The water rises up to $8 \\mathrm{~cm}$ . If the entire arrangement is put in a freely falling elevator the length of water column in the capillary tube will be",
+   "o": [
+    "$8 \\mathrm{~cm}$",
+    "$10 \\mathrm{~cm}$",
+    "$4 \\mathrm{~cm}$",
+    "$20 \\mathrm{~cm}$"
+   ],
+   "a": 4,
+   "s": "Water will rise to the full length of capillary tube",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-long-capillary-tube-is-dipped-in-water-648b5a62417cc3fb48d65638"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6572e",
+   "no": 41,
+   "q": "If the terminal speed of a sphere of gold (density $=19.5 \\mathrm{~kg} / \\mathrm{m}^3$ ) is $0.2 \\mathrm{~m} / \\mathrm{s}$ in a viscous liquid (density $=1.5 \\mathrm{~kg} / \\mathrm{m}^3$ ) of the same size in the same liquid.",
+   "o": [
+    "$0.2 \\mathrm{~m} / \\mathrm{s}$",
+    "$0.4 \\mathrm{~m} / \\mathrm{s}$",
+    "$0.133 \\mathrm{~m} / \\mathrm{s}$",
+    "$0.1 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 4,
+   "s": "$\\frac{\\mathrm{v}_{\\mathrm{s}}}{\\mathrm{v}_{\\mathrm{g}}}=\\frac{\\left(\\rho_{\\mathrm{s}}-\\rho_{\\ell}\\right)}{\\left(\\rho_{\\mathrm{g}}-\\rho_{\\ell}\\right)}$ $\\mathrm{v}_{\\mathrm{s}}=0.1 \\mathrm{~m} / \\mathrm{s}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/if-the-terminal-speed-of-a-sphere-of-648b5a62417cc3fb48d6572e"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65826",
+   "no": 42,
+   "q": "A jar filled with two non mixing liquids 1 and 2 having densities $\\rho_1$ and $\\rho_2$ respectively. A solid ball, made of a material of density $\\rho_3$ , is dropped in the jar. It comes to equilibrium in the position shown in the figure. Which of the following is true for $\\rho_1, \\rho_2$ and $\\rho_3$ ?",
+   "o": [
+    "$\\rho_3 < \\rho_1 < \\rho_2$",
+    "$\\rho_1 < \\rho_3 < \\rho_2$",
+    "$\\rho_1 < \\rho_2 < \\rho_3$",
+    "$\\rho_1 < \\rho_3 < \\rho_2$"
+   ],
+   "a": 4,
+   "s": "As liquid 1 floats above liquid 2 , $$ \\rho_1 < \\rho_2 $$ The ball is unable to sink into liquid 2 , $\\rho_3 < \\rho_2$ The ball is unable to rise over liquid 1 , $\\begin{array}{ll} & \\rho_1 < \\rho_3 \\\\ \\text { Thus, } & \\rho_1 < \\rho_3 < \\rho_2\\end{array}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-jar-filled-with-two-non-mixing-liquids-648b5a62417cc3fb48d65826"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d6581a",
+   "no": 43,
+   "q": "A spherical solid ball of volume $V$ is made of a material of density $\\rho_1$ . It is falling through a liquid of density $\\rho_2\\left(\\rho_2 < \\rho_1\\right)$ . Assume that the liquid applies a viscous force on the ball that is proportional to the square of its speed v, i.e., $F_{\\text {viscous }}=-k v^2(k>0)$ . The terminal speed of the ball is",
+   "o": [
+    "$\\sqrt{\\frac{\\operatorname{Vg}\\left(\\rho_1-\\rho_2\\right)}{\\mathrm{k}}}$",
+    "$\\frac{\\mathrm{Vg} \\rho_1}{\\mathrm{k}}$",
+    "$\\sqrt{\\frac{V g \\rho_1}{\\mathrm{k}}}$",
+    "$\\frac{\\operatorname{Vg}\\left(\\rho_1-\\rho_2\\right)}{\\mathrm{k}}$"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} & \\rho_1 V g-\\rho_2 V g=k v_T^2 \\\\ & \\Rightarrow \\quad V_T=\\sqrt{\\frac{V g\\left(\\rho_1-\\rho_2\\right)}{k}} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-spherical-solid-ball-of-volume-is-made-648b5a62417cc3fb48d6581a"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65942",
+   "no": 44,
+   "q": "Water is flowing continuously from a tap having an internal diameter $8 \\times 10^{-3} \\mathrm{~m}$ . The water velocity as it leaves the tap is $0.4 \\mathrm{~ms}^{-1}$ . The diameter of the water stream at a distance $2 \\times 10^{-1} \\mathrm{~m}$ below the lap is close to :",
+   "o": [
+    "$7.5 \\times 10^{-3} \\mathrm{~m}$",
+    "$9.6 \\times 10^{-3} \\mathrm{~m}$",
+    "$3.6 \\times 10^{-3} \\mathrm{~m}$",
+    "$5.0 \\times 10^{-3} \\mathrm{~m}$"
+   ],
+   "a": 3,
+   "s": "Equation of continuity $$ \\begin{aligned} & \\Rightarrow(\\mathrm{a} \\times \\mathrm{v}) \\text { top }=(\\mathrm{a} \\times \\mathrm{v}) \\text { bottom } \\\\ & \\mathrm{v}_{\\mathrm{b}}^2-(0.4)^2=2 \\times 9.8 \\times 0.2\\left[\\mathrm{v}^2-\\mathrm{u}^2=2 \\mathrm{gh} \\text { is used }\\right] \\\\ & \\mathrm{v}_{\\mathrm{b}}=2 \\mathrm{~m} / \\mathrm{s} \\text { (nearly) } \\\\ & \\pi\\left[8 \\times 10^{-3}\\right] \\times 0.4=\\pi \\mathrm{d}^2 \\times 4 \\\\ & \\mathrm{~d} \\approx 3.6 \\times 10^{-3} \\mathrm{~m} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/water-is-flowing-continuously-from-a-tap-having-648b5a62417cc3fb48d65942"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65936",
+   "no": 45,
+   "q": "Work done in increasing the size of a soap bubble from a radius of $3 \\mathrm{~cm}$ to $5 \\mathrm{~cm}$ is nearly (Surface tension of soap solution $=0.03 \\mathrm{Nm}^{-1}$ ):",
+   "o": [
+    "$0.2 \\pi \\mathrm{mJ}$",
+    "$2 \\pi \\mathrm{mJ}$",
+    "$0.4 \\pi \\mathrm{mJ}$",
+    "$4 \\pi \\mathrm{mJ}$"
+   ],
+   "a": 3,
+   "s": "$\\mathrm{W}=\\mathrm{T} \\times \\Delta \\mathrm{A}=\\mathrm{T} \\times 8 \\pi\\left(\\mathrm{r}_2{ }^2-\\mathrm{r}_1{ }^2\\right)=0.4 \\pi \\mathrm{mJ}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/work-done-in-increasing-the-size-of-a-648b5a62417cc3fb48d65936"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b05",
+   "no": 46,
+   "q": "A thin liquid film formed between a U-shaped wire and a light slider supports a weight of $1.5 \\times 10^{-2} \\mathrm{~N}$ (see figure). The length of the slider is $30 \\mathrm{~cm}$ and its weight negligible. The surface tension of the liquid film is",
+   "o": [
+    "$0.0125 \\mathrm{~Nm}^{-1}$",
+    "$0.1 \\mathrm{~Nm}^{-1}$",
+    "$0.05 \\mathrm{~Nm}^{-1}$",
+    "$0.025 \\mathrm{~Nm}^{-1}$"
+   ],
+   "a": 4,
+   "s": "The force of surface tension acting on the slider balances the force due to the weight. $\\begin{array}{ll} \\Rightarrow & \\mathrm{F}=2 \\mathrm{~T} \\ell=\\mathrm{w} \\\\ \\Rightarrow & 2 \\mathrm{~T}(0.3)=1.5 \\times 10^{-2} \\\\ \\Rightarrow & \\mathrm{T}=2.5 \\times 10^{-2} \\mathrm{~N} / \\mathrm{m} \\end{array}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-liquid-film-formed-between-a-u-shaped-648b5a63417cc3fb48d65b05"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d659f7",
+   "no": 47,
+   "q": "Water is flowing through a horizontal tube having cross-sectional areas of its two ends being $A$ and $A^{\\prime}$ such that the ratio $A / A^{\\prime}$ is 5 . If the pressure difference of water between the two ends is $3 \\times$ $10^5 \\mathrm{~N} \\mathrm{~m}^{-2}$ , the velocity of water with which it enters the tube will be (neglect gravity effects)",
+   "o": [
+    "$5 \\mathrm{~m} \\mathrm{~s}^{-1}$",
+    "$10 \\mathrm{~m} \\mathrm{~s}^{-1}$",
+    "$25 \\mathrm{~m} \\mathrm{~s}^{-1}$",
+    "$50 \\sqrt{10} \\mathrm{~m} \\mathrm{~s}^{-1}$"
+   ],
+   "a": 1,
+   "s": "According to Bernoulli's theorem $$ P_1+\\frac{1}{2} \\rho v_1^2=P_2+\\frac{1}{2} \\rho v_2^2 \\ldots(\\mathrm{i}) $$ From question, $$ P_1-P_2=3 \\times 10^5, \\frac{A_1}{A_2}=5 $$ According to equation of continuity $$ \\begin{aligned} & A_1 v_1=A_2 v_2 \\\\ & \\text { or, } \\frac{A_1}{A_2}=\\frac{v_2}{v_1}=5 \\\\ & \\Rightarrow \\quad v_2=5 v_1 \\end{aligned} $$ From equation (i) $$ \\begin{aligned} & P_1-P_2=\\frac{1}{2} \\rho\\left(v_2^2-v_1^2\\right) \\\\ & \\text { or } 3 \\times 10^5=\\frac{1}{2} \\times 1000\\left(5 v_1^2-v_1^2\\right. \\\\ & \\Rightarrow \\quad 600=6 v_1 \\times 4 v_1 \\\\ & \\Rightarrow \\quad v_1^2=25 \\\\ & \\therefore \\quad v_1=5 \\mathrm{~m} / \\mathrm{s} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/water-is-flowing-through-a-horizontal-tube-having-648b5a63417cc3fb48d659f7"
+  },
+  {
+   "id": "gm-648b5a62417cc3fb48d65990",
+   "no": 48,
+   "q": "A square hole of side length $\\ell$ is made at a depth of $\\mathrm{h}$ and a circular hole of radius $\\mathrm{r}$ is made at a depth of $4 \\mathrm{~h}$ from the surface of water in a water tank kept on a horizontal surface. If $\\ell< < h, r< < h$ and the rate of water flow from the holes is the same, then $r$ is equal to",
+   "o": [
+    "$\\frac{\\ell}{\\sqrt{2 \\pi}}$",
+    "$\\frac{\\ell}{\\sqrt{3 \\pi}}$",
+    "$\\frac{\\ell}{3 \\pi}$",
+    "$\\frac{\\ell}{2 \\pi}$"
+   ],
+   "a": 1,
+   "s": "As $A_1 v_1=A_2 v_2$ (Principle of continuity) or, $\\ell^2 \\sqrt{2 g h}=\\pi r^2 \\sqrt{2 g \\times 4 h}$ (Efflux velocity $=\\sqrt{2 \\mathrm{gh}})$ $\\therefore \\quad r^2=\\frac{\\ell^2}{2 \\pi} \\quad$ or $\\quad r=\\sqrt{\\frac{\\ell^2}{2 \\pi}}=\\frac{\\ell}{\\sqrt{2 \\pi}}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-square-hole-of-side-length-is-made-648b5a62417cc3fb48d65990"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65a45",
+   "no": 49,
+   "q": "A large number of droplets, each of radius, $r$ coalesce to form a bigger drop of radius, $R$ . An engineer designs a machine so that the energy released in this process is converted into the kinetic energy of the drop. Velocity of the drop is ( $T=$ surface tension, $\\rho=$ density)",
+   "o": [
+    "$\\left[\\frac{T}{\\rho}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)\\right]^{1 / 2}$",
+    "$\\left[\\frac{6 T}{\\rho}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)\\right]^{1 / 2}$",
+    "$\\left[\\frac{3 T}{\\rho}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)\\right]^{1 / 2}$",
+    "$\\left[\\frac{2 T}{\\rho}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)\\right]^{1 / 2}$"
+   ],
+   "a": 2,
+   "s": "When small droplets coelesce to form a bigger drop, energy released in this process is given by, $$ 4 \\pi R^3 T\\left[\\frac{1}{r}-\\frac{1}{R}\\right] $$ Where, $R=$ radius of big drop $r=$ radius of small drop $T=$ surface tension According to question $$ \\begin{aligned} & \\frac{1}{2} m v^2=4 \\pi R^3 T\\left[\\frac{1}{r}-\\frac{1}{R}\\right] \\\\ \\Rightarrow & \\frac{1}{2}\\left[\\frac{4}{3} \\pi R^3 \\rho\\right] v^2=4 \\pi R^3 T\\left[\\frac{1}{r}-\\frac{1}{R}\\right] \\\\ \\Rightarrow V^2 & =\\frac{6 T}{\\rho}\\left[\\frac{1}{r}-\\frac{1}{R}\\right] \\Rightarrow V=\\left[\\frac{6 T}{\\rho}\\left(\\frac{1}{r}-\\frac{1}{R}\\right)\\right]^{\\frac{1}{2}} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-large-number-of-droplets-each-of-radius-648b5a63417cc3fb48d65a45"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65aad",
+   "no": 50,
+   "q": "The terminal velocity of a small sphere of radius $a$ in a viscous liquid is proportional to",
+   "o": [
+    "$a^2$",
+    "$a^3$",
+    "$a$",
+    "$a^{-1}$"
+   ],
+   "a": 1,
+   "s": "Terminal velocity in a viscous medium is given by: $$ \\begin{aligned} & V_T=\\frac{2 a^2(\\rho-\\sigma) g}{9 \\eta} \\\\ & \\therefore V_T \\propto a^2 \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-terminal-velocity-of-a-small-sphere-of-648b5a63417cc3fb48d65aad"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65b59",
+   "no": 51,
+   "q": "Assume that a drop of a liquid evaporates by a decrease in its surface energy so that its temperature remains unchanged. The minimum radius of the drop for this to be possible is. (The surface tension is T , the density of the liquid is &#160;&#961; and L is its latent heat of vaporisation.)",
+   "o": [
+    "T &#961; L",
+    "2 T &#961; L",
+    "&#961; L T",
+    "T &#961; L"
+   ],
+   "a": 2,
+   "s": "Let the radius of the drop at time t = t be r and at an instant t = t + d t be r - d r As surface area is given by, A = 4 &#960; r 2 , &#8756; decrease in surface area is, d A = 4 &#960; 2 r d r &#8756; Decrease in surface energy during time d t is, d U = T d A = T &#183; 8 &#960; r d r &#160; &#160; &#160; &#160; &#160; . . . 1 Decrease in volume during time d t is, d V = 4 &#960; r 2 d r &#8756; Decrease in mass during time d t is, d m = &#961; d V = 4 &#960; &#961; r 2 d r &#8756; Heat required in vaporisation is, d Q = L d m = 4 &#960; &#961; r 2 d r L &#160; &#160; &#160; &#160; . . . 2 Apply conservation of energy, decrease in surface energy = heat required in vaporisation. &#8658; &#160; d U = d Q &#8658; &#160; 8 T &#960; r d r = 4 &#960; &#961; r 2 d r L &#8658; 2 T = &#961; r L &#8658; r = 2 T &#961; L Hence, the minimum radius is 2 T &#961; L",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/assume-that-a-drop-of-a-liquid-evaporates-648b5a63417cc3fb48d65b59"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c0d",
+   "no": 52,
+   "q": "Air of density $1.2 \\mathrm{~kg} \\mathrm{~m}^{-3}$ is blowing across the horizontal wings of an aeroplane in such a way that its speeds above and below the wings are $150 \\mathrm{~ms}^{-1}$ and $100 \\mathrm{~ms}^{-1}$ , respectively. The pressure difference between the upper and lower sides of the wings, is :",
+   "o": [
+    "$60 \\mathrm{Nm}^{-2}$",
+    "$180 \\mathrm{Nm}^{-2}$",
+    "$7500 \\mathrm{Nm}^{-2}$",
+    "$12500 \\mathrm{Nm}^{-2}$"
+   ],
+   "a": 3,
+   "s": "Pressure difference $$ \\begin{aligned} & \\mathrm{P}_2-\\mathrm{P}_1=\\frac{1}{2} \\rho\\left(\\mathrm{v}_2^2-\\mathrm{v}_1^2\\right) \\\\ & =\\frac{1}{2} \\times 1.2\\left((150)^2-(100)^2\\right) \\\\ & =\\frac{1}{2} \\times 1.2(22500-10000) \\\\ & =7500 \\mathrm{Nm}^{-2} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/air-of-density-is-blowing-across-the-horizontal-648b5a63417cc3fb48d65c0d"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ab5",
+   "no": 53,
+   "q": "In a cylindrical water tank, there are two small holes $A$ and $B$ on the wall at a depth of $h_1$ , from the surface of water and at a height of $h_2$ from the bottom of water tank. Surface of water is at height of $h_2$ from the bottom of water tank. Surface of water is at heigh $H$ from the bottom of water tank. Water coming out from both holes strikes the ground at the same point $S$ . Find the ratio of $h_1$ and $h_2$",
+   "o": [
+    "Depends on $H$",
+    "$1: 1$",
+    "$2: 2$",
+    "$1: 2$"
+   ],
+   "a": 1,
+   "s": "Range is same for both holes $$ \\therefore 2 \\sqrt{\\left(\\mathrm{H}-h_1\\right) h_1}=2 \\sqrt{\\left(\\mathrm{H}-h_2\\right) h_2} $$ Squaring both sides, $$ \\begin{aligned} & 4\\left(H-h_1\\right) \\mathrm{h}_1=4\\left(H-h_2\\right) h_2 \\\\ & H h_1-h_1^2=H h_2-h_2^2 \\end{aligned} $$ On solving we get, $$ H=h_1+h_2 $$ Hence, the ratio of $\\frac{h_1}{h_2}$ depends on $H$ .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/in-a-cylindrical-water-tank-there-are-two-648b5a63417cc3fb48d65ab5"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65bb2",
+   "no": 54,
+   "q": "This question has Statement-1 and Statement- 2 . Of the four choices given after the Statements, choose the one that best describes the two Statetnents. Statement-1: A capillary is dipped in a liquid and liquid rises to a height $h$ in it. As the temperature of the liquid is raised, the height $h$ increases (if the density of the liquid and the angle of contact remain the same). Statement-2: Surface tension of a liquid decreases with the rise in its temperature.",
+   "o": [
+    "Statement-1 is true, Statement-2 is true; Statement-2 is not the correct explanation for Statement-1.",
+    "Statement-1 is false, Statement- 2 is true.",
+    "Statement-1 is true, Statement- 2 is false.",
+    "Statement-1 is true, Statement-2 is true; Statement-2 is the correct explanation for Statement-1."
+   ],
+   "a": 2,
+   "s": "Surface tension of a liquid decreases with the rise in temperture. At the boiling point of liquid, surface tension is zero. Capillary rise $h=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\mathrm{rdg}}$ As surface tension $\\mathrm{T}$ decreases with rise in temperature hence capillary rise also decreases.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/this-question-has-statement-1-and-statement-2-648b5a63417cc3fb48d65bb2"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c63",
+   "no": 55,
+   "q": "A thin tube sealed at both ends is $100 \\mathrm{~cm}$ long. It lies horizontally, the middle $20 \\mathrm{~cm}$ containing mercury and two equal ends containing air at standard atmospheric pressure. If the tube is now turned to a vertical position, by what amount will the mercury be displaced ? (Given : cross-section of the tube can be assumed to be uniform)",
+   "o": [
+    "$2.95 \\mathrm{~cm}$",
+    "$5.18 \\mathrm{~cm}$",
+    "$8.65 \\mathrm{~cm}$",
+    "$0.0 \\mathrm{~cm}$"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-tube-sealed-at-both-ends-is-648b5a63417cc3fb48d65c63"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65c5f",
+   "no": 56,
+   "q": "Wax is coated on the inner wall of a capillary tube and the tube is then dipped in water. Then, compared to the unwaxed capillary, the angle of contact $\\theta$ and the height $h$ upto which water rises change. These changes are :",
+   "o": [
+    "$\\theta$ increases and $h$ also increases",
+    "$\\theta$ decreases and $h$ also decreases",
+    "$\\theta$ increases and $h$ decreases",
+    "$\\theta$ decreases and $h$ increases"
+   ],
+   "a": 3,
+   "s": "Angle of $\\operatorname{contact} \\theta$ $$ \\cos \\theta=\\frac{\\mathrm{T}_{\\mathrm{SA}}-\\mathrm{T}_{\\mathrm{SL}}}{\\mathrm{T}_{\\mathrm{LA}}} $$ when water is on a waxy or oily surface $\\mathrm{T}_{\\mathrm{SA}} < \\mathrm{T}_{\\mathrm{SL}} \\cos \\theta$ is negative i.e., $$ 90^{\\circ} < \\theta < 180^{\\circ} $$ i.e., angle of contact $\\theta$ increases And for $\\theta>90^{\\circ}$ liquid level in capillary tube fall. i.e., h decreases",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/wax-is-coated-on-the-inner-wall-of-648b5a63417cc3fb48d65c5f"
+  },
+  {
+   "id": "gm-648b5a63417cc3fb48d65ccb",
+   "no": 57,
+   "q": "In an experiment, a small steel ball falls through a liquid at a constant speed of $10 \\mathrm{~cm} / \\mathrm{s}$ . If the steel ball is pulled upward with a force equal to twice its effective weight, how fast will it move upward ?",
+   "o": [
+    "$5 \\mathrm{~cm} / \\mathrm{s}$",
+    "Zero",
+    "$10 \\mathrm{~cm} / \\mathrm{s}$",
+    "$20 \\mathrm{~cm} / \\mathrm{s}$"
+   ],
+   "a": 3,
+   "s": "Weight of the body $\\mathrm{W}=\\mathrm{mg}=\\frac{4}{3} \\pi \\mathrm{r}^3 \\rho \\mathrm{g}$ $\\mathrm{T}=\\frac{4}{3} \\pi \\mathrm{r}^3 \\sigma \\mathrm{g}$ and $\\mathrm{F}=6 \\pi \\eta \\mathrm{vr}$ When the body attains terminal velocity net force acting on the body is zero. i.e., $\\mathrm{W}-\\mathrm{T}-\\mathrm{F}=0$ And terminal velocity $\\mathrm{v}=\\frac{2}{9} \\frac{\\mathrm{r}^2(\\rho-\\sigma) \\mathrm{g}}{\\eta}$ As in case of upward motion upward force is twice its effective weight, therefore, it will move with same speed $10 \\mathrm{~cm} / \\mathrm{s}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-a-small-steel-ball-falls-648b5a63417cc3fb48d65ccb"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d1a",
+   "no": 58,
+   "q": "On heating water, bubbles being formed at the bottom of the vessel detatch and rise. Take the bubbles to be spheres of radius R and making a circular contact of radius r with the bottom of the vessel. If r << R, and the surface tension of water is T, value of r just before bubbles detatch is : (density of water is &#961; w )",
+   "o": [
+    "R 2 2ρ w g 3 T ​",
+    "R 2 &rho; w g 6 T",
+    "R 2 &rho; w g T",
+    "R 2 3 &rho; w g T"
+   ],
+   "a": 1,
+   "s": "When the bubble gets detached, Buoyant force = force due to surface tension ∫ T × dl sin θ = 4 3 π R 3 ρ w g ⇒ T × 2 π r × r R = 4 3 π R 3 ρ w g ⇒ r 2 = 2 R 4 ρ w g 3T",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/on-heating-water-bubbles-being-formed-at-the-648b5a64417cc3fb48d65d1a"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d1d",
+   "no": 59,
+   "q": "An open glass tube is immersed in mercury in such a way that a length of 8 &#160; cm extends above the mercury level. The open end of the tube is then closed and sealed and the tube is raised vertically up by additional 46 &#160; cm . What will be length of the air column above mercury in the tube now ? (Atmospheric pressure = 76 &#160; cm of Hg)",
+   "o": [
+    "16 &#160; cm",
+    "22 &#160; cm",
+    "38 &#160; cm",
+    "6 &#160; cm"
+   ],
+   "a": 1,
+   "s": "Using isothermal process conditions &#8658; P 1 V 1 = P 2 V 2 &#8658; P 1 A &#8467; 1 = P 2 A &#8467; 2 8 p 0 = xp &#8658; p = 8 p 0 x (here p 0 = 76 cm of Hg) 8 p 0 x + &#961; m g 54 - x = &#961; m g (76) 8 x + 54 - x 76 = 1 x = 16 cm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/an-open-glass-tube-is-immersed-in-mercury-648b5a64417cc3fb48d65d1d"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d19",
+   "no": 60,
+   "q": "There is a circular tube in a vertical plane. Two liquids which do not mix and of densities d 1 and d 2 are filled in the tube. Each liquid subtends 90 o angle at centre. Radius joining their interface makes an angle &alpha; with vertical. Ratio d 1 d 2 is :",
+   "o": [
+    "1 + sin &alpha; 1 - sin &alpha;",
+    "1 + cos &alpha; 1 - cos &alpha;",
+    "1 + tan α 1 - tan α",
+    "1 + sin &alpha; 1 - cos &alpha;"
+   ],
+   "a": 3,
+   "s": "Pressure at common interface of two liquid columns is same. d 1 gR 1 - sin &alpha; = d 1 gR 1 - cos &alpha; + d 2 gR sin &alpha; + cos &alpha; d 1 cos &alpha; - sin &alpha; = d 2 sin &alpha; + cos &alpha; &there4; d 1 d 2 = sin &alpha; + cos &alpha; cos &alpha; - sin &alpha; = tan &alpha; + 1 1 - tan &alpha;",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/there-is-a-circular-tube-in-a-vertical-648b5a64417cc3fb48d65d19"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65d7c",
+   "no": 61,
+   "q": "A capillary tube is immersed vertically in water and the height of the water column is x &#8289; . When this arrangement is taken into a mine of depth d, the height of the water column is y &#8289; . If R is the radius of earth, the ratio x &#8289; y &#8289; is :",
+   "o": [
+    "R - d R + d",
+    "R + d R - d",
+    "1 - 2 d R",
+    "1 - d R"
+   ],
+   "a": 4,
+   "s": "We know that h = 2 T cos &#952; &#961; gr &#8756;&#160;&#160;&#160; x = 2 T cos &#952; &#961; gr Now, value of g eff at depth 'd' is g eff = g 1 - d R &#8756;&#160;&#160;&#160; y = 2 T cos &#952; &#961; g eff &#183; r &#8756;&#160;&#160;&#160; x y = g eff g = 1 - d R",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-capillary-tube-is-immersed-vertically-in-water-648b5a64417cc3fb48d65d7c"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dce",
+   "no": 62,
+   "q": "An air bubble of radius $0.1 \\mathrm{~cm}$ is in a liquid having surface tension $0.06 \\mathrm{~N} / \\mathrm{m}$ and density $10^3 \\mathrm{~kg} / \\mathrm{m}^3$ . The pressure inside the bubble is $1100 \\mathrm{Nm}^{-2}$ greater than the atmospheric pressure. At what depth is the bubble below the surface of the liquid? $\\left(\\mathrm{g}=9.8 \\mathrm{~ms}^{-2}\\right)$",
+   "o": [
+    "$0.1 \\mathrm{~m}$",
+    "$0.15 \\mathrm{~m}$",
+    "$0.20 \\mathrm{~m}$",
+    "$0.25 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "Given: Radius of air bubble, $$ r=0.1 \\mathrm{~cm}=10^{-3} \\mathrm{~m} $$ Surface tension of liquid, $$ S=0.06 \\mathrm{~N} / \\mathrm{m}=6 \\times 10^{-2} \\mathrm{~N} / \\mathrm{m} $$ Density of liquid, $\\rho=10^3 \\mathrm{~kg} / \\mathrm{m}^3$ Excess pressure inside the bubble, $$ \\rho_{\\text {exe }}=1100 \\mathrm{Nm}^{-2} $$ Depth of bubble below the liquid surface, $h=$ ? As we know, $$ \\begin{aligned} &\\rho_{\\text {Excess }}=h \\rho g+\\frac{2 s}{r} \\\\ &\\Rightarrow \\quad 1100=h \\times 10^3 \\times 9.8+\\frac{2 \\times 6 \\times 10^{-2}}{10^{-3}} \\\\ &\\Rightarrow \\quad 1100=9800 h+120 \\\\ &\\Rightarrow \\quad 9800 h=1100-120 \\\\ &\\Rightarrow \\quad h=\\frac{980}{9800}=0.1 \\mathrm{~m} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/an-air-bubble-of-radius-is-in-a-648b5a64417cc3fb48d65dce"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dcd",
+   "no": 63,
+   "q": "A tank with a small hole at the bottom has been filled with water and kerosene (specific gravity $0.8$ ). The height of water is $3 \\mathrm{~m}$ and that of kerosene $2 \\mathrm{~m}$ . When the hole is opened the velocity of fluid coming out from it is nearly: (take $\\mathrm{g}=10 \\mathrm{~ms}^{-2}$ and density of water $\\left.=10^3 \\mathrm{~kg} \\mathrm{~m}^{-3}\\right)$",
+   "o": [
+    "$10.7 \\mathrm{~ms}^{-1}$",
+    "$9.6 \\mathrm{~ms}^{-1}$",
+    "$8.5 \\mathrm{~ms}^{-1}$",
+    "$7.6 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} &h_1 \\rho_1 g+h_2 \\rho_2 g=\\frac{1}{2} \\rho_1 \\mathrm{v}^2 \\\\ &\\Rightarrow 1000 \\times 10 \\times 3+800 \\times 10 \\times 2 \\\\ &=\\frac{1}{2} \\times 1000 \\times \\mathrm{v}^2 \\\\ &\\Rightarrow \\mathrm{v}^2=2 \\times \\frac{46000}{1000} \\\\ &\\Rightarrow \\mathrm{v}=\\sqrt{92}=9.6 \\mathrm{~m} / \\mathrm{s} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-tank-with-a-small-hole-at-the-648b5a64417cc3fb48d65dcd"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e28",
+   "no": 64,
+   "q": "Two soap bubbles coalesce to form a single bubble. If $\\mathrm{V}$ is the subsequent change in volume of contained air and $\\mathrm{S}$ change in total surface area, $\\mathrm{T}$ is the surface tension and $\\mathrm{P}$ atmospheric pressure, then which of the following relation is correct?",
+   "o": [
+    "$4 \\mathrm{PV}+3 \\mathrm{ST}=0$",
+    "$3 \\mathrm{PV}+4 \\mathrm{ST}=0$",
+    "$2 \\mathrm{PV}+3 \\mathrm{ST}=0$",
+    "$3 \\mathrm{PV}+2 \\mathrm{ST}=0$"
+   ],
+   "a": 2,
+   "s": "",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/two-soap-bubbles-coalesce-to-form-a-single-648b5a64417cc3fb48d65e28"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e27",
+   "no": 65,
+   "q": "A cylindrical vessel of cross-section A contains water to a height $\\mathrm{h}$ . There is a hole in the bottom of radius ' $a$ '. The time in which it will be emptied is:",
+   "o": [
+    "$\\frac{2 \\mathrm{~A}}{\\pi \\mathrm{a}^2} \\sqrt{\\frac{\\mathrm{h}}{\\mathrm{g}}}$",
+    "$\\frac{\\sqrt{2} \\mathrm{~A}}{\\pi \\mathrm{a}^2} \\sqrt{\\frac{\\mathrm{h}}{\\mathrm{g}}}$",
+    "$\\frac{2 \\sqrt{2} \\mathrm{~A}}{\\pi \\mathrm{a}^2} \\sqrt{\\frac{\\mathrm{h}}{\\mathrm{g}}}$",
+    "$\\frac{\\mathrm{A}}{\\sqrt{2} \\pi \\mathrm{a}^2} \\sqrt{\\frac{\\mathrm{h}}{\\mathrm{g}}}$"
+   ],
+   "a": 2,
+   "s": "$$ \\text { Let the rate of falling water level be }-\\frac{d h}{d t} $$ Initially at $t=0 ; h=h$ $$ t=t ; h=0 $$ Then, $A\\left(-\\frac{d h}{d t}\\right)=\\pi a^2 \\cdot v$ $$ d t=-\\frac{A}{\\pi a^2 \\sqrt{2 g h}} d h $$ $[\\because$ velocity of efflux of liquid $v=\\sqrt{2 g h}]$ Integrating both sides $$ \\int_0^t d t=-\\frac{A}{\\sqrt{2 g} \\pi a^2} \\int_h^0 h^{-1 / 2} d h $$ $$ [t]_0^t=-\\frac{A}{\\sqrt{2 g} \\pi a^2} \\cdot\\left[\\frac{h^{1 / 2}}{1 / 2}\\right]_h^0 $$ $$ t=\\frac{\\sqrt{2} A}{\\pi a^2} \\sqrt{\\frac{h}{g}} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-cylindrical-vessel-of-cross-section-a-contains-water-648b5a64417cc3fb48d65e27"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65dc9",
+   "no": 66,
+   "q": "The average mass of rain drops is $3.0 \\times 10^{-5} \\mathrm{~kg}$ and their avarage terminal velocity is $9 \\mathrm{~m} / \\mathrm{s}$ . Calculate the energy transferred by rain to each square metre of the surface at a place which receives $100 \\mathrm{~cm}$ of rain in a year.",
+   "o": [
+    "$3.5 \\times 10^5 \\mathrm{~J}$",
+    "$4.05 \\times 10^4 \\mathrm{~J}$",
+    "$3.0 \\times 10^5 \\mathrm{~J}$",
+    "$9.0 \\times 10^4 \\mathrm{~J}$"
+   ],
+   "a": 2,
+   "s": "Total volume of rain drops, received $100 \\mathrm{~cm}$ in a year by area $1 \\mathrm{~m}^2$ $$ =1 \\mathrm{~m}^2 \\times \\frac{100}{100} \\mathrm{~m}=1 \\mathrm{~m}^3 $$ As we know, density of water, $$ d=10^3 \\mathrm{~kg} / \\mathrm{m}^3 $$ Therefore, mass of this volume of water $M=d \\times v=10^3 \\times 1=10^3 \\mathrm{~kg}$ Average terminal velocity of rain drop $v=9 \\mathrm{~m} / \\mathrm{s}$ (given) Therefore, energy transferred by rain, $$ \\begin{aligned} &E=\\frac{1}{2} m v^2 \\\\ &=\\frac{1}{2} \\times 10^3 \\times(9)^2 \\\\ &=\\frac{1}{2} \\times 10^3 \\times 81=4.05 \\times 10^4 \\mathrm{~J} \\end{aligned} $$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-average-mass-of-rain-drops-is-and-648b5a64417cc3fb48d65dc9"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e90",
+   "no": 67,
+   "q": "In the diagram shown, the difference in the two tubes of the manometer is 5 &#160; cm , the cross-section of the tube at A and B is 6 &#160; mm 2 and 10 &#160; mm 2 respectively. The rate at which water flows through the tube is g = 10 &#160; m &#160; s - 2",
+   "o": [
+    "7 . 5 &#160; cc &#160; s - 1",
+    "12 . 5 &#160; cc &#160; s - 1",
+    "8 . 0 &#160; cc &#160; s - 1",
+    "10 . 0 &#160; cc &#160; s - 1"
+   ],
+   "a": 1,
+   "s": "6 v A = 10 v B &#160; &#160; . . . . . . 1 1 2 &#961; v A 2 - &#961; g h = 1 2 &#961; v B 2 .........(2) &#8658; v A = 1 0 .8 &#160; m &#160; s - 1 d V d t = A v A = 6 &#215; 10 - 2 &#160; cm 2 &#215; 100 0 .8 &#160; cm &#160; s - 1 = 7 . 5 &#160; cc &#160; s - 1 OR By the concept of the venturi meter tube rate of flow = Q = A 1 A 2 2 g ( h 1 &#8722; h 2 ) ( A 2 2 &#8722; A 1 2 ) = 6 &#215; 10 &#215; 10 &#8722; 4 2 &#215; 100 &#215; 5 ( &#8722; 36 + 100 ) &#215; 10 &#8722; 2 = 7 .5 &#160; cc &#160; s - 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/in-the-diagram-shown-the-difference-in-the-648b5a64417cc3fb48d65e90"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65e87",
+   "no": 68,
+   "q": "A large number of liquid drops each of radius r coalesce to form a single drop of the radius R . The energy released in the process is converted into kinetic energy of the big drop so formed. The speed of the big drop is (given surface tension of the liquid T , density &#961; )",
+   "o": [
+    "2 T &#961; 1 r - 1 R",
+    "6 T &#961; 1 r - 1 R",
+    "4 T &#961; 1 r - 1 R",
+    "T &#961; 1 r - 1 R"
+   ],
+   "a": 2,
+   "s": "n &#215; 4 3 &#960; r 3 = 4 3 &#960; R 3 &#8756; &#160; n = R 3 r 3 &#160; &#160; . . . . . i K E = U i - U f = n &#215; 4 &#960; r 2 T - 4 &#960; R 2 T = 4 &#960; T ( n r 2 - R 2 ) = 4 &#960; T R 2 R r - 1 from i 1 2 4 3 &#960; R 3 &#183; &#961; &#965; 2 = 4 &#960; T R 2 R r - 1 R &#961; &#965; 2 6 = T R r - 1 &#961; 6 &#965; 2 = T 1 r - 1 R &#965; = 6 T &#961; 1 r - 1 R",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-large-number-of-liquid-drops-each-of-648b5a64417cc3fb48d65e87"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f47",
+   "no": 69,
+   "q": "If it takes 5 minutes to fill a 15 litre bucket from a water tap of diameter 2 &#960; &#160; c m then the Reynolds number for the flow is (density of water = 10 3 &#160;&#160; k g / m 3 &#160; a n d &#160; v i s c o s i t y &#160; o f &#160; w a t e r = 10 - 3 &#160; P a . s ) close to:",
+   "o": [
+    "5500",
+    "550",
+    "1100",
+    "11,000"
+   ],
+   "a": 1,
+   "s": "Reynolds number R = &#961; v D &#951; D &#160; = &#160; Diameter of litre Also rate of flow = &#160; v o l u m e t i m e = A &#160; v V t = &#160; &#960; &#160; D 2 4 &#215; v &#160; &#8658; v = 4 V &#960; D 2 t &#8756; &#160; &#160; &#160; &#160; R = &#160; &#961; &#160; D &#951; &#215; 4 &#160; V &#960; &#160; D 2 &#160; t = 4 &#160; &#961; &#160; V &#960; &#160; &#951; &#160; D &#160; t = 4 &#215; 10 3 &#215; 15 &#215; 10 - 3 &#960; &#215; 10 - 3 &#215; 2 &#215; 5 &#215; 60 &#160; &#960; &#215; 10 2 = 10000 &#960; &#160; &#8776; 5500",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/if-it-takes-5-minutes-to-fill-a-648b5a64417cc3fb48d65f47"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66047",
+   "no": 70,
+   "q": "Consider a water jar of radius R that has water filled up to height H and is kept on a stand of height h (see figure). Through a hole of radius r r &#60; &#60; R at its bottom, the water leaks out and the stream of water coming down towards the ground has a shape like a funnel as shown in the figure. If the radius of the cross-section of water stream when it hits the ground is x. Then:",
+   "o": [
+    "x = r H H + h 1 4",
+    "x = r H H + h",
+    "x = r H H + h 2",
+    "x = r H H + h 1 2"
+   ],
+   "a": 1,
+   "s": "Using equation of continuity π r 2 2 gH = π x 2 2 g H + h x = r H H + h 1 4",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-water-jar-of-radius-r-that-648b5a65417cc3fb48d66047"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66313",
+   "no": 71,
+   "q": "A thin uniform tube is bent into a circle of radius r in the vertical plane. Equal volumes of two immiscible liquids, Whose densities are &#961; 1 and &#961; 2 &#160; ( &#961; 1 &#62; &#961; 2 &#160; ) , fill half the circle. The angle &#952; between the radius vector passing through the common interface and the vertical is:",
+   "o": [
+    "θ = tan - 1 ⁡ π 2 ρ 1 + ρ 2 ρ 1 - ρ 2",
+    "θ = tan - 1 ⁡ ρ 1 - ρ 2 ρ 1 + ρ 2",
+    "θ = tan - 1 ⁡ π 2 ρ 2 ρ 1",
+    "θ = tan - 1 ⁡ π ρ 1 ρ 2"
+   ],
+   "a": 2,
+   "s": "Pressure at the point A is the same on both sides of the tube, &#961; 1 g r ( cos &#952; &#8722; sin &#952; ) = &#961; 2 g r ( sin &#952; + cos &#952; ) &#8658; &#961; 1 &#961; 2 = sin &#952; + cos &#952; cos &#952; - sin &#952; = tan &#952; + 1 1 - tan &#952; &#8658; &#961; 1 - &#961; 1 tan &#952; = &#961; 2 + &#961; 2 tan &#952; &#8658; &#961; 1 + &#961; 2 tan &#952; = &#961; 1 - &#961; 2 &#952; = tan - 1 &#8289; &#961; 1 - &#961; 2 &#961; 1 + &#961; 2",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-uniform-tube-is-bent-into-a-648b5a65417cc3fb48d66313"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d661ba",
+   "no": 72,
+   "q": "Two tubes of radii r 1 and r 2 and lengths l 1 and l 2, respectively, are connected in series and a liquid flows through each of them in stream line conditions. P 1 and P 2 are pressure differences across the two tubes. If P 2 is 4 P 1 and l 2 is l 1 4 then the radius r 2 will be equal to :",
+   "o": [
+    "4 r 1",
+    "r 1",
+    "2 r 1",
+    "r 1 2"
+   ],
+   "a": 4,
+   "s": "d V d t = &#960; 8 p r 4 &#951; L p 1 r 1 4 L 1 = p 2 r 2 4 L 2 p 1 r 1 4 l 1 = 4 p 1 r 2 4 l 1 4 &#8658; r 2 4 = r 1 4 16 &#8658; r 2 = r 1 2",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/two-tubes-of-radii-r-1-and-r-648b5a65417cc3fb48d661ba"
+  },
+  {
+   "id": "gm-648b5a64417cc3fb48d65f44",
+   "no": 73,
+   "q": "If two glass plates have water between them and are separated by very small distance (see figure), it is very difficult to pull them apart. It is because the water in between forms cylindrical surface on the side that gives rise to lower pressure in the water in comparison to atmosphere. If the radius of the cylindrical surface is R and surface tension of water is T then the pressure in water between the plates is lower by:",
+   "o": [
+    "T R",
+    "T 4 R",
+    "4 T R",
+    "2 T R"
+   ],
+   "a": 4,
+   "s": "d = 2 R &#160; c o s &#952; &#8756; &#160; &#160; &#160; Pressure difference across a liquid surface is &#8710; P = T &#160; 1 R 1 + 1 R 2 &#8757; &#160; &#160; &#160; R 1 = R &#160; a n d &#160; R 2 = R &#8710; P = T 1 R + 1 R &#8710; P = &#160; 2 T R &#8756; &#160; &#160; &#160; &#160; Pressure is more in the concave side hence pressure in water between the plates is lower by 2 T R",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/if-two-glass-plates-have-water-between-them-648b5a64417cc3fb48d65f44"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d662cc",
+   "no": 74,
+   "q": "When an air bubble of radius $r$ rises from the bottom to the surface of a lake, its radius becomes $\\frac{5 \\mathrm{r}}{4}$ . Taking the atmospheric pressure to be equal to $10 \\mathrm{~m}$ height of water column, the depth of the lake would approximately be (ignore the surface tension and the effect of temperature):",
+   "o": [
+    "$10.5 \\mathrm{~m}$",
+    "$8.7 \\mathrm{~m}$",
+    "$11.2 \\mathrm{~m}$",
+    "$9.5 \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "Using $\\mathrm{P}_1 \\mathrm{~V}_1=\\mathrm{P}_2 \\mathrm{~V}_2$ $$ \\begin{aligned} &\\left(P_1\\right) \\frac{4}{3} \\pi r^3=\\left(P_2\\right) \\frac{4}{3} \\pi \\frac{125 r^3}{64} \\\\ &\\frac{\\rho g(10)+\\rho g h}{\\rho g(10)}=\\frac{125}{64} \\\\ &640+64 h=1250 \\end{aligned} $$ On solving we get $h=9.5 \\mathrm{~m}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/when-an-air-bubble-of-radius-rises-from-648b5a65417cc3fb48d662cc"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66382",
+   "no": 75,
+   "q": "A small soap bubble of radius 4cm is trapped inside another bubble of radius 6cm without any contact. Let P 2 be the pressure inside the inner bubble and P 0 , the pressure outside the outer bubble. Radius of another bubble with pressure difference P 2 - P 0 between its inside and outside would be:",
+   "o": [
+    "2 .4 &#160; cm",
+    "12 &#160; cm",
+    "4 .8 &#160; cm",
+    "6 &#160; cm"
+   ],
+   "a": 1,
+   "s": "P 2 &#8722; P 1 = 4 T r 1 &#8201; &#8201; &#8201; &#8201; &#8201; &#8201; .... ( 1 ) P 1 &#8722; P 0 = 4 T r 2 &#160; &#160; ..... ( 2 ) adding ( 1 ) &#8201; &#38; &#8201; ( 2 ) P 2 &#8722; P 0 = 4 T r 1 + 4 T r 2 P 2 = P 0 + 4 T r 1 + 4 T r 2 P 2 = P 0 + 4 T 6 + 4 T 4 for another bubble of radius r P 2 = &#160; P 0 + 4 T r &#8658; &#160; &#160; &#160; 1 r = 1 6 + 1 4 &#8658; &#160; &#160; &#160; r = 2.4 &#160; cm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-small-soap-bubble-of-radius-4cm-is-648b5a65417cc3fb48d66382"
+  },
+  {
+   "id": "gm-648b5a65417cc3fb48d66258",
+   "no": 76,
+   "q": "A thin uniform tube is bent into a circle of radius $r$ in the virtical plane. Equal volumes of two immiscible liquids, whose densities are $\\rho_1$ and $\\rho_2\\left(\\rho_1>\\rho_2\\right)$ fill half the circle. The angle $\\theta$ between the radius vector passing through the common interface and the vertical is",
+   "o": [
+    "$\\theta=\\tan ^{-1}\\left[\\frac{\\pi}{2}\\left(\\frac{\\rho_1-\\rho_2}{\\rho_1+\\rho_2}\\right)\\right]$",
+    "$\\theta=\\tan ^{-1} \\frac{\\pi}{2}\\left(\\frac{\\rho_1+\\rho_2}{\\rho_1-\\rho_2}\\right)$",
+    "$\\theta=\\tan ^{-1} \\pi\\left(\\frac{\\rho_1}{\\rho_2}\\right)$",
+    "$\\theta=\\tan ^{-1} \\frac{\\pi}{2}\\left(\\frac{\\rho_2}{\\rho_1}\\right)$"
+   ],
+   "a": 1,
+   "s": "Pressure at interface A must be same from both the sides to be in equilibrium. $\\begin{aligned} \\therefore \\quad &(\\mathrm{R} \\cos \\theta+\\mathrm{R} \\sin \\theta) \\rho_2 \\mathrm{~g} \\\\ &=(\\mathrm{R} \\cos \\theta-\\mathrm{R} \\sin \\theta) \\rho_1 \\mathrm{~g} \\end{aligned}$ $\\Rightarrow \\quad \\frac{\\rho_1}{\\rho_2}=\\frac{\\cos \\theta+\\sin \\theta}{\\cos \\theta-\\sin \\theta}=\\frac{1+\\tan \\theta}{1-\\tan \\theta}$ $\\Rightarrow \\rho_1-\\rho_1 \\tan \\theta=\\rho_2+\\rho_2 \\tan \\theta$ $\\Rightarrow \\quad\\left(\\rho_1+\\rho_2\\right) \\tan \\theta=\\rho_1-\\rho_2$ $\\therefore \\quad \\theta=\\tan ^{-1}\\left(\\frac{\\rho_1-\\rho_2}{\\rho_1+\\rho_2}\\right)$ , soclosest answer is (a)",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-uniform-tube-is-bent-into-a-648b5a65417cc3fb48d66258"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6658c",
+   "no": 77,
+   "q": "The top of a water tank is open to air and its water level is maintained. It is giving out 0.74 &#160; m 3 water per minute through a circular opening of 2 &#160; cm radius in its wall. The depth of the centre of the opening from the level of water in the tank is close to:",
+   "o": [
+    "2.9 &#160; m",
+    "4.8 &#160; m",
+    "6.0 &#160; m",
+    "9.6 &#160; m"
+   ],
+   "a": 2,
+   "s": "Volume of water flowing out = A v , where A is area of opening and v is speed of water from the opening. Volume = &#960; r 2 v 0 . 74 &#160; &#160; m 3 min = 3.14 &#215; 2 &#215; 10 - 2 2 &#215; 2 &#215; 10 &#215; H &#160; m 3 s &#215; 60 &#160; s min &#8658; H = 0.74 60 &#215; 3.14 &#215; 4 &#215; 10 - 4 2 &#215; 1 20 &#8658; H = 4.8 &#160; m Hence, the height of water in the tank was 4 . 8 &#160; m from the bottom of the tank.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-top-of-a-water-tank-is-open-648b5a66417cc3fb48d6658c"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6675e",
+   "no": 78,
+   "q": "A liquid of density $\\rho$ is coming out of a hose pipe of radius a with horizontal speed $v$ and hits a mesh. $50 \\%$ of the liquid passes through the mesh unaffected. $25 \\%$ looses all of its momentum and $25 \\%$ comes back with the same speed. The resultant pressure on the mesh will be:",
+   "o": [
+    "$\\frac{1}{4} \\rho v^{2}$",
+    "$\\frac{3}{4} \\rho v^{2}$",
+    "$\\frac{1}{2} \\rho v^{2}$",
+    "$\\rho v^{2}$"
+   ],
+   "a": 2,
+   "s": "Mass per unit time of the liquid = \\rhoav Momentum per second carried by liquid $=\\rho a v \\times v$ Net force due to bounced back liquid, $\\mathrm{F}_{1}=2 \\times\\left[\\frac{1}{4} \\rho \\mathrm{av}^{2}\\right]$ Net force due to stopped liquid, $\\mathrm{F}_{2}=\\frac{1}{4}$ pav $^{2}$ Total force, $\\mathrm{F}=\\mathrm{F}_{1}+\\mathrm{F}_{2}=\\frac{1}{2} \\rho \\mathrm{av}^{2}+\\frac{1}{4} \\mathrm{pav}^{2}=\\frac{3}{4} \\mathrm{pav}^{2}$ Net pressure $=\\frac{3}{4} \\rho v^{2}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-liquid-of-density-is-coming-out-of-648b5a67417cc3fb48d6675e"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d6669d",
+   "no": 79,
+   "q": "Water flows into a large tank with flat bottom at the rate of 10 - 4 &#160; m 3 s - 1 . Water is also leaking out of a hole of area 1 &#160; c m 2 at its bottom. If the height of the water in the tank remains steady then this height is:",
+   "o": [
+    "5.1 c m",
+    "1.7 c m",
+    "2.9 c m",
+    "4 c m"
+   ],
+   "a": 1,
+   "s": "Amount of water going out = amount of water coming in. 2 g h × A = V h = 10 - 4 2 2 × 9.8 × 10 - 4 2 = 5.1 c m",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/water-flows-into-a-large-tank-with-flat-648b5a66417cc3fb48d6669d"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d663d9",
+   "no": 80,
+   "q": "Water from a pipe is coming at a rate of 100 liters per minute. If the radius of the pipe is 5 &#160; c m , the Reynolds number for the flow is of the order of: (density of water = 100 &#160; k g / m 3 , coefficient of viscosity of water = 1 &#160; m P a &#160; s )",
+   "o": [
+    "10 2",
+    "10 4",
+    "10 3",
+    "10 6"
+   ],
+   "a": 2,
+   "s": "Volume flow rate = π r 2 v = 100 l m i n ⇒ π r 2 v = 1 600 m 3 / s e c ⇒ v = 1 600 π r 2 m / s e c Reynolds number R e = ρ v D η = 1000 1 × 10 - 3 × 1 600 π r 2 × 2 r = 2000 0.6 π 5 × 10 - 2 = 21220.66 = 2.1 × 10 4",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/water-from-a-pipe-is-coming-at-a-648b5a66417cc3fb48d663d9"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d664dd",
+   "no": 81,
+   "q": "A wooden block floating in a bucket of water has 4 5 of its volume submerged. When certain amount of an oil is poured into the bucket, it is found that the block is just under the oil surface with half of its volume under water and half in oil. The density of oil relative to that of water is:",
+   "o": [
+    "0.8",
+    "0.7",
+    "0.5",
+    "0.6"
+   ],
+   "a": 4,
+   "s": "Case-1, σ V g = ρ w 4 5 V g …….(I) Case-2, σ V g = ρ w V 2 g + ρ o V 2 g …….(II) From eq (I) & (II), 4 5 ρ w = ρ w 2 + ρ o 2 4 5 - 1 2 ρ w = ρ o 2 8 - 5 10 ρ w = ρ o 2 ρ o ρ w = 3 5 = 0.6",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-wooden-block-floating-in-a-bucket-of-648b5a66417cc3fb48d664dd"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66647",
+   "no": 82,
+   "q": "Water from a tap emerges vertically downwards with an initial speed of &#160; 1.0 &#160; m s - 1 . The cross - sectional area of the tap is &#160; 10 - 4 &#160; m 2 . Assume that the pressure is constant throughout the stream of water and that the flow is streamlined. The cross - sectional area of the stream, 0.15 &#160; m below the tap would be: (Take &#160; g = 10 &#160; m s - 2 )",
+   "o": [
+    "1 × 10 - 5 m 2",
+    "5 × 10 - 4 m 2",
+    "2 × 10 - 5 m 2",
+    "5 × 10 - 5 m 2"
+   ],
+   "a": 4,
+   "s": "Velocity of water after falling through distance 0.15 m is v 2 = u 2 + 2 a s = 1 + 2 × 10 × 0.15 v 2 = 4 v = 2 m / s From equation of continuity A 1 v 1 = A 2 v 2 A 2 = 10 - 4 × 1 2 = 5 × 10 - 5 m 2",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/water-from-a-tap-emerges-vertically-downwards-with-648b5a66417cc3fb48d66647"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66650",
+   "no": 83,
+   "q": "A submarine experiences a pressure of 5.05 &#215; 10 6 &#160; P a at a depth of d 1 in a sea. When it goes further to a depth of &#160; d 2 , it experiences a pressure of &#160; 8.08 &#215; 10 6 &#160; P a . Then d 2 - d 1 is approximately (density of water = 10 3 &#160; k g / m 3 and acceleration due to gravity &#160; = 10 &#160; m s - 2 ):",
+   "o": [
+    "600 m",
+    "500 m",
+    "300 m",
+    "400 m"
+   ],
+   "a": 3,
+   "s": "The pressure at a depth d is p = p 0 + &#961; g d , here p 0 is the atmospheric pressure. &#8756; p 1 = p 0 + &#961; g d 1 and p 2 = p 0 + &#961; g d 2 The difference in pressure is p 2 - p 1 = &#961; g d 2 - d 1 Putting the values in the above equation 8.08 &#215; 10 6 - 5.05 &#215; 10 6 = 10 3 &#215; 10 d 2 - d 1 d 2 - d 1 = 3.03 &#215; 10 6 10 4 = 303 &#8201; m",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-submarine-experiences-a-pressure-of-5-05-10-648b5a66417cc3fb48d66650"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66641",
+   "no": 84,
+   "q": "A cubical block of side 0.5 m floats on water with 30 % of its volume under water. What is the maximum weight that can be put on the block without fully submerging it under water? [Take, density of water = 10 3 k g / m 3 ]",
+   "o": [
+    "87.5 k g",
+    "65.4 k g",
+    "30.1 k g",
+    "46.3 k g"
+   ],
+   "a": 1,
+   "s": "In first case, when 30 % of the cube inside water, ρ w V i n g = ρ c V g V i n V = ρ c ρ w = 0.3 Additional weight we can put w is, V ρ w g = ρ c V g + w w = V ρ w - ρ c g = 0.5 3 × 0.7 × 10 3 × g = 87.5 g N Addition of mass that we can put = 87.5 k g",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-cubical-block-of-side-0-5-m-floats-648b5a66417cc3fb48d66641"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d66485",
+   "no": 85,
+   "q": "If ' M ' is the mass of water that rises in a capillary tube of radius ' r ' , then mass of water which will rise in a capillary tube of radius ' 2 r ' is:",
+   "o": [
+    "4 M",
+    "2 M",
+    "M 2",
+    "M"
+   ],
+   "a": 2,
+   "s": "Mass of liquid rising in tube = &#961; A h m = &#961; &#960; r 2 2 T cos &#8289; &#952; &#961; g r m &#8733; r Mass of liquid rise in tube will become 2 M",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/if-m-is-the-mass-of-water-that-648b5a66417cc3fb48d66485"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d6686a",
+   "no": 86,
+   "q": "A solid sphere, of radius R acquires a terminal velocity v 1 when falling (due to gravity) through a viscous fluid having a coefficient of viscosity &#951; . The sphere is broken into 27 identical solid spheres. If each of these spheres acquires a terminal velocity, v 2 , when falling through the same fluid, the ratio v 1 v 2 equals:",
+   "o": [
+    "1 9",
+    "27",
+    "1 27",
+    "9"
+   ],
+   "a": 4,
+   "s": "If R is the radius of initial drop and r is the radius of new drop, then 4 3 &#960; R 3 = 27 &#215; 4 3 &#960; r 3 &#8658; r = R 3 Terminal velocity, v T &#8733; r 2 &#8658; &#160; v 1 v 2 = R 2 R 3 2 = 9",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-solid-sphere-of-radius-r-acquires-a-648b5a67417cc3fb48d6686a"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d41",
+   "no": 87,
+   "q": "Two liquids of densities &#961; 1 and &#961; 2 &#961; 2 = 2 &#961; 1 are filled up behind a square wall of side 10 m as shown in figure. Each liquid has a height of 5 m . The ratio of the forces due to these liquids exerted on upper part MN to that at the lower part NO is (Assume that the liquids are not mixing):",
+   "o": [
+    "1 3",
+    "2 3",
+    "1 2",
+    "1 4"
+   ],
+   "a": 4,
+   "s": "F 1 F 2 = 1 4",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-liquids-of-densities-1-and-2-2-648b5a69417cc3fb48d66d41"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c9b",
+   "no": 88,
+   "q": "An ideal fluid flows (laminar flow) through a pipe of non-uniform diameter. The maximum and minimum diameters of the pipes are 6.4 c m and 4.8 c m , respectively. The ratio of the minimum and the maximum velocities of fluid in this pipe is:",
+   "o": [
+    "9 16",
+    "3 2",
+    "3 4",
+    "81 256"
+   ],
+   "a": 1,
+   "s": "Using equation of continuity A 1 V 1 = A 2 V 2 V 1 V 2 = A 2 A 1 = 4.8 6.4 2 = 9 16",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-fluid-flows-laminar-flow-through-a-648b5a68417cc3fb48d66c9b"
+  },
+  {
+   "id": "gm-648b5a66417cc3fb48d665ec",
+   "no": 89,
+   "q": "The ratio of surface tensions of mercury and water is given to be 7.5 , while the ratio of their densities is 13.6 . Their contact angles, with glass, are close to 135 &#176; and 0 &#176; , respectively. If it is observed that mercury gets depressed by an amount h in a capillary tube of radius r 1 , while water rises by the same amount h in a capillary tube of radius r 2 , then the ratio r 1 r 2 is close to",
+   "o": [
+    "3 5",
+    "2 3",
+    "4 5",
+    "2 5"
+   ],
+   "a": 4,
+   "s": "| h Hg | = | h water | 2 S 1 c o s &#952; 1 &#961; 1 r 1 g = 2 S 2 c o s &#952; 2 &#961; 2 r 2 g Therefore, the ratio of the radii of the respective tubes is, r 1 r 2 = &#961; 2 &#961; 1 &#215; S 1 cos &#952; 1 S 2 cos &#952; 2 r 1 r 2 = 1 13.6 &#215; 7.5 &#215; 1 2 r 1 r 2 &#8776; 2 5",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-surface-tensions-of-mercury-and-648b5a66417cc3fb48d665ec"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66cf6",
+   "no": 90,
+   "q": "Consider a solid sphere of radius R and mass density &#961; r = &#961; 0 1 - r 2 R 2 , 0 &#60; r &#8804; R . The minimum density of a liquid in which it will float is:",
+   "o": [
+    "ρ 0 3",
+    "ρ 0 5",
+    "2 ρ 0 5",
+    "2 ρ 0 3"
+   ],
+   "a": 3,
+   "s": "The density of any point inside the sphere is &#961; = &#961; 0 1 - r 2 R 2 &#8201; &#8201; &#8201; 0 &#60; r &#8804; R weight = buoyant force mg = B m g = &#961; L V g &#8747; &#961; 4 &#960; r 2 d r g = &#961; L 4 3 &#960; R 3 g &#8747; 0 R &#961; 0 1 - r 2 R 2 4 &#960; r 2 d r = &#961; L 4 3 &#960; R 3 &#8747; 0 R &#961; 0 4 &#960; r 2 - r 4 R 2 d r = &#961; 0 4 &#960; r 3 3 - r 5 5 R 2 0 R = &#961; L 4 3 &#960; R 3 2 5 &#961; 0 = &#961; L",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-solid-sphere-of-radius-r-and-648b5a68417cc3fb48d66cf6"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66dcd",
+   "no": 91,
+   "q": "A small spherical droplet of density d is floating exactly half immersed in a liquid of density &#961; and surface tension T . The radius of the droplet is (take note that the surface tension applies an upward force on the droplet):",
+   "o": [
+    "r = 2 T 3 ( d + ρ ) g",
+    "r = T ( d - ρ ) g",
+    "r = T ( d + ρ ) g",
+    "r = 3 T ( 2 d - ρ ) g"
+   ],
+   "a": 4,
+   "s": "d V g = p V 2 g + T 2 &#960; r &#8658; d . 4 3 &#960; r 3 g = p . 2 3 &#960; r 3 g + 2 &#960; r T &#8658; 2 3 r 2 g 2 d - p = 2 T &#8658; r = 3 T 2 d - p g",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-small-spherical-droplet-of-density-d-is-648b5a69417cc3fb48d66dcd"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ce8",
+   "no": 92,
+   "q": "A leak proof cylinder of length 1 &#160; m , made of a metal which has very low coefficient of expansion is floating vertically in water at 0 o C such that its height above the water surface is 20 &#160; c m . When the temperature of water is increased to 4 o C , the height of the cylinder above the water surface becomes 21 &#160; c m . The density of water at T = 4 o C , relative to the density at T = 0 o C is close to:",
+   "o": [
+    "1.26",
+    "1.04",
+    "1.01",
+    "1.03"
+   ],
+   "a": 3,
+   "s": "According to Archemedes Principle, weight of the body is balanced by the upward thrust force due to buoyancy. At 0 &#176; C , m g = A ( 100 - 20 ) &#961; 0 &#176; C g , where A is area of cross-section of cylinder and &#961; 0 &#176; C is density of water at 0 &#176; C . At 4 &#176; C , m g = A ( 100 - 21 ) &#961; 4 &#176; C g , where &#961; 4 &#176; C is density of water at 4 &#176; C . &#961; 4 &#176; C &#961; 0 &#176; C = 80 79 = 1.01",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-leak-proof-cylinder-of-length-1-m-648b5a68417cc3fb48d66ce8"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d669aa",
+   "no": 93,
+   "q": "A capillary tube made of glass of radius 0 . 15 &#160; mm is dipped vertically in a beaker filled with methylene iodide (surface tension = &#160; 0 . 05 &#160; N &#160; m - 1 , density = &#160; 667 &#160; kg &#160; m - 3 ) which rises to height h in the tube. It is observed that the two tangents drawn from observed that the two tangents drawn from liquid-glass interfaces (from opp. sides of the capillary) make an angle of 60 &#186; with one another. Then h is close to ( g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "0 . 049 &#160; m",
+    "0 . 087 &#160; m",
+    "0 . 137 &#160; m",
+    "0 . 172 &#160; m"
+   ],
+   "a": 2,
+   "s": "h = 2 Tcos &#952; &#961; gr &#160;&#160; &#952; = 30 &#176; &#160;&#160; P = 667 &#160; kg &#160; m - 3 ; &#160; T = 1 / 20 &#160; N &#160; m - 1 ; &#160; r = 0 . 15 &#215; 10 - 3 = 2 &#215; 1 20 &#215; 3 2 667 &#215; 10 &#215; 0 . 15 &#215; 10 - 3 = 0 . 087 m",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-capillary-tube-made-of-glass-of-radius-648b5a67417cc3fb48d669aa"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66d7c",
+   "no": 94,
+   "q": "Water flows m a horizontal tube (see figure). The pressure of water changes by 700 &#160; N m - 2 between A and B where the area of cross section are 40 &#160; c m 2 and 20 &#160; c m 2 , respectively. Find the rate of flow of water through the tube. (density of water = 1000 &#160; k g m - 3 )",
+   "o": [
+    "3020 c m 3 / s",
+    "2720 c m 3 / s",
+    "2420 c m 3 / s",
+    "1810 c m 3 / s"
+   ],
+   "a": 2,
+   "s": "Using equation of continuity 40 V A = 20 V B &#8658; 2 V A = V B Using Bernoulli&rsquo;s equation P A + 1 2 &#961; V A 2 = P B + 1 2 &#961; V B 2 &#8658; P A - P B = 1 2 V B 2 - V A 2 &#8658; &#916; P = 1 2 1000 V B 2 - V B 2 4 &#8658; &#916; P = 500 &#215; 3 V B 2 4 &#8658; V B = &#916; P &#215; 4 1500 = 700 &#215; 4 1500 m s Volume flow rate = 20 &#215; 100 &#215; V B = 2732 &#160; c m 3 / s",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/water-flows-m-a-horizontal-tube-see-figure-648b5a69417cc3fb48d66d7c"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66ae1",
+   "no": 95,
+   "q": "Two identical cylindrical vessels are kept on the ground and each contain the same liquid of density d . The area of the base of both vessels is S but the height of liquid in one vessel is x 1 and in the other x 2 . When both cylinders are connected through a pipe of negligible volume very close to the bottom, the liquid flows from one vessel to the other until it comes to equilibrium at a new height. The change in energy of the system in the process is :",
+   "o": [
+    "g d S x 2 2 + x 1 2",
+    "g d S x 2 + x 1 2",
+    "3 4 g d S x 2 - x 1 2",
+    "1 4 g d S x 2 - x 1 2"
+   ],
+   "a": 4,
+   "s": "Initial height of liquid in container's of same cross section are x 1 and x 2 respectively. Now value is opened find loss in potential energy when water level be become same loss in PE = U i - U f = &#961; ( A ) x 1 x 1 2 + &#961;Ax 2 x 2 2 g - &#961;A x 1 + x 2 2 &#215; x 1 + x 2 4 &#215; 2 g = &#961;Ag x 1 2 2 + x 2 2 2 - x 1 + x 1 2 4 = &#961;Ag x 1 - x 2 2 4",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-cylindrical-vessels-are-kept-on-the-648b5a68417cc3fb48d66ae1"
+  },
+  {
+   "id": "gm-648b5a67417cc3fb48d66a07",
+   "no": 96,
+   "q": "Pressure inside two soap bubbles are 1 . 01 and 1 . 02 atmosphere, respectively. The ratio of their volumes is :",
+   "o": [
+    "4 : 1",
+    "0 . 8 : 1",
+    "8 : 1",
+    "2 : 1"
+   ],
+   "a": 3,
+   "s": "Excess pressure inside a soap bubble is 4 T R . Therefore, P 1 - P 0 = 4 T R 1 = 0 . 01 &#160; atm P 2 - P 0 = 4 T R 2 = 0 . 02 &#160; atm Dividing, 1 2 = R 2 R 1 &#8658; R 1 = 2 R 2 &#8658; V 1 V 2 = R 1 3 R 2 3 = 8 R 2 3 R 2 3 = 8 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/pressure-inside-two-soap-bubbles-are-1-648b5a67417cc3fb48d66a07"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b75",
+   "no": 97,
+   "q": "In an experiment to verify Stokes law, a small spherical ball of radius r and density &#961; falls under gravity through a distance h in air before entering a tank of water. If the terminal velocity of the ball inside water is same as its velocity just before entering the water surface, then the value of h is proportional to: (ignore viscosity of air)",
+   "o": [
+    "r 4",
+    "r",
+    "r 3",
+    "r 2"
+   ],
+   "a": 1,
+   "s": "The velocity of ball just before striking the surface of water is given by using kinematical equation of motion under the gravity v 2 = u 2 - 2 g y &#8658; v 2 = - 2 g ( - h ) &#8658; v = 2 g h &#160; &#160; . . . ( 1 ) Now, the terminal velocity of spherical ball inside the water tank is given by, v T = 2 9 r 2 ( &#961; - &#963; ) g &#951; &#160; &#160; . . . ( 2 ) After falling through h the velocity of ball should be equal to its terminal velocity. From equation (1) and (2) we get, &#8658; 2 g h = 2 9 r 2 ( &#961; - &#963; ) g &#951; Squaring the above equation, we get &#8658; h = 2 81 r 4 g ( &#961; - &#963; ) 2 &#951; 2 &#8658; h &#8733; r 4",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/in-an-experiment-to-verify-stokes-law-a-648b5a68417cc3fb48d66b75"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66a9e",
+   "no": 98,
+   "q": "A air bubble of radius 1 &#160;cm in water has an upward acceleration of 9.8 &#160;cms &#8211; 2 . The density of water is 1 &#160;gm&#160;cm &#8211; 3 and water offers negligible drag force on the bubble. The mass of the bubble is g &#160; = &#160; 980 &#160; cm / s 2 .",
+   "o": [
+    "4.51 &#160;gm",
+    "3 . 15 &#160;gm",
+    "4.15 &#160;gm",
+    "1.52 &#160; gm"
+   ],
+   "a": 3,
+   "s": "F b &#8722; mg = ma F b = m g + a = 4 3 &#960;r 3 &#961;g = m g + a m = 4 3 &#960; 1 g = m 980 + 9 .8 m = 4 . 15",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-air-bubble-of-radius-1-cm-in-648b5a68417cc3fb48d66a9e"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66b31",
+   "no": 99,
+   "q": "A hollow spherical shell at outer radius R floats just submerged under the water surface. The inner radius of the shell is r &#160; . If the specific gravity of the shell material is 27 8 with respect to water, the value of r is:",
+   "o": [
+    "8 9 R",
+    "4 9 R",
+    "2 3 R",
+    "1 3 R"
+   ],
+   "a": 1,
+   "s": "In equilibrium m g = F B 4 3 &#960; R 3 - r 3 &#961; 0 g = 4 3 &#960; R 3 &#961; w g 1 - r R 3 27 8 &#961; w = &#961; w 1 - r 3 R 3 = 9 27 1 - 1 3 = r 3 R 3 2 3 = r 3 R 3 r R = 2 3 1 / 3 1 - r 3 R 3 = 8 27 r 3 R 3 = 1 - 8 27 = 19 27 r = 0 . 89",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-hollow-spherical-shell-at-outer-radius-r-648b5a68417cc3fb48d66b31"
+  },
+  {
+   "id": "gm-648b5a68417cc3fb48d66c11",
+   "no": 100,
+   "q": "A fluid is flowing through a horizontal pipe of varying cross-section, with v &#8201; ms &#8722; 1 at a point where the pressure is P Pascal. At another point where pressure P 2 Pascal its speed is V &#160; ms - 1 . If the density of the fluid is &#961; &#8201; kg &#8722; m - 3 and the flow is streamline, then V is equal to",
+   "o": [
+    "P &#961; + &#965;",
+    "2 P &#961; + &#965; 2",
+    "P 2 &#961; + &#965; 2",
+    "P &#961; + &#965; 2"
+   ],
+   "a": 4,
+   "s": "P + 1 2 &#961;v 2 = P 2 + 1 2 &#961;V 2 P 2 + 1 2 &#961;v 2 = 1 2 &#961;V 2 ; V = v 2 + P &#961;",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-fluid-is-flowing-through-a-horizontal-pipe-648b5a68417cc3fb48d66c11"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66ec6",
+   "no": 101,
+   "q": "What will be the nature of flow of water from a circular tap, when its flow rate increased from 0 . 18 &#160; L &#160; min - 1 to 0 . 48 &#160; L &#160; min - 1 ? The radius of the tap and viscosity of water are 0 . 5 &#160; cm and 10 - 3 &#160; Pa &#160; s , respectively. (Density of water : 10 3 &#160; kg &#160; m - 3 )",
+   "o": [
+    "Unsteady to steady flow",
+    "Remains steady flow",
+    "Remains turbulent flow",
+    "Steady flow to unsteady flow"
+   ],
+   "a": 4,
+   "s": "The nature of flow is determined by Reynolds Number. R e = &#961; v D &#951; &#961; &#8594; &#160; density &#160; of &#160; fluid &#160; ; &#160;&#160; &#951; &#8594; &#160; coefficient &#160; of &#160; velocity v &#8594; &#160; velocity &#160; of &#160; flow &#160; D &#8594; &#160; Diameterofpipe &#160; From NCERT If R e &#60; 1000 &#160; &#8594; flow is steady 1000 &#60; R p &#60; 2000 &#8594; flow becomes unsteady R e &#62; 2000 &#8594; flow is turbulent R einitial &#160; = 10 3 &#215; 0 . 18 &#215; 10 - 3 &#960; &#215; 0 . 5 &#215; 10 - 2 2 &#215; 60 &#215; 1 &#215; 10 - 2 10 - 3 = 382 . 16 R e &#160; final = 10 3 &#215; 0 . 48 &#215; 10 - 3 &#960; &#215; 0 . 5 &#215; 10 - 2 2 &#215; 60 &#215; 1 &#215; 10 - 2 10 - 3 = 1019 . 09",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/what-will-be-the-nature-of-flow-of-648b5a69417cc3fb48d66ec6"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e6c",
+   "no": 102,
+   "q": "The pressure acting on a submarine is 3 &#215; 10 5 &#160; Pa at a certain depth. If the depth is doubled, the percentage increase in the pressure acting on the submarine would be: (Assume that atmospheric pressure is 1 &#215; 10 5 &#160; Pa density of water is 10 3 &#160; kg &#160; m - 3 , &#160; g = 10 &#160; ms - 2 )",
+   "o": [
+    "200 3 %",
+    "200 5 %",
+    "5 200 %",
+    "3 200 %"
+   ],
+   "a": 1,
+   "s": "P 1 = &#961; g d + P 0 = 3 &#215; 10 5 &#160; Pa &#8756; &#160; &#961; g d = 2 &#215; 10 5 &#160; Pa P 2 = 2 &#961; g d + P 0 = 4 &#215; 10 5 + 10 5 = 5 &#215; 10 5 &#160; Pa % increase = P 2 - P 1 P 1 &#215; 100 = 5 &#215; 10 5 - 3 &#215; 10 5 3 &#215; 10 5 &#215; 100 = 200 3 %",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-pressure-acting-on-a-submarine-is-3-648b5a69417cc3fb48d66e6c"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6746a",
+   "no": 103,
+   "q": "A large number of water drops, each of radius r , combine to have a drop of radius R . If the surface tension is T and mechanical equivalent of heat is J , the rise in heat energy per unit volume will be:",
+   "o": [
+    "2 T r J",
+    "3 T r J",
+    "2 T &#160; J 1 r - 1 R",
+    "3 T &#160; J 1 r - 1 R"
+   ],
+   "a": 4,
+   "s": "n &#215; 4 3 &#960; r 3 = 4 3 &#960; R 3 &#8756; &#160; n 1 / 3 r = R &#8756; Total change in surface energy = n 4 &#960; r 2 - 4 &#960; R 2 T &#8658; 4 &#960; T n r 2 - R 2 &#8756; Heat energy = 4 &#960; T n r 2 - R 2 J &#215; 4 3 &#960; R 3 = 3 &#160; T &#160; J n r 2 R 3 - 1 R Put n r 3 = R 3 &#8756; &#160; 3 T J 1 r - 1 R",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-large-number-of-water-drops-each-of-648b5a6b417cc3fb48d6746a"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66f1e",
+   "no": 104,
+   "q": "When two soap bubbles of radii a and b ( b &#62; a ) coalesce, the radius of curvature of common surface is:",
+   "o": [
+    "a b b - a",
+    "a + b a b",
+    "b - a a b",
+    "a b a + b"
+   ],
+   "a": 1,
+   "s": "Excess pressure at common surface is given by P e x = 4 T 1 a - 1 b = 4 T r &#8756; 1 r = 1 a - 1 &#160; b r = a b b - a",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/when-two-soap-bubbles-of-radii-a-and-648b5a69417cc3fb48d66f1e"
+  },
+  {
+   "id": "gm-648b5a6a417cc3fb48d670f1",
+   "no": 105,
+   "q": "Two small drops of mercury each of radius R coalesce to form a single large drop. The ratio of total surface energy before and after the change is",
+   "o": [
+    "2 1 3 : 1",
+    "1 : 2 1 3",
+    "&#160; 2 : &#160; 1",
+    "1 : &#160; 2"
+   ],
+   "a": 1,
+   "s": "4 3 &#960; R 3 + 4 3 &#960; R 3 = 4 3 &#960; R ' 3 R ' = 2 1 3 R &#160; &#160; &#8230; i A i = 2 4 &#960; R 2 A f = 4 &#960; R ' 2 U i U f = A i A f = 2 R 2 2 2 3 R 2 = 2 1 3",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-small-drops-of-mercury-each-of-radius-648b5a6a417cc3fb48d670f1"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d675d6",
+   "no": 106,
+   "q": "A light cylindrical vessel is kept on a horizontal surface. Area of the base is A . A hole of cross-sectional area a is made just at its bottom side. The minimum coefficient of friction necessary to prevent sliding the vessel due to the impact force of the emerging liquid is",
+   "o": [
+    "A 2 a",
+    "None of these",
+    "2 a A",
+    "a A"
+   ],
+   "a": 3,
+   "s": "For no sliding f &#8805; &#961; a v 2 &#956; m g &#8805; &#961; a v 2 &#956; &#961; A h g &#8805; &#961; a 2 gh &#956; &#8805; 2 a A",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-light-cylindrical-vessel-is-kept-on-a-648b5a6b417cc3fb48d675d6"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d67627",
+   "no": 107,
+   "q": "A raindrop with radius R = 0 . 2 &#160; mm falls from a cloud at a height h = 2000 &#160; m above the ground. Assume that the drop is spherical throughout its fall and the force of buoyance may be neglected, then the terminal speed attained by the raindrop is : [Density of water f w = 1000 &#160; kg &#160; m - 3 and Density of air f a = 1 . 2 &#160; kg &#160; m - 3 , &#160; g = 10 &#160; m / s 2 Coefficient of viscosity of air = 1 . 8 &#215; 10 - 5 N &#160; s &#160; m - 2",
+   "o": [
+    "250 . 6 &#160; m &#160; s - 1",
+    "43 . 56 &#160; m &#160; s - 1",
+    "4 . 94 &#160; m &#160; s - 1",
+    "14 . 4 &#160; m &#160; s - 1"
+   ],
+   "a": 3,
+   "s": "At terminal speed a = 0 F net = 0 mg = F v = 6 &#960; &#951; Rv V = mg 6 &#960; &#951; RV v = &#961; w 4 &#960; 3 R 3 &#160; g 6 &#960; &#951; R = 2 &#961; w R 2 &#160; g 9 &#951; = 400 81 &#160; m / s = 4 . 94 &#160; m / s",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-raindrop-with-radius-r-0-648b5a6b417cc3fb48d67627"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d673bd",
+   "no": 108,
+   "q": "Two narrow bores of diameter 5 . 0 &#160; mm and 8 . 0 &#160; mm are joined together to form a U - shaped tube open at both ends. If this U - tube contains water, what is the difference in the level of two limbs of the tube. [Take surface tension of water T = 7 . 3 &#215; 10 - 2 &#160; N &#160; m - 1 , angle of contact = 0 , &#160; g = 10 &#160; m &#160; s - 2 and density of water = 1 . 0 &#215; 10 3 &#160; kg &#160; m - 3",
+   "o": [
+    "5 . 34 &#160; mm",
+    "3 . 62 &#160; mm",
+    "2 . 19 &#160; mm",
+    "4 . 97 &#160; mm"
+   ],
+   "a": 3,
+   "s": "P 0 - 2 T R 1 + h 1 &#961; g = P 0 - 2 T R 2 + h 2 &#961; g h 1 - h 2 &#961; g = 2 T 1 2 . 5 &#215; 10 - 3 - 1 4 &#215; 10 - 3 &#8658; h 1 - h 2 = 2 . 19 &#160; mm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-narrow-bores-of-diameter-5-0-648b5a6b417cc3fb48d673bd"
+  },
+  {
+   "id": "gm-648b5a6b417cc3fb48d6751d",
+   "no": 109,
+   "q": "In Millikan's oil drop experiment, what is viscous force acting on an uncharged drop of radius 2 . 0 &#215; 10 - 5 &#160; m and density 1 . 2 &#215; 10 3 &#160; kg &#160; m - 3 ? Take viscosity of liquid = 1 . 8 &#215; 10 - 5 &#160; N &#160; s &#160; m - 2 . (Neglect buoyancy due to air).",
+   "o": [
+    "5 . 8 &#215; 10 - 10 &#160; N",
+    "3 . 9 &#215; 10 - 10 &#160; N",
+    "1 . 8 &#215; 10 - 10 &#160; &#160; N",
+    "3 . 8 &#215; 10 - 11 &#160; N"
+   ],
+   "a": 2,
+   "s": "Use the concept the viscous force is the same as the weight of the body, &#8658; F = m g = &#961; &#215; 4 3 &#960; r 3 &#215; g = 3 . 9 &#215; 10 - 10 &#160; N .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/in-millikan-s-oil-drop-experiment-what-is-648b5a6b417cc3fb48d6751d"
+  },
+  {
+   "id": "gm-648b5a69417cc3fb48d66e1f",
+   "no": 110,
+   "q": "A glass tumbler having inner depth of 17 . 5 &#160; cm is kept on a table. A student starts pouring water &#956; = 4 3 into it while looking at the surface of water from the above. When he feels that the tumbler is half filled, he stops pouring water. Up to what height, the tumbler is actually filled ?",
+   "o": [
+    "10 &#160; cm",
+    "11 . 7 &#160; cm",
+    "7 . 5 &#160; cm",
+    "8 . 75 &#160; cm"
+   ],
+   "a": 1,
+   "s": "Height of water observed by observer = H &#956; w = H ( 4 / 3 ) = 3 H 4 Height of air observed by observer = 17 . 5 - H According to question, both height observed by observer is same. 3 H 4 = 17 . 5 - H &#8658; &#160;&#160; H = 10 &#160; cm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-glass-tumbler-having-inner-depth-of-17-648b5a69417cc3fb48d66e1f"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d678a0",
+   "no": 111,
+   "q": "The terminal velocity v t of the spherical rain drop depends on the radius r of the spherical rain drop as",
+   "o": [
+    "r",
+    "r 2",
+    "1 r",
+    "1 r 2"
+   ],
+   "a": 2,
+   "s": "The terminal velocity of a sphere of radius r and density &#961; , immersed in a liquid of density &#963; and viscosity &#951; is given by v T = 2 9 &#961; - &#963; r 2 g &#951; Hence, for spherical raindrop, v T &#8733; r 2 .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-terminal-velocity-v-t-of-the-spherical-648b5a6c417cc3fb48d678a0"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67a62",
+   "no": 112,
+   "q": "If p is the density and &#951; is coefficient of viscosity of fluid which flows with a speed v in the pipe of diameter d , the correct formula for Reynolds number R e is",
+   "o": [
+    "R e = &#960; d &#961; v",
+    "R e = &#961; v &#951; d",
+    "R e = &#961; v d &#951;",
+    "R e = &#951; &#961; &#957; d"
+   ],
+   "a": 3,
+   "s": "Reynolds number is given by, R e = &#961; v d &#951; , where, v = flow velocity, d = hydraulic diameter of the pipe, &#961; = density of the fluid & &#951; = coefficient of viscosity of the fluid. Reynolds number is the ratio of inertial forces to viscous forces within a fluid which is subjected to relative internal movement due to different fluid velocities.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-p-is-the-density-and-is-coefficient-648b5a6d417cc3fb48d67a62"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67b73",
+   "no": 113,
+   "q": "The velocity of a small ball of mass m and density d 1 , when dropped in a container filled with glycerine, becomes constant after some time. If the density of glycerine is d 2 , then the viscous force acting on the ball, will be",
+   "o": [
+    "m g 1 - d 1 &#160; d 2",
+    "m g 1 - d 2 d 1",
+    "m g d 1 &#160; d 2 - 1",
+    "m g d 2 &#160; d 1 - 1"
+   ],
+   "a": 2,
+   "s": "At the time of terminal velocity ball is in equilibrium i.e. F g = F b + F v &#8658; F v = F g - F b &#8658; F v = m g - d 2 m d 1 g &#8658; m g 1 - d 2 d 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-velocity-of-a-small-ball-of-mass-648b5a6d417cc3fb48d67b73"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d33",
+   "no": 114,
+   "q": "A water drop of radius 1 &#956; m falls in a situation where the effect of buoyant force is negligible. Co-efficient of viscosity of air is 1 . 8 &#215; 10 - 5 &#160; N &#160; s &#160; m - 2 and its density is negligible as compared to that of water 10 6 &#160; g &#160; m - 3 . Terminal velocity of the water drop is (Take acceleration due to gravity = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "145 . 4 &#215; 10 - 6 &#160; m &#160; s - 1",
+    "123 . 4 &#215; 10 - 6 &#160; m &#160; s - 1",
+    "118 . 0 &#215; 10 - 6 &#160; m &#160; s - 1",
+    "132 . 6 &#215; 10 - 6 &#160; m &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "Terminal velocity is given by &#160; v T = 2 r 2 &#961; - &#963; g 9 &#951; , where, r is radius of falling body, &#961; is density of falling body and &#963; is density of fluid. &#8658; v T = 2 &#215; 10 - 12 &#215; 10 6 &#215; 10 - 3 &#215; 10 9 &#215; 1 . 8 &#215; 10 - 5 &#8658; v T = 123 . 4 &#215; 10 - 6 &#160; m &#160; s - 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-water-drop-of-radius-1-m-falls-648b5a6e417cc3fb48d67d33"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67cd8",
+   "no": 115,
+   "q": "A water drop of diameter 2 &#160; cm is broken into 64 equal droplets. The surface tension of water is 0 . 075 &#160; N &#160; m - 1 . In this process the gain in surface energy will be",
+   "o": [
+    "2 . 8 &#215; 10 - 4 &#160; J",
+    "1 . 5 &#215; 10 - 3 &#160; J",
+    "1 . 9 &#215; 10 - 4 &#160; J",
+    "9 . 4 &#215; 10 - 5 &#160; J"
+   ],
+   "a": 1,
+   "s": "By conserving the total volume 4 3 &#960; R 3 = 64 &#215; 4 3 &#960; r 3 &#8658; R = 4 r Change in surface energy is &#916; U = T &#215; &#916; A , = T 64 &#215; 4 &#960; r 2 - 4 &#960; R 2 = 4 &#960; T R 2 64 &#215; 1 16 - 1 = 12 &#215; 3 . 14 &#215; 0 . 075 &#215; 10 - 4 &#8776; 2 . 8 &#215; 10 - 4 &#160; J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-water-drop-of-diameter-2-cm-is-648b5a6e417cc3fb48d67cd8"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d6795d",
+   "no": 116,
+   "q": "A water drop of radius 1 &#160; cm is broken into 729 equal droplets. If surface tension of water is 75 dyne &#160; cm - 1 , then the gain in surface energy upto first decimal place will be [Given &#960; = 3 . 14 ]",
+   "o": [
+    "8 . 5 &#215; 10 - 4 &#160; J",
+    "8 . 2 &#215; 10 - 4 &#160; J",
+    "7 . 5 &#215; 10 - 4 &#160; J",
+    "5 . 3 &#215; 10 - 4 &#160; J"
+   ],
+   "a": 3,
+   "s": "The volume of the bigger drop will be, V = 4 3 &#960; R 3 . If the radius of smaller drops is r , using the conservation of volume, n 4 3 &#960; r 3 = 4 3 &#960; R 3 &#8658; 729 &#215; 4 3 &#960; r 3 = 4 3 &#960; R 3 &#8658; r = R 9 The initial surface energy will be, E i = 4 &#960; R 2 T And final surface energy will be, E f = n 4 &#960; r 2 T = 729 &#215; 4 &#960; R 9 2 T = 36 &#960; R 2 T Therefore, the change in the surface energy will be, &#8658; &#916; E = E f - E i = 32 &#960; R 2 T = 32 &#215; 3 . 14 &#215; 1 &#215; 10 - 2 2 &#215; 75 &#215; 10 - 3 &#8658; &#916; E = 7 . 5 &#215; 10 - 4 &#160; J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-water-drop-of-radius-1-cm-is-648b5a6c417cc3fb48d6795d"
+  },
+  {
+   "id": "gm-648b5a6c417cc3fb48d67843",
+   "no": 117,
+   "q": "A drop of liquid of density &#961; is floating half immersed in a liquid of density &#963; and surface tension 7 . 5 &#215; 10 - 4 &#160; N &#160; cm - 1 . The radius of drop in cm will be : (Take : g = 10 &#160; ms - 2 )",
+   "o": [
+    "15 2 &#961; - &#963;",
+    "15 &#961; - &#963;",
+    "3 2 &#961; - &#963;",
+    "3 20 2 &#961; - &#963;"
+   ],
+   "a": 1,
+   "s": "Balancing the forces on drop Buoyant force + surface tension = mg &#963; V 2 g + 2 &#960; RT = &#961; V g 2 &#960; RT = 2 &#961; - &#963; 2 &#183; 4 3 &#960; R 3 &#160; g ; &#160; &#160; &#160; &#160; &#160; &#160; As&#160; V = 4 3 &#960; R 3 &#8658; R 3 = 3 T 2 &#961; - &#963; g &#8658; R = 3 &#215; 7 . 5 &#215; 10 - 2 &#160; N - m - 1 2 &#961; - &#963; &#215; 10 R = 3 20 2 &#961; - &#963; &#160; m = 15 2 &#961; - &#963; &#160; cm",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-drop-of-liquid-of-density-is-floating-648b5a6c417cc3fb48d67843"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67abb",
+   "no": 118,
+   "q": "Two cylindrical vessels of equal cross-sectional area 16 &#160; cm 2 contain water upto heights 100 &#160; cm and 150 &#160; cm respectively. The vessels are interconnected so that the water levels in them become equal. The work done by the force of gravity during the process, is [Take density of water = 10 3 &#160; kg &#160; m - 3 and g = 10 &#160; ms - 2 ]",
+   "o": [
+    "0 . 25 &#160; J",
+    "1 &#160; J",
+    "8 &#160; J",
+    "12 &#160; J"
+   ],
+   "a": 2,
+   "s": "Initially, the centre of mass of the right column will be at height of 75 &#160; cm and the centre of mass of the left column will be at 50 &#160; cm . After opening of the valve both columns will have height of 125 &#160; cm and their centre of mass will be at height 125 2 &#160; cm . Therefore, W = - &#8710; U = - m 1 + m 2 g h 1 + h 2 4 - m 1 g h 1 2 - m 2 g h 2 2 Now, m 1 = &#961; A h 1 and m 2 = &#961; A h 2 Putting &#961; = 1000 &#160; kg &#160; m - 3 , &#160; g = 10 &#160; m &#160; s - 2 , &#160; h 1 = 100 &#160; cm , &#160; h 2 = 150 &#160; cm and A = 16 &#215; 10 - 4 &#160; m 2 , we get, W = 1 &#160; J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pascal's Law",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-cylindrical-vessels-of-equal-cross-sectional-area-16-648b5a6d417cc3fb48d67abb"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c7f",
+   "no": 119,
+   "q": "Consider a cylindrical tank of radius 1 m is filled with water. The top surface of water is at 15 m from the bottom of the cylinder. There is a hole on the wall of cylinder at a height of 5 m from the bottom. A force of 5 &times; 10 5 N is applied an the top surface of water using a piston. The speed of efflux from the hole will be : (given atmospheric pressure P A = 1 . 01 &times; 10 5 P a , density of water &rho; w = 1000 kg m - 3 and gravitational acceleration g = 10 m s - 2 )",
+   "o": [
+    "11 . 6 &#160; m &#160; s - 1",
+    "10 . 8 &#160; m &#160; s - 1",
+    "17 . 8 &#160; m &#160; s - 1",
+    "14 . 4 &#160; m &#160; s - 1"
+   ],
+   "a": 3,
+   "s": "Assuming there is no atmospheric pressure on piston, P 1 = F &#960; R 2 and P 2 = P 0 . Applying Bernoulli's equation at point 1 and 2 , p 1 + &#961; g h 1 + 1 2 &#961; v 1 2 = p 2 + &#961; g h 2 + 1 2 &#961; v 2 2 &#8658; F &#960; R 2 + &#961; g h 1 - h 2 = P 0 + 1 2 &#961; v 2 2 &#8658; v 2 = 2 F &#960; R 2 &#961; - 2 P 0 &#961; + 2 g h 1 - h 2 v 2 = 2 &#215; 5 &#215; 10 5 3 . 14 &#215; 1 2 &#215; 1000 - 2 &#215; 1 . 01 &#215; 10 5 1000 + 2 &#215; 10 &#215; 10 &#8776; 17 . 8 &#160; m &#160; s - 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-cylindrical-tank-of-radius-1-m-648b5a6d417cc3fb48d67c7f"
+  },
+  {
+   "id": "gm-648b5a6d417cc3fb48d67c7b",
+   "no": 120,
+   "q": "A pressure-pump has a horizontal tube of cross-sectional area 10 &#160; cm 2 for the outflow of water at a speed of 20 &#160; m &#160; s - 1 . The force exerted on the vertical wall just in front of the tube which stops water horizontally flowing out of the tube, is: [given : density of water = 1000 &#160; kg &#160; m - 3 ]",
+   "o": [
+    "300 &#160; N",
+    "500 &#160; N",
+    "250 &#160; N",
+    "400 &#160; N"
+   ],
+   "a": 4,
+   "s": "Volume of water coming out of the pipe per sec = A v = 10 &#215; 10 - 4 &#215; 20 = 0 . 02 &#160; m 3 &#160; s - 1 Mass of water hitting the wall per second m = 0 . 02 &#215; 10 3 = 20 &#160; kg &#160; s - 1 As the water hits the wall normal to the wall and stops, the change of momentum of water hitting the wall is = m 0 - - v = m v = 20 &#215; 20 = 400 &#160; kg &#160; m &#160; s - 2 Since, the change of momentum obtained is per unit time, it is same as the force. Thus, the force acting on the wall by water = force experienced by water jet = 400 &#160; N .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Efflux of liquid",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-pressure-pump-has-a-horizontal-tube-of-cross-sectional-648b5a6d417cc3fb48d67c7b"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67d8d",
+   "no": 121,
+   "q": "Given below are two statements: One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): Clothes containing oil or grease stains cannot be cleaned by water wash. Reason (R) : Because the angle of contact between the oil/ grease and water is obtuse. In the light of the above statements, choose the correct answer from the option given below.",
+   "o": [
+    "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+    "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+    "(A) is true but (R) is false",
+    "(A) is true but (R) is true"
+   ],
+   "a": 1,
+   "s": "Angle of contact between oil and water is obtuse i.e., greater than critical angle of contact &#952; c &#62; 90 &#176; , therefore they do not stick and that's the reason grease/oil stains can not be removed by water wash. Thus, both (A) and (R) are true and (R) is the correct explanation of (A).",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a6e417cc3fb48d67d8d"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d6816a",
+   "no": 122,
+   "q": "A fully loaded boeing aircraft has a mass of 5 . 4 &#215; 10 5 &#160; kg . Its total wing area is 500 &#160; m 2 . It is in level flight with a speed of 1080 &#160; km &#160; h - 1 . If the density of air &#961; is 1 . 2 &#160; kg &#160; m &#8211; 3 , the fractional increase in the speed of the air on the upper surface of the wing relative to the lower surface in percentage will be ( g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "16",
+    "6",
+    "8",
+    "10"
+   ],
+   "a": 4,
+   "s": "Required lift force, F = P 2 A - P 1 A = 5 . 4 &#215; 10 5 &#215; g &#8658; P 2 - P 1 = 5 . 4 &#215; 10 6 500 = 5 . 4 &#215; 2 &#215; 10 3 = 10 . 8 &#215; 10 3 Now applying Bernoulli's Theorem we get P 2 + 0 + 1 2 &#961; V 2 2 = P 1 + 0 + 1 2 &#961; V 1 2 &#8658; P 2 - P 1 = 1 2 &#961; V 1 2 - V 2 2 = 1 2 &#961; V 1 - V 2 V 1 + V 2 Since&#160;for&#160;small&#160;change , &#160; V 1 = V 2 = V = 1080 &#160; km &#160; h - 1 = 300 &#160; m &#160; s - 1 &#8658; 10 . 8 &#215; 10 3 = 1 2 &#215; 1 . 2 V 1 - V 2 &#215; 2 &#215; 300 &#8658; 10 . 8 &#215; 10 = 3 . 6 V 1 - V 2 &#8658; V 1 - V 2 = 30 Therefore, fractional increase will be V 1 - V 2 V &#215; 100 = 30 300 &#215; 100 = 10 %",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-fully-loaded-boeing-aircraft-has-a-mass-648b5a6f417cc3fb48d6816a"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d681ce",
+   "no": 123,
+   "q": "The height of liquid column raised in a capillary tube of certain radius when dipped in liquid A vertically is, 5 &#160; cm . If the tube is dipped in a similar manner in another liquid B of surface tension and density double the values of liquid A , the height of liquid column raised in liquid B would be ______ m .",
+   "o": [
+    "0 . 20",
+    "0 . 5",
+    "0 . 05",
+    "0 . 10"
+   ],
+   "a": 3,
+   "s": "The height h through which a liquid will rise in a capillary tube of radius r is given by, h = 2 T cos &#952; r &#961; g &#8733; T &#961; &#8733; 2 T 2 &#961; As we can see in both cases, value of height will remain same. Therefore, h ' = h = 5 &#160; cm = &#160; 0 . 05 &#160; m",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-height-of-liquid-column-raised-in-a-648b5a6f417cc3fb48d681ce"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68113",
+   "no": 124,
+   "q": "Surface tension of a soap bubble is 2 . 0 &#215; 10 - 2 &#160; N &#160; m - 1 . Work done to increase the radius of soap bubble from 3 . 5 &#160; cm to 7 &#160; cm will be : [Take &#960; = 22 7 ]",
+   "o": [
+    "0 . 72 &#215; 10 - 4 &#160; J",
+    "5 . 76 &#215; 10 - 4 &#160; J",
+    "18 . 48 &#215; 10 - 4 &#160; J",
+    "9 . 24 &#215; 10 - 4 &#160; J"
+   ],
+   "a": 3,
+   "s": "As we know, Work done = change in surface energy of soap bubble Therefore, Work done = 2 T 4 &#960; r 2 2 - 4 &#960; r 1 2 = 8 &#960; T r 2 2 - r 1 2 = 8 &#215; 22 7 &#215; 0 . 02 7 2 - 3 . 5 2 &#215; 10 - 4 &#160; J = 18 . 48 &#215; 10 - 4 J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/surface-tension-of-a-soap-bubble-is-2-648b5a6f417cc3fb48d68113"
+  },
+  {
+   "id": "gm-648b5a6f417cc3fb48d68279",
+   "no": 125,
+   "q": "If 1000 droplets of water of surface tension 0 . 07 &#160; N &#160; m - 1 . having same radius 1 &#160; mm each, combine to from a single drop. In the process the released surface energy is- Take &#160; &#960; = 22 7",
+   "o": [
+    "7 . 92 &#215; 10 - 6 &#160; J",
+    "7 . 92 &#215; 10 - 4 &#160; J",
+    "9 . 68 &#215; 10 - 4 &#160; J",
+    "8 . 8 &#215; 10 - 5 J"
+   ],
+   "a": 2,
+   "s": "Let the radius of bigger droplet is R , then by volume conservation: 4 3 &#960; R 3 = 1000 4 3 &#960; 1 3 &#8658; R = 10 &#160; mm Final potential energy: U f = 1000 4 &#960; R 2 T = 1000 &#215; 4 &#960; 10 &#215; 10 - 3 2 T Initial potential energy: U i = 4 &#960; &#215; r 2 T = 4 &#960; &#215; 10 - 3 2 T Therefore, change in potential energy, &#8710; E = T &#215; 1000 &#215; 4 &#960; 10 - 3 2 - T &#215; 4 &#960; 10 &#215; 10 - 3 2 &#8710; E = 4 &#215; &#960; &#215; 7 &#215; 10 - 2 1000 - 100 &#215; 10 - 6 &#8710; E = 7 . 92 &#215; 10 - 4 J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/if-1000-droplets-of-water-of-surface-tension-648b5a6f417cc3fb48d68279"
+  },
+  {
+   "id": "gm-648b5a6e417cc3fb48d67efa",
+   "no": 126,
+   "q": "A mercury drop of radius 10 &#8211; 3 &#160; m is broken into 125 equal size droplets. Surface tension of mercury is 0 . 45 &#160; N &#160; m &#8211; 1 . The gain in surface energy is:",
+   "o": [
+    "2 . 26 &#160; &#215; &#160; 10 &#8211; 5 &#160; J",
+    "28 &#160; &#215; &#160; 10 &#8211; 5 &#160; J &#160;",
+    "17 . 5 &#160; &#215; &#160; 10 &#8211; 5 &#160; J &#160;",
+    "5 &#160; &#215; &#160; 10 &#8211; 5 &#160; J"
+   ],
+   "a": 1,
+   "s": "As the volume of the mercury will remain same, therefore 4 3 &#960; R 3 = 125 4 3 &#960; r 3 &#8658; R = 5 r Now, increase in surface energy &#8710; U = 125 &#215; S &#215; 4 &#960; r 2 - S &#215; 4 &#960; R 2 = 0 . 45 &#215; 4 &#960; &#215; 10 - 3 2 125 25 - 1 = 4 &#215; 0 . 45 &#215; 4 &#960; &#215; 10 - 6 = 2 . 26 &#215; 10 - 5 J",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-mercury-drop-of-radius-10-3-m-648b5a6e417cc3fb48d67efa"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68333",
+   "no": 127,
+   "q": "A small ball of mass M and density &#961; is dropped in a viscous liquid of density &#961; 0 . After some time, the ball falls with a constant velocity. What is the viscous force on the ball?",
+   "o": [
+    "F = M g 1 + &#961; 0 &#961;",
+    "F = M g 1 + &#961; &#961; 0",
+    "F = M g 1 - &#961; 0 &#961;",
+    "F = M g 1 &#177; &#961; &#961; 0"
+   ],
+   "a": 3,
+   "s": "The buoyant force is given by B = V &#961; 0 g where V is the volume of the ball. The weight of the ball W = M g = V &#961; g , is acting in the opposite direction of the buoyant force . Hence, at terminal velocity M g - B = F v &#8658; B + F v = M g &#8658; F v = V &#961; g - V &#961; 0 g &#8658; F v = &#961; V g ( 1 - &#961; 0 &#961; ) &#8658; F v = M g ( 1 - &#961; 0 &#961; )",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Archmidies Principle",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-small-ball-of-mass-m-and-density-648b5a70417cc3fb48d68333"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68391",
+   "no": 128,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion A: When you squeeze one end of a tube to get toothpaste out from the other end, Pascal&rsquo;s principle is observed. Reason R: A change in the pressure applied to an enclosed incompressible fluid is transmitted undiminished to every portion of the fluid and to the walls of its container. In the light of the above statements, choose the most appropriate answer from the options given below.",
+   "o": [
+    "Both A and R are correct but R is NOT the correct explanation of A",
+    "A is not correct but R is correct",
+    "A is correct but R is not correct",
+    "Both A and R is correct and R is the correct explanation of A"
+   ],
+   "a": 4,
+   "s": "Pascal's law states that the pressure in a closed incompressible fluid is transmitted equally in all directions. The formula for pressure is given by P = F A When a toothpaste is squeezed let the pressure transmitted by P . At the mouth of the toothpaste the pressure will also be equal to P due to Pascal's law. The pressure applied to the tube is transmitted equally throughout the toothpaste. When the pressure reaches the open end, it forces toothpaste out through the opening. Hence, both A &#38; R is correct and R is correct explanation for A .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pascal's Law",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a70417cc3fb48d68391"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d68443",
+   "no": 129,
+   "q": "A hydraulic automobile lift is designed to lift vehicles of mass 5000 &#160; kg . The area of cross section of the cylinder carrying load is 250 &#160; cm 2 . The maximum pressure the smaller piston would have to bear is [Assume g = 10 &#160; m &#160; s - 2 ]",
+   "o": [
+    "20 &#215; 10 6 &#160; Pa",
+    "2 &#215; 10 5 &#160; Pa",
+    "200 &#215; 10 6 &#160; Pa",
+    "2 &#215; 10 6 &#160; Pa"
+   ],
+   "a": 4,
+   "s": "The given data is m = 5000 &#160; kg g = 10 &#160; m &#160; s - 2 A = 250 &#215; 10 - 4 &#160; m 2 Using the formula of pressure, P = F A = m g A = 5000 &#215; 10 250 &#215; 10 - 4 = 2 &#215; 10 6 &#160; N &#160; m - 2 = 2 &#215; 10 6 &#160; Pa",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-hydraulic-automobile-lift-is-designed-to-lift-648b5a70417cc3fb48d68443"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d683e3",
+   "no": 130,
+   "q": "An air bubble of volume 1 &#160; cm 3 rises from the bottom of a lake 40 &#160; m deep to the surface at a temperature of 12 &#176; C . The atmospheric pressure is 1 &#215; 10 5 &#160; Pa , the density of water is 1000 &#160; kg &#160; m - 3 and g = 10 &#160; m &#160; s - 2 . &#160; There is no difference of the temperature of water at the depth of 40 &#160; m and on the surface. The volume of air bubble when it reaches the surface will be",
+   "o": [
+    "2 &#160; cm 3",
+    "3 &#160; cm 3",
+    "4 &#160; cm 3",
+    "5 &#160; cm 3"
+   ],
+   "a": 4,
+   "s": "The pressure at the bottom of the lake can be calculated as follows: P b o t t o m = &#160; P 0 &#160; + &#160; &#961; g h = 10 5 + 1000 &#160; &#215; &#160; 10 &#160; &#215; &#160; 40 &#160; Pa = 5 &#215; 10 5 &#160; Pa &#160; As the temperature of water remains constant, it can be written that P bottom V bottom = P top V top &#160; &#160; &#160; . . . ( 1 ) Substitute the values of the known parameters into equation (1) to calculate the required volume of the bubble when it reaches the surface. 5 &#215; 10 5 &#215; 1 = 1 &#215; 10 5 &#215; V top &#8658; V top = 5 &#215; 10 5 &#215; 1 1 &#215; 10 5 &#160; cm 3 = &#160; 5 &#160; cm 3",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/an-air-bubble-of-volume-1-cm-3-648b5a70417cc3fb48d683e3"
+  },
+  {
+   "id": "gm-648b5a70417cc3fb48d684a1",
+   "no": 131,
+   "q": "Given below are two statements: Statement I: Pressure in a reservoir of water is same at all points at the same level of water. Statement II: The pressure applied to enclosed water is transmitted in all directions equally. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true",
+    "Both Statement I and Statement II are true"
+   ],
+   "a": 4,
+   "s": "Pressure in a static fluid will be same at each point on same horizontal level. P = P 0 + &#961; g h where P 0 is atmospheric pressure. Pascal's law states that pressure applied to enclosed water is transmitted equally in all directions. Hence, both the statements are true and this is the right option.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-pressure-648b5a70417cc3fb48d684a1"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d685a9",
+   "no": 132,
+   "q": "Eight equal drops of water are falling through air with a steady speed of 10 &#160; cm &#160; s - 1 . If the drops coalesce, the new velocity is:-",
+   "o": [
+    "16 &#160; cm &#160; s - 1",
+    "40 &#160; cm &#160; s - 1",
+    "5 &#160; cm &#160; s - 1",
+    "10 &#160; &#160; cm &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "The terminal velocity can be given by v T = 2 ( &#961; - &#963; ) r 2 g 9 &#951; . Clearly, v T &#8733; r 2 Let the radius of the small drops be r 1 and the radius of the big drop be r 2 . So, 8 4 &#960; 3 r 1 3 = 4 &#960; 3 r 2 3 &#8658; r 1 = r 2 2 Hence, taking the ratio v T 1 v T 2 = r 1 r 2 2 &#8658; 10 v T 2 = 1 4 &#8658; v T 2 = 40 &#160; cm &#160; s - 1",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/eight-equal-drops-of-water-are-falling-through-648b5a71417cc3fb48d685a9"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d686b7",
+   "no": 133,
+   "q": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R Assertion A : A spherical body of radius ( 5 &#160; &#177; &#160; 0 . 1 ) &#160; mm having a particular density is falling through a liquid of constant density. The percentage error in the calculation of its terminal velocity is 4 % . Reason R : The terminal velocity of the spherical body falling through the liquid is inversely proportional to its radius. In the light of the above statements, choose the correct answer from the options given below",
+   "o": [
+    "Both A and R are true and R is the correct explanation of A",
+    "Both A and R are true but R is NOT the correct explanation of A",
+    "A is true but R is false",
+    "A is false but R is true"
+   ],
+   "a": 3,
+   "s": "The terminal velocity is V T = 2 9 r 2 g &#961; - &#961; ' &#951; &#8658; V T &#8733; r 2 Differentiating and dividing by V T , &#8658; d V T V T = 2 d r r = 2 &#215; 0 . 1 5 So, the percentage error is d V T V T &#215; 100 = 0 . 2 5 &#215; 100 = 4 % As can be seen the terminal velocity is directly proportional to the square of the radius. Hence A is true but R is false.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-648b5a71417cc3fb48d686b7"
+  },
+  {
+   "id": "gm-648b5a71417cc3fb48d6865d",
+   "no": 134,
+   "q": "The figure shows a liquid of given density flowing steadily in horizontal tube of varying cross-section. Cross-sectional areas at A is 1 . 5 &#160; cm 2 , and B is 25 &#160; mm 2 , if the speed of liquid at B is 60 &#160; cm &#160; s - 1 then ( P A &#8211; P B ) is (Given P A and P B are liquid pressures at A and B points. Density &#961; = 1000 &#160; kg &#160; m - 3 A and B are on the axis of tube)",
+   "o": [
+    "135 &#160; P a",
+    "27 &#160; P a",
+    "175 &#160; P a",
+    "36 &#160; P a"
+   ],
+   "a": 3,
+   "s": "Using Bernoulli's theorem, P A + 1 2 &#961; V A 2 = P B + 1 2 &#961; V B 2 &#160; &#160; &#160; . . . ( i ) Using equation of continuity, A A V A = A B V B So, 1 . 5 &#215; 10 - 4 &#215; V A = 25 &#215; 10 - 6 &#215; V B V A = 25 &#215; 10 - 6 1 . 5 &#215; 10 - 4 &#215; 0 . 6 = 1 10 &#160; m &#160; s - 1 Substituting in equation (i) &#8658; P A - P B = 1000 2 0 . 6 2 - 0 . 1 2 = 1000 2 &#215; 0 . 7 &#215; 0 . 5 = 175 &#160; P a",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-a-liquid-of-given-density-648b5a71417cc3fb48d6865d"
+  },
+  {
+   "id": "gm-6682bd70ba0e94a3c4025ca5",
+   "no": 135,
+   "q": "Given below are two statements : Statement (I) : Viscosity of gases is greater than that of liquids. Statement (II) : Surface tension of a liquid decreases due to the presence of insoluble impurities. In the light of the above statements, choose the most appropriate answer from the options given below :",
+   "o": [
+    "Statement I is correct but statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct",
+    "Both Statement I and Statement II are incorrect",
+    "Both Statement I and Statement II are correct"
+   ],
+   "a": 2,
+   "s": "Viscosity is a measure of a fluid's resistance to flow, and gases typically have lower molecular interactions and are less dense than liquids, resulting in lower viscosity. The presence of insoluble impurities in a liquid can decrease its surface tension. Surface tension is related to the cohesive forces between molecules at the surface of a liquid. Insoluble impurities can disrupt these cohesive forces, leading to a decrease in surface tension. Hence, this is the correct option.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-6682bd70ba0e94a3c4025ca5"
+  },
+  {
+   "id": "gm-6682bd6fba0e94a3c4025c9d",
+   "no": 136,
+   "q": "A small liquid drop of radius R is divided into 27 identical liquid drops. If the surface tension is T , then the work done in the process will be :",
+   "o": [
+    "8 π R 2 T",
+    "3 π R 2 T",
+    "1 8 π R 2 T",
+    "4 π R 2 T"
+   ],
+   "a": 1,
+   "s": "Let radius of the newly formed drops be r . As total volume will remain constant, therefore 4 3 π R 3 = 27 × 4 3 × π r 3 ⇒ R 3 = 27 r 3 ⇒ R = 3 r ⇒ r = R 3 ⇒ r 2 = R 2 9 Now, work done = T × Δ A = T 27 4 π r 2 - T 4 π R 2 = T 27 4 π R 2 9 - T 4 π R 2 = T π R 2 12 - 4 = 8 π R 2 T",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-small-liquid-drop-of-radius-r-is-6682bd6fba0e94a3c4025c9d"
+  },
+  {
+   "id": "gm-6682bd6fba0e94a3c4025c9f",
+   "no": 137,
+   "q": "Given below are two statements: Statement I : If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in hot water. Statement II : If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in cold water. In the light of the above statements, choose the most appropriate from the options given below",
+   "o": [
+    "Both Statement I and Statement II are true",
+    "Both Statement I and Statement II are false",
+    "Statement I is true but Statement II is false",
+    "Statement I is false but Statement II is true"
+   ],
+   "a": 3,
+   "s": "For water, the surface tension decreases as the temperature increases. At higher temperatures, the water molecules have more kinetic energy and are better able to overcome the cohesive forces at the surface, resulting in a decrease in surface tension. So, the height of capillary rise will be smaller in hot water and larger in cold water. Hence, statement I is true, but statement II is false.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-6682bd6fba0e94a3c4025c9f"
+  },
+  {
+   "id": "gm-6682bd6fba0e94a3c4025c9e",
+   "no": 138,
+   "q": "A small spherical ball of radius r , falling through a viscous medium of negligible density has terminal velocity v . Another ball of the same mass but of radius 2 r , falling through the same viscous medium will have terminal velocity:",
+   "o": [
+    "v 2",
+    "v 4",
+    "4 v",
+    "2 v"
+   ],
+   "a": 1,
+   "s": "Ignoring buoyancy force, we can write terminal velocity as m g = 6 π η r v ⇒ v ∝ 1 r (as mass is constant) Now, v v ' = r ' r As r ' = 2 r So v ' = v 2",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-small-spherical-ball-of-radius-r-6682bd6fba0e94a3c4025c9e"
+  },
+  {
+   "id": "gm-6682bd70ba0e94a3c4025ca4",
+   "no": 139,
+   "q": "A big drop is formed by coalescing 1000 small droplets of water. The surface energy will become :",
+   "o": [
+    "100 times",
+    "10 times",
+    "1 100 th",
+    "1 10 th"
+   ],
+   "a": 4,
+   "s": "Lets say radius of small droplets is r and that of big drop is R . Total volume of the drops will remains unchanged. Therefore, 4 3 π R 3 = 1000 4 3 π r 3 ⇒ R = 10 r Now, initial surface energy is, U i = 1000 4 π r 2 S and the final surface energy is, U f = 4 π R 2 S = 100 4 π r 2 S Clearly, U f = 1 10 U i .",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-big-drop-is-formed-by-coalescing-1000-6682bd70ba0e94a3c4025ca4"
+  },
+  {
+   "id": "gm-6644670c970e6e9ab542cfbc",
+   "no": 140,
+   "q": "Given below are two statements : Statement I : The contact angle between a solid and a liquid is a property of the material of the solid and liquid as well. Statement II : The rise of a liquid in a capillary tube does not depend on the inner radius of the tube. In the light of the above statements, choose the correct answer from the options given below:",
+   "o": [
+    "Statement I is true but Statement II is false.",
+    "Statement I is false but Statement II is true.",
+    "Both Statement I and Statement II are false.",
+    "Both Statement I and Statement II are true."
+   ],
+   "a": 1,
+   "s": "Statement I is correct as we know contact angle depends on cohesine and adhesive forces. Statement II is incorrect because height of liquid is given by $h==\\frac{2 T \\cos \\theta_C}{\\rho g r}$ where $r$ is radius of Tube (assuming length of capillary is sufficient).",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-6644670c970e6e9ab542cfbc"
+  },
+  {
+   "id": "gm-66446701970e6e9ab542cf52",
+   "no": 141,
+   "q": "Given below are two statements: Statement I : When speed of liquid is zero everywhere, pressure difference at any two points depends on equation $P_1-P_2=\\rho g\\left(h_2-h_1\\right)$ . Statement II : In ventury tube shown $2 \\mathrm{gh}=v_1^2-v_2^2$ In the light of the above statements, choose the most appropriate answer from the options given below.",
+   "o": [
+    "Both Statement I and Statement II are correct.",
+    "Statement I is correct but Statement II is incorrect.",
+    "Statement I is incorrect but Statement II is correct.",
+    "Both Statement I and Statement II are incorrect."
+   ],
+   "a": 2,
+   "s": "Applying Bernoulli's equation $\\mathrm{P}_1+\\rho \\mathrm{gh}_1+\\frac{1}{2} \\rho \\mathrm{v}_1^2=\\mathrm{P}_2+\\rho \\mathrm{gh}_2+\\frac{1}{2} \\rho \\mathrm{v}_2^2$ $\\left[h_1 \\& h_2\\right.$ are height of point from any reference level] Given $\\mathrm{V}_1=\\mathrm{V}_2=0$ (for statement-1) $\\therefore \\mathrm{P}_1-\\mathrm{P}_2=\\mathrm{g}\\left(\\mathrm{h}_2-\\mathrm{h}_2\\right)$ For statement-2 $\\mathrm{P}_1+\\frac{1}{2} \\rho \\mathrm{v}_1^2=\\mathrm{P}_2+\\frac{1}{2} \\rho \\mathrm{v}_2^2$ $\\begin{aligned} & P_1-P_2=\\rho g h \\\\ & P_1-P_2=\\frac{1}{2} \\rho v_2^2-\\frac{1}{2} \\rho v_1^2 \\\\ & \\rho g h=\\frac{1}{2} \\rho v_2^2-\\frac{1}{2} \\rho v_1^2 \\\\ & 2 g h=v_2^2-v_1^2 \\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66446701970e6e9ab542cf52"
+  },
+  {
+   "id": "gm-66446733970e6e9ab542d121",
+   "no": 142,
+   "q": "Pressure inside a soap bubble is greater than the pressure outside by an amount : (given : $\\mathrm{R}=$ Radius of bubble $\\mathrm{S}=$ Surface tension of bubble)",
+   "o": [
+    "$\\frac{2 S}{R}$",
+    "$\\frac{4 R}{S}$",
+    "$\\frac{S}{R}$",
+    "$\\frac{4 \\mathrm{~S}}{\\mathrm{R}}$"
+   ],
+   "a": 4,
+   "s": "There are two liquid-air surfaces in bubble so $\\Delta \\mathrm{P}=2\\left(\\frac{2 \\mathrm{~S}}{\\mathrm{R}}\\right)=\\frac{4 \\mathrm{~S}}{\\mathrm{R}}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/pressure-inside-a-soap-bubble-is-greater-than-66446733970e6e9ab542d121"
+  },
+  {
+   "id": "gm-66446717970e6e9ab542d019",
+   "no": 143,
+   "q": "Given below are two statements : Statement I : When a capillary tube is dipped into a liquid, the liquid neither rises nor falls in the capillary. The contact angle may be $0^{\\circ}$ . Statement II : The contact angle between a solid and a liquid is a property of the material of the solid and liquid as well. In the light of the above statement, choose the correct answer from the options given below.",
+   "o": [
+    "Both Statement I and Statement II are false",
+    "Both Statement I and Statement II are true",
+    "Statement I is false but Statement II is true",
+    "Statement I is true and Statement II is false"
+   ],
+   "a": 3,
+   "s": "Capillary rise $\\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\rho \\mathrm{gr}} \\text {; }$ If $\\theta=0^{\\circ}$ then rise is non-zero $\\therefore$ Statement-1 is incorrect.",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Surface tension",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66446717970e6e9ab542d019"
+  },
+  {
+   "id": "gm-66446729970e6e9ab542d0c0",
+   "no": 144,
+   "q": "A small ball of mass $m$ and density $\\rho$ is dropped in a viscous liquid of density $\\rho_0$ . After sometime, the ball falls with constant velocity. The viscous force on the ball is :",
+   "o": [
+    "$m g\\left(1-\\rho \\rho_0\\right)$",
+    "$m g\\left(1+\\frac{\\rho}{\\rho_0}\\right)$",
+    "$m g\\left(\\frac{\\rho_0}{\\rho}-1\\right)$",
+    "$m g\\left(1-\\frac{\\rho_0}{\\rho}\\right)_{\\nabla}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{mg}-\\mathrm{F}_{\\mathrm{B}}-\\mathrm{F}_{\\mathrm{v}}=\\mathrm{ma}$ $\\mathrm{a}=0$ for constant velocity $\\begin{aligned} & m g-F_B=F_v \\\\ & F_v=m g-v \\rho_0 g=m g-\\frac{m}{\\rho} \\rho_0 g=m g\\left(1-\\frac{\\rho_0}{\\rho}\\right) \\end{aligned}$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Viscosity",
+   "section": "pyq",
+   "source": "getmarks-jee",
+   "exam": "JEE Main,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-small-ball-of-mass-and-density-is-66446729970e6e9ab542d0c0"
+  }
+ ]
+}

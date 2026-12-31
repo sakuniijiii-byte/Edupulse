@@ -1,7 +1,7 @@
-# MARKS public-page banks — 2026-12-31T17:19:37.663Z
+# MARKS public-page banks — 2026-12-31T17:27:03.327Z
 
-- source records: 16609 · chapters written: 142 · questions written: 11863 (NEET cap 8000, JEE cap 6000, min 5/chapter) · pruned stale banks: 0
-- NEET: 103 banks / 7027 questions · JEE Main: 39 banks / 4836 questions
+- source records: 20581 · chapters written: 137 · questions written: 13027 (NEET cap 8000, JEE cap 6000, min 5/chapter) · pruned stale banks: 24
+- NEET: 103 banks / 7027 questions · JEE Main: 34 banks / 6000 questions
 
 | file | family | subject | chapter | questions | available |
 |---|---|---|---|---|---|
@@ -110,40 +110,35 @@
 | `data/chemistry-practical-chemistry-getmarks.json` | neet | chemistry | Practical Chemistry | 6 | 6 |
 | `data/chemistry-general-organic-chemistry-getmarks-jee.json` | jee | chemistry | General Organic Chemistry | 325 | 325 |
 | `data/chemistry-coordination-compounds-getmarks-jee.json` | jee | chemistry | Coordination Compounds | 293 | 293 |
+| `data/physics-current-electricity-getmarks-jee.json` | jee | physics | Current Electricity | 293 | 293 |
 | `data/chemistry-chemical-bonding-and-molecular-structure-getmarks-jee.json` | jee | chemistry | Chemical Bonding and Molecular Structure | 244 | 245 |
+| `data/physics-electrostatics-getmarks-jee.json` | jee | physics | Electrostatics | 238 | 238 |
+| `data/physics-ray-optics-getmarks-jee.json` | jee | physics | Ray Optics | 227 | 227 |
 | `data/chemistry-d-and-f-block-elements-getmarks-jee.json` | jee | chemistry | d and f Block Elements | 217 | 217 |
+| `data/physics-magnetic-effects-of-current-getmarks-jee.json` | jee | physics | Magnetic Effects of Current | 211 | 211 |
+| `data/physics-gravitation-getmarks-jee.json` | jee | physics | Gravitation | 198 | 198 |
+| `data/physics-rotational-motion-getmarks-jee.json` | jee | physics | Rotational Motion | 189 | 189 |
+| `data/physics-dual-nature-of-matter-getmarks-jee.json` | jee | physics | Dual Nature of Matter | 188 | 188 |
+| `data/physics-thermodynamics-getmarks-jee.json` | jee | physics | Thermodynamics | 188 | 188 |
 | `data/chemistry-classification-of-elements-and-periodicity-in-properties-getmarks-jee.json` | jee | chemistry | Classification of Elements and Periodicity in Properties | 187 | 187 |
 | `data/chemistry-structure-of-atom-getmarks-jee.json` | jee | chemistry | Structure of Atom | 184 | 184 |
+| `data/physics-semiconductors-getmarks-jee.json` | jee | physics | Semiconductors | 174 | 174 |
+| `data/physics-laws-of-motion-getmarks-jee.json` | jee | physics | Laws of Motion | 172 | 172 |
 | `data/chemistry-p-block-elements-group-15-16-17-18-getmarks-jee.json` | jee | chemistry | p Block Elements (Group 15, 16, 17 & 18) | 169 | 169 |
 | `data/chemistry-biomolecules-getmarks-jee.json` | jee | chemistry | Biomolecules | 163 | 163 |
+| `data/physics-kinetic-theory-of-gases-getmarks-jee.json` | jee | physics | Kinetic Theory of Gases | 151 | 151 |
+| `data/physics-electromagnetic-waves-getmarks-jee.json` | jee | physics | Electromagnetic Waves | 147 | 147 |
 | `data/chemistry-thermodynamics-c-getmarks-jee.json` | jee | chemistry | Thermodynamics (C) | 147 | 147 |
+| `data/physics-units-and-dimensions-getmarks-jee.json` | jee | physics | Units and Dimensions | 146 | 146 |
 | `data/chemistry-electrochemistry-getmarks-jee.json` | jee | chemistry | Electrochemistry | 145 | 145 |
+| `data/physics-mechanical-properties-of-fluids-getmarks-jee.json` | jee | physics | Mechanical Properties of Fluids | 144 | 144 |
+| `data/physics-oscillations-getmarks-jee.json` | jee | physics | Oscillations | 138 | 138 |
+| `data/physics-wave-optics-getmarks-jee.json` | jee | physics | Wave Optics | 138 | 138 |
+| `data/physics-nuclear-physics-getmarks-jee.json` | jee | physics | Nuclear Physics | 136 | 136 |
 | `data/physics-alternating-current-getmarks-jee.json` | jee | physics | Alternating Current | 134 | 134 |
+| `data/physics-work-power-energy-getmarks-jee.json` | jee | physics | Work Power Energy | 134 | 134 |
+| `data/physics-waves-and-sound-getmarks-jee.json` | jee | physics | Waves and Sound | 129 | 129 |
 | `data/chemistry-s-block-elements-getmarks-jee.json` | jee | chemistry | s Block Elements | 126 | 126 |
 | `data/physics-capacitance-getmarks-jee.json` | jee | physics | Capacitance | 125 | 125 |
-| `data/chemistry-solutions-getmarks-jee.json` | jee | chemistry | Solutions | 123 | 123 |
-| `data/chemistry-chemical-kinetics-getmarks-jee.json` | jee | chemistry | Chemical Kinetics | 121 | 121 |
-| `data/chemistry-some-basic-concepts-of-chemistry-getmarks-jee.json` | jee | chemistry | Some Basic Concepts of Chemistry | 119 | 119 |
-| `data/physics-atomic-physics-getmarks-jee.json` | jee | physics | Atomic Physics | 118 | 118 |
-| `data/chemistry-general-principles-and-processes-of-isolation-of-metals-getmarks-jee.json` | jee | chemistry | General Principles and Processes of Isolation of Metals | 115 | 115 |
-| `data/chemistry-haloalkanes-and-haloarenes-getmarks-jee.json` | jee | chemistry | Haloalkanes and Haloarenes | 112 | 112 |
-| `data/chemistry-environmental-chemistry-getmarks-jee.json` | jee | chemistry | Environmental Chemistry | 111 | 111 |
-| `data/chemistry-hydrocarbons-getmarks-jee.json` | jee | chemistry | Hydrocarbons | 110 | 111 |
-| `data/chemistry-amines-getmarks-jee.json` | jee | chemistry | Amines | 108 | 110 |
-| `data/chemistry-ionic-equilibrium-getmarks-jee.json` | jee | chemistry | Ionic Equilibrium | 106 | 106 |
-| `data/chemistry-surface-chemistry-getmarks-jee.json` | jee | chemistry | Surface Chemistry | 102 | 102 |
-| `data/physics-center-of-mass-momentum-and-collision-getmarks-jee.json` | jee | physics | Center of Mass Momentum and Collision | 101 | 101 |
-| `data/chemistry-alcohols-phenols-and-ethers-getmarks-jee.json` | jee | chemistry | Alcohols Phenols and Ethers | 99 | 99 |
-| `data/physics-current-electricity-getmarks-jee.json` | jee | physics | Current Electricity | 92 | 92 |
-| `data/chemistry-p-block-elements-group-13-14-getmarks-jee.json` | jee | chemistry | p Block Elements (Group 13 & 14) | 91 | 91 |
-| `data/chemistry-hydrogen-getmarks-jee.json` | jee | chemistry | Hydrogen | 90 | 90 |
-| `data/physics-communication-system-getmarks-jee.json` | jee | physics | Communication System | 88 | 88 |
-| `data/chemistry-chemistry-in-everyday-life-getmarks-jee.json` | jee | chemistry | Chemistry in Everyday Life | 84 | 85 |
-| `data/chemistry-chemical-equilibrium-getmarks-jee.json` | jee | chemistry | Chemical Equilibrium | 83 | 83 |
-| `data/chemistry-polymers-getmarks-jee.json` | jee | chemistry | Polymers | 76 | 76 |
-| `data/chemistry-aldehydes-and-ketones-getmarks-jee.json` | jee | chemistry | Aldehydes and Ketones | 72 | 74 |
-| `data/chemistry-redox-reactions-getmarks-jee.json` | jee | chemistry | Redox Reactions | 65 | 65 |
-| `data/chemistry-solid-state-getmarks-jee.json` | jee | chemistry | Solid State | 59 | 59 |
-| `data/chemistry-states-of-matter-getmarks-jee.json` | jee | chemistry | States of Matter | 55 | 55 |
-| `data/chemistry-carboxylic-acid-derivatives-getmarks-jee.json` | jee | chemistry | Carboxylic Acid Derivatives | 43 | 43 |
-| `data/chemistry-practical-chemistry-getmarks-jee.json` | jee | chemistry | Practical Chemistry | 34 | 34 |
+| `data/physics-motion-in-one-dimension-getmarks-jee.json` | jee | physics | Motion In One Dimension | 123 | 123 |
+| `data/chemistry-solutions-getmarks-jee.json` | jee | chemistry | Solutions | 77 | 123 |
