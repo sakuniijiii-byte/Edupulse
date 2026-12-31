@@ -223,7 +223,7 @@ async function main() {
     }
     console.error(`urls-file: ${queue.length} queued from ${URLS_FILE}`);
   }
-  for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue.push(s));
+  for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue).push(s);
 
   const pushFrontier = (html) => {
     for (const m of html.matchAll(SLUG_ID_RE)) addUrl(`/exams/questions/${m[1]}-${m[2]}`);
