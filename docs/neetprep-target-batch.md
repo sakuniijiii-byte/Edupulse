@@ -110,7 +110,10 @@ Field quirks:
   exactly where our text renderer shows blank lines. The watch URL is in that
   embed's `src`; extracting it needs the raw HTML (curl from an unblocked
   network), not a text-rendering fetch. Q440181 is #66 in Level 0.5; its
-  explanation text matches the API string verbatim.
+  explanation text matches the API string verbatim. `question.videos` is a
+  valid field but returned empty edges for Q440181 (direct lookup), so the
+  embed-inside-HTML explanation stands; proxies/search also failed to surface
+  the raw URL from this sandbox (video appears unlisted).
 - `tags` (both paths, on 3551 & 8813): `[{tag:"NCERT", seqId:0, public:true}]`.
 - `topics` is per-question inconsistent: empty edges for 3551 (both paths),
   but populated for 8813 via direct lookup —
