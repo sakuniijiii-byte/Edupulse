@@ -1,0 +1,116 @@
+{
+  "format": "edupulse-neetpulse-content-v1",
+  "source": "public CloudFront content_images; source JSON remains unchanged",
+  "counts": {
+    "relativeReferences": 40684,
+    "uniqueRelativeImages": 31121,
+    "downloaded": 31121,
+    "failed": 1,
+    "archives": 12,
+    "archiveEntries": 39952
+  },
+  "archives": [
+    {
+      "path": "assets/content-tests/leader-2026.zip",
+      "batch": "leader-2026",
+      "entries": 3504,
+      "bytes": 46688173,
+      "sha256": "381e6d97f42b69f92150139a24270ca5f3f5399323a2694292d9339b549f2102"
+    },
+    {
+      "path": "assets/content-tests/mazf-2026-hindi-1.zip",
+      "batch": "mazf-2026-hindi",
+      "entries": 6304,
+      "bytes": 83101252,
+      "sha256": "e3b78784556e0a047bb655824c8445f42aa712ae260e2eb9e6a3aeb8c17ea715"
+    },
+    {
+      "path": "assets/content-tests/mazf-2026-hindi-2.zip",
+      "batch": "mazf-2026-hindi",
+      "entries": 1566,
+      "bytes": 28338760,
+      "sha256": "9b71eb6990639f8178dd69bb034fb057965be1d958a604404d50959f4a22d4a4"
+    },
+    {
+      "path": "assets/content-tests/mazl-2026.zip",
+      "batch": "mazl-2026",
+      "entries": 4443,
+      "bytes": 63697017,
+      "sha256": "8b75b70673da0abf7ed0f4c7bf49391cae4fe177b94b002ac178b378951c5312"
+    },
+    {
+      "path": "assets/content-tests/mazn-2026.zip",
+      "batch": "mazn-2026",
+      "entries": 4731,
+      "bytes": 72794635,
+      "sha256": "5448a8e59824bbb2a4a95ec36f1bc62f382cbe1b83da5e1f9f42bb0d3552f22c"
+    },
+    {
+      "path": "assets/content-tests/mea-2026.zip",
+      "batch": "mea-2026",
+      "entries": 1632,
+      "bytes": 24832793,
+      "sha256": "392c7a85dd81e8964429b62a603f429ac819771b1c4de279add72cac8232e759"
+    },
+    {
+      "path": "assets/content-tests/meb-2026.zip",
+      "batch": "meb-2026",
+      "entries": 5346,
+      "bytes": 78844175,
+      "sha256": "55292fee2c58443833dd7a83a079ea164f40660d5bdb95e689c02f7e9bbdc19c"
+    },
+    {
+      "path": "assets/content-tests/meu-2026.zip",
+      "batch": "meu-2026",
+      "entries": 3959,
+      "bytes": 65371547,
+      "sha256": "62288ff7cb1997cabb54b11f3e46d2e27dc73e2373f25de3a5c66ee31c57a670"
+    },
+    {
+      "path": "assets/content-tests/mnb-2026.zip",
+      "batch": "mnb-2026",
+      "entries": 2044,
+      "bytes": 42040046,
+      "sha256": "0d72469817063ed616b4f9b1030df2c3900d18616a9be1dc8706d8e947a1f5f3"
+    },
+    {
+      "path": "assets/content-tests/neet-11-online-course-target-2027.zip",
+      "batch": "neet-11-online-course-target-2027",
+      "entries": 1352,
+      "bytes": 18387486,
+      "sha256": "9d2b6fc0c761bc9c81446cd10c8fb4086157c101a955e0e1a69a9a9e9125bbbf"
+    },
+    {
+      "path": "assets/content-tests/neet-powerplus-2026.zip",
+      "batch": "neet-powerplus-2026",
+      "entries": 3570,
+      "bytes": 40292044,
+      "sha256": "54a9b1907dd414c448580b3f80d7396bbb7dd7b08a51e1c0a0bffa8cf2a26e75"
+    },
+    {
+      "path": "assets/content-tests/re-neet-major.zip",
+      "batch": "re-neet-major",
+      "entries": 1501,
+      "bytes": 17639756,
+      "sha256": "c6f6ffa47eaff4b82cff9e45df4a64e477d66d82a0f40a34779e7c9150a9f1ee"
+    }
+  ],
+  "failures": [
+    {
+      "filename": "1771819173785030199phpqiDnNhimage.wmf",
+      "error": "unsupported image format",
+      "file": "test/neet-powerplus-2026/special-test-04.json"
+    }
+  ],
+  "manifestCounts": {
+    "batches": 11,
+    "tests": 312,
+    "testCatalogRows": 318,
+    "questions": 51982,
+    "catalogSavedQuestionEntries": 52447,
+    "sourceCatalogQuestionCount": 52462,
+    "subjects": 4,
+    "chapters": 82,
+    "materials": 915
+  }
+}

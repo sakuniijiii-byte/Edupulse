@@ -1,0 +1,162 @@
+{
+  "format": "edupulse-neetpulse-local-v1",
+  "source": "neetpulse-raw",
+  "importedAt": "2026-12-30T19:56:52.318654+00:00",
+  "routes": {
+    "/api/batches": "batches.json",
+    "/api/revision-subjects": "subjects.json",
+    "/api/tests": "tests/{batch}.json",
+    "/api/test": "test/{batch}/{test}.json",
+    "/api/revision-chapters": "revision-chapters/{subject}.json",
+    "/api/revision-chapter": "revision-chapter/{chapter}.json",
+    "/api/syllabus": "syllabus/{batch}/{test}",
+    "/api/revision-media": "media/{file}",
+    "/api/content-tests": "assets/content-tests/{batch}.zip",
+    "/api/content-notes": "assets/content-notes.zip"
+  },
+  "counts": {
+    "batches": 11,
+    "tests": 312,
+    "testCatalogRows": 318,
+    "questions": 51982,
+    "catalogSavedQuestionEntries": 52447,
+    "sourceCatalogQuestionCount": 52462,
+    "subjects": 4,
+    "chapters": 82,
+    "materials": 915
+  },
+  "warnings": [],
+  "import": {
+    "source": "neetpulse-corpus-52827411968.zip",
+    "importedAt": "2026-12-30T20:13:22.490645+00:00"
+  },
+  "catalogAudit": {
+    "duplicateGroups": [
+      {
+        "batch": "leader-2026",
+        "slug": "major-test-2",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          180,
+          180
+        ],
+        "savedQuestions": 180
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-3",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          60
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-4",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          90
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-6",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          60,
+          60
+        ],
+        "savedQuestions": 60
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-7",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          45,
+          45
+        ],
+        "savedQuestions": 45
+      },
+      {
+        "batch": "mazf-2026-hindi",
+        "slug": "srg-minor-test-8",
+        "sourceRows": 2,
+        "sourceQuestionCounts": [
+          90,
+          45
+        ],
+        "savedQuestions": 90
+      }
+    ],
+    "note": "sourceRows retains duplicate API catalog rows; tests contains one row per addressable slug. catalogSavedQuestionEntries counts the saved document once per source row, while questions counts each saved document once."
+  },
+  "answerFormats": {
+    "boolean_multi": 55,
+    "boolean_single": 171,
+    "empty": 47,
+    "indexed": 51709
+  },
+  "offlineAssets": {
+    "placeholder": "/data/neetpulse/assets/content/unavailable.svg",
+    "contentReport": "content-assets.json"
+  },
+  "contentArchives": {
+    "tests": "assets/content-tests/{batch}.zip",
+    "notes": "assets/content-notes.zip",
+    "files": [
+      "assets/content-tests/leader-2026.zip",
+      "assets/content-tests/mazf-2026-hindi-1.zip",
+      "assets/content-tests/mazf-2026-hindi-2.zip",
+      "assets/content-tests/mazl-2026.zip",
+      "assets/content-tests/mazn-2026.zip",
+      "assets/content-tests/mea-2026.zip",
+      "assets/content-tests/meb-2026.zip",
+      "assets/content-tests/meu-2026.zip",
+      "assets/content-tests/mnb-2026.zip",
+      "assets/content-tests/neet-11-online-course-target-2027.zip",
+      "assets/content-tests/neet-powerplus-2026.zip",
+      "assets/content-tests/re-neet-major.zip"
+    ],
+    "testParts": {
+      "leader-2026": [
+        "assets/content-tests/leader-2026.zip"
+      ],
+      "mazf-2026-hindi": [
+        "assets/content-tests/mazf-2026-hindi-1.zip",
+        "assets/content-tests/mazf-2026-hindi-2.zip"
+      ],
+      "mazl-2026": [
+        "assets/content-tests/mazl-2026.zip"
+      ],
+      "mazn-2026": [
+        "assets/content-tests/mazn-2026.zip"
+      ],
+      "mea-2026": [
+        "assets/content-tests/mea-2026.zip"
+      ],
+      "meb-2026": [
+        "assets/content-tests/meb-2026.zip"
+      ],
+      "meu-2026": [
+        "assets/content-tests/meu-2026.zip"
+      ],
+      "mnb-2026": [
+        "assets/content-tests/mnb-2026.zip"
+      ],
+      "neet-11-online-course-target-2027": [
+        "assets/content-tests/neet-11-online-course-target-2027.zip"
+      ],
+      "neet-powerplus-2026": [
+        "assets/content-tests/neet-powerplus-2026.zip"
+      ],
+      "re-neet-major": [
+        "assets/content-tests/re-neet-major.zip"
+      ]
+    }
+  }
+}

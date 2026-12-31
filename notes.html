@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>NEET Pulse Revision Notes — EduPulse</title>
+  <meta name="description" content="Comprehensive NEET revision notes library across Physics, Chemistry, Botany, and Zoology. 82 chapters, 915 revision topics, diagrams, formulas, and PYQs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <script defer src="/assets/vendor/katex/katex.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            teal: { 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --teal: #0d9488;
+      --teal-light: #14b8a6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+    html.dark {
+      --teal: #14b8a6;
+      --teal-light: #2dd4bf;
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border-color: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .note-content p { margin-bottom: 0.85rem; line-height: 1.8; }
+    .note-content p:last-child { margin-bottom: 0; }
+    .note-content strong { color: var(--teal); font-weight: 800; }
+    .note-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.85rem; }
+    .note-content li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .note-table-wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 0.75rem; border: 1px solid var(--border-color); }
+    .note-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .note-table th { background: color-mix(in srgb, var(--teal) 12%, var(--card-bg)); padding: 0.75rem 1rem; text-align: left; font-weight: 800; border-bottom: 1px solid var(--border-color); }
+    .note-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    .note-table tr:last-child td { border-bottom: none; }
+    .badge-botany { background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .badge-chemistry { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .badge-physics { background: rgba(59, 130, 246, 0.12); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.25); }
+    .badge-zoology { background: rgba(168, 85, 247, 0.12); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.25); }
+    @media print {
+      header, .no-print, .reader-toolbar { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .note-block { border: 1px solid #ccc !important; break-inside: avoid; margin-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-bolt-lightning text-lg"></i>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-black text-lg tracking-tight text-slate-900 dark:text-white">Edu<span class="text-teal-500">Pulse</span></span>
+              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">NEET Pulse</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500">Revision Notes Library</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Quick Nav Links -->
+      <div class="hidden md:flex items-center gap-1 text-xs font-bold text-slate-600 dark:text-slate-300">
+        <a href="/" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+        <a href="/index.html?view=tests" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group text-teal-500"></i> Test Library
+        </a>
+        <a href="/index.html?tab=directory" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-vault text-indigo-500"></i> Resource Vault
+        </a>
+      </div>
+
+      <!-- Right Actions: Dark Mode & Home Button -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-500 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-500 transition-colors">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:inline"></i>
+        </button>
+        <a href="/" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 hover:bg-teal-500 hover:text-white border border-teal-500/20 transition-all">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span class="hidden sm:inline">EduPulse App</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-400 dark:text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span>EduPulse PRO · NEET Pulse Revision Archive</span>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-mono text-[10px]">82 Chapters · 915 Topics · 5,188 Notes</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/index.html?view=tests" class="hover:text-teal-500 transition-colors">Mock Tests (312)</a>
+        <a href="/index.html?tab=directory" class="hover:text-teal-500 transition-colors">Free Courses & Vault</a>
+        <a href="https://t.me/Sarvaminstitutekota" target="_blank" rel="noopener noreferrer" class="hover:text-teal-500 transition-colors">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Logic & Embedded Catalog -->
+  <script>
+    (function () {
+      'use strict';
+
+      const SUBJECTS = [{"id": "subject-18340737267a31d6", "name": "Botany", "chapterCount": 18, "sourceTaxonomyId": "1730230243ap"}, {"id": "subject-ab2cc833ed40c8b3", "name": "Chemistry", "chapterCount": 25, "sourceTaxonomyId": "1730230243ap"}, {"id": "subject-349096910d3c474b", "name": "Physics", "chapterCount": 26, "sourceTaxonomyId": "1730230243ap"}, {"id": "subject-be09eb9b2b823fee", "name": "Zoology", "chapterCount": 13, "sourceTaxonomyId": "1730230243ap"}];
+      const ALL_CHAPTERS = [{"id": "chapter-0ff9f7d7b34c7bc3", "title": "Sexual Reproduction In Flowering Plants", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 13, "durationMinutes": 41}, {"id": "chapter-6b34b98d30eaddc9", "title": "Organisms And Populations", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 6, "durationMinutes": 26}, {"id": "chapter-49b1f41556f8598b", "title": "Principles Of Inheritance And Variation", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 17, "durationMinutes": 67}, {"id": "chapter-2c0d6c76657e3bf1", "title": "Biodiversity And Conservation", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 7, "durationMinutes": 15}, {"id": "chapter-4299b473c706075d", "title": "Biotechnology: Principles And Processes", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 10, "durationMinutes": 27}, {"id": "chapter-d760610bfc726023", "title": "Ecosystem", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 6, "durationMinutes": 13}, {"id": "chapter-306c3d50487d6c54", "title": "Molecular Basis Of Inheritance", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 13, "durationMinutes": 63}, {"id": "chapter-bddcaebadc19c06d", "title": "Anatomy Of Flowering Plants", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 6, "durationMinutes": 10}, {"id": "chapter-a221e86d48705922", "title": "Biological Classification", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 8, "durationMinutes": 28}, {"id": "chapter-b65a7924b692ef8c", "title": "Biomolecules", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 13, "durationMinutes": 67}, {"id": "chapter-8664f51ed90ce1cf", "title": "Cell Cycle And Cell Division", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 6, "durationMinutes": 18}, {"id": "chapter-d62d97ab6c8e2136", "title": "Cell: The Unit Of Life", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 7, "durationMinutes": 25}, {"id": "chapter-4a4b6afb70e2f4ef", "title": "Morphology Of Flowering Plants", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 12, "durationMinutes": 64}, {"id": "chapter-6a23ba4c3c7f1785", "title": "Photosynthesis In Higher Plants", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 10, "durationMinutes": 22}, {"id": "chapter-50c5f29f99f97bd5", "title": "Plant Growth And Development", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 7, "durationMinutes": 14}, {"id": "chapter-78f9bef23fc079f8", "title": "Plant Kingdom", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 6, "durationMinutes": 26}, {"id": "chapter-f98fb574924dc141", "title": "Respiration In Plants", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 7, "durationMinutes": 17}, {"id": "chapter-7512c5b7f8873f13", "title": "The Living World", "subjectId": "subject-18340737267a31d6", "subjectName": "Botany", "materialCount": 3, "durationMinutes": 6}, {"id": "chapter-62b02de3001d79f1", "title": "Electrochemistry", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 15, "durationMinutes": 49}, {"id": "chapter-18f1666336d25bf8", "title": "Solutions", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 10, "durationMinutes": 21}, {"id": "chapter-3370f2ecf91c7bd3", "title": "Alcohols, Phenols And Ethers", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 11, "durationMinutes": 19}, {"id": "chapter-e28ad80b39c12d9d", "title": "Aldehydes, Ketones And Carboxylic Acids", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 11, "durationMinutes": 23}, {"id": "chapter-3db276c5d9b40e2a", "title": "Amines", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 6, "durationMinutes": 13}, {"id": "chapter-97a6f204625d4228", "title": "Biomolecules", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 11, "durationMinutes": 23}, {"id": "chapter-4ff6f58567cc8cd7", "title": "Chemical Kinetics", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 13, "durationMinutes": 33}, {"id": "chapter-1af03bd96126ff16", "title": "Coordination Compounds", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 12, "durationMinutes": 24}, {"id": "chapter-7da3f16e87c18b66", "title": "D And F Block Elements", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 16, "durationMinutes": 41}, {"id": "chapter-234d312af2826654", "title": "Haloalkanes And Haloarenes", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 9, "durationMinutes": 20}, {"id": "chapter-8219dc43c4755dba", "title": "Optical Isomerism", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 13, "durationMinutes": 21}, {"id": "chapter-4348e8d7f0949bd8", "title": "p-Block Elements - Group 13 To 18", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 9, "durationMinutes": 21}, {"id": "chapter-5fe758b306fef013", "title": "Atomic Structure", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 13, "durationMinutes": 44}, {"id": "chapter-616a46d6af117ed6", "title": "Chemical Bonding And Molecular Structure \u2013 Chemical Bonding", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 12, "durationMinutes": 39}, {"id": "chapter-f6c0c1eb632ad349", "title": "Chemical Equilibrium", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 10, "durationMinutes": 34}, {"id": "chapter-4b1a99e849ed1494", "title": "Classification And Nomenclature", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 13, "durationMinutes": 20}, {"id": "chapter-cba6183fc5afee43", "title": "Classification Of Elements And Periodicity In Properties - Periodic Table", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 11, "durationMinutes": 17}, {"id": "chapter-bd5cbce6c9e56f32", "title": "General Organic Chemistry", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 12, "durationMinutes": 22}, {"id": "chapter-f25a5e59735516d7", "title": "Hydrocarbons", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 16, "durationMinutes": 37}, {"id": "chapter-2e8f7d77fbd3fb3f", "title": "Ionic Equilibrium", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 12, "durationMinutes": 39}, {"id": "chapter-a6286b08ede42204", "title": "Isomerism", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 5, "durationMinutes": 21}, {"id": "chapter-c160e29e22851a8c", "title": "Purification, Quantitative And Qualitative Analysis", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 9, "durationMinutes": 19}, {"id": "chapter-b995fa76e05e8b93", "title": "Redox Reactions", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 8, "durationMinutes": 12}, {"id": "chapter-e94eee86a161e7e6", "title": "Some Basic Concepts Of Chemistry - Mole Concept", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 10, "durationMinutes": 19}, {"id": "chapter-f864d8ec756c3a10", "title": "Thermodynamics", "subjectId": "subject-ab2cc833ed40c8b3", "subjectName": "Chemistry", "materialCount": 11, "durationMinutes": 28}, {"id": "chapter-a5c6cb361f1c76f8", "title": "Electrostatics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 18, "durationMinutes": 97}, {"id": "chapter-cb47a43d7748ce0d", "title": "Current Electricity", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 13, "durationMinutes": 92}, {"id": "chapter-e3e6865aed8d6a4e", "title": "Alternating Current", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 7, "durationMinutes": 36}, {"id": "chapter-49baf4c326357fa5", "title": "Capacitor", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 11, "durationMinutes": 53}, {"id": "chapter-24767d61b8ff1e0b", "title": "Electromagnetic Induction", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 14, "durationMinutes": 73}, {"id": "chapter-e0f631dfd7f7ba46", "title": "Electromagnetic Waves", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 7, "durationMinutes": 28}, {"id": "chapter-b43e70709b99159f", "title": "Experimental Skills Xii", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 12, "durationMinutes": 68}, {"id": "chapter-c2c56acc7a68174d", "title": "Magnetic Effect Of Current And Magnetism", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 18, "durationMinutes": 139}, {"id": "chapter-797507c86894d419", "title": "Modern Physics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 12, "durationMinutes": 76}, {"id": "chapter-5d85c249a770dfe5", "title": "Ray Optics And Optical Instruments", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 23, "durationMinutes": 134}, {"id": "chapter-7cb2b56cf54211c8", "title": "Semiconductor Electronics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 8, "durationMinutes": 83}, {"id": "chapter-eb72dc223cbe0dee", "title": "Wave Optics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 11, "durationMinutes": 56}, {"id": "chapter-f9ed40bd4939b859", "title": "Basic Mathematics Used In Physics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 17, "durationMinutes": 57}, {"id": "chapter-a68a85b4d6442972", "title": "Circular Motion", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 11, "durationMinutes": 46}, {"id": "chapter-babedcc1f5a3ac0b", "title": "Collisions And Centre Of Mass", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 9, "durationMinutes": 34}, {"id": "chapter-df46ef11e61772f4", "title": "Gravitation", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 12, "durationMinutes": 63}, {"id": "chapter-5721b57fd839e569", "title": "Kinematics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 15, "durationMinutes": 85}, {"id": "chapter-56eed7d6a7a9e024", "title": "Laws Of Motion And Friction", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 9, "durationMinutes": 39}, {"id": "chapter-6bd3816a7e2bc796", "title": "Oscillations", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 14, "durationMinutes": 64}, {"id": "chapter-f0008b5a615eff4d", "title": "Properties Of Matter And Fluid Mechanics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 13, "durationMinutes": 81}, {"id": "chapter-e842b5a2c2a89498", "title": "Rotational Motion", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 13, "durationMinutes": 57}, {"id": "chapter-4b3bb5c3f81d082e", "title": "Thermal Physics", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 16, "durationMinutes": 82}, {"id": "chapter-7e8e4122b1583bbb", "title": "Units Dimensions And Measurement", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 9, "durationMinutes": 26}, {"id": "chapter-3ded3132cdbb759d", "title": "Vectors", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 17, "durationMinutes": 57}, {"id": "chapter-43cafff76061d58f", "title": "Wave Motion", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 15, "durationMinutes": 56}, {"id": "chapter-4713906ee92a87b6", "title": "Work, Energy And Power", "subjectId": "subject-349096910d3c474b", "subjectName": "Physics", "materialCount": 12, "durationMinutes": 36}, {"id": "chapter-b3f944548296d69a", "title": "Reproductive Health", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 8, "durationMinutes": 22}, {"id": "chapter-1d8917912b9a92c7", "title": "Human Reproduction", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 9, "durationMinutes": 42}, {"id": "chapter-9d5365c1f71960fd", "title": "Biotechnology: Principles And Processes", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 10, "durationMinutes": 27}, {"id": "chapter-68fa31285aabdc31", "title": "Human Health And Disease", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 11, "durationMinutes": 52}, {"id": "chapter-96e2758738b5b635", "title": "Animal Kingdom", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 17, "durationMinutes": 89}, {"id": "chapter-3ac5944d9ea1d8ed", "title": "Biomolecules", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 13, "durationMinutes": 67}, {"id": "chapter-1296a009a0249271", "title": "Body Fluids And Circulation", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 11, "durationMinutes": 39}, {"id": "chapter-5517d2374a79c75a", "title": "Breathing And Exchange Of Gases", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 9, "durationMinutes": 14}, {"id": "chapter-9fa820d28fc0f9e1", "title": "Chemical Coordination And Integration", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 13, "durationMinutes": 28}, {"id": "chapter-c2a04364392d5991", "title": "Excretory Products And Their Elimination", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 9, "durationMinutes": 15}, {"id": "chapter-011ce77dcc30de5a", "title": "Locomotion And Movement", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 9, "durationMinutes": 12}, {"id": "chapter-a8feca0a61a172fb", "title": "Neural Control And Coordination", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 11, "durationMinutes": 36}, {"id": "chapter-22a5cec41936c7bf", "title": "Structural Organisation In Animals", "subjectId": "subject-be09eb9b2b823fee", "subjectName": "Zoology", "materialCount": 14, "durationMinutes": 38}];
+
+      // State Management
+      const state = {
+        subject: '',
+        chapterId: '',
+        materialId: '',
+        search: '',
+        chapterData: null,
+        loading: false,
+        error: null,
+        fontSize: 'md'
+      };
+
+      const chapterCache = {};
+
+      const esc = (s) => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+      function decodeText(value) {
+        if (value && typeof value === 'object') value = value.text ?? value.value ?? '';
+        let text = String(value == null ? '' : value);
+        for (let pass = 0; pass < 2; pass += 1) {
+          const candidate = text.trim();
+          if (!(candidate.startsWith('"') && candidate.endsWith('"'))) break;
+          try {
+            const decoded = JSON.parse(candidate);
+            if (typeof decoded !== 'string' || decoded === text) break;
+            text = decoded;
+          } catch (_) { break; }
+        }
+        return text
+          .replace(/^"|"$/g, '').replace(/\"/g, '"').replace(/\'/g, "'")
+          .replace(/\n/g, '\n').replace(/\r/g, '').replace(/\t/g, '  ')
+          .replace(/\\/g, '\\');
+      }
+
+      function formatNoteText(raw) {
+        if (!raw) return '';
+        let text = decodeText(raw);
+        text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        text = text.replace(/^[ \t]*[•\-]\s*(.+)$/gm, '<li class="ml-4">$1</li>');
+        text = text.replace(/(<li class="ml-4">.*?<\/li>(\n)?)+/gs, '<ul class="list-disc my-2">$&</ul>');
+        text = text.replace(/\n{2,}/g, '</p><p class="mt-3">');
+        text = text.replace(/\n/g, '<br>');
+        return '<p>' + text + '</p>';
+      }
+
+      function getSubjectColor(subjName) {
+        const lower = String(subjName || '').toLowerCase();
+        if (lower.includes('botany')) return { badge: 'badge-botany', border: 'hover:border-emerald-500', text: 'text-emerald-500', bg: 'bg-emerald-500/10' };
+        if (lower.includes('chem')) return { badge: 'badge-chemistry', border: 'hover:border-amber-500', text: 'text-amber-500', bg: 'bg-amber-500/10' };
+        if (lower.includes('phys')) return { badge: 'badge-physics', border: 'hover:border-blue-500', text: 'text-blue-500', bg: 'bg-blue-500/10' };
+        return { badge: 'badge-zoology', border: 'hover:border-purple-500', text: 'text-purple-500', bg: 'bg-purple-500/10' };
+      }
+
+      function syncUrl(push = true) {
+        const url = new URL(window.location.href);
+        ['subject', 'chapter', 'material'].forEach(k => url.searchParams.delete(k));
+        if (state.subject) url.searchParams.set('subject', state.subject);
+        if (state.chapterId) url.searchParams.set('chapter', state.chapterId);
+        if (state.materialId) url.searchParams.set('material', state.materialId);
+        const target = url.pathname + url.search;
+        if (push) history.pushState({}, '', target);
+        else history.replaceState({}, '', target);
+      }
+
+      function readUrl() {
+        const params = new URLSearchParams(window.location.search);
+        state.subject = params.get('subject') || '';
+        state.chapterId = params.get('chapter') || '';
+        state.materialId = params.get('material') || '';
+      }
+
+      async function loadChapterData(chId) {
+        if (chapterCache[chId]) return chapterCache[chId];
+        state.loading = true;
+        render();
+        try {
+          const res = await fetch('/data/neetpulse/revision-chapter/' + encodeURIComponent(chId) + '.json');
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' - Chapter could not be loaded');
+          const data = await res.json();
+          chapterCache[chId] = data;
+          state.chapterData = data;
+          state.loading = false;
+          state.error = null;
+          render();
+        } catch (err) {
+          state.loading = false;
+          state.error = err.message || 'Error loading chapter notes';
+          render();
+        }
+      }
+
+      window.navToHome = function () {
+        state.subject = '';
+        state.chapterId = '';
+        state.materialId = '';
+        state.chapterData = null;
+        syncUrl();
+        render();
+      };
+
+      window.filterSubject = function (subjId) {
+        state.subject = subjId;
+        state.chapterId = '';
+        state.materialId = '';
+        state.chapterData = null;
+        syncUrl();
+        render();
+      };
+
+      window.openChapter = function (chId) {
+        state.chapterId = chId;
+        state.materialId = '';
+        state.chapterData = chapterCache[chId] || null;
+        syncUrl();
+        if (!state.chapterData) loadChapterData(chId);
+        else render();
+      };
+
+      window.openMaterial = function (matId) {
+        state.materialId = matId;
+        syncUrl();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.changeFontSize = function (delta) {
+        if (delta === 'sm') state.fontSize = 'sm';
+        else if (delta === 'lg') state.fontSize = 'lg';
+        else state.fontSize = 'md';
+        render();
+      };
+
+      window.copyNoteText = function () {
+        const reader = document.getElementById('note-reader-body');
+        if (!reader) return;
+        navigator.clipboard.writeText(reader.innerText).then(() => {
+          alert('Note text copied to clipboard!');
+        });
+      };
+
+      function render() {
+        const container = document.getElementById('app');
+        if (!container) return;
+
+        if (state.loading) {
+          container.innerHTML = `
+            <div class="py-24 flex flex-col items-center justify-center text-center gap-4 animate-pulse">
+              <div class="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-500 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">Loading Revision Notes...</h3>
+              <p class="text-xs text-slate-400">Fetching high-yield learning blocks, diagrams, and PYQs</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.error) {
+          container.innerHTML = `
+            <div class="max-w-md mx-auto my-16 p-8 rounded-2xl border border-rose-500/20 bg-rose-500/5 text-center space-y-4">
+              <div class="w-12 h-12 mx-auto rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <h3 class="text-base font-black text-rose-600 dark:text-rose-400">Could not load notes</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${esc(state.error)}</p>
+              <button onclick="navToHome()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-teal-500 hover:text-white transition-all">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Chapters
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.chapterId && state.materialId && state.chapterData) {
+          renderMaterialReader(container);
+          return;
+        }
+
+        if (state.chapterId && state.chapterData) {
+          renderChapterTopics(container);
+          return;
+        }
+
+        renderChapterCatalog(container);
+      }
+
+      function renderChapterCatalog(container) {
+        const filtered = ALL_CHAPTERS.filter(c => {
+          if (state.subject && c.subjectId !== state.subject && c.subjectName.toLowerCase() !== state.subject.toLowerCase()) return false;
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            return c.title.toLowerCase().includes(q) || c.subjectName.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        const activeSubjObj = SUBJECTS.find(s => s.id === state.subject || s.name.toLowerCase() === state.subject.toLowerCase());
+
+        container.innerHTML = `
+          <div class="space-y-8 animate-fadeIn">
+            
+            <div class="relative overflow-hidden rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-teal-500/10 via-slate-50 to-indigo-500/5 dark:from-teal-950/30 dark:via-slate-900 dark:to-indigo-950/20 shadow-sm">
+              <div class="max-w-3xl space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 text-xs font-black uppercase tracking-wider border border-teal-500/20">
+                  <i class="fa-solid fa-graduation-cap"></i> Complete Offline Revision Vault
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+                  NEET Pulse <span class="bg-gradient-to-r from-teal-500 to-emerald-400 bg-clip-text text-transparent">Revision Notes</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  High-yield chapter notes, definitions, comparison tables, and previous year questions organized by topic for rapid NEET 2026/2027 preparation.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60"><i class="fa-solid fa-layer-group text-teal-500 mr-1.5"></i>4 Subjects</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60"><i class="fa-solid fa-book-bookmark text-indigo-500 mr-1.5"></i>82 Chapters</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60"><i class="fa-solid fa-list-check text-emerald-500 mr-1.5"></i>915 Revision Topics</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60"><i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i>5,188 Learning Blocks</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+                <button onclick="filterSubject('')" class="px-4 py-2 rounded-xl text-xs font-black transition-all ${!state.subject ? 'bg-teal-600 text-white shadow-md shadow-teal-500/20' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                  All (82)
+                </button>
+                ${SUBJECTS.map(s => {
+                  const isActive = state.subject === s.id || state.subject.toLowerCase() === s.name.toLowerCase();
+                  return `
+                    <button onclick="filterSubject('${s.id}')" class="px-4 py-2 rounded-xl text-xs font-black transition-all whitespace-nowrap ${isActive ? 'bg-teal-600 text-white shadow-md shadow-teal-500/20' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                      ${esc(s.name)} (${s.chapterCount})
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="relative min-w-[280px] sm:min-w-[340px]">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input id="notes-search" type="text" value="${esc(state.search)}" placeholder="Search chapters (e.g. Genetics, Optics)..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-teal-500 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 transition-colors">
+                ${state.search ? `<button id="clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs"><i class="fa-solid fa-xmark"></i></button>` : ''}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  ${activeSubjObj ? `${activeSubjObj.name} Chapters` : 'All NEET Chapters'} · <span class="text-teal-500">${filtered.length} found</span>
+                </h3>
+              </div>
+
+              ${filtered.length === 0 ? `
+                <div class="py-16 text-center border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl space-y-2">
+                  <i class="fa-solid fa-magnifying-glass text-2xl text-slate-400"></i>
+                  <p class="text-sm font-bold text-slate-600 dark:text-slate-400">No chapters matched your search</p>
+                  <p class="text-xs text-slate-400">Try checking spelling or clear your filters.</p>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  ${filtered.map(ch => {
+                    const col = getSubjectColor(ch.subjectName);
+                    return `
+                      <div onclick="openChapter('${ch.id}')" class="group relative p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/60 hover:shadow-xl hover:shadow-teal-500/5 ${col.border} transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                        <div class="space-y-3">
+                          <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${col.badge}">${esc(ch.subjectName)}</span>
+                            <span class="text-[11px] font-bold text-slate-400 flex items-center gap-1"><i class="fa-regular fa-clock"></i> ${ch.durationMinutes || 30}m</span>
+                          </div>
+                          <h4 class="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-teal-500 transition-colors line-clamp-2 leading-snug">
+                            ${esc(ch.title)}
+                          </h4>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+                          <span class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-lines text-teal-500"></i> ${ch.materialCount} Topics</span>
+                          <span class="font-black text-teal-500 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Read <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+          </div>
+        `;
+
+        const searchInput = document.getElementById('notes-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            render();
+            setTimeout(() => {
+              const el = document.getElementById('notes-search');
+              if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+            }, 0);
+          });
+        }
+        const clearBtn = document.getElementById('clear-search');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            state.search = '';
+            render();
+          });
+        }
+      }
+
+      function renderChapterTopics(container) {
+        const chData = state.chapterData;
+        const chapter = chData.chapter || {};
+        const materials = chData.materials || [];
+        const col = getSubjectColor(chapter.subject || state.subject);
+
+        container.innerHTML = `
+          <div class="space-y-6 animate-fadeIn">
+            
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-400">
+              <button onclick="navToHome()" class="hover:text-teal-500 transition-colors"><i class="fa-solid fa-house"></i> Chapters</button>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              <span class="text-teal-500 font-black">${esc(chapter.title || 'Chapter Details')}</span>
+            </div>
+
+            <div class="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${col.badge}">${esc(chapter.subject || 'NEET')}</span>
+                  <span class="text-xs font-bold text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ${chapter.durationMinutes || 40} minutes total</span>
+                </div>
+                <h1 class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white">${esc(chapter.title)}</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                  Select a topic below to read concise theory notes, diagrams, comparison tables, and test your understanding with practice questions.
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="navToHome()" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                  <i class="fa-solid fa-arrow-left mr-1.5"></i> All Chapters
+                </button>
+                ${materials.length > 0 ? `
+                  <button onclick="openMaterial('${materials[0].id}')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-md shadow-teal-500/20 transition-all">
+                    Start Topic 1 <i class="fa-solid fa-play ml-1.5 text-[10px]"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xs font-black uppercase tracking-wider text-slate-400">
+                  Topics in this chapter · <span class="text-teal-500">${materials.length} topics</span>
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${materials.map((m, idx) => {
+                  const blocks = m.blocks || [];
+                  const tags = m.tags || [];
+                  return `
+                    <div onclick="openMaterial('${m.id}')" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-teal-500 hover:shadow-lg hover:shadow-teal-500/5 transition-all cursor-pointer flex items-center justify-between gap-4">
+                      <div class="flex items-start gap-3.5">
+                        <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 font-black text-xs flex items-center justify-center shrink-0 border border-teal-500/20">
+                          ${String(idx + 1).padStart(2, '0')}
+                        </div>
+                        <div class="space-y-1">
+                          <h4 class="font-black text-sm text-slate-900 dark:text-slate-100 group-hover:text-teal-500 transition-colors leading-snug">
+                            ${esc(m.name)}
+                          </h4>
+                          <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold text-slate-400">
+                            <span><i class="fa-regular fa-clock mr-1"></i>${m.durationMinutes || 5} min</span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-layer-group mr-1"></i>${blocks.length} blocks</span>
+                            ${tags.length > 0 ? `<span>•</span><span class="text-teal-500">${esc(tags[0])}</span>` : ''}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="shrink-0 w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:bg-teal-500 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+          </div>
+        `;
+      }
+
+      function renderMaterialReader(container) {
+        const chData = state.chapterData;
+        const chapter = chData.chapter || {};
+        const materials = chData.materials || [];
+        const currentMatIdx = materials.findIndex(m => m.id === state.materialId);
+        const material = materials[currentMatIdx] || materials[0] || {};
+        const blocks = material.blocks || [];
+        const col = getSubjectColor(chapter.subject || state.subject);
+
+        const prevMat = currentMatIdx > 0 ? materials[currentMatIdx - 1] : null;
+        const nextMat = currentMatIdx < materials.length - 1 ? materials[currentMatIdx + 1] : null;
+
+        const textSizeClass = state.fontSize === 'sm' ? 'text-xs' : state.fontSize === 'lg' ? 'text-base' : 'text-sm';
+
+        container.innerHTML = `
+          <div class="space-y-6 max-w-4xl mx-auto animate-fadeIn">
+            
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-bold no-print">
+              <div class="flex items-center gap-2 text-slate-400 truncate">
+                <button onclick="navToHome()" class="hover:text-teal-500 transition-colors"><i class="fa-solid fa-house"></i> Chapters</button>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <button onclick="openChapter('${state.chapterId}')" class="hover:text-teal-500 transition-colors truncate max-w-[150px] sm:max-w-xs">${esc(chapter.title)}</button>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                <span class="text-teal-500 font-black truncate max-w-[180px]">${esc(material.name)}</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <div class="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-0.5">
+                  <button onclick="changeFontSize('sm')" title="Smaller text" class="px-2 py-1 rounded text-xs font-bold ${state.fontSize === 'sm' ? 'bg-teal-500 text-white' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">A-</button>
+                  <button onclick="changeFontSize('md')" title="Default text" class="px-2 py-1 rounded text-xs font-bold ${state.fontSize === 'md' ? 'bg-teal-500 text-white' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">A</button>
+                  <button onclick="changeFontSize('lg')" title="Larger text" class="px-2 py-1 rounded text-xs font-bold ${state.fontSize === 'lg' ? 'bg-teal-500 text-white' : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'}">A+</button>
+                </div>
+                <button onclick="copyNoteText()" title="Copy note text" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 text-slate-500 dark:text-slate-400 hover:text-teal-500 flex items-center justify-center transition-colors">
+                  <i class="fa-regular fa-copy text-xs"></i>
+                </button>
+                <button onclick="window.print()" title="Print or Save as PDF" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 text-slate-500 dark:text-slate-400 hover:text-teal-500 flex items-center justify-center transition-colors">
+                  <i class="fa-solid fa-print text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${col.badge}">${esc(chapter.subject || 'NEET')}</span>
+                <span class="text-xs font-bold text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ~${material.durationMinutes || 6} min read · Topic ${currentMatIdx + 1} of ${materials.length}</span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">${esc(material.name)}</h1>
+              <div class="flex items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-400">
+                <span><i class="fa-solid fa-book-open text-teal-500 mr-1.5"></i>${esc(chapter.title)}</span>
+                <span>•</span>
+                <span>${blocks.length} Learning Blocks</span>
+              </div>
+            </div>
+
+            <div id="note-reader-body" class="space-y-6 ${textSizeClass}">
+              ${blocks.length === 0 ? `
+                <div class="p-8 text-center border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 text-slate-400 text-sm">
+                  No blocks available for this material.
+                </div>
+              ` : blocks.map((b, bIdx) => {
+                const kind = String(b.kind || b.subtype || 'text').toLowerCase();
+                const tags = Array.isArray(b.tags) ? b.tags : [];
+                
+                let bodyHtml = '';
+
+                if (kind === 'text' || (!b.tables && !b.question && !b.imageUrl && !b.mediaFile)) {
+                  bodyHtml = `<div class="note-content text-slate-700 dark:text-slate-300">${formatNoteText(b.text)}</div>`;
+                }
+                else if (kind === 'table' || b.tables) {
+                  const tables = b.tables || [];
+                  bodyHtml = `
+                    ${b.text ? `<div class="note-content text-slate-700 dark:text-slate-300 mb-4">${formatNoteText(b.text)}</div>` : ''}
+                    ${tables.map(tbl => {
+                      const cols = tbl.columns || [];
+                      const rows = tbl.rows || [];
+                      return `
+                        <div class="note-table-wrap">
+                          <table class="note-table">
+                            <thead>
+                              <tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                              ${rows.map(row => `
+                                <tr>${cols.map((_, i) => `<td>${esc(Array.isArray(row) ? row[i] ?? '' : (i === 0 ? row : ''))}</td>`).join('')}</tr>
+                              `).join('')}
+                            </tbody>
+                          </table>
+                        </div>
+                      `;
+                    }).join('')}
+                  `;
+                }
+                else if (kind === 'question' || b.question) {
+                  bodyHtml = `
+                    <div class="p-5 rounded-2xl border border-teal-500/20 bg-teal-500/5 space-y-4">
+                      <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                        <i class="fa-solid fa-circle-question"></i> Practice Question
+                      </div>
+                      <div class="note-content font-medium text-slate-800 dark:text-slate-200">
+                        ${formatNoteText(b.question)}
+                      </div>
+                      <details class="group/ans mt-3 pt-3 border-t border-teal-500/20">
+                        <summary class="cursor-pointer text-xs font-black text-teal-600 dark:text-teal-400 hover:underline inline-flex items-center gap-1.5 select-none">
+                          <i class="fa-solid fa-key text-[10px]"></i> Show Answer & Detailed Solution
+                        </summary>
+                        <div class="mt-3 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed note-content">
+                          ${formatNoteText(b.answer || 'Answer not provided.')}
+                        </div>
+                      </details>
+                    </div>
+                  `;
+                }
+                else if (kind === 'image' || kind === 'model' || b.imageUrl || b.mediaFile) {
+                  const src = b.mediaFile ? `/data/neetpulse/media/${b.mediaFile}` : (b.imageUrl || '/data/neetpulse/assets/content/unavailable.svg');
+                  bodyHtml = `
+                    <div class="my-4 text-center space-y-2">
+                      <img src="${esc(src)}" alt="${esc(b.title || 'Diagram')}" loading="lazy" onerror="this.onerror=null;this.src='/data/neetpulse/assets/content/unavailable.svg'" class="max-h-[500px] w-auto mx-auto rounded-xl border border-slate-200 dark:border-slate-800 object-contain shadow-sm">
+                      ${b.title ? `<p class="text-xs text-slate-400 italic">${esc(b.title)}</p>` : ''}
+                    </div>
+                    ${b.text ? `<div class="note-content text-slate-700 dark:text-slate-300 mt-3">${formatNoteText(b.text)}</div>` : ''}
+                  `;
+                } else {
+                  bodyHtml = `<div class="note-content text-slate-700 dark:text-slate-300">${formatNoteText(b.text)}</div>`;
+                }
+
+                return `
+                  <article class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-teal-500 font-mono text-[10px] font-black flex items-center justify-center">
+                          ${String(bIdx + 1).padStart(2, '0')}
+                        </span>
+                        <h3 class="font-black text-sm text-slate-900 dark:text-white">${esc(b.title || 'Concept')}</h3>
+                      </div>
+                      ${tags.length > 0 ? `
+                        <div class="flex items-center gap-1.5">
+                          ${tags.slice(0, 2).map(t => `
+                            <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                              ${esc(String(t).replace(/_/g, ' '))}
+                            </span>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div>${bodyHtml}</div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="py-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
+              ${prevMat ? `
+                <button onclick="openMaterial('${prevMat.id}')" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 transition-all text-left flex items-center gap-3 group">
+                  <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-teal-500 group-hover:text-white flex items-center justify-center text-slate-400 transition-all">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                  </div>
+                  <div class="truncate">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Previous Topic</div>
+                    <div class="font-black text-xs text-slate-800 dark:text-slate-200 group-hover:text-teal-500 truncate">${esc(prevMat.name)}</div>
+                  </div>
+                </button>
+              ` : `<div></div>`}
+
+              ${nextMat ? `
+                <button onclick="openMaterial('${nextMat.id}')" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 transition-all text-right flex items-center justify-end gap-3 group">
+                  <div class="truncate">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Next Topic</div>
+                    <div class="font-black text-xs text-slate-800 dark:text-slate-200 group-hover:text-teal-500 truncate">${esc(nextMat.name)}</div>
+                  </div>
+                  <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 group-hover:bg-teal-500 group-hover:text-white flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                  </div>
+                </button>
+              ` : `
+                <button onclick="openChapter('${state.chapterId}')" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-teal-500 transition-all text-right flex items-center justify-end gap-3 group">
+                  <div class="truncate">
+                    <div class="text-[10px] font-bold uppercase text-emerald-500">Chapter Finished!</div>
+                    <div class="font-black text-xs text-slate-800 dark:text-slate-200 group-hover:text-teal-500 truncate">Return to Chapter Topics</div>
+                  </div>
+                  <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-check text-xs"></i>
+                  </div>
+                </button>
+              `}
+            </div>
+
+          </div>
+        `;
+      }
+
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+      }
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+
+      window.addEventListener('popstate', () => {
+        readUrl();
+        if (state.chapterId && !chapterCache[state.chapterId]) {
+          loadChapterData(state.chapterId);
+        } else {
+          state.chapterData = chapterCache[state.chapterId] || null;
+          render();
+        }
+      });
+
+      readUrl();
+      if (state.chapterId) {
+        loadChapterData(state.chapterId);
+      } else {
+        render();
+      }
+
+    })();
+  </script>
+</body>
+</html>

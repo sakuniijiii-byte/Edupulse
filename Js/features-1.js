@@ -1822,7 +1822,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 
 ;
 
-/* EduPulse Resource Vault v5 — redesigned cards + in-app viewer (links unchanged: RESOURCE_VAULT_ITEMS) */
+/* EduPulse Resource Vault v6 — Multi-Category Course Index powered by Study Universe (#sarvam) */
 (function () {
   if (window.epVault) return;
   const ITEMS = () => (typeof RESOURCE_VAULT_ITEMS !== 'undefined' ? RESOURCE_VAULT_ITEMS : []);
@@ -1831,88 +1831,303 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   const PK = 'ep_vault_pins', RK = 'ep_vault_recent';
-  const ORDER = ['Batches', 'Tests', 'Books', 'PYQs', 'AI', 'Fun'];
-  /* sites that are known to refuse being shown inside other apps (X-Frame-Options / frame-ancestors) */
-  const NO_EMBED = ['github.com', 'perplexity.ai'];
+
+  // Active filter state
+  const state = {
+    platform: 'All', // 'All', 'Sarvam', 'PW', 'Allen', 'Next Toppers', etc.
+    exam: 'All',     // 'All', 'NEET & JEE', 'NEET', 'JEE', 'SSC & Govt', 'Boards (11-12)', 'Coding & Tech', 'Productivity & AI'
+    type: 'All',     // 'All', 'Pinned', 'Batches', 'Tests', 'Books', 'PYQs', 'AI', 'Coding', 'Community'
+    q: ''
+  };
+
+  const PLATFORMS_META = [
+    { id: 'All', label: 'All Platforms', icon: 'fa-globe' },
+    { id: 'Sarvam', label: '✦ Sarvam Kota', icon: 'fa-graduation-cap', spotlight: true },
+    { id: 'PW', label: 'PW (Physics Wallah)', icon: 'fa-atom' },
+    { id: 'Allen', label: 'Allen Kota', icon: 'fa-shapes' },
+    { id: 'Next Toppers', label: 'Next Toppers', icon: 'fa-rocket' },
+    { id: 'Mission Jeet', label: 'Mission Jeet', icon: 'fa-bullseye' },
+    { id: 'Unacademy', label: 'Unacademy', icon: 'fa-chalkboard-user' },
+    { id: 'Vibrant', label: 'Vibrant Kota', icon: 'fa-compass' },
+    { id: 'RWA', label: 'RWA (Govt)', icon: 'fa-shield-halved' },
+    { id: 'Science & Fun', label: 'Science & Fun', icon: 'fa-flask' },
+    { id: 'Khan Global', label: 'Khan Global', icon: 'fa-book-open' },
+    { id: 'Apna College', label: 'Apna College', icon: 'fa-code' },
+    { id: 'Study Tools', label: 'Tools & CBT', icon: 'fa-wrench' },
+    { id: 'Study Universe', label: 'Study Universe', icon: 'fa-infinity' }
+  ];
+
+  const EXAM_CATEGORIES = [
+    'All',
+    'NEET & JEE',
+    'NEET',
+    'JEE',
+    'SSC & Govt',
+    'Boards (11-12)',
+    'Coding & Tech',
+    'Productivity & AI'
+  ];
+
+  const TYPE_SUBTAGS = [
+    'All',
+    'Pinned',
+    'Batches',
+    'Tests',
+    'Books',
+    'PYQs',
+    'AI',
+    'Coding',
+    'Community'
+  ];
+
+  /* sites that block iframe embeds */
+  const NO_EMBED = ['github.com', 'perplexity.ai', 't.me'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return String(u); } };
   const byId = id => ITEMS().find(x => x.id === id);
   const $ = id => document.getElementById(id);
   const toast = (m, t) => { try { showToast(m, t); } catch (e) {} };
-  const icon = (it, cls) => `<span class="vt-ico ${cls || ''}" data-k="${esc(it.subtag)}"><span>${esc((it.title || '?').trim().charAt(0).toUpperCase())}</span><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(it.url))}&sz=64" onerror="this.remove()"></span>`;
-  const matchCat = (it, cat, pins) => cat === 'All' ? true : cat === 'Pinned' ? pins.includes(it.id) : (it.subtag === cat || String(it.category).includes(cat));
+  const icon = (it, cls) => `<span class="vt-ico ${cls || ''}" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}"><span>${esc((it.platform || it.title || '?').trim().charAt(0).toUpperCase())}</span><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(it.url))}&sz=64" onerror="this.remove()"></span>`;
+
+  function checkUrlHash() {
+    const h = (window.location.hash || '').toLowerCase();
+    if (h.includes('sarvam')) {
+      state.platform = 'Sarvam';
+    }
+  }
+
+  function matchesItem(it, pins, q) {
+    if (state.platform !== 'All' && it.platform !== state.platform) return false;
+    if (state.exam !== 'All') {
+      const cat = String(it.category || '');
+      if (state.exam === 'NEET & JEE' && !cat.includes('NEET') && !cat.includes('JEE')) return false;
+      else if (state.exam !== 'NEET & JEE' && !cat.includes(state.exam)) return false;
+    }
+    if (state.type === 'Pinned') {
+      if (!pins.includes(it.id)) return false;
+    } else if (state.type !== 'All') {
+      if (it.subtag !== state.type && !String(it.category).includes(state.type)) return false;
+    }
+    if (q) {
+      const haystack = [it.title, it.platform, it.category, it.subtag, it.badge, it.desc || '', host(it.url)].join(' ').toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  }
 
   /* ---------- Vault page ---------- */
   function render(main) {
+    checkUrlHash();
     const all = ITEMS();
-    const cats = ORDER.filter(c => all.some(i => i.subtag === c)).concat([...new Set(all.map(i => i.subtag))].filter(c => !ORDER.includes(c)));
-    window.__vtCats = cats;
+    const pins = LS.get(PK, []);
+    const platforms = [...new Set(all.map(i => i.platform).filter(Boolean))];
+
     main.innerHTML = `
 <div class="vt-wrap">
   <section class="vt-hero">
     <div>
-      <span class="vt-eyebrow"><i class="fa-solid fa-book-bookmark"></i> Resource Vault</span>
-      <h2>Every study portal, <em>right inside EduPulse.</em></h2>
-      <p>Browse batches, test series, books and PYQs in one place. These are third-party portals; some require sign-in or open only in a new browser tab.</p>
+      <span class="vt-eyebrow"><i class="fa-solid fa-book-bookmark"></i> Resource Vault &amp; Free Course Index</span>
+      <h2>Every study portal &amp; free batch, <em>right inside EduPulse.</em></h2>
+      <p>Direct access to Sarvam Institute Kota, PW, Allen, Next Toppers, Unacademy, Vibrant, RWA and verified free study portals. Curated with categories, fast search and in-app viewing.</p>
     </div>
     <div class="vt-stats">
       <div><b>${all.length}</b><span>Portals</span></div>
-      <div><b id="vtPinCount">0</b><span>Pinned</span></div>
-      <div><b>${cats.length}</b><span>Types</span></div>
+      <div><b>${platforms.length}</b><span>Platforms</span></div>
+      <div><b id="vtPinCount">${pins.filter(byId).length}</b><span>Pinned</span></div>
+      <div><b id="vtFilterCount">${all.length}</b><span>Showing</span></div>
     </div>
   </section>
+
+  <!-- Sarvam Spotlight Callout (Study Universe #sarvam) -->
+  <div class="vt-spotlight-banner" id="vtSarvamBanner">
+    <div class="sb-left">
+      <div class="sb-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="sb-text">
+        <b>Sarvam Institute • Kota Batches <span class="sb-badge">Study Universe #sarvam</span></b>
+        <p>CodeXStudys Sarvam, Sarvamcc2026 web player, Sarvam Kota 2026 streaming portal and Telegram channel notes.</p>
+      </div>
+    </div>
+    <button type="button" class="sb-btn" onclick="epVault.platform('Sarvam')"><i class="fa-solid fa-bolt"></i> View 4 Sarvam Portals</button>
+  </div>
+
+  <!-- Platform Carousel Shelf -->
+  <section class="vt-platform-shelf" aria-label="Platforms">
+    <div class="vt-shelf-header">
+      <span><i class="fa-solid fa-layer-group text-teal-600 dark:text-teal-400"></i> Course Platforms &amp; Coaching Institutes</span>
+      <span class="text-[11px] font-semibold text-slate-400">Click to filter platform</span>
+    </div>
+    <div class="vt-platform-grid" id="vtPlatformGrid" role="tablist" aria-label="Platform selection"></div>
+  </section>
+
+  <!-- Search & Two-tier Filters -->
   <div class="vt-tools">
     <label class="vt-search"><i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="vaultSearchInput" oninput="debouncedVaultSearch()" placeholder="Search portals, badges or tags…" autocomplete="off" aria-label="Search resources">
+      <input type="search" id="vaultSearchInput" oninput="debouncedVaultSearch()" placeholder="Search Sarvam, PW, Allen, NEET, batches, test series or hosts…" autocomplete="off" aria-label="Search resources" value="${esc(state.q)}">
     </label>
-    <div class="vt-chips" id="vtChips" role="tablist" aria-label="Resource type"></div>
+
+    <!-- Row 1: Exam Track Categories -->
+    <div class="vt-filter-row" id="vtExamFilters" role="tablist" aria-label="Exam track">
+      <span class="vt-frow-label"><i class="fa-solid fa-graduation-cap text-teal-600"></i> Exam:</span>
+    </div>
+
+    <!-- Row 2: Resource Format Subtags -->
+    <div class="vt-filter-row" id="vtTypeFilters" role="tablist" aria-label="Resource format">
+      <span class="vt-frow-label"><i class="fa-solid fa-filter text-indigo-500"></i> Type:</span>
+    </div>
+
+    <!-- Active filter summary bar (if any filter is applied) -->
+    <div id="vtActiveBar" style="display:none"></div>
   </div>
+
   <div id="vtRecentWrap"></div>
   <div id="vaultGridContainer" class="vt-grid"></div>
 </div>`;
-    chips(); window.renderVaultList();
+
+    renderPlatformShelf();
+    renderExamFilters();
+    renderTypeFilters();
+    window.renderVaultList();
   }
 
-  function chips() {
-    const box = $('vtChips'); if (!box) return;
-    const pins = LS.get(PK, []), cur = window.currentVaultCat || 'All', all = ITEMS();
-    const list = ['All', 'Pinned'].concat(window.__vtCats || []);
-    box.innerHTML = list.map(c => {
-      const n = all.filter(i => matchCat(i, c, pins)).length;
-      return `<button type="button" role="tab" aria-selected="${c === cur}" class="vt-chip ${c === cur ? 'on' : ''}" onclick="epVault.cat('${c}')">${c === 'Pinned' ? '<i class="fa-solid fa-star" style="font-size:11px"></i>' : ''}${c}<small>${n}</small></button>`;
+  function renderPlatformShelf() {
+    const box = $('vtPlatformGrid'); if (!box) return;
+    const all = ITEMS();
+    box.innerHTML = PLATFORMS_META.map(p => {
+      const isSel = state.platform === p.id;
+      const count = p.id === 'All' ? all.length : all.filter(i => i.platform === p.id).length;
+      if (p.id !== 'All' && count === 0) return '';
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-pcard ${isSel ? 'on' : ''} ${p.spotlight ? 'sarvam-spotlight' : ''}" data-p="${esc(p.id)}" onclick="epVault.platform('${p.id}')">
+        <span class="p-ico"><i class="fa-solid ${p.icon}"></i></span>
+        <span>${esc(p.label)}</span>
+        <small>${count}</small>
+      </button>`;
     }).join('');
-    const pc = $('vtPinCount'); if (pc) pc.textContent = pins.filter(id => byId(id)).length;
+  }
+
+  function renderExamFilters() {
+    const box = $('vtExamFilters'); if (!box) return;
+    const all = ITEMS();
+    const pins = LS.get(PK, []);
+    box.innerHTML = `<span class="vt-frow-label"><i class="fa-solid fa-graduation-cap text-teal-600"></i> Exam:</span>` + EXAM_CATEGORIES.map(e => {
+      const isSel = state.exam === e;
+      const n = e === 'All' ? all.length : all.filter(i => {
+        const cat = String(i.category || '');
+        return e === 'NEET & JEE' ? (cat.includes('NEET') || cat.includes('JEE')) : cat.includes(e);
+      }).length;
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-chip ${isSel ? 'on' : ''}" onclick="epVault.exam('${e}')">${esc(e)}<small>${n}</small></button>`;
+    }).join('');
+  }
+
+  function renderTypeFilters() {
+    const box = $('vtTypeFilters'); if (!box) return;
+    const all = ITEMS();
+    const pins = LS.get(PK, []);
+    box.innerHTML = `<span class="vt-frow-label"><i class="fa-solid fa-filter text-indigo-500"></i> Format:</span>` + TYPE_SUBTAGS.map(t => {
+      const isSel = state.type === t;
+      const n = t === 'All' ? all.length : t === 'Pinned' ? pins.filter(byId).length : all.filter(i => i.subtag === t || String(i.category).includes(t)).length;
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-chip ${isSel ? 'on' : ''}" onclick="epVault.type('${t}')">${t === 'Pinned' ? '<i class="fa-solid fa-star text-amber-400" style="font-size:11px"></i>' : ''}${esc(t)}<small>${n}</small></button>`;
+    }).join('');
   }
 
   let timer = null;
-  window.debouncedVaultSearch = function () { clearTimeout(timer); timer = setTimeout(() => window.renderVaultList(), 150); };
+  window.debouncedVaultSearch = function () {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state.q = ($('vaultSearchInput')?.value || '').trim().toLowerCase();
+      window.renderVaultList();
+    }, 120);
+  };
+
   window.renderVaultList = function () {
     const grid = $('vaultGridContainer'); if (!grid) return;
-    const q = ($('vaultSearchInput')?.value || '').trim().toLowerCase();
-    const cat = window.currentVaultCat || 'All', pins = LS.get(PK, []);
-    let items = ITEMS().filter(it => {
-      if (q && ![it.title, it.badge, it.category, it.subtag, host(it.url)].join(' ').toLowerCase().includes(q)) return false;
-      return matchCat(it, cat, pins);
-    });
-    if (cat === 'All' && !q) items = items.slice().sort((a, b) => pins.includes(b.id) - pins.includes(a.id));
+    const q = state.q;
+    const pins = LS.get(PK, []);
+    let items = ITEMS().filter(it => matchesItem(it, pins, q));
+
+    // Pinned items bubble to top in default view
+    if (state.type === 'All' && !q) {
+      items = items.slice().sort((a, b) => {
+        const pinDiff = pins.includes(b.id) - pins.includes(a.id);
+        if (pinDiff !== 0) return pinDiff;
+        // Sarvam items get elevated visibility when in All or Sarvam
+        if (a.platform === 'Sarvam' && b.platform !== 'Sarvam') return -1;
+        if (b.platform === 'Sarvam' && a.platform !== 'Sarvam') return 1;
+        return 0;
+      });
+    }
+
+    // Update counts
+    const fc = $('vtFilterCount'); if (fc) fc.textContent = items.length;
+    const pc = $('vtPinCount'); if (pc) pc.textContent = pins.filter(byId).length;
+
+    // Active filters summary
+    const activeBar = $('vtActiveBar');
+    if (activeBar) {
+      const isFiltered = state.platform !== 'All' || state.exam !== 'All' || state.type !== 'All' || q;
+      if (isFiltered) {
+        activeBar.style.display = 'block';
+        activeBar.innerHTML = `<div class="vt-active-bar">
+          <div class="vt-active-tags">
+            <span class="text-slate-500 font-bold">Filtered by:</span>
+            ${state.platform !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-shapes mr-1"></i>${esc(state.platform)}</span>` : ''}
+            ${state.exam !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-graduation-cap mr-1"></i>${esc(state.exam)}</span>` : ''}
+            ${state.type !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-tag mr-1"></i>${esc(state.type)}</span>` : ''}
+            ${q ? `<span class="vt-atag"><i class="fa-solid fa-magnifying-glass mr-1"></i>"${esc(q)}"</span>` : ''}
+            <span class="text-slate-400 font-semibold text-[11px] ml-1">(${items.length} result${items.length === 1 ? '' : 's'})</span>
+          </div>
+          <button type="button" class="vt-clear-btn" onclick="epVault.reset()"><i class="fa-solid fa-rotate-left"></i> Reset all</button>
+        </div>`;
+      } else {
+        activeBar.style.display = 'none';
+        activeBar.innerHTML = '';
+      }
+    }
+
+    // Recent items bar (only in default All view)
     const rec = $('vtRecentWrap');
     if (rec) {
       const ids = LS.get(RK, []).filter(byId).slice(0, 6);
-      rec.innerHTML = (cat === 'All' && !q && ids.length) ? `<div class="vt-label" style="margin-bottom:8px"><i class="fa-solid fa-clock-rotate-left"></i> Continue where you left off</div><div class="vt-recent">${ids.map(id => { const it = byId(id); return `<div class="vt-rc" data-k="${esc(it.subtag)}" onclick="epVault.open('${it.id}')">${icon(it, 'sm')}<div style="min-width:0"><b>${esc(it.title)}</b><small>${esc(host(it.url))}</small></div></div>`; }).join('')}</div>` : '';
+      rec.innerHTML = (state.platform === 'All' && state.exam === 'All' && state.type === 'All' && !q && ids.length) ? `
+        <div class="vt-label" style="margin-bottom:8px"><i class="fa-solid fa-clock-rotate-left"></i> Continue where you left off</div>
+        <div class="vt-recent">${ids.map(id => {
+          const it = byId(id);
+          return `<div class="vt-rc" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" onclick="epVault.open('${it.id}')">
+            ${icon(it, 'sm')}
+            <div style="min-width:0"><b>${esc(it.title)}</b><small>${esc(host(it.url))}</small></div>
+          </div>`;
+        }).join('')}</div>` : '';
     }
+
+    // Empty state
     if (!items.length) {
-      grid.innerHTML = `<div class="vt-empty"><i class="fa-solid ${cat === 'Pinned' && !q ? 'fa-star' : 'fa-magnifying-glass'}"></i><b>${cat === 'Pinned' && !q ? 'Nothing pinned yet' : 'No resources match'}</b><span>${cat === 'Pinned' && !q ? 'Tap the star on any portal to keep it here.' : 'Try a different word or switch the type filter.'}</span></div>`;
+      grid.innerHTML = `
+        <div class="vt-empty">
+          <i class="fa-solid ${state.type === 'Pinned' && !q ? 'fa-star text-amber-400' : 'fa-magnifying-glass'}"></i>
+          <b>${state.type === 'Pinned' && !q ? 'Nothing pinned yet' : 'No study resources match your filters'}</b>
+          <span>${state.type === 'Pinned' && !q ? 'Tap the star on any portal card to keep it pinned here.' : 'Try changing the platform, exam track, or search keywords.'}</span>
+          <br><button type="button" class="vt-empty-btn" onclick="epVault.reset()"><i class="fa-solid fa-rotate-left mr-1.5"></i>Reset filters</button>
+        </div>`;
       return;
     }
+
+    // Render cards
     grid.innerHTML = items.map(it => {
       const on = pins.includes(it.id);
-      return `<article class="vt-card" data-k="${esc(it.subtag)}" tabindex="0" role="button" aria-label="Open ${esc(it.title)} inside EduPulse" onclick="epVault.open('${it.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();epVault.open('${it.id}')}">
-  <div class="vt-card-top">${icon(it)}
+      return `
+<article class="vt-card" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" tabindex="0" role="button" aria-label="Open ${esc(it.title)} inside EduPulse" onclick="epVault.open('${it.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();epVault.open('${it.id}')}">
+  <div class="vt-card-top">
+    ${icon(it)}
+    <span class="vt-card-pbadge">${esc(it.platform || 'Portal')}</span>
     <button type="button" class="vt-pin ${on ? 'on' : ''}" data-pin="${it.id}" aria-pressed="${on}" aria-label="${on ? 'Unpin' : 'Pin'} ${esc(it.title)}" onclick="event.stopPropagation();epVault.pin('${it.id}')"><i class="fa-${on ? 'solid' : 'regular'} fa-star"></i></button>
   </div>
   <h4>${esc(it.title)}</h4>
-  <p class="vt-host"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>External · ${esc(host(it.url))}</p>
-  <div class="vt-meta"><span class="vt-tag">${esc(it.subtag)}</span><span class="vt-badge">${esc(it.badge)}</span></div>
+  ${it.desc ? `<p class="vt-desc">${esc(it.desc)}</p>` : ''}
+  <p class="vt-host"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>${esc(host(it.url))}</p>
+  <div class="vt-meta">
+    <span class="vt-tag">${esc(it.subtag)}</span>
+    <span class="vt-cat">${esc(it.category)}</span>
+    <span class="vt-badge">${esc(it.badge)}</span>
+  </div>
   <div class="vt-actions">
     <button type="button" class="vt-open" tabindex="-1"><span>Open in app</span><i class="fa-solid fa-arrow-right text-[11px]"></i></button>
     <a class="vt-sq" href="${it.url}" target="_blank" rel="noopener noreferrer" title="Open in browser" aria-label="Open ${esc(it.title)} in browser" onclick="event.stopPropagation()"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -1946,7 +2161,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 <div class="vt-stage" id="vtStage">
   <div class="vt-skel" id="vtSkel"><div class="vt-spin"></div><b id="vtSkelT"></b><span id="vtSkelH"></span></div>
   <div class="vt-block" id="vtBlock" hidden></div>
-  <div class="vt-hint" id="vtHint" hidden><span>Blank page or “refused to connect”? Some sites don’t allow in-app viewing.</span><a id="vtHintA" target="_blank" rel="noopener noreferrer">Open in browser</a><button type="button" id="vtHintX" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="vt-hint" id="vtHint" hidden><span>Blank page or "refused to connect"? Some sites don't allow in-app viewing.</span><a id="vtHintA" target="_blank" rel="noopener noreferrer">Open in browser</a><button type="button" id="vtHintX" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button></div>
 </div>`;
     document.body.appendChild(d); V.el = d;
     $('vtBack').onclick = $('vtClose').onclick = () => close();
@@ -1959,7 +2174,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     window.addEventListener('popstate', () => { if (V.open) { V.pushed = false; hide(); } });
   }
 
-  function place() { /* sit beside the sidebar so it feels like part of the app */
+  function place() {
     if (!V.el) return;
     const c = document.querySelector('.content');
     const l = (!V.full && c && innerWidth >= 1024) ? Math.max(0, Math.round(c.getBoundingClientRect().left)) : 0;
@@ -1968,7 +2183,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 
   function hop() {
     const pins = LS.get(PK, []), list = ITEMS().slice().sort((a, b) => pins.includes(b.id) - pins.includes(a.id));
-    $('vtHop').innerHTML = list.map(it => `<button type="button" class="vt-hp ${V.cur && V.cur.id === it.id ? 'on' : ''}" data-k="${esc(it.subtag)}" onclick="epVault.open('${it.id}')">${icon(it)}${esc(it.title)}</button>`.replace('class="vt-ico "', 'class="vt-ico sm"')).join('');
+    $('vtHop').innerHTML = list.map(it => `<button type="button" class="vt-hp ${V.cur && V.cur.id === it.id ? 'on' : ''}" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" onclick="epVault.open('${it.id}')">${icon(it)}${esc(it.title)}</button>`.replace('class="vt-ico "', 'class="vt-ico sm"')).join('');
     const on = $('vtHop').querySelector('.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
   }
 
@@ -1984,6 +2199,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     V.cur = it; V.forced = !!force;
     const stage = $('vtStage'), h = host(it.url);
     V.el.setAttribute('data-k', it.subtag);
+    V.el.setAttribute('data-p', it.platform || '');
     stage.setAttribute('data-k', it.subtag);
     $('vtVIco').innerHTML = icon(it, 'sm');
     $('vtVTitle').textContent = it.title;
@@ -1996,7 +2212,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     if (!force && blocked(h)) {
       skel.classList.add('off'); prog.className = 'vt-prog';
       block.hidden = false;
-      block.innerHTML = `${icon(it)}<b>${esc(it.title)} can’t open inside the app</b><p>${esc(h)} doesn’t allow other apps to show it, so it has to open in your browser. You can still try it here.</p><div class="vt-brow"><a class="vt-btn pri" href="${it.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in browser</a><button type="button" class="vt-btn" id="vtTry"><i class="fa-solid fa-window-restore"></i> Try in app anyway</button></div>`;
+      block.innerHTML = `${icon(it)}<b>${esc(it.title)} can't open inside the app</b><p>${esc(h)} doesn't allow other apps to show it inside an iframe, so it opens best in your browser.</p><div class="vt-brow"><a class="vt-btn pri" href="${it.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in browser</a><button type="button" class="vt-btn" id="vtTry"><i class="fa-solid fa-window-restore"></i> Try in app anyway</button></div>`;
       $('vtTry').onclick = () => load(it, true);
       return;
     }
@@ -2010,7 +2226,6 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     f.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write; clipboard-read');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    /* no allow-top-navigation: a portal can never redirect EduPulse itself away */
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads allow-presentation');
     f.addEventListener('load', () => {
       if (V.cur !== it) return;
@@ -2042,8 +2257,14 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
     V.open = false; clearTimeout(V.slow); hideHint();
     V.el.classList.remove('open'); V.cur = null;
     const f = $('vtStage').querySelector('iframe'); if (f) f.remove();
-    if (typeof currentTab !== 'undefined' && currentTab === 'directory') { chips(); window.renderVaultList(); }
+    if (typeof currentTab !== 'undefined' && currentTab === 'directory') {
+      renderPlatformShelf();
+      renderExamFilters();
+      renderTypeFilters();
+      window.renderVaultList();
+    }
   }
+
   function close() {
     if (!V.open) return;
     hide();
@@ -2053,23 +2274,65 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
   function pin(id) {
     let p = LS.get(PK, []);
     const on = !p.includes(id); p = on ? [id].concat(p) : p.filter(x => x !== id); LS.set(PK, p);
-    document.querySelectorAll('[data-pin="' + id + '"]').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = `<i class="fa-${on ? 'solid' : 'regular'} fa-star"></i>`; });
-    chips();
-    if ((window.currentVaultCat || 'All') === 'Pinned') window.renderVaultList();
+    document.querySelectorAll('[data-pin="' + id + '"]').forEach(b => {
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+      b.innerHTML = `<i class="fa-${on ? 'solid' : 'regular'} fa-star"></i>`;
+    });
+    renderTypeFilters();
+    if (state.type === 'Pinned') window.renderVaultList();
     toast(on ? 'Pinned to the top' : 'Unpinned');
   }
+
   function copy(id) {
     const it = byId(id); if (!it) return;
     const done = () => toast('Link copied to clipboard!');
     try { navigator.clipboard.writeText(it.url).then(done, () => toast('Could not copy', 'warning')); } catch (e) { toast('Could not copy', 'warning'); }
   }
-  function cat(c) { window.currentVaultCat = c; chips(); window.renderVaultList(); }
+
+  function platform(p) {
+    state.platform = p;
+    renderPlatformShelf();
+    window.renderVaultList();
+  }
+
+  function exam(e) {
+    state.exam = e;
+    renderExamFilters();
+    window.renderVaultList();
+  }
+
+  function type(t) {
+    state.type = t;
+    window.currentVaultCat = t;
+    renderTypeFilters();
+    window.renderVaultList();
+  }
+
+  function reset() {
+    state.platform = 'All';
+    state.exam = 'All';
+    state.type = 'All';
+    state.q = '';
+    window.currentVaultCat = 'All';
+    const inp = $('vaultSearchInput'); if (inp) inp.value = '';
+    renderPlatformShelf();
+    renderExamFilters();
+    renderTypeFilters();
+    window.renderVaultList();
+    toast('Filters reset to show all portals');
+  }
+
+  // Backwards compatibility for legacy calls
+  function cat(c) {
+    type(c);
+  }
 
   /* leaving the Vault (sidebar, shortcuts, palette) closes the viewer */
   const _sw = window.switchTab;
   if (typeof _sw === 'function') window.switchTab = function () { if (V.open) close(); return _sw.apply(this, arguments); };
 
-  window.epVault = { render, open, close, pin, copy, cat };
+  window.epVault = { render, open, close, pin, copy, cat, platform, exam, type, reset };
 })();
 
 ;
