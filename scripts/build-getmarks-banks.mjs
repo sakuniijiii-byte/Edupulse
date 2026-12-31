@@ -49,11 +49,12 @@ for (const r of records) {
   groups.get(key).items.push(r);
 }
 
-// rank chapters by size, then by subject/chapter name for stability
-const chapters = [...groups.values()]
-  .filter((g) => g.items.length >= MIN)
+// rank chapters by size, then by subject/chapter name for stability.
+// the cap applies per exam family, so a big JEE crawl cannot crowd out NEET chapters
+const chapters = ['neet', 'jee'].flatMap((family) => [...groups.values()]
+  .filter((g) => g.items.length >= MIN && g.family === family)
   .sort((a, b) => b.items.length - a.items.length || a.chapter.localeCompare(b.chapter))
-  .slice(0, MAX_CHAPTERS);
+  .slice(0, MAX_CHAPTERS));
 
 const written = [];
 let total = 0;
