@@ -181,6 +181,14 @@ def main() -> int:
             "/api/",
             "courseDetail",
             "courseListing",
+            "bookdemo",
+            "callback",
+            "lead",
+            "enroll",
+            "checkout",
+            "myCourses",
+            "register",
+            "webengage",
         ):
             pos = 0
             while True:
