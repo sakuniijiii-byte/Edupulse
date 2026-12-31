@@ -249,6 +249,20 @@ def main() -> int:
     if build_id:
         candidates.append(f"{SITE}/_next/data/{build_id}{COURSE_PATH}.json")
         candidates.append(f"{SITE}/_next/data/{build_id}/neet.json")
+    # Read-only public GET endpoints resolved from bundle chunk 8024
+    # (bases: p/h = https://cms-digital.aakash.ac.in[/cms],
+    #  u = https://crystal-live01.aakash.ac.in/java/crystalApi/).
+    # Auth/write endpoints in the same client (enrollNow, myCourses,
+    # wishlist/add, reset-password, signUp, lead, uploadFile) are
+    # documented from source only and deliberately NOT probed.
+    candidates += [
+        "https://cms-digital.aakash.ac.in/",
+        "https://cms-digital.aakash.ac.in/cms/external/business-unit/get-course-map?BU=AESL",
+        "https://cms-digital.aakash.ac.in/cms/external/business-unit/get-course-map",
+        "https://cms-digital.aakash.ac.in/cms/external/courses?BU=AESL&courseIds=1",
+        "https://cms-digital.aakash.ac.in/cms/external/courses",
+        "https://crystal-live01.aakash.ac.in/java/crystalApi/courses/master/holidayForIcon",
+    ]
     for url in candidates:
         pstatus, pctype, body = fetch(url, impersonate, accept="application/json,*/*")
         preview = short(body) if pstatus else short(body)
