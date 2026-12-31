@@ -34,7 +34,7 @@ fontScale: 1,
 dailyGoalQuestions: 30
 };
 
-const ATTEMPT_HISTORY_CAP = 100;
+const ATTEMPT_HISTORY_CAP = 500;
 const ATTEMPT_ARCHIVE_KEY = 'edupulse_attempt_totals_v1';
 const StorageModule = {
 archivedTotals() {
@@ -84,7 +84,7 @@ return true;
 console.warn(`Storage write error for ${key}, trimming attempts...`, e);
 if (key === STORAGE_KEYS.attempts) {
 try {
-const trimmed = (Array.isArray(value) ? value : []).slice(0, 100);
+const trimmed = (Array.isArray(value) ? value : []).slice(0, ATTEMPT_HISTORY_CAP);
 localStorage.setItem(key, JSON.stringify(trimmed));
 return true;
 } catch (err) {
@@ -105,6 +105,16 @@ this.set(STORAGE_KEYS.settings, defaultSettings);
 }
 if (!localStorage.getItem(STORAGE_KEYS.attempts)) {
 this.set(STORAGE_KEYS.attempts, []);
+} else {
+try {
+  const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.attempts) || '[]');
+  if (Array.isArray(stored)) {
+    const cleaned = stored.filter(a => a && !String(a.id || '').startsWith('att_np_'));
+    if (cleaned.length !== stored.length) {
+      localStorage.setItem(STORAGE_KEYS.attempts, JSON.stringify(cleaned));
+    }
+  }
+} catch (_) {}
 }
 if (!localStorage.getItem(STORAGE_KEYS.qstats)) {
 this.set(STORAGE_KEYS.qstats, {});
@@ -3254,19 +3264,25 @@ let selectedBatchSubject = 'Physics';
 let batchTestsDatabase = [];
 
 async function loadBatchTestsDatabase() {
+  if (Array.isArray(window.EduPulseCatalog?.seriesDatabase) && window.EduPulseCatalog.seriesDatabase.length > 0) {
+    batchTestsDatabase = window.EduPulseCatalog.seriesDatabase;
+  }
   try {
     const res = await fetch('test/index.json', { cache: 'no-cache' });
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         batchTestsDatabase = data;
+        if (typeof currentTab !== 'undefined' && currentTab === 'mock') renderView();
         return;
       }
     }
   } catch (e) {
     console.warn("Using default embedded batch test series:", e);
   }
-  batchTestsDatabase = [];
+  if (!batchTestsDatabase.length && Array.isArray(window.EduPulseCatalog?.seriesDatabase)) {
+    batchTestsDatabase = window.EduPulseCatalog.seriesDatabase;
+  }
 }
 loadBatchTestsDatabase();
 
@@ -3311,7 +3327,7 @@ function scheduledTestItems() {
 function completedTestAttempts() {
   const attempts = StorageModule.get(STORAGE_KEYS.attempts, []);
   return (Array.isArray(attempts) ? attempts : [])
-    .filter(attempt => attempt && (attempt.mode === 'test' || attempt.mode === 'mock'))
+    .filter(attempt => attempt && (attempt.mode === 'test' || attempt.mode === 'mock') && !String(attempt.id || '').startsWith('att_np_'))
     .sort((a, b) => Number(b.finishedAt || 0) - Number(a.finishedAt || 0));
 }
 
@@ -3353,6 +3369,7 @@ function buildCompletedTestsView() {
       <div class="ct-facts"><span><i class="fa-solid fa-star" aria-hidden="true"></i> ${Number(attempt.score) || 0}/${Number(attempt.maxScore) || 0} marks</span>${attempt.timeSpentSeconds ? `<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${mins(attempt)} min</span>` : ''}</div>
       <div class="ct-acts">
         <button type="button" class="ct-btn main" onclick="openTestAnalysis('${id}')"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Analyze</button>
+        ${attempt.libraryTest ? `<button type="button" class="ct-btn" onclick="if (window.EduPulseLibrary?.startTest) { EduPulseLibrary.startTest('${jsArg(attempt.libraryTest.batchId)}', '${jsArg(attempt.libraryTest.slug)}'); } else { setView('tests'); }"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retake CBT</button>` : ''}
         <button type="button" class="ct-btn" ${reviewable ? '' : 'disabled'} onclick="practiceFromTest('${id}','missed')">Revise missed</button>
         <button type="button" class="ct-btn" ${reviewable ? '' : 'disabled'} onclick="practiceFromTest('${id}','marked')">Flagged</button>
       </div>
@@ -3404,18 +3421,40 @@ function openBatchSyllabusModal(testTitle, syllabusList = []) {
   `, `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs">Close</button>`);
 }
 
-async function startBatchTestAttempt(testObj, seriesTitle) {
-  setModal('Preparing CBT Test Paper', testObj.title, `
+async function startBatchTestAttempt(testParam, seriesTitle) {
+  let testObj = testParam;
+  if (typeof testParam === 'string') {
+    const list = Array.isArray(batchTestsDatabase) && batchTestsDatabase.length ? batchTestsDatabase : (window.EduPulseCatalog?.seriesDatabase || []);
+    for (const s of list) {
+      const found = (s.tests || []).find(t => t.id === testParam || t.slug === testParam);
+      if (found) { testObj = found; if (!seriesTitle) seriesTitle = s.title; break; }
+    }
+  }
+  if (!testObj) return;
+
+  const testTitle = testObj.title || testObj.name || 'CBT Test';
+  const sTitle = seriesTitle || (typeof selectedBatchSeries !== 'undefined' && selectedBatchSeries?.title) || testObj.batchName || '';
+
+  setModal('Preparing CBT Test Paper', testTitle, `
     <div class="flex flex-col items-center justify-center py-10 space-y-4">
       <i class="fa-solid fa-spinner fa-spin text-4xl text-teal-600 mb-2"></i>
-      <p class="text-sm font-black text-slate-800 dark:text-slate-100">Loading ${testObj.questions} Questions for ${escapeHtml(testObj.title)}...</p>
-      <span class="text-xs text-slate-500 font-bold">${seriesTitle}</span>
+      <p class="text-sm font-black text-slate-800 dark:text-slate-100">Loading ${testObj.questions || 180} Questions for ${escapeHtml(testTitle)}...</p>
+      <span class="text-xs text-slate-500 font-bold">${escapeHtml(sTitle)}</span>
     </div>
   `);
 
   try {
+    if (window.EduPulseLibrary?.startTest && testObj.batchId && testObj.slug) {
+      await window.EduPulseLibrary.startTest(testObj.batchId, testObj.slug);
+      return;
+    }
+  } catch (libErr) {
+    console.warn('EduPulseLibrary.startTest failed, falling back to direct paper loader:', libErr);
+  }
+
+  try {
     let rawQuestions = null;
-    const fetchPath = testObj.dataFile || `test/${testObj.id}.json`;
+    const fetchPath = testObj.dataFile || `data/neetpulse/test/${testObj.batchId}/${testObj.slug}.json` || `test/${testObj.id}.json`;
 
     try {
       let res = await fetch(fetchPath, { cache: 'no-cache' }).catch(() => null);
@@ -3424,7 +3463,31 @@ async function startBatchTestAttempt(testObj, seriesTitle) {
         const raw = await res.json();
         const list = Array.isArray(raw) ? raw : (raw.qs || raw.questions || []);
         if (list.length > 0) {
-          rawQuestions = list.map((q, i) => { const nq = normalizeQuestion(q, i, testObj.title); return nq && { ...nq, qKey: nq.qKey || `batch_${testObj.id}_${i}`, subject: testObj.subject, sourceChapter: testObj.title }; }).filter(Boolean);
+          rawQuestions = list.map((q, i) => {
+            if (q.content && q.content.qns_content) {
+              const rawStem = q.content.qns_content.text || '';
+              const stem = String(rawStem).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+              const opts = (q.content.options || []).map((o, idx) => {
+                const ot = String(o.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                return ot || `Option ${String.fromCharCode(65 + idx)}`;
+              });
+              let c = 0;
+              try { const a = JSON.parse(q.content.answer); c = Array.isArray(a) ? a[0] : Number(a); } catch (_) {}
+              return {
+                qKey: `batch_${testObj.id}_${i}`,
+                id: q.id || String(i),
+                question: stem || 'Question diagram',
+                options: opts.length >= 2 ? opts : ['A', 'B', 'C', 'D'],
+                correct: Number.isInteger(c) && c >= 0 && c < opts.length ? c : 0,
+                acceptedCorrect: [c],
+                explanation: '',
+                subject: testObj.subject || 'Mixed',
+                sourceChapter: testTitle
+              };
+            }
+            const nq = normalizeQuestion(q, i, testTitle);
+            return nq && { ...nq, qKey: nq.qKey || `batch_${testObj.id}_${i}`, subject: testObj.subject || 'Mixed', sourceChapter: testTitle };
+          }).filter(Boolean);
         }
       }
     } catch (e) {
@@ -5458,7 +5521,21 @@ function openTestAnalysis(attemptId) {
   const reviews = StorageModule.get(TEST_REVIEW_KEY, {}) || {};
   const questions = Array.isArray(reviews[attemptId]?.questions) ? reviews[attemptId].questions : [];
   if (!questions.length) {
-    setModal('Test analysis', attempt.chapter || 'Completed test', `<div class="space-y-3"><p class="text-sm font-bold">${Number(attempt.accuracy) || 0}% accuracy · ${Number(attempt.correct) || 0} correct · ${Number(attempt.wrong) || 0} incorrect.</p><p class="text-xs text-slate-500">This older attempt has a saved summary only. Detailed question review is available for the two most recent tests.</p></div>`, '<button type="button" onclick="closeModal()" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white">Close</button>');
+    const libBtn = attempt.libraryTest ? `<button type="button" onclick="closeModal(); if (window.EduPulseLibrary?.startTest) { EduPulseLibrary.startTest('${jsArg(attempt.libraryTest.batchId)}', '${jsArg(attempt.libraryTest.slug)}'); } else { setView('tests'); }" class="rounded-xl bg-teal-600 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700">Retake CBT</button>` : '';
+    setModal(
+      'Test analysis',
+      attempt.chapter || 'Completed test',
+      `<div class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="rounded-xl bg-teal-500/10 p-3"><small class="text-[11px] font-black uppercase text-teal-700">Score</small><b class="mt-1 block text-lg font-black text-teal-800 dark:text-teal-300">${attempt.score}/${attempt.maxScore}</b></div>
+          <div class="rounded-xl bg-emerald-500/10 p-3"><small class="text-[11px] font-black uppercase text-emerald-700">Accuracy</small><b class="mt-1 block text-lg font-black text-emerald-800 dark:text-emerald-300">${attempt.accuracy}%</b></div>
+          <div class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3"><small class="text-[11px] font-black uppercase text-slate-500">Correct / Attempted</small><b class="mt-1 block text-lg font-black text-slate-800 dark:text-slate-100">${attempt.correct}/${attempt.attempted}</b></div>
+          <div class="rounded-xl bg-amber-500/10 p-3"><small class="text-[11px] font-black uppercase text-amber-700">Skipped</small><b class="mt-1 block text-lg font-black text-amber-800 dark:text-amber-300">${attempt.skipped}</b></div>
+        </div>
+        <p class="text-xs text-slate-500">Completed test record saved with full CBT performance statistics. You can retake this test in the CBT engine anytime to generate new question-by-question review data.</p>
+      </div>`,
+      `<div class="flex items-center gap-2 justify-end">${libBtn}<button type="button" onclick="closeModal()" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200">Close</button></div>`
+    );
     return;
   }
 
@@ -6246,7 +6323,7 @@ main.innerHTML = `
               const av = getTestAvailability(t);
               const status = av === 'scheduled' ? '<span class="tp-st is-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i> Scheduled</span>' : av === 'past' ? '<span class="tp-st is-past">Past · practise anytime</span>' : '<span class="tp-st is-live"><i class="fa-solid fa-circle" aria-hidden="true"></i> Available</span>';
               const act = av !== 'scheduled'
-                ? `<button type="button" class="tp-go" onclick="startBatchTestAttempt(${JSON.stringify(t).replace(/"/g, '&quot;')}, '${jsArg(selectedBatchSeries.title)}')">${av === 'past' ? 'Practise paper' : 'Attempt'} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
+                ? `<button type="button" class="tp-go" onclick="startBatchTestAttempt('${jsArg(t.id)}', '${jsArg(selectedBatchSeries.title)}')">${av === 'past' ? 'Practise paper' : 'Attempt'} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
                 : `<span class="tp-opens"><i class="fa-solid fa-lock" aria-hidden="true"></i> Opens ${escapeHtml(t.schedule || 'when announced')}</span>`;
               return `
             <article class="tp-paper${av === 'scheduled' ? ' is-lock' : ''}">

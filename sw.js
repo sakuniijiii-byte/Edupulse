@@ -78,7 +78,7 @@ self.addEventListener('fetch', (event) => {
   // Bank catalogs must reflect the current deployment; stale-while-revalidate
   // can otherwise hide a newly published exercise until the next page load.
   if (url.origin === self.location.origin &&
-      (url.pathname === '/data/practice-bank-index.json' || url.pathname === '/data/pdf-site-manifest.json')) {
+      (url.pathname === '/data/practice-bank-index.json' || url.pathname === '/data/pdf-site-manifest.json' || url.pathname.startsWith('/data/neetpulse/') || url.pathname.startsWith('/test/'))) {
     event.respondWith(networkFirst(req, RUNTIME));
     return;
   }

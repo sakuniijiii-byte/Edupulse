@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const catalog = window.EduPulseCatalog || { batches: [], subjects: [], chapters: {}, fallbackTests: {} };
+  const catalog = window.EduPulseCatalog || { batches: [], subjects: [], chapters: {}, fallbackTests: {}, seriesDatabase: [] };
   const ATTEMPTS_KEY = 'edupulse_neet_pulse_attempts_v1';
   const state = {
     view: null, testMode: 'library', batch: '', test: '', subject: '', chapter: '', material: '',
@@ -355,6 +355,17 @@
       cache.tests[batchId] = tests;
       return tests;
     } catch (error) {
+      const series = window.EduPulseCatalog?.seriesDatabase?.find((s) => s.id === batchId);
+      if (series && Array.isArray(series.tests) && series.tests.length) {
+        const tests = series.tests.map((t) => ({
+          ...t,
+          name: t.title || t.name,
+          questionCount: t.questions || t.questionCount || 180,
+          pageCount: 10
+        }));
+        cache.tests[batchId] = tests;
+        return tests;
+      }
       if (!localData.manifest && catalog.fallbackTests[batchId]) return catalog.fallbackTests[batchId];
       throw error;
     }
@@ -590,9 +601,18 @@
   }
 
   async function loadTest(batchId, slug) {
-    let first;
+    let first = null;
     try { first = await requestTest(batchId, slug); }
-    catch (_) { first = await requestTest(batchId, slug, 1); }
+    catch (_) {
+      try { first = await requestTest(batchId, slug, 1); } catch (e) {}
+    }
+    if (!first || !Array.isArray(first.questions) || !first.questions.length) {
+      try {
+        const directRes = await fetch(`/data/neetpulse/test/${encodeURIComponent(batchId)}/${encodeURIComponent(slug)}.json`, { cache: 'no-store' });
+        if (directRes.ok) first = await directRes.json();
+      } catch (_) {}
+    }
+    if (!first) throw new Error('Test paper data could not be loaded.');
     if (first.exportComplete === false) {
       throw new Error('This local test export is incomplete. Import the missing question pages before starting it.');
     }
@@ -1003,9 +1023,37 @@
 
   async function startTest(batchId, slug) {
     try {
-      const tests = state.tests || await loadTests(batchId);
-      const test = tests.find((item) => item.slug === slug || item.id === slug);
-      if (!test) throw new Error('This test is not in the selected batch catalog.');
+      let tests = (state.batch === batchId && Array.isArray(state.tests) && state.tests.length) ? state.tests : null;
+      if (!tests) {
+        tests = await loadTests(batchId).catch(() => null);
+      }
+      if (!tests || !tests.length) {
+        const series = window.EduPulseCatalog?.seriesDatabase?.find((s) => s.id === batchId || s.title === batchId);
+        if (series && Array.isArray(series.tests)) {
+          tests = series.tests.map((t) => ({
+            ...t,
+            name: t.title || t.name,
+            questionCount: t.questions || t.questionCount || 180,
+            pageCount: 10
+          }));
+        }
+      }
+      if (!tests || !tests.length) {
+        tests = catalog.fallbackTests?.[batchId] || [];
+      }
+
+      const cleanSlug = String(slug || '').toLowerCase();
+      const test = (tests || []).find((item) => {
+        if (!item) return false;
+        const s = String(item.slug || '').toLowerCase();
+        const id = String(item.id || '').toLowerCase();
+        return s === cleanSlug || id === cleanSlug || id.endsWith(`--${cleanSlug}`) || s.endsWith(`--${cleanSlug}`);
+      }) || {
+        id: `${batchId}--${slug}`,
+        batchId: batchId,
+        slug: slug,
+        name: slug.replace(/-/g, ' ').toUpperCase()
+      };
       state.batch = batchId; state.test = test.slug; state.tests = tests;
       writeRoute('push');
       const button = Array.from(document.querySelectorAll('[data-ep-lib="start-test"]')).find((item) => item.dataset.batch === batchId && item.dataset.test === test.slug);
@@ -1025,6 +1073,7 @@
     } catch (error) {
       notify(error.message || 'Could not prepare this test.', 'error');
       refresh();
+      throw error;
     }
   }
 
@@ -1146,6 +1195,22 @@
   function init() {
     if (initialized) return;
     initialized = true;
+    try {
+      const raw = localStorage.getItem(ATTEMPTS_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') {
+          let changed = false;
+          Object.keys(obj).forEach(k => {
+            if (obj[k]?.attemptId && String(obj[k].attemptId).startsWith('att_np_')) {
+              delete obj[k];
+              changed = true;
+            }
+          });
+          if (changed) localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(obj));
+        }
+      }
+    } catch (_) {}
     injectStyles();
     ensureNavigation();
     readRoute();
@@ -1162,6 +1227,7 @@
 
   window.EduPulseLibrary = {
     init, openTests, openNotes, showClassicTests, onTab, renderTests, renderNotes,
+    startTest, openSyllabus,
     recordTestAttempt, proxyUrl, localRoute,
     // Exposed for lightweight local verification and future catalog tooling.
     _state: state, _catalog: catalog, _localData: localData, _contentAssets: contentAssets,
