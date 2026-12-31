@@ -116,7 +116,17 @@ endpoint is unknown (see §7).
 
 ## 4. Linked subdomains
 
-### 4.1 `browser.arivihan.com` — onboarding + store app
+### 4.1 `browser.arivihan.com` (+ `app.arivihan.com`) — onboarding + store app
+
+`app.arivihan.com` was found in a later guessed-DNS pass (see NEET doc
+§2.5): it resolves (CNAME to the same ELB as `browser.`, below) and serves
+the same onboarding at `/` and store at `/store`, plus a PWA
+`manifest.webmanifest` whose `related_applications` points at the Play
+listing `arivihan.technologies.doubtbuzzter2`. Guessed NEET-named
+subdomains (`neet.`, `neetgpt.`, `api.`, `study.`, `course.`, `batch.`,
+`doctors.`, …) do not resolve. `tutor.arivihan.com` (a 2025 CT-log name)
+currently returns a CNAME to a dead ELB target with no A record
+(Google DoH, Status 3) — a dangling-looking DNS record, noted as fact only.
 
 | URL | Observation |
 |---|---|
@@ -171,6 +181,7 @@ OK   browser.arivihan.com                    (same three addresses)
 OK   tutor-agent-frontend.arivihan.com       (same three addresses)
 FAIL arivihan.app                            gaierror: Name or service not known
 FAIL events.arivihan.com                     gaierror: No address associated with hostname (§4.4)
+OK   app.arivihan.com                        CNAME k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com -> same 3 IPs (§4.1, via Google DoH)
 OK   d30lmobgrc5gb8.cloudfront.net          (multiple CloudFront A/AAAA)
 OK   d2ztt6so6c3jo0.cloudfront.net          (multiple CloudFront A/AAAA)
 ```

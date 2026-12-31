@@ -194,6 +194,58 @@ separate NEETGPT API/host was found.
   `bit.ly/4yHgd0h` (see §2.2 table). Promo codes/dates are as posted;
   expiry as stated in-post.
 
+### 2.5 Third pass — guessed candidates + more tools (2026-12-31)
+
+Tools added this pass: sandbox DNS (`getaddrinfo`), Google DNS-over-HTTPS
+(`dns.google/resolve`), Wayback **CDX** prefix queries, and exact-match web
+searches. Guessing was limited to DNS checks and a handful of public
+marketing-style paths on already-live hosts — no login, admin, API or
+parameter probing.
+
+**Guessed subdomains (DNS only):** of 14 candidates checked, only
+`app.arivihan.com` resolves (controls `browser.…` also resolves;
+`events.…` fails as before). No-DNS: `neet.`, `neetgpt.`, `api.`, `m.`,
+`study.`, `learn.`, `course.`, `batch.`, `doctors.`, `neetbatch.`
+(all `Errno -5` in the sandbox resolver).
+
+**New live host found by guessing — `app.arivihan.com`:**
+
+| URL | Evidence |
+|---|---|
+| `https://app.arivihan.com/` | **Live.** Same onboarding as `browser.…` (“Aapka lakshya kya hai?”) with `app.…`-hosted brand images (`/images/onboarding/brand-logo.png`). Title “Arivihan – India's First Vernacular Online Learning Platform”. |
+| `https://app.arivihan.com/store` | **Live.** Same store shell as `browser.…/store` (“Abhi ke liye products available nahi hain”, `/images/store-no-products.svg`). |
+| `https://app.arivihan.com/neetgpt` (guess) | Lands on `/` onboarding (fetcher final URL = root) — no distinct NEETGPT route/content. |
+| `https://browser.arivihan.com/neetgpt` (guess) | Same: lands on `/` onboarding. |
+| `https://app.arivihan.com/manifest.webmanifest` | **Live.** PWA manifest: name “Arivihan - Free Education for All”, `related_applications: [{platform: play, id: arivihan.technologies.doubtbuzzter2, …}]` — officially tying the web app to the Play listing. |
+
+**Guessed apex paths (all fetch-failed, 404-like):** `/neetgpt`,
+`/doctors-batch`, `/neet-batch`, `/neet-2027` (plus `/neet` from earlier
+passes). Wayback CDX `url=arivihan.com/neet*` → `[]` (no archived
+captures under that prefix).
+
+**Wayback CDX for `app.arivihan.com\*`** (collapsed, limit 100): captures
+exist — root on 2026-12-11, plus 2026-11-14 / 2026-12-11 `_next/static`
+chunks (incl. a Turbopack chunk → Next.js), `favicon.ico`, PWA icons,
+onboarding brand image and `manifest.webmanifest`. No archived
+`/store` or `/neetgpt` route in the collapsed list.
+
+**DNS shape (Google DoH, this pass):** `app.`, `browser.` and
+`tutor-agent-frontend.arivihan.com` all CNAME (TTL 300) to
+`k8s-internalprodarivi-8cc5b485da-656823054.ap-south-1.elb.amazonaws.com`
+→ the same three ELB IPs (TTL 60); the apex returns those IPs directly.
+By contrast `tutor.arivihan.com` (a CT-log name from 2025) returns
+Status 3 with a CNAME to a *different* ELB name
+(`7a7f48df…-729573735.ap-south-1.elb.amazonaws.com`) whose target has no
+A record — a dead/dangling-looking record. Recorded as a DNS fact only;
+no takeover/claim attempt was made (or warranted on this evidence).
+
+**Online-research context (search-sourced, not independently verified):**
+a 2026-09-30 Times of India report on Arivihan's $10M Series A (Accel/
+Prosus) says the ₹51 plan drew 4 lakh+ paid students and cites the
+company that ~5,000 students used its NEET offering in the recent cycle,
+three securing top-100 ranks. Treat company-cited figures as claims in
+that article, not as measurements from this probe.
+
 ---
 
 ## 3. Newly found, NEET-applicable (not NEET-specific)

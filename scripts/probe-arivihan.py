@@ -119,6 +119,9 @@ KNOWN_ENDPOINTS: list[dict[str, str]] = [
     {"url": "https://arivihan.com/sitemap.xml", "kind": "discovery", "note": "sitemap (blog URLs; parsed, not crawled, by default)"},
     {"url": "https://arivihan.com/.well-known/security.txt", "kind": "discovery", "note": "security.txt (not found via fetcher; verify locally)"},
     # store / onboarding app
+    {"url": "https://app.arivihan.com/", "kind": "page", "note": "onboarding app host (guessed DNS, found live; same ELB/backend as browser)"},
+    {"url": "https://app.arivihan.com/store", "kind": "page", "note": "store on app host (same no-products shell as browser)"},
+    {"url": "https://app.arivihan.com/manifest.webmanifest", "kind": "discovery", "note": "PWA manifest (related_applications -> Play id doubtbuzzter2)"},
     {"url": "https://browser.arivihan.com/", "kind": "page", "note": "onboarding (goal/medium picker)"},
     {"url": "https://browser.arivihan.com/store", "kind": "page", "note": "store (observed: no products available)"},
     {"url": "https://browser.arivihan.com/store/orders", "kind": "login-gated", "note": "orders — observed 'Login required' unauthenticated"},
@@ -146,6 +149,7 @@ HOSTS_FOR_DNS = [
     "browser.arivihan.com",
     "tutor-agent-frontend.arivihan.com",
     "events.arivihan.com",
+    "app.arivihan.com",
     "arivihan.app",
     "d30lmobgrc5gb8.cloudfront.net",
     "d2ztt6so6c3jo0.cloudfront.net",
