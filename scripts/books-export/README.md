@@ -176,6 +176,19 @@ Bookmarklets, same pattern as §2:
 **⬇ GM Export books + PYQs** — that's the only route that produces the full
 PYQ file on a phone.
 
+### Searching what the public crawl contains
+
+```bash
+node scripts/getmarks-public-search.mjs verma            # 0 hits — MARKS public = exam PYQs only
+node scripts/getmarks-public-search.mjs photoelectric    # hits in the NEET crawl
+node scripts/getmarks-public-search.mjs "hc verma" --banks   # searches data/*.json too
+```
+
+(`--banks` also scans every `data/*.json` bank, which is how the 64 existing
+`*-hc-verma-ex*.json` banks — 1870 HC Verma questions, already in the repo from
+an earlier import — show up. MARKS's own public pages contain none of them;
+its Books module `/api/v4/neet/books` is token-gated.)
+
 ### No-login route — public question pages → practice banks (no token at all)
 
 Everything above needs your session. There is also an **anonymous** route: MARKS

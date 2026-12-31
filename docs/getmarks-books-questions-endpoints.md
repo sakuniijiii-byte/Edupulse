@@ -396,6 +396,23 @@ Chapter listing pages (`/exams/neet-chapter-wise-pyq/<subject>/<chapter>`) are c
 
 Reproduce: `gh workflow run getmarks-public.yml --ref arena/3f5bb551-edupulse -f max=1200 -f listings=60`, then `node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data --min 5 --max-chapters 60 --max-questions 2500 --prune && node scripts/generate-practice-bank-index.mjs --write`.
 
+### 6d. "Is HC Verma in there?" — no, and here is the evidence
+
+Asked whether the accessible MARKS questions contain **H.C. Verma** (Concepts of Physics) material. They do not, on the public surface:
+
+| Check | Result |
+|---|---|
+| `scripts/getmarks-public-search.mjs verma` over the 1200-page crawl | **0 hits** (stem, options, solution, chapter, topic, exam, URL slug) |
+| same over the 59 built getmarks banks | 0 hits |
+| live bundle recon (`live-chunks.json`, 102 chunks) for `verma` / `hcv` | 0 hits — book titles are not hardcoded, they come from `/api/v4/neet/books` |
+| public site structure (`www.getmarks.app/exams`) | 21 exams / 794 papers / 136k questions, **all exam PYQs** (JEE Main, JEE Adv, NEET, BITSAT, NDA, KVPY, NTA Abhyas, …). No books section, no `/books` route (404) |
+| archived CDX for `web.getmarks.app` + `getmarks.app` filtered on `book\|verma\|reference` | only `neet-bookBundle` **page chunks** (they call `/api/v4/neet/books`) and question pages that merely contain the word "book"; no archived `_next/data/.../neet-bookBundle.json`, no verma page |
+| Play Store listing (`com.scoremarks.marks`) | describes PYQ practice only — no books mentioned |
+
+So MARKS's public data = exam PYQs. The **Books** module (`/neet-bookBundle`, `GET /api/v4/neet/books`, module `booksBundle`) is the only place book content could live, and it is token-gated; whether its "Must-Do Digital Books" list includes H.C. Verma can only be answered by `GET https://production.getmarks.app/api/v4/neet/books` with a bearer token (the probe does exactly this).
+
+**Edupulse already has HC Verma**, from an earlier import (present in the base commit `980c70f`, unrelated to MARKS): **64 banks · 1870 questions** — `data/physics-*-hc-verma-ex{1,2,3,4}.json` (`sourceId: "hc-verma"`, `sourceLabel: "HC Verma Vol 2"`, exercises = Objective I/II + worked exercises, `topic: "HC Verma Ch <n> · <chapter>"`, ids like `hcv39-oi-1`), all 64 present in `data/practice-bank-index.json`.
+
 ---
 
 ## 7. Open questions / next probes (ranked)
