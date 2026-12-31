@@ -1,0 +1,1191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Motion In One Dimension",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a0ae77ec9ba4cd28e744022",
+   "no": 1,
+   "q": "The following plots show variation of velocity ( $v$ ) with time ( $t$ ), of a ball thrown vertically upward, and falling back. Which of the following plots is/are correct ?",
+   "o": [
+    "C only",
+    "D only",
+    "B only",
+    "A and E only"
+   ],
+   "a": 1,
+   "s": "Let the upward direction be considered positive. When a ball is thrown vertically upward with an initial velocity $u$ , it moves under the constant downward acceleration due to gravity ( $a = -g$ ). The velocity $v$ at any time $t$ is given by the kinematic equation: $v = u + at$ $\\Rightarrow v = u - gt$ This equation represents a straight line with a positive y-intercept ( $u$ ) and a constant negative slope ( $-g$ ). Initially, the velocity is positive and decreases linearly until it becomes zero at the highest point. As the ball falls back down, the velocity becomes negative and its magnitude increases linearly. Plot C correctly shows a straight line starting from a positive value on the v-axis, crossing the t-axis, and continuing with a constant negative slope. Answer: C only",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-following-plots-show-variation-of-velocity-6a0ae77ec9ba4cd28e744022"
+  },
+  {
+   "id": "gm-682c9a96c2281abe1696a0b5",
+   "no": 2,
+   "q": "Two cities X and Y are connected by a regular bus service with a bus leaving in either direction every T min. A girl is driving scooty with a speed of 60 $\\mathrm{km} / \\mathrm{h}$ in the direction X to Y notices that a bus goes past her every 30 minutes in the direction of her motion, and every 10 minutes in the opposite direction. Choose the correct option for the period T of the bus service and the speed (assumed constant) of the buses.",
+   "o": [
+    "$9 \\mathrm{~min}, 40 \\mathrm{~km} / \\mathrm{h}$",
+    "$25 \\mathrm{~min}, 100 \\mathrm{~km} / \\mathrm{h}$",
+    "$10 \\mathrm{~min}, 90 \\mathrm{~km} / \\mathrm{h}$",
+    "$15 \\mathrm{~min}, 120 \\mathrm{~km} / \\mathrm{h}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{t}_1=30 \\mathrm{~min}=\\frac{1}{2} \\mathrm{hr}$ $\\begin{aligned} \\mathrm{t}_2 & =10 \\mathrm{~min}=\\frac{1}{6} \\mathrm{hr} \\\\ \\mathrm{~V}_{\\mathrm{B}} & =\\text { Speed of Bus } \\\\ \\mathrm{V}_{\\mathrm{S}} & =\\text { Speed of scooty (girl) } \\end{aligned}$ (Same direction) (Opposite direction) $\\begin{aligned} & d=\\left(V_B-V_S\\right) t_1=\\left(V_B+V_S\\right) t_2 \\\\ & \\Rightarrow\\left(V_B-60\\right) \\frac{1}{2}=\\left(V_B+60\\right) \\frac{1}{6} \\\\ & 3 V_B-180=V_B+ 60 \\\\ & 2 V_B=240 \\\\ & \\Rightarrow V_B=120 \\mathrm{~km} / \\mathrm{hr} \\text { } \\end{aligned}$ Distance $=\\left(\\mathrm{V}_{\\mathrm{B}}-\\mathrm{V}_{\\mathrm{S}}\\right) \\mathrm{t}_1$ $\\begin{aligned} & \\mathrm{D}=(120-60) \\frac{1}{2}=30 \\mathrm{~km} \\\\ & \\mathrm{t}=\\frac{\\mathrm{d}}{\\mathrm{~V}_{\\mathrm{B}}}=\\frac{30}{120}=\\frac{1}{4} \\mathrm{hr}=15 \\mathrm{~min} \\text { } \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-cities-x-and-y-are-connected-by-682c9a96c2281abe1696a0b5"
+  },
+  {
+   "id": "gm-66bcc07cae81d148616b29ae",
+   "no": 3,
+   "q": "The position of a particle is given by $\\vec{r}(t)=4 t \\hat{i}+2 t^2 \\hat{j}+5 \\hat{k}$ where $t$ is in seconds and $r$ in metre. Find the magnitude and direction of velocity $v(t)$ , at $t=1 \\mathrm{~s}$ , with respect to $x$ -axis.",
+   "o": [
+    "$3 \\sqrt{2} \\mathrm{~ms}^{-1}, 30^{\\circ}$",
+    "$3 \\sqrt{2} \\mathrm{~ms}^{-1}, 45^{\\circ}$",
+    "$4 \\sqrt{2} \\mathrm{~ms}^{-1}, 45^{\\circ}$",
+    "$4 \\sqrt{2} \\mathrm{~ms}^{-1}, 60^{\\circ}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\vec{r}(t)=\\left(4 t \\hat{i}+2 t^2 \\hat{j}+5 \\hat{k}\\right) \\mathrm{m} \\\\ & \\frac{d \\vec{r}(t)}{d t}=4 \\hat{i}+\\left.4 t \\hat{j}\\right|_{t=1} \\mathrm{~ms}^{-1} \\\\ & \\vec{v}=4 \\hat{i}+4 \\hat{j} \\mathrm{~ms}^{-1} \\\\ & |\\vec{v}|=\\sqrt{4^2+4^2}=4 \\sqrt{2} \\mathrm{~ms}^{-1} \\\\ & \\tan \\phi=\\frac{v_y}{v_x}=\\frac{4}{4}=1 \\\\ & \\phi=45^{\\circ}\\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-position-of-a-particle-is-given-by-66bcc07cae81d148616b29ae"
+  },
+  {
+   "id": "gm-66bcbe8aae81d148616b1a1f",
+   "no": 4,
+   "q": "A ball is dropped from a high rise platform at $\\mathrm{t}=0$ starting from rest. After $6 \\mathrm{~s}$ another ball is thrown downwards from the same platform with a speed $\\mathrm{v}$ . The two balls meet at $\\mathrm{t}=18 \\mathrm{~s}$ . What is the value of $\\mathrm{v}$ ? (take $g=10 \\mathrm{~ms}^{-2}$ )",
+   "o": [
+    "$74 \\mathrm{~ms}^{-2}$",
+    "$55 \\mathrm{~ms}^{-1}$",
+    "$40 \\mathrm{~ms}^{-1}$",
+    "$60 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 1,
+   "s": ". For first ball, $\\mathrm{u}=0$ $$ \\therefore \\quad \\mathrm{s}_1=\\frac{1}{2} \\mathrm{gt}_1^2=\\frac{1}{2} \\times \\mathrm{g}(18)^2 $$ For second ball, initial velocity $=\\mathrm{v}$ $$ \\begin{aligned} & \\therefore \\mathrm{s}_2=\\mathrm{vt}_2+\\frac{1}{2} \\mathrm{gt}^2 \\\\ & \\Rightarrow \\quad \\mathrm{t}_2=18-6=12 \\mathrm{~s} \\\\ & \\Rightarrow \\quad \\mathrm{s}_2=\\mathrm{v} \\times 12+\\frac{1}{2} \\mathrm{~g}(12)^2 \\end{aligned} $$ Here, $\\quad \\mathrm{s}_1=\\mathrm{s}_2$ $$ \\begin{aligned} \\frac{1}{2} g(18)^2 & =12 \\mathrm{v}+\\frac{1}{2} g(12)^2 \\\\ \\Rightarrow \\quad v & =74 \\mathrm{~ms}^{-1} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-dropped-from-a-high-rise-66bcbe8aae81d148616b1a1f"
+  },
+  {
+   "id": "gm-66bcbdccae81d148616b1430",
+   "no": 5,
+   "q": "A ball is thrown vertically. It has a speed of $10 \\mathrm{~m} / \\mathrm{sec}$ when it has reached one half of its maximum height. How high does the ball rise? Take $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$ .",
+   "o": [
+    "$10 \\mathrm{~m}$",
+    "$5 \\mathrm{~m}$",
+    "$15 \\mathrm{~m}$",
+    "$20 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "Using equation of motion $$ V^2=u^2-2 g h $$ After reading max height velocity because zero. $\\begin{aligned} 0 & =(10)^2-2 \\times 10 \\times \\frac{1}{2} \\\\ \\Rightarrow \\quad h & =\\frac{200}{20}=10 \\mathrm{~m}\\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-thrown-vertically-it-has-a-66bcbdccae81d148616b1430"
+  },
+  {
+   "id": "gm-66bcbeb2ae81d148616b1b5f",
+   "no": 6,
+   "q": "A body is moving with velocity $30 \\mathrm{~m} / \\mathrm{s}$ towards east. After $10 \\mathrm{~s}$ its velocity becomes $40 \\mathrm{~m} / \\mathrm{s}$ towards north. The average acceleration of the body is",
+   "o": [
+    "$7 \\mathrm{~m} / \\mathrm{s}^2$",
+    "$\\sqrt{7} \\mathrm{~m} / \\mathrm{s}^2$",
+    "$5 \\mathrm{~m} / \\mathrm{s}^2$",
+    "$1 \\mathrm{~m} / \\mathrm{s}^2$"
+   ],
+   "a": 3,
+   "s": "$$ \\begin{aligned} & \\text { Average acceleration }=\\frac{\\text { Change in velocity }}{\\text { Total time }} \\\\ & \\qquad \\begin{aligned} a & =\\frac{\\left|\\overrightarrow{\\mathbf{v}}_f-\\overrightarrow{\\mathbf{v}}_i\\right|}{\\Delta t} \\\\ & =\\frac{\\sqrt{30^2+40^2}}{10}=\\frac{\\sqrt{900+1600}}{10} \\\\ & =5 \\mathrm{~ms}^{-2} \\end{aligned} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-body-is-moving-with-velocity-towards-east-66bcbeb2ae81d148616b1b5f"
+  },
+  {
+   "id": "gm-66bcbeb2ae81d148616b1b5e",
+   "no": 7,
+   "q": "A boy standing at the top of a tower of $20 \\mathrm{~m}$ height drops a stone. Assuming $g=10 \\mathrm{~ms}^{-2}$ , the velocity with which it hits the ground is",
+   "o": [
+    "$20 \\mathrm{~m} / \\mathrm{s}$",
+    "$40 \\mathrm{~m} / \\mathrm{s}$",
+    "$5 \\mathrm{~m} / \\mathrm{s}$",
+    "$10 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 1,
+   "s": "Given, $g=10 \\mathrm{~ms}^{-2}$ and $h=20 \\mathrm{~m}$ We have $$ \\begin{aligned} V & =\\sqrt{2 g h} \\\\ & =\\sqrt{2 \\times 10 \\times 20}=\\sqrt{400}=20 \\mathrm{~ms}^{-1} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-boy-standing-at-the-top-of-a-66bcbeb2ae81d148616b1b5e"
+  },
+  {
+   "id": "gm-66bcc063ae81d148616b28e5",
+   "no": 8,
+   "q": "A bullet from a gun is fired on a rectangular wooden block with velocity u . When bullet travels 24 &#160; cm through the block along its length horizontally, velocity of bullet becomes u 3 . Then it further penetrates into the block in the same direction before coming to rest exactly at the other end of the block. The total length of the block is :",
+   "o": [
+    "30 &#160; cm",
+    "27 &#160; cm",
+    "24 &#160; cm",
+    "28 &#160; cm"
+   ],
+   "a": 2,
+   "s": "For the first part of the motion of the bullet into the block, it can be written that u 3 2 = u 2 - 2 a &#215; 24 &#8658; 48 a = 8 u 2 9 &#160; &#160; &#160; . . . 1 For the second part of the motion of the bullet through the block, it can be written that 0 = u 3 2 - 2 a S &#8658; 2 a S = u 2 9 &#160; &#160; &#160; . . . 2 Divide equation (2) by equation (1) to obtain the distance travelled by the bullet during the second part of its motion. 2 a S 48 a = u 2 9 8 u 2 9 &#8658; S = 3 Hence, the total length of the block is given by L = 3 + 24 &#160; cm = &#160; 27 &#160; cm",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-bullet-from-a-gun-is-fired-on-66bcc063ae81d148616b28e5"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18de",
+   "no": 9,
+   "q": "A bus is moving with a speed of $10 \\mathrm{~ms}^{-1}$ on a straight road. A scooterist wishes to overtake the bus in $100 \\mathrm{~s}$ . If the bus is at a distance of $1 \\mathrm{~km}$ from the scooterist, with what speed should the scooterist chase the bus?",
+   "o": [
+    "$20 \\mathrm{~ms}^{-1}$",
+    "$40 \\mathrm{~ms}^{-1}$",
+    "$25 \\mathrm{~ms}^{-1}$",
+    "$10 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 1,
+   "s": "Let $y$ be the relative velocity of scooter(s) w.r.t. bus $(B)$ , then $$ \\begin{aligned} \\therefore \\quad v_S & =\\mathrm{v}+\\mathrm{v}_{\\mathrm{B}} \\\\ \\text { Relative velocity } & =\\text { displacement } / \\text { time } \\\\ & =\\frac{1000}{100}=10 \\mathrm{~ms}^{-1} \\end{aligned} $$ Now, substituting the value of in Eq. (i), we get $$ \\mathrm{v}_{\\mathrm{S}}=10+10=20 \\mathrm{~ms}^{-1} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-bus-is-moving-with-a-speed-of-66bcbe62ae81d148616b18de"
+  },
+  {
+   "id": "gm-66bcbe49ae81d148616b1817",
+   "no": 10,
+   "q": "A bus is moving with a speed of $10 \\mathrm{~ms}^{-1}$ on a straight road. A scooterist wishes to overtake the bus in $100 \\mathrm{~s}$ . If the bus is at a distance of $1 \\mathrm{~km}$ from the scooterist, with what speed should the scooterist chase the bus ?",
+   "o": [
+    "$10 \\mathrm{~ms}^{-1}$",
+    "$20 \\mathrm{~ms}^{-1}$",
+    "$40 \\mathrm{~ms}^{-1}$",
+    "$25 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} \\mathrm{S}_{\\mathrm{r}} & =\\mathrm{v}_{\\mathrm{r}} \\mathrm{t} \\\\ 1000 & =(\\mathrm{v}-10) \\times 100 \\\\ \\mathrm{v} & =20 \\mathrm{~m} / \\mathrm{s} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-bus-is-moving-with-a-speed-of-66bcbe49ae81d148616b1817"
+  },
+  {
+   "id": "gm-66bcbdffae81d148616b15c1",
+   "no": 11,
+   "q": "A car moves from $\\mathrm{X}$ to $\\mathrm{Y}$ with a uniform speed $v_u$ . The average speed for this round trip is :",
+   "o": [
+    "$\\sqrt{v_u v_d}$",
+    "$\\frac{v_d v_u}{v_d+v_v}$",
+    "$\\frac{v_u+v_d}{2}$",
+    "$\\frac{2 v_d v_u}{v_d+v_u}$"
+   ],
+   "a": 4,
+   "s": "Average speed $\\begin{aligned} & =\\frac{\\text { Total distance }}{\\text { Total time }} \\\\ & =\\frac{2 d}{\\frac{d}{V_u}+\\frac{d}{V_d}}=\\frac{2 V_d V_u}{V_d+V_u} \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-car-moves-from-to-with-a-uniform-66bcbdffae81d148616b15c1"
+  },
+  {
+   "id": "gm-66bcc017ae81d148616b268c",
+   "no": 12,
+   "q": "A car starts from rest and accelerates at 5 &#160; m &#160; s - 2 , &#160; at &#160; t = 4 &#160; s , a ball is dropped out of a window by a person sitting in the car. What is the velocity and acceleration of the ball at t = 6 &#160; s ? ( g = 10 &#160; m &#160; s - 2",
+   "o": [
+    "20 &#160; m &#160; s - 1 , 5 &#160; m &#160; s - 2",
+    "20 &#160; m &#160; s - 1 , 0",
+    "20 2 &#160; m &#160; s - 1 &#160; , 10 &#160; m &#160; s - 2",
+    "20 2 &#160; m &#160; s - 1 , 0 &#160;"
+   ],
+   "a": 3,
+   "s": "velocity of car at t = 4 sec is v = u + a t v = 0 + 5 ( 4 ) = 20 &#160; m &#160; s - 1 At t = 6 sec acceleration is due to gravity &#8756; a = g = 10 &#160; m &#160; s - 2 v x = 20 &#160; m &#160; s - 1 (due to car) v y = u + a t = 0 + g ( 2 ) (downward) = 20 &#160; m &#160; s - 1 (downward) v = v x 2 + v y 2 = 20 2 + 20 2 = 20 2 &#160; m &#160; s - 1",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-car-starts-from-rest-and-accelerates-at-66bcc017ae81d148616b268c"
+  },
+  {
+   "id": "gm-66bcc062ae81d148616b28e3",
+   "no": 13,
+   "q": "A football player is moving southward and suddenly turns eastward with the same speed to avoid an opponent. The force that acts on the player while turning is :",
+   "o": [
+    "along south-west",
+    "along eastward",
+    "along northward",
+    "along north-east"
+   ],
+   "a": 4,
+   "s": "Let the speed of the football player be, v . Then, we can write v &#8594; i = v - j ^ and v &#8594; f = v i ^ . We can write force as, F &#8594; = m a &#8594; = m v &#8594; f - v &#8594; i t = m v t i ^ + j ^ Clearly, the direction of the force acting will be towards north-east.",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-football-player-is-moving-southward-and-suddenly-66bcc062ae81d148616b28e3"
+  },
+  {
+   "id": "gm-66bcc063ae81d148616b28e6",
+   "no": 14,
+   "q": "A horizontal bridge is built across a river. A student standing on the bridge throws a small ball vertically upwards with a velocity 4 &#160; m &#160; s - 1 . The ball strikes the water surface after 4 &#160; s . The height of bridge above water surface is (Take g = 10 &#160; m &#160; s - 2 ):",
+   "o": [
+    "68 &#160; m",
+    "56 &#160; m",
+    "60 &#160; m",
+    "64 &#160; m"
+   ],
+   "a": 4,
+   "s": "The formula to calculate the vertical height travelled by the ball is given by H = u t - 1 2 g t 2 &#160; &#160; &#160; . . . 1 Substitute the values of the known parameters into equation (1) to calculate the required height. H = 4 &#160; ms - 1 &#215; 4 &#160; s - 1 2 &#215; 10 &#160; ms - 2 &#215; 4 &#160; s 2 = - 64 &#160; m Hence, the required height of the bridge above the surface of the river is 64 &#160; m .",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-horizontal-bridge-is-built-across-a-river-66bcc063ae81d148616b28e6"
+  },
+  {
+   "id": "gm-66bcbd9aae81d148616b129f",
+   "no": 15,
+   "q": "A man throws balls with the same speed vertically upwards one after the other at an interval of 2 seconds. What should be the speed of the throw so that more than two balls are in the sky at any time?",
+   "o": [
+    "more than $19.6 \\mathrm{~m} / \\mathrm{s}$",
+    "at least $9.8 \\mathrm{~m} / \\mathrm{s}$",
+    "any speed less than $19.6 \\mathrm{~m} / \\mathrm{s}$",
+    "only with speed $19.6 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 1,
+   "s": "From question Interval of ball thrown $=2 \\mathrm{sec}$ If we want that minimum three balls remain in air then time of flight of first ball must be greater than 4 sec. $\\begin{aligned} & T>4 \\mathrm{sec} \\\\ & \\therefore \\frac{2 u}{g}>4 \\mathrm{sec} \\\\ & \\Rightarrow \\quad u>19.6 \\mathrm{~m} / \\mathrm{s} \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-man-throws-balls-with-the-same-speed-66bcbd9aae81d148616b129f"
+  },
+  {
+   "id": "gm-66bcbea4ae81d148616b1af4",
+   "no": 16,
+   "q": "A particle covers half of its total distance with speed $v_1$ and the rest half distance with speed $v_2$ . Its average speed during the complete journey is",
+   "o": [
+    "$\\frac{y_1 y_2}{y_1+y_2}$",
+    "$\\frac{2 y_1 y_2}{y_1+y_2}$",
+    "$\\frac{2 y_1^2 y_2^2}{y_1^2+y_2^2}$",
+    "$\\frac{y_1+y_2}{2}$"
+   ],
+   "a": 2,
+   "s": "Velocity $y=\\frac{s}{t} \\Rightarrow s=v t$ The average speed of particle $$ \\begin{aligned} & y_{\\mathrm{av}}=\\frac{s+s}{\\frac{s}{y_1}+\\frac{s}{y_2}} \\\\ & y_{\\mathrm{av}}=\\frac{2 y_1 y_2}{y_1+y_2} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-covers-half-of-its-total-distance-66bcbea4ae81d148616b1af4"
+  },
+  {
+   "id": "gm-66bcbedaae81d148616b1c9e",
+   "no": 17,
+   "q": "A particle has initial velocity $(2 \\mathbf{i}+3 \\mathbf{j})$ and acceleration $(0.3 \\mathbf{i}+0.2 \\mathbf{j})$ . The magnitude of velocity after $10 \\mathrm{~s}$ will be",
+   "o": [
+    "$9 \\sqrt{2}$ units",
+    "$5 \\sqrt{2}$ units",
+    "5 units",
+    "9 units"
+   ],
+   "a": 2,
+   "s": "\\(\\begin{aligned} & \\text {Here, } \\vec{u}=2 \\hat{i}+3 \\hat{j} \\text {, } \\\\ & \\vec{a}=0.3 \\hat{i}+0.2 \\hat{j}, t=10 \\mathrm{~s} \\\\ & \\text { As } \\bar{v}=\\bar{u}+\\vec{a} t \\\\ & \\bar{v}=(2 \\hat{i}+3 \\hat{j})+(0.3 \\hat{i}+0.2 \\hat{j})(10) \\\\ & =2 \\hat{i}+3 \\hat{j}+3 \\hat{i}+2 \\hat{j}=5 \\hat{i}+5 \\hat{j} \\\\ & |\\vec{v}|=\\sqrt{(5)^2+(5)^2} \\\\ & =5 \\sqrt{2} \\text { units } \\end{aligned}\\)",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-has-initial-velocity-and-acceleration-66bcbedaae81d148616b1c9e"
+  },
+  {
+   "id": "gm-66bcbf20ae81d148616b1ece",
+   "no": 18,
+   "q": "A particle is moving such that its position coordinates x , &#160; y are 2 &#160; m , &#160; 3 &#160; m at time t = 0 , 6 &#160; m , &#160; 7 &#160; m at time t = 2 &#160; s and 13 &#160; m , &#160; 14 &#160; m at time t = 5 &#160; s . The average velocity vector V &#8594; a v from t = 0 to t = 5 &#160; s is:",
+   "o": [
+    "1 5 13 i ^ + 14 j ^",
+    "7 3 i ^ + j ^",
+    "2 i ^ + j ^",
+    "11 5 i ^ + j ^"
+   ],
+   "a": 4,
+   "s": "The position vector of the particle at time t = 0 is r &#8594; i = 2 i ^ + 3 j ^ The position vector of the particle at time t = 5 &#160; s is r &#8594; f = 13 i ^ + 14 j ^ The displacement of the particle is s &#8594; = 11 i ^ + 11 j ^ The average velocity vector V &#8594; = 11 i ^ + 11 j ^ 5",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-such-that-its-position-66bcbf20ae81d148616b1ece"
+  },
+  {
+   "id": "gm-66bcc096ae81d148616b2a7f",
+   "no": 19,
+   "q": "A particle is moving along $x$ -axis with its position (x) varying with time $(t)$ as $x=\\alpha t^4+\\beta t^2+\\gamma t+\\delta$ . The ratio of its initial velocity to its initial acceleration, respectively, is:",
+   "o": [
+    "$2 \\alpha: \\delta$",
+    "$\\gamma: 2 \\delta$",
+    "$4 \\alpha: \\beta$",
+    "$\\gamma: 2 \\beta$"
+   ],
+   "a": 4,
+   "s": "Position of particle, $x=\\alpha t^4+\\beta t^2+\\gamma t+\\delta$ Velocity $v=\\frac{d x}{d t}=4 \\alpha t^3+2 \\beta t+\\gamma$ Initial velocity $=v(t=0)=\\gamma$ Acceleration $a=\\frac{d v}{d t}=12 \\alpha t^2+2 \\beta$ Initial acceleration $=a(t=0)=2 \\beta$ $\\therefore \\frac{v(t=0)}{a(t=0)}=\\frac{\\gamma}{2 \\beta}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-moving-along-axis-with-its-66bcc096ae81d148616b2a7f"
+  },
+  {
+   "id": "gm-66bcbe8aae81d148616b1a20",
+   "no": 20,
+   "q": "A particle moves a distance $\\mathrm{x}$ in time $\\mathrm{t}$ according to equation $x=(t+5)^{-1}$ . The acceleration of particle is proportional to",
+   "o": [
+    "(velocity) ${ }^{3 / 2}$",
+    "$(\\text { distance })^2$",
+    "(distance $)^{-2}$",
+    "(velocity) ${ }^{2 / 3}$"
+   ],
+   "a": 1,
+   "s": "Given, distance $x=(t+5)^{-1}$ Differentiating Eq. (i) w.r.t. $t$ , we get $$ \\frac{\\mathrm{dx}}{\\mathrm{dt}}=(\\mathrm{v})=\\frac{-1}{(\\mathrm{t}+5)^2} $$ Again, differentiating Eq. (i) w.r.t. t, we get $$ \\frac{\\mathrm{d}^2 \\mathrm{x}}{\\mathrm{dt}^2}=(\\mathrm{a})=\\frac{2}{(\\mathrm{t}+5)^3} $$ Comparing Eqs. (ii) and (iii), we get (a) $\\propto(v)^{3 / 2}$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-a-distance-in-time-according-66bcbe8aae81d148616b1a20"
+  },
+  {
+   "id": "gm-66bcbde5ae81d148616b14f7",
+   "no": 21,
+   "q": "A particle moves along a straight line $\\mathrm{OX}$ . At a time $t$ (in seconds) the distance $x$ (in metres) of the particle from $\\mathrm{O}$ is given by $x=40+12 t-t^3$ . How long would the particle travel before coming to rest ?",
+   "o": [
+    "$16 \\mathrm{~m}$",
+    "$24 \\mathrm{~m}$",
+    "$40 \\mathrm{~m}$",
+    "$56 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "The given equation is $x=40+127-t^3$ Differentiating we get $u=\\frac{d x}{d t}=12-3 t^2$ When particle comes to rest means $\\begin{array}{l} & v = 0 \\\\ & 12-3 t^2 =0 \\\\ & t =2 \\mathrm{sec} . \\end{array}$ The distance travelled before coming to rest $\\begin{aligned} \\int_0^5 d s & ={ }_0^2 v d t \\\\ 5 & =\\int_0^2\\left(12-3 t^2\\right) d t \\\\ & =\\left[12 t-\\frac{3 t^3}{3}\\right]_0^2 \\\\ & =12 \\times 2-(8-0) \\\\ & =16 \\mathrm{~m} . \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-along-a-straight-line-66bcbde5ae81d148616b14f7"
+  },
+  {
+   "id": "gm-66bcbe17ae81d148616b1689",
+   "no": 22,
+   "q": "A particle moves in a straight line with a constant acceleration. It changes its velocity from $10 \\mathrm{~ms}^{-1}$ to $20 \\mathrm{~ms}^{-1}$ while passing through a distance $135 \\mathrm{~m}$ in t second. The value of $t$ is",
+   "o": [
+    "9",
+    "10",
+    "1.8",
+    "12"
+   ],
+   "a": 1,
+   "s": "$a=\\frac{V_f^2-V_i^2}{2 S}, t=\\frac{V_f-V_i}{a}$ or $S=\\frac{1}{2}(u+v) t$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-in-a-straight-line-with-66bcbe17ae81d148616b1689"
+  },
+  {
+   "id": "gm-66bcbe31ae81d148616b1753",
+   "no": 23,
+   "q": "A particle moves in a straight line with a constant acceleration. It changes its velocity from $10 \\mathrm{~ms}^{-1}$ to $20 \\mathrm{~ms}^{-1}$ while passing through a distance $135 \\mathrm{~m}$ in $t$ second. The value of $t$ is",
+   "o": [
+    "10",
+    "1.8",
+    "12",
+    "9"
+   ],
+   "a": 4,
+   "s": "Key Idea : The problem requires kinematics equations of motion. Let $u$ and $v$ be the first and final velocities of particle and $a \\& s$ be the constant acceleration and distance covered by it. From third equation of motion $\\begin{array}{l} y^2 =u^2+2 a s \\\\ \\Rightarrow (20)^2 =(10)^2+2 a \\times 135 \\\\ \\text {or } a =\\frac{300}{2 \\times 135}=\\frac{10}{9} \\mathrm{~ms}^{-2} \\end{array}$ Now using first equation of motion, $\\begin{aligned} & v=u+a t \\\\ & \\text {or } t=\\frac{v-u}{a}=\\frac{20-10}{(10 / 9)}=\\frac{10 \\times 9}{10}=9 \\mathrm{~s} \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-in-a-straight-line-with-66bcbe31ae81d148616b1753"
+  },
+  {
+   "id": "gm-66bcbf63ae81d148616b20ea",
+   "no": 24,
+   "q": "A particle moves so that its position vector is given by r &#8594; = c o s &#969; t &#8201; x ^ &#8201; + s i n &#969; t &#8201; y ^ , where &#969; is a constant. Which of the following is true?",
+   "o": [
+    "Velocity and acceleration both are perpendicular to r &#8594; .",
+    "Velocity and acceleration both are parallel to r &#8594; .",
+    "Velocity is perpendicular to r &#8594; and acceleration is directed towards the origin.",
+    "Velocity is perpendicular to r &#8594; and acceleration is directed away from the origin."
+   ],
+   "a": 3,
+   "s": "Position vector is, r &#8594; = cos &#8289; &#969; t x ^ + sin &#8289; &#969; t y ^ Velocity of particle is v &#8594; = d r &#8594; d t v &#8594; = -sin&#969; t &#215; &#969; x ^ + cos&#969; t &#215; &#969; y ^ &#8658; v &#8594; = &#969; - sin&#969; t x ^ + cos&#969; t y ^ Acceleration of the particle is a &#8594; = d v &#8594; d t &#8658; a &#8594; = - &#969; 2 cos&#969; t x ^ + sin&#969; t y ^ &#8658; a &#8594; = - &#969; 2 r &#8594; , So direction of r &#8594; and a &#8594; are opposite. As v &#8594; &#183; a &#8594; = 0 &#8658; v &#8594; &#8869; a &#8594; and v &#8594; &#183; r &#8594; = 0 &#8658; v &#8594; &#8869; r &#8594; , So, velocity is perpendicular to r &#8594; and acceleration is directed towards the origin.",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-so-that-its-position-vector-66bcbf63ae81d148616b20ea"
+  },
+  {
+   "id": "gm-66bcbdffae81d148616b15c2",
+   "no": 25,
+   "q": "A particle moving along $x$ -axis has acceleration $f$ , at time $t$ , given by $f=$ $f_0\\left(1-\\frac{t}{T}\\right)$ , where $f_0$ and $T$ are constants. The particle at $t=0$ has zero velocity. In the time interval between $t=0$ and the instant when $f=0$ , the particle's velocity $\\left(v_x\\right)$ is:",
+   "o": [
+    "$\\frac{1}{2} f_0 T^2$",
+    "$f_0 T^2$",
+    "$\\frac{1}{2} f_0 T$",
+    "$f_0 T$"
+   ],
+   "a": 3,
+   "s": "Acceleration $\\frac{d v}{d t}=f=f_0\\left(1-\\frac{t}{T}\\right)$ $\\begin{aligned} \\Rightarrow{ }_0^v d v & =f_0^T 1-\\frac{t}{T} d t \\\\ \\Rightarrow \\quad v & =f_0\\left(t-\\frac{t^2}{2 T}\\right)_0^T \\\\ & v =f_0\\left(T-\\frac{T^2}{2 T}\\right)=\\frac{1}{2} f_0 T \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moving-along-axis-has-acceleration-66bcbdffae81d148616b15c2"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168a",
+   "no": 26,
+   "q": "A particle shows distance-time curve as given in this figure. The maximum instantaneous velocity of the particle is around the point",
+   "o": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "a": 3,
+   "s": "Maximum slope is at $\\mathrm{C}$ .",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-shows-distance-time-curve-as-given-in-66bcbe18ae81d148616b168a"
+  },
+  {
+   "id": "gm-66bcbe30ae81d148616b1751",
+   "no": 27,
+   "q": "A particle shows distance-time curve as given in this figure. The maximum instantaneous velocity of the particle is around the point",
+   "o": [
+    "$B$",
+    "$C$",
+    "$D$",
+    "$A$"
+   ],
+   "a": 2,
+   "s": "Particle has maximum instantaneous velocity at that point at which its slope is maximum. Therefore, $y_{\\max }=\\frac{d x}{d t}=$ maximum slope From figure it is obvious that at point $C$ , slope is maximum, hence at this point velocity is maximum.",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-shows-distance-time-curve-as-given-in-66bcbe30ae81d148616b1751"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18df",
+   "no": 28,
+   "q": "A particle starts its motion from rest under the action of a constant force. If the distance covered in first $10 \\mathrm{~s}$ is $\\mathrm{s}_1$ and that covered in the first $20 \\mathrm{~s}$ is $\\mathrm{s}_2$ , then",
+   "o": [
+    "$\\mathrm{s}_2=2 \\mathrm{~s}_1$",
+    "$\\mathrm{s}_2=3 \\mathrm{~s}_1$",
+    "$s_2=4 s_1$",
+    "$s_2=s_1$"
+   ],
+   "a": 3,
+   "s": "Key Idea If the particle is moving in a straight line under the action of a constant force then distance covered $\\mathrm{s}=\\mathrm{ut}+\\frac{1}{2}$ at $^2$ . Since the body start from rest $\\mathrm{u}=0$ $\\therefore \\quad \\mathrm{s}=\\frac{1}{2} \\mathrm{at}^2$ Now, $\\quad \\mathrm{s}_1=\\frac{1}{2} \\mathrm{a}(10)^2$ and $$ \\mathrm{s}_2=\\frac{1}{2} \\mathrm{a}(20)^2 $$ Dividing Eq. (i) and Eq. (ii), we get $$ \\begin{aligned} \\frac{\\mathrm{s}_1}{\\mathrm{~s}_2} & =\\frac{(10)^2}{(20)^2} \\\\ \\Rightarrow \\quad s_2 & =4 \\mathrm{~s}_1 \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-starts-its-motion-from-rest-under-66bcbe62ae81d148616b18df"
+  },
+  {
+   "id": "gm-66bcbe49ae81d148616b1816",
+   "no": 29,
+   "q": "A particle starts its motion from rest under the action of a constant force. If the distance covered in first 10 seconds is $\\mathrm{S}_1$ and that covered in the first 20 seconds is $\\mathrm{S}_2$ then :",
+   "o": [
+    "$\\mathrm{S}_2=\\mathrm{S}_1$",
+    "$\\mathrm{S}_2=2 \\mathrm{~S}_1$",
+    "$\\mathrm{S}_2=3 \\mathrm{~S}_1$",
+    "$\\mathrm{S}_2=4 \\mathrm{~S}_1$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{s}=\\frac{1}{2} \\mathrm{at}^2$ $$ \\begin{aligned} & \\frac{\\mathrm{s}_2}{\\mathrm{~s}_1}=\\left(\\frac{20}{10}\\right)^2=4 \\\\ & \\mathrm{~s}_2=4 \\mathrm{~s}_1 \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-starts-its-motion-from-rest-under-66bcbe49ae81d148616b1816"
+  },
+  {
+   "id": "gm-66bcbf36ae81d148616b1f83",
+   "no": 30,
+   "q": "A particle undergoes a one-dimensional motion such that its velocity varies according to v x = &#946; x - 2 n , where &#946; and n are constants and x is the position of the particle. The acceleration of the particle as a function of x is given by",
+   "o": [
+    "- 2 n &#x3B2; 2 x - 2 n - 1",
+    "- 2 n &#x3B2; 2 x - 4 n - 1",
+    "- 2 n &#x3B2; 2 x - 2 n + 1",
+    "- 2 n &#x3B2; 2 x - 4 n + 1"
+   ],
+   "a": 2,
+   "s": "According to the question a = v d v d x = v d d x &#946; x&#8203; -2 n = - 2 n &#946; x -2 n - 1 &#160; &#946; x - 2 n = - 2 n &#946; 2 x - 4 n - 1",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-undergoes-a-one-dimensional-motion-such-that-66bcbf36ae81d148616b1f83"
+  },
+  {
+   "id": "gm-66bcbfd3ae81d148616b246d",
+   "no": 31,
+   "q": "A person standing on the floor of an elevator drops a coin. The coin reaches the floor in time $t_1$ if the elevator is at rest and in time $t_2$ if the elevator is moving uniformly. The which of the following option is correct?",
+   "o": [
+    "$t_1 < t_2$ or $t_1>t_2$ depending upon whether the lift is going up or down",
+    "$t_1 < t_2$",
+    "$t_1>t_2$",
+    "$t_1=t_2$"
+   ],
+   "a": 4,
+   "s": "Let $\\mathrm{h}$ be the height through which the coin is dropped. Then, according to the equation of motion, it is given as $$ \\begin{aligned} \\mathrm{h}=\\mathrm{ut}+\\frac{1}{2} \\mathrm{gt}^2 \\Rightarrow \\mathrm{t}=\\sqrt{\\frac{2 \\mathrm{~h}}{\\mathrm{~g}}} \\quad[\\because \\mathrm{u}=0] \\\\ \\Rightarrow \\quad \\mathrm{t} \\propto \\frac{1}{\\sqrt{\\mathrm{g}}} \\end{aligned} $$ As the elevator is moving uniformly i.e. its velocity is constant, so the acceleration is zero. $\\therefore$ Relative acceleration of the lift when it is either moving upward or downward is given as, $\\mathrm{g}^{\\prime}=\\mathrm{g} \\pm \\mathrm{a}=\\mathrm{g} \\pm 0=\\mathrm{g}$ Hence, the time for the coin to reach the floor will remains same i.e. $t_1=t_2$ .",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-person-standing-on-the-floor-of-an-66bcbfd3ae81d148616b246d"
+  },
+  {
+   "id": "gm-66bcbfd3ae81d148616b246e",
+   "no": 32,
+   "q": "A person travelling in a straight line moves with a constant velocity $\\mathrm{v}_1$ for certain distance ' $\\mathrm{x}$ ' and with a constant velocity $\\mathrm{v}_2$ for next equal distance. The average velocity $v$ is given by the relation",
+   "o": [
+    "$\\frac{1}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}$",
+    "$\\frac{2}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}$",
+    "$\\frac{v}{2}=\\frac{v_1+v_2}{2}$",
+    "$v=\\sqrt{v_1 V_2}$"
+   ],
+   "a": 2,
+   "s": "For distance $x$ , the person moves with constant velocity $\\mathrm{v}_1$ and for another $\\mathrm{x}$ distance, he moves with constant velocity of $\\mathrm{v}_2$ , then Total distance travelled, $\\mathrm{D}=\\mathrm{x}+\\mathrm{x}=2 \\mathrm{x}$ Total time-taken, $\\mathrm{T}=\\mathrm{t}_1+\\mathrm{t}_2$ $$ =\\frac{\\mathrm{x}}{\\mathrm{v}_1}+\\frac{\\mathrm{x}}{\\mathrm{v}_2} \\quad\\left[\\because \\mathrm{t}=\\frac{\\text { Distance }}{\\text { Velocity }}\\right] $$ The average velocity, $\\mathrm{V}_{\\mathrm{av}}=\\frac{\\text { total distance }}{\\text { total time }}=\\frac{\\mathrm{D}}{\\mathrm{T}}$ $$ \\begin{aligned} \\mathrm{v} & =\\frac{2 \\mathrm{x}}{\\frac{\\mathrm{x}}{\\mathrm{v}_1}+\\frac{\\mathrm{x}}{\\mathrm{v}_2}}=\\frac{2}{\\frac{\\mathrm{l}}{\\mathrm{v}_1}+\\frac{\\mathrm{l}}{\\mathrm{v}_2}} \\quad\\left[\\because \\mathrm{v}_{\\mathrm{av}}=\\mathrm{v}\\right] \\\\ \\Rightarrow \\frac{1}{\\mathrm{v}_1}+\\frac{\\mathrm{l}}{\\mathrm{v}_2} & =\\frac{2}{\\mathrm{v}} \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-person-travelling-in-a-straight-line-moves-66bcbfd3ae81d148616b246e"
+  },
+  {
+   "id": "gm-66bcbf36ae81d148616b1f82",
+   "no": 33,
+   "q": "A ship A is moving Westwards with a speed of 10 &#160; k m h - 1 and a ship B 100&#160;km south of A , is moving Northwards with a speed of 10 &#160; k m &#160; h - 1 . The time after which the distance between them becomes shortest, is:",
+   "o": [
+    "0 h",
+    "5 h",
+    "5 2 h",
+    "10 2 h"
+   ],
+   "a": 2,
+   "s": "Relative velocity of ship B is, V &#8594; B A = 10 2 &#160; + 10 2 = 10 2 &#160; k m p h Let shortest distance between ship A & B is AO, Distance O B = 100 cos &#8289; 45 o = 50 2 &#160; k m Hence time taken to reach the shortest distance, t = 50 2 10 2 = 5 h r s",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-ship-a-is-moving-westwards-with-a-66bcbf36ae81d148616b1f82"
+  },
+  {
+   "id": "gm-66bcc017ae81d148616b268b",
+   "no": 34,
+   "q": "A small block slides down on a smooth inclined plane, starting from rest at time t = 0 . Let S n be the distance travelled by the block in the interval t = n - 1 to t = n . Then, the ratio s n s n + 1 is:",
+   "o": [
+    "2 n - 1 2 n",
+    "2 n + 1 2 n - 1",
+    "2 n - 1 2 n + 1",
+    "2 n 2 n - 1"
+   ],
+   "a": 3,
+   "s": "As we know that the displacement covered by particle in n t h second is given by, &#8757; S n t h = u + 2 n - 1 2 a but u = 0 &#8756; s n = 2 n - 1 2 a &#160; &#160; &#160; &#8230; 1 s n + 1 = 2 ( n + 1 ) - 1 2 a &#160; &#160; &#160; &#8230; ( 2 ) Now, equation ( 1 ) divide by equation ( 2 ) s n s n + 1 = 2 n - 1 2 n + 1",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-small-block-slides-down-on-a-smooth-66bcc017ae81d148616b268b"
+  },
+  {
+   "id": "gm-66bcbef3ae81d148616b1d66",
+   "no": 35,
+   "q": "A stone falls freely under gravity. It covers distances $h_1, h_2$ and $h_3$ in the first 5 seconds, the next 5 seconds and the next 5 seconds respectively. The relation between $h_1, h_2$ and $h_3$ is",
+   "o": [
+    "$h_1=2 h_2=3 h_3$",
+    "$h_1=\\frac{h_2}{3}=\\frac{h_3}{5}$",
+    "$h_2=3 h_1$ and $h_3=3 h_2$",
+    "$h_1=h_2=h_3$"
+   ],
+   "a": 2,
+   "s": "The relation between $h_1, h_2$ and $h_3$ is $$ \\begin{aligned} h_1 & =\\frac{h}{3}=\\frac{h_3}{5} \\\\ \\Rightarrow h_1: h_2: h_3 & =1: 3: 5 \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-stone-falls-freely-under-gravity-it-covers-66bcbef3ae81d148616b1d66"
+  },
+  {
+   "id": "gm-66bcbecbae81d148616b1c26",
+   "no": 36,
+   "q": "A stone is dropped from a height $h$ . It hits the ground with a certain momentum $p$ . If the same stone is dropped from a height $100 \\%$ more than the previous height, the momentum when it hits the ground will change by",
+   "o": [
+    "$68 \\%$",
+    "$41 \\%$",
+    "$200 \\%$",
+    "$100 \\%$"
+   ],
+   "a": 2,
+   "s": "Velocity $v=\\sqrt{2 g h}$ and momentum $p=m v$ From Eqs. (i) and (ii), we have Here $\\frac{p_2}{p_1}=\\sqrt{\\frac{h_2}{h_1}}$ $$ \\begin{aligned} & \\therefore \\quad \\frac{p_2}{p_1}=\\sqrt{\\frac{2 h}{h}}=\\sqrt{2} \\\\ & p_2=1.414 p_1 \\\\ & \\% \\text { change }=\\frac{p_2-p_1}{p_1} \\times 100=41 \\% \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-stone-is-dropped-from-a-height-66bcbecbae81d148616b1c26"
+  },
+  {
+   "id": "gm-66bcbfa6ae81d148616b2306",
+   "no": 37,
+   "q": "A toy car with charge q moves on a frictionless horizontal plane surface under the influence of a uniform electric field E &#8594; . Due to the force &#160; q E &#8594; , its velocity increases from 0 to 6 &#160; m &#160; s - 1 in one second duration. At that instant the direction of the field is reversed. The car continues to move for two more seconds under the influence of this field. The average velocity and the average speed of the toy car between 0 to 3 seconds are respectively",
+   "o": [
+    "1 &#160; m &#160; s - 1 , &#160; 3.5 &#160; m &#160; s - 1",
+    "1 &#160; m &#160; s - 1 , &#160; 3 &#160; m &#160; s - 1",
+    "2 &#160; m &#160; s - 1 , &#160; 4 &#160; m &#160; s - 1",
+    "1.5 &#160; m &#160; s - 1 , &#160; 3 &#160; m &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "0 &#60; t &#8804; 1 s velocity increases from 0 to 6&#160;m/s 1 s &#8804; t &#8804; 2 s : velocity decreases from 6&#160;m/s to 0&#160;m/s But car continues to move forward and then it reverses its direction at t = 2 &#160;s and after 2&#160;s accelerates backward Distance undefined | 1 2 &#215; 6 &#215; 2 | + | 1 2 &#215; ( &#8722; 6 ) &#215; 1 | = 6 + 3 = 9 &#160;m Displacement = Total area under v &#8722; t graph = 6 &#8722; 3 = 3 m &#8756; Average velocity = Displacement Time = 3 3 = 1 m/s &#8756; Average speed = Total &#160; distance Time = 9 3 = 3 m/s",
+   "c": "Motion In One Dimension",
+   "topic": "Graphs of motion in one dimension",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-toy-car-with-charge-q-moves-on-66bcbfa6ae81d148616b2306"
+  },
+  {
+   "id": "gm-66bcc062ae81d148616b28e4",
+   "no": 38,
+   "q": "A vehicle travels half the distance with speed v and the remaining distance with speed 2 v . Its average speed is:",
+   "o": [
+    "3 v 4",
+    "v 3",
+    "2 v 3",
+    "4 v 3"
+   ],
+   "a": 4,
+   "s": "Let the total distance travelled be d . Time taken in both part is, t 1 = d 2 v and t 2 = d 2 2 v . Now, average speed can be written as v a v g = d t 1 + t 2 = d d 2 v + d 4 v = 4 v 3",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-vehicle-travels-half-the-distance-with-speed-66bcc062ae81d148616b28e4"
+  },
+  {
+   "id": "gm-66bcbd81ae81d148616b11d5",
+   "no": 39,
+   "q": "An object of mass $3 \\mathrm{~kg}$ is at rest. Now a force $F=6 t^2 \\hat{i}+4 \\hat{j}$ is applied on the object then the velocity of the object at $t=3 \\mathrm{~s}$ is:",
+   "o": [
+    "$18 \\hat{i}+3 \\hat{j}$",
+    "$18 \\hat{i}+6 \\hat{j}$",
+    "$3 \\hat{i}+6 \\hat{j}$",
+    "$18 \\hat{i}+4 \\hat{j}$"
+   ],
+   "a": 2,
+   "s": "From question $\\vec{a}=\\frac{\\vec{F}}{m}=2 t^2 \\hat{i}+\\frac{4}{3} t \\hat{j}$ $\\therefore d \\vec{V}=\\left(2 t^2 \\hat{i}+\\frac{4}{3} t \\hat{j}\\right) d t$ Integrated both sides, We have, $\\vec{V}=2\\left[\\frac{t^3}{3}\\right] \\hat{i}+\\frac{4}{3}\\left[\\frac{t^2}{2}\\right] \\hat{j}$ at $t=3 \\mathrm{sec}, \\vec{V}=\\frac{2}{3}(3)^3 i+\\frac{4}{6}(3)^2 j$ $=18 \\hat{i}+6 \\hat{j}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/an-object-of-mass-is-at-rest-now-66bcbd81ae81d148616b11d5"
+  },
+  {
+   "id": "gm-6a3d1aeb6497277835df1860",
+   "no": 40,
+   "q": "Consider a particle moving along a straight line, whose position as a function of time is given by $s(t)=\\alpha t^2-\\beta t+\\gamma$ , where $\\alpha=1$ ms $^{-2}$ , $\\beta=6$ ms $^{-1}$ and $\\gamma=5$ m. The average speed of the particle, in ms $^{-1}$ , from $t=0$ to $t=6$ s is :",
+   "o": [
+    "$0$",
+    "$12$",
+    "$6$",
+    "$3$"
+   ],
+   "a": 4,
+   "s": "Given $s(t) = t^2 - 6t + 5$ Velocity $v(t) = \\dfrac{ds}{dt} = 2t - 6$ The particle comes to rest when $v(t) = 0$ , which gives $t = 3$ s. Position at $t = 0$ s is $s(0) = 5$ m. Position at $t = 3$ s is $s(3) = 3^2 - 6(3) + 5 = -4$ m. Position at $t = 6$ s is $s(6) = 6^2 - 6(6) + 5 = 5$ m. Distance travelled from $t = 0$ to $t = 3$ s is $d_1 = |-4 - 5| = 9$ m. Distance travelled from $t = 3$ to $t = 6$ s is $d_2 = |5 - (-4)| = 9$ m. Total distance travelled is $D = d_1 + d_2 = 9 + 9 = 18$ m. Average speed $= \\dfrac{18}{6} = 3$ ms $^{-1}$ Answer: $3$",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-particle-moving-along-a-straight-line-6a3d1aeb6497277835df1860"
+  },
+  {
+   "id": "gm-66bcbd9aae81d148616b129e",
+   "no": 41,
+   "q": "If a ball is thrown vertically with speed $u$ , the distance covered during the last $t$ seconds of its ascent is:",
+   "o": [
+    "$u t$",
+    "$\\frac{1}{2} g t^2$",
+    "$u t-\\frac{1}{2} g t^2$",
+    "$(u+g t) t$"
+   ],
+   "a": 2,
+   "s": "Let time of flight be $T$ , then $T=\\frac{u}{g}$ Again Let $h$ be the distance covered during last ' $t$ ' second of its ascent. $\\therefore$ Velocity at point $\\mathrm{B}=V_B=u-g$ $(T-t)$ $=u-g\\left(\\frac{u}{g}-t\\right)=g t$ $\\Rightarrow h=V_B t-\\frac{1}{2} g t^2$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/if-a-ball-is-thrown-vertically-with-speed-66bcbd9aae81d148616b129e"
+  },
+  {
+   "id": "gm-66bcbf63ae81d148616b20eb",
+   "no": 42,
+   "q": "If the velocity of a particle is &#965; = A t + B t 2 , where A and B are constants, then the distance travelled by it between 1 &#8201; &#8201; s and 2 &#8201; &#8201; s is:",
+   "o": [
+    "3 2 A + 4 B",
+    "3 A + 7 B",
+    "3 2 A + 7 3 B",
+    "A 2 + B 3"
+   ],
+   "a": 3,
+   "s": "V = A t + B t 2 X = &#8747; 0 t V d t &#8658; X = A t 2 2 + B t 3 3 t = 1 X 1 = A 2 + B 3 t = 2 X 2 = 2 A + 8 B 3 X 2 - X 1 = 3 A 2 + 7 B 3",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/if-the-velocity-of-a-particle-is-66bcbf63ae81d148616b20eb"
+  },
+  {
+   "id": "gm-682c9a95c2281abe1696a0af",
+   "no": 43,
+   "q": "In some appropriate units, time $(t)$ and position ( x ) relation of a moving particle is given by $t=x^2+x$ . The acceleration of the particle is",
+   "o": [
+    "$-\\frac{2}{(x+2)^3}$",
+    "$-\\frac{2}{(2 x+1)^3}$",
+    "$+\\frac{2}{(x+1)^3}$",
+    "$+\\frac{2}{2 x+1}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & t=x^2+x \\\\ & \\frac{\\mathrm{dt}}{\\mathrm{dx}}=\\frac{\\mathrm{d}}{\\mathrm{dx}}\\left[\\mathrm{x}^2+\\mathrm{x}\\right] \\\\ & \\frac{1}{\\mathrm{v}}=2 \\mathrm{x}+1\\end{aligned}$ $v=(2 x+1)^{-1}...(i)$ $\\begin{aligned} a & =\\frac{v d v}{d x}=(2 x+1)^{-1}\\left[-1(2 x+1)^{-2} \\times 2\\right] \\\\ a & =-1(2 x+1)^{-3} \\times 2 \\\\ a & =-2(2 x+1)^{-3} \\\\ & =-\\frac{2}{(2 x+1)^3}\\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/in-some-appropriate-units-time-and-position-682c9a95c2281abe1696a0af"
+  },
+  {
+   "id": "gm-66bcbf90ae81d148616b2252",
+   "no": 44,
+   "q": "Preeti reached the metro station and found that the escalator was not working. She walked up the stationary escalator in time t 1 . On other days, if she remains stationary on the moving escalator, then the escalator takes her up in time t 2 . The time taken by her to walk up on the moving escalator will be",
+   "o": [
+    "t 1 + t 2 2",
+    "t 1 t 2 t 2 - t 1",
+    "t 1 t 2 t 2 + t 1",
+    "t 1 - t 2"
+   ],
+   "a": 3,
+   "s": "Let d be the displacement of the escalator. Velocity of girl w.r.t. elevator = d t 1 = v g e Velocity of elevator w.r.t ground v e G = d t 2 Then velocity of girl w.r.t ground v &#8594; g G = &#160; v &#8594; g e + v &#8594; e G &#160; i.e., V g G = V g e + V e G d t = d t 1 + d t 2 1 t = 1 t 1 + 1 t 2 t = t 1 &#160; t 2 t 1 + t 2",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/preeti-reached-the-metro-station-and-found-that-66bcbf90ae81d148616b2252"
+  },
+  {
+   "id": "gm-66bcbf09ae81d148616b1e1b",
+   "no": 45,
+   "q": "The displacement ' $x$ ' (in meter) of a particle of mass ' $m$ ' (in kg) moving in one dimension under the action of a force, is related to time ' $t$ ' (in sec) by $t=\\sqrt{x}+3$ . The displacement of the particle when its velocity is zero will be:",
+   "o": [
+    "$4 \\mathrm{~m}$",
+    "$0 \\mathrm{~m}$ (zero)",
+    "$6 \\mathrm{~m}$",
+    "$2 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "According to the question $t=\\sqrt{x}+3$ $\\Rightarrow \\sqrt{x}=t-3$ Squaring both sides we get $x=(t-3)^2$ Now velocity $V=\\frac{d x}{d t}=\\frac{d}{d t}(t-3)^2$ $=2(t-3)$ velocity becomes zero means $\\begin{aligned} & 2(t-3)=0 \\Rightarrow t=3 \\mathrm{sec} . \\\\ & \\text {At } \\begin{array}{l} t=3 \\mathrm{~s} \\\\ \\\\ x=(3-3)^2=0 m \\end{array} \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-in-meter-of-a-66bcbf09ae81d148616b1e1b"
+  },
+  {
+   "id": "gm-66bcbdccae81d148616b1431",
+   "no": 46,
+   "q": "The displacement $x$ of a particle varies with time $t$ as $x=a e^{-a t}+B^{\\beta x}$ , where $a, b, \\alpha$ and $\\beta$ are positive constants. The velocity of the particle will:",
+   "o": [
+    "be independent of $\\beta$",
+    "drop to zero when $\\alpha=\\beta$",
+    "go on decreasing with time",
+    "go on increasing with time"
+   ],
+   "a": 4,
+   "s": "From question $$ \\begin{aligned} & x=a e^{-\\alpha \\mathrm{t}}+b e^{\\beta t} \\\\ & V=\\frac{d x}{d t}=-a \\alpha e^{-x t}+b \\beta_e^{\\mathrm{B}+} \\\\ & \\Rightarrow \\mathrm{V}=-a \\alpha e^{-t}+b \\beta \\varepsilon^{\\beta t} \\end{aligned} $$ $\\therefore$ Velocity will decrease for certain value of $t$ .",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-a-particle-varies-with-time-66bcbdccae81d148616b1431"
+  },
+  {
+   "id": "gm-66bcc031ae81d148616b2756",
+   "no": 47,
+   "q": "The displacement-time graphs of two moving particles make angles of 30 &#176; and 45 &#176; with the x -axis as shown in the figure. The ratio of their respective velocity is:",
+   "o": [
+    "1 : 1",
+    "1 : 2",
+    "1 : 3",
+    "3 : 1"
+   ],
+   "a": 3,
+   "s": "Slope of displacement-time graph is velocity. v 1 v 2 = tan &#952; 1 tan &#952; 2 = tan 30 &#176; tan 45 &#176; = 1 3 &#8658; v 1 : v 2 = 1 : 3",
+   "c": "Motion In One Dimension",
+   "topic": "Rest and Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-time-graphs-of-two-moving-particles-make-66bcc031ae81d148616b2756"
+  },
+  {
+   "id": "gm-66bcbe17ae81d148616b1688",
+   "no": 48,
+   "q": "The distance travelled by a particle starting from rest and moving with an acceleration $\\frac{4}{3} \\mathrm{~ms}^{-2}$ , in the third second is",
+   "o": [
+    "$\\frac{19}{3} m$",
+    "$6 \\mathrm{~m}$",
+    "$4 \\mathrm{~m}$",
+    "$\\frac{10}{3} m$"
+   ],
+   "a": 4,
+   "s": "$$ S_{n t h}=u+\\frac{a}{2}(2 n-1) $$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-distance-travelled-by-a-particle-starting-from-66bcbe17ae81d148616b1688"
+  },
+  {
+   "id": "gm-66bcbe30ae81d148616b1750",
+   "no": 49,
+   "q": "The distance travelled by a particle starting from rest and moving with an acceleration $\\frac{4}{3} \\mathrm{~ms}^{-2}$ , in the third second is",
+   "o": [
+    "$6 \\mathrm{~m}$",
+    "$4 \\mathrm{~m}$",
+    "$\\frac{10}{3} \\mathrm{~m}$",
+    "$\\frac{19}{3} \\mathrm{~m}$"
+   ],
+   "a": 3,
+   "s": "Distance travelled by the particle in $n$ th second is $S_{n t h}=u+\\frac{1}{2} a(2 n-1)$ where $u$ is initial speed and $a$ is acceleration of the particle. Here, $n=3, u=0, a=\\frac{4}{3} \\mathrm{~m} / \\mathrm{s}^2$ $\\begin{aligned} \\therefore S_{3 \\text { rd }} & =0+\\frac{1}{2} \\times \\frac{4}{3} \\times(2 \\times 3-1) \\\\ & =\\frac{4}{6} \\times 5 \\\\ & =\\frac{10}{3} \\mathrm{~m} \\end{aligned}$ Alternative : Distance travelled in the 3rd second $=$ distance travelled in $3 \\mathrm{~s}$ - distance travelled in $2 \\mathrm{~s}$ As, $u=0$ , $S_{(3 \\mathrm{rd} s)}=\\frac{1}{2} a \\cdot 3^2-\\frac{1}{2} a \\cdot 2^2=\\frac{1}{2} \\cdot a \\cdot 5$ Given $a=\\frac{4}{3} \\mathrm{~ms}^{-2}$ $\\therefore S_{(3 \\mathrm{rd} s)}=\\frac{1}{2} \\times \\frac{4}{3} \\times 5=\\frac{10}{3} \\mathrm{~m}$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-distance-travelled-by-a-particle-starting-from-66bcbe30ae81d148616b1750"
+  },
+  {
+   "id": "gm-66bcbedaae81d148616b1c9f",
+   "no": 50,
+   "q": "The motion of a particle along a straight line is described by equation $x=8+12 t-t^3$ where, $x$ is in metre and $t$ in second. The retardation of the particle when its velocity becomes zero, is",
+   "o": [
+    "$24 \\mathrm{~ms}^{-2}$",
+    "zero",
+    "$6 \\mathrm{~ms}^{-2}$",
+    "$12 \\mathrm{~ms}^{-2}$"
+   ],
+   "a": 4,
+   "s": "Given, $x=8+12 t-t^3$ We know $v=\\frac{d x}{d t}$ and $a=\\frac{d v}{d t}$ So, $v=12-3 t^2$ and $a=-6 t$ At $t=2 \\mathrm{~s}$ $y=0$ and $a=-6 t$ So, $a=-12 \\mathrm{~m} / \\mathrm{s}^2$ So, retardation of the particle $=12 \\mathrm{~m} / \\mathrm{s}^2$ .",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-motion-of-a-particle-along-a-straight-66bcbedaae81d148616b1c9f"
+  },
+  {
+   "id": "gm-66bcbdfeae81d148616b15c0",
+   "no": 51,
+   "q": "The position $x$ of a particle with respect to time $t$ along $x$ -axis is given by $x=9 t^2$ $-t^3$ where $x$ is in metres and $t$ in second. What will be the position of this particle when it achieves maximum speed along the $+x$ direction?",
+   "o": [
+    "$54 \\mathrm{~m}$",
+    "$81 \\mathrm{~m}$",
+    "$24 \\mathrm{~m}$",
+    "$32 \\mathrm{~m}$ ."
+   ],
+   "a": 1,
+   "s": "It is given that $\\begin{aligned} x & =9 t^2-t^3 \\\\ v & =\\frac{d x}{d t}=18 t-3 t^2 \\\\ \\frac{d v}{d t} & =a=18-6 t \\end{aligned}$ for maximum speed $\\frac{d v}{d t}=0$ and $\\frac{d^2 v}{d t^2}$ negative So $18-6 t=0$ $\\Rightarrow \\quad t=3 s$ at $\\quad t=3 s, x=9(3)^2-(3)^3$ $=81-27=54 \\mathrm{~m}$",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/the-position-of-a-particle-with-respect-to-66bcbdfeae81d148616b15c0"
+  },
+  {
+   "id": "gm-66bcbf4dae81d148616b2037",
+   "no": 52,
+   "q": "The position vector of a particle R &#8594; as a function of time is given by: R &#8594; = 4 sin &#8289; 2 &#960; t i ^ + 4 c o s &#8289; ( 2 &#960; t ) j ^ Where R is in meters, t is in seconds and i ^ and j ^ denote unit vectors along x- and y-directions, respectively. Which one of the following statements is wrong for the motion of particle?",
+   "o": [
+    "Magnitude of acceleration vector is v 2 R , where v is the velocity of particle",
+    "Magnitude of the velocity of particle is 8 meter/second",
+    "Patch of the particle is a circle of radius 4 meter",
+    "Acceleration vector is along - R →"
+   ],
+   "a": 2,
+   "s": "x = 4 &#160; sin 2 &#960;t y = 4 cos &#8289; ( 2 &#960; t ) &#160; Squaring and adding x 2 + y 2 = 4 sin 2 &#960; t 2 + 4 cos 2 &#960; t 2 x 2 + y 2 = 16 This means the particle is moving in a circle V = r w = 2 &#960; 4 = 8 &#960;",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-position-vector-of-a-particle-r-as-66bcbf4dae81d148616b2037"
+  },
+  {
+   "id": "gm-66bcc030ae81d148616b2755",
+   "no": 53,
+   "q": "The ratio of the distances travelled by a freely falling body in the 1 st &#160; , 2 nd &#160; , 3 rd &#160; and 4 th &#160; second",
+   "o": [
+    "1 : 4 : 9 : 16",
+    "1 : 3 : 5 : 7",
+    "1 : 1 : 1 : 1",
+    "1 : 2 : 3 : 4"
+   ],
+   "a": 2,
+   "s": "Galileo's law of odd numbers states that the distance covered by a falling object in successive equal time intervals is linearly proportional to the odd numbers. That is, if a body falling from rest covers one unit of distance in the first arbitrary time interval, it covers 3, 5, 7, etc. units of distance in subsequent time intervals of the same length.",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-the-distances-travelled-by-a-66bcc030ae81d148616b2755"
+  },
+  {
+   "id": "gm-66bcbf90ae81d148616b2253",
+   "no": 54,
+   "q": "The x and y coordinates of the particle at any time are x = 5 t - 2 t 2 and y = 10 t respectively, where x and y are in meters and t is in seconds. The acceleration of the particle at t = 2 &#160;s is",
+   "o": [
+    "0 &#160; m &#160; s - 2",
+    "5 &#160;m &#160; s - 2",
+    "- 4 &#160; m &#160; s - 2",
+    "- 8 &#160; m &#160; s - 2"
+   ],
+   "a": 3,
+   "s": "x = 5 t - 2 t 2 &#160; &#160; &#160; &#160; y &#160; = 10 t d x d t = 5 - 4 t &#160; &#160; &#160; &#160; &#160; &#160; &#160; &#160; d y d t = 10 &#160; The velocity of the particle in x and y coordinate is v x = 5 - 4 t &#160; &#160; &#160; &#160; &#160; &#160; &#160; v y &#160; = 10 d v x d t = - 4&#160; &#160; &#160; &#160; &#160; &#160;&#160; d v y d t = 10 a x = &#160; - 4 &#160; &#160; &#160; &#160; &#160; &#160; &#160; a y = 0 Acceleration of particle at t = 2 &#160;s is = - 4 &#160;m / s 2",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-x-and-y-coordinates-of-the-particle-66bcbf90ae81d148616b2253"
+  },
+  {
+   "id": "gm-66bcbde5ae81d148616b14f8",
+   "no": 55,
+   "q": "Two bodies $\\mathrm{A}$ (of mass $1 \\mathrm{~kg}$ ) and $\\mathrm{B}$ (of mass $3 \\mathrm{~kg}$ ) are dropped from heights of $16 \\mathrm{~m}$ and $25 \\mathrm{~m}$ , respectively. The ratio of the time taken by them to reach the ground is:",
+   "o": [
+    "$4 / 5$",
+    "$5 / 4$",
+    "$12 / 5$",
+    "$5 / 12$"
+   ],
+   "a": 1,
+   "s": "We know that time taken by a body from height $h$ to reach the ground is. $$ \\begin{aligned} t & =\\sqrt{\\frac{2 h}{g}} \\\\ \\therefore \\quad \\frac{t_{\\mathrm{A}}}{t_{\\mathrm{B}}} & =\\frac{\\frac{2 h_{\\mathrm{A}}}{g}}{\\frac{2 h_{\\mathrm{B}}}{g}}=\\sqrt{\\frac{h_{\\mathrm{A}}}{h_{\\mathrm{B}}}} \\\\ & =\\sqrt{\\frac{16}{25}}=\\frac{4}{5} . \\end{aligned} $$",
+   "c": "Motion In One Dimension",
+   "topic": "Uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-of-mass-and-of-mass-66bcbde5ae81d148616b14f8"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b219e",
+   "no": 56,
+   "q": "Two cars P and Q start from a point at the same time in a straight line and their positions are represented by X P t = a t + b t 2 and X Q t = f t - t 2 . At what time do the cars have the same velocity?",
+   "o": [
+    "a - f 1 + b",
+    "a + f 2 b - 1",
+    "a + f 2 1 + b",
+    "f - a 2 1 + b"
+   ],
+   "a": 4,
+   "s": "v P = d X P d t = a + 2 b t v Q = d X Q d t = f - 2 t Now for, v P = v Q &#8658; a + 2 b t = f - 2 t &#8658; 2 t + 2 b t = f - a &#8658; t = f &#8722; a 2 ( b + 1 )",
+   "c": "Motion In One Dimension",
+   "topic": "Non-uniform Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/two-cars-p-and-q-start-from-a-66bcbf7aae81d148616b219e"
+  },
+  {
+   "id": "gm-66bcc0b2ae81d148616b2b5f",
+   "no": 57,
+   "q": "Two heaters A and B have power rating of 1 kW and 2 kW , respectively. Those two are first connected in series and then in parallel to a fixed power source. The ratio of power outputs for these two cases is:",
+   "o": [
+    "2:9",
+    "1:2",
+    "2:3",
+    "1:1"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\therefore \\text { Power Consumed }=P=\\frac{V^2}{R} \\\\ & \\frac{P_A}{P_B}=\\frac{R_B}{R_A} \\\\ & R_A=2 R_B \\end{aligned}$ For Series Combination $P_S=\\frac{V^2}{3 R_B}$ For Parallel Combination $\\begin{aligned} & P_P=\\frac{3 V^2}{2 R_B} \\\\ & \\frac{P_S}{P_P}=\\frac{2}{9} \\end{aligned}$",
+   "c": "Motion In One Dimension",
+   "topic": "Graphs of motion in one dimension",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/two-heaters-a-and-b-have-power-rating-66bcc0b2ae81d148616b2b5f"
+  },
+  {
+   "id": "gm-66bcbf4dae81d148616b2038",
+   "no": 58,
+   "q": "Two particles A and B move with constant velocities v &#8594; 1 and v &#8594; 2 . At the initial moment their position vectors are r &#8594; 1 and r &#8594; 2 respectively. The condition for particles A and B for their collision is:",
+   "o": [
+    "r → 1 &sdot; v → 1 = r → 2 &sdot; v → 2",
+    "r → 1 × v → 1 = r → 2 × v → 2",
+    "r → 1 - r → 2 = v → 1 - v → 2",
+    "r → 1 - r → 2 r → 1 - r → 2 = v → 2 - v → 1 v → 2 - v → 1"
+   ],
+   "a": 4,
+   "s": "For two particles to collide, the direction of the relative velocity of one with respect to other should be directed towards the relative position of the other particle i.e. \\(\\frac{\\vec{r}_1-\\vec{r}_2}{\\left|\\vec{r}_1-\\vec{r}_2\\right|} \\rightarrow\\) direction of relative position of 1 w.r.t. 2. & \\(\\frac{\\vec{v}_2-\\vec{v}_1}{\\left|\\vec{v}_2-\\vec{v}_1\\right|} \\rightarrow\\) direction of velocity of 2 w.r.t. 1 So for collision of A & B \\(\\frac{\\vec{r}_1-\\vec{r}_2}{\\left|\\vec{r}_1-\\vec{r}_2\\right|}=\\frac{\\vec{v}_2-\\vec{v}_1}{\\left|\\vec{v}_2-\\vec{v}_1\\right|}\\)",
+   "c": "Motion In One Dimension",
+   "topic": "Relative Motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-a-and-b-move-with-constant-66bcbf4dae81d148616b2038"
+  },
+  {
+   "id": "gm-6a0ae780c9ba4cd28e74402d",
+   "no": 59,
+   "q": "When a ruler falls vertically, $5$ different persons catch it with different reaction times. ( $g = 9.8$ m s $^{-2}$ ) A. Person A has reaction time of $0.20$ s. B. Person B has reaction time of $0.22$ s. C. Person C has reaction time of $0.18$ s. D. Person D has reaction time of $0.19$ s. E. Person E has reaction time of $0.21$ s. What is the correct order of the distance travelled by the ruler for each person ?",
+   "o": [
+    "$B > E > A > C > D$",
+    "$C > D > A > B > E$",
+    "$B > E > A > D > C$",
+    "$C > D > A > E > B$"
+   ],
+   "a": 3,
+   "s": "The distance travelled by the ruler falling freely under gravity is given by $d = \\dfrac{1}{2} g t^2$ . Since $g$ is constant, the distance $d$ is directly proportional to the square of the reaction time $t$ . Thus, a larger reaction time results in a greater distance travelled by the ruler. The given reaction times are: $t_A = 0.20$ s $t_B = 0.22$ s $t_C = 0.18$ s $t_D = 0.19$ s $t_E = 0.21$ s Arranging the reaction times in descending order: $0.22 > 0.21 > 0.20 > 0.19 > 0.18$ This corresponds to: $t_B > t_E > t_A > t_D > t_C$ Therefore, the correct order of the distance travelled by the ruler is: $B > E > A > D > C$ Answer: $B > E > A > D > C$",
+   "c": "Motion In One Dimension",
+   "topic": "Motion Under Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/when-a-ruler-falls-vertically-different-persons-catch-6a0ae780c9ba4cd28e74402d"
+  }
+ ]
+}

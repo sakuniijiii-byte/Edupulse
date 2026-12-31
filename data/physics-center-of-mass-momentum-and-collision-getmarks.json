@@ -1,0 +1,1191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Center of Mass Momentum and Collision",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a3d1aeb6497277835df1865",
+   "no": 1,
+   "q": "Bob $B$ of mass $m$ at rest is hanging vertically from the ceiling via a massless string of length $10$ m, as shown in the figure. Point mass $A$ of mass $m$ travelling horizontally with speed $10$ ms $^{-1}$ hits bob $B$ elastically. The bob $B$ rises $h$ meter after the collision. Taking the acceleration due to gravity $g=10$ ms $^{-2}$ and neglecting the size of the bob, the value of $h$ is :",
+   "o": [
+    "$2.5$",
+    "$8$",
+    "$7$",
+    "$5$"
+   ],
+   "a": 4,
+   "s": "Since the collision is elastic and the masses of $A$ and $B$ are equal, they will exchange their velocities upon collision. Velocity of bob $B$ just after the collision, $v = 10$ ms $^{-1}$ . By conservation of mechanical energy for bob $B$ during its upward swing: $\\dfrac{1}{2} m v^2 = m g h$ Substituting the given values ( $v = 10$ ms $^{-1}$ , $g = 10$ ms $^{-2}$ ): $\\dfrac{1}{2} \\times m \\times (10)^2 = m \\times 10 \\times h$ $50 = 10 h$ $h = 5$ m. Since $h < L$ (where $L = 10$ m), the string does not become slack and the bob reaches a maximum height of $5$ m. Answer: $5$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/bob-of-mass-at-rest-is-hanging-vertically-6a3d1aeb6497277835df1865"
+  },
+  {
+   "id": "gm-66bcbea6ae81d148616b1afd",
+   "no": 2,
+   "q": "A mass $m$ moving horizontally (along the $x$ -axis) with velocity $v$ collides and sticks to mass of $3 m$ moving vertically upward (along the $y$ -axis) with velocity $2 v$ . The final velocity of the combination is",
+   "o": [
+    "$\\frac{1}{4} v \\hat{\\mathbf{i}}+\\frac{3}{2} y \\hat{\\mathbf{j}}$",
+    "$\\frac{1}{3} v \\hat{\\mathbf{i}}+\\frac{2}{3} v \\hat{\\mathbf{j}}$",
+    "$\\frac{2}{3} v \\hat{\\mathbf{i}}+\\frac{1}{3} \\hat{\\mathbf{j}}$",
+    "$\\frac{3}{2} v \\hat{\\mathbf{i}}+\\frac{1}{4} v \\hat{\\mathbf{j}}$"
+   ],
+   "a": 1,
+   "s": "From the law of conservation of linear momentum $\\begin{aligned} m v+(3 m)(2 v) & =(4 m) v^{\\prime} \\\\ m v \\hat{i}+6 m v \\hat{j} & =4 m v^{\\prime} \\\\ v^{\\prime} & =\\frac{1}{4} v \\hat{i}+\\frac{6}{4} v \\hat{j} \\\\ y^{\\prime} & =\\frac{1}{4} v \\hat{i}+\\frac{3}{2} v \\hat{j} \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-moving-horizontally-along-the-axis-with-66bcbea6ae81d148616b1afd"
+  },
+  {
+   "id": "gm-66bcbe7bae81d148616b19a8",
+   "no": 3,
+   "q": "(1) Centre of gravity (CG) of a body is the point at which the weight of the body acts. (2) Centre of mass coincides with the centre of gravity if the earth is assumed to have infinitely large radius. (3) To evaluate the gravitational field intensity due to any body at an external point, the entire mass of the body can be considered to be concentrated at its CG. (4) The radius of gyration of any body rotating about an axis is the length of the perpendicular dropped from the CG of the body to the axis. Which one of the following pairs of statements is correct?",
+   "o": [
+    "(4) and (1)",
+    "(1) and (2)",
+    "(2) and (3)",
+    "(3) and (4)"
+   ],
+   "a": 1,
+   "s": "Centre of gravity of a body is the point at which the weight of the body acts and the radius of gyration of any body rotating about an axis is the length of the perpendicular dropped from the CG of the body to the axis.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/1-centre-of-gravity-cg-of-a-body-66bcbe7bae81d148616b19a8"
+  },
+  {
+   "id": "gm-66bcbde6ae81d148616b14fe",
+   "no": 4,
+   "q": "A $0.5 \\mathrm{~kg}$ ball moving with a speed of 12 $\\mathrm{m} / \\mathrm{s}$ strikes a hard wall at an angle of $30^{\\circ}$ with the wall. It is reflected with the same speed at the same angle. If the ball is in contact with the wall for 0.25 seconds, the average force acting on the wall is:",
+   "o": [
+    "$96 \\mathrm{~N}$",
+    "$48 \\mathrm{~N}$",
+    "$24 \\mathrm{~N}$",
+    "$12 \\mathrm{~N}$"
+   ],
+   "a": 3,
+   "s": "Applying law of conservation of momentum. Change in final momentum = initial momentum $m v \\sin \\theta$ after collision $-(-m v \\sin$ $\\theta$ ) before collision $\\begin{aligned} & f \\times t=\\text { change in momentum }=2 m v \\sin \\theta \\\\ & \\Rightarrow \\quad f=\\frac{2 m v \\sin \\theta}{t} \\end{aligned}$ Putting the values we get, $\\begin{aligned} f= & \\frac{2 \\times 0.5 \\times 12 \\times \\sin 30^{\\circ}}{0.25} \\\\ & =24 \\mathrm{~N} . \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-moving-with-a-speed-of-12-66bcbde6ae81d148616b14fe"
+  },
+  {
+   "id": "gm-682c9a94c2281abe1696a0aa",
+   "no": 5,
+   "q": "A ball of mass 0.5 kg is dropped from a height of 40 m . The ball hits the ground and rises to a height of 10 m . The impulse imparted to the ball during its collision with the ground is (Take $\\mathrm{g}=9.8 \\mathrm{~m} / \\mathrm{s}^2$ )",
+   "o": [
+    "21 NS",
+    "7 NS",
+    "0",
+    "84 NS"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} v_i & =-\\sqrt{2 \\mathrm{gh}_i}=-\\sqrt{2 \\times 9.8 \\times 10}=-28 \\mathrm{~m} / \\mathrm{s} \\\\ \\mathrm{v}_{\\mathrm{f}} & =\\sqrt{2 \\mathrm{gh}_{\\mathrm{i}}}=\\sqrt{2 \\times 9.8 \\times 10}=14 \\mathrm{~m} / \\mathrm{s} \\\\ \\overrightarrow{\\mathrm{I}} & =\\Delta \\overrightarrow{\\mathrm{P}}=\\mathrm{m} \\overrightarrow{\\mathrm{v}}_{\\mathrm{f}}-\\mathrm{m} \\overrightarrow{\\mathrm{v}}_{\\mathrm{i}} \\\\ & =\\mathrm{m}\\left[\\overrightarrow{\\mathrm{v}}_{\\mathrm{f}}-\\overrightarrow{\\mathrm{v}}_{\\mathrm{i}}\\right]=0.5[14-(-28)] \\\\ & =0.5 \\times 42=21 \\mathrm{NS} \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Impulse",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-of-mass-0-5-kg-is-dropped-682c9a94c2281abe1696a0aa"
+  },
+  {
+   "id": "gm-66bcbe8bae81d148616b1a25",
+   "no": 6,
+   "q": "A ball moving with velocity $2 \\mathrm{~ms}^{-1}$ collides head on with another stationary ball of double the mass. If the coefficient of restitution is 0.5 , then their velocities (in $\\mathrm{ms}^{-1}$ ) after collision will be",
+   "o": [
+    "0,1",
+    "1,1",
+    "$1,0.5$",
+    "0,2"
+   ],
+   "a": 1,
+   "s": "If two bodies collide head on with coefficient of restitution $$ \\mathrm{e}=\\frac{\\mathrm{v}_2-\\mathrm{v}_1}{\\mathrm{u}_1-\\mathrm{u}_2} $$ From the law of conservation of linear momentum $$ \\begin{array}{r} \\mathrm{m}_1 \\mathrm{u}_1+\\mathrm{m}_2 \\mathrm{u}_2=\\mathrm{m}_1 \\mathrm{v}_1+\\mathrm{m}_2 \\mathrm{v}_2 \\\\ \\Rightarrow \\quad \\mathrm{v}_1=\\left[\\frac{\\mathrm{m}_1-\\mathrm{em}_2}{\\mathrm{~m}_1+\\mathrm{m}_2}\\right] \\mathrm{u}_1+\\left[\\frac{(1+\\mathrm{e}) \\mathrm{m}_2}{\\mathrm{~m}_1+\\mathrm{m}_2}\\right] \\mathrm{u}_2 \\end{array} $$ Substituting $\\mathrm{u}_1=2 \\mathrm{~ms}^{-1}, \\mathrm{u}_2=0, \\mathrm{~m}_1=\\mathrm{m}$ and $$ \\mathrm{m}_2=2 \\mathrm{~m}, \\mathrm{e}=0.5 $$ we get $$ \\begin{array}{lc} \\text { we get } & \\mathrm{v}_1=\\left[\\frac{\\mathrm{m}-\\mathrm{m}}{\\mathrm{m}+2 \\mathrm{~m}}\\right] \\times 2 \\\\ \\Rightarrow & \\mathrm{v}_1=0 \\end{array} $$ Similarly, $$ \\begin{aligned} \\mathrm{v}_2 & =\\left[\\frac{(1+\\mathrm{e}) \\mathrm{m}_1}{\\mathrm{~m}_1+\\mathrm{m}_2}\\right] \\mathrm{u}_1+\\left[\\frac{\\mathrm{m}_2-\\mathrm{em}_1}{\\mathrm{~m}_1+\\mathrm{m}_2}\\right] \\mathrm{u}_2 \\\\ & =\\left[\\frac{1.5 \\times \\mathrm{m}}{3 \\mathrm{~m}}\\right] \\times 2 \\\\ & =1 \\mathrm{~ms}^{-1} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-moving-with-velocity-collides-head-on-66bcbe8bae81d148616b1a25"
+  },
+  {
+   "id": "gm-66bcc018ae81d148616b2690",
+   "no": 7,
+   "q": "A ball of mass 0 . 15 &#160; kg is dropped from a height 10 &#160; m strikes the ground and rebounds to the same height. The magnitude of impulse imparted to the ball is g = 10 &#160; m &#160; s - 2 nearly :",
+   "o": [
+    "0 &#160; kg &#160; m &#160; s - 1",
+    "2 . 1 &#160; kg &#160; m &#160; s - 1",
+    "4 . 2 &#160; kg &#160; m &#160; s - 1",
+    "1 . 4 &#160; kg &#160; m &#160; s - 1"
+   ],
+   "a": 3,
+   "s": "m = 0 . 15 &#160; kg ; &#160; h = 10 &#160; m v = 2 g h = 2 &#215; 9 . 8 &#215; 10 = 14 &#160; m &#160; s - 1 As we know, Impulse = change in momentum = p f - p i = 0 . 15 &#215; 14 - - 0 . 15 &#215; 14 = 2 &#215; 0 . 15 &#215; 14 = 4 . 2 &#160; kg &#160; m &#160; s - 1 ( To raise back to same height, rebounds velocity is same as the hitting velocity)",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Impulse",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-of-mass-0-15-kg-66bcc018ae81d148616b2690"
+  },
+  {
+   "id": "gm-66bcbf20ae81d148616b1ed3",
+   "no": 8,
+   "q": "A body of mass 4 m is lying in x - y plane at rest. It suddenly explodes into three pieces. Two pieces, each of mass m move perpendicular to each other with equal speeds &#965; . The total kinetic energy generated due to explosion is:",
+   "o": [
+    "m υ 2",
+    "3 2 m υ 2",
+    "2 m υ 2",
+    "4 m υ 2"
+   ],
+   "a": 2,
+   "s": "The total momentum of the system will be conserved before and after explosion. Then, p i = p f O = m v i ^ + m v j ^ + 2 m v &#8594; v &#8594; = - v 2 i ^ - v 2 j ^ v &#8594; = v 2 Total kinetic energy generated due to explosion is K E = v 2 m v 2 + v 2 m v 2 + v 2 2 m v 2 2 = m v 2 + m v 2 2 = 3 2 m v 2",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-4-m-is-lying-66bcbf20ae81d148616b1ed3"
+  },
+  {
+   "id": "gm-66bcbeb5ae81d148616b1b78",
+   "no": 9,
+   "q": "A body of mass $M$ hits normally a rigid wall with velocity $y$ and bounces back with the same velocity. The impulse experienced by the body is",
+   "o": [
+    "$1.5 \\mathrm{Mv}$",
+    "$2 \\mathrm{Mv}$",
+    "zero",
+    "$M v$"
+   ],
+   "a": 2,
+   "s": "Impulse $\\begin{aligned} |J| & =|\\Delta p| \\\\ & =M v-(-Mv) \\\\ & =2 Mv \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Impulse",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-hits-normally-a-rigid-66bcbeb5ae81d148616b1b78"
+  },
+  {
+   "id": "gm-66bcbdcdae81d148616b1436",
+   "no": 10,
+   "q": "A bomb of mass $30 \\mathrm{~kg}$ at rest explodes into two pieces of masses $18 \\mathrm{~kg}$ and 12 $\\mathrm{kg}$ . The velocity of $18 \\mathrm{~kg}$ mass is $6 \\mathrm{~ms}^{-1}$ . The kinetic energy of the other mass is:",
+   "o": [
+    "$324 \\mathrm{~J}$",
+    "$486 \\mathrm{~J}$",
+    "$256 \\mathrm{~J}$",
+    "$524 \\mathrm{~J}$"
+   ],
+   "a": 2,
+   "s": "According to law of conservation of conservation of angular moments $\\begin{aligned} 30 \\times 0 & =18 \\times 6+12 \\times V \\\\ \\Rightarrow V & =-9 \\mathrm{~m} / \\mathrm{s} \\end{aligned}$ Negative sign indicates that both fragments move in opposite direction. $\\begin{aligned} \\text {K.E. of } 12 \\mathrm{~kg} & =\\frac{1}{2} \\mathrm{mv}^2 \\\\ & =\\frac{1}{2} \\times 12 \\times 81 \\\\ & =486 \\mathrm{~J} \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-bomb-of-mass-at-rest-explodes-into-66bcbdcdae81d148616b1436"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b21a2",
+   "no": 11,
+   "q": "A bullet of mass 10 g moving horizontally with a velocity of 400 m s - 1 strikes a wooden block of mass 2 kg which is suspended by a light inextensible string of length 5 m. As a result, the centre of gravity of the block is found to rise a vertical distance of 10 cm. The speed of the bullet after it emerges out horizontally from the block will be",
+   "o": [
+    "100 m s - 1",
+    "80 m s - 1",
+    "120 m s - 1",
+    "160 m s - 1"
+   ],
+   "a": 3,
+   "s": "CM rises through height h, so its velocity after collision = 2 g h Apply conservation of linear momentum. 0.01 × 400 = 2 × 2 g h + 0.01 × v ⇒ v = 120 m/s",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-bullet-of-mass-10-g-moving-horizontally-66bcbf7aae81d148616b21a2"
+  },
+  {
+   "id": "gm-66bcc07dae81d148616b29b4",
+   "no": 12,
+   "q": "A bullet of mass $m$ hits a block of mass $M$ elastically. The transfer of energy is the maximum, when",
+   "o": [
+    "$M \\ll m$",
+    "$M \\gg m$",
+    "$M=m$",
+    "$M=2 m$"
+   ],
+   "a": 3,
+   "s": "During elastic collision between two equal masses, the velocity of the two bodies gets interchanged so if one body is at rest, energy transfer will be maximum for $M=m$ $m_1=m_2=m$ (say)",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-bullet-of-mass-hits-a-block-of-66bcc07dae81d148616b29b4"
+  },
+  {
+   "id": "gm-66bcbe8aae81d148616b1a24",
+   "no": 13,
+   "q": "A man of $50 \\mathrm{~kg}$ mass is standing in a gravity free space at a height of $10 \\mathrm{~m}$ above the floor. He throws a stone of $0.5 \\mathrm{~kg}$ mass downwards with a speed $2 \\mathrm{~ms}^{-1}$ . When the stone reaches the floor, the distance of the man above the floor will be",
+   "o": [
+    "$9.9 \\mathrm{~m}$",
+    "$10.1 \\mathrm{~m}$",
+    "$10 \\mathrm{~m}$",
+    "$20 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "$m r=$ constant $$ \\begin{aligned} m_1 r_1 & =m_2 r_2 \\\\ r_2 & =\\frac{m_1 r_1}{m_2} \\\\ & =\\frac{0.5 \\times 10}{50}=0.1 \\end{aligned} $$ The distance of the man above the floor (total height $)=10+0.1=10.1 \\mathrm{~m}$ .",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-man-of-mass-is-standing-in-a-66bcbe8aae81d148616b1a24"
+  },
+  {
+   "id": "gm-66bcbfa7ae81d148616b230a",
+   "no": 14,
+   "q": "A moving block having mass m , collides with another stationary block having mass 4 m . The lighter block comes to rest after collision. When the initial velocity of the lighter block is v , then the value of coefficient of restitution ( e ) will be",
+   "o": [
+    "0.8",
+    "0.25",
+    "0.5",
+    "0.4"
+   ],
+   "a": 2,
+   "s": "By conversation of linear momentum m v = 4 m v &#8242; &#8658; v &#8242; = v 4 Coefficient of restitution ( e ) = V e l o c i t y &#160; o f &#160; s e p a r a t i o n V e l o c i t y &#160; o f &#160; a p p r o a c h = &#160; v 4 - 0 v - 0 = 1 4 = 0.25",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-moving-block-having-mass-m-collides-66bcbfa7ae81d148616b230a"
+  },
+  {
+   "id": "gm-66bcc07dae81d148616b29b5",
+   "no": 15,
+   "q": "A $1 \\mathrm{~kg}$ object strikes a wall with velocity $1 \\mathrm{~ms}^{-1}$ at an angle of $60^{\\circ}$ with the wall and reflects at the same angle. If it remains in contact with wall for $0.1 \\mathrm{~s}$ , then the force exerted on the wall is",
+   "o": [
+    "$10 \\sqrt{3} \\mathrm{~N}$",
+    "$20 \\sqrt{3} \\mathrm{~N}$",
+    "$30 \\sqrt{3} \\mathrm{~N}$",
+    "Zero"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & F=\\frac{\\Delta p}{\\Delta t} \\\\ & \\Delta p=2 m v \\cos 30^{\\circ} \\\\ & =2 \\times 1 \\times \\frac{\\sqrt{3}}{2}=\\sqrt{3} \\\\ & F=\\frac{\\sqrt{3}}{0.1}=10 \\sqrt{3} \\mathrm{~N}\\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-object-strikes-a-wall-with-velocity-at-66bcc07dae81d148616b29b5"
+  },
+  {
+   "id": "gm-66bcbfd4ae81d148616b2474",
+   "no": 16,
+   "q": "A particle of mass $5 \\mathrm{~m}$ at rest suddenly breaks on its own into three fragments. Two fragments of mass m each move along mutually perpendicular direction with each speed v. The energy released during the process is",
+   "o": [
+    "$\\frac{3}{5} m v^2$",
+    "$\\frac{5}{3} m v^2$",
+    "$\\frac{3}{2} m v^2$",
+    "$\\frac{4}{3} m v^2$"
+   ],
+   "a": 4,
+   "s": "The particle of mass $5 \\mathrm{~m}$ breaks in three fragments of mass $m, m$ and $3 \\mathrm{~m}$ respectively. Two fragments of mass meach, move in perpendicular direction with velocity $v$ and the left fragment will move in a direction with velocity $v^{\\prime}$ such that the total momentum of the system must remain conserved. By law of conservation of momentum, $$ \\begin{aligned} 5 \\mathrm{~m} \\times 0 & =\\mathrm{mv} \\hat{\\mathrm{i}}+\\mathrm{mv} \\hat{\\mathrm{j}}+3 \\mathrm{mv}^{\\prime} \\\\ \\Rightarrow \\quad \\mathrm{v}^{\\prime} & =-\\frac{\\mathrm{v}}{3} \\hat{\\mathrm{i}}-\\frac{\\mathrm{v}}{3} \\hat{\\mathrm{j}} \\\\ \\therefore \\quad\\left|\\mathrm{v}^{\\prime}\\right| & =\\sqrt{\\left(-\\frac{\\mathrm{v}}{3}\\right)^2+\\left(-\\frac{\\mathrm{v}}{3}\\right)^2}=\\frac{\\mathrm{v} \\sqrt{2}}{3} \\end{aligned} $$ $\\therefore$ Energy released $$ \\begin{aligned} \\mathrm{E} & =\\frac{1}{2} m v^2+\\frac{1}{2} m v^2+\\frac{1}{2} \\times 3 \\mathrm{~m}\\left(\\frac{\\mathrm{v} \\sqrt{2}}{3}\\right)^2 \\\\ & =m v^2+\\frac{m v^2}{3}=\\frac{4}{3} m v^2 \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-at-rest-suddenly-breaks-66bcbfd4ae81d148616b2474"
+  },
+  {
+   "id": "gm-66bcbdb4ae81d148616b136f",
+   "no": 17,
+   "q": "A particle of mass $m_1$ is moving with a velocity $v_1$ and another particle of mass $m_2$ is moving with a velocity $v_2$ . Both of them have the same momentum but their different kinetic energies are $E_1$ and $E_2$ respectively. If $m_1>m_2$ then:",
+   "o": [
+    "$E_1 < E_2$",
+    "$\\frac{E_1}{E_2}=\\frac{m_1}{m_1}$",
+    "$E_1>E_2$",
+    "$E_1=E_2$"
+   ],
+   "a": 1,
+   "s": "We know that K.E. $=\\frac{P^2}{2 m}$ $$ \\begin{array}{ll} \\therefore & \\frac{E_1}{E_2}=\\frac{P_1^2 / 2 m_1}{P_2^2 / 2 m_2} \\\\ \\Rightarrow \\quad \\frac{E_1}{E_2}=\\frac{m_2}{m_1} \\end{array} $$ Here $\\quad m_1=m_2$ $$ \\therefore \\quad E_1 < E_2 $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-is-moving-with-a-66bcbdb4ae81d148616b136f"
+  },
+  {
+   "id": "gm-66bcbe31ae81d148616b1755",
+   "no": 18,
+   "q": "A particle of mass $m$ is projected with velocity $y$ making an angle of $45^{\\circ}$ with the horizontal. When the particle lands on the level ground the magnitude of the change in its momentum will be",
+   "o": [
+    "$2 m v$",
+    "$m v / \\sqrt{2}$",
+    "$m v \\sqrt{2}$",
+    "zero"
+   ],
+   "a": 3,
+   "s": "Key Idea: Required momentum is the difference of final and initial momentum. The situation is shown in figure. Change in momentum, $\\begin{aligned} \\Delta \\overrightarrow{\\mathbf{p}} & =\\overrightarrow{\\mathbf{p}}_f-\\overrightarrow{\\mathbf{p}}_i \\\\ & =m\\left(\\overrightarrow{\\mathbf{v}}_f-\\overrightarrow{\\mathbf{v}}_i\\right) \\\\ & =m\\left[\\left(v \\cos 45^{\\circ} \\hat{\\mathbf{i}}-v \\sin 45^{\\circ} \\hat{\\mathbf{j}}\\right)\\right. \\\\ & \\left. -\\left(v \\cos 45^{\\circ} \\hat{\\mathbf{i}}+v \\sin 45^{\\circ} \\hat{\\mathbf{j}}\\right)\\right] \\\\ & =m\\left[\\left(\\frac{v}{\\sqrt{2}} \\hat{\\mathbf{i}}-\\frac{v}{\\sqrt{2}} \\hat{\\mathbf{j}}\\right)-\\left(\\frac{v}{\\sqrt{2}} \\hat{\\mathbf{i}}+\\frac{v}{\\sqrt{2}} \\hat{\\mathbf{j}}\\right)\\right] \\\\ & =-\\sqrt{2} m v \\hat{\\mathbf{j}} \\\\ \\therefore & {[\\Delta \\overrightarrow{\\mathbf{p}}]=\\sqrt{2} m v } \\end{aligned}$ Alternative : The horizontal momentum does not change. The change in vertical momentum is $m v \\sin \\theta-(-m v \\sin \\theta)=2 m v \\frac{1}{\\sqrt{2}}=\\sqrt{2} m v$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-is-projected-with-velocity-66bcbe31ae81d148616b1755"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168d",
+   "no": 19,
+   "q": "A particle of mass $m$ is projected with velocity $v$ making an angle of $45^{\\circ}$ with the horizontal. When the particle lands on the level ground the magnitude of the change in its momentum will be",
+   "o": [
+    "zero",
+    "$2 m v$",
+    "$m v / \\sqrt{2}$",
+    "$m v \\sqrt{2}$"
+   ],
+   "a": 4,
+   "s": "Momentum change $=2 \\mathrm{mv} \\sin \\theta$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-is-projected-with-velocity-66bcbe18ae81d148616b168d"
+  },
+  {
+   "id": "gm-66bcbf0aae81d148616b1e1f",
+   "no": 20,
+   "q": "A person holding a rifle (mass of person and rifle together is $100 \\mathrm{~kg}$ ) stands on a smooth surface and fires 10 shots horizontally, in $5 \\mathrm{~s}$ . Each bullet has a mass of $10 \\mathrm{~g}$ with a muzzle velocity of $800 \\mathrm{~ms}^{-1}$ . The final velocity acquired by the person and the average force exerted on the person are:",
+   "o": [
+    "$-0.08 \\mathrm{~ms}^{-1}, 16 \\mathrm{~N}$",
+    "$-0.08 \\mathrm{~ms}^{-1}, 16 \\mathrm{~N}$",
+    "$-0.08 \\mathrm{~ms}^{-1}, 16 \\mathrm{~N}$",
+    "$-0.08 \\mathrm{~ms}^{-1}, 16 \\mathrm{~N}$"
+   ],
+   "a": 2,
+   "s": "Using law of conservation of moments $\\begin{aligned} & \\text {Initial momentum }=m u_1+m u_2 \\\\ & \\text {final momentum }=n m v_1+ \\\\ & (M-n m) v_2 \\\\ & \\therefore m u_1+m u_2=n m v_1+(M-n m) v_2 \\\\ & 0=\\frac{10 \\times 10}{1000} \\times 800 +\\left(100-\\frac{10 \\times 10}{1000}\\right) r^2 \\end{aligned}$ $\\begin{aligned} -80 & =\\frac{999}{10} v_2 \\\\ \\Rightarrow v_2 & =-0.8 \\mathrm{~ms}^{-1} \\end{aligned}$ And average force exerted on the person $\\begin{array}{l} =\\frac{n \\times m \\times u}{\\Delta t} \\\\ =\\frac{n \\times m \\times u}{\\Delta t} \\\\ =\\frac{10 \\times \\frac{1 \\mathrm{G}}{1000} \\times 800}{5} \\\\ =\\frac{80}{5}=16 \\mathrm{~N} \\end{array}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-person-holding-a-rifle-mass-of-person-66bcbf0aae81d148616b1e1f"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b21a1",
+   "no": 21,
+   "q": "A rigid ball of mass, m strikes a rigid wall at 60 o and gets reflected without any loss of speed as shown in the figure below. The value of impulse imparted by the wall on the ball will be",
+   "o": [
+    "m V",
+    "2 m V",
+    "m V 2",
+    "m V 3"
+   ],
+   "a": 1,
+   "s": "J &#8594; = P &#8594; 2 - P &#8594; 1 = 2 m V cos &#952; = m V .",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Impulse",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-rigid-ball-of-mass-m-strikes-a-66bcbf7aae81d148616b21a1"
+  },
+  {
+   "id": "gm-66bcbd81ae81d148616b11da",
+   "no": 22,
+   "q": "A rod of length is $3 \\mathrm{~m}$ and its mass acting per unit length is directly proportional to distance $x$ from one of its end, then its centre of gravity from that end will be at:",
+   "o": [
+    "$1.5 \\mathrm{~m}$",
+    "$2 \\mathrm{~m}$",
+    "$2.5 \\mathrm{~m}$",
+    "$3.0 \\mathrm{~m}$"
+   ],
+   "a": 2,
+   "s": "Here $r=k x$ where $k=$ constant mass of small element of $d x$ length is $\\begin{aligned} & d m=k x \\cdot d x \\\\ & \\mathrm{X}_{\\mathrm{CM}}=\\frac{\\int x d m}{\\int d m}=\\frac{\\int_0^3 x(x d x)}{\\int_0^3 x d x} \\\\ &=\\frac{\\left[\\frac{x^3}{3}\\right]_0^3}{\\left[\\frac{x^2}{2}\\right]_0^3}=\\frac{\\frac{27}{3}}{\\frac{9}{2}}=2 \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of continuous mass distribution",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/a-rod-of-length-is-and-its-mass-66bcbd81ae81d148616b11da"
+  },
+  {
+   "id": "gm-66bcbe36ae81d148616b177d",
+   "no": 23,
+   "q": "A shell of mass $200 \\mathrm{~g}$ is ejected from a gun of mass $4 \\mathrm{~kg}$ by an explosion that generates $1.05 \\mathrm{~kJ}$ of energy. The initial velocity of the shell is",
+   "o": [
+    "$100 \\mathrm{~ms}^{-1}$",
+    "$80 \\mathrm{~ms}^{-1}$",
+    "$40 \\mathrm{~ms}^{-1}$",
+    "$120 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 1,
+   "s": "Key Idea: In the given problem conservation of linear momentum and energy hold good. Conservation of momentum yields. $\\begin{aligned} & m_1 v_1+m_2 y_2=0 \\\\ & \\text{or } 4 y_1+0.2 y_2=0 \\end{aligned}$ Conservation of energy yields $\\begin{array}{l} & \\frac{1}{2} m_1 y_1^2+\\frac{1}{2} m_2 y_2^2=1050 \\\\ & \\text {or } \\frac{1}{2} \\times 4 y_1^2+\\frac{1}{2} \\times 0.2 \\times y_2^2=1050 \\\\ & \\text {or } 2 v_1^2+0.1 v_2^2=1050 \\end{array}$ Solving Eqs. (i) and (ii), we have $v_1=100 \\mathrm{~m} / \\mathrm{s}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-shell-of-mass-is-ejected-from-a-66bcbe36ae81d148616b177d"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168f",
+   "no": 24,
+   "q": "A shell of mass $200 \\mathrm{gm}$ is ejected from a gun of mass $4 \\mathrm{~kg}$ by an explosion that generates $1.05 \\mathrm{~kJ}$ of energy. The initial velocity of the shell is",
+   "o": [
+    "$120 \\mathrm{~ms}^{-1}$",
+    "$100 \\mathrm{~ms}^{-1}$",
+    "$80 \\mathrm{~ms}^{-1}$",
+    "$40 \\mathrm{~ms}^{-1}$"
+   ],
+   "a": 2,
+   "s": "Let the initial velocity of the shell be $\\mathrm{v}$ , then velocity of gun is $\\left(\\frac{0.2 v}{4}\\right)$ . (from conservation of linar moment) Now $1.05 \\times 10^3=\\frac{1}{2}(0.2) v^2+\\frac{1}{2}(4)\\left(\\frac{0.2 v}{4}\\right)^2 \\Rightarrow v=100 \\mathrm{~m} / \\mathrm{s}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-shell-of-mass-is-ejected-from-a-66bcbe18ae81d148616b168f"
+  },
+  {
+   "id": "gm-66bcc031ae81d148616b275b",
+   "no": 25,
+   "q": "A shell of mass m is at rest initially. It explodes into three fragments having mass in the ratio 2 : 2 : 1 . If the fragments having equal mass fly off along mutually perpendicular directions with speed v , the speed of the third (lighter) fragment is:",
+   "o": [
+    "2 v",
+    "2 2 v",
+    "3 2 v",
+    "v"
+   ],
+   "a": 2,
+   "s": "The speed of the third particle will be along angle bisector of the other two velocities. Applying the conservation of momentum, m v ' = 2 m v cos 45 &#176; + 2 m v cos 45 &#176; &#8658; v ' = 2 2 v",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Motion of centre of mass",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-shell-of-mass-m-is-at-rest-66bcc031ae81d148616b275b"
+  },
+  {
+   "id": "gm-66bcbd9bae81d148616b12a4",
+   "no": 26,
+   "q": "A stationary particle explodes into two particles of masses $m_1$ and $m_2$ which more in opposite direction with velocities $v_1$ and $v_2$ . The ratio of their kinetic energies $E_1 / E_2$ is:",
+   "o": [
+    "$m_2 / m_1$",
+    "$m_1 / m_2$",
+    "1",
+    "$m_1 m_2 / m_2 m_1$"
+   ],
+   "a": 1,
+   "s": "According to law of conservation of linear momentum $$ \\begin{aligned} & m_1 v_1=m_2 v_2 \\quad \\ldots \\text { (i) } \\\\ & E_1=\\frac{1}{2} m_1 v_1^2, E_2=\\frac{1}{2} m_2 v_2^2 \\\\ & \\therefore \\frac{E_1}{E_2}=\\frac{\\frac{1}{2} m_1 v_1^2}{\\frac{1}{2} m_2 v_1^2}=\\frac{\\left(m_1 v_1\\right)^2}{\\left(m_2 v_2\\right)^2} \\times \\frac{m_2}{m_1} \\\\ & \\therefore \\frac{E_1}{E_2}=\\frac{m_2}{m_1} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-stationary-particle-explodes-into-two-particles-of-66bcbd9bae81d148616b12a4"
+  },
+  {
+   "id": "gm-66bcbe7bae81d148616b19a9",
+   "no": 27,
+   "q": "A thin circular ring of mass $M$ and radius $r$ is rotating about its axis with constant angular velocity $\\omega$ . Two objects each of mass $m$ are attached gently to the opposite ends of a diameter of the ring. The ring now rotates with angular velocity given by",
+   "o": [
+    "$\\frac{(M+2 m) \\omega}{2 m}$",
+    "$\\frac{2 \\mathrm{M} \\omega}{\\mathrm{M}+2 \\mathrm{~m}}$",
+    "$\\frac{(M+2 m) \\omega}{M}$",
+    "$\\frac{M \\omega}{M+2 m}$"
+   ],
+   "a": 4,
+   "s": "In the absence of external torque, angular momentum remain constant $$ \\begin{aligned} \\mathrm{L} & =\\mathrm{I} \\omega=\\mathrm{I}^{\\prime} \\omega^{\\prime} \\\\ \\therefore \\quad \\mathrm{MR}^2 \\omega & =(\\mathrm{M}+2 \\mathrm{~m}) \\mathrm{R}^2 \\omega^{\\prime} \\\\ \\omega^{\\prime} & =\\frac{\\mathrm{M} \\omega}{(\\mathrm{M}+2 \\mathrm{~m})} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of continuous mass distribution",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-circular-ring-of-mass-and-radius-66bcbe7bae81d148616b19a9"
+  },
+  {
+   "id": "gm-66bcbe4aae81d148616b181e",
+   "no": 28,
+   "q": "An engine pumps water continuously through a hose. Water leaves the hose with a velocity $\\mathrm{v}$ and $\\mathrm{m}$ is the mass per unit length of the water jet. What is the rate which kinetic energy is imparted to water ?",
+   "o": [
+    "$\\frac{1}{2} m^2 v^2$",
+    "$\\frac{1}{2} \\mathrm{mv}^3$",
+    "$\\mathrm{mv}^3$",
+    "$\\frac{1}{2} \\mathrm{mv}^2$"
+   ],
+   "a": 2,
+   "s": "$\\mathrm{mv}=\\frac{\\mathrm{dm}}{\\mathrm{du}} \\times \\frac{\\mathrm{du}}{\\mathrm{dt}}=\\frac{\\mathrm{dm}}{\\mathrm{dt}}=$ Rate of flowing mass $$ \\begin{aligned} & \\mathrm{F}_{\\mathrm{av}}=\\frac{\\mathrm{dm}}{\\mathrm{dt}} \\times \\frac{\\mathrm{v}}{2}=\\frac{(\\mathrm{mv}) \\mathrm{v}}{2}=\\frac{\\mathrm{mv}^2}{2} \\\\ & \\mathrm{p}=\\frac{\\mathrm{dK}}{\\mathrm{dt}}=\\frac{\\mathrm{mv}^2}{2} \\times \\mathrm{v}=\\frac{\\mathrm{mv}^3}{3} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Variable mass system",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/an-engine-pumps-water-continuously-through-a-hose-66bcbe4aae81d148616b181e"
+  },
+  {
+   "id": "gm-66bcbe63ae81d148616b18e6",
+   "no": 29,
+   "q": "An engine pumps water continuously through a hose. Water leaves the hose with a velocity $y$ and $m$ is the mass per unit length of the water jet. What is the rate at which kinetic energy is imparted to water ?",
+   "o": [
+    "$\\frac{1}{2} \\mathrm{mv}^3$",
+    "$\\mathrm{mv}^3$",
+    "$\\frac{1}{2} \\mathrm{mv}^2$",
+    "$\\frac{1}{2} m^2 v^2$"
+   ],
+   "a": 1,
+   "s": "Velocity of water is \\(v\\) , mass flowing per unit length is \\(m\\) . Mass flowing per second \\(=\\mathrm{mv}\\) \\(\\therefore\\) Rate of kinetic energy or K.E. per second \\(=1 / 2(m v) v^2=1 / 2 m v^3\\)",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Variable mass system",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/an-engine-pumps-water-continuously-through-a-hose-66bcbe63ae81d148616b18e6"
+  },
+  {
+   "id": "gm-66bcbe8bae81d148616b1a26",
+   "no": 30,
+   "q": "An engine pumps water through a hose pipe. Water passes through the pipe and leaves it with a velocity of $2 \\mathrm{~ms}^{-1}$ . The mass per unit length of water in the pipe is $100 \\mathrm{kgm}^{-1}$ . What is the power of the engine?",
+   "o": [
+    "$400 \\mathrm{~W}$",
+    "$200 \\mathrm{~W}$",
+    "$100 \\mathrm{~W}$",
+    "$800 \\mathrm{~W}$"
+   ],
+   "a": 4,
+   "s": "$$ \\begin{aligned} \\text { Power } & =\\mu \\mathrm{v}^3=\\frac{\\mathrm{m}}{\\mathrm{l}} \\times \\mathrm{v}^3 \\\\ & =100 \\times(2)^3=800 \\mathrm{~W} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Variable mass system",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/an-engine-pumps-water-through-a-hose-pipe-66bcbe8bae81d148616b1a26"
+  },
+  {
+   "id": "gm-66bcbe4aae81d148616b181c",
+   "no": 31,
+   "q": "An explosion blows a rock into three parts Two parts go off at right angles to each other. These two are, $1 \\mathrm{~kg}$ first part moving with a velocity of $12 \\mathrm{~ms}^{-1}$ and $2 \\mathrm{~kg}$ second part moving with a velocity of $8 \\mathrm{~ms}^{-1}$ . If the thirds part files off with a velocity of $4 \\mathrm{~ms}^{-1}$ , its mass would be :",
+   "o": [
+    "$3 \\mathrm{~kg}$",
+    "$5 \\mathrm{~kg}$",
+    "$7 \\mathrm{~kg}$",
+    "$17 \\mathrm{~kg}$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} \\overrightarrow{\\mathrm{P}}_1+\\overrightarrow{\\mathrm{P}}_2+\\overrightarrow{\\mathrm{P}}_3 & =0 \\\\ \\left|\\overrightarrow{\\mathrm{P}}_3\\right| & =\\left|\\overrightarrow{\\mathrm{P}}_1+\\overrightarrow{\\mathrm{P}}_2\\right| \\\\ \\mathrm{m} \\times 4 & =\\sqrt{\\mathrm{P}_1^2+\\mathrm{P}_2^2} \\\\ & =\\sqrt{12^2+16^2} \\\\ \\mathrm{~m} & =5 \\mathrm{~kg} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/an-explosion-blows-a-rock-into-three-parts-66bcbe4aae81d148616b181c"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18e3",
+   "no": 32,
+   "q": "An explosion blows a rock into three parts. Two parts go off at right angles to each other. These two are, $1 \\mathrm{~kg}$ first part moving with a velocity of $12 \\mathrm{~ms}^{-1}$ and $2 \\mathrm{~kg}$ second part moving with a velocity of $8 \\mathrm{~ms}^{-1}$ . If the third part flies off with a velocity of $4 \\mathrm{~ms}^{-1}$ , its mass would be",
+   "o": [
+    "$5 \\mathrm{~kg}$",
+    "$7 \\mathrm{~kg}$",
+    "$17 \\mathrm{~kg}$",
+    "$3 \\mathrm{~kg}$"
+   ],
+   "a": 1,
+   "s": "Key Idea Apply law of conservation of linear momentum. Momentum of first part $=1 \\times 12=12 \\mathrm{~kg} \\mathrm{~ms}^{-1}$ Momentum of the second part $$ =2 \\times 8=16 \\mathrm{~kg} \\mathrm{~ms}^{-1} $$ $\\therefore$ Resultant momentum $$ =\\sqrt{(12)^2+(16)^2}=20 \\mathrm{~kg} \\mathrm{~ms}^{-1} $$ The third part should also have the same momentum. Let the mass of the third part be, then $$ \\begin{aligned} 4 \\times M & =20 \\\\ M & =5 \\mathrm{~kg} \\end{aligned} $$ $$ \\text { Alternative : } $$ $$ \\begin{aligned} \\mathrm{Mv} \\cos \\theta & =12 \\\\ \\mathrm{Mv} \\sin \\theta & =16 \\\\ \\tan \\theta & =\\frac{16}{12}=\\frac{4}{3} \\\\ M & =\\frac{12 \\times 5}{4 \\times 3}=\\frac{60}{12}=5 \\mathrm{~kg} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/an-explosion-blows-a-rock-into-three-parts-66bcbe62ae81d148616b18e3"
+  },
+  {
+   "id": "gm-66bcbef3ae81d148616b1d6b",
+   "no": 33,
+   "q": "An explosion breaks a rock into three parts in a horizontal plane. Two of them go off at right angles to each other. The first part of mass $1 \\mathrm{~kg}$ moves with a speed of $12 \\mathrm{~ms}^{-1}$ and the second part of mass $2 \\mathrm{~kg}$ moves with $8 \\mathrm{~ms}^{-1}$ speed. If the third part flies off with $4 \\mathrm{~ms}^{-1}$ speed, then its mass is",
+   "o": [
+    "$3 \\mathrm{~kg}$",
+    "$5 \\mathrm{~kg}$",
+    "$7 \\mathrm{~kg}$",
+    "$17 \\mathrm{~kg}$"
+   ],
+   "a": 2,
+   "s": "We have $p_1+p_2+p_3=0 [\\because p=m v]$ $\\begin{aligned} & \\therefore 1 \\times 12 i+2 \\times 8 j+p_3=0 \\\\ & \\Rightarrow 12 \\mathrm{i}+16 \\mathrm{j}+\\mathrm{p}_3=0 \\\\ & \\Rightarrow \\mathrm{P}_3=-(12 \\mathrm{i}+16 \\mathrm{j}) \\\\ & \\therefore \\mathrm{p}_3=\\sqrt{(12)^2+(16)^2} \\\\ & =\\sqrt{144+256} \\\\ & =20 \\mathrm{~kg}-\\mathrm{m} / \\mathrm{s} \\end{aligned}$ Now, $p_3=m_3 v_3$ $\\Rightarrow m_3=\\frac{p_3}{V_3}=\\frac{20}{4}=5 \\mathrm{~kg}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/an-explosion-breaks-a-rock-into-three-parts-66bcbef3ae81d148616b1d6b"
+  },
+  {
+   "id": "gm-66bcbfd4ae81d148616b2473",
+   "no": 34,
+   "q": "An object flying in air with velocity $(20 \\hat{i}+25 \\hat{j}-12 \\hat{k})$ suddenly breaks in two pieces whose masses are in the ratio $1: 5$ . The smaller mass flies off with a velocity $(100 \\hat{i}+35 \\hat{j}+8 \\hat{k})$ . The velocity of the larger piece will be",
+   "o": [
+    "$4 \\hat{\\mathrm{i}}+23 \\hat{\\mathrm{j}}-8 \\hat{\\mathrm{k}}$",
+    "$-100 \\hat{\\mathrm{i}}-35 \\hat{\\mathrm{j}}-8 \\hat{\\mathrm{k}}$",
+    "$20 \\hat{i}+15 \\hat{j}-80 \\hat{k}$",
+    "$-20 \\hat{i}-15 \\hat{j}-80 \\hat{k}$"
+   ],
+   "a": 1,
+   "s": "Let $m$ be the mass of an object flying with velocity $v$ in air. When it split into two pieces of masses in ratio $1: 5$ , the mass of smaller piece is $\\mathrm{m} / 6$ and of bigger piece is $\\frac{5 \\mathrm{~m}}{6}$ . This situation can be interpreted diagrammatically as below As the object breaks in two pieces, so the momentum of the system will remains conserved i.e. the total momentum (before breaking) = total momentum (after breaking) $$ \\begin{aligned} & \\mathrm{mv}=\\frac{\\mathrm{m}}{6} \\mathrm{v}_1+\\frac{5 \\mathrm{~m}}{6} \\mathrm{v}_2 \\Rightarrow \\mathrm{v}=\\frac{\\mathrm{v}_1}{6}+\\frac{5 \\mathrm{v}_2}{6} \\\\ & \\text { Here, } \\quad \\begin{aligned} \\mathrm{v} & =20 \\hat{\\mathrm{i}}+25 \\hat{\\mathrm{j}}-12 \\hat{\\mathrm{k}} \\\\ \\mathrm{v}_1 & =100 \\hat{\\mathrm{i}}+35 \\hat{\\mathrm{j}}+8 \\hat{\\mathrm{k}} \\end{aligned} \\end{aligned} $$ $$ \\begin{array}{rlrl} \\Rightarrow & 20 \\hat{\\mathrm{i}}+25 \\hat{\\mathrm{j}}-12 \\hat{\\mathrm{k}} & =\\frac{(100 \\hat{\\mathrm{i}}+35 \\hat{\\mathrm{j}}+8 \\hat{\\mathrm{k}})}{6}+\\frac{5 \\mathrm{v}_2}{6} \\\\ \\Rightarrow & (120 \\hat{\\mathrm{i}}+150 \\hat{\\mathrm{j}}-72 \\hat{\\mathrm{k}}) & =(100 \\hat{\\mathrm{i}}+35 \\hat{\\mathrm{j}}+8 \\hat{\\mathrm{k}})+5 \\mathrm{v}_2 \\\\ \\Rightarrow & \\mathrm{v}_2 & =\\frac{1}{5}(20 \\hat{\\mathrm{i}}+115 \\hat{\\mathrm{j}}-80 \\hat{\\mathrm{k}}) \\\\ & =4 \\hat{\\mathrm{i}}+23 \\hat{\\mathrm{j}}-16 \\hat{\\mathrm{k}} \\end{array} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-object-flying-in-air-with-velocity-suddenly-66bcbfd4ae81d148616b2473"
+  },
+  {
+   "id": "gm-66bcbfbeae81d148616b23c2",
+   "no": 35,
+   "q": "Body A of mass 4 m moving with speed u collides with another body B of mass 2 m at rest. The collision is head on and elastic in nature. After the collision, the fraction of energy lost by the colliding body A is",
+   "o": [
+    "1 9",
+    "8 9",
+    "4 9",
+    "5 9"
+   ],
+   "a": 2,
+   "s": "4 m u + 0 = 4 m v 1 + 2 m v 2 &#8658; 2 u = 2 v 1 + v 2 &#160; &#8230; ( A ) For elastic collision, e = 1 &#8658; u = v 2 - v 1 &#160; &#8230; ( B ) From A &#160; and B , 4 u = 3 v 2 &#8658; v 2 = 4 3 u and v 1 = u 3 Fraction of energy lost by ( A ) , = 1 2 4 m u 2 &#160; - &#160; 1 2 4 m v 1 2 1 2 4 m u 2 = u 2 &#160; - &#160; u 2 9 u 2 = 8 9",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/body-a-of-mass-4-m-moving-with-66bcbfbeae81d148616b23c2"
+  },
+  {
+   "id": "gm-66bcbdb4ae81d148616b136e",
+   "no": 36,
+   "q": "Consider a system of two particle having masses $m_1$ and $m_2$ . If the particle of mas $m_1$ is pushed towards the mass centre of particle through a distance $d$ , by what distance would the particle of mass $m_2$ move so as to keep the mass centre of particles at the original position?",
+   "o": [
+    "$\\frac{m_1}{m_1+m_2} d$",
+    "$\\frac{m_1}{m_2} d$",
+    "$d$",
+    "$\\frac{m_2}{m_1} d$"
+   ],
+   "a": 2,
+   "s": "We know that $$ \\mathrm{CM}=\\frac{m_1 x_1+m_2 x_2}{m_1+m_2} $$ After changing a position of $m_1$ and to keep the position of C.M. same. C.M. $=\\frac{m_1\\left(x_1 d\\right)+m_2\\left(\\mathrm{x}_2-d_2\\right)}{m_1+m_2}$ $$ \\begin{aligned} 0 & =\\frac{m_1 d-m_2 d_2}{m_1+m_2} \\\\ \\Rightarrow d_2 & =\\frac{m_1}{m_2} d \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-system-of-two-particle-having-masses-66bcbdb4ae81d148616b136e"
+  },
+  {
+   "id": "gm-66bcc04aae81d148616b2822",
+   "no": 37,
+   "q": "Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R), Assertion (A): When a fire cracker (rocket) explodes in mid air, its fragments fly in such a way that they continue moving in the same path, which the fire cracker would have followed, had it not exploded Reason (R): Explosion of cracker (rocket) occurs due to internal forces only and no external force acts for this explosion. In the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Both (A) and (R) are correct and (R) is the correct explanation of $(A)$",
+    "Both (A) and (R) are correct but (R) is not the correct explanation of $(\\mathrm{A})$",
+    "(A) is correct but (R) is not correct",
+    "(A) is not correct but (R) is correct"
+   ],
+   "a": 4,
+   "s": "As per Newton's II law for a system \\(\\vec{F}_{\\text {external }}=\\frac{d \\vec{P}}{d t}=m \\frac{d \\vec{v} \\text { oam }}{d t}\\) As explosion occurs due to internal forces only, the velocity of centre of mass would remain unchanged. This means that the centre of mass would continue to travel along same path as it was moving before explosion. The fragments can however move individually along various directions. Thus (A) is not correct and (R) is correct.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Motion of centre of mass",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-66bcc04aae81d148616b2822"
+  },
+  {
+   "id": "gm-66bcbd82ae81d148616b11db",
+   "no": 38,
+   "q": "If kinetic energy of a body is increased by $300 \\%$ than percentage change in momentum will be:",
+   "o": [
+    "$100 \\%$",
+    "$150 \\%$",
+    "$265 \\%$",
+    "$73.2 \\%$"
+   ],
+   "a": 1,
+   "s": "Here $P_1=\\sqrt{2 m E_1}$ and $P_2=\\sqrt{2 m E_2}$ $\\begin{aligned} P^{\\prime} & =\\sqrt{2 m\\left(E+\\frac{300}{100} E_1\\right)} \\\\ & =\\sqrt{2 m 4 E_1} \\\\ & =2 P_1 \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/if-kinetic-energy-of-a-body-is-increased-66bcbd82ae81d148616b11db"
+  },
+  {
+   "id": "gm-66bcbf4dae81d148616b203b",
+   "no": 39,
+   "q": "On a frictionless surfaces, a block of mass M moving at speed v collides elastically with another block of same mass M which is initially at rest. After collision the first block moves at an angle &#952; to its initial direction and has a speed v 3 . The second block's speed after the collision is:",
+   "o": [
+    "3 4 v",
+    "3 2 v",
+    "3 2 v",
+    "2 2 3 v"
+   ],
+   "a": 4,
+   "s": "In elastic collision energy of system remains same. so, \\((\\mathrm{KE})_{\\text {before collision }}=(\\mathrm{KE})_{\\text {after collision }}\\) Let speed of second body after collision is \\(\\mathrm{v}^{\\prime}\\) . \\(\\begin{aligned} & \\frac{1}{2} \\mathrm{Mv}^2+0=\\frac{1}{2} \\mathrm{M}\\left(\\frac{\\mathrm{v}}{3}\\right)^2+\\frac{1}{2} \\mathrm{M}\\left(\\mathrm{v}^{\\prime}\\right)^2 \\\\ & \\Rightarrow \\mathrm{v}^{\\prime}=\\frac{2 \\sqrt{2}}{3} \\mathrm{v} \\end{aligned}\\)",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/on-a-frictionless-surfaces-a-block-of-mass-66bcbf4dae81d148616b203b"
+  },
+  {
+   "id": "gm-66bcbf4eae81d148616b203d",
+   "no": 40,
+   "q": "Point masses m 1 and m 2 are placed at the opposite ends of rigid rod of length L , and negligible mass. The rod is to be set rotating about an axis perpendicular to it. The position of point L on this rod through which the axis should pass so that the work required to set the rod rotating with angular velocity &#969; 0 is minimum, is given by:",
+   "o": [
+    "x = m 1 m 2 L",
+    "x = m 2 m 1 L",
+    "x = m 2 L m 1 + m 2",
+    "x = m 1 L m ! + m 2"
+   ],
+   "a": 3,
+   "s": "K . E . = 1 2 I ω 2 I is min. about the centre of mass So, m 1 x = m 2 L - x x = m 2 L m 1 + m 2",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/point-masses-m-1-and-m-2-are-66bcbf4eae81d148616b203d"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168e",
+   "no": 41,
+   "q": "Sand is being dropped on a conveyor belt at the rate of $\\mathrm{M} \\mathrm{kg} / \\mathrm{s}$ . The force necessary to keep the belt moving with a constant velocity of $v \\mathrm{~m} / \\mathrm{s}$ will be",
+   "o": [
+    "Zero",
+    "$\\mathrm{M} v$ newton",
+    "$2 \\mathrm{M} v$ newton",
+    "$\\frac{M v}{2}$ newton"
+   ],
+   "a": 2,
+   "s": "Force $=v \\frac{d u}{d t}=M v$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Variable mass system",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/sand-is-being-dropped-on-a-conveyor-belt-66bcbe18ae81d148616b168e"
+  },
+  {
+   "id": "gm-66bcbe32ae81d148616b1760",
+   "no": 42,
+   "q": "Sand is being dropped on a conveyor belt at the rate of $M \\mathrm{~kg} / \\mathrm{s}$ . The force necessary to keep the belt moving with a constant velocity of $v \\mathrm{~m} / \\mathrm{s}$ will be",
+   "o": [
+    "$M v$ newton",
+    "$2 M v$ newton",
+    "$\\frac{M v}{2}$ newton",
+    "zero"
+   ],
+   "a": 1,
+   "s": "Force required, $\\begin{aligned} F & =\\frac{d(m v)}{d t} \\\\ & =v\\left(\\frac{d m}{d t}\\right)=v M \\end{aligned}$ as velocity $v$ is constant, hence $F=M v \\text { newton }$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Variable mass system",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/sand-is-being-dropped-on-a-conveyor-belt-66bcbe32ae81d148616b1760"
+  },
+  {
+   "id": "gm-66bcc04aae81d148616b2821",
+   "no": 43,
+   "q": "The distance covered by a body of mass $5 \\mathrm{~g}$ having linear momentum $0.3 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}$ in $5 \\mathrm{~s}$ is:",
+   "o": [
+    "$300 \\mathrm{~m}$",
+    "$30 \\mathrm{~m}$",
+    "$3 \\mathrm{~m}$",
+    "$0.3 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "Given, $\\begin{aligned} m=5 \\mathrm{~g} & =0.005 \\mathrm{~kg}, \\\\ \\mathrm{P}=m v & =0.3 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}, \\text { and } \\\\ t & =5 \\mathrm{~s}, \\end{aligned}$ (where, symbols have their usual meanings.) $\\mathrm{P}=m v=0.3$ Hence, $\\mathrm{V}=\\frac{0.3}{m}=\\frac{0.3}{0.005}=60 \\mathrm{~m} / \\mathrm{s}$ Hence, the distance covered $=$ speed $\\times$ time $=60 \\times 5=300 \\mathrm{~m}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-distance-covered-by-a-body-of-mass-66bcc04aae81d148616b2821"
+  },
+  {
+   "id": "gm-66bcbf20ae81d148616b1ed2",
+   "no": 44,
+   "q": "The force &#8216; F ' acting on a particle of mass &#8216; m ' is indicated by the force-time graph shown below. The change in momentum of the particle over the time interval from zero to 8 &#160; s is:",
+   "o": [
+    "24 N s",
+    "20 N s",
+    "12 N s",
+    "6 N s"
+   ],
+   "a": 3,
+   "s": "As we know that:- Area under force-time graph gives as momentum &#8710; P = ar of given curve &#8710; P = 1 2 &#215; b &#215; h &#160; + &#160; l 1 &#215; b 1 &#160; + &#160; l 2 &#215; b 2 &#8710; P = 1 2 2 6 - 3 2 + 4 2 3 = 6 - 6 + 12 = 12",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-force-f-acting-on-a-particle-of-66bcbf20ae81d148616b1ed2"
+  },
+  {
+   "id": "gm-66bcc001ae81d148616b25d9",
+   "no": 45,
+   "q": "Three identical spheres, each of mass M , are placed at the corners of a right angle triangle with mutually perpendicular sides equal to 2 &#160; m (see figure). Taking the point of intersection of the two mutually perpendicular sides as the origin, find the position vector of centre of mass.",
+   "o": [
+    "2 i ^ + j ^",
+    "i ^ + j ^",
+    "2 3 i ^ + j ^",
+    "4 3 i ^ + j ^"
+   ],
+   "a": 3,
+   "s": "First, recall the formula of the center of mass of n particle system, r c m = m 1 r 1 + m 2 r 2 + m 3 r 3 + . . . + m n r n m 1 + m 2 + m 3 + . . + m n &#8658; x com = M &#215; 0 + M &#215; 2 + M &#215; 0 3 M = 2 3 &#8658; y com&#160; = M &#215; 0 + M + 2 + M &#215; 0 3 M = 2 3 So the position vector of center of mass is, 2 3 i ^ + 2 3 j ^ .",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/three-identical-spheres-each-of-mass-m-66bcc001ae81d148616b25d9"
+  },
+  {
+   "id": "gm-66bcbecbae81d148616b1c29",
+   "no": 46,
+   "q": "Three masses are placed on the $x$ -axis : $300 \\mathrm{~g}$ at origin, $500 \\mathrm{~g}$ at $x=40 \\mathrm{~cm}$ and $400 \\mathrm{~g}$ at $x=70 \\mathrm{~cm}$ . The distance of the centre of mass from the origin is",
+   "o": [
+    "$40 \\mathrm{~cm}$",
+    "$45 \\mathrm{~cm}$",
+    "$50 \\mathrm{~cm}$",
+    "$30 \\mathrm{~cm}$"
+   ],
+   "a": 1,
+   "s": "$$ \\text { } \\begin{aligned} x_{\\mathrm{CM}} & =\\frac{m_1 x_1+m_2 x_2+m_3 x_3}{m_1+m_2+m_3} \\\\ & =\\frac{300(0)+500(40)+400(70)}{300+500+400} \\\\ & =\\frac{20000+28000}{1200} \\\\ & =\\frac{48000}{1200} \\\\ & =40 \\mathrm{~cm} \\end{aligned} $$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/three-masses-are-placed-on-the-axis-66bcbecbae81d148616b1c29"
+  },
+  {
+   "id": "gm-66bcc0afae81d148616b2b49",
+   "no": 47,
+   "q": "Two bodies $A$ and $B$ of same mass undergo completely inelastic one dimensional collision. The body $A$ moves with velocity $v_1$ while body $B$ is at rest before collision. The velocity of the system after collision is $v_2$ . The ratio $v_1: v_2$ is",
+   "o": [
+    "2:1",
+    "4:1",
+    "1:4",
+    "1:2"
+   ],
+   "a": 1,
+   "s": "It undergoes completely inelastic collision Using conservation of linear momentum Initial momentum = Final momentum $\\begin{aligned} & \\Rightarrow m v_1=m v_2+m v_2 \\\\ & \\Rightarrow m v_1=2 m v_2 \\\\ & \\Rightarrow \\frac{v_1}{v_2}=\\frac{2}{1} \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-and-of-same-mass-undergo-completely-66bcc0afae81d148616b2b49"
+  },
+  {
+   "id": "gm-66bcbe4aae81d148616b181d",
+   "no": 48,
+   "q": "Two bodies of mass $1 \\mathrm{~kg}$ and $3 \\mathrm{~kg}$ have position vectors $\\hat{\\mathrm{i}}+2 \\hat{\\mathrm{j}}+\\hat{\\mathrm{k}}$ and $-3 \\hat{\\mathrm{i}}-2 \\hat{\\mathrm{j}}+\\hat{\\mathrm{k}}$ , respectively. The centre of mass of this system has a position vector :",
+   "o": [
+    "$-\\hat{i}+\\hat{j}+\\hat{k}$",
+    "$-2 \\hat{i}+2 \\hat{k}$",
+    "$-2 \\hat{i}-\\hat{j}+\\hat{k}$",
+    "$2 \\hat{i}-\\hat{j}-2 \\hat{k}$"
+   ],
+   "a": 3,
+   "s": "$\\quad \\overrightarrow{\\mathrm{R}}_{\\mathrm{cm}}=\\frac{\\mathrm{m}_1 \\overrightarrow{\\mathrm{r}}_1+\\mathrm{m}_2 \\overrightarrow{\\mathrm{r}}_2}{\\mathrm{~m}_1+\\mathrm{m}_2}=-2 \\hat{\\mathrm{i}}-\\hat{\\mathrm{j}}+\\hat{\\mathrm{k}}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-of-mass-and-have-position-vectors-66bcbe4aae81d148616b181d"
+  },
+  {
+   "id": "gm-66bcbe63ae81d148616b18e5",
+   "no": 49,
+   "q": "Two bodies of mass $1 \\mathrm{~kg}$ and $3 \\mathrm{~kg}$ have position vectors $\\hat{i}+2 \\hat{j}+\\hat{k}$ and $-3 \\hat{i}-2 \\hat{j}+\\hat{k}$ , respectively. The centre of mass of this system has a position vector",
+   "o": [
+    "$-2 \\hat{i}+2 \\hat{k}$",
+    "$-2 \\hat{\\mathrm{i}}-\\hat{\\mathrm{j}}+\\hat{\\mathrm{k}}$",
+    "$2 \\hat{i}-\\hat{j}-2 \\hat{k}$",
+    "$-\\hat{i}+\\hat{j}+\\hat{k}$"
+   ],
+   "a": 2,
+   "s": "The position vector of centre of mass $$ \\begin{aligned} \\vec{r} & =\\frac{m_1 \\overrightarrow{r_1}+m_2 \\vec{r}_2}{m_1+m_2} \\\\ & =\\frac{1(\\hat{i}+2 \\hat{j}+\\hat{k})+3(-3 \\hat{i}-2 \\hat{j}+\\hat{k})}{1+3} \\\\ & =\\frac{1}{4}(-8 \\hat{i}-4 \\hat{j}+4 \\hat{k}) \\\\ & =-2 \\hat{i}-\\hat{j}+\\hat{k} \\end{aligned} $$ The centre of mass changes its position only under the translatory motion. There is no effect of rotatory motion on centre of mass of the body.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-of-mass-and-have-position-vectors-66bcbe63ae81d148616b18e5"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b21a3",
+   "no": 50,
+   "q": "Two identical balls A and B having velocities of 0 . 5 &#160; m &#160; s - 1 and - 0 . 3 &#160; m &#160; s - 1 , respectively, collide elastically in one dimension. The velocities of B and A after the collision, respectively, will be",
+   "o": [
+    "- 0 . 5 &#160; m &#160; s - 1 and 0 . 3 &#160; m &#160; s - 1",
+    "0 . 5 &#160; m &#160; s - 1 and - 0 . 3 &#160; m &#160; s - 1",
+    "- 0 . 3 &#160; m &#160; s - 1 and 0 . 5 &#160; m &#160; s - 1",
+    "0 . 3 &#160; m &#160; s - 1 and 0 . 5 &#160; m &#160; s - 1"
+   ],
+   "a": 2,
+   "s": "They will exchange their velocities, so, v B = 0 . 5 &#160; m &#160; s - 1 and v A = - 0 . 3 &#160; m &#160; s - 1 .",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-balls-a-and-b-having-velocities-66bcbf7aae81d148616b21a3"
+  },
+  {
+   "id": "gm-66bcc031ae81d148616b275c",
+   "no": 51,
+   "q": "Two objects of mass 10 &#160; kg and 20 &#160; kg respectively are connected to the two ends of a rigid rod of length 10 &#160; m with negligible mass. The distance of the center of mass of the system from the 10 &#160; kg mass is:",
+   "o": [
+    "20 3 m",
+    "10 &#160; m",
+    "5 &#160; m",
+    "10 3 &#160; m"
+   ],
+   "a": 1,
+   "s": "Let's consider the location of 10 &#160; kg mass to be origin. Then location of COM will be, x com = m 1 x 1 + m 2 x 2 m 1 + m 2 = 10 &#215; 0 + 20 &#215; 10 10 + 20 &#8658; x com = 20 3 &#160; m",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of continuous mass distribution",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-objects-of-mass-10-kg-and-20-66bcc031ae81d148616b275c"
+  },
+  {
+   "id": "gm-66bcc07cae81d148616b29b3",
+   "no": 52,
+   "q": "Two particles $A$ and $B$ initially at rest, move towards each other under mutual force of attraction. At an instance when the speed of $A$ is $v$ and speed of $B$ is $3 v$ , the speed of centre of mass is",
+   "o": [
+    "$v$",
+    "$4 v$",
+    "$2 v$",
+    "Zero"
+   ],
+   "a": 4,
+   "s": "Only internal force is acting on the system. Therefore $\\vec{F}_{\\text {ext }}=0$ . It is also given that the initial velocity of COM is zero, therefore it will remain at rest.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Motion of centre of mass",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-and-initially-at-rest-move-towards-66bcc07cae81d148616b29b3"
+  },
+  {
+   "id": "gm-66bcbf37ae81d148616b1f8a",
+   "no": 53,
+   "q": "Two particles of masses m 1 , &#160; m 2 move with initial velocities u 1 and u 2 . On collision, one of the particles get excited to higher level, after absorbing energy &#949;. If final velocities of particles be v 1 and v 2 then we must have:",
+   "o": [
+    "m 1 2 u 1 + m 2 2 u 2 - ε = m 1 2 v 1 + m 2 2 v 2",
+    "1 2 m 1 u 1 2 + 1 2 m 2 u 2 2 = 1 2 m 1 v 1 2 + 1 2 m 2 v 2 2 - ε",
+    "1 2 m 1 u 1 2 + 1 2 m 2 u 2 2 - ε = 1 2 m 1 v 1 2 + 1 2 m 2 v 2 2",
+    "1 2 m 2 u 1 2 &#x00A0;+&#x00A0; 1 2 m 1 u 1 2 +&#x00A0;&#x03B5;&#x00A0;=&#x00A0; 1 2 m 2 v 1 2 &#x00A0;+&#x00A0; 1 2 m 1 v 1 2"
+   ],
+   "a": 3,
+   "s": "From conservation of energy initial total energy E i = 1 2 m 1 u 1 2 + 1 2 m 2 u 2 2 After collision total final energy E f = 1 2 m 1 v 1 2 + 1 2 m 2 v 2 2 + &#949; &#8756; 1 2 m 1 u 1 2 + 1 2 m 2 u 2 2 = 1 2 m 1 v 1 2 + 1 2 m 2 v 2 2 + &#949; 1 2 m 1 u 1 2 + 1 2 m 2 u 2 2 - &#949; = 1 2 m 1 v 1 2 + 1 2 m 2 v 2 2",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "momentum",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-of-masses-m-1-m-66bcbf37ae81d148616b1f8a"
+  },
+  {
+   "id": "gm-66bcbfeaae81d148616b2526",
+   "no": 54,
+   "q": "Two particles of mass 5 &#160; kg and 10 &#160; kg respectively are attached to the two ends of a rigid rod of length 1 &#160; m with negligible mass. The centre of mass of the system from the 5 &#160; kg particle is nearly at a distance of:",
+   "o": [
+    "50 &#160; cm",
+    "67 &#160; cm",
+    "80 &#160; cm",
+    "33 &#160; cm"
+   ],
+   "a": 2,
+   "s": "mr = constant &#8658; r &#8733; 1 m r 1 r 2 = m 2 m 1 = 10 5 = 2 1 r 1 = 2 3 r = 2 3 &#215; 100 &#8202; m = 67 &#8202; cm",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-of-mass-5-kg-and-10-66bcbfeaae81d148616b2526"
+  },
+  {
+   "id": "gm-66bcbe8bae81d148616b1a27",
+   "no": 55,
+   "q": "Two particles which are initially at rest, move towards each other under the action of their internal attraction. If their speeds are $\\mathrm{v}$ and $2 \\mathrm{v}$ at any instant, then the speed of centre of mass of the system will be",
+   "o": [
+    "$2 \\mathrm{v}$",
+    "0",
+    "$1.5 \\mathrm{v}$",
+    "$\\mathrm{v}$"
+   ],
+   "a": 2,
+   "s": "As initially both the particles were at rest therefore velocity of centre of mass was zero and there is no external force on the system so speed of centre of mass remains constant $i e$ , it should be equal to zero.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/two-particles-which-are-initially-at-rest-move-66bcbe8bae81d148616b1a27"
+  },
+  {
+   "id": "gm-66bcbedaae81d148616b1ca4",
+   "no": 56,
+   "q": "Two persons of masses $55 \\mathrm{~kg}$ and $65 \\mathrm{~kg}$ respectively, are at the opposite ends of a boat. The length of the boat is $3.0 \\mathrm{~m}$ and weighs $100 \\mathrm{~kg}$ . The $55 \\mathrm{~kg}$ man walks up to the $65 \\mathrm{~kg}$ man and sits with him. If the boat is in still water the centre of mass of the system shifts by",
+   "o": [
+    "$3.0 \\mathrm{~m}$",
+    "$2.3 \\mathrm{~m}$",
+    "zero",
+    "$0.75 \\mathrm{~m}$"
+   ],
+   "a": 3,
+   "s": "Here on the entire system net external force on the system is zero hence centre of mass remains unchanged.",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/two-persons-of-masses-and-respectively-are-at-66bcbedaae81d148616b1ca4"
+  },
+  {
+   "id": "gm-66bcbedbae81d148616b1ca5",
+   "no": 57,
+   "q": "Two spheres $A$ and $B$ of masses $m_1$ and $m_2$ respectively collide. $A$ is at rest initially and $B$ is moving with velocity $y$ along $x$ -axis. After collision $B$ has a velocity $\\frac{v}{2}$ in a direction perpendicular to the original direction. The mass $A$ moves after collision in the direction",
+   "o": [
+    "same as that of $B$",
+    "opposite to that of $B$",
+    "$\\theta=\\tan ^{-1}\\left(\\frac{1}{2}\\right)$ to the $x$ -axis",
+    "$\\theta=\\tan ^{-1}\\left(\\frac{-1}{2}\\right)$ to the $x$ -axis"
+   ],
+   "a": 3,
+   "s": "$\\text {Here, } \\mathbf{p}_i=m_2 v \\mathbf{i}+m_2 \\times 0$ $\\mathbf{p}_f=m_2 \\frac{v}{2} \\mathbf{j}+m_1 \\times \\mathbf{v}_2$ Law of conservation of momentum $\\begin{gathered} \\mathbf{p}_i=\\mathbf{p}_f \\\\ m_2 v \\mathbf{i}=m_2 \\frac{v}{2} \\mathbf{j}+m_1 \\times \\mathbf{v}_1 \\\\ \\mathbf{v}_1=\\frac{m_2}{m_1} v \\mathbf{i}+\\frac{m_2}{m_1} \\frac{v}{2} \\mathbf{j} \\end{gathered}$ From this equation we can find $\\begin{aligned} \\tan \\theta & =\\frac{1}{2} \\\\ \\theta & =\\tan ^{-1}\\left(\\frac{1}{2}\\right) \\text { to the } x \\text {-axis. } \\end{aligned}$",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Collisions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/two-spheres-and-of-masses-and-respectively-collide-66bcbedbae81d148616b1ca5"
+  },
+  {
+   "id": "gm-66bcbf37ae81d148616b1f8b",
+   "no": 58,
+   "q": "Two spherical bodies of mass M and 5M and radii R and 2R released in free space with initial separation between their centres equal to 12R. If they attract each other due to gravitational force only, then the distance covered by the smaller body before collision is:",
+   "o": [
+    "2.5R",
+    "4.5R",
+    "7.5R",
+    "1.5R"
+   ],
+   "a": 3,
+   "s": "Initial position, For collision, both bodies have to travel distance = 12 R - 3 R = 9 R Since the bodies move under the mutual forces, centre of mass will remains stationary, m 1 x 1 = m 2 x 2 M x = 5 M ( 9 R - x ) x = 45 R - 5 x 6 x = 45 R x = 45 R R = 7.5 R",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/two-spherical-bodies-of-mass-m-and-5m-66bcbf37ae81d148616b1f8b"
+  },
+  {
+   "id": "gm-66bcbf91ae81d148616b2258",
+   "no": 59,
+   "q": "Which of the following statements are correct? (i) Centre of mass of a body always coincides with the centre of gravity of the body. (ii) Centre of mass of a body is the point at which the total gravitational torque on the body is zero (iii) A couple on a body produce both translational and rotational motion in a body. (iv) Mechanical advantage greater than one means that small effort can be used to lift a large load.",
+   "o": [
+    "(ii) and (iv)",
+    "(i) and (ii)",
+    "(ii) and (iii)",
+    "(iii) and (iv)"
+   ],
+   "a": 1,
+   "s": "(i) Centre of gravity coincides with centre of mass for bodies when gravitational field is uniform (usually for bodies of small height). (ii) Since the gravitational force can be assumed to be centred at the centre of gravity, so torque of gravitational force about the centre of gravity must be zero. In mechanics, usually we deal with the objects of small height for which torque of gravitational force about centre of mass will also be zero. (iii) Couple produces only rotational motion. (iv) Mechanical advantage = L o a d E f f o r t > 1 ⇒ L o a d > E f f o r t",
+   "c": "Center of Mass Momentum and Collision",
+   "topic": "Centre of mass of discrete particles",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statements-are-correct-i-66bcbf91ae81d148616b2258"
+  }
+ ]
+}

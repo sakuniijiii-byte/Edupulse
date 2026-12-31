@@ -186,6 +186,2006 @@
    "exam": "NEET,2023",
    "year": 2023,
    "url": "https://www.getmarks.app/exams/questions/a-p-type-extrinsic-semiconductor-is-obtained-when-germanium-66bcc081ae81d148616b29d6"
+  },
+  {
+   "id": "gm-66bcbe8fae81d148616b1a48",
+   "no": 10,
+   "q": "A common emitter amplifier has a voltage gain of 50 , an input impedance of $100 \\Omega$ and an output impedance of $200 \\Omega$ . The power gain the amplifier is",
+   "o": [
+    "500",
+    "1000",
+    "1250",
+    "50"
+   ],
+   "a": 3,
+   "s": "Voltage gain $=\\beta \\times$ impedance gain $$ \\Rightarrow \\quad 50=\\beta \\times \\frac{200}{100} \\Rightarrow \\beta=25 $$ Also, power gain $=\\beta^2 \\times$ impedance gain $$ =(25)^2 \\times \\frac{200}{100}=1250 $$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-common-emitter-amplifier-has-a-voltage-gain-66bcbe8fae81d148616b1a48"
+  },
+  {
+   "id": "gm-66bcbe03ae81d148616b15e9",
+   "no": 11,
+   "q": "A common emitter amplifier has a voltage gain of 50, an input impedance of $100 \\Omega$ and an output impedence of 200 $\\Omega$ . the power gain of the amplifier is:",
+   "o": [
+    "1000",
+    "1250",
+    "100",
+    "500"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} \\text { Voltage gain } & =(\\beta)\\left(\\frac{\\mathrm{R}_0}{\\mathrm{R}_i}\\right)=50 \\\\ \\Rightarrow \\quad \\beta & =\\frac{50 \\times 100}{200}=25 \\\\ \\text { Power gain } & =(125)^2 \\times \\frac{200}{100} \\\\ & =(125)^2 \\times \\frac{200}{100} \\\\ & =625 \\times \\frac{200}{100} \\\\ & =1250 \\end{aligned}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-common-emitter-amplifier-has-a-voltage-gain-66bcbe03ae81d148616b15e9"
+  },
+  {
+   "id": "gm-66bcc068ae81d148616b290e",
+   "no": 12,
+   "q": "A full wave rectifier circuit consists of two p - n junction diodes, a centre-tapped transformer, capacitor and a load resistance. Which of these components remove the ac ripple from the rectified output?",
+   "o": [
+    "Load resistance",
+    "A centre-tapped transformer",
+    "p - n junction diodes",
+    "Capacitor"
+   ],
+   "a": 4,
+   "s": "The design of full wave rectifier is as shown below. The capacitor in the initial part is uncharged. That means no voltage difference exists between the plates of the capacitor. So when the voltage is turned on, the charging of the capacitor happens immediately. During this conduction period, the capacitor charges to the maximum value of the input supply voltage. The capacitor stores a maximum charge exactly at the quarter positive half cycle in the waveform. At this point, the supply voltage is equal to the capacitor voltage. When the AC voltage starts decreasing and becomes less than the capacitor voltage, then the capacitor starts slowly discharging. So the capacitor does not get enough time to completely discharged. Before the complete discharge of the capacitor happens, the charging again takes place. So only half or more than half of the capacitor charge get discharged. The pulsating Direct Current (DC) produced by the full wave rectifier contains both AC and DC components. Capacitor allows the AC components and blocks the DC components of the current. So the capacitor component removes the ac ripple.",
+   "c": "Semiconductors",
+   "topic": "Rectifier",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-full-wave-rectifier-circuit-consists-of-two-66bcc068ae81d148616b290e"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0c8",
+   "no": 13,
+   "q": "A full wave rectifier circuit with diodes $\\left(D_1\\right)$ and $\\left(D_2\\right)$ is shown in the figure. If input supply voltage $V_{\\text {in }}=220 \\sin (100 \\pi t)$ volt, then at $t=15 \\mathrm{msec}$",
+   "o": [
+    "$D_1$ is forward biased, $D_2$ is reverse biased",
+    "$D_1$ is reverse biased, $D_2$ is forward biased",
+    "$D_1$ and $D_2$ both are forward biased",
+    "$D_1$ and $D_2$ both are reverse biased"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\text { At } \\mathrm{t}=15 \\mathrm{msec} \\\\ & \\mathrm{V}_{\\text {in }}=220 \\sin \\left(100 \\pi \\times 15 \\times 10^{-3}\\right) \\\\ & =220 \\sin \\left(\\frac{3 \\pi}{2}\\right)=-220 \\mathrm{~V}\\end{aligned}$ So diode $D_1$ is in reverse bias and $D_2$ is in forward bias",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-full-wave-rectifier-circuit-with-diodes-and-682c9a9ac2281abe1696a0c8"
+  },
+  {
+   "id": "gm-66bcc005ae81d148616b25fc",
+   "no": 14,
+   "q": "A n - p - n transistor is connected in common emitter configuration in which collector voltage drop across load resistance ( 800 &#160; &#937; ) connected to the collector circuit is 0 . 8 &#160; V . The collector current is",
+   "o": [
+    "2 &#160; mA",
+    "0 . 1 &#160; mA",
+    "1 &#160; mA",
+    "0 . 2 &#160; mA"
+   ],
+   "a": 3,
+   "s": "The voltage drop across load resistance = 0 . 8 &#160; V , then from the idea of Ohm's law the current flowing through the collector is, I C = V C R C = 0 . 8 800 = 10 - 3 &#160; A = 1 &#160; mA .",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-n-p-n-transistor-is-66bcc005ae81d148616b25fc"
+  },
+  {
+   "id": "gm-66bcbf68ae81d148616b2112",
+   "no": 15,
+   "q": "A NPN transistor is connected in common emitter configuration in a given amplifier. A load resistance of 800 &#160; &#937; is connected in the collector circuit and the voltage drop across it is 0 .8 V . If the current amplification factor is 0.96 and the input resistance of the circuit is 192 &#160; &#937; , the voltage gain and the power gain of the amplifier will respectively be:",
+   "o": [
+    "4 , &#x2009; 3.84",
+    "3.69 , &#x2009; 3.84",
+    "4 , &#x2009; 4",
+    "4 , &#x2009; 3.96"
+   ],
+   "a": 1,
+   "s": "Given, The value of the load resistance is 800 &#160; &#937; . Voltage drop across the load resistance is, 0 . 8 &#160; V Voltage gain = &#946; . R C R B V = 0.96 80 192 V = 96 &#215; 8 192 = 4 And power gain of the amplifier is given by, &#946; a c . A v = 0.96 &#215; 4 = 3.84",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-npn-transistor-is-connected-in-common-emitter-66bcbf68ae81d148616b2112"
+  },
+  {
+   "id": "gm-66bcbe35ae81d148616b1778",
+   "no": 16,
+   "q": "A p-n photodiode is made of a material with a band gap of $2.0 \\mathrm{eV}$ . The minimum frequency of the radiation that can be absorbed by the material is nearly",
+   "o": [
+    "$10 \\times 10^{14} \\mathrm{~Hz}$",
+    "$5 \\times 10^{14} \\mathrm{~Hz}$",
+    "$1 \\times 10^{14} \\mathrm{~Hz}$",
+    "$20 \\times 10^{14} \\mathrm{~Hz}$"
+   ],
+   "a": 2,
+   "s": "$p-n$ photodiode is a semiconductor diode that produces a significant current when illuminated. It is reversed biased but is operated below the breakdown voltage. Energy of radiation $=$ band gap energy ie, $h v=2.0 \\mathrm{eV}$ $$ \\text { or } v=\\frac{2.0 \\times 1.6 \\times 10^{-19}}{6.6 \\times 10^{-34}} \\approx 5 \\times 10^{14} \\mathrm{~Hz} $$",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-p-n-photodiode-is-made-of-a-material-66bcbe35ae81d148616b1778"
+  },
+  {
+   "id": "gm-66bcbe1cae81d148616b16af",
+   "no": 17,
+   "q": "A p-n photodiode is made of a material with a band gap of $2.0 \\mathrm{eV}$ . The minimum frequency of the radiation that can be absorbed by the material is nearly",
+   "o": [
+    "$20 \\times 10^{14} \\mathrm{~Hz}$",
+    "$10 \\times 10^{14} \\mathrm{~Hz}$",
+    "$5 \\times 10^{14} \\mathrm{~Hz}$",
+    "$1 \\times 10^{14} \\mathrm{~Hz}$"
+   ],
+   "a": 3,
+   "s": "$$ v=\\frac{E}{h}=5 \\times 10^{14} \\mathrm{~Hz} $$",
+   "c": "Semiconductors",
+   "topic": "Special purpose diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-p-n-photodiode-is-made-of-a-material-66bcbe1cae81d148616b16af"
+  },
+  {
+   "id": "gm-66bcbe4eae81d148616b1841",
+   "no": 18,
+   "q": "A p-n photodiode is fabricated from a semiconductor with a band gap of $2.5 \\mathrm{eV}$ . It can detect a signal of wavelength :",
+   "o": [
+    "$496 Å$",
+    "$6000 Å$",
+    "$4000 \\mathrm{~nm}$",
+    "$6000 \\mathrm{~nm}$"
+   ],
+   "a": 1,
+   "s": "$$ \\text { } \\begin{aligned} \\lambda_{\\max } & =\\frac{\\mathrm{hc}}{\\mathrm{eV}} \\\\ & =\\frac{1242 \\mathrm{eV} Å}{2.5 \\mathrm{eV}}=4960 Å \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Special purpose diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-p-n-photodiode-is-fabricated-from-a-semiconductor-66bcbe4eae81d148616b1841"
+  },
+  {
+   "id": "gm-66bcbe67ae81d148616b1908",
+   "no": 19,
+   "q": "A $p-n$ photodiode is fabricated from a semiconductor with a band gap of $2.5 \\mathrm{eV}$ . It can detect a signal of wavelength",
+   "o": [
+    "$6000 Å$",
+    "$4000 \\mathrm{~nm}$",
+    "$6000 \\mathrm{~nm}$",
+    "$4000 Å$"
+   ],
+   "a": 4,
+   "s": "Key Idea Only signals having wavelength less than threshold wavelength will be detected. Energy $$ \\begin{aligned} & \\mathrm{E}=\\mathrm{hv}=\\mathrm{h} \\frac{\\mathrm{c}}{\\lambda} \\\\ & \\lambda=\\frac{\\mathrm{hc}}{\\mathrm{E}} \\end{aligned} $$ $$ \\Rightarrow \\quad \\lambda=\\frac{\\mathrm{hc}}{\\mathrm{E}} $$ Substituting the values of and in the above equation $$ \\lambda=\\frac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{2.5 \\times 1.6 \\times 10^{-19}}=5000 Å $$ As $4000 Å < 5000 Å$ Signal of wavelength $4000 Å$ can be detected by the photodiode.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-photodiode-is-fabricated-from-a-semiconductor-with-66bcbe67ae81d148616b1908"
+  },
+  {
+   "id": "gm-66bcbd9fae81d148616b12c9",
+   "no": 20,
+   "q": "A $~n-p-n$ transistor conducts when:",
+   "o": [
+    "both collector and emitter are positive with respect to the base",
+    "collector is positive and emitter is negative with respect to the base",
+    "collector is positive and emitter is at same potential as the base",
+    "both collector and emitter are negative with respect to the base"
+   ],
+   "a": 2,
+   "s": "In active region Emitter base $p-n$ function is in FB and base collector $p-n$ function is in RB.",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-conducts-when-66bcbd9fae81d148616b12c9"
+  },
+  {
+   "id": "gm-66bcbdebae81d148616b1522",
+   "no": 21,
+   "q": "A transistor is operated in common emitter configuration at constant collector voltage \\(\\mathrm{V}_{\\mathrm{c}}=1.5 \\mathrm{~V}\\) such that a change in the base current from \\(100 \\mu \\mathrm{A}\\) to \\(150 \\mu \\mathrm{A}\\) produces a change in the collector current from 5 mA to 10 mA. The current gain \\((\\beta)\\) is:-",
+   "o": [
+    "50",
+    "67",
+    "75",
+    "100"
+   ],
+   "a": 4,
+   "s": "Current gas $=\\beta=\\frac{\\Delta I_C}{\\Delta I_B}$ $$ \\begin{aligned} & =\\frac{(10-5) \\mathrm{mA}}{(150-100) \\mathrm{mA}}=\\frac{5 \\times 10^{-3}}{50 \\times 10^{-16}} \\\\ & =10 \\mathrm{C} \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-is-operated-in-common-emitter-configuration-66bcbdebae81d148616b1522"
+  },
+  {
+   "id": "gm-66bcbeb3ae81d148616b1b65",
+   "no": 22,
+   "q": "A transistor is operated in common emitter configuration at $V_C=2 \\mathrm{~V}$ such that a change in the base current from $100 \\mu \\mathrm{A}$ to $300 \\mu \\mathrm{A}$ produces a change in the collector current from $10 \\mathrm{~mA}$ to $20 \\mathrm{~mA}$ . The current gain is",
+   "o": [
+    "75",
+    "100",
+    "25",
+    "50"
+   ],
+   "a": 4,
+   "s": "$\\beta=\\frac{\\Delta I_C}{\\Delta I_B}=\\frac{(20-10) \\mathrm{mA}}{(300-100) \\mathrm{mA}}=\\frac{10 \\times 10^{-3}}{200 \\times 10^{-6}}=50$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-is-operated-in-common-emitter-configuration-66bcbeb3ae81d148616b1b65"
+  },
+  {
+   "id": "gm-66bcbe4fae81d148616b1846",
+   "no": 23,
+   "q": "A transistor is operated in common-emitter configuration at $\\mathrm{V}_{\\mathrm{C}}=2 \\mathrm{~V}$ such that a change in the base current from $100 \\mu \\mathrm{A}$ to $200 \\mu \\mathrm{A}$ produces a change in the collector current from $5 \\mathrm{~mA}$ to $10 \\mathrm{~mA}$ . The current gain is :",
+   "o": [
+    "50",
+    "75",
+    "100",
+    "150"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} \\Delta \\mathrm{I}_{\\mathrm{B}} & =100 \\mu \\mathrm{A} \\\\ \\Delta \\mathrm{I}_{\\mathrm{C}} & =5 \\mathrm{~mA} \\\\ \\beta & =\\frac{\\Delta \\mathrm{I}_{\\mathrm{C}}}{\\Delta \\mathrm{I}_{\\mathrm{B}}}=\\frac{5 \\times 10^{-3}}{100 \\times 10^{-6}}=50 \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-is-operated-in-common-emitter-configuration-at-66bcbe4fae81d148616b1846"
+  },
+  {
+   "id": "gm-66bcbe67ae81d148616b190a",
+   "no": 24,
+   "q": "A transistor is operated in common-emitter configuration at $V_c=2$ volt such that a change in the base current from $100 \\mu \\mathrm{A}$ to $200 \\mu \\mathrm{A}$ produces a change in the collector current from $5 \\mathrm{~mA}$ to $10 \\mathrm{~mA}$ . The current gain is",
+   "o": [
+    "75",
+    "100",
+    "150",
+    "50"
+   ],
+   "a": 4,
+   "s": "For a transistor $$ \\begin{aligned} & \\text { where } \\quad \\begin{array}{l} \\mathrm{I}_{\\mathrm{E}}=\\mathrm{I}_{\\mathrm{B}}+\\mathrm{I}_{\\mathrm{C}} \\\\ \\mathrm{I}_{\\mathrm{E}}=\\text { emitter current } \\\\ \\mathrm{I}_{\\mathrm{B}}=\\text { base current } \\\\ \\mathrm{I}_{\\mathrm{C}}=\\text { collector current } \\\\ \\text { and current gain } \\beta=\\frac{\\Delta \\mathrm{I}_{\\mathrm{C}}}{\\Delta \\mathrm{I}_{\\mathrm{B}}} \\\\ \\Delta \\mathrm{I}_{\\mathrm{C}}=5 \\times 10^{-3} \\mathrm{~A} \\\\ \\Delta \\mathrm{I}_{\\mathrm{B}}=100 \\times 10^{-6} \\mathrm{~A} \\\\ \\beta=\\frac{5}{100} \\times 1000=50 \\end{array} \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-is-operated-in-common-emitter-configuration-at-66bcbe67ae81d148616b190a"
+  },
+  {
+   "id": "gm-66bcbdeaae81d148616b151f",
+   "no": 25,
+   "q": "A transistor-oscillator using a resonant circuit with an inductor $L$ (of negligible resistance) and a capacitor $C$ in series produce oscillations of frequency $f$ . If $L$ is doubled and $C$ is changed to $4 \\mathrm{C}$ , the frequency will be:",
+   "o": [
+    "$f / 2$",
+    "$f / 4$",
+    "$7 \\times 10^{-24}$",
+    "$10^{-22}$"
+   ],
+   "a": 4,
+   "s": "According to the question and $\\begin{aligned} f & =\\frac{1}{2 \\pi \\sqrt{\\mathrm{LC}}} \\\\ f^{\\prime} & =\\frac{1}{2 \\pi \\sqrt{2 \\mathrm{LC} 4 \\mathrm{~V}}} \\\\ f^{\\prime} & =\\frac{1}{2 \\sqrt{2}} \\quad \\frac{1}{2 \\pi \\sqrt{L C}} \\\\ & =\\frac{f}{2 \\sqrt{2}} \\end{aligned}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-transistor-oscillator-using-a-resonant-circuit-with-an-66bcbdeaae81d148616b151f"
+  },
+  {
+   "id": "gm-66bcbea4ae81d148616b1af3",
+   "no": 26,
+   "q": "A zener diode, having breakdown voltage equal to $15 \\mathrm{~V}$ , is used in a voltage regulator circuit shown in figure. The current through the diode is",
+   "o": [
+    "$10 \\mathrm{~mA}$",
+    "$15 \\mathrm{~mA}$",
+    "$20 \\mathrm{~mA}$",
+    "$5 \\mathrm{~mA}$"
+   ],
+   "a": 4,
+   "s": "For I $1 \\mathrm{k} \\Omega$ $$ i_1=\\frac{15}{1}=15 \\mathrm{~mA} $$ For II $250 \\Omega$ $$ \\begin{aligned} & i_{250 \\Omega}=\\frac{20-15}{250}=\\frac{5}{250} \\\\ &=\\frac{20}{1000}=20 \\mathrm{~mA} \\\\ & \\therefore \\quad i_{\\text {zener }}=20-15=5 \\mathrm{~mA} \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/a-zener-diode-having-breakdown-voltage-equal-to-66bcbea4ae81d148616b1af3"
+  },
+  {
+   "id": "gm-6a3d1aea6497277835df1858",
+   "no": 27,
+   "q": "An ideal Zener diode with breakdown voltage of $-3$ V is reverse biased with a negative input voltage $V_i=-5$ V. The magnitude of voltage difference between points $B$ and $A$ is :",
+   "o": [
+    "$0$ V",
+    "$3$ V",
+    "$2$ V",
+    "$1$ V"
+   ],
+   "a": 3,
+   "s": "Given that the Zener diode is reverse biased with an input voltage of magnitude $|V_i| = 5$ V. The breakdown voltage of the ideal Zener diode is $|V_Z| = 3$ V. Since the applied voltage is greater than the Zener breakdown voltage ( $5$ V $> 3$ V), the Zener diode operates in the breakdown region. In the breakdown region, the voltage drop across the ideal Zener diode remains constant at its breakdown voltage. Therefore, the potential difference between points $C$ and $B$ is $V_{CB} = 3$ V. The total voltage is applied across the series combination of the Zener diode and the resistor $R$ . By Kirchhoff's Voltage Law, the sum of the voltage drops across the Zener diode and the resistor equals the total applied voltage. Let $V_{BA}$ be the voltage difference between points $B$ and $A$ , which is the voltage across the resistor $R$ . $|V_i| = V_{CB} + V_{BA}$ $5 = 3 + V_{BA}$ $V_{BA} = 2$ V. The magnitude of the voltage difference between points $B$ and $A$ is $2$ V. Answer: $2$ V",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-zener-diode-with-breakdown-voltage-of-6a3d1aea6497277835df1858"
+  },
+  {
+   "id": "gm-66bcc006ae81d148616b25fe",
+   "no": 28,
+   "q": "An intrinsic semiconductor is converted into n -type extrinsic semiconductor by doping it with:-",
+   "o": [
+    "Phosphorous",
+    "Aluminium",
+    "Silver",
+    "Germanium"
+   ],
+   "a": 1,
+   "s": "Pentavalent impurities are the atoms with five valence electrons used for the doping of semiconductors. i.e. Arsenic (As), Phosphorous (Pi), Antimony (Sb), etc. Arsenic is an example of pentavalent impurity. They have 5 valence electrons. For n-type semi-conductor intrinsic semiconductor is doped by pentavalent impurity.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-intrinsic-semiconductor-is-converted-into-n-type-66bcc006ae81d148616b25fe"
+  },
+  {
+   "id": "gm-66bcbedfae81d148616b1cc9",
+   "no": 29,
+   "q": "$C$ and Si both have same lattice structure, having 4 bonding electrons in each. However, $C$ is insulator whereas $\\mathrm{Si}$ is intrinsic semiconductor. This is because",
+   "o": [
+    "in case of $\\mathrm{C}$ , the valence band is not completely filled at absolute zero temperature",
+    "in case of $C$ , the conduction band is partly filled even at absolute zero temperature",
+    "the four bonding electrons in the case of $C$ lie in the second orbit, whereas in the case of Si they lie in the third",
+    "the four bonding electrons in the case of $\\mathrm{C}$ lie in the third orbit, whereas for $\\mathrm{Si}$ they lie in the fourth orbit"
+   ],
+   "a": 3,
+   "s": "The four bonding electrons in the case of $C$ lie in the second orbit, whereas in case of Si they lies in the third orbit so loosely bounded valency electron in $\\mathrm{Si}$ as compared to $\\mathrm{C}$ .",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/and-si-both-have-same-lattice-structure-having-66bcbedfae81d148616b1cc9"
+  },
+  {
+   "id": "gm-66bcbdd2ae81d148616b145a",
+   "no": 30,
+   "q": "Application of a forward bias to a $p-n$ junction:",
+   "o": [
+    "widens the depletion zone",
+    "Increases the potential difference across the depletion zone",
+    "increases the number of donors on the $n$ side",
+    "decreases the electric field in the depletion zone."
+   ],
+   "a": 4,
+   "s": "Forward biased to $p-n$ function decreases the electric field in the depletion zone",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/application-of-a-forward-bias-to-a-junction-66bcbdd2ae81d148616b145a"
+  },
+  {
+   "id": "gm-66bcbd9fae81d148616b12cb",
+   "no": 31,
+   "q": "Barrier potential of a $p-n$ junction diode does not depend on:",
+   "o": [
+    "diode design",
+    "temperature",
+    "forward bias",
+    "doping density"
+   ],
+   "a": 1,
+   "s": "Barrier potential depends upon temperature, doping density and forward biasing.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/barrier-potential-of-a-junction-diode-does-not-66bcbd9fae81d148616b12cb"
+  },
+  {
+   "id": "gm-66bcbdd2ae81d148616b145b",
+   "no": 32,
+   "q": "Carbon, silicon and germanium atoms have four valence electrons each. Their valence and conduction bands are separated energy band gaps represented $\\left(E_g\\right)_C,\\left(E_g\\right)_{S i}$ , and $\\left(E_g\\right)_{G e}$ respectively. Which one of the following relationship is true in their case?",
+   "o": [
+    "$\\left.\\left(\\mathrm{E}_g\\right)_{\\mathrm{C}}>\\mathrm{E}_g\\right)_{\\mathrm{Si}}$",
+    "$\\left.\\left(\\mathrm{E}_g\\right)_{\\mathrm{C}} < \\mathrm{E}_g\\right)_{\\mathrm{Si}}$",
+    "$\\left.\\left(\\mathrm{E}_g\\right)_{\\mathrm{C}}=\\mathrm{E}_g\\right)_{\\mathrm{Si}}$",
+    "$\\left(\\mathrm{E}_g\\right)_{\\mathrm{C}}>\\left(\\mathrm{E}_g\\right)_{\\mathrm{Ge}}$"
+   ],
+   "a": 1,
+   "s": "Band gap of carbon is $5.5 \\mathrm{eV}$ while that of silicon is $1.1 \\mathrm{eV}$ $$ \\left(E_g\\right)_C>\\left(E_B\\right)_S $$",
+   "c": "Semiconductors",
+   "topic": "Energy Bands in Solids",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/carbon-silicon-and-germanium-atoms-have-four-valence-66bcbdd2ae81d148616b145b"
+  },
+  {
+   "id": "gm-66bcbdd1ae81d148616b1458",
+   "no": 33,
+   "q": "Choose the only false statement from the following:",
+   "o": [
+    "In conductors the valence and the conduction bands overlap.",
+    "Substance with energy gap of the order of $10 \\mathrm{eV}$ are insulators.",
+    "The resistivity of a semiconductor increases with increase in temperature.",
+    "The conductivity of a semiconductor increases with increase in temperature."
+   ],
+   "a": 3,
+   "s": "The resistivity of a semiconductor decreases with increase in temperature.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/choose-the-only-false-statement-from-the-following-66bcbdd1ae81d148616b1458"
+  },
+  {
+   "id": "gm-66bcc01cae81d148616b26b6",
+   "no": 34,
+   "q": "Consider the following statements (A) and (B) and identify the correct answer. (A) A Zener diode is connected in reverse bias when used as a voltage regulator. (B) The potential barrier of p - n junction lies between 0 . 1 &#160; V to 0 . 3 &#160; V .",
+   "o": [
+    "(A) and (B) both are correct.",
+    "(A) and (B) both are incorrect.",
+    "(A) is correct and (B) is incorrect.",
+    "(A) is incorrect but (B) is correct."
+   ],
+   "a": 3,
+   "s": "When Zener diode is forward biased, it behaves like an ordinary diode and when reversing biased, it will be a voltage stabilizer. Also, at room temperature, the voltage across the depletion layer for silicon is about 0 . 6 &#160; V &#8722; 0 . 7 &#160; V and for germanium is about 0 . 3 &#160; V &#8722; 0 . 35 &#160; V Hence, statement A is correct but statement B is wrong.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-statements-a-and-b-and-66bcc01cae81d148616b26b6"
+  },
+  {
+   "id": "gm-66bcc0afae81d148616b2b46",
+   "no": 35,
+   "q": "Consider the following statements A and B and identify the correct answer: A. For a solar-cell, the I-V characteristics lies in the IV quadrant of the given graph. B. In a reverse biased pn junction diode, the current measured in $(\\mu \\mathrm{A})$ , is due to majority charge carriers.",
+   "o": [
+    "$A$ is incorrect but $B$ is correct",
+    "Both A and B are correct",
+    "Both A and B are incorrect",
+    "$A$ is correct but B is incorrect"
+   ],
+   "a": 4,
+   "s": "A: Solar cell characteristics B: In reverse biased $p n$ junction diode, the current measured in $(\\mu \\mathrm{A})$ , is due to minority charge carrier.",
+   "c": "Semiconductors",
+   "topic": "Special purpose diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-statements-a-and-b-and-66bcc0afae81d148616b2b46"
+  },
+  {
+   "id": "gm-66bcbf68ae81d148616b2111",
+   "no": 36,
+   "q": "Consider the junction diode as ideal. The value of current flowing through AB is:",
+   "o": [
+    "0 A",
+    "10 − 2 A",
+    "10 − 1 A",
+    "10 &#x2212; 3 A"
+   ],
+   "a": 2,
+   "s": "V A - V B = 4 - - 6 = 10 ∴ i = 10 1000 = 10 - 2 A",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-junction-diode-as-ideal-the-value-66bcbf68ae81d148616b2111"
+  },
+  {
+   "id": "gm-66bcbda0ae81d148616b12cc",
+   "no": 37,
+   "q": "Following diagram performs the logic function of:",
+   "o": [
+    "AND gate",
+    "NAND gate",
+    "OR gate",
+    "XOR gate"
+   ],
+   "a": 1,
+   "s": "$$ \\begin{aligned} & x=\\overline{\\mathrm{A} \\cdot \\mathrm{B}}, y=\\bar{x}=\\overline{\\overline{\\mathrm{A} \\cdot \\mathrm{B}}} \\\\ & \\Rightarrow \\text { AND-gate. } \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/following-diagram-performs-the-logic-function-of-66bcbda0ae81d148616b12cc"
+  },
+  {
+   "id": "gm-66bcbfc2ae81d148616b23e4",
+   "no": 38,
+   "q": "For a p - type semiconductor, which of the following statements is true?",
+   "o": [
+    "Electrons are the majority carriers and trivalent atoms are the dopants.",
+    "Holes are the majority carriers and trivalent atoms are the dopants.",
+    "Holes are the majority carriers and pentavalent atoms are the dopants.",
+    "Electrons are the majority carriers and pentavalent atoms are the dopants."
+   ],
+   "a": 2,
+   "s": "Holes are the majority carriers and trivalent atoms are the dopants.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/for-a-p-type-semiconductor-which-of-66bcbfc2ae81d148616b23e4"
+  },
+  {
+   "id": "gm-66bcbd86ae81d148616b11fe",
+   "no": 39,
+   "q": "For a transistor $\\frac{I_C}{I_E}=0.96$ , then the current gain for common emitter configuration:",
+   "o": [
+    "12",
+    "6",
+    "48",
+    "24"
+   ],
+   "a": 4,
+   "s": "For the common emitter configuration, the current transfer ratio is $\\begin{aligned} & \\alpha=\\frac{I_C}{I_B}=0.96 \\\\ & \\therefore \\text { Current gain }=\\beta=\\frac{\\alpha}{1-\\alpha} \\\\ & =\\frac{0.96}{1-0.96}=24 \\end{aligned}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/for-a-transistor-then-the-current-gain-66bcbd86ae81d148616b11fe"
+  },
+  {
+   "id": "gm-66bcbf7eae81d148616b21c5",
+   "no": 40,
+   "q": "For common emitter transistor amplifier, the audio signal voltage across the collector resistance of 2 k Ω is 4 V. If the current amplification factor of the transistor is 100 and the base resistance is 1 k Ω then the input signal voltage is",
+   "o": [
+    "10 &#x2009; &#x2009; mV",
+    "20 mV",
+    "30 &#x2009; &#x2009; mV",
+    "15 &#x2009; &#x2009; mV"
+   ],
+   "a": 2,
+   "s": "R C = 2 &#160; k &#937; &#160; &#160; &#160; V 0 = 4 &#160; V I C = V 0 R c = 4 &#160; V 2 &#160; k &#937; = 2 &#160; m A &#946; = I C I B = 100 &#8658; I B = I C 100 = 2 &#215; 10 - 5 &#160; A V i n = I B R i = 2 &#215; 10 - 5 &#215; 1 &#160; k &#937; = 20 &#160; m V",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/for-common-emitter-transistor-amplifier-the-audio-signal-66bcbf7eae81d148616b21c5"
+  },
+  {
+   "id": "gm-66bcbd86ae81d148616b1201",
+   "no": 41,
+   "q": "For the given circuit of the $p-n$ junction diode which is correct?",
+   "o": [
+    "In forward bias the voltage across $R$ is $\\mathrm{V}$",
+    "In reverse bias the voltage across $R$ is $\\mathrm{V}$",
+    "In forward bias the voltage across $R$ is $2 \\mathrm{~V}$",
+    "In reverse bias the voltage across $R$ is $2 \\mathrm{~V}$"
+   ],
+   "a": 1,
+   "s": "In forward biasing, resistance of p — n junction diode is zero, so voltage appears across the resistance.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-circuit-of-the-junction-diode-66bcbd86ae81d148616b1201"
+  },
+  {
+   "id": "gm-66bcbfefae81d148616b2549",
+   "no": 42,
+   "q": "For the logic circuit shown, the truth table is:",
+   "o": [
+    "A B Y 0 0 0 0 1 1 1 0 1 1 1 1",
+    "A B Y 0 0 1 0 1 1 1 0 1 1 1 0",
+    "A B Y 0 0 1 0 1 0 1 0 0 1 1 0",
+    "A B Y 0 0 0 0 1 0 1 0 0 1 1 1"
+   ],
+   "a": 4,
+   "s": "Y = A &#175; + B &#175; &#175; = A &#175; &#175; . B &#175; &#175; = A . B = AND A B Y 0 0 0 0 1 0 1 0 0 1 1 1",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-the-logic-circuit-shown-the-truth-table-66bcbfefae81d148616b2549"
+  },
+  {
+   "id": "gm-66bcbe7eae81d148616b19c1",
+   "no": 43,
+   "q": "For transistor action (1) Base, emitter and collector regions should have similar size and doping concentrations. (2) The base region must be very thin and lightly doped. (3) The emitter-base junction is forward biased and base-collector junction is reverse biased. (4) Both the emitter-base junction as well as the base collector junction are forward biased. Which one of the following pairs of statements is correct?",
+   "o": [
+    "(4) and (1)",
+    "(1) and (2)",
+    "(2) and (3)",
+    "(3) and (4)"
+   ],
+   "a": 3,
+   "s": "A transistor is mostly used in the active region of operation ie, emitter base junction is forward biased and collector base junction is reverse based. The base region must be very thin and lightly doped.",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/for-transistor-action-1-base-emitter-and-collector-66bcbe7eae81d148616b19c1"
+  },
+  {
+   "id": "gm-66bcbfefae81d148616b2548",
+   "no": 44,
+   "q": "For transistor action, which of the following statements is correct?",
+   "o": [
+    "Base, emitter and collector regions should have same size.",
+    "Both emitter junction as well as the collector junction are forward biased.",
+    "The base region must be very thin and lightly doped.",
+    "Base, emitter and collector regions should have same doping concentrations."
+   ],
+   "a": 3,
+   "s": "For a transistor, its junction is lightly doped and the base region is very thin. Also, the emitter junction of a transistor must be forward-biased and collector junction should be reverse-biased.",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/for-transistor-action-which-of-the-following-statements-66bcbfefae81d148616b2548"
+  },
+  {
+   "id": "gm-66bcbd86ae81d148616b1200",
+   "no": 45,
+   "q": "For which logic gate, the given truth table is shown?",
+   "o": [
+    "NAND",
+    "XOR",
+    "NOR",
+    "OR"
+   ],
+   "a": 1,
+   "s": "It is a NAND-gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/for-which-logic-gate-the-given-truth-table-66bcbd86ae81d148616b1200"
+  },
+  {
+   "id": "gm-66bcc068ae81d148616b290f",
+   "no": 46,
+   "q": "Given below are two statements: Statement &#160; I : Photovoltaic devices can convert optical radiation into electricity. Statement &#160; I I : Zener diode is designed to operate under reverse bias in breakdown region. In the light of the above statements, choose the most appropriate answer from the options given below:",
+   "o": [
+    "Statement I is incorrect but Statement I I is correct.",
+    "Both Statement &#160; I and Statement &#160; I I is correct.",
+    "Both Statement I and Statement I I is incorrect.",
+    "Statement I is correct but Statement I I is incorrect."
+   ],
+   "a": 2,
+   "s": "A photovoltaic (PV) cell, commonly called a solar cell, is a nonmechanical device that converts sunlight directly into electricity. A Zener Diode, also known as a breakdown diode, is a heavily doped semiconductor device that is designed to operate in the reverse direction. So both statements are correct.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66bcc068ae81d148616b290f"
+  },
+  {
+   "id": "gm-66bcc04fae81d148616b2847",
+   "no": 47,
+   "q": "Identify the equivalent logic gate represented by the given circuit:",
+   "o": [
+    "$\\mathrm{OR}$",
+    "NOR",
+    "AND",
+    "NAND"
+   ],
+   "a": 1,
+   "s": "As per question, the current flows only when the switch is $\\mathrm{ON}$ . The truth table represents the OR Gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/identify-the-equivalent-logic-gate-represented-by-the-66bcc04fae81d148616b2847"
+  },
+  {
+   "id": "gm-66bcbd9fae81d148616b12ca",
+   "no": 48,
+   "q": "If a full wave rectifier circuit is operating from $50 \\mathrm{~Hz}$ mains, the fundamental frequency in the ripple will be:",
+   "o": [
+    "$25 \\mathrm{~Hz}$",
+    "$50 \\mathrm{~Hz}$",
+    "$70.7 \\mathrm{~Hz}$",
+    "$100 \\mathrm{~Hz}$"
+   ],
+   "a": 4,
+   "s": "In full wave rectifier the fundamental frequency in ripple is twice of input frequency.",
+   "c": "Semiconductors",
+   "topic": "Rectifier",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/if-a-full-wave-rectifier-circuit-is-operating-66bcbd9fae81d148616b12ca"
+  },
+  {
+   "id": "gm-66bcbeb7ae81d148616b1b87",
+   "no": 49,
+   "q": "If a small amount of antimony is added to germanium crystal",
+   "o": [
+    "the antimony becomes an acceptor atom",
+    "there will be more free electrons than holes in the semiconductor",
+    "its resistance is increased",
+    "it becomes a $p$ -type semiconductor"
+   ],
+   "a": 2,
+   "s": "When a small amount of antimony is added to germanium crystal, the crystal becomes $n$ -type semiconductor because antimoney is a pentavalent substrate. It excess free electrons.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/if-a-small-amount-of-antimony-is-added-66bcbeb7ae81d148616b1b87"
+  },
+  {
+   "id": "gm-66bcbedfae81d148616b1cc8",
+   "no": 50,
+   "q": "In a CE transistor amplifier, the audio signal voltage across the collector resistance of $2 \\mathrm{k} \\Omega$ is $2 \\mathrm{~V}$ . If the base resistance is $1 \\mathrm{k} \\Omega$ and the current amplification of the transistor is 100 , the input signal voltage is",
+   "o": [
+    "$0.1 \\mathrm{~V}$",
+    "$1.0 \\mathrm{~V}$",
+    "$1 \\mathrm{mV}$",
+    "$10 \\mathrm{mV}$"
+   ],
+   "a": 4,
+   "s": "Current amplification factor $\\beta=\\frac{\\Delta I_C}{\\Delta I_B}$ Collector resistance $\\Delta I_C=\\frac{2 \\mathrm{~V}}{2 \\times 10^3 \\Omega}=1 \\times 10^{-3} \\mathrm{~A}$ Base current $\\Delta I_B=\\frac{V_B}{R_B}=\\frac{V_B}{1 \\times 10^3}=V_B \\times 10^{-3}$ Given, $\\beta=100$ Now, $100=\\frac{10^{-3}}{V_B \\times 10^{-3}}$ $V_B=\\frac{1}{100} \\mathrm{~V}=10 \\mathrm{mV}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/in-a-ce-transistor-amplifier-the-audio-signal-66bcbedfae81d148616b1cc8"
+  },
+  {
+   "id": "gm-66bcbf95ae81d148616b2279",
+   "no": 51,
+   "q": "In a common-emitter transistor amplifier, the audio signal voltage across the collector is 3 V. The resistance of collector is 3 kΩ . If current gain is 100 and the base resistance is 2 kΩ , the voltage and power gain of the amplifier is",
+   "o": [
+    "200 and 1000",
+    "15 and 200",
+    "150 and 15000",
+    "20 and 2000"
+   ],
+   "a": 3,
+   "s": "Current gain β = 100 Voltage gain A V = β R c R b = 100 3 2 = 150 Power gain = A V β = 150 100 = 15000",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/in-a-common-emitter-transistor-amplifier-the-audio-signal-66bcbf95ae81d148616b2279"
+  },
+  {
+   "id": "gm-66bcbef8ae81d148616b1d8e",
+   "no": 52,
+   "q": "In a common emitter (CE) amplifier having a voltage gain $G$ , the transistor used has transconductance 0.03 mho and current gain 25. If the above transistor is replaced with another one with transconductance $0.02 \\mathrm{mho}$ and current gain 20 , the voltage gain will",
+   "o": [
+    "$\\frac{2}{3} G$",
+    "$1.5 \\mathrm{G}$",
+    "$\\frac{1}{3} G$",
+    "$\\frac{5}{4} G$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{As} A_v=\\beta \\frac{R_L}{R_j} \\quad\\left[\\because g_m=\\frac{\\Delta_C}{\\Delta V_B}=\\frac{\\Delta_C}{\\Delta /_B R_j}\\right]$ or $$ G=\\left(\\frac{\\beta}{R_i}\\right) R_L \\quad\\left[\\because g_m=\\frac{\\beta}{R_i}\\right] $$ $$ \\begin{array}{ll} \\Rightarrow & G=g_m R_i \\\\ \\Rightarrow & G \\propto g_m \\end{array} $$ $\\begin{aligned} & \\therefore \\quad \\frac{G_2}{G_1}=\\frac{g_{m_1}}{g_{m_2}} \\\\ & \\Rightarrow \\quad G_2=\\frac{0.02}{0.03} \\times G \\\\ & \\therefore \\text { Voltage gain } G_2=\\frac{2}{3} G\\end{aligned}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-a-common-emitter-ce-amplifier-having-a-66bcbef8ae81d148616b1d8e"
+  },
+  {
+   "id": "gm-66bcbd86ae81d148616b11ff",
+   "no": 53,
+   "q": "In a $p-n$ junction:",
+   "o": [
+    "high potential is at $n$ -side and low potential at $p$ -side",
+    "high potential is at $p$ -side and low potential at $n$ -side",
+    "$p$ and both are at same potential",
+    "undetermined"
+   ],
+   "a": 1,
+   "s": "In a p-n junction high potential is at $n$ -side and law potential at $p$ -side.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/in-a-junction-66bcbd86ae81d148616b11ff"
+  },
+  {
+   "id": "gm-66bcbdb9ae81d148616b1394",
+   "no": 54,
+   "q": "In a $p-n$ junction photocell, the value of the photo electromotive force by monochromatic light is proportional to:",
+   "o": [
+    "the barrier voltage at the $p-n$ junction",
+    "the intensity of the light falling on the cell",
+    "the frequency of the light falling on the cell",
+    "the voltage applied at the $p-n$ junction"
+   ],
+   "a": 2,
+   "s": "In a p-n function photo cell, the value of the photo electromotive force produced by monochromatic light is proportional to the intensity of the light falling on the cell.",
+   "c": "Semiconductors",
+   "topic": "Special purpose diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/in-a-junction-photocell-the-value-of-the-66bcbdb9ae81d148616b1394"
+  },
+  {
+   "id": "gm-66bcbfabae81d148616b232d",
+   "no": 55,
+   "q": "In a p - n junction diode, change in temperature due to heating",
+   "o": [
+    "does not affect resistance of p-n junction",
+    "affects only forward resistance",
+    "affects only reverse resistance",
+    "affects the overall V-I characteristics of p-n junction"
+   ],
+   "a": 4,
+   "s": "Due to heating, the number of electron-hole pairs will increase, so overall resistance of diode will change. Due to which forward and reverse biasing both are changed. Hence, in a PN junction diode, change in temperature due to heating affects the overall V-I characteristics of PN junction",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-a-p-n-junction-diode-change-66bcbfabae81d148616b232d"
+  },
+  {
+   "id": "gm-66bcbef8ae81d148616b1d8d",
+   "no": 56,
+   "q": "In a $n$ -type semiconductor, which of the following statement is true?",
+   "o": [
+    "Electrons are majority carriers and trivalent atoms are dopants",
+    "Electrons are minority carriers and pentavalent atoms are dopants",
+    "Holes are minority carriers and pentavalentf atoms are dopants",
+    "Holes are majority carriers and trivalent atoms are dopants"
+   ],
+   "a": 3,
+   "s": "The r-type sem-iconductor can be produced by doping an impurity atom of valence 5 i.e., pentavalent atoms. i.e., phosphorus.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-a-type-semiconductor-which-of-the-following-66bcbef8ae81d148616b1d8d"
+  },
+  {
+   "id": "gm-66bcbf0eae81d148616b1e43",
+   "no": 57,
+   "q": "In an unbiased $p-n$ junction holes from the p-region to $n$ -region because of:",
+   "o": [
+    "The attraction of the free electrons of n-region.",
+    "The higher hole concentration in p-region than that in $n$ -region.",
+    "The higher concentration of electrons in the $n$ -region than that in the p-region.",
+    "The potential difference across the $p-n$ junction."
+   ],
+   "a": 2,
+   "s": "The higher hole concentration in P-region that in $n$ -region.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/in-an-unbiased-junction-holes-from-the-p-region-66bcbf0eae81d148616b1e43"
+  },
+  {
+   "id": "gm-66bcbeb7ae81d148616b1b88",
+   "no": 58,
+   "q": "In forward biasing of the $p-n$ junction",
+   "o": [
+    "the positive terminal of the battery is connected to $n$ -side and the depletion region becomes thin",
+    "the positive terminal of the battery is connected to $n$ -side and the depletion region becomes thick",
+    "the positive terminal of the battery is connected to $p$ -side and the deplection region become thin",
+    "the positive terminal of the battery is connected to $p$ -side and the depletion region becomes thick"
+   ],
+   "a": 3,
+   "s": "In forward biasing of $p-n$ junction the positve terminal of the battery is connected to $p$ -side and the deplection region becomes thin.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/in-forward-biasing-of-the-junction-66bcbeb7ae81d148616b1b88"
+  },
+  {
+   "id": "gm-66bcc036ae81d148616b2780",
+   "no": 59,
+   "q": "In half wave rectification, if the input frequency is 60 &#160; Hz , then the output frequency would be",
+   "o": [
+    "30 &#160; Hz",
+    "60 &#160; Hz",
+    "120 &#160; Hz",
+    "zero"
+   ],
+   "a": 2,
+   "s": "As we can see from graph, frequency remains same that is 60 &#160; Hz .",
+   "c": "Semiconductors",
+   "topic": "Rectifier",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/in-half-wave-rectification-if-the-input-frequency-66bcc036ae81d148616b2780"
+  },
+  {
+   "id": "gm-66bcbdb8ae81d148616b1391",
+   "no": 60,
+   "q": "In semiconductors at a room temperature:",
+   "o": [
+    "the valence band is partially empty and the condition band is partially filled",
+    "the valance band is completely filled and the condition band is partially filled",
+    "the valence band is completely filled",
+    "the conduction band is completely empty"
+   ],
+   "a": 1,
+   "s": "In semi-conductor at a room temperature, the valence band is partially empty and the conductor band is partially filled.",
+   "c": "Semiconductors",
+   "topic": "Energy Bands in Solids",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/in-semiconductors-at-a-room-temperature-66bcbdb8ae81d148616b1391"
+  },
+  {
+   "id": "gm-66bcbfabae81d148616b232c",
+   "no": 61,
+   "q": "In the circuit shown in the figure, the input voltage V i &#160; is &#160; 20 &#160; V , &#160; V B E = 0 &#160; and &#160; V C E = 0 . The values of I B , &#160; I C &#160; and &#160; &#946; are given by",
+   "o": [
+    "I B = 20 &#160; &#956;A , &#160; I C = 5 &#160; mA , &#160; &#946; = 250",
+    "I B = 25 &#160; &#956;A , &#160; I C = 5 &#160; mA , &#160; &#946; = 200",
+    "I B = 40 &#160; &#956;A , &#160; I C = 10 &#160; mA , &#160; &#946; = 250",
+    "I B = 40 &#160; &#956;A , &#160; I C = 5 &#160; mA , &#160; &#946; = 125"
+   ],
+   "a": 4,
+   "s": "V i = I B R B + V B E (By Kirchoff's Voltage Law) 20 = I B &#215; 500 &#215; 10 3 + 0 I B = 20 500 &#215; 10 3 = 40 &#160;&#956;A V C C = I C R C + V C E&#160;&#160; (By Kirchoff's Voltage Law) 20 = I C &#215; 4 &#215; 10 3 + 0 I C = 5 &#215; 10 - 3 = 5 &#160; mA &#946; = I C I B = 5 &#215; 10 - 3 40 &#215; 10 - 6 = 125",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-the-circuit-shown-in-the-figure-the-66bcbfabae81d148616b232c"
+  },
+  {
+   "id": "gm-66bcbfabae81d148616b232e",
+   "no": 62,
+   "q": "In the combination of the following gates the output Y can be written in terms of inputs A and B as",
+   "o": [
+    "A . B ¯ + A . B",
+    "A + B ¯",
+    "A . B ¯ + A ¯ . B",
+    "A . B ¯"
+   ],
+   "a": 3,
+   "s": "Y = ( A . B &#175; + A &#175; . B )",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/in-the-combination-of-the-following-gates-the-66bcbfabae81d148616b232e"
+  },
+  {
+   "id": "gm-66bcbe04ae81d148616b15ea",
+   "no": 63,
+   "q": "In the energy band diagram of a material shown below, the open circles and filled circles denote holes and electrons respectively. The material is",
+   "o": [
+    "an insulator",
+    "a metal",
+    "an $n$ -type semiconductor",
+    "a p-type semiconductor."
+   ],
+   "a": 4,
+   "s": "In this Band diagram, number of holes in valence band are more as compared to no.number of electrons in the conduction band. So, it is a p-type semiconductor.",
+   "c": "Semiconductors",
+   "topic": "Energy Bands in Solids",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/in-the-energy-band-diagram-of-a-material-66bcbe04ae81d148616b15ea"
+  },
+  {
+   "id": "gm-66bcbea3ae81d148616b1ae5",
+   "no": 64,
+   "q": "In the following figure, the diodes which are forward biased, are A. B. C. D.",
+   "o": [
+    "C only",
+    "C and A",
+    "B and D",
+    "A, B and D"
+   ],
+   "a": 2,
+   "s": "For forward bias p-type should be higher potential and $n$ -type at lower potential. Hence (A) and (C) are in forward bias.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/in-the-following-figure-the-diodes-which-are-66bcbea3ae81d148616b1ae5"
+  },
+  {
+   "id": "gm-66bcc036ae81d148616b277e",
+   "no": 65,
+   "q": "In the given circuits (a), (b) and (c), the potential drop across the two p - n junctions are equal in:",
+   "o": [
+    "Circuit (b) only",
+    "Circuit (c) only",
+    "Both circuits (a) and (c)",
+    "Circuit (a) only"
+   ],
+   "a": 3,
+   "s": "In circuit(a), both p-n junctions are in forward bias, hence current will flow and potential drop will be equal. In circuit(c), both p-n junctions are in reverse bias and hence negligible current will flow through the circuit and potential drop will be equal. In circuit(b), one p-n junctions is in reverse bias and one in forward bias. So, they will show different resistances. Also, negligible current will flow through the circuit. Hence, potential drop will be different.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuits-a-b-and-c-66bcc036ae81d148616b277e"
+  },
+  {
+   "id": "gm-66bcbf52ae81d148616b205e",
+   "no": 66,
+   "q": "In the given figure, a diode D is connected to an external resistance R &#160; = &#160; 100 &#160; &#937; and an e m f of 3 . 5 &#160; V If the barrier potential developed across the diode is 0 . 5 &#160; V , the current in the circuit will be",
+   "o": [
+    "40 mA",
+    "20 mA",
+    "35 mA",
+    "30 mA"
+   ],
+   "a": 4,
+   "s": "C u r r e n t = ( 3.5 - 0.5 ) 100 A = 3 100 A = 30 m A",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/in-the-given-figure-a-diode-d-is-66bcbf52ae81d148616b205e"
+  },
+  {
+   "id": "gm-66bcbf0eae81d148616b1e42",
+   "no": 67,
+   "q": "One way in which the operation of $n-p-n$ transistor differs from of a $p-n-p$ :",
+   "o": [
+    "The emitter junction injects minority carriers into the base region of the $p-n-p$",
+    "The emitter junction injects minority carriers into the base region of the $p-n-p$",
+    "The emitter injects holes into the base of $n-p-n$",
+    "The emitter junction is reversed biased in $n-p-n$"
+   ],
+   "a": 2,
+   "s": "The emitter injects holes into the base of the $p-n-p$ and electrons into the base region of $n-p-n$ .",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/one-way-in-which-the-operation-of-transistor-66bcbf0eae81d148616b1e42"
+  },
+  {
+   "id": "gm-66bcbea4ae81d148616b1af1",
+   "no": 68,
+   "q": "Pure Si at $500 \\mathrm{~K}$ has equal number of electron $\\left(n_e\\right)$ and hole $\\left(n_h\\right)$ concentrations of $1.5 \\times 10^{16} \\mathrm{~m}^{-3}$ . Doping by indium increases $n_h$ to $4.5 \\times 10^{22} \\mathrm{~m}^{-3}$ . The doped semiconductor is of",
+   "o": [
+    "$n$ -type with electron concentration $n_e=5 \\times 10^{22} \\mathrm{~m}^{-3}$",
+    "$p$ -type with electron concentration $n_e=2.5 \\times 10^{10} \\mathrm{~m}^{-3}$",
+    "n-type with electron concentration $n_e=2.5 \\times 10^{23} \\mathrm{~m}^{-3}$",
+    "p-type having electron concentration $n_e=5 \\times 10^9 \\mathrm{~m}^{-3}$"
+   ],
+   "a": 4,
+   "s": "$$ \\begin{aligned} & n_i^2=n_e n_h \\\\ & n_e=\\frac{\\left(n_i\\right)^2}{n_h} \\\\ & n_e=\\frac{\\left(1.5 \\times 10^{16}\\right)^2}{\\left(4.5 \\times 10^{22}\\right)} \\\\ & n_e=5 \\times 10^9 \\mathrm{~m}^{-3} \\end{aligned} $$ So, $n_{f_1} \\gg n_e$ semiconductor is $p$ -type.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/pure-si-at-has-equal-number-of-electron-66bcbea4ae81d148616b1af1"
+  },
+  {
+   "id": "gm-66bcbd9fae81d148616b12c8",
+   "no": 69,
+   "q": "Reverse bias applied to a junction diode",
+   "o": [
+    "lowers of the potential barrier",
+    "raises the potential barrier",
+    "increases the majority carrier current",
+    "increases the minority carrier current"
+   ],
+   "a": 2,
+   "s": "Reverse bias increases the potential barrier",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/reverse-bias-applied-to-a-junction-diode-66bcbd9fae81d148616b12c8"
+  },
+  {
+   "id": "gm-66bcbeb7ae81d148616b1b86",
+   "no": 70,
+   "q": "Symbolic representation of four logic gates are shown as Pick out which ones are for AND, NAND and NOT gates, respectively.",
+   "o": [
+    "(iii), (ii) and (i)",
+    "(iii), (ii) and (iv)",
+    "(ii), (iv) and (iii)",
+    "(ii), (iii) and (iv)"
+   ],
+   "a": 3,
+   "s": "In symbols given in problem are (i) OR gate (ii) AND gate (iii) NOT gate and (iv) NAND gate",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/symbolic-representation-of-four-logic-gates-are-shown-66bcbeb7ae81d148616b1b86"
+  },
+  {
+   "id": "gm-66bcc081ae81d148616b29d8",
+   "no": 71,
+   "q": "The above figure shows the circuit symbol of a transistor. Select the correct statements given below: (A) The transistor has two segments of p-type semiconductor separated by a segment of $n$ -type semiconductor. (B) The emitter is of moderate size and heavily doped. (C) The central segment is thin and lightly doped. (D) The emitter base junction is reverse biased in common emitter amplifier circuit.",
+   "o": [
+    "(A) and (B)",
+    "(B) and (C)",
+    "(C) and (D)",
+    "(A) and (D)"
+   ],
+   "a": 2,
+   "s": "The given transistor represents a $n-p-n$ transistor so statement $(A)$ is eliminated. Emitter is of moderate size and heavily doped and central segment is thin and lightly doped. So, statements (B) and (C) are correct. Emitter base junction is forward biased.",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-above-figure-shows-the-circuit-symbol-of-66bcc081ae81d148616b29d8"
+  },
+  {
+   "id": "gm-66bcbf25ae81d148616b1ef7",
+   "no": 72,
+   "q": "The barrier potential of a p-n junction depends on: a type of semi-conductor material b amount of doping c temperature Which one of the following is correct?",
+   "o": [
+    "a and b only",
+    "b only",
+    "b and c only",
+    "a , b and c"
+   ],
+   "a": 4,
+   "s": "The barrier potential in a p-n junction diode is a barrier which to be overcome by additional force in order to cross. The barrier potential depends on various factors. Different semiconductor material will have different barrier potential for the same amount of doping thus it depends on the type of semiconductor material. For same semiconductor it is observed that for different amount of doping barrier potential is different. For same semiconductor barrier potential changes with temperature thus barrier potential also depends on the temperature. The barrier potential depends on type of semiconductor (for S i &#160; V b = 0.7 &#160; volt and for G e &#160; V b = 0.3 volt), amount of doping and also on the temperature.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-barrier-potential-of-a-p-n-junction-depends-66bcbf25ae81d148616b1ef7"
+  },
+  {
+   "id": "gm-66bcbfd8ae81d148616b2495",
+   "no": 73,
+   "q": "The circuit diagram shown here corresponds to the logic gate,",
+   "o": [
+    "NOR",
+    "AND",
+    "OR",
+    "NAND"
+   ],
+   "a": 1,
+   "s": "From the circuit diagram given below, it can be seen that the current will flow to ground if any of the switch is closed. Also, the LED will only glow when current flows through it. Thus, the truth table for the circuit diagram can be formed as circuit diagram in given solution. The output $(\\mathrm{Y})$ is equivalent to that of NOR gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-circuit-diagram-shown-here-corresponds-to-the-66bcbfd8ae81d148616b2495"
+  },
+  {
+   "id": "gm-66bcbe35ae81d148616b1779",
+   "no": 74,
+   "q": "The circuit is equivalent to",
+   "o": [
+    "AND gate",
+    "NAND gate",
+    "NOR gate",
+    "OR gate"
+   ],
+   "a": 3,
+   "s": "The gate circuit can be shown by giving two inputs $A$ and $B$ . Output of NOR gate, $Y_1=\\overline{A+B}$ Output of NAND gate, $\\begin{aligned} Y_2 & =\\overline{Y_1 \\cdot Y_1} \\\\ & =\\overline{\\overline{A+B} \\cdot \\overline{A+B}} \\\\ & =\\overline{\\overline{A+B}}+\\overline{\\overline{A+B}} \\\\ & =(A+B)+(A+B) \\\\ & =A+B \\end{aligned}$ Output of NOT gate, $\\begin{aligned} Y & =\\overline{Y_2} \\\\ & =\\overline{A+B} \\end{aligned}$ which is the output of NOR gate. Altemative : Same as NOR Gate NOR Gate $\\begin{array}{lll}0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 1 & 1 & 0\\end{array}$ Note : NOR and NAND gates are said to be universal building blocks.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-circuit-is-equivalent-to-66bcbe35ae81d148616b1779"
+  },
+  {
+   "id": "gm-66bcbe1dae81d148616b16b2",
+   "no": 75,
+   "q": "The circuit is equivalent to",
+   "o": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "NOR gate"
+   ],
+   "a": 4,
+   "s": "Hence NOR gate",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-circuit-is-equivalent-to-66bcbe1dae81d148616b16b2"
+  },
+  {
+   "id": "gm-66bcc04fae81d148616b2848",
+   "no": 76,
+   "q": "The collector current in a common base amplifier using $n$ - $p$ -n transistor is $24 \\mathrm{~mA}$ . If $80 \\%$ of the electrons released by the emitter is accepted by the collector, then the base current is numerically:",
+   "o": [
+    "$6 \\mathrm{~mA}$ and leaving the base",
+    "$3 \\mathrm{~mA}$ and leaving the base",
+    "$6 \\mathrm{~mA}$ and entering the base",
+    "$3 \\mathrm{~mA}$ and entering the base"
+   ],
+   "a": 3,
+   "s": "As per question, we have, $\\mathrm{I}_{\\mathrm{c}}=24 \\mathrm{~mA}$ , and $\\alpha=0.8$ Now, $\\quad \\mathrm{I}_{\\mathrm{E}}=\\frac{\\mathrm{I}_{\\mathrm{c}}}{\\alpha}=\\frac{24}{0.8}=30 \\mathrm{~mA}$ As, $\\quad \\mathrm{I}_{\\mathrm{E}}=\\mathrm{I}_{\\mathrm{B}}+\\mathrm{I}_{\\mathrm{C}}$ Hence, $\\quad \\mathrm{I}_{\\mathrm{B}}=\\mathrm{I}_{\\mathrm{E}}-\\mathrm{I}_{\\mathrm{C}}$ $=6 \\mathrm{~mA}$ (where, the symbols have their usual meanings)",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-collector-current-in-a-common-base-amplifier-66bcc04fae81d148616b2848"
+  },
+  {
+   "id": "gm-66bcbfc2ae81d148616b23e3",
+   "no": 77,
+   "q": "The correct Boolean operation represented by the circuit diagram drawn is,",
+   "o": [
+    "AND",
+    "OR",
+    "NAND",
+    "NOR"
+   ],
+   "a": 3,
+   "s": "The truth table for the circuit can be given as: A B Y 0 0 1 1 0 1 0 1 1 1 1 0 The above truth table clearly shows result of a NAND gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-boolean-operation-represented-by-the-circuit-66bcbfc2ae81d148616b23e3"
+  },
+  {
+   "id": "gm-6a0ae77dc9ba4cd28e744016",
+   "no": 78,
+   "q": "The current $I$ in the circuit shown below is : (All diodes are ideal and identical)",
+   "o": [
+    "$\\dfrac{5}{3}$ A",
+    "$\\dfrac{5}{9}$ A",
+    "$\\dfrac{1}{3}$ A",
+    "$\\dfrac{15}{2}$ A"
+   ],
+   "a": 4,
+   "s": "From the given circuit, the positive terminal of the $10\\text{ V}$ battery is connected to the left side of the parallel branches. Therefore, the left side is at a higher potential compared to the right side. The diodes in the branches with $4\\ \\Omega$ and $2\\ \\Omega$ resistors have their anodes connected to the higher potential side, so they are forward-biased and act as short circuits (since they are ideal). The diodes in the branches with $3\\ \\Omega$ and $5\\ \\Omega$ resistors have their cathodes connected to the higher potential side, so they are reverse-biased and act as open circuits. The effective circuit consists of the $4\\ \\Omega$ and $2\\ \\Omega$ resistors connected in parallel across the $10\\text{ V}$ battery. The equivalent resistance of the circuit is: $R_{eq} = \\dfrac{4 \\times 2}{4 + 2} = \\dfrac{8}{6} = \\dfrac{4}{3}\\ \\Omega$ The total current $I$ in the circuit is: $I = \\dfrac{V}{R_{eq}} = \\dfrac{10}{\\dfrac{4}{3}} = \\dfrac{30}{4} = \\dfrac{15}{2}\\text{ A}$ Answer: $\\dfrac{15}{2}$ A",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-current-in-the-circuit-shown-below-is-6a0ae77dc9ba4cd28e744016"
+  },
+  {
+   "id": "gm-66bcbe8fae81d148616b1a47",
+   "no": 79,
+   "q": "The device that can act as a complete electronic circuit is",
+   "o": [
+    "Junction diode",
+    "Integrated circuit",
+    "Junction transistor",
+    "Zener diode"
+   ],
+   "a": 2,
+   "s": "Integrated circuits are miniature electronic circuit produced within a single crystal of a semiconductors such as silicon. They contain a million or so transistors and resistors or capacitors. They are widely used in memory circuits, micro computers, pocket calculators and electronic watches on account of their low cost and bulk, reliability into specific regions of the semiconductor crystals.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-device-that-can-act-as-a-complete-66bcbe8fae81d148616b1a47"
+  },
+  {
+   "id": "gm-66bcc01cae81d148616b26b5",
+   "no": 80,
+   "q": "The electron concentration in an undefined n -type semiconductor is the same as hole concentration in a undefined p -type semiconductor. An external field (electric) is applied across each of them. Compare the currents in them.",
+   "o": [
+    "current in n - type = current in p - type",
+    "current in n - type &#60; current in p - type.",
+    "current in n - type &#62; current in p - type.",
+    "No current will flow in p - type, current will only flow in n - type."
+   ],
+   "a": 3,
+   "s": "Electron's effective mass is smaller than holes therefore mobility of electrons is higher than holes and for equal electric field drift velocity of the electron will be greater compared to holes. I = n e A v d I = n e A &#956; E &#8757; &#160; &#956; e &#62; &#956; h o l e &#160; &#160; &#160; so , &#160; v d e &#62; v d hole &#8756; I e &#62; I h o l e",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-electron-concentration-in-an-undefined-n-type-66bcc01cae81d148616b26b5"
+  },
+  {
+   "id": "gm-66bcbedfae81d148616b1ccb",
+   "no": 81,
+   "q": "The figure shows a logic circuit with two inputs $A$ and $B$ and the output $C$ . The voltage wave forms across $A, B$ and $C$ are as given. The logic circuit gate is",
+   "o": [
+    "OR gate",
+    "NOR gate",
+    "AND gate",
+    "NAND gate"
+   ],
+   "a": 1,
+   "s": "From the given woveforms, the following truth table can be made This truth table is required to 'OR' gate. So, logic circuit gate is OR gate. Note The logic of the OR gate is if any of the input is one then output is one.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-figure-shows-a-logic-circuit-with-two-66bcbedfae81d148616b1ccb"
+  },
+  {
+   "id": "gm-66bcbdeaae81d148616b1521",
+   "no": 82,
+   "q": "The following figure shows a logic gate circuit with two inputs $\\mathrm{A}$ and $\\mathrm{B}$ and the output $\\mathrm{C}$ . The voltage waveforms of $\\mathrm{A}$ , $\\mathrm{B}$ and $\\mathrm{C}$ are as shown below: The logic circuit gate is:",
+   "o": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "NOR gate"
+   ],
+   "a": 2,
+   "s": "Truth table The circuit is AND- gate",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-following-figure-shows-a-logic-gate-circuit-66bcbdeaae81d148616b1521"
+  },
+  {
+   "id": "gm-66bcbe7eae81d148616b19c0",
+   "no": 83,
+   "q": "The following figure shows a logic gate circuit with two inputs $A$ and $B$ and the output $Y$ . The voltage waveforms of $A, B$ and $Y$ are as given The logic gate is",
+   "o": [
+    "NOR gate",
+    "OR gate",
+    "AND gate",
+    "NAND gate"
+   ],
+   "a": 4,
+   "s": "Table of logic gate The given truth table is for NAND gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-following-figure-shows-a-logic-gate-circuit-66bcbe7eae81d148616b19c0"
+  },
+  {
+   "id": "gm-66bcbf7fae81d148616b21c6",
+   "no": 84,
+   "q": "The given circuit has two ideal diodes connected as shown in the figure below. The current flowing through the resistance R 1 will be",
+   "o": [
+    "2.5 &#8201; A",
+    "10.0 &#160; A",
+    "1.43 &#8201; A",
+    "3.13 &#8201; A"
+   ],
+   "a": 1,
+   "s": "D 1 is in reverse bias. D 2 is in forward bias. I = 10 &#160;V 2 + 2 &#160; &#937; = 2.5 &#160; A .",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-given-circuit-has-two-ideal-diodes-connected-66bcbf7fae81d148616b21c6"
+  },
+  {
+   "id": "gm-66bcbf95ae81d148616b227a",
+   "no": 85,
+   "q": "The given electrical network is equivalent to",
+   "o": [
+    "AND gate",
+    "OR gate",
+    "NOR gate",
+    "NOT gate"
+   ],
+   "a": 3,
+   "s": "Output at NOR gate Y 1 = A + B &#175; The output of first NOR gate is input to the second NOR gate, so the output of second NOR gate is Y 2 = Y 1 + Y 1 &#175; = Y 1 &#175; = A + B &#175; &#175; = A + B The output of NOT gate is Y = Y 2 &#175; = A + B &#175; The given electrical network becomes equivalent to the NOR gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-given-electrical-network-is-equivalent-to-66bcbf95ae81d148616b227a"
+  },
+  {
+   "id": "gm-66bcbf25ae81d148616b1ef6",
+   "no": 86,
+   "q": "The given graph represents V - I characteristic for a semiconductor device. Which of the following statement is correct?",
+   "o": [
+    "It is V - I characteristic for solar cell where, point A represents open circuit voltage and point B short circuit current",
+    "It is for a solar cell and points A and B represent open circuit voltage and current, respectively",
+    "It is for a photodiode and points A and B represent open circuit voltage and current respectively",
+    "It is for a LED and points A and B represent open circuit voltage and short circuit current, respectively"
+   ],
+   "a": 1,
+   "s": "The given graph is V - I characteristic curve for a solar cell, where A i.e point where V = 0 represents open circuit voltage of solar cell and B i.e. the point where i = 0 represents short circuit current.",
+   "c": "Semiconductors",
+   "topic": "Special purpose diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/the-given-graph-represents-v-i-characteristic-66bcbf25ae81d148616b1ef6"
+  },
+  {
+   "id": "gm-66bcc04fae81d148616b2846",
+   "no": 87,
+   "q": "The incorrect statement about the property of a Zener diode is:",
+   "o": [
+    "Zener voltage remains constant at breakdown",
+    "It is designed to operate under reverse bias",
+    "Depletion region formed is very wide",
+    "$\\quad p$ and $n$ regions of zener diode are heavily doped"
+   ],
+   "a": 3,
+   "s": "Zener diode is highly doped $p$ - $n$ junction, and zener voltage is constant. Its depletion region is very thin.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-statement-about-the-property-of-a-66bcc04fae81d148616b2846"
+  },
+  {
+   "id": "gm-66bcbfefae81d148616b2547",
+   "no": 88,
+   "q": "The increase in the width of the depletion region in a p-n junction diode is due to:",
+   "o": [
+    "reverse bias only",
+    "both forward bias and reverse bias",
+    "increase in forward current",
+    "forward bias only"
+   ],
+   "a": 1,
+   "s": "In reverse bias external battery attract majority charge carriers. so width of the depletion region increase",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-increase-in-the-width-of-the-depletion-66bcbfefae81d148616b2547"
+  },
+  {
+   "id": "gm-66bcbeceae81d148616b1c3f",
+   "no": 89,
+   "q": "The input resistance of a silicon transistor is $100 \\Omega$ . Base current is changed by $40 \\mu \\mathrm{A}$ which results in a change in collector current by $2 \\mathrm{~mA}$ . This transistor is used as a common-emitter amplifier with a load resistance of $4 \\mathrm{k} \\Omega$ . The voltage gain of the amplifier is",
+   "o": [
+    "2000",
+    "3000",
+    "4000",
+    "1000"
+   ],
+   "a": 1,
+   "s": "We know $$ V_g=\\beta \\frac{R_L}{R_i} $$ $$ =\\frac{\\Delta I_C}{\\Delta I_B} \\frac{R_L}{R_i} \\quad\\left(\\because \\beta=\\frac{\\Delta I_C}{\\Delta I_B}\\right) $$ On putting given values $$ \\begin{aligned} & V_g=\\frac{2 \\times 10^{-3}}{40 \\times 10^{-6}} \\times \\frac{4 \\times 10^3}{100} \\\\ & V_g=2000 \\end{aligned} $$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-input-resistance-of-a-silicon-transistor-is-66bcbeceae81d148616b1c3f"
+  },
+  {
+   "id": "gm-66bcbf52ae81d148616b205f",
+   "no": 90,
+   "q": "The input signal is given to a CE amplifier having a voltage gain of 150 is V i = 2 cos &#8289; 15 t + &#960; 3 . The corresponding output signal will be:",
+   "o": [
+    "75 cos ⁡ 15 t + 2 π 3",
+    "2 cos ⁡ 15 t + 5 π 6",
+    "300 cos ⁡ 15 t + 4 π 3",
+    "300 cos ⁡ 15 t + π 3"
+   ],
+   "a": 3,
+   "s": "CE amplifier causes phase difference of π = 180 o s o V o u t = 300 cos ⁡ 15 t + π 3 + π",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-input-signal-is-given-to-a-ce-66bcbf52ae81d148616b205f"
+  },
+  {
+   "id": "gm-66bcbf0eae81d148616b1e41",
+   "no": 91,
+   "q": "The output from a NAND gate is divided into two in parallel and fed to another NAND gate. The resulting gate is a:",
+   "o": [
+    "AND gate",
+    "NOR gate",
+    "OR gate",
+    "NOT gate"
+   ],
+   "a": 1,
+   "s": "Output is $\\mathrm{C}=\\overline{A \\cdot B}=A \\cdot B \\rightarrow$ This is AND-gate",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-output-from-a-nand-gate-is-divided-66bcbf0eae81d148616b1e41"
+  },
+  {
+   "id": "gm-66bcbdb9ae81d148616b1393",
+   "no": 92,
+   "q": "The output of OR gate is 1 :",
+   "o": [
+    "if both inputs are zero",
+    "if either of both inputs are 1",
+    "only if both inputs are 1",
+    "if either input is zero"
+   ],
+   "a": 2,
+   "s": "$$ \\text { The truth table of OR gate is: } $$ $\\therefore 1$ means if either or both inputs are 1.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-output-of-or-gate-is-1-66bcbdb9ae81d148616b1393"
+  },
+  {
+   "id": "gm-66bcbef8ae81d148616b1d8f",
+   "no": 93,
+   "q": "The output $(X)$ of the logic circuit shown in figure will be",
+   "o": [
+    "$X=\\overline{\\bar{A}} \\cdot \\overline{\\bar{B}}$",
+    "$X=\\overline{A \\cdot B}$",
+    "$X=A \\cdot B$",
+    "$X=\\overline{A+B}$"
+   ],
+   "a": 3,
+   "s": "$X=\\overline{\\overline{A B}}=A \\cdot B$ (i.e., AND gate) If the output $X$ of NAND gate is connected to the input of NOT gate (made from NAND gate by joining two inputs) from the given figure then we get back an AND gate.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-output-of-the-logic-circuit-shown-in-66bcbef8ae81d148616b1d8f"
+  },
+  {
+   "id": "gm-66bcbdb8ae81d148616b1392",
+   "no": 94,
+   "q": "The peak voltage in the output of a halfwave diode rectifier fed with a sinusiodal signal without filter is $10 \\mathrm{~V}$ . The d.c. component of the output voltage is:",
+   "o": [
+    "$\\frac{10}{V}$",
+    "$\\frac{10}{V}$",
+    "$\\mathrm{V}$",
+    "$\\frac{20}{V}$"
+   ],
+   "a": 2,
+   "s": "$$ V_a=\\frac{V_m}{\\pi}=\\frac{10}{\\pi} $$",
+   "c": "Semiconductors",
+   "topic": "Rectifier",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-peak-voltage-in-the-output-of-a-66bcbdb8ae81d148616b1392"
+  },
+  {
+   "id": "gm-66bcbfefae81d148616b254a",
+   "no": 95,
+   "q": "The solids which have the negative temperature coefficient of resistance are:",
+   "o": [
+    "insulators only",
+    "semiconductors only",
+    "insulators and semiconductors",
+    "metals"
+   ],
+   "a": 3,
+   "s": "The solids which have the negative temperature coefficient of resistance means the resistance of these solid will decrease when temperature increases due to more no of free electron at higher temperature. It happens in both insulators and semiconductors.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-solids-which-have-the-negative-temperature-coefficient-66bcbfefae81d148616b254a"
+  },
+  {
+   "id": "gm-66bcbe35ae81d148616b1777",
+   "no": 96,
+   "q": "The voltage gain of an amplifier with $9 \\%$ negative feedback is 10. The voltage gain without feedback will be",
+   "o": [
+    "90",
+    "10",
+    "1.25",
+    "100"
+   ],
+   "a": 4,
+   "s": "The process of injecting a fraction of output energy of some device back to the input is known as feedback. When the feedback energy (voltage or current) is out of phase with the input signal and thus opposes it, it is called negative feedback. Voltage gain with feedback is $A_{v f}=\\frac{A_\\nu}{1+\\beta A_\\nu}$ where $A_\\psi$ is voltage gain without feedback and $\\beta$ is negative feedback. Given $A_{v f}=10, \\beta=9 \\%=\\frac{9}{100}$ $\\begin{array}{ll} \\therefore & 10=\\frac{A_\\nu}{1+\\frac{9}{100} A_\\nu} \\\\ \\text {or } & 10+\\frac{9}{10} A_\\nu=A_\\nu \\\\ \\text {or } & 0.1 A_\\nu=10 \\text { or } A_\\nu=100 \\end{array}$",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-voltage-gain-of-an-amplifier-with-negative-66bcbe35ae81d148616b1777"
+  },
+  {
+   "id": "gm-6a3d1aec6497277835df186c",
+   "no": 97,
+   "q": "Three identical p-n junction diodes $D_1$ , $D_2$ and $D_3$ are connected across a battery as shown in the figure. If the width of the depletion regions of $D_1$ , $D_2$ and $D_3$ are $W_1$ , $W_2$ and $W_3$ , respectively, then the correct option is :",
+   "o": [
+    "$W_2>W_1=W_3$",
+    "$W_1>W_2>W_3$",
+    "$W_3=W_1>W_2$",
+    "$W_3>W_2>W_1$"
+   ],
+   "a": 4,
+   "s": "From the given circuit diagram, we can determine the biasing of each diode by observing their connections to the battery. The battery symbol has its longer line on the left and shorter, thicker line on the right. This indicates that the left side of the circuit is connected to the positive terminal and the right side to the negative terminal. 1. For diode $D_1$ : The p-side (triangle) is connected to the positive terminal (via a resistor) and the n-side (straight line) is connected to the negative terminal. Thus, $D_1$ is forward-biased. 2. For diode $D_2$ : The p-side is connected to the positive terminal, but there is a clear break in the circuit on its n-side. Since it is an open circuit, no current flows through it, meaning $D_2$ is unbiased. 3. For diode $D_3$ : The n-side is connected to the positive terminal and the p-side is connected to the negative terminal (via a resistor). Thus, $D_3$ is reverse-biased. The width of the depletion region of a p-n junction depends on its biasing: - In forward bias, the applied voltage opposes the built-in potential, causing the depletion width to decrease. - In an unbiased state, the depletion width remains at its natural equilibrium value. - In reverse bias, the applied voltage adds to the built-in potential, causing the depletion width to increase. Let $W_{eq}$ be the equilibrium depletion width. Based on the biasing, we have: $W_1 < W_{eq}$ (forward-biased) $W_2 = W_{eq}$ (unbiased) $W_3 > W_{eq}$ (reverse-biased) Comparing these widths, we get the relation: $W_3 > W_2 > W_1$ Answer: $W_3>W_2>W_1$",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/three-identical-p-n-junction-diodes-and-are-6a3d1aec6497277835df186c"
+  },
+  {
+   "id": "gm-66bcbe94ae81d148616b1a6e",
+   "no": 98,
+   "q": "To get an output $Y=1$ from the circuit shown below, the input must be",
+   "o": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)"
+   ],
+   "a": 3,
+   "s": "$$ \\text { Gate I is OR gate } \\mathrm{Y}^{\\prime}=\\mathrm{A}+\\mathrm{B} $$ Gate II is AND gate $\\mathrm{Y}=\\mathrm{Y}^{\\prime} \\cdot \\mathrm{C}$ $\\therefore \\mathrm{A}=1, \\mathrm{~B}=0, \\mathrm{C}=1$ will give $\\mathrm{Y}=1$",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/to-get-an-output-from-the-circuit-shown-66bcbe94ae81d148616b1a6e"
+  },
+  {
+   "id": "gm-66bcbeceae81d148616b1c40",
+   "no": 99,
+   "q": "To get an output $Y=1$ in given circuit which of the following input will be correct",
+   "o": [
+    "A-1, B-0, C-0",
+    "A-1, B-0, C-1",
+    "A-1, B-1, C-0",
+    "A-0, B-1, C-0"
+   ],
+   "a": 2,
+   "s": "Here $Y=(A+B) \\cdot C$ Truth Table $C$ should be 1 either $A$ and $B$ or both $A$ and $B$ are 1 Therefore, $A=1, B=0, C=1$",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/to-get-an-output-in-given-circuit-which-66bcbeceae81d148616b1c40"
+  },
+  {
+   "id": "gm-66bcbedfae81d148616b1cca",
+   "no": 100,
+   "q": "Transfer characteristic [output voltage $\\left(V_0\\right)$ $v s$ input voltage $\\left.\\left(V_i\\right)\\right]$ for a base biased transistor in CE configuration is as shown in the figure. For using transistor as a switch, it is used",
+   "o": [
+    "in region III",
+    "both in region (I) and (III)",
+    "in region II",
+    "in region I"
+   ],
+   "a": 2,
+   "s": "In the given graph, Region (l) Cutoff region Region (II) - Active region Region (III)-Saturation region Using transistor as a switch it is used in cutoff region or saturation region. Using transistor as a amplifier it is used in active region.",
+   "c": "Semiconductors",
+   "topic": "Junction Transistors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/transfer-characteristic-output-voltage-input-voltage-for-a-66bcbedfae81d148616b1cca"
+  },
+  {
+   "id": "gm-66bcbedfae81d148616b1cc7",
+   "no": 101,
+   "q": "Two ideal diodes are connected to a battery as shown in the circuit. The current supplied by the battery is",
+   "o": [
+    "$0.75 \\mathrm{~A}$",
+    "zero",
+    "$0.25 \\mathrm{~A}$",
+    "$0.5 \\mathrm{~A}$"
+   ],
+   "a": 4,
+   "s": "Here in circuit $D_1$ is forward bias and $D_2$ is reverse bias. Current will flow only in diode $D_1$ The current supplied by the battery $i=\\frac{5}{10}=0.5 \\mathrm{~A}$",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/two-ideal-diodes-are-connected-to-a-battery-66bcbedfae81d148616b1cc7"
+  },
+  {
+   "id": "gm-66bcbf7fae81d148616b21c7",
+   "no": 102,
+   "q": "What is the output Y in the following circuit, when, all the three inputs A , &#8201; B , &#8201; C are first 0 and then, 1 ?",
+   "o": [
+    "0 , &#x2009; 1",
+    "0 , &#x2009; 0",
+    "1 , &#x2009; 0",
+    "1 , &#x2009; 1"
+   ],
+   "a": 3,
+   "s": "Output, Y = A &#8901; B &#8901; C &#175; = A &#175; + B &#175; + C &#175; . When, A , &#160; B , &#160; C are 0 &#8594; Y = 1 . When, A , &#160; B , &#160; C are 1 &#8594; Y = 0 .",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-output-y-in-the-following-66bcbf7fae81d148616b21c7"
+  },
+  {
+   "id": "gm-66bcbf3bae81d148616b1fab",
+   "no": 103,
+   "q": "Which logic gate is represented by the following combination of logic gates?",
+   "o": [
+    "OR",
+    "NAND",
+    "AND",
+    "NOR"
+   ],
+   "a": 3,
+   "s": "y 1 = A - , y 2 = B - y = y 1 + y 2 ¯ = A ¯ + B ¯ ¯ Using De-Morgan's theorem y = A ¯ + B ¯ ¯ = A . B So, it is AND gate Truth table: A B y 1 y 2 y 0 0 1 1 0 0 1 1 0 0 1 0 0 1 0 1 1 0 0 1",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/which-logic-gate-is-represented-by-the-following-66bcbf3bae81d148616b1fab"
+  },
+  {
+   "id": "gm-66bcc005ae81d148616b25fd",
+   "no": 104,
+   "q": "Which of the following gate is called universal gate?",
+   "o": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "NOT gate"
+   ],
+   "a": 3,
+   "s": "A universal gate is a logic gate which can implement any boolean function without the need to use any other type of logic gate. The NOR gate and NAND gate are universal gates. This means that you can create any logical boolean expression using only NOR gates or only NAND gates.",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-gate-is-called-universal-66bcc005ae81d148616b25fd"
+  },
+  {
+   "id": "gm-66bcbe8fae81d148616b1a46",
+   "no": 105,
+   "q": "Which one of the following statement is false?",
+   "o": [
+    "Pure Si doped with trivalent impurities gives a p-type semiconductor",
+    "Majority carriers in a n-type semiconductor are holes",
+    "Minority carriers in a p-type semiconductor are electrons",
+    "The resistance of intrinsic semiconductor decreases with increase of temperature"
+   ],
+   "a": 2,
+   "s": "p-type semiconductor are obtained by adding a small amount of trivalent impurity to a pure sample of semiconductor (Ge). Majority charge carriers-holes Minority charge carriers-electrons n-type semiconductor are obtained by adding a small amount of pentavalent impurity to a pure sample of semiconductor $(\\mathrm{Ge})$ . Majority charge carriers-electrons The resistance of intrinsic semiconductors decreases with increase of temperature.",
+   "c": "Semiconductors",
+   "topic": "Semiconductors",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-statement-is-false-66bcbe8fae81d148616b1a46"
+  },
+  {
+   "id": "gm-66bcbdd1ae81d148616b1459",
+   "no": 106,
+   "q": "Zener diode is used for:",
+   "o": [
+    "amplification",
+    "rectification",
+    "stabilisation",
+    "producing oscillations in an oscillator"
+   ],
+   "a": 3,
+   "s": "Zener diode used for stabilization while $p$ - $n$ function divide is used for notification.",
+   "c": "Semiconductors",
+   "topic": "Diodes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/zener-diode-is-used-for-66bcbdd1ae81d148616b1459"
+  },
+  {
+   "id": "gm-66bcbe4eae81d148616b1842",
+   "no": 107,
+   "q": "The symbolic representation of four logic gates are given below : (i) (ii) (iii) (iv) The logic symbols for OR, NOT and NAND gates are respectively :",
+   "o": [
+    "(i), (iii), (iv)",
+    "(iii), (iv), (ii)",
+    "(iv), (i), (iii)",
+    "(iv), (ii), (i)"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/the-symbolic-representation-of-four-logic-gates-are-66bcbe4eae81d148616b1842"
+  },
+  {
+   "id": "gm-66bcbf68ae81d148616b2113",
+   "no": 108,
+   "q": "To get output 1 for the following circuit, the correct choice for the input is:",
+   "o": [
+    "A = 0 , B = 1 , C = 0",
+    "A = 1 , B = 0 , C = 0",
+    "A = 1 , B = 1 , C = 0",
+    "A = 1 , B = 0 , C = 1"
+   ],
+   "a": 4,
+   "s": "",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/to-get-output-1-for-the-following-circuit-66bcbf68ae81d148616b2113"
+  },
+  {
+   "id": "gm-66bcbe67ae81d148616b1909",
+   "no": 109,
+   "q": "The symbolic representation of four logic gates The logic symbols for OR, NOT and NAND gates are respectively",
+   "o": [
+    "(iii), (iv), (ii)",
+    "(iv), (i), (iii)",
+    "(iv), (ii), (i)",
+    "(i), (iii), (iv)"
+   ],
+   "a": 3,
+   "s": "",
+   "c": "Semiconductors",
+   "topic": "Logic gates",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/the-symbolic-representation-of-four-logic-gates-the-66bcbe67ae81d148616b1909"
   }
  ]
 }

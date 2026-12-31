@@ -1,4 +1,4 @@
-# MARKS public surface probe — 2026-12-31T15:44:53.742Z
+# MARKS public surface probe — 2026-12-31T15:56:25.946Z
 
 ## Sitemaps
 
@@ -27,8 +27,8 @@
 | `/exams/questions/66bcbfd6ae81d148616b2483` | 200 | text/html | Two metal spheres, one of radius R and the other of radius 2 | 8 | 1 | BreadcrumbList+QAPage | 10 24-hex ids; html: `docs/getmarks-public/probe/r2/html/www-getmarks-app-exams-questions-66bcbfd6ae81d148616b2483.html`; img hosts: cdn-question-pool.getmarks. |
 | `/exams/neet/answer-key-2026` | 404 | — | — | — | — | — |  |
 | `/exams/question-papers` | 404 | — | — | — | — | — |  |
-| `/neet` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::gc2x8-1798731876191-618998d30fe7  |
-| `/neet/chapter-wise-pyq` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::mj2ls-1798731876422-3a05b29336ff  |
+| `/neet` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::4qxrh-1798732570303-837601c82ed1  |
+| `/neet/chapter-wise-pyq` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::kw6t2-1798732570516-067f258faba1  |
 | `/upsc` | 200 | text/html | UPSC PYQ \| Topic-wise Previous Year Questions — Marks UPSC | 0 | 21 | WebSite+Organization+CollectionPage | next_f x29; 6 24-hex ids; html: `docs/getmarks-public/probe/r2/html/www-getmarks-app-upsc.html`; img hosts: cdn-assets.getmarks.app |
 | `/upsc/cse/previous-year-papers` | 404 | text/html | — | — | — | — | body: <!DOCTYPE html><html id="__next_error__"><head><meta charSet="utf-8"/><meta name="viewport" content= |
 | `/upsc-answer-key-2026` | 200 | text/html | Marks UPSC - Largest Topic-wise PYQ Bank | 0 | 63 | — | html: `docs/getmarks-public/probe/r2/html/www-getmarks-app-upsc-answer-key-2026.html`; img hosts: upsc.getmarks.app |
@@ -44,19 +44,19 @@
 | `/ncert-book/class-11/physics/units-and-measurements` | 404 | — | — | — | — | — |  |
 | `/ncert-book/og/biology.png` | 200 | image/png | — | — | — | — | json {"preview":"�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0004�\u0000\u0000\u0002v\b\u0002\u0000\u0000\u0000�\"�; saved: `docs/getmarks-public/prob |
 | `/ncert-book/sitemap-pages.xml` | 404 | — | — | — | — | — |  |
-| `/sitemap.xml` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::454cf-1798731882339-856ce4669197  |
-| `/questions` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::xp7c7-1798731882568-590a48ecd682  |
-| `/pyq` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::2h4cq-1798731882799-408c523af95b  |
-| `/notes` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::vggng-1798731883041-d5c2697ad7d0  |
-| `/books` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::gvz89-1798731883272-57e42260939f  |
-| `/textbook` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::gvz89-1798731883504-f7476ae39fa6  |
-| `/test-series` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::vxcd5-1798731883735-e0afea85a082  |
-| `/tests` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::cjlmm-1798731883966-f17690d148f1  |
-| `/blog` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::82nmv-1798731884197-372fa0c60e6b  |
-| `/jee` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::qbnf7-1798731884428-d9b6daea6567  |
-| `/jee-main` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::576s9-1798731884677-eea586c31c09  |
-| `/bitsat` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::7dpjz-1798731884908-0d05809ae248  |
-| `/mht-cet` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND cle1::9lbtd-1798731885144-392170c9e82a  |
+| `/sitemap.xml` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::bh8jd-1798732575662-09c7c9cbfd10  |
+| `/questions` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::n49fd-1798732575875-7865ad871d09  |
+| `/pyq` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::kw6t2-1798732576088-55e0b49c8adb  |
+| `/notes` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::jwl27-1798732576299-0ce514fb2e37  |
+| `/books` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::4rtht-1798732576510-bfae7ea9e831  |
+| `/textbook` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::smb6x-1798732576725-2b350ef5b36b  |
+| `/test-series` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::6tlcr-1798732576944-3f062a74d13a  |
+| `/tests` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::twqv7-1798732577157-0f8db13f6e71  |
+| `/blog` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::j2cqb-1798732577371-dae8ebaeff50  |
+| `/jee` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::vd4b7-1798732577589-fca1cbea3242  |
+| `/jee-main` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::hwslv-1798732577799-ba99c55a214e  |
+| `/bitsat` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::pt4rt-1798732578018-7c922eb667f7  |
+| `/mht-cet` | 404 | text/plain | — | — | — | — | body: The page could not be found NOT_FOUND iad1::6jkdb-1798732578242-efb3ccf63f40  |
 | `/exams/neet/pyq` | 404 | — | — | — | — | — |  |
 | `/exams/neet/2024` | 404 | — | — | — | — | — |  |
 | `/exams/neet/2024/paper-1` | 404 | — | — | — | — | — |  |

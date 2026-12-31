@@ -1,0 +1,1071 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Work Power Energy",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a3d1aeb6497277835df1867",
+   "no": 1,
+   "q": "A particle of mass $M$ moves along a horizontal $x$ axis from $x=0$ to $x=L$ . The coefficient of kinetic friction varies as a function of $x$ as $\\mu_k(x)=\\mu_0-\\alpha x$ , where $\\mu_0$ , $\\alpha$ are constants of appropriate dimensions, so that $\\mu_k(L)=0$ . The total work done by the frictional force during the motion is $n\\mu_0 MgL$ , where $g$ is the acceleration due to gravity. The value of $n$ is :",
+   "o": [
+    "$\\dfrac{1}{2}$",
+    "$3$",
+    "$1$",
+    "$\\dfrac{1}{3}$"
+   ],
+   "a": 1,
+   "s": "Given the coefficient of kinetic friction $\\mu_k(x) = \\mu_0 - \\alpha x$ At $x = L$ , $\\mu_k(L) = 0 \\Rightarrow \\mu_0 - \\alpha L = 0 \\Rightarrow \\alpha = \\dfrac{\\mu_0}{L}$ The frictional force acting on the particle is $f_k = \\mu_k(x) Mg = \\left(\\mu_0 - \\dfrac{\\mu_0}{L}x\\right)Mg$ The magnitude of work done by the frictional force is given by: $|W| = \\int_{0}^{L} f_k dx$ $|W| = \\int_{0}^{L} \\left(\\mu_0 - \\dfrac{\\mu_0}{L}x\\right) Mg dx$ $|W| = Mg \\left[ \\mu_0 x - \\dfrac{\\mu_0 x^2}{2L} \\right]_{0}^{L}$ $|W| = Mg \\left( \\mu_0 L - \\dfrac{\\mu_0 L^2}{2L} \\right) = \\dfrac{1}{2} \\mu_0 MgL$ Comparing this with $n \\mu_0 MgL$ , we get $n = \\dfrac{1}{2}$ Answer: $\\dfrac{1}{2}$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-moves-along-a-horizontal-6a3d1aeb6497277835df1867"
+  },
+  {
+   "id": "gm-66bcc0b0ae81d148616b2b4c",
+   "no": 2,
+   "q": "At any instant of time $t$ , the displacement of any particle is given by $2 t-1$ (SI unit) under the influence of force of 5 N . The value of instantaneous power is (in SI unit):",
+   "o": [
+    "5",
+    "7",
+    "6",
+    "10"
+   ],
+   "a": 4,
+   "s": "$\\begin{aligned} x & =2 t-1 \\\\ v & =\\frac{d x}{d t}=2 \\mathrm{~m} \\mathrm{~s}^{-1} \\\\ P & =F . v \\\\ & =2 \\times 5=10 \\mathrm{~W}\\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/at-any-instant-of-time-the-displacement-66bcc0b0ae81d148616b2b4c"
+  },
+  {
+   "id": "gm-6a0ae77fc9ba4cd28e74402b",
+   "no": 3,
+   "q": "The power of a crane, which lifts a mass of $1000$ kg to a height of $20$ m in $10$ s is : ( $g = 9.8$ m/s $^2$ )",
+   "o": [
+    "$19.6$ W",
+    "$39.2$ W",
+    "$19.6$ kW",
+    "$39.2$ kW"
+   ],
+   "a": 3,
+   "s": "Given $m = 1000$ kg, $h = 20$ m, $t = 10$ s, $g = 9.8$ m/s $^2$ . Work done by the crane is $W = mgh$ . $W = 1000 \\times 9.8 \\times 20 = 196000$ J. Power is the rate of doing work, $P = \\dfrac{W}{t}$ . $P = \\dfrac{196000}{10} = 19600$ W. $P = 19.6$ kW. Answer: $19.6$ kW",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-power-of-a-crane-which-lifts-a-6a0ae77fc9ba4cd28e74402b"
+  },
+  {
+   "id": "gm-66bcbf4dae81d148616b203c",
+   "no": 4,
+   "q": "A ball is thrown vertically downwards from a height of 20 m with an initial velocity v 0 . It collides with the ground, loses 50 percent of its energy in collision and rebounds to the same height. The initial velocity v 0 is: (Take g = 10 m s - 2 )",
+   "o": [
+    "20 m s - 1",
+    "28 m s - 1",
+    "10 m s - 1",
+    "14 m s - 1"
+   ],
+   "a": 1,
+   "s": "kinetic energy of the ball on reaching ground K E 1 = m g h + 1 2 m v 0 2 after collision K E 1 2 = m g h m g h + 1 2 m v 0 2 2 = m g h v 0 = 2 g h = 20 &#8201; m &#8201; &#8201; s &#8722; 1",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-is-thrown-vertically-downwards-from-a-66bcbf4dae81d148616b203c"
+  },
+  {
+   "id": "gm-66bcbdb4ae81d148616b136b",
+   "no": 5,
+   "q": "A ball of mass $2 \\mathrm{~kg}$ and another of mass $4 \\mathrm{~kg}$ are dropped together from a 60 feet tall building. After a fall of 30 feet each towards earth, their respective kinetic energies will be in the ratio of:",
+   "o": [
+    "$\\sqrt{2}+1$",
+    "$1: 4$",
+    "$1: 2$",
+    "$1: \\sqrt{2}$"
+   ],
+   "a": 3,
+   "s": "Let $E_1$ and $E_2$ be the K.E. of two bodies. Then $\\quad E_1=\\frac{1}{2} m_1 v_1^2$ and $E_2=\\frac{1}{2} m_2 v_2{ }^2$ $$ \\therefore \\quad \\frac{E_1}{E_2}=\\frac{\\frac{1}{2} m_1 v_1^2}{\\frac{1}{2} m_2 v^2}=\\frac{m_1 v_1^2}{m_2 v_2^2} $$ The initial velocity of both the bodies are zero. $$ \\begin{aligned} & \\therefore \\quad v^2=2 g h \\text { is same for both } \\\\ & \\text { bodies } \\\\ & \\therefore \\quad \\frac{E_1}{E_2}=\\frac{m_1}{m_2}=\\frac{2}{4}=\\frac{1}{2} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-ball-of-mass-and-another-of-mass-66bcbdb4ae81d148616b136b"
+  },
+  {
+   "id": "gm-66bcbf37ae81d148616b1f88",
+   "no": 6,
+   "q": "A block of mass 10 &#160; kg , moving in x direction with a constant speed of 10 &#160; m&#160; s - 1 , is subjected to a retarding force F = ( 0 .1 ) x &#8201; J &#160; m - 1 during its travel from x = 20 &#160; m to 30 &#160; m . Its final kinetic energy will be:",
+   "o": [
+    "475 &#160; J",
+    "450 &#160; J",
+    "275 &#160; J",
+    "250 &#160; J"
+   ],
+   "a": 1,
+   "s": "m = 10 &#160; k g , &#160; u = 10 &#160; m &#160; s - 1 Final KE will be given by K E f = K E i + W = 1 2 m u 2 + &#8747; 20 30 - 0 .1 x d x = 1 2 &#215; 10 &#215; 100 + - 0.1 x 2 2 20 30 &#160; = 500 + - 0.1 2 900 - 400 K E f = 500 + - 0.1 500 2 = 475 &#160; J",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-10-kg-moving-66bcbf37ae81d148616b1f88"
+  },
+  {
+   "id": "gm-66bcbe49ae81d148616b181a",
+   "no": 7,
+   "q": "A block of mass $M$ is attached to the lower end of a vertical spring. The spring is hung from a ceiling and has force constant value $\\mathrm{k}$ . The mass is released from rest with the spring initially unstretched. The maximum extension produced in the length of the spring will be :",
+   "o": [
+    "$\\mathrm{Mg} / 2 \\mathrm{k}$",
+    "$\\mathrm{Mg} / \\mathrm{k}$",
+    "$2 \\mathrm{Mg} / \\mathrm{k}$",
+    "$4 \\mathrm{Mg} / \\mathrm{k}$"
+   ],
+   "a": 3,
+   "s": "Loss in grav. $\\mathrm{PE}=$ gain in spring $\\mathrm{PE}$ At maximum elongation $$ \\begin{aligned} \\mathrm{Mgx} & =\\frac{1}{2} \\mathrm{kx}^2 \\\\ \\mathrm{x} & =\\frac{2 \\mathrm{Mg}}{\\mathrm{k}} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-is-attached-to-the-66bcbe49ae81d148616b181a"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18e0",
+   "no": 8,
+   "q": "A block of mass $M$ is attached to the lower end of a vertical spring. The spring is hung from a ceiling and has force constant value $k$ . The mass is released from rest with the spring initially unstretched. The maximum extension produced in the length of the spring will be",
+   "o": [
+    "$M g / k$",
+    "$2 \\mathrm{Mg} / \\mathrm{k}$",
+    "$4 \\mathrm{Mg} / \\mathrm{k}$",
+    "$M g / 2 k$"
+   ],
+   "a": 2,
+   "s": "Key Idea Use the law of conservation of energy. Let $x$ be the extension in the spring. Applying conservation of energy $$ \\begin{array}{ll} & \\mathrm{mgx}-\\frac{1}{2} \\mathrm{kx}^2=0-0 \\\\ \\Rightarrow \\quad & \\mathrm{x}=\\frac{2 \\mathrm{mg}}{\\mathrm{k}} \\end{array} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-block-of-mass-is-attached-to-the-66bcbe62ae81d148616b18e0"
+  },
+  {
+   "id": "gm-682c9a94c2281abe1696a0a7",
+   "no": 9,
+   "q": "A bob of heavy mass $m$ is suspended by a light string of length $l$ . The bob is given a horizontal velocity $\\mathrm{v}_0$ as shown in figure. If the string gets slack at some point P making an angle $\\theta$ from the horizontal, the ratio of the speed v of the bob at point $P$ to its initial speed $v_0$ is :",
+   "o": [
+    "$(\\sin \\theta)^{\\frac{1}{2}}$",
+    "$\\left(\\frac{1}{2+3 \\sin \\theta}\\right)^{\\frac{1}{2}}$",
+    "$\\left(\\frac{\\cos \\theta}{2+3 \\sin \\theta}\\right)^{\\frac{1}{2}}$",
+    "$\\left(\\frac{\\sin \\theta}{2+3 \\sin \\theta}\\right)^{\\frac{1}{2}}$"
+   ],
+   "a": 4,
+   "s": "$\\text { C.O.M.E. } \\frac{1}{2} \\mathrm{mv}_0^2=\\mathrm{mg} \\ell(1+\\sin \\theta)+\\frac{1}{2} \\mathrm{mv}_{\\mathrm{p}}^2....(1)$ $\\text { At pt P } \\mathrm{Tp}+\\mathrm{mg} \\sin \\theta=\\frac{\\mathrm{mv}_{\\mathrm{p}}^2}{\\ell} \\quad\\left(\\text { as } \\mathrm{T}_{\\mathrm{p}}=0\\right)$ $\\mathrm{mg} \\sin \\theta=\\frac{\\mathrm{mv}_{\\mathrm{p}}^2}{\\ell} \\Rightarrow \\mathrm{mv}_{\\mathrm{p}}^2=\\mathrm{mg} \\ell \\sin \\theta \\ldots \\ldots .(\\mathrm{ii})$ From (i) & (ii) $\\begin{aligned} & \\frac{1}{2} m v_0^2=m g \\ell(1+\\sin \\theta)+\\frac{1}{2} m g \\ell \\sin \\theta \\\\ & v_0^2=2 g \\ell(1+\\sin \\theta)+g \\ell \\sin \\theta \\\\ & v_0=\\sqrt{2 g \\ell+3 g \\ell \\sin \\theta}....(iii) \\end{aligned}$ $\\begin{aligned} & \\mathrm{v}_{\\mathrm{p}}=\\sqrt{\\mathrm{g} \\ell \\sin \\theta} \\\\ & \\mathrm{v}_0=\\sqrt{2 \\mathrm{~g} \\ell+3 \\mathrm{~g} \\ell \\sin \\theta} \\\\ & \\frac{\\mathrm{v}_{\\mathrm{p}}}{\\mathrm{v}_0}=\\sqrt{\\frac{\\sin \\theta}{2+3 \\sin \\theta}} \\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Circular motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-bob-of-heavy-mass-is-suspended-by-682c9a94c2281abe1696a0a7"
+  },
+  {
+   "id": "gm-66bcbfa7ae81d148616b2309",
+   "no": 10,
+   "q": "A body initially at rest and sliding along a frictionless track from a height h (as shown in the figure) just completes a vertical circle of diameter A B = D . The height h is equal to,",
+   "o": [
+    "7 5 D",
+    "D",
+    "3 2 D",
+    "5 4 D"
+   ],
+   "a": 4,
+   "s": "To just complete a vertical circle, speed at A should be v A = 5 g R Using energy conservation m g h = 1 2 m v A 2 h = 1 2 v A 2 g = 1 2 5 g g D 2 R = D 2 h = 5 D 4",
+   "c": "Work Power Energy",
+   "topic": "Circular motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/a-body-initially-at-rest-and-sliding-along-66bcbfa7ae81d148616b2309"
+  },
+  {
+   "id": "gm-66bcbf64ae81d148616b20ef",
+   "no": 11,
+   "q": "A body of mass 1 &#160; kg begins to move from rest under the action of a time dependent force F &#8594; = 2 t &#160; i ^ + 3 t 2 &#160; j ^ N , where i ^ and j ^ are unit vectors along x and y axis. What power will be developed by the force at the time t?",
+   "o": [
+    "2 t 2 + 3 t 3 W",
+    "2 t 2 + 4 t 4 W",
+    "2 t 3 + 3 t 4 W",
+    "2 t 3 + 3 t 5 W"
+   ],
+   "a": 4,
+   "s": "a &#8594; = 2 t i ^ + 3 t 2 j ^ V &#8594; = 2t 2 2 i ^ + 3 3 t 3 j ^ F &#8594; = 2 t i ^ + 3 t 2 j ^ P = F &#8594; . V &#8594; = 2 t 3 + 3 t 5",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-1-kg-begins-to-66bcbf64ae81d148616b20ef"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18e1",
+   "no": 12,
+   "q": "A body of mass $1 \\mathrm{~kg}$ is thrown upwards with a velocity $20 \\mathrm{~ms}^{-1}$ . It momentarily comes to rest after attaining a height of $18 \\mathrm{~m}$ . How much energy is lost due to air friction ? $\\left(\\mathrm{g}=10 \\mathrm{~ms}^{-2}\\right)$",
+   "o": [
+    "$20 \\mathrm{~J}$",
+    "$30 \\mathrm{~J}$",
+    "$40 \\mathrm{~J}$",
+    "$10 \\mathrm{~J}$"
+   ],
+   "a": 1,
+   "s": "Key Idea The energy lost due to air friction is equal to difference of initial kinetic energy and final potential energy. Initially body posses only kinetic energy and after attaining a height the kinetic energy is zero. Therefore, loss of energy $=\\mathrm{KE}-\\mathrm{PE}$ $$ \\begin{aligned} & =\\frac{1}{2} \\mathrm{mv}^2-\\mathrm{mgh} \\\\ & =\\frac{1}{2} \\times 1 \\times 400-1 \\times 18 \\times 10 \\\\ & =200-180=20 \\mathrm{~J} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-is-thrown-upwards-with-66bcbe62ae81d148616b18e1"
+  },
+  {
+   "id": "gm-66bcbde6ae81d148616b14fb",
+   "no": 13,
+   "q": "A body of mass $3 \\mathrm{~kg}$ is under a constant force which causes a displacement $s$ in metres in it, given by the relation $s=\\frac{1}{3} t^2$ , where $t$ is in seconds. Work done by the force in 2 seconds is:",
+   "o": [
+    "$\\frac{19}{5} \\mathrm{~J}$",
+    "$\\frac{5}{19} \\mathrm{~J}$",
+    "$\\frac{3}{8} \\mathrm{~J}$",
+    "$\\frac{8}{3} \\mathrm{~J}$"
+   ],
+   "a": 4,
+   "s": "It is given that: $s=\\frac{t^2}{3}$ Differentiating w.r.t. $t$ we have $U=\\frac{d s}{d t}=\\frac{2 t}{3}$ Again differentiating w.r.t. $t$ we have $a=\\frac{d^2 s}{d t^2}=\\frac{2}{3}$ Now $\\mathrm{W}=\\int \\mathrm{F} d s=\\int \\mathrm{mads}$ $\\begin{aligned} & =\\int m \\times \\frac{2}{3} \\times \\frac{2 t}{3} d t \\\\ & =\\frac{4}{9} m \\int t d t \\\\ W & =\\frac{4}{9} m \\times\\left[\\frac{t^2}{2}\\right]_0^2 \\\\ & =\\frac{4}{9} \\times 3 \\times 2=\\frac{8}{3} \\mathrm{~J} \\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-is-under-a-constant-66bcbde6ae81d148616b14fb"
+  },
+  {
+   "id": "gm-66bcbe4aae81d148616b181b",
+   "no": 14,
+   "q": "A body of mass $1 \\mathrm{~kg}$ of thrown upwards with a velocity $20 \\mathrm{~m} / \\mathrm{s}$ . It momenetarily comes to rest after attaining a height of $18 \\mathrm{~m}$ . How much energy is lost due to air friction ? $$ \\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2\\right) $$",
+   "o": [
+    "$10 \\mathrm{~J}$",
+    "$20 \\mathrm{~J}$",
+    "$30 \\mathrm{~J}$",
+    "$40 \\mathrm{~J}$"
+   ],
+   "a": 2,
+   "s": "Loss of energy $=\\frac{1}{2} \\mathrm{mv}^2-\\mathrm{mgh}=20 \\mathrm{~J}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-body-of-mass-of-thrown-upwards-with-66bcbe4aae81d148616b181b"
+  },
+  {
+   "id": "gm-66bcbecbae81d148616b1c28",
+   "no": 15,
+   "q": "A car of mass $m$ starts from rest and accelerates so that the instantaneous power delivered to the car has a constant magnitude $P_0$ . The instantaneous velocity of this car is proportional to",
+   "o": [
+    "$t^2 P_0$",
+    "$t^{1 / 2}$",
+    "$t^{-1 / 2}$",
+    "$t / \\sqrt{m}$"
+   ],
+   "a": 2,
+   "s": "Power $P_0=F v$ $$ \\begin{aligned} & =\\left(m \\frac{d v}{d t}\\right) v \\\\ & =m v \\frac{d v}{d t} \\end{aligned} $$ Integrating both sides $$ \\begin{aligned} \\int P_0 d t & =\\int m v d v \\\\ P_0 t & =\\frac{m v^2}{2} \\\\ v^2 & =\\frac{2 P_0 t}{m} \\\\ v & \\propto t^{1 / 2} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-car-of-mass-starts-from-rest-and-66bcbecbae81d148616b1c28"
+  },
+  {
+   "id": "gm-66bcbfbeae81d148616b23c1",
+   "no": 16,
+   "q": "A force F = 20 + 10 y acts on a particle in y -direction where F is in Newton and y is in meter. Work done by this force to move the particle from y = 0 to y = 1 &#160; m is",
+   "o": [
+    "30 J",
+    "5 J",
+    "25 J",
+    "20 J"
+   ],
+   "a": 3,
+   "s": "Work done is calculated by taking the dot product between the force and the displacement. W = &#8747; F &#183; d y = &#8747; 0 1 20 &#8201;d y + &#8747; 0 1 10 &#8201; y &#8201; d y = 20 &#8201; y 0 1 + 5 y 2 0 1 = 20 + 5 = 25 &#160; J",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-force-f-20-10-y-66bcbfbeae81d148616b23c1"
+  },
+  {
+   "id": "gm-66bcbdcdae81d148616b1435",
+   "no": 17,
+   "q": "A force $F$ acting on an object varies with distance $x$ as shown here. The force is in $N$ and $x$ in $\\mathrm{m}$ . The work done by the force in moving the object $x=0$ to $x=6 \\mathrm{~m}$ is:",
+   "o": [
+    "$18.0 \\mathrm{~J}$",
+    "$13.5 \\mathrm{~J}$",
+    "$9.0 \\mathrm{~J}$",
+    "$4.5 \\mathrm{~J}$"
+   ],
+   "a": 2,
+   "s": "Work done $=$ Area under $=f-x$ curve. $$ \\begin{aligned} & =\\text { area of trapezium }=\\frac{1}{2} \\times(6+3) \\times 3 \\\\ & =\\frac{27}{2}=13.5 \\mathrm{~J} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/a-force-acting-on-an-object-varies-with-66bcbdcdae81d148616b1435"
+  },
+  {
+   "id": "gm-66bcc04aae81d148616b2820",
+   "no": 18,
+   "q": "A gravitational field is present in a region and a mass is shifted from $A$ to $B$ through different paths as shown. If $W_1, W_2$ and $W_3$ represent the work done by the gravitational force along the respective paths, then",
+   "o": [
+    "$\\mathrm{W}_1=\\mathrm{W}_2=\\mathrm{W}_3$",
+    "$\\mathrm{W}_1>\\mathrm{W}_2>\\mathrm{W}_3$",
+    "$\\mathrm{W}_1>\\mathrm{W}_3>\\mathrm{W}_2$",
+    "$\\mathrm{W}_1 < \\mathrm{W}_2 < \\mathrm{W}_3$"
+   ],
+   "a": 1,
+   "s": "Since, gravitational force is a conservative force and hence the work done is independent of the paths covered between points $A$ and $B$ .",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-gravitational-field-is-present-in-a-region-66bcc04aae81d148616b2820"
+  },
+  {
+   "id": "gm-66bcbdb4ae81d148616b136c",
+   "no": 19,
+   "q": "A mass of $0.5 \\mathrm{~kg}$ moving with a speed of $1.5 \\mathrm{~m} / \\mathrm{s}$ on a horizontal smooth surface, collides with a nearly weightless spring of force constant $k=50 \\mathrm{~N} / \\mathrm{m}$ . The maximum compression of the spring would be:",
+   "o": [
+    "$0.15 \\mathrm{~m}$",
+    "$0.12 \\mathrm{~m}$",
+    "$1.5 \\mathrm{~m}$",
+    "$0.5 \\mathrm{~m}$"
+   ],
+   "a": 1,
+   "s": "According to the question $$ \\begin{aligned} \\frac{1}{2} m v^2 & =\\frac{1}{2} k x^2 \\\\ \\Rightarrow \\quad x & =v \\sqrt{\\frac{m}{k}}=1.5 \\sqrt{\\frac{0.5}{50}} \\\\ & =0.15 \\mathrm{~m} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-mass-of-moving-with-a-speed-of-66bcbdb4ae81d148616b136c"
+  },
+  {
+   "id": "gm-66bcc017ae81d148616b268e",
+   "no": 20,
+   "q": "A particle is released from height S from the surface of the Earth. At a certain height its kinetic energy is three times its potential energy. The height from the surface of the earth and the speed of the particle at that instant are respectively___",
+   "o": [
+    "S 4 , 3 g S 2",
+    "S 4 , 3 g S 2",
+    "S 4 , 3 g S 2",
+    "S 2 , 3 g S 2"
+   ],
+   "a": 3,
+   "s": "&#8757; At Every p t . K E + P E = constant so, ( K E ) A + ( P E ) A = ( K E ) B + ( P E ) B 0 + m g S = 3 ( P E ) B + ( P E ) B m g S = 4 m g h h = S 4 Now, K E at p &#160; t &#160; . &#160; B - &#8757; At p &#160; t &#160; . &#160; B - K E = 3 P E 1 2 m v 2 = 3 m g s 4 v = 3 2 g S",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-is-released-from-height-s-from-66bcc017ae81d148616b268e"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b21a0",
+   "no": 21,
+   "q": "A particle moves from a point - 2 i ^ + 5 j ^ to 4 j ^ + 3 k ^ when a force of 4 i ^ + 3 j ^ N is applied. How much work has been done by the force?",
+   "o": [
+    "8 &#x2009; &#x2009; J",
+    "11 &#x2009; &#x2009; J",
+    "5 J",
+    "2 &#x2009; &#x2009; J"
+   ],
+   "a": 3,
+   "s": "S &#8594; = r &#8594; 2 - r &#8594; 1 = 4 j ^ + 3 k ^ - - &#160; 2 i ^ + 5 j ^ = 2 i ^ - j ^ + 3 k ^ F &#8594; = 4 i ^ + 3 j ^ W = &#160; F &#8594; . &#160; s &#8594; = 8 - 3 = 5 &#160; J",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-from-a-point-2-66bcbf7aae81d148616b21a0"
+  },
+  {
+   "id": "gm-66bcc07bae81d148616b29a9",
+   "no": 22,
+   "q": "A particle moves with a velocity $(5 \\hat{i}-3 \\hat{j}+6 \\hat{k}) \\mathrm{ms}^{-1}$ horizontally under the action of constant force $(10 \\hat{i}+10 \\hat{j}+20 \\hat{k}) \\mathrm{N}$ . The instantaneous power supplied to the particle is:",
+   "o": [
+    "$100 \\mathrm{~W}$",
+    "$140 \\mathrm{~W}$",
+    "$200 \\mathrm{~W}$",
+    "Zero"
+   ],
+   "a": 2,
+   "s": "Instantaneous power is given by $P=\\vec{F} \\cdot \\vec{V}$ $\\begin{aligned} P & =[10 \\hat{i}+10 \\hat{j}+20 \\hat{k}] \\cdot[5 \\hat{i}-3 \\hat{j}+6 \\hat{k}] \\mathrm{W} \\\\ & =[50-30+120] \\mathrm{W}=140 \\mathrm{~W}\\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-moves-with-a-velocity-horizontally-under-66bcc07bae81d148616b29a9"
+  },
+  {
+   "id": "gm-66bcbf37ae81d148616b1f89",
+   "no": 23,
+   "q": "A particle of mass m is driven by a machine that delivers a constant power k watts. If the particle starts from rest the force on the particle at time t is:",
+   "o": [
+    "m k 2 &#8201; t &#8722; 1 2",
+    "m k &#160; t - 1 2",
+    "2 m k &#160; t - 1 2",
+    "1 2 m k &#160; t - 1 2"
+   ],
+   "a": 1,
+   "s": "\\(\\begin{aligned} & F v=\\text { constant }=\\mathrm{k} \\\\ & \\mathrm{So}, \\\\ & \\frac{\\mathrm{mdv}}{\\mathrm{dt}} \\mathrm{v}=\\mathrm{k} \\\\ \\Rightarrow & \\int \\mathrm{vdv}=\\int \\frac{\\mathrm{k}}{\\mathrm{m}} \\mathrm{dt} \\\\ \\Rightarrow & \\frac{\\mathrm{v}^2}{2}=\\frac{\\mathrm{k}}{\\mathrm{m}} \\mathrm{t} \\\\ \\Rightarrow & \\mathrm{v}=\\sqrt{\\frac{2 \\mathrm{k}}{\\mathrm{m}} \\mathrm{t}} \\end{aligned}\\) Now, \\(\\begin{aligned} & F=\\frac{\\mathrm{mdv}}{\\mathrm{dt}} \\\\ & =\\mathrm{m} \\sqrt{\\frac{2 \\mathrm{k}}{\\mathrm{m}}} \\frac{1}{2} \\mathrm{t}^{-\\frac{1}{2}} \\\\ & =\\sqrt{\\frac{\\mathrm{mk}}{2}} \\mathrm{t}^{-\\frac{1}{2}} \\end{aligned}\\)",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-m-is-driven-by-66bcbf37ae81d148616b1f89"
+  },
+  {
+   "id": "gm-66bcbe7bae81d148616b19a7",
+   "no": 24,
+   "q": "A particle of mass $M$ starting from rest undergoes uniform acceleration. If the speed acquired in time $T$ is $v$ , the power delivered to the particle is",
+   "o": [
+    "$\\frac{\\mathrm{Mv}^2}{\\mathrm{~T}}$",
+    "$\\frac{1}{2} \\frac{\\mathrm{Mv}^2}{\\mathrm{~T}^2}$",
+    "$\\frac{\\mathrm{Mv}^2}{\\mathrm{~T}^2}$",
+    "$\\frac{1}{2} \\frac{\\mathrm{Mv}^2}{\\mathrm{~T}}$"
+   ],
+   "a": 4,
+   "s": "The kinetic energy of particle $=\\frac{1}{2} \\mathrm{Mv}^2$ $$ \\begin{aligned} \\text { Power } & =\\frac{\\text { Energy }}{\\text { Time }} \\\\ \\mathrm{P} & =\\frac{1}{2} \\frac{\\mathrm{Mv}^2}{\\mathrm{~T}} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-starting-from-rest-undergoes-66bcbe7bae81d148616b19a7"
+  },
+  {
+   "id": "gm-66bcbf0aae81d148616b1e1d",
+   "no": 25,
+   "q": "A particle with total energy $E$ is moving in a potential energy region $U(x)$ . Motion of the particle is restricted to the region when:",
+   "o": [
+    "$U(x) < E$",
+    "$U(x)=0$",
+    "$U(x) \\leq E$",
+    "$U(x)>E$"
+   ],
+   "a": 3,
+   "s": "We know that $$ \\begin{aligned} E & =K \\cdot E+P E \\\\ E & =K \\cdot E .+V(n) \\\\ \\Rightarrow \\quad E-U(n) & =K . E . \\\\ & =\\frac{1}{2} m v^2 \\\\ \\Rightarrow \\quad E & \\geq V(n) \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-with-total-energy-is-moving-in-66bcbf0aae81d148616b1e1d"
+  },
+  {
+   "id": "gm-66bcbe33ae81d148616b1763",
+   "no": 26,
+   "q": "A roller coaster is designed such that riders experience \"weightlessness\" as they go round the top of a hill whose radius of curvature is $20 \\mathrm{~m}$ . The speed of the car at the top of the hill is between",
+   "o": [
+    "$14 \\mathrm{~m} / \\mathrm{s}$ and $15 \\mathrm{~m} / \\mathrm{s}$",
+    "$15 \\mathrm{~m} / \\mathrm{s}$ and $16 \\mathrm{~m} / \\mathrm{s}$",
+    "$16 \\mathrm{~m} / \\mathrm{s}$ and $17 \\mathrm{~m} / \\mathrm{s}$",
+    "$13 \\mathrm{~m} / \\mathrm{s}$ and $14 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 1,
+   "s": "Balancing the forces, we get $M g-N=M \\frac{v^2}{R}$ For weightlessness, $N=0$ $\\therefore \\frac{M v^2}{R}=M g$ where $R$ is the radius of curvature and $v$ is the speed of car. Therefore, $v=\\sqrt{R g}$ Putting the values, $R=20 \\mathrm{~m}, g=10.0 \\mathrm{~m} / \\mathrm{s}^2$ So, $y=\\sqrt{20 \\times 10.0}=14.14 \\mathrm{~m} / \\mathrm{s}^2$ Thus, the speed of the car at the top of the hill is between $14 \\mathrm{~m} / \\mathrm{s}$ and $15 \\mathrm{~m} / \\mathrm{s}$ . Note: The roller coaster is a popular amusement ride developed for amusement parks and modern theme parks.",
+   "c": "Work Power Energy",
+   "topic": "Circular motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-roller-coaster-is-designed-such-that-riders-66bcbe33ae81d148616b1763"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168c",
+   "no": 27,
+   "q": "A roller coaster is designed such that riders experience \"weightlessness\" as they go round the top of a hill whose radius of curvature is $20 \\mathrm{~m}$ . The speed of the car at the top of the hill is between",
+   "o": [
+    "$13 \\mathrm{~m} / \\mathrm{s}$ and $14 \\mathrm{~m} / \\mathrm{s}$",
+    "$14 \\mathrm{~m} / \\mathrm{s}$ and $15 \\mathrm{~m} / \\mathrm{s}$",
+    "$15 \\mathrm{~ms} /$ and $16 \\mathrm{~m} / \\mathrm{s}$",
+    "$16 \\mathrm{~m} / \\mathrm{s}$ and $17 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 2,
+   "s": "Actually, $m g-N=\\frac{m v^2}{r}$ For weightlessness, $\\quad N=0$ $$ \\begin{aligned} \\therefore m g & =\\frac{m v^2}{r} \\\\ v & =\\sqrt{g r} \\\\ & =\\sqrt{10 \\times 20} \\mathrm{~ms}^{-1}=14.14 \\mathrm{~ms}^{-1} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Circular motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/a-roller-coaster-is-designed-such-that-riders-66bcbe18ae81d148616b168c"
+  },
+  {
+   "id": "gm-66bcbdb4ae81d148616b136d",
+   "no": 28,
+   "q": "A stone is tied to a string of length ' $l$ ' and is whirled in a vertical circle with the other end of the string as the centre. At a certain instant of time, the stone is at its lowest position and has a speed ' $u$ '. The magnitude of change in velocity as it reaches a position where the string is horizontal ( $g$ being acceleration due to gravity)is:",
+   "o": [
+    "$\\sqrt{2\\left(u^2-g l\\right)}$",
+    "$\\sqrt{u^2-g l}$",
+    "$u-\\sqrt{u^2-2 g l}$",
+    "$\\sqrt{2 g l}$"
+   ],
+   "a": 1,
+   "s": "According to the question Total energy at $\\mathrm{A}=$ Total energy at $\\mathrm{B}$ $\\begin{array}{l} \\Rightarrow \\frac{1}{2} m u^2 =\\frac{1}{2} m v^2+m g l \\\\ \\Rightarrow v^2 =\\sqrt{u^2-2 g l} \\end{array}$ $\\therefore$ Change in magnitude of velocity $=\\sqrt{u^2+v^2}=\\sqrt{2\\left(u^2-g l\\right)}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/a-stone-is-tied-to-a-string-of-66bcbdb4ae81d148616b136d"
+  },
+  {
+   "id": "gm-66bcbef3ae81d148616b1d6a",
+   "no": 29,
+   "q": "A uniform force of $(3 \\mathbf{i}+\\mathbf{j}) \\mathrm{N}$ acts on a particle of mass $2 \\mathrm{~kg}$ . Hence the particle is displaced from position $(2 \\mathbf{i}+\\mathbf{k}) \\mathrm{m}$ to position $(4 \\mathbf{i}+3 \\mathbf{j}-\\mathbf{k}) \\mathrm{m}$ . The work done by the force on the particle is",
+   "o": [
+    "$9 \\mathrm{~J}$",
+    "$6 \\mathrm{~J}$",
+    "$13 \\mathrm{~J}$",
+    "$15 \\mathrm{~J}$"
+   ],
+   "a": 1,
+   "s": "Given, force $F=3 i+j$ $\\begin{array}{l} r_1=(2 i+k) m \\text { and } r_2 =(4 i+3 j-k) m \\\\ \\therefore s=r_2-r_1=(4 i+3 j-k)-(2 i+k) \\\\ =(2 i+3 j-2 k) m \\\\ \\begin{array}{l} \\therefore W=F \\cdot s & =(3 i+j) \\cdot(2 i+3 j-2 k) \\\\ & =3 \\times 2+3+0 \\\\ & =6+3=9 \\mathrm{~J} \\end{array} \\\\ \\end{array}$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-force-of-acts-on-a-particle-66bcbef3ae81d148616b1d6a"
+  },
+  {
+   "id": "gm-66bcbdffae81d148616b15c5",
+   "no": 30,
+   "q": "A vertical spring with force constant $k$ is fixed on a table. A ball of mass $m$ at a height $h$ above the free upper end of the spring falls vertically on the spring so that the spring is compressed by a distance $d$ . The net work done in the process is",
+   "o": [
+    "$m g(h+d)-\\frac{1}{2} k d^2$",
+    "$m g(h-d)-\\frac{1}{2} k d^2$",
+    "$m g(h-d)+\\frac{1}{2} k d^2$",
+    "$m g(h+d)+\\frac{1}{2} k d^2$"
+   ],
+   "a": 1,
+   "s": "Net work done = work done by gravitational force + work done by spring force $=m g(h+d)-\\frac{1}{2} k d^2$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/a-vertical-spring-with-force-constant-is-fixed-66bcbdffae81d148616b15c5"
+  },
+  {
+   "id": "gm-66bcbe8fae81d148616b1a45",
+   "no": 31,
+   "q": "An alpha nucleus of energy $\\frac{1}{2} \\mathrm{mv}^2$ bombards a heavy nuclear target of charge $Z e$ . Then the distance of closest approach for the alpha nucleus will be proportional to",
+   "o": [
+    "$\\frac{1}{\\mathrm{Ze}}$",
+    "$v^2$",
+    "$\\frac{1}{\\mathrm{~m}}$",
+    "$\\frac{1}{\\mathrm{v}^4}$"
+   ],
+   "a": 3,
+   "s": "An $\\alpha$ -particle of mass $m$ possesses initial velocity $\\mathrm{v}$ , when it is at a large distance from the nucleus of an atom having atomic number $Z$ . At the distance of closest approach, the kinetic energy of $\\alpha$ -particle is completely converted into potential energy. Mathematically, $$ \\begin{aligned} & \\frac{1}{2} \\mathrm{mv}^2=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{(2 \\mathrm{e})(\\mathrm{Ze})}{\\mathrm{r}_0} \\\\ & \\mathrm{r}_0=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{2 \\mathrm{Ze}^2}{\\frac{1}{2} \\mathrm{mv}^2} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/an-alpha-nucleus-of-energy-bombards-a-heavy-66bcbe8fae81d148616b1a45"
+  },
+  {
+   "id": "gm-66bcc031ae81d148616b275a",
+   "no": 32,
+   "q": "An electric lift with a maximum load of 2000 &#160; kg (lift + passengers) is moving up with a constant speed of 1 . 5 &#160; m &#160; s - 1 . The frictional force opposing the motion is 3000 &#160; N . The minimum power delivered by the motor to the lift in watts is : g = 10 &#160; m &#160; s - 2",
+   "o": [
+    "20000",
+    "34500",
+    "23500",
+    "23000"
+   ],
+   "a": 2,
+   "s": "Since the speed is constant the motor has to give equal and opposite upward force. &#8756; &#160; &#160; &#160; F = 3000 N + 2000 &#215; 10 = 23000 &#160; N P = F V = 23000 &#215; 1 . 5 = 34500 &#160; W",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-electric-lift-with-a-maximum-load-of-66bcc031ae81d148616b275a"
+  },
+  {
+   "id": "gm-66bcc095ae81d148616b2a79",
+   "no": 33,
+   "q": "An object falls from a height of 10 m above the ground. After striking the ground it loses $50 \\%$ of its kinetic energy. The height upto which the object can rebounce from the ground is:",
+   "o": [
+    "7.5 m",
+    "10 m",
+    "2.5 m",
+    "5 m"
+   ],
+   "a": 4,
+   "s": "K.E. just before striking the ground $K_1=m g h_1=m g(10)$ K.E. just after striking the ground $=K_1-\\frac{50}{100} K_1=\\frac{50}{100} K_1=\\frac{K_1}{2}=K_2$ Now, $K_2=m g h_2$ $\\Rightarrow \\frac{K_1}{2}=m g h_2$ $\\Rightarrow \\frac{m g(10)}{2}=m g h_2 \\Rightarrow h_2=5 \\mathrm{~m}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-object-falls-from-a-height-of-10-66bcc095ae81d148616b2a79"
+  },
+  {
+   "id": "gm-66bcbfd4ae81d148616b2472",
+   "no": 34,
+   "q": "An object of mass $500 \\mathrm{~g}$ , initially at rest acted upon by a variable force whose $\\mathrm{X}$ component varies with $\\mathrm{X}$ in the manner shown. The velocities of the object a point $X=8 \\mathrm{~m}$ and $X=12 \\mathrm{~m}$ , would be the respective values of (nearly)",
+   "o": [
+    "$18 \\mathrm{~m} / \\mathrm{s}$ and $24.4 \\mathrm{~m} / \\mathrm{s}$",
+    "$23 \\mathrm{~m} / \\mathrm{s}$ and $24.4 \\mathrm{~m} / \\mathrm{s}$",
+    "$23 \\mathrm{~m} / \\mathrm{s}$ and $20.6 \\mathrm{~m} / \\mathrm{s}$",
+    "$18 \\mathrm{~m} / \\mathrm{s}$ and $20.6 \\mathrm{~m} / \\mathrm{s}$"
+   ],
+   "a": 3,
+   "s": "The area under the force displacement curve give the amount of work done. From work-energy theorem, $$ \\begin{aligned} & \\mathrm{W}=\\Delta \\mathrm{KE} \\\\ & \\therefore \\text { At } \\mathrm{x}=8 \\mathrm{~m} \\text {, } \\\\ & \\mathrm{W}=\\text { Area } \\mathrm{ABDO}+\\text { Area CEFD } \\\\ & =20 \\times 5+10 \\times 3=130 \\mathrm{~J} \\\\ & \\text { Using Eq. (i) } \\\\ & \\Rightarrow \\quad 130=\\frac{1}{2} \\mathrm{mv}^2=\\frac{1}{2} \\times \\frac{500}{1000} \\mathrm{v}^2 \\\\ & \\Rightarrow \\quad \\mathrm{v}=2 \\sqrt{130}=22.8 \\mathrm{~ms}^{-1} \\approx 23 \\mathrm{~ms}^{-1} \\\\ & \\text { At } \\quad \\mathrm{x}=12 \\mathrm{~m} \\\\ & \\mathrm{~W}=\\text { Area } \\mathrm{ABDO}+\\text { Area CEFD + Area FGHIJ } \\\\ & + \\text { Area KLMJ } \\\\ & \\mathrm{W}=20 \\times 5+10 \\times 3+(-20 \\times 2)+\\left(\\frac{1}{2} \\times-5 \\times 2\\right) \\\\ & +10 \\times 2 \\quad[\\because \\text { Area FGHIJ }=\\text { Area } \\\\ & \\mathrm{FGIJ}+\\text { Area } \\mathrm{GHI}] \\\\ & =100+30-40-5+20=105 \\mathrm{~J} \\\\ & \\text { Using Eq. (i) } \\\\ & \\therefore \\quad 105=\\frac{1}{2} \\times \\frac{1}{2} \\times v^2 \\\\ & \\Rightarrow \\quad \\mathrm{v}=2 \\sqrt{105} \\simeq 20.6 \\mathrm{~ms}^{-1} \\\\ & \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-object-of-mass-initially-at-rest-66bcbfd4ae81d148616b2472"
+  },
+  {
+   "id": "gm-66bcc095ae81d148616b2a78",
+   "no": 35,
+   "q": "An object moving along horizontal $x$ -direction with kinetic energy 10 J is displaced through $x=(3 \\hat{i}) \\mathrm{m}$ by the force $\\vec{F}=(-2 \\hat{i}+3 \\hat{j}) \\mathrm{N}$ . The kinetic energy of the object at the end of the displacement $x$ is",
+   "o": [
+    "10 J",
+    "16 J",
+    "4 J",
+    "6 J"
+   ],
+   "a": 3,
+   "s": "Work energy theorem, $W_{\\mathrm{al}}=\\Delta \\mathrm{K} . \\mathrm{E}\\left(W_{\\mathrm{al}}=\\right.$ work done by all forces $)$ $\\Rightarrow K_f-K_l=\\vec{F} \\cdot \\Delta \\overline{\\mathrm{x}}$ $\\Rightarrow K_f-10=(-2 \\hat{i}+3 \\hat{j}) \\cdot(3 \\hat{i})$ $K_f-10=-6$ $K_{\\mathrm{f}}=4 \\mathrm{~J}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-object-moving-along-horizontal-direction-with-kinetic-66bcc095ae81d148616b2a78"
+  },
+  {
+   "id": "gm-66bcbf91ae81d148616b2257",
+   "no": 36,
+   "q": "Consider a drop of rain water having mass 1 &#160; g falling from a height of 1 &#160; km . It hits the ground with a speed of 50 &#160; m &#160; s - 1 . Take g constant with a value 10 &#160;m &#160; s - 2 . The work done by the (i) gravitational force and the (ii) resistive force of air is",
+   "o": [
+    "i - 10 J i i - 8.25 J",
+    "i 1.25 J i i - 8.25 J",
+    "i 100 J i i 8.75 J",
+    "i 10 J i i - 8.75 J"
+   ],
+   "a": 4,
+   "s": "By Work-Energy Theorem W g + W a = K f - K i m g h + W a = 1 2 m v 2 - 0 10 - 3 × 10 × 10 3 + w a = 1 2 × 10 - 3 × 50 2 W a = - 8.75 J work done due to gravity = mgh = 10 − 3 × 10 × 10 3 = 10 J",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-drop-of-rain-water-having-mass-66bcbf91ae81d148616b2257"
+  },
+  {
+   "id": "gm-66bcbeb5ae81d148616b1b77",
+   "no": 37,
+   "q": "Force $F$ on a particle moving in a straight line varies with distance $d$ as shown in the figure. The work done on the particle during its displacement of $12 \\mathrm{~m}$ is",
+   "o": [
+    "$21 \\mathrm{~J}$",
+    "$26 \\mathrm{~J}$",
+    "$13 \\mathrm{~J}$",
+    "$18 \\mathrm{~J}$"
+   ],
+   "a": 3,
+   "s": "Work done $=$ Area under $(F-x)$ graph $$ \\begin{aligned} & =2 \\times(7-3)+\\frac{1}{2} \\times 2 \\times(12-7) \\\\ & =8+\\frac{1}{2} \\times 10 \\\\ & =8+5=13 \\mathrm{~J} \\end{aligned} $$",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/force-on-a-particle-moving-in-a-straight-66bcbeb5ae81d148616b1b77"
+  },
+  {
+   "id": "gm-66bcbde6ae81d148616b14fd",
+   "no": 38,
+   "q": "$300 \\mathrm{~J}$ of work is done in sliding a $2 \\mathrm{~kg}$ block up an inclined plane of height 10 $\\mathrm{m}$ . Taking $g=10 \\mathrm{~m} / \\mathrm{s}^2$ , work done against friction is:",
+   "o": [
+    "$1000 \\mathrm{~J}$",
+    "$200 \\mathrm{~J}$",
+    "$100 \\mathrm{~J}$",
+    "zero"
+   ],
+   "a": 3,
+   "s": "Potential energy $$ \\begin{aligned} & =2 \\times 10 \\times 10 \\\\ & =200 \\mathrm{~J} \\end{aligned} $$ and work done $=300 \\mathrm{~J}$ $\\therefore$ Work done against friction $$ =300-200=100 \\mathrm{~J} . $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/of-work-is-done-in-sliding-a-block-66bcbde6ae81d148616b14fd"
+  },
+  {
+   "id": "gm-66bcbf0aae81d148616b1e1e",
+   "no": 39,
+   "q": "One coolie takes 1 minute to raise a suitcase through a height of $2 \\mathrm{~m}$ but the second coolie takes $30 \\mathrm{~s}$ to raise the same suitcase to the same height. The power two coolies are in the ratio",
+   "o": [
+    "$1: 3$",
+    "$2: 1$",
+    "$3: 1$",
+    "$1: 2$"
+   ],
+   "a": 4,
+   "s": "We know that $$ \\text { Power }=\\frac{\\text { Work done }}{\\text { Time }} $$ Work done $=m g h$ is same in both the case $$ \\therefore \\frac{\\mathrm{P}_1}{\\mathrm{P}_2}=\\frac{f_2}{f_1}=\\frac{30 \\mathrm{sec}}{1 \\mathrm{~min}}=\\frac{1}{2} $$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/one-coolie-takes-1-minute-to-raise-a-66bcbf0aae81d148616b1e1e"
+  },
+  {
+   "id": "gm-66bcbf91ae81d148616b2256",
+   "no": 40,
+   "q": "One end of string of length l is connected to a particle of mass m and the other end is connected to a small peg on a smooth horizontal table. If the particle moves in circle with speed v , the net force on the particle (directed towards center) will be ( T represents the tension in the string)",
+   "o": [
+    "T",
+    "T + m v 2 l",
+    "T - m v 2 l",
+    "Zero"
+   ],
+   "a": 1,
+   "s": "Centripetal force m v 2 l is provided by tension so the net force will be equal to tension i.e., T .",
+   "c": "Work Power Energy",
+   "topic": "Circular motion",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/one-end-of-string-of-length-l-is-66bcbf91ae81d148616b2256"
+  },
+  {
+   "id": "gm-66bcbfeaae81d148616b2525",
+   "no": 41,
+   "q": "The energy required to break one bond in DNA is 10 &#8211; 20 &#160; J . This value in eV is nearly",
+   "o": [
+    "0.6",
+    "0.06",
+    "0.006",
+    "6"
+   ],
+   "a": 2,
+   "s": "E = 10 - 20 1 . 6 &#215; 10 - 19 eV = 0 . 625 &#215; 10 - 1 = 0 . 0625 &#8202; eV",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-required-to-break-one-bond-in-66bcbfeaae81d148616b2525"
+  },
+  {
+   "id": "gm-66bcc031ae81d148616b2759",
+   "no": 42,
+   "q": "The energy that will be ideally radiated by a 100 &#160; kW transmitter in 1 hour is",
+   "o": [
+    "36 &#215; 10 4 &#160; J",
+    "36 &#215; 10 5 &#160; J",
+    "1 &#215; 10 5 &#160; J",
+    "36 &#215; 10 7 &#160; J"
+   ],
+   "a": 4,
+   "s": "Energy = P t = 100 &#215; 10 3 &#215; 1 hr = 10 5 &#215; 3600 = 36 &#215; 10 7 &#160; J",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-energy-that-will-be-ideally-radiated-by-66bcc031ae81d148616b2759"
+  },
+  {
+   "id": "gm-682c9a93c2281abe1696a0a5",
+   "no": 43,
+   "q": "The kinetic energies of two similar cars $A$ and $B$ are 100 J and 225 J respectively. On applying breaks, car A stops after 1000 m and car B stops after 1500 m . If $\\mathrm{F}_{\\mathrm{A}}$ and $\\mathrm{F}_{\\mathrm{B}}$ are the forces applied by the breaks on cars A and B , respectively, then the ratio $\\mathrm{F}_{\\mathrm{A}} / \\mathrm{F}_{\\mathrm{B}}$ is :",
+   "o": [
+    "$\\frac{3}{2}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{2}$"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\because \\text { W.D. }=\\Delta \\mathrm{KE} \\\\ \\end{aligned}$ $\\overrightarrow{\\mathrm{F}} . \\overrightarrow{\\mathrm{S}}=\\Delta \\mathrm{KE}$ $\\begin{aligned} & \\frac{(\\Delta K E)_A}{(\\Delta K E)_B}=\\frac{-\\mathrm{F}_A S_A}{-\\mathrm{F}_{\\mathrm{B}} \\mathrm{~S}_{\\mathrm{B}}} \\\\ & \\frac{-100}{-225}=\\frac{-\\mathrm{F}_{\\mathrm{A}}(1000)}{-\\mathrm{F}_{\\mathrm{B}}(1500)} \\\\ & \\frac{\\mathrm{F}_{\\mathrm{A}}}{\\mathrm{~F}_{\\mathrm{B}}}=\\frac{2}{3} \\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-kinetic-energies-of-two-similar-cars-and-682c9a93c2281abe1696a0a5"
+  },
+  {
+   "id": "gm-66bcc063ae81d148616b28ea",
+   "no": 44,
+   "q": "The potential energy of a long spring when stretched by 2 &#160; cm is U . If the spring is stretched by 8 &#160; cm , potential energy stored in it will be:",
+   "o": [
+    "16 U",
+    "2 U",
+    "4 U",
+    "8 U"
+   ],
+   "a": 1,
+   "s": "Potential energy stored in spring is given by, U = 1 2 K x 2 . First case: U = 1 2 K 2 &#215; 10 - 2 2 &#160; &#160; &#160; . . . E q 1 Second case: U ' = 1 2 K 8 &#215; 10 - 2 2 &#160; &#160; &#160; &#160; . . . E q 2 From both equations, we get U U ' = 1 16 &#8658; U ' = 16 U",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-potential-energy-of-a-long-spring-when-66bcc063ae81d148616b28ea"
+  },
+  {
+   "id": "gm-66bcbedaae81d148616b1ca3",
+   "no": 45,
+   "q": "The potential energy of a particle in a force field is $U=\\frac{A}{r^2}-\\frac{B}{r}$ , where $A$ and $B$ are positive constants and $r$ is the distance of particle from the centre of the field. For stable equilibrium, the distance of the particle is",
+   "o": [
+    "$B / 2 A$",
+    "$2 A / B$",
+    "$A / B$",
+    "$B / A$"
+   ],
+   "a": 2,
+   "s": "Given, the potential energy of a particle in a force field $U=\\frac{A}{r^2}-\\frac{B}{r^1}$ For stable equilibrium, $F=-\\frac{d U}{d r}=0$ $0=-\\frac{2 A}{r^3}+\\frac{B}{r^2}$ or $\\frac{2 A}{r}=B$ The distance of particle from the centre of the field $r=\\frac{2 A}{B}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-potential-energy-of-a-particle-in-a-66bcbedaae81d148616b1ca3"
+  },
+  {
+   "id": "gm-66bcbde6ae81d148616b14fc",
+   "no": 46,
+   "q": "The potential energy of a long spring when stretched by $2 \\mathrm{~cm}$ is $U$ . If the spring is stretched by $8 \\mathrm{~cm}$ the potential energy stored in it is:",
+   "o": [
+    "$U / 4$",
+    "$4 U$",
+    "$8 U$",
+    "$16 U$"
+   ],
+   "a": 4,
+   "s": "Potential energy of a spring $\\begin{aligned} & \\begin{aligned} &= \\frac{1}{2} \\times \\text { force constant } \\\\ & \\times(\\text { extension })^2 \\\\ & \\Rightarrow \\text { Potential energy } \\propto(\\text { extension })^2 \\end{aligned} \\\\ & \\text {Hence } \\frac{U_1}{V_2}=\\left(\\frac{x_1}{x_2}\\right)^2 \\\\ & \\Rightarrow \\frac{V_1}{V_2}=\\left(\\frac{2}{8}\\right)^2 \\\\ & \\Rightarrow \\frac{U_1}{U_2}- \\frac{1}{16}\\left(\\because U_1=V\\right) \\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-potential-energy-of-a-long-spring-when-66bcbde6ae81d148616b14fc"
+  },
+  {
+   "id": "gm-66bcbeb2ae81d148616b1b63",
+   "no": 47,
+   "q": "The potential energy of a system increase if work is done",
+   "o": [
+    "by the system against a conservative force",
+    "by the system against a nonconservative force",
+    "upon the system by a conservative force",
+    "upon the system by a nonconservative force"
+   ],
+   "a": 1,
+   "s": "The potential energy of a system increases if work is done by the system against a conservative force. $$ -\\Delta U=W_{\\text {conservative face }} $$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/the-potential-energy-of-a-system-increase-if-66bcbeb2ae81d148616b1b63"
+  },
+  {
+   "id": "gm-66bcbf37ae81d148616b1f87",
+   "no": 48,
+   "q": "Two similar springs P and Q have spring constants K P and K Q , such that K P &#62; K Q . They are stretched, first by the same amount (case a), then by the same force (case b). the work done by the springs W P and W Q are related as respectively, in case",
+   "o": [
+    "W P = W Q ; W P > W Q",
+    "W P = W Q ; W P = W Q",
+    "W P > W Q ; W Q > W P",
+    "W P < W Q ; W Q < W P"
+   ],
+   "a": 3,
+   "s": "K P > K Q Case (a): Stretched by same amount W P = 1 2 K P x 2 W Q = 1 2 K Q x 2 ∵ a s x P = x Q = x ∴ W P > W Q Case (b): Stretched by same force, F = K P x P = K Q x Q x P = F K P ; x Q = F K Q W P = 1 2 K P x P 2 = 1 2 K P F 2 K P 2 = 1 2 F 2 K P W Q = 1 2 K Q x Q 2 = 1 2 K Q F 2 K Q 2 = 1 2 F 2 K Q ∴ W P < W Q",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/two-similar-springs-p-and-q-have-spring-66bcbf37ae81d148616b1f87"
+  },
+  {
+   "id": "gm-66bcc018ae81d148616b268f",
+   "no": 49,
+   "q": "Water falls from a height of 60 &#160; m at the rate of 15 &#160; kg &#160; s - 1 to operate a turbine. The losses due to frictional force are 10 % of the input energy. How much power is generated by the turbine? g = 10 &#160; m &#160; s - 2 )",
+   "o": [
+    "10 . 2 &#160; kW",
+    "12 . 3 &#160; kW",
+    "8 . 1 &#160; kW",
+    "7 . 0 &#160; kW"
+   ],
+   "a": 3,
+   "s": "Change in potential energy of water per second = 15 &#215; g &#215; 60 = 9000 &#160; J &#160; s - 1 Energy remaining per second after loss = 90 % of 9000 &#160; J &#160; s - 1 = 90 100 &#215; 9000 = 8100 &#160; J &#160; s - 1 = 8 . 1 &#160; kW",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/water-falls-from-a-height-of-60-m-66bcc018ae81d148616b268f"
+  },
+  {
+   "id": "gm-66bcbe31ae81d148616b1757",
+   "no": 50,
+   "q": "Water falls from a height of $60 \\mathrm{~m}$ at the rate of $15 \\mathrm{~kg} / \\mathrm{s}$ to operate a turbine. The losses due to frictional forces are $10 \\%$ of energy. How much power is generated by the turbine? $\\left(g=10 \\mathrm{~m} / \\mathrm{s}^2\\right)$",
+   "o": [
+    "$8.1 \\mathrm{~kW}$",
+    "$10.2 \\mathrm{~kW}$",
+    "$12.3 \\mathrm{~kW}$",
+    "$7.0 \\mathrm{~kW}$"
+   ],
+   "a": 1,
+   "s": "Power generated by the turbine is, $\\begin{aligned} P_{\\text {gene rated }} & =P_{\\text {input }} \\times \\frac{90}{100} \\\\ & =\\frac{M g h}{t} \\times \\frac{90}{100} \\end{aligned}$ Putting the given values $\\begin{aligned} & \\frac{M}{t}=15 \\mathrm{~kg} / \\mathrm{s}, g=10 \\mathrm{~m} / \\mathrm{s}^2, h=60 \\mathrm{~m} \\\\ & P_{\\text {generated }}=(15 \\times 10 \\times 60) \\times \\frac{90}{100} \\\\ &=8.1 \\mathrm{~kW} \\end{aligned}$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/water-falls-from-a-height-of-at-the-66bcbe31ae81d148616b1757"
+  },
+  {
+   "id": "gm-66bcbe18ae81d148616b168b",
+   "no": 51,
+   "q": "Water falls from a height of $60 \\mathrm{~m}$ at the rate of $15 \\mathrm{~kg} / \\mathrm{s}$ to operate a turbine. The losses due to frictional forces are $10 \\%$ of energy. How much power is generated by the turbine? $\\left(\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2\\right)$",
+   "o": [
+    "$7.0 \\mathrm{~kW}$",
+    "$8.1 \\mathrm{~kW}$",
+    "$10.2 \\mathrm{~kW}$",
+    "$12.3 \\mathrm{~kW}$"
+   ],
+   "a": 2,
+   "s": "$$ P=0.9 \\mathrm{gH} \\frac{d m}{d t} $$",
+   "c": "Work Power Energy",
+   "topic": "Power",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/water-falls-from-a-height-of-at-the-66bcbe18ae81d148616b168b"
+  },
+  {
+   "id": "gm-66bcbd9bae81d148616b12a3",
+   "no": 52,
+   "q": "When a long spring is stretched by $2 \\mathrm{~cm}$ , its potential energy is $U$ . If the spring is stretched by $10 \\mathrm{~cm}$ , the potential energy stored it will be:",
+   "o": [
+    "$\\frac{U}{5}$",
+    "$5 U$",
+    "$10 U$",
+    "$25 U$"
+   ],
+   "a": 4,
+   "s": "$U=\\frac{1}{2} K(2)^2$ $U^{\\prime}=\\frac{1}{2} K(10)^2$ From above equations $U=25 \\mathrm{~U}$",
+   "c": "Work Power Energy",
+   "topic": "Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/when-a-long-spring-is-stretched-by-66bcbd9bae81d148616b12a3"
+  },
+  {
+   "id": "gm-66bcbeb2ae81d148616b1b64",
+   "no": 53,
+   "q": "Which one of the following is present as an active ingredient in bleaching powder for bleaching action?",
+   "o": [
+    "$\\mathrm{Ca}(\\mathrm{OCl})_2$",
+    "$\\mathrm{CaO}_2 \\mathrm{Cl}$",
+    "$\\mathrm{CaCl}_2$",
+    "$\\mathrm{CaOCl}_2$"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{Ca}(\\mathrm{OCl})_2$ , calcium hypochlorite is the active ingredient in beleaching powder which releases chlorine.",
+   "c": "Work Power Energy",
+   "topic": "Work done",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-is-present-as-66bcbeb2ae81d148616b1b64"
+  }
+ ]
+}
