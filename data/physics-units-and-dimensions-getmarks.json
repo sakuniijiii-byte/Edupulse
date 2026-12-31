@@ -8,28 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-66bcc0aeae81d148616b2b3f",
-   "no": 1,
-   "q": "The quantities which have the same dimensions as those of solid angle are:",
-   "o": [
-    "stress and angle",
-    "strain and arc",
-    "angular speed and stress",
-    "strain and angle"
-   ],
-   "a": 4,
-   "s": "Solid angle $d \\Omega=\\frac{d A}{r^2}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Strain $=\\frac{\\Delta l}{l}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Angle measured in radians is also dimensionless $\\left[\\mathrm{M}^0 \\mathrm{~L}^{\\circ} \\mathrm{T}^0\\right]$ $\\theta=\\frac{I}{r}$",
-   "c": "Units and Dimensions",
-   "topic": "Dimensions",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-quantities-which-have-the-same-dimensions-as-66bcc0aeae81d148616b2b3f"
-  },
-  {
    "id": "gm-682c9a97c2281abe1696a0b8",
-   "no": 2,
+   "no": 1,
    "q": "A balloon is made of a material of surface tension $S$ and its inflation outlet (from where gas is filled in it) has small area $A$ . It is filled with a gas of density $\\rho$ and takes a spherical shape of radius $R$ . When the gas is allowed to flow freely out of it, its radius changes from $R$ to 0 (zero) in time $T$ . If the speed $\\eta(r)$ of gas coming out of the balloon depends on $r$ as $r^\\alpha$ and $T \\propto S^\\alpha A^\\beta \\rho^\\gamma R^\\delta$ then",
    "o": [
     "$a=\\frac{1}{2}, \\alpha=\\frac{1}{2}, \\beta=-1, \\gamma=+1, \\delta=\\frac{3}{2}$",
@@ -48,48 +28,48 @@
    "url": "https://www.getmarks.app/exams/questions/a-balloon-is-made-of-a-material-of-682c9a97c2281abe1696a0b8"
   },
   {
-   "id": "gm-6a3d1aed6497277835df1876",
-   "no": 3,
-   "q": "Consider that $\\sigma_s$ , $k_B$ , b represent Stefan-Boltzmann constant, Boltzmann constant and Wien's displacement law constant, respectively. The dimension of $\\sigma_s k_B^{-1}b$ is :",
+   "id": "gm-66bcc0aeae81d148616b2b3f",
+   "no": 2,
+   "q": "The quantities which have the same dimensions as those of solid angle are:",
    "o": [
-    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-4}]$",
-    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
-    "$[\\text{L}^{-1}\\text{K}^{-2}]$",
-    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-3}]$"
+    "stress and angle",
+    "strain and arc",
+    "angular speed and stress",
+    "strain and angle"
    ],
-   "a": 2,
-   "s": "The dimensional formula for the Stefan-Boltzmann constant $\\sigma_s$ is obtained from the relation $E = \\sigma_s A t T^4$ , where $E$ is energy, $A$ is area, $t$ is time, and $T$ is temperature: $[\\sigma_s] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{L}^2][\\text{T}][\\text{K}^4]} = [\\text{M}\\text{T}^{-3}\\text{K}^{-4}]$ The dimensional formula for the Boltzmann constant $k_B$ is obtained from $E = k_B T$ : $[k_B] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{K}]} = [\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]$ The dimensional formula for Wien's displacement constant $b$ is obtained from $\\lambda_{\\text{max}} T = b$ : $[b] = [\\text{L}][\\text{K}] = [\\text{L}\\text{K}]$ Now, substituting these dimensions into the given expression $\\sigma_s k_B^{-1} b$ : $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\sigma_s][b]}{[k_B]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{T}^{-3}\\text{K}^{-4}][\\text{L}\\text{K}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{L}\\text{T}^{-3}\\text{K}^{-3}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = [\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$ Answer: $[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
+   "a": 4,
+   "s": "Solid angle $d \\Omega=\\frac{d A}{r^2}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Strain $=\\frac{\\Delta l}{l}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Angle measured in radians is also dimensionless $\\left[\\mathrm{M}^0 \\mathrm{~L}^{\\circ} \\mathrm{T}^0\\right]$ $\\theta=\\frac{I}{r}$",
    "c": "Units and Dimensions",
    "topic": "Dimensions",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/consider-that-b-represent-stefan-boltzmann-constant-6a3d1aed6497277835df1876"
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-quantities-which-have-the-same-dimensions-as-66bcc0aeae81d148616b2b3f"
   },
   {
-   "id": "gm-682c9a9ac2281abe1696a0ca",
-   "no": 4,
-   "q": "A physical quantity $P$ is related to four observations $a, b, c$ and $d$ as follows : $P=a^3 b^2 / c \\sqrt{d}$ The percentage errors of measurement in $a, b, c$ and $d$ are $1 \\%, 3 \\%, 2 \\%$ and $4 \\%$ respectively. The percentage error in the quantity $P$ is",
+   "id": "gm-66bcc0b2ae81d148616b2b60",
+   "no": 3,
+   "q": "A force defined by $F=\\alpha t^2+\\beta t$ acts on a particle at a given time $t$ . The factor which is dimensionless, if $\\alpha$ and $\\beta$ are constants, is:",
    "o": [
-    "$10 \\%$",
-    "$2 \\%$",
-    "$13 \\%$",
-    "$15 \\%$"
+    "$\\alpha t / \\beta$",
+    "$\\alpha \\beta t$",
+    "$\\alpha \\beta / t$",
+    "$\\beta t / \\alpha$"
    ],
-   "a": 3,
-   "s": "$\\begin{aligned} & P=a^3 b^2 c^{-1} d^{-1 / 2} \\\\ & \\left(\\frac{\\Delta P}{P} \\times 100\\right)=\\left(\\frac{3 \\Delta a}{a}+\\frac{2 \\Delta b}{b}+\\frac{1 \\Delta c}{c}+\\frac{1}{2} \\frac{3 \\Delta d}{d}\\right) \\times 100 \\\\ & =3(1 \\%)+2(3 \\%)+1(2 \\%)+\\frac{1}{2}(4 \\%) \\\\ & =13 \\%\\end{aligned}$",
+   "a": 1,
+   "s": "From principle of homogeneity $\\begin{aligned} & {[F]=\\left[\\alpha t^2\\right]=[\\beta t]} \\\\ & {[\\alpha]=\\frac{[F]}{\\left[t^2\\right]} \\text { and }[\\beta]=\\frac{[F]}{[t]}} \\\\ & \\therefore \\quad[\\alpha][t]=[\\beta] \\\\ & \\therefore \\quad \\frac{\\alpha t}{\\beta}=\\text { dimensionless } \\end{aligned}$",
    "c": "Units and Dimensions",
-   "topic": "Errors of Measurement",
+   "topic": "Dimensions",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-is-related-to-four-observations-682c9a9ac2281abe1696a0ca"
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-force-defined-by-acts-on-a-particle-66bcc0b2ae81d148616b2b60"
   },
   {
    "id": "gm-66bcc099ae81d148616b2a98",
-   "no": 5,
+   "no": 4,
    "q": "The potential energy of a particle moving along $x$ -direction varies as $V=\\frac{A x^2}{\\sqrt{x}+B}$ . The dimensions of $\\frac{A^2}{B}$ are:",
    "o": [
     "$\\left[\\mathrm{M}^{3 / 2} \\mathrm{~L}^{1 / 2} \\mathrm{~T}^{-3}\\right]$",
@@ -109,7 +89,7 @@
   },
   {
    "id": "gm-66bcc07cae81d148616b29ac",
-   "no": 6,
+   "no": 5,
    "q": "The mechanical quantity, which has dimensions of reciprocal of mass $\\left(\\mathrm{M}^{-1}\\right)$ is",
    "o": [
     "Torque",
@@ -129,7 +109,7 @@
   },
   {
    "id": "gm-66bcc030ae81d148616b2752",
-   "no": 7,
+   "no": 6,
    "q": "Plane angle and solid angle have:",
    "o": [
     "Dimensions but no units",
@@ -149,7 +129,7 @@
   },
   {
    "id": "gm-66bcc030ae81d148616b2753",
-   "no": 8,
+   "no": 7,
    "q": "The dimensions MLT A - 2 - 2 belong to the",
    "o": [
     "self inductance",
@@ -168,24 +148,84 @@
    "url": "https://www.getmarks.app/exams/questions/the-dimensions-mlt-a-2-2-66bcc030ae81d148616b2753"
   },
   {
-   "id": "gm-66bcc0b2ae81d148616b2b60",
-   "no": 9,
-   "q": "A force defined by $F=\\alpha t^2+\\beta t$ acts on a particle at a given time $t$ . The factor which is dimensionless, if $\\alpha$ and $\\beta$ are constants, is:",
+   "id": "gm-6a3d1aed6497277835df1876",
+   "no": 8,
+   "q": "Consider that $\\sigma_s$ , $k_B$ , b represent Stefan-Boltzmann constant, Boltzmann constant and Wien's displacement law constant, respectively. The dimension of $\\sigma_s k_B^{-1}b$ is :",
    "o": [
-    "$\\alpha t / \\beta$",
-    "$\\alpha \\beta t$",
-    "$\\alpha \\beta / t$",
-    "$\\beta t / \\alpha$"
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-4}]$",
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
+    "$[\\text{L}^{-1}\\text{K}^{-2}]$",
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-3}]$"
    ],
-   "a": 1,
-   "s": "From principle of homogeneity $\\begin{aligned} & {[F]=\\left[\\alpha t^2\\right]=[\\beta t]} \\\\ & {[\\alpha]=\\frac{[F]}{\\left[t^2\\right]} \\text { and }[\\beta]=\\frac{[F]}{[t]}} \\\\ & \\therefore \\quad[\\alpha][t]=[\\beta] \\\\ & \\therefore \\quad \\frac{\\alpha t}{\\beta}=\\text { dimensionless } \\end{aligned}$",
+   "a": 2,
+   "s": "The dimensional formula for the Stefan-Boltzmann constant $\\sigma_s$ is obtained from the relation $E = \\sigma_s A t T^4$ , where $E$ is energy, $A$ is area, $t$ is time, and $T$ is temperature: $[\\sigma_s] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{L}^2][\\text{T}][\\text{K}^4]} = [\\text{M}\\text{T}^{-3}\\text{K}^{-4}]$ The dimensional formula for the Boltzmann constant $k_B$ is obtained from $E = k_B T$ : $[k_B] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{K}]} = [\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]$ The dimensional formula for Wien's displacement constant $b$ is obtained from $\\lambda_{\\text{max}} T = b$ : $[b] = [\\text{L}][\\text{K}] = [\\text{L}\\text{K}]$ Now, substituting these dimensions into the given expression $\\sigma_s k_B^{-1} b$ : $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\sigma_s][b]}{[k_B]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{T}^{-3}\\text{K}^{-4}][\\text{L}\\text{K}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{L}\\text{T}^{-3}\\text{K}^{-3}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = [\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$ Answer: $[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
    "c": "Units and Dimensions",
    "topic": "Dimensions",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/a-force-defined-by-acts-on-a-particle-66bcc0b2ae81d148616b2b60"
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-that-b-represent-stefan-boltzmann-constant-6a3d1aed6497277835df1876"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0ca",
+   "no": 9,
+   "q": "A physical quantity $P$ is related to four observations $a, b, c$ and $d$ as follows : $P=a^3 b^2 / c \\sqrt{d}$ The percentage errors of measurement in $a, b, c$ and $d$ are $1 \\%, 3 \\%, 2 \\%$ and $4 \\%$ respectively. The percentage error in the quantity $P$ is",
+   "o": [
+    "$10 \\%$",
+    "$2 \\%$",
+    "$13 \\%$",
+    "$15 \\%$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & P=a^3 b^2 c^{-1} d^{-1 / 2} \\\\ & \\left(\\frac{\\Delta P}{P} \\times 100\\right)=\\left(\\frac{3 \\Delta a}{a}+\\frac{2 \\Delta b}{b}+\\frac{1 \\Delta c}{c}+\\frac{1}{2} \\frac{3 \\Delta d}{d}\\right) \\times 100 \\\\ & =3(1 \\%)+2(3 \\%)+1(2 \\%)+\\frac{1}{2}(4 \\%) \\\\ & =13 \\%\\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-is-related-to-four-observations-682c9a9ac2281abe1696a0ca"
+  },
+  {
+   "id": "gm-66bcbe49ae81d148616b1815",
+   "no": 10,
+   "q": "If the dimensions of a physical quantity are given by $\\left[\\mathrm{M}^{\\mathrm{a}} \\mathrm{L}^{\\mathrm{b}} \\mathrm{T}^{\\mathrm{c}}\\right]$ , then the physical quantity will be :",
+   "o": [
+    "Force if $a=0, b=-1, c=-2$",
+    "Pressure if $\\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$",
+    "Velocity if $a=1, b=0, c=-1$",
+    "Acceleration if $a=1, b=1, c=-2$"
+   ],
+   "a": 2,
+   "s": "$$ [\\mathrm{P}]=\\frac{\\mathrm{F}}{\\mathrm{A}}=\\left[\\frac{\\mathrm{MLT}^{-2}}{\\mathrm{~L}^2}\\right]=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right] $$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-the-dimensions-of-a-physical-quantity-are-66bcbe49ae81d148616b1815"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18dd",
+   "no": 11,
+   "q": "If the dimensions of a physical quantity are given by $\\mathrm{M}^{\\mathrm{a}} \\mathrm{L}^{\\mathrm{b}} \\mathrm{T}^c$ , then the physical quantity will be",
+   "o": [
+    "pressure if $\\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$",
+    "velocity if $a=1, b=0, c=-1$",
+    "acceleration if a $=1, b=1, c=-2$",
+    "force if $\\mathrm{a}=0, \\mathrm{~b}=-1, \\mathrm{c}=-2$"
+   ],
+   "a": 1,
+   "s": "(i) Dimensions of velocity $=\\left[\\mathrm{M}^0 \\mathrm{~L}^1 \\mathrm{~T}^{-1}\\right]$ Here, $a=0, b=1, c=-1$ (ii) Dimensions of acceleration $=\\left[\\mathrm{M}^0 \\mathrm{~L}^1 \\mathrm{~T}^{-2}\\right]$ Here, $\\quad a=0, b=1, c=-2$ (iii) Dimensions of force $=\\left[\\mathrm{M}^1 \\mathrm{~L}^1 \\mathrm{~T}^{-2}\\right]$ Here, $a=1, b=1, T=-2$ (iv) Dimensions of pressure $=\\left[\\mathrm{M}^1 \\mathrm{~L}^{-1} \\mathrm{~T}^{-2}\\right]$ $\\therefore$ Here, $\\quad \\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$ $\\therefore$ The physical quantity is pressure.",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-the-dimensions-of-a-physical-quantity-are-66bcbe62ae81d148616b18dd"
   }
  ]
 }

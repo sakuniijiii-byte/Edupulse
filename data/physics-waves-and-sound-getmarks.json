@@ -8,28 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-66bcc099ae81d148616b2a96",
-   "no": 1,
-   "q": "The displacement of a travelling wave $y=C \\sin \\frac{2 \\pi}{\\lambda}$ (at $-x$ ) where $t$ is time, $x$ is distance and $\\lambda$ is the wavelength, all in S.I. units. Then the frequency of the wave is",
-   "o": [
-    "$\\frac{2 \\pi \\lambda}{a}$",
-    "$\\frac{2 \\pi a}{\\lambda}$",
-    "$\\frac{\\lambda}{a}$",
-    "$\\frac{a}{\\lambda}$"
-   ],
-   "a": 4,
-   "s": "$y=c \\sin \\frac{2 \\pi}{\\lambda}($ at $-x)$ $y=c \\sin \\left(\\frac{2 \\pi}{\\lambda}\\right.$ at $\\left.-\\frac{2 \\pi}{\\lambda} x\\right)$ Comparing with $y=A \\sin (\\omega \\hbar-k x)$ $\\omega=2 \\pi f=\\frac{2 \\pi a}{\\lambda}$ $f=\\frac{a}{\\lambda}$",
-   "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-a-travelling-wave-at-66bcc099ae81d148616b2a96"
-  },
-  {
    "id": "gm-66bcc064ae81d148616b28f4",
-   "no": 2,
+   "no": 1,
    "q": "The ratio of frequencies of fundamental harmonic produced by an open pipe to that of closed pipe having the same length is:",
    "o": [
     "3 : 1",
@@ -48,64 +28,84 @@
    "url": "https://www.getmarks.app/exams/questions/the-ratio-of-frequencies-of-fundamental-harmonic-produced-66bcc064ae81d148616b28f4"
   },
   {
-   "id": "gm-66bcc07eae81d148616b29bc",
+   "id": "gm-66bcc002ae81d148616b25e4",
+   "no": 2,
+   "q": "The length of the string of a musical instrument is 90 &#160; cm and has a fundamental frequency of 120 &#160; Hz . Where should it be pressed to produce fundamental frequency of 180 &#160; Hz ?",
+   "o": [
+    "75 &#160; cm",
+    "60 &#160; cm",
+    "45 &#160; cm",
+    "80 &#160; cm"
+   ],
+   "a": 2,
+   "s": "The fundamental frequency in terms of speed of wave and length between two boundaries, &#957; = v 2 l , it means. &#957; 1 &#957; 2 = l 2 l 1 &#8658; l 2 = l 1 &#957; 1 &#957; 2 = 90 &#215; 120 180 = 60 &#160; cm",
+   "c": "Waves and Sound",
+   "topic": "Vibration of String",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-length-of-the-string-of-a-musical-66bcc002ae81d148616b25e4"
+  },
+  {
+   "id": "gm-66bcbfa9ae81d148616b2318",
    "no": 3,
-   "q": "The $4^{\\text {th }}$ overtone of a closed organ pipe is same as that of $3^{\\text {rd }}$ overtone of an open pipe. The ratio of the length of the closed pipe to the length of the open pipe is:",
+   "q": "The fundamental frequency in an open organ pipe is equal to the third harmonic of closed organ pipe. If the length of the closed organ pipe is 20 cm, the length of the open organ pipe is",
    "o": [
-    "$9: 8$",
-    "$7: 9$",
-    "$8: 9$",
-    "$9: 7$"
+    "12 . 5 &#160; cm",
+    "8 &#160; cm",
+    "13 . 2 &#160; cm",
+    "16 &#160; cm"
    ],
-   "a": 1,
-   "s": "$4^{\\text {th }}$ overtone for closed organ pipe $\\rightarrow 9^{\\text {th }}$ harmonic $3^{\\text {rd }}$ overtone for open organ pipe $\\rightarrow 4^{\\text {th }}$ harmonic $\\begin{aligned} & 9\\left(\\frac{V}{4 I_c}\\right)=4\\left(\\frac{V}{2 I_o}\\right) \\\\ & \\frac{I_c}{I_o}=\\frac{9}{8}\\end{aligned}$",
+   "a": 3,
+   "s": "For closed organ pipe, third harmonic 3 v 4 l cop For open organ pipe, fundamental frequency v 2 l oop . According to question f o o p = 3 f c o p &#8658; v 2 l o o p = 3 v 4 l c o p l o o p = 2 3 &#215; l c o p = 2 3 &#215; 20 &#8776; 13.2 &#160; c m",
    "c": "Waves and Sound",
    "topic": "Organ Pipe (Vibration of Air Column)",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-overtone-of-a-closed-organ-pipe-is-66bcc07eae81d148616b29bc"
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/the-fundamental-frequency-in-an-open-organ-pipe-66bcbfa9ae81d148616b2318"
   },
   {
-   "id": "gm-66bcc032ae81d148616b2765",
+   "id": "gm-66bcbf92ae81d148616b2265",
    "no": 4,
-   "q": "If the initial tension on a stretched string is doubled, then the ratio of the initial and final speeds of a transverse wave along the string is:",
+   "q": "Two cars moving in opposite directions approach each other with speed of 22 &#160; m &#160; s - 1 and 16.5 &#160; m &#160; s - 1 respectively. The driver of the first car blows a horn having a frequency 400 &#8201; &#8201; Hz . The frequency heard by the driver of the second car is [velocity of sound 340 &#160; m &#160; s - 1 ]",
    "o": [
-    "2 : 1",
-    "1 : 2",
-    "1 : 2",
-    "1 : 1"
+    "350 &#8201;&#8201; Hz",
+    "361 &#8201;&#8201; Hz",
+    "411 &#8201;&#8201; Hz",
+    "448 &#8201;&#8201; Hz"
    ],
-   "a": 2,
-   "s": "Case 1: T 1 = T Case 2: T 2 = 2 T We know, speed of transverse wave is related to tension by v = T &#956; , here, &#956; is mass per unit length of the string. &#8756; &#160; v 1 v 2 = T 1 T 2 = T 2 T = 1 2 = 1 : 2",
+   "a": 4,
+   "s": "Due to Doppler&rsquo;s effect, when both observer and source are moving towards each other, then, the frequency measured by the observer differs from the actual frequency generated by the source. Thus, the apparent frequency, f A = f v + v 0 v - v s = 400 &#160; 340 + 16.5 340 - 22 f A = 448 &#160; Hz",
    "c": "Waves and Sound",
-   "topic": "Basics of Mechanical Waves",
+   "topic": "Doppler's Effect",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/if-the-initial-tension-on-a-stretched-string-66bcc032ae81d148616b2765"
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/two-cars-moving-in-opposite-directions-approach-each-66bcbf92ae81d148616b2265"
   },
   {
-   "id": "gm-66bcc04bae81d148616b282c",
+   "id": "gm-66bcbf7cae81d148616b21b1",
    "no": 5,
-   "q": "An organ pipe filled with a gas at $27^{\\circ} \\mathrm{C}$ resonates at $400 \\mathrm{~Hz}$ in its fundamental mode. If it is filled with the same gas at $90^{\\circ} \\mathrm{C}$ , the resonance frequency at the same mode will be:",
+   "q": "The second overtone of an open organ pipe has the same frequency as the first overtone of a closed pipe which is L meter long. The length of the open pipe will be",
    "o": [
-    "$420 \\mathrm{~Hz}$",
-    "$440 \\mathrm{~Hz}$",
-    "$484 \\mathrm{~Hz}$",
-    "$512 \\mathrm{~Hz}$"
+    "L",
+    "2 L",
+    "L 2",
+    "4 L"
    ],
    "a": 2,
-   "s": "As per question, we have; frequency, $f=\\frac{v}{4 l}$ Hence, $\\begin{array}{l} \\Rightarrow \\frac{4 l}{f_2} =\\frac{v_1}{v_2} \\\\ \\Rightarrow \\frac{400}{f_2} =\\sqrt{\\frac{\\mathrm{T}_1}{\\mathrm{~T}_2}} \\\\ \\Rightarrow \\frac{400}{f_2} =\\sqrt{\\frac{300}{363}} \\\\ \\Rightarrow [\\because \\mathrm{V} \\propto \\sqrt{\\mathrm{T}}] \\\\ \\Rightarrow f_2 =\\sqrt{\\frac{363}{300}} \\times 400 \\\\ \\Rightarrow f_2 =440 \\mathrm{~Hz} \\end{array}$",
+   "s": "Let the length of open organ pipe be $L'$ . Frequency of second overtone of open organ pipe is given as, f 1 = 3 v 2 L ' , where v is speed of sound in air. Frequency of first overtone of closed pipe is given as, f 2 = 3 v 4 L . According to question, f 1 = f 2 3 v 2 L ' = 3 v 4 L &#8658; L ' = 2 L . Hence, length of open organ pipe must be twice the length of closed organ pipe.",
    "c": "Waves and Sound",
    "topic": "Organ Pipe (Vibration of Air Column)",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/an-organ-pipe-filled-with-a-gas-at-66bcc04bae81d148616b282c"
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-second-overtone-of-an-open-organ-pipe-66bcbf7cae81d148616b21b1"
   },
   {
    "id": "gm-66bcbfecae81d148616b2531",
@@ -128,28 +128,108 @@
    "url": "https://www.getmarks.app/exams/questions/in-a-guitar-two-strings-a-and-b-66bcbfecae81d148616b2531"
   },
   {
-   "id": "gm-66bcc002ae81d148616b25e4",
+   "id": "gm-66bcc099ae81d148616b2a96",
    "no": 7,
-   "q": "The length of the string of a musical instrument is 90 &#160; cm and has a fundamental frequency of 120 &#160; Hz . Where should it be pressed to produce fundamental frequency of 180 &#160; Hz ?",
+   "q": "The displacement of a travelling wave $y=C \\sin \\frac{2 \\pi}{\\lambda}$ (at $-x$ ) where $t$ is time, $x$ is distance and $\\lambda$ is the wavelength, all in S.I. units. Then the frequency of the wave is",
    "o": [
-    "75 &#160; cm",
-    "60 &#160; cm",
-    "45 &#160; cm",
-    "80 &#160; cm"
+    "$\\frac{2 \\pi \\lambda}{a}$",
+    "$\\frac{2 \\pi a}{\\lambda}$",
+    "$\\frac{\\lambda}{a}$",
+    "$\\frac{a}{\\lambda}$"
    ],
-   "a": 2,
-   "s": "The fundamental frequency in terms of speed of wave and length between two boundaries, &#957; = v 2 l , it means. &#957; 1 &#957; 2 = l 2 l 1 &#8658; l 2 = l 1 &#957; 1 &#957; 2 = 90 &#215; 120 180 = 60 &#160; cm",
+   "a": 4,
+   "s": "$y=c \\sin \\frac{2 \\pi}{\\lambda}($ at $-x)$ $y=c \\sin \\left(\\frac{2 \\pi}{\\lambda}\\right.$ at $\\left.-\\frac{2 \\pi}{\\lambda} x\\right)$ Comparing with $y=A \\sin (\\omega \\hbar-k x)$ $\\omega=2 \\pi f=\\frac{2 \\pi a}{\\lambda}$ $f=\\frac{a}{\\lambda}$",
    "c": "Waves and Sound",
-   "topic": "Vibration of String",
+   "topic": "Travelling Waves",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-length-of-the-string-of-a-musical-66bcc002ae81d148616b25e4"
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-displacement-of-a-travelling-wave-at-66bcc099ae81d148616b2a96"
+  },
+  {
+   "id": "gm-66bcbf7cae81d148616b21b2",
+   "no": 8,
+   "q": "Three sound waves of equal amplitudes have frequencies, ( n &#160; &#8211; &#160; 1 ) , &#160; n , &#160; ( n &#160; + &#160; 1 ) . They superimpose to give beats. The number of beats produced per second will be",
+   "o": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "a": 4,
+   "s": "Number of beats = 2 . Maximum difference between the given frequencies.",
+   "c": "Waves and Sound",
+   "topic": "Beats",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/three-sound-waves-of-equal-amplitudes-have-frequencies-66bcbf7cae81d148616b21b2"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1872",
+   "no": 9,
+   "q": "For sound waves, if the number of nodes for the $5^{th}$ harmonic of an open-ended pipe is $n$ and that for the $9^{th}$ harmonic of the same pipe with one of its ends closed is $m$ , the ratio $\\dfrac{n}{m}$ is :",
+   "o": [
+    "$\\dfrac{3}{5}$",
+    "$\\dfrac{5}{9}$",
+    "$\\dfrac{9}{5}$",
+    "$1$"
+   ],
+   "a": 4,
+   "s": "For an open-ended pipe, the $p^{th}$ harmonic contains $p$ nodes and $p+1$ antinodes. For the $5^{th}$ harmonic of the open-ended pipe, the number of nodes is $n = 5$ . For a pipe closed at one end, only odd harmonics are present. The $q^{th}$ harmonic (where $q$ is an odd integer) contains $\\dfrac{q+1}{2}$ nodes and $\\dfrac{q+1}{2}$ antinodes. For the $9^{th}$ harmonic of the closed pipe, the number of nodes is $m = \\dfrac{9+1}{2} = 5$ . The ratio of the number of nodes is $\\dfrac{n}{m} = \\dfrac{5}{5} = 1$ .",
+   "c": "Waves and Sound",
+   "topic": "Organ Pipe (Vibration of Air Column)",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-sound-waves-if-the-number-of-nodes-6a3d1aed6497277835df1872"
+  },
+  {
+   "id": "gm-682c9a9bc2281abe1696a0cd",
+   "no": 10,
+   "q": "A pipe open at both ends has a fundamental frequency $f$ in air. The pipe is now dipped vertically in a water drum to half of its length. The fundamental frequency of the air column is now equal to :",
+   "o": [
+    "$\\frac{f}{2}$",
+    "$f$",
+    "$\\frac{3 f}{2}$",
+    "$2 f$"
+   ],
+   "a": 2,
+   "s": "For open pipe $\\mathrm{f}=\\frac{\\mathrm{V}}{2 \\ell}$ When half of its length is dipped in water, Now it is COP. $\\begin{aligned} & \\mathrm{f}^{\\prime}=\\frac{\\mathrm{V}}{4(\\ell / 2)} \\\\ & \\mathrm{f}^{\\prime}=\\frac{\\mathrm{V}}{2 \\ell} \\\\ & \\mathrm{f}^{\\prime}=\\mathrm{f}\\end{aligned}$",
+   "c": "Waves and Sound",
+   "topic": "Organ Pipe (Vibration of Air Column)",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-pipe-open-at-both-ends-has-a-682c9a9bc2281abe1696a0cd"
+  },
+  {
+   "id": "gm-66bcc04bae81d148616b282c",
+   "no": 11,
+   "q": "An organ pipe filled with a gas at $27^{\\circ} \\mathrm{C}$ resonates at $400 \\mathrm{~Hz}$ in its fundamental mode. If it is filled with the same gas at $90^{\\circ} \\mathrm{C}$ , the resonance frequency at the same mode will be:",
+   "o": [
+    "$420 \\mathrm{~Hz}$",
+    "$440 \\mathrm{~Hz}$",
+    "$484 \\mathrm{~Hz}$",
+    "$512 \\mathrm{~Hz}$"
+   ],
+   "a": 2,
+   "s": "As per question, we have; frequency, $f=\\frac{v}{4 l}$ Hence, $\\begin{array}{l} \\Rightarrow \\frac{4 l}{f_2} =\\frac{v_1}{v_2} \\\\ \\Rightarrow \\frac{400}{f_2} =\\sqrt{\\frac{\\mathrm{T}_1}{\\mathrm{~T}_2}} \\\\ \\Rightarrow \\frac{400}{f_2} =\\sqrt{\\frac{300}{363}} \\\\ \\Rightarrow [\\because \\mathrm{V} \\propto \\sqrt{\\mathrm{T}}] \\\\ \\Rightarrow f_2 =\\sqrt{\\frac{363}{300}} \\times 400 \\\\ \\Rightarrow f_2 =440 \\mathrm{~Hz} \\end{array}$",
+   "c": "Waves and Sound",
+   "topic": "Organ Pipe (Vibration of Air Column)",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-organ-pipe-filled-with-a-gas-at-66bcc04bae81d148616b282c"
   },
   {
    "id": "gm-66bcbfd6ae81d148616b2482",
-   "no": 8,
+   "no": 12,
    "q": "A tuning fork with frequency $800 \\mathrm{~Hz}$ produces resonance in a resonance column tube with upper end open and lower end closed by water surface. Successive resonance are observed at length $9.75 \\mathrm{~cm}, 31.25 \\mathrm{~cm}$ and $52.75 \\mathrm{~cm}$ . The speed of sound in air is",
    "o": [
     "$500 \\mathrm{~m} / \\mathrm{s}$",
@@ -169,7 +249,7 @@
   },
   {
    "id": "gm-66bcbfa9ae81d148616b2319",
-   "no": 9,
+   "no": 13,
    "q": "A tuning fork is used to produce resonance in glass tube. The length of the air column in this tube can be adjusted by a variable piston. At room temperature of 27 &#160;o C two successive resonances are produced at 20 &#160; cm and 73 &#160; cm of column length. If the frequency of the tuning fork is 320 &#160; Hz , the velocity of sound in air at 27 &#160;o C is",
    "o": [
     "350 &#160; m &#160; s - 1",
@@ -188,88 +268,48 @@
    "url": "https://www.getmarks.app/exams/questions/a-tuning-fork-is-used-to-produce-resonance-66bcbfa9ae81d148616b2319"
   },
   {
-   "id": "gm-66bcbf93ae81d148616b2266",
-   "no": 10,
-   "q": "The two nearest harmonics of a tube closed at one end and open at other end are 220 Hz and 260 Hz. What is the fundamental frequency of the system?",
+   "id": "gm-66bcc07eae81d148616b29bc",
+   "no": 14,
+   "q": "The $4^{\\text {th }}$ overtone of a closed organ pipe is same as that of $3^{\\text {rd }}$ overtone of an open pipe. The ratio of the length of the closed pipe to the length of the open pipe is:",
    "o": [
-    "10 Hz",
-    "20 Hz",
-    "30 Hz",
-    "40 Hz"
+    "$9: 8$",
+    "$7: 9$",
+    "$8: 9$",
+    "$9: 7$"
+   ],
+   "a": 1,
+   "s": "$4^{\\text {th }}$ overtone for closed organ pipe $\\rightarrow 9^{\\text {th }}$ harmonic $3^{\\text {rd }}$ overtone for open organ pipe $\\rightarrow 4^{\\text {th }}$ harmonic $\\begin{aligned} & 9\\left(\\frac{V}{4 I_c}\\right)=4\\left(\\frac{V}{2 I_o}\\right) \\\\ & \\frac{I_c}{I_o}=\\frac{9}{8}\\end{aligned}$",
+   "c": "Waves and Sound",
+   "topic": "Organ Pipe (Vibration of Air Column)",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-overtone-of-a-closed-organ-pipe-is-66bcc07eae81d148616b29bc"
+  },
+  {
+   "id": "gm-66bcbf65ae81d148616b20fd",
+   "no": 15,
+   "q": "A uniform rope of length L and mass m 1 , hangs vertically from a rigid support. A block of mass m 2 is attached to the free end of the rope. A transverse pulse of wavelength &#955; 1 is produced at the lower end of the rope. The wavelength of the pulse when it reaches the top of the rope is &#955; 2 . The ratio &#955; 2 &#955; 1 is:",
+   "o": [
+    "m 2 m 1",
+    "m 1 + m 2 m 2",
+    "m 1 m 2",
+    "m 1 + m 2 m 1"
    ],
    "a": 2,
-   "s": "Two successive frequencies of closed pipe n v 4 l = 220 ....(i) n + 2 v 4 l = 260 ......(ii) Dividing (ii) by (i), we get n + 2 n = 260 220 = 13 11 11 n + 22 = 13 n n = 11 So, 11 v 4 l = 220 v 4 l = 20 So fundamental frequency is 20 Hz.",
+   "s": "The situation in the rope is given below, The velocity of the wave at the bottom of the rope is given by, v = T &#956; ; where T is tension and &#956; is linear mass density of the string. v 1 = m 2 g L m 1 Hence, the wavelength for frequency f will be, &#955; 1 = v 1 f = 1 f m 2 g L m 2 Similarly, at top the velocity will be, v 1 = ( m 1 + m 2 ) g L m 1 And, the wavelength will be, &#955; 2 = 1 f ( m 1 + m 2 ) g L m 1 Hence, the ratio of both wavelengths will be, &#955; 2 &#955; 1 = m 1 + m 2 m 2 .",
    "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/the-two-nearest-harmonics-of-a-tube-closed-66bcbf93ae81d148616b2266"
-  },
-  {
-   "id": "gm-66bcbf66ae81d148616b20fe",
-   "no": 11,
-   "q": "An air column, closed at one end and open at the other, resonates with a tuning fork when the smallest length of the column is 50 &#8201; &#8201; cm . The next larger length of the column resonating with the same tuning fork is:",
-   "o": [
-    "66.7 &#x2009; &#x2009; cm",
-    "100 &#x2009; &#x2009; cm",
-    "150 &#x2009; &#x2009; cm",
-    "200 &#x2009; &#x2009; cm"
-   ],
-   "a": 3,
-   "s": "First minimum resonating length for closed organ pipe = λ 4 = 50 cm ∴ Next larger length of air column = 3 λ 4 = 150 cm",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
+   "topic": "Vibration of String",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2016",
    "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/an-air-column-closed-at-one-end-and-66bcbf66ae81d148616b20fe"
-  },
-  {
-   "id": "gm-66bcbf7cae81d148616b21b2",
-   "no": 12,
-   "q": "Three sound waves of equal amplitudes have frequencies, ( n &#160; &#8211; &#160; 1 ) , &#160; n , &#160; ( n &#160; + &#160; 1 ) . They superimpose to give beats. The number of beats produced per second will be",
-   "o": [
-    "1",
-    "4",
-    "3",
-    "2"
-   ],
-   "a": 4,
-   "s": "Number of beats = 2 . Maximum difference between the given frequencies.",
-   "c": "Waves and Sound",
-   "topic": "Beats",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/three-sound-waves-of-equal-amplitudes-have-frequencies-66bcbf7cae81d148616b21b2"
-  },
-  {
-   "id": "gm-66bcbf39ae81d148616b1f99",
-   "no": 13,
-   "q": "The fundamental frequency of a closed organ pipe of length 20 cm is equal to the second overtone of an organ pipe open at both the ends. The length of the organ pipe open at both the ends is",
-   "o": [
-    "80 &#160; cm",
-    "100 &#160; cm",
-    "120 &#160; cm",
-    "140 &#160; cm"
-   ],
-   "a": 3,
-   "s": "For closed organ pipe, \\(n_c=\\frac{V}{4 l}\\) For open organ pipe, \\(n_0=\\frac{V}{2 l^{\\prime}}\\) For the second overtone of an open organ pipe, \\(\\begin{aligned} & n^{\\prime}=3 n_0=\\frac{3 V}{2 l^{\\prime \\prime}} \\\\ & n_c=n^{\\prime} \\\\ & \\frac{V}{4 l}=\\frac{3 V}{2 l^{\\prime}} \\\\ & l^{\\prime}=6 l=6 \\times 20 \\\\ & l^{\\prime}=120 \\mathrm{~cm} \\end{aligned}\\)",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2015",
-   "year": 2015,
-   "url": "https://www.getmarks.app/exams/questions/the-fundamental-frequency-of-a-closed-organ-pipe-66bcbf39ae81d148616b1f99"
+   "url": "https://www.getmarks.app/exams/questions/a-uniform-rope-of-length-l-and-mass-66bcbf65ae81d148616b20fd"
   },
   {
    "id": "gm-66bcbf4fae81d148616b204d",
-   "no": 14,
+   "no": 16,
    "q": "A string is stretched between fixed points separated by 75.0 cm. It is observed to have resonant frequencies of 420 Hz and 315 Hz. There are no other resonant frequencier between these two. The lowest resonant frequency for this string is:",
    "o": [
     "205 Hz",
@@ -288,84 +328,44 @@
    "url": "https://www.getmarks.app/exams/questions/a-string-is-stretched-between-fixed-points-separated-66bcbf4fae81d148616b204d"
   },
   {
-   "id": "gm-66bcbf22ae81d148616b1ee2",
-   "no": 15,
-   "q": "A speeding motorcyclist sees traffic jam ahead of him. He slows down to 36 k m / h o u r . He finds that traffic has eased and a car moving ahead of him at 18 k m / h o u r is honking at a frequency of 1392 &#160; H z . If the speed of sound is 343 m / s , the frequency of the honk as heard by him will be:",
-   "o": [
-    "1332 H z",
-    "1372 H z",
-    "1412 H z",
-    "1454 H z"
-   ],
-   "a": 3,
-   "s": "Apparent frequency heard by the observer is given by, f ' = f 0 V - V 0 V - V s Where, f 0 is the original frequency. V is the velocity of sound. V 0 is the velocity of the observer. V s is the velocity of source f ' = 1392 343 - - 10 343 - - 5 = 1412 &#160; H z",
-   "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2014",
-   "year": 2014,
-   "url": "https://www.getmarks.app/exams/questions/a-speeding-motorcyclist-sees-traffic-jam-ahead-of-66bcbf22ae81d148616b1ee2"
-  },
-  {
-   "id": "gm-66bcbef5ae81d148616b1d7a",
-   "no": 16,
-   "q": "A source of unknown frequency gives 4 beats/s when sounded with a source of known frequency $250 \\mathrm{~Hz}$ . The second harmonic of the source of unknown frequency gives five beats per second when sounded with a source of frequency $513 \\mathrm{~Hz}$ . The unknown frequency is",
-   "o": [
-    "$254 \\mathrm{~Hz}$",
-    "$246 \\mathrm{~Hz}$",
-    "$240 \\mathrm{~Hz}$",
-    "$260 \\mathrm{~Hz}$"
-   ],
-   "a": 1,
-   "s": "Here, We know beat frequency is the difference of the frequencies of the sources. When unknown source is sounded with known source of frequency 250 Hz, it gives 4 beats/s. It means the frequency of unknown source may be 254 Hz or 246 Hz. Now second harmonic of the source of unknown frequency gives five beats per second, when sounded with a source of frequency 513 Hz. It means the frequency of unknown source may be 518 Hz or 508 Hz. \\(\\text {As } \\frac{518}{2}=259 \\mathrm{~Hz} \\text { and } \\frac{508}{2}=254 \\mathrm{~Hz}\\) Hence unknown frequency is 254 Hz.",
-   "c": "Waves and Sound",
-   "topic": "Beats",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/a-source-of-unknown-frequency-gives-4-beats-s-66bcbef5ae81d148616b1d7a"
-  },
-  {
-   "id": "gm-66bcbf0cae81d148616b1e2e",
+   "id": "gm-66bcbf0cae81d148616b1e2d",
    "no": 17,
-   "q": "Two source $\\mathrm{P}$ and $\\mathrm{Q}$ produce notes of frequency $660 \\mathrm{~Hz}$ each. A listener moves from $\\mathrm{P}$ to $\\mathrm{Q}$ with a speed of $1 \\mathrm{~ms}^{-1}$ . If the speed of sound is $330 \\mathrm{~m} / \\mathrm{s}$ , then the number of beats heard by the listener per second will be:",
+   "q": "The length of the wire between two ends of sonometer is $100 \\mathrm{~cm}$ . What should be the positions of two bridges below the wire so that the three segments of the wire have their fundamental frequencies in the ratio $1: 3: 5$ .",
    "o": [
-    "4",
-    "8",
-    "2",
-    "zero"
+    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{500}{23} \\mathrm{~cm}$",
+    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{300}{23} \\mathrm{~cm}$",
+    "$\\frac{300}{23} \\mathrm{~cm}, \\frac{1500}{23} \\mathrm{~cm}$",
+    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{2000}{23} \\mathrm{~cm}$"
    ],
-   "a": 1,
-   "s": "$$ \\text { According to the question } $$ Speed of listener $V_L=1 \\mathrm{~ms}^{-1}$ Speed of sound $V=330 \\mathrm{~ms}^{-1}$ Frequency of each source $v=600 \\mathrm{~Hz}$ $\\therefore$ Apparent frequency due to $\\mathrm{P}=\\mathrm{V}^{\\prime}$ $=\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}$ Apparent frequency due to $\\mathrm{Q}=\\mathrm{V}^{\\prime \\prime}=$ $\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}$ $\\therefore$ No. of heat heard by the listener per second. $$ \\begin{aligned} & \\mathrm{V}^{\\prime \\prime}-\\mathrm{V}^{\\prime}=\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}-\\frac{v\\left(\\mathrm{~V}_0-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}} \\\\ & =\\frac{2 v_{\\mathrm{L}}}{v}=\\frac{2 \\times 660 \\times 1}{330}=4 \\end{aligned} $$",
+   "a": 4,
+   "s": "According to question Length of wire $=L=100 \\mathrm{~cm}$ And ratio of fundamental frequencies $$ =1: 3: 5 $$ $$ \\begin{aligned} L_1: L_2: L_3 & =\\frac{1}{1}: \\frac{1}{3}: \\frac{1}{5} \\\\ & =15: 5: 3 \\end{aligned} $$ Let $x=$ comman factor then $$ \\begin{aligned} & 15 x+5 x+3 x=100 \\\\ & \\Rightarrow \\quad 2 x=100 \\\\ & \\Rightarrow \\quad x=\\frac{100}{23} \\\\ & \\therefore \\quad L_1=15 \\times \\frac{100}{23} \\\\ & =\\frac{1500}{23} \\mathrm{~cm} \\\\ & \\therefore \\quad L_2=5 \\times \\frac{100}{23} \\\\ & =\\frac{1500}{23} \\mathrm{~cm} \\\\ & \\end{aligned} $$ $$ \\begin{aligned} \\therefore \\quad L_3 & =3 \\times \\frac{100}{23} \\\\ & =\\frac{300}{23} \\mathrm{~cm} \\end{aligned} $$ This shows that bridge should be placed from $A$ at $\\frac{1500}{23} \\mathrm{~cm}$ and $\\frac{2000}{23} \\mathrm{~cm}$ respectively",
    "c": "Waves and Sound",
-   "topic": "Beats",
+   "topic": "Vibration of String",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2013",
    "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/two-source-and-produce-notes-of-frequency-each-66bcbf0cae81d148616b1e2e"
+   "url": "https://www.getmarks.app/exams/questions/the-length-of-the-wire-between-two-ends-66bcbf0cae81d148616b1e2d"
   },
   {
-   "id": "gm-66bcbeccae81d148616b1c31",
+   "id": "gm-66bcbedcae81d148616b1cae",
    "no": 18,
-   "q": "A train moving at a speed of $220 \\mathrm{~ms}^{-1}$ towards a stationary object, emits a sound of frequency $1000 \\mathrm{~Hz}$ . Some of the sound reaching the object gets reflected back to the train as echo. The frequency of the echo as detected by the driver of the train is (speed of sound in air is $330 \\mathrm{~ms}^{-1}$ )",
+   "q": "When a string is divided into three segments of lengths $l_1, l_2$ and $l_3$ , the fundamental frequencies of these three segments are $v_1$ , $v_2$ and $v_3$ respectively. The original fundamental frequency $(v)$ of the string is",
    "o": [
-    "$3500 \\mathrm{~Hz}$",
-    "$4000 \\mathrm{~Hz}$",
-    "$5000 \\mathrm{~Hz}$",
-    "$3000 \\mathrm{~Hz}$"
+    "$\\sqrt{v}=\\sqrt{v_1}+\\sqrt{v_2}+\\sqrt{v_3}$",
+    "$v=v_1+v_2+v_3$",
+    "$\\frac{1}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3}$",
+    "$\\frac{1}{\\sqrt{v}}=\\frac{1}{\\sqrt{v_1}}+\\frac{1}{\\sqrt{v_2}}+\\frac{1}{\\sqrt{v_3}}$"
    ],
    "a": 3,
-   "s": "From Doppler's shift, we know for this case $$ \\begin{aligned} n^{\\prime} & =n\\left(\\frac{v+v_s}{v-v_s}\\right) \\\\ & =1000\\left(\\frac{330+220}{330-220}\\right) \\\\ & =1000\\left(\\frac{550}{110}\\right)=5000 \\mathrm{~Hz} \\end{aligned} $$",
+   "s": "The fundamental frequency of string $\\begin{aligned} v & =\\frac{1}{2 l} \\sqrt{\\frac{T}{m}} \\\\ \\therefore v_1 l_1 & =v_2 l_2=v_2 l_3=k \\end{aligned}$ From Eq. (i) $l_1=\\frac{k}{v_1}, l_2=\\frac{k}{v_2}, l_3=\\frac{k}{v_3}$ Original length $\\begin{aligned} l & =\\frac{k}{v} \\\\ l & =l_1+l_2+l_3 \\\\ \\frac{k}{v} & =\\frac{k}{v_1}+\\frac{k}{v_2}+\\frac{k}{v_3} \\\\ \\frac{1}{v} & =\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3} \\end{aligned}$ Here, $\\begin{aligned} & l=l_1+l_2+l_3 \\\\ & \\frac{k}{v}=\\frac{k}{v_1}+\\frac{k}{v_2}+\\frac{k}{v_3} \\\\ & \\frac{1}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3} \\end{aligned}$",
    "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
+   "topic": "Vibration of String",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2012",
    "year": 2012,
-   "url": "https://www.getmarks.app/exams/questions/a-train-moving-at-a-speed-of-towards-66bcbeccae81d148616b1c31"
+   "url": "https://www.getmarks.app/exams/questions/when-a-string-is-divided-into-three-segments-66bcbedcae81d148616b1cae"
   },
   {
    "id": "gm-6a0ae77fc9ba4cd28e744028",
@@ -388,188 +388,228 @@
    "url": "https://www.getmarks.app/exams/questions/for-a-travelling-harmonic-wave-where-and-6a0ae77fc9ba4cd28e744028"
   },
   {
-   "id": "gm-66bcbf22ae81d148616b1ee0",
+   "id": "gm-66bcbf66ae81d148616b20fe",
    "no": 20,
-   "q": "If n 1 , &#160; n 2 and n 3 are the fundamental frequencies of three segments into which a string is divided, then the original fundamental frequency n of the string is given by:",
+   "q": "An air column, closed at one end and open at the other, resonates with a tuning fork when the smallest length of the column is 50 &#8201; &#8201; cm . The next larger length of the column resonating with the same tuning fork is:",
    "o": [
-    "1 n = 1 n 1 + 1 n 2 + 1 n 3",
-    "1 n = 1 n 1 + 1 n 2 + 1 n 3",
-    "n = n 1 + n 2 + n 3",
-    "n = n 1 + n 2 + n 3"
-   ],
-   "a": 1,
-   "s": "For first segment we have, n 1 = 1 2 l 1 &#160; T &#956; For second segment we have, n 2 = 1 2 l 2 &#160; T &#956; For third segment we have, n 3 = 1 2 l 3 T &#956; For the whole string we have, n = 1 2 l &#160; T &#956; Total length of the string is, l = l 1 + l 2 + l 3 Thus, the fundamental frequency for the whole string is, 1 n = 1 n 1 + 1 n 2 + 1 n 3",
-   "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2014",
-   "year": 2014,
-   "url": "https://www.getmarks.app/exams/questions/if-n-1-n-2-and-n-66bcbf22ae81d148616b1ee0"
-  },
-  {
-   "id": "gm-66bcbe4bae81d148616b182a",
-   "no": 21,
-   "q": "A wave in a string has an amplitude of $2 \\mathrm{~cm}$ . The wave travels in the +ve direction of $\\mathrm{x}$ -axis with a speed of $128 \\mathrm{~m} / \\mathrm{s}$ and it is noted that 5 complete waves fit in $4 \\mathrm{~m}$ length of the string. The equation describing the wave is",
-   "o": [
-    "$y=(0.02) m \\sin (7.58 x-1005 t)$",
-    "$y=(0.02) \\mathrm{m} \\sin (7.85 x+1005 \\mathrm{t})$",
-    "$y=(0.02) m \\sin (15.7 x-2010 t)$",
-    "$y=(0.02) m \\sin (15.7 x+2010 t)$"
-   ],
-   "a": 1,
-   "s": "$5 \\lambda=4$ $$ \\lambda=\\frac{4}{5} $$ $$ \\mathrm{k}=\\frac{2 \\pi}{\\lambda}=\\frac{10 \\pi}{4}=7.85 $$ wave moves along positive $\\mathrm{X}$ -direction",
-   "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2009",
-   "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/a-wave-in-a-string-has-an-amplitude-66bcbe4bae81d148616b182a"
-  },
-  {
-   "id": "gm-66bcbe64ae81d148616b18f1",
-   "no": 22,
-   "q": "A wave in a string has an amplitude of $2 \\mathrm{~cm}$ . The wave travels in the +ve direction of $x$ axis with a speed of $128 \\mathrm{~ms}^{-1}$ and it is noted that 5 complete waves fit in $4 \\mathrm{~m}$ length of the string. The equation describing the wave is",
-   "o": [
-    "$y=(0.02) \\mathrm{m} \\sin (7.85 x+1005 \\mathrm{t})$",
-    "$\\mathrm{y}=(0.02) \\mathrm{m} \\sin (15.7 \\mathrm{x}-2010 \\mathrm{t})$",
-    "$y=(0.02) \\mathrm{m} \\sin (15.7 \\mathrm{x}+2010 \\mathrm{t})$",
-    "$y=(0.02) m \\sin (7.85 x-1005 \\mathrm{t})$"
-   ],
-   "a": 4,
-   "s": "Key Idea Find the parameters and put in the general wave equation. Here, $$ \\begin{aligned} A & =2 \\mathrm{~cm} \\\\ \\text { direction } & =+ \\text { ve direction } \\\\ \\mathrm{v} & =128 \\mathrm{~ms}^{-1} \\end{aligned} $$ and $$ 5 \\lambda=4 $$ Now, $$ \\mathrm{k}=\\frac{2 \\pi}{\\lambda}=\\frac{2 \\pi \\times 5}{4}=7.85 $$ and $$ \\mathrm{v}=\\frac{\\omega}{\\mathrm{k}}=128 \\mathrm{~ms}^{-1} $$ $$ \\begin{aligned} \\Rightarrow \\quad \\omega & =\\mathrm{v} \\times \\mathrm{k}=128 \\times 7.85 \\\\ & =1005 \\end{aligned} $$ $$ \\begin{array}{lll} \\text { As, } & y & =\\mathrm{A} \\sin (\\mathrm{kx}-\\omega \\mathrm{t}) \\\\ \\therefore & & \\mathrm{y}=2 \\sin (7.85 \\mathrm{x}-1005 \\mathrm{t}) \\\\ & & =(0.02) \\mathrm{m} \\sin (7.85 \\mathrm{x}-1005 \\mathrm{t}) \\end{array} $$",
-   "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2009",
-   "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/a-wave-in-a-string-has-an-amplitude-66bcbe64ae81d148616b18f1"
-  },
-  {
-   "id": "gm-66bcbe19ae81d148616b1698",
-   "no": 23,
-   "q": "The wave described by $y=0.25 \\sin (10 \\pi x-2 \\pi t)$ , where $\\mathrm{x}$ and $\\mathrm{y}$ are in meters and $\\mathrm{t}$ in seconds, is a wave travelling along the",
-   "o": [
-    "-ve $\\mathrm{x}$ direction with amplitude $0.25 \\mathrm{~m}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$",
-    "-ve $x$ direction with frequency $1 \\mathrm{~Hz}$",
-    "+ve $\\mathrm{x}$ direction with frequency $\\pi \\mathrm{Hz}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$",
-    "+ve $\\mathrm{x}$ direction with frequency $1 \\mathrm{~Hz}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$"
-   ],
-   "a": 4,
-   "s": "Give, $y=0.25 \\sin (10 \\pi x-2 \\pi t)$ Comparing with $y=A \\sin \\left(\\frac{2 \\pi}{\\lambda} \\cdot x-2 \\pi n t\\right)$ , we get, $$ \\begin{aligned} & \\lambda=0.2 \\mathrm{~m} \\\\ & n=1 \\mathrm{~Hz} \\end{aligned} $$ -ve sign indicates, the $x$ direction.",
-   "c": "Waves and Sound",
-   "topic": "Travelling Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2008",
-   "year": 2008,
-   "url": "https://www.getmarks.app/exams/questions/the-wave-described-by-where-and-are-66bcbe19ae81d148616b1698"
-  },
-  {
-   "id": "gm-682c9a9bc2281abe1696a0cd",
-   "no": 24,
-   "q": "A pipe open at both ends has a fundamental frequency $f$ in air. The pipe is now dipped vertically in a water drum to half of its length. The fundamental frequency of the air column is now equal to :",
-   "o": [
-    "$\\frac{f}{2}$",
-    "$f$",
-    "$\\frac{3 f}{2}$",
-    "$2 f$"
-   ],
-   "a": 2,
-   "s": "For open pipe $\\mathrm{f}=\\frac{\\mathrm{V}}{2 \\ell}$ When half of its length is dipped in water, Now it is COP. $\\begin{aligned} & \\mathrm{f}^{\\prime}=\\frac{\\mathrm{V}}{4(\\ell / 2)} \\\\ & \\mathrm{f}^{\\prime}=\\frac{\\mathrm{V}}{2 \\ell} \\\\ & \\mathrm{f}^{\\prime}=\\mathrm{f}\\end{aligned}$",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/a-pipe-open-at-both-ends-has-a-682c9a9bc2281abe1696a0cd"
-  },
-  {
-   "id": "gm-6a3d1aed6497277835df1872",
-   "no": 25,
-   "q": "For sound waves, if the number of nodes for the $5^{th}$ harmonic of an open-ended pipe is $n$ and that for the $9^{th}$ harmonic of the same pipe with one of its ends closed is $m$ , the ratio $\\dfrac{n}{m}$ is :",
-   "o": [
-    "$\\dfrac{3}{5}$",
-    "$\\dfrac{5}{9}$",
-    "$\\dfrac{9}{5}$",
-    "$1$"
-   ],
-   "a": 4,
-   "s": "For an open-ended pipe, the $p^{th}$ harmonic contains $p$ nodes and $p+1$ antinodes. For the $5^{th}$ harmonic of the open-ended pipe, the number of nodes is $n = 5$ . For a pipe closed at one end, only odd harmonics are present. The $q^{th}$ harmonic (where $q$ is an odd integer) contains $\\dfrac{q+1}{2}$ nodes and $\\dfrac{q+1}{2}$ antinodes. For the $9^{th}$ harmonic of the closed pipe, the number of nodes is $m = \\dfrac{9+1}{2} = 5$ . The ratio of the number of nodes is $\\dfrac{n}{m} = \\dfrac{5}{5} = 1$ .",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/for-sound-waves-if-the-number-of-nodes-6a3d1aed6497277835df1872"
-  },
-  {
-   "id": "gm-66bcbfa9ae81d148616b2318",
-   "no": 26,
-   "q": "The fundamental frequency in an open organ pipe is equal to the third harmonic of closed organ pipe. If the length of the closed organ pipe is 20 cm, the length of the open organ pipe is",
-   "o": [
-    "12 . 5 &#160; cm",
-    "8 &#160; cm",
-    "13 . 2 &#160; cm",
-    "16 &#160; cm"
+    "66.7 &#x2009; &#x2009; cm",
+    "100 &#x2009; &#x2009; cm",
+    "150 &#x2009; &#x2009; cm",
+    "200 &#x2009; &#x2009; cm"
    ],
    "a": 3,
-   "s": "For closed organ pipe, third harmonic 3 v 4 l cop For open organ pipe, fundamental frequency v 2 l oop . According to question f o o p = 3 f c o p &#8658; v 2 l o o p = 3 v 4 l c o p l o o p = 2 3 &#215; l c o p = 2 3 &#215; 20 &#8776; 13.2 &#160; c m",
+   "s": "First minimum resonating length for closed organ pipe = λ 4 = 50 cm ∴ Next larger length of air column = 3 λ 4 = 150 cm",
    "c": "Waves and Sound",
    "topic": "Organ Pipe (Vibration of Air Column)",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2018",
-   "year": 2018,
-   "url": "https://www.getmarks.app/exams/questions/the-fundamental-frequency-in-an-open-organ-pipe-66bcbfa9ae81d148616b2318"
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/an-air-column-closed-at-one-end-and-66bcbf66ae81d148616b20fe"
   },
   {
-   "id": "gm-66bcbeb4ae81d148616b1b6f",
-   "no": 27,
-   "q": "Sound waves travel at $350 \\mathrm{~m} / \\mathrm{s}$ through a warm air and at $3500 \\mathrm{~m} / \\mathrm{s}$ through brass. The wavelength of a $700 \\mathrm{~Hz}$ acoustic wave as it enters brass from warm air",
+   "id": "gm-66bcbd9cae81d148616b12b0",
+   "no": 21,
+   "q": "An observer moves towards a stationary source of sound with a speed 1/5th of the speed of sound. The wavelength and frequency of the source emitted are $\\lambda$ and $f$ respectively. The apparent frequency and wavelength recorded by the observer are respectively:",
    "o": [
-    "increases by a factor 20",
-    "increases by a factor 10",
-    "decreases by a factor 20",
-    "decreases by a factor 10"
+    "$1.2 f, 1.2 \\lambda$",
+    "$1.2 f, \\lambda$",
+    "$f, 1.2 \\lambda$",
+    "$0.8 f, 0.8 \\lambda$"
    ],
    "a": 2,
-   "s": "Velocity of sound $y=n \\lambda$ $$ \\begin{aligned} & \\frac{y_1}{y_2}=\\frac{n_1 \\lambda_1}{n_2 \\lambda_2} \\quad \\text { (but } n_1=n_2 \\text { ) } \\\\ & \\lambda_2=\\lambda_1 \\frac{y_2}{y_1}=\\lambda_1 \\times 10 \\\\ & \\lambda_2=10 \\lambda_1 \\end{aligned} $$",
+   "s": "Source is stationary $$ \\begin{aligned} & \\Rightarrow \\lambda=\\text { constants } \\\\ & \\text { and } f^{\\prime}=\\frac{V+V_{\\mathrm{s}}}{V} f=\\left(1+\\frac{V_{\\mathrm{s}}}{V}\\right) f \\\\ & =\\left(1+\\frac{1}{5}\\right) f=1.2 f \\end{aligned} $$",
    "c": "Waves and Sound",
-   "topic": "Speed of Sound Waves",
+   "topic": "Doppler's Effect",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2011",
-   "year": 2011,
-   "url": "https://www.getmarks.app/exams/questions/sound-waves-travel-at-through-a-warm-air-66bcbeb4ae81d148616b1b6f"
+   "exam": "NEET,2003",
+   "year": 2003,
+   "url": "https://www.getmarks.app/exams/questions/an-observer-moves-towards-a-stationary-source-of-66bcbd9cae81d148616b12b0"
   },
   {
-   "id": "gm-66bcbef5ae81d148616b1d78",
-   "no": 28,
-   "q": "A wave travelling in the positive $x$ -direction having displacement along $y$ -direction as $1 \\mathrm{~m}$ , wavelength $2 \\pi \\mathrm{m}$ and frequency of $\\frac{1}{\\pi} \\mathrm{Hz}$ is represented by",
+   "id": "gm-66bcbd83ae81d148616b11e9",
+   "no": 22,
+   "q": "A wave travelling in the positive $x$ -direction with amplitude $\\mathrm{A}=0.2 \\mathrm{~m}$ , velocity $v=360 \\mathrm{~ms}^{-1}$ and wavelength $\\lambda$ $=60 \\mathrm{~m}$ , then the correct expression for the wave is:",
    "o": [
-    "$y=\\sin (x-2 t)$",
-    "$y=\\sin (2 \\pi x-2 \\pi t)$",
-    "$y=\\sin (10 \\pi x-20 \\pi t)$",
-    "$y=\\sin (2 \\pi x+2 \\pi t)$"
+    "$y=0.2 \\sin \\left[2 \\pi\\left(6 t+\\frac{x}{60}\\right)\\right]$",
+    "$y=0.2 \\sin \\left[\\pi\\left(6 t+\\frac{x}{60}\\right)\\right]$",
+    "$y=0.2 \\sin \\left[2 \\pi\\left(6 t-\\frac{x}{60}\\right)\\right]$",
+    "$y=0.2 \\sin \\left[\\pi\\left(6 t-\\frac{x}{60}\\right)\\right]$"
    ],
-   "a": 1,
-   "s": "Given $a=1 \\mathrm{~m}$ As, $\\begin{aligned} y & =\\operatorname{asin}(k x-\\omega t) \\\\ & =\\sin \\left(\\frac{2 \\pi}{2 \\pi} x-2 \\pi \\times \\frac{1}{\\pi} t\\right) \\\\ & =\\sin (x-2 t) \\end{aligned}$",
+   "a": 3,
+   "s": "The general equation of wave travelling in $x$ -direction is given as $$ y=A \\sin \\left[\\frac{2 \\pi}{\\lambda}(V t-x)\\right] $$ Where $A=0.2 \\mathrm{~m}, v=360 \\mathrm{~ms}^{-1}, \\lambda=$ $60 \\mathrm{~m}$ $\\therefore$ The equation becomes $$ \\begin{aligned} & y=0.2 \\sin \\left[\\frac{2 \\pi}{60}(360 t-x)\\right] \\\\ & y=0.2 \\sin \\left[2 \\pi\\left(6 t-\\frac{x}{60}\\right)\\right] \\end{aligned} $$",
+   "c": "Waves and Sound",
+   "topic": "Travelling Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/a-wave-travelling-in-the-positive-direction-with-66bcbd83ae81d148616b11e9"
+  },
+  {
+   "id": "gm-66bcc032ae81d148616b2765",
+   "no": 23,
+   "q": "If the initial tension on a stretched string is doubled, then the ratio of the initial and final speeds of a transverse wave along the string is:",
+   "o": [
+    "2 : 1",
+    "1 : 2",
+    "1 : 2",
+    "1 : 1"
+   ],
+   "a": 2,
+   "s": "Case 1: T 1 = T Case 2: T 2 = 2 T We know, speed of transverse wave is related to tension by v = T &#956; , here, &#956; is mass per unit length of the string. &#8756; &#160; v 1 v 2 = T 1 T 2 = T 2 T = 1 2 = 1 : 2",
    "c": "Waves and Sound",
    "topic": "Basics of Mechanical Waves",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/a-wave-travelling-in-the-positive-direction-having-66bcbef5ae81d148616b1d78"
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/if-the-initial-tension-on-a-stretched-string-66bcc032ae81d148616b2765"
+  },
+  {
+   "id": "gm-66bcbf4fae81d148616b204c",
+   "no": 24,
+   "q": "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s - 1 at an angle of 60 o with the source observer line as shown in the figure. The observer is at rest. The apparent frequency observed by the observer corresponding to the wave emitted by the source at the instant shown is (velocity of sound in air 330 m s - 1 ) ​",
+   "o": [
+    "103 Hz",
+    "106 &#x2009; Hz",
+    "97 &#x2009; Hz",
+    "100 &#x2009; Hz"
+   ],
+   "a": 1,
+   "s": "f = f 0 v - v 0 v - v s f = 100 v - 0 v - + 9.7 f = 100 v v 1 - 9.7 v f = 100 1 + 9 .7 330 = 103 H z",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-source-of-sound-s-emitting-waves-of-66bcbf4fae81d148616b204c"
+  },
+  {
+   "id": "gm-66bcbf93ae81d148616b2266",
+   "no": 25,
+   "q": "The two nearest harmonics of a tube closed at one end and open at other end are 220 Hz and 260 Hz. What is the fundamental frequency of the system?",
+   "o": [
+    "10 Hz",
+    "20 Hz",
+    "30 Hz",
+    "40 Hz"
+   ],
+   "a": 2,
+   "s": "Two successive frequencies of closed pipe n v 4 l = 220 ....(i) n + 2 v 4 l = 260 ......(ii) Dividing (ii) by (i), we get n + 2 n = 260 220 = 13 11 11 n + 22 = 13 n n = 11 So, 11 v 4 l = 220 v 4 l = 20 So fundamental frequency is 20 Hz.",
+   "c": "Waves and Sound",
+   "topic": "Travelling Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-two-nearest-harmonics-of-a-tube-closed-66bcbf93ae81d148616b2266"
+  },
+  {
+   "id": "gm-66bcbf65ae81d148616b20fc",
+   "no": 26,
+   "q": "A siren emitting a sound of frequency 800 Hz moves away from an observer towards a cliff at a speed of 15 &#160; m&#160; s - 1 . Then, the frequency of sound that the observer hears in the echo reflected from the cliff is (Take velocity of sound in air = 330 &#160; m&#160; s - 1 )",
+   "o": [
+    "765 &#x2009; &#x2009; Hz",
+    "800 &#x2009; &#x2009; Hz",
+    "838 Hz",
+    "885 &#x2009; &#x2009; Hz"
+   ],
+   "a": 3,
+   "s": "Given here, f o = 800&#160; H z V s = 15 &#160; m &#160; s - 1 Using Doppler's effect, the frequency of sound that the observer hears in the echo reflected from the cliff is f a = f o V + V o V &#8722; V s &#8658; f a = 330 330 - 15 &#215; 800 = 330 315 &#215; 800 f a = 838 &#160; H z",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-siren-emitting-a-sound-of-frequency-800-66bcbf65ae81d148616b20fc"
+  },
+  {
+   "id": "gm-66bcbf22ae81d148616b1ee2",
+   "no": 27,
+   "q": "A speeding motorcyclist sees traffic jam ahead of him. He slows down to 36 k m / h o u r . He finds that traffic has eased and a car moving ahead of him at 18 k m / h o u r is honking at a frequency of 1392 &#160; H z . If the speed of sound is 343 m / s , the frequency of the honk as heard by him will be:",
+   "o": [
+    "1332 H z",
+    "1372 H z",
+    "1412 H z",
+    "1454 H z"
+   ],
+   "a": 3,
+   "s": "Apparent frequency heard by the observer is given by, f ' = f 0 V - V 0 V - V s Where, f 0 is the original frequency. V is the velocity of sound. V 0 is the velocity of the observer. V s is the velocity of source f ' = 1392 343 - - 10 343 - - 5 = 1412 &#160; H z",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/a-speeding-motorcyclist-sees-traffic-jam-ahead-of-66bcbf22ae81d148616b1ee2"
+  },
+  {
+   "id": "gm-66bcbeccae81d148616b1c31",
+   "no": 28,
+   "q": "A train moving at a speed of $220 \\mathrm{~ms}^{-1}$ towards a stationary object, emits a sound of frequency $1000 \\mathrm{~Hz}$ . Some of the sound reaching the object gets reflected back to the train as echo. The frequency of the echo as detected by the driver of the train is (speed of sound in air is $330 \\mathrm{~ms}^{-1}$ )",
+   "o": [
+    "$3500 \\mathrm{~Hz}$",
+    "$4000 \\mathrm{~Hz}$",
+    "$5000 \\mathrm{~Hz}$",
+    "$3000 \\mathrm{~Hz}$"
+   ],
+   "a": 3,
+   "s": "From Doppler's shift, we know for this case $$ \\begin{aligned} n^{\\prime} & =n\\left(\\frac{v+v_s}{v-v_s}\\right) \\\\ & =1000\\left(\\frac{330+220}{330-220}\\right) \\\\ & =1000\\left(\\frac{550}{110}\\right)=5000 \\mathrm{~Hz} \\end{aligned} $$",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/a-train-moving-at-a-speed-of-towards-66bcbeccae81d148616b1c31"
+  },
+  {
+   "id": "gm-66bcbe4bae81d148616b1829",
+   "no": 29,
+   "q": "The driver of a car traveling with speed 30 $\\mathrm{m} / \\mathrm{sec}$ towards a hill sounds a horn of frequency $600 \\mathrm{~Hz}$ . If the velocity of sound in air is 330 $\\mathrm{m} / \\mathrm{s}$ , the frequency of reflected sound as heard by driver is :",
+   "o": [
+    "$500 \\mathrm{~Hz}$",
+    "$550 \\mathrm{~Hz}$",
+    "$555.5 \\mathrm{~Hz}$",
+    "$720 \\mathrm{~Hz}$"
+   ],
+   "a": 4,
+   "s": "$$ \\text { } \\begin{aligned} \\mathrm{n}^{\\prime} & =v\\left(\\frac{\\mathrm{c}+\\mathrm{u}}{\\mathrm{c}-\\mathrm{u}}\\right) \\\\ & =600\\left(\\frac{330+30}{330-30}\\right)=720 \\mathrm{~Hz} \\end{aligned} $$",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/the-driver-of-a-car-traveling-with-speed-66bcbe4bae81d148616b1829"
+  },
+  {
+   "id": "gm-66bcbe64ae81d148616b18f2",
+   "no": 30,
+   "q": "The driver of a car travelling with speed $30 \\mathrm{~ms}^{-1}$ towards a hill sounds a horn of frequency $600 \\mathrm{~Hz}$ . If the velocity of sound in air is $330 \\mathrm{~ms}^{-1}$ , the frequency of reflected sound as heard by driver is",
+   "o": [
+    "$550 \\mathrm{~Hz}$",
+    "$555.5 \\mathrm{~Hz}$",
+    "$720 \\mathrm{~Hz}$",
+    "$500 \\mathrm{~Hz}$"
+   ],
+   "a": 3,
+   "s": "Key Idea Apply Doppler's effect. Whenever there is a relative motion between a source of sound and the observer (listner), the frequency of sound heard by the observer is different from the actual frequency of sound emitted by source. [for case I] $\\quad \\mathbf{n}^{\\prime}=\\frac{\\mathrm{v}}{\\mathrm{v}-30} \\mathbf{n}$ [for case II] $n^{\\prime \\prime}=\\frac{v+30}{v} n^{\\prime}$ From Eqs. (i) and (ii), we get $$ \\begin{aligned} \\mathrm{n}^{\\prime \\prime}=\\frac{\\mathrm{v}+30}{\\mathrm{v}-30} \\mathrm{n} & =\\frac{360}{300} \\times 600 \\\\ & =720 \\mathrm{~Hz} \\end{aligned} $$",
+   "c": "Waves and Sound",
+   "topic": "Doppler's Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/the-driver-of-a-car-travelling-with-speed-66bcbe64ae81d148616b18f2"
   },
   {
    "id": "gm-66bcbe8cae81d148616b1a30",
-   "no": 29,
+   "no": 31,
    "q": "A transverse wave is represented by $y=A \\sin (\\omega t-k x)$ . For what value of the wavelength is the wave velocity equal to the maximum particle velocity?",
    "o": [
     "$\\pi \\mathrm{A} / 2$",
@@ -588,84 +628,44 @@
    "url": "https://www.getmarks.app/exams/questions/a-transverse-wave-is-represented-by-for-66bcbe8cae81d148616b1a30"
   },
   {
-   "id": "gm-66bcbe19ae81d148616b1699",
-   "no": 30,
-   "q": ". Two points are located at a distance of $10 \\mathrm{~m}$ and $15 \\mathrm{~m}$ from the source of oscillation. The period of oscillation is $0.05 \\mathrm{sec}$ and the velocity of the wave is $300 \\mathrm{~m} / \\mathrm{sec}$ . What is the phase difference between the oscillations of two points?",
-   "o": [
-    "$\\frac{\\pi}{6}$",
-    "$\\frac{\\pi}{3}$",
-    "$\\frac{2 \\pi}{3}$",
-    "$\\pi$"
-   ],
-   "a": 3,
-   "s": "Phase difference $\\phi=\\frac{2 \\pi}{\\lambda} \\times$ path difference $$ \\begin{aligned} & =\\frac{2 \\pi}{15} \\times(15-10) \\quad\\{\\lambda=v T=300 \\times 0.05 \\mathrm{~m}\\} \\\\ & =\\frac{2 \\pi}{5} \\end{aligned} $$",
-   "c": "Waves and Sound",
-   "topic": "Basics of Mechanical Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2008",
-   "year": 2008,
-   "url": "https://www.getmarks.app/exams/questions/two-points-are-located-at-a-distance-66bcbe19ae81d148616b1699"
-  },
-  {
-   "id": "gm-66bcbe32ae81d148616b175f",
-   "no": 31,
-   "q": "Two points are located at a distance of $10 \\mathrm{~m}$ and $15 \\mathrm{~m}$ from the source of oscillation. The period of oscillation is $0.05 \\mathrm{~s}$ and the velocity of the wave is $300 \\mathrm{~m} / \\mathrm{s}$ . What is the phase difference between the oscillations of two points?",
-   "o": [
-    "$\\frac{\\pi}{3}$",
-    "$\\frac{2 \\pi}{3}$",
-    "$\\pi$",
-    "$\\frac{\\pi}{6}$"
-   ],
-   "a": 2,
-   "s": "Key Idea : Phase difference $=\\frac{2 \\pi}{\\lambda} \\times \\text { path difference }$ Path difference between two points, $\\Delta x=15-10=5 \\mathrm{~m}$ Time period, $T=0.05 \\mathrm{~s}$ $\\Rightarrow$ frequency $v=\\frac{1}{T}=\\frac{1}{0.05}=20 \\mathrm{~Hz}$ Velocity, $y=300 \\mathrm{~m} / \\mathrm{s}$ $\\therefore$ Wavelength, $\\lambda=\\frac{v}{v}=\\frac{300}{20}=15 \\mathrm{~m}$ Hence, phase difference $\\begin{aligned} \\Delta \\phi & =\\frac{2 \\pi}{\\lambda} \\times \\Delta x \\\\ & =\\frac{2 \\pi}{15} \\times 5=\\frac{2 \\pi}{3} \\end{aligned}$",
-   "c": "Waves and Sound",
-   "topic": "Basics of Mechanical Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2008",
-   "year": 2008,
-   "url": "https://www.getmarks.app/exams/questions/two-points-are-located-at-a-distance-of-66bcbe32ae81d148616b175f"
-  },
-  {
-   "id": "gm-66bcbde7ae81d148616b1509",
+   "id": "gm-66bcbef5ae81d148616b1d7a",
    "no": 32,
-   "q": "A transverse wave propagating along $x$ -axis is represented by $y(x, t)=8.0$ $\\sin (0.5 \\pi x-4 \\pi t-\\pi / 4)$ where $x$ is in metres and $t$ is in seconds. The speed of the wave is:",
+   "q": "A source of unknown frequency gives 4 beats/s when sounded with a source of known frequency $250 \\mathrm{~Hz}$ . The second harmonic of the source of unknown frequency gives five beats per second when sounded with a source of frequency $513 \\mathrm{~Hz}$ . The unknown frequency is",
    "o": [
-    "$8 \\mathrm{~m} / \\mathrm{s}$",
-    "$4 \\pi \\mathrm{m} / \\mathrm{s}$",
-    "$0.5 \\pi \\mathrm{m} / \\mathrm{s}$",
-    "$\\frac{1}{2} \\mathrm{~m} / \\mathrm{s}$"
+    "$254 \\mathrm{~Hz}$",
+    "$246 \\mathrm{~Hz}$",
+    "$240 \\mathrm{~Hz}$",
+    "$260 \\mathrm{~Hz}$"
    ],
    "a": 1,
-   "s": "It is given that: $$ y\\left(x_1 t\\right)=8.0 \\sin \\left(0.5 \\pi x-4 \\pi t-\\frac{\\lambda}{9}\\right) $$ Compare this equation with standard equation $$ y=a \\sin \\left(\\frac{2 \\pi x}{\\lambda}-\\frac{2 \\pi t}{\\mathrm{~T}}+\\phi\\right) $$ we have $$ \\begin{aligned} \\frac{2 \\pi}{\\lambda} & =0.5 \\pi \\\\ \\Rightarrow \\quad \\lambda & =\\frac{2 \\pi}{0.5 \\pi}=4 \\mathrm{~m} \\\\ \\frac{2 \\pi}{T} & =4 \\pi \\\\ \\Rightarrow \\quad T & =\\frac{1}{2} \\sec \\\\ U=\\frac{1}{T} & =\\frac{1}{y_2}=2 \\mathrm{H}_2 . \\end{aligned} $$",
+   "s": "Here, We know beat frequency is the difference of the frequencies of the sources. When unknown source is sounded with known source of frequency 250 Hz, it gives 4 beats/s. It means the frequency of unknown source may be 254 Hz or 246 Hz. Now second harmonic of the source of unknown frequency gives five beats per second, when sounded with a source of frequency 513 Hz. It means the frequency of unknown source may be 518 Hz or 508 Hz. \\(\\text {As } \\frac{518}{2}=259 \\mathrm{~Hz} \\text { and } \\frac{508}{2}=254 \\mathrm{~Hz}\\) Hence unknown frequency is 254 Hz.",
    "c": "Waves and Sound",
-   "topic": "Basics of Mechanical Waves",
+   "topic": "Beats",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2006",
-   "year": 2006,
-   "url": "https://www.getmarks.app/exams/questions/a-transverse-wave-propagating-along-axis-is-represented-66bcbde7ae81d148616b1509"
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/a-source-of-unknown-frequency-gives-4-beats-s-66bcbef5ae81d148616b1d7a"
   },
   {
-   "id": "gm-66bcbde8ae81d148616b150a",
+   "id": "gm-66bcbf0cae81d148616b1e2e",
    "no": 33,
-   "q": "Which one of the following statements is true?",
+   "q": "Two source $\\mathrm{P}$ and $\\mathrm{Q}$ produce notes of frequency $660 \\mathrm{~Hz}$ each. A listener moves from $\\mathrm{P}$ to $\\mathrm{Q}$ with a speed of $1 \\mathrm{~ms}^{-1}$ . If the speed of sound is $330 \\mathrm{~m} / \\mathrm{s}$ , then the number of beats heard by the listener per second will be:",
    "o": [
-    "Both light and sound waves can travel in vacuum",
-    "Both light and sound waves in air are transverse",
-    "The sound waves in air are longitudinal while the light waves are transverse",
-    "Both light and sound waves in air are longitudinal"
+    "4",
+    "8",
+    "2",
+    "zero"
    ],
-   "a": 3,
-   "s": "The sound waves in air are longitudinal while the light waves are transverse.",
+   "a": 1,
+   "s": "$$ \\text { According to the question } $$ Speed of listener $V_L=1 \\mathrm{~ms}^{-1}$ Speed of sound $V=330 \\mathrm{~ms}^{-1}$ Frequency of each source $v=600 \\mathrm{~Hz}$ $\\therefore$ Apparent frequency due to $\\mathrm{P}=\\mathrm{V}^{\\prime}$ $=\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}$ Apparent frequency due to $\\mathrm{Q}=\\mathrm{V}^{\\prime \\prime}=$ $\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}$ $\\therefore$ No. of heat heard by the listener per second. $$ \\begin{aligned} & \\mathrm{V}^{\\prime \\prime}-\\mathrm{V}^{\\prime}=\\frac{v\\left(\\mathrm{~V}-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}}-\\frac{v\\left(\\mathrm{~V}_0-\\mathrm{V}_{\\mathrm{L}}\\right)}{\\mathrm{V}} \\\\ & =\\frac{2 v_{\\mathrm{L}}}{v}=\\frac{2 \\times 660 \\times 1}{330}=4 \\end{aligned} $$",
    "c": "Waves and Sound",
-   "topic": "Basics of Mechanical Waves",
+   "topic": "Beats",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2006",
-   "year": 2006,
-   "url": "https://www.getmarks.app/exams/questions/which-one-of-the-following-statements-is-true-66bcbde8ae81d148616b150a"
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/two-source-and-produce-notes-of-frequency-each-66bcbf0cae81d148616b1e2e"
   },
   {
    "id": "gm-66bcbedcae81d148616b1caf",
@@ -728,224 +728,124 @@
    "url": "https://www.getmarks.app/exams/questions/a-tuning-fork-of-frequency-makes-4-beats-seconds-66bcbe8cae81d148616b1a31"
   },
   {
-   "id": "gm-66bcbf65ae81d148616b20fd",
+   "id": "gm-66bcbf22ae81d148616b1ee0",
    "no": 37,
-   "q": "A uniform rope of length L and mass m 1 , hangs vertically from a rigid support. A block of mass m 2 is attached to the free end of the rope. A transverse pulse of wavelength &#955; 1 is produced at the lower end of the rope. The wavelength of the pulse when it reaches the top of the rope is &#955; 2 . The ratio &#955; 2 &#955; 1 is:",
+   "q": "If n 1 , &#160; n 2 and n 3 are the fundamental frequencies of three segments into which a string is divided, then the original fundamental frequency n of the string is given by:",
    "o": [
-    "m 2 m 1",
-    "m 1 + m 2 m 2",
-    "m 1 m 2",
-    "m 1 + m 2 m 1"
-   ],
-   "a": 2,
-   "s": "The situation in the rope is given below, The velocity of the wave at the bottom of the rope is given by, v = T &#956; ; where T is tension and &#956; is linear mass density of the string. v 1 = m 2 g L m 1 Hence, the wavelength for frequency f will be, &#955; 1 = v 1 f = 1 f m 2 g L m 2 Similarly, at top the velocity will be, v 1 = ( m 1 + m 2 ) g L m 1 And, the wavelength will be, &#955; 2 = 1 f ( m 1 + m 2 ) g L m 1 Hence, the ratio of both wavelengths will be, &#955; 2 &#955; 1 = m 1 + m 2 m 2 .",
-   "c": "Waves and Sound",
-   "topic": "Vibration of String",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/a-uniform-rope-of-length-l-and-mass-66bcbf65ae81d148616b20fd"
-  },
-  {
-   "id": "gm-66bcbf0cae81d148616b1e2d",
-   "no": 38,
-   "q": "The length of the wire between two ends of sonometer is $100 \\mathrm{~cm}$ . What should be the positions of two bridges below the wire so that the three segments of the wire have their fundamental frequencies in the ratio $1: 3: 5$ .",
-   "o": [
-    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{500}{23} \\mathrm{~cm}$",
-    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{300}{23} \\mathrm{~cm}$",
-    "$\\frac{300}{23} \\mathrm{~cm}, \\frac{1500}{23} \\mathrm{~cm}$",
-    "$\\frac{1500}{23} \\mathrm{~cm}, \\frac{2000}{23} \\mathrm{~cm}$"
-   ],
-   "a": 4,
-   "s": "According to question Length of wire $=L=100 \\mathrm{~cm}$ And ratio of fundamental frequencies $$ =1: 3: 5 $$ $$ \\begin{aligned} L_1: L_2: L_3 & =\\frac{1}{1}: \\frac{1}{3}: \\frac{1}{5} \\\\ & =15: 5: 3 \\end{aligned} $$ Let $x=$ comman factor then $$ \\begin{aligned} & 15 x+5 x+3 x=100 \\\\ & \\Rightarrow \\quad 2 x=100 \\\\ & \\Rightarrow \\quad x=\\frac{100}{23} \\\\ & \\therefore \\quad L_1=15 \\times \\frac{100}{23} \\\\ & =\\frac{1500}{23} \\mathrm{~cm} \\\\ & \\therefore \\quad L_2=5 \\times \\frac{100}{23} \\\\ & =\\frac{1500}{23} \\mathrm{~cm} \\\\ & \\end{aligned} $$ $$ \\begin{aligned} \\therefore \\quad L_3 & =3 \\times \\frac{100}{23} \\\\ & =\\frac{300}{23} \\mathrm{~cm} \\end{aligned} $$ This shows that bridge should be placed from $A$ at $\\frac{1500}{23} \\mathrm{~cm}$ and $\\frac{2000}{23} \\mathrm{~cm}$ respectively",
-   "c": "Waves and Sound",
-   "topic": "Vibration of String",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/the-length-of-the-wire-between-two-ends-66bcbf0cae81d148616b1e2d"
-  },
-  {
-   "id": "gm-66bcbedcae81d148616b1cae",
-   "no": 39,
-   "q": "When a string is divided into three segments of lengths $l_1, l_2$ and $l_3$ , the fundamental frequencies of these three segments are $v_1$ , $v_2$ and $v_3$ respectively. The original fundamental frequency $(v)$ of the string is",
-   "o": [
-    "$\\sqrt{v}=\\sqrt{v_1}+\\sqrt{v_2}+\\sqrt{v_3}$",
-    "$v=v_1+v_2+v_3$",
-    "$\\frac{1}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3}$",
-    "$\\frac{1}{\\sqrt{v}}=\\frac{1}{\\sqrt{v_1}}+\\frac{1}{\\sqrt{v_2}}+\\frac{1}{\\sqrt{v_3}}$"
-   ],
-   "a": 3,
-   "s": "The fundamental frequency of string $\\begin{aligned} v & =\\frac{1}{2 l} \\sqrt{\\frac{T}{m}} \\\\ \\therefore v_1 l_1 & =v_2 l_2=v_2 l_3=k \\end{aligned}$ From Eq. (i) $l_1=\\frac{k}{v_1}, l_2=\\frac{k}{v_2}, l_3=\\frac{k}{v_3}$ Original length $\\begin{aligned} l & =\\frac{k}{v} \\\\ l & =l_1+l_2+l_3 \\\\ \\frac{k}{v} & =\\frac{k}{v_1}+\\frac{k}{v_2}+\\frac{k}{v_3} \\\\ \\frac{1}{v} & =\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3} \\end{aligned}$ Here, $\\begin{aligned} & l=l_1+l_2+l_3 \\\\ & \\frac{k}{v}=\\frac{k}{v_1}+\\frac{k}{v_2}+\\frac{k}{v_3} \\\\ & \\frac{1}{v}=\\frac{1}{v_1}+\\frac{1}{v_2}+\\frac{1}{v_3} \\end{aligned}$",
-   "c": "Waves and Sound",
-   "topic": "Vibration of String",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2012",
-   "year": 2012,
-   "url": "https://www.getmarks.app/exams/questions/when-a-string-is-divided-into-three-segments-66bcbedcae81d148616b1cae"
-  },
-  {
-   "id": "gm-66bcbf92ae81d148616b2265",
-   "no": 40,
-   "q": "Two cars moving in opposite directions approach each other with speed of 22 &#160; m &#160; s - 1 and 16.5 &#160; m &#160; s - 1 respectively. The driver of the first car blows a horn having a frequency 400 &#8201; &#8201; Hz . The frequency heard by the driver of the second car is [velocity of sound 340 &#160; m &#160; s - 1 ]",
-   "o": [
-    "350 &#8201;&#8201; Hz",
-    "361 &#8201;&#8201; Hz",
-    "411 &#8201;&#8201; Hz",
-    "448 &#8201;&#8201; Hz"
-   ],
-   "a": 4,
-   "s": "Due to Doppler&rsquo;s effect, when both observer and source are moving towards each other, then, the frequency measured by the observer differs from the actual frequency generated by the source. Thus, the apparent frequency, f A = f v + v 0 v - v s = 400 &#160; 340 + 16.5 340 - 22 f A = 448 &#160; Hz",
-   "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/two-cars-moving-in-opposite-directions-approach-each-66bcbf92ae81d148616b2265"
-  },
-  {
-   "id": "gm-66bcbf65ae81d148616b20fc",
-   "no": 41,
-   "q": "A siren emitting a sound of frequency 800 Hz moves away from an observer towards a cliff at a speed of 15 &#160; m&#160; s - 1 . Then, the frequency of sound that the observer hears in the echo reflected from the cliff is (Take velocity of sound in air = 330 &#160; m&#160; s - 1 )",
-   "o": [
-    "765 &#x2009; &#x2009; Hz",
-    "800 &#x2009; &#x2009; Hz",
-    "838 Hz",
-    "885 &#x2009; &#x2009; Hz"
-   ],
-   "a": 3,
-   "s": "Given here, f o = 800&#160; H z V s = 15 &#160; m &#160; s - 1 Using Doppler's effect, the frequency of sound that the observer hears in the echo reflected from the cliff is f a = f o V + V o V &#8722; V s &#8658; f a = 330 330 - 15 &#215; 800 = 330 315 &#215; 800 f a = 838 &#160; H z",
-   "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/a-siren-emitting-a-sound-of-frequency-800-66bcbf65ae81d148616b20fc"
-  },
-  {
-   "id": "gm-66bcbf7cae81d148616b21b1",
-   "no": 42,
-   "q": "The second overtone of an open organ pipe has the same frequency as the first overtone of a closed pipe which is L meter long. The length of the open pipe will be",
-   "o": [
-    "L",
-    "2 L",
-    "L 2",
-    "4 L"
-   ],
-   "a": 2,
-   "s": "Let the length of open organ pipe be $L'$ . Frequency of second overtone of open organ pipe is given as, f 1 = 3 v 2 L ' , where v is speed of sound in air. Frequency of first overtone of closed pipe is given as, f 2 = 3 v 4 L . According to question, f 1 = f 2 3 v 2 L ' = 3 v 4 L &#8658; L ' = 2 L . Hence, length of open organ pipe must be twice the length of closed organ pipe.",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/the-second-overtone-of-an-open-organ-pipe-66bcbf7cae81d148616b21b1"
-  },
-  {
-   "id": "gm-66bcbf4fae81d148616b204c",
-   "no": 43,
-   "q": "A source of sound S emitting waves of frequency 100 Hz and an observer O are located at some distance from each other. The source is moving with a speed of 19.4 m s - 1 at an angle of 60 o with the source observer line as shown in the figure. The observer is at rest. The apparent frequency observed by the observer corresponding to the wave emitted by the source at the instant shown is (velocity of sound in air 330 m s - 1 ) ​",
-   "o": [
-    "103 Hz",
-    "106 &#x2009; Hz",
-    "97 &#x2009; Hz",
-    "100 &#x2009; Hz"
+    "1 n = 1 n 1 + 1 n 2 + 1 n 3",
+    "1 n = 1 n 1 + 1 n 2 + 1 n 3",
+    "n = n 1 + n 2 + n 3",
+    "n = n 1 + n 2 + n 3"
    ],
    "a": 1,
-   "s": "f = f 0 v - v 0 v - v s f = 100 v - 0 v - + 9.7 f = 100 v v 1 - 9.7 v f = 100 1 + 9 .7 330 = 103 H z",
+   "s": "For first segment we have, n 1 = 1 2 l 1 &#160; T &#956; For second segment we have, n 2 = 1 2 l 2 &#160; T &#956; For third segment we have, n 3 = 1 2 l 3 T &#956; For the whole string we have, n = 1 2 l &#160; T &#956; Total length of the string is, l = l 1 + l 2 + l 3 Thus, the fundamental frequency for the whole string is, 1 n = 1 n 1 + 1 n 2 + 1 n 3",
    "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2015",
-   "year": 2015,
-   "url": "https://www.getmarks.app/exams/questions/a-source-of-sound-s-emitting-waves-of-66bcbf4fae81d148616b204c"
-  },
-  {
-   "id": "gm-66bcbf22ae81d148616b1ee1",
-   "no": 44,
-   "q": "The number of possible natural oscillations of air column in a pipe closed at one end of length 85 &#160; c m whose frequencies lies below 1250 &#160; H z are: (velocity of sound = 340 &#160; m s - 1 )",
-   "o": [
-    "4",
-    "5",
-    "7",
-    "6"
-   ],
-   "a": 4,
-   "s": "Fundamental frequency of a closed organ pipe is f 1 = V 4 l = 340 4 &#215; 0.85 = 100 &#160; H z The natural frequencies of the organ pipe will be f = 100 &#160; H z , &#160; 300 &#160; H z , &#160; 500 &#160; H z , &#160; 700 &#160; H z , &#160; 900 &#160; H z , &#160; 1100 &#160; H z which are below 1250 &#160; H z",
-   "c": "Waves and Sound",
-   "topic": "Organ Pipe (Vibration of Air Column)",
+   "topic": "Travelling Waves",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2014",
    "year": 2014,
-   "url": "https://www.getmarks.app/exams/questions/the-number-of-possible-natural-oscillations-of-air-66bcbf22ae81d148616b1ee1"
+   "url": "https://www.getmarks.app/exams/questions/if-n-1-n-2-and-n-66bcbf22ae81d148616b1ee0"
   },
   {
-   "id": "gm-66bcbe4bae81d148616b1829",
-   "no": 45,
-   "q": "The driver of a car traveling with speed 30 $\\mathrm{m} / \\mathrm{sec}$ towards a hill sounds a horn of frequency $600 \\mathrm{~Hz}$ . If the velocity of sound in air is 330 $\\mathrm{m} / \\mathrm{s}$ , the frequency of reflected sound as heard by driver is :",
+   "id": "gm-66bcbe4bae81d148616b182a",
+   "no": 38,
+   "q": "A wave in a string has an amplitude of $2 \\mathrm{~cm}$ . The wave travels in the +ve direction of $\\mathrm{x}$ -axis with a speed of $128 \\mathrm{~m} / \\mathrm{s}$ and it is noted that 5 complete waves fit in $4 \\mathrm{~m}$ length of the string. The equation describing the wave is",
    "o": [
-    "$500 \\mathrm{~Hz}$",
-    "$550 \\mathrm{~Hz}$",
-    "$555.5 \\mathrm{~Hz}$",
-    "$720 \\mathrm{~Hz}$"
+    "$y=(0.02) m \\sin (7.58 x-1005 t)$",
+    "$y=(0.02) \\mathrm{m} \\sin (7.85 x+1005 \\mathrm{t})$",
+    "$y=(0.02) m \\sin (15.7 x-2010 t)$",
+    "$y=(0.02) m \\sin (15.7 x+2010 t)$"
    ],
-   "a": 4,
-   "s": "$$ \\text { } \\begin{aligned} \\mathrm{n}^{\\prime} & =v\\left(\\frac{\\mathrm{c}+\\mathrm{u}}{\\mathrm{c}-\\mathrm{u}}\\right) \\\\ & =600\\left(\\frac{330+30}{330-30}\\right)=720 \\mathrm{~Hz} \\end{aligned} $$",
+   "a": 1,
+   "s": "$5 \\lambda=4$ $$ \\lambda=\\frac{4}{5} $$ $$ \\mathrm{k}=\\frac{2 \\pi}{\\lambda}=\\frac{10 \\pi}{4}=7.85 $$ wave moves along positive $\\mathrm{X}$ -direction",
    "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
+   "topic": "Travelling Waves",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2009",
    "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/the-driver-of-a-car-traveling-with-speed-66bcbe4bae81d148616b1829"
+   "url": "https://www.getmarks.app/exams/questions/a-wave-in-a-string-has-an-amplitude-66bcbe4bae81d148616b182a"
   },
   {
-   "id": "gm-66bcbe64ae81d148616b18f2",
-   "no": 46,
-   "q": "The driver of a car travelling with speed $30 \\mathrm{~ms}^{-1}$ towards a hill sounds a horn of frequency $600 \\mathrm{~Hz}$ . If the velocity of sound in air is $330 \\mathrm{~ms}^{-1}$ , the frequency of reflected sound as heard by driver is",
+   "id": "gm-66bcbe64ae81d148616b18f1",
+   "no": 39,
+   "q": "A wave in a string has an amplitude of $2 \\mathrm{~cm}$ . The wave travels in the +ve direction of $x$ axis with a speed of $128 \\mathrm{~ms}^{-1}$ and it is noted that 5 complete waves fit in $4 \\mathrm{~m}$ length of the string. The equation describing the wave is",
    "o": [
-    "$550 \\mathrm{~Hz}$",
-    "$555.5 \\mathrm{~Hz}$",
-    "$720 \\mathrm{~Hz}$",
-    "$500 \\mathrm{~Hz}$"
+    "$y=(0.02) \\mathrm{m} \\sin (7.85 x+1005 \\mathrm{t})$",
+    "$\\mathrm{y}=(0.02) \\mathrm{m} \\sin (15.7 \\mathrm{x}-2010 \\mathrm{t})$",
+    "$y=(0.02) \\mathrm{m} \\sin (15.7 \\mathrm{x}+2010 \\mathrm{t})$",
+    "$y=(0.02) m \\sin (7.85 x-1005 \\mathrm{t})$"
+   ],
+   "a": 4,
+   "s": "Key Idea Find the parameters and put in the general wave equation. Here, $$ \\begin{aligned} A & =2 \\mathrm{~cm} \\\\ \\text { direction } & =+ \\text { ve direction } \\\\ \\mathrm{v} & =128 \\mathrm{~ms}^{-1} \\end{aligned} $$ and $$ 5 \\lambda=4 $$ Now, $$ \\mathrm{k}=\\frac{2 \\pi}{\\lambda}=\\frac{2 \\pi \\times 5}{4}=7.85 $$ and $$ \\mathrm{v}=\\frac{\\omega}{\\mathrm{k}}=128 \\mathrm{~ms}^{-1} $$ $$ \\begin{aligned} \\Rightarrow \\quad \\omega & =\\mathrm{v} \\times \\mathrm{k}=128 \\times 7.85 \\\\ & =1005 \\end{aligned} $$ $$ \\begin{array}{lll} \\text { As, } & y & =\\mathrm{A} \\sin (\\mathrm{kx}-\\omega \\mathrm{t}) \\\\ \\therefore & & \\mathrm{y}=2 \\sin (7.85 \\mathrm{x}-1005 \\mathrm{t}) \\\\ & & =(0.02) \\mathrm{m} \\sin (7.85 \\mathrm{x}-1005 \\mathrm{t}) \\end{array} $$",
+   "c": "Waves and Sound",
+   "topic": "Travelling Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/a-wave-in-a-string-has-an-amplitude-66bcbe64ae81d148616b18f1"
+  },
+  {
+   "id": "gm-66bcbe19ae81d148616b1698",
+   "no": 40,
+   "q": "The wave described by $y=0.25 \\sin (10 \\pi x-2 \\pi t)$ , where $\\mathrm{x}$ and $\\mathrm{y}$ are in meters and $\\mathrm{t}$ in seconds, is a wave travelling along the",
+   "o": [
+    "-ve $\\mathrm{x}$ direction with amplitude $0.25 \\mathrm{~m}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$",
+    "-ve $x$ direction with frequency $1 \\mathrm{~Hz}$",
+    "+ve $\\mathrm{x}$ direction with frequency $\\pi \\mathrm{Hz}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$",
+    "+ve $\\mathrm{x}$ direction with frequency $1 \\mathrm{~Hz}$ and wavelength $\\lambda=0.2 \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "Give, $y=0.25 \\sin (10 \\pi x-2 \\pi t)$ Comparing with $y=A \\sin \\left(\\frac{2 \\pi}{\\lambda} \\cdot x-2 \\pi n t\\right)$ , we get, $$ \\begin{aligned} & \\lambda=0.2 \\mathrm{~m} \\\\ & n=1 \\mathrm{~Hz} \\end{aligned} $$ -ve sign indicates, the $x$ direction.",
+   "c": "Waves and Sound",
+   "topic": "Travelling Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/the-wave-described-by-where-and-are-66bcbe19ae81d148616b1698"
+  },
+  {
+   "id": "gm-66bcbf39ae81d148616b1f99",
+   "no": 41,
+   "q": "The fundamental frequency of a closed organ pipe of length 20 cm is equal to the second overtone of an organ pipe open at both the ends. The length of the organ pipe open at both the ends is",
+   "o": [
+    "80 &#160; cm",
+    "100 &#160; cm",
+    "120 &#160; cm",
+    "140 &#160; cm"
    ],
    "a": 3,
-   "s": "Key Idea Apply Doppler's effect. Whenever there is a relative motion between a source of sound and the observer (listner), the frequency of sound heard by the observer is different from the actual frequency of sound emitted by source. [for case I] $\\quad \\mathbf{n}^{\\prime}=\\frac{\\mathrm{v}}{\\mathrm{v}-30} \\mathbf{n}$ [for case II] $n^{\\prime \\prime}=\\frac{v+30}{v} n^{\\prime}$ From Eqs. (i) and (ii), we get $$ \\begin{aligned} \\mathrm{n}^{\\prime \\prime}=\\frac{\\mathrm{v}+30}{\\mathrm{v}-30} \\mathrm{n} & =\\frac{360}{300} \\times 600 \\\\ & =720 \\mathrm{~Hz} \\end{aligned} $$",
-   "c": "Waves and Sound",
-   "topic": "Doppler's Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2009",
-   "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/the-driver-of-a-car-travelling-with-speed-66bcbe64ae81d148616b18f2"
-  },
-  {
-   "id": "gm-66bcbef5ae81d148616b1d79",
-   "no": 47,
-   "q": "If we study the vibration of a pipe open at both ends, then the following statements is not true",
-   "o": [
-    "Open end will be anti-node",
-    "Odd harmonics of the fundamental frequency will be generated",
-    "All harmonics of the fundamental frequency will be generated",
-    "Pressure change will be maximum at both ends"
-   ],
-   "a": 4,
-   "s": "Statement (d) is not true, because at the open ends pressure change will be zero.",
+   "s": "For closed organ pipe, \\(n_c=\\frac{V}{4 l}\\) For open organ pipe, \\(n_0=\\frac{V}{2 l^{\\prime}}\\) For the second overtone of an open organ pipe, \\(\\begin{aligned} & n^{\\prime}=3 n_0=\\frac{3 V}{2 l^{\\prime \\prime}} \\\\ & n_c=n^{\\prime} \\\\ & \\frac{V}{4 l}=\\frac{3 V}{2 l^{\\prime}} \\\\ & l^{\\prime}=6 l=6 \\times 20 \\\\ & l^{\\prime}=120 \\mathrm{~cm} \\end{aligned}\\)",
    "c": "Waves and Sound",
    "topic": "Organ Pipe (Vibration of Air Column)",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/if-we-study-the-vibration-of-a-pipe-66bcbef5ae81d148616b1d79"
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-fundamental-frequency-of-a-closed-organ-pipe-66bcbf39ae81d148616b1f99"
+  },
+  {
+   "id": "gm-66bcbeb4ae81d148616b1b6f",
+   "no": 42,
+   "q": "Sound waves travel at $350 \\mathrm{~m} / \\mathrm{s}$ through a warm air and at $3500 \\mathrm{~m} / \\mathrm{s}$ through brass. The wavelength of a $700 \\mathrm{~Hz}$ acoustic wave as it enters brass from warm air",
+   "o": [
+    "increases by a factor 20",
+    "increases by a factor 10",
+    "decreases by a factor 20",
+    "decreases by a factor 10"
+   ],
+   "a": 2,
+   "s": "Velocity of sound $y=n \\lambda$ $$ \\begin{aligned} & \\frac{y_1}{y_2}=\\frac{n_1 \\lambda_1}{n_2 \\lambda_2} \\quad \\text { (but } n_1=n_2 \\text { ) } \\\\ & \\lambda_2=\\lambda_1 \\frac{y_2}{y_1}=\\lambda_1 \\times 10 \\\\ & \\lambda_2=10 \\lambda_1 \\end{aligned} $$",
+   "c": "Waves and Sound",
+   "topic": "Speed of Sound Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/sound-waves-travel-at-through-a-warm-air-66bcbeb4ae81d148616b1b6f"
   }
  ]
 }

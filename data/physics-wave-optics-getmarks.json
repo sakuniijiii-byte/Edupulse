@@ -28,28 +28,88 @@
    "url": "https://www.getmarks.app/exams/questions/an-unpolarized-light-beam-travelling-in-air-is-682c9a98c2281abe1696a0bb"
   },
   {
-   "id": "gm-66bcc0afae81d148616b2b4b",
+   "id": "gm-66bcc0aeae81d148616b2b43",
    "no": 2,
-   "q": "An unpolarised light beam strikes a glass surface at Brewster's angle. Then",
+   "q": "If the monochromatic source in Young's double slit experiment is replaced by white light, then",
    "o": [
-    "The refracted light will be completely polarised.",
-    "Both the reflected and refracted light will be completely polarised.",
-    "The reflected light will be completely polarised but the refracted light will be partially polarised.",
-    "The reflected light will be partially polarised."
+    "There will be a central dark fringe surrounded by a few coloured fringes",
+    "There will be a central bright white fringe surrounded by a few coloured fringes",
+    "All bright fringes will be of equal width",
+    "Interference pattern will disappear"
    ],
-   "a": 3,
-   "s": "According to Brewster's law, reflected rays are completely polarized and refracted rays are partially polarized.",
+   "a": 2,
+   "s": "At central point on screen, path difference is zero for all wavelength. So, central bright fringe is white and other fringes depend on wavelength as $\\beta=\\frac{\\lambda D}{d}$ . Therefore, other fringes will be coloured.",
    "c": "Wave Optics",
-   "topic": "Polarization of Light",
+   "topic": "Youngs Double Slit Experiment",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/an-unpolarised-light-beam-strikes-a-glass-surface-66bcc0afae81d148616b2b4b"
+   "url": "https://www.getmarks.app/exams/questions/if-the-monochromatic-source-in-young-s-double-slit-66bcc0aeae81d148616b2b43"
+  },
+  {
+   "id": "gm-6a0ae77fc9ba4cd28e744024",
+   "no": 3,
+   "q": "In Young's double slit experiment, using monochromatic light of wavelength $\\lambda$ , the intensity of light at a point on the screen where the path difference is $\\lambda$ , is $K$ units. The intensity of light at a point where the path difference is $\\dfrac{\\lambda}{3}$ will be :",
+   "o": [
+    "$\\dfrac{K}{4}$",
+    "$K$",
+    "$2K$",
+    "$\\dfrac{K}{2}$"
+   ],
+   "a": 1,
+   "s": "Phase difference $\\phi$ is related to path difference $\\Delta x$ by $\\phi = \\dfrac{2\\pi}{\\lambda} \\Delta x$ . The intensity $I$ at a point on the screen is given by $I = I_{max} \\cos^2\\left(\\dfrac{\\phi}{2}\\right)$ . For $\\Delta x = \\lambda$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\lambda = 2\\pi$ . Intensity $I = I_{max} \\cos^2(\\pi) = I_{max} = K$ . For $\\Delta x = \\dfrac{\\lambda}{3}$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\dfrac{\\lambda}{3} = \\dfrac{2\\pi}{3}$ . Intensity $I' = I_{max} \\cos^2\\left(\\dfrac{\\pi}{3}\\right) = K \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{K}{4}$ . Answer: $\\dfrac{K}{4}$",
+   "c": "Wave Optics",
+   "topic": "Youngs Double Slit Experiment",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-young-s-double-slit-experiment-using-monochromatic-light-6a0ae77fc9ba4cd28e744024"
+  },
+  {
+   "id": "gm-66bcc097ae81d148616b2a89",
+   "no": 4,
+   "q": "Two slits in Young's double slit experiment are 1.5 mm apart and the screen is placed at a distance of 1 m from the slits. If the wavelength of light used is $600 \\times 10^{-9} \\mathrm{~m}$ then the fringe separation is",
+   "o": [
+    "$4 \\times 10^{-5} \\mathrm{~m}$",
+    "$9 \\times 10^{-8} \\mathrm{~m}$",
+    "$4 \\times 10^{-7} \\mathrm{~m}$",
+    "$4 \\times 10^{-4} \\mathrm{~m}$"
+   ],
+   "a": 4,
+   "s": "Fringe width $=$ Fringe separation $(\\beta)=\\frac{\\lambda D}{d}$ $\\Rightarrow \\quad \\beta=\\frac{600 \\times 10^{-9} \\times 1}{1.5 \\times 10^{-3}}=\\frac{6 \\times 10^{-7}}{1.5 \\times 10^{-3}}=4 \\times 10^{-4} \\mathrm{~m}$",
+   "c": "Wave Optics",
+   "topic": "Youngs Double Slit Experiment",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/two-slits-in-young-s-double-slit-experiment-are-66bcc097ae81d148616b2a89"
+  },
+  {
+   "id": "gm-682c9a9bc2281abe1696a0cb",
+   "no": 5,
+   "q": "The intensity of transmitted light when a polaroid sheet, placed between two crossed polaroids at $22.5^{\\circ}$ from the polarization axis of one of the polaroid, is ( $\\mathrm{I}_0$ is the intensity of polarised light after passing through the first polaroid):",
+   "o": [
+    "$\\frac{\\mathrm{I}_0}{2}$",
+    "$\\frac{\\mathrm{I}_0}{4}$",
+    "$\\frac{\\mathrm{I}_0}{8}$",
+    "$\\frac{\\mathrm{I}_0}{16}$"
+   ],
+   "a": 3,
+   "s": "Initially two polaroids are crossed i.e. $90^{\\circ}$ After passing from first polaroid intensity is $\\mathrm{I}_0$ $\\begin{aligned} & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\theta) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\times 22.5) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{8}\\end{aligned}$",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-intensity-of-transmitted-light-when-a-polaroid-682c9a9bc2281abe1696a0cb"
   },
   {
    "id": "gm-66bcc099ae81d148616b2a9a",
-   "no": 3,
+   "no": 6,
    "q": "A beam of unpolarized light of intensity $I_0$ is passed through a polaroid $A$ , then through another polaroid $B$ , oriented at $60^{\\circ}$ and finally through another polaroid $C$ , oriented at $45^{\\circ}$ relative to $B$ as shown. The intensity of emergent light is:",
    "o": [
     "$\\frac{I_0}{16}$",
@@ -68,8 +128,48 @@
    "url": "https://www.getmarks.app/exams/questions/a-beam-of-unpolarized-light-of-intensity-is-66bcc099ae81d148616b2a9a"
   },
   {
+   "id": "gm-66bcc035ae81d148616b277a",
+   "no": 7,
+   "q": "In a Young's double slit experiment, a student observes 8 fringes in a certain segment of screen when a monochromatic light of 600 &#160; nm wavelength is used. If the wavelength of light is changed to 400 &#160; nm , then the number of fringes he would observe in the same region of the screen is:",
+   "o": [
+    "8",
+    "9",
+    "12",
+    "6"
+   ],
+   "a": 3,
+   "s": "Wavelength of light used is inversely proportional to number of fringes observed. Hence, we can write: n 1 &#955; 1 = n 2 &#955; 2 &#8658; n 2 = n 1 &#955; 1 &#955; 2 = 8 &#215; 600 &#215; 10 - 9 400 &#215; 10 - 9 = 12",
+   "c": "Wave Optics",
+   "topic": "Youngs Double Slit Experiment",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/in-a-young-s-double-slit-experiment-a-66bcc035ae81d148616b277a"
+  },
+  {
+   "id": "gm-66bcc0afae81d148616b2b4b",
+   "no": 8,
+   "q": "An unpolarised light beam strikes a glass surface at Brewster's angle. Then",
+   "o": [
+    "The refracted light will be completely polarised.",
+    "Both the reflected and refracted light will be completely polarised.",
+    "The reflected light will be completely polarised but the refracted light will be partially polarised.",
+    "The reflected light will be partially polarised."
+   ],
+   "a": 3,
+   "s": "According to Brewster's law, reflected rays are completely polarized and refracted rays are partially polarized.",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-unpolarised-light-beam-strikes-a-glass-surface-66bcc0afae81d148616b2b4b"
+  },
+  {
    "id": "gm-66bcc04eae81d148616b2841",
-   "no": 4,
+   "no": 9,
    "q": "After passing through a polariser a linearly polarised light of intensity $\\mathrm{I}$ is incident on an analyser making an angle of $30^{\\circ}$ with that of the polariser. The intensity of light emitted from the analyser will be :",
    "o": [
     "$\\frac{\\mathrm{I}}{2}$",
@@ -89,7 +189,7 @@
   },
   {
    "id": "gm-66bcbfeeae81d148616b2542",
-   "no": 5,
+   "no": 10,
    "q": "The Brewsters angle i b for an interface should be",
    "o": [
     "30 o &#60; i b &#60; 45 o",
@@ -109,7 +209,7 @@
   },
   {
    "id": "gm-66bcbf95ae81d148616b2276",
-   "no": 6,
+   "no": 11,
    "q": "Two Polaroids P 1 and P 2 are placed with their axis perpendicular to each other. Unpolarised light with intensity I 0 &#160; is incident on P 1 . A third polaroid P 3 is kept in between P 1 and P 2 such that its axis makes an angle 45 o with that of P 1 . The intensity of transmitted light through P 2 is",
    "o": [
     "I 0 2",
@@ -128,28 +228,8 @@
    "url": "https://www.getmarks.app/exams/questions/two-polaroids-p-1-and-p-2-are-66bcbf95ae81d148616b2276"
   },
   {
-   "id": "gm-6a0ae77fc9ba4cd28e744024",
-   "no": 7,
-   "q": "In Young's double slit experiment, using monochromatic light of wavelength $\\lambda$ , the intensity of light at a point on the screen where the path difference is $\\lambda$ , is $K$ units. The intensity of light at a point where the path difference is $\\dfrac{\\lambda}{3}$ will be :",
-   "o": [
-    "$\\dfrac{K}{4}$",
-    "$K$",
-    "$2K$",
-    "$\\dfrac{K}{2}$"
-   ],
-   "a": 1,
-   "s": "Phase difference $\\phi$ is related to path difference $\\Delta x$ by $\\phi = \\dfrac{2\\pi}{\\lambda} \\Delta x$ . The intensity $I$ at a point on the screen is given by $I = I_{max} \\cos^2\\left(\\dfrac{\\phi}{2}\\right)$ . For $\\Delta x = \\lambda$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\lambda = 2\\pi$ . Intensity $I = I_{max} \\cos^2(\\pi) = I_{max} = K$ . For $\\Delta x = \\dfrac{\\lambda}{3}$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\dfrac{\\lambda}{3} = \\dfrac{2\\pi}{3}$ . Intensity $I' = I_{max} \\cos^2\\left(\\dfrac{\\pi}{3}\\right) = K \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{K}{4}$ . Answer: $\\dfrac{K}{4}$",
-   "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/in-young-s-double-slit-experiment-using-monochromatic-light-6a0ae77fc9ba4cd28e744024"
-  },
-  {
    "id": "gm-6a0ae77fc9ba4cd28e744027",
-   "no": 8,
+   "no": 12,
    "q": "In interference and diffraction, the light energy is redistributed. If it reduces in one region, producing a dark fringe, it increases in another region, producing a bright fringe. A. As there is no gain or loss of energy, these phenomena are consistent with the principle of conservation of energy. B. Diffraction and interference are characteristics exhibited only by light waves. Choose the correct answer from the options given below :",
    "o": [
     "A is true and B is also true",
@@ -166,86 +246,6 @@
    "exam": "NEET,2026",
    "year": 2026,
    "url": "https://www.getmarks.app/exams/questions/in-interference-and-diffraction-the-light-energy-is-6a0ae77fc9ba4cd28e744027"
-  },
-  {
-   "id": "gm-682c9a9bc2281abe1696a0cb",
-   "no": 9,
-   "q": "The intensity of transmitted light when a polaroid sheet, placed between two crossed polaroids at $22.5^{\\circ}$ from the polarization axis of one of the polaroid, is ( $\\mathrm{I}_0$ is the intensity of polarised light after passing through the first polaroid):",
-   "o": [
-    "$\\frac{\\mathrm{I}_0}{2}$",
-    "$\\frac{\\mathrm{I}_0}{4}$",
-    "$\\frac{\\mathrm{I}_0}{8}$",
-    "$\\frac{\\mathrm{I}_0}{16}$"
-   ],
-   "a": 3,
-   "s": "Initially two polaroids are crossed i.e. $90^{\\circ}$ After passing from first polaroid intensity is $\\mathrm{I}_0$ $\\begin{aligned} & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\theta) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\times 22.5) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{8}\\end{aligned}$",
-   "c": "Wave Optics",
-   "topic": "Polarization of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/the-intensity-of-transmitted-light-when-a-polaroid-682c9a9bc2281abe1696a0cb"
-  },
-  {
-   "id": "gm-66bcc0aeae81d148616b2b43",
-   "no": 10,
-   "q": "If the monochromatic source in Young's double slit experiment is replaced by white light, then",
-   "o": [
-    "There will be a central dark fringe surrounded by a few coloured fringes",
-    "There will be a central bright white fringe surrounded by a few coloured fringes",
-    "All bright fringes will be of equal width",
-    "Interference pattern will disappear"
-   ],
-   "a": 2,
-   "s": "At central point on screen, path difference is zero for all wavelength. So, central bright fringe is white and other fringes depend on wavelength as $\\beta=\\frac{\\lambda D}{d}$ . Therefore, other fringes will be coloured.",
-   "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/if-the-monochromatic-source-in-young-s-double-slit-66bcc0aeae81d148616b2b43"
-  },
-  {
-   "id": "gm-66bcc098ae81d148616b2a8e",
-   "no": 11,
-   "q": "Interference pattern can be observed due to superposition of the following waves: A. $y=a \\sin \\omega t$ B. $y=a \\sin 2 \\omega t$ C. $y=a \\sin (\\omega t-\\phi)$ D. $y=a \\sin 3 \\omega t$ Choose the correct answer from the options given below.",
-   "o": [
-    "B and C",
-    "B and D",
-    "A and C",
-    "A and B"
-   ],
-   "a": 3,
-   "s": "For interference pattem to be observed the sources must be coherent. Hence the superposition of waves $y=a \\sin (\\omega t) \\& y=a \\sin (\\omega t-\\phi)$ would result in interference.",
-   "c": "Wave Optics",
-   "topic": "Interference of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/interference-pattern-can-be-observed-due-to-superposition-66bcc098ae81d148616b2a8e"
-  },
-  {
-   "id": "gm-66bcc097ae81d148616b2a89",
-   "no": 12,
-   "q": "Two slits in Young's double slit experiment are 1.5 mm apart and the screen is placed at a distance of 1 m from the slits. If the wavelength of light used is $600 \\times 10^{-9} \\mathrm{~m}$ then the fringe separation is",
-   "o": [
-    "$4 \\times 10^{-5} \\mathrm{~m}$",
-    "$9 \\times 10^{-8} \\mathrm{~m}$",
-    "$4 \\times 10^{-7} \\mathrm{~m}$",
-    "$4 \\times 10^{-4} \\mathrm{~m}$"
-   ],
-   "a": 4,
-   "s": "Fringe width $=$ Fringe separation $(\\beta)=\\frac{\\lambda D}{d}$ $\\Rightarrow \\quad \\beta=\\frac{600 \\times 10^{-9} \\times 1}{1.5 \\times 10^{-3}}=\\frac{6 \\times 10^{-7}}{1.5 \\times 10^{-3}}=4 \\times 10^{-4} \\mathrm{~m}$",
-   "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/two-slits-in-young-s-double-slit-experiment-are-66bcc097ae81d148616b2a89"
   },
   {
    "id": "gm-66bcc067ae81d148616b290a",
@@ -288,28 +288,8 @@
    "url": "https://www.getmarks.app/exams/questions/if-the-screen-is-moved-away-from-the-66bcc04eae81d148616b2842"
   },
   {
-   "id": "gm-66bcc035ae81d148616b277a",
-   "no": 15,
-   "q": "In a Young's double slit experiment, a student observes 8 fringes in a certain segment of screen when a monochromatic light of 600 &#160; nm wavelength is used. If the wavelength of light is changed to 400 &#160; nm , then the number of fringes he would observe in the same region of the screen is:",
-   "o": [
-    "8",
-    "9",
-    "12",
-    "6"
-   ],
-   "a": 3,
-   "s": "Wavelength of light used is inversely proportional to number of fringes observed. Hence, we can write: n 1 &#955; 1 = n 2 &#955; 2 &#8658; n 2 = n 1 &#955; 1 &#955; 2 = 8 &#215; 600 &#215; 10 - 9 400 &#215; 10 - 9 = 12",
-   "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/in-a-young-s-double-slit-experiment-a-66bcc035ae81d148616b277a"
-  },
-  {
    "id": "gm-66bcbfeeae81d148616b2543",
-   "no": 16,
+   "no": 15,
    "q": "In Young&rsquo;s double slit experiment, if the separation between coherent sources is halved and the distance of the screen from the coherent sources is doubled, then the fringe width becomes:",
    "o": [
     "half",
@@ -326,106 +306,6 @@
    "exam": "NEET,2020",
    "year": 2020,
    "url": "https://www.getmarks.app/exams/questions/in-young-s-double-slit-experiment-if-the-66bcbfeeae81d148616b2543"
-  },
-  {
-   "id": "gm-66bcbf94ae81d148616b2275",
-   "no": 17,
-   "q": "Young's double slit experiment is first performed in air and then in a medium other than air. It is found that 8 t h bright fringe in the medium lies where 5 t h dark fringe lies in air. The refractive index of the medium is nearly",
-   "o": [
-    "1.25",
-    "1.59",
-    "1.69",
-    "1.78"
-   ],
-   "a": 4,
-   "s": "In air distance of 5 t h dark fringe is y 1 y 1 = y 5 t h d a r k = 2 × 5 - 1 λ D 2 d = 9 λ D 2 d Also, the distance of 8 t h bright fringe in the medium is y 2 = y 8 t h B r i g h t = 8 λ D μ d y 1 = y 2 (according to question) 9 2 λ D d = 8 λ D μ d μ = 16 9 = 1.78",
-   "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/young-s-double-slit-experiment-is-first-performed-66bcbf94ae81d148616b2275"
-  },
-  {
-   "id": "gm-66bcbf67ae81d148616b210d",
-   "no": 18,
-   "q": "In a diffraction pattern due to a single slit of width a the first minimum is observed at an angle 30 o when light of wavelength 5000 &#160; &#8491; is incident on the slit. The first secondary maximum is observed at an angle of:",
-   "o": [
-    "sin - 1 ⁡ 1 4",
-    "sin - 1 ⁡ 2 3",
-    "sin - 1 ⁡ 1 2",
-    "sin - 1 ⁡ 3 4"
-   ],
-   "a": 4,
-   "s": "a sin &#8289; 30 = &#955; a sin &#8289; &#952; = 3 &#955; 2 sin &#8289; &#952; sin &#8289; 30 = 3 2 sin &#8289; &#952; = 3 2 &#215; 1 2 sin &#8289; &#952; = 3 4 &#952; = sin &#8289; 3 4",
-   "c": "Wave Optics",
-   "topic": "Diffraction of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/in-a-diffraction-pattern-due-to-a-single-66bcbf67ae81d148616b210d"
-  },
-  {
-   "id": "gm-66bcc005ae81d148616b25f7",
-   "no": 19,
-   "q": "Two coherent sources of light interfere and produce fringe patterns on a screen. For central maximum, the phase difference between the two waves will be",
-   "o": [
-    "zero",
-    "&#960;",
-    "3 &#960; 2",
-    "&#960; 2"
-   ],
-   "a": 1,
-   "s": "For central maximum, path difference is zero hence phase difference for coherent sources of light will be zero. And the relation between phase difference and path difference is, &#8710; &#981; = 2 &#960; &#955; &#8710; x , where &#916; x is path difference and &#8710; &#981; is phase difference. So due to zero path difference phase difference is also zero.",
-   "c": "Wave Optics",
-   "topic": "Interference of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/two-coherent-sources-of-light-interfere-and-produce-66bcc005ae81d148616b25f7"
-  },
-  {
-   "id": "gm-66bcbf7eae81d148616b21c1",
-   "no": 20,
-   "q": "The interference pattern is obtained with two coherent light sources of intensity ratio, n . In the interference pattern, the ratio, I max &#8722; I min I max + I min will be",
-   "o": [
-    "n n + 1",
-    "2 n n + 1",
-    "n n + 1 2",
-    "2 n n + 1 2"
-   ],
-   "a": 2,
-   "s": "I 1 I 2 = n . I max = I 1 + I 2 2 = n + 1 2 I 2 . I min = I 1 - I 2 2 = n - 1 2 I 2 . I max - I min I max + I min = 4 n 2 n + 1 = 2 n n + 1",
-   "c": "Wave Optics",
-   "topic": "Interference of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/the-interference-pattern-is-obtained-with-two-coherent-66bcbf7eae81d148616b21c1"
-  },
-  {
-   "id": "gm-66bcbe8eae81d148616b1a41",
-   "no": 21,
-   "q": "A lens having focal length $f$ and aperture of diameter $\\mathrm{d}$ forms an image of intensity $I$ . Aperture of diameter $\\frac{\\mathrm{d}}{2}$ in central region of lens is covered by a black paper. Focal length of lens and intensity of image now will be respectively",
-   "o": [
-    "$f$ and $\\frac{1}{4}$",
-    "$\\frac{3 f}{4}$ and $\\frac{I}{2}$",
-    "f and $\\frac{3 I}{4}$",
-    "$\\frac{\\mathrm{f}}{2}$ and $\\frac{\\mathrm{I}}{2}$"
-   ],
-   "a": 3,
-   "s": "Intensity, $I \\propto A^2$ $\\Rightarrow \\frac{\\mathrm{I}_2}{\\mathrm{I}_1}=\\left[\\frac{\\mathrm{A}_2}{\\mathrm{~A}_1}\\right]^2=\\frac{\\pi \\mathbf{r}^2-\\frac{\\pi \\mathbf{r}^2}{4}}{\\pi \\mathbf{r}^2}=\\frac{3}{4}$ $\\Rightarrow \\quad \\mathrm{I}_2=\\frac{3}{4} \\mathrm{I}_1$ and focal length remains unchanged.",
-   "c": "Wave Optics",
-   "topic": "Interference of Light",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2010",
-   "year": 2010,
-   "url": "https://www.getmarks.app/exams/questions/a-lens-having-focal-length-and-aperture-of-66bcbe8eae81d148616b1a41"
   }
  ]
 }

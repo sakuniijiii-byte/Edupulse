@@ -8,208 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-682c9a98c2281abe1696a0bd",
-   "no": 1,
-   "q": "A container has two chambers of volumes $V_1=2$ litres and $V_2=3$ litres separated by a partition made of a thermal insulator. The chambers contains $n_1=5$ and $n_2=4$ moles of ideal gas at pressures $p_1=1 \\mathrm{~atm}$ and $p_2=2 \\mathrm{~atm}$ , respectively. When the partition is removed, the mixture attains an equilibrium pressure of :",
-   "o": [
-    "1.3 atm",
-    "1.6 atm",
-    "1.4 atm",
-    "1.8 atm"
-   ],
-   "a": 2,
-   "s": "By energy conservation $\\begin{aligned} & \\mathrm{E}_1+\\mathrm{E}_2=\\mathrm{E}_{\\text {mix }} \\\\ & \\frac{\\mathrm{n}_1 \\mathrm{f}_1 \\mathrm{RT}_1}{2}+\\frac{\\mathrm{n}_2 \\mathrm{f}_2 \\mathrm{RT}_2}{2}=\\frac{\\left(\\mathrm{n}_1 \\times \\mathrm{n}_2\\right) \\mathrm{fRT}_{\\text {mix }}}{2} \\\\ & \\Rightarrow \\frac{3}{2} \\mathrm{P}_1 \\mathrm{~V}_1+\\frac{3}{2} \\mathrm{P}_2 \\mathrm{~V}_2=\\frac{3}{2} \\mathrm{P}_{\\text {mix }}\\left(\\mathrm{V}_1+\\mathrm{V}_2\\right) \\\\ & \\frac{3}{2} \\times 1 \\times 2+\\frac{3}{2} \\times 2 \\times 3=\\frac{3}{2} \\times \\mathrm{P}_{\\text {mix }}(5) \\\\ & \\therefore \\mathrm{P}_{\\text {mix }}=\\frac{8}{5} \\\\ & \\mathrm{P}_{\\text {mix }}=1.6 \\mathrm{~atm} \\end{aligned}$",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Systems",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/a-container-has-two-chambers-of-volumes-litres-682c9a98c2281abe1696a0bd"
-  },
-  {
-   "id": "gm-6a3d1aee6497277835df187b",
-   "no": 2,
-   "q": "One mole of an ideal monatomic gas undergoes a cyclic process as shown in the figure. The total heat supplied to the gas is :",
-   "o": [
-    "$800$ J",
-    "$400$ J",
-    "$500$ J",
-    "$600$ J"
-   ],
-   "a": 4,
-   "s": "For a complete cyclic process, the change in internal energy is zero, i.e., $\\Delta U = 0$ . According to the first law of thermodynamics, $\\Delta Q = \\Delta U + \\Delta W$ . Therefore, the net heat supplied to the gas is equal to the net work done by the gas: $\\Delta Q = \\Delta W$ . The net work done $\\Delta W$ is given by the area enclosed by the cycle on the $P-V$ diagram. $\\Delta W = \\text{Area of rectangle } abcd$ $\\Delta W = (P_a - P_d) \\times (V_b - V_a)$ $\\Delta W = (300 - 100) \\times (5 - 2)$ $\\Delta W = 200 \\times 3 = 600 \\text{ J}$ Thus, the total heat supplied to the gas is $600 \\text{ J}$ . Answer: $600$ J",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/one-mole-of-an-ideal-monatomic-gas-undergoes-6a3d1aee6497277835df187b"
-  },
-  {
-   "id": "gm-66bcc098ae81d148616b2a91",
-   "no": 3,
-   "q": "The equilibrium state of a thermodynamic system is described by A. Pressure B. Total heat C. Temperature D. Volume E. Work done",
-   "o": [
-    "A, B and E only",
-    "B, C and D only",
-    "A, B and C only",
-    "A, C and D only"
-   ],
-   "a": 4,
-   "s": "Equilibrium state of a thermodynamic system is defined by state variables $P, V$ and $T$ . Work done and total heat are path variables.",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Systems",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-state-of-a-thermodynamic-system-is-66bcc098ae81d148616b2a91"
-  },
-  {
-   "id": "gm-66bcc04bae81d148616b2828",
-   "no": 4,
-   "q": "An ideal gas follows a process described by the equation $\\mathrm{PV}^2=\\mathrm{C}$ from the initial $\\left(\\mathrm{P}_1, \\mathrm{~V}_1, \\mathrm{~T}_1\\right)$ to final ( $\\left.\\mathrm{P}_2, \\mathrm{~V}_2, \\mathrm{~T}_2\\right)$ thermodynamic states, where $\\mathrm{C}$ is a constant. Then:",
-   "o": [
-    "If $\\mathrm{P}_1>{ }_2$ then $\\mathrm{T}_1 < \\mathrm{T}_2$",
-    "If $\\mathrm{V}_2>\\mathrm{V}_1$ then $\\mathrm{T}_2>\\mathrm{T}_1$",
-    "If $\\mathrm{V}_2>\\mathrm{V}_1$ then $\\mathrm{T}_2 < \\mathrm{T}_1$",
-    "If $\\mathrm{P}_1>\\mathrm{P}_2$ then $\\mathrm{V}_1>\\mathrm{V}_2$"
-   ],
-   "a": 3,
-   "s": "As per question, $\\mathrm{PV}^2=\\mathrm{C}$ And by ideal gas equation, we have; $\\mathrm{PV}=n \\mathrm{RT}$ Hence, $\\left(\\frac{n \\mathrm{RT}}{\\mathrm{V}}\\right) \\mathrm{V}^2=\\mathrm{C}$ Hence, TV $=$ constant $\\mathrm{T} \\propto \\frac{1}{\\mathrm{~V}} \\therefore \\mathrm{V}_2 > \\mathrm{V}_1 \\text { and } \\mathrm{T}_1 > \\mathrm{T}_2$",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Systems",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-follows-a-process-described-by-66bcc04bae81d148616b2828"
-  },
-  {
-   "id": "gm-6a0ae781c9ba4cd28e744035",
-   "no": 5,
-   "q": "An electric heater supplies heat to a system at a rate of $100$ W. If the system performs work at a rate of $75$ J/s, then the rate at which internal energy increases will be :",
-   "o": [
-    "$75$ W",
-    "$100$ W",
-    "$125$ W",
-    "$25$ W"
-   ],
-   "a": 4,
-   "s": "According to the first law of thermodynamics: $\\dfrac{dQ}{dt} = \\dfrac{dU}{dt} + \\dfrac{dW}{dt}$ Given that the rate of heat supplied is $\\dfrac{dQ}{dt} = 100$ W and the rate of work done by the system is $\\dfrac{dW}{dt} = 75$ J/s = $75$ W. Substituting the values: $100 = \\dfrac{dU}{dt} + 75$ $\\dfrac{dU}{dt} = 100 - 75 = 25$ W The rate at which internal energy increases is $25$ W. Answer: $25$ W",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/an-electric-heater-supplies-heat-to-a-system-6a0ae781c9ba4cd28e744035"
-  },
-  {
-   "id": "gm-6a3d1aea6497277835df185f",
-   "no": 6,
-   "q": "In an adiabatic expansion, the temperature of one mole of an ideal monatomic gas ( $\\gamma=5/3$ ) decreases from $60$ K to $50$ K. The work done by the gas in the process is : (Take the universal gas constant as $R=8.3$ J mol $^{-1}$ K $^{-1}$ )",
-   "o": [
-    "$166$ J",
-    "$41.5$ J",
-    "$83$ J",
-    "$124.5$ J"
-   ],
-   "a": 4,
-   "s": "The work done by an ideal gas in an adiabatic process is given by the formula: $W = \\dfrac{nR(T_1 - T_2)}{\\gamma - 1}$ Given values are: $n = 1$ mole $R = 8.3$ J mol $^{-1}$ K $^{-1}$ $T_1 = 60$ K $T_2 = 50$ K $\\gamma = \\dfrac{5}{3}$ Substituting these values into the formula: $W = \\dfrac{1 \\times 8.3 \\times (60 - 50)}{\\dfrac{5}{3} - 1}$ $W = \\dfrac{8.3 \\times 10}{\\dfrac{2}{3}}$ $W = \\dfrac{83 \\times 3}{2}$ $W = \\dfrac{249}{2} = 124.5$ J Answer: $124.5$ J",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/in-an-adiabatic-expansion-the-temperature-of-one-6a3d1aea6497277835df185f"
-  },
-  {
-   "id": "gm-66bcc0adae81d148616b2b3b",
-   "no": 7,
-   "q": "A thermodynamic system is taken through the cycle $a b c d a$ . The work done by the gas along the path $b c$ is:",
-   "o": [
-    "30 J",
-    "-90 J",
-    "-60 J",
-    "Zero"
-   ],
-   "a": 4,
-   "s": "Path $b c$ is an isochoric process. $\\therefore \\quad$ Work done by gas along path $b c$ is zero.",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/a-thermodynamic-system-is-taken-through-the-cycle-66bcc0adae81d148616b2b3b"
-  },
-  {
-   "id": "gm-66bcc064ae81d148616b28f1",
-   "no": 8,
-   "q": "A Carnot engine has an efficiency of 50 % when its source is at a temperature 327 &#160; &#176; C . The temperature of the sink is:",
-   "o": [
-    "200 &#160; &#176; C",
-    "27 &#160; &#176; C",
-    "15 &#160; &#176; C",
-    "100 &#160; &#176; C"
-   ],
-   "a": 2,
-   "s": "Efficiency of Carnot engine is given by, &#951; = 1 - T sin k T s o u r c e &#8658; 50 100 = 1 - T sin k 327 + 273 &#160; K &#8658; T sin k = 1 2 &#215; 600 = 300 &#160; K = 300 - 273 &#160; &#176; C = 27 &#160; &#176; C",
-   "c": "Thermodynamics",
-   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-carnot-engine-has-an-efficiency-of-50-66bcc064ae81d148616b28f1"
-  },
-  {
-   "id": "gm-682c9a9ac2281abe1696a0c9",
-   "no": 9,
-   "q": "Two gases $A$ and $B$ are filled at the same pressure in separate cylinders with movable pistons of radius $r_A$ and $r_B$ , respectively. On supplying an equal amount of heat to both the systems reversibly under constant pressure, the pistons of gas $A$ and $B$ are displaced by 16 cm and 9 cm , respectively. If the change in their internal energy is the same, then the ratio $\\frac{r_A}{r_B}$ is equal to",
-   "o": [
-    "$\\frac{4}{3}$",
-    "$\\frac{3}{4}$",
-    "$\\frac{2}{\\sqrt{3}}$",
-    "$\\frac{\\sqrt{3}}{2}$"
-   ],
-   "a": 2,
-   "s": "According to question Pressure is constant $P_A=P_B$ $\\begin{aligned} & \\mathrm{Q}_{\\mathrm{A}}=\\mathrm{Q}_{\\mathrm{B}} \\\\ & \\Delta \\mathrm{U}_{\\mathrm{A}}=\\mathrm{U}_{\\mathrm{B}} \\end{aligned}$ So according to I law $\\begin{aligned} & \\mathrm{Q}=\\Delta \\mathrm{U}+\\mathrm{w} \\\\ & \\mathrm{w}_1=\\mathrm{W}_2 \\\\ & \\mathrm{P}_1 \\Delta \\mathrm{~V}_1=\\mathrm{P}_2 \\Delta \\mathrm{~V}_2 \\\\ & \\left(\\pi \\mathrm{r}_{\\mathrm{A}}^2\\right) \\mathrm{x}_{\\mathrm{B}}=\\left(\\pi \\mathrm{r}_{\\mathrm{B}}^2\\right) \\mathrm{x}_{\\mathrm{A}} \\\\ & \\frac{\\mathrm{r}_{\\mathrm{A}}}{\\mathrm{r}_{\\mathrm{B}}}=\\sqrt{\\frac{\\mathrm{x}_{\\mathrm{B}}}{\\mathrm{x}_{\\mathrm{A}}}}=\\sqrt{\\frac{9}{16}}=\\frac{3}{4} \\end{aligned}$",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/two-gases-and-are-filled-at-the-same-682c9a9ac2281abe1696a0c9"
-  },
-  {
-   "id": "gm-66bcc07dae81d148616b29bb",
-   "no": 10,
-   "q": "A container of volume $200 \\mathrm{~cm}^3$ contains 0.2 mole of hydrogen gas and 0.3 mole of argon gas. The pressure of the system at temperature $200 \\mathrm{~K}\\left(R=8.3 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\right)$ will be",
-   "o": [
-    "$4.15 \\times 10^5 \\mathrm{~Pa}$",
-    "$4.15 \\times 10^6 \\mathrm{~Pa}$",
-    "$6.15 \\times 10^5 \\mathrm{~Pa}$",
-    "$6.15 \\times 10^4 \\mathrm{~Pa}$"
-   ],
-   "a": 2,
-   "s": "We know that $\\begin{aligned} & P V=n R T \\\\ & P_1=\\frac{n_1}{V} R T\\end{aligned}$ $\\begin{gathered}P_2=\\frac{n_2}{V} R T \\\\ P_{\\text {net }}=P_1+P_2\\end{gathered}$ $\\begin{aligned} & =\\left(n_1+n_2\\right) \\frac{R T}{V} \\\\ & =(0.2+0.3) \\times \\frac{8.3 \\times 200}{200 \\times 10^{-6}}\\end{aligned}$ $=8.3 \\times 0.5 \\times 10^6=4.15 \\times 10^6 \\mathrm{~Pa}$",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-container-of-volume-contains-0-2-mole-of-66bcc07dae81d148616b29bb"
-  },
-  {
    "id": "gm-66bcbf92ae81d148616b2263",
-   "no": 11,
+   "no": 1,
    "q": "A Carnot's engine having an efficiency of 1 10 as heat engine, is used as a refrigerator. If the work done on the system is 10 J, the amount of energy absorbed from the reservoir at lower temperature is",
    "o": [
     "1 &#x2009; &#x2009; J",
@@ -229,7 +29,7 @@
   },
   {
    "id": "gm-66bcbf7cae81d148616b21af",
-   "no": 12,
+   "no": 2,
    "q": "A given sample of an ideal gas occupies a volume, V at a pressure, P and absolute temperature, T . The mass of each molecule of the gas is m . Which of the following gives the density of the gas?",
    "o": [
     "P k T",
@@ -248,248 +48,28 @@
    "url": "https://www.getmarks.app/exams/questions/a-given-sample-of-an-ideal-gas-occupies-66bcbf7cae81d148616b21af"
   },
   {
-   "id": "gm-66bcbf38ae81d148616b1f95",
-   "no": 13,
-   "q": "One mole of an ideal diatomic gas undergoes a transition from A to B along a path AB as shown in the figure, The change in internal energy of the gas during the transition is:",
+   "id": "gm-682c9a98c2281abe1696a0bd",
+   "no": 3,
+   "q": "A container has two chambers of volumes $V_1=2$ litres and $V_2=3$ litres separated by a partition made of a thermal insulator. The chambers contains $n_1=5$ and $n_2=4$ moles of ideal gas at pressures $p_1=1 \\mathrm{~atm}$ and $p_2=2 \\mathrm{~atm}$ , respectively. When the partition is removed, the mixture attains an equilibrium pressure of :",
    "o": [
-    "20 &#160; kJ",
-    "- 20 &#160; kJ",
-    "20 &#160; J",
-    "- 12 &#160; kJ"
+    "1.3 atm",
+    "1.6 atm",
+    "1.4 atm",
+    "1.8 atm"
    ],
    "a": 2,
-   "s": "Δ U = n C v Δ T T = P V n R Δ T = P 2 V 2 - P 1 V 2 n R Δ U = n R γ - 1 P 2 V 2 - P 1 V 1 n R = P 2 V 2 - P 1 V 1 γ - 1 = - 8 × 10 3 2 5 = - 20 k J",
+   "s": "By energy conservation $\\begin{aligned} & \\mathrm{E}_1+\\mathrm{E}_2=\\mathrm{E}_{\\text {mix }} \\\\ & \\frac{\\mathrm{n}_1 \\mathrm{f}_1 \\mathrm{RT}_1}{2}+\\frac{\\mathrm{n}_2 \\mathrm{f}_2 \\mathrm{RT}_2}{2}=\\frac{\\left(\\mathrm{n}_1 \\times \\mathrm{n}_2\\right) \\mathrm{fRT}_{\\text {mix }}}{2} \\\\ & \\Rightarrow \\frac{3}{2} \\mathrm{P}_1 \\mathrm{~V}_1+\\frac{3}{2} \\mathrm{P}_2 \\mathrm{~V}_2=\\frac{3}{2} \\mathrm{P}_{\\text {mix }}\\left(\\mathrm{V}_1+\\mathrm{V}_2\\right) \\\\ & \\frac{3}{2} \\times 1 \\times 2+\\frac{3}{2} \\times 2 \\times 3=\\frac{3}{2} \\times \\mathrm{P}_{\\text {mix }}(5) \\\\ & \\therefore \\mathrm{P}_{\\text {mix }}=\\frac{8}{5} \\\\ & \\mathrm{P}_{\\text {mix }}=1.6 \\mathrm{~atm} \\end{aligned}$",
    "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
+   "topic": "Thermodynamic Systems",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2015",
-   "year": 2015,
-   "url": "https://www.getmarks.app/exams/questions/one-mole-of-an-ideal-diatomic-gas-undergoes-66bcbf38ae81d148616b1f95"
-  },
-  {
-   "id": "gm-66bcbf4fae81d148616b2048",
-   "no": 14,
-   "q": "The coefficient of performance of a refrigerator is 5 . If the temperature inside the freezer is - 20 ° C , the temperature of the surrounding to which it rejects heat is:",
-   "o": [
-    "41&#160; &#176; C",
-    "11&#160; &#176; C",
-    "21&#160; &#176; C",
-    "31&#160; &#176; C"
-   ],
-   "a": 4,
-   "s": "Coefficient of Performance = q 2 w = q 2 q 1 - q 2 = T c T H - T C = 5 T C = 5 T H - 5 T c 6 T c = 5 T H T H = 6 5 &#160; &#215; 253 &#160; K = 303.6 &#160; K = 30.6 &#160; &#176; C = 31 &#160; &#176; C",
-   "c": "Thermodynamics",
-   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2015",
-   "year": 2015,
-   "url": "https://www.getmarks.app/exams/questions/the-coefficient-of-performance-of-a-refrigerator-is-66bcbf4fae81d148616b2048"
-  },
-  {
-   "id": "gm-66bcbef5ae81d148616b1d74",
-   "no": 15,
-   "q": "In the given ( $V-T)$ diagram, what is the relation between pressures $p_1$ and $p_2$ ?",
-   "o": [
-    "$p_2=p_1$",
-    "$p_2>\\rho_1$",
-    "$p_2 < p_1$",
-    "Cannot be predicted"
-   ],
-   "a": 3,
-   "s": "The slope of the graph $\\propto \\frac{1}{p}$",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/in-the-given-diagram-what-is-the-66bcbef5ae81d148616b1d74"
-  },
-  {
-   "id": "gm-66bcbf92ae81d148616b2262",
-   "no": 16,
-   "q": "A gas mixture consists of 2 moles of O 2 and 4 moles of Ar at temperature T . Neglecting all vibrational modes, the total internal energy of the system is ( R is universal gas constant)",
-   "o": [
-    "4 R T",
-    "15 R T",
-    "9 R T",
-    "11 R T"
-   ],
-   "a": 4,
-   "s": "For a gas having n moles of molecules with each f degrees of freedom at temperature T K, internal energy is U = 1 2 n f R T ∴ Total internal energy is U = n 1 f 1 2 R T + n 2 f 2 2 R T = 2 × 5 2 R T + 4 × 3 2 R T = 5 R T + 6 R T U = 11 R T",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/a-gas-mixture-consists-of-2-moles-of-66bcbf92ae81d148616b2262"
-  },
-  {
-   "id": "gm-66bcbf0bae81d148616b1e28",
-   "no": 17,
-   "q": "A system is taken from state a to state $c$ by two paths $a d c$ and $a b c$ as shown in the figure. The internal energy a is $U_2=10$ J. Along the path adc the amount of heat heat absorbed $\\delta Q_1=50 \\mathrm{~J}$ and the work obtained $\\delta W_1=20 \\mathrm{~J}$ whereas along the path $a b c$ the heat absorbed $\\delta Q_2=36 \\mathrm{~J}$ . The amount of work along the path $a b c$ is:",
-   "o": [
-    "$10 \\mathrm{~J}$",
-    "$12 \\mathrm{~J}$",
-    "$38 \\mathrm{~J}$",
-    "$6 \\mathrm{~J}$"
-   ],
-   "a": 4,
-   "s": "According to $1^{\\text {st }} 1$ aw of thermodynamics $\\delta Q=\\delta V+\\delta W$ Along the path adc $\\delta U_1=\\delta Q_1-\\delta W_1=50-20=30 \\mathrm{~J}$ then path abc Since change in Internal energy in path in dependence $\\begin{aligned} \\text {So, } \\delta U_1 & =\\delta U_2 \\\\ 30 \\mathrm{~J} & =36 \\mathrm{~J}-\\delta W_2 \\\\ \\Rightarrow \\delta W_2 & =36 \\mathrm{~J}-30 \\mathrm{~J} \\\\ & =6 \\mathrm{~J} \\end{aligned}$",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/a-system-is-taken-from-state-a-to-66bcbf0bae81d148616b1e28"
-  },
-  {
-   "id": "gm-66bcbeccae81d148616b1c2f",
-   "no": 18,
-   "q": "An ideal gas goes from state $A$ to state $B$ via three different processes as indicated in the $p-V$ diagram If $Q_1, Q_2, Q_3$ indicate the heat absorbed by the gas along the three processes and $\\Delta U_1, \\Delta U_2, \\Delta U_3$ indicate the change in internal energy along the three processes respectively, then",
-   "o": [
-    "$Q_1>Q_2>Q_3$ and $\\Delta U_1=\\Delta U_2=\\Delta U_3$",
-    "$Q_3>Q_2>Q_1$ and $\\Delta U_1=\\Delta U_2=\\Delta U_3$",
-    "$Q_1=Q_2=Q_3$ and $\\Delta U_1>\\Delta U_2>\\Delta U_3$",
-    "$Q_3>Q_2>Q_1$ and $\\Delta U_1>\\Delta U_2>\\Delta U_3$"
-   ],
-   "a": 1,
-   "s": "For all process 1,2 and 3 $$ \\begin{array}{ll} & \\Delta U=U_B-U_A \\text { is same } \\\\ \\therefore & \\Delta U_1=\\Delta U_2=\\Delta U_3 \\\\ \\text { Now, } & \\Delta Q=\\Delta U+\\Delta W \\end{array} $$ Now, $\\Delta W=$ work done by the gas $$ \\therefore \\quad \\Delta Q_1>\\Delta Q_2>\\Delta Q_3 $$",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2012",
-   "year": 2012,
-   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-goes-from-state-to-state-66bcbeccae81d148616b1c2f"
-  },
-  {
-   "id": "gm-66bcbeb3ae81d148616b1b6b",
-   "no": 19,
-   "q": "During an isothermal expansion, a confined ideal gas does $150 \\mathrm{~J}$ of work against its surroundings. This implies that",
-   "o": [
-    "$300 \\mathrm{~J}$ of heat has been added to the gas",
-    "no heat is transferred because the process is is othermal",
-    "$150 \\mathrm{~J}$ of heat has been added to the gas",
-    "$150 \\mathrm{~J}$ of heat has been removed from the gas"
-   ],
-   "a": 3,
-   "s": "By first law of thermodynamics - $$ \\begin{aligned} \\mathrm{dQ} & =\\mathrm{dV}+\\mathrm{dW} \\\\ \\mathrm{dV} & =0 \\text { for isothermal process } \\\\ \\mathrm{dQ} & =\\mathrm{dW} \\\\ & =+150 \\end{aligned} $$ $\\Rightarrow 150 \\mathrm{~J}$ of heat has been added to the system. So, the correct answer is ' $150 \\mathrm{~J}$ of heat has been added to the gas'.",
-   "c": "Thermodynamics",
-   "topic": "First Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2011",
-   "year": 2011,
-   "url": "https://www.getmarks.app/exams/questions/during-an-isothermal-expansion-a-confined-ideal-gas-66bcbeb3ae81d148616b1b6b"
-  },
-  {
-   "id": "gm-66bcc032ae81d148616b2762",
-   "no": 20,
-   "q": "An ideal gas undergoes four different processes from the same initial state as shown in the figure below. Those processes are adiabatic, isothermal, isobaric and isochoric. The curve which represents the adiabatic process among 1 , &#160; 2 , 3 and 4 is:",
-   "o": [
-    "2",
-    "3",
-    "4",
-    "1"
-   ],
-   "a": 1,
-   "s": "For adiabatic process, P &#8733; 1 V &#947; For isothermal process, P &#8733; 1 V For isobaric process, P = constant For isochoric process, V = constant &#8756; Graphs for different processes Adiabatic &#8658; 2 Isothermal &#8658; 3 Isobaric &#8658; 1 &#8756; The graph for adiabatic process is 2 .",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-four-different-processes-from-66bcc032ae81d148616b2762"
-  },
-  {
-   "id": "gm-66bcbfebae81d148616b252c",
-   "no": 21,
-   "q": "Two cylinders A and B of equal capacity are connected to each other via a stop cock. A contains an ideal gas at standard temperature and pressure. B is completely evacuated. The entire system is thermally insulated. The stop cock is suddenly opened. The process is:",
-   "o": [
-    "adiabatic",
-    "isochoric",
-    "isobaric",
-    "isothermal"
-   ],
-   "a": 1,
-   "s": "Free expansion i.e. expansion against vacuum is adiabatic in nature for all type of gases. It should be noted that temperature final temperature is equal to initial temperature for adiabatic process.",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/two-cylinders-a-and-b-of-equal-capacity-66bcbfebae81d148616b252c"
-  },
-  {
-   "id": "gm-66bcc07dae81d148616b29ba",
-   "no": 22,
-   "q": "For the given cycle, the work done during isobaric process is:",
-   "o": [
-    "$400 \\mathrm{~J}$",
-    "$600 \\mathrm{~J}$",
-    "$200 \\mathrm{~J}$",
-    "Zero"
-   ],
-   "a": 2,
-   "s": "Work done in isobaric $(A B)$ process $\\begin{aligned} & =P \\Delta V \\\\ & =3 \\times 10^2[2] \\mathrm{J}=600 \\mathrm{~J}\\end{aligned}$",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/for-the-given-cycle-the-work-done-during-66bcc07dae81d148616b29ba"
-  },
-  {
-   "id": "gm-66bcc002ae81d148616b25e0",
-   "no": 23,
-   "q": "The P - V diagram for an ideal gas in a piston cylinder assembly undergoing a thermodynamic process is shown in the figure. The process is",
-   "o": [
-    "adiabatic",
-    "isochoric",
-    "isobaric",
-    "isothermal"
-   ],
-   "a": 3,
-   "s": "In thermodynamics, an isobaric process is a type of thermodynamic process in which the pressure of the system stays constant: &#916; P = 0 . The heat transferred to the system does work but also changes the internal energy of the system. P = constant &#8658; Isobaric process.",
-   "c": "Thermodynamics",
-   "topic": "Thermodynamic Processes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-p-v-diagram-for-an-ideal-66bcc002ae81d148616b25e0"
-  },
-  {
-   "id": "gm-66bcc002ae81d148616b25df",
-   "no": 24,
-   "q": "The efficiency of a Carnot engine depends upon",
-   "o": [
-    "the temperature of the sink only",
-    "the temperatures of the source and sink",
-    "the volume of the cylinder of the engine",
-    "the temperature of the source only"
-   ],
-   "a": 2,
-   "s": "First, recall the formula of efficiency of Carnot engine in terms of source temperature and sink temperature, &#951; = 1 - T 2 T 1 , here the temperature of the source is always higher than the temperature of the sink but when we change source and sink temperate then the efficiency will change, T 1 = the temperature of the source and, T 2 = the temperature of the sink.",
-   "c": "Thermodynamics",
-   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-efficiency-of-a-carnot-engine-depends-upon-66bcc002ae81d148616b25df"
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-container-has-two-chambers-of-volumes-litres-682c9a98c2281abe1696a0bd"
   },
   {
    "id": "gm-66bcbfa8ae81d148616b2315",
-   "no": 25,
+   "no": 4,
    "q": "The efficiency of an ideal heat engine working between the freezing point and boiling point of water, is",
    "o": [
     "6.25 %",
@@ -508,28 +88,68 @@
    "url": "https://www.getmarks.app/exams/questions/the-efficiency-of-an-ideal-heat-engine-working-66bcbfa8ae81d148616b2315"
   },
   {
-   "id": "gm-66bcbf65ae81d148616b20f9",
-   "no": 26,
-   "q": "A refrigerator works between 4 o&#160; C and 30 o C . It is required to remove 600 calories of heat every second in order to keep the temperature of the refrigerated space constant. The power required is: (Take 1 cal = 4 .2 Joules)",
+   "id": "gm-66bcbf92ae81d148616b2262",
+   "no": 5,
+   "q": "A gas mixture consists of 2 moles of O 2 and 4 moles of Ar at temperature T . Neglecting all vibrational modes, the total internal energy of the system is ( R is universal gas constant)",
    "o": [
-    "2.365 W",
-    "23.65 W",
-    "236.5 W",
-    "2365 W"
+    "4 R T",
+    "15 R T",
+    "9 R T",
+    "11 R T"
    ],
-   "a": 3,
-   "s": "Q 2 Q 1 = T 2 T 1 &#8658; 600 + w 600 = 303 277 = 277 + 26 277 1 + w 600 = 1 + 26 277 w = 600 &#215; 26 277 &#215; 4.2 w = 236.5",
+   "a": 4,
+   "s": "For a gas having n moles of molecules with each f degrees of freedom at temperature T K, internal energy is U = 1 2 n f R T ∴ Total internal energy is U = n 1 f 1 2 R T + n 2 f 2 2 R T = 2 × 5 2 R T + 4 × 3 2 R T = 5 R T + 6 R T U = 11 R T",
+   "c": "Thermodynamics",
+   "topic": "First Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-gas-mixture-consists-of-2-moles-of-66bcbf92ae81d148616b2262"
+  },
+  {
+   "id": "gm-66bcc064ae81d148616b28f1",
+   "no": 6,
+   "q": "A Carnot engine has an efficiency of 50 % when its source is at a temperature 327 &#160; &#176; C . The temperature of the sink is:",
+   "o": [
+    "200 &#160; &#176; C",
+    "27 &#160; &#176; C",
+    "15 &#160; &#176; C",
+    "100 &#160; &#176; C"
+   ],
+   "a": 2,
+   "s": "Efficiency of Carnot engine is given by, &#951; = 1 - T sin k T s o u r c e &#8658; 50 100 = 1 - T sin k 327 + 273 &#160; K &#8658; T sin k = 1 2 &#215; 600 = 300 &#160; K = 300 - 273 &#160; &#176; C = 27 &#160; &#176; C",
    "c": "Thermodynamics",
    "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/a-refrigerator-works-between-4-o-c-and-66bcbf65ae81d148616b20f9"
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-carnot-engine-has-an-efficiency-of-50-66bcc064ae81d148616b28f1"
+  },
+  {
+   "id": "gm-66bcc002ae81d148616b25df",
+   "no": 7,
+   "q": "The efficiency of a Carnot engine depends upon",
+   "o": [
+    "the temperature of the sink only",
+    "the temperatures of the source and sink",
+    "the volume of the cylinder of the engine",
+    "the temperature of the source only"
+   ],
+   "a": 2,
+   "s": "First, recall the formula of efficiency of Carnot engine in terms of source temperature and sink temperature, &#951; = 1 - T 2 T 1 , here the temperature of the source is always higher than the temperature of the sink but when we change source and sink temperate then the efficiency will change, T 1 = the temperature of the source and, T 2 = the temperature of the sink.",
+   "c": "Thermodynamics",
+   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-efficiency-of-a-carnot-engine-depends-upon-66bcc002ae81d148616b25df"
   },
   {
    "id": "gm-66bcbf7cae81d148616b21ae",
-   "no": 27,
+   "no": 8,
    "q": "The temperature inside a refrigerator is t 2 &#160; o C and the room temperature is t 1 &#160; o C . The amount of heat delivered to the room for each joule of electrical energy consumed ideally will be",
    "o": [
     "t 1 t 1 - t 2",
@@ -549,7 +169,7 @@
   },
   {
    "id": "gm-66bcbf38ae81d148616b1f94",
-   "no": 28,
+   "no": 9,
    "q": "A Carnot engine, having an efficiency of &#951; = 1 10 as heat engine, is used as a refrigerator. If the work done on the system is 10 &#160; J , the amount of energy absorbed from the reservoir at a lower temperature is:",
    "o": [
     "100 &#160; J",
@@ -568,8 +188,188 @@
    "url": "https://www.getmarks.app/exams/questions/a-carnot-engine-having-an-efficiency-of-66bcbf38ae81d148616b1f94"
   },
   {
+   "id": "gm-66bcbf4fae81d148616b2048",
+   "no": 10,
+   "q": "The coefficient of performance of a refrigerator is 5 . If the temperature inside the freezer is - 20 ° C , the temperature of the surrounding to which it rejects heat is:",
+   "o": [
+    "41&#160; &#176; C",
+    "11&#160; &#176; C",
+    "21&#160; &#176; C",
+    "31&#160; &#176; C"
+   ],
+   "a": 4,
+   "s": "Coefficient of Performance = q 2 w = q 2 q 1 - q 2 = T c T H - T C = 5 T C = 5 T H - 5 T c 6 T c = 5 T H T H = 6 5 &#160; &#215; 253 &#160; K = 303.6 &#160; K = 30.6 &#160; &#176; C = 31 &#160; &#176; C",
+   "c": "Thermodynamics",
+   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-coefficient-of-performance-of-a-refrigerator-is-66bcbf4fae81d148616b2048"
+  },
+  {
+   "id": "gm-66bcbf65ae81d148616b20f9",
+   "no": 11,
+   "q": "A refrigerator works between 4 o&#160; C and 30 o C . It is required to remove 600 calories of heat every second in order to keep the temperature of the refrigerated space constant. The power required is: (Take 1 cal = 4 .2 Joules)",
+   "o": [
+    "2.365 W",
+    "23.65 W",
+    "236.5 W",
+    "2365 W"
+   ],
+   "a": 3,
+   "s": "Q 2 Q 1 = T 2 T 1 &#8658; 600 + w 600 = 303 277 = 277 + 26 277 1 + w 600 = 1 + 26 277 w = 600 &#215; 26 277 &#215; 4.2 w = 236.5",
+   "c": "Thermodynamics",
+   "topic": "Heat Engine, Refrigerator and Second Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-refrigerator-works-between-4-o-c-and-66bcbf65ae81d148616b20f9"
+  },
+  {
+   "id": "gm-6a3d1aea6497277835df185f",
+   "no": 12,
+   "q": "In an adiabatic expansion, the temperature of one mole of an ideal monatomic gas ( $\\gamma=5/3$ ) decreases from $60$ K to $50$ K. The work done by the gas in the process is : (Take the universal gas constant as $R=8.3$ J mol $^{-1}$ K $^{-1}$ )",
+   "o": [
+    "$166$ J",
+    "$41.5$ J",
+    "$83$ J",
+    "$124.5$ J"
+   ],
+   "a": 4,
+   "s": "The work done by an ideal gas in an adiabatic process is given by the formula: $W = \\dfrac{nR(T_1 - T_2)}{\\gamma - 1}$ Given values are: $n = 1$ mole $R = 8.3$ J mol $^{-1}$ K $^{-1}$ $T_1 = 60$ K $T_2 = 50$ K $\\gamma = \\dfrac{5}{3}$ Substituting these values into the formula: $W = \\dfrac{1 \\times 8.3 \\times (60 - 50)}{\\dfrac{5}{3} - 1}$ $W = \\dfrac{8.3 \\times 10}{\\dfrac{2}{3}}$ $W = \\dfrac{83 \\times 3}{2}$ $W = \\dfrac{249}{2} = 124.5$ J Answer: $124.5$ J",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-an-adiabatic-expansion-the-temperature-of-one-6a3d1aea6497277835df185f"
+  },
+  {
+   "id": "gm-66bcc0adae81d148616b2b3b",
+   "no": 13,
+   "q": "A thermodynamic system is taken through the cycle $a b c d a$ . The work done by the gas along the path $b c$ is:",
+   "o": [
+    "30 J",
+    "-90 J",
+    "-60 J",
+    "Zero"
+   ],
+   "a": 4,
+   "s": "Path $b c$ is an isochoric process. $\\therefore \\quad$ Work done by gas along path $b c$ is zero.",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-thermodynamic-system-is-taken-through-the-cycle-66bcc0adae81d148616b2b3b"
+  },
+  {
+   "id": "gm-66bcc07dae81d148616b29ba",
+   "no": 14,
+   "q": "For the given cycle, the work done during isobaric process is:",
+   "o": [
+    "$400 \\mathrm{~J}$",
+    "$600 \\mathrm{~J}$",
+    "$200 \\mathrm{~J}$",
+    "Zero"
+   ],
+   "a": 2,
+   "s": "Work done in isobaric $(A B)$ process $\\begin{aligned} & =P \\Delta V \\\\ & =3 \\times 10^2[2] \\mathrm{J}=600 \\mathrm{~J}\\end{aligned}$",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/for-the-given-cycle-the-work-done-during-66bcc07dae81d148616b29ba"
+  },
+  {
+   "id": "gm-66bcc07dae81d148616b29bb",
+   "no": 15,
+   "q": "A container of volume $200 \\mathrm{~cm}^3$ contains 0.2 mole of hydrogen gas and 0.3 mole of argon gas. The pressure of the system at temperature $200 \\mathrm{~K}\\left(R=8.3 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\right)$ will be",
+   "o": [
+    "$4.15 \\times 10^5 \\mathrm{~Pa}$",
+    "$4.15 \\times 10^6 \\mathrm{~Pa}$",
+    "$6.15 \\times 10^5 \\mathrm{~Pa}$",
+    "$6.15 \\times 10^4 \\mathrm{~Pa}$"
+   ],
+   "a": 2,
+   "s": "We know that $\\begin{aligned} & P V=n R T \\\\ & P_1=\\frac{n_1}{V} R T\\end{aligned}$ $\\begin{gathered}P_2=\\frac{n_2}{V} R T \\\\ P_{\\text {net }}=P_1+P_2\\end{gathered}$ $\\begin{aligned} & =\\left(n_1+n_2\\right) \\frac{R T}{V} \\\\ & =(0.2+0.3) \\times \\frac{8.3 \\times 200}{200 \\times 10^{-6}}\\end{aligned}$ $=8.3 \\times 0.5 \\times 10^6=4.15 \\times 10^6 \\mathrm{~Pa}$",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-container-of-volume-contains-0-2-mole-of-66bcc07dae81d148616b29bb"
+  },
+  {
+   "id": "gm-66bcc032ae81d148616b2762",
+   "no": 16,
+   "q": "An ideal gas undergoes four different processes from the same initial state as shown in the figure below. Those processes are adiabatic, isothermal, isobaric and isochoric. The curve which represents the adiabatic process among 1 , &#160; 2 , 3 and 4 is:",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 1,
+   "s": "For adiabatic process, P &#8733; 1 V &#947; For isothermal process, P &#8733; 1 V For isobaric process, P = constant For isochoric process, V = constant &#8756; Graphs for different processes Adiabatic &#8658; 2 Isothermal &#8658; 3 Isobaric &#8658; 1 &#8756; The graph for adiabatic process is 2 .",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-undergoes-four-different-processes-from-66bcc032ae81d148616b2762"
+  },
+  {
+   "id": "gm-66bcbfebae81d148616b252c",
+   "no": 17,
+   "q": "Two cylinders A and B of equal capacity are connected to each other via a stop cock. A contains an ideal gas at standard temperature and pressure. B is completely evacuated. The entire system is thermally insulated. The stop cock is suddenly opened. The process is:",
+   "o": [
+    "adiabatic",
+    "isochoric",
+    "isobaric",
+    "isothermal"
+   ],
+   "a": 1,
+   "s": "Free expansion i.e. expansion against vacuum is adiabatic in nature for all type of gases. It should be noted that temperature final temperature is equal to initial temperature for adiabatic process.",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/two-cylinders-a-and-b-of-equal-capacity-66bcbfebae81d148616b252c"
+  },
+  {
+   "id": "gm-66bcbf38ae81d148616b1f93",
+   "no": 18,
+   "q": "Figure below shows two paths that may be taken by a gas to go from a state A to a state C. In process AB, 400 J of heat is added to the system and in process BC, 100 J of heat is added to the system. The heat absorbed by the system in the process AC will be:",
+   "o": [
+    "380 J",
+    "500 J",
+    "460 J",
+    "300 J"
+   ],
+   "a": 3,
+   "s": "In cyclic process ABCA, &#916; U c y c l i c = 0 Q c y c l i c = W Q A B + Q B C + Q C A = &#160; Closed loop area 400 + 100 + Q C A = 1 2 &#215; 2 &#215; 10 - 3 &#215; 4 &#215; 10 4 500 - Q A C = 40 Q A C = 460 &#160; J",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Processes",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/figure-below-shows-two-paths-that-may-be-66bcbf38ae81d148616b1f93"
+  },
+  {
    "id": "gm-66bcbea5ae81d148616b1afb",
-   "no": 29,
+   "no": 19,
    "q": "A mass of diatomic gas $(\\gamma=1.4)$ at a pressure of $2 \\mathrm{~atm}$ is compressed adiabatically so that its temperature rise from $27^{\\circ} \\mathrm{C}$ to $927^{\\circ} \\mathrm{C}$ . The pressure of the gas is final state is",
    "o": [
     "$28 \\mathrm{~atm}$",
@@ -586,6 +386,106 @@
    "exam": "NEET,2011",
    "year": 2011,
    "url": "https://www.getmarks.app/exams/questions/a-mass-of-diatomic-gas-at-a-pressure-66bcbea5ae81d148616b1afb"
+  },
+  {
+   "id": "gm-66bcc098ae81d148616b2a91",
+   "no": 20,
+   "q": "The equilibrium state of a thermodynamic system is described by A. Pressure B. Total heat C. Temperature D. Volume E. Work done",
+   "o": [
+    "A, B and E only",
+    "B, C and D only",
+    "A, B and C only",
+    "A, C and D only"
+   ],
+   "a": 4,
+   "s": "Equilibrium state of a thermodynamic system is defined by state variables $P, V$ and $T$ . Work done and total heat are path variables.",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Systems",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-equilibrium-state-of-a-thermodynamic-system-is-66bcc098ae81d148616b2a91"
+  },
+  {
+   "id": "gm-66bcc04bae81d148616b2828",
+   "no": 21,
+   "q": "An ideal gas follows a process described by the equation $\\mathrm{PV}^2=\\mathrm{C}$ from the initial $\\left(\\mathrm{P}_1, \\mathrm{~V}_1, \\mathrm{~T}_1\\right)$ to final ( $\\left.\\mathrm{P}_2, \\mathrm{~V}_2, \\mathrm{~T}_2\\right)$ thermodynamic states, where $\\mathrm{C}$ is a constant. Then:",
+   "o": [
+    "If $\\mathrm{P}_1>{ }_2$ then $\\mathrm{T}_1 < \\mathrm{T}_2$",
+    "If $\\mathrm{V}_2>\\mathrm{V}_1$ then $\\mathrm{T}_2>\\mathrm{T}_1$",
+    "If $\\mathrm{V}_2>\\mathrm{V}_1$ then $\\mathrm{T}_2 < \\mathrm{T}_1$",
+    "If $\\mathrm{P}_1>\\mathrm{P}_2$ then $\\mathrm{V}_1>\\mathrm{V}_2$"
+   ],
+   "a": 3,
+   "s": "As per question, $\\mathrm{PV}^2=\\mathrm{C}$ And by ideal gas equation, we have; $\\mathrm{PV}=n \\mathrm{RT}$ Hence, $\\left(\\frac{n \\mathrm{RT}}{\\mathrm{V}}\\right) \\mathrm{V}^2=\\mathrm{C}$ Hence, TV $=$ constant $\\mathrm{T} \\propto \\frac{1}{\\mathrm{~V}} \\therefore \\mathrm{V}_2 > \\mathrm{V}_1 \\text { and } \\mathrm{T}_1 > \\mathrm{T}_2$",
+   "c": "Thermodynamics",
+   "topic": "Thermodynamic Systems",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-follows-a-process-described-by-66bcc04bae81d148616b2828"
+  },
+  {
+   "id": "gm-6a0ae781c9ba4cd28e744035",
+   "no": 22,
+   "q": "An electric heater supplies heat to a system at a rate of $100$ W. If the system performs work at a rate of $75$ J/s, then the rate at which internal energy increases will be :",
+   "o": [
+    "$75$ W",
+    "$100$ W",
+    "$125$ W",
+    "$25$ W"
+   ],
+   "a": 4,
+   "s": "According to the first law of thermodynamics: $\\dfrac{dQ}{dt} = \\dfrac{dU}{dt} + \\dfrac{dW}{dt}$ Given that the rate of heat supplied is $\\dfrac{dQ}{dt} = 100$ W and the rate of work done by the system is $\\dfrac{dW}{dt} = 75$ J/s = $75$ W. Substituting the values: $100 = \\dfrac{dU}{dt} + 75$ $\\dfrac{dU}{dt} = 100 - 75 = 25$ W The rate at which internal energy increases is $25$ W. Answer: $25$ W",
+   "c": "Thermodynamics",
+   "topic": "First Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/an-electric-heater-supplies-heat-to-a-system-6a0ae781c9ba4cd28e744035"
+  },
+  {
+   "id": "gm-6a3d1aee6497277835df187b",
+   "no": 23,
+   "q": "One mole of an ideal monatomic gas undergoes a cyclic process as shown in the figure. The total heat supplied to the gas is :",
+   "o": [
+    "$800$ J",
+    "$400$ J",
+    "$500$ J",
+    "$600$ J"
+   ],
+   "a": 4,
+   "s": "For a complete cyclic process, the change in internal energy is zero, i.e., $\\Delta U = 0$ . According to the first law of thermodynamics, $\\Delta Q = \\Delta U + \\Delta W$ . Therefore, the net heat supplied to the gas is equal to the net work done by the gas: $\\Delta Q = \\Delta W$ . The net work done $\\Delta W$ is given by the area enclosed by the cycle on the $P-V$ diagram. $\\Delta W = \\text{Area of rectangle } abcd$ $\\Delta W = (P_a - P_d) \\times (V_b - V_a)$ $\\Delta W = (300 - 100) \\times (5 - 2)$ $\\Delta W = 200 \\times 3 = 600 \\text{ J}$ Thus, the total heat supplied to the gas is $600 \\text{ J}$ . Answer: $600$ J",
+   "c": "Thermodynamics",
+   "topic": "First Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/one-mole-of-an-ideal-monatomic-gas-undergoes-6a3d1aee6497277835df187b"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0c9",
+   "no": 24,
+   "q": "Two gases $A$ and $B$ are filled at the same pressure in separate cylinders with movable pistons of radius $r_A$ and $r_B$ , respectively. On supplying an equal amount of heat to both the systems reversibly under constant pressure, the pistons of gas $A$ and $B$ are displaced by 16 cm and 9 cm , respectively. If the change in their internal energy is the same, then the ratio $\\frac{r_A}{r_B}$ is equal to",
+   "o": [
+    "$\\frac{4}{3}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{2}{\\sqrt{3}}$",
+    "$\\frac{\\sqrt{3}}{2}$"
+   ],
+   "a": 2,
+   "s": "According to question Pressure is constant $P_A=P_B$ $\\begin{aligned} & \\mathrm{Q}_{\\mathrm{A}}=\\mathrm{Q}_{\\mathrm{B}} \\\\ & \\Delta \\mathrm{U}_{\\mathrm{A}}=\\mathrm{U}_{\\mathrm{B}} \\end{aligned}$ So according to I law $\\begin{aligned} & \\mathrm{Q}=\\Delta \\mathrm{U}+\\mathrm{w} \\\\ & \\mathrm{w}_1=\\mathrm{W}_2 \\\\ & \\mathrm{P}_1 \\Delta \\mathrm{~V}_1=\\mathrm{P}_2 \\Delta \\mathrm{~V}_2 \\\\ & \\left(\\pi \\mathrm{r}_{\\mathrm{A}}^2\\right) \\mathrm{x}_{\\mathrm{B}}=\\left(\\pi \\mathrm{r}_{\\mathrm{B}}^2\\right) \\mathrm{x}_{\\mathrm{A}} \\\\ & \\frac{\\mathrm{r}_{\\mathrm{A}}}{\\mathrm{r}_{\\mathrm{B}}}=\\sqrt{\\frac{\\mathrm{x}_{\\mathrm{B}}}{\\mathrm{x}_{\\mathrm{A}}}}=\\sqrt{\\frac{9}{16}}=\\frac{3}{4} \\end{aligned}$",
+   "c": "Thermodynamics",
+   "topic": "First Law of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-gases-and-are-filled-at-the-same-682c9a9ac2281abe1696a0c9"
   }
  ]
 }

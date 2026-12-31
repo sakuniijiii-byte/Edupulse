@@ -28,108 +28,28 @@
    "url": "https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a"
   },
   {
-   "id": "gm-6a0ae781c9ba4cd28e74403c",
+   "id": "gm-66bcc019ae81d148616b269b",
    "no": 2,
-   "q": "Which of the following statements are correct ? A. Inside a conductor, the electrostatic field is zero. B. Electric field at the surface of a charged conductor does not depend on its surface charge density. C. The interior of a charged conductor can have no excess charge in the static situation. D. At the surface of a charged conductor, the electrostatic field must be normal to the surface at every point. E. The electrostatic potential is zero everywhere inside a charged conductor. Choose the correct answer from the options given below :",
+   "q": "Two charged spherical conductors of radius R 1 and R 2 are connected by a wire. Then the ratio of surface charge densities of the spheres &#963; 1 / &#963; 2 is :",
    "o": [
-    "A, B and D only",
-    "A, C and E only",
-    "A, C and D only",
-    "C, D and E only"
+    "R 1 R 2",
+    "R 2 R 1",
+    "R 1 R 2",
+    "R 2 R 1"
    ],
-   "a": 3,
-   "s": "Statement A is correct because in electrostatics, the free charges inside a conductor redistribute themselves such that the net electric field inside is zero. Statement B is incorrect because the electric field at the surface of a charged conductor is given by $E = \\dfrac{\\sigma}{\\epsilon_0}$ , which directly depends on the surface charge density $\\sigma$ . Statement C is correct because, by Gauss's law, since the electric field inside the conductor is zero, the net charge enclosed by any Gaussian surface inside the conductor must be zero. Thus, any excess charge resides entirely on the outer surface. Statement D is correct because if the electric field had a tangential component, free charges on the surface would experience a force and move, which contradicts the assumption of an electrostatic situation. Hence, the field must be normal to the surface. Statement E is incorrect because the electric field inside a conductor is zero, which implies that the electrostatic potential is constant throughout the volume of the conductor, but it is not necessarily zero. Therefore, only statements A, C, and D are correct. Answer: A, C and D only",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statements-are-correct-6a0ae781c9ba4cd28e74403c"
-  },
-  {
-   "id": "gm-6a3d1aeb6497277835df1863",
-   "no": 3,
-   "q": "A unit positive point charge is taken slowly through an infinitesimally thin tube that is inside a charged dielectric sphere of radius $R$ , having uniform positive charge density $\\rho$ , as shown in the figure. The initial and final positions of the charge are marked by $A$ and $B$ at distances $2R$ and $3R$ respectively, from the centre of the sphere. In this process, the magnitude of the total work done on the point charge is $\\dfrac{\\rho R^2}{n\\epsilon_0}$ . The value of $n$ is : ( $\\epsilon_0$ is the permittivity of vacuum)",
-   "o": [
-    "$18$",
-    "$2$",
-    "$6$",
-    "$9$"
-   ],
-   "a": 1,
-   "s": "Since the electrostatic field is conservative, the work done in moving a charge depends only on the potential difference between the initial and final positions, regardless of the path taken. The electric potential $V(r)$ at a distance $r$ ( $r \\ge R$ ) from the centre of a uniformly charged solid sphere of radius $R$ and charge density $\\rho$ is given by: $V(r) = \\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Q}{r}$ The total charge $Q$ of the sphere is: $Q = \\dfrac{4}{3}\\pi R^3 \\rho$ Substituting $Q$ into the potential formula, we get: $V(r) = \\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{\\dfrac{4}{3}\\pi R^3 \\rho}{r} = \\dfrac{\\rho R^3}{3\\epsilon_0 r}$ The initial position $A$ is at a distance $r_A = 2R$ from the centre. The potential at $A$ is: $V_A = \\dfrac{\\rho R^3}{3\\epsilon_0 (2R)} = \\dfrac{\\rho R^2}{6\\epsilon_0}$ The final position $B$ is at a distance $r_B = 3R$ from the centre. The potential at $B$ is: $V_B = \\dfrac{\\rho R^3}{3\\epsilon_0 (3R)} = \\dfrac{\\rho R^2}{9\\epsilon_0}$ The work done by the external agent in moving a unit positive charge ( $q = 1$ ) slowly from $A$ to $B$ is equal to the change in its potential energy: $W = q(V_B - V_A) = 1 \\times \\left( \\dfrac{\\rho R^2}{9\\epsilon_0} - \\dfrac{\\rho R^2}{6\\epsilon_0} \\right)$ $W = \\dfrac{\\rho R^2}{\\epsilon_0} \\left( \\dfrac{2 - 3}{18} \\right) = -\\dfrac{\\rho R^2}{18\\epsilon_0}$ The magnitude of the total work done is: $|W| = \\dfrac{\\rho R^2}{18\\epsilon_0}$ Comparing this with the given expression $\\dfrac{\\rho R^2}{n\\epsilon_0}$ , we find: $n = 18$ Answer: $18$",
+   "a": 2,
+   "s": "V 1 = V 2 k q 1 R 1 = k q 2 R 2 &#963; 1 4 &#960; R 1 2 R 1 = &#963; 2 4 &#960; R 2 2 R 2 &#963; 1 &#963; 2 = R 2 R 1",
    "c": "Electrostatics",
    "topic": "Electric Potential and Potential Energy",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-unit-positive-point-charge-is-taken-slowly-6a3d1aeb6497277835df1863"
-  },
-  {
-   "id": "gm-6a3d1aec6497277835df1869",
-   "no": 4,
-   "q": "Consider a fixed uniformly charged insulating sphere with radius $R$ and total charge $+Q$ . A point charge $-q$ ( $q\\ll Q$ ) with mass $m$ is released from rest at a distance of $3R$ from the centre of the charged sphere. When the point charge reaches the surface of the sphere, its speed is : ( $\\epsilon_0$ is the permittivity of vacuum, neglect gravitational forces).",
-   "o": [
-    "$\\sqrt{\\dfrac{Qq}{4\\pi\\epsilon_0 mR}}$",
-    "$\\sqrt{\\dfrac{3Qq}{4\\pi\\epsilon_0 mR}}$",
-    "$\\sqrt{\\dfrac{2Qq}{3\\pi\\epsilon_0 mR}}$",
-    "$\\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$"
-   ],
-   "a": 4,
-   "s": "Initial potential energy of the system when the charge $-q$ is at a distance of $3R$ from the centre is: $U_i = -\\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Qq}{3R}$ Final potential energy of the system when the charge reaches the surface of the sphere (distance $R$ from the centre) is: $U_f = -\\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Qq}{R}$ According to the principle of conservation of mechanical energy: $K_i + U_i = K_f + U_f$ $0 - \\dfrac{Qq}{12\\pi\\epsilon_0 R} = \\dfrac{1}{2}mv^2 - \\dfrac{Qq}{4\\pi\\epsilon_0 R}$ $\\dfrac{1}{2}mv^2 = \\dfrac{Qq}{4\\pi\\epsilon_0 R} - \\dfrac{Qq}{12\\pi\\epsilon_0 R}$ $\\dfrac{1}{2}mv^2 = \\dfrac{Qq}{4\\pi\\epsilon_0 R} \\left( 1 - \\dfrac{1}{3} \\right)$ $\\dfrac{1}{2}mv^2 = \\dfrac{2Qq}{12\\pi\\epsilon_0 R}$ $v^2 = \\dfrac{Qq}{3\\pi\\epsilon_0 mR}$ $v = \\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$ Answer: $\\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/consider-a-fixed-uniformly-charged-insulating-sphere-with-6a3d1aec6497277835df1869"
-  },
-  {
-   "id": "gm-6a3d1aed6497277835df1879",
-   "no": 5,
-   "q": "A point charge Q is placed inside a cavity within a solid isolated conducting sphere. Consider points A, B and C as shown in the figure, where the magnitudes of the electric fields are $E_A$ , $E_B$ and $E_C$ , respectively. The points B and C are at the same distance from the center of the solid sphere. The correct option is :",
-   "o": [
-    "$E_A \\neq 0, \\,E_B < E_C$",
-    "$E_A=0,\\,E_B=E_C$",
-    "$E_A\\neq0,\\,E_B=E_C$",
-    "$E_A=0,\\,E_B>E_C$"
-   ],
-   "a": 3,
-   "s": "Point A is located inside the cavity where a point charge $Q$ is present. The electric field inside the cavity is the superposition of the field due to the charge $Q$ and the induced charge on the inner surface of the cavity. This resultant field is non-zero, so $E_A \\neq 0$ . The point charge $Q$ inside the cavity induces a charge $-Q$ on the inner surface of the cavity and a charge $+Q$ on the outer surface of the isolated conducting sphere. Because the outer surface of the sphere is perfectly spherical and there are no external electric fields, the induced charge $+Q$ distributes itself uniformly over the outer surface. For points outside the conducting sphere, the electric field is determined solely by this uniformly distributed charge on the outer surface. By Gauss's law, the field outside is identical to that of a point charge $+Q$ located at the center of the sphere. Since points B and C are outside the sphere and are at the same distance from the center of the solid sphere, the magnitudes of the electric field at these points must be equal. Therefore, $E_B = E_C$ . Combining these observations, we get $E_A \\neq 0$ and $E_B = E_C$ . Answer: $E_A\\neq0,\\,E_B=E_C$",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-point-charge-q-is-placed-inside-a-6a3d1aed6497277835df1879"
-  },
-  {
-   "id": "gm-682c9a98c2281abe1696a0bc",
-   "no": 6,
-   "q": "Two identical charged conducting spheres $A$ and $B$ have their centres separated by a certain distance. Charge on each sphere is q and the force of repulsion between them is $F$ . A third identical uncharged conducting sphere is brought in contact with sphere A first and then with B and finally removed from both. New force of repulsion between spheres $A$ and $B$ (Radii of $A$ and $B$ are negligible compared to the distance of separation so that for calculating force between them they can be considered as point charges) is best given as :",
-   "o": [
-    "$\\frac{3 F}{5}$",
-    "$\\frac{2 F}{3}$",
-    "$\\frac{F}{2}$",
-    "$\\frac{3 F}{8}$"
-   ],
-   "a": 4,
-   "s": "$\\mathrm{F}=\\frac{\\mathrm{kQ}^2}{\\mathrm{r}^2}$ on touching; $F^{\\prime}=\\frac{k(Q / 2)(3 Q / 4)}{r^2}$ $F^{\\prime}=\\frac{3 F}{8}$ After touching $\\rightarrow$ $(\\mathrm{A}) \\&(\\mathrm{C}) \\rightarrow$ Total charge $\\rightarrow \\mathrm{q}+0=\\mathrm{q}$ $\\mathrm{Q}_{\\mathrm{A}}^{\\prime}=\\frac{\\mathrm{q}}{2}, \\quad \\mathrm{Q}_{\\mathrm{C}}^{\\prime}=\\frac{\\mathrm{q}}{2}$ (B) & (C) $\\begin{aligned} & \\text { Total charge }=q+\\frac{q}{2}=\\frac{3}{2} q \\\\ & Q_B^{\\prime}=\\frac{3}{4} q \\quad Q_C^{\\prime}=\\frac{3}{4} q \\end{aligned}$",
-   "c": "Electrostatics",
-   "topic": "Electric Charge and Coulomb's law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/two-identical-charged-conducting-spheres-and-have-their-682c9a98c2281abe1696a0bc"
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/two-charged-spherical-conductors-of-radius-r-1-66bcc019ae81d148616b269b"
   },
   {
    "id": "gm-682c9a99c2281abe1696a0c3",
-   "no": 7,
+   "no": 3,
    "q": "An electric dipole with dipole moment $5 \\times 10^{-6} \\mathrm{Cm}$ is aligned with the direction of a uniform electric field of magnitude $4 \\times 10^5 \\mathrm{~N} / \\mathrm{C}$ The dipole is then rotated through an angle of $60^{\\circ}$ with respect to the electric field. The change in the potential energy of the dipole is:",
    "o": [
     "0.8 J",
@@ -149,7 +69,7 @@
   },
   {
    "id": "gm-66bcc0aeae81d148616b2b41",
-   "no": 8,
+   "no": 4,
    "q": "Given below are two statements: one is labelled as Assertion $\\mathbf{A}$ and the other is labelled as Reason $\\mathbf{R}$ . Assertion A: The potential $(V)$ at any axial point, at 2 m distance $(r)$ from the centre of the dipole of dipole moment vector $\\vec{P}$ of magnitude, $4 \\times 10^{-6} \\mathrm{C} \\mathrm{m}$ , is $\\pm 9 \\times 10^3 \\mathrm{~V}$ . (Take $\\frac{1}{4 \\pi \\epsilon_0}=9 \\times 10^9$ SI units) Reason $\\mathbf{R}$ : $V= \\pm \\frac{2 P}{4 \\pi \\epsilon_0 r^2}$ , where $r$ is the distance of any axial point, situated at 2 m from the centre of the dipole. In the light of the above statements, choose the correct answer from the options given below:",
    "o": [
     "Both A and R are true and R is NOT the correct explanation of A .",
@@ -168,68 +88,8 @@
    "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-one-is-labelled-66bcc0aeae81d148616b2b41"
   },
   {
-   "id": "gm-66bcc0b1ae81d148616b2b5a",
-   "no": 9,
-   "q": "A thin spherical shell is charged by some source. The potential difference between the two points $C$ and $P$ (in V ) shown in the figure is: (Take $\\frac{1}{4 \\pi \\varepsilon_0}=9 \\times 10^9$ SI units)",
-   "o": [
-    "$1 \\times 10^5$",
-    "$0.5 \\times 10^5$",
-    "Zero",
-    "$3 \\times 10^5$"
-   ],
-   "a": 3,
-   "s": "For uniformly charged spherical shell, $\\begin{aligned} & V=\\frac{k q}{R} \\quad(\\text { For } r \\leq R) \\\\ & \\therefore \\quad V_C=V_P \\\\ & \\\\ & V_C-V_P=\\text { Zero } \\end{aligned}$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/a-thin-spherical-shell-is-charged-by-some-66bcc0b1ae81d148616b2b5a"
-  },
-  {
-   "id": "gm-66bcc095ae81d148616b2a73",
-   "no": 10,
-   "q": "A metal cube of side 5 cm is charged with $6 \\mu \\mathrm{C}$ . The surface charge density on the cube is",
-   "o": [
-    "$0.125 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
-    "$0.25 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
-    "$4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
-    "$0.4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$"
-   ],
-   "a": 4,
-   "s": "$\\Rightarrow$ In metal all the charge is present on surface. $Q=6 \\mu C$ Total surface area $S=6 a^2$ $=6 \\times\\left(5 \\times 10^{-2}\\right)^2$ $=6 \\times 25 \\times 10^{-4}$ $=150 \\times 10^{-4} \\mathrm{~m}^2$ Surface charge density $\\sigma=\\frac{Q}{S}$ $=\\frac{6 \\times 10^{-6}}{150 \\times 10^{-4}}$ $=0.4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/a-metal-cube-of-side-5-cm-is-66bcc095ae81d148616b2a73"
-  },
-  {
-   "id": "gm-66bcc099ae81d148616b2a95",
-   "no": 11,
-   "q": "The value of electric potential at a distance of 9 cm from the point charge $4 \\times 10^{-7} \\mathrm{C}$ is $\\left[\\right.$ Given $\\left.\\frac{1}{4 \\pi \\varepsilon_0}=9 \\times 10^9 \\mathrm{~N} \\mathrm{~m}^2 \\mathrm{C}^{-2}\\right]$ :",
-   "o": [
-    "$4 \\times 10^2 V$",
-    "44.4 V",
-    "$4.4 \\times 10^5 \\mathrm{~V}$",
-    "$4 \\times 10^4 \\mathrm{~V}$"
-   ],
-   "a": 4,
-   "s": "$V=\\frac{k q}{r}$ $=9 \\times 10^9 \\times \\frac{4 \\times 10^{-7}}{9 \\times 10^{-2}}$ $=4 \\times 10^4 \\mathrm{~V}$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-value-of-electric-potential-at-a-distance-66bcc099ae81d148616b2a95"
-  },
-  {
    "id": "gm-66bcc065ae81d148616b28f5",
-   "no": 12,
+   "no": 5,
    "q": "An electric dipole is placed at an angle of 30 &#176; with an electric field of intensity 2 &#215; 10 5 &#160; N &#160; C - 1 . It experiences a torque equal to 4 &#160; N &#160; m . Calculate the magnitude of charge on the dipole, if the dipole length is 2 &#160; cm .",
    "o": [
     "&#160; 2 &#160; mC &#160;",
@@ -248,24 +108,164 @@
    "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-is-placed-at-an-angle-66bcc065ae81d148616b28f5"
   },
   {
-   "id": "gm-66bcc065ae81d148616b28f6",
-   "no": 13,
-   "q": "If &#8750; S &#160; E &#8594; &#183; d S &#8594; = 0 over a surface, then:",
+   "id": "gm-66bcc019ae81d148616b269c",
+   "no": 6,
+   "q": "A dipole is placed in an electric field as shown. In which direction will it move?",
    "o": [
-    "The electric field inside the surface is necessarily uniform.",
-    "The number of flux lines entering the surface must be equal to the number of flux lines leaving it.",
-    "The magnitude of electric field on the surface is constant.",
-    "All the charges must necessarily be inside the surface."
+    "towards the left as its potential energy will increase.",
+    "towards the right as its potential energy will decrease.",
+    "toward, the left as its potential energy will decrease.",
+    "towards the right as its potential energy will increase."
    ],
    "a": 2,
-   "s": "The electric flux through a surface is the surface integral of the normal component of the electric field E over that surface. As net flux given by, &#8750; S &#160; E &#8594; &#183; d S &#8594; = 0 , therefore total number of flux lines entering the surface must be equal to the number of flux lines leaving it.",
+   "s": "F 1 = q E 1 , F 2 = q E 2 E 1 &#62; E 2 &#8658; F 1 &#62; F 2 Hence, net force is towards right and its potential energy will decrease. Correction option is ( 2 )",
    "c": "Electrostatics",
-   "topic": "Electric Flux and Gauss Law",
+   "topic": "Electric Dipole",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/if-s-e-d-s-0-over-66bcc065ae81d148616b28f6"
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-dipole-is-placed-in-an-electric-field-66bcc019ae81d148616b269c"
+  },
+  {
+   "id": "gm-66bcbfecae81d148616b2533",
+   "no": 7,
+   "q": "A short electric dipole has a dipole moment of 16 &#215; 10 &#8211; 9 &#160; C &#160; m . The electric potential due to the dipole at a point at a distance of 0.6 &#160; m from the centre of the dipole, situated on a line making an angle of 60 &#176; with the dipole axis is: 1 4 &#960; &#949; 0 = 9 &#215; 10 9 &#160; N &#160; m 2 &#160; C - 2",
+   "o": [
+    "200 &#160; V",
+    "400 &#160; V",
+    "zero",
+    "50 &#160; V"
+   ],
+   "a": 1,
+   "s": "We know that, Electric dipole potential, V = 1 4 &#960; &#949; &#8728; p c o s &#952; r 2 , for large distance of r . V = k P cos &#952; r 2 = 9 &#215; 10 9 &#215; 16 &#215; 10 &#8722; 9 ( 0 .6 ) 2 &#215; 1 2 V = 200 &#160; V",
+   "c": "Electrostatics",
+   "topic": "Electric Dipole",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-short-electric-dipole-has-a-dipole-moment-66bcbfecae81d148616b2533"
+  },
+  {
+   "id": "gm-66bcc002ae81d148616b25e5",
+   "no": 8,
+   "q": "The electric field at a point on the equatorial plane at a distance r from the centre of a dipole having dipole moment p &#8594; is given by ( r &#62; &#62; separation of two charges forming the dipole, &#1013; 0 - permittivity of free space)",
+   "o": [
+    "E &#8594; = P &#8594; 4 &#960; &#1013; 0 r 3",
+    "E &#8594; = 2 P &#8594; 4 &#960; &#1013; 0 r 3",
+    "E &#8594; = - P &#8594; 4 &#960; &#1013; 0 r 2",
+    "E &#8594; = - P &#8594; 4 &#960; &#1013; 0 r 3"
+   ],
+   "a": 4,
+   "s": "Use the concept of potential gradient, then the relation, E r = - d V d r &#8658; E &#952; = - 1 r &#215; d V d &#952; &#160; &#38; &#8201; V = K P r 2 cos &#952; , for general point, &#8658; E &#952; = - 1 r &#215; d K P r 2 cos &#952; d &#952; &#160; &#8658; E = - K P r 3 1 + 3 cos 2 &#952; , for the equatorial position, &#952; = 90 &#176; &#8658; E &#8594; = - k P &#8594; r 3 = - P &#8594; 4 &#960; &#1013; 0 r 3 .",
+   "c": "Electrostatics",
+   "topic": "Electric Dipole",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-electric-field-at-a-point-on-the-66bcc002ae81d148616b25e5"
+  },
+  {
+   "id": "gm-66bcc04cae81d148616b282e",
+   "no": 9,
+   "q": "The ratio of coulomb's electrostatic force to the gravitational force between an electron and a proton separated by some distance is $2.4 \\times 10^{39}$ . The ratio of the proportionality constant, $\\mathrm{K}=$ $\\frac{1}{4 \\pi \\varepsilon_0}$ to the Gravitational constant G is nearly (Given that the charge of the proton and electron each $=1.6 \\times 10^{-19} \\mathrm{C}$ , the mass of the electron $=9.11 \\times 10^{-31} \\mathrm{~kg}$ , the mass of the proton $=$ $\\left.1.67 \\times 10^{-27} \\mathrm{~kg}\\right)$",
+   "o": [
+    "$10^{20}$",
+    "$10^{30}$",
+    "$10^{40}$",
+    "10"
+   ],
+   "a": 1,
+   "s": "A.T.Q, we have, $\\begin{aligned} \\frac{\\mathrm{F}_e}{\\mathrm{~F}_{\\mathrm{G}}} & =\\frac{\\frac{1}{4 \\pi \\varepsilon_0} \\frac{q_1 q_2}{r^2}}{\\frac{\\mathrm{G} m_1 m_2}{r^2}} \\\\ 2.4 \\times 10^{39} & =\\frac{\\mathrm{K}}{\\mathrm{G}} \\times \\frac{\\left(1.6 \\times 10^{-19}\\right)^2}{\\left(9.1 \\times 10^{-31} \\times 1.67 \\times 10^{-22}\\right)} \\\\ & {\\left[\\because \\mathrm{K}=\\frac{1}{4 \\pi \\varepsilon_0}\\right] } \\end{aligned}$ Hence, $\\begin{aligned} \\frac{\\mathrm{K}}{\\mathrm{G}} & =\\frac{2.4 \\times 10^{39} \\times 9.1 \\times 10^{-31} \\times 1.67 \\times 10^{-27}}{1.6 \\times 10^{-19} \\times 1.6 \\times 10^{-19}} \\\\ & =14.247 \\times 10^{19} \\\\ & =1.4247 \\times 10^{20} \\approx 10^{20} \\end{aligned}$",
+   "c": "Electrostatics",
+   "topic": "Electric Charge and Coulomb's law",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-coulomb-s-electrostatic-force-to-the-66bcc04cae81d148616b282e"
+  },
+  {
+   "id": "gm-6a3d1aeb6497277835df1863",
+   "no": 10,
+   "q": "A unit positive point charge is taken slowly through an infinitesimally thin tube that is inside a charged dielectric sphere of radius $R$ , having uniform positive charge density $\\rho$ , as shown in the figure. The initial and final positions of the charge are marked by $A$ and $B$ at distances $2R$ and $3R$ respectively, from the centre of the sphere. In this process, the magnitude of the total work done on the point charge is $\\dfrac{\\rho R^2}{n\\epsilon_0}$ . The value of $n$ is : ( $\\epsilon_0$ is the permittivity of vacuum)",
+   "o": [
+    "$18$",
+    "$2$",
+    "$6$",
+    "$9$"
+   ],
+   "a": 1,
+   "s": "Since the electrostatic field is conservative, the work done in moving a charge depends only on the potential difference between the initial and final positions, regardless of the path taken. The electric potential $V(r)$ at a distance $r$ ( $r \\ge R$ ) from the centre of a uniformly charged solid sphere of radius $R$ and charge density $\\rho$ is given by: $V(r) = \\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Q}{r}$ The total charge $Q$ of the sphere is: $Q = \\dfrac{4}{3}\\pi R^3 \\rho$ Substituting $Q$ into the potential formula, we get: $V(r) = \\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{\\dfrac{4}{3}\\pi R^3 \\rho}{r} = \\dfrac{\\rho R^3}{3\\epsilon_0 r}$ The initial position $A$ is at a distance $r_A = 2R$ from the centre. The potential at $A$ is: $V_A = \\dfrac{\\rho R^3}{3\\epsilon_0 (2R)} = \\dfrac{\\rho R^2}{6\\epsilon_0}$ The final position $B$ is at a distance $r_B = 3R$ from the centre. The potential at $B$ is: $V_B = \\dfrac{\\rho R^3}{3\\epsilon_0 (3R)} = \\dfrac{\\rho R^2}{9\\epsilon_0}$ The work done by the external agent in moving a unit positive charge ( $q = 1$ ) slowly from $A$ to $B$ is equal to the change in its potential energy: $W = q(V_B - V_A) = 1 \\times \\left( \\dfrac{\\rho R^2}{9\\epsilon_0} - \\dfrac{\\rho R^2}{6\\epsilon_0} \\right)$ $W = \\dfrac{\\rho R^2}{\\epsilon_0} \\left( \\dfrac{2 - 3}{18} \\right) = -\\dfrac{\\rho R^2}{18\\epsilon_0}$ The magnitude of the total work done is: $|W| = \\dfrac{\\rho R^2}{18\\epsilon_0}$ Comparing this with the given expression $\\dfrac{\\rho R^2}{n\\epsilon_0}$ , we find: $n = 18$ Answer: $18$",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-unit-positive-point-charge-is-taken-slowly-6a3d1aeb6497277835df1863"
+  },
+  {
+   "id": "gm-6a3d1aec6497277835df1869",
+   "no": 11,
+   "q": "Consider a fixed uniformly charged insulating sphere with radius $R$ and total charge $+Q$ . A point charge $-q$ ( $q\\ll Q$ ) with mass $m$ is released from rest at a distance of $3R$ from the centre of the charged sphere. When the point charge reaches the surface of the sphere, its speed is : ( $\\epsilon_0$ is the permittivity of vacuum, neglect gravitational forces).",
+   "o": [
+    "$\\sqrt{\\dfrac{Qq}{4\\pi\\epsilon_0 mR}}$",
+    "$\\sqrt{\\dfrac{3Qq}{4\\pi\\epsilon_0 mR}}$",
+    "$\\sqrt{\\dfrac{2Qq}{3\\pi\\epsilon_0 mR}}$",
+    "$\\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$"
+   ],
+   "a": 4,
+   "s": "Initial potential energy of the system when the charge $-q$ is at a distance of $3R$ from the centre is: $U_i = -\\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Qq}{3R}$ Final potential energy of the system when the charge reaches the surface of the sphere (distance $R$ from the centre) is: $U_f = -\\dfrac{1}{4\\pi\\epsilon_0} \\dfrac{Qq}{R}$ According to the principle of conservation of mechanical energy: $K_i + U_i = K_f + U_f$ $0 - \\dfrac{Qq}{12\\pi\\epsilon_0 R} = \\dfrac{1}{2}mv^2 - \\dfrac{Qq}{4\\pi\\epsilon_0 R}$ $\\dfrac{1}{2}mv^2 = \\dfrac{Qq}{4\\pi\\epsilon_0 R} - \\dfrac{Qq}{12\\pi\\epsilon_0 R}$ $\\dfrac{1}{2}mv^2 = \\dfrac{Qq}{4\\pi\\epsilon_0 R} \\left( 1 - \\dfrac{1}{3} \\right)$ $\\dfrac{1}{2}mv^2 = \\dfrac{2Qq}{12\\pi\\epsilon_0 R}$ $v^2 = \\dfrac{Qq}{3\\pi\\epsilon_0 mR}$ $v = \\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$ Answer: $\\sqrt{\\dfrac{Qq}{3\\pi\\epsilon_0 mR}}$",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-a-fixed-uniformly-charged-insulating-sphere-with-6a3d1aec6497277835df1869"
+  },
+  {
+   "id": "gm-66bcc0b1ae81d148616b2b5a",
+   "no": 12,
+   "q": "A thin spherical shell is charged by some source. The potential difference between the two points $C$ and $P$ (in V ) shown in the figure is: (Take $\\frac{1}{4 \\pi \\varepsilon_0}=9 \\times 10^9$ SI units)",
+   "o": [
+    "$1 \\times 10^5$",
+    "$0.5 \\times 10^5$",
+    "Zero",
+    "$3 \\times 10^5$"
+   ],
+   "a": 3,
+   "s": "For uniformly charged spherical shell, $\\begin{aligned} & V=\\frac{k q}{R} \\quad(\\text { For } r \\leq R) \\\\ & \\therefore \\quad V_C=V_P \\\\ & \\\\ & V_C-V_P=\\text { Zero } \\end{aligned}$",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-thin-spherical-shell-is-charged-by-some-66bcc0b1ae81d148616b2b5a"
+  },
+  {
+   "id": "gm-66bcc099ae81d148616b2a95",
+   "no": 13,
+   "q": "The value of electric potential at a distance of 9 cm from the point charge $4 \\times 10^{-7} \\mathrm{C}$ is $\\left[\\right.$ Given $\\left.\\frac{1}{4 \\pi \\varepsilon_0}=9 \\times 10^9 \\mathrm{~N} \\mathrm{~m}^2 \\mathrm{C}^{-2}\\right]$ :",
+   "o": [
+    "$4 \\times 10^2 V$",
+    "44.4 V",
+    "$4.4 \\times 10^5 \\mathrm{~V}$",
+    "$4 \\times 10^4 \\mathrm{~V}$"
+   ],
+   "a": 4,
+   "s": "$V=\\frac{k q}{r}$ $=9 \\times 10^9 \\times \\frac{4 \\times 10^{-7}}{9 \\times 10^{-2}}$ $=4 \\times 10^4 \\mathrm{~V}$",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-value-of-electric-potential-at-a-distance-66bcc099ae81d148616b2a95"
   },
   {
    "id": "gm-66bcc065ae81d148616b28f7",
@@ -288,88 +288,8 @@
    "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-is-placed-as-shown-in-66bcc065ae81d148616b28f7"
   },
   {
-   "id": "gm-66bcc07eae81d148616b29bd",
-   "no": 15,
-   "q": "A charge $Q \\mu C$ is placed at the centre of a cube. The flux coming out from any one of its faces will be (in SI unit)",
-   "o": [
-    "$\\frac{Q}{6 \\varepsilon_0} \\times 10^{-3}$",
-    "$\\frac{Q}{6 \\varepsilon_0} \\times 10^{-6}$",
-    "$\\frac{Q}{\\varepsilon_0} \\times 10^{-6}$",
-    "$\\frac{2 Q}{3 \\varepsilon_0} \\times 10^{-3}$"
-   ],
-   "a": 2,
-   "s": "According to Gauss law, total electric flux through a closed surface is $\\phi_{\\text {net }}=\\frac{q}{\\varepsilon_0}$ $\\therefore$ Total electric flux through the cube is $\\phi_T=\\frac{Q \\times 10^{-6}}{\\varepsilon_0}$ Since charge is placed at the centre of the cube, therefore flux through each face is same. Hence, $\\phi=\\frac{1}{6} \\phi_T=\\frac{1}{6} \\times \\frac{Q \\times 10^{-6}}{\\varepsilon_0}$",
-   "c": "Electrostatics",
-   "topic": "Electric Flux and Gauss Law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-charge-is-placed-at-the-centre-of-66bcc07eae81d148616b29bd"
-  },
-  {
-   "id": "gm-66bcc07eae81d148616b29be",
-   "no": 16,
-   "q": "According to Gauss law of electrostatics, electric flux through a closed surface depends on",
-   "o": [
-    "The shape of the surface",
-    "The volume enclosed by the surface",
-    "The area of the surface",
-    "The quantity of charges enclosed by the surface"
-   ],
-   "a": 4,
-   "s": "According to Gauss' law $\\phi=\\oint \\vec{E} \\cdot d \\vec{s}=\\frac{q_{\\text {enclosed }}}{\\varepsilon_0}$ $\\therefore \\quad$ Flux depends on quantity of charges enclosed by surface.",
-   "c": "Electrostatics",
-   "topic": "Electric Flux and Gauss Law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/according-to-gauss-law-of-electrostatics-electric-flux-66bcc07eae81d148616b29be"
-  },
-  {
-   "id": "gm-66bcc07eae81d148616b29bf",
-   "no": 17,
-   "q": "If a conducting sphere of radius $R$ is charged. Then the electric field at a distance $r(r>R)$ from the centre of the sphere would be, $(V=$ potential on the surface of the sphere $)$",
-   "o": [
-    "$\\frac{R V}{r^2}$",
-    "$\\frac{V}{r}$",
-    "$\\frac{r V}{R^2}$",
-    "$\\frac{R^2 V}{r^3}$"
-   ],
-   "a": 1,
-   "s": "For $r>R$ , Electric field $E=\\frac{K q}{r^2} \\ldots$ and potential at surface of sphere $V=\\frac{K q}{R}$ $\\therefore$ From equation (1) $V=\\frac{E r^2}{R}$ $\\Rightarrow E=\\frac{R V}{r^2}$",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/if-a-conducting-sphere-of-radius-is-charged-66bcc07eae81d148616b29bf"
-  },
-  {
-   "id": "gm-66bcc032ae81d148616b2766",
-   "no": 18,
-   "q": "The angle between the electric lines of force and the equipotential surface is",
-   "o": [
-    "45 &#176;",
-    "90 &#176;",
-    "180 &#176;",
-    "0 &#176;"
-   ],
-   "a": 2,
-   "s": "Electric lines of force are the electric field lines and electric field lines are perpendicular to equipotential surfaces",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/the-angle-between-the-electric-lines-of-force-66bcc032ae81d148616b2766"
-  },
-  {
    "id": "gm-66bcc033ae81d148616b2767",
-   "no": 19,
+   "no": 15,
    "q": "Two hollow conducting spheres of radii R 1 and R 2 R 1 &#8811; R 2 have equal charges. The potential would be:",
    "o": [
     "more on smaller sphere",
@@ -388,108 +308,68 @@
    "url": "https://www.getmarks.app/exams/questions/two-hollow-conducting-spheres-of-radii-r-1-66bcc033ae81d148616b2767"
   },
   {
-   "id": "gm-66bcc033ae81d148616b2768",
-   "no": 20,
-   "q": "Two point charges - q and + q are placed at a distance of L , as shown in the figure. The magnitude of electric field intensity at a distance R R &#8811; L varies as",
+   "id": "gm-66bcbf7cae81d148616b21b3",
+   "no": 16,
+   "q": "An electric dipole is placed at an angle of 30 ° with an electric field intensity 2 × 10 5 N C - 1 . It experiences a torque equal to 4 N m . The charge on the dipole, if the dipole length is 2 cm , is",
    "o": [
-    "1 R 3",
-    "1 R 4",
-    "1 R 6",
-    "1 R 2"
-   ],
-   "a": 1,
-   "s": "The given arrangement of charges forms a dipole. Electric field due to a dipole. E &#8733; 1 R 3",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/two-point-charges-q-and-q-66bcc033ae81d148616b2768"
-  },
-  {
-   "id": "gm-66bcc04cae81d148616b282d",
-   "no": 21,
-   "q": "Six charges $+q,-q,+q,-q,+q$ and $-q$ are fixed at the corners of a hexagon of side $d$ as shown in the figure. The work done in bringing a charge $q_0$ to the centre of the hexagon from infinity is $\\left(\\varepsilon_0-\\right.$ permittivity of free space):",
-   "o": [
-    "Zero",
-    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}$",
-    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}\\left(3-\\frac{1}{\\sqrt{2}}\\right)$",
-    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}\\left(6-\\frac{1}{\\sqrt{2}}\\right)$"
-   ],
-   "a": 1,
-   "s": "Work done $=$ Change in potential energy $\\begin{aligned} & \\mathrm{W}=\\mathrm{U}_f-\\mathrm{U}_i \\\\ & \\mathrm{~W}=0 \\end{aligned}$ Hence, $W=0$",
-   "c": "Electrostatics",
-   "topic": "Electric Charge and Coulomb's law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/six-charges-and-are-fixed-at-the-corners-66bcc04cae81d148616b282d"
-  },
-  {
-   "id": "gm-66bcc04cae81d148616b282e",
-   "no": 22,
-   "q": "The ratio of coulomb's electrostatic force to the gravitational force between an electron and a proton separated by some distance is $2.4 \\times 10^{39}$ . The ratio of the proportionality constant, $\\mathrm{K}=$ $\\frac{1}{4 \\pi \\varepsilon_0}$ to the Gravitational constant G is nearly (Given that the charge of the proton and electron each $=1.6 \\times 10^{-19} \\mathrm{C}$ , the mass of the electron $=9.11 \\times 10^{-31} \\mathrm{~kg}$ , the mass of the proton $=$ $\\left.1.67 \\times 10^{-27} \\mathrm{~kg}\\right)$",
-   "o": [
-    "$10^{20}$",
-    "$10^{30}$",
-    "$10^{40}$",
-    "10"
-   ],
-   "a": 1,
-   "s": "A.T.Q, we have, $\\begin{aligned} \\frac{\\mathrm{F}_e}{\\mathrm{~F}_{\\mathrm{G}}} & =\\frac{\\frac{1}{4 \\pi \\varepsilon_0} \\frac{q_1 q_2}{r^2}}{\\frac{\\mathrm{G} m_1 m_2}{r^2}} \\\\ 2.4 \\times 10^{39} & =\\frac{\\mathrm{K}}{\\mathrm{G}} \\times \\frac{\\left(1.6 \\times 10^{-19}\\right)^2}{\\left(9.1 \\times 10^{-31} \\times 1.67 \\times 10^{-22}\\right)} \\\\ & {\\left[\\because \\mathrm{K}=\\frac{1}{4 \\pi \\varepsilon_0}\\right] } \\end{aligned}$ Hence, $\\begin{aligned} \\frac{\\mathrm{K}}{\\mathrm{G}} & =\\frac{2.4 \\times 10^{39} \\times 9.1 \\times 10^{-31} \\times 1.67 \\times 10^{-27}}{1.6 \\times 10^{-19} \\times 1.6 \\times 10^{-19}} \\\\ & =14.247 \\times 10^{19} \\\\ & =1.4247 \\times 10^{20} \\approx 10^{20} \\end{aligned}$",
-   "c": "Electrostatics",
-   "topic": "Electric Charge and Coulomb's law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-coulomb-s-electrostatic-force-to-the-66bcc04cae81d148616b282e"
-  },
-  {
-   "id": "gm-66bcc019ae81d148616b269b",
-   "no": 23,
-   "q": "Two charged spherical conductors of radius R 1 and R 2 are connected by a wire. Then the ratio of surface charge densities of the spheres &#963; 1 / &#963; 2 is :",
-   "o": [
-    "R 1 R 2",
-    "R 2 R 1",
-    "R 1 R 2",
-    "R 2 R 1"
+    "8 mC",
+    "2 mC",
+    "5 mC",
+    "7 μ C"
    ],
    "a": 2,
-   "s": "V 1 = V 2 k q 1 R 1 = k q 2 R 2 &#963; 1 4 &#960; R 1 2 R 1 = &#963; 2 4 &#960; R 2 2 R 2 &#963; 1 &#963; 2 = R 2 R 1",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2021",
-   "year": 2021,
-   "url": "https://www.getmarks.app/exams/questions/two-charged-spherical-conductors-of-radius-r-1-66bcc019ae81d148616b269b"
-  },
-  {
-   "id": "gm-66bcc019ae81d148616b269c",
-   "no": 24,
-   "q": "A dipole is placed in an electric field as shown. In which direction will it move?",
-   "o": [
-    "towards the left as its potential energy will increase.",
-    "towards the right as its potential energy will decrease.",
-    "toward, the left as its potential energy will decrease.",
-    "towards the right as its potential energy will increase."
-   ],
-   "a": 2,
-   "s": "F 1 = q E 1 , F 2 = q E 2 E 1 &#62; E 2 &#8658; F 1 &#62; F 2 Hence, net force is towards right and its potential energy will decrease. Correction option is ( 2 )",
+   "s": "Torque on the dipole in uniform electric field is given as &#964; = P E sin &#8289; &#952; &#8658; &#964; = q l E sin &#8289; &#952; &#8658; q = &#964; l E sin &#8289; &#952; = 4 2 &#215; 10 - 2 &#215; 0.5 &#215; 2 &#215; 10 5 = 2 &#215; 10 - 3 &#160; C Hence, charge on dipole is 2 &#160; mC .",
    "c": "Electrostatics",
    "topic": "Electric Dipole",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2021",
-   "year": 2021,
-   "url": "https://www.getmarks.app/exams/questions/a-dipole-is-placed-in-an-electric-field-66bcc019ae81d148616b269c"
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-is-placed-at-an-angle-66bcbf7cae81d148616b21b3"
+  },
+  {
+   "id": "gm-682c9a98c2281abe1696a0bc",
+   "no": 17,
+   "q": "Two identical charged conducting spheres $A$ and $B$ have their centres separated by a certain distance. Charge on each sphere is q and the force of repulsion between them is $F$ . A third identical uncharged conducting sphere is brought in contact with sphere A first and then with B and finally removed from both. New force of repulsion between spheres $A$ and $B$ (Radii of $A$ and $B$ are negligible compared to the distance of separation so that for calculating force between them they can be considered as point charges) is best given as :",
+   "o": [
+    "$\\frac{3 F}{5}$",
+    "$\\frac{2 F}{3}$",
+    "$\\frac{F}{2}$",
+    "$\\frac{3 F}{8}$"
+   ],
+   "a": 4,
+   "s": "$\\mathrm{F}=\\frac{\\mathrm{kQ}^2}{\\mathrm{r}^2}$ on touching; $F^{\\prime}=\\frac{k(Q / 2)(3 Q / 4)}{r^2}$ $F^{\\prime}=\\frac{3 F}{8}$ After touching $\\rightarrow$ $(\\mathrm{A}) \\&(\\mathrm{C}) \\rightarrow$ Total charge $\\rightarrow \\mathrm{q}+0=\\mathrm{q}$ $\\mathrm{Q}_{\\mathrm{A}}^{\\prime}=\\frac{\\mathrm{q}}{2}, \\quad \\mathrm{Q}_{\\mathrm{C}}^{\\prime}=\\frac{\\mathrm{q}}{2}$ (B) & (C) $\\begin{aligned} & \\text { Total charge }=q+\\frac{q}{2}=\\frac{3}{2} q \\\\ & Q_B^{\\prime}=\\frac{3}{4} q \\quad Q_C^{\\prime}=\\frac{3}{4} q \\end{aligned}$",
+   "c": "Electrostatics",
+   "topic": "Electric Charge and Coulomb's law",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/two-identical-charged-conducting-spheres-and-have-their-682c9a98c2281abe1696a0bc"
+  },
+  {
+   "id": "gm-66bcc065ae81d148616b28f6",
+   "no": 18,
+   "q": "If &#8750; S &#160; E &#8594; &#183; d S &#8594; = 0 over a surface, then:",
+   "o": [
+    "The electric field inside the surface is necessarily uniform.",
+    "The number of flux lines entering the surface must be equal to the number of flux lines leaving it.",
+    "The magnitude of electric field on the surface is constant.",
+    "All the charges must necessarily be inside the surface."
+   ],
+   "a": 2,
+   "s": "The electric flux through a surface is the surface integral of the normal component of the electric field E over that surface. As net flux given by, &#8750; S &#160; E &#8594; &#183; d S &#8594; = 0 , therefore total number of flux lines entering the surface must be equal to the number of flux lines leaving it.",
+   "c": "Electrostatics",
+   "topic": "Electric Flux and Gauss Law",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/if-s-e-d-s-0-over-66bcc065ae81d148616b28f6"
   },
   {
    "id": "gm-66bcc019ae81d148616b269d",
-   "no": 25,
+   "no": 19,
    "q": "Twenty seven drops of same size are charged at 220 &#160; V each. They combine to form a bigger drop. Calculate the potential of the bigger drop.",
    "o": [
     "660 &#160; V",
@@ -509,7 +389,7 @@
   },
   {
    "id": "gm-66bcbfecae81d148616b2532",
-   "no": 26,
+   "no": 20,
    "q": "In a certain region of space with volume 0.2 &#160; m 3 , the electric potential is found to be 5 &#160; V throughout. The magnitude of electric field in this region is:",
    "o": [
     "0.5 &#160; N &#160; C - 1",
@@ -528,28 +408,8 @@
    "url": "https://www.getmarks.app/exams/questions/in-a-certain-region-of-space-with-volume-66bcbfecae81d148616b2532"
   },
   {
-   "id": "gm-66bcbfecae81d148616b2533",
-   "no": 27,
-   "q": "A short electric dipole has a dipole moment of 16 &#215; 10 &#8211; 9 &#160; C &#160; m . The electric potential due to the dipole at a point at a distance of 0.6 &#160; m from the centre of the dipole, situated on a line making an angle of 60 &#176; with the dipole axis is: 1 4 &#960; &#949; 0 = 9 &#215; 10 9 &#160; N &#160; m 2 &#160; C - 2",
-   "o": [
-    "200 &#160; V",
-    "400 &#160; V",
-    "zero",
-    "50 &#160; V"
-   ],
-   "a": 1,
-   "s": "We know that, Electric dipole potential, V = 1 4 &#960; &#949; &#8728; p c o s &#952; r 2 , for large distance of r . V = k P cos &#952; r 2 = 9 &#215; 10 9 &#215; 16 &#215; 10 &#8722; 9 ( 0 .6 ) 2 &#215; 1 2 V = 200 &#160; V",
-   "c": "Electrostatics",
-   "topic": "Electric Dipole",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/a-short-electric-dipole-has-a-dipole-moment-66bcbfecae81d148616b2533"
-  },
-  {
    "id": "gm-66bcbfecae81d148616b2534",
-   "no": 28,
+   "no": 21,
    "q": "A spherical conductor of radius 10 cm has a charge of \\(3.2 \\times 10^{-7} \\mathrm{C}\\) distributed uniformly. What is the magnitude of electric field at a point 15 cm from the centre of the sphere? \\(\\left(\\frac{1}{4 \\pi \\varepsilon_0}=9 \\times 10^9 \\mathrm{Nm}^2 \\mathrm{C}^{-2}\\right)\\)",
    "o": [
     "1.28 &#215; 10 5 &#160; N &#160; C - 1",
@@ -568,28 +428,8 @@
    "url": "https://www.getmarks.app/exams/questions/a-spherical-conductor-of-radius-10-cm-has-66bcbfecae81d148616b2534"
   },
   {
-   "id": "gm-66bcc002ae81d148616b25e5",
-   "no": 29,
-   "q": "The electric field at a point on the equatorial plane at a distance r from the centre of a dipole having dipole moment p &#8594; is given by ( r &#62; &#62; separation of two charges forming the dipole, &#1013; 0 - permittivity of free space)",
-   "o": [
-    "E &#8594; = P &#8594; 4 &#960; &#1013; 0 r 3",
-    "E &#8594; = 2 P &#8594; 4 &#960; &#1013; 0 r 3",
-    "E &#8594; = - P &#8594; 4 &#960; &#1013; 0 r 2",
-    "E &#8594; = - P &#8594; 4 &#960; &#1013; 0 r 3"
-   ],
-   "a": 4,
-   "s": "Use the concept of potential gradient, then the relation, E r = - d V d r &#8658; E &#952; = - 1 r &#215; d V d &#952; &#160; &#38; &#8201; V = K P r 2 cos &#952; , for general point, &#8658; E &#952; = - 1 r &#215; d K P r 2 cos &#952; d &#952; &#160; &#8658; E = - K P r 3 1 + 3 cos 2 &#952; , for the equatorial position, &#952; = 90 &#176; &#8658; E &#8594; = - k P &#8594; r 3 = - P &#8594; 4 &#960; &#1013; 0 r 3 .",
-   "c": "Electrostatics",
-   "topic": "Electric Dipole",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-electric-field-at-a-point-on-the-66bcc002ae81d148616b25e5"
-  },
-  {
    "id": "gm-66bcc002ae81d148616b25e6",
-   "no": 30,
+   "no": 22,
    "q": "The acceleration of an electron due to the mutual attraction between the electron and a proton when they are 1 . 6 &#160; &#197; apart is, m e &#8771; 9 &#215; 10 - 31 &#160; kg , &#160; e = 1 . 6 &#215; 10 - 19 &#160; C (Take 1 4 &#960; &#949; 0 = 9 &#215; 10 9 &#160; N &#160; m 2 &#160; C - 2 )",
    "o": [
     "10 24 &#160; m &#160; s - 2",
@@ -608,48 +448,28 @@
    "url": "https://www.getmarks.app/exams/questions/the-acceleration-of-an-electron-due-to-the-66bcc002ae81d148616b25e6"
   },
   {
-   "id": "gm-66bcbfc0ae81d148616b23d0",
-   "no": 31,
-   "q": "A hollow metal sphere of radius R is uniformly charged. The electric field due to the sphere at a distance r from the center",
+   "id": "gm-66bcc04cae81d148616b282d",
+   "no": 23,
+   "q": "Six charges $+q,-q,+q,-q,+q$ and $-q$ are fixed at the corners of a hexagon of side $d$ as shown in the figure. The work done in bringing a charge $q_0$ to the centre of the hexagon from infinity is $\\left(\\varepsilon_0-\\right.$ permittivity of free space):",
    "o": [
-    "increases as r increases for r &#60; R and for r &#62; R .",
-    "zero as r increases for r &#60; R , decreases as r increases for r &#62; R .",
-    "zero as r increases for r &#60; R , increases as r increases for r &#62; R .",
-    "decreases as r increases for r &#60; R and for r &#62; R ."
+    "Zero",
+    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}$",
+    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}\\left(3-\\frac{1}{\\sqrt{2}}\\right)$",
+    "$\\frac{-q^2}{4 \\pi \\varepsilon_0 d}\\left(6-\\frac{1}{\\sqrt{2}}\\right)$"
    ],
-   "a": 2,
-   "s": "Inside the sphere, electric field is zero. Outside the sphere, electric field is E = 1 4 &#960; &#949; 0 Q r 2 &#8756; It decreases with r , outside the sphere.",
+   "a": 1,
+   "s": "Work done $=$ Change in potential energy $\\begin{aligned} & \\mathrm{W}=\\mathrm{U}_f-\\mathrm{U}_i \\\\ & \\mathrm{~W}=0 \\end{aligned}$ Hence, $W=0$",
    "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
+   "topic": "Electric Charge and Coulomb's law",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2019",
-   "year": 2019,
-   "url": "https://www.getmarks.app/exams/questions/a-hollow-metal-sphere-of-radius-r-is-66bcbfc0ae81d148616b23d0"
-  },
-  {
-   "id": "gm-66bcbfc0ae81d148616b23d1",
-   "no": 32,
-   "q": "Two parallel infinite line charges with linear charge densities + &#955; &#160; C &#160; m - 1 and - &#955; &#160; C &#160; m - 1 are placed at a distance of 2 R in free space. What is the electric field mid-way between the two-line charges?",
-   "o": [
-    "zero",
-    "2 &#955; &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1",
-    "&#955; &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1",
-    "&#955; 2 &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1"
-   ],
-   "a": 3,
-   "s": "E 1 = &#955; 2 &#960; &#949; 0 R E 2 = &#955; 2 &#960; &#949; 0 R E net = E 1 + E 2 = &#955; &#960; &#949; 0 R &#160; N &#160; C - 1",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2019",
-   "year": 2019,
-   "url": "https://www.getmarks.app/exams/questions/two-parallel-infinite-line-charges-with-linear-charge-66bcbfc0ae81d148616b23d1"
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/six-charges-and-are-fixed-at-the-corners-66bcc04cae81d148616b282d"
   },
   {
    "id": "gm-66bcbfc0ae81d148616b23d2",
-   "no": 33,
+   "no": 24,
    "q": "Two point charges A and B, having charges + Q and - Q respectively, are placed at certain distance apart and force acting between them is F . If 25 % charge of A is transferred to B , then the force between the charges becomes",
    "o": [
     "F .",
@@ -668,48 +488,8 @@
    "url": "https://www.getmarks.app/exams/questions/two-point-charges-a-and-b-having-charges-66bcbfc0ae81d148616b23d2"
   },
   {
-   "id": "gm-66bcbfd6ae81d148616b2483",
-   "no": 34,
-   "q": "Two metal spheres, one of radius $\\mathrm{R}$ and the other of radius $2 \\mathrm{R}$ respectively have the same surface charge density $\\sigma$ . They are brought in contact and separated. What will be the new surface charge densities on them?",
-   "o": [
-    "$\\sigma_1=\\frac{5}{6} \\sigma, \\quad \\sigma_2=\\frac{5}{2} \\sigma$",
-    "$\\sigma_1=\\frac{5}{2} \\sigma, \\quad \\sigma_2=\\frac{5}{6} \\sigma$",
-    "$\\sigma_1=\\frac{5}{2} \\sigma, \\quad \\sigma_2=\\frac{5}{3} \\sigma$",
-    "$\\sigma_1=\\frac{5}{3} \\sigma, \\quad \\sigma_2=\\frac{5}{6} \\sigma$"
-   ],
-   "a": 4,
-   "s": "The surface charge density of a closed surface area having charge $\\mathrm{Q}$ is given by $$ \\sigma=\\frac{\\text { Charge }}{\\text { Area }}=\\frac{\\mathrm{Q}}{\\mathrm{A}} \\text { or } \\mathrm{Q}=\\sigma \\mathrm{A} $$ Thus, the charges on sphere P and Q having same charge density as shown in the figure below is given by $$ \\begin{gathered} \\mathrm{Q}_{\\mathrm{P}}=\\sigma \\times 4 \\pi \\mathrm{R}^2=4 \\pi \\sigma \\mathrm{R}^2 \\\\ \\text { and } \\mathrm{Q}_{\\mathrm{Q}}=\\sigma \\times 4 \\pi(2 \\mathrm{R})^2=16 \\pi \\sigma \\mathrm{R}^2 \\end{gathered} $$ when they are brought in contact with each other, the total charge will be $$ \\begin{aligned} \\mathrm{Q}_{\\mathrm{t}} & =\\mathrm{Q}_{\\mathrm{P}}+\\mathrm{Q}_{\\mathrm{Q}} \\\\ = & 4 \\pi \\sigma \\mathrm{R}^2+16 \\pi \\sigma \\mathrm{R}^2 \\text { [From Eq. (i) and (ii)] } \\\\ & =20 \\pi \\sigma \\mathrm{R}^2 \\end{aligned} $$ In connection of two charged conducting bodies, the potential will become same on both, i.e. $$ \\begin{aligned} \\frac{\\mathrm{Q}_{\\mathrm{P}}}{4 \\pi \\in_0 \\mathrm{R}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}}{4 \\pi \\epsilon_0 2 \\mathrm{R}} \\\\ \\Rightarrow \\quad \\frac{\\mathrm{Q}_{\\mathrm{P}}}{\\mathrm{R}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}}{2 \\mathrm{R}} \\Rightarrow \\frac{\\mathrm{Q}_{\\mathrm{P}}}{\\mathrm{Q}_{\\mathrm{Q}}}=\\frac{1}{2} \\end{aligned} $$ So, the charges on the sphere $\\mathrm{P}$ and $\\mathrm{Q}$ after separation will be distributed as $$ \\Rightarrow \\quad Q_P^{\\prime}=\\frac{1}{3} Q_{\\mathrm{t}} \\text { and } \\mathrm{Q}_{\\mathrm{Q}}^{\\prime}=\\frac{2}{3} \\mathrm{Q}_{\\mathrm{t}} $$ After separation, the new surface charge densities on $\\mathrm{P}$ and $\\mathrm{Q}$ will be $$ \\begin{aligned} \\sigma_{\\mathrm{P}}=\\frac{\\mathrm{Q}_{\\mathrm{P}}^{\\prime}}{\\text { Area }} & =\\frac{1}{3} \\frac{\\mathrm{Q}_{\\mathrm{t}}}{\\text { Area }}=\\frac{1}{3} \\frac{20 \\pi \\sigma \\mathrm{R}^2}{4 \\pi \\mathrm{R}^2}=\\frac{5}{3} \\sigma \\\\ \\text { and } \\sigma_{\\mathrm{Q}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}^{\\prime}}{\\text { Area }} & =\\frac{2}{3} \\frac{\\mathrm{Q}_{\\mathrm{t}}}{\\text { Area }}=\\frac{2}{3} \\times \\frac{20 \\pi \\sigma \\mathrm{R}^2}{4 \\pi(2 \\mathrm{R})^2} \\\\ & =\\frac{2}{3} \\times \\frac{5}{4} \\sigma=\\frac{5}{6} \\sigma \\end{aligned} $$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2019",
-   "year": 2019,
-   "url": "https://www.getmarks.app/exams/questions/two-metal-spheres-one-of-radius-and-the-66bcbfd6ae81d148616b2483"
-  },
-  {
-   "id": "gm-66bcbfd6ae81d148616b2484",
-   "no": 35,
-   "q": "A sphere encloses an electric dipole with charge $\\pm 3 \\times 10^{-6} \\mathrm{C}$ . What is the total electric flux across the sphere?",
-   "o": [
-    "$-3 \\times 10^{-6} \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$",
-    "zero",
-    "$3 \\times 10^6 \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$",
-    "$6 \\times 10^{-6} \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$"
-   ],
-   "a": 2,
-   "s": "When a sphere encloses a charged dipole, Here, $q= \\pm 3 \\times 10^{-6} \\mathrm{C}$ Thus, according to Gauss's law, the net electric flux across the closed surface is equal to the net charge enclosed by it divided by $\\varepsilon_0$ , i.e. $\\phi_{\\mathrm{E}}=\\frac{\\mathrm{q}_{\\mathrm{in}}}{\\varepsilon_0}=\\frac{+3 \\times 10^{-6}-3 \\times 10^{-6}}{\\varepsilon_0}=0$ Hence, electric flux across the sphere is zero.",
-   "c": "Electrostatics",
-   "topic": "Electric Flux and Gauss Law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2019",
-   "year": 2019,
-   "url": "https://www.getmarks.app/exams/questions/a-sphere-encloses-an-electric-dipole-with-charge-66bcbfd6ae81d148616b2484"
-  },
-  {
    "id": "gm-66bcbfa9ae81d148616b231a",
-   "no": 36,
+   "no": 25,
    "q": "An electron falls from rest through a vertical distance h in a uniform and vertically upward directed electric field E . The direction of electric filed is now reversed, keeping its magnitude the same. A proton is allowed to fall from rest in it through the same vertical distance h . The time of fall of the electron, in comparison to the time of fall of the proton is",
    "o": [
     "10 times greater",
@@ -728,28 +508,8 @@
    "url": "https://www.getmarks.app/exams/questions/an-electron-falls-from-rest-through-a-vertical-66bcbfa9ae81d148616b231a"
   },
   {
-   "id": "gm-66bcbf93ae81d148616b2267",
-   "no": 37,
-   "q": "The diagrams below show regions of equipotential. A positive charge is moved from A to B in each diagram.",
-   "o": [
-    "Maximum work is required to move q in figure (c).",
-    "In all the four cases the work done is the same.",
-    "Minimum work is required to move q in figure (a).",
-    "Maximum work is required to move q in figure (b)."
-   ],
-   "a": 2,
-   "s": "Work done, W = q &#916; V . &#916; V is same in all the cases so work is done will be same in all the cases.",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/the-diagrams-below-show-regions-of-equipotential-a-66bcbf93ae81d148616b2267"
-  },
-  {
    "id": "gm-66bcbf93ae81d148616b2268",
-   "no": 38,
+   "no": 26,
    "q": "Suppose the charge of a proton and an electron differ slightly. One of them is e , the other is e + &#916; e . If the net electrostatic force and gravitational force between two hydrogen atoms placed at a distance d (much greater than atomic size) apart is zero, then &#916; e is of the order of [Given mass of hydrogen m h = &#160; 1.67 &#215; 10 &#8211; 27 &#160; kg ]",
    "o": [
     "10 - 20 C",
@@ -769,7 +529,7 @@
   },
   {
    "id": "gm-66bcbf66ae81d148616b20ff",
-   "no": 39,
+   "no": 27,
    "q": "Two identical charged spheres suspended from a common point by two massless strings of lengths l , are initially at a distance d ( d &#8810; l ) apart because of their mutual repulsion. The charges begin to leak from both the spheres at a constant rate. As a result, the spheres approach each other with a velocity &#965; . Then &#965; varies as a function of the distance x between the spheres, as",
    "o": [
     "v &#8733; x 1 2",
@@ -788,28 +548,128 @@
    "url": "https://www.getmarks.app/exams/questions/two-identical-charged-spheres-suspended-from-a-common-66bcbf66ae81d148616b20ff"
   },
   {
-   "id": "gm-66bcbf7cae81d148616b21b3",
-   "no": 40,
-   "q": "An electric dipole is placed at an angle of 30 ° with an electric field intensity 2 × 10 5 N C - 1 . It experiences a torque equal to 4 N m . The charge on the dipole, if the dipole length is 2 cm , is",
+   "id": "gm-6a0ae781c9ba4cd28e74403c",
+   "no": 28,
+   "q": "Which of the following statements are correct ? A. Inside a conductor, the electrostatic field is zero. B. Electric field at the surface of a charged conductor does not depend on its surface charge density. C. The interior of a charged conductor can have no excess charge in the static situation. D. At the surface of a charged conductor, the electrostatic field must be normal to the surface at every point. E. The electrostatic potential is zero everywhere inside a charged conductor. Choose the correct answer from the options given below :",
    "o": [
-    "8 mC",
-    "2 mC",
-    "5 mC",
-    "7 μ C"
+    "A, B and D only",
+    "A, C and E only",
+    "A, C and D only",
+    "C, D and E only"
    ],
-   "a": 2,
-   "s": "Torque on the dipole in uniform electric field is given as &#964; = P E sin &#8289; &#952; &#8658; &#964; = q l E sin &#8289; &#952; &#8658; q = &#964; l E sin &#8289; &#952; = 4 2 &#215; 10 - 2 &#215; 0.5 &#215; 2 &#215; 10 5 = 2 &#215; 10 - 3 &#160; C Hence, charge on dipole is 2 &#160; mC .",
+   "a": 3,
+   "s": "Statement A is correct because in electrostatics, the free charges inside a conductor redistribute themselves such that the net electric field inside is zero. Statement B is incorrect because the electric field at the surface of a charged conductor is given by $E = \\dfrac{\\sigma}{\\epsilon_0}$ , which directly depends on the surface charge density $\\sigma$ . Statement C is correct because, by Gauss's law, since the electric field inside the conductor is zero, the net charge enclosed by any Gaussian surface inside the conductor must be zero. Thus, any excess charge resides entirely on the outer surface. Statement D is correct because if the electric field had a tangential component, free charges on the surface would experience a force and move, which contradicts the assumption of an electrostatic situation. Hence, the field must be normal to the surface. Statement E is incorrect because the electric field inside a conductor is zero, which implies that the electrostatic potential is constant throughout the volume of the conductor, but it is not necessarily zero. Therefore, only statements A, C, and D are correct. Answer: A, C and D only",
    "c": "Electrostatics",
-   "topic": "Electric Dipole",
+   "topic": "Electric Field and Electric Field Lines",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2016",
-   "year": 2016,
-   "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-is-placed-at-an-angle-66bcbf7cae81d148616b21b3"
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-statements-are-correct-6a0ae781c9ba4cd28e74403c"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1879",
+   "no": 29,
+   "q": "A point charge Q is placed inside a cavity within a solid isolated conducting sphere. Consider points A, B and C as shown in the figure, where the magnitudes of the electric fields are $E_A$ , $E_B$ and $E_C$ , respectively. The points B and C are at the same distance from the center of the solid sphere. The correct option is :",
+   "o": [
+    "$E_A \\neq 0, \\,E_B < E_C$",
+    "$E_A=0,\\,E_B=E_C$",
+    "$E_A\\neq0,\\,E_B=E_C$",
+    "$E_A=0,\\,E_B>E_C$"
+   ],
+   "a": 3,
+   "s": "Point A is located inside the cavity where a point charge $Q$ is present. The electric field inside the cavity is the superposition of the field due to the charge $Q$ and the induced charge on the inner surface of the cavity. This resultant field is non-zero, so $E_A \\neq 0$ . The point charge $Q$ inside the cavity induces a charge $-Q$ on the inner surface of the cavity and a charge $+Q$ on the outer surface of the isolated conducting sphere. Because the outer surface of the sphere is perfectly spherical and there are no external electric fields, the induced charge $+Q$ distributes itself uniformly over the outer surface. For points outside the conducting sphere, the electric field is determined solely by this uniformly distributed charge on the outer surface. By Gauss's law, the field outside is identical to that of a point charge $+Q$ located at the center of the sphere. Since points B and C are outside the sphere and are at the same distance from the center of the solid sphere, the magnitudes of the electric field at these points must be equal. Therefore, $E_B = E_C$ . Combining these observations, we get $E_A \\neq 0$ and $E_B = E_C$ . Answer: $E_A\\neq0,\\,E_B=E_C$",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-point-charge-q-is-placed-inside-a-6a3d1aed6497277835df1879"
+  },
+  {
+   "id": "gm-66bcc095ae81d148616b2a73",
+   "no": 30,
+   "q": "A metal cube of side 5 cm is charged with $6 \\mu \\mathrm{C}$ . The surface charge density on the cube is",
+   "o": [
+    "$0.125 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
+    "$0.25 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
+    "$4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
+    "$0.4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$"
+   ],
+   "a": 4,
+   "s": "$\\Rightarrow$ In metal all the charge is present on surface. $Q=6 \\mu C$ Total surface area $S=6 a^2$ $=6 \\times\\left(5 \\times 10^{-2}\\right)^2$ $=6 \\times 25 \\times 10^{-4}$ $=150 \\times 10^{-4} \\mathrm{~m}^2$ Surface charge density $\\sigma=\\frac{Q}{S}$ $=\\frac{6 \\times 10^{-6}}{150 \\times 10^{-4}}$ $=0.4 \\times 10^{-3} \\mathrm{C} \\mathrm{m}^{-2}$",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-metal-cube-of-side-5-cm-is-66bcc095ae81d148616b2a73"
+  },
+  {
+   "id": "gm-66bcc07eae81d148616b29bd",
+   "no": 31,
+   "q": "A charge $Q \\mu C$ is placed at the centre of a cube. The flux coming out from any one of its faces will be (in SI unit)",
+   "o": [
+    "$\\frac{Q}{6 \\varepsilon_0} \\times 10^{-3}$",
+    "$\\frac{Q}{6 \\varepsilon_0} \\times 10^{-6}$",
+    "$\\frac{Q}{\\varepsilon_0} \\times 10^{-6}$",
+    "$\\frac{2 Q}{3 \\varepsilon_0} \\times 10^{-3}$"
+   ],
+   "a": 2,
+   "s": "According to Gauss law, total electric flux through a closed surface is $\\phi_{\\text {net }}=\\frac{q}{\\varepsilon_0}$ $\\therefore$ Total electric flux through the cube is $\\phi_T=\\frac{Q \\times 10^{-6}}{\\varepsilon_0}$ Since charge is placed at the centre of the cube, therefore flux through each face is same. Hence, $\\phi=\\frac{1}{6} \\phi_T=\\frac{1}{6} \\times \\frac{Q \\times 10^{-6}}{\\varepsilon_0}$",
+   "c": "Electrostatics",
+   "topic": "Electric Flux and Gauss Law",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-charge-is-placed-at-the-centre-of-66bcc07eae81d148616b29bd"
+  },
+  {
+   "id": "gm-66bcc032ae81d148616b2766",
+   "no": 32,
+   "q": "The angle between the electric lines of force and the equipotential surface is",
+   "o": [
+    "45 &#176;",
+    "90 &#176;",
+    "180 &#176;",
+    "0 &#176;"
+   ],
+   "a": 2,
+   "s": "Electric lines of force are the electric field lines and electric field lines are perpendicular to equipotential surfaces",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-angle-between-the-electric-lines-of-force-66bcc032ae81d148616b2766"
+  },
+  {
+   "id": "gm-66bcc033ae81d148616b2768",
+   "no": 33,
+   "q": "Two point charges - q and + q are placed at a distance of L , as shown in the figure. The magnitude of electric field intensity at a distance R R &#8811; L varies as",
+   "o": [
+    "1 R 3",
+    "1 R 4",
+    "1 R 6",
+    "1 R 2"
+   ],
+   "a": 1,
+   "s": "The given arrangement of charges forms a dipole. Electric field due to a dipole. E &#8733; 1 R 3",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/two-point-charges-q-and-q-66bcc033ae81d148616b2768"
   },
   {
    "id": "gm-66bcbf39ae81d148616b1f9a",
-   "no": 41,
+   "no": 34,
    "q": "The electric field in a certain region is acting radially outward and is given by E = A r . A charge contained in a sphere of radius a centred at the origin of the field will be given by",
    "o": [
     "4 π ϵ 0 A a 2",
@@ -828,168 +688,48 @@
    "url": "https://www.getmarks.app/exams/questions/the-electric-field-in-a-certain-region-is-66bcbf39ae81d148616b1f9a"
   },
   {
-   "id": "gm-66bcbf50ae81d148616b204e",
-   "no": 42,
-   "q": "If potential(in volts ) in a region is expressed as V x , y , z = 6 x y - y + 2 y z , the electric field(in N &#160; C - 1 ) at point 1 , 1 , 0 is",
+   "id": "gm-66bcc07eae81d148616b29be",
+   "no": 35,
+   "q": "According to Gauss law of electrostatics, electric flux through a closed surface depends on",
    "o": [
-    "- 6 i ^ + 5 j ^ + 2 k ^ .",
-    "- 2 i ^ + 3 j ^ + k ^ .",
-    "- 6 i ^ + 9 j ^ + k ^ .",
-    "- 3 i ^ + 5 j ^ + 3 k ^ ."
-   ],
-   "a": 1,
-   "s": "V = 6 x y - y + 2 y z E &#8594; = - &#8706; V &#8706; x i ^ + &#8706; V &#8706; y j ^ &#8706; V &#8706; z k ^ E &#8594; = - 6 y i ^ + 6 x - 1 + 2 z j ^ + ( 2 y ) k ^ E &#8594; ( 1 , &#160; 1 , &#160; 0 ) = - 6 i ^ + 5 j ^ + 2 k ^",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2015",
-   "year": 2015,
-   "url": "https://www.getmarks.app/exams/questions/if-potential-in-volts-in-a-region-is-66bcbf50ae81d148616b204e"
-  },
-  {
-   "id": "gm-66bcbf22ae81d148616b1ee3",
-   "no": 43,
-   "q": "A conducting sphere of radius R is given a charge Q . The electric potential and the electric field at the center of the sphere respectively are:",
-   "o": [
-    "Zero and Q 4 π ε 0 R 2",
-    "Q 4 π ε 0 R and Zero",
-    "Q 4 π ε 0 R and Q 4 π ε 0 R 2",
-    "Both are zero"
-   ],
-   "a": 2,
-   "s": "This is a learning based question where we have to choose the option which is correct for the electric potential and electric field at the centre of the sphere. For a conducting sphere Electric field at centre = 0 Potential at centre = k Q R = Q 4 &#960; &#949; 0 &#160; R So Option (2) will be correct.",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2014",
-   "year": 2014,
-   "url": "https://www.getmarks.app/exams/questions/a-conducting-sphere-of-radius-r-is-given-66bcbf22ae81d148616b1ee3"
-  },
-  {
-   "id": "gm-66bcbf22ae81d148616b1ee4",
-   "no": 44,
-   "q": "In a region the potential is represented by V x , &#160; y , &#160; z = 6 x - 8 x y - 8 y + 6 y z , where V is in volts and x , &#160; y , &#160; z , are in meters. The electric force experienced by a charge of 2 coulombs situated at point 1 , &#160; 1 , &#160; 1 is:",
-   "o": [
-    "6 5 N",
-    "30 N",
-    "24 N",
-    "4 35 N"
+    "The shape of the surface",
+    "The volume enclosed by the surface",
+    "The area of the surface",
+    "The quantity of charges enclosed by the surface"
    ],
    "a": 4,
-   "s": "Potential in the space varies as V x , &#160; y , &#160; z = 6 x - 8 x y - 8 y + 6 y z . Electric field is given by, E x = - &#8706; V &#8706; x = - 6 + 8 y E y = - &#8706; V &#8706; y = 8 x + 8 - 6 z E z = - &#8706; V &#8706; z = - 6 y E &#8594; = - 6 + 8 y &#160; i ^ + 8 x + 8 - 6 z j ^ - 6 y &#160; k ^ Putting the value of the position we get, E &#8594; 1 , &#160; 1 , &#160; 1 = 2 i ^ + 10 j ^ - 6 k ^ Magnitude is given by, E &#8594; = 2 35 &#160; N C - 1 Force on the charge is given by, F = q E = 2 &#215; 2 35 = 4 35 &#160; N",
+   "s": "According to Gauss' law $\\phi=\\oint \\vec{E} \\cdot d \\vec{s}=\\frac{q_{\\text {enclosed }}}{\\varepsilon_0}$ $\\therefore \\quad$ Flux depends on quantity of charges enclosed by surface.",
    "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
+   "topic": "Electric Flux and Gauss Law",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2014",
-   "year": 2014,
-   "url": "https://www.getmarks.app/exams/questions/in-a-region-the-potential-is-represented-by-66bcbf22ae81d148616b1ee4"
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/according-to-gauss-law-of-electrostatics-electric-flux-66bcc07eae81d148616b29be"
   },
   {
-   "id": "gm-66bcbef5ae81d148616b1d7b",
-   "no": 45,
-   "q": "Two pith balls carrying equal charges are suspended from a common point by strings of equal length, the equilibrium separation between them is $r$ . Now the strings are rigidly clamped at half the height. The equilibrium separation between the balls now become.",
+   "id": "gm-66bcbfd6ae81d148616b2484",
+   "no": 36,
+   "q": "A sphere encloses an electric dipole with charge $\\pm 3 \\times 10^{-6} \\mathrm{C}$ . What is the total electric flux across the sphere?",
    "o": [
-    "$\\left(\\frac{1}{\\sqrt{2}}\\right)^2$",
-    "$\\left(\\frac{r}{\\sqrt[3]{2}}\\right)$",
-    "$\\left(\\frac{2 r}{\\sqrt{3}}\\right)$",
-    "$\\left(\\frac{2 r}{3}\\right)$"
+    "$-3 \\times 10^{-6} \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$",
+    "zero",
+    "$3 \\times 10^6 \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$",
+    "$6 \\times 10^{-6} \\mathrm{~N}-\\mathrm{m}^2 / \\mathrm{C}$"
    ],
    "a": 2,
-   "s": "Given two pith balls carrying equal charges are suspended from a common point by strings of equal length. The equilibrium separation between them is \\(r\\) . Now, we have to find the equilibrium separation when the strings are clamped at half the height. We can see from the figure that under equilibrium, \\(\\tan \\theta=\\frac{\\mathrm{F}}{\\mathrm{mg}}\\) ...(i) and also, \\(\\tan \\theta=\\frac{\\mathrm{r} / 2}{\\mathrm{y}} \\ldots\\) (ii) Equating (i) and (ii), we get \\(\\frac{\\mathrm{F}}{\\mathrm{mg}}=\\frac{\\mathrm{r}}{2 \\mathrm{y}}\\) also, Force, \\(\\mathrm{F}=\\frac{\\mathrm{kq}^2}{\\mathrm{r}^2}\\) where \\(\\mathrm{k}=\\) constant \\(=9 \\times 10^9\\) So, we get \\(\\mathrm{r}^3=\\left(\\frac{\\mathrm{kq}^2}{\\mathrm{mg}}\\right) \\mathrm{y} \\ldots\\) (iii) Let \\(r^{\\prime}\\) be the equilibrium separation when \\(y \\rightarrow \\frac{y}{2}\\) So, equation (iii) then reduces to: \\(\\mathrm{r}^{\\prime 3}=\\left(\\frac{\\mathrm{kq}^2}{\\mathrm{mg}}\\right) \\frac{\\mathrm{y}}{2} \\ldots \\text { (iv) }\\) Dividing (iv) by (iii) we get, So, \\(\\frac{\\mathrm{r}^{\\prime 3}}{\\mathrm{r}^3}=\\frac{1}{2}\\) \\(r^{\\prime}=r\\left(\\frac{1}{2}\\right)^{1 / 3}\\)",
+   "s": "When a sphere encloses a charged dipole, Here, $q= \\pm 3 \\times 10^{-6} \\mathrm{C}$ Thus, according to Gauss's law, the net electric flux across the closed surface is equal to the net charge enclosed by it divided by $\\varepsilon_0$ , i.e. $\\phi_{\\mathrm{E}}=\\frac{\\mathrm{q}_{\\mathrm{in}}}{\\varepsilon_0}=\\frac{+3 \\times 10^{-6}-3 \\times 10^{-6}}{\\varepsilon_0}=0$ Hence, electric flux across the sphere is zero.",
    "c": "Electrostatics",
-   "topic": "Electric Charge and Coulomb's law",
+   "topic": "Electric Flux and Gauss Law",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/two-pith-balls-carrying-equal-charges-are-suspended-66bcbef5ae81d148616b1d7b"
-  },
-  {
-   "id": "gm-66bcbef6ae81d148616b1d7c",
-   "no": 46,
-   "q": "$A, B$ and $C$ are three points in a uniform electric field. The electric potential is",
-   "o": [
-    "maximum at $A$",
-    "maximum at $B$",
-    "maximum at $\\mathrm{C}$",
-    "same at all the three points $A, B$ and $C$"
-   ],
-   "a": 2,
-   "s": "The electric field maximum at $B$ , because electric field is directed along decreasing potential $V_B>V_C>V_A$ .",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/and-are-three-points-in-a-uniform-electric-66bcbef6ae81d148616b1d7c"
-  },
-  {
-   "id": "gm-66bcbf0cae81d148616b1e2f",
-   "no": 47,
-   "q": "An electric dipole of dipole moment $p$ is aligned parallel to a uniform electric field $E$ . The energy required to rotate the dipole by $90^{\\circ}$ is:",
-   "o": [
-    "$p^2 E$",
-    "$p E$",
-    "infinity",
-    "$p E^3$"
-   ],
-   "a": 2,
-   "s": "Potential energy of dipole $$ \\begin{aligned} & U=-p E \\\\ & \\left(\\cos \\theta_2-\\cos \\theta_1\\right) \\\\ & \\text { Here } \\quad \\theta_2=0^{\\circ} \\\\ & =-p E \\\\ & (\\cos 90-\\cos \\theta) \\\\ & \\theta_2=90^{\\circ} \\\\ & \\stackrel{L}{U}=P E \\\\ & \\end{aligned} $$",
-   "c": "Electrostatics",
-   "topic": "Electric Dipole",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-of-dipole-moment-is-aligned-66bcbf0cae81d148616b1e2f"
-  },
-  {
-   "id": "gm-66bcbf0cae81d148616b1e30",
-   "no": 48,
-   "q": "A charge ' $q$ ' is placed at the centre of the line joining two equal charges ' $Q$ '. The system of three charges will be in equilibrium if ' $q$ ' is equal to:",
-   "o": [
-    "$-Q / 4$",
-    "$Q / 4$",
-    "$-Q / 2$",
-    "$Q / 2$"
-   ],
-   "a": 1,
-   "s": "$$ \\text { According to the question } $$ for equilibrium, net force on charge $\\quad Q=0$ $$ \\therefore \\frac{1}{4 \\pi \\epsilon_0} \\frac{\\mathrm{Qq}}{r^2}+\\frac{1}{4 \\pi \\epsilon_0} \\cdot \\frac{\\mathrm{Q}^2}{\\sigma\\left(\\frac{r}{2}\\right)^2}=0 $$ $$ \\begin{aligned} \\Rightarrow & & \\frac{1}{4 \\pi \\epsilon_0} \\frac{\\mathrm{Q}_2}{r^2} & =-\\frac{1}{4 \\pi \\epsilon_0} \\frac{4 \\mathrm{Q} q}{r^2} \\\\ \\Rightarrow & & Q & =-4 q \\\\ \\Rightarrow & & q & =-\\frac{Q}{4} \\end{aligned} $$",
-   "c": "Electrostatics",
-   "topic": "Electric Charge and Coulomb's law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2013",
-   "year": 2013,
-   "url": "https://www.getmarks.app/exams/questions/a-charge-is-placed-at-the-66bcbf0cae81d148616b1e30"
-  },
-  {
-   "id": "gm-66bcbeccae81d148616b1c32",
-   "no": 49,
-   "q": "Two metallic spheres of radii $1 \\mathrm{~cm}$ and $3 \\mathrm{~cm}$ are given charges of $-1 \\times 10^{-2} \\mathrm{C}$ and $5 \\times 10^{-2} \\mathrm{C}$ , respectively. If these are connected by a conducting wire, the final charge on the bigger sphere is",
-   "o": [
-    "$2 \\times 10^{-2} \\mathrm{C}$",
-    "$3 \\times 10^{-2} \\mathrm{C}$",
-    "$4 \\times 10^{-2} \\mathrm{C}$",
-    "$1 \\times 10^{-2} \\mathrm{C}$"
-   ],
-   "a": 2,
-   "s": "Charge flows from high potential to low potential $$ \\begin{aligned} \\frac{K Q_1}{3} & =\\frac{K Q_2}{1} \\\\ Q_1 & =3 Q_2 \\end{aligned} $$ Also $$ \\begin{aligned} Q_1+Q_2 & =4 \\times 10^{-2} \\\\ 4 Q_2 & =4 \\times 10^{-2} \\end{aligned} $$ $Q_2=10^{-2}$ and $\\quad Q_1=3 \\times 10^{-2} \\mathrm{C}$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2012",
-   "year": 2012,
-   "url": "https://www.getmarks.app/exams/questions/two-metallic-spheres-of-radii-and-are-given-66bcbeccae81d148616b1c32"
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-sphere-encloses-an-electric-dipole-with-charge-66bcbfd6ae81d148616b2484"
   },
   {
    "id": "gm-66bcbedcae81d148616b1cb3",
-   "no": 50,
+   "no": 37,
    "q": "What is the flux through a cube of side $a$ if a point charge of $q$ is a one of its corner?",
    "o": [
     "$\\frac{2 q}{\\varepsilon_0}$",
@@ -1009,7 +749,7 @@
   },
   {
    "id": "gm-66bcbeb4ae81d148616b1b70",
-   "no": 51,
+   "no": 38,
    "q": "A charge $Q$ is enclosed by a Gaussian spherical surface of radius $R$ . If the radius is doubled, then the outward electric flux will",
    "o": [
     "be reduced to half",
@@ -1029,7 +769,7 @@
   },
   {
    "id": "gm-66bcbe8cae81d148616b1a34",
-   "no": 52,
+   "no": 39,
    "q": "A square surface of side $L$ metre in the plane of the paper is placed in a uniform electric field $E$ (volt/m) acting along the same place at an angle $\\theta$ with the horizontal side of the square as shown in figure. The electric flux linked to the surface in unit of $V-m$ , is",
    "o": [
     "$\\mathrm{EL}^2$",
@@ -1048,8 +788,88 @@
    "url": "https://www.getmarks.app/exams/questions/a-square-surface-of-side-metre-in-the-66bcbe8cae81d148616b1a34"
   },
   {
+   "id": "gm-66bcc07eae81d148616b29bf",
+   "no": 40,
+   "q": "If a conducting sphere of radius $R$ is charged. Then the electric field at a distance $r(r>R)$ from the centre of the sphere would be, $(V=$ potential on the surface of the sphere $)$",
+   "o": [
+    "$\\frac{R V}{r^2}$",
+    "$\\frac{V}{r}$",
+    "$\\frac{r V}{R^2}$",
+    "$\\frac{R^2 V}{r^3}$"
+   ],
+   "a": 1,
+   "s": "For $r>R$ , Electric field $E=\\frac{K q}{r^2} \\ldots$ and potential at surface of sphere $V=\\frac{K q}{R}$ $\\therefore$ From equation (1) $V=\\frac{E r^2}{R}$ $\\Rightarrow E=\\frac{R V}{r^2}$",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/if-a-conducting-sphere-of-radius-is-charged-66bcc07eae81d148616b29bf"
+  },
+  {
+   "id": "gm-66bcbfc0ae81d148616b23d1",
+   "no": 41,
+   "q": "Two parallel infinite line charges with linear charge densities + &#955; &#160; C &#160; m - 1 and - &#955; &#160; C &#160; m - 1 are placed at a distance of 2 R in free space. What is the electric field mid-way between the two-line charges?",
+   "o": [
+    "zero",
+    "2 &#955; &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1",
+    "&#955; &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1",
+    "&#955; 2 &#960; &#1013; 0 &#160; R &#160; N &#160; C - 1"
+   ],
+   "a": 3,
+   "s": "E 1 = &#955; 2 &#960; &#949; 0 R E 2 = &#955; 2 &#960; &#949; 0 R E net = E 1 + E 2 = &#955; &#960; &#949; 0 R &#160; N &#160; C - 1",
+   "c": "Electrostatics",
+   "topic": "Electric Field and Electric Field Lines",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-parallel-infinite-line-charges-with-linear-charge-66bcbfc0ae81d148616b23d1"
+  },
+  {
+   "id": "gm-66bcbfd6ae81d148616b2483",
+   "no": 42,
+   "q": "Two metal spheres, one of radius $\\mathrm{R}$ and the other of radius $2 \\mathrm{R}$ respectively have the same surface charge density $\\sigma$ . They are brought in contact and separated. What will be the new surface charge densities on them?",
+   "o": [
+    "$\\sigma_1=\\frac{5}{6} \\sigma, \\quad \\sigma_2=\\frac{5}{2} \\sigma$",
+    "$\\sigma_1=\\frac{5}{2} \\sigma, \\quad \\sigma_2=\\frac{5}{6} \\sigma$",
+    "$\\sigma_1=\\frac{5}{2} \\sigma, \\quad \\sigma_2=\\frac{5}{3} \\sigma$",
+    "$\\sigma_1=\\frac{5}{3} \\sigma, \\quad \\sigma_2=\\frac{5}{6} \\sigma$"
+   ],
+   "a": 4,
+   "s": "The surface charge density of a closed surface area having charge $\\mathrm{Q}$ is given by $$ \\sigma=\\frac{\\text { Charge }}{\\text { Area }}=\\frac{\\mathrm{Q}}{\\mathrm{A}} \\text { or } \\mathrm{Q}=\\sigma \\mathrm{A} $$ Thus, the charges on sphere P and Q having same charge density as shown in the figure below is given by $$ \\begin{gathered} \\mathrm{Q}_{\\mathrm{P}}=\\sigma \\times 4 \\pi \\mathrm{R}^2=4 \\pi \\sigma \\mathrm{R}^2 \\\\ \\text { and } \\mathrm{Q}_{\\mathrm{Q}}=\\sigma \\times 4 \\pi(2 \\mathrm{R})^2=16 \\pi \\sigma \\mathrm{R}^2 \\end{gathered} $$ when they are brought in contact with each other, the total charge will be $$ \\begin{aligned} \\mathrm{Q}_{\\mathrm{t}} & =\\mathrm{Q}_{\\mathrm{P}}+\\mathrm{Q}_{\\mathrm{Q}} \\\\ = & 4 \\pi \\sigma \\mathrm{R}^2+16 \\pi \\sigma \\mathrm{R}^2 \\text { [From Eq. (i) and (ii)] } \\\\ & =20 \\pi \\sigma \\mathrm{R}^2 \\end{aligned} $$ In connection of two charged conducting bodies, the potential will become same on both, i.e. $$ \\begin{aligned} \\frac{\\mathrm{Q}_{\\mathrm{P}}}{4 \\pi \\in_0 \\mathrm{R}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}}{4 \\pi \\epsilon_0 2 \\mathrm{R}} \\\\ \\Rightarrow \\quad \\frac{\\mathrm{Q}_{\\mathrm{P}}}{\\mathrm{R}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}}{2 \\mathrm{R}} \\Rightarrow \\frac{\\mathrm{Q}_{\\mathrm{P}}}{\\mathrm{Q}_{\\mathrm{Q}}}=\\frac{1}{2} \\end{aligned} $$ So, the charges on the sphere $\\mathrm{P}$ and $\\mathrm{Q}$ after separation will be distributed as $$ \\Rightarrow \\quad Q_P^{\\prime}=\\frac{1}{3} Q_{\\mathrm{t}} \\text { and } \\mathrm{Q}_{\\mathrm{Q}}^{\\prime}=\\frac{2}{3} \\mathrm{Q}_{\\mathrm{t}} $$ After separation, the new surface charge densities on $\\mathrm{P}$ and $\\mathrm{Q}$ will be $$ \\begin{aligned} \\sigma_{\\mathrm{P}}=\\frac{\\mathrm{Q}_{\\mathrm{P}}^{\\prime}}{\\text { Area }} & =\\frac{1}{3} \\frac{\\mathrm{Q}_{\\mathrm{t}}}{\\text { Area }}=\\frac{1}{3} \\frac{20 \\pi \\sigma \\mathrm{R}^2}{4 \\pi \\mathrm{R}^2}=\\frac{5}{3} \\sigma \\\\ \\text { and } \\sigma_{\\mathrm{Q}}=\\frac{\\mathrm{Q}_{\\mathrm{Q}}^{\\prime}}{\\text { Area }} & =\\frac{2}{3} \\frac{\\mathrm{Q}_{\\mathrm{t}}}{\\text { Area }}=\\frac{2}{3} \\times \\frac{20 \\pi \\sigma \\mathrm{R}^2}{4 \\pi(2 \\mathrm{R})^2} \\\\ & =\\frac{2}{3} \\times \\frac{5}{4} \\sigma=\\frac{5}{6} \\sigma \\end{aligned} $$",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/two-metal-spheres-one-of-radius-and-the-66bcbfd6ae81d148616b2483"
+  },
+  {
+   "id": "gm-66bcbf93ae81d148616b2267",
+   "no": 43,
+   "q": "The diagrams below show regions of equipotential. A positive charge is moved from A to B in each diagram.",
+   "o": [
+    "Maximum work is required to move q in figure (c).",
+    "In all the four cases the work done is the same.",
+    "Minimum work is required to move q in figure (a).",
+    "Maximum work is required to move q in figure (b)."
+   ],
+   "a": 2,
+   "s": "Work done, W = q &#916; V . &#916; V is same in all the cases so work is done will be same in all the cases.",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-diagrams-below-show-regions-of-equipotential-a-66bcbf93ae81d148616b2267"
+  },
+  {
    "id": "gm-66bcbe00ae81d148616b15d1",
-   "no": 53,
+   "no": 44,
    "q": "A hollow cylinder has a charge $q$ coulomb within it. If $\\phi$ is the electric flux in units of voltmeter associated with the curved surface B, the flux linked with the plane surface $\\mathrm{A}$ in units of voltmeter will be",
    "o": [
     "$\\frac{q}{2 \\varepsilon_0}$",
@@ -1068,28 +888,48 @@
    "url": "https://www.getmarks.app/exams/questions/a-hollow-cylinder-has-a-charge-coulomb-within-66bcbe00ae81d148616b15d1"
   },
   {
-   "id": "gm-66bcbedcae81d148616b1cb0",
-   "no": 54,
-   "q": "An electric dipole of moment $p$ is placed in an electric field of intensity $E$ . The dipole acquires a position such that the axis of the dipole makes an angle $\\theta$ with the direction of the field. Assuming that the potential energy of the dipole to be zero when $\\theta=90^{\\circ}$ , the torque and the potential energy of the dipole will respectively be",
+   "id": "gm-66bcbfc0ae81d148616b23d0",
+   "no": 45,
+   "q": "A hollow metal sphere of radius R is uniformly charged. The electric field due to the sphere at a distance r from the center",
    "o": [
-    "$p E \\sin \\theta,-p E \\cos \\theta$",
-    "$p E \\sin \\theta,-2 p E \\cos \\theta$",
-    "$p E \\sin \\theta, 2 p E \\cos \\theta$",
-    "$p E \\cos \\theta,-p E \\sin \\theta$"
+    "increases as r increases for r &#60; R and for r &#62; R .",
+    "zero as r increases for r &#60; R , decreases as r increases for r &#62; R .",
+    "zero as r increases for r &#60; R , increases as r increases for r &#62; R .",
+    "decreases as r increases for r &#60; R and for r &#62; R ."
    ],
-   "a": 1,
-   "s": "Here, Torque $\\tau=p E \\sin \\theta$ Potential energy of the dipole $\\begin{aligned} U & =-\\int \\tau d \\theta \\\\ & =-\\int_{\\pi / 2}^0 p E \\sin \\theta d \\theta=p E[\\cos \\theta-0] \\\\ & =-p E \\cos \\theta \\end{aligned}$",
+   "a": 2,
+   "s": "Inside the sphere, electric field is zero. Outside the sphere, electric field is E = 1 4 &#960; &#949; 0 Q r 2 &#8756; It decreases with r , outside the sphere.",
    "c": "Electrostatics",
-   "topic": "Electric Dipole",
+   "topic": "Electric Field and Electric Field Lines",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2012",
-   "year": 2012,
-   "url": "https://www.getmarks.app/exams/questions/an-electric-dipole-of-moment-is-placed-in-66bcbedcae81d148616b1cb0"
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-hollow-metal-sphere-of-radius-r-is-66bcbfc0ae81d148616b23d0"
+  },
+  {
+   "id": "gm-66bcbf50ae81d148616b204e",
+   "no": 46,
+   "q": "If potential(in volts ) in a region is expressed as V x , y , z = 6 x y - y + 2 y z , the electric field(in N &#160; C - 1 ) at point 1 , 1 , 0 is",
+   "o": [
+    "- 6 i ^ + 5 j ^ + 2 k ^ .",
+    "- 2 i ^ + 3 j ^ + k ^ .",
+    "- 6 i ^ + 9 j ^ + k ^ .",
+    "- 3 i ^ + 5 j ^ + 3 k ^ ."
+   ],
+   "a": 1,
+   "s": "V = 6 x y - y + 2 y z E &#8594; = - &#8706; V &#8706; x i ^ + &#8706; V &#8706; y j ^ &#8706; V &#8706; z k ^ E &#8594; = - 6 y i ^ + 6 x - 1 + 2 z j ^ + ( 2 y ) k ^ E &#8594; ( 1 , &#160; 1 , &#160; 0 ) = - 6 i ^ + 5 j ^ + 2 k ^",
+   "c": "Electrostatics",
+   "topic": "Electric Potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/if-potential-in-volts-in-a-region-is-66bcbf50ae81d148616b204e"
   },
   {
    "id": "gm-66bcbedcae81d148616b1cb1",
-   "no": 55,
+   "no": 47,
    "q": "Four point charges $-Q,-q, 2 q$ and $2 Q$ are placed, one at each corner of the square. The relation between $Q$ and $q$ for which the potential at the centre of the square is zero, is",
    "o": [
     "$Q=-q$",
@@ -1109,7 +949,7 @@
   },
   {
    "id": "gm-66bcbea5ae81d148616b1af5",
-   "no": 56,
+   "no": 48,
    "q": "The electric potential $V$ at any point $(x, y, z)$ , all in metres in space is given by $V=4 x^2$ volt. The electric field at the point $(1,0,2)$ in volt/metre is",
    "o": [
     "8 along positive $X$ -axis",
@@ -1129,7 +969,7 @@
   },
   {
    "id": "gm-66bcbeb4ae81d148616b1b71",
-   "no": 57,
+   "no": 49,
    "q": "Four electric charges $+q,+q,-q$ and $-q$ are placed at the corners of a square of side $2 \\mathrm{~L}$ (see figure). The electric potential at point $A$ , mid-way between the two charges $+q$ and $+q$ , is",
    "o": [
     "$\\frac{1}{4 \\pi \\varepsilon_0} \\frac{2 q}{L}\\left(1+\\frac{1}{\\sqrt{5}}\\right)$",
@@ -1149,7 +989,7 @@
   },
   {
    "id": "gm-66bcbea5ae81d148616b1af7",
-   "no": 58,
+   "no": 50,
    "q": "Three charges, each $+q$ , are placed at the corners of an isosceles triangle $A B C$ of sides $B C$ and $A C, 2 a . D$ and $E$ are the mid points of $B C$ and $C A$ . The work done in taking a charge $Q$ from $D$ to $E$ is",
    "o": [
     "$\\frac{e q Q}{8 \\pi \\varepsilon_0 a}$",
@@ -1169,7 +1009,7 @@
   },
   {
    "id": "gm-66bcbe8cae81d148616b1a32",
-   "no": 59,
+   "no": 51,
    "q": "Two positive ions, each carrying a charge $q$ , are separated by a distance $d$ . If $\\mathrm{F}$ is the force of repulsion between the ions, the number of electrons missing from each ion will be ( $e$ being the charge on an electron)",
    "o": [
     "$\\frac{4 \\pi \\varepsilon_0 \\mathrm{Fd}^2}{\\mathrm{e}^2}$",
@@ -1189,7 +1029,7 @@
   },
   {
    "id": "gm-66bcbe4cae81d148616b182c",
-   "no": 60,
+   "no": 52,
    "q": "The electric potential at a point $(x, y, z)$ is given by $\\mathrm{V}=-x^2 y-x z^3+4$ The electric field $\\overrightarrow{\\mathrm{E}}$ at that point is :",
    "o": [
     "$\\vec{E}=\\hat{i}\\left(2 x y-z^3\\right)+\\hat{j} x y^2+\\hat{k} 3 z^2 x$",
@@ -1208,84 +1048,24 @@
    "url": "https://www.getmarks.app/exams/questions/the-electric-potential-at-a-point-is-given-66bcbe4cae81d148616b182c"
   },
   {
-   "id": "gm-66bcbe01ae81d148616b15d2",
-   "no": 61,
-   "q": "Charges $+q$ and $-q$ are placed at points $\\mathrm{A}$ and $\\mathrm{B}$ respectively which are a distance $2 L$ apart, $\\mathrm{C}$ is the midpoint between $\\mathrm{A}$ and $\\mathrm{B}$ . The work done in moving a charge $+\\mathrm{Q}$ along the semicircle CRD is",
+   "id": "gm-66bcbd84ae81d148616b11ec",
+   "no": 53,
+   "q": "Identical charges $(-q)$ are placed at each corner of a cube of side ' $b$ ' then the electrical potential energy of charge (+ $q$ ) which is placed at the centre of cube will be:",
    "o": [
-    "$\\frac{q Q}{2 \\pi \\varepsilon_0 L}$",
-    "$\\frac{q Q}{6 \\pi \\varepsilon_0 L}$",
-    "$\\frac{q Q}{3 \\pi \\varepsilon_0 L}$",
-    "$\\frac{q Q}{4 \\pi \\varepsilon_0 L}$"
+    "$\\frac{-4 \\sqrt{2} q^2}{\\pi \\varepsilon_0 b}$",
+    "$\\frac{-8 \\sqrt{2} q^2}{\\pi \\varepsilon_0 b}$",
+    "$\\frac{-4 q^2}{\\sqrt{3} \\pi \\varepsilon_0 b}$",
+    "$\\frac{8 \\sqrt{2} q^2}{4 \\pi \\varepsilon_0 b}$"
    ],
    "a": 3,
-   "s": "$W=\\Delta U=\\mathrm{Q}\\left(V_D-V_C\\right)$ where $V_c=0$ $=Q\\left[\\frac{q}{4 \\pi \\varepsilon_0(3 L)}-\\frac{q}{4 \\pi \\varepsilon_0(L)} .0\\right]$ $\\frac{q Q}{3 \\pi \\varepsilon_0 L}$",
+   "s": "Distance between the charge $-q$ and $+q$ is $$ r=\\sqrt{\\frac{(\\sqrt{2} b)^2+(b)^2}{2}}=\\frac{\\sqrt{3}}{2} b $$ Electric potential energy of charge $$ \\begin{aligned} & +q \\text { is } v=8 \\times \\frac{1}{4 \\pi \\varepsilon_0} \\frac{a(-a)}{r} \\\\ & =8 \\times \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q(-a)}{\\frac{\\sqrt{3}}{2} b} \\\\ & U=\\frac{-4 q^2}{\\sqrt{3 \\pi \\varepsilon_0 b}} \\end{aligned} $$",
    "c": "Electrostatics",
    "topic": "Electric Potential and Potential Energy",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2007",
-   "year": 2007,
-   "url": "https://www.getmarks.app/exams/questions/charges-and-are-placed-at-points-and-respectively-66bcbe01ae81d148616b15d2"
-  },
-  {
-   "id": "gm-66bcbe33ae81d148616b1762",
-   "no": 62,
-   "q": "A thin conducting ring of radius $R$ is given a charge $+Q$ . The electric field at the centre $O$ of the ring due to the charge on the part $A K B$ of the ring is $E$ . The electric field at the centre due to the charge on the part $A C D B$ of the ring is",
-   "o": [
-    "$3 \\mathrm{E}$ along $\\mathrm{KO}$",
-    "E along $O K$",
-    "$E$ along $K O$",
-    "$3 E$ along $O K$"
-   ],
-   "a": 2,
-   "s": "Key Idea: It is given that the ring is conducting. As the ring is conducting, so electric field at its centre is zero, ie, $\\overrightarrow{\\mathbf{E}}_{\\text {total }}=0$ $\\begin{aligned} \\overrightarrow{\\mathbf{E}}_{A K B}+\\overrightarrow{\\mathbf{E}}_{A C D B} & =0 \\\\ \\overrightarrow{\\mathbf{E}}_{A C D B} & =-\\overrightarrow{\\mathbf{E}}_{A K B} \\\\ \\overrightarrow{\\mathbf{E}}_{A C D B} & =-\\overrightarrow{\\mathbf{E}} \\text { (along } K O \\text { ) } \\end{aligned}$ Therefore, the electric field at the centre due to the charge on the part $A C D B$ of the ring is $E$ along $O K$ . lternative : The fields at $O$ due to $A C$ and $B D$ cancel each other. The field due to $C D$ is acting in the direction $O K$ and equal in magnitude to $E$ due to $A K B$ .",
-   "c": "Electrostatics",
-   "topic": "Electric Field and Electric Field Lines",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2008",
-   "year": 2008,
-   "url": "https://www.getmarks.app/exams/questions/a-thin-conducting-ring-of-radius-is-given-66bcbe33ae81d148616b1762"
-  },
-  {
-   "id": "gm-66bcbe64ae81d148616b18f3",
-   "no": 63,
-   "q": "Three concentric spherical shells have radii $a, b$ and $c(a < b < c)$ and have surface charge densities $\\sigma,-\\sigma$ and $\\sigma$ respectively. If $V_A, V_B$ and $V_C$ denote the potentials of the three shells, then for $c=a+b$ , we have",
-   "o": [
-    "$\\mathrm{V}_{\\mathrm{C}}=\\mathrm{V}_{\\mathrm{A}} \\neq \\mathrm{V}_{\\mathrm{B}}$",
-    "$\\mathrm{V}_{\\mathrm{C}}=\\mathrm{V}_{\\mathrm{B}} \\neq \\mathrm{V}_{\\mathrm{A}}$",
-    "$\\mathrm{V}_{\\mathrm{C}} \\neq \\mathrm{V}_{\\mathrm{B}} \\neq \\mathrm{V}_{\\mathrm{A}}$",
-    "$\\mathrm{V}_{\\mathrm{C}}=\\mathrm{V}_{\\mathrm{B}}=\\mathrm{V}_{\\mathrm{A}}$"
-   ],
-   "a": 1,
-   "s": "Here, $$ \\begin{aligned} & \\mathrm{V}_{\\mathrm{A}}=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\sigma 4 \\pi \\mathrm{a}^2}{\\mathrm{a}}-\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\sigma 4 \\pi \\mathrm{b}^2}{\\mathrm{~b}} \\\\ & +\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{\\sigma 4 \\pi c^2}{c} \\\\ & =\\frac{\\sigma}{\\varepsilon_0}(a-b+c)=\\frac{\\sigma}{\\varepsilon_0}(2 a) \\quad(\\because c=a+b) \\\\ & \\end{aligned} $$ $$ \\begin{aligned} & \\mathrm{V}_{\\mathrm{B}}=\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{\\sigma 4 \\pi \\mathrm{a}^2}{\\mathrm{a}}-\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\sigma 4 \\pi \\mathrm{b}^2}{\\mathrm{~b}} \\\\ &+\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{\\sigma 4 \\pi \\mathrm{c}^2}{\\mathrm{c}} \\end{aligned} $$ $$ \\begin{aligned} & =\\frac{\\sigma}{\\varepsilon_0}\\left(\\frac{a^2}{c}-b+c\\right)=\\frac{\\sigma}{\\varepsilon_0}(2 a)(\\because c=a+b) \\\\ & \\text { and } V_C=\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{\\sigma 4 \\pi a^2}{c}-\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\sigma 4 \\pi b^2}{c} \\\\ & +\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{\\sigma 4 \\pi c^2}{c} \\\\ & =\\frac{\\sigma}{\\varepsilon_0}\\left(\\frac{a^2}{c}-\\frac{b^2}{c}+c\\right)=\\frac{\\sigma}{\\varepsilon_0}(2 a)(\\because c=a+b) \\\\ & \\end{aligned} $$ Hence, $\\mathrm{V}_{\\mathrm{A}}=\\mathrm{V}_{\\mathrm{C}} \\neq \\mathrm{V}_{\\mathrm{B}}$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2009",
-   "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/three-concentric-spherical-shells-have-radii-and-and-66bcbe64ae81d148616b18f3"
-  },
-  {
-   "id": "gm-66bcbe65ae81d148616b18f5",
-   "no": 64,
-   "q": "The electric potential at a point $(x, y, z)$ is given by $$ V=-x^2 y-x z^3+4 $$ The electric field $\\vec{E}$ at that point is",
-   "o": [
-    "$\\vec{E}=\\hat{i}\\left(2 x y+z^3\\right)+\\hat{j} x^2+\\hat{k} 3 x z^2$",
-    "$\\vec{E}=\\hat{i} 2 x y+\\hat{j}\\left(x^2+y^2\\right)+\\hat{k}\\left(3 x z-y^2\\right)$",
-    "$\\vec{E}=\\hat{i} z^3+\\hat{j} x y z+\\hat{k} z^2$",
-    "$\\vec{E}=\\hat{i}\\left(2 x y-z^3\\right)+\\hat{j} x y^2+\\hat{k} z^2 x$"
-   ],
-   "a": 1,
-   "s": "Key Idea Electric field at a point is equal to the negative gradient of the electrostatic potential at that point. Potential gradient relates with electric field according to the following relation $E=\\frac{-d V}{d r}$ $$ \\begin{aligned} \\vec{E} & =-\\frac{\\partial V}{\\partial r}=\\left[-\\frac{\\partial V}{\\partial x} \\hat{i}-\\frac{\\partial V}{\\partial y} \\hat{j}-\\frac{\\partial V}{\\partial x} \\hat{k}\\right] \\\\ & =\\left[\\hat{i}\\left(2 x y+z^3\\right)+\\hat{j} x^2+\\hat{k} 3 x z^2\\right] \\end{aligned} $$",
-   "c": "Electrostatics",
-   "topic": "Electric Potential and Potential Energy",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2009",
-   "year": 2009,
-   "url": "https://www.getmarks.app/exams/questions/the-electric-potential-at-a-point-is-given-66bcbe65ae81d148616b18f5"
+   "exam": "NEET,2002",
+   "year": 2002,
+   "url": "https://www.getmarks.app/exams/questions/identical-charges-are-placed-at-each-corner-of-66bcbd84ae81d148616b11ec"
   }
  ]
 }

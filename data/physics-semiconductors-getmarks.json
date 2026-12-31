@@ -8,28 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-6a0ae781c9ba4cd28e74403b",
-   "no": 1,
-   "q": "Two statements are given below : A. When the forward bias voltage across a p-n junction diode increases above a certain threshold voltage, the diode current increases significantly. B. This current is called reverse saturation current. Choose the correct answer from the options given below :",
-   "o": [
-    "Both Statements A and B are true",
-    "Statement A is true, but Statement B is false",
-    "Both Statements A and B are false",
-    "Statement A is false, but Statement B is true"
-   ],
-   "a": 2,
-   "s": "Statement A describes the behavior of a p-n junction diode under forward bias. When the applied voltage exceeds the threshold voltage (or cut-in voltage), the potential barrier is overcome, and the forward current increases exponentially. Thus, Statement A is true. Statement B claims this current is the reverse saturation current. This is incorrect because the current flowing under forward bias is the forward current. Reverse saturation current is a very small current that flows under reverse bias conditions due to minority charge carriers. Thus, Statement B is false. Therefore, Statement A is true, but Statement B is false. Answer: Statement A is true, but Statement B is false",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/two-statements-are-given-below-a-when-6a0ae781c9ba4cd28e74403b"
-  },
-  {
    "id": "gm-66bcc0b1ae81d148616b2b59",
-   "no": 2,
+   "no": 1,
    "q": "The output ( $Y$ ) of the given logic gate is similar to the output of an/a",
    "o": [
     "NOR gate",
@@ -48,148 +28,28 @@
    "url": "https://www.getmarks.app/exams/questions/the-output-of-the-given-logic-66bcc0b1ae81d148616b2b59"
   },
   {
-   "id": "gm-6a0ae77dc9ba4cd28e744016",
-   "no": 3,
-   "q": "The current $I$ in the circuit shown below is : (All diodes are ideal and identical)",
+   "id": "gm-6a0ae781c9ba4cd28e74403b",
+   "no": 2,
+   "q": "Two statements are given below : A. When the forward bias voltage across a p-n junction diode increases above a certain threshold voltage, the diode current increases significantly. B. This current is called reverse saturation current. Choose the correct answer from the options given below :",
    "o": [
-    "$\\dfrac{5}{3}$ A",
-    "$\\dfrac{5}{9}$ A",
-    "$\\dfrac{1}{3}$ A",
-    "$\\dfrac{15}{2}$ A"
-   ],
-   "a": 4,
-   "s": "From the given circuit, the positive terminal of the $10\\text{ V}$ battery is connected to the left side of the parallel branches. Therefore, the left side is at a higher potential compared to the right side. The diodes in the branches with $4\\ \\Omega$ and $2\\ \\Omega$ resistors have their anodes connected to the higher potential side, so they are forward-biased and act as short circuits (since they are ideal). The diodes in the branches with $3\\ \\Omega$ and $5\\ \\Omega$ resistors have their cathodes connected to the higher potential side, so they are reverse-biased and act as open circuits. The effective circuit consists of the $4\\ \\Omega$ and $2\\ \\Omega$ resistors connected in parallel across the $10\\text{ V}$ battery. The equivalent resistance of the circuit is: $R_{eq} = \\dfrac{4 \\times 2}{4 + 2} = \\dfrac{8}{6} = \\dfrac{4}{3}\\ \\Omega$ The total current $I$ in the circuit is: $I = \\dfrac{V}{R_{eq}} = \\dfrac{10}{\\dfrac{4}{3}} = \\dfrac{30}{4} = \\dfrac{15}{2}\\text{ A}$ Answer: $\\dfrac{15}{2}$ A",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/the-current-in-the-circuit-shown-below-is-6a0ae77dc9ba4cd28e744016"
-  },
-  {
-   "id": "gm-6a3d1aec6497277835df186c",
-   "no": 4,
-   "q": "Three identical p-n junction diodes $D_1$ , $D_2$ and $D_3$ are connected across a battery as shown in the figure. If the width of the depletion regions of $D_1$ , $D_2$ and $D_3$ are $W_1$ , $W_2$ and $W_3$ , respectively, then the correct option is :",
-   "o": [
-    "$W_2>W_1=W_3$",
-    "$W_1>W_2>W_3$",
-    "$W_3=W_1>W_2$",
-    "$W_3>W_2>W_1$"
-   ],
-   "a": 4,
-   "s": "From the given circuit diagram, we can determine the biasing of each diode by observing their connections to the battery. The battery symbol has its longer line on the left and shorter, thicker line on the right. This indicates that the left side of the circuit is connected to the positive terminal and the right side to the negative terminal. 1. For diode $D_1$ : The p-side (triangle) is connected to the positive terminal (via a resistor) and the n-side (straight line) is connected to the negative terminal. Thus, $D_1$ is forward-biased. 2. For diode $D_2$ : The p-side is connected to the positive terminal, but there is a clear break in the circuit on its n-side. Since it is an open circuit, no current flows through it, meaning $D_2$ is unbiased. 3. For diode $D_3$ : The n-side is connected to the positive terminal and the p-side is connected to the negative terminal (via a resistor). Thus, $D_3$ is reverse-biased. The width of the depletion region of a p-n junction depends on its biasing: - In forward bias, the applied voltage opposes the built-in potential, causing the depletion width to decrease. - In an unbiased state, the depletion width remains at its natural equilibrium value. - In reverse bias, the applied voltage adds to the built-in potential, causing the depletion width to increase. Let $W_{eq}$ be the equilibrium depletion width. Based on the biasing, we have: $W_1 < W_{eq}$ (forward-biased) $W_2 = W_{eq}$ (unbiased) $W_3 > W_{eq}$ (reverse-biased) Comparing these widths, we get the relation: $W_3 > W_2 > W_1$ Answer: $W_3>W_2>W_1$",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/three-identical-p-n-junction-diodes-and-are-6a3d1aec6497277835df186c"
-  },
-  {
-   "id": "gm-682c9a9ac2281abe1696a0c8",
-   "no": 5,
-   "q": "A full wave rectifier circuit with diodes $\\left(D_1\\right)$ and $\\left(D_2\\right)$ is shown in the figure. If input supply voltage $V_{\\text {in }}=220 \\sin (100 \\pi t)$ volt, then at $t=15 \\mathrm{msec}$",
-   "o": [
-    "$D_1$ is forward biased, $D_2$ is reverse biased",
-    "$D_1$ is reverse biased, $D_2$ is forward biased",
-    "$D_1$ and $D_2$ both are forward biased",
-    "$D_1$ and $D_2$ both are reverse biased"
+    "Both Statements A and B are true",
+    "Statement A is true, but Statement B is false",
+    "Both Statements A and B are false",
+    "Statement A is false, but Statement B is true"
    ],
    "a": 2,
-   "s": "$\\begin{aligned} & \\text { At } \\mathrm{t}=15 \\mathrm{msec} \\\\ & \\mathrm{V}_{\\text {in }}=220 \\sin \\left(100 \\pi \\times 15 \\times 10^{-3}\\right) \\\\ & =220 \\sin \\left(\\frac{3 \\pi}{2}\\right)=-220 \\mathrm{~V}\\end{aligned}$ So diode $D_1$ is in reverse bias and $D_2$ is in forward bias",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/a-full-wave-rectifier-circuit-with-diodes-and-682c9a9ac2281abe1696a0c8"
-  },
-  {
-   "id": "gm-66bcc096ae81d148616b2a81",
-   "no": 6,
-   "q": "The I-V characteristics shown above are exhibited by a",
-   "o": [
-    "Light emitting diode",
-    "Zener diode",
-    "Photodiode",
-    "Solar cell"
-   ],
-   "a": 4,
-   "s": "The I-V characteristics of solar cell is",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-i-v-characteristics-shown-above-are-exhibited-by-66bcc096ae81d148616b2a81"
-  },
-  {
-   "id": "gm-66bcc068ae81d148616b290f",
-   "no": 7,
-   "q": "Given below are two statements: Statement &#160; I : Photovoltaic devices can convert optical radiation into electricity. Statement &#160; I I : Zener diode is designed to operate under reverse bias in breakdown region. In the light of the above statements, choose the most appropriate answer from the options given below:",
-   "o": [
-    "Statement I is incorrect but Statement I I is correct.",
-    "Both Statement &#160; I and Statement &#160; I I is correct.",
-    "Both Statement I and Statement I I is incorrect.",
-    "Statement I is correct but Statement I I is incorrect."
-   ],
-   "a": 2,
-   "s": "A photovoltaic (PV) cell, commonly called a solar cell, is a nonmechanical device that converts sunlight directly into electricity. A Zener Diode, also known as a breakdown diode, is a heavily doped semiconductor device that is designed to operate in the reverse direction. So both statements are correct.",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66bcc068ae81d148616b290f"
-  },
-  {
-   "id": "gm-66bcc036ae81d148616b277e",
-   "no": 8,
-   "q": "In the given circuits (a), (b) and (c), the potential drop across the two p - n junctions are equal in:",
-   "o": [
-    "Circuit (b) only",
-    "Circuit (c) only",
-    "Both circuits (a) and (c)",
-    "Circuit (a) only"
-   ],
-   "a": 3,
-   "s": "In circuit(a), both p-n junctions are in forward bias, hence current will flow and potential drop will be equal. In circuit(c), both p-n junctions are in reverse bias and hence negligible current will flow through the circuit and potential drop will be equal. In circuit(b), one p-n junctions is in reverse bias and one in forward bias. So, they will show different resistances. Also, negligible current will flow through the circuit. Hence, potential drop will be different.",
-   "c": "Semiconductors",
-   "topic": "Diodes",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/in-the-given-circuits-a-b-and-c-66bcc036ae81d148616b277e"
-  },
-  {
-   "id": "gm-6a3d1aea6497277835df1858",
-   "no": 9,
-   "q": "An ideal Zener diode with breakdown voltage of $-3$ V is reverse biased with a negative input voltage $V_i=-5$ V. The magnitude of voltage difference between points $B$ and $A$ is :",
-   "o": [
-    "$0$ V",
-    "$3$ V",
-    "$2$ V",
-    "$1$ V"
-   ],
-   "a": 3,
-   "s": "Given that the Zener diode is reverse biased with an input voltage of magnitude $|V_i| = 5$ V. The breakdown voltage of the ideal Zener diode is $|V_Z| = 3$ V. Since the applied voltage is greater than the Zener breakdown voltage ( $5$ V $> 3$ V), the Zener diode operates in the breakdown region. In the breakdown region, the voltage drop across the ideal Zener diode remains constant at its breakdown voltage. Therefore, the potential difference between points $C$ and $B$ is $V_{CB} = 3$ V. The total voltage is applied across the series combination of the Zener diode and the resistor $R$ . By Kirchhoff's Voltage Law, the sum of the voltage drops across the Zener diode and the resistor equals the total applied voltage. Let $V_{BA}$ be the voltage difference between points $B$ and $A$ , which is the voltage across the resistor $R$ . $|V_i| = V_{CB} + V_{BA}$ $5 = 3 + V_{BA}$ $V_{BA} = 2$ V. The magnitude of the voltage difference between points $B$ and $A$ is $2$ V. Answer: $2$ V",
+   "s": "Statement A describes the behavior of a p-n junction diode under forward bias. When the applied voltage exceeds the threshold voltage (or cut-in voltage), the potential barrier is overcome, and the forward current increases exponentially. Thus, Statement A is true. Statement B claims this current is the reverse saturation current. This is incorrect because the current flowing under forward bias is the forward current. Reverse saturation current is a very small current that flows under reverse bias conditions due to minority charge carriers. Thus, Statement B is false. Therefore, Statement A is true, but Statement B is false. Answer: Statement A is true, but Statement B is false",
    "c": "Semiconductors",
    "topic": "Diodes",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2026",
    "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/an-ideal-zener-diode-with-breakdown-voltage-of-6a3d1aea6497277835df1858"
+   "url": "https://www.getmarks.app/exams/questions/two-statements-are-given-below-a-when-6a0ae781c9ba4cd28e74403b"
   },
   {
    "id": "gm-682c9a94c2281abe1696a0a8",
-   "no": 10,
+   "no": 3,
    "q": "The output $(\\mathrm{Y})$ of the given logic implementation is similar to the output of an/a _____ gate.",
    "o": [
     "AND",
@@ -209,7 +69,7 @@
   },
   {
    "id": "gm-66bcc098ae81d148616b2a8d",
-   "no": 11,
+   "no": 4,
    "q": "When the output of an OR gate is applied as input to a NOT gate, then the combination acts as a",
    "o": [
     "NAND gate",
@@ -229,7 +89,7 @@
   },
   {
    "id": "gm-66bcc09aae81d148616b2aa0",
-   "no": 12,
+   "no": 5,
    "q": "The output $Y$ for the inputs $A$ and $B$ of the given logic circuit is :",
    "o": [
     "$A \\cdot B$",
@@ -249,7 +109,7 @@
   },
   {
    "id": "gm-66bcc068ae81d148616b2910",
-   "no": 13,
+   "no": 6,
    "q": "For the following logic circuit, the truth table is:",
    "o": [
     "A &#160; &#160; &#160; B &#160; &#160; &#160; Y 0 &#160; &#160; &#160; &#160; 0 &#160; &#160; &#160; &#160; 0 0 &#160; &#160; &#160; &#160; 1 &#160; &#160; &#160; &#160; 0 1 &#160; &#160; &#160; &#160; 0 &#160; &#160; &#160; &#160; 0 1 &#160; &#160; &#160; &#160; 1 &#160; &#160; &#160; &#160; 1",
@@ -269,7 +129,7 @@
   },
   {
    "id": "gm-66bcc0b1ae81d148616b2b57",
-   "no": 14,
+   "no": 7,
    "q": "A logic circuit provides the output $Y$ as per the following truth table : \\begin{array}{|l|l|l|}\\hlineA & B & Y \\\\\\hline 0 & 0 & 1 \\\\0 & 1 & 0 \\\\1 & 0 & 1 \\\\1 & 1 & 0 \\\\\\hline\\end{array} The expression for the output $Y$ is :",
    "o": [
     "$A \\cdot \\bar{B}+\\bar{A}$",
@@ -288,108 +148,28 @@
    "url": "https://www.getmarks.app/exams/questions/a-logic-circuit-provides-the-output-as-per-66bcc0b1ae81d148616b2b57"
   },
   {
-   "id": "gm-66bcc0afae81d148616b2b46",
-   "no": 15,
-   "q": "Consider the following statements A and B and identify the correct answer: A. For a solar-cell, the I-V characteristics lies in the IV quadrant of the given graph. B. In a reverse biased pn junction diode, the current measured in $(\\mu \\mathrm{A})$ , is due to majority charge carriers.",
+   "id": "gm-66bcc096ae81d148616b2a81",
+   "no": 8,
+   "q": "The I-V characteristics shown above are exhibited by a",
    "o": [
-    "$A$ is incorrect but $B$ is correct",
-    "Both A and B are correct",
-    "Both A and B are incorrect",
-    "$A$ is correct but B is incorrect"
+    "Light emitting diode",
+    "Zener diode",
+    "Photodiode",
+    "Solar cell"
    ],
    "a": 4,
-   "s": "A: Solar cell characteristics B: In reverse biased $p n$ junction diode, the current measured in $(\\mu \\mathrm{A})$ , is due to minority charge carrier.",
+   "s": "The I-V characteristics of solar cell is",
    "c": "Semiconductors",
-   "topic": "Special purpose diodes",
+   "topic": "Diodes",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/consider-the-following-statements-a-and-b-and-66bcc0afae81d148616b2b46"
-  },
-  {
-   "id": "gm-66bcc068ae81d148616b290e",
-   "no": 16,
-   "q": "A full wave rectifier circuit consists of two p - n junction diodes, a centre-tapped transformer, capacitor and a load resistance. Which of these components remove the ac ripple from the rectified output?",
-   "o": [
-    "Load resistance",
-    "A centre-tapped transformer",
-    "p - n junction diodes",
-    "Capacitor"
-   ],
-   "a": 4,
-   "s": "The design of full wave rectifier is as shown below. The capacitor in the initial part is uncharged. That means no voltage difference exists between the plates of the capacitor. So when the voltage is turned on, the charging of the capacitor happens immediately. During this conduction period, the capacitor charges to the maximum value of the input supply voltage. The capacitor stores a maximum charge exactly at the quarter positive half cycle in the waveform. At this point, the supply voltage is equal to the capacitor voltage. When the AC voltage starts decreasing and becomes less than the capacitor voltage, then the capacitor starts slowly discharging. So the capacitor does not get enough time to completely discharged. Before the complete discharge of the capacitor happens, the charging again takes place. So only half or more than half of the capacitor charge get discharged. The pulsating Direct Current (DC) produced by the full wave rectifier contains both AC and DC components. Capacitor allows the AC components and blocks the DC components of the current. So the capacitor component removes the ac ripple.",
-   "c": "Semiconductors",
-   "topic": "Rectifier",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-full-wave-rectifier-circuit-consists-of-two-66bcc068ae81d148616b290e"
-  },
-  {
-   "id": "gm-66bcc081ae81d148616b29d8",
-   "no": 17,
-   "q": "The above figure shows the circuit symbol of a transistor. Select the correct statements given below: (A) The transistor has two segments of p-type semiconductor separated by a segment of $n$ -type semiconductor. (B) The emitter is of moderate size and heavily doped. (C) The central segment is thin and lightly doped. (D) The emitter base junction is reverse biased in common emitter amplifier circuit.",
-   "o": [
-    "(A) and (B)",
-    "(B) and (C)",
-    "(C) and (D)",
-    "(A) and (D)"
-   ],
-   "a": 2,
-   "s": "The given transistor represents a $n-p-n$ transistor so statement $(A)$ is eliminated. Emitter is of moderate size and heavily doped and central segment is thin and lightly doped. So, statements (B) and (C) are correct. Emitter base junction is forward biased.",
-   "c": "Semiconductors",
-   "topic": "Junction Transistors",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-above-figure-shows-the-circuit-symbol-of-66bcc081ae81d148616b29d8"
-  },
-  {
-   "id": "gm-66bcbfefae81d148616b254a",
-   "no": 18,
-   "q": "The solids which have the negative temperature coefficient of resistance are:",
-   "o": [
-    "insulators only",
-    "semiconductors only",
-    "insulators and semiconductors",
-    "metals"
-   ],
-   "a": 3,
-   "s": "The solids which have the negative temperature coefficient of resistance means the resistance of these solid will decrease when temperature increases due to more no of free electron at higher temperature. It happens in both insulators and semiconductors.",
-   "c": "Semiconductors",
-   "topic": "Semiconductors",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-solids-which-have-the-negative-temperature-coefficient-66bcbfefae81d148616b254a"
-  },
-  {
-   "id": "gm-66bcc006ae81d148616b25fe",
-   "no": 19,
-   "q": "An intrinsic semiconductor is converted into n -type extrinsic semiconductor by doping it with:-",
-   "o": [
-    "Phosphorous",
-    "Aluminium",
-    "Silver",
-    "Germanium"
-   ],
-   "a": 1,
-   "s": "Pentavalent impurities are the atoms with five valence electrons used for the doping of semiconductors. i.e. Arsenic (As), Phosphorous (Pi), Antimony (Sb), etc. Arsenic is an example of pentavalent impurity. They have 5 valence electrons. For n-type semi-conductor intrinsic semiconductor is doped by pentavalent impurity.",
-   "c": "Semiconductors",
-   "topic": "Semiconductors",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/an-intrinsic-semiconductor-is-converted-into-n-type-66bcc006ae81d148616b25fe"
+   "url": "https://www.getmarks.app/exams/questions/the-i-v-characteristics-shown-above-are-exhibited-by-66bcc096ae81d148616b2a81"
   },
   {
    "id": "gm-66bcc081ae81d148616b29d6",
-   "no": 20,
+   "no": 9,
    "q": "A p-type extrinsic semiconductor is obtained when Germanium is doped with",
    "o": [
     "Arsenic",
@@ -406,26 +186,6 @@
    "exam": "NEET,2023",
    "year": 2023,
    "url": "https://www.getmarks.app/exams/questions/a-p-type-extrinsic-semiconductor-is-obtained-when-germanium-66bcc081ae81d148616b29d6"
-  },
-  {
-   "id": "gm-66bcc036ae81d148616b2780",
-   "no": 21,
-   "q": "In half wave rectification, if the input frequency is 60 &#160; Hz , then the output frequency would be",
-   "o": [
-    "30 &#160; Hz",
-    "60 &#160; Hz",
-    "120 &#160; Hz",
-    "zero"
-   ],
-   "a": 2,
-   "s": "As we can see from graph, frequency remains same that is 60 &#160; Hz .",
-   "c": "Semiconductors",
-   "topic": "Rectifier",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/in-half-wave-rectification-if-the-input-frequency-66bcc036ae81d148616b2780"
   }
  ]
 }

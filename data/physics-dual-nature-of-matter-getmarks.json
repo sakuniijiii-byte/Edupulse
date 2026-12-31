@@ -8,168 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-6a0ae781c9ba4cd28e74403d",
-   "no": 1,
-   "q": "For a metal of work function $6.6$ eV, which of the following wavelengths of incident radiation does not give rise to the photoelectric effect ? (Take Planck's constant as $6.6 \\times 10^{-34}$ J s)",
-   "o": [
-    "$100$ nm",
-    "$150$ nm",
-    "$200$ nm",
-    "$50$ nm"
-   ],
-   "a": 3,
-   "s": "The threshold wavelength $\\lambda_0$ is given by $\\lambda_0 = \\dfrac{hc}{\\Phi}$ . Substituting the given values: $\\lambda_0 = \\dfrac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{6.6 \\times 1.6 \\times 10^{-19}}$ $\\lambda_0 = \\dfrac{3}{1.6} \\times 10^{-7}$ m $\\lambda_0 = 1.875 \\times 10^{-7}$ m $= 187.5$ nm For the photoelectric effect to take place, the wavelength of incident radiation must be less than or equal to the threshold wavelength ( $\\lambda \\le \\lambda_0$ ). Among the given options, $200$ nm is greater than $187.5$ nm. Thus, radiation of wavelength $200$ nm will not give rise to the photoelectric effect. Answer: $200$ nm",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/for-a-metal-of-work-function-ev-which-6a0ae781c9ba4cd28e74403d"
-  },
-  {
-   "id": "gm-6a3d1aed6497277835df1877",
-   "no": 2,
-   "q": "A ray of light with wavelength $\\lambda$ is incident on three different photo-electric cells namely 1, 2 and 3. The threshold wavelength of these photo-electric cells are $\\lambda_1$ , $\\lambda_2$ , and $\\lambda_3$ , respectively and the magnitude of stopping potentials of these cells are $V_1$ , $V_2$ and $V_3$ , respectively. The relation between $\\lambda$ and threshold wavelengths are $\\lambda_1<\\lambda$ , $\\lambda_2>\\lambda$ and $\\lambda_3\\gg\\lambda$ . The correct option is :",
-   "o": [
-    "$V_1 < V_2,\\,V_3=0$",
-    "$V_1=0,\\,V_2 < V_3$",
-    "$V_1=0,\\,V_2>V_3$",
-    "$V_1>V_2,\\,V_3=0$"
-   ],
-   "a": 2,
-   "s": "According to Einstein's photoelectric equation, the magnitude of the stopping potential $V$ is given by: $eV = \\dfrac{hc}{\\lambda} - \\dfrac{hc}{\\lambda_{th}}$ For photoelectric emission to take place, the incident wavelength $\\lambda$ must be less than the threshold wavelength $\\lambda_{th}$ . For cell 1, $\\lambda > \\lambda_1$ . No photoelectric emission occurs, so $V_1 = 0$ . For cell 2, $\\lambda < \\lambda_2$ . Photoelectric emission occurs, and $V_2 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2} \\right) > 0$ . For cell 3, $\\lambda \\ll \\lambda_3$ . Photoelectric emission occurs, and $V_3 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} \\right) > 0$ . Since $\\lambda_3 \\gg \\lambda$ and $\\lambda_2 > \\lambda$ , it follows that $\\lambda_3 > \\lambda_2$ , which gives $\\dfrac{1}{\\lambda_3} < \\dfrac{1}{\\lambda_2}$ . Therefore, $\\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} > \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2}$ , which implies $V_3 > V_2$ . Thus, $V_1 = 0$ and $V_2 < V_3$ . Answer: $V_1=0,\\,V_2 < V_3$",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-ray-of-light-with-wavelength-is-incident-6a3d1aed6497277835df1877"
-  },
-  {
-   "id": "gm-682c9a9ac2281abe1696a0c6",
-   "no": 3,
-   "q": "Which of the following options represent the variation of photoelectric current with property of light shown on the x -axis?",
-   "o": [
-    "A only",
-    "$A$ and $C$",
-    "$A$ and $D$",
-    "$B$ and D"
-   ],
-   "a": 1,
-   "s": "$\\mathrm{i} \\propto$ intensity so curve A is correct Photo current does not depend linearly frequency, so graph C & D are not correct.",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-options-represent-the-variation-682c9a9ac2281abe1696a0c6"
-  },
-  {
-   "id": "gm-66bcc0afae81d148616b2b48",
-   "no": 4,
-   "q": "If $c$ is the velocity of light in free space, the correct statements about photon among the following are: A. The energy of a photon is $E=h v$ . B. The velocity of a photon is $c$ . C. The momentum of a photon, $p=\\frac{h \\nu}{c}$ . D. In a photon-electron collision, both total energy and total momentum are conserved. E. Photon possesses positive charge. Choose the correct answer from the options given below:",
-   "o": [
-    "A, B, C and D only",
-    "A, C and D only",
-    "A, B, D and E only",
-    "A and B only"
-   ],
-   "a": 1,
-   "s": "(A) If $c$ is the velocity of light so, $E=h \\nu$ (Energy of photon) (B) Velocity of photon is equal to velocity of light i.e. $c$ . (C) $\\lambda=\\frac{h}{p}$ $\\begin{aligned} & p=\\frac{h}{\\lambda} \\\\ & p=\\frac{h \\nu}{c} \\end{aligned}$ (D) In photon-electron collision both total energy and total momentum are conserved.",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/if-is-the-velocity-of-light-in-free-66bcc0afae81d148616b2b48"
-  },
-  {
-   "id": "gm-66bcc098ae81d148616b2a8f",
-   "no": 5,
-   "q": "If $\\phi$ is the work function of photosensitive material in eV and light of wavelength of numerical value $\\lambda=\\frac{h c}{e}$ metre, is incident on it with energy above its threshold value at an instant then the maximum kinetic energy of the photo-electron ejected by it at that instant (Take $h$ -Plank's constant, $c$ -velocity of light in free space) is (in SI units):",
-   "o": [
-    "$e+2 \\phi$",
-    "$2 e-\\phi$",
-    "$e-\\phi$",
-    "$e+\\phi$"
-   ],
-   "a": 3,
-   "s": "$(\\mathrm{K} . \\mathrm{E})_{\\max }=\\frac{h c}{\\lambda}-\\phi_0$ and $\\lambda=\\frac{h c}{e}$ $\\Rightarrow(\\mathrm{K} . \\mathrm{E})_{\\max }=\\frac{h c}{\\frac{h c}{e}}-\\phi_0$ $\\Rightarrow(K . E)_{\\max }=e-\\phi_0 \\Rightarrow(K . E .)_{\\max }=e \\dashv \\phi$",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/if-is-the-work-function-of-photosensitive-material-66bcc098ae81d148616b2a8f"
-  },
-  {
-   "id": "gm-66bcc068ae81d148616b2911",
-   "no": 6,
-   "q": "The work functions of Caesium ( C s ) , Potassium ( K ) and Sodium ( N a ) 2 . 14 &#160; eV , &#160; 2 . 30 &#160; eV &#160; and &#160; 2 . 75 &#160; eV are respectively. If incident electromagnetic radiation has an incident energy of 2 . 20 &#160; eV , which of these photosensitive surfaces may emit photoelectrons?",
-   "o": [
-    "N a &#160; only",
-    "C s &#160; only",
-    "Both &#160; N a &#160; and &#160; K &#160;",
-    "K &#160; only"
-   ],
-   "a": 2,
-   "s": "For emission of photoelectrons, incident photon energy should be more than the work function of the metal. Given: h &#957; = &#160; 2 . 20 &#160; eV . Clearly, h &#957; &#62; &#981; C s but h &#957; &#60; &#981; K and h &#957; &#60; &#981; N a . Therefore, only C s will emit photoelectrons.",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-work-functions-of-caesium-c-s-66bcc068ae81d148616b2911"
-  },
-  {
-   "id": "gm-6a0ae77ec9ba4cd28e74401c",
-   "no": 7,
-   "q": "Match List I with List II : List I List II A. $E = h\\nu$ I. de Broglie wavelength B. Diffraction and Interference II. Particle nature of light C. $\\lambda = h/p$ III. Wave nature of light D. Compton effect IV. Energy of photon Choose the correct answer from the options given below :",
-   "o": [
-    "A-IV, B-I, C-II, D-III",
-    "A-IV, B-III, C-II, D-I",
-    "A-I, B-IV, C-III, D-II",
-    "A-IV, B-III, C-I, D-II"
-   ],
-   "a": 4,
-   "s": "The relation $E = h\\nu$ represents the energy of a photon, which corresponds to IV. Diffraction and interference are phenomena that can only be explained by considering light as a wave, which corresponds to the wave nature of light (III). The relation $\\lambda = h/p$ gives the de Broglie wavelength of a particle, which corresponds to I. The Compton effect involves the scattering of a photon by a charged particle, demonstrating the particle nature of light, which corresponds to II. The correct matching is A-IV, B-III, C-I, D-II. Answer: A-IV, B-III, C-I, D-II",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-6a0ae77ec9ba4cd28e74401c"
-  },
-  {
-   "id": "gm-6a3d1ae96497277835df1851",
-   "no": 8,
-   "q": "A photon and an electron, each of $20$ eV energy, move in free space. The ratio of linear momentum of electron $p_e$ to that of photon $p_{Ph}$ , $\\dfrac{p_e}{p_{Ph}}$ is : (Take speed of light $=3\\times10^8$ ms $^{-1}$ , charge of electron $=-1.6\\times10^{-19}$ C and mass of electron $=9\\times10^{-31}$ kg)",
-   "o": [
-    "$275$",
-    "$\\dfrac{2}{450}$",
-    "$\\dfrac{1}{250}$",
-    "$225$"
-   ],
-   "a": 4,
-   "s": "For a photon, the energy $E$ and linear momentum $p_{Ph}$ are related by: $p_{Ph} = \\dfrac{E}{c}$ For an electron, the kinetic energy $E$ and linear momentum $p_e$ are related by: $p_e = \\sqrt{2mE}$ The ratio of the linear momentum of the electron to that of the photon is: $\\dfrac{p_e}{p_{Ph}} = \\dfrac{\\sqrt{2mE}}{\\dfrac{E}{c}} = c \\sqrt{\\dfrac{2m}{E}}$ Given: $E = 20 \\text{ eV} = 20 \\times 1.6 \\times 10^{-19} \\text{ J} = 32 \\times 10^{-19} \\text{ J}$ $m = 9 \\times 10^{-31} \\text{ kg}$ $c = 3 \\times 10^8 \\text{ m/s}$ Substituting the values into the ratio: $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{2 \\times 9 \\times 10^{-31}}{32 \\times 10^{-19}}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{18 \\times 10^{-31}}{32 \\times 10^{-19}}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{9}{16} \\times 10^{-12}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\left(\\dfrac{3}{4} \\times 10^{-6}\\right)$ $\\dfrac{p_e}{p_{Ph}} = \\dfrac{9}{4} \\times 10^2 = 2.25 \\times 100 = 225$",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-photon-and-an-electron-each-of-ev-6a3d1ae96497277835df1851"
-  },
-  {
    "id": "gm-682c9a99c2281abe1696a0c5",
-   "no": 9,
+   "no": 1,
    "q": "A photon and an electron (mass $m$ ) have the same energy $E$ . The ratio ( $\\lambda_{\\text {photon }} / \\lambda_{\\text {electron }}$ ) of their de Broglie wavelengths is: (c is the speed of light)",
    "o": [
     "$\\sqrt{\\mathrm{E} / 2 \\mathrm{~m}}$",
@@ -188,8 +28,68 @@
    "url": "https://www.getmarks.app/exams/questions/a-photon-and-an-electron-mass-have-682c9a99c2281abe1696a0c5"
   },
   {
+   "id": "gm-6a0ae781c9ba4cd28e74403d",
+   "no": 2,
+   "q": "For a metal of work function $6.6$ eV, which of the following wavelengths of incident radiation does not give rise to the photoelectric effect ? (Take Planck's constant as $6.6 \\times 10^{-34}$ J s)",
+   "o": [
+    "$100$ nm",
+    "$150$ nm",
+    "$200$ nm",
+    "$50$ nm"
+   ],
+   "a": 3,
+   "s": "The threshold wavelength $\\lambda_0$ is given by $\\lambda_0 = \\dfrac{hc}{\\Phi}$ . Substituting the given values: $\\lambda_0 = \\dfrac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{6.6 \\times 1.6 \\times 10^{-19}}$ $\\lambda_0 = \\dfrac{3}{1.6} \\times 10^{-7}$ m $\\lambda_0 = 1.875 \\times 10^{-7}$ m $= 187.5$ nm For the photoelectric effect to take place, the wavelength of incident radiation must be less than or equal to the threshold wavelength ( $\\lambda \\le \\lambda_0$ ). Among the given options, $200$ nm is greater than $187.5$ nm. Thus, radiation of wavelength $200$ nm will not give rise to the photoelectric effect. Answer: $200$ nm",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-a-metal-of-work-function-ev-which-6a0ae781c9ba4cd28e74403d"
+  },
+  {
+   "id": "gm-6a0ae77ec9ba4cd28e74401c",
+   "no": 3,
+   "q": "Match List I with List II : List I List II A. $E = h\\nu$ I. de Broglie wavelength B. Diffraction and Interference II. Particle nature of light C. $\\lambda = h/p$ III. Wave nature of light D. Compton effect IV. Energy of photon Choose the correct answer from the options given below :",
+   "o": [
+    "A-IV, B-I, C-II, D-III",
+    "A-IV, B-III, C-II, D-I",
+    "A-I, B-IV, C-III, D-II",
+    "A-IV, B-III, C-I, D-II"
+   ],
+   "a": 4,
+   "s": "The relation $E = h\\nu$ represents the energy of a photon, which corresponds to IV. Diffraction and interference are phenomena that can only be explained by considering light as a wave, which corresponds to the wave nature of light (III). The relation $\\lambda = h/p$ gives the de Broglie wavelength of a particle, which corresponds to I. The Compton effect involves the scattering of a photon by a charged particle, demonstrating the particle nature of light, which corresponds to II. The correct matching is A-IV, B-III, C-I, D-II. Answer: A-IV, B-III, C-I, D-II",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-6a0ae77ec9ba4cd28e74401c"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0c6",
+   "no": 4,
+   "q": "Which of the following options represent the variation of photoelectric current with property of light shown on the x -axis?",
+   "o": [
+    "A only",
+    "$A$ and $C$",
+    "$A$ and $D$",
+    "$B$ and D"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{i} \\propto$ intensity so curve A is correct Photo current does not depend linearly frequency, so graph C & D are not correct.",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-options-represent-the-variation-682c9a9ac2281abe1696a0c6"
+  },
+  {
    "id": "gm-66bcc095ae81d148616b2a77",
-   "no": 10,
+   "no": 5,
    "q": "An electron and an alpha particle are accelerated by the same potential difference. Let $\\lambda_{\\varepsilon}$ and $\\lambda_a$ denote the de-Broglie wavelengths of the electron and the alpha particle, respectively, then:",
    "o": [
     "$\\lambda_e\\gt\\lambda_\\alpha$",
@@ -208,68 +108,8 @@
    "url": "https://www.getmarks.app/exams/questions/an-electron-and-an-alpha-particle-are-accelerated-66bcc095ae81d148616b2a77"
   },
   {
-   "id": "gm-66bcc068ae81d148616b2912",
-   "no": 11,
-   "q": "The minimum wavelength of X -rays produced by an electron accelerated through a potential difference of &#160; V volts is proportional to:",
-   "o": [
-    "V 2",
-    "V",
-    "1 V",
-    "1 V"
-   ],
-   "a": 3,
-   "s": "Minimum wavelength means maximum energy as E = h c &#955; . Therefore, e V = h c &#955; m i n &#8658; &#955; m i n = h c e V &#8658; &#955; m i n &#8733; 1 V",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-minimum-wavelength-of-x-rays-produced-by-66bcc068ae81d148616b2912"
-  },
-  {
-   "id": "gm-66bcc01dae81d148616b26b9",
-   "no": 12,
-   "q": "An electromagnetic wave of wavelength &#955; is incident on a photosensitive surface of negligible work function. If m mass is of photoelectron emitted from the surface has de-Broglie wavelength &#955; d , then :",
-   "o": [
-    "&#955; = 2 &#160; m h c &#955; d 2",
-    "&#955; d = 2 m c h &#955; 2",
-    "&#955; = 2 m c h &#955; d 2",
-    "&#955; = 2 h m c &#955; d 2"
-   ],
-   "a": 3,
-   "s": "From Einstein's equation, E i n c i d e n t = &#981; + k E m a x h f = 0 + 1 2 m v 2 h c &#955; = p 2 2 m &#8658; p = 2 m h c &#955; &#955; d = h p = h 2 m h c &#955; = &#955; h 2 m c &#8658; &#955; = 2 m c h &#955; d 2",
-   "c": "Dual Nature of Matter",
-   "topic": "Photoelectric Effect",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2021",
-   "year": 2021,
-   "url": "https://www.getmarks.app/exams/questions/an-electromagnetic-wave-of-wavelength-is-incident-on-66bcc01dae81d148616b26b9"
-  },
-  {
-   "id": "gm-66bcbfefae81d148616b254c",
-   "no": 13,
-   "q": "An electron is accelerated from rest through a potential difference of V volt. If the de Broglie wavelength of the electron is 1.227 &#215; 10 &#8211; 2 &#160; nm , the potential difference is:",
-   "o": [
-    "10 2 &#160; V",
-    "10 3 &#160; V",
-    "10 4 &#160; V",
-    "10 &#160; V"
-   ],
-   "a": 3,
-   "s": "&#955; = 1 . 227 &#215; 10 &#8722; 2 &#160; nm = 0 . 1227 &#197; &#955; = 12 . 27 v &#197; 0 . 227 = 12 . 27 v &#197; v = 10 2 &#8658; v = 10 4 volt",
-   "c": "Dual Nature of Matter",
-   "topic": "Matter Waves",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/an-electron-is-accelerated-from-rest-through-a-66bcbfefae81d148616b254c"
-  },
-  {
    "id": "gm-66bcc081ae81d148616b29da",
-   "no": 14,
+   "no": 6,
    "q": "The de Broglie wavelength associated with an electron, accelerated by a potential difference of $81 \\mathrm{~V}$ is given by:",
    "o": [
     "$1.36 \\mathrm{~nm}$",
@@ -288,8 +128,28 @@
    "url": "https://www.getmarks.app/exams/questions/the-de-broglie-wavelength-associated-with-an-electron-66bcc081ae81d148616b29da"
   },
   {
+   "id": "gm-66bcbfefae81d148616b254c",
+   "no": 7,
+   "q": "An electron is accelerated from rest through a potential difference of V volt. If the de Broglie wavelength of the electron is 1.227 &#215; 10 &#8211; 2 &#160; nm , the potential difference is:",
+   "o": [
+    "10 2 &#160; V",
+    "10 3 &#160; V",
+    "10 4 &#160; V",
+    "10 &#160; V"
+   ],
+   "a": 3,
+   "s": "&#955; = 1 . 227 &#215; 10 &#8722; 2 &#160; nm = 0 . 1227 &#197; &#955; = 12 . 27 v &#197; 0 . 227 = 12 . 27 v &#197; v = 10 2 &#8658; v = 10 4 volt",
+   "c": "Dual Nature of Matter",
+   "topic": "Matter Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/an-electron-is-accelerated-from-rest-through-a-66bcbfefae81d148616b254c"
+  },
+  {
    "id": "gm-66bcc006ae81d148616b2601",
-   "no": 15,
+   "no": 8,
    "q": "The de-Broglie wavelength of an electron moving with kinetic energy of 144 &#160; eV is nearly",
    "o": [
     "102 &#215; 10 - 3 &#160; nm",
@@ -306,6 +166,106 @@
    "exam": "NEET,2020",
    "year": 2020,
    "url": "https://www.getmarks.app/exams/questions/the-de-broglie-wavelength-of-an-electron-moving-with-66bcc006ae81d148616b2601"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1877",
+   "no": 9,
+   "q": "A ray of light with wavelength $\\lambda$ is incident on three different photo-electric cells namely 1, 2 and 3. The threshold wavelength of these photo-electric cells are $\\lambda_1$ , $\\lambda_2$ , and $\\lambda_3$ , respectively and the magnitude of stopping potentials of these cells are $V_1$ , $V_2$ and $V_3$ , respectively. The relation between $\\lambda$ and threshold wavelengths are $\\lambda_1<\\lambda$ , $\\lambda_2>\\lambda$ and $\\lambda_3\\gg\\lambda$ . The correct option is :",
+   "o": [
+    "$V_1 < V_2,\\,V_3=0$",
+    "$V_1=0,\\,V_2 < V_3$",
+    "$V_1=0,\\,V_2>V_3$",
+    "$V_1>V_2,\\,V_3=0$"
+   ],
+   "a": 2,
+   "s": "According to Einstein's photoelectric equation, the magnitude of the stopping potential $V$ is given by: $eV = \\dfrac{hc}{\\lambda} - \\dfrac{hc}{\\lambda_{th}}$ For photoelectric emission to take place, the incident wavelength $\\lambda$ must be less than the threshold wavelength $\\lambda_{th}$ . For cell 1, $\\lambda > \\lambda_1$ . No photoelectric emission occurs, so $V_1 = 0$ . For cell 2, $\\lambda < \\lambda_2$ . Photoelectric emission occurs, and $V_2 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2} \\right) > 0$ . For cell 3, $\\lambda \\ll \\lambda_3$ . Photoelectric emission occurs, and $V_3 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} \\right) > 0$ . Since $\\lambda_3 \\gg \\lambda$ and $\\lambda_2 > \\lambda$ , it follows that $\\lambda_3 > \\lambda_2$ , which gives $\\dfrac{1}{\\lambda_3} < \\dfrac{1}{\\lambda_2}$ . Therefore, $\\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} > \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2}$ , which implies $V_3 > V_2$ . Thus, $V_1 = 0$ and $V_2 < V_3$ . Answer: $V_1=0,\\,V_2 < V_3$",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-ray-of-light-with-wavelength-is-incident-6a3d1aed6497277835df1877"
+  },
+  {
+   "id": "gm-66bcc04fae81d148616b284a",
+   "no": 10,
+   "q": "The threshold frequency of a photoelectric metal is $v_0$ . If light of frequency $4 v_0$ is incident on this metal, then the maximum kinetic energy of emitted electrons will be:",
+   "o": [
+    "$h v_0$",
+    "$2 h v_0$",
+    "$3 h v_0$",
+    "$4 h \\mathrm{v}_0$"
+   ],
+   "a": 3,
+   "s": "By using Einstein's photoelectric equation, we have, $\\begin{aligned} & \\mathrm{KE}=h v-\\phi \\\\ & \\mathrm{KE}=h v-h v_0 \\\\ & =\\mathrm{h}\\left(4 v_0\\right)-h v_0 \\\\ & =3 h v_0 \\\\ & \\text { where, } \\quad h=\\text { Planck's constant, } \\\\ & v \\& v_0=\\text { frequencies, and } \\\\ & \\phi=\\text { work function. } \\\\ & \\end{aligned}$",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-threshold-frequency-of-a-photoelectric-metal-is-66bcc04fae81d148616b284a"
+  },
+  {
+   "id": "gm-66bcbfc2ae81d148616b23e5",
+   "no": 11,
+   "q": "An electron is accelerated through a potential difference of 10,000 &#160; V . Its de Broglie wavelength is (nearly): m e = 9 &#215; 1 0 - 31 &#160; k g",
+   "o": [
+    "12.2 × 10 - 13 m",
+    "12.2 × 10 - 12 m",
+    "12.2 × 10 - 14 m",
+    "12.2 n m"
+   ],
+   "a": 2,
+   "s": "The energy of electron K = 10 4 &#160; e V &#955; = h m v = h 2 m K = 6 . 63 &#215; 10 - 34 2 &#215; 9 . 1 &#215; 10 - 31 &#215; 10 4 &#215; 1 . 6 &#215; 10 - 19 &#8773; 12.2 &#215; 10 - 12 &#160; m",
+   "c": "Dual Nature of Matter",
+   "topic": "Matter Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/an-electron-is-accelerated-through-a-potential-difference-66bcbfc2ae81d148616b23e5"
+  },
+  {
+   "id": "gm-66bcbef8ae81d148616b1d91",
+   "no": 12,
+   "q": "The wavelength $\\lambda_e$ of an electron and $\\lambda_p$ of a photon of same energy $E$ are related by",
+   "o": [
+    "$\\lambda_p \\propto \\lambda_e^2$",
+    "$\\lambda_p \\propto \\lambda_e$",
+    "$\\lambda_p \\propto \\sqrt{\\lambda_e}$",
+    "$\\lambda_\\rho \\propto \\frac{1}{\\sqrt{\\lambda_e}}$"
+   ],
+   "a": 1,
+   "s": "Wavelength of electron, $$ \\begin{aligned} & \\lambda_e=\\frac{h}{\\sqrt{2 m E}} \\\\ & \\text { and proton } \\lambda_p=\\frac{h c}{E} \\\\ & \\Rightarrow \\quad \\lambda_e^2=\\frac{h^2}{2 m E} \\text { or } E=\\frac{h c}{\\lambda_p} \\\\ & \\therefore \\quad \\lambda_e^2=\\frac{h^2}{2 m \\cdot \\frac{h c}{\\lambda_p}} \\Rightarrow \\lambda_e^2=\\frac{h^2}{2 m h C} \\lambda_p \\\\ & \\Rightarrow \\quad \\lambda_e^2 \\propto \\lambda_p \\end{aligned} $$",
+   "c": "Dual Nature of Matter",
+   "topic": "Matter Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-wavelength-of-an-electron-and-of-a-66bcbef8ae81d148616b1d91"
+  },
+  {
+   "id": "gm-66bcbfacae81d148616b2331",
+   "no": 13,
+   "q": "When the light of frequency 2 &#957; 0 (where &#957; 0 is threshold frequency), is incident on a metal plate, the maximum velocity of electrons emitted is v 1 . When the frequency of the incident radiation is increased to 5 &#957; 0 , the maximum velocity of electrons emitted from the same plate is v 2 . The ratio of v 1 &#160; t o &#160; v 2 is",
+   "o": [
+    "4 : 1",
+    "1 : 4",
+    "1 : 2",
+    "2 : 1"
+   ],
+   "a": 3,
+   "s": "From Einstein's equation of Photoelectric effect, we can write For case 1: 1 2 mv 1 2 = 2 h&#957; 0 &#8722; h&#957; 0 &#160; &#8658; 1 2 mv 1 2 = hv 0 ... (i), where m is mass of electron, h is Planck's constant. For case 2: 1 2 mv 2 2 = 5 h&#957; 0 &#8722; h&#957; 0 &#8658; 1 2 &#160; mv 2 2 = 4 h&#957; 0 ... (ii) From ( 1 ) and ( 2 ) v 1 v 2 = 1 4 = 1 2 . Hence, the ratio of v 1 and v 2 is 1 : 2 .",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2018",
+   "year": 2018,
+   "url": "https://www.getmarks.app/exams/questions/when-the-light-of-frequency-2-0-where-66bcbfacae81d148616b2331"
   }
  ]
 }

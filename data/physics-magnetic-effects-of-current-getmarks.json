@@ -8,28 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-6a3d1aeb6497277835df1864",
-   "no": 1,
-   "q": "A current $I_0$ flows through a metallic circular loop of radius $r$ as shown in the figure. Resistance of the segment ABC is half that of ADC. Magnitude of magnetic field at the center O of the loop is :",
-   "o": [
-    "$\\dfrac{\\mu_0 I_0}{2\\pi r}$",
-    "$\\dfrac{\\mu_0 I_0}{12r}$",
-    "$\\dfrac{\\mu_0 I_0}{4r}$",
-    "$\\dfrac{\\mu_0 I_0}{2r}$"
-   ],
-   "a": 2,
-   "s": "From the given figure, the dashed line passing through A, O, and C is straight, indicating that the segments ABC and ADC are semicircles. Let the resistance of segment ADC be $R_{ADC} = 2R$ . Given that the resistance of segment ABC is half that of ADC, we have $R_{ABC} = R$ . The total current $I_0$ splits at point A into two parallel branches. Let $I_1$ be the current through ABC and $I_2$ be the current through ADC. Since the branches are in parallel, the potential difference across them is equal: $I_1 R_{ABC} = I_2 R_{ADC}$ $I_1 (R) = I_2 (2R) \\Rightarrow I_1 = 2I_2$ Applying Kirchhoff's current law at junction A: $I_1 + I_2 = I_0$ $2I_2 + I_2 = I_0 \\Rightarrow 3I_2 = I_0 \\Rightarrow I_2 = \\dfrac{I_0}{3}$ Consequently, $I_1 = \\dfrac{2I_0}{3}$ . The magnetic field at the center of a semicircle carrying current $I$ is given by $B = \\dfrac{\\mu_0 I}{4r}$ . For the left semicircle ABC, the current $I_1$ flows in a counter-clockwise direction. By the right-hand rule, its magnetic field at O is directed out of the plane: $B_1 = \\dfrac{\\mu_0 I_1}{4r} = \\dfrac{\\mu_0}{4r} \\left(\\dfrac{2I_0}{3}\\right) = \\dfrac{\\mu_0 I_0}{6r}$ For the right semicircle ADC, the current $I_2$ flows in a clockwise direction. Its magnetic field at O is directed into the plane: $B_2 = \\dfrac{\\mu_0 I_2}{4r} = \\dfrac{\\mu_0}{4r} \\left(\\dfrac{I_0}{3}\\right) = \\dfrac{\\mu_0 I_0}{12r}$ The straight wire segments carrying current $I_0$ into A and out of C lie on the line passing through O, so they do not contribute to the magnetic field at O. The net magnetic field at the center O is the difference between $B_1$ and $B_2$ since they are in opposite directions: $B_{net} = B_1 - B_2 = \\dfrac{\\mu_0 I_0}{6r} - \\dfrac{\\mu_0 I_0}{12r} = \\dfrac{2\\mu_0 I_0 - \\mu_0 I_0}{12r} = \\dfrac{\\mu_0 I_0}{12r}$ Answer: $\\dfrac{\\mu_0 I_0}{12r}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-current-flows-through-a-metallic-circular-loop-6a3d1aeb6497277835df1864"
-  },
-  {
    "id": "gm-66bcc0aeae81d148616b2b42",
-   "no": 2,
+   "no": 1,
    "q": "In a uniform magnetic field of 0.049 T , a magnetic needle performs 20 complete oscillations in 5 seconds as shown. The moment of inertia of the needle is $9.8 \\times 10^{-6} \\mathrm{~kg} \\mathrm{~m}^2$ . If the magnitude of magnetic moment of the needle is $x \\times 10^{-5} \\mathrm{Am}^2$ , then the value of ' $x$ ' is :",
    "o": [
     "$128 \\pi^2$",
@@ -48,168 +28,8 @@
    "url": "https://www.getmarks.app/exams/questions/in-a-uniform-magnetic-field-of-0-049-t-66bcc0aeae81d148616b2b42"
   },
   {
-   "id": "gm-6a0ae780c9ba4cd28e744030",
-   "no": 3,
-   "q": "A $100$ -turn closely wound circular coil of radius $5$ cm has a magnetic field of $3.14 \\times 10^{-3}$ T at its centre. The current flowing through the coil, and the magnitude of the magnetic moment of this coil are, respectively : (Take $\\mu_0 = 4\\pi \\times 10^{-7}$ T m/A)",
-   "o": [
-    "$2$ A, $10$ A m $^2$",
-    "$2.5$ A, $20$ A m $^2$",
-    "$2$ A, $4$ A m $^2$",
-    "$2.5$ A, $2$ A m $^2$"
-   ],
-   "a": 4,
-   "s": "The magnetic field at the centre of a circular coil is given by: $B = \\dfrac{\\mu_0 N I}{2R}$ Substituting the given values ( $B = 3.14 \\times 10^{-3}$ T, $N = 100$ , $R = 0.05$ m, $\\mu_0 = 4\\pi \\times 10^{-7}$ T m/A): $3.14 \\times 10^{-3} = \\dfrac{4\\pi \\times 10^{-7} \\times 100 \\times I}{2 \\times 0.05}$ Taking $\\pi = 3.14$ : $3.14 \\times 10^{-3} = \\dfrac{4 \\times 3.14 \\times 10^{-5} \\times I}{0.1}$ $10^{-3} = 4 \\times 10^{-4} \\times I$ $I = \\dfrac{10^{-3}}{4 \\times 10^{-4}} = 2.5 \\text{ A}$ The magnetic moment of the coil is given by: $M = N I A = N I (\\pi R^2)$ $M = 100 \\times 2.5 \\times 3.14 \\times (0.05)^2$ $M = 250 \\times 3.14 \\times 0.0025$ $M = 1.9625 \\text{ A m}^2 \\approx 2 \\text{ A m}^2$ Answer: $2.5$ A, $2$ A m $^2$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-turn-closely-wound-circular-coil-of-radius-6a0ae780c9ba4cd28e744030"
-  },
-  {
-   "id": "gm-66bcc0b0ae81d148616b2b4d",
-   "no": 4,
-   "q": "A tightly wound 100 turns coil of radius 10 cm carries a current of 7 A . The magnitude of the magnetic field at the centre of the coil is (Take permeability of free space as $4 \\pi \\times 10^{-7}$ SI units):",
-   "o": [
-    "4.4 T",
-    "4.4 mT",
-    "44 T",
-    "44 mT"
-   ],
-   "a": 2,
-   "s": "The magnitude of magnetic field due to circular coil of $N$ turns is given by $\\begin{aligned} & B_C=\\frac{\\mu_0 i N}{2 R} \\\\ & =\\frac{4 \\pi \\times 10^{-7} \\times 7 \\times 100}{2 \\times 0.1} \\\\ & =4.4 \\times 10^{-3} \\mathrm{~T} \\\\ & =4.4 \\mathrm{mT} \\end{aligned}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/a-tightly-wound-100-turns-coil-of-radius-66bcc0b0ae81d148616b2b4d"
-  },
-  {
-   "id": "gm-66bcc066ae81d148616b28fe",
-   "no": 5,
-   "q": "A very long conducting wire is bent in a semi- circular shape from A to B as shown in figure. The magnetic field at point &#160; P for steady current configuration is given by:",
-   "o": [
-    "&#956; 0 i 4 R 1 - 2 &#960; pointed into the page",
-    "&#956; 0 i 4 R pointed into the page",
-    "&#956; 0 i 4 R pointed away from the page",
-    "&#956; 0 i 4 R 1 - 2 &#960; pointed away from the page"
-   ],
-   "a": 4,
-   "s": "Let's consider the following diagram: The formula to calculate the magnetic field B &#8594; 1 due to wire 1 is given by B &#8594; 1 = &#956; 0 i 4 &#960; R &#8855; &#160; &#160; &#160; . . . 1 The formula to calculate the magnetic field B &#8594; 2 due to wire 2 is given by B &#8594; 2 = &#956; 0 i 4 R &#8857; &#160; &#160; &#160; . . . 2 And, the formula to calculate the magnetic field B &#8594; 3 due to wire 3 is given by B &#8594; 3 = &#956; 0 i 4 &#960; R &#8855; &#160; &#160; &#160; . . . 3 Hence, the net magnetic field at P can be written as B &#8594; = B &#8594; 1 + B &#8594; 2 + B &#8594; 3 = &#160; &#956; 0 i 4 &#960; R &#8855; &#160; + &#956; 0 i 4 R &#8857; &#160; + &#160; &#956; 0 i 4 &#960; R &#8855; &#160; = &#956; 0 i 2 &#960; R &#8855; + &#956; 0 i 4 R &#8857; = &#160; - &#956; 0 i 2 &#960; R &#8857; + &#956; 0 i 4 R &#8857; = &#956; 0 i 4 R 1 - 2 &#960; &#8857;",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-very-long-conducting-wire-is-bent-in-66bcc066ae81d148616b28fe"
-  },
-  {
-   "id": "gm-66bcc034ae81d148616b276f",
-   "no": 6,
-   "q": "A long solenoid of radius 1 &#160; mm has 100 &#160; turns per mm . If 1 &#160; A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is:",
-   "o": [
-    "12 . 56 &#215; 10 - 2 &#160; T",
-    "12 . 56 &#215; 10 - 4 &#160; T",
-    "6 . 28 &#215; 10 - 4 &#160; T",
-    "6 . 28 &#215; 10 - 2 &#160; T"
-   ],
-   "a": 1,
-   "s": "Radius = 1 &#160; mm N = 100 &#160; turns per mm Current = 1 &#160; A Magnetic field strength at the centre of the solenoid is, B = &#956; 0 n i = 4 &#960; &#215; 10 - 7 &#215; 100 &#215; 10 3 &#215; 1 &#8658; B = 12 . 56 &#215; 10 - 2 &#160; T",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/a-long-solenoid-of-radius-1-mm-has-66bcc034ae81d148616b276f"
-  },
-  {
-   "id": "gm-66bcc04dae81d148616b2835",
-   "no": 7,
-   "q": "A closely packed coil having 1000 turns has an average radius of $62.8 \\mathrm{~cm}$ . If current carried by the wire of the coil is $1 \\mathrm{~A}$ , the value of magnetic field produced at the centre of the coil will be (permeability of free space $=4 \\pi \\times 10^7 \\mathrm{H} / \\mathrm{m}$ ) nearly:",
-   "o": [
-    "$10^{-1} \\mathrm{~T}$",
-    "$10^{-2} \\mathrm{~T}$",
-    "$10^2 \\mathrm{~T}$",
-    "$10^{-3} \\mathrm{~T}$"
-   ],
-   "a": 4,
-   "s": "As, magnetic field at centre of coil, $\\begin{aligned} B & =\\frac{\\mu_0 \\mathrm{~N} i}{2 \\mathrm{R}} \\\\ \\mathrm{B} & =\\frac{4 \\pi \\times 10^{-7} \\times 1000 \\times 1}{2 \\times 62.8 \\times 10^{-2}} \\\\ & =\\frac{4 \\times 3.14 \\times 10^{-7} \\times 10^3}{2 \\times 62.8 \\times 10^{-2}} \\\\ & =10^{-3} \\mathrm{~T} \\end{aligned}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/a-closely-packed-coil-having-1000-turns-has-66bcc04dae81d148616b2835"
-  },
-  {
-   "id": "gm-66bcc04dae81d148616b2836",
-   "no": 8,
-   "q": "The shape of the magnetic field lines due to an infinite long, straight current carrying conductor is:",
-   "o": [
-    "a straight line",
-    "circular",
-    "elliptical",
-    "a plane"
-   ],
-   "a": 2,
-   "s": "Straight current carrying wire produces circular magnetic field.",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/the-shape-of-the-magnetic-field-lines-due-66bcc04dae81d148616b2836"
-  },
-  {
-   "id": "gm-6a3d1aee6497277835df187c",
-   "no": 9,
-   "q": "Two infinitely long parallel conducting wires A and B carry currents I and $2$ I, respectively, in the same direction. The wire A has uniform mass per unit length $\\lambda$ and lies on an insulated floor. The wire B is kept fixed at a height h above the floor. The minimum magnitude of h so that the wire A does not rise from the floor is : [g is the acceleration due to gravity and $\\mu_0$ is the permeability of free space.]",
-   "o": [
-    "$\\dfrac{4\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
-    "$\\dfrac{\\mu_0\\text{I}^2}{2\\pi\\lambda g}$",
-    "$\\dfrac{\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
-    "$\\dfrac{2\\mu_0\\text{I}^2}{\\pi\\lambda g}$"
-   ],
-   "a": 3,
-   "s": "The magnetic force per unit length between two parallel wires carrying currents $I_1$ and $I_2$ separated by a distance $h$ is given by: $f = \\dfrac{\\mu_0 I_1 I_2}{2\\pi h}$ Given $I_1 = I$ and $I_2 = 2I$ , the upward attractive force per unit length on wire A due to wire B is: $f = \\dfrac{\\mu_0 (I)(2I)}{2\\pi h} = \\dfrac{\\mu_0 I^2}{\\pi h}$ The downward gravitational force per unit length on wire A is its weight per unit length: $W = \\lambda g$ For wire A not to rise from the floor, the upward magnetic force must be less than or equal to the downward gravitational force: $f \\le W$ $\\dfrac{\\mu_0 I^2}{\\pi h} \\le \\lambda g$ $h \\ge \\dfrac{\\mu_0 I^2}{\\pi \\lambda g}$ Therefore, the minimum magnitude of $h$ is $\\dfrac{\\mu_0 I^2}{\\pi \\lambda g}$ . Answer: $\\dfrac{\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/two-infinitely-long-parallel-conducting-wires-a-and-6a3d1aee6497277835df187c"
-  },
-  {
-   "id": "gm-682c9a95c2281abe1696a0ac",
-   "no": 10,
-   "q": "A 2 amp current is flowing through two different small circular copper coils having radii ratio $1: 2$ . The ratio of their respective magnetic moments will be",
-   "o": [
-    "$1: 4$",
-    "$1: 2$",
-    "$2: 1$",
-    "$4: 1$"
-   ],
-   "a": 1,
-   "s": "$\\begin{aligned} &\\text { Magnetic moment } \\mathrm{M}=\\mathrm{I}(\\mathrm{~A})\\\\ &\\begin{aligned} & \\mathrm{M}=\\mathrm{I}\\left(\\pi \\mathrm{r}^2\\right) \\\\ & \\frac{\\mathrm{M}_1}{\\mathrm{M}_2}=\\frac{I \\pi r_1^2}{I \\pi r_2^2}=\\left(\\frac{r_1}{r_2}\\right)^2=\\left(\\frac{1}{2}\\right)^2 \\\\ & \\frac{\\mathrm{M}_1}{\\mathrm{M}_2}=\\frac{1}{4} \\end{aligned} \\end{aligned}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Moment",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2025",
-   "year": 2025,
-   "url": "https://www.getmarks.app/exams/questions/a-2-amp-current-is-flowing-through-two-682c9a95c2281abe1696a0ac"
-  },
-  {
    "id": "gm-66bcc0b3ae81d148616b2b69",
-   "no": 11,
+   "no": 2,
    "q": "An iron bar of length $L$ has magnetic moment $M$ . It is bent at the middle of its length such that the two arms make an angle $60^{\\circ}$ with each other. The magnetic moment of this new magnet is :",
    "o": [
     "$\\frac{M}{2}$",
@@ -228,8 +48,48 @@
    "url": "https://www.getmarks.app/exams/questions/an-iron-bar-of-length-has-magnetic-moment-66bcc0b3ae81d148616b2b69"
   },
   {
+   "id": "gm-6a3d1aeb6497277835df1864",
+   "no": 3,
+   "q": "A current $I_0$ flows through a metallic circular loop of radius $r$ as shown in the figure. Resistance of the segment ABC is half that of ADC. Magnitude of magnetic field at the center O of the loop is :",
+   "o": [
+    "$\\dfrac{\\mu_0 I_0}{2\\pi r}$",
+    "$\\dfrac{\\mu_0 I_0}{12r}$",
+    "$\\dfrac{\\mu_0 I_0}{4r}$",
+    "$\\dfrac{\\mu_0 I_0}{2r}$"
+   ],
+   "a": 2,
+   "s": "From the given figure, the dashed line passing through A, O, and C is straight, indicating that the segments ABC and ADC are semicircles. Let the resistance of segment ADC be $R_{ADC} = 2R$ . Given that the resistance of segment ABC is half that of ADC, we have $R_{ABC} = R$ . The total current $I_0$ splits at point A into two parallel branches. Let $I_1$ be the current through ABC and $I_2$ be the current through ADC. Since the branches are in parallel, the potential difference across them is equal: $I_1 R_{ABC} = I_2 R_{ADC}$ $I_1 (R) = I_2 (2R) \\Rightarrow I_1 = 2I_2$ Applying Kirchhoff's current law at junction A: $I_1 + I_2 = I_0$ $2I_2 + I_2 = I_0 \\Rightarrow 3I_2 = I_0 \\Rightarrow I_2 = \\dfrac{I_0}{3}$ Consequently, $I_1 = \\dfrac{2I_0}{3}$ . The magnetic field at the center of a semicircle carrying current $I$ is given by $B = \\dfrac{\\mu_0 I}{4r}$ . For the left semicircle ABC, the current $I_1$ flows in a counter-clockwise direction. By the right-hand rule, its magnetic field at O is directed out of the plane: $B_1 = \\dfrac{\\mu_0 I_1}{4r} = \\dfrac{\\mu_0}{4r} \\left(\\dfrac{2I_0}{3}\\right) = \\dfrac{\\mu_0 I_0}{6r}$ For the right semicircle ADC, the current $I_2$ flows in a clockwise direction. Its magnetic field at O is directed into the plane: $B_2 = \\dfrac{\\mu_0 I_2}{4r} = \\dfrac{\\mu_0}{4r} \\left(\\dfrac{I_0}{3}\\right) = \\dfrac{\\mu_0 I_0}{12r}$ The straight wire segments carrying current $I_0$ into A and out of C lie on the line passing through O, so they do not contribute to the magnetic field at O. The net magnetic field at the center O is the difference between $B_1$ and $B_2$ since they are in opposite directions: $B_{net} = B_1 - B_2 = \\dfrac{\\mu_0 I_0}{6r} - \\dfrac{\\mu_0 I_0}{12r} = \\dfrac{2\\mu_0 I_0 - \\mu_0 I_0}{12r} = \\dfrac{\\mu_0 I_0}{12r}$ Answer: $\\dfrac{\\mu_0 I_0}{12r}$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-current-flows-through-a-metallic-circular-loop-6a3d1aeb6497277835df1864"
+  },
+  {
+   "id": "gm-682c9a95c2281abe1696a0ac",
+   "no": 4,
+   "q": "A 2 amp current is flowing through two different small circular copper coils having radii ratio $1: 2$ . The ratio of their respective magnetic moments will be",
+   "o": [
+    "$1: 4$",
+    "$1: 2$",
+    "$2: 1$",
+    "$4: 1$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} &\\text { Magnetic moment } \\mathrm{M}=\\mathrm{I}(\\mathrm{~A})\\\\ &\\begin{aligned} & \\mathrm{M}=\\mathrm{I}\\left(\\pi \\mathrm{r}^2\\right) \\\\ & \\frac{\\mathrm{M}_1}{\\mathrm{M}_2}=\\frac{I \\pi r_1^2}{I \\pi r_2^2}=\\left(\\frac{r_1}{r_2}\\right)^2=\\left(\\frac{1}{2}\\right)^2 \\\\ & \\frac{\\mathrm{M}_1}{\\mathrm{M}_2}=\\frac{1}{4} \\end{aligned} \\end{aligned}$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Moment",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-2-amp-current-is-flowing-through-two-682c9a95c2281abe1696a0ac"
+  },
+  {
    "id": "gm-66bcc01aae81d148616b26a6",
-   "no": 12,
+   "no": 5,
    "q": "A uniform conducting wire of length 12 a and resistance R is wound up as a current-carrying coil in the shape of, (i) an equilateral triangle of side a . (ii) a square of side a . The magnetic dipole moments of the coil in each case respectively are:",
    "o": [
     "3 I a 2 &#160;and&#160; 3 I a 2",
@@ -249,7 +109,7 @@
   },
   {
    "id": "gm-66bcc003ae81d148616b25ed",
-   "no": 13,
+   "no": 6,
    "q": "A wire of length L metre carrying a current of I ampere is bent in the form of a circle. Its magnetic moment is,",
    "o": [
     "I L 2 4 &#160; A &#160; m 2",
@@ -269,7 +129,7 @@
   },
   {
    "id": "gm-66bcbf0dae81d148616b1e35",
-   "no": 14,
+   "no": 7,
    "q": "A bar magnet of magnetic moment $M$ placed at right angles to a magnetic induction $B$ . If a force $F$ is experienced by each pole of the magnet. The length of the magnet will be:",
    "o": [
     "$M B / F$",
@@ -289,7 +149,7 @@
   },
   {
    "id": "gm-66bcbe02ae81d148616b15db",
-   "no": 15,
+   "no": 8,
    "q": "A charged particle (charge $q$ ) is moving in a circle of radius $R$ with uniform speed $v$ . The associated magnetic moment $\\mu$ is given by:",
    "o": [
     "$q v R^2$",
@@ -309,7 +169,7 @@
   },
   {
    "id": "gm-682c9a96c2281abe1696a0b2",
-   "no": 16,
+   "no": 9,
    "q": "A model for quantized motion of an electron in a uniform magnetic field $B$ states that the flux passing through the orbit of the electron is $n(h / e)$ where $n$ is an integer, $h$ is Planck's constant and $e$ is the magnitude of electron's charge. According to the model, the magnetic moment of an electron in its lowest energy state will be ( $m$ is the mass of the electron)",
    "o": [
     "$\\frac{h e}{\\pi m}$",
@@ -328,8 +188,48 @@
    "url": "https://www.getmarks.app/exams/questions/a-model-for-quantized-motion-of-an-electron-682c9a96c2281abe1696a0b2"
   },
   {
+   "id": "gm-66bcc0b0ae81d148616b2b4d",
+   "no": 10,
+   "q": "A tightly wound 100 turns coil of radius 10 cm carries a current of 7 A . The magnitude of the magnetic field at the centre of the coil is (Take permeability of free space as $4 \\pi \\times 10^{-7}$ SI units):",
+   "o": [
+    "4.4 T",
+    "4.4 mT",
+    "44 T",
+    "44 mT"
+   ],
+   "a": 2,
+   "s": "The magnitude of magnetic field due to circular coil of $N$ turns is given by $\\begin{aligned} & B_C=\\frac{\\mu_0 i N}{2 R} \\\\ & =\\frac{4 \\pi \\times 10^{-7} \\times 7 \\times 100}{2 \\times 0.1} \\\\ & =4.4 \\times 10^{-3} \\mathrm{~T} \\\\ & =4.4 \\mathrm{mT} \\end{aligned}$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-tightly-wound-100-turns-coil-of-radius-66bcc0b0ae81d148616b2b4d"
+  },
+  {
+   "id": "gm-6a3d1aee6497277835df187c",
+   "no": 11,
+   "q": "Two infinitely long parallel conducting wires A and B carry currents I and $2$ I, respectively, in the same direction. The wire A has uniform mass per unit length $\\lambda$ and lies on an insulated floor. The wire B is kept fixed at a height h above the floor. The minimum magnitude of h so that the wire A does not rise from the floor is : [g is the acceleration due to gravity and $\\mu_0$ is the permeability of free space.]",
+   "o": [
+    "$\\dfrac{4\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
+    "$\\dfrac{\\mu_0\\text{I}^2}{2\\pi\\lambda g}$",
+    "$\\dfrac{\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
+    "$\\dfrac{2\\mu_0\\text{I}^2}{\\pi\\lambda g}$"
+   ],
+   "a": 3,
+   "s": "The magnetic force per unit length between two parallel wires carrying currents $I_1$ and $I_2$ separated by a distance $h$ is given by: $f = \\dfrac{\\mu_0 I_1 I_2}{2\\pi h}$ Given $I_1 = I$ and $I_2 = 2I$ , the upward attractive force per unit length on wire A due to wire B is: $f = \\dfrac{\\mu_0 (I)(2I)}{2\\pi h} = \\dfrac{\\mu_0 I^2}{\\pi h}$ The downward gravitational force per unit length on wire A is its weight per unit length: $W = \\lambda g$ For wire A not to rise from the floor, the upward magnetic force must be less than or equal to the downward gravitational force: $f \\le W$ $\\dfrac{\\mu_0 I^2}{\\pi h} \\le \\lambda g$ $h \\ge \\dfrac{\\mu_0 I^2}{\\pi \\lambda g}$ Therefore, the minimum magnitude of $h$ is $\\dfrac{\\mu_0 I^2}{\\pi \\lambda g}$ . Answer: $\\dfrac{\\mu_0\\text{I}^2}{\\pi\\lambda g}$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Force and Torque on Current Carrying Conductor",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/two-infinitely-long-parallel-conducting-wires-a-and-6a3d1aee6497277835df187c"
+  },
+  {
    "id": "gm-66bcc094ae81d148616b2a71",
-   "no": 17,
+   "no": 12,
    "q": "The magnetic potential energy, when a magnetic bar of magnetic moment $\\vec{m}$ is placed perpendicular to the magnetic field $\\vec{B}$ is",
    "o": [
     "$-\\frac{m B}{2}$",
@@ -346,6 +246,106 @@
    "exam": "NEET,2024",
    "year": 2024,
    "url": "https://www.getmarks.app/exams/questions/the-magnetic-potential-energy-when-a-magnetic-bar-66bcc094ae81d148616b2a71"
+  },
+  {
+   "id": "gm-6a0ae780c9ba4cd28e744030",
+   "no": 13,
+   "q": "A $100$ -turn closely wound circular coil of radius $5$ cm has a magnetic field of $3.14 \\times 10^{-3}$ T at its centre. The current flowing through the coil, and the magnitude of the magnetic moment of this coil are, respectively : (Take $\\mu_0 = 4\\pi \\times 10^{-7}$ T m/A)",
+   "o": [
+    "$2$ A, $10$ A m $^2$",
+    "$2.5$ A, $20$ A m $^2$",
+    "$2$ A, $4$ A m $^2$",
+    "$2.5$ A, $2$ A m $^2$"
+   ],
+   "a": 4,
+   "s": "The magnetic field at the centre of a circular coil is given by: $B = \\dfrac{\\mu_0 N I}{2R}$ Substituting the given values ( $B = 3.14 \\times 10^{-3}$ T, $N = 100$ , $R = 0.05$ m, $\\mu_0 = 4\\pi \\times 10^{-7}$ T m/A): $3.14 \\times 10^{-3} = \\dfrac{4\\pi \\times 10^{-7} \\times 100 \\times I}{2 \\times 0.05}$ Taking $\\pi = 3.14$ : $3.14 \\times 10^{-3} = \\dfrac{4 \\times 3.14 \\times 10^{-5} \\times I}{0.1}$ $10^{-3} = 4 \\times 10^{-4} \\times I$ $I = \\dfrac{10^{-3}}{4 \\times 10^{-4}} = 2.5 \\text{ A}$ The magnetic moment of the coil is given by: $M = N I A = N I (\\pi R^2)$ $M = 100 \\times 2.5 \\times 3.14 \\times (0.05)^2$ $M = 250 \\times 3.14 \\times 0.0025$ $M = 1.9625 \\text{ A m}^2 \\approx 2 \\text{ A m}^2$ Answer: $2.5$ A, $2$ A m $^2$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-turn-closely-wound-circular-coil-of-radius-6a0ae780c9ba4cd28e744030"
+  },
+  {
+   "id": "gm-66bcc066ae81d148616b28fe",
+   "no": 14,
+   "q": "A very long conducting wire is bent in a semi- circular shape from A to B as shown in figure. The magnetic field at point &#160; P for steady current configuration is given by:",
+   "o": [
+    "&#956; 0 i 4 R 1 - 2 &#960; pointed into the page",
+    "&#956; 0 i 4 R pointed into the page",
+    "&#956; 0 i 4 R pointed away from the page",
+    "&#956; 0 i 4 R 1 - 2 &#960; pointed away from the page"
+   ],
+   "a": 4,
+   "s": "Let's consider the following diagram: The formula to calculate the magnetic field B &#8594; 1 due to wire 1 is given by B &#8594; 1 = &#956; 0 i 4 &#960; R &#8855; &#160; &#160; &#160; . . . 1 The formula to calculate the magnetic field B &#8594; 2 due to wire 2 is given by B &#8594; 2 = &#956; 0 i 4 R &#8857; &#160; &#160; &#160; . . . 2 And, the formula to calculate the magnetic field B &#8594; 3 due to wire 3 is given by B &#8594; 3 = &#956; 0 i 4 &#960; R &#8855; &#160; &#160; &#160; . . . 3 Hence, the net magnetic field at P can be written as B &#8594; = B &#8594; 1 + B &#8594; 2 + B &#8594; 3 = &#160; &#956; 0 i 4 &#960; R &#8855; &#160; + &#956; 0 i 4 R &#8857; &#160; + &#160; &#956; 0 i 4 &#960; R &#8855; &#160; = &#956; 0 i 2 &#960; R &#8855; + &#956; 0 i 4 R &#8857; = &#160; - &#956; 0 i 2 &#960; R &#8857; + &#956; 0 i 4 R &#8857; = &#956; 0 i 4 R 1 - 2 &#960; &#8857;",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-very-long-conducting-wire-is-bent-in-66bcc066ae81d148616b28fe"
+  },
+  {
+   "id": "gm-66bcc034ae81d148616b276f",
+   "no": 15,
+   "q": "A long solenoid of radius 1 &#160; mm has 100 &#160; turns per mm . If 1 &#160; A current flows in the solenoid, the magnetic field strength at the centre of the solenoid is:",
+   "o": [
+    "12 . 56 &#215; 10 - 2 &#160; T",
+    "12 . 56 &#215; 10 - 4 &#160; T",
+    "6 . 28 &#215; 10 - 4 &#160; T",
+    "6 . 28 &#215; 10 - 2 &#160; T"
+   ],
+   "a": 1,
+   "s": "Radius = 1 &#160; mm N = 100 &#160; turns per mm Current = 1 &#160; A Magnetic field strength at the centre of the solenoid is, B = &#956; 0 n i = 4 &#960; &#215; 10 - 7 &#215; 100 &#215; 10 3 &#215; 1 &#8658; B = 12 . 56 &#215; 10 - 2 &#160; T",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-long-solenoid-of-radius-1-mm-has-66bcc034ae81d148616b276f"
+  },
+  {
+   "id": "gm-66bcc04dae81d148616b2835",
+   "no": 16,
+   "q": "A closely packed coil having 1000 turns has an average radius of $62.8 \\mathrm{~cm}$ . If current carried by the wire of the coil is $1 \\mathrm{~A}$ , the value of magnetic field produced at the centre of the coil will be (permeability of free space $=4 \\pi \\times 10^7 \\mathrm{H} / \\mathrm{m}$ ) nearly:",
+   "o": [
+    "$10^{-1} \\mathrm{~T}$",
+    "$10^{-2} \\mathrm{~T}$",
+    "$10^2 \\mathrm{~T}$",
+    "$10^{-3} \\mathrm{~T}$"
+   ],
+   "a": 4,
+   "s": "As, magnetic field at centre of coil, $\\begin{aligned} B & =\\frac{\\mu_0 \\mathrm{~N} i}{2 \\mathrm{R}} \\\\ \\mathrm{B} & =\\frac{4 \\pi \\times 10^{-7} \\times 1000 \\times 1}{2 \\times 62.8 \\times 10^{-2}} \\\\ & =\\frac{4 \\times 3.14 \\times 10^{-7} \\times 10^3}{2 \\times 62.8 \\times 10^{-2}} \\\\ & =10^{-3} \\mathrm{~T} \\end{aligned}$",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-closely-packed-coil-having-1000-turns-has-66bcc04dae81d148616b2835"
+  },
+  {
+   "id": "gm-66bcc04dae81d148616b2836",
+   "no": 17,
+   "q": "The shape of the magnetic field lines due to an infinite long, straight current carrying conductor is:",
+   "o": [
+    "a straight line",
+    "circular",
+    "elliptical",
+    "a plane"
+   ],
+   "a": 2,
+   "s": "Straight current carrying wire produces circular magnetic field.",
+   "c": "Magnetic Effects of Current",
+   "topic": "Magnetic Field",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-shape-of-the-magnetic-field-lines-due-66bcc04dae81d148616b2836"
   },
   {
    "id": "gm-682c9a93c2281abe1696a0a3",
@@ -368,188 +368,8 @@
    "url": "https://www.getmarks.app/exams/questions/an-electron-mass-and-charge-moving-with-682c9a93c2281abe1696a0a3"
   },
   {
-   "id": "gm-66bcc066ae81d148616b28ff",
-   "no": 19,
-   "q": "A wire carrying a current I along the positive x-axis has length L . It is kept in a magnetic field B &#8594; = 2 i ^ + 3 j ^ - 4 k ^ &#160; &#160; T . The magnitude of the magnetic force acting on the wire is:",
-   "o": [
-    "3 I L",
-    "3 I L",
-    "5 I L",
-    "5 I L"
-   ],
-   "a": 4,
-   "s": "The formula to calculate the magnetic force acting on the wire is given by F &#8594; = I L &#8594; &#215; B &#8594; &#160; &#160; &#160; . . . 1 As the length of the wire is along positive x-axis, it can be written that L &#8594; = L i ^ &#160; &#160; &#160; . . . 2 Substitute the expressions of the required parameters into equation (2) to obtain the force. F &#8594; = I L i ^ &#215; 2 i ^ + 3 j ^ - 4 k ^ = 3 I L k ^ + 4 I L j ^ &#160; &#160; &#160; . . . 3 Hence, the magnitude of the force can be written as F = 3 I L 2 + 4 I L 2 = &#160; 5 I L",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-wire-carrying-a-current-i-along-the-66bcc066ae81d148616b28ff"
-  },
-  {
-   "id": "gm-66bcc034ae81d148616b276e",
-   "no": 20,
-   "q": "Given below are two statements: Statement I : Biot-Savart's law gives us the expression for the magnetic field strength of an infinitesimal current element I d l of a current carrying conductor only. Statement II : Biot-Savart's law is analogous to Coulomb's inverse square law of charge q , with the former being related to the field produced by a scalar source, I d l while the latter being produced by a vector source, q . In light of above statements choose the most appropriate answer from the options given below:",
-   "o": [
-    "Both Statement I and Statement II are incorrect",
-    "Statement I is correct and Statement II is incorrect",
-    "Statement I is incorrect and Statement II is correct",
-    "Both Statement I and Statement II are correct"
-   ],
-   "a": 1,
-   "s": "Biot–Savart's law is an equation describing the magnetic field generated by a constant electric current(through conductor OR due to charges moving in space like a beam). It relates the magnetic field to the magnitude, direction, length, and proximity of the electric current. Statement II is false as charge q is not a vector.",
-   "c": "Magnetic Effects of Current",
-   "topic": "Biot-Savart's Law and Ampere's Circuital Law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/given-below-are-two-statements-statement-i-66bcc034ae81d148616b276e"
-  },
-  {
-   "id": "gm-66bcc034ae81d148616b2770",
-   "no": 21,
-   "q": "From Ampere's circuital law for a long straight wire of circular cross-section carrying a steady current, the variation of magnetic field in the inside and outside region of the wire is",
-   "o": [
-    "a linearly increasing function of distance upto the boundary of the wire and then linearly decreasing for the outside region.",
-    "a linearly increasing function of distance r upto the boundary of the wire and then decreasing one with 1 r dependence for the outside region.",
-    "a linearly decreasing function of distance upto the boundary of the wire and then a linearly increasing one for the outside region",
-    "uniform and remains constant for both the regions."
-   ],
-   "a": 2,
-   "s": "If the current density in the wire is J then For r &#60; R &#8750; B &#8594; &#183; d l &#8594; = &#956; 0 i &#8658; &#160;&#160; B 2 &#960; r = &#956; 0 J &#960; r 2 &#8658; &#160;&#160; B = &#956; 0 J 2 r &#8658; B &#8733; r For r &#62; R &#8750; B &#8594; &#183; d l &#8594; = &#956; 0 i &#8594; &#8658; &#160; B 2 &#960; r = &#956; 0 &#960; R 2 J &#8658; &#160; B = &#956; 0 R 2 J 2 r &#8658; B &#8733; 1 r",
-   "c": "Magnetic Effects of Current",
-   "topic": "Biot-Savart's Law and Ampere's Circuital Law",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/from-ampere-s-circuital-law-for-a-long-66bcc034ae81d148616b2770"
-  },
-  {
-   "id": "gm-66bcc04dae81d148616b2838",
-   "no": 22,
-   "q": "The magnetic field on the axis of a circular loop of radius $100 \\mathrm{~cm}$ carrying current $I=\\sqrt{2} \\mathrm{~A}$ , at point $1 \\mathrm{~m}$ away from the centre of the loop is given by:",
-   "o": [
-    "$3.14 \\times 10^{-7} \\mathrm{~T}$",
-    "$6.28 \\times 10^{-7} \\mathrm{~T}$",
-    "$3.14 \\times 10^{-4} \\mathrm{~T}$",
-    "$6.28 \\times 10^{-4} \\mathrm{~T}$"
-   ],
-   "a": 1,
-   "s": "As per question, we have; $\\begin{aligned} \\mathrm{B} & =\\mathrm{B}_0 \\sin ^3 \\theta \\\\ & =\\frac{\\mu_0 \\mathrm{I}}{2 \\pi} \\sin ^3\\left(45^{\\circ}\\right) \\\\ & =\\frac{4 \\pi \\times 10^{-7} \\times \\sqrt{2}}{2 \\times 1}\\left(\\frac{1}{\\sqrt{2}}\\right)^3 \\\\ & =3.14 \\times 10^{-7} \\mathrm{~T} \\end{aligned}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Field",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/the-magnetic-field-on-the-axis-of-a-66bcc04dae81d148616b2838"
-  },
-  {
-   "id": "gm-66bcc04dae81d148616b2837",
-   "no": 23,
-   "q": "Two very long, straight, parallel conductors A and $\\mathrm{B}$ carry current of $5 \\mathrm{~A}$ and $10 \\mathrm{~A}$ respectively and are at a distance of $10 \\mathrm{~cm}$ from each other. The direction of current in two conductors is same. The force acting per unit length between two conductors is $\\left(\\mu_0=4 \\pi \\times 10^{-7}\\right.$ SI unit):",
-   "o": [
-    "$2 \\times 10^{-4} \\mathrm{Nm}^{-1}$ and is attractive",
-    "$2 \\times 10^{-4} \\mathrm{Nm}^{-1}$ and is repulsive",
-    "$1 \\times 10^{-4} \\mathrm{Nm}^{-1}$ and is attractive",
-    "$1 \\times 10^{-4} \\mathrm{Nm}^{-1}$ and is repulsive"
-   ],
-   "a": 3,
-   "s": "As per question, $\\begin{aligned} \\frac{\\mathrm{F}}{l} & =\\frac{\\mu_{\\mathrm{o}}}{4 \\pi} \\times \\frac{2 \\mathrm{I}_1 \\mathrm{I}_2}{r} \\\\ & =\\frac{4 \\pi \\times 10^{-7} \\times 2 \\times 5 \\times 10}{2 \\pi \\times 0.1} \\\\ & =10^{-4} \\mathrm{Nm}^{-1} \\end{aligned}$ The nature of the force is attractive. (where, the symbols have their usual meanings)",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/two-very-long-straight-parallel-conductors-a-and-66bcc04dae81d148616b2837"
-  },
-  {
-   "id": "gm-66bcc07fae81d148616b29c7",
-   "no": 24,
-   "q": "A long straight wire of length $2 \\mathrm{~m}$ and mass $250 \\mathrm{~g}$ is suspended horizontally in a uniform horizontal magnetic field of $0.7 \\mathrm{~T}$ . The amount of current flowing through the wire will be $\\left(g=9.8 \\mathrm{~ms}^{-2}\\right)$",
-   "o": [
-    "$2.75 \\mathrm{~A}$",
-    "$1.75 \\mathrm{~A}$",
-    "$2.45 \\mathrm{~A}$",
-    "$2.25 \\mathrm{~A}$"
-   ],
-   "a": 2,
-   "s": "we know $\\begin{aligned} & F=m g \\\\ & I \\ell B=m g\\end{aligned}$ $I=\\frac{m g}{\\ell B}=\\frac{250 \\times 10^{-3} \\times 9.8}{(2)(0.7)}$ $\\begin{aligned} & I=1750 \\times 10^{-3} \\mathrm{~A} \\\\ & I=1.75 \\mathrm{~A}\\end{aligned}$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/a-long-straight-wire-of-length-and-mass-66bcc07fae81d148616b29c7"
-  },
-  {
-   "id": "gm-66bcbfaaae81d148616b2321",
-   "no": 25,
-   "q": "A metallic rod of mass per unit length 0.5 &#160; kg &#160; m - 1 is lying horizontally on a smooth inclined plane which makes an angle 30 o with the horizontal. The rod is not allowed to slide down by flowing a current through it when a magnetic field of induction 0 . 25 &#160; T is acting on it in the vertical direction. The current flowing in the rod to keep it stationary is",
-   "o": [
-    "14 . 76 &#160; A",
-    "5 . 98 &#160; A",
-    "7 . 14 &#160; A",
-    "11 . 32 &#160; A"
-   ],
-   "a": 4,
-   "s": "For equilibrium of conductor i l B cos &#8289; &#952; = m g sin &#8289; &#952; i = m g l B tan &#8289; &#952; = m l g tan &#8289; &#952; B &#160; i = 0.5 &#215; 9.8 0.25 &#215; 1 3 = 11.3 &#160;A .",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2018",
-   "year": 2018,
-   "url": "https://www.getmarks.app/exams/questions/a-metallic-rod-of-mass-per-unit-length-66bcbfaaae81d148616b2321"
-  },
-  {
-   "id": "gm-66bcbf93ae81d148616b226d",
-   "no": 26,
-   "q": "An arrangement of three parallel straight wires placed perpendicular to plane of paper carrying same current I along the same direction is shown in Figure. Magnitude of force per unit length on the middle wire B is given by",
-   "o": [
-    "μ 0 I 2 2 π d",
-    "2 μ 0 I 2 π d",
-    "2 μ 0 I 2 π d",
-    "μ 0 I 2 2 π d"
-   ],
-   "a": 4,
-   "s": "Force per unit length between two parallel long current carrying wires is = &#956; 0 I 1 I 2 2&#960;d Here, force between BC and AB will be same in magnitude. F B C = F B A = &#956; 0 I 2 2 &#960; d F r e s = F B C 2 + F B A 2 &#10233; F r e s = 2 &#956; 0 I 2 2 &#960; d = &#956; 0 I 2 2 &#960; d",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/an-arrangement-of-three-parallel-straight-wires-placed-66bcbf93ae81d148616b226d"
-  },
-  {
-   "id": "gm-66bcbf94ae81d148616b226e",
-   "no": 27,
-   "q": "A 250 -Turn rectangular coil of length 2.1 cm and width 1.25 cm carries a current of 85 &#160;&#956;A and subjected to a magnetic field of strength 0.85 T. Work done for rotating the coil by 180 &#176; against the torque is:",
-   "o": [
-    "9.1 μJ",
-    "4.55 μJ",
-    "2.3 μJ",
-    "1.15 μJ"
-   ],
-   "a": 1,
-   "s": "W = M B &#160; cos &#8289; &#952; 1 - cos &#8289; &#952; 2 When it is rotated by angle 180 o then &#952; 1 = 0 &#176; and &#952; 2 = 180 &#176; W = 2 M B W = 2 N I A B = 2 &#215; 250 &#215; 85 &#215; 10 - 6 &#160; 1.25 &#215; 2.1 &#215; 10 - 4 &#215; 85 &#215; 10 - 2 = 9.1 &#160; &#956;J",
-   "c": "Magnetic Effects of Current",
-   "topic": "Force and Torque on Current Carrying Conductor",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2017",
-   "year": 2017,
-   "url": "https://www.getmarks.app/exams/questions/a-250-turn-rectangular-coil-of-length-2-1-66bcbf94ae81d148616b226e"
-  },
-  {
    "id": "gm-66bcc01bae81d148616b26a7",
-   "no": 28,
+   "no": 19,
    "q": "In the product F &#8594; = q ( v &#8594; &#215; B &#8594; ) = q v &#8594; &#215; B i ^ + B j ^ + B 0 k ^ For q = 1 and v &#8594; = 2 i ^ + 4 j ^ + 6 k ^ and F &#8594; = 4 i ^ - 20 j ^ + 12 k ^ What will be the complete expression for B &#8594; ?",
    "o": [
     "- 8 &#305; ^ - 8 j ^ - 6 k ^",
@@ -569,7 +389,7 @@
   },
   {
    "id": "gm-66bcbfedae81d148616b253b",
-   "no": 29,
+   "no": 20,
    "q": "A long solenoid of 50 &#160; cm length having 100 turns carries a current of 2.5 &#160; A . The magnetic field at the centre of the solenoid is: &#956; 0 = 4 &#960; &#215; 10 &#8722; 7 T &#160; m &#160; A &#8722; 1",
    "o": [
     "3.14 &#215; 10 &#8211; 4 &#160; T",
@@ -589,7 +409,7 @@
   },
   {
    "id": "gm-66bcbf0dae81d148616b1e34",
-   "no": 30,
+   "no": 21,
    "q": "A long straight wire carries a certain current and produces a magnetic field $2 \\times 10^{-4} \\frac{\\text { Weber }}{\\mathrm{m}^2}$ at a perpendicular distance of $5 \\mathrm{~cm}$ from the wire. An electron situated at $5 \\mathrm{~cm}$ from the wire moves with a velocity $10^7 \\mathrm{~m} / \\mathrm{s}$ towards the wire along perpendicular to it. The force experienced by the electron will be (change on electron $1.6 \\times 10^{-19} \\mathrm{C}$ )",
    "o": [
     "$3.2 \\mathrm{~N}$",
@@ -609,7 +429,7 @@
   },
   {
    "id": "gm-66bcbf0dae81d148616b1e36",
-   "no": 31,
+   "no": 22,
    "q": "A circular $A B C D$ carrying a current ' $i$ ' is placed in a uniform magnetic field, if the magnetic force on the segment $A B$ is $\\vec{F}$ , the force on the remaining segment BCDA is:",
    "o": [
     "$-\\vec{F}$",
@@ -629,7 +449,7 @@
   },
   {
    "id": "gm-66bcbe02ae81d148616b15da",
-   "no": 32,
+   "no": 23,
    "q": "In a mass spectrometer for measuring the masses of ions, the ions are initially accelerated by an electric potential V and then made to describe semicircular paths of radius $R$ using a magnetic field $B$ . If $V$ and $B$ are kept constant, the ratio $\\left(\\frac{\\text { charge on the ion }}{\\text { mass of the ion }}\\right)$ will be proportional to:",
    "o": [
     "$\\frac{1}{R^2}$",
@@ -649,7 +469,7 @@
   },
   {
    "id": "gm-66bcbe02ae81d148616b15dc",
-   "no": 33,
+   "no": 24,
    "q": "Under the influence of a uniform magnetic field a charged particle is moving in a circle of radius $R$ with constant speed $v$ . The time period of the motion:",
    "o": [
     "depends on both $R$ and $v$",
@@ -666,26 +486,6 @@
    "exam": "NEET,2007",
    "year": 2007,
    "url": "https://www.getmarks.app/exams/questions/under-the-influence-of-a-uniform-magnetic-field-66bcbe02ae81d148616b15dc"
-  },
-  {
-   "id": "gm-66bcbdd0ae81d148616b144c",
-   "no": 34,
-   "q": "A coil in the shape of an equilateral triangle of side $l$ is suspended between the pole of a permanent magnet such that $B$ is in plane of the coil. If due to current $i$ in the triangle a torque $\\tau$ acts on it, the side $l$ of the triangle is:",
-   "o": [
-    "$\\frac{2}{\\sqrt{3}}\\left(\\frac{\\tau}{B i}\\right)$",
-    "$2\\left(\\frac{\\tau}{\\sqrt{3} B i}\\right)^{1 / 2}$",
-    "$\\frac{2}{\\sqrt{3}}\\left(\\frac{\\tau}{B i}\\right)^{1 / 2}$",
-    "$\\frac{1}{\\sqrt{3}} \\frac{\\tau}{B i}$"
-   ],
-   "a": 2,
-   "s": "Since $I=M B=(I A) B=I \\frac{\\sqrt{3}}{4} l^2 B$ $$ \\Rightarrow \\quad l=2\\left(\\frac{I}{\\sqrt{3} B I}\\right)^{1 / 2} $$",
-   "c": "Magnetic Effects of Current",
-   "topic": "Magnetic Dipole",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2005",
-   "year": 2005,
-   "url": "https://www.getmarks.app/exams/questions/a-coil-in-the-shape-of-an-equilateral-66bcbdd0ae81d148616b144c"
   }
  ]
 }

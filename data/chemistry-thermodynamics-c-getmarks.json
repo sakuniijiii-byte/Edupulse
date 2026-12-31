@@ -1,0 +1,231 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Thermodynamics (C)",
+ "subject": "chemistry",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-66bcc09cae81d148616b2ab0",
+   "no": 1,
+   "q": "Choose the correct statement for the work done in the expansion and heat absorbed or released when 5 litres of an ideal gas at 10 atmospheric pressure isothermally expands into vacuum until volume is 15 litres:",
+   "o": [
+    "Both the heat and work done will be greater than zero",
+    "Heat absorbed will be|less than zero and work done will be positive",
+    "Work done will be zero and heat will also be zero",
+    "Work done will be greater than zero and heat will remain zero"
+   ],
+   "a": 3,
+   "s": "Since it is isothermal, $\\Delta \\mathrm{T}=0$ $\\Delta \\mathrm{U}=\\mathrm{nC} \\mathrm{C}_{\\mathrm{v}} \\Delta \\mathrm{T}=0$ Since expansion is taking place against vacuum $P_{\\text {ext }}=0$ $W=-P$ ex $\\Delta V=0$ From first law of thermodynamics, $\\Delta U=q+W$ $0=q+0$ $q=0$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/choose-the-correct-statement-for-the-work-done-66bcc09cae81d148616b2ab0"
+  },
+  {
+   "id": "gm-6a0ae782c9ba4cd28e744043",
+   "no": 2,
+   "q": "Consider the following reaction : $2\\text{A (g)} + \\text{B (g)} \\rightarrow 2\\text{D (g)}$ $\\Delta U^{\\ominus} = -10$ kJ mol $^{-1}$ and $\\Delta S^{\\ominus} = -44$ J K $^{-1}$ at $298$ K. Identify the correct option with $\\Delta G^{\\ominus}$ for the reaction and spontaneity of the reaction at $298$ K. (Given : $R = 8.31$ J mol $^{-1}$ K $^{-1}$ )",
+   "o": [
+    "$-1.635$ kJ mol $^{-1}$ , spontaneous",
+    "$-0.63568$ kJ mol $^{-1}$ , spontaneous",
+    "$+0.63568$ kJ mol $^{-1}$ , non-spontaneous",
+    "$+1.635$ kJ mol $^{-1}$ , non-spontaneous"
+   ],
+   "a": 3,
+   "s": "The change in the number of moles of gaseous species is: $\\Delta n_g = n_p - n_r = 2 - (2 + 1) = -1$ The standard enthalpy change $\\Delta H^{\\ominus}$ is given by: $\\Delta H^{\\ominus} = \\Delta U^{\\ominus} + \\Delta n_g R T$ Substituting the given values: $\\Delta H^{\\ominus} = -10 + (-1) \\times (8.31 \\times 10^{-3}) \\times 298$ $\\Delta H^{\\ominus} = -10 - 2.47638 = -12.47638 \\text{ kJ mol}^{-1}$ The standard Gibbs free energy change $\\Delta G^{\\ominus}$ is: $\\Delta G^{\\ominus} = \\Delta H^{\\ominus} - T \\Delta S^{\\ominus}$ $\\Delta G^{\\ominus} = -12.47638 - 298 \\times (-44 \\times 10^{-3})$ $\\Delta G^{\\ominus} = -12.47638 + 13.112 = +0.63562 \\text{ kJ mol}^{-1}$ Since $\\Delta G^{\\ominus} > 0$ , the reaction is non-spontaneous. Answer: $+0.63568$ kJ mol $^{-1}$ , non-spontaneous",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-following-reaction-kj-mol-and-6a0ae782c9ba4cd28e744043"
+  },
+  {
+   "id": "gm-6a0ae785c9ba4cd28e74405d",
+   "no": 3,
+   "q": "At a certain temperature, $T$ (K), during a process, $500$ J is absorbed by the system and work of $200$ J is done by the system. Then, change in internal energy of the system is :",
+   "o": [
+    "$400$ J",
+    "$300$ J",
+    "$700$ J",
+    "$500$ J"
+   ],
+   "a": 2,
+   "s": "According to the first law of thermodynamics: $\\Delta U = q + W$ Heat absorbed by the system, $q = +500$ J Work done by the system, $W = -200$ J Substituting the given values: $\\Delta U = 500 + (-200) = 300$ J Answer: $300$ J",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/at-a-certain-temperature-k-during-a-process-6a0ae785c9ba4cd28e74405d"
+  },
+  {
+   "id": "gm-6a3d1af26497277835df18a0",
+   "no": 4,
+   "q": "Consider the reversible processes for $1.0$ mol of an ideal gas as shown in the figure. Processes 2 and 4 are adiabatic. $w_1$ , $w_2$ , $w_3$ and $w_4$ represent work done (in calories) in the processes 1, 2, 3 and 4, respectively; $\\Delta U_2$ and $\\Delta U_4$ are changes in the internal energy for the processes 2 and 4, respectively. [use R $=2$ cal K $^{-1}$ mol $^{-1}$ ] The correct option is",
+   "o": [
+    "$w_1+w_2+w_3+w_4=0$",
+    "$w_1+w_3=-2T_1\\ln\\dfrac{V_2}{V_1}-2T_2\\ln\\dfrac{V_4}{V_3}$",
+    "$w_2+w_4=\\Delta U_2-\\Delta U_4$",
+    "$w_1+w_2=2T_1\\ln\\dfrac{V_2}{V_1}$"
+   ],
+   "a": 2,
+   "s": "Using the IUPAC sign convention for thermodynamics, work done is given by $w = -\\int p dV$ . For the isothermal reversible process 1 (from volume $V_1$ to $V_2$ at constant temperature $T_1$ ): $w_1 = -nRT_1 \\ln\\left(\\dfrac{V_2}{V_1}\\right)$ Given $n = 1$ mol and $R = 2$ cal K $^{-1}$ mol $^{-1}$ , we have: $w_1 = -2T_1 \\ln\\left(\\dfrac{V_2}{V_1}\\right)$ For the isothermal reversible process 3 (from volume $V_3$ to $V_4$ at constant temperature $T_2$ ): $w_3 = -nRT_2 \\ln\\left(\\dfrac{V_4}{V_3}\\right) = -2T_2 \\ln\\left(\\dfrac{V_4}{V_3}\\right)$ Adding the work done in these two processes: $w_1 + w_3 = -2T_1 \\ln\\left(\\dfrac{V_2}{V_1}\\right) - 2T_2 \\ln\\left(\\dfrac{V_4}{V_3}\\right)$ Let us also verify the other options to be sure. For option (1): The net work done in a reversible cycle is the area enclosed by the $p-V$ curve, which is non-zero. Thus, $w_1 + w_2 + w_3 + w_4 \\neq 0$ . For option (3): In adiabatic processes, $q = 0$ , so from the first law of thermodynamics, $\\Delta U = w$ . Therefore, $w_2 = \\Delta U_2$ and $w_4 = \\Delta U_4$ . This gives $w_2 + w_4 = \\Delta U_2 + \\Delta U_4$ . Since internal energy is a state function, for the complete cycle $\\Delta U_{cycle} = \\Delta U_1 + \\Delta U_2 + \\Delta U_3 + \\Delta U_4 = 0$ . For isothermal processes 1 and 3, $\\Delta U_1 = 0$ and $\\Delta U_3 = 0$ . Thus, $\\Delta U_2 + \\Delta U_4 = 0$ , which means $w_2 + w_4 = 0$ . However, $\\Delta U_2 - \\Delta U_4 = \\Delta U_2 - (-\\Delta U_2) = 2\\Delta U_2 \\neq 0$ . Hence, $w_2 + w_4 \\neq \\Delta U_2 - \\Delta U_4$ . For option (4): $w_1 + w_2 = -2T_1 \\ln\\left(\\dfrac{V_2}{V_1}\\right) + \\Delta U_2 \\neq 2T_1 \\ln\\left(\\dfrac{V_2}{V_1}\\right)$ . Answer: $w_1+w_3=-2T_1\\ln\\dfrac{V_2}{V_1}-2T_2\\ln\\dfrac{V_4}{V_3}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-the-reversible-processes-for-mol-of-an-6a3d1af26497277835df18a0"
+  },
+  {
+   "id": "gm-66bcc0b4ae81d148616b2b6e",
+   "no": 5,
+   "q": "Match List I with List II. Choose the correct answer from the options given below:",
+   "o": [
+    "A-IV, B-II, C-III, D-I",
+    "A-I, B-II, C-III, D-IV",
+    "A-II, B-III, C-IV, D-I",
+    "A-IV, B-III, C-II, D-I"
+   ],
+   "a": 3,
+   "s": "(A) Isothermal process $\\Rightarrow$ Temperature is constant throughout the process (B) Isochoric process $\\Rightarrow$ Volume is constant throughout the process (C) Isobaric process $\\Rightarrow$ Pressure is constant throughout the process (D) Adiabatic process $\\Rightarrow$ No exchange of heat (q) between system and surrounding",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-choose-the-66bcc0b4ae81d148616b2b6e"
+  },
+  {
+   "id": "gm-66bcc0a0ae81d148616b2ad0",
+   "no": 6,
+   "q": "For the following reaction at 300 K $\\mathrm{A}_2(\\mathrm{~g})+3 \\mathrm{~B}_2(\\mathrm{~g}) \\rightarrow 2 \\mathrm{AB}_3(\\mathrm{~g})$ the enthalpy change is +15 kJ then the internal energy change is:",
+   "o": [
+    "$\\quad 19988.4 \\mathrm{~J}$",
+    "200 J",
+    "1999 J",
+    "1.9988 kJ"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{A}_2(\\mathrm{~g})+3 \\mathrm{~B}_2(\\mathrm{~g}) \\rightarrow 2 \\mathrm{AB}_3(\\mathrm{~g})$ $\\Delta n_{(\\mathrm{g})}=\\mathrm{n}_{(\\mathrm{P})}-\\mathrm{n}_{(\\mathrm{R})}$ $=2-3-1=-2$ $\\Delta H=\\Delta U+\\Delta n_g R T$ $15 \\times 1000=\\Delta U-2 \\times 8.314 \\times 300$ $\\Delta U=15000+600 \\times 8.314$ $=15000+6 \\times 831.4$ $=15000+4988.4$ $\\Delta U=19988.4 \\mathrm{~J}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/for-the-following-reaction-at-300-k-the-66bcc0a0ae81d148616b2ad0"
+  },
+  {
+   "id": "gm-66bcc06aae81d148616b291e",
+   "no": 7,
+   "q": "Which amongst the following options is the correct relation between change in enthalpy and change in internal energy?",
+   "o": [
+    "&#8710; H + &#8710; U = &#8710; n g R",
+    "&#8710; H = &#8710; U - &#8710; n g RT",
+    "&#8710; H = &#8710; U + &#8710; n g RT",
+    "&#8710; H - &#8710; U = - &#8710; n g RT"
+   ],
+   "a": 3,
+   "s": "Correct relation between change in enthalpy and change in internal energy is &#8710; H = &#8710; U + &#8710; n g RT As we know, &#8710; H = &#8710; U + P &#8710; V &#160; . . . . ( i ) For an ideal gas PV = nRT For reactant, PV A = n A RT For product, PV B = n B RT Thus, P ( V B - V A ) = ( n B - n A ) RT P &#8710; V = &#8710; n g RT &#160; . . . . . . ( ii ) Substituting (ii) in (i), we get &#8756; &#8710; H = &#8710; U + &#8710; n g RT",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/which-amongst-the-following-options-is-the-correct-66bcc06aae81d148616b291e"
+  },
+  {
+   "id": "gm-66bcc0b8ae81d148616b2b8e",
+   "no": 8,
+   "q": "The work done during reversible isothermal expansion of one mole of hydrogen gas at $25^{\\circ} \\mathrm{C}$ from pressure of 20 atmosphere to 10 atmosphere is (Given $\\mathrm{R}=2.0 \\mathrm{cal} \\mathrm{K}^{-1} \\mathrm{~mol}^{-1}$ )",
+   "o": [
+    "-413.14 calories",
+    "413.14 calories",
+    "100 calories",
+    "0 calorie"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} W_{\\text {rev, iso }} & =-2.303 n R T \\log \\frac{P_i}{P_f} \\\\ & =-2.303 \\times 1 \\times 2 \\times 298 \\times \\log 2 \\\\ & =-2.303 \\times 1 \\times 2 \\times 298 \\times 0.3 \\\\ & =-413.14 \\text { calories }\\end{aligned}$",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-work-done-during-reversible-isothermal-expansion-of-66bcc0b8ae81d148616b2b8e"
+  },
+  {
+   "id": "gm-66bcc09eae81d148616b2abf",
+   "no": 9,
+   "q": "For an endothermic reaction: (A) $\\mathrm{qp}_{\\mathrm{p}}$ is negative. (B) $\\Delta_r H$ is positive. (C) $\\Delta_r \\mathrm{H}$ is negative. (D) $\\mathrm{q}_{\\mathrm{p}}$ is positive. Choose the correct answer from the options given below:",
+   "o": [
+    "B and D",
+    "C and D",
+    "A and B",
+    "A and C"
+   ],
+   "a": 1,
+   "s": "For endothermic reactions, $\\Delta \\mathrm{H}_{\\mathrm{r}}=$ positive (Heat is absorbed) $\\Delta H=E_{a(f)}-E_{a(b)}$",
+   "c": "Thermodynamics (C)",
+   "topic": "Laws of Thermochemistry and Enthalpy Change",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/for-an-endothermic-reaction-a-is-negative-b-66bcc09eae81d148616b2abf"
+  },
+  {
+   "id": "gm-66bcc0b4ae81d148616b2b71",
+   "no": 10,
+   "q": "In which of the following processes entropy increases? A. A liquid evaporates to vapour. B. Temperature of a crystalline solid lowered from 130 K to 0 K . C. $2 \\mathrm{NaHCO}_{3(\\mathrm{~s})} \\rightarrow \\mathrm{Na}_2 \\mathrm{CO}_{3(\\mathrm{~s})}+\\mathrm{CO}_{2(\\mathrm{~g})}+\\mathrm{H}_2 \\mathrm{O}_{(\\mathrm{g})}$ D. $\\mathrm{Cl}_{2(\\mathrm{~g})} \\rightarrow 2 \\mathrm{Cl}_{(\\mathrm{g})}$ Choose the correct answer from the options given below:",
+   "o": [
+    "A, B and D",
+    "A, C and D",
+    "C and D",
+    "A and C"
+   ],
+   "a": 2,
+   "s": "When a liquid evaporates to vapour entropy increases $2 \\mathrm{NaHCO}_{3(\\mathrm{~s})} \\rightarrow \\mathrm{Na}_2 \\mathrm{CO}_{3(\\mathrm{~s})}+\\mathrm{CO}_{2(\\mathrm{~g})}+\\mathrm{H}_2 \\mathrm{O}_{(\\mathrm{g})}$ Number of gaseous product molecules increases so entropy increases. $\\mathrm{Cl}_{2(\\mathrm{~g})} \\rightarrow 2 \\mathrm{Cl}_{(\\mathrm{g})}$ 1 mole $\\mathrm{Cl}_{2(\\mathrm{~g})}$ form $2 \\mathrm{~mol} \\mathrm{Cl}_{(\\mathrm{g})}$ . So entropy increases.",
+   "c": "Thermodynamics (C)",
+   "topic": "Entropy and Second law of thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/in-which-of-the-following-processes-entropy-increases-66bcc0b4ae81d148616b2b71"
+  },
+  {
+   "id": "gm-66bcbfdaae81d148616b24a2",
+   "no": 11,
+   "q": "Reversible expansion of an ideal gas under isothermal and adiabatic conditions are as shown in the figure. $A B \\rightarrow$ Isothermal expansion $A C \\rightarrow$ Adiabatic expansion Which of the following option is not correct?",
+   "o": [
+    "$\\Delta S_{\\text {isothermal }}>\\Delta S_{\\text {adiabatic }}$",
+    "$T_A=T_B$",
+    "$W_{\\text {isothermal }}>W_{\\text {adiabatic }}$",
+    "$T_c>T_A$"
+   ],
+   "a": 4,
+   "s": "From first law of thermodynamics, $$ \\Delta \\mathrm{U}=\\mathrm{q}+\\mathrm{W} $$ In adiabatic expansion, $q=0$ $$ \\therefore \\quad \\Delta \\mathrm{U}=\\mathrm{W} $$ During expansion of a gas $w$ is negative i.e $w < 0$ or $\\Delta \\mathrm{U} < 0$ . We know that, $\\Delta \\mathrm{U}=\\mathrm{nC}_{\\mathrm{V}} \\Delta \\mathrm{T}$ $$ \\begin{array}{lclc} \\therefore & \\mathrm{nC}_{\\mathrm{V}} \\Delta \\mathrm{T} < 0 & \\text { or } & \\Delta \\mathrm{T} < 0 \\\\ \\therefore & \\mathrm{T}_{\\mathrm{C}}-\\mathrm{T}_{\\mathrm{A}} < 0 & \\text { or } & \\mathrm{T}_{\\mathrm{C}} < \\mathrm{T}_{\\mathrm{A}} \\end{array} $$ Thus, option (4) is incorrect while the remaining options are correct.",
+   "c": "Thermodynamics (C)",
+   "topic": "First Law and Basic Fundamentals of Thermodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/reversible-expansion-of-an-ideal-gas-under-isothermal-66bcbfdaae81d148616b24a2"
+  }
+ ]
+}

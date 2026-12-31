@@ -1,4 +1,4 @@
-# MARKS public surface probe — 2026-12-31T15:35:44.434Z
+# MARKS public surface probe — 2026-12-31T15:45:12.855Z
 
 ## Sitemaps
 
@@ -49,7 +49,7 @@
 | `/exams/sitemaps/sitemap-questions-neet-pg.xml` | 404 | — | — | — | — | — |  |
 | `/exams/sitemaps/sitemap-questions-aiims.xml` | 404 | — | — | — | — | — |  |
 | `/exams/sitemaps/sitemap-questions-jipmer.xml` | 404 | — | — | — | — | — |  |
-| `[api]/api/v1/version/update?currentVersion=1.8.2` | 200 | application/json | — | — | — | — | json {"keys":["success","message","data"],"success":true,"message":"Successfully checked version updates.","dataType":"object |
+| `[api]/api/v1/version/update?currentVersion=1.8.2` | 200 | application/json | — | — | — | — | json {"keys":["success","message","data"],"success":true,"message":"Successfully checked version updates.","dataType":"object; saved: `docs/getmarks-public/prob |
 | `[api]/api/v1/content/examCategory/615d3e0cc52ffa3c944600db` | 404 | application/json | — | — | — | — | body: {"success":false,"error":{"type":"notFoundError","message":"Can't find /api/v1/content/examCategory/ |
 | `[api]/api/v1/content/examCategory/615d3e0cc52ffa3c944600db/exams` | 404 | application/json | — | — | — | — | body: {"success":false,"error":{"type":"notFoundError","message":"Can't find /api/v1/content/examCategory/ |
 | `[api]/api/v1/content/exam?examId=616059730283de43c87e3e22` | 404 | application/json | — | — | — | — | body: {"success":false,"error":{"type":"notFoundError","message":"Can't find /api/v1/content/exam?examId=6 |
@@ -60,4 +60,4 @@
 | `[api]/api/v1/ncert/sentence-questions` | 404 | application/json | — | — | — | — | body: {"success":false,"error":{"type":"notFoundError","message":"Can't find /api/v1/ncert/sentence-questi |
 | `[api]/api/v4/ncert/books` | 401 | application/json | — | — | — | — | body: {"success":false,"error":{"code":"authTokenError","type":"authenticationError","message":"You are no |
 | `[api]/api/v1/pyq-marked-ncert` | 404 | application/json | — | — | — | — | body: {"success":false,"error":{"type":"notFoundError","message":"Can't find /api/v1/pyq-marked-ncert on t |
-| `[api]/api/v1/content/examCategory?examId=616059730283de43c87e3e22` | 200 | application/json | — | — | — | — | json {"keys":["success","message","data"],"success":true,"message":"Successfully fetched exam categories.","dataType":"array( |
+| `[api]/api/v1/content/examCategory?examId=616059730283de43c87e3e22` | 200 | application/json | — | — | — | — | json {"keys":["success","message","data"],"success":true,"message":"Successfully fetched exam categories.","dataType":"array(; saved: `docs/getmarks-public/prob |

@@ -8,48 +8,28 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-6a3d1af06497277835df1893",
+   "id": "gm-6a3d1af16497277835df1896",
    "no": 1,
-   "q": "The standard electrode potential ( $E^\\circ$ ) for the half-cell reaction $\\text{Fe}^{3+}+e^-\\rightarrow\\text{Fe}^{2+}$ at $298$ K is (Given: $E^\\circ(\\text{Fe}^{3+}/\\text{Fe})=-0.04$ V and $E^\\circ(\\text{Fe}^{2+}/\\text{Fe})=-0.44$ V at $298$ K)",
+   "q": "For a salt $\\text{XY}$ , which is a strong electrolyte, the plot of $\\Lambda_m$ versus $\\sqrt{c}$ has a slope of $-90.0$ S cm $^2$ mol $^{-3/2}$ L $^{1/2}$ at $298$ K. At $0.01$ M concentration of $\\text{XY}$ , the value of $\\Lambda_m$ is $145.0$ S cm $^2$ mol $^{-1}$ . The limiting molar conductivity of $\\text{Y}^-$ ion ( $\\lambda^0_{Y^-}$ , in S cm $^2$ mol $^{-1}$ ) at $298$ K will be (Given : $\\lambda^0_{X^+}=74.0$ S cm $^2$ mol $^{-1}$ )",
    "o": [
-    "$+0.92$ V",
-    "$+0.40$ V",
-    "$+0.76$ V",
-    "$-0.48$ V"
+    "$76.0$",
+    "$80.0$",
+    "$100.0$",
+    "$90.0$"
    ],
-   "a": 3,
-   "s": "The given half-cell reactions are: $\\text{Fe}^{3+} + 3e^- \\rightarrow \\text{Fe}$ , $E^\\circ_1 = -0.04$ V $\\Delta G^\\circ_1 = -n_1FE^\\circ_1 = -3 \\times F \\times (-0.04) = 0.12F$ $\\text{Fe}^{2+} + 2e^- \\rightarrow \\text{Fe}$ , $E^\\circ_2 = -0.44$ V $\\Delta G^\\circ_2 = -n_2FE^\\circ_2 = -2 \\times F \\times (-0.44) = 0.88F$ The required half-cell reaction is: $\\text{Fe}^{3+} + e^- \\rightarrow \\text{Fe}^{2+}$ This reaction can be obtained by subtracting the second reaction from the first reaction: $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 - \\Delta G^\\circ_2$ $-1 \\times F \\times E^\\circ_3 = 0.12F - 0.88F$ $-FE^\\circ_3 = -0.76F$ $E^\\circ_3 = +0.76$ V Answer: $+0.76$ V",
+   "a": 2,
+   "s": "According to the Debye-Huckel-Onsager equation for strong electrolytes: $\\Lambda_m = \\Lambda_m^0 - A\\sqrt{c}$ The slope of the plot of $\\Lambda_m$ versus $\\sqrt{c}$ is $-A$ . Given slope $= -90.0$ , we have $A = 90.0$ . At $c = 0.01$ M, $\\sqrt{c} = 0.1$ M $^{1/2}$ . Substituting the given values into the equation: $145.0 = \\Lambda_m^0 - 90.0 \\times 0.1$ $145.0 = \\Lambda_m^0 - 9.0$ $\\Lambda_m^0 = 154.0$ S cm $^2$ mol $^{-1}$ According to Kohlrausch's law of independent migration of ions: $\\Lambda_m^0(\\text{XY}) = \\lambda^0_{\\text{X}^+} + \\lambda^0_{\\text{Y}^-}$ $154.0 = 74.0 + \\lambda^0_{\\text{Y}^-}$ $\\lambda^0_{\\text{Y}^-} = 154.0 - 74.0 = 80.0$ S cm $^2$ mol $^{-1}$ Answer: $80.0$",
    "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "topic": "Conductance and Conductivity",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2026",
    "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/the-standard-electrode-potential-for-the-6a3d1af06497277835df1893"
-  },
-  {
-   "id": "gm-6a0ae785c9ba4cd28e744062",
-   "no": 2,
-   "q": "Calculate emf of the half cell given below : $\\text{Pt (s)} | \\text{H}_2 \\text{(g, 2 atm)} | \\text{HCl (aq, 0.02 M)}$ $E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} = 0$ V $\\left(\\text{Given}: \\dfrac{2.303\\ RT}{F} = 0.059, \\log 2 = 0.3010\\right)$",
-   "o": [
-    "$-0.109$ V",
-    "$0.035$ V",
-    "$-0.035$ V",
-    "$0.109$ V"
-   ],
-   "a": 4,
-   "s": "The given half-cell is represented as an oxidation electrode: $\\text{Pt (s)} | \\text{H}_2 \\text{(g)} | \\text{H}^{+} \\text{(aq)}$ . The corresponding oxidation half-cell reaction is: $\\text{H}_2 \\text{(g)} \\rightarrow 2\\text{H}^{+} \\text{(aq)} + 2\\text{e}^{-}$ Using the Nernst equation for the oxidation potential: $E = E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} - \\dfrac{0.059}{n} \\log \\dfrac{[\\text{H}^{+}]^2}{P_{\\text{H}_2}}$ Given values: $E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} = 0$ V $n = 2$ $[\\text{H}^{+}] = 0.02$ M (since HCl is a strong monoprotic acid) $P_{\\text{H}_2} = 2$ atm Substituting the values into the Nernst equation: $E = 0 - \\dfrac{0.059}{2} \\log \\dfrac{(0.02)^2}{2}$ $E = -0.0295 \\log \\dfrac{4 \\times 10^{-4}}{2}$ $E = -0.0295 \\log (2 \\times 10^{-4})$ $E = -0.0295 (\\log 2 + \\log 10^{-4})$ $E = -0.0295 (0.3010 - 4)$ $E = -0.0295 \\times (-3.699)$ $E = 0.10912$ V $\\approx 0.109$ V Answer: $0.109$ V",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/calculate-emf-of-the-half-cell-given-below-6a0ae785c9ba4cd28e744062"
+   "url": "https://www.getmarks.app/exams/questions/for-a-salt-which-is-a-strong-6a3d1af16497277835df1896"
   },
   {
    "id": "gm-6a0ae785c9ba4cd28e74405c",
-   "no": 3,
+   "no": 2,
    "q": "A solution of copper sulphate is electrolysed for $10$ minutes with a current of $1.5$ amperes. The mass of copper deposited at cathode is : (Given : Molar mass of $\\text{Cu} = 63$ g mol $^{-1}$ ; $1$ F $= 96487$ C mol $^{-1}$ )",
    "o": [
     "$1.7018$ g",
@@ -68,124 +48,164 @@
    "url": "https://www.getmarks.app/exams/questions/a-solution-of-copper-sulphate-is-electrolysed-for-6a0ae785c9ba4cd28e74405c"
   },
   {
-   "id": "gm-66bcc0b9ae81d148616b2b98",
-   "no": 4,
-   "q": "Mass in grams of copper deposited by passing 9.6487 A current through a voltmeter containing copper sulphate solution for 100 seconds is (Given : Molar mass of $\\mathrm{Cu}: 63 \\mathrm{~g} \\mathrm{~mol}^{-1}, 1 \\mathrm{~F}=96487 \\mathrm{C}$ )",
+   "id": "gm-682c9aafc2281abe1696a137",
+   "no": 3,
+   "q": "If the molar conductivity $\\left(\\Lambda_{\\mathrm{m}}\\right)$ of a $0.050 \\mathrm{~mol} \\mathrm{~L}^{-1}$ solution of a monobasic weak acid is $90 \\mathrm{~S} \\mathrm{~cm}^2 \\mathrm{~mol}^{-1}$ , its extent (degree) of dissociation will be [Assume $\\Lambda_{+}^{\\circ}=349.6 \\mathrm{~S} \\mathrm{~cm}^2 \\mathrm{~mol}^{-1}$ and $\\left.\\Lambda_{-}^{\\circ}=50.4 \\mathrm{~S} \\mathrm{~cm}^2 \\mathrm{~mol}^{-1}.\\right]$",
    "o": [
-    "0.315 g",
-    "31.5 g",
-    "0.0315 g",
-    "3.15 g"
-   ],
-   "a": 1,
-   "s": "$\\mathrm{Cu}^{2+}(\\mathrm{aq})+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Cu}(\\mathrm{s})$ $\\begin{aligned} \\text { Mass of Cu deposited }(w) & =\\frac{M \\times i \\times t}{n F} \\\\ & =\\frac{63 \\times 9.6487 \\times 100}{2 \\times 96487} \\\\ & =0.315 \\mathrm{~g}\\end{aligned}$",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/mass-in-grams-of-copper-deposited-by-passing-66bcc0b9ae81d148616b2b98"
-  },
-  {
-   "id": "gm-66bcc09fae81d148616b2aca",
-   "no": 5,
-   "q": "The standard cell potential of the following cell $\\mathrm{Zn}\\left|\\mathrm{Zn}^{2+}(\\mathrm{aq})\\right| \\mathrm{Fe}^{2+}(\\mathrm{aq}) \\mid \\mathrm{Fe}$ is 0.32 V . Calculate the standard Gibbs energy change for the reaction : $\\mathrm{Zn}(\\mathrm{s})+\\mathrm{Fe}^{2+}(\\mathrm{aq}) \\rightarrow \\mathrm{Zn}^{2+}(\\mathrm{aq})+\\mathrm{Fe}(\\mathrm{s})$ (Given : $1 \\mathrm{~F}=96487 \\mathrm{C}$ )",
-   "o": [
-    "$-61.75 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
-    "$+5.006 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
-    "$-5.006 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
-    "$+61.75 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
-   ],
-   "a": 1,
-   "s": "$\\Delta_r G^{\\ominus}=-n F E_{\\text {cell }}^{\\ominus}$ For the given reaction, $n=2$ $\\therefore \\quad \\Delta_{\\mathrm{r}} \\mathrm{G}^{\\ominus}=-2 \\times 96487 \\times 0.32$ $=-61751.68 \\mathrm{~J} \\mathrm{~mol}^{-1}$ $=-61.751 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-standard-cell-potential-of-the-following-cell-66bcc09fae81d148616b2aca"
-  },
-  {
-   "id": "gm-66bcc085ae81d148616b29f5",
-   "no": 6,
-   "q": "The correct value of cell potential in volt for the reaction that occurs when the following two half cells are connected, is $\\begin{aligned} & \\mathrm{Fe}_{(\\mathrm{aq})}^{2+}+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Fe}(\\mathrm{s}), \\mathrm{E}^{\\circ}=-0.44 \\mathrm{~V} \\\\ & \\mathrm{Cr}_2 \\mathrm{O}_7^{2-}(\\mathrm{aq})+14 \\mathrm{H}^{+}+6 \\mathrm{e}^{-} \\rightarrow 2 \\mathrm{Cr}^{3+}+7 \\mathrm{H}_2 \\mathrm{O}, \\mathrm{E}^0=+1.33 \\mathrm{~V} \\\\ & \\end{aligned}$",
-   "o": [
-    "$+0.01 \\mathrm{~V}$",
-    "$+0.89 \\mathrm{~V}$",
-    "$+1.77 \\mathrm{~V}$",
-    "$+2.65 \\mathrm{~V}$"
+    "0.115",
+    "0.125",
+    "0.225",
+    "0.215"
    ],
    "a": 3,
-   "s": "$\\begin{aligned} \\mathrm{E}_{\\text {cell }}^0 & =\\mathrm{E}_{\\text {cathode }}-\\mathrm{E}_{\\text {anode }} \\\\ & =1.33-(-0.44) \\\\ & =1.33+0.44=+1.77 \\mathrm{~V}\\end{aligned}$",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-correct-value-of-cell-potential-in-volt-66bcc085ae81d148616b29f5"
-  },
-  {
-   "id": "gm-66bcc085ae81d148616b29f6",
-   "no": 7,
-   "q": "The $E^{\\ominus}$ values for $\\begin{aligned} & \\mathrm{Al}^{+} / \\mathrm{Al}=+0.55 \\mathrm{~V} \\text { and } \\mathrm{Tl}^{+} / \\mathrm{TI}=-0.34 \\mathrm{~V} \\\\ & \\mathrm{Al}^{3+} / \\mathrm{Al}=-1.66 \\mathrm{~V} \\text { and } \\mathrm{Tl}^{3+} / \\mathrm{TI}=+1.26 \\mathrm{~V}\\end{aligned}$ Identify the incorrect statement.",
-   "o": [
-    "$\\mathrm{Al}^{+}$ is unstable in solution.",
-    "$\\mathrm{TI}$ can be easily oxidised to $\\mathrm{Tl}^{+}$ than $\\mathrm{Tl}^{3+}$ .",
-    "$\\mathrm{Al}$ is more electropositive than $\\mathrm{TI}$ .",
-    "$\\mathrm{Tl}^{3+}$ is a good reducing agent than $\\mathrm{Tl}^{1+}$ ."
-   ],
-   "a": 4,
-   "s": "(1) $\\mathrm{Al}^{+}$ is unstable in solution because $\\mathrm{SRP}$ of $\\mathrm{Al}^{+} / \\mathrm{Al}$ is positive hence, it will get reduced in solution. (2) $\\begin{array}{ll}\\mathrm{Tl} / \\mathrm{Tl}^{+}=+0.34 & (\\mathrm{SOP}) \\\\ \\mathrm{Tl} / \\mathrm{Tl}^{3+}=-1.26 & (\\mathrm{SOP})\\end{array}$ Since, SOP TI/TI $>$ TI/T1 ${ }^{+}$ Hence, $\\mathrm{TI}$ will get oxidised to $\\mathrm{Tl}^{+}$ easily than $\\mathrm{Tl}^{3+}$ (3) Since $\\mathrm{Al}^2 / \\mathrm{Al}^{3+}$ has more SOP than $\\mathrm{Tl} / \\mathrm{Tl}^{+}$ it will be more electropositive (4) Since $\\begin{aligned} \\mathrm{Tl}^{3+}+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Tl}^{+} ; \\mathrm{E}=\\frac{3 \\times 1.26+0.34}{2} \\\\ =+2.04\\end{aligned}$ Hence, $\\mathrm{Tl}^{3+}$ is better oxidising agent not reducing agent",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2023",
-   "year": 2023,
-   "url": "https://www.getmarks.app/exams/questions/the-values-for-identify-the-incorrect-statement-66bcc085ae81d148616b29f6"
-  },
-  {
-   "id": "gm-66bcc039ae81d148616b279c",
-   "no": 8,
-   "q": "Given below are half cell reactions : MnO 4 - + 8 H + + 5 e - &#8594; Mn 2 + + 4 H 2 O , E Mn 2 + / MnO 4 - o = - 1 . 510 &#160; V 1 2 O 2 + 2 H + + 2 e - &#8594; H 2 O E O 2 / H 2 O o = + 1 . 223 &#160; V Will the permanganate ion, MnO 4 - liberate O 2 from water in the presence of an acid?",
-   "o": [
-    "No, because E cell o = - 0 . 287 &#160; V",
-    "Yes, because E cell o = + 2 , 733 &#160; V",
-    "No, because E cell o = - 2 . 733 &#160; V",
-    "Yes, because E cell o = + 0 . 287 &#160; V"
-   ],
-   "a": 4,
-   "s": "The reaction between MnO 4 - and H 2 O is E o for the cell reaction:- E &#176; = E MnO 4 - / Mn + 2 o &#160; + &#160; E H 2 O / O 2 o = 1 . 510 &#160; V - 1 . 223 &#160; V E o = + 0 . 287 &#160; V As E &#176; of the cell reaction is positive, so this reaction is feasible. Therefore permanganate ion MnO 4 - liberate O 2 from water in presence of an acid. Hence, option D is correct.",
-   "c": "Electrochemistry",
-   "topic": "Cells and Electrode Potential, Nernst Equation",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2022",
-   "year": 2022,
-   "url": "https://www.getmarks.app/exams/questions/given-below-are-half-cell-reactions-mno-66bcc039ae81d148616b279c"
-  },
-  {
-   "id": "gm-6a3d1af16497277835df1896",
-   "no": 9,
-   "q": "For a salt $\\text{XY}$ , which is a strong electrolyte, the plot of $\\Lambda_m$ versus $\\sqrt{c}$ has a slope of $-90.0$ S cm $^2$ mol $^{-3/2}$ L $^{1/2}$ at $298$ K. At $0.01$ M concentration of $\\text{XY}$ , the value of $\\Lambda_m$ is $145.0$ S cm $^2$ mol $^{-1}$ . The limiting molar conductivity of $\\text{Y}^-$ ion ( $\\lambda^0_{Y^-}$ , in S cm $^2$ mol $^{-1}$ ) at $298$ K will be (Given : $\\lambda^0_{X^+}=74.0$ S cm $^2$ mol $^{-1}$ )",
-   "o": [
-    "$76.0$",
-    "$80.0$",
-    "$100.0$",
-    "$90.0$"
-   ],
-   "a": 2,
-   "s": "According to the Debye-Huckel-Onsager equation for strong electrolytes: $\\Lambda_m = \\Lambda_m^0 - A\\sqrt{c}$ The slope of the plot of $\\Lambda_m$ versus $\\sqrt{c}$ is $-A$ . Given slope $= -90.0$ , we have $A = 90.0$ . At $c = 0.01$ M, $\\sqrt{c} = 0.1$ M $^{1/2}$ . Substituting the given values into the equation: $145.0 = \\Lambda_m^0 - 90.0 \\times 0.1$ $145.0 = \\Lambda_m^0 - 9.0$ $\\Lambda_m^0 = 154.0$ S cm $^2$ mol $^{-1}$ According to Kohlrausch's law of independent migration of ions: $\\Lambda_m^0(\\text{XY}) = \\lambda^0_{\\text{X}^+} + \\lambda^0_{\\text{Y}^-}$ $154.0 = 74.0 + \\lambda^0_{\\text{Y}^-}$ $\\lambda^0_{\\text{Y}^-} = 154.0 - 74.0 = 80.0$ S cm $^2$ mol $^{-1}$ Answer: $80.0$",
+   "s": "$\\begin{aligned} &\\text { Degree of dissociation }(\\alpha)=\\frac{\\wedge_m}{\\wedge_m^{\\circ}}\\\\ &\\begin{aligned} \\wedge_{\\mathrm{m}}^{\\circ} & =\\wedge_{+}^{\\circ}+\\wedge_{-}^{\\circ} \\\\ & =349.6+50.4=400 \\mathrm{Scm}^2 \\mathrm{~mol}^{-1} \\\\ \\therefore \\alpha & =\\frac{\\Lambda_{\\mathrm{m}}}{\\Lambda_{\\mathrm{m}}^{\\circ}}=\\frac{90}{400}=0.225 \\end{aligned} \\end{aligned}$",
    "c": "Electrochemistry",
    "topic": "Conductance and Conductivity",
    "section": "pyq",
    "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/if-the-molar-conductivity-of-a-solution-of-682c9aafc2281abe1696a137"
+  },
+  {
+   "id": "gm-66bcc06cae81d148616b292d",
+   "no": 4,
+   "q": "The conductivity of centimolar solution of KCl at 25 &#176; C is 0 . 0210 &#160; ohm - 1 &#160; cm - 1 and the resistance of the cell containing the solution at 25 &#176; C is 60 &#160; ohm . The value of cell constant is",
+   "o": [
+    "3 . 34 &#160; cm - 1",
+    "1 . 34 &#160; cm - 1",
+    "3 . 28 &#160; cm - 1",
+    "1 . 26 &#160; cm - 1"
+   ],
+   "a": 4,
+   "s": "Conductivity &#954; = 0 . 0210 &#160; ohm - 1 cm - 1 Resistance R = 60 &#160; ohm The relation between specific conductance or conductivity and resistance is &#954; = 1 R l a In the above equation l a is the cell constant. l a = &#954; &#215; R &#8658; l a = 0 . 0210 &#215; 60 = 1 . 26 &#160; cm - 1",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-conductivity-of-centimolar-solution-of-kcl-at-66bcc06cae81d148616b292d"
+  },
+  {
+   "id": "gm-66bcc085ae81d148616b29f4",
+   "no": 5,
+   "q": "Molar conductance of an electrolyte increases with dilution according to the equation: $\\Lambda_{\\mathrm{m}}=\\Lambda_{\\mathrm{m}}^{\\circ}-\\mathrm{A} \\sqrt{\\mathrm{c}}$ Which of the following statements are true? (A) This equation applies to both strong and weak electrolytes. (B) Value of the constant A depends upon the nature of the solvent. (C) Value of constant $\\mathrm{A}$ is same for both $\\mathrm{BaCl}_2$ and $\\mathrm{MgSO}_4$ . (D) Value of constant $A$ is same for both $\\mathrm{BaCl}_2$ and $\\mathrm{Mg}(\\mathrm{OH})_2$ . Choose the most appropriate answer from the options given below.",
+   "o": [
+    "(B) and (C) only",
+    "(B) and (D) only",
+    "(A) and (B) only",
+    "$(A),(B)$ and $(C)$ only"
+   ],
+   "a": 2,
+   "s": "$\\Lambda_m=\\Lambda_m^{\\circ}-A \\sqrt{c}$ - For strong electrolytes, $\\Lambda_{\\mathrm{m}}$ increases slowly with dilution. - The value of ' $A$ ' depends on the type of electrolyte. - All electrolytes of particular type have the same value for 'A' e.g. $\\mathrm{BaCl}_2$ and $\\mathrm{Mg}(\\mathrm{OH})_2 \\rightarrow 2-1$ electrolytes",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/molar-conductance-of-an-electrolyte-increases-with-dilution-66bcc085ae81d148616b29f4"
+  },
+  {
+   "id": "gm-66bcc021ae81d148616b26d7",
+   "no": 6,
+   "q": "The molar conductance of NaCl , &#160; HCl and CH 3 COONa at infinite dilution are 126 . 45 , &#160; 426 . 16 and 91 . 0 &#160; Scm 2 &#160; mol - 1 respectively. The molar conductance of CH 3 COOH at infinite dilution is. Choose the right option for your answer.",
+   "o": [
+    "201 . 28 Scm 2 &#160; mol - 1",
+    "390 . 71 &#160; S &#160; cm 2 &#160; mol - 1",
+    "698 . 28 Scm 2 &#160; mol - 1",
+    "540 . 48 Scm 2 &#160; mol - 1"
+   ],
+   "a": 2,
+   "s": "&#923; m &#8734; CH 3 COOH = &#923; m &#8734; CH 3 COONa + &#923; m &#8734; ( HCl ) - &#923; m &#8734; ( NaCl ) = 91 + 426 . 16 - 126 . 45 = 390 . 71 &#160; S &#160; cm 2 &#160; mol - 1",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-conductance-of-nacl-hcl-and-66bcc021ae81d148616b26d7"
+  },
+  {
+   "id": "gm-66bcc021ae81d148616b26d8",
+   "no": 7,
+   "q": "The molar conductivity of 0 . 007 &#160; M acetic acid is 20 &#160; S &#160; cm 2 &#160; mol - 1 . What is the dissociation constant of acetic acid? Choose the correct option. &#955; H + &#8728; = 350 &#160; S &#160; cm 2 &#160; mol - 1 &#955; CH 3 COO - &#8728; = 50 &#160; S &#160; cm 2 &#160; mol - 1",
+   "o": [
+    "1 . 75 &#215; 10 - 4 &#160; mol &#160; L - 1",
+    "2 . 50 &#215; 10 - 4 &#160; mol &#160; L - 1",
+    "1 . 75 &#215; 10 - 5 &#160; mol &#160; L - 1",
+    "2 . 50 &#215; 10 - 5 &#160; mol &#160; L - 1"
+   ],
+   "a": 3,
+   "s": "&#955; CH 3 COOH &#8728; = &#955; CH 3 COO - &#8728; + &#955; H + &#8728; &#955; CH 3 COO - &#8728; = 350 + 50 = 400 &#160; S &#160; cm 2 &#160; mol - 1 &#955; CH 3 COOH = 20 Scm 2 &#160; mol - 1 given &#945; = &#955; CH 3 COOH &#955; CH 3 COOH &#8728; = 20 400 = 5 &#215; 10 - 2 K a = c&#945; 2 = 0 . 007 &#215; 5 &#215; 10 - 2 2 = 1 . 75 &#215; 10 - 5 &#160; molL - 1",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-conductivity-of-0-007-m-66bcc021ae81d148616b26d8"
+  },
+  {
+   "id": "gm-66bcbfdcae81d148616b24b2",
+   "no": 8,
+   "q": "Following limiting molar conductivities are given as given as $$ \\begin{aligned} & \\lambda_{\\mathrm{m}\\left(\\mathrm{H}_2 \\mathrm{SO}_4\\right)}^0=\\mathrm{x} \\mathrm{S} \\mathrm{cm}{ }^2 \\mathrm{~mol}^{-1} \\\\ & \\lambda_{\\mathrm{m}\\left(\\mathrm{K}_2 \\mathrm{SO}_4\\right)}^0=\\mathrm{y} \\mathrm{S} \\mathrm{cm}{ }^2 \\mathrm{~mol}^{-1} \\\\ & \\end{aligned} $$ $\\lambda_{\\mathrm{m}\\left(\\mathrm{CH}_2 \\mathrm{COOK}\\right)}^0=\\mathrm{Z} \\mathrm{S} \\mathrm{cm}{ }^2 \\mathrm{~mol}^{-1}$",
+   "o": [
+    "$x-y+2 z$",
+    "$x+y-z$",
+    "$x-y+z$",
+    "$\\frac{(x-y)}{2}+z$"
+   ],
+   "a": 4,
+   "s": "Key Idea According to Kohlrausch's law, $$ \\lambda_m^0 \\text { for } A_x B_y=x \\lambda_{(A)^{0+}}^0+y \\lambda_{(B)^{x-}} $$ where, $\\lambda_m^{\\circ}=$ limiting molar conductivity of electrolyte and $\\lambda_{(A)^{y+}}^0$ and $\\lambda_{(B)^{x-}}^0$ are the limiting molar conductivities of cation $\\left(A^{y+}\\right)$ and anion $\\left(B^{x-}\\right)$ , respectively.",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/following-limiting-molar-conductivities-are-given-as-given-66bcbfdcae81d148616b24b2"
+  },
+  {
+   "id": "gm-66bcbf82ae81d148616b21e3",
+   "no": 9,
+   "q": "The molar conductivity of a 0.5 &#160; mol &#160; dm - 3 solution of A g N O 3 with electrolytic conductivity of 5.76 &#215; 10 - 3 &#160; S &#160; c m - 1 at 298 &#160; K",
+   "o": [
+    "2.88 &#160; S &#160; c m 2 &#160; mol - 1",
+    "11.52 &#160; S &#160; c m 2 &#160; mol - 1",
+    "0.086 &#160; S &#160; c m 2 &#160; mol - 1",
+    "28.8 &#160; S &#160; c m 2 &#160; mol - 1"
+   ],
+   "a": 2,
+   "s": "&#8743; m = k &#215; 1000 M = 5.76 &#215; 10 - 3 &#215; 1000 0.5 = 11.52 &#160; S &#160; c m 2 &#160; mol - 1 .",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-conductivity-of-a-0-5-mol-dm-66bcbf82ae81d148616b21e3"
+  },
+  {
+   "id": "gm-6a3d1af06497277835df1893",
+   "no": 10,
+   "q": "The standard electrode potential ( $E^\\circ$ ) for the half-cell reaction $\\text{Fe}^{3+}+e^-\\rightarrow\\text{Fe}^{2+}$ at $298$ K is (Given: $E^\\circ(\\text{Fe}^{3+}/\\text{Fe})=-0.04$ V and $E^\\circ(\\text{Fe}^{2+}/\\text{Fe})=-0.44$ V at $298$ K)",
+   "o": [
+    "$+0.92$ V",
+    "$+0.40$ V",
+    "$+0.76$ V",
+    "$-0.48$ V"
+   ],
+   "a": 3,
+   "s": "The given half-cell reactions are: $\\text{Fe}^{3+} + 3e^- \\rightarrow \\text{Fe}$ , $E^\\circ_1 = -0.04$ V $\\Delta G^\\circ_1 = -n_1FE^\\circ_1 = -3 \\times F \\times (-0.04) = 0.12F$ $\\text{Fe}^{2+} + 2e^- \\rightarrow \\text{Fe}$ , $E^\\circ_2 = -0.44$ V $\\Delta G^\\circ_2 = -n_2FE^\\circ_2 = -2 \\times F \\times (-0.44) = 0.88F$ The required half-cell reaction is: $\\text{Fe}^{3+} + e^- \\rightarrow \\text{Fe}^{2+}$ This reaction can be obtained by subtracting the second reaction from the first reaction: $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 - \\Delta G^\\circ_2$ $-1 \\times F \\times E^\\circ_3 = 0.12F - 0.88F$ $-FE^\\circ_3 = -0.76F$ $E^\\circ_3 = +0.76$ V Answer: $+0.76$ V",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
    "exam": "NEET,2026",
    "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/for-a-salt-which-is-a-strong-6a3d1af16497277835df1896"
+   "url": "https://www.getmarks.app/exams/questions/the-standard-electrode-potential-for-the-6a3d1af06497277835df1893"
   }
  ]
 }

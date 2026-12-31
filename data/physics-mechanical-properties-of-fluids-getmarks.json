@@ -188,48 +188,8 @@
    "url": "https://www.getmarks.app/exams/questions/an-ideal-fluid-is-flowing-in-a-non-uniform-66bcc095ae81d148616b2a75"
   },
   {
-   "id": "gm-6a0ae782c9ba4cd28e74403f",
-   "no": 10,
-   "q": "A submarine is designed to withstand an absolute pressure of $100$ atm. How deep can it go below the water surface ? (Consider the density of water $= 1000$ kg m $^{-3}$ , $1$ atm $= 1 \\times 10^{5}$ Pa and gravitational acceleration $g = 10$ m/s $^2$ )",
-   "o": [
-    "$990$ m",
-    "$9900$ m",
-    "$99$ m",
-    "$9000$ m"
-   ],
-   "a": 1,
-   "s": "The absolute pressure at a depth $h$ below the water surface is given by $P = P_0 + \\rho g h$ , where $P_0$ is the atmospheric pressure. Given: $P = 100$ atm $= 100 \\times 10^5$ Pa $P_0 = 1$ atm $= 1 \\times 10^5$ Pa $\\rho = 1000$ kg m $^{-3}$ $g = 10$ m/s $^2$ Substituting the values into the equation: $100 \\times 10^5 = 1 \\times 10^5 + 1000 \\times 10 \\times h$ $99 \\times 10^5 = 10^4 \\times h$ $h = \\dfrac{99 \\times 10^5}{10^4}$ $h = 990$ m Answer: $990$ m",
-   "c": "Mechanical Properties of Fluids",
-   "topic": "Pressure and thrust",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/a-submarine-is-designed-to-withstand-an-absolute-6a0ae782c9ba4cd28e74403f"
-  },
-  {
-   "id": "gm-6a3d1ae96497277835df1852",
-   "no": 11,
-   "q": "Water flows in a streamline motion through a horizontal pipe of circular cross-section as shown in the figure. The pressure difference of water between $P$ and $Q$ is $15$ Nm $^{-2}$ . The area of cross-section at $P$ and $Q$ are $40$ cm $^2$ and $20$ cm $^2$ , respectively. The rate of flow of water through the pipe, in cm $^3$ s $^{-1}$ , is : [Take density of water $=1000$ kg m $^{-3}$ ]",
-   "o": [
-    "$400$",
-    "$100$",
-    "$200$",
-    "$300$"
-   ],
-   "a": 1,
-   "s": "From the equation of continuity, the rate of flow is constant: $A_P v_P = A_Q v_Q$ Given $A_P = 40 \\text{ cm}^2$ and $A_Q = 20 \\text{ cm}^2$ , we have: $40 v_P = 20 v_Q \\Rightarrow v_Q = 2 v_P$ Applying Bernoulli's equation for a horizontal pipe: $P_P + \\dfrac{1}{2} \\rho v_P^2 = P_Q + \\dfrac{1}{2} \\rho v_Q^2$ $P_P - P_Q = \\dfrac{1}{2} \\rho (v_Q^2 - v_P^2)$ Substitute the given values ( $P_P - P_Q = 15 \\text{ N m}^{-2}$ , $\\rho = 1000 \\text{ kg m}^{-3}$ ) and $v_Q = 2 v_P$ : $15 = \\dfrac{1}{2} \\times 1000 \\times ((2 v_P)^2 - v_P^2)$ $15 = 500 \\times (4 v_P^2 - v_P^2)$ $15 = 500 \\times 3 v_P^2$ $15 = 1500 v_P^2$ $v_P^2 = \\dfrac{1}{100} \\Rightarrow v_P = 0.1 \\text{ m s}^{-1} = 10 \\text{ cm s}^{-1}$ The rate of flow of water is: $Q = A_P v_P = 40 \\text{ cm}^2 \\times 10 \\text{ cm s}^{-1} = 400 \\text{ cm}^3 \\text{ s}^{-1}$ Answer: $400$",
-   "c": "Mechanical Properties of Fluids",
-   "topic": "Hydrodynamics",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2026",
-   "year": 2026,
-   "url": "https://www.getmarks.app/exams/questions/water-flows-in-a-streamline-motion-through-a-6a3d1ae96497277835df1852"
-  },
-  {
    "id": "gm-66bcc064ae81d148616b28f0",
-   "no": 12,
+   "no": 10,
    "q": "The venturi-meter works on :",
    "o": [
     "The principle of perpendicular axes",
@@ -249,7 +209,7 @@
   },
   {
    "id": "gm-66bcc018ae81d148616b2695",
-   "no": 13,
+   "no": 11,
    "q": "The velocity of a small ball of mass M and density &#961; , when dropped in a container filled with glycerine becomes constant after some time. If the density of glycerine is &#961; 2 , then the viscous force acting on the ball will be:",
    "o": [
     "3 M g 2",
@@ -269,7 +229,7 @@
   },
   {
    "id": "gm-66bcc001ae81d148616b25dd",
-   "no": 14,
+   "no": 12,
    "q": "A barometer is constructed using a liquid (density = 760 &#160; kg &#160; m - 3 ) What would be the height of the liquid column, when a mercury barometer reads 76 &#160; cm ? (density of mercury = 13600 &#160; kg &#160; m - 3 )",
    "o": [
     "1 . 36 &#160; m",
@@ -289,7 +249,7 @@
   },
   {
    "id": "gm-66bcbf64ae81d148616b20f5",
-   "no": 15,
+   "no": 13,
    "q": "Two non-mixing liquids of densities &#961; and n &#961; n &#62; 1 are put in a container. The height of each liquid is h. A solid cylinder of length L and density d is put in this container. The cylinder floats with its axis vertical and length p L p &#60; 1 in the denser liquid. The density d is equal to:",
    "o": [
     "1 + n + 1 p ρ",
@@ -309,7 +269,7 @@
   },
   {
    "id": "gm-66bcbf38ae81d148616b1f90",
-   "no": 16,
+   "no": 14,
    "q": "A wind with speed 40 &#160; m &#160; s - 1 blows parallel to the roof of a house. The area of the roof is 250 &#160; m 2 . Assuming that the pressure inside the house is atmospheric pressure, the force exerted by the wind on the roof and the direction of the direction of the force will be : &#961; air &#160; = 1 . 2 &#160; kg &#160; m - 3 &#160;",
    "o": [
     "4.8 × 10 5 N, downwards",
@@ -329,7 +289,7 @@
   },
   {
    "id": "gm-66bcbf4eae81d148616b2045",
-   "no": 17,
+   "no": 15,
    "q": "The heart of a man pumps 5 litres of blood through the arteries per minute at a pressure of 150 &#160; mm of mercury. If the density of mercury be 13.6 &#215; 10 3 &#160; k g &#160; m - 3 and g = 10 &#160; m &#160; s - 2 , then the power of heart in watt is:",
    "o": [
     "2.35",
@@ -348,8 +308,28 @@
    "url": "https://www.getmarks.app/exams/questions/the-heart-of-a-man-pumps-5-litres-66bcbf4eae81d148616b2045"
   },
   {
+   "id": "gm-6a3d1ae96497277835df1852",
+   "no": 16,
+   "q": "Water flows in a streamline motion through a horizontal pipe of circular cross-section as shown in the figure. The pressure difference of water between $P$ and $Q$ is $15$ Nm $^{-2}$ . The area of cross-section at $P$ and $Q$ are $40$ cm $^2$ and $20$ cm $^2$ , respectively. The rate of flow of water through the pipe, in cm $^3$ s $^{-1}$ , is : [Take density of water $=1000$ kg m $^{-3}$ ]",
+   "o": [
+    "$400$",
+    "$100$",
+    "$200$",
+    "$300$"
+   ],
+   "a": 1,
+   "s": "From the equation of continuity, the rate of flow is constant: $A_P v_P = A_Q v_Q$ Given $A_P = 40 \\text{ cm}^2$ and $A_Q = 20 \\text{ cm}^2$ , we have: $40 v_P = 20 v_Q \\Rightarrow v_Q = 2 v_P$ Applying Bernoulli's equation for a horizontal pipe: $P_P + \\dfrac{1}{2} \\rho v_P^2 = P_Q + \\dfrac{1}{2} \\rho v_Q^2$ $P_P - P_Q = \\dfrac{1}{2} \\rho (v_Q^2 - v_P^2)$ Substitute the given values ( $P_P - P_Q = 15 \\text{ N m}^{-2}$ , $\\rho = 1000 \\text{ kg m}^{-3}$ ) and $v_Q = 2 v_P$ : $15 = \\dfrac{1}{2} \\times 1000 \\times ((2 v_P)^2 - v_P^2)$ $15 = 500 \\times (4 v_P^2 - v_P^2)$ $15 = 500 \\times 3 v_P^2$ $15 = 1500 v_P^2$ $v_P^2 = \\dfrac{1}{100} \\Rightarrow v_P = 0.1 \\text{ m s}^{-1} = 10 \\text{ cm s}^{-1}$ The rate of flow of water is: $Q = A_P v_P = 40 \\text{ cm}^2 \\times 10 \\text{ cm s}^{-1} = 400 \\text{ cm}^3 \\text{ s}^{-1}$ Answer: $400$",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Hydrodynamics",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/water-flows-in-a-streamline-motion-through-a-6a3d1ae96497277835df1852"
+  },
+  {
    "id": "gm-66bcbf0bae81d148616b1e25",
-   "no": 18,
+   "no": 17,
    "q": "A fluid is in streamline flow across a horizontal pipe of variable area of cross section. For this which of the following statements is correct?",
    "o": [
     "The velocity is maximum at the narrowed part of the pipe and pressure is a maximum at the widest part of the pipe.",
@@ -366,6 +346,26 @@
    "exam": "NEET,2013",
    "year": 2013,
    "url": "https://www.getmarks.app/exams/questions/a-fluid-is-in-streamline-flow-across-a-66bcbf0bae81d148616b1e25"
+  },
+  {
+   "id": "gm-6a0ae782c9ba4cd28e74403f",
+   "no": 18,
+   "q": "A submarine is designed to withstand an absolute pressure of $100$ atm. How deep can it go below the water surface ? (Consider the density of water $= 1000$ kg m $^{-3}$ , $1$ atm $= 1 \\times 10^{5}$ Pa and gravitational acceleration $g = 10$ m/s $^2$ )",
+   "o": [
+    "$990$ m",
+    "$9900$ m",
+    "$99$ m",
+    "$9000$ m"
+   ],
+   "a": 1,
+   "s": "The absolute pressure at a depth $h$ below the water surface is given by $P = P_0 + \\rho g h$ , where $P_0$ is the atmospheric pressure. Given: $P = 100$ atm $= 100 \\times 10^5$ Pa $P_0 = 1$ atm $= 1 \\times 10^5$ Pa $\\rho = 1000$ kg m $^{-3}$ $g = 10$ m/s $^2$ Substituting the values into the equation: $100 \\times 10^5 = 1 \\times 10^5 + 1000 \\times 10 \\times h$ $99 \\times 10^5 = 10^4 \\times h$ $h = \\dfrac{99 \\times 10^5}{10^4}$ $h = 990$ m Answer: $990$ m",
+   "c": "Mechanical Properties of Fluids",
+   "topic": "Pressure and thrust",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-submarine-is-designed-to-withstand-an-absolute-6a0ae782c9ba4cd28e74403f"
   }
  ]
 }
