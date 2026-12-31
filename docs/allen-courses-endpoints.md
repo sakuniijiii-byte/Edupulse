@@ -197,6 +197,16 @@ Online Test Series: Target 2027", Class 12 Plus, tests from
 Base ₹6,120; Plus ₹9,775 (+ recorded full-syllabus lectures,
 one-shot revision videos); Pro ₹10,160 (+ study modules delivered
 at home — same price/offering as Achiever Self-Study PRO Online).
+Inside the course (detail page "Course Offerings"): 20 online tests
+covering the full NEET syllabus + 5+ ALLEN All-India Test Series,
+detailed solutions for every question, paper analysis by Kota
+faculty, 100+ free mock tests, 150+ NCERT practice tests (6,000+
+questions), revision classes, and app tools (ALLIE 24/7 AI doubts,
+Flashcards, Improvement Book, Custom Practice). Tests have a
+24-hour attempt window with re-attempts allowed; enrolled content
+lives in the app's TEST tab after login. Note: the linked FAQ page
+(`...-for-droppers-faq`) is stale — still titled Target 2026 with
+18 tests — so rely on the detail page's 20-test figure.
 
 ## Other allen.in endpoints probed
 
