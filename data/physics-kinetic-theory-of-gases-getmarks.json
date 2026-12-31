@@ -8,68 +8,8 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-66bcc019ae81d148616b2697",
-   "no": 1,
-   "q": "Match Column - I and Column - II and choose the correct match from the given choices. Column - I Column - II (A) Root mean square speed of gas molecules &#160; ( P ) 1 3 n m v 2 (B) Pressure exerted by ideal gas Q &#160; 3 R T M (C) Average kinetic energy of a molecule R 5 2 R T (D) Total internal energy of 1 &#160; mol of a diatomic gas S 3 2 k B T",
-   "o": [
-    "( A ) - ( R ) , ( B ) - ( P ) , ( C ) - ( S ) , ( D ) - ( Q )",
-    "( A ) - ( Q ) , ( B ) - ( R ) , ( C ) - ( S ) , ( D ) - ( P )",
-    "Correct answer ( A ) - ( Q ) , ( B ) - ( P ) , ( C ) - ( S ) , ( D ) - ( R )",
-    "( A ) - ( R ) , ( B ) - ( Q ) , ( C ) - ( P ) , ( D ) - ( S )"
-   ],
-   "a": 3,
-   "s": "The formula of root-mean-square speed is, v R M S = 3 R T M , the formula of pressure exerted by the gas, p = 1 3 m n v 2 , the formula of average kinetic energy of the gas is, K = 3 2 K B T and total energy of one mole of ideal gas is, Q = 5 2 R T .",
-   "c": "Kinetic Theory of Gases",
-   "topic": "Pressure and Energy of gas",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2021",
-   "year": 2021,
-   "url": "https://www.getmarks.app/exams/questions/match-column-i-and-column-ii-66bcc019ae81d148616b2697"
-  },
-  {
-   "id": "gm-66bcbfa8ae81d148616b2316",
-   "no": 2,
-   "q": "At what temperature will the rms speed of oxygen molecules becomes just sufficient for escaping from the Earth's atmosphere? (Given Mass of oxygen molecules m = 2.76 &#215; 10 - 26 &#160;kg , Boltzmann's constant k B = 1.38 &#215; 10 - 23 &#160;J&#160; K - 1 )",
-   "o": [
-    "5.016 &#215; 10 4 &#160;K",
-    "Correct answer 8.360 × 10 4 K",
-    "2.508 × 10 4 K",
-    "1.254 × 10 4 K"
-   ],
-   "a": 2,
-   "s": "V e = V r m s 11.2 × 10 3 = 3 k T m ⇒ T = 11.2 × 10 3 2 m 3 k Putting value of m and k T = 8.360 × 10 4 K",
-   "c": "Kinetic Theory of Gases",
-   "topic": "Speed of Gas",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2018",
-   "year": 2018,
-   "url": "https://www.getmarks.app/exams/questions/at-what-temperature-will-the-rms-speed-of-66bcbfa8ae81d148616b2316"
-  },
-  {
-   "id": "gm-66bcbfecae81d148616b252f",
-   "no": 3,
-   "q": "The average thermal energy for a mono-atomic gas is : ( k B is Boltzmann constant and T , absolute temperature)",
-   "o": [
-    "Correct answer 3 2 &#160; k B T",
-    "5 2 &#160; k B T",
-    "7 2 k B T",
-    "1 2 &#160; k B T"
-   ],
-   "a": 1,
-   "s": "Average thermal energy = 3 2 k B T where 3 is translational degree of freedom for monoatomic gas total degree of freedom f = 3 (translational degree of freedom)",
-   "c": "Kinetic Theory of Gases",
-   "topic": "Pressure and Energy of gas",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2020",
-   "year": 2020,
-   "url": "https://www.getmarks.app/exams/questions/the-average-thermal-energy-for-a-mono-atomic-gas-66bcbfecae81d148616b252f"
-  },
-  {
    "id": "gm-6a3d1aeb6497277835df1862",
-   "no": 4,
+   "no": 1,
    "q": "An ideal gas is made of polyatomic molecules. Each of the molecules has three translational, three rotational and $f$ number of vibrational modes. If the ratio of heat capacities $C_P/C_V$ of the gas is $8/7$ , then the value of $f$ is :",
    "o": [
     "$1$",
@@ -88,24 +28,164 @@
    "url": "https://www.getmarks.app/exams/questions/an-ideal-gas-is-made-of-polyatomic-molecules-6a3d1aeb6497277835df1862"
   },
   {
-   "id": "gm-66bcc0b3ae81d148616b2b67",
-   "no": 5,
-   "q": "The following graph represents the $T$ - $V$ curves of an ideal gas (where $T$ is the temperature and $V$ the volume) at three pressures $P_1, P_2$ and $P_3$ compared with those of Charles's law represented as dotted lines. Then the correct relation is:",
+   "id": "gm-66bcc09aae81d148616b2a9f",
+   "no": 2,
+   "q": "According to the law of equipartition of energy, the number of vibrational modes of a polyatomic gas of constant $\\gamma=\\frac{C_p}{C_v}$ is ( $C_P$ where $C_v$ are the specific heat capacities of the gas at constant pressure and constant volume, respectively):",
    "o": [
-    "$P_1\\gtP_3\\gtP_2$",
-    "$P_2\\gtP_1\\gtP_3$",
-    "Correct answer $\\quad P_1\\gtP_2\\gtP_3$",
-    "$P_3\\gtP_2\\gtP_1$"
+    "$\\frac{4+3 \\gamma}{\\gamma-1}$",
+    "$\\frac{3+4 \\gamma}{\\gamma-1}$",
+    "Correct answer $\\frac{4-3 \\gamma}{\\gamma-1}$",
+    "$\\frac{3-4 \\gamma}{\\gamma-1}$"
    ],
    "a": 3,
-   "s": "At same temperature, curve with higher volume corresponds to lower pressure. $\\begin{aligned} & V_3\\gtV_2\\gtV_1 \\\\ & \\Rightarrow P_1\\gtP_2\\gtP_3 \\end{aligned}$ (We draw a straight line parallel to volume axis to get this)",
+   "s": "A polygamic gas has 3 translational, 3 rotational and $f$ vibration modes $U=\\frac{3}{2} k_B T+\\frac{3}{2} k_B T+f k_B T$ $U=(3+f) k_B T$ $C_V=(3+f) R$ $C_p=(4+f) R$ $\\frac{C_p}{C_v}=\\frac{4+f}{3+f}=\\gamma$ $4+f=3 \\gamma+f \\gamma$ $4-3 \\gamma=f(\\gamma-1) \\Rightarrow f=\\frac{4-3 \\gamma}{\\gamma-1}$",
    "c": "Kinetic Theory of Gases",
-   "topic": "Gas Laws",
+   "topic": "Degree of Freedom and Specific Heat",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-following-graph-represents-the-curves-of-66bcc0b3ae81d148616b2b67"
+   "url": "https://www.getmarks.app/exams/questions/according-to-the-law-of-equipartition-of-energy-66bcc09aae81d148616b2a9f"
+  },
+  {
+   "id": "gm-66bcbfd5ae81d148616b247e",
+   "no": 3,
+   "q": "The value of $\\gamma\\left(=\\frac{C_p}{C_V}\\right)$ for hydrogen, helium and another ideal diatomic gas $\\mathrm{X}$ (whose molecules are not rigid but have an additional vibrational mode), are respectively equal to",
+   "o": [
+    "Correct answer $\\frac{7}{5}, \\frac{5}{3}, \\frac{9}{7}$",
+    "$\\frac{5}{3}, \\frac{7}{5}, \\frac{9}{7}$",
+    "$\\frac{5}{3}, \\frac{7}{5} \\frac{7}{5}$",
+    "$\\frac{7}{5}, \\frac{5}{3}, \\frac{7}{5}$"
+   ],
+   "a": 1,
+   "s": "The poisson's ratio, $$ \\gamma=\\frac{\\mathrm{C}_{\\mathrm{P}}}{\\mathrm{C}_{\\mathrm{V}}} $$ where, $C_p=$ molar heat capacity constant pressure and $\\mathrm{C}_{\\mathrm{V}}=$ molar heat capacity at constant volume Also, $C_p=C_V+R$ (from Mayer's relation) $C_V=\\frac{f}{2} \\mathrm{R} \\quad$ (where, $\\mathrm{f}=$ degree of freedom) $$ \\Rightarrow \\quad \\mathrm{C}_{\\mathrm{p}}=\\left(\\frac{\\mathrm{f}}{2}+1\\right) \\mathrm{R} $$ So, Eq. (i) becomes, $$ \\Rightarrow \\quad \\gamma=1+\\frac{2}{f} $$ For hydrogen gas, which is diatomic, the degree of freedom is 5 ( 3 translational, 2 rotational). $$ \\therefore \\quad \\gamma=1+\\frac{2}{5}=\\frac{7}{5} $$ For helium gas, which is monoatomic, the degree of freedom is 3 ( 3 translational only). $$ \\therefore \\quad \\gamma=1+\\frac{2}{3}=\\frac{5}{3} $$ The diatomic gas $\\mathrm{X}$ also have vibrational motion, so degree of freedom is 7 ( 3 translational, 2 rotational and 2 vibrational). $$ \\therefore \\quad \\gamma=1+\\frac{2}{7}=\\frac{9}{7} $$",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Degree of Freedom and Specific Heat",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-value-of-for-hydrogen-helium-and-another-66bcbfd5ae81d148616b247e"
+  },
+  {
+   "id": "gm-66bcbf39ae81d148616b1f96",
+   "no": 4,
+   "q": "The ratio of the specific heats C P C v = &#160; &#947; in terms of degrees of freedom (n) is given by:",
+   "o": [
+    "1 + 1 n",
+    "1 + n 3",
+    "Correct answer 1 + 2 n",
+    "1 + n 2"
+   ],
+   "a": 3,
+   "s": "Mayer's formula is derived by using the difference between the specific heat of a gas at the constant pressure ( C p ) and its specific heat at constant volume ( C v ) which is equal to the universal gas constant ( R ) divided with the molecular weight (M) of the gas expressed in &#8220; J &#8221; C V = n 2 R C P = C V + R = n 2 R + R = n 2 + 1 R &#160; &#947; = C P C V = n 2 + 1 R n 2 R = n 2 + 1 2 n &#160; &#947; = 1 + 2 n",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Degree of Freedom and Specific Heat",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-the-specific-heats-c-p-66bcbf39ae81d148616b1f96"
+  },
+  {
+   "id": "gm-66bcbf4fae81d148616b2049",
+   "no": 5,
+   "q": "4.0 &#8201; g of a gas occupies 22.4 liters at NTP. The specific heat capacity of the gas at constant volume is 5.0 &#160; J &#160; K - 1 &#160; m o l - 1 . If the speed of sound in this gas at NTP is 952 &#160; m &#160; s - 1 , then the heat capacity at constant pressure is (Take gas constant R = 8.3 &#160; J &#160; K - 1 &#160; m o l - 1 )",
+   "o": [
+    "7.5 J K - 1 m o l - 1",
+    "7.0 J K - 1 m o l - 1",
+    "8.5 J K - 1 m o l - 1",
+    "Correct answer 8.0 &#160; J&#160; K - 1 &#160; m o l - 1"
+   ],
+   "a": 4,
+   "s": "No. of mole of gas = 1 so molar mass = 4g/mole v = &#947; R T m &#160; &#160; &#8658; 952 &#215; 952 = &#947; &#215; 8 .3 &#215; 273 4 &#215; 10 - 3 &#8658; &#947; = 1.6 = 16 10 = 8 5 C P = 8.0 &#160; J &#160; K - 1 &#160; mol - 1",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Degree of Freedom and Specific Heat",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/4-0-g-of-a-gas-occupies-22-4-liters-66bcbf4fae81d148616b2049"
+  },
+  {
+   "id": "gm-66bcbef5ae81d148616b1d75",
+   "no": 6,
+   "q": "The molar specific heats of an ideal gas at constant pressure and volume are denoted by $C_p$ and $C_V$ respectively. If $\\gamma=\\frac{C_p}{C_V}$ and $R$ is the universal gas constant, then $C_V$ is equal to",
+   "o": [
+    "$\\frac{1+\\gamma}{1-\\gamma}$",
+    "Correct answer $\\frac{R}{(\\gamma-1)}$",
+    "$\\frac{(\\gamma-1)}{R}$",
+    "$\\gamma R$"
+   ],
+   "a": 2,
+   "s": "The value of $C_V=\\frac{R}{\\gamma-1}$",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Degree of Freedom and Specific Heat",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-molar-specific-heats-of-an-ideal-gas-66bcbef5ae81d148616b1d75"
+  },
+  {
+   "id": "gm-66bcbef5ae81d148616b1d76",
+   "no": 7,
+   "q": "During an adiabatic process, the pressure of a gas is found to be proportional to the cube of its temperature. The ratio of $\\frac{C_p}{C_v}$ for the gas is",
+   "o": [
+    "$\\frac{4}{3}$",
+    "2",
+    "$\\frac{5}{3}$",
+    "Correct answer $\\frac{3}{2}$"
+   ],
+   "a": 4,
+   "s": "According to question, $\\begin{aligned} & p \\propto T^3 \\\\ & p V=n R T \\\\ & \\text { and } p \\propto T^3 \\\\ & P \\propto(p V)^3 \\\\ & \\Rightarrow p^2 V^3=\\text { constant } \\\\ & p V^{3 / 2}=\\text { constant } \\\\ & \\because p V^\\gamma=\\text { constant } \\\\ & \\therefore \\gamma=\\frac{3}{2} \\end{aligned}$",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Degree of Freedom and Specific Heat",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/during-an-adiabatic-process-the-pressure-of-a-66bcbef5ae81d148616b1d76"
+  },
+  {
+   "id": "gm-6a0ae77ec9ba4cd28e74401a",
+   "no": 8,
+   "q": "A flask contains argon and chlorine in the ratio of $2:1$ by mass. The temperature of the mixture is $27^\\circ$ C. The ratio of root mean square speed of the molecules of the two gases $\\left(\\dfrac{v_{rms}^{Ar}}{v_{rms}^{Cl}}\\right)$ is : (Atomic mass of argon $= 40.0$ u and molecular mass of chlorine $= 70.0$ u)",
+   "o": [
+    "Correct answer $\\dfrac{\\sqrt{7}}{2}$",
+    "$\\dfrac{7}{4}$",
+    "$\\dfrac{7}{2}$",
+    "$\\dfrac{2}{\\sqrt{7}}$"
+   ],
+   "a": 1,
+   "s": "The root mean square speed of a gas molecule is given by $v_{rms} = \\sqrt{\\dfrac{3RT}{M}}$ , where $T$ is the absolute temperature and $M$ is the molar mass. For argon and chlorine in the same flask, the temperature $T$ is the same. Therefore, the ratio of their rms speeds is inversely proportional to the square root of their molar masses: $\\dfrac{v_{rms}^{Ar}}{v_{rms}^{Cl}} = \\sqrt{\\dfrac{M_{Cl}}{M_{Ar}}}$ Given the molecular mass of chlorine $M_{Cl} = 70.0$ u and atomic mass of argon $M_{Ar} = 40.0$ u: $\\dfrac{v_{rms}^{Ar}}{v_{rms}^{Cl}} = \\sqrt{\\dfrac{70.0}{40.0}} = \\sqrt{\\dfrac{7}{4}} = \\dfrac{\\sqrt{7}}{2}$ The mass ratio of the gases in the mixture is extra information and not required for this calculation. Answer: $\\dfrac{\\sqrt{7}}{2}$",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Speed of Gas",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-flask-contains-argon-and-chlorine-in-the-6a0ae77ec9ba4cd28e74401a"
+  },
+  {
+   "id": "gm-6a3d1aec6497277835df1870",
+   "no": 9,
+   "q": "The mean free path of molecules in an ideal gas A is half that of another ideal gas B. The diameter of the spherical molecules of gas A is twice the diameter of the molecules of B. If number densities of the gases A and B are $n_A$ and $n_B$ , respectively, then the correct option is :",
+   "o": [
+    "Correct answer $n_A=\\dfrac{1}{2}n_B$",
+    "$n_A=n_B$",
+    "$n_A=2n_B$",
+    "$n_A=\\dfrac{1}{4}n_B$"
+   ],
+   "a": 1,
+   "s": "The mean free path of a gas molecule is given by $\\lambda = \\dfrac{1}{\\sqrt{2}\\pi d^2 n}$ Given $\\lambda_A = \\dfrac{1}{2}\\lambda_B$ and $d_A = 2d_B$ Substituting the formula for mean free path: $\\dfrac{1}{\\sqrt{2}\\pi d_A^2 n_A} = \\dfrac{1}{2} \\left( \\dfrac{1}{\\sqrt{2}\\pi d_B^2 n_B} \\right)$ $\\dfrac{1}{d_A^2 n_A} = \\dfrac{1}{2 d_B^2 n_B}$ Substituting $d_A = 2d_B$ : $\\dfrac{1}{(2d_B)^2 n_A} = \\dfrac{1}{2 d_B^2 n_B}$ $\\dfrac{1}{4 d_B^2 n_A} = \\dfrac{1}{2 d_B^2 n_B}$ $4 n_A = 2 n_B$ $n_A = \\dfrac{1}{2} n_B$ Answer: $n_A=\\dfrac{1}{2}n_B$",
+   "c": "Kinetic Theory of Gases",
+   "topic": "Gas Laws",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-mean-free-path-of-molecules-in-an-6a3d1aec6497277835df1870"
   }
  ]
 }

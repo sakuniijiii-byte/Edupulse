@@ -1,0 +1,191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Electrochemistry",
+ "subject": "chemistry",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a3d1af06497277835df1893",
+   "no": 1,
+   "q": "The standard electrode potential ( $E^\\circ$ ) for the half-cell reaction $\\text{Fe}^{3+}+e^-\\rightarrow\\text{Fe}^{2+}$ at $298$ K is (Given: $E^\\circ(\\text{Fe}^{3+}/\\text{Fe})=-0.04$ V and $E^\\circ(\\text{Fe}^{2+}/\\text{Fe})=-0.44$ V at $298$ K)",
+   "o": [
+    "$+0.92$ V",
+    "$+0.40$ V",
+    "Correct answer $+0.76$ V",
+    "$-0.48$ V"
+   ],
+   "a": 3,
+   "s": "The given half-cell reactions are: $\\text{Fe}^{3+} + 3e^- \\rightarrow \\text{Fe}$ , $E^\\circ_1 = -0.04$ V $\\Delta G^\\circ_1 = -n_1FE^\\circ_1 = -3 \\times F \\times (-0.04) = 0.12F$ $\\text{Fe}^{2+} + 2e^- \\rightarrow \\text{Fe}$ , $E^\\circ_2 = -0.44$ V $\\Delta G^\\circ_2 = -n_2FE^\\circ_2 = -2 \\times F \\times (-0.44) = 0.88F$ The required half-cell reaction is: $\\text{Fe}^{3+} + e^- \\rightarrow \\text{Fe}^{2+}$ This reaction can be obtained by subtracting the second reaction from the first reaction: $\\Delta G^\\circ_3 = \\Delta G^\\circ_1 - \\Delta G^\\circ_2$ $-1 \\times F \\times E^\\circ_3 = 0.12F - 0.88F$ $-FE^\\circ_3 = -0.76F$ $E^\\circ_3 = +0.76$ V Answer: $+0.76$ V",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-electrode-potential-for-the-6a3d1af06497277835df1893"
+  },
+  {
+   "id": "gm-6a0ae785c9ba4cd28e744062",
+   "no": 2,
+   "q": "Calculate emf of the half cell given below : $\\text{Pt (s)} | \\text{H}_2 \\text{(g, 2 atm)} | \\text{HCl (aq, 0.02 M)}$ $E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} = 0$ V $\\left(\\text{Given}: \\dfrac{2.303\\ RT}{F} = 0.059, \\log 2 = 0.3010\\right)$",
+   "o": [
+    "$-0.109$ V",
+    "$0.035$ V",
+    "$-0.035$ V",
+    "Correct answer $0.109$ V"
+   ],
+   "a": 4,
+   "s": "The given half-cell is represented as an oxidation electrode: $\\text{Pt (s)} | \\text{H}_2 \\text{(g)} | \\text{H}^{+} \\text{(aq)}$ . The corresponding oxidation half-cell reaction is: $\\text{H}_2 \\text{(g)} \\rightarrow 2\\text{H}^{+} \\text{(aq)} + 2\\text{e}^{-}$ Using the Nernst equation for the oxidation potential: $E = E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} - \\dfrac{0.059}{n} \\log \\dfrac{[\\text{H}^{+}]^2}{P_{\\text{H}_2}}$ Given values: $E^{\\circ}_{\\text{H}_2/\\text{H}^{+}} = 0$ V $n = 2$ $[\\text{H}^{+}] = 0.02$ M (since HCl is a strong monoprotic acid) $P_{\\text{H}_2} = 2$ atm Substituting the values into the Nernst equation: $E = 0 - \\dfrac{0.059}{2} \\log \\dfrac{(0.02)^2}{2}$ $E = -0.0295 \\log \\dfrac{4 \\times 10^{-4}}{2}$ $E = -0.0295 \\log (2 \\times 10^{-4})$ $E = -0.0295 (\\log 2 + \\log 10^{-4})$ $E = -0.0295 (0.3010 - 4)$ $E = -0.0295 \\times (-3.699)$ $E = 0.10912$ V $\\approx 0.109$ V Answer: $0.109$ V",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/calculate-emf-of-the-half-cell-given-below-6a0ae785c9ba4cd28e744062"
+  },
+  {
+   "id": "gm-6a0ae785c9ba4cd28e74405c",
+   "no": 3,
+   "q": "A solution of copper sulphate is electrolysed for $10$ minutes with a current of $1.5$ amperes. The mass of copper deposited at cathode is : (Given : Molar mass of $\\text{Cu} = 63$ g mol $^{-1}$ ; $1$ F $= 96487$ C mol $^{-1}$ )",
+   "o": [
+    "$1.7018$ g",
+    "Correct answer $0.2938$ g",
+    "$2.4036$ g",
+    "$0.5876$ g"
+   ],
+   "a": 2,
+   "s": "The reaction at the cathode is $\\text{Cu}^{2+} + 2\\text{e}^{-} \\rightarrow \\text{Cu}$ . The quantity of charge $Q$ passed through the solution is given by $Q = I \\times t$ . Substituting the given values: $Q = 1.5 \\text{ A} \\times (10 \\times 60) \\text{ s} = 900 \\text{ C}$ From Faraday's first law of electrolysis, the mass of copper deposited is: $m = \\dfrac{M \\times Q}{n \\times F}$ Here, $M = 63 \\text{ g mol}^{-1}$ , $n = 2$ , and $F = 96487 \\text{ C mol}^{-1}$ . $m = \\dfrac{63 \\times 900}{2 \\times 96487}$ $m = \\dfrac{56700}{192974} \\approx 0.2938 \\text{ g}$ Answer: $0.2938$ g",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-solution-of-copper-sulphate-is-electrolysed-for-6a0ae785c9ba4cd28e74405c"
+  },
+  {
+   "id": "gm-66bcc0b9ae81d148616b2b98",
+   "no": 4,
+   "q": "Mass in grams of copper deposited by passing 9.6487 A current through a voltmeter containing copper sulphate solution for 100 seconds is (Given : Molar mass of $\\mathrm{Cu}: 63 \\mathrm{~g} \\mathrm{~mol}^{-1}, 1 \\mathrm{~F}=96487 \\mathrm{C}$ )",
+   "o": [
+    "Correct answer 0.315 g",
+    "31.5 g",
+    "0.0315 g",
+    "3.15 g"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{Cu}^{2+}(\\mathrm{aq})+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Cu}(\\mathrm{s})$ $\\begin{aligned} \\text { Mass of Cu deposited }(w) & =\\frac{M \\times i \\times t}{n F} \\\\ & =\\frac{63 \\times 9.6487 \\times 100}{2 \\times 96487} \\\\ & =0.315 \\mathrm{~g}\\end{aligned}$",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/mass-in-grams-of-copper-deposited-by-passing-66bcc0b9ae81d148616b2b98"
+  },
+  {
+   "id": "gm-66bcc09fae81d148616b2aca",
+   "no": 5,
+   "q": "The standard cell potential of the following cell $\\mathrm{Zn}\\left|\\mathrm{Zn}^{2+}(\\mathrm{aq})\\right| \\mathrm{Fe}^{2+}(\\mathrm{aq}) \\mid \\mathrm{Fe}$ is 0.32 V . Calculate the standard Gibbs energy change for the reaction : $\\mathrm{Zn}(\\mathrm{s})+\\mathrm{Fe}^{2+}(\\mathrm{aq}) \\rightarrow \\mathrm{Zn}^{2+}(\\mathrm{aq})+\\mathrm{Fe}(\\mathrm{s})$ (Given : $1 \\mathrm{~F}=96487 \\mathrm{C}$ )",
+   "o": [
+    "Correct answer $-61.75 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+5.006 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$-5.006 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+    "$+61.75 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$"
+   ],
+   "a": 1,
+   "s": "$\\Delta_r G^{\\ominus}=-n F E_{\\text {cell }}^{\\ominus}$ For the given reaction, $n=2$ $\\therefore \\quad \\Delta_{\\mathrm{r}} \\mathrm{G}^{\\ominus}=-2 \\times 96487 \\times 0.32$ $=-61751.68 \\mathrm{~J} \\mathrm{~mol}^{-1}$ $=-61.751 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-standard-cell-potential-of-the-following-cell-66bcc09fae81d148616b2aca"
+  },
+  {
+   "id": "gm-66bcc085ae81d148616b29f5",
+   "no": 6,
+   "q": "The correct value of cell potential in volt for the reaction that occurs when the following two half cells are connected, is $\\begin{aligned} & \\mathrm{Fe}_{(\\mathrm{aq})}^{2+}+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Fe}(\\mathrm{s}), \\mathrm{E}^{\\circ}=-0.44 \\mathrm{~V} \\\\ & \\mathrm{Cr}_2 \\mathrm{O}_7^{2-}(\\mathrm{aq})+14 \\mathrm{H}^{+}+6 \\mathrm{e}^{-} \\rightarrow 2 \\mathrm{Cr}^{3+}+7 \\mathrm{H}_2 \\mathrm{O}, \\mathrm{E}^0=+1.33 \\mathrm{~V} \\\\ & \\end{aligned}$",
+   "o": [
+    "$+0.01 \\mathrm{~V}$",
+    "$+0.89 \\mathrm{~V}$",
+    "Correct answer $+1.77 \\mathrm{~V}$",
+    "$+2.65 \\mathrm{~V}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} \\mathrm{E}_{\\text {cell }}^0 & =\\mathrm{E}_{\\text {cathode }}-\\mathrm{E}_{\\text {anode }} \\\\ & =1.33-(-0.44) \\\\ & =1.33+0.44=+1.77 \\mathrm{~V}\\end{aligned}$",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-correct-value-of-cell-potential-in-volt-66bcc085ae81d148616b29f5"
+  },
+  {
+   "id": "gm-66bcc085ae81d148616b29f6",
+   "no": 7,
+   "q": "The $E^{\\ominus}$ values for $\\begin{aligned} & \\mathrm{Al}^{+} / \\mathrm{Al}=+0.55 \\mathrm{~V} \\text { and } \\mathrm{Tl}^{+} / \\mathrm{TI}=-0.34 \\mathrm{~V} \\\\ & \\mathrm{Al}^{3+} / \\mathrm{Al}=-1.66 \\mathrm{~V} \\text { and } \\mathrm{Tl}^{3+} / \\mathrm{TI}=+1.26 \\mathrm{~V}\\end{aligned}$ Identify the incorrect statement.",
+   "o": [
+    "$\\mathrm{Al}^{+}$ is unstable in solution.",
+    "$\\mathrm{TI}$ can be easily oxidised to $\\mathrm{Tl}^{+}$ than $\\mathrm{Tl}^{3+}$ .",
+    "$\\mathrm{Al}$ is more electropositive than $\\mathrm{TI}$ .",
+    "Correct answer $\\mathrm{Tl}^{3+}$ is a good reducing agent than $\\mathrm{Tl}^{1+}$ ."
+   ],
+   "a": 4,
+   "s": "(1) $\\mathrm{Al}^{+}$ is unstable in solution because $\\mathrm{SRP}$ of $\\mathrm{Al}^{+} / \\mathrm{Al}$ is positive hence, it will get reduced in solution. (2) $\\begin{array}{ll}\\mathrm{Tl} / \\mathrm{Tl}^{+}=+0.34 & (\\mathrm{SOP}) \\\\ \\mathrm{Tl} / \\mathrm{Tl}^{3+}=-1.26 & (\\mathrm{SOP})\\end{array}$ Since, SOP TI/TI $>$ TI/T1 ${ }^{+}$ Hence, $\\mathrm{TI}$ will get oxidised to $\\mathrm{Tl}^{+}$ easily than $\\mathrm{Tl}^{3+}$ (3) Since $\\mathrm{Al}^2 / \\mathrm{Al}^{3+}$ has more SOP than $\\mathrm{Tl} / \\mathrm{Tl}^{+}$ it will be more electropositive (4) Since $\\begin{aligned} \\mathrm{Tl}^{3+}+2 \\mathrm{e}^{-} \\rightarrow \\mathrm{Tl}^{+} ; \\mathrm{E}=\\frac{3 \\times 1.26+0.34}{2} \\\\ =+2.04\\end{aligned}$ Hence, $\\mathrm{Tl}^{3+}$ is better oxidising agent not reducing agent",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-values-for-identify-the-incorrect-statement-66bcc085ae81d148616b29f6"
+  },
+  {
+   "id": "gm-66bcc039ae81d148616b279c",
+   "no": 8,
+   "q": "Given below are half cell reactions : MnO 4 - + 8 H + + 5 e - &#8594; Mn 2 + + 4 H 2 O , E Mn 2 + / MnO 4 - o = - 1 . 510 &#160; V 1 2 O 2 + 2 H + + 2 e - &#8594; H 2 O E O 2 / H 2 O o = + 1 . 223 &#160; V Will the permanganate ion, MnO 4 - liberate O 2 from water in the presence of an acid?",
+   "o": [
+    "No, because E cell o = - 0 . 287 &#160; V",
+    "Yes, because E cell o = + 2 , 733 &#160; V",
+    "No, because E cell o = - 2 . 733 &#160; V",
+    "Correct answer Yes, because E cell o = + 0 . 287 &#160; V"
+   ],
+   "a": 4,
+   "s": "The reaction between MnO 4 - and H 2 O is E o for the cell reaction:- E &#176; = E MnO 4 - / Mn + 2 o &#160; + &#160; E H 2 O / O 2 o = 1 . 510 &#160; V - 1 . 223 &#160; V E o = + 0 . 287 &#160; V As E &#176; of the cell reaction is positive, so this reaction is feasible. Therefore permanganate ion MnO 4 - liberate O 2 from water in presence of an acid. Hence, option D is correct.",
+   "c": "Electrochemistry",
+   "topic": "Cells and Electrode Potential, Nernst Equation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/given-below-are-half-cell-reactions-mno-66bcc039ae81d148616b279c"
+  },
+  {
+   "id": "gm-6a3d1af16497277835df1896",
+   "no": 9,
+   "q": "For a salt $\\text{XY}$ , which is a strong electrolyte, the plot of $\\Lambda_m$ versus $\\sqrt{c}$ has a slope of $-90.0$ S cm $^2$ mol $^{-3/2}$ L $^{1/2}$ at $298$ K. At $0.01$ M concentration of $\\text{XY}$ , the value of $\\Lambda_m$ is $145.0$ S cm $^2$ mol $^{-1}$ . The limiting molar conductivity of $\\text{Y}^-$ ion ( $\\lambda^0_{Y^-}$ , in S cm $^2$ mol $^{-1}$ ) at $298$ K will be (Given : $\\lambda^0_{X^+}=74.0$ S cm $^2$ mol $^{-1}$ )",
+   "o": [
+    "$76.0$",
+    "Correct answer $80.0$",
+    "$100.0$",
+    "$90.0$"
+   ],
+   "a": 2,
+   "s": "According to the Debye-Huckel-Onsager equation for strong electrolytes: $\\Lambda_m = \\Lambda_m^0 - A\\sqrt{c}$ The slope of the plot of $\\Lambda_m$ versus $\\sqrt{c}$ is $-A$ . Given slope $= -90.0$ , we have $A = 90.0$ . At $c = 0.01$ M, $\\sqrt{c} = 0.1$ M $^{1/2}$ . Substituting the given values into the equation: $145.0 = \\Lambda_m^0 - 90.0 \\times 0.1$ $145.0 = \\Lambda_m^0 - 9.0$ $\\Lambda_m^0 = 154.0$ S cm $^2$ mol $^{-1}$ According to Kohlrausch's law of independent migration of ions: $\\Lambda_m^0(\\text{XY}) = \\lambda^0_{\\text{X}^+} + \\lambda^0_{\\text{Y}^-}$ $154.0 = 74.0 + \\lambda^0_{\\text{Y}^-}$ $\\lambda^0_{\\text{Y}^-} = 154.0 - 74.0 = 80.0$ S cm $^2$ mol $^{-1}$ Answer: $80.0$",
+   "c": "Electrochemistry",
+   "topic": "Conductance and Conductivity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-a-salt-which-is-a-strong-6a3d1af16497277835df1896"
+  }
+ ]
+}

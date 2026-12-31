@@ -1,0 +1,191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Gravitation",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-66bcc0b1ae81d148616b2b5b",
+   "no": 1,
+   "q": "The mass of a planet is $\\frac{1}{10}$ th that of the earth and its diameter is half that of the earth. The acceleration due to gravity on that planet is:",
+   "o": [
+    "$9.8 \\mathrm{~m} \\mathrm{~s}^{-2}$",
+    "$4.9 \\mathrm{~m} \\mathrm{~s}^{-2}$",
+    "Correct answer $3.92 \\mathrm{~m} \\mathrm{~s}^{-2}$",
+    "$19.6 \\mathrm{~m} \\mathrm{~s}^{-2}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} g^{\\prime}=\\frac{G M^{\\prime}}{R^2} & =\\frac{G M}{10\\left(\\frac{R}{2}\\right)^2} \\\\ & =\\frac{4}{10} \\frac{G M}{R^2}=0.4 \\times 9.8 \\\\ & =3.92 \\mathrm{~m} \\mathrm{~s}^{-2}\\end{aligned}$",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-mass-of-a-planet-is-th-that-66bcc0b1ae81d148616b2b5b"
+  },
+  {
+   "id": "gm-66bcc0b2ae81d148616b2b5c",
+   "no": 2,
+   "q": "The minimum energy required to launch a satellite of mass $m$ from the surface of earth of mass $M$ and radius $R$ in a circular orbit at an altitude of $2 R$ from the surface of the earth is:",
+   "o": [
+    "$\\frac{2 G m M}{3 R}$",
+    "$\\frac{G m M}{2 R}$",
+    "$\\frac{G m M}{3 R}$",
+    "Correct answer $\\frac{5 G m M}{6 R}$"
+   ],
+   "a": 4,
+   "s": "Apply energy conservation, $\\begin{gathered} U_i+K_i=U_f+K_f \\\\ \\Rightarrow \\quad-\\frac{G M m}{R}+K_i=-\\frac{G M m}{3 R}+\\frac{1}{2} m v^2 \\\\ \\Rightarrow \\quad-\\frac{G M m}{R}+K_i=-\\frac{G M m}{3 R}+\\frac{1}{2} \\times m \\times \\frac{G M}{3 R} \\\\ \\Rightarrow \\quad K_i=-\\frac{1}{6} \\frac{G M m}{R}+\\frac{G M m}{R} \\\\ K_i=\\frac{5}{6} \\frac{G M m}{R} \\end{gathered}$",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-minimum-energy-required-to-launch-a-satellite-66bcc0b2ae81d148616b2b5c"
+  },
+  {
+   "id": "gm-66bcc099ae81d148616b2a97",
+   "no": 3,
+   "q": "An object of mass 100 kg falls from point $A$ to $B$ as shown in figure. The change in its weight, corrected to the nearest integer is ( $R_E$ is the radius of the earth)",
+   "o": [
+    "Correct answer 49 N",
+    "89 N",
+    "5 N",
+    "10 N"
+   ],
+   "a": 1,
+   "s": "$M g^{\\prime}=M g \\frac{R^2}{(R+h)^2}$ At A $\\quad M g^{\\prime}=M g \\frac{R^2}{(R+2 R)^2}=\\frac{M g}{9}$ At $B \\quad M g^{\\prime}=M g \\frac{R}{\\left(R+\\frac{3 R}{2}\\right)^2}=\\frac{M g \\cdot 4}{25}$ Change in weight $=M g \\frac{4}{25}-\\frac{M g}{9}=49 \\mathrm{~N}$",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/an-object-of-mass-100-kg-falls-from-66bcc099ae81d148616b2a97"
+  },
+  {
+   "id": "gm-66bcbfebae81d148616b2528",
+   "no": 4,
+   "q": "A body weighs 72 &#160; N on the surface of the earth. What is the gravitational force on it, at a height equal to half the radius of the earth?",
+   "o": [
+    "Correct answer 32 &#160; N",
+    "30 &#160; N",
+    "24 &#160; N",
+    "48 &#160; N"
+   ],
+   "a": 1,
+   "s": "W s = m g s = 72 &#160; N W h = m g h = m g s 1 + h R 2 = 72 &#160; N 1 + R / 2 R 2 = 72 9 / 4 W h = 32 &#160; N",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/a-body-weighs-72-n-on-the-surface-66bcbfebae81d148616b2528"
+  },
+  {
+   "id": "gm-66bcc001ae81d148616b25db",
+   "no": 5,
+   "q": "What is the depth at which the value of acceleration due to gravity becomes 1 n , times the value at the surface of the earth? (radius of the earth = R )",
+   "o": [
+    "R &#160; n 2",
+    "Correct answer R ( n - 1 ) n",
+    "Rn ( n - 1 )",
+    "R n"
+   ],
+   "a": 2,
+   "s": "The value of the acceleration due to gravity when the body moves below the surface of the earth at the depth, d in terms of the radius of the earth, and acceleration due to gravity at the surface of the earth, then at depth: \\(g_{\\text {eff }}=g\\left(1-\\frac{d}{R}\\right) \\Rightarrow \\frac{g}{n}=g\\left(1-\\frac{d}{R}\\right) \\Rightarrow d=\\frac{(n-1) R}{n}\\) .",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/what-is-the-depth-at-which-the-value-66bcc001ae81d148616b25db"
+  },
+  {
+   "id": "gm-66bcbfbeae81d148616b23c5",
+   "no": 6,
+   "q": "A body weighs 200 &#160; N on the surface of the earth. How much will it weigh half way down to the centre of the earth?",
+   "o": [
+    "150 N",
+    "200 N",
+    "250 N",
+    "Correct answer 100 N"
+   ],
+   "a": 4,
+   "s": "Weight = m g = m G M R 2 = W At half way down to the centre, W ' = m G M R 3 R 2 3 R 2 2 = m G M 2 R 2 = 100 &#160; N",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/a-body-weighs-200-n-on-the-surface-66bcbfbeae81d148616b23c5"
+  },
+  {
+   "id": "gm-66bcbf91ae81d148616b225c",
+   "no": 7,
+   "q": "The acceleration due to gravity at a height 1 km above the earth is the same as at a depth d below the surface of earth. Then",
+   "o": [
+    "d = 1 2 km",
+    "d = 1 km",
+    "d = 3 2 km",
+    "Correct answer d = 2 km"
+   ],
+   "a": 4,
+   "s": "Acceleration due to gravity in both cases are Above &#160; earth &#160; surface g &#8242; = g 1 - 2 h R e Below &#160; earth &#160; surface g &#8242; = g 1 - d R e As per the problem, g ( 1 &#8722; 2 h R e ) = g ( 1 &#8722; d R e ) Simplifying the above relations, we get d = 2 h The depth is d = 2 &#215; 1 km",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/the-acceleration-due-to-gravity-at-a-height-66bcbf91ae81d148616b225c"
+  },
+  {
+   "id": "gm-66bcbf64ae81d148616b20f3",
+   "no": 8,
+   "q": "At what height from the surface of earth the gravitation potential and the value of g are - 5.4 &#215; 10 7&#160; J &#160; k g - 2 and 6.0 &#160; m&#160; s - 2 respectively? Take the radius of earth as 6400 km :",
+   "o": [
+    "Correct answer 2600 km",
+    "1600 km",
+    "1400 km",
+    "2000 km"
+   ],
+   "a": 1,
+   "s": "V = G M R + h = - 5.4 × 10 7 g = G M R + h 2 = 6 ∴ 5.4 6 × 10 7 = R + h ∴ 9 × 10 6 = 6.4 × 10 6 + h ∴ h = 2600 k m",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/at-what-height-from-the-surface-of-earth-66bcbf64ae81d148616b20f3"
+  },
+  {
+   "id": "gm-682c9a99c2281abe1696a0c0",
+   "no": 9,
+   "q": "A body weighs 48 N on the surface of the earth. The gravitational force experienced by the body due to the earth at a height equal to one-third the radius of the earth from its surface is :",
+   "o": [
+    "16 N",
+    "Correct answer 27 N",
+    "32 N",
+    "36 N"
+   ],
+   "a": 2,
+   "s": "$\\begin{aligned} & \\mathrm{W}^{\\prime}=\\mathrm{mg}^{\\prime}=\\mathrm{mg}\\left(\\frac{\\mathrm{R}}{\\mathrm{R}+\\mathrm{h}}\\right)^2 \\\\ & =48\\left(\\frac{\\mathrm{R}}{\\mathrm{R}+\\frac{\\mathrm{R}}{3}}\\right)^2 \\\\ & =48 \\times \\frac{9}{16}=27 \\mathrm{~N}\\end{aligned}$",
+   "c": "Gravitation",
+   "topic": "Acceleration Due to Gravity",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-body-weighs-48-n-on-the-surface-682c9a99c2281abe1696a0c0"
+  }
+ ]
+}

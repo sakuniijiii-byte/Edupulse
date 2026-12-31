@@ -8,24 +8,24 @@
  "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
  "questions": [
   {
-   "id": "gm-66bcc0b0ae81d148616b2b50",
+   "id": "gm-66bcc095ae81d148616b2a74",
    "no": 1,
-   "q": "Match List-I with List-II. $\\begin{array}{ll|rl} & \\text{List-I} & & \\begin{array}{l} \\text{List-II} \\\\ \\text{(Susceptibility } (\\chi))\\end{array} \\\\ \\hline A. & \\text{Diamagnetic} & I. & \\chi=0 \\\\ B. & \\text{Ferromagnetic} & II. & 0 \\gt \\chi \\geq-1 \\\\ C. & \\text{Paramagnetic} & III. & \\chi \\gt \\gt 1 \\\\ D. & \\text{Non-magnetic} & IV. & 0 \\lt \\chi \\lt \\varepsilon \\text{(a small positive number)} \\end{array}$ Choose the correct answer from the options given below",
+   "q": "The incorrect relation for a diamagnetic material (all the symbols carry their usual meaning and $\\varepsilon$ is a small positive number) is",
    "o": [
-    "A-II, B-I, C-III, D-IV",
-    "A-III, B-II, C-I, D-IV",
-    "A-IV, B-III, C-III, D-I",
-    "Correct answer A-II, B-III, C-IV, D-I"
+    "$\\mu \\lt \\mu_0$",
+    "$0 \\leq \\mu_r \\lt 1$",
+    "$-1 \\leq \\chi \\lt 0$",
+    "Correct answer $1 \\lt \\mu_r \\lt 1+\\varepsilon$"
    ],
    "a": 4,
-   "s": "$\\begin{array}{l|rl} \\text{(Material)} & & \\text{(Susceptibility } (\\chi)) \\\\ \\hline \\text{Diamagnetic} & (II) & 0 \\gt \\chi \\geq-1 \\\\ \\text{Ferromagnetic} & (III) & \\chi \\gt \\gt 1 \\\\ \\text{Paramagnetic} & (IV) & 0 \\lt \\chi \\lt \\varepsilon \\\\ \\text{Non-magnetic} & (I) & \\chi=0\\end{array}$",
+   "s": "For diamagnetic material, $0 \\leq \\mu_r \\lt 1$ $\\chi=\\mu_r-1$ $\\Rightarrow-1 \\leq \\chi \\lt 0$ $\\mu_r=\\frac{\\mu}{\\mu_0}$ $\\Rightarrow \\mu \\lt \\mu_0 \\quad\\left(\\because \\mu_r \\lt 1\\right)$",
    "c": "Magnetic Properties of Matter",
    "topic": "Magnetic Materials and their Properties",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-choose-the-correct-answer-66bcc0b0ae81d148616b2b50"
+   "url": "https://www.getmarks.app/exams/questions/the-incorrect-relation-for-a-diamagnetic-material-all-66bcc095ae81d148616b2a74"
   },
   {
    "id": "gm-66bcc099ae81d148616b2a94",
@@ -48,24 +48,24 @@
    "url": "https://www.getmarks.app/exams/questions/if-the-ratio-of-relative-permeability-and-relative-66bcc099ae81d148616b2a94"
   },
   {
-   "id": "gm-66bcc095ae81d148616b2a74",
+   "id": "gm-66bcc0b0ae81d148616b2b50",
    "no": 3,
-   "q": "The incorrect relation for a diamagnetic material (all the symbols carry their usual meaning and $\\varepsilon$ is a small positive number) is",
+   "q": "Match List-I with List-II. $\\begin{array}{ll|rl} & \\text{List-I} & & \\begin{array}{l} \\text{List-II} \\\\ \\text{(Susceptibility } (\\chi))\\end{array} \\\\ \\hline A. & \\text{Diamagnetic} & I. & \\chi=0 \\\\ B. & \\text{Ferromagnetic} & II. & 0 \\gt \\chi \\geq-1 \\\\ C. & \\text{Paramagnetic} & III. & \\chi \\gt \\gt 1 \\\\ D. & \\text{Non-magnetic} & IV. & 0 \\lt \\chi \\lt \\varepsilon \\text{(a small positive number)} \\end{array}$ Choose the correct answer from the options given below",
    "o": [
-    "$\\mu \\lt \\mu_0$",
-    "$0 \\leq \\mu_r \\lt 1$",
-    "$-1 \\leq \\chi \\lt 0$",
-    "Correct answer $1 \\lt \\mu_r \\lt 1+\\varepsilon$"
+    "A-II, B-I, C-III, D-IV",
+    "A-III, B-II, C-I, D-IV",
+    "A-IV, B-III, C-III, D-I",
+    "Correct answer A-II, B-III, C-IV, D-I"
    ],
    "a": 4,
-   "s": "For diamagnetic material, $0 \\leq \\mu_r \\lt 1$ $\\chi=\\mu_r-1$ $\\Rightarrow-1 \\leq \\chi \\lt 0$ $\\mu_r=\\frac{\\mu}{\\mu_0}$ $\\Rightarrow \\mu \\lt \\mu_0 \\quad\\left(\\because \\mu_r \\lt 1\\right)$",
+   "s": "$\\begin{array}{l|rl} \\text{(Material)} & & \\text{(Susceptibility } (\\chi)) \\\\ \\hline \\text{Diamagnetic} & (II) & 0 \\gt \\chi \\geq-1 \\\\ \\text{Ferromagnetic} & (III) & \\chi \\gt \\gt 1 \\\\ \\text{Paramagnetic} & (IV) & 0 \\lt \\chi \\lt \\varepsilon \\\\ \\text{Non-magnetic} & (I) & \\chi=0\\end{array}$",
    "c": "Magnetic Properties of Matter",
    "topic": "Magnetic Materials and their Properties",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-incorrect-relation-for-a-diamagnetic-material-all-66bcc095ae81d148616b2a74"
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-choose-the-correct-answer-66bcc0b0ae81d148616b2b50"
   },
   {
    "id": "gm-66bcbfaaae81d148616b2320",
@@ -188,8 +188,28 @@
    "url": "https://www.getmarks.app/exams/questions/a-sheet-is-placed-on-a-horizontal-surface-66bcc0b3ae81d148616b2b65"
   },
   {
-   "id": "gm-66bcbfedae81d148616b253a",
+   "id": "gm-66bcc096ae81d148616b2a82",
    "no": 10,
+   "q": "The magnetic moment and moment of inertia of a magnetic needle as shown are, respectively, $1.0 \\times 10^{-2} \\mathrm{~A} \\mathrm{~m}$ and $\\frac{10^{-6}}{\\pi^2} \\mathrm{~kg} \\mathrm{~m}^2$ . If it completes 10 oscillations in 10 s , the magnitude of the magnetic field is",
+   "o": [
+    "0.4 T",
+    "4 T",
+    "Correct answer 0.4 mT",
+    "4 mT"
+   ],
+   "a": 3,
+   "s": "Time period of oscillation of magnet inside the magnetic field $T=2 \\pi \\sqrt{\\frac{1}{M B}}$ $T=\\frac{t}{n}=\\frac{10}{10}=1 \\mathrm{~s}$ $1=2 \\pi \\sqrt{\\frac{10^{-6}}{\\pi^2 \\times 1.0 \\times 10^{-2} \\times B}}$ $\\frac{1}{4}=\\frac{10^{-4}}{B} \\Rightarrow B=0.4 \\mathrm{mT}$",
+   "c": "Magnetic Properties of Matter",
+   "topic": "Magnetic Equipments",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-magnetic-moment-and-moment-of-inertia-of-66bcc096ae81d148616b2a82"
+  },
+  {
+   "id": "gm-66bcbfedae81d148616b253a",
+   "no": 11,
    "q": "An iron rod of susceptibility 599 is subjected to a magnetising field of 1200 &#160; A &#160; m &#8211; 1 . The permeability of the material of the rod is: &#956; 0 = 4 &#960; &#215; 10 &#8722; 7 &#160; T &#160; m &#160; A &#8722; 1",
    "o": [
     "8.0 &#215; 10 &#8722; 5 &#160; T &#160; m &#160; A &#8722; 1",
@@ -209,7 +229,7 @@
   },
   {
    "id": "gm-66bcbf66ae81d148616b2103",
-   "no": 11,
+   "no": 12,
    "q": "The magnetic susceptibility is negative for:",
    "o": [
     "Correct answer diamagnetic material only",
@@ -229,7 +249,7 @@
   },
   {
    "id": "gm-66bcbef6ae81d148616b1d80",
-   "no": 12,
+   "no": 13,
    "q": "A bar magnet of length $l$ and magnetic dipole moment $M$ is bent in the form of an arc as shown in figure. The new magnetic dipole moment will be",
    "o": [
     "$M$",
@@ -249,7 +269,7 @@
   },
   {
    "id": "gm-66bcbea3ae81d148616b1aec",
-   "no": 13,
+   "no": 14,
    "q": "A short bar magnet of magnetic moment $0.4 \\mathrm{~J} \\mathrm{~T}^{-1}$ is place in a uniform magnetic field of $0.16 \\mathrm{~T}$ . The magnet is stable equilibrium when the potential energy is",
    "o": [
     "$-0.64 \\mathrm{~J}$",
@@ -266,26 +286,6 @@
    "exam": "NEET,2011",
    "year": 2011,
    "url": "https://www.getmarks.app/exams/questions/a-short-bar-magnet-of-magnetic-moment-is-66bcbea3ae81d148616b1aec"
-  },
-  {
-   "id": "gm-66bcc096ae81d148616b2a82",
-   "no": 14,
-   "q": "The magnetic moment and moment of inertia of a magnetic needle as shown are, respectively, $1.0 \\times 10^{-2} \\mathrm{~A} \\mathrm{~m}$ and $\\frac{10^{-6}}{\\pi^2} \\mathrm{~kg} \\mathrm{~m}^2$ . If it completes 10 oscillations in 10 s , the magnitude of the magnetic field is",
-   "o": [
-    "0.4 T",
-    "4 T",
-    "Correct answer 0.4 mT",
-    "4 mT"
-   ],
-   "a": 3,
-   "s": "Time period of oscillation of magnet inside the magnetic field $T=2 \\pi \\sqrt{\\frac{1}{M B}}$ $T=\\frac{t}{n}=\\frac{10}{10}=1 \\mathrm{~s}$ $1=2 \\pi \\sqrt{\\frac{10^{-6}}{\\pi^2 \\times 1.0 \\times 10^{-2} \\times B}}$ $\\frac{1}{4}=\\frac{10^{-4}}{B} \\Rightarrow B=0.4 \\mathrm{mT}$",
-   "c": "Magnetic Properties of Matter",
-   "topic": "Magnetic Equipments",
-   "section": "pyq",
-   "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/the-magnetic-moment-and-moment-of-inertia-of-66bcc096ae81d148616b2a82"
   },
   {
    "id": "gm-66bcc09aae81d148616b2a9d",

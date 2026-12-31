@@ -1,0 +1,191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Dual Nature of Matter",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a0ae781c9ba4cd28e74403d",
+   "no": 1,
+   "q": "For a metal of work function $6.6$ eV, which of the following wavelengths of incident radiation does not give rise to the photoelectric effect ? (Take Planck's constant as $6.6 \\times 10^{-34}$ J s)",
+   "o": [
+    "$100$ nm",
+    "$150$ nm",
+    "Correct answer $200$ nm",
+    "$50$ nm"
+   ],
+   "a": 3,
+   "s": "The threshold wavelength $\\lambda_0$ is given by $\\lambda_0 = \\dfrac{hc}{\\Phi}$ . Substituting the given values: $\\lambda_0 = \\dfrac{6.6 \\times 10^{-34} \\times 3 \\times 10^8}{6.6 \\times 1.6 \\times 10^{-19}}$ $\\lambda_0 = \\dfrac{3}{1.6} \\times 10^{-7}$ m $\\lambda_0 = 1.875 \\times 10^{-7}$ m $= 187.5$ nm For the photoelectric effect to take place, the wavelength of incident radiation must be less than or equal to the threshold wavelength ( $\\lambda \\le \\lambda_0$ ). Among the given options, $200$ nm is greater than $187.5$ nm. Thus, radiation of wavelength $200$ nm will not give rise to the photoelectric effect. Answer: $200$ nm",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/for-a-metal-of-work-function-ev-which-6a0ae781c9ba4cd28e74403d"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1877",
+   "no": 2,
+   "q": "A ray of light with wavelength $\\lambda$ is incident on three different photo-electric cells namely 1, 2 and 3. The threshold wavelength of these photo-electric cells are $\\lambda_1$ , $\\lambda_2$ , and $\\lambda_3$ , respectively and the magnitude of stopping potentials of these cells are $V_1$ , $V_2$ and $V_3$ , respectively. The relation between $\\lambda$ and threshold wavelengths are $\\lambda_1<\\lambda$ , $\\lambda_2>\\lambda$ and $\\lambda_3\\gg\\lambda$ . The correct option is :",
+   "o": [
+    "$V_1 < V_2,\\,V_3=0$",
+    "Correct answer $V_1=0,\\,V_2 < V_3$",
+    "$V_1=0,\\,V_2>V_3$",
+    "$V_1>V_2,\\,V_3=0$"
+   ],
+   "a": 2,
+   "s": "According to Einstein's photoelectric equation, the magnitude of the stopping potential $V$ is given by: $eV = \\dfrac{hc}{\\lambda} - \\dfrac{hc}{\\lambda_{th}}$ For photoelectric emission to take place, the incident wavelength $\\lambda$ must be less than the threshold wavelength $\\lambda_{th}$ . For cell 1, $\\lambda > \\lambda_1$ . No photoelectric emission occurs, so $V_1 = 0$ . For cell 2, $\\lambda < \\lambda_2$ . Photoelectric emission occurs, and $V_2 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2} \\right) > 0$ . For cell 3, $\\lambda \\ll \\lambda_3$ . Photoelectric emission occurs, and $V_3 = \\dfrac{hc}{e} \\left( \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} \\right) > 0$ . Since $\\lambda_3 \\gg \\lambda$ and $\\lambda_2 > \\lambda$ , it follows that $\\lambda_3 > \\lambda_2$ , which gives $\\dfrac{1}{\\lambda_3} < \\dfrac{1}{\\lambda_2}$ . Therefore, $\\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_3} > \\dfrac{1}{\\lambda} - \\dfrac{1}{\\lambda_2}$ , which implies $V_3 > V_2$ . Thus, $V_1 = 0$ and $V_2 < V_3$ . Answer: $V_1=0,\\,V_2 < V_3$",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-ray-of-light-with-wavelength-is-incident-6a3d1aed6497277835df1877"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0c6",
+   "no": 3,
+   "q": "Which of the following options represent the variation of photoelectric current with property of light shown on the x -axis?",
+   "o": [
+    "Correct answer A only",
+    "$A$ and $C$",
+    "$A$ and $D$",
+    "$B$ and D"
+   ],
+   "a": 1,
+   "s": "$\\mathrm{i} \\propto$ intensity so curve A is correct Photo current does not depend linearly frequency, so graph C & D are not correct.",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-options-represent-the-variation-682c9a9ac2281abe1696a0c6"
+  },
+  {
+   "id": "gm-66bcc0afae81d148616b2b48",
+   "no": 4,
+   "q": "If $c$ is the velocity of light in free space, the correct statements about photon among the following are: A. The energy of a photon is $E=h v$ . B. The velocity of a photon is $c$ . C. The momentum of a photon, $p=\\frac{h \\nu}{c}$ . D. In a photon-electron collision, both total energy and total momentum are conserved. E. Photon possesses positive charge. Choose the correct answer from the options given below:",
+   "o": [
+    "Correct answer A, B, C and D only",
+    "A, C and D only",
+    "A, B, D and E only",
+    "A and B only"
+   ],
+   "a": 1,
+   "s": "(A) If $c$ is the velocity of light so, $E=h \\nu$ (Energy of photon) (B) Velocity of photon is equal to velocity of light i.e. $c$ . (C) $\\lambda=\\frac{h}{p}$ $\\begin{aligned} & p=\\frac{h}{\\lambda} \\\\ & p=\\frac{h \\nu}{c} \\end{aligned}$ (D) In photon-electron collision both total energy and total momentum are conserved.",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-is-the-velocity-of-light-in-free-66bcc0afae81d148616b2b48"
+  },
+  {
+   "id": "gm-66bcc098ae81d148616b2a8f",
+   "no": 5,
+   "q": "If $\\phi$ is the work function of photosensitive material in eV and light of wavelength of numerical value $\\lambda=\\frac{h c}{e}$ metre, is incident on it with energy above its threshold value at an instant then the maximum kinetic energy of the photo-electron ejected by it at that instant (Take $h$ -Plank's constant, $c$ -velocity of light in free space) is (in SI units):",
+   "o": [
+    "$e+2 \\phi$",
+    "$2 e-\\phi$",
+    "Correct answer $e-\\phi$",
+    "$e+\\phi$"
+   ],
+   "a": 3,
+   "s": "$(\\mathrm{K} . \\mathrm{E})_{\\max }=\\frac{h c}{\\lambda}-\\phi_0$ and $\\lambda=\\frac{h c}{e}$ $\\Rightarrow(\\mathrm{K} . \\mathrm{E})_{\\max }=\\frac{h c}{\\frac{h c}{e}}-\\phi_0$ $\\Rightarrow(K . E)_{\\max }=e-\\phi_0 \\Rightarrow(K . E .)_{\\max }=e \\dashv \\phi$",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-is-the-work-function-of-photosensitive-material-66bcc098ae81d148616b2a8f"
+  },
+  {
+   "id": "gm-66bcc068ae81d148616b2911",
+   "no": 6,
+   "q": "The work functions of Caesium ( C s ) , Potassium ( K ) and Sodium ( N a ) 2 . 14 &#160; eV , &#160; 2 . 30 &#160; eV &#160; and &#160; 2 . 75 &#160; eV are respectively. If incident electromagnetic radiation has an incident energy of 2 . 20 &#160; eV , which of these photosensitive surfaces may emit photoelectrons?",
+   "o": [
+    "N a &#160; only",
+    "Correct answer C s &#160; only",
+    "Both &#160; N a &#160; and &#160; K &#160;",
+    "K &#160; only"
+   ],
+   "a": 2,
+   "s": "For emission of photoelectrons, incident photon energy should be more than the work function of the metal. Given: h &#957; = &#160; 2 . 20 &#160; eV . Clearly, h &#957; &#62; &#981; C s but h &#957; &#60; &#981; K and h &#957; &#60; &#981; N a . Therefore, only C s will emit photoelectrons.",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-work-functions-of-caesium-c-s-66bcc068ae81d148616b2911"
+  },
+  {
+   "id": "gm-6a0ae77ec9ba4cd28e74401c",
+   "no": 7,
+   "q": "Match List I with List II : List I List II A. $E = h\\nu$ I. de Broglie wavelength B. Diffraction and Interference II. Particle nature of light C. $\\lambda = h/p$ III. Wave nature of light D. Compton effect IV. Energy of photon Choose the correct answer from the options given below :",
+   "o": [
+    "A-IV, B-I, C-II, D-III",
+    "A-IV, B-III, C-II, D-I",
+    "A-I, B-IV, C-III, D-II",
+    "Correct answer A-IV, B-III, C-I, D-II"
+   ],
+   "a": 4,
+   "s": "The relation $E = h\\nu$ represents the energy of a photon, which corresponds to IV. Diffraction and interference are phenomena that can only be explained by considering light as a wave, which corresponds to the wave nature of light (III). The relation $\\lambda = h/p$ gives the de Broglie wavelength of a particle, which corresponds to I. The Compton effect involves the scattering of a photon by a charged particle, demonstrating the particle nature of light, which corresponds to II. The correct matching is A-IV, B-III, C-I, D-II. Answer: A-IV, B-III, C-I, D-II",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-6a0ae77ec9ba4cd28e74401c"
+  },
+  {
+   "id": "gm-6a3d1ae96497277835df1851",
+   "no": 8,
+   "q": "A photon and an electron, each of $20$ eV energy, move in free space. The ratio of linear momentum of electron $p_e$ to that of photon $p_{Ph}$ , $\\dfrac{p_e}{p_{Ph}}$ is : (Take speed of light $=3\\times10^8$ ms $^{-1}$ , charge of electron $=-1.6\\times10^{-19}$ C and mass of electron $=9\\times10^{-31}$ kg)",
+   "o": [
+    "$275$",
+    "$\\dfrac{2}{450}$",
+    "$\\dfrac{1}{250}$",
+    "Correct answer $225$"
+   ],
+   "a": 4,
+   "s": "For a photon, the energy $E$ and linear momentum $p_{Ph}$ are related by: $p_{Ph} = \\dfrac{E}{c}$ For an electron, the kinetic energy $E$ and linear momentum $p_e$ are related by: $p_e = \\sqrt{2mE}$ The ratio of the linear momentum of the electron to that of the photon is: $\\dfrac{p_e}{p_{Ph}} = \\dfrac{\\sqrt{2mE}}{\\dfrac{E}{c}} = c \\sqrt{\\dfrac{2m}{E}}$ Given: $E = 20 \\text{ eV} = 20 \\times 1.6 \\times 10^{-19} \\text{ J} = 32 \\times 10^{-19} \\text{ J}$ $m = 9 \\times 10^{-31} \\text{ kg}$ $c = 3 \\times 10^8 \\text{ m/s}$ Substituting the values into the ratio: $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{2 \\times 9 \\times 10^{-31}}{32 \\times 10^{-19}}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{18 \\times 10^{-31}}{32 \\times 10^{-19}}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\sqrt{\\dfrac{9}{16} \\times 10^{-12}}$ $\\dfrac{p_e}{p_{Ph}} = 3 \\times 10^8 \\times \\left(\\dfrac{3}{4} \\times 10^{-6}\\right)$ $\\dfrac{p_e}{p_{Ph}} = \\dfrac{9}{4} \\times 10^2 = 2.25 \\times 100 = 225$",
+   "c": "Dual Nature of Matter",
+   "topic": "Photoelectric Effect",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/a-photon-and-an-electron-each-of-ev-6a3d1ae96497277835df1851"
+  },
+  {
+   "id": "gm-682c9a99c2281abe1696a0c5",
+   "no": 9,
+   "q": "A photon and an electron (mass $m$ ) have the same energy $E$ . The ratio ( $\\lambda_{\\text {photon }} / \\lambda_{\\text {electron }}$ ) of their de Broglie wavelengths is: (c is the speed of light)",
+   "o": [
+    "$\\sqrt{\\mathrm{E} / 2 \\mathrm{~m}}$",
+    "$c \\sqrt{2 \\mathrm{mE}}$",
+    "Correct answer $c \\sqrt{\\frac{2 \\mathrm{~m}}{\\mathrm{E}}}$",
+    "$\\frac{1}{c} \\sqrt{E / 2 m}$"
+   ],
+   "a": 3,
+   "s": "Photon & electron have same energy E $\\frac{\\lambda_{\\text {photon }}}{\\lambda_{\\text {electron }}}=\\frac{\\frac{h c}{\\mathrm{E}}}{\\frac{h}{\\sqrt{2 \\mathrm{mE}}}}=c \\sqrt{\\frac{2 \\mathrm{~m}}{\\mathrm{E}}}$",
+   "c": "Dual Nature of Matter",
+   "topic": "Matter Waves",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-photon-and-an-electron-mass-have-682c9a99c2281abe1696a0c5"
+  }
+ ]
+}

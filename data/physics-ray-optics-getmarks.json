@@ -1,0 +1,191 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Ray Optics",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-6a3d1aeb6497277835df1868",
+   "no": 1,
+   "q": "Consider three media $P$ , $Q$ and $R$ with refractive indices $1$ , $1.25$ , and $1.5$ , respectively. The medium $Q$ having a thickness of $5$ cm is placed between extended media $P$ and $R$ as shown in the figure. An object $O$ is placed at the center of medium $Q$ . If viewed from medium $P$ near the normal direction, the apparent depth of $O$ is $h_1$ . For similar observation from medium $R$ , the apparent depth is $h_2$ . The value of $|h_1-h_2|$ , in cm, is :",
+   "o": [
+    "$3$",
+    "$0$",
+    "Correct answer $1$",
+    "$2$"
+   ],
+   "a": 3,
+   "s": "The object $O$ is placed at the center of medium $Q$ , which has a thickness of $5\\text{ cm}$ . Therefore, the actual depth of the object from both the $P-Q$ interface and the $Q-R$ interface is: $d = \\dfrac{5}{2} = 2.5\\text{ cm}$ The formula for apparent depth when viewed from a medium of refractive index $n_{\\text{observer}}$ into a medium of refractive index $n_{\\text{object}}$ is given by: $h_{\\text{app}} = d \\times \\dfrac{n_{\\text{observer}}}{n_{\\text{object}}}$ When viewed from medium $P$ ( $n_P = 1$ ), the apparent depth $h_1$ of the object in medium $Q$ ( $n_Q = 1.25$ ) is: $h_1 = 2.5 \\times \\dfrac{n_P}{n_Q} = 2.5 \\times \\dfrac{1}{1.25} = 2.5 \\times \\dfrac{4}{5} = 2\\text{ cm}$ When viewed from medium $R$ ( $n_R = 1.5$ ), the apparent depth $h_2$ of the object in medium $Q$ ( $n_Q = 1.25$ ) is: $h_2 = 2.5 \\times \\dfrac{n_R}{n_Q} = 2.5 \\times \\dfrac{1.5}{1.25} = 2.5 \\times \\dfrac{6/4}{5/4} = 2.5 \\times \\dfrac{6}{5} = 3\\text{ cm}$ We need to find the value of $|h_1 - h_2|$ : $|h_1 - h_2| = |2 - 3| = |-1| = 1\\text{ cm}$ Answer: $1$",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-three-media-and-with-refractive-indices-6a3d1aeb6497277835df1868"
+  },
+  {
+   "id": "gm-6a0ae781c9ba4cd28e74403e",
+   "no": 2,
+   "q": "In a concave lens, a ray of light emanating from the object parallel to the principal axis of the lens, after refraction :",
+   "o": [
+    "passes through 2F, which is the radius of curvature of the lens.",
+    "Correct answer appears to diverge from the first principal focus.",
+    "emerges parallel to the principal axis.",
+    "passes through the second principal focus."
+   ],
+   "a": 2,
+   "s": "According to the rules of refraction for spherical lenses, a ray of light parallel to the principal axis of a concave lens diverges after refraction. When this refracted ray is extended backwards, it appears to diverge from the principal focus located on the same side of the lens as the object. By standard convention, the principal focus on the object side (left side) is termed the first principal focus ( $F_1$ ). Thus, the ray appears to diverge from the first principal focus. Answer: appears to diverge from the first principal focus.",
+   "c": "Ray Optics",
+   "topic": "Lens Formula, Refraction of light from curved surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-a-concave-lens-a-ray-of-light-6a0ae781c9ba4cd28e74403e"
+  },
+  {
+   "id": "gm-66bcc080ae81d148616b29cf",
+   "no": 3,
+   "q": "$\\varepsilon_0$ and $\\mu_0$ are the electric permittivity and magnetic permeability of free space respectively. If the corresponding quantities of a medium are $2 \\varepsilon_0$ and $1.5 \\mu_0$ respectively, the refractive index of the medium will nearly be",
+   "o": [
+    "$3$",
+    "$2$",
+    "$\\sqrt{2}$",
+    "Correct answer $\\sqrt{3}$"
+   ],
+   "a": 4,
+   "s": "We know $\\begin{aligned} & \\text { Refractive index }=\\frac{\\sqrt{\\mu \\varepsilon}}{\\sqrt{\\mu_0 \\varepsilon_0}} \\\\ & =\\frac{\\sqrt{(1.5) \\mu_0(2) \\varepsilon_0}}{\\sqrt{\\mu_0 \\varepsilon_0}} \\\\ & =\\sqrt{3}\\end{aligned}$",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/and-are-the-electric-permittivity-and-magnetic-permeability-66bcc080ae81d148616b29cf"
+  },
+  {
+   "id": "gm-66bcc035ae81d148616b2777",
+   "no": 4,
+   "q": "A light ray falls on a glass surface of refractive index 3 , at an angle 60 &#176; . The angle between the refracted and reflected rays would be:",
+   "o": [
+    "60 &#176;",
+    "Correct answer 90 &#176;",
+    "120 &#176;",
+    "30 &#176;"
+   ],
+   "a": 2,
+   "s": "From Snell's law, &#956; 1 sin i = &#956; 2 sin r &#8658; 1 &#215; sin 60 &#176; = 3 sin r &#8658; &#160; &#160; r = 30 &#176; Angle between the refracted say and reflected say is &#952; = 180 &#176; - i + r = 90 &#176;",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/a-light-ray-falls-on-a-glass-surface-66bcc035ae81d148616b2777"
+  },
+  {
+   "id": "gm-66bcc01cae81d148616b26b0",
+   "no": 5,
+   "q": "Find the value of the angle of emergence from the prism. Refractive index of the glass is 3 .",
+   "o": [
+    "45 &#176;",
+    "30 &#176;",
+    "Correct answer 60 &#176;",
+    "90 &#176;"
+   ],
+   "a": 3,
+   "s": "No refraction at face AC. Apply Snell's law at face BC, we get, &#956; 1 sin i = &#956; 2 sin r 3 sin 30 &#176; = 1 &#215; sin e 3 2 = sin e &#8658; e = 60 &#176;",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/find-the-value-of-the-angle-of-emergence-66bcc01cae81d148616b26b0"
+  },
+  {
+   "id": "gm-66bcbf7eae81d148616b21bf",
+   "no": 6,
+   "q": "An air bubble in a glass slab with refractive index 1 . 5 (near-normal incidence) is 5 cm deep when viewed from one surface and 3 cm deep when viewed from the opposite face. The thickness (in cm ) of the slab is",
+   "o": [
+    "8",
+    "10",
+    "Correct answer 12",
+    "16"
+   ],
+   "a": 3,
+   "s": "Apparent depth = R e a l &#160; d e p t h &#160; f r o m &#160; s u r f a c e R e f r a c t i v e &#160; i n d e x d = d 1 + d 2 &#956; = 1.5 5 + 3 = 12 &#160; cm",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/an-air-bubble-in-a-glass-slab-with-66bcbf7eae81d148616b21bf"
+  },
+  {
+   "id": "gm-66bcbeb6ae81d148616b1b7e",
+   "no": 7,
+   "q": "Which of the following is not due to total internal reflection?",
+   "o": [
+    "Correct answer Difference between apparent and real depth of a pond",
+    "Mirage on hot summer days",
+    "Brilliance of diamond",
+    "Working of optical fibre"
+   ],
+   "a": 1,
+   "s": "Real and apparent depth are explains on the basis of refraction only. The concept of TIR is not involve here.",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/which-of-the-following-is-not-due-to-66bcbeb6ae81d148616b1b7e"
+  },
+  {
+   "id": "gm-66bcbe7dae81d148616b19bb",
+   "no": 8,
+   "q": "The speed of light in media $\\mathbf{M}_1$ and $\\mathrm{M}_2$ is $1.5 \\times 10^8 \\mathrm{~m} / \\mathrm{s}$ and $2.0 \\times 10^8 \\mathrm{~m} / \\mathrm{s}$ respectively. A ray of light enters from medium $\\mathrm{M}_1$ to $\\mathrm{M}_2$ at an incidence angle $i$ . If the ray suffers total internal reflection, the value of $i$ is",
+   "o": [
+    "equal to $\\sin ^{-1}\\left(\\frac{2}{3}\\right)$",
+    "equal to or less than $\\sin ^{-1}\\left(\\frac{3}{5}\\right)$",
+    "Correct answer equal to or greater than $\\sin ^{-1}\\left(\\frac{3}{4}\\right)$",
+    "less than $\\sin ^{-1}\\left(\\frac{2}{3}\\right)$"
+   ],
+   "a": 3,
+   "s": "In total internal reflection, the angle of incidence (i) must be greater than critical angle $C$ $$ \\because \\quad \\begin{aligned} 2 \\mu_1 & =2 \\text { and } \\mu_2=\\frac{3}{2} \\\\ 2 \\sin \\mathrm{i} & \\geq \\frac{3}{2} \\sin 90^{\\circ} \\\\ \\sin \\mathrm{i} & \\geq \\frac{3}{4} \\\\ \\mathrm{i} & \\geq \\sin ^{-1}\\left(\\frac{3}{4}\\right) \\end{aligned} $$",
+   "c": "Ray Optics",
+   "topic": "Refraction of light from plane surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-speed-of-light-in-media-and-is-66bcbe7dae81d148616b19bb"
+  },
+  {
+   "id": "gm-6a3d1aec6497277835df186d",
+   "no": 9,
+   "q": "The lens combination as shown in the figure, consists of two lenses, $L_1$ and $L_2$ , of the focal lengths $+10$ cm and $-10$ cm, respectively. The position of the image formed is :",
+   "o": [
+    "$60$ cm to the right of the concave lens",
+    "$20$ cm to the left of the concave lens",
+    "Correct answer $60$ cm to the left of the concave lens",
+    "$30$ cm to the right of the concave lens"
+   ],
+   "a": 3,
+   "s": "For the first lens $L_1$ (convex lens): Object distance, $u_1 = -30$ cm Focal length, $f_1 = +10$ cm Using the lens formula, $\\dfrac{1}{v_1} - \\dfrac{1}{u_1} = \\dfrac{1}{f_1}$ $\\Rightarrow \\dfrac{1}{v_1} - \\dfrac{1}{-30} = \\dfrac{1}{10}$ $\\Rightarrow \\dfrac{1}{v_1} + \\dfrac{1}{30} = \\dfrac{1}{10}$ $\\Rightarrow \\dfrac{1}{v_1} = \\dfrac{1}{10} - \\dfrac{1}{30} = \\dfrac{3 - 1}{30} = \\dfrac{2}{30} = \\dfrac{1}{15}$ $\\Rightarrow v_1 = +15$ cm The image $I_1$ formed by $L_1$ acts as a virtual object for the second lens $L_2$ . For the second lens $L_2$ (concave lens): Distance between the lenses, $d = 3$ cm Object distance for $L_2$ , $u_2 = v_1 - d = 15 - 3 = +12$ cm Focal length, $f_2 = -10$ cm Using the lens formula, $\\dfrac{1}{v_2} - \\dfrac{1}{u_2} = \\dfrac{1}{f_2}$ $\\Rightarrow \\dfrac{1}{v_2} - \\dfrac{1}{12} = \\dfrac{1}{-10}$ $\\Rightarrow \\dfrac{1}{v_2} = \\dfrac{1}{12} - \\dfrac{1}{10} = \\dfrac{5 - 6}{60} = -\\dfrac{1}{60}$ $\\Rightarrow v_2 = -60$ cm The negative sign indicates that the final image is formed $60$ cm to the left of the concave lens. Answer: $60$ cm to the left of the concave lens",
+   "c": "Ray Optics",
+   "topic": "Lens Formula, Refraction of light from curved surface",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-lens-combination-as-shown-in-the-figure-6a3d1aec6497277835df186d"
+  }
+ ]
+}

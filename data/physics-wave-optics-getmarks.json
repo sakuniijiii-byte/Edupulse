@@ -28,24 +28,24 @@
    "url": "https://www.getmarks.app/exams/questions/an-unpolarized-light-beam-travelling-in-air-is-682c9a98c2281abe1696a0bb"
   },
   {
-   "id": "gm-66bcc0aeae81d148616b2b43",
+   "id": "gm-66bcc0afae81d148616b2b4b",
    "no": 2,
-   "q": "If the monochromatic source in Young's double slit experiment is replaced by white light, then",
+   "q": "An unpolarised light beam strikes a glass surface at Brewster's angle. Then",
    "o": [
-    "There will be a central dark fringe surrounded by a few coloured fringes",
-    "Correct answer There will be a central bright white fringe surrounded by a few coloured fringes",
-    "All bright fringes will be of equal width",
-    "Interference pattern will disappear"
+    "The refracted light will be completely polarised.",
+    "Both the reflected and refracted light will be completely polarised.",
+    "Correct answer The reflected light will be completely polarised but the refracted light will be partially polarised.",
+    "The reflected light will be partially polarised."
    ],
-   "a": 2,
-   "s": "At central point on screen, path difference is zero for all wavelength. So, central bright fringe is white and other fringes depend on wavelength as $\\beta=\\frac{\\lambda D}{d}$ . Therefore, other fringes will be coloured.",
+   "a": 3,
+   "s": "According to Brewster's law, reflected rays are completely polarized and refracted rays are partially polarized.",
    "c": "Wave Optics",
-   "topic": "Youngs Double Slit Experiment",
+   "topic": "Polarization of Light",
    "section": "pyq",
    "source": "getmarks",
    "exam": "NEET,2024",
    "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/if-the-monochromatic-source-in-young-s-double-slit-66bcc0aeae81d148616b2b43"
+   "url": "https://www.getmarks.app/exams/questions/an-unpolarised-light-beam-strikes-a-glass-surface-66bcc0afae81d148616b2b4b"
   },
   {
    "id": "gm-66bcc099ae81d148616b2a9a",
@@ -68,28 +68,88 @@
    "url": "https://www.getmarks.app/exams/questions/a-beam-of-unpolarized-light-of-intensity-is-66bcc099ae81d148616b2a9a"
   },
   {
-   "id": "gm-66bcc097ae81d148616b2a89",
+   "id": "gm-66bcc04eae81d148616b2841",
    "no": 4,
-   "q": "Two slits in Young's double slit experiment are 1.5 mm apart and the screen is placed at a distance of 1 m from the slits. If the wavelength of light used is $600 \\times 10^{-9} \\mathrm{~m}$ then the fringe separation is",
+   "q": "After passing through a polariser a linearly polarised light of intensity $\\mathrm{I}$ is incident on an analyser making an angle of $30^{\\circ}$ with that of the polariser. The intensity of light emitted from the analyser will be :",
    "o": [
-    "$4 \\times 10^{-5} \\mathrm{~m}$",
-    "$9 \\times 10^{-8} \\mathrm{~m}$",
-    "$4 \\times 10^{-7} \\mathrm{~m}$",
-    "Correct answer $4 \\times 10^{-4} \\mathrm{~m}$"
+    "$\\frac{\\mathrm{I}}{2}$",
+    "$\\frac{\\mathrm{I}}{3}$",
+    "Correct answer $\\frac{3 I}{4}$",
+    "$\\frac{2 I}{4}$"
    ],
-   "a": 4,
-   "s": "Fringe width $=$ Fringe separation $(\\beta)=\\frac{\\lambda D}{d}$ $\\Rightarrow \\quad \\beta=\\frac{600 \\times 10^{-9} \\times 1}{1.5 \\times 10^{-3}}=\\frac{6 \\times 10^{-7}}{1.5 \\times 10^{-3}}=4 \\times 10^{-4} \\mathrm{~m}$",
+   "a": 3,
+   "s": "As per Malus law, $\\mathrm{I}=\\mathrm{I}_0 \\cos ^2 \\phi$ , where symbols have their usual meanings. $\\begin{aligned} & I^{\\prime}=I \\cos ^2 30^{\\circ} \\\\ & I^{\\prime}=I\\left(\\frac{\\sqrt{3}}{2}\\right)^2 \\\\ & I^{\\prime}=\\frac{3 I}{4} \\end{aligned}$",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/after-passing-through-a-polariser-a-linearly-polarised-66bcc04eae81d148616b2841"
+  },
+  {
+   "id": "gm-66bcbfeeae81d148616b2542",
+   "no": 5,
+   "q": "The Brewsters angle i b for an interface should be",
+   "o": [
+    "30 o &#60; i b &#60; 45 o",
+    "Correct answer 45 o &#60; i b &#60; 90 o",
+    "i b = 90 o",
+    "0 o &#60; i b &#60; 30 o"
+   ],
+   "a": 2,
+   "s": "Brewster's angle is defined as the angle of incidence at which the reflection of particular polarized light is zero, and it perfectly transmitted through a transparent surface. Brewster's angle( i b ) is given by, tan i b = &#956; 2 &#956; 1 = &#956; 2 1 , where &#956; 2 is the refractive index of the dielectric and &#956; 1 is the refractive index of air. We know that, &#956; 2 &#62; 1 . (refractive index of any dielectric will be greater than refractive index of air.) &#8658; &#8734; &#60; tan i b &#62; 1 &#8658; 90 o &#62; i b &#62; 45 o",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/the-brewsters-angle-i-b-for-an-interface-66bcbfeeae81d148616b2542"
+  },
+  {
+   "id": "gm-66bcbf95ae81d148616b2276",
+   "no": 6,
+   "q": "Two Polaroids P 1 and P 2 are placed with their axis perpendicular to each other. Unpolarised light with intensity I 0 &#160; is incident on P 1 . A third polaroid P 3 is kept in between P 1 and P 2 such that its axis makes an angle 45 o with that of P 1 . The intensity of transmitted light through P 2 is",
+   "o": [
+    "I 0 2",
+    "I 0 4",
+    "Correct answer I 0 8",
+    "I 0 16"
+   ],
+   "a": 3,
+   "s": "By Malus law, the intensity of transmitted light via P 1 is I 1 = I 0 2 The intensity of light transmitted through P 3 as obtained from the above figure is I 2 = I 0 2 cos 2 &#8289; &#160; 45 o = I 0 2 &#215; 1 2 = I 0 4 Intensity of light transmitted via P 2 is I 3 = I 0 4 cos 2 &#8289; 45 o I 3 = I 0 8",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/two-polaroids-p-1-and-p-2-are-66bcbf95ae81d148616b2276"
+  },
+  {
+   "id": "gm-6a0ae77fc9ba4cd28e744024",
+   "no": 7,
+   "q": "In Young's double slit experiment, using monochromatic light of wavelength $\\lambda$ , the intensity of light at a point on the screen where the path difference is $\\lambda$ , is $K$ units. The intensity of light at a point where the path difference is $\\dfrac{\\lambda}{3}$ will be :",
+   "o": [
+    "Correct answer $\\dfrac{K}{4}$",
+    "$K$",
+    "$2K$",
+    "$\\dfrac{K}{2}$"
+   ],
+   "a": 1,
+   "s": "Phase difference $\\phi$ is related to path difference $\\Delta x$ by $\\phi = \\dfrac{2\\pi}{\\lambda} \\Delta x$ . The intensity $I$ at a point on the screen is given by $I = I_{max} \\cos^2\\left(\\dfrac{\\phi}{2}\\right)$ . For $\\Delta x = \\lambda$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\lambda = 2\\pi$ . Intensity $I = I_{max} \\cos^2(\\pi) = I_{max} = K$ . For $\\Delta x = \\dfrac{\\lambda}{3}$ , $\\phi = \\dfrac{2\\pi}{\\lambda} \\times \\dfrac{\\lambda}{3} = \\dfrac{2\\pi}{3}$ . Intensity $I' = I_{max} \\cos^2\\left(\\dfrac{\\pi}{3}\\right) = K \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{K}{4}$ . Answer: $\\dfrac{K}{4}$",
    "c": "Wave Optics",
    "topic": "Youngs Double Slit Experiment",
    "section": "pyq",
    "source": "getmarks",
-   "exam": "NEET,2024",
-   "year": 2024,
-   "url": "https://www.getmarks.app/exams/questions/two-slits-in-young-s-double-slit-experiment-are-66bcc097ae81d148616b2a89"
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-young-s-double-slit-experiment-using-monochromatic-light-6a0ae77fc9ba4cd28e744024"
   },
   {
    "id": "gm-6a0ae77fc9ba4cd28e744027",
-   "no": 5,
+   "no": 8,
    "q": "In interference and diffraction, the light energy is redistributed. If it reduces in one region, producing a dark fringe, it increases in another region, producing a bright fringe. A. As there is no gain or loss of energy, these phenomena are consistent with the principle of conservation of energy. B. Diffraction and interference are characteristics exhibited only by light waves. Choose the correct answer from the options given below :",
    "o": [
     "A is true and B is also true",
@@ -106,6 +166,46 @@
    "exam": "NEET,2026",
    "year": 2026,
    "url": "https://www.getmarks.app/exams/questions/in-interference-and-diffraction-the-light-energy-is-6a0ae77fc9ba4cd28e744027"
+  },
+  {
+   "id": "gm-682c9a9bc2281abe1696a0cb",
+   "no": 9,
+   "q": "The intensity of transmitted light when a polaroid sheet, placed between two crossed polaroids at $22.5^{\\circ}$ from the polarization axis of one of the polaroid, is ( $\\mathrm{I}_0$ is the intensity of polarised light after passing through the first polaroid):",
+   "o": [
+    "$\\frac{\\mathrm{I}_0}{2}$",
+    "$\\frac{\\mathrm{I}_0}{4}$",
+    "Correct answer $\\frac{\\mathrm{I}_0}{8}$",
+    "$\\frac{\\mathrm{I}_0}{16}$"
+   ],
+   "a": 3,
+   "s": "Initially two polaroids are crossed i.e. $90^{\\circ}$ After passing from first polaroid intensity is $\\mathrm{I}_0$ $\\begin{aligned} & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\theta) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{4} \\sin ^2(2 \\times 22.5) \\\\ & \\Rightarrow \\frac{\\mathrm{I}_0}{8}\\end{aligned}$",
+   "c": "Wave Optics",
+   "topic": "Polarization of Light",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-intensity-of-transmitted-light-when-a-polaroid-682c9a9bc2281abe1696a0cb"
+  },
+  {
+   "id": "gm-66bcc0aeae81d148616b2b43",
+   "no": 10,
+   "q": "If the monochromatic source in Young's double slit experiment is replaced by white light, then",
+   "o": [
+    "There will be a central dark fringe surrounded by a few coloured fringes",
+    "Correct answer There will be a central bright white fringe surrounded by a few coloured fringes",
+    "All bright fringes will be of equal width",
+    "Interference pattern will disappear"
+   ],
+   "a": 2,
+   "s": "At central point on screen, path difference is zero for all wavelength. So, central bright fringe is white and other fringes depend on wavelength as $\\beta=\\frac{\\lambda D}{d}$ . Therefore, other fringes will be coloured.",
+   "c": "Wave Optics",
+   "topic": "Youngs Double Slit Experiment",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/if-the-monochromatic-source-in-young-s-double-slit-66bcc0aeae81d148616b2b43"
   }
  ]
 }
