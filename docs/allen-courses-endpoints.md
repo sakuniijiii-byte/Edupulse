@@ -152,6 +152,23 @@ Other widget types seen: `IMAGE_BANNER_V1`, `FAQ`, `TESTIMONIALS`,
 | `/online-test-series` | Online Test Series and Self-Study Courses | 4 | `COURSE_GRID` ×3 (3+3+5 tiles) |
 | `/online/jee-advanced/class-11/jee-ultimate-2-year-online-course-target-2029` | JEE Ultimate 2 Year Online Course: Target 2029 | 8 | PDP widgets, `final_price` present |
 
+### NEET page (`/neet`) course names
+
+Fetched from the `COURSE_GRID_WITH_FILTER` widget (title/subtitle,
+discounted/actual price in ₹, detail-page `action.uri`):
+
+| Course name | Subtitle | Price (discounted / actual) | Class filter |
+| --- | --- | --- | --- |
+| Ultimate 2 Year Online Course | Target 2029 | ₹1,78,735 / ₹1,98,594 | Class 11 |
+| Nurture Online Course | Target 2029 | ₹99,297 / ₹1,10,330 | Class 11 |
+| Enthusiast Online Course | Target 2028 | ₹1,04,148 / ₹1,15,720 | Class 12 |
+
+Detail links: `/online/neet/class-11/2-yr-neet-nurture-online-course-target-2029`,
+`/online/neet/class-11/neet-nurture-online-course-target-2029`,
+`/online/neet/class-12/neet-enthusiat-online-course-target-2028`.
+The Enthusiast card sits behind the Class 12 filter, so the default
+(Class 11) rendered view shows only the first two.
+
 ## Other allen.in endpoints probed
 
 Confirmed:
