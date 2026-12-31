@@ -270,11 +270,17 @@
       }
     };
 
-    // Legacy catalogue IDs (Vital > Study > Video Lectures), probed 2026-12-31 from the public
-    // /neet-course/6194-Score-Booster- footer links: [legacySubjectId, legacyChapterId]. 82 of 85 chapters
-    // mapped; missing (no legacy chapter): Chemistry Reaction Mechanism, Differentiations & Conversions, Salt Analysis.
-    // The /video-classes listing filters client-side (server ignores subjectId/chapterId params in SSR
-    // fetches) and its player is gated to Video Course students; Chapter Journey pages are public.
+    // Legacy catalogue IDs (Vital > Study > Video Lectures), probed 2026-12-31. The dropdowns on
+    // /video-classes navigate client-side to a per-chapter path - there is NO AJAX/JSON filter endpoint
+    // (all ?subjectId=&chapterId= query variants are ignored server-side and return the default list):
+    //   /video-classes/<videoSubjectId>-<Subject>/<legacyChapterId>-<Chapter-Slug>
+    // Video subject path segments: Botany 132, Chemistry 129, Physics 126, Zoology 135 (verified live
+    // 2026-12-31 for all four subjects; ?page= and ?videoLanguage= are ignored on the chapter path - the
+    // full Hinglish list is server-rendered). 85/85 chapters mapped: 82 via legacy questions-footer IDs
+    // plus 3 Chemistry specials whose chapter segment is the GraphQL Topic id (Reaction Mechanism 7464,
+    // Differentiations & Conversions 7465, Salt Analysis 11641; plain path works, ?courseId=19 variants
+    // also exist). Values: [legacySubjectId, legacyChapterId]. Player pages are gated to Video Course
+    // students; Chapter Journey (/section/chapter/<legacyChapterId>) is public for legacy-ID chapters.
     var LEGACY_MAP = {
       "Physics|Work,Energy and Power": [55, 680],
       "Physics|Motion in A Plane": [55, 678],
@@ -358,6 +364,41 @@
       "Zoology|Chemical Coordination and Integration": [56, 714],
       "Zoology|Locomotion and Movement": [56, 712],
       "Zoology|Evolution": [56, 718],
+      "Chemistry|Reaction Mechanism - Organic Chemistry": [54, 7464],
+      "Chemistry|Differentiations & Conversions - Organic Chemistry": [54, 7465],
+      "Chemistry|Salt Analysis": [54, 11641]
+    };
+
+    // /video-classes subject path segments keyed by legacy subject id (53 Botany, 54 Chemistry, 55 Physics, 56 Zoology).
+    var VIDEO_SEG = { 53: [132, "Botany"], 54: [129, "Chemistry"], 55: [126, "Physics"], 56: [135, "Zoology"] };
+    // Chapter slugs for the video-classes path (public /questions footer map; the 3 specials from Wayback CDX captures).
+    var LEGACY_SLUG = {
+      622: "Living-World", 623: "Biological-Classification", 624: "Plant-Kingdom", 625: "Morphology-Flowering-Plants",
+      626: "Anatomy-Flowering-Plants", 627: "Cell--unit-Life", 628: "Biomolecules", 629: "Cell-Cycle-Cell-Division",
+      632: "Photosynthesis-Higher-Plants", 633: "Respiration-Plants", 634: "Plant-Growth-Development",
+      635: "Sexual-Reproduction-Flowering-Plants", 636: "Principles-Inheritance--Variation", 637: "Molecular-Basis-Inheritance",
+      639: "Biotechnology-Principles-Processes", 640: "Biotechnology-its-Application", 641: "Organisms-Populations",
+      642: "Ecosystem", 643: "Biodiversity-Conservation", 706: "Animal-Kingdom", 707: "Structural-Organisation-Animals",
+      708: "Digestion-Absorption", 709: "Breathing-Exchange-Gases", 710: "Body-Fluids-Circulation",
+      711: "Excretory-Products-Elimination", 712: "Locomotion-Movement", 713: "Neural-Control-Coordination",
+      714: "Chemical-Coordination-Integration", 716: "Human-Reproduction", 717: "Reproductive-Health",
+      718: "Evolution", 719: "Human-Health-Disease", 720: "Microbes-Human-Welfare",
+      645: "Basic-Concepts-Chemistry", 646: "Structure-Atom", 647: "Classification-Elements-Periodicity-Properties",
+      648: "Chemical-Bonding-Molecular-Structure", 650: "Thermodynamics", 651: "Equilibrium", 652: "Redox-Reactions",
+      655: "pBlock-Elements-XI", 656: "Organic-Chemistry--Basic-Principles-Techniques", 657: "Hydrocarbons",
+      660: "Solutions", 661: "Electrochemistry", 662: "Chemical-Kinetics", 665: "pBlock-Elements-XII",
+      666: "d-f-Block-Elements", 667: "Coordination-Compounds", 668: "Haloalkanes-Haloarenes",
+      669: "AlcoholsPhenols-Ethers", 670: "Aldehydes-Ketones-Carboxylic-Acids", 671: "Amines", 672: "Biomolecules",
+      7464: "Reaction-Mechanism--Organic-Chemistry", 7465: "Differentiations--Conversions--Organic-Chemistry",
+      11641: "Salt-Analysis",
+      675: "Units-Measurement", 676: "Mathematical-Tools", 677: "Motion-Straight-Line", 678: "Motion-Plane",
+      679: "Laws-Motion", 680: "Work-Energy-Power", 681: "Systems-Particles-Rotational-Motion", 682: "Gravitation",
+      684: "Mechanical-Properties-Solids", 685: "Mechanical-Properties-Fluids", 686: "Thermal-Properties-Matter",
+      687: "Thermodynamics", 688: "Kinetic-Theory-Gases", 689: "Oscillations", 690: "Waves",
+      691: "Electric-Charges-Fields", 692: "Electrostatic-Potential-Capacitance", 693: "Current-Electricity",
+      694: "Moving-Charges-Magnetism", 695: "Magnetism-Matter", 696: "Electromagnetic-Induction",
+      697: "Alternating-Current", 698: "Electromagnetic-Waves", 699: "Ray-Optics-Optical-Instruments",
+      700: "Wave-Optics", 701: "Dual-Nature-Radiation-Matter", 702: "Atoms", 703: "Nuclei", 704: "Semiconductor-Electronics"
     };
 
     var PLAYABLE = [];
@@ -392,8 +433,8 @@
       return '<div class="sb-legacy">' +
         '<span class="text-[11px] font-black tracking-widest uppercase sb-muted">NEETprep Study · Video Lectures</span>' +
         '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
-          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/video-classes?subjectId=' + sid + '&chapterId=' + cid + '"><i class="fa-solid fa-video"></i> Video Lectures</a>' +
-          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/section/chapter/' + cid + '"><i class="fa-solid fa-route"></i> Chapter Journey</a>' +
+          '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/video-classes/' + VIDEO_SEG[sid][0] + '-' + VIDEO_SEG[sid][1] + '/' + cid + '-' + (LEGACY_SLUG[cid] || 'Chapter') + '"><i class="fa-solid fa-video"></i> Video Lectures</a>' +
+          ((cid < 1000) ? '<a class="sb-legacy-btn" target="_blank" rel="noopener noreferrer" href="https://www.neetprep.com/section/chapter/' + cid + '"><i class="fa-solid fa-route"></i> Chapter Journey</a>' : '') +
         '</div>' +
         '<p class="text-[11px] font-semibold sb-muted mt-1.5">Opens NEETprep\'s catalogue for this chapter (player gated to Video Course students).</p>' +
       '</div>';

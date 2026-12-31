@@ -272,11 +272,49 @@ Chemistry > Some Basic Concepts Of Chemistry #1... (same as the SSR default).
   legacy chapter) and renders **Video Lectures** (filtered catalogue link) +
   **Chapter Journey** links in every mapped chapter panel.
 
+### JS filter endpoint — resolved: path-based, no AJAX (2026-12-31 follow-up)
+
+The client-side filter behind `/video-classes` was identified via Wayback CDX
+captures of the per-chapter URLs (e.g. `/video-classes/126-Physics/675-Units-Measurement`,
+2019-09-16 crawl). **There is no AJAX/JSON endpoint**: the Subject & Chapter
+dropdowns navigate the page to a server-rendered per-chapter path:
+
+```
+/video-classes/<videoSubjectId>-<Subject>/<chapterId>-<Chapter-Slug>
+```
+
+- Video-subject path segments (distinct from questions' 53/54/55/56):
+  **Botany 132, Chemistry 129, Physics 126, Zoology 135** (newer course-scoped
+  variants also exist, e.g. `1844-Botany?courseId=1277`, `54-Chemistry?courseId=8`;
+  the plain segment works without `courseId`).
+- Chapter segment = legacy chapter ID + footer slug for the 82 footer-mapped
+  chapters. The 3 chapters with no legacy questions chapter use GraphQL Topic
+  IDs: Chemistry Reaction Mechanism **7464**, Differentiations & Conversions
+  **7465**, Salt Analysis **11641** — completing the map to **85/85**.
+- Verified live (2026-12-31, anonymous): Physics 691 (10 Hinglish lectures,
+  `video-class/25044`–`25053`: Methods of Charging → Solved Problems on
+  Principle of Superposition Set 1), Botany 622, Zoology 706, Chemistry
+  7464/7465/11641. Salt's list is exactly the 13 `Video:31967–31979` from
+  GraphQL `topic.videos` (YouTube thumbs `img.youtube.com/vi/<id>/default.jpg`),
+  cross-confirming both surfaces. `?page=` and `?videoLanguage=` are ignored on
+  the chapter path — the full Hinglish list is server-rendered.
+- This explains every earlier dead end: all `?subjectId=&chapterId=` variants,
+  `.json`, `/api/video_classes`, GraphQL `videoClasses`, and greps of the SPA
+  bundles (webpack `Video.5` chunk = player page; Sprockets `application-*.js`
+  custom code = login helpers only) correctly found nothing — the "filter" is a
+  client-side navigation, and the inline script (stripped by text fetchers)
+  merely builds this path.
+- `score-booster.html` `LEGACY_MAP` chips now link the canonical chapter path
+  (previously ignored query params); the Chapter Journey chip is suppressed for
+  the 3 Topic-ID chapters (no `/section/chapter/<topicId>`).
+
 ### Bottom line
 
-No additional unauthenticated lecture endpoint was found. Lecture access paths are:
-(a) GraphQL `topic.videos` (Salt Analysis only, 13), (b) login-gated NewUI
-scorebooster pages, (c) gated legacy `video-class` pages (Video Course students).
+No additional unauthenticated lecture *player* endpoint was found. Lecture access
+paths are: (a) GraphQL `topic.videos` (Salt Analysis only, 13), (b) login-gated
+NewUI scorebooster pages, (c) gated legacy `video-class` pages (Video Course
+students), and (d) the public path-based `/video-classes/<seg>/<chapter>` catalogue
+enumeration above (lists are public; playing is gated).
 
 ## Not probed
 
