@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-31T05:52:35.202Z",
+  "site": "https://pw.eduvibe.cc.cd",
+  "pages": [
+    {
+      "url": "https://pw.eduvibe.cc.cd/",
+      "status": 200,
+      "bytes": 17699,
+      "assets": [
+        "/assets/index-CQxku_Pj.js",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "/manifest.json",
+        "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+        "/assets/rolldown-runtime-CXHxssQy.js",
+        "/assets/vendor-react-CyUat5UQ.js",
+        "/assets/vendor-router-DwMFMdGG.js",
+        "/assets/vendor-hls-C9zasEeQ.js"
+      ]
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3",
+      "status": 200,
+      "bytes": 17699,
+      "assets": [
+        "/assets/index-CQxku_Pj.js",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "/manifest.json",
+        "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+        "/assets/rolldown-runtime-CXHxssQy.js",
+        "/assets/vendor-react-CyUat5UQ.js",
+        "/assets/vendor-router-DwMFMdGG.js",
+        "/assets/vendor-hls-C9zasEeQ.js"
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "url": "https://pw.eduvibe.cc.cd/assets/index-CQxku_Pj.js",
+      "file": "eduvibe-recon/bundles/60b5f0ee6c.js",
+      "bytes": 1893475,
+      "hits": {
+        "nonce": {
+          "count": 4,
+          "firstIndex": 85933
+        },
+        "signature": {
+          "count": 1,
+          "firstIndex": 51482
+        },
+        "penpencil": {
+          "count": 3,
+          "firstIndex": 614263
+        },
+        "infinitePractice": {
+          "count": 5,
+          "firstIndex": 127365
+        },
+        "challenge": {
+          "count": 3,
+          "firstIndex": 21227
+        },
+        "hmac": {
+          "count": 40,
+          "firstIndex": 3147
+        },
+        "SHA-256": {
+          "count": 3,
+          "firstIndex": 1443734
+        },
+        "subtle": {
+          "count": 39,
+          "firstIndex": 476106
+        }
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "file": "eduvibe-recon/bundles/9e1f6dbe4b.js",
+      "bytes": 31853,
+      "hits": {}
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/manifest.json",
+      "file": "eduvibe-recon/bundles/ce2b1e7882.js",
+      "bytes": 407,
+      "hits": {}
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+      "file": "eduvibe-recon/bundles/9a4d7b0661.js",
+      "bytes": 23112,
+      "hits": {}
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/assets/rolldown-runtime-CXHxssQy.js",
+      "file": "eduvibe-recon/bundles/2045ed48a3.js",
+      "bytes": 94700,
+      "hits": {
+        "nonce": {
+          "count": 1,
+          "firstIndex": 52558
+        },
+        "challenge": {
+          "count": 2,
+          "firstIndex": 24871
+        },
+        "hmac": {
+          "count": 40,
+          "firstIndex": 3134
+        }
+      }
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/assets/vendor-react-CyUat5UQ.js",
+      "file": "eduvibe-recon/bundles/deffed9aea.js",
+      "bytes": 195584,
+      "hits": {
+        "nonce": {
+          "count": 9,
+          "firstIndex": 13112
+        }
+      }
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/assets/vendor-router-DwMFMdGG.js",
+      "file": "eduvibe-recon/bundles/7c150756eb.js",
+      "bytes": 190284,
+      "hits": {
+        "nonce": {
+          "count": 20,
+          "firstIndex": 584
+        },
+        "SHA-256": {
+          "count": 1,
+          "firstIndex": 155302
+        },
+        "subtle": {
+          "count": 3,
+          "firstIndex": 154914
+        }
+      }
+    },
+    {
+      "url": "https://pw.eduvibe.cc.cd/assets/vendor-hls-C9zasEeQ.js",
+      "file": "eduvibe-recon/bundles/5c116a6e9a.js",
+      "bytes": 521289,
+      "hits": {
+        "signature": {
+          "count": 2,
+          "firstIndex": 414466
+        },
+        "subtle": {
+          "count": 16,
+          "firstIndex": 72590
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "label": "plain",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+      "status": 403,
+      "cfMitigated": "",
+      "bytes": 49,
+      "bodyHead": "{\"error\":\"Request signature missing or invalid.\"}",
+      "error": null
+    },
+    {
+      "label": "pw-headers",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+      "status": 403,
+      "cfMitigated": "",
+      "bytes": 49,
+      "bodyHead": "{\"error\":\"Request signature missing or invalid.\"}",
+      "error": null
+    },
+    {
+      "label": "pw+dummy-gate",
+      "url": "https://api.penpencil.cc.cd/v3/batches/678b4cf5a3a368218a2b16e7/infinitePractice/subjects",
+      "status": 403,
+      "cfMitigated": "",
+      "bytes": 49,
+      "bodyHead": "{\"error\":\"Request signature missing or invalid.\"}",
+      "error": null
+    },
+    {
+      "label": "bypass",
+      "url": "https://auth.penpencil.cc.cd/bypass",
+      "method": "POST",
+      "status": 403,
+      "bytes": 5216,
+      "bodyHead": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" conten",
+      "error": null
+    }
+  ]
+}
