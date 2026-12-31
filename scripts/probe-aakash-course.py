@@ -204,6 +204,34 @@ def main() -> int:
             for hit in sorted(hits)[:12]:
                 print(f"   {hit}")
 
+    print("\n== Chunk 8024 deep-dive (API client bases + functions) ==")
+    _s, _c, chunk = fetch(
+        f"{SITE}/_next/static/chunks/8024-81c63169fd3a7e79.js",
+        impersonate,
+        accept="*/*",
+    )
+    print(f"chunk bytes: {len(chunk)}")
+    print("-- https base assignments:")
+    for match in re.finditer(r'([A-Za-z_$][\w$]*)\s*=\s*"(https?://[^"]+)"', chunk):
+        print(f"   {match.group(1)} = {match.group(2)}")
+    for match in re.finditer(r'([A-Za-z_$][\w$]*)\s*=\s*`(https?://[^`]+)`', chunk):
+        print(f"   {match.group(1)} = `{match.group(2)}`")
+    print("-- all https hosts in chunk:")
+    hosts = sorted(
+        {
+            urllib.parse.urlsplit(m.group(0)).netloc
+            for m in re.finditer(r"https?://[A-Za-z0-9.\-]+", chunk)
+        }
+    )
+    for host in hosts:
+        print(f"   {host}")
+    print("-- contexts:")
+    for needle in ("enrollNow", "courseIds", "myCourses", "reset-password", "exploreOtherCategories"):
+        pos = chunk.find(needle)
+        if pos >= 0:
+            print(f"-- @{pos} {needle}:")
+            print(short(chunk[max(0, pos - 500) : pos + 500], 1100))
+
     print("\n== Candidate endpoint probes (GET, no auth) ==")
     candidates = [
         f"{SITE}/api/health",
