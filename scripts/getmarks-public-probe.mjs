@@ -22,6 +22,7 @@ const OUT = opt('out', 'docs/getmarks-public/probe');
 const GAP_MS = Number(opt('gap', '200'));
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const MAX_LOC = Number(opt('max-locs', '200000'));
+const SAVE_HTML = opt('save-html', null);
 
 const guesses = [];
 for (let i = 0; i < args.length; i++) if (args[i] === '--guess' && args[i + 1]) guesses.push(args[i + 1]);
@@ -65,10 +66,23 @@ function inspectHtml(html, url) {
   const ldTypes = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((m) => { try { const j = JSON.parse(m[1]); return j['@type'] || (j['@graph'] || []).map((g) => g['@type']).join('+'); } catch { return null; } })
     .filter(Boolean);
+  // Next.js App Router embeds the rendered tree in self.__next_f.push([...]) —
+  // anything the page server-renders (question ids, mappings, API paths) shows
+  // up there as plain JSON, so count it rather than trusting the visible text.
+  const flight = (html.match(/self\.__next_f\.push/g) || []).length;
+  const hexIds = new Set((html.match(/\b[0-9a-f]{24}\b/g) || []));
+  const apiPaths = new Set();
+  for (const m of html.matchAll(/["'`](\/api\/[A-Za-z0-9_/\-\.{}:?=&]+)["'`]/g)) apiPaths.add(m[1]);
+  for (const m of html.matchAll(/["'`](https?:\/\/[a-z0-9.\-]*getmarks\.app\/api\/[A-Za-z0-9_/\-\.{}:?=&]+)["'`]/g)) apiPaths.add(m[1]);
+  const envVars = [...new Set((html.match(/NEXT_PUBLIC_[A-Z0-9_]+/g) || []))].slice(0, 10);
   return {
     title: title ? strip(title) : null,
     h1: h1 ? strip(h1) : null,
     questionLinks: questionLinks.size,
+    hexIds: hexIds.size,
+    flight,
+    apiPaths: [...apiPaths].slice(0, 12),
+    envVars,
     images: imgs.length,
     imageHosts: [...new Set(imgs.map((u) => { try { return new URL(u, url).host; } catch { return null; } }).filter(Boolean))].slice(0, 6),
     ldTypes: [...new Set(ldTypes)],
@@ -86,6 +100,7 @@ function parseSitemap(xml) {
 
 async function main() {
   await mkdir(path.join(OUT, 'sitemaps'), { recursive: true });
+  if (SAVE_HTML) await mkdir(SAVE_HTML, { recursive: true });
 
   // ---- sitemaps -----------------------------------------------------------
   const sitemapReport = [];
@@ -118,7 +133,15 @@ async function main() {
   for (const url of guesses) {
     const r = await get(url);
     const row = { url, status: r.status, ct: r.ct, finalUrl: r.finalUrl, error: r.error || null };
-    if (r.ok && /html/i.test(r.ct)) Object.assign(row, inspectHtml(r.text, r.finalUrl));
+    if (r.ok && /html/i.test(r.ct)) {
+      Object.assign(row, inspectHtml(r.text, r.finalUrl));
+      if (SAVE_HTML) {
+        const slug = url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 110);
+        const file = path.join(SAVE_HTML, `${slug}.html`);
+        await writeFile(file, r.text);
+        row.htmlSaved = path.relative(process.cwd(), file);
+      }
+    }
     else if (r.ok) row.json = (() => { try { const j = JSON.parse(r.text); return { keys: Object.keys(j).slice(0, 8), success: j.success, message: j.message, dataType: Array.isArray(j.data) ? `array(${j.data.length})` : typeof j.data }; } catch { return { preview: r.text.slice(0, 160) }; } })();
     else row.body = r.text.slice(0, 160);
     probe.push(row);
@@ -137,6 +160,11 @@ async function main() {
     if (g.json) notes.push('json ' + JSON.stringify(g.json).slice(0, 120));
     if (g.nextData) notes.push('__NEXT_DATA__');
     if (g.hasPagination) notes.push('pagination');
+    if (g.flight) notes.push('next_f x' + g.flight);
+    if (g.hexIds) notes.push(g.hexIds + ' 24-hex ids');
+    if (g.apiPaths && g.apiPaths.length) notes.push('api: ' + g.apiPaths.slice(0, 4).join(' '));
+    if (g.envVars && g.envVars.length) notes.push('env: ' + g.envVars.join(','));
+    if (g.htmlSaved) notes.push('html: `' + g.htmlSaved + '`');
     if (g.imageHosts && g.imageHosts.length) notes.push('img hosts: ' + g.imageHosts.join(','));
     if (g.error) notes.push(g.error);
     if (!g.ok && g.body) notes.push('body: ' + g.body.replace(/\s+/g, ' ').slice(0, 100));

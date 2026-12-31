@@ -34,7 +34,7 @@ on:
       - scripts/getmarks-public-questions.mjs
       - scripts/getmarks-probe.mjs
       - scripts/getmarks-public-probe.mjs
-      - docs/getmarks-public/probe-guesses.txt
+      - docs/getmarks-public/probe-guesses-r*.txt
 
 permissions:
   contents: write
@@ -81,14 +81,17 @@ jobs:
       - name: Probe the public surface (sitemaps + guessed URLs)
         run: |
           # sitemaps (robots.txt -> exams / upsc / ncert-book) + anonymous GETs on
-          # guessed hubs, chapter/paper pages and API routes. Read-only.
-          node scripts/getmarks-public-probe.mjs \
-            --out docs/getmarks-public/probe --guesses-file docs/getmarks-public/probe-guesses.txt \
-            --max-locs 20000
-          echo '--- probe ---'
-          head -60 docs/getmarks-public/probe/probe-guesses.md
-          echo '--- sitemaps ---'
-          sed -n '/## Sitemaps/,/## Guessed/p' docs/getmarks-public/probe/probe-guesses.md
+          # guessed hubs, chapter/paper pages and API routes. Read-only, one pass
+          # per docs/getmarks-public/probe-guesses-r*.txt into docs/getmarks-public/probe/<round>/.
+          for f in docs/getmarks-public/probe-guesses-r*.txt; do
+            r="$(basename "$f" .txt | sed 's/probe-guesses-//')"
+            echo "=== round $r: $f"
+            node scripts/getmarks-public-probe.mjs \
+              --out "docs/getmarks-public/probe/$r" --guesses-file "$f" \
+              --max-locs 20000 --save-html "docs/getmarks-public/probe/$r/html" || echo "round $r failed"
+          done
+          echo '--- rounds ---'
+          for d in docs/getmarks-public/probe/r*; do echo "== $d"; head -40 "$d/probe-guesses.md" 2>/dev/null; done
 
       - name: Crawl public question pages
         run: |
@@ -133,7 +136,7 @@ jobs:
             echo
             if [ -f docs/getmarks-public/public-questions.md ]; then head -40 docs/getmarks-public/public-questions.md; fi
             echo
-            if [ -f docs/getmarks-public/probe/probe-guesses.md ]; then head -80 docs/getmarks-public/probe/probe-guesses.md; fi
+            for d in docs/getmarks-public/probe/r*; do if [ -f "$d/probe-guesses.md" ]; then echo; head -70 "$d/probe-guesses.md"; fi; done
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload artifacts

@@ -1,0 +1,69 @@
+# MARKS public-surface guesses — round 3 (anonymous, GET only). One URL per line.
+# Lines starting with "sitemap " are sitemaps (indexes are expanded one level).
+# Every URL here was derived from round-2 output (robots.txt / sitemaps / probe),
+# except the "API guesses" block, which is a hypothesis list for the endpoints the
+# public pages might use to load sentence-level PYQ mappings.
+sitemap https://www.getmarks.app/exams/sitemap.xml
+sitemap https://www.getmarks.app/upsc/sitemap.xml
+sitemap https://www.getmarks.app/ncert-book/sitemap.xml
+
+# --- NEET paper pages (from sitemap-pages.xml) -------------------------------------
+https://www.getmarks.app/exams/neet/previous-year-papers
+https://www.getmarks.app/exams/neet/previous-year-papers/neet-neet-2024
+https://www.getmarks.app/exams/neet/previous-year-papers/neet-neet-2025
+https://www.getmarks.app/exams/jee-main/previous-year-papers/jee-main-8th-april-evening-shift-2026
+https://www.getmarks.app/exams/jee-main-chapter-wise-pyq
+https://www.getmarks.app/exams/jee-advanced/previous-year-papers
+https://www.getmarks.app/exams/bitsat-chapter-wise-pyq
+
+# --- chapter-wise listing + pagination hypothesis ----------------------------------
+https://www.getmarks.app/exams/neet-chapter-wise-pyq
+https://www.getmarks.app/exams/neet-chapter-wise-pyq/chemistry
+https://www.getmarks.app/exams/neet-chapter-wise-pyq/physics/electrostatics
+https://www.getmarks.app/exams/neet-chapter-wise-pyq/physics/electrostatics?page=2
+https://www.getmarks.app/exams/neet-chapter-wise-pyq/chemistry/p-block-elements-group-13-14?page=2
+
+# --- question pages (bare id, figure-bearing page) ---------------------------------
+https://www.getmarks.app/exams/questions/two-metal-spheres-one-of-radius-and-the-66bcbfd6ae81d148616b2483
+https://www.getmarks.app/exams/questions/66bcbfd6ae81d148616b2483
+https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a
+
+# --- ncert-book reader (chapter pages, listing pages, ?page= pagination) ------------
+https://www.getmarks.app/ncert-book/class-11/biology
+https://www.getmarks.app/ncert-book/class-11/biology/the-living-world
+https://www.getmarks.app/ncert-book/class-11/biology/the-living-world?page=2
+https://www.getmarks.app/ncert-book/class-11/chemistry-neet/some-basic-concepts-of-chemistry
+https://www.getmarks.app/ncert-book/class-12/biology/biomolecules
+https://www.getmarks.app/ncert-book/class-12/chemistry-neet/biomolecules
+https://www.getmarks.app/ncert-book/class-12/chemistry-jee/electrochemistry
+
+# --- UPSC section (new exam surface) ------------------------------------------------
+https://www.getmarks.app/upsc
+https://www.getmarks.app/upsc/art-and-culture
+https://www.getmarks.app/upsc/art-and-culture/art-and-culture/fairs-and-festivals
+https://www.getmarks.app/upsc/pib-prism/october-2026
+https://www.getmarks.app/upsc/upsc-cse/previous-year-upsc-prelims-question-papers-with-solution-pdf
+https://www.getmarks.app/upsc-answer-key-2026
+
+# --- other sitemap guesses ----------------------------------------------------------
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-jee.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-jee-main.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-upsc.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-mht-cet.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-neet-pg.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-aiims.xml
+https://www.getmarks.app/exams/sitemaps/sitemap-questions-jipmer.xml
+
+# --- API guesses (production host) --------------------------------------------------
+https://production.getmarks.app/api/v1/version/update?currentVersion=1.8.2
+https://production.getmarks.app/api/v1/content/examCategory/615d3e0cc52ffa3c944600db
+https://production.getmarks.app/api/v1/content/examCategory/615d3e0cc52ffa3c944600db/exams
+https://production.getmarks.app/api/v1/content/exam?examId=616059730283de43c87e3e22
+https://production.getmarks.app/api/v1/content/ncert
+https://production.getmarks.app/api/v1/ncert/chapters
+https://production.getmarks.app/api/v1/ncert/books
+https://production.getmarks.app/api/v1/ncert/book/68942eb7e8ab0dbd011ad7db
+https://production.getmarks.app/api/v1/ncert/sentence-questions
+https://production.getmarks.app/api/v4/ncert/books
+https://production.getmarks.app/api/v1/pyq-marked-ncert
+https://production.getmarks.app/api/v1/content/examCategory?examId=616059730283de43c87e3e22
