@@ -7,8 +7,8 @@
 // archived snapshots. This script runs anywhere with normal internet egress
 // (your laptop, or the getmarks-probe GitHub Actions workflow) and answers the
 // open questions from the live bundle instead: which host the API lives on,
-// what base URL the axios instance uses, and which versioned paths the route
-// chunks call.
+// what base URL the client uses, and which versioned paths the route chunks
+// call.
 //
 //   node scripts/getmarks-recon.mjs --out docs/getmarks-probe
 //   node scripts/getmarks-recon.mjs --base https://web.getmarks.app --max-chunks 400 --json
@@ -53,18 +53,15 @@ function scriptsFrom(html) {
 const abs = (u, base = BASE) => { try { return new URL(u, base).href; } catch { return null; } };
 
 // ---- patterns -------------------------------------------------------------
-// "/api/v4/..." quoted strings, template literals and concatenations
-const API_PATH_RE = /["'`](\/api\/v\d\/[A-Za-z0-9_\-./${}:?=&]+)["'`]/g;
-// "/v4/..." style paths (the axios baseURL may already include /api)
-const VER_PATH_RE = /["'`](\/v[1-4]\/[A-Za-z0-9_\-./${}:?=&]+)["'`]/g;
-// any string that looks like a resource path, e.g. "neet/books", "cpyqb/chapters/"
-const RES_PATH_RE = /["'`]([A-Za-z0-9_\-/]*(?:cpyqb|neet|tbs|ncert|marks-selected|allQsBank|medical-pyq|dpp|pyq-mock|custom-test|notebook|dashboard|points-leaderboard|learning-activity|targets|assignment|question-set|video-solution)[A-Za-z0-9_\-./${}:?=&]*)["'`]/g;
-// call sites: .get("/v4/...") / .post(`/v3/...`)
+const API_PATH_RE = /["'`](\/api\/v\d\/[A-Za-z0-9_\-./${}:?=&]+)["'`]/g;   // "/api/v4/..."
+const VER_PATH_RE = /["'`](\/v[1-4]\/[A-Za-z0-9_\-./${}:?=&]+)["'`]/g;     // "/v4/..." (baseURL may include /api)
+const RES_PATH_RE = /["'`]([A-Za-z0-9_\-/]*(?:cpyqb|neet|tbs|ncert|marks-selected|allQsBank|medical-pyq|dpp|pyq-mock|custom-test|notebook|dashboard|points-leaderboard|learning-activity|targets|assignment|question-set|video-solution|auth|user|content|classes|notification)[A-Za-z0-9_\-./${}:?=&]*)["'`]/g;
+const CONCAT_CALL_RE = /\.(get|post|put|patch|delete)\(\s*"[^"]*"\.concat\(\s*"([^"]{0,140})"\s*,\s*"([^"]{1,140})"/g;
+const CONCAT_RE = /concat\(\s*"([^"]{0,140})"\s*,\s*"([^"]{1,140})"/g;
 const CALL_RE = /\.(get|post|put|patch|delete)\(\s*[`"']([^`"']{1,140})[`"']/g;
 const BASEURL_RE = /baseURL\s*[:=]\s*["'`]([^"'`]{1,200})["'`]/g;
 const HOST_RE = /https?:\/\/[a-z0-9.-]*(?:getmarks|mathongo)[a-z0-9.-]*(?::\d+)?/gi;
 const AXIOS_RE = /axios\.create\(([^)]{0,200})\)/g;
-const API_ENV_RE = /(?:NEXT_PUBLIC|PUBLIC|REACT_APP)_[A-Z0-9_]*(?:API|BASE|HOST|URL)[A-Z0-9_]*["'`]?\s*[:=]\s*["'`]([^"'`]{1,160})["'`]/g;
 
 async function main() {
   await mkdir(OUT, { recursive: true });
@@ -86,14 +83,17 @@ async function main() {
   }
 
   // 2) the build manifest lists every page chunk
-  let manifestNote = 'no __NEXT_DATA__ buildId found';
+  let manifestNote = 'no buildId in __NEXT_DATA__';
   if (buildId) {
     const mf = await get(`${BASE}/_next/static/${buildId}/_buildManifest.js`);
     if (mf.ok) {
       let n = 0;
       for (const m of mf.text.matchAll(/"([^"]+)":\[([^\]]*)\]/g)) {
         for (const c of m[2].matchAll(/"([^"]+)"/g)) {
-          const a = abs(`${BASE}/_next/static/${buildId}/${c[1]}`);
+          const entry = c[1];
+          // manifest entries are relative to /_next/ (buildId only prefixes manifest files)
+          const u = entry.startsWith('static/') ? `${BASE}/_next/${entry}` : `${BASE}/_next/static/${buildId}/${entry}`;
+          const a = abs(u);
           if (a && a.endsWith('.js') && chunkUrls.size < MAX_CHUNKS) { chunkUrls.add(a); n++; }
         }
       }
@@ -117,28 +117,34 @@ async function main() {
   }));
 
   // 4) scan
-  const apiPaths = new Map(), hosts = new Map(), baseUrls = new Map(), envUrls = new Map();
+  const apiPaths = new Map(), routePaths = new Map(), hosts = new Map(), baseUrls = new Map();
   const calls = [], axios = [], hostCtx = [];
   const add = (map, key, file) => { if (!map.has(key)) map.set(key, new Set()); map.get(key).add(file); };
   for (const [url, text] of chunks) {
     if (!text) continue;
     const file = url.replace(/^https?:\/\/[^/]+\//, '');
-    for (const re of [API_PATH_RE, VER_PATH_RE, RES_PATH_RE]) {
-      for (const m of text.matchAll(re)) {
-        const p = m[1];
-        if (p.length > 4 && (re === RES_PATH_RE ? /[/-]/.test(p) : true)) add(apiPaths, p, file);
-      }
+    for (const re of [API_PATH_RE, VER_PATH_RE]) for (const m of text.matchAll(re)) add(apiPaths, m[1], file);
+    for (const m of text.matchAll(RES_PATH_RE)) {
+      const p = m[1];
+      if (p.length < 5) continue;
+      // /api/... or /vN/... are API paths; anything else is an app route / resource string
+      if (/^\/(api\/)?v\d\//.test(p)) add(apiPaths, p, file);
+      else if (/[/-]/.test(p)) add(routePaths, p, file);
     }
     for (const m of text.matchAll(BASEURL_RE)) add(baseUrls, m[1], file);
-    for (const m of text.matchAll(API_ENV_RE)) add(envUrls, m[1], file);
     for (const m of text.matchAll(HOST_RE)) {
       add(hosts, m[0].replace(/\/$/, ''), file);
-      if (hostCtx.length < 40) {
+      if (hostCtx.length < 60) {
         const i = m.index;
         hostCtx.push({ chunk: file, host: m[0], ctx: text.slice(Math.max(0, i - 90), i + 90).replace(/\s+/g, ' ') });
       }
     }
-    for (const m of text.matchAll(CALL_RE)) if (calls.length < 400) calls.push({ method: m[1].toUpperCase(), path: m[2], chunk: file });
+    for (const m of text.matchAll(CONCAT_CALL_RE)) if (calls.length < 600) calls.push({ method: m[1].toUpperCase(), base: m[2], path: m[3], chunk: file });
+    for (const m of text.matchAll(CONCAT_RE)) {
+      if (calls.length >= 600) break;
+      if (/\/api\/v\d/.test(m[1]) && m[2].startsWith('/')) calls.push({ method: '?', base: m[1], path: m[2], chunk: file });
+    }
+    for (const m of text.matchAll(CALL_RE)) if (calls.length < 600) calls.push({ method: m[1].toUpperCase(), base: '', path: m[2], chunk: file });
     for (const m of text.matchAll(AXIOS_RE)) if (axios.length < 20) axios.push({ chunk: file, args: m[1].replace(/\s+/g, ' ').slice(0, 160) });
   }
 
@@ -151,11 +157,14 @@ async function main() {
     if (!byPrefix.has(bucket)) byPrefix.set(bucket, new Set());
     byPrefix.get(bucket).add(c);
   }
+  const full = (c) => (c.base || '').replace(/\/+$/, '') + c.path;
+  const callSet = new Map();
+  for (const c of calls) callSet.set(`${c.method} ${full(c)}`, c);
 
   const md = [];
   md.push(`# getmarks live chunk recon — ${new Date().toISOString()}`, '');
   md.push(`Base \`${BASE}\` · buildId \`${buildId || '—'}\` · ${manifestNote}`, '');
-  md.push(`Chunks: ${total} queued, ${okCount} downloaded · ${apiPaths.size} distinct path strings · ${calls.length} call sites`, '');
+  md.push(`Chunks: ${total} queued, ${okCount} downloaded · ${apiPaths.size} distinct API path strings · ${callSet.size} distinct call sites`, '');
   md.push('## Entry pages', '', '| path | status | final URL | title |', '|---|---|---|---|');
   for (const p of pages) md.push(`| \`${p.path}\` | ${p.status} | \`${p.finalUrl}\` | ${p.title || '—'} |`);
   md.push('', '## API host / base URL', '');
@@ -163,25 +172,29 @@ async function main() {
     md.push('| host | found in |', '|---|---|');
     for (const [k, v] of hosts) md.push(`| \`${k}\` | ${[...v].slice(0, 4).map((f) => '`' + f + '`').join(', ')} |`);
   } else md.push('_no getmarks host literal found_');
-  if (baseUrls.size || envUrls.size) {
-    md.push('', '| baseURL / env value | found in |', '|---|---|');
+  if (baseUrls.size) {
+    md.push('', '| baseURL | found in |', '|---|---|');
     for (const [k, v] of baseUrls) md.push(`| \`${k}\` | ${[...v].slice(0, 3).map((f) => '`' + f + '`').join(', ')} |`);
-    for (const [k, v] of envUrls) md.push(`| \`${k}\` | ${[...v].slice(0, 3).map((f) => '`' + f + '`').join(', ')} |`);
   }
   if (hostCtx.length) {
     md.push('', '### Host context (90 chars each side)', '');
-    for (const h of hostCtx.slice(0, 25)) md.push(`- \`${h.chunk}\` … \`${h.ctx.replace(/`/g, "'")}\` …`);
+    for (const h of hostCtx.slice(0, 30)) md.push(`- \`${h.chunk}\` … \`${h.ctx.replace(/`/g, "'")}\` …`);
   }
   if (axios.length) { md.push('', '## axios.create() call sites', ''); for (const a of axios) md.push(`- \`${a.chunk}\` → \`${a.args}\``); }
-  md.push('', '## Versioned / resource paths by prefix', '');
+  md.push('', '## API paths by prefix', '');
   for (const [bucket, set] of [...byPrefix.entries()].sort()) {
     md.push(`### \`${bucket}\``, '');
     for (const p of [...set].sort()) md.push(`- \`${p}\``);
     md.push('');
   }
-  if (calls.length) {
-    md.push('## Call sites (method + path)', '', '| method | path | chunk |', '|---|---|---|');
-    for (const c of calls.slice(0, 300)) md.push(`| ${c.method} | \`${c.path.replace(/\|/g, '\\|')}\` | \`${c.chunk}\` |`);
+  if (routePaths.size) {
+    md.push('## App route / resource strings (not API)', '');
+    for (const p of [...routePaths.keys()].sort()) md.push(`- \`${p}\``);
+    md.push('');
+  }
+  if (callSet.size) {
+    md.push('## Call sites (method + full URL)', '', '| method | url | chunk |', '|---|---|---|');
+    for (const [k, c] of [...callSet.entries()].sort()) md.push(`| ${c.method} | \`${full(c).replace(/\|/g, '\\|')}\` | \`${c.chunk}\` |`);
   }
 
   const report = md.join('\n') + '\n';
@@ -191,15 +204,15 @@ async function main() {
     chunks: { queued: total, ok: okCount },
     hosts: Object.fromEntries([...hosts].map(([k, v]) => [k, [...v]])),
     baseUrls: Object.fromEntries([...baseUrls].map(([k, v]) => [k, [...v]])),
-    envUrls: Object.fromEntries([...envUrls].map(([k, v]) => [k, [...v]])),
     apiPaths: Object.fromEntries([...apiPaths].map(([k, v]) => [k, [...v]])),
-    calls: calls.slice(0, 400), axios, hostCtx,
+    routePaths: Object.fromEntries([...routePaths].map(([k, v]) => [k, [...v]])),
+    calls: [...callSet.values()].slice(0, 600), axios, hostCtx,
   }, null, 2));
 
   const summary = {
     base: BASE, buildId, chunks: total, ok: okCount, pages: pages.map((p) => `${p.path}→${p.status}`),
-    hosts: [...hosts.keys()], baseUrls: [...baseUrls.keys()], envUrls: [...envUrls.keys()],
-    apiPaths: apiPaths.size, calls: calls.length,
+    hosts: [...hosts.keys()], baseUrls: [...baseUrls.keys()],
+    apiPaths: apiPaths.size, routePaths: routePaths.size, calls: callSet.size,
   };
   if (JSON_OUT) console.log(JSON.stringify(summary, null, 2));
   else {
