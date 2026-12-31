@@ -34,6 +34,7 @@ on:
       - scripts/getmarks-public-questions.mjs
       - scripts/getmarks-probe.mjs
       - scripts/getmarks-public-probe.mjs
+      - scripts/getmarks-ncert-content.mjs
       - docs/getmarks-public/probe-guesses-r*.txt
 
 permissions:
@@ -48,8 +49,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      MAX: ${{ inputs.max || '1200' }}
-      LISTINGS: ${{ inputs.listings || '60' }}
+      MAX: ${{ inputs.max || '7500' }}
+      LISTINGS: ${{ inputs.listings || '120' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,25 +95,46 @@ jobs:
           echo '--- rounds ---'
           for d in docs/getmarks-public/probe/r*; do echo "== $d"; head -40 "$d/probe-guesses.md" 2>/dev/null; done
 
-      - name: Crawl public question pages
+      - name: Harvest ncert-book static content (NCERT line → PYQ mapping)
+        run: |
+          # /ncert-book/<class>/<subject>/<chapter> embeds dataUrl = /ncert-book/content/<subject>/<slug>.<hash>.json
+          # (DATA = stem/options/answer/solution + refs[{l: line ids}], PAR/SEN/FIGS/SMP). Anonymous static files.
+          SITEMAP="docs/getmarks-public/probe/r4/sitemaps/www-getmarks-app-ncert-book-sitemap-xml.txt"
+          if [ -f "$SITEMAP" ]; then
+            node scripts/getmarks-ncert-content.mjs --sitemap "$SITEMAP" \
+              --out docs/getmarks-public/ncert-book --banks data --min 5 --max-chapters 90 --gap 150
+            head -30 docs/getmarks-public/ncert-book/summary.md
+          else
+            echo "ncert-book sitemap not found at $SITEMAP — skipping"
+          fi
+
+      - name: Crawl public question pages (NEET sitemap + chapter listings)
         run: |
           DUMP=""
           if [ "${{ inputs.dump }}" = "true" ]; then DUMP="--dump-props --dump-html docs/getmarks-public/sample-question.html"; fi
-          # chapter-listing seeds (each links dozens of questions and other chapters)
-          # + one question seed per subject so the frontier spans Physics/Chemistry/Botany/Zoology
-          node scripts/getmarks-public-questions.mjs --max "$MAX" --listings "${LISTINGS}" --out docs/getmarks-public $DUMP \
-            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/physics/electrostatics' \
-            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/chemistry/p-block-elements-group-13-14' \
-            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/botany/biomolecules/' \
-            --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a' \
-            --seed 'https://www.getmarks.app/exams/questions/the-compound-which-shows-metamerism-is-66bcc01fae81d148616b26cc' \
-            --seed 'https://www.getmarks.app/exams/questions/identify-the-substances-having-glycosidic-bond-and-peptide-66bcbff9ae81d148616b259f'
+          SITEMAP="docs/getmarks-public/probe/r3/sitemaps/www-getmarks-app-exams-sitemaps-sitemap-questions-neet-xml.txt"
+          PAGES="docs/getmarks-public/probe/r3/sitemaps/www-getmarks-app-exams-sitemaps-sitemap-pages-xml.txt"
+          # chapter listing pages of NEET (each page's flight payload carries every
+          # question id of the chapter, only the first 50 are rendered as links)
+          node -e "
+            const fs=require('fs');
+            const u=fs.readFileSync('$PAGES','utf8').split('\n').map(x=>x.trim())
+              .filter(x=>x.includes('/exams/neet-chapter-wise-pyq/'));
+            fs.writeFileSync('/tmp/neet-chapter-seeds.txt', u.join('\n')+'\n');
+            console.log('NEET chapter listing seeds:', u.length);
+          "
+          node scripts/getmarks-public-questions.mjs --out docs/getmarks-public $DUMP \
+            --seeds /tmp/neet-chapter-seeds.txt \
+            --urls-file "$SITEMAP" \
+            --resume docs/getmarks-public/public-questions.json \
+            --max "${MAX:-7500}" --listings "${LISTINGS:-120}" --concurrency 6 --gap 120 \
+            --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a'
           head -30 docs/getmarks-public/public-questions.md
 
       - name: Build practice banks from the crawl
         run: |
           node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data \
-            --min 5 --max-chapters 60 --max-questions 2500 --prune
+            --min 5 --max-chapters 120 --max-questions 6000 --prune
           node scripts/generate-practice-bank-index.mjs --write || echo "index step skipped"
           git status --short data | head -20
 

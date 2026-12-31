@@ -76,6 +76,9 @@ const textOf = (html) => decode(String(html || '').replace(/<br\s*\/?>/gi, ' ').
 
 const QID_RE = /\/exams\/questions\/[a-z0-9-]*?([0-9a-f]{24})(?:[/?#]|$)/i;
 const LINK_RE = /href="(\/exams\/questions\/[^"]+)"/g;
+// chapter listing pages render only the first 50 questions as <a href>, but the
+// flight payload carries every question of the chapter as "<slug>-<24hexId>"
+const SLUG_ID_RE = /\\?"([a-z0-9][a-z0-9-]{7,}?)-([0-9a-f]{24})\\?"/g;
 
 function ldJson(html) {
   const out = [];
@@ -183,6 +186,14 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   if (!seeds.length) { console.error('no seeds: pass --seed <url> (repeatable) or --seeds <file>'); process.exitCode = 1; return; }
 
+  const addUrl = (href) => {
+    if (!href) return;
+    const abs = new URL(href, ORIGIN).href;
+    const nid = (abs.match(QID_RE) || [])[1];
+    if (!nid || seen.has(nid)) return;
+    seen.add(nid);
+    queue.push(abs);
+  };
   const seen = new Set();          // ids already queued (or resumed)
   const done = new Set();          // ids already parsed
   const inflight = new Set();
@@ -215,19 +226,12 @@ async function main() {
   for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue.push(s));
 
   const pushFrontier = (html) => {
-    const add = (href) => {
-      if (!href) return;
-      const abs = new URL(href, ORIGIN).href;
-      const nid = (abs.match(QID_RE) || [])[1];
-      if (!nid || seen.has(nid)) return;
-      seen.add(nid);
-      queue.push(abs);
-    };
-    for (const m of html.matchAll(LINK_RE)) add(m[1]);
+    for (const m of html.matchAll(SLUG_ID_RE)) addUrl(`/exams/questions/${m[1]}-${m[2]}`);
+    for (const m of html.matchAll(LINK_RE)) addUrl(m[1]);
     const prev = html.match(/data-other-previous="([^"]+)"/i);
     const next = html.match(/data-other-next="([^"]+)"/i);
-    if (prev) add(prev[1]);
-    if (next) add(next[1]);
+    if (prev) addUrl(prev[1]);
+    if (next) addUrl(next[1]);
     // chapter listing pages discovered along the way (bounded)
     if (listingsDone < MAX_LISTINGS) {
       for (const m of html.matchAll(/href="(\/exams\/[a-z0-9-]*chapter[a-z0-9-]*\/[^"]*)"/gi)) {
@@ -244,14 +248,10 @@ async function main() {
     const r = await get(url);
     if (!r.ok) { errors.push({ url, status: r.status, error: r.error || null, kind: 'listing' }); return 0; }
     let n = 0;
-    for (const m of r.text.matchAll(LINK_RE)) {
-      const abs = new URL(m[1], ORIGIN).href;
-      const nid = (abs.match(QID_RE) || [])[1];
-      if (!nid || seen.has(nid)) continue;
-      seen.add(nid);
-      queue.push(abs);
-      n++;
-    }
+    const before = queue.length;
+    for (const m of r.text.matchAll(LINK_RE)) addUrl(m[1]);
+    for (const m of r.text.matchAll(SLUG_ID_RE)) addUrl(`/exams/questions/${m[1]}-${m[2]}`);
+    n = queue.length - before;
     listingsDone++;
     console.error(`listing ${listingsDone}: ${url} → ${n} new question links (queue ${queue.length})`);
     await sleep(GAP_MS);
@@ -302,12 +302,20 @@ async function main() {
   records.length = 0; records.push(...uniq.values());
 
   const good = records.filter((r) => r.ok);
+  // slim records: keep what the bank builder and the search tool read, drop the
+  // verbose parse leftovers (ld+json echo, breadcrumbs, headers) — 7k pages of
+  // those would be tens of MB of git for nothing
+  const slim = records.map((r) => ({
+    id: r.id, url: r.url, question: r.question, options: r.options, solution: r.solution,
+    exam: r.exam, examName: r.examName, subject: r.subject, chapter: r.chapter, topic: r.topic,
+    year: r.year, answer: r.answer, answerIndex: r.answerIndex, ok: r.ok, images: r.images,
+  }));
   await writeFile(path.join(OUT, 'public-questions.json'), JSON.stringify({
     generatedAt: new Date().toISOString(),
     source: 'www.getmarks.app public question pages (anonymous, server-rendered)',
-    count: records.length, parsed: good.length, errors, records,
-  }, null, 1));
-  await writeFile(path.join(OUT, 'public-questions.jsonl'), records.map((r) => JSON.stringify(r)).join('\n') + '\n');
+    count: slim.length, parsed: good.length, errors, records: slim,
+  }));
+  if (args.includes('--jsonl')) await writeFile(path.join(OUT, 'public-questions.jsonl'), slim.map((r) => JSON.stringify(r)).join('\n') + '\n');
 
   const by = (key) => records.reduce((a, r) => { const k = r[key] || 'unknown'; a[k] = (a[k] || 0) + 1; return a; }, {});
   const md = [
