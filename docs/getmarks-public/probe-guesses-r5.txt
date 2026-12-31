@@ -1,0 +1,39 @@
+# MARKS public-surface guesses — round 5 (anonymous, GET only). One URL per line.
+# Hypotheses: (a) the same question-page route serves every exam, not just NEET;
+# (b) question figures on cdn-question-pool are public; (c) the ncert-book reader
+# assets (body .htm, figures .webp) are public; (d) other exams' chapter/paper
+# pages expose question ids the same way NEET does.
+sitemap https://www.getmarks.app/exams/sitemap.xml
+
+# --- question figures on the CDN (from the NEET question page <img>)
+https://cdn-question-pool.getmarks.app/pyq/neet/8OrFtZ-L1DuMNZLMCDNi5eNJAxqJkaQSPbtHl0psGHA.original.fullsize.png
+
+# --- JEE Main question pages (ids harvested from the 2026 8 Apr E paper + chapter listing)
+https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-list-i-mass-of-substance-69d8073a81239f6567c4f34e
+https://www.getmarks.app/exams/questions/69d8073a81239f6567c4f34e
+https://www.getmarks.app/exams/questions/if-in-the-circuit-power-dissipation-is-648b5a61417cc3fb48d653b4
+
+# --- other exams: chapter hubs, listings, paper hubs
+https://www.getmarks.app/exams/jee-main-chapter-wise-pyq/physics/rotational-motion
+https://www.getmarks.app/exams/jee-main-chapter-wise-pyq/chemistry/chemical-bonding-and-molecular-structure
+https://www.getmarks.app/exams/jee-main/previous-year-papers
+https://www.getmarks.app/exams/bitsat/previous-year-papers
+https://www.getmarks.app/exams/mht-cet/previous-year-papers
+https://www.getmarks.app/exams/aiims-chapter-wise-pyq
+https://www.getmarks.app/exams/neet/previous-year-papers/neet-all-india-2023
+
+# --- ncert-book static assets
+https://www.getmarks.app/ncert-book/content/biology/the-living-world.30028b78ab.htm
+https://www.getmarks.app/ncert-book/img/b3ed48e02f11e9f7.webp
+https://www.getmarks.app/ncert-book/class-12/biology
+
+# --- UPSC deeper pages (trend pages only?)
+https://www.getmarks.app/upsc/art-and-culture/art-and-culture/indian-art-and-architecture
+https://www.getmarks.app/upsc/pib-prism
+
+# --- API guesses (do question routes answer without a token for any exam?)
+https://production.getmarks.app/api/v1/questions/neet
+https://production.getmarks.app/api/v1/cpyqb/questions
+https://production.getmarks.app/api/v1/content/question/66bcbfd6ae81d148616b2483
+https://production.getmarks.app/api/v1/exam/616059730283de43c87e3e22
+https://production.getmarks.app/api/v1/exams/616059730283de43c87e3e22

@@ -134,7 +134,7 @@ jobs:
       - name: Build practice banks from the crawl
         run: |
           node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data \
-            --min 5 --max-chapters 120 --max-questions 6000 --prune
+            --min 5 --max-chapters 120 --max-questions 8000 --prune
           node scripts/generate-practice-bank-index.mjs --write || echo "index step skipped"
           git status --short data | head -20
 

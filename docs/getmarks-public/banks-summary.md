@@ -1,6 +1,6 @@
-# MARKS public-page banks — 2026-12-31T16:04:48.022Z
+# MARKS public-page banks — 2026-12-31T16:05:53.176Z
 
-- source records: 7032 · chapters written: 69 · questions written: 6000 (cap 6000, min 5/chapter) · pruned stale banks: 0
+- source records: 7032 · chapters written: 103 · questions written: 7027 (cap 8000, min 5/chapter) · pruned stale banks: 0
 
 | file | subject | chapter | questions | available |
 |---|---|---|---|---|
@@ -72,4 +72,38 @@
 | `data/physics-work-power-energy-getmarks.json` | physics | Work Power Energy | 53 | 53 |
 | `data/chemistry-classification-of-elements-and-periodicity-in-properties-getmarks.json` | chemistry | Classification of Elements and Periodicity in Properties | 51 | 51 |
 | `data/chemistry-some-basic-concepts-of-chemistry-getmarks.json` | chemistry | Some Basic Concepts of Chemistry | 50 | 50 |
-| `data/chemistry-hydrocarbons-getmarks.json` | chemistry | Hydrocarbons | 33 | 49 |
+| `data/chemistry-hydrocarbons-getmarks.json` | chemistry | Hydrocarbons | 49 | 49 |
+| `data/physics-atomic-physics-getmarks.json` | physics | Atomic Physics | 48 | 48 |
+| `data/physics-electromagnetic-waves-getmarks.json` | physics | Electromagnetic Waves | 47 | 47 |
+| `data/biology-strategies-for-enhancement-in-food-production-getmarks.json` | biology | Strategies for Enhancement in Food Production | 47 | 47 |
+| `data/chemistry-alcohols-phenols-and-ethers-getmarks.json` | chemistry | Alcohols Phenols and Ethers | 40 | 43 |
+| `data/chemistry-s-block-elements-getmarks.json` | chemistry | s Block Elements | 42 | 42 |
+| `data/physics-electromagnetic-induction-getmarks.json` | physics | Electromagnetic Induction | 41 | 41 |
+| `data/physics-capacitance-getmarks.json` | physics | Capacitance | 40 | 40 |
+| `data/chemistry-aldehydes-and-ketones-getmarks.json` | chemistry | Aldehydes and Ketones | 37 | 38 |
+| `data/physics-wave-optics-getmarks.json` | physics | Wave Optics | 38 | 38 |
+| `data/physics-units-and-dimensions-getmarks.json` | physics | Units and Dimensions | 37 | 37 |
+| `data/chemistry-chemical-equilibrium-getmarks.json` | chemistry | Chemical Equilibrium | 36 | 36 |
+| `data/physics-magnetic-properties-of-matter-getmarks.json` | physics | Magnetic Properties of Matter | 34 | 34 |
+| `data/physics-mechanical-properties-of-fluids-getmarks.json` | physics | Mechanical Properties of Fluids | 34 | 34 |
+| `data/biology-the-living-world-getmarks.json` | biology | The Living World | 34 | 34 |
+| `data/physics-kinetic-theory-of-gases-getmarks.json` | physics | Kinetic Theory of Gases | 33 | 33 |
+| `data/physics-motion-in-two-dimensions-getmarks.json` | physics | Motion In Two Dimensions | 33 | 33 |
+| `data/chemistry-states-of-matter-getmarks.json` | chemistry | States of Matter | 32 | 32 |
+| `data/chemistry-polymers-getmarks.json` | chemistry | Polymers | 31 | 31 |
+| `data/chemistry-redox-reactions-getmarks.json` | chemistry | Redox Reactions | 31 | 31 |
+| `data/chemistry-amines-getmarks.json` | chemistry | Amines | 29 | 29 |
+| `data/physics-mathematics-in-physics-getmarks.json` | physics | Mathematics in Physics | 29 | 29 |
+| `data/chemistry-chemistry-in-everyday-life-getmarks.json` | chemistry | Chemistry in Everyday Life | 28 | 28 |
+| `data/chemistry-p-block-elements-group-13-14-getmarks.json` | chemistry | p Block Elements (Group 13 & 14) | 28 | 28 |
+| `data/chemistry-surface-chemistry-getmarks.json` | chemistry | Surface Chemistry | 28 | 28 |
+| `data/chemistry-haloalkanes-and-haloarenes-getmarks.json` | chemistry | Haloalkanes and Haloarenes | 27 | 27 |
+| `data/chemistry-general-principles-and-processes-of-isolation-of-metals-getmarks.json` | chemistry | General Principles and Processes of Isolation of Metals | 25 | 25 |
+| `data/chemistry-environmental-chemistry-getmarks.json` | chemistry | Environmental Chemistry | 19 | 19 |
+| `data/physics-mechanical-properties-of-solids-getmarks.json` | physics | Mechanical Properties of Solids | 17 | 17 |
+| `data/biology-reproduction-in-organisms-getmarks.json` | biology | Reproduction in Organisms | 17 | 17 |
+| `data/chemistry-carboxylic-acid-derivatives-getmarks.json` | chemistry | Carboxylic Acid Derivatives | 11 | 12 |
+| `data/physics-experimental-physics-getmarks.json` | physics | Experimental Physics | 12 | 12 |
+| `data/biology-biomolecules-getmarks.json` | biology | Biomolecules | 10 | 10 |
+| `data/chemistry-hydrogen-getmarks.json` | chemistry | Hydrogen | 10 | 10 |
+| `data/chemistry-practical-chemistry-getmarks.json` | chemistry | Practical Chemistry | 6 | 6 |

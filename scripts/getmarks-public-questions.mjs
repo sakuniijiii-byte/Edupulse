@@ -322,7 +322,7 @@ async function main() {
     `# MARKS public question crawl — ${new Date().toISOString()}`,
     '',
     `- seeds: ${seeds.length} · pages fetched: ${records.length} · fully parsed (stem + ≥2 options + answer): **${good.length}** · errors: ${errors.length}`,
-    `- parse source: ${JSON.stringify(records.reduce((a, r) => { a[r.parsedFrom] = (a[r.parsedFrom] || 0) + 1; return a; }, {}))}`,
+    `- parse source: ${JSON.stringify(slim.reduce((a, r) => { const k = r.parsedFrom || 'semantic-html'; a[k] = (a[k] || 0) + 1; return a; }, {}))}`,
     `- figure images: ${records.filter((r) => (r.images || []).length).length} questions carry cdn-question-pool images`,
     `- exams: ${JSON.stringify(by('exam'))}`,
     `- subjects: ${JSON.stringify(by('subject'))}`,

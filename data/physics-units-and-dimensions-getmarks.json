@@ -1,0 +1,751 @@
+{
+ "sourceId": "getmarks",
+ "sourceLabel": "MARKS (getmarks.app)",
+ "exercise": "pyq",
+ "exerciseLabel": "Previous Year Questions",
+ "chapter": "Units and Dimensions",
+ "subject": "physics",
+ "importSource": "https://www.getmarks.app/exams/questions/<slug>-<id> (public page crawl, docs/getmarks-public/public-questions.json)",
+ "questions": [
+  {
+   "id": "gm-682c9a97c2281abe1696a0b8",
+   "no": 1,
+   "q": "A balloon is made of a material of surface tension $S$ and its inflation outlet (from where gas is filled in it) has small area $A$ . It is filled with a gas of density $\\rho$ and takes a spherical shape of radius $R$ . When the gas is allowed to flow freely out of it, its radius changes from $R$ to 0 (zero) in time $T$ . If the speed $\\eta(r)$ of gas coming out of the balloon depends on $r$ as $r^\\alpha$ and $T \\propto S^\\alpha A^\\beta \\rho^\\gamma R^\\delta$ then",
+   "o": [
+    "$a=\\frac{1}{2}, \\alpha=\\frac{1}{2}, \\beta=-1, \\gamma=+1, \\delta=\\frac{3}{2}$",
+    "$a=-\\frac{1}{2}, \\alpha=-\\frac{1}{2}, \\beta=-1, \\gamma=-\\frac{1}{2}, \\delta=\\frac{5}{2}$",
+    "$a=-\\frac{1}{2}, \\alpha=-\\frac{1}{2}, \\beta=-1, \\gamma=\\frac{1}{2}, \\delta=\\frac{7}{2}$",
+    "$a=\\frac{1}{2}, \\alpha=\\frac{1}{2}, \\beta=-\\frac{1}{2}, \\gamma=\\frac{1}{2}, \\delta=\\frac{7}{2}$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & \\mathrm{T} \\rightarrow \\text { Time } \\quad\\left[\\mathrm{T}^1\\right] \\\\ & \\mathrm{S} \\rightarrow \\text { Surface Tension } \\mathrm{S}=\\frac{\\mathrm{F}}{\\ell}=\\frac{\\left[\\mathrm{M}^1 \\mathrm{~L}^1 \\mathrm{~T}^{-2}\\right]}{\\left[\\mathrm{L}^1\\right]}=\\left[\\mathrm{M}^1 \\mathrm{~T}^{-2}\\right] \\\\ & \\mathrm{A} \\rightarrow \\text { Area } \\quad\\left[\\mathrm{L}^2\\right] \\\\ & \\rho \\rightarrow \\text { density }\\left[\\mathrm{M}^1 \\mathrm{~L}^{-3}\\right] \\\\ & \\mathrm{R} \\rightarrow \\text { Radius }\\left[\\mathrm{L}^1\\right] \\\\ & \\text { With Dimensional Analysis } \\rightarrow \\\\ & \\mathrm{T} \\propto \\mathrm{S}^\\alpha \\mathrm{A}^\\beta \\rho^\\gamma \\mathrm{R}^\\delta \\\\ & {\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^1\\right]=\\left[\\mathrm{MT}^{-2}\\right]^\\alpha\\left[\\mathrm{L}^2\\right]^\\beta\\left[\\mathrm{ML}^{-3} \\mathrm{~V}^\\gamma[\\mathrm{L}]^\\delta\\right.} \\\\ & {\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^1\\right]=\\left[\\mathrm{M}^{\\alpha+\\gamma}, \\mathrm{L}^{2 \\beta+\\delta-3 \\gamma}, \\mathrm{~T}^{-2 \\alpha}\\right]} \\\\ & \\Rightarrow-2 \\alpha=1 \\\\ & \\Rightarrow \\alpha=-\\frac{1}{2} \\\\ & \\Rightarrow \\alpha+\\gamma=0 \\\\ & 2 \\beta+\\gamma-3 \\gamma=0 \\\\ & 2 \\beta+\\delta-3\\left(\\frac{1}{2}\\right)=0 \\\\ & 2 \\beta+\\delta=\\frac{3}{2}\\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-balloon-is-made-of-a-material-of-682c9a97c2281abe1696a0b8"
+  },
+  {
+   "id": "gm-66bcc0aeae81d148616b2b3f",
+   "no": 2,
+   "q": "The quantities which have the same dimensions as those of solid angle are:",
+   "o": [
+    "stress and angle",
+    "strain and arc",
+    "angular speed and stress",
+    "strain and angle"
+   ],
+   "a": 4,
+   "s": "Solid angle $d \\Omega=\\frac{d A}{r^2}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Strain $=\\frac{\\Delta l}{l}$ has dimensions $\\left[\\mathrm{M}^0 \\mathrm{~L}^0 \\mathrm{~T}^0\\right]$ Angle measured in radians is also dimensionless $\\left[\\mathrm{M}^0 \\mathrm{~L}^{\\circ} \\mathrm{T}^0\\right]$ $\\theta=\\frac{I}{r}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-quantities-which-have-the-same-dimensions-as-66bcc0aeae81d148616b2b3f"
+  },
+  {
+   "id": "gm-66bcc0b2ae81d148616b2b60",
+   "no": 3,
+   "q": "A force defined by $F=\\alpha t^2+\\beta t$ acts on a particle at a given time $t$ . The factor which is dimensionless, if $\\alpha$ and $\\beta$ are constants, is:",
+   "o": [
+    "$\\alpha t / \\beta$",
+    "$\\alpha \\beta t$",
+    "$\\alpha \\beta / t$",
+    "$\\beta t / \\alpha$"
+   ],
+   "a": 1,
+   "s": "From principle of homogeneity $\\begin{aligned} & {[F]=\\left[\\alpha t^2\\right]=[\\beta t]} \\\\ & {[\\alpha]=\\frac{[F]}{\\left[t^2\\right]} \\text { and }[\\beta]=\\frac{[F]}{[t]}} \\\\ & \\therefore \\quad[\\alpha][t]=[\\beta] \\\\ & \\therefore \\quad \\frac{\\alpha t}{\\beta}=\\text { dimensionless } \\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/a-force-defined-by-acts-on-a-particle-66bcc0b2ae81d148616b2b60"
+  },
+  {
+   "id": "gm-66bcc099ae81d148616b2a98",
+   "no": 4,
+   "q": "The potential energy of a particle moving along $x$ -direction varies as $V=\\frac{A x^2}{\\sqrt{x}+B}$ . The dimensions of $\\frac{A^2}{B}$ are:",
+   "o": [
+    "$\\left[\\mathrm{M}^{3 / 2} \\mathrm{~L}^{1 / 2} \\mathrm{~T}^{-3}\\right]$",
+    "$\\left[M^{1 / 2} L^{-3}\\right]$",
+    "$\\left[\\mathrm{M}^2 \\mathrm{~L}^{1 / 2} \\mathrm{~T}^{-4}\\right]$",
+    "$\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-4}\\right]$"
+   ],
+   "a": 3,
+   "s": "$V=\\frac{A x^2}{\\sqrt{x}+B}$ As per homogeneous rule $B=\\sqrt{L}$ $\\mathrm{ML}^2 \\mathrm{~T}^{-2}=\\frac{A \\mathrm{~L}^2}{\\mathrm{~L}^{1 / 2}}$ $A=\\mathrm{ML}^{1 / 2} \\mathrm{~T}^{-2}$ $\\frac{A^2}{B}=\\frac{\\mathrm{M}^2 L T^{-4}}{\\mathrm{~L}^{1 / 2}}=\\mathrm{M}^2 \\mathrm{~L}^{1 / 2} \\mathrm{~T}^{-4}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-potential-energy-of-a-particle-moving-along-66bcc099ae81d148616b2a98"
+  },
+  {
+   "id": "gm-66bcc07cae81d148616b29ac",
+   "no": 5,
+   "q": "The mechanical quantity, which has dimensions of reciprocal of mass $\\left(\\mathrm{M}^{-1}\\right)$ is",
+   "o": [
+    "Torque",
+    "Gravitational constant",
+    "Angular momentum",
+    "Coefficient of thermal conductivity"
+   ],
+   "a": 2,
+   "s": "We know that, $F=\\frac{G M_1 M_2}{r^2}$ $\\begin{aligned} & \\Rightarrow \\quad[G]=\\frac{[F]\\left[r^2\\right]}{\\left[M_1\\right]\\left[M_2\\right]}=\\frac{\\left[\\mathrm{MLT}^{-2}\\right]\\left[\\mathrm{L}^2\\right]}{[\\mathrm{M}][\\mathrm{M}]} \\\\ & \\Rightarrow[G]=\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]\\end{aligned}$ i.e., gravitational constant is mechanical quantity which has dimensions of reciprocal of mass $\\left(\\mathrm{M}^{-1}\\right)$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/the-mechanical-quantity-which-has-dimensions-of-reciprocal-66bcc07cae81d148616b29ac"
+  },
+  {
+   "id": "gm-66bcc030ae81d148616b2752",
+   "no": 6,
+   "q": "Plane angle and solid angle have:",
+   "o": [
+    "Dimensions but no units",
+    "No units and no dimensions",
+    "Both units and dimensions",
+    "Units but no dimensions"
+   ],
+   "a": 4,
+   "s": "SI unit of plane angle is radian & Unit of solid angle is steradian. For dimension of plane angle: Arc length, l = r &#952; &#8658; &#952; = l r = M 0 L 1 T 0 M 0 L 1 T 0 = M 0 L 0 T 0 Clearly, it is a ratio of two quantities of the same dimension, hence it is dimensionless. For dimension of solid angle: Solid angle can be considered as a 3D analogue of a plane angle. It is given by the equation, &#937; = A r 2 , where A is the area and R is the radius. Therefore, its dimensions will be, = M 0 L 2 T 0 M 0 L 2 T 0 = M 0 L 0 T 0 , hence it is also dimensionless.",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/plane-angle-and-solid-angle-have-66bcc030ae81d148616b2752"
+  },
+  {
+   "id": "gm-66bcc030ae81d148616b2753",
+   "no": 7,
+   "q": "The dimensions MLT A - 2 - 2 belong to the",
+   "o": [
+    "self inductance",
+    "magnetic permeability",
+    "electric permittivity",
+    "magnetic flux"
+   ],
+   "a": 2,
+   "s": "Force, F = q 1 q 2 4 &#960; &#949; 0 r 2 or &#949; 0 = q 1 q 2 4 &#960; r 2 F Charge = current &#215; time Force = mass &#215; acceleration Thus, dimensional formula of electric permittivity, &#949; 0 = I T I T L 2 MLT - 2 = M - 1 L - 3 T 4 I 2 Since speed of light, c = 1 &#949; 0 &#956; 0 Therefore, dimensional formula of magnetic permeability, &#956; 0 = 1 c 2 &#949; 0 = 1 L 2 T - 2 M - 1 L - 3 T 4 I 2 &#8658; &#956; 0 = MLT - 2 I - 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-dimensions-mlt-a-2-2-66bcc030ae81d148616b2753"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1876",
+   "no": 8,
+   "q": "Consider that $\\sigma_s$ , $k_B$ , b represent Stefan-Boltzmann constant, Boltzmann constant and Wien's displacement law constant, respectively. The dimension of $\\sigma_s k_B^{-1}b$ is :",
+   "o": [
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-4}]$",
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
+    "$[\\text{L}^{-1}\\text{K}^{-2}]$",
+    "$[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-3}]$"
+   ],
+   "a": 2,
+   "s": "The dimensional formula for the Stefan-Boltzmann constant $\\sigma_s$ is obtained from the relation $E = \\sigma_s A t T^4$ , where $E$ is energy, $A$ is area, $t$ is time, and $T$ is temperature: $[\\sigma_s] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{L}^2][\\text{T}][\\text{K}^4]} = [\\text{M}\\text{T}^{-3}\\text{K}^{-4}]$ The dimensional formula for the Boltzmann constant $k_B$ is obtained from $E = k_B T$ : $[k_B] = \\dfrac{[\\text{M}\\text{L}^2\\text{T}^{-2}]}{[\\text{K}]} = [\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]$ The dimensional formula for Wien's displacement constant $b$ is obtained from $\\lambda_{\\text{max}} T = b$ : $[b] = [\\text{L}][\\text{K}] = [\\text{L}\\text{K}]$ Now, substituting these dimensions into the given expression $\\sigma_s k_B^{-1} b$ : $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\sigma_s][b]}{[k_B]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{T}^{-3}\\text{K}^{-4}][\\text{L}\\text{K}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = \\dfrac{[\\text{M}\\text{L}\\text{T}^{-3}\\text{K}^{-3}]}{[\\text{M}\\text{L}^2\\text{T}^{-2}\\text{K}^{-1}]}$ $[\\sigma_s k_B^{-1} b] = [\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$ Answer: $[\\text{L}^{-1}\\text{T}^{-1}\\text{K}^{-2}]$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/consider-that-b-represent-stefan-boltzmann-constant-6a3d1aed6497277835df1876"
+  },
+  {
+   "id": "gm-682c9a9ac2281abe1696a0ca",
+   "no": 9,
+   "q": "A physical quantity $P$ is related to four observations $a, b, c$ and $d$ as follows : $P=a^3 b^2 / c \\sqrt{d}$ The percentage errors of measurement in $a, b, c$ and $d$ are $1 \\%, 3 \\%, 2 \\%$ and $4 \\%$ respectively. The percentage error in the quantity $P$ is",
+   "o": [
+    "$10 \\%$",
+    "$2 \\%$",
+    "$13 \\%$",
+    "$15 \\%$"
+   ],
+   "a": 3,
+   "s": "$\\begin{aligned} & P=a^3 b^2 c^{-1} d^{-1 / 2} \\\\ & \\left(\\frac{\\Delta P}{P} \\times 100\\right)=\\left(\\frac{3 \\Delta a}{a}+\\frac{2 \\Delta b}{b}+\\frac{1 \\Delta c}{c}+\\frac{1}{2} \\frac{3 \\Delta d}{d}\\right) \\times 100 \\\\ & =3(1 \\%)+2(3 \\%)+1(2 \\%)+\\frac{1}{2}(4 \\%) \\\\ & =13 \\%\\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Errors of Measurement",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-is-related-to-four-observations-682c9a9ac2281abe1696a0ca"
+  },
+  {
+   "id": "gm-66bcbe49ae81d148616b1815",
+   "no": 10,
+   "q": "If the dimensions of a physical quantity are given by $\\left[\\mathrm{M}^{\\mathrm{a}} \\mathrm{L}^{\\mathrm{b}} \\mathrm{T}^{\\mathrm{c}}\\right]$ , then the physical quantity will be :",
+   "o": [
+    "Force if $a=0, b=-1, c=-2$",
+    "Pressure if $\\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$",
+    "Velocity if $a=1, b=0, c=-1$",
+    "Acceleration if $a=1, b=1, c=-2$"
+   ],
+   "a": 2,
+   "s": "$$ [\\mathrm{P}]=\\frac{\\mathrm{F}}{\\mathrm{A}}=\\left[\\frac{\\mathrm{MLT}^{-2}}{\\mathrm{~L}^2}\\right]=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right] $$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-the-dimensions-of-a-physical-quantity-are-66bcbe49ae81d148616b1815"
+  },
+  {
+   "id": "gm-66bcbe62ae81d148616b18dd",
+   "no": 11,
+   "q": "If the dimensions of a physical quantity are given by $\\mathrm{M}^{\\mathrm{a}} \\mathrm{L}^{\\mathrm{b}} \\mathrm{T}^c$ , then the physical quantity will be",
+   "o": [
+    "pressure if $\\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$",
+    "velocity if $a=1, b=0, c=-1$",
+    "acceleration if a $=1, b=1, c=-2$",
+    "force if $\\mathrm{a}=0, \\mathrm{~b}=-1, \\mathrm{c}=-2$"
+   ],
+   "a": 1,
+   "s": "(i) Dimensions of velocity $=\\left[\\mathrm{M}^0 \\mathrm{~L}^1 \\mathrm{~T}^{-1}\\right]$ Here, $a=0, b=1, c=-1$ (ii) Dimensions of acceleration $=\\left[\\mathrm{M}^0 \\mathrm{~L}^1 \\mathrm{~T}^{-2}\\right]$ Here, $\\quad a=0, b=1, c=-2$ (iii) Dimensions of force $=\\left[\\mathrm{M}^1 \\mathrm{~L}^1 \\mathrm{~T}^{-2}\\right]$ Here, $a=1, b=1, T=-2$ (iv) Dimensions of pressure $=\\left[\\mathrm{M}^1 \\mathrm{~L}^{-1} \\mathrm{~T}^{-2}\\right]$ $\\therefore$ Here, $\\quad \\mathrm{a}=1, \\mathrm{~b}=-1, \\mathrm{c}=-2$ $\\therefore$ The physical quantity is pressure.",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2009",
+   "year": 2009,
+   "url": "https://www.getmarks.app/exams/questions/if-the-dimensions-of-a-physical-quantity-are-66bcbe62ae81d148616b18dd"
+  },
+  {
+   "id": "gm-66bcbf90ae81d148616b2251",
+   "no": 12,
+   "q": "A physical quantity of the dimensions of length that can be formed out of c , &#160; G and e 2 4 &#960; &#949; 0 , where [ c is velocity of light, G is universal constant of gravitation, e is charge & &#949; 0 is permittivity of free space]:",
+   "o": [
+    "1 c 2 G e 2 4 &#960; &#949; 0 1 2",
+    "c 2 G e 2 4 π ε 0 1 2",
+    "1 c 2 e 2 G 4 π ε 0 1 2",
+    "1 c G e 2 4 π ε 0"
+   ],
+   "a": 1,
+   "s": "Let e 2 4 π ε 0 = A = M L 3 T - 2 L = C x G y A z [ L ] = L T - 1 x M - 1 L 3 T - 2 y M L 3 T - 2 z - y + z = 0 ⇒ y = z ......(i) x + 3 y + 3 z = 1 ......(ii) - x - 4 z = 0 ......(iii) From (i), (ii) and (iii) z = y = 1 2 , x = - 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/a-physical-quantity-of-the-dimensions-of-length-66bcbf90ae81d148616b2251"
+  },
+  {
+   "id": "gm-66bcbdfeae81d148616b15bf",
+   "no": 13,
+   "q": "Dimensions of resistance in an electrical circuit, in terms of dimension of mass $M$ , of length $L$ , of time $T$ and of current $I$ , would be",
+   "o": [
+    "$M L^2 T^{-2}$",
+    "$M L^2 T^{-1} I^{-1}$",
+    "$M L^2 T^{-3} I^{-2}$",
+    "$M L^2 T^{-3} I^{-1}$"
+   ],
+   "a": 3,
+   "s": "We know that $\\begin{aligned} R & =\\frac{V}{I}=\\frac{\\left[M L^2 T^{-2}\\right]}{\\left[I^2 T\\right]} \\\\ & =\\left[M L^2 T^{-3} I^{-2}\\right] \\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2007",
+   "year": 2007,
+   "url": "https://www.getmarks.app/exams/questions/dimensions-of-resistance-in-an-electrical-circuit-in-66bcbdfeae81d148616b15bf"
+  },
+  {
+   "id": "gm-66bcbfeaae81d148616b2522",
+   "no": 14,
+   "q": "Dimensions of stress are:",
+   "o": [
+    "ML 2 T &#8722; 2",
+    "ML 0 T &#8722; 2",
+    "ML &#8722; 1 T &#8722; 2",
+    "MLT &#8722; 2"
+   ],
+   "a": 3,
+   "s": "stress = &#160; Force &#160; &#160; Area &#160; = M 1 L 1 T - 2 L 2 stress = M 1 L - 1 T - 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2020",
+   "year": 2020,
+   "url": "https://www.getmarks.app/exams/questions/dimensions-of-stress-are-66bcbfeaae81d148616b2522"
+  },
+  {
+   "id": "gm-6a0ae77ec9ba4cd28e744021",
+   "no": 15,
+   "q": "Each side of a metallic cube of mass $5.580$ kg is measured to be $9.0$ cm. Keeping the significant figures in view, the density of the material of the cube can be best expressed as $X \\times 10^{3}$ kg m $^{-3}$ , where the value of $X$ is :",
+   "o": [
+    "$7.654$",
+    "$7.6$",
+    "$7.65$",
+    "$7.7$"
+   ],
+   "a": 4,
+   "s": "Mass of the metallic cube, $m = 5.580$ kg (4 significant figures) Side length of the cube, $a = 9.0$ cm $= 9.0 \\times 10^{-2}$ m (2 significant figures) Volume of the cube, $V = a^3 = (9.0 \\times 10^{-2})^3 = 729 \\times 10^{-6}$ m $^3$ Density of the material, $\\rho = \\dfrac{m}{V} = \\dfrac{5.580}{729 \\times 10^{-6}} = 7.6543... \\times 10^3$ kg m $^{-3}$ In multiplication or division, the final result should retain as many significant figures as are present in the original number with the least significant figures. Here, the side length ( $9.0$ cm) has the least number of significant figures, which is 2. Rounding off $7.6543... \\times 10^3$ to 2 significant figures, we look at the third digit. Since the third digit is $5$ and is followed by non-zero digits, the preceding digit is increased by $1$ . $\\rho = 7.7 \\times 10^3$ kg m $^{-3}$ Comparing this with $X \\times 10^3$ kg m $^{-3}$ , we get $X = 7.7$ . Answer: $7.7$",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/each-side-of-a-metallic-cube-of-mass-6a0ae77ec9ba4cd28e744021"
+  },
+  {
+   "id": "gm-66bcbf4dae81d148616b2036",
+   "no": 16,
+   "q": "If dimensions of critical velocity, v c of a liquid flowing through a tube are expressed as &#951; x &#961; y r z , where, &#951; , &#160; &#961; and r are the coefficient of viscosity of liquid, density of liquid and radius of the tube, respectively, then, the values of x , y and z are given by",
+   "o": [
+    "- 1 , - 1 , 1",
+    "- 1 , - 1 , - 1",
+    "1 , 1 , 1",
+    "1 , - 1 , - 1"
+   ],
+   "a": 4,
+   "s": "Dimensions of velocity, coefficient of viscosity and density are, v = LT - 1 &#951; = F A d v d x = MLT - 2 L 2 T - 1 = ML - 1 T - 1 &#961; = ML - 3 Now, v = &#951; x &#961; y r z &#8658; LT - 1 = ML - 1 T - 1 x ML - 3 y L z Now, by using dimensional homogeneity, we will get, M 0 = M x + y &#8658; y = - x For T , x = 1 &#8658; y =- x =- 1 For L , 1 = - x - 3 y + z &#8658; z = - 1",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/if-dimensions-of-critical-velocity-v-c-of-66bcbf4dae81d148616b2036"
+  },
+  {
+   "id": "gm-66bcc017ae81d148616b2689",
+   "no": 17,
+   "q": "If E and G respectively denote energy and gravitational constant, then E G has the dimensions of:",
+   "o": [
+    "[ M ] L 0 T 0",
+    "[ M ] L - 1 T - 1",
+    "M 2 L - 1 T 0",
+    "M 2 L - 2 T - 1"
+   ],
+   "a": 3,
+   "s": "Dimensional Formulas, Energy, [ E ] = M 1 L 2 T - 2 Gravitational constant [ G ] = F r 2 M 2 = M 1 L 1 T - 2 &#215; L 2 M 2 [ G ] = M - 1 L 3 T - 2 Now, E G = M L 2 T - 2 M - 1 L 3 T - 2 = M 2 L - 1 T 0 Correct option (3)",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-e-and-g-respectively-denote-energy-and-66bcc017ae81d148616b2689"
+  },
+  {
+   "id": "gm-66bcbf36ae81d148616b1f81",
+   "no": 18,
+   "q": "If energy ( E ) , velocity ( V ) and time ( T ) are chosen as the fundamental quantities, the dimensional formula of surface tension will be___(For surface tension, Force=Surface tension &#215; length)",
+   "o": [
+    "E V - 2 T - 1",
+    "E V - 1 T - 2",
+    "E V - 2 T - 2",
+    "E - 2 V - 1 T - 3"
+   ],
+   "a": 3,
+   "s": "Dimensional formula of surface tension, S = M 1 L 0 T - 2 Dimensional formula of energy, E = M 1 L 2 T - 2 Dimensional formula of velocity, V = M 0 L 1 T - 1 By applying dimensional analysis, S = E a V b T c M 1 L 0 T - 2 = M 1 L 2 T - 2 a M 0 L 1 T - 1 b T c M 1 L 0 T - 2 = M a L 2 a + b T - 2 a - b + c On comparing, a = 1 2 a + b = 0 &#8658; b = &#160; - 2 - 2 a - b + c = - 2 &#8658; c = &#160; - 2 &#8756; S = E 1 V - 2 T - 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/if-energy-e-velocity-66bcbf36ae81d148616b1f81"
+  },
+  {
+   "id": "gm-66bcc017ae81d148616b268a",
+   "no": 19,
+   "q": "If force [ F ] , acceleration [ A ] and time [ T ] are chosen as the fundamental physical quantities. Find the dimensions of energy.",
+   "o": [
+    "[ F ] [ A ] [ T ]",
+    "[ F ] [ A ] T 2",
+    "[ F ] [ A ] T - 1",
+    "[ F ] A - 1 [ T ]"
+   ],
+   "a": 2,
+   "s": "Let consider, [ Energy ] = [ F ] a [ A ] b [ T ] c Now put the dimensional formula of the given quantities, ML 2 T - 2 = MLT - 2 a LT - 2 b [ T ] c ML 2 T - 2 = M a L a + b T - 2 a - 2 b + c On comparing powers of [ M ] a = 1 On comparing powers of [ L ] a + b = 2 &#8658; 1 + b = 2 &#8658; b = 1 On comparing powers of [ T ] - 2 &#160; a - 2 &#160; b + c = - 2 &#8658; - 2 - 2 + c = - 2 &#8658; c = 2 [ &#160; E n e r g y &#160; ] = [ F ] [ A ] T 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/if-force-f-acceleration-66bcc017ae81d148616b268a"
+  },
+  {
+   "id": "gm-66bcbf1fae81d148616b1ecd",
+   "no": 20,
+   "q": "If force F , &#160; velocity V and time T are taken as fundamental units, the dimensions of mass are",
+   "o": [
+    "F V T - 1",
+    "F V T - 2",
+    "F V - 1 T - 1",
+    "F V - 1 T"
+   ],
+   "a": 4,
+   "s": "The force is equal to the mass and the acceleration of the body. F = m a = m v t It can be dimensionally represented as F = M &#215; L T 2 = M L T T F = M V T So, the dimension of the mass is M = F T V - 1",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2014",
+   "year": 2014,
+   "url": "https://www.getmarks.app/exams/questions/if-force-f-velocity-v-and-time-66bcbf1fae81d148616b1ecd"
+  },
+  {
+   "id": "gm-66bcc030ae81d148616b2754",
+   "no": 21,
+   "q": "Match List - I with List - II : List - I List - II (a) Gravitational constant (G) (i) L 2 &#160; T - 2 (b) Gravitational potential energy (ii) M - 1 &#160; L 3 &#160; T - 2 (c) Gravitational potential (iii) LT - 2 (d) Gravitational intensity (iv) ML 2 &#160; T - 2 Choose the correct answer from the options given below:",
+   "o": [
+    "(a) - (ii), (b) - (iv), (c) - (i), (d) - (iii)",
+    "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)",
+    "(a) - (iv), (b) - (ii), (c) - (i), (d) - (iii)",
+    "(a)-(ii), (b)-(i), (c) - (iv), (d) - (iii)"
+   ],
+   "a": 1,
+   "s": "List - I List - II (a) Gravitational constant (G) (ii) M - 1 &#160; L 3 &#160; T - 2 (b) Gravitational potential energy (iv) ML 2 &#160; T - 2 (c) Gravitational potential (i) L 2 &#160; T - 2 (d) Gravitational intensity (iii) L T - 2 Hence, (a) - (ii), (b) - (iv), (c) - (i), (d) - (iii).",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/match-list-i-with-list-ii-66bcc030ae81d148616b2754"
+  },
+  {
+   "id": "gm-66bcbf7aae81d148616b219d",
+   "no": 22,
+   "q": "Planck's constant ( h ) , speed of light in a vacuum ( c ) and Newton's gravitational constant ( G ) are three fundamental constants. Which of the following combinations of these has the dimension of length?",
+   "o": [
+    "h G c 3 2",
+    "h G c 5 2",
+    "h c G",
+    "c G ⁡ ⁡ h ⁡ 3 2"
+   ],
+   "a": 1,
+   "s": "L ∝ h a c b G c L 1 = M 1 L 2 T - 1 a L T - 1 b M - 1 L 3 T - 2 c Solving, a = 1 2 , c = 1 2 , b = - 3 2 ⇒ L = h G c 3 2",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/planck-s-constant-h-speed-of-66bcbf7aae81d148616b219d"
+  },
+  {
+   "id": "gm-66bcbedaae81d148616b1c9d",
+   "no": 23,
+   "q": "The damping force on an oscillator is directly proportional to the velocity. The units of the constant of proportionality are",
+   "o": [
+    "$\\mathrm{kg} \\mathrm{ms}^{-1}$",
+    "$\\mathrm{kg} \\mathrm{ms}^{-2}$",
+    "$\\mathrm{kg} \\mathrm{s}^{-1}$",
+    "$\\mathrm{kg} \\mathrm{s}$"
+   ],
+   "a": 3,
+   "s": "Given, Damping force $\\propto$ velocity $\\begin{aligned} & F \\propto y \\\\ & F=k v \\\\ & k=\\frac{F}{v} \\end{aligned}$ $\\begin{aligned} \\text {Unit of } k & =\\frac{\\text { unit of } F}{\\text { unit of } v} \\\\ & =\\frac{\\mathrm{kg}-\\mathrm{ms}^{-2}}{\\mathrm{~ms}^{-1}}=\\mathrm{kgs}^{-1} \\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-damping-force-on-an-oscillator-is-directly-66bcbedaae81d148616b1c9d"
+  },
+  {
+   "id": "gm-66bcbea6ae81d148616b1aff",
+   "no": 24,
+   "q": "The density of material in CGS system of units is $4 \\mathrm{~g} / \\mathrm{cm}^3$ . In a system of units in which unit of lengths is $10 \\mathrm{~cm}$ and unit of mass is $100 \\mathrm{~g}$ , the value of density of material will be",
+   "o": [
+    "0.4",
+    "40",
+    "400",
+    "0.04"
+   ],
+   "a": 2,
+   "s": "Mass, $$ \\begin{aligned} & M=d V \\\\ & d=\\frac{M}{L^3} \\\\ & d=4 \\mathrm{~g} / \\mathrm{cm}^3 \\end{aligned} $$ If unit of mass is $100 \\mathrm{~g}$ and unit of distance is $10 \\mathrm{~cm}$ . So, density $$ \\begin{aligned} y & =\\frac{4\\left(\\frac{100 \\mathrm{~g}}{100}\\right)}{\\left(\\frac{10}{10} \\mathrm{~cm}\\right)^3} \\\\ & =\\frac{\\left(\\frac{4}{100}\\right)}{\\left(\\frac{1}{10}\\right)^3} \\cdot \\frac{(100 \\mathrm{~g})}{(10 \\mathrm{~cm})^3} \\\\ & =40 \\mathrm{~g} \\mathrm{~cm}^{-3} \\end{aligned} $$ Aliter $$ \\begin{aligned} u_2 & =u_1\\left(\\frac{M_1}{M_2}\\right)\\left(\\frac{L_1}{L_2}\\right)^{-3} \\\\ & =4\\left(\\frac{1}{100}\\right)\\left(\\frac{1}{10}\\right)^{-3} \\\\ & =40 \\end{aligned} $$",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/the-density-of-material-in-cgs-system-of-66bcbea6ae81d148616b1aff"
+  },
+  {
+   "id": "gm-66bcbe8aae81d148616b1a1e",
+   "no": 25,
+   "q": "The dimension of $\\frac{1}{2} \\varepsilon_0 \\mathrm{E}^2$ , where $\\varepsilon_0$ is permittivity of free space and $E$ is electric field, is",
+   "o": [
+    "$\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right]$",
+    "$\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right]$",
+    "$\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-1}\\right]$",
+    "$\\left[\\mathrm{MLT}^{-1}\\right]$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} & \\text { Dimensions of } \\varepsilon_0=\\left[\\mathrm{M}^{-1} \\mathrm{~L}^{-3} \\mathrm{~T}^4 \\mathrm{~A}^2\\right] \\\\ & \\text { Dimensions of } \\mathrm{E}=\\left[\\mathrm{MLT}^{-3} \\mathrm{~A}^{-1}\\right] \\\\ & \\therefore \\text { Dimensions of } \\frac{1}{2} \\varepsilon_0 \\mathrm{E}^2=\\left[\\mathrm{M}^{-1} \\mathrm{~L}^{-3} \\mathrm{~T}^4 \\mathrm{~A}^2\\right] \\\\ & \\quad=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-3}\\right] \\quad \\times\\left[\\mathrm{M}^2 \\mathrm{~L}^2 \\mathrm{~T}^{-6} \\mathrm{~A}^{-2}\\right] \\end{aligned} $$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-dimension-of-where-is-permittivity-of-66bcbe8aae81d148616b1a1e"
+  },
+  {
+   "id": "gm-66bcbeb2ae81d148616b1b5d",
+   "no": 26,
+   "q": "The dimensions of $\\left(\\mu_0 \\varepsilon_0\\right)^{-1 / 2}$ are",
+   "o": [
+    "$\\left[\\mathrm{L}^{-1} \\mathrm{~T}\\right]$",
+    "$\\left[\\mathrm{LT}^{-1}\\right]$",
+    "$\\left[\\mathrm{L}^{-1 / 2} \\mathrm{~T}^{1 / 2}\\right]$",
+    "$\\left[\\mathrm{L}^{1 / 2} \\mathrm{~T}^{-1 / 2}\\right]$"
+   ],
+   "a": 2,
+   "s": "This expression for speed of light and the dimensions of speed of light are $\\left[\\mathrm{LT}^{-1}\\right]$ .",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2011",
+   "year": 2011,
+   "url": "https://www.getmarks.app/exams/questions/the-dimensions-of-are-66bcbeb2ae81d148616b1b5d"
+  },
+  {
+   "id": "gm-66bcbecbae81d148616b1c25",
+   "no": 27,
+   "q": "The dimensions of $\\left(\\mu_0 \\varepsilon_0\\right)^{-1 / 2}$ are",
+   "o": [
+    "$\\left[\\mathrm{L}^{1 / 2} \\mathrm{~T}^{-1 / 2}\\right]$",
+    "$\\left[\\mathrm{L}^{-1} \\mathrm{~T}\\right]$",
+    "$\\left[\\mathrm{LT}^{-1}\\right]$",
+    "$\\left[\\mathrm{L}^{1 / 2} \\mathrm{~T}^{1 / 2}\\right]$"
+   ],
+   "a": 3,
+   "s": "$\\left(\\mu_0 \\varepsilon_0\\right)^{-1 / 2}$ is velocity of light Hence $\\quad c=\\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}}=\\left[\\mathrm{LT}^{-1}\\right]$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/the-dimensions-of-are-66bcbecbae81d148616b1c25"
+  },
+  {
+   "id": "gm-66bcbdb3ae81d148616b1367",
+   "no": 28,
+   "q": "The dimensions of universal gravitational constant are:",
+   "o": [
+    "$\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]$",
+    "$\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-1}\\right]$",
+    "$\\left[\\mathrm{ML}^{-2} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]$",
+    "$\\left[\\mathrm{ML}^{-2} \\mathrm{~L}^2 \\mathrm{~T}^{-1}\\right]$"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} F & =\\frac{\\mathrm{GMm}}{R^2} \\\\ \\Rightarrow \\mathrm{G}=\\frac{F R^2}{M m} & =\\frac{\\left[\\mathrm{MLT}^{-2}\\right]\\left[\\mathrm{L}^2\\right]}{\\left[\\mathrm{M}^2\\right]} \\\\ & =\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right] \\end{aligned}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-dimensions-of-universal-gravitational-constant-are-66bcbdb3ae81d148616b1367"
+  },
+  {
+   "id": "gm-66bcbf09ae81d148616b1e1a",
+   "no": 29,
+   "q": "The pair of quantities having same dimensions is:",
+   "o": [
+    "Impulse and Surface Tension",
+    "Angular momentum and Work",
+    "Work and Torque",
+    "Young's modulus and Energy"
+   ],
+   "a": 3,
+   "s": "(1) $$ \\begin{aligned} \\text { Torque }=\\text { F.S. } & =\\left[\\mathrm{MLT}^{-2}\\right][\\mathrm{L}] \\\\ & =\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right] \\end{aligned} $$ correct option is (3) (2) Angular moment $=$ M.I. $\\times$ angular velocity $$ \\begin{aligned} =\\left[\\mathrm{ML}^2\\right]\\left[\\mathrm{T}^{-1}\\right] & =\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-1}\\right] \\\\ \\text { Work }=F . S . & =\\left[\\mathrm{MLT}^{-2}\\right][\\mathrm{L}] \\\\ & =\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right] \\end{aligned} $$ (3) Work $=\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right]$ from Related Theory (1) $$ \\begin{aligned} & \\text { Impluse }=\\text { force } \\times \\text { time } \\\\ &=\\left[M L T^{-2}\\right][T]=\\left[M L T^{-1}\\right] \\\\ & \\text { Surface tension }=\\frac{\\text { Force }}{\\text { length }}= \\\\ & \\frac{\\left[M L T^{-2}\\right]}{[L]}=\\left[M T^{-1}\\right] \\end{aligned} $$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2013",
+   "year": 2013,
+   "url": "https://www.getmarks.app/exams/questions/the-pair-of-quantities-having-same-dimensions-is-66bcbf09ae81d148616b1e1a"
+  },
+  {
+   "id": "gm-66bcc049ae81d148616b281b",
+   "no": 30,
+   "q": "The physical quantity that has the same dimensional formula as pressure is:",
+   "o": [
+    "Force",
+    "Momentum",
+    "Young's modulus of elasticity",
+    "Coefficient of viscosity"
+   ],
+   "a": 3,
+   "s": "Dimensions of Pressure $=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-}\\right.$ $\\left.{ }^2\\right]$ Dimension of Force $=\\left[\\mathrm{MLT}^{-2}\\right]$ Dimension of Momentum $=\\left[\\mathrm{MLT}^{-1}\\right]$ Dimension of Young's modulus of elasticity $=$ $\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right]$ Dimension of coefficient of viscosity $=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-1}\\right]$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2022",
+   "year": 2022,
+   "url": "https://www.getmarks.app/exams/questions/the-physical-quantity-that-has-the-same-dimensional-66bcc049ae81d148616b281b"
+  },
+  {
+   "id": "gm-66bcbdccae81d148616b142f",
+   "no": 31,
+   "q": "The ratio of the dimension Planck's constant and that of moment of inertia is the dimension of:",
+   "o": [
+    "time",
+    "frequency",
+    "angular momentum",
+    "velocity"
+   ],
+   "a": 2,
+   "s": "$\\frac{h}{I}=\\frac{\\mathrm{E} \\lambda}{\\mathrm{C} \\times \\mathrm{I}}=\\frac{\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right][\\mathrm{L}]}{\\left[\\mathrm{LT}^{-1}\\right]\\left[\\mathrm{ML}^2\\right]}$ $\\frac{h}{I}=\\left[\\mathrm{T}^{-1}\\right]=\\text { Frequency }$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2005",
+   "year": 2005,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-the-dimension-planck-s-constant-and-66bcbdccae81d148616b142f"
+  },
+  {
+   "id": "gm-6a0ae77dc9ba4cd28e744014",
+   "no": 32,
+   "q": "The speed of light in vacuum is taken as unity. If light takes $6$ min $40$ s to reach the Earth from the Sun, the distance between the Sun and the Earth in new unit is :",
+   "o": [
+    "$3 \\times 10^{8}$",
+    "$500$",
+    "$3 \\times 10^{10}$",
+    "$400$"
+   ],
+   "a": 4,
+   "s": "Speed of light in vacuum, $c = 1$ unit/s. Time taken by light to reach the Earth from the Sun, $t = 6$ min $40$ s. Converting time into seconds: $t = 6 \\times 60 + 40 = 360 + 40 = 400$ s. Distance between the Sun and the Earth is given by: $d = c \\times t$ $d = 1 \\times 400 = 400$ new units. Answer: $400$",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/the-speed-of-light-in-vacuum-is-taken-6a0ae77dc9ba4cd28e744014"
+  },
+  {
+   "id": "gm-66bcbdb3ae81d148616b1366",
+   "no": 33,
+   "q": "The unit of permittivity of free space $\\varepsilon_0$ , is:",
+   "o": [
+    "coulomb/newton-metre",
+    "newton-metre ${ }^2 /$ coulomb $^2$",
+    "coulomb ${ }^2 /$ newton-metre $^2$",
+    "coulomb $^2 /$ (newton-metre) ${ }^2$"
+   ],
+   "a": 3,
+   "s": "We know that $$ \\begin{aligned} & F=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{q^2}{r^2} \\\\ & \\Rightarrow \\quad \\varepsilon_0=\\frac{1}{4 \\pi} \\frac{a^2}{\\mathrm{Fr} r^2}=\\frac{\\mathrm{C}^2}{\\mathrm{~N}-\\mathrm{m}^2} \\\\ & \\end{aligned} $$",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2004",
+   "year": 2004,
+   "url": "https://www.getmarks.app/exams/questions/the-unit-of-permittivity-of-free-space-66bcbdb3ae81d148616b1366"
+  },
+  {
+   "id": "gm-66bcbfbdae81d148616b23bb",
+   "no": 34,
+   "q": "The unit of thermal conductivity is",
+   "o": [
+    "J m K - 1",
+    "J m - 1 K - 1",
+    "W m K - 1",
+    "W m - 1 K - 1"
+   ],
+   "a": 4,
+   "s": "&#8710; Q &#8710; t = K A &#8710; T &#8710; l K = &#8710; Q &#8710; t &#160; &#8710; l &#8710; T 1 A &#8756; Unit of K is W &#160; m - 1 &#160; K - 1",
+   "c": "Units and Dimensions",
+   "topic": "Units",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-unit-of-thermal-conductivity-is-66bcbfbdae81d148616b23bb"
+  },
+  {
+   "id": "gm-66bcbde5ae81d148616b14f6",
+   "no": 35,
+   "q": "The velocity $v$ of a particle at time $t$ is given by $v=a t+\\frac{b}{t+c}$ , where $a, b$ and $c$ are constants. The dimensions of $a, b$ and $c$ are:",
+   "o": [
+    "L, LT and $\\mathrm{LT}^2$",
+    "$\\mathrm{LT}^{-2}, \\mathrm{~L}$ and $\\mathrm{T}$",
+    "$\\mathrm{L}^2, \\mathrm{~T}$ and $\\mathrm{LT}^2$",
+    "$\\mathrm{LT}^2$ , LT and L."
+   ],
+   "a": 2,
+   "s": "Using principle of homogeniety. Dimension of $v=$ Dimension of $a t=$ Dimenstion of $\\frac{b}{t+c}$ $\\begin{array}{l} \\therefore a t =\\left[\\mathrm{LT}^{-1}\\right] \\\\ \\Rightarrow |a| =\\frac{\\left[\\mathrm{LT}^{-1}\\right]}{[\\mathrm{T}]}=\\left[\\mathrm{LT}^{-2}\\right] \\\\ \\text {And } \\frac{[b]}{[t]} =\\left[\\mathrm{LT}^{-1}\\right] \\\\ {[b]} =\\left[\\mathrm{LT}^{-1}\\right][\\mathrm{T}]=[\\mathrm{L}] \\\\ \\text {And } c =\\mathrm{T} \\\\ \\Rightarrow c =[\\mathrm{T}] \\end{array}$",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2006",
+   "year": 2006,
+   "url": "https://www.getmarks.app/exams/questions/the-velocity-of-a-particle-at-time-is-66bcbde5ae81d148616b14f6"
+  },
+  {
+   "id": "gm-66bcbe17ae81d148616b1687",
+   "no": 36,
+   "q": "Which two of the following five physical parameters have the same dimensions? (a) energy density (b) refractive index (c) dielectric constant (d) Young's modulus (e) magnetic field",
+   "o": [
+    "(a) and (e)",
+    "(b) and (d)",
+    "(c) and (e)",
+    "(a) and (d)"
+   ],
+   "a": 4,
+   "s": "Energy density and Young's modulus have same dimensional formula.",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/which-two-of-the-following-five-physical-parameters-66bcbe17ae81d148616b1687"
+  },
+  {
+   "id": "gm-66bcbe33ae81d148616b1769",
+   "no": 37,
+   "q": "Which two of the following five physical parameters have the same dimensions? (1) energy density (2) refractive index (3) dielectric constant (4) Young's modulus (5) magnetic field",
+   "o": [
+    "2 and 4",
+    "3 and 5",
+    "1 and 4",
+    "1 and 5"
+   ],
+   "a": 3,
+   "s": "(1) Energy density, $\\begin{aligned} & =\\frac{\\text { Energy }}{\\text { Volume }} \\\\ & =\\frac{\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right]}{\\left[\\mathrm{L}^3\\right]}=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right] \\end{aligned}$ (2) Refractive index hole no dimensions. (3) Dielectric constant has no dimensions. (4) Young's modulus, $Y=\\frac{F l}{A \\Delta l}=\\frac{\\left[\\mathrm{MLT}^{-2}\\right][\\mathrm{L}]}{\\left[\\mathrm{L}^2\\right][\\mathrm{L}]}=\\left[\\mathrm{ML}^{-1} \\mathrm{~T}^{-2}\\right]$ (5) Magnetic field, $B=\\frac{F}{I l}=\\frac{\\left[\\mathrm{MLT}^{-2}\\right]}{[\\mathrm{A}][\\mathrm{L}]}=\\left[\\mathrm{MT}^{-2} \\mathrm{~A}^{-1}\\right]$ Therefore, option (c) is correct.",
+   "c": "Units and Dimensions",
+   "topic": "Dimensions",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2008",
+   "year": 2008,
+   "url": "https://www.getmarks.app/exams/questions/which-two-of-the-following-five-physical-parameters-66bcbe33ae81d148616b1769"
+  }
+ ]
+}
