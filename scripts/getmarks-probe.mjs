@@ -30,11 +30,11 @@ const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 function parseArgs(argv) {
   const out = {
     base: DEFAULT_BASE, suite: 'all', limit: 300, timeoutMs: 30000,
-    list: false, json: false, noAuth: false, save: null,
+    list: false, json: false, noAuth: false, save: null, summary: null,
     token: null, tokenFile: null,
     exam: null, subject: null, chapter: null, book: null, module: null, test: null, question: null,
   };
-  const flagsWithValue = new Set(['base', 'suite', 'limit', 'timeout-ms', 'save', 'token', 'token-file', 'exam', 'subject', 'chapter', 'book', 'module', 'test', 'question']);
+  const flagsWithValue = new Set(['base', 'suite', 'limit', 'timeout-ms', 'save', 'summary', 'token', 'token-file', 'exam', 'subject', 'chapter', 'book', 'module', 'test', 'question']);
   for (let i = 0; i < argv.length; i++) {
     let arg = argv[i];
     if (!arg.startsWith('--')) continue;
@@ -49,6 +49,7 @@ function parseArgs(argv) {
         case 'limit': out.limit = Number(value); break;
         case 'timeout-ms': out.timeoutMs = Number(value); break;
         case 'save': out.save = value; break;
+        case 'summary': out.summary = value; break;
         case 'token': out.token = value; break;
         case 'token-file': out.tokenFile = value; break;
         case 'exam': out.exam = value; break;
@@ -84,6 +85,7 @@ Options:
   --token-file <path>           read bearer token from file (first line)
   --no-auth                     probe without a token (expect 401/403; verifies the login wall)
   --save <dir>                  write each response body + report.json into <dir>
+  --summary <file.md>           write a Markdown table of the results (handy for CI step summaries)
   --json                        machine-readable report on stdout
   --list                        print the endpoint table, no network
   --base <url>                  override base (default ${DEFAULT_BASE})
@@ -265,7 +267,7 @@ async function main() {
       console.log(`${pad(String(i + 1), 3)} ${pad(r.suite, 9)} ${pad(st, 6)} ${pad(ct, 10)} ${pad(r.ms, 5)} ${pad(String(r.bytes), 8)} ${r.id}  ${truncate(r.path, 110)}`);
       if (r.shape) console.log(`${''.padEnd(17)}shape: ${JSON.stringify(r.shape)}`);
       if (r.status >= 200 && r.status < 300 && r.bytes === 0) console.log(`${''.padEnd(17)}note: empty body`);
-      if (!r.error && r.status >= 300 && r.status < 400) console.log(`${''.padEnd(17)}note: redirect (login wall or similar)`);
+      if (!r.error && r.status >= 300 && r.status < 400) console.log(`${''.padEnd(17)}note: ${r.status} → ${r.location || '(no location)'}`);
     });
     console.log(`\nsummary: ${results.length} probed · ${ok.length} 2xx · ${authDenied.length} 401/403 · ${other.length} other non-2xx · ${transport.length} transport errors`);
     if (token && authDenied.length) console.log('hint: 401/403 with a token usually means expired/invalid token, or a module that is not enabled on the account.');
@@ -281,6 +283,29 @@ async function main() {
     const report = results.map(({ body, ...rest }) => rest);
     await writeFile(path.join(ctx.save, 'report.json'), JSON.stringify({ probedAt: new Date().toISOString(), base: ctx.base, tokenUsed: Boolean(token), results: report }, null, 2));
     if (!ctx.json) console.log(`saved ${results.length} responses + report.json to ${ctx.save}`);
+  }
+
+  if (ctx.summary) {
+    const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/`/g, "'");
+    const rows = results.map((r, i) => {
+      const st = r.error ? `ERR ${r.error}` : String(r.status);
+      const ct = (r.contentType || '—').replace(/^(application|text)\//, '');
+      const note = r.location ? ` → ${r.location}` : '';
+      return `| ${i + 1} | ${r.suite} | ${st}${note} | ${esc(ct)} | ${r.ms} | ${r.bytes} | \`${esc(r.id)}\` | \`${esc(r.path)}\` |`;
+    });
+    const md = [
+      `## getmarks probe — ${ctx.base}`,
+      '',
+      `- suite: \`${ctx.suite}\` · token: ${token ? 'present (not printed)' : 'none'} · probed at ${new Date().toISOString()}`,
+      `- summary: ${results.length} probed · ${ok.length} 2xx · ${authDenied.length} 401/403 · ${other.length} other non-2xx · ${transport.length} transport errors`,
+      '',
+      '| # | suite | status | type | ms | bytes | id | path |',
+      '|---|---|---|---|---|---|---|---|',
+      ...rows,
+      '',
+    ].join('\n');
+    await writeFile(ctx.summary, md);
+    if (!ctx.json) console.log(`wrote ${ctx.summary}`);
   }
 
   if (transport.length) return 3;

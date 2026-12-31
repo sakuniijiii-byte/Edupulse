@@ -1,0 +1,108 @@
+name: getmarks-probe
+
+# Live probe of https://web.getmarks.app (MARKS / MathonGo) books + questions
+# endpoints from a GitHub-hosted runner (which has normal internet egress, unlike
+# the research sandbox). The research itself only ever saw archived snapshots,
+# so this workflow records what the live server actually returns.
+#
+#   * default run: --no-auth → records the login wall (status, redirect target,
+#     content-type) for every endpoint in scripts/getmarks-probe.mjs
+#   * optional: set the repo secret GETMARKS_TOKEN and run the workflow with
+#     token_mode = true to also probe with your own bearer token. The token is
+#     never printed, never written to the artifacts, and only ever sent to
+#     web.getmarks.app as an Authorization header.
+#
+# Manual run:  Actions → getmarks-probe → Run workflow
+# CLI:         gh workflow run getmarks-probe.yml --ref arena/3f5bb551-edupulse -f suite=all
+# Logs:        gh run watch ; gh run download <run-id> -n getmarks-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which endpoints to probe
+        type: choice
+        options: [all, books, questions]
+        default: all
+      token_mode:
+        description: Also probe with the GETMARKS_TOKEN repo secret (only if it is set)
+        type: boolean
+        default: false
+  push:
+    branches: [arena/3f5bb551-edupulse]
+    paths:
+      - .github/workflows/getmarks-probe.yml
+      - scripts/getmarks-probe.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: getmarks-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Empty when the secret is not configured; the authenticated step is gated on it.
+      GETMARKS_TOKEN: ${{ secrets.GETMARKS_TOKEN }}
+      SUITE: ${{ inputs.suite || 'all' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Reachability (DNS + raw headers)
+        run: |
+          echo "== DNS =="; getent hosts web.getmarks.app || echo "no DNS answer"
+          echo "== GET / =="
+          curl -sS -m 20 -o /dev/null -D - https://web.getmarks.app/ | sed -n '1,12p'
+          echo "== GET /api/v4/neet/books (no token) =="
+          curl -sS -m 20 -o /dev/null -w 'status=%{http_code} redirect=%{redirect_url}\n' https://web.getmarks.app/api/v4/neet/books
+
+      - name: Probe without a token (login wall)
+        run: |
+          set -o pipefail
+          node scripts/getmarks-probe.mjs --no-auth --suite "$SUITE" \
+            --json --save probe-out --summary probe-summary.md > probe-report.json
+          echo "probe exit=$?"
+
+      - name: Probe with bearer token (optional)
+        if: ${{ inputs.token_mode == 'true' && env.GETMARKS_TOKEN != '' }}
+        run: |
+          node scripts/getmarks-probe.mjs --suite "$SUITE" \
+            --json --save probe-auth-out --summary probe-auth-summary.md > probe-auth-report.json \
+            || echo "probe exit=$? (2 = 401/403 with token, 3 = transport error)"
+          test -s probe-auth-report.json
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## MARKS (getmarks.app) endpoint probe"
+            echo
+            echo "- run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- suite: \`$SUITE\` · token: ${{ env.GETMARKS_TOKEN != '' && 'configured' || 'not configured' }}"
+            echo
+            if [ -f probe-summary.md ]; then cat probe-summary.md; else echo "_no probe output_"; fi
+            if [ -f probe-auth-summary.md ]; then echo; cat probe-auth-summary.md; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: getmarks-probe
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            probe-report.json
+            probe-summary.md
+            probe-auth-report.json
+            probe-auth-summary.md
+            probe-out/
+            probe-auth-out/
