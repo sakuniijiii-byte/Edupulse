@@ -70,6 +70,11 @@ jobs:
           echo "== GET /api/v4/neet/books (no token) =="
           curl -sS -m 20 -o /dev/null -w 'status=%{http_code} redirect=%{redirect_url}\n' https://web.getmarks.app/api/v4/neet/books
 
+      - name: Recon live JS chunks (baseURL + API paths)
+        run: |
+          node scripts/getmarks-recon.mjs --base https://web.getmarks.app --out docs/getmarks-probe --max-chunks 150
+          head -40 docs/getmarks-probe/live-chunks.md
+
       - name: Probe without a token (login wall)
         run: |
           set -o pipefail
@@ -96,8 +101,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/getmarks-probe
           if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
-          git commit -m "chore(getmarks): live endpoint probe results [bot]"
-          git push
+          git commit -m "chore(getmarks): live probe + chunk recon [bot]"
+          # the runner checks out the triggering SHA, so another run may have
+          # pushed meanwhile — rebase onto the branch tip before pushing
+          BRANCH="${GITHUB_REF_NAME#refs/heads/}"
+          git pull --rebase --autostash origin "$BRANCH" || true
+          git push origin "HEAD:$BRANCH"
 
       - name: Job summary
         if: always()
