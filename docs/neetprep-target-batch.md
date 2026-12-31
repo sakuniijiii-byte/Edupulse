@@ -91,6 +91,11 @@ Field quirks:
   `""` / `explanationWithoutAudio: null`, but via `test → questions` the same
   question (3551) returned populated fields — `explanationWithoutAudio:
   "PAGE 143, XI NCERT"`, `explanation` = (audio-element markup ×2) + that text.
+  Depth varies per question: offset-1 sample `Question:8813` (B-DNA turn)
+  returned a full written explanation (~4 sentences + `PAGE 152, XI NCERT`)
+  via the same path; offset-5 likewise substantive.
+  `ncertSentences{sentenceUrl, fullSentenceUrl}` return sentence text
+  (misnamed fields — values are sentences, not URLs).
 - `tags` (both paths, on 3551): `[{tag:"NCERT", seqId:0, public:true}]`.
   `topics(first:1)` returned empty edges either way; `ncert: true`.
 - Question IDs are sequential integers inside the base64 global ID, so direct
