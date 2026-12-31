@@ -202,7 +202,7 @@ async function probe(ep, ctx, token) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ctx.timeoutMs);
   const started = Date.now();
-  let status = 0, contentType = '', body = '', json = null, error = null, location = null, htmlTitle = null, snippet = null;
+  let status = 0, contentType = '', body = '', json = null, error = null, location = null, htmlTitle = null, snippet = null, jsonError = null;
   try {
     const res = await fetch(url, { method: ep.method, headers, signal: ctrl.signal, redirect: 'manual' });
     status = res.status;
@@ -211,6 +211,9 @@ async function probe(ep, ctx, token) {
     body = await res.text();
     if (body.length > MAX_BODY) body = body.slice(0, MAX_BODY) + `\n/* truncated: ${MAX_BODY} byte cap */`;
     try { json = JSON.parse(body); } catch { /* not JSON (e.g. login HTML) */ }
+    if (json && typeof json === 'object' && json.error && typeof json.error === 'object') {
+      jsonError = { code: json.error.code ?? null, type: json.error.type ?? null, message: typeof json.error.message === 'string' ? json.error.message.slice(0, 200) : null };
+    }
     if (json == null && body) {
       const m = body.match(/<title[^>]*>([^<]{0,200})<\/title>/i);
       if (m) htmlTitle = m[1].trim();
@@ -222,7 +225,7 @@ async function probe(ep, ctx, token) {
   return {
     id: ep.id, suite: ep.suite, method: ep.method, path: ep.path, note: ep.note,
     status, contentType, location, ms: Date.now() - started, bytes: body.length,
-    htmlTitle, snippet,
+    htmlTitle, snippet, jsonError,
     shape: json != null ? describe(json) : null, error,
     body, // kept in memory only for --save
   };
@@ -275,6 +278,7 @@ async function main() {
       if (r.shape) console.log(`${''.padEnd(17)}shape: ${JSON.stringify(r.shape)}`);
       if (r.status >= 200 && r.status < 300 && r.bytes === 0) console.log(`${''.padEnd(17)}note: empty body`);
       if (!r.error && r.status >= 300 && r.status < 400) console.log(`${''.padEnd(17)}note: ${r.status} → ${r.location || '(no location)'}`);
+      if (r.jsonError && (r.jsonError.message || r.jsonError.code)) console.log(`${''.padEnd(17)}error: ${JSON.stringify(r.jsonError)}`);
       if (r.htmlTitle || r.snippet) console.log(`${''.padEnd(17)}html: ${JSON.stringify(r.htmlTitle)} ${r.snippet ? '· ' + truncate(r.snippet, 120) : ''}`);
     });
     console.log(`\nsummary: ${results.length} probed · ${ok.length} 2xx · ${authDenied.length} 401/403 · ${other.length} other non-2xx · ${transport.length} transport errors`);
@@ -300,7 +304,8 @@ async function main() {
       const ct = (r.contentType || '—').replace(/^(application|text)\//, '');
       const note = r.location ? ` → ${r.location}` : '';
       const title = r.htmlTitle ? ` · \`${esc(r.htmlTitle)}\`` : '';
-      return `| ${i + 1} | ${r.suite} | ${st}${note} | ${esc(ct)} | ${r.ms} | ${r.bytes} | \`${esc(r.id)}\` | \`${esc(r.path)}\`${title} |`;
+      const err = r.jsonError && r.jsonError.message ? ` · \`${esc(r.jsonError.message)}\`` : '';
+      return `| ${i + 1} | ${r.suite} | ${st}${note} | ${esc(ct)} | ${r.ms} | ${r.bytes} | \`${esc(r.id)}\` | \`${esc(r.path)}\`${title}${err} |`;
     });
     let md = [
       `## getmarks probe — ${ctx.base}`,
@@ -308,7 +313,7 @@ async function main() {
       `- suite: \`${ctx.suite}\` · token: ${token ? 'present (not printed)' : 'none'} · probed at ${new Date().toISOString()}`,
       `- summary: ${results.length} probed · ${ok.length} 2xx · ${authDenied.length} 401/403 · ${other.length} other non-2xx · ${transport.length} transport errors`,
       '',
-      '| # | suite | status | type | ms | bytes | id | path | html title |',
+      '| # | suite | status | type | ms | bytes | id | path | title / api error |',
       '|---|---|---|---|---|---|---|---|---|',
       ...rows,
       '',

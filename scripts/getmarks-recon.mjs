@@ -148,6 +148,14 @@ async function main() {
     for (const m of text.matchAll(AXIOS_RE)) if (axios.length < 20) axios.push({ chunk: file, args: m[1].replace(/\s+/g, ' ').slice(0, 160) });
   }
 
+  // paths that appear in a real call site are API paths, not app routes
+  const callPathSet = new Set(calls.map((c) => c.path));
+  for (const [p, files] of [...routePaths.entries()]) {
+    if (!callPathSet.has(p)) continue;
+    routePaths.delete(p);
+    for (const f of files) add(apiPaths, p, f);
+  }
+
   // 5) report
   const clean = (p) => p.replace(/\$\{[^}]*\}/g, '{}').replace(/\/+$/, '');
   const byPrefix = new Map();
