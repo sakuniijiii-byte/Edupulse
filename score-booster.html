@@ -81,6 +81,9 @@
     .sb-lect.done .sb-check { background: #16a34a; border-color: #16a34a; color: #fff; }
     .sb-lect.done .sb-title { color: var(--text-muted); }
     .sb-empty { border: 1.5px dashed var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+    .sb-practice { margin-top: 12px; text-align: left; }
+    .sb-setrow { display: flex; gap: 10px; align-items: flex-start; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-top: 6px; }
+    .sb-free { flex: none; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px; color: #fff; background: #16a34a; }
     .sb-player-wrap { position: relative; aspect-ratio: 16/9; background: #020617; border-radius: 20px; overflow: hidden; }
     .sb-player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .sb-facade { position: absolute; inset: 0; cursor: pointer; }
@@ -227,6 +230,43 @@
       ]
     };
 
+    // Practice banks probed 2026-12-31 for Vital > Score Booster > Physics >
+    // Electric Charges and Fields (Topic:7973): 16 question sets + 8 session tests.
+    // This chapter has 0 structured lecture videos in topic.videos (verified);
+    // its content is these practice banks. Test numbers are GraphQL Test:<n>.
+    var PRACTICE_MAP = {
+      "Physics|Electric Charges and Fields": {
+        questionSets: [
+          { name: "Mini Q Bank - Electric Charges and Fields", test: 2327648, q: 45 },
+          { name: "Recommended MCQs - (NEW NCERT PATTERN)", test: 2670446, q: 89 },
+          { name: "Absorb Before You Solve MCQs", test: 2856267, q: 30 },
+          { name: "Level 0.5", test: 7685941, q: 85 },
+          { name: "Recommended PYQs (STRICTLY NCERT Based)", test: 8961921, q: 50, free: true },
+          { name: "NCERT Exercise Based MCQs", test: 8993943, q: 28 },
+          { name: "Past Year (2019 onward - NTA Papers) MCQs", test: 8994025, q: 21, free: true },
+          { name: "Past Year (2016 - 2018) MCQs", test: 8994122, q: 5, free: true },
+          { name: "Past Year (2006 - 2015) MCQs", test: 8994219, q: 14, free: true },
+          { name: "NCERT Solved Examples Based MCQs", test: 8994310, q: 18 },
+          { name: "Padma Shri H C Verma (Objective Exercises) Based MCQs", test: 8994377, q: 20 },
+          { name: "AR & Other Type MCQs", test: 8994543, q: 19 },
+          { name: "NCERT Exemplar (Objective) Based MCQs", test: 8994573, q: 13 },
+          { name: "Past Year (1998 - 2005) MCQs", test: 8994698, q: 12, free: true },
+          { name: "NEET 2025 Level", test: 8995404, q: 25 },
+          { name: "JEE-Mains MCQs (2014-2026)", test: 8995520, q: 160 }
+        ],
+        tests: [
+          { name: "Electric Charges & Fields - Live Session", test: 141, q: 20, mins: 60 },
+          { name: "Electric Charges and Fields - Live Session - NEET 2020", test: 482, q: 24, mins: 35 },
+          { name: "Electric Charges & Fields - Live Session - 09 June 2020", test: 13933, q: 20, mins: 30 },
+          { name: "Electric Charges & Fields - Live Session - 11 June 2020", test: 14196, q: 20, mins: 30 },
+          { name: "Electric Charges and Fields - Super Live Session", test: 36946, q: 20, mins: 30 },
+          { name: "20 March - Electric Charges & Fields and Electrostatic Potential & Capacitance", test: 143857, q: 16, mins: 25 },
+          { name: "Electric Charges and Fields (Coulomb's Law and Electric Field)", test: 898732, q: 20 },
+          { name: "Electric Charges & Fields (Gauss's Law & Dipole)", test: 898752, q: 20 }
+        ]
+      }
+    };
+
     var PLAYABLE = [];
     SUBJECTS.forEach(function (s) {
       s.chapters.forEach(function (ch) {
@@ -252,6 +292,25 @@
     function saveWatched() { try { localStorage.setItem(WKEY, JSON.stringify([...watched])); } catch (e) {} }
     function keyOf(s, ch) { return s + "|" + ch; }
     function lecturesOf(s, ch) { return LECTURE_MAP[keyOf(s, ch)] || []; }
+    function practiceOf(s, ch) { return PRACTICE_MAP[keyOf(s, ch)] || null; }
+    function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+    function practiceHtml(s, ch, pr) {
+      var rows = pr.questionSets.map(function (q) {
+        return '<div class="sb-setrow"><span class="flex-1 min-w-0"><span class="block text-[13px] font-extrabold leading-snug">' + esc(q.name) + '</span>' +
+          '<span class="block text-[11px] font-bold sb-muted">Test #' + q.test + ' · ' + q.q + ' questions' + (q.free ? ' · Free on NEETprep' : '') + '</span></span>' +
+          (q.free ? '<span class="sb-free">FREE</span>' : '') + '</div>';
+      }).join('');
+      var trows = pr.tests.map(function (t) {
+        return '<div class="sb-setrow"><span class="flex-1 min-w-0"><span class="block text-[13px] font-extrabold leading-snug">' + esc(t.name) + '</span>' +
+          '<span class="block text-[11px] font-bold sb-muted">Test #' + t.test + ' · ' + t.q + ' questions' + (t.mins ? ' · ' + t.mins + ' min' : '') + '</span></span></div>';
+      }).join('');
+      return '<div class="sb-practice">' +
+        '<p class="text-[11px] font-black tracking-widest uppercase sb-muted">Vital › Score Booster › ' + esc(s.name) + ' › ' + esc(ch) + '</p>' +
+        '<p class="text-sm font-extrabold mt-1.5">Practice sets on NEETprep</p>' + rows +
+        '<p class="text-sm font-extrabold mt-3.5">Session tests</p>' + trows +
+        '<p class="text-[11px] font-semibold sb-muted mt-2.5">Probed 2026-12-31 · ' + pr.questionSets.length + ' question sets · ' + pr.tests.length + ' tests · 0 structured lecture videos for this chapter.</p>' +
+      '</div>';
+    }
 
     function renderHeroChips() {
       var totalChapters = SUBJECTS.reduce(function (a, s) { return a + s.chapters.length; }, 0);
@@ -286,13 +345,14 @@
     function chapterCardHtml(s, ch, idx) {
       var key = keyOf(s.name, ch);
       var lecs = lecturesOf(s.name, ch);
+      var pr = practiceOf(s.name, ch);
       var isOpen = openChapters.has(key);
       var watchedInCh = lecs.filter(function (l) { return watched.has(l.yt); }).length;
       var head =
         '<button type="button" class="sb-acc-head" data-acc="' + esc(key) + '" aria-expanded="' + isOpen + '">' +
           '<span class="sb-chapnum">' + pad2(idx + 1) + '</span>' +
           '<span class="flex-1 min-w-0"><span class="block font-extrabold text-[15px] leading-snug truncate">' + esc(ch) + '</span>' +
-          '<span class="block text-[11px] font-bold sb-muted">' + (lecs.length ? ('Lecture #' + lecs[0].n + '–#' + lecs[lecs.length - 1].n + ' · ' + lecs.length + ' videos' + (watchedInCh ? ' · ' + watchedInCh + ' watched' : '')) : 'No lecture videos yet') + '</span></span>' +
+          '<span class="block text-[11px] font-bold sb-muted">' + (lecs.length ? ('Lecture #' + lecs[0].n + '–#' + lecs[lecs.length - 1].n + ' · ' + lecs.length + ' videos' + (watchedInCh ? ' · ' + watchedInCh + ' watched' : '')) : (pr ? (pr.questionSets.length + ' practice sets \u00b7 ' + pr.tests.length + ' session tests \u00b7 no lecture videos') : 'No lecture videos yet')) + '</span></span>' +
           (lecs.length ? '<span class="flex-none text-[11px] font-black px-2.5 py-1 rounded-full text-white" style="background:linear-gradient(135deg,#f59e0b,#f97316)"><i class="fa-solid fa-play"></i> ' + lecs.length + '</span>' : '') +
           '<i class="fa-solid fa-chevron-down sb-chev"></i>' +
         '</button>';
@@ -317,7 +377,8 @@
           '<a class="inline-flex items-center gap-1.5 text-xs font-black mt-2.5 hover:underline" style="color: var(--teal)" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=' + encodeURIComponent('NEETprep ' + ch + ' lecture') + '"><i class="fa-brands fa-youtube" style="color:#ef4444"></i> Find ' + esc(ch) + ' lectures on YouTube</a>' +
         '</div>';
       }
-      return '<div class="sb-acc ' + (isOpen ? 'open ' : '') + (lecs.length ? 'has-videos' : '') + '" data-key="' + esc(key) + '">' + head + '<div class="sb-body space-y-1.5">' + body + '</div></div>';
+      if (pr) body += practiceHtml(s, ch, pr);
+      return '<div class="sb-acc ' + (isOpen ? 'open ' : '') + (lecs.length ? 'has-videos' : '') + '" id="sb-' + slug(s.name) + '-' + slug(ch) + '" data-key="' + esc(key) + '">' + head + '<div class="sb-body space-y-1.5">' + body + '</div></div>';
     }
 
     function renderChapters() {
@@ -350,7 +411,14 @@
       document.querySelectorAll('[data-acc]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var key = btn.dataset.acc;
-          if (openChapters.has(key)) openChapters.delete(key); else openChapters.add(key);
+          if (openChapters.has(key)) { openChapters.delete(key); }
+          else {
+            openChapters.add(key);
+            try {
+              var cut = key.indexOf('|');
+              history.replaceState(null, '', '?subject=' + encodeURIComponent(key.slice(0, cut)) + '&chapter=' + encodeURIComponent(key.slice(cut + 1)));
+            } catch (e) {}
+          }
           renderChapters();
         });
       });
@@ -433,6 +501,28 @@
     renderHeroChips();
     var firstOpen = PLAYABLE.findIndex(function (l) { return !watched.has(l.yt); });
     select(firstOpen === -1 ? 0 : firstOpen, false, false);
+    // Deep link: ?subject=Physics&chapter=Electric Charges and Fields (Vital > Score Booster > chapter)
+    try {
+      var params = new URLSearchParams(location.search);
+      var wantSubject = params.get('subject'), wantChapter = params.get('chapter');
+      if (wantChapter) {
+        var found = null;
+        SUBJECTS.forEach(function (s) {
+          s.chapters.forEach(function (ch) {
+            if (ch.toLowerCase() === String(wantChapter).toLowerCase() && (!wantSubject || s.name.toLowerCase() === String(wantSubject).toLowerCase())) found = { s: s.name, ch: ch };
+          });
+        });
+        if (found) {
+          activeSubject = found.s;
+          openChapters.add(keyOf(found.s, found.ch));
+          renderTabs(); renderChapters();
+          setTimeout(function () {
+            var el = document.getElementById('sb-' + slug(found.s) + '-' + slug(found.ch));
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 80);
+        }
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>

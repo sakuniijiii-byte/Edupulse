@@ -187,6 +187,58 @@ Subject totals: 169 question sets · 70 tests · 0 videos.
 | 2 | JEE-Mains MCQs (2014-2026) | 8995504 | 22 |
 | 3 | NCERT Exemplar (Objective) Based MCQs | 8995539 | 1 |
 
+## Deep probe: Vital > Score Booster > Electric Charges and Fields (2026-12-31)
+
+Path probed: Vital (`Course:5931`) → Score Booster → Physics → **Electric Charges
+and Fields** (`Topic:7973`). The NEETprep app drawer’s “Score Booster” entry opens
+the web route `/newui/scorebooster/coaching-aligned` in a WebView; fetched
+unauthenticated it redirects to login (`/login?next=…coaching-aligned`) — the
+coaching-aligned UI is gated, so chapter content was probed via GraphQL instead.
+
+- Score Booster course (`Course:5699`, “Score Booster 2026”, `public:false`):
+  `subjects{total} = 0` (empty tree), `tests{total} = 139` (full-length tests).
+- `topic.videos` for Topic:7973: **total 0, edges []** — no structured lectures
+  for this chapter. Candidate fields `test.videos` (on Mini Q Bank `Test:2327648`
+  and Level 0.5 `Test:7685941`) and `topic.children` failed generically
+  (inconclusive/nonexistent via GET text-render).
+- `score-booster.html` now deep-links here
+  (`?subject=Physics&chapter=Electric Charges and Fields`) and lists the banks
+  below inside the chapter panel.
+
+All 16 question sets (634 questions; 5 free):
+
+| # | Question set | Test # | Questions | Free |
+|---|---|---|---|---|
+| 1 | Mini Q Bank - Electric Charges and Fields | 2327648 | 45 |  |
+| 2 | Recommended MCQs - (NEW NCERT PATTERN) | 2670446 | 89 |  |
+| 3 | Absorb Before You Solve MCQs | 2856267 | 30 |  |
+| 4 | Level 0.5 | 7685941 | 85 |  |
+| 5 | Recommended PYQs (STRICTLY NCERT Based) | 8961921 | 50 | yes |
+| 6 | NCERT Exercise Based MCQs | 8993943 | 28 |  |
+| 7 | Past Year (2019 onward - NTA Papers) MCQs | 8994025 | 21 | yes |
+| 8 | Past Year (2016 - 2018) MCQs | 8994122 | 5 | yes |
+| 9 | Past Year (2006 - 2015) MCQs | 8994219 | 14 | yes |
+| 10 | NCERT Solved Examples Based MCQs | 8994310 | 18 |  |
+| 11 | Padma Shri H C Verma (Objective Exercises) Based MCQs | 8994377 | 20 |  |
+| 12 | AR & Other Type MCQs | 8994543 | 19 |  |
+| 13 | NCERT Exemplar (Objective) Based MCQs | 8994573 | 13 |  |
+| 14 | Past Year (1998 - 2005) MCQs | 8994698 | 12 | yes |
+| 15 | NEET 2025 Level | 8995404 | 25 |  |
+| 16 | JEE-Mains MCQs (2014-2026) | 8995520 | 160 |  |
+
+All 8 `topic.tests` (mostly live-session tests from 2020; none free):
+
+| # | Test | Test # | Questions | Minutes |
+|---|---|---|---|---|
+| 1 | Electric Charges & Fields - Live Session | 141 | 20 | 60 |
+| 2 | Electric Charges and Fields - Live Session - NEET 2020 | 482 | 24 | 35 |
+| 3 | Electric Charges & Fields - Live Session - 09 June 2020 | 13933 | 20 | 30 |
+| 4 | Electric Charges & Fields - Live Session - 11 June 2020 | 14196 | 20 | 30 |
+| 5 | Electric Charges and Fields - Super Live Session | 36946 | 20 | 30 |
+| 6 | 20 March - Electric Charges & Fields and Electrostatic Potential & Capacitance | 143857 | 16 | 25 |
+| 7 | Electric Charges and Fields (Coulomb's Law and Electric Field) | 898732 | 20 | — |
+| 8 | Electric Charges & Fields (Gauss's Law & Dipole) | 898752 | 20 | — |
+
 ## Not probed
 
 - Full `questionSets` / `tests` edge lists per chapter (only totals + first set).
