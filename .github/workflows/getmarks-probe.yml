@@ -82,6 +82,16 @@ jobs:
             --json --save probe-out --summary probe-summary.md > probe-report.json
           echo "probe exit=$?"
 
+      - name: Probe the API host the recon found
+        run: |
+          API_HOST=$(node -e "const j=require('./docs/getmarks-probe/live-chunks.json');const h=Object.keys(j.hosts||{}).filter(x=>!/web\.getmarks\.app/.test(x)&&!/cdn-assets/.test(x));console.log(h[0]||'')")
+          echo "api host: ${API_HOST:-<none>}"
+          if [ -n "$API_HOST" ]; then
+            node scripts/getmarks-probe.mjs --base "$API_HOST" --no-auth --suite "$SUITE" \
+              --json --save probe-apibase-out --summary docs/getmarks-probe/live-probe-apibase.md > probe-apibase-report.json
+            cp probe-apibase-report.json docs/getmarks-probe/live-probe-apibase.json
+          fi
+
       - name: Probe with bearer token (optional)
         if: ${{ inputs.token_mode == 'true' && env.GETMARKS_TOKEN != '' }}
         run: |
@@ -135,4 +145,6 @@ jobs:
             probe-auth-summary.md
             probe-out/
             probe-auth-out/
+            probe-apibase-out/
+            probe-apibase-report.json
             docs/getmarks-probe/
