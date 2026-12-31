@@ -14,7 +14,7 @@
    "o": [
     "$9.8 \\mathrm{~m} \\mathrm{~s}^{-2}$",
     "$4.9 \\mathrm{~m} \\mathrm{~s}^{-2}$",
-    "Correct answer $3.92 \\mathrm{~m} \\mathrm{~s}^{-2}$",
+    "$3.92 \\mathrm{~m} \\mathrm{~s}^{-2}$",
     "$19.6 \\mathrm{~m} \\mathrm{~s}^{-2}$"
    ],
    "a": 3,
@@ -35,7 +35,7 @@
     "$\\frac{2 G m M}{3 R}$",
     "$\\frac{G m M}{2 R}$",
     "$\\frac{G m M}{3 R}$",
-    "Correct answer $\\frac{5 G m M}{6 R}$"
+    "$\\frac{5 G m M}{6 R}$"
    ],
    "a": 4,
    "s": "Apply energy conservation, $\\begin{gathered} U_i+K_i=U_f+K_f \\\\ \\Rightarrow \\quad-\\frac{G M m}{R}+K_i=-\\frac{G M m}{3 R}+\\frac{1}{2} m v^2 \\\\ \\Rightarrow \\quad-\\frac{G M m}{R}+K_i=-\\frac{G M m}{3 R}+\\frac{1}{2} \\times m \\times \\frac{G M}{3 R} \\\\ \\Rightarrow \\quad K_i=-\\frac{1}{6} \\frac{G M m}{R}+\\frac{G M m}{R} \\\\ K_i=\\frac{5}{6} \\frac{G M m}{R} \\end{gathered}$",
@@ -52,7 +52,7 @@
    "no": 3,
    "q": "An object of mass 100 kg falls from point $A$ to $B$ as shown in figure. The change in its weight, corrected to the nearest integer is ( $R_E$ is the radius of the earth)",
    "o": [
-    "Correct answer 49 N",
+    "49 N",
     "89 N",
     "5 N",
     "10 N"
@@ -72,7 +72,7 @@
    "no": 4,
    "q": "A body weighs 72 &#160; N on the surface of the earth. What is the gravitational force on it, at a height equal to half the radius of the earth?",
    "o": [
-    "Correct answer 32 &#160; N",
+    "32 &#160; N",
     "30 &#160; N",
     "24 &#160; N",
     "48 &#160; N"
@@ -93,7 +93,7 @@
    "q": "What is the depth at which the value of acceleration due to gravity becomes 1 n , times the value at the surface of the earth? (radius of the earth = R )",
    "o": [
     "R &#160; n 2",
-    "Correct answer R ( n - 1 ) n",
+    "R ( n - 1 ) n",
     "Rn ( n - 1 )",
     "R n"
    ],
@@ -115,7 +115,7 @@
     "150 N",
     "200 N",
     "250 N",
-    "Correct answer 100 N"
+    "100 N"
    ],
    "a": 4,
    "s": "Weight = m g = m G M R 2 = W At half way down to the centre, W ' = m G M R 3 R 2 3 R 2 2 = m G M 2 R 2 = 100 &#160; N",
@@ -135,7 +135,7 @@
     "d = 1 2 km",
     "d = 1 km",
     "d = 3 2 km",
-    "Correct answer d = 2 km"
+    "d = 2 km"
    ],
    "a": 4,
    "s": "Acceleration due to gravity in both cases are Above &#160; earth &#160; surface g &#8242; = g 1 - 2 h R e Below &#160; earth &#160; surface g &#8242; = g 1 - d R e As per the problem, g ( 1 &#8722; 2 h R e ) = g ( 1 &#8722; d R e ) Simplifying the above relations, we get d = 2 h The depth is d = 2 &#215; 1 km",
@@ -152,7 +152,7 @@
    "no": 8,
    "q": "At what height from the surface of earth the gravitation potential and the value of g are - 5.4 &#215; 10 7&#160; J &#160; k g - 2 and 6.0 &#160; m&#160; s - 2 respectively? Take the radius of earth as 6400 km :",
    "o": [
-    "Correct answer 2600 km",
+    "2600 km",
     "1600 km",
     "1400 km",
     "2000 km"
@@ -173,7 +173,7 @@
    "q": "A body weighs 48 N on the surface of the earth. The gravitational force experienced by the body due to the earth at a height equal to one-third the radius of the earth from its surface is :",
    "o": [
     "16 N",
-    "Correct answer 27 N",
+    "27 N",
     "32 N",
     "36 N"
    ],
@@ -186,6 +186,286 @@
    "exam": "NEET,2025",
    "year": 2025,
    "url": "https://www.getmarks.app/exams/questions/a-body-weighs-48-n-on-the-surface-682c9a99c2281abe1696a0c0"
+  },
+  {
+   "id": "gm-6a3d1aed6497277835df1875",
+   "no": 10,
+   "q": "In a solar system, the time-period of revolution of a planet tracing a circular orbit of radius R is proportional to :",
+   "o": [
+    "$\\text{R}^3$",
+    "$\\text{R}^{1/2}$",
+    "$\\text{R}^{3/2}$",
+    "$\\text{R}^2$"
+   ],
+   "a": 3,
+   "s": "According to Kepler's third law of planetary motion, the square of the time period of revolution of a planet around the sun is directly proportional to the cube of the semi-major axis of its elliptical orbit. For a circular orbit, the semi-major axis is equal to the radius of the orbit $R$ . Therefore, $T^2 \\propto R^3$ Taking the square root on both sides, we get: $T \\propto R^{3/2}$ Alternatively, equating the gravitational force to the required centripetal force: $\\dfrac{GMm}{R^2} = \\dfrac{mv^2}{R}$ $v = \\sqrt{\\dfrac{GM}{R}}$ The time period $T$ is given by: $T = \\dfrac{2\\pi R}{v} = \\dfrac{2\\pi R}{\\sqrt{\\dfrac{GM}{R}}} = \\dfrac{2\\pi}{\\sqrt{GM}} R^{3/2}$ Thus, $T \\propto R^{3/2}$ . Answer: $\\text{R}^{3/2}$",
+   "c": "Gravitation",
+   "topic": "Kepler laws",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2026",
+   "year": 2026,
+   "url": "https://www.getmarks.app/exams/questions/in-a-solar-system-the-time-period-of-revolution-6a3d1aed6497277835df1875"
+  },
+  {
+   "id": "gm-682c9a98c2281abe1696a0bf",
+   "no": 11,
+   "q": "The radius of Martian orbit around the Sun is about 4 times the radius of the orbit of Mercury. The Martian year is 687 Earth days. Then which of the following is the length of 1 year on Mercury?",
+   "o": [
+    "88 earth days",
+    "225 earth days",
+    "172 earth days",
+    "124 earth days"
+   ],
+   "a": 1,
+   "s": "$\\begin{aligned} & \\frac{\\mathrm{T}_{\\text {Mercury }}}{\\mathrm{T}_{\\text {Martian }}}=\\left(\\frac{\\mathrm{r}_{\\text {Mercury }}}{\\mathrm{r}_{\\text {Martian }}}\\right)^{3 / 2}=\\left(\\frac{1}{4}\\right)^{3 / 2}=\\frac{1}{8} \\\\ & \\mathrm{~T}_{\\text {Mercury }}=\\frac{\\mathrm{T}_{\\text {Martian }}}{8}=\\frac{687}{8}=85.875 \\text { days } \\approx 88 \\text { days }\\end{aligned}$",
+   "c": "Gravitation",
+   "topic": "Kepler laws",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2025",
+   "year": 2025,
+   "url": "https://www.getmarks.app/exams/questions/the-radius-of-martian-orbit-around-the-sun-682c9a98c2281abe1696a0bf"
+  },
+  {
+   "id": "gm-66bcbf7bae81d148616b21a8",
+   "no": 12,
+   "q": "A satellite of mass m is orbiting the earth (of radius R ) at a height h from its surface. The total energy of the satellite in terms of g o , the value of acceleration due to gravity at the earth's surface, is",
+   "o": [
+    "m g 0 R 2 2 R + h",
+    "- m g 0 R 2 2 R + h",
+    "2 m g 0 R 2 R + h",
+    "- 2 m g 0 R 2 R + h"
+   ],
+   "a": 2,
+   "s": "The total energy of a satellite in the orbit is E = - G M m 2 r r = R + h g 0 = G M R 2 &#8658; E = - m g 0 R 2 2 R + h",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/a-satellite-of-mass-m-is-orbiting-the-66bcbf7bae81d148616b21a8"
+  },
+  {
+   "id": "gm-66bcc095ae81d148616b2a76",
+   "no": 13,
+   "q": "The escape velocity for earth is $v$ . A planet having 9 times mass that of earth and radius, 16 times that of earth, has the escape velocity of:",
+   "o": [
+    "$\\frac{v}{3}$",
+    "$\\frac{2 v}{3}$",
+    "$\\frac{3 v}{4}$",
+    "$\\frac{9 v}{4}$"
+   ],
+   "a": 3,
+   "s": "Escape velopity of object from planet is given by $\\left(v_e\\right)_p=\\sqrt{\\frac{2 G M_p}{R_p}}$ $\\therefore \\quad\\left(v_e\\right)_p \\propto \\sqrt{\\frac{M_p}{R_p}}$ Now, $M_p=9 M_e$ and $R_p=16 R_e$ (given) $\\frac{\\left(v_e\\right)_p}{\\left(v_e\\right)_e}=\\sqrt{\\frac{M_p}{R_p} \\times \\frac{R_e}{M_e}}=\\sqrt{\\frac{9 M_e}{16 R_e} \\times \\frac{R_e}{M_e}}=\\sqrt{\\frac{9}{16}}=\\frac{3}{4}$ $\\Rightarrow \\quad\\left(v_e\\right)_p=\\frac{3}{4} v$",
+   "c": "Gravitation",
+   "topic": "Gravitational potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2024",
+   "year": 2024,
+   "url": "https://www.getmarks.app/exams/questions/the-escape-velocity-for-earth-is-a-66bcc095ae81d148616b2a76"
+  },
+  {
+   "id": "gm-66bcc064ae81d148616b28ed",
+   "no": 14,
+   "q": "A satellite is orbiting just above the surface of the earth with period T . If d is the density of the earth and G is the universal constant of gravitation, the quantity 3 &#960; G d represents :",
+   "o": [
+    "T",
+    "T",
+    "T 2",
+    "T 3"
+   ],
+   "a": 3,
+   "s": "The formula to calculate the mass of the Earth considering it a sphere is given by M = 4 3 &#960; R 3 d &#160; &#160; &#160; . . . 1 The formula to calculate the time period of revolution of the satellite can be written as T = 2 &#960; R 3 G M &#160; &#160; &#160; . . . 2 Substitute the expression for the mass from equation (1) into equation (2) and simplify to obtain the expression for the required quantity. T = 2 &#960; R 3 G 4 3 &#960; R 3 d = 2 &#960; 3 4 &#960; G d = 12 &#960; 2 4 &#960; G d = 3 &#960; G d &#8658; 3 &#960; G d = T 2",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/a-satellite-is-orbiting-just-above-the-surface-66bcc064ae81d148616b28ed"
+  },
+  {
+   "id": "gm-66bcbf4eae81d148616b2040",
+   "no": 15,
+   "q": "A satellite S is moving in an elliptical orbit around the earth. The mass of the satellite is very small compared to the mass of the earth. Then,",
+   "o": [
+    "the total mechanical energy of S varies periodically with time.",
+    "the linear momentum of S remains constant is magnitude.",
+    "the acceleration of S is always directed towards the centre of the earth.",
+    "the angular momentum of S about the centre of the earth changes in direction, but its magnitude remains constant."
+   ],
+   "a": 3,
+   "s": "The gravitation force on the satellite will be aiming toward the centre of earth so acceleration of the satellite will also be aiming toward the centre of earth.",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-satellite-s-is-moving-in-an-elliptical-66bcbf4eae81d148616b2040"
+  },
+  {
+   "id": "gm-66bcbf4eae81d148616b2041",
+   "no": 16,
+   "q": "A remote-sensing satellite of earth revolves in a circular orbit at a height of 0.25 &#215; 10 6 m above the surface of earth. If earth's radius is 6.38 &#215; 10 6 &#160; m and g = 9.8 &#160; m&#160; s - 2 , then the orbital speed of the satellite is: Mass of earth undefined",
+   "o": [
+    "8.56 k m s - 1",
+    "9.13 k m s - 1",
+    "6.67 k m s - 1",
+    "7.76 k m s - 1"
+   ],
+   "a": 4,
+   "s": "V 0 = G M r = G M R 2 . R 2 r = 9.8 × 6.38 × 6.38 6.63 × 10 6 = 60 × 10 6 m/sec = 7.76 km/sec",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2015",
+   "year": 2015,
+   "url": "https://www.getmarks.app/exams/questions/a-remote-sensing-satellite-of-earth-revolves-in-a-66bcbf4eae81d148616b2041"
+  },
+  {
+   "id": "gm-66bcbecbae81d148616b1c2c",
+   "no": 17,
+   "q": "If $v_e$ is escape velocity and $v_o$ is orbital velocity of a satellite for orbit close to the Earth's surface, then these are related by",
+   "o": [
+    "$v_o=\\sqrt{2} v_e$",
+    "$v_o=v_e$",
+    "$v_e=\\sqrt{2 v_o}$",
+    "$v_e=\\sqrt{2} v_o$"
+   ],
+   "a": 3,
+   "s": "Orbital velocity of satellite $$ v_o=\\sqrt{\\frac{G M}{R}} $$ ...(i) and escape velocity of satellite $$ v_e=\\sqrt{\\frac{2 G M}{R}} $$ ...(ii) Hence, $\\quad v_e=\\sqrt{2} v_o$",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2012",
+   "year": 2012,
+   "url": "https://www.getmarks.app/exams/questions/if-is-escape-velocity-and-is-orbital-velocity-66bcbecbae81d148616b1c2c"
+  },
+  {
+   "id": "gm-66bcbe8bae81d148616b1a29",
+   "no": 18,
+   "q": "The radii of circular orbits of two satellites A and $B$ of the earth are $4 R$ and $R$ , respectively. If the speed of satellite $A$ is $3 v$ , then the speed of satellite $B$ will be",
+   "o": [
+    "$3 y / 4$",
+    "$6 v$",
+    "$12 y$",
+    "$3 v / 2$"
+   ],
+   "a": 2,
+   "s": "$$ \\begin{aligned} & \\text { Orbital velocity of satellite } \\mathrm{v}=\\sqrt{\\frac{\\mathrm{GM}}{\\mathrm{r}}} \\\\ & \\begin{array}{ll} \\Rightarrow & \\frac{\\mathrm{v}_{\\mathrm{A}}}{\\mathrm{v}_{\\mathrm{B}}}=\\sqrt{\\frac{\\mathrm{r}_{\\mathrm{B}}}{\\mathrm{r}_{\\mathrm{A}}}}=\\sqrt{\\frac{\\mathrm{R}}{4 \\mathrm{R}}}=\\frac{1}{2} \\\\ \\therefore & \\frac{\\mathrm{v}_{\\mathrm{A}}}{\\mathrm{v}_{\\mathrm{B}}}=\\frac{3 \\mathrm{v}}{\\mathrm{v}_{\\mathrm{B}}}=\\frac{1}{2} \\\\ \\therefore & \\mathrm{v}_{\\mathrm{B}}=6 \\mathrm{v} \\end{array} \\end{aligned} $$",
+   "c": "Gravitation",
+   "topic": "Motion of satellite",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2010",
+   "year": 2010,
+   "url": "https://www.getmarks.app/exams/questions/the-radii-of-circular-orbits-of-two-satellites-66bcbe8bae81d148616b1a29"
+  },
+  {
+   "id": "gm-66bcc063ae81d148616b28ec",
+   "no": 19,
+   "q": "Two bodies of mass m and 9 m are placed at a distance R . The gravitational potential on the line joining the bodies where the gravitational field equals zero, will be ( G = gravitational constant):",
+   "o": [
+    "- 20 G m R",
+    "- 8 G m R",
+    "- 12 G m R",
+    "- 16 G m R"
+   ],
+   "a": 4,
+   "s": "Let the gravitational field at point Q is zero. Therefore, we can write - G m x 2 + - G &#215; 9 m R - x 2 = 0 &#8658; R - x 2 x 2 = 9 &#8658; x = R 4 Now, net gravitational potential at point Q will be V n e t = - G m x + - G &#215; 9 m R - x = - G m R 4 + - G &#215; 9 m 3 R 4 = - 16 G m R",
+   "c": "Gravitation",
+   "topic": "Gravitational potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2023",
+   "year": 2023,
+   "url": "https://www.getmarks.app/exams/questions/two-bodies-of-mass-m-and-9-m-66bcc063ae81d148616b28ec"
+  },
+  {
+   "id": "gm-66bcc018ae81d148616b2694",
+   "no": 20,
+   "q": "A particle of mass m is projected with a velocity v = k V e &#160; ( k &#60; 1 ) from the surface of the earth ( V e = escape velocity). The maximum height above the surface reached by the particle is___",
+   "o": [
+    "R k 1 - k 2",
+    "R k 1 + k 2",
+    "R k 2 1 - k 2",
+    "R 2 k 1 + k"
+   ],
+   "a": 3,
+   "s": "v = k V e ( k &#60; 1 ) 1 2 m v 2 - G M m R = 0 - G M m R + h 1 2 m k 2 &#215; 2 G M R - G M m R = - G M m R + h &#160; &#160; &#160; &#160; &#160; &#8757; V e = 2 G M R G M m k 2 R = - G M m 1 R + h - 1 R k 2 R = h R ( R + h ) &#8658; 1 + R h = 1 k 2 &#8658; R h = 1 k 2 - 1 &#8658; h = R K 2 1 - k 2",
+   "c": "Gravitation",
+   "topic": "Gravitational potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2021",
+   "year": 2021,
+   "url": "https://www.getmarks.app/exams/questions/a-particle-of-mass-m-is-projected-with-66bcc018ae81d148616b2694"
+  },
+  {
+   "id": "gm-66bcbfbeae81d148616b23c6",
+   "no": 21,
+   "q": "The work done to raise a mass m from the surface of the earth to a height h , which is equal to the radius of the earth is:",
+   "o": [
+    "m g R",
+    "2 m g R",
+    "1 2 m g R",
+    "3 2 m g R"
+   ],
+   "a": 3,
+   "s": "W = U f - U i = - G M m 2 R - - G M m R = G M m 2 R W = 1 2 m g R &#8757; &#160; G M R 2 = g",
+   "c": "Gravitation",
+   "topic": "Gravitational potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2019",
+   "year": 2019,
+   "url": "https://www.getmarks.app/exams/questions/the-work-done-to-raise-a-mass-m-66bcbfbeae81d148616b23c6"
+  },
+  {
+   "id": "gm-66bcbf91ae81d148616b225b",
+   "no": 22,
+   "q": "Two astronauts are floating in gravitational free space after having lost contact with their spaceship. The two will:",
+   "o": [
+    "Keep floating at the same distance between them",
+    "Move towards each other",
+    "Move away from each other",
+    "Will become stationary"
+   ],
+   "a": 2,
+   "s": "Gravitational force between them pulls towards each other. Gravity, also called gravitation, in mechanics, the universal force of attraction acting between all matter. On Earth all bodies have a weight, or downward force of gravity, proportional to their mass, which Earth's mass exerts on them. Gravity is measured by the acceleration that it gives to freely falling objects.",
+   "c": "Gravitation",
+   "topic": "Newton's Law of Gravitation",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2017",
+   "year": 2017,
+   "url": "https://www.getmarks.app/exams/questions/two-astronauts-are-floating-in-gravitational-free-space-66bcbf91ae81d148616b225b"
+  },
+  {
+   "id": "gm-66bcbf64ae81d148616b20f4",
+   "no": 23,
+   "q": "The ratio of escape velocity at earth &#965; e to the escape velocity at a planet &#965; p whose radius and mean density are twice as that of earth is:",
+   "o": [
+    "1 : 2",
+    "1 : 2 2",
+    "1 : 4",
+    "1 : 2"
+   ],
+   "a": 2,
+   "s": "v e v P = 2 G M e R e 2 G M P R P = M e R P M P R e = &#961; e 4 3 &#160; &#960; R e 3 R P &#961; p 4 3 &#160; &#960; R P 3 R e v e v P = &#961; e R e 2 &#961; p R P 2 = 1 2 &#215; 2 2 = 1 2 2",
+   "c": "Gravitation",
+   "topic": "Gravitational potential and Potential Energy",
+   "section": "pyq",
+   "source": "getmarks",
+   "exam": "NEET,2016",
+   "year": 2016,
+   "url": "https://www.getmarks.app/exams/questions/the-ratio-of-escape-velocity-at-earth-e-66bcbf64ae81d148616b20f4"
   }
  ]
 }

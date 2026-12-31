@@ -13,7 +13,7 @@
 //
 // Then: node scripts/generate-practice-bank-index.mjs --write
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 
 const args = process.argv.slice(2);
@@ -24,6 +24,7 @@ const MIN = Number(opt('min', '5'));
 const MAX_CHAPTERS = Number(opt('max-chapters', '40'));
 const MAX_QUESTIONS = Number(opt('max-questions', '600'));
 const DRY = args.includes('--dry-run');
+const PRUNE = args.includes('--prune'); // delete existing *-getmarks.json banks that this run does not rewrite
 
 const SUBJECT_MAP = { physics: 'physics', chemistry: 'chemistry', biology: 'biology', botany: 'biology', zoology: 'biology' };
 const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
@@ -93,10 +94,22 @@ for (const g of chapters) {
   total += questions.length;
 }
 
+// prune stale banks from earlier crawls
+const pruned = [];
+if (PRUNE && !DRY) {
+  const keep = new Set(written.map((w) => path.resolve(w.file)));
+  for (const f of await readdir(OUT)) {
+    if (!f.endsWith('-getmarks.json')) continue;
+    if (keep.has(path.resolve(path.join(OUT, f)))) continue;
+    await unlink(path.join(OUT, f));
+    pruned.push(f);
+  }
+}
+
 const md = [
   `# MARKS public-page banks — ${new Date().toISOString()}`,
   '',
-  `- source records: ${records.length} · chapters written: ${written.length} · questions written: ${total} (cap ${MAX_QUESTIONS}, min ${MIN}/chapter)`,
+  `- source records: ${records.length} · chapters written: ${written.length} · questions written: ${total} (cap ${MAX_QUESTIONS}, min ${MIN}/chapter) · pruned stale banks: ${pruned.length}`,
   '',
   '| file | subject | chapter | questions | available |',
   '|---|---|---|---|---|',
@@ -105,4 +118,4 @@ const md = [
 ].join('\n');
 if (!DRY) { await mkdir('docs/getmarks-public', { recursive: true }); await writeFile('docs/getmarks-public/banks-summary.md', md); }
 
-console.log(JSON.stringify({ chapters: written.length, questions: total, dryRun: DRY, files: written.slice(0, 5).map((w) => w.file) }, null, 2));
+console.log(JSON.stringify({ chapters: written.length, questions: total, pruned: pruned.length, dryRun: DRY, files: written.slice(0, 5).map((w) => w.file) }, null, 2));
