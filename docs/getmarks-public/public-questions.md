@@ -1,4 +1,4 @@
-# MARKS public question crawl — 2026-12-31T17:06:57.905Z
+# MARKS public question crawl — 2026-12-31T17:10:49.116Z
 
 - seeds: 99 · pages fetched: 14002 · fully parsed (stem + ≥2 options + answer): **11815** · errors: 0
 - parse source: {"semantic-html":14002}

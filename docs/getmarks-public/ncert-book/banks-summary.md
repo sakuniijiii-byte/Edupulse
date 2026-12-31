@@ -1,4 +1,4 @@
-# ncert-book → EduPulse banks — 2026-12-31T17:02:28.331Z
+# ncert-book → EduPulse banks — 2026-12-31T17:10:48.326Z
 
 | file | subject | chapter | questions |
 |---|---|---|---|
