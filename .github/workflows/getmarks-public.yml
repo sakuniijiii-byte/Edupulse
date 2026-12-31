@@ -20,8 +20,11 @@ on:
       max:
         description: Max public question pages to crawl
         default: '200'
+      listings:
+        description: Max chapter-listing pages to crawl (each seeds many questions)
+        default: '40'
       dump:
-        description: Also dump __NEXT_DATA__ of the first page (schema discovery)
+        description: Also dump the first page HTML (schema discovery)
         type: boolean
         default: false
   push:
@@ -43,7 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MAX: ${{ inputs.max || '200' }}
+      MAX: ${{ inputs.max || '600' }}
+      LISTINGS: ${{ inputs.listings || '40' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -76,10 +80,15 @@ jobs:
         run: |
           DUMP=""
           if [ "${{ inputs.dump }}" = "true" ]; then DUMP="--dump-props --dump-html docs/getmarks-public/sample-question.html"; fi
-          node scripts/getmarks-public-questions.mjs --max "$MAX" --out docs/getmarks-public $DUMP \
+          # chapter-listing seeds (each links dozens of questions and other chapters)
+          # + one question seed per subject so the frontier spans Physics/Chemistry/Botany/Zoology
+          node scripts/getmarks-public-questions.mjs --max "$MAX" --listings "${LISTINGS}" --out docs/getmarks-public $DUMP \
+            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/physics/electrostatics' \
+            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/chemistry/p-block-elements-group-13-14' \
+            --seed 'https://www.getmarks.app/exams/neet-chapter-wise-pyq/botany/biomolecules/' \
             --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a' \
-            --seed 'https://www.getmarks.app/exams/questions/a-horizontal-force-10-n-is-applied-to-66bcc0b0ae81d148616b2b52' \
-            --seed 'https://www.getmarks.app/exams/questions/a-body-cools-from-a-temperature-3-t-66bcbf7bae81d148616b21ac'
+            --seed 'https://www.getmarks.app/exams/questions/the-compound-which-shows-metamerism-is-66bcc01fae81d148616b26cc' \
+            --seed 'https://www.getmarks.app/exams/questions/identify-the-substances-having-glycosidic-bond-and-peptide-66bcbff9ae81d148616b259f'
           head -30 docs/getmarks-public/public-questions.md
 
       - name: Build practice banks from the crawl

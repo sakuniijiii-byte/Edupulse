@@ -44,6 +44,11 @@ for (let i = 0; i < args.length; i++) if (args[i] === '--seed' && args[i + 1]) s
 const seedsFile = opt('seeds', null);
 if (seedsFile) for (const l of (await readFile(seedsFile, 'utf8')).split(/\r?\n/)) { const t = l.trim(); if (t && !t.startsWith('#')) seeds.push(t); }
 
+// chapter listing pages (e.g. /exams/neet-chapter-wise-pyq/chemistry/<chapter>)
+// are crawled separately: they hold dozens of question links each
+const LISTING_RE = /\/exams\/[a-z0-9-]*chapter[a-z0-9-]*\//i;
+const MAX_LISTINGS = Number(opt('listings', '40'));
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url) {
@@ -165,10 +170,14 @@ async function main() {
   if (!seeds.length) { console.error('no seeds: pass --seed <url> (repeatable) or --seeds <file>'); process.exitCode = 1; return; }
 
   const seen = new Set();
-  const queue = [...seeds];
+  const queue = [];
+  const listingQueue = [];
+  const listingsSeen = new Set();
+  for (const s of seeds) (LISTING_RE.test(s) ? listingQueue : queue).push(s);
   const records = [];
   const errors = [];
   let dumped = false;
+  let listingsDone = 0;
 
   const pushFrontier = (html) => {
     const add = (href) => {
@@ -184,7 +193,40 @@ async function main() {
     const next = html.match(/data-other-next="([^"]+)"/i);
     if (prev) add(prev[1]);
     if (next) add(next[1]);
+    // chapter listing pages discovered along the way (bounded)
+    if (listingsDone < MAX_LISTINGS) {
+      for (const m of html.matchAll(/href="(\/exams\/[a-z0-9-]*chapter[a-z0-9-]*\/[^"]*)"/gi)) {
+        const abs = new URL(m[1], ORIGIN).href.replace(/\/$/, '');
+        if (listingsSeen.has(abs)) continue;
+        listingsSeen.add(abs);
+        listingQueue.push(abs);
+      }
+    }
   };
+
+  // crawl a listing page: harvest its question links (no record emitted)
+  const crawlListing = async (url) => {
+    const r = await get(url);
+    if (!r.ok) { errors.push({ url, status: r.status, error: r.error || null, kind: 'listing' }); return 0; }
+    let n = 0;
+    for (const m of r.text.matchAll(LINK_RE)) {
+      const abs = new URL(m[1], ORIGIN).href;
+      const nid = (abs.match(QID_RE) || [])[1];
+      if (!nid || seen.has(nid)) continue;
+      seen.add(nid);
+      queue.push(abs);
+      n++;
+    }
+    listingsDone++;
+    console.error(`listing ${listingsDone}: ${url} → ${n} new question links (queue ${queue.length})`);
+    await sleep(GAP_MS);
+    return n;
+  };
+
+  // listings first (they seed the question frontier), bounded
+  while (listingQueue.length && listingsDone < MAX_LISTINGS && records.length < MAX) {
+    await crawlListing(listingQueue.shift());
+  }
 
   while (queue.length && records.length < MAX) {
     const url = queue.shift();
