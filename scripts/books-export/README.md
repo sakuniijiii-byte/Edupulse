@@ -204,7 +204,7 @@ listing seeds (`/exams/neet-chapter-wise-pyq/<subject>/<chapter>`) and builds Ed
 gh workflow run getmarks-public.yml --ref arena/3f5bb551-edupulse -f max=1200 -f listings=60
 # then, locally (no crawl needed):
 node scripts/build-getmarks-banks.mjs --src docs/getmarks-public/public-questions.json --out data \
-  --min 5 --max-chapters 60 --max-questions 2500 --prune
+  --min 5 --max-chapters 120 --max-questions 8000 --max-questions-jee 14000 --prune
 node scripts/generate-practice-bank-index.mjs --write
 ```
 
@@ -216,7 +216,16 @@ the workflow feeds `--urls-file <sitemap>` + `--seeds <NEET chapter listings>` +
 `--resume <crawl.json>` + `--concurrency 6` into
 [`scripts/getmarks-public-questions.mjs`](../getmarks-public-questions.mjs).
 
-Last run: 7,236 pages → **7,032 parsed, 0 errors** → **103 banks / 7,027 questions**
+JEE Main works the same way: it has no questions sitemap, but its 99 chapter listing
+pages carry the chapter's ids in the flight payload and `/exams/questions/<id>` serves them
+(header `Q406 / 406 · JEE Main 2002 · Physics · Current Electricity · …`). The workflow
+crawls `docs/getmarks-public/seeds-jee-main-chapters.txt` with `--resume` and the bank builder
+splits by exam family (`exam` starting with `JEE` → `data/<subject>-<chapter>-getmarks-jee.json`,
+`sourceId:"getmarks-jee"`), so NEET and JEE banks never mix. **17,890 JEE Main questions →
+65 banks / 8,808 questions** (201 papers, 2002–2026).
+
+Last run: 25,126 pages → **20,581 parsed, 0 errors** → **NEET 103 banks / 7,027 questions**
++ **JEE Main 65 banks / 8,808 questions** = **168 banks / 15,835 questions**
 (`data/<subject>-<chapter>-getmarks.json`, schema identical to the Pikachu banks:
 `q`, `o[]`, `a` 1-based, `s` solution, `exam`, `topic`, `url`, plus `images[]` for the
 figure questions). Raw crawl: `docs/getmarks-public/public-questions.json` (slim, 8.8 MB).

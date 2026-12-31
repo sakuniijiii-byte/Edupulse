@@ -25,7 +25,7 @@
   - `GET /api/v4/cpyqb/exam/{examId}/subject/{subjectId}/chapter/{chapterId}?platform=web` (chapter detail: `pyqTrends`, `topicwiseBreakdown`, counts) and `.../progress?pyqFilter=...&platform=web`.
   - `GET /api/v4/questions/{questionId}/details?platform=web` (v4 question detail; archived path shows `questions/undefined/details` from a client-side id resolution bug) and legacy `GET /api/v1/questions/{questionId}`.
   - Buckets/topic pages: `/cpyqb/chapter/{chapterId}/buckets`, `/cpyqb/chapter/{chapterId}/topic/{topicId}`, `/cpyqb/bucket/{bucketId}[/{questionId}]`, `/cpyqbV3/exam/{examId}/{subjectId}/{chapterId}/pyqs` + `/topic-wise`, `/cpyqbV3/question/{questionId}`.
-- **Public static dataset found around the NEET questions (§6e):** `robots.txt` → 3 sitemaps; `/exams/sitemaps/sitemap-questions-neet.xml` lists **6,997 NEET question URLs** (crawled → 7,032 parsed questions, 103 banks); the `/ncert-book` reader is a **pre-rendered static site** whose per-chapter JSON (`/ncert-book/content/<subject>/<slug>.<hash>.json`, anonymous) carries **full questions + a sentence→line→question mapping** for 70 NCERT chapters (9,467 unique questions: NEET 4,620 + JEE Main 4,847, 2002–2026) → 77 `-ncertbook` banks with `ref` line ids; every exam's questions live on the same `/exams/questions/<id>` route (JEE ids included); question figures are public on `cdn-question-pool.getmarks.app`. Still exactly **2 anonymous API endpoints** — everything else is 401/404.
+- **Public static dataset found around the NEET questions (§6e):** `robots.txt` → 3 sitemaps; `/exams/sitemaps/sitemap-questions-neet.xml` lists **6,997 NEET question URLs** (crawled → 7,032 parsed questions, 103 banks); the `/ncert-book` reader is a **pre-rendered static site** whose per-chapter JSON (`/ncert-book/content/<subject>/<slug>.<hash>.json`, anonymous) carries **full questions + a sentence→line→question mapping** for 70 NCERT chapters (9,467 unique questions: NEET 4,620 + JEE Main 4,847, 2002–2026) → 77 `-ncertbook` banks with `ref` line ids; every exam's questions live on the same `/exams/questions/<id>` route (JEE ids included) — the **JEE Main crawl** harvested 17,890 questions from its 99 chapter listings → 65 `-getmarks-jee` banks / 8,808 questions; question figures are public on `cdn-question-pool.getmarks.app`. Still exactly **2 anonymous API endpoints** — everything else is 401/404.
 - **Probing constraints in this sandbox:** direct egress is allow-listed to GitHub/npm/PyPI only — `web.getmarks.app`, `archive.org` and `getmarks.app` are unreachable from `curl`. Probes were therefore done with the `fetch_page` tool (GET only, HTML/JSON→markdown) and the **Wayback Machine CDX API + archived JS bundles** (2026-07-14 crawl), plus web search. Unauthenticated live probes confirm the login wall; every authenticated endpoint is reported **unverified live** and must be re-probed with a real bearer token using `scripts/getmarks-probe.mjs` or the browser capture tools.
 
 ---
@@ -511,6 +511,34 @@ Every `production.getmarks.app` guess in rounds 2–5 landed on 401 (route exist
 
 So the public data surface is **static files and SEO pages**, and the ncert-book JSON is the richest of them — it is not behind any API at all.
 
+#### 6e.6 Same route, other exams — JEE Main crawl (17,890 more questions)
+
+JEE Main has **no questions sitemap**, but the pattern is identical to NEET:
+
+- its **99 chapter listing pages** (`/exams/jee-main-chapter-wise-pyq/<subject>/<chapter>`, in `sitemap-pages.xml`) carry the chapter's ids in the flight payload — **42 to 448 ids per listing** (General Organic Chemistry 448, Coordination Compounds 373, Chemical Bonding 312, Current Electricity 406 …);
+- `/exams/questions/<id>` answers 200 with the same `QAPage`/option markup, and the header is the same shape: `Q406 / 406 · JEE Main 2002 · Physics · Current Electricity · Electric Power and Heating Effect of Current` → `exam`, `subject`, `chapter`, `topic` all parse.
+
+Seeds: `docs/getmarks-public/seeds-jee-main-chapters.txt` (99 URLs taken from `sitemap-pages.xml`). Two bugs surfaced while wiring this up, both worth recording:
+
+1. **Listing seeds were silently dropped.** The classifier was `(LISTING_RE.test(s) ? listingQueue : queue.push(s))` — the ternary yields `listingQueue` and nothing is pushed, so every chapter-listing seed vanished (the JEE crawl fetched 0 new questions, and the NEET listing harvest had been dead since the same edit). Fixed to `(LISTING_RE.test(s) ? listingQueue : queue).push(s)`.
+2. **The record cap cut physics off.** With `--max 14000` the queue drained chemistry and mathematics first and stopped with `queueLeft: 5152` — **zero JEE physics questions** came back. Raised the cap (14k → 20k → 30k); the last run ended with `queueLeft: 0`.
+
+**Result** (`docs/getmarks-public/public-questions.json`, `jee-crawl.log`, run 53007486822):
+
+| Metric | Value |
+|---|---|
+| pages fetched | **25,126** (7,236 NEET + **17,890 JEE Main**) |
+| fully parsed | **20,581**, 0 errors |
+| JEE Main by subject | Physics **5,992** · Chemistry **5,973** · Mathematics **5,925** |
+| JEE Main papers / years | **201 papers, 2002 → 2026** |
+| figure images | 4,815 questions carry `cdn-question-pool` figures |
+| **EduPulse banks** | **NEET 103 banks / 7,027 questions** (`-getmarks.json`) + **JEE Main 65 banks / 8,808 questions** (`-getmarks-jee.json`, `sourceId:"getmarks-jee"`, `sourceLabel:"MARKS JEE Main (getmarks.app)"`, `exercise:"pyq"`, `exerciseLabel:"JEE Main Previous Year Questions"`) = **168 banks / 15,835 questions** |
+| index | `data/practice-bank-index.json` PASS — **1,103 banks, 87 chapter counts** |
+
+The bank builder splits by exam family (`/^JEE/i` on `exam` → `-getmarks-jee.json`), keeps **per-family caps** (`--max-chapters` per family, `--max-questions` 8,000 NEET, `--max-questions-jee` 14,000) and prunes both filename families, so a big JEE crawl can neither crowd out NEET chapters nor delete their banks.
+
+**What is still missing from those 4,545 unparsed records (18%):** 4,511 have **zero text options** — image-only option questions (organic structures, circuit diagrams; 1,959 of them carry page images) and JEE Main **numerical-value questions** (no options at all, 4,341 of the 4,545 are JEE). They are excluded from the MCQ banks on purpose. The fix would be capturing each option's `<img>` into `optionImages[]` (the app's loader already reads `q.optionImages`), which would recover most of the image-option class.
+
 ---
 
 ## 7. Open questions / next probes (ranked)
@@ -530,13 +558,14 @@ Still open, ranked:
 
 **New, ranked after §6e** (all anonymous, all already proven reachable — the only question is scope):
 
-1. **JEE Main + the other 20 exams, full crawl.** The question route serves every exam (JEE ids `69d8…`, `648b…` → 200 `QAPage`), the paper pages list every question of a paper (JEE Main 8 Apr 2026 E = 75), and the chapter listings carry the whole chapter's ids in the flight payload (JEE Main current electricity = **406**, rotational motion 276, chemical bonding 312). `sitemap-pages.xml` has 2,938 pages: 202 JEE Main papers + 100 JEE Main chapter listings + 2,600 for the other 19 exams. A JEE Main crawl is the single biggest remaining data win; the crawler needs no change (`--urls-file` of listing URLs + the slug-id harvest already handles the payload).
+1. **JEE Main — done (§6e.6).** 17,890 questions → 65 banks / 8,808 questions. **The other 19 exams are the same pattern and still uncrawled**: `sitemap-pages.xml` lists ~2,300 chapter listing pages (KCET 133, NEST 125, IAT 116, MHT-CET 108, AIIMS 104, JIPMER 104, COMEDK 102, BITSAT 101, VITEEE 101, MANIPAL 101, WBJEE 100, TS/AP EAMCET 100/99, NTA Abhyas 100/97, KVPY 97 …) and 2,700 paper pages. No code change needed — the listing seeds file + `--resume` + the family split in the bank builder are generic (`/^JEE/i` → `-getmarks-jee`; anything else would need a family rule).
 2. **`/ncert-book/content/<subject>/<slug>.<hash>.htm`** — the rendered textbook page per chapter (70 chapters, 200 text/html, 9–30 figure images each). Edupulse already ships `ncert/ncert-*.json` extracts, so this is an alternative/extra source for the reader, and it comes with the `dataUrl` JSON's line ids (`11-01-p7-L05`) that a "show me the line this was asked from" UI would need.
 3. **Physics has no ncert-book chapter** (the sitemap has Biology + Chemistry only). Physics line-mapping would have to come from the authenticated `/api/v4/neet/ncert/*` family (401) — not available anonymously.
 4. **UPSC section = trend pages only.** 302 sitemap URLs, no question pages, no question links, `/upsc-answer-key-2026` is a proxy page. Nothing to import unless the app wants the trend metadata ("asked 12 times: CSE 4, CAPF 2, CDSE 4, NDA 2").
 5. **Empty solutions upstream** — 3,831 of 8,352 ncert-book questions have no worked solution on MARKS (46%), concentrated in the older papers. Stem-matching against the SEO crawl only fills 35 of them.
-6. **`own` / `k` / `oos` semantics** in the ncert-book `DATA` (`own` = asked in this chapter's own paper?, `k` = topic hint, `oos` = out of syllabus) — used as-is in the banks, not yet decoded.
-7. **Dedupe across sources** — 3,673 of the 8,352 ncert-book questions share a stem with the SEO crawl (44%). Both are kept as separate banks (`-getmarks.json`, `-ncertbook.json`), which is the repo's existing multi-source pattern, but a cross-source dedupe key is worth adding if the app ever merges banks.
+6. **Image-only options + numerical questions (4,545 records, 18%)** — the parser sees zero text options. Capture the `<img>` inside each `<li data-option>` into `optionImages[]` (the app's loader already reads it) and keep image-option questions; numerical-value questions have no options at all and stay out of MCQ banks.
+7. **`own` / `k` / `oos` semantics** in the ncert-book `DATA` (`own` = asked in this chapter's own paper?, `k` = topic hint, `oos` = out of syllabus) — used as-is in the banks, not yet decoded.
+8. **Dedupe across sources** — 3,673 of the 8,352 ncert-book questions share a stem with the SEO crawl (44%). Both are kept as separate banks (`-getmarks.json`, `-ncertbook.json`), which is the repo's existing multi-source pattern, but a cross-source dedupe key is worth adding if the app ever merges banks.
 
 ---
 
@@ -552,7 +581,8 @@ Still open, ranked:
 | Public SEO pages `www.getmarks.app/exams/questions/<slug>-<id>` | **primary source** → `data/<subject>-<chapter>-getmarks.json` via `scripts/build-getmarks-banks.mjs` | anonymous, server-rendered: stem, 4 options, correct option, solution, exam/year/subject/chapter/topic. v3 crawl (sitemap + chapter listings): **7,236 pages → 7,032 parsed → 103 banks / 7,027 questions**, 1,447 with figures (§6e.4) |
 | `www.getmarks.app/ncert-book/content/<subject>/<slug>.<hash>.json` (static, anonymous) | `data/<subject>-<chapter>-ncertbook.json` + `docs/getmarks-public/ncert-book/{questions,sentence-map}.json` via `scripts/getmarks-ncert-content.mjs` | `DATA[]` → `id` (`nc-<chapter>-<n>`), `t`→`q`, `o[[text,correct]]`→`o[]`+`a` (1-based), `s`→`s`, `p`→`exam`, `y`→`year`, `r[].l`→`ref` (line ids, space-joined), `r[].t`→`topic`; `sourceId:"getmarks-ncertbook"`, `sourceLabel:"MARKS NCERT-line PYQs"`. 70 chapters → 9,467 unique questions (NEET 4,620 + JEE Main 4,847) → **77 banks / 8,352 questions** (§6e.3) |
 | `www.getmarks.app/ncert-book/content/<subject>/<slug>.<hash>.htm` + `/ncert-book/img/<24hex>.webp` | (optional) `ncert/` reader extracts | the whole textbook page as positioned text spans with line ids `11-01-p7-L05`; body .htm and figures are 200 anonymously (§6e.2/§7) |
-| `www.getmarks.app/exams/<exam>/previous-year-papers/<paper>` + `sitemap-pages.xml` (2,938 URLs) | (next) `data/<subject>-<chapter>-getmarks.json` for JEE Main etc. | paper page = every question of that paper; chapter listing flight payload = every id of the chapter; same question route serves all exams (§6e.2/§7) |
+| JEE Main chapter listings (`/exams/jee-main-chapter-wise-pyq/<subject>/<chapter>`) | `data/<subject>-<chapter>-getmarks-jee.json` (`sourceId:"getmarks-jee"`) | 99 listing seeds (`docs/getmarks-public/seeds-jee-main-chapters.txt`) → 17,890 questions → 65 banks / 8,808; same question route, `exam` = `JEE Main 2026 (…)`. Other 19 exams: same pattern, not crawled yet (§6e.6, §7) |
+| `www.getmarks.app/exams/<exam>/previous-year-papers/<paper>` + `sitemap-pages.xml` (2,938 URLs) | paper pages = per-paper question lists (alternate frontier) | paper page = every question of that paper; chapter listing flight payload = every id of the chapter; same question route serves all exams (§6e.2/§7) |
 
 **Policy alignment:** `scripts/books-export/README.md` states that gated sources are captured from a signed-in browser session and imported as static data — nothing is scraped server-side and no upstream token/proxy is added to the app. The new tools follow that: `getmarks-capture.user.js` (browser recorder + export), `getmarks-export.js` (DevTools console walk), `getmarks-bookmarklet.txt` (one-tap recorder), and `scripts/getmarks-probe.mjs` (optional live probe run on the user's own machine with their own token, never committed).
 
