@@ -2,37 +2,27 @@ Impersonation: curl_cffi/chrome (auth: none, GET probes only)
 
 ==============================================================================
 SITE NTA ExamPrepKaro  start=https://examprepkaro.nta.gov.in/
-GET start -> HTTP 200 text/html; charset=UTF-8 (3400 bytes)
-Bundles scanned: 8
-API-like hosts: ['examprepkaro.nta.gov.in', 'firebase.googleapis.com', 'firebaseinstallations.googleapis.com']
-Base assignments:
-  V = https://firebaseinstallations.googleapis.com/v1
-  Ge = https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig
-  Ke = https://www.googletagmanager.com/gtag/js
-  src = https://www.clarity.ms/tag/
-  t = https://reactjs.org/docs/error-decoder.html?invariant=
-  t = https://reactjs.org/docs/error-decoder.html?invariant=
-  Ae = http://www.w3.org/1999/xhtml
-  Ie = http://www.w3.org/2000/svg
-  n = https://abhyas-be.nta.gov.in/
-  s = https://blob-jiocdn.embibe.com
+GET start -> HTTP 0  (150 bytes)
+Bundles scanned: 0
+API-like hosts: []
 Absolute API/question URLs in bundles:
-  https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig
-  https://firebaseinstallations.googleapis.com/v1
 Quoted API paths in bundles:
 Read-only GET probes:
-  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/health
-      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
-  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/questions
-      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
-  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/v1/questions
-      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
-  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/practice-questions
-      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP   0                                https://examprepkaro.nta.gov.in/api/health
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP   0                                https://examprepkaro.nta.gov.in/api/questions
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP   0                                https://examprepkaro.nta.gov.in/api/v1/questions
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP   0                                https://examprepkaro.nta.gov.in/api/practice-questions
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
   HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/neet/questions
       <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
-  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/mock-tests
-      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP   0                                https://examprepkaro.nta.gov.in/api/mock-tests
+      Failed to perform, curl: (28) Connection timed out after 25001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP 404 text/html; charset=UTF-8       https://abhyas-be.nta.gov.in/
+  HTTP   0                                https://abhyas-be.nta.gov.in/api/health
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
 
 ==============================================================================
 SITE Embibe  start=https://www.embibe.com/exams/neet
@@ -48,6 +38,8 @@ Read-only GET probes:
   HTTP 404 text/html                      https://embibe.com/api/practice-questions
   HTTP 404 text/html                      https://embibe.com/api/neet/questions
   HTTP 404 text/html                      https://embibe.com/api/mock-tests
+  HTTP 404 text/html                      https://api.embibe.com/
+  HTTP 404 text/html                      https://api.embibe.com/api/health
 
 ==============================================================================
 SITE ALLEN  start=https://allen.in/neet
@@ -140,6 +132,12 @@ Read-only GET probes:
   HTTP 404 text/html; charset=UTF-8       https://pw.live/api/practice-questions
   HTTP 404 text/html; charset=UTF-8       https://pw.live/api/neet/questions
   HTTP 404 text/html; charset=UTF-8       https://pw.live/api/mock-tests
+  HTTP 404 application/json; charset=utf- https://api.penpencil.co/
+  HTTP 404 application/json; charset=utf- https://api.penpencil.co/gcms-svc
+  HTTP   0                                https://admin-api.penpencil.co/v1/admin/gcms-svc
+      Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP 403 application/json               https://unleash-edge-prod.penpencil.co/api/frontend
+      {"error":"Not allowed to access"}
 
 ==============================================================================
 SITE Vedantu  start=https://www.vedantu.com/neet
@@ -196,6 +194,11 @@ Read-only GET probes:
   HTTP 404 application/json               https://vedantu.com/api/practice-questions
   HTTP 404 application/json               https://vedantu.com/api/neet/questions
   HTTP 404 application/json               https://vedantu.com/api/mock-tests
+  HTTP 404 application/json               https://www.vedantu.com/api/v1/quiz/open/topic/
+  HTTP 404 application/json               https://www.vedantu.com/api/v1/quiz/open/questionSet/
+  HTTP 404 application/json               https://www.vedantu.com/api/v1/quiz/open/recommendations?quizId=1
+  HTTP 200 text/html; charset=utf-8       https://www.vedantu.com/neet/neet-previous-year-question-paper
+      <!DOCTYPE html><html lang="en"><head><meta charSet="utf-8" data-next-head=""/><title data-next-head="">NEET Previous Year Question Papers (2015–2026) PDF with Answers | Vedantu </t
 
 ==============================================================================
 SITE Unacademy  start=https://unacademy.com/goal/neet-ug
@@ -247,10 +250,14 @@ Read-only GET probes:
   HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/practice-questions
   HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/neet/questions
   HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/mock-tests
+  HTTP 200 text/html; charset=utf-8       https://api.unacademy.com/
+      <!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><style>:root{ --filter: 0; --theme: light; --colo
+  HTTP 404 application/json; charset=utf- https://live-quiz.unacademy.com/
+  HTTP 404 text/html; charset=utf-8       https://api.unacademy.com/api/v1/questions
 
 ==============================================================================
 SITE Careers360  start=https://www.careers360.com/exams/neet
-GET start -> HTTP 404 text/html; charset=utf-8 (107744 bytes)
+GET start -> HTTP 404 text/html; charset=utf-8 (107750 bytes)
 Bundles scanned: 2
 API-like hosts: []
 Base assignments:
@@ -271,6 +278,9 @@ Read-only GET probes:
   HTTP 404 text/html; charset=utf-8       https://careers360.com/api/practice-questions
   HTTP 404 text/html; charset=utf-8       https://careers360.com/api/neet/questions
   HTTP 404 text/html; charset=utf-8       https://careers360.com/api/mock-tests
+  HTTP 404 text/html; charset=utf-8       https://www.careers360.com/api/1/previous-year-questions/
+  HTTP 404 text/html; charset=utf-8       https://www.careers360.com/api/2/qna-questions/
+  HTTP 404 text/html; charset=utf-8       https://www.careers360.com/api/1/qna-ask-question/
 
 ==============================================================================
 SITE Doubtnut  start=https://www.doubtnut.com/neet
@@ -286,6 +296,9 @@ Read-only GET probes:
   HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/practice-questions
   HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/neet/questions
   HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/mock-tests
+  HTTP   0                                https://api.doubtnut.com/
+      Failed to perform, curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+  HTTP 202 text/html; charset=UTF-8       https://www.doubtnut.com/api/v1/questions
 
 ==============================================================================
 SITE NEETshala  start=https://neetshala.com/
@@ -305,5 +318,8 @@ Read-only GET probes:
   HTTP 404 application/json               https://neetshala.com/api/practice-questions
   HTTP 404 application/json               https://neetshala.com/api/neet/questions
   HTTP 404 application/json               https://neetshala.com/api/mock-tests
+  HTTP 404 application/json               https://neetshala.com/api/
+  HTTP   0                                https://api.neetshala.com/
+      Failed to perform, curl: (6) Could not resolve host: api.neetshala.com (Domain name not found). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
 
 Done.
