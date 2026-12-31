@@ -169,6 +169,27 @@ Detail links: `/online/neet/class-11/2-yr-neet-nurture-online-course-target-2029
 The Enthusiast card sits behind the Class 12 filter, so the default
 (Class 11) rendered view shows only the first two.
 
+#### Target 2027 NEET courses (Class 12+ / droppers)
+
+Not in the `/neet` grid above: the grid's Class 12+ filter CTA
+("View All Courses") routes to `/neet/online-coaching-class-12-droppers`
+(page title "NEET Online Coaching for Droppers 2027", Session 2026-27).
+Its live-online Target 2027 courses:
+
+| Course name | Price | Detail link |
+| --- | --- | --- |
+| Achiever Pro Max Online Course | ₹74,286 | `/neet/alpha-achiever-2-online-course-target-2027` |
+| Alpha Achiever Pro Online Course | ₹62,286 | `/neet/alpha-achiever-pro-online-course-target-2027` |
+| Alpha Achiever Plus Online Course | ₹52,286 | `/neet/alpha-achiever-plus-online-course-target-2027` |
+
+Same page also lists Target-2027-session test series / self-study:
+Major Offline Test Series with Revision Class (₹6,000), Major Offline
+Test Series (₹5,100), Major Online Test Series with Revision Class
+(₹5,600), Major Online Test Series (₹4,675), Major Offline Test
+Series (Hindi) (₹5,085), Achiever Offline Test Series (₹9,010),
+Achiever Online Test Series (₹6,120), Achiever Self-Study PRO
+(Offline) (₹14,160), Achiever Self-Study PRO (Online) (₹10,160).
+
 ## Other allen.in endpoints probed
 
 Confirmed:
