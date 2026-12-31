@@ -143,7 +143,13 @@ Physics), `correctOptionIndex: 2`, `explanationWithoutAudio` just `"(3)"`. The f
 (source Q2/Q5 excluded — figure-only options) were imported into EduPulse's
 own Practice section as `data/physics-electric-charges-and-fields-neetprep-level05.json`
 (source: NEETprep · Level 0.5 partial; index regenerated, chapter count
-1358 → 1371). The remaining 70 need figure extraction from the source.
+1358 → 1371). **Completed 2026-12-31:** source Q16–Q85 fetched (offsets 15–84);
+61 more imported → **74 of 85** in the bank (index chapter count 1371 → 1432).
+The 11 exclusions (source Q2, Q5, Q18, Q31, Q35, Q54, Q68, Q69, Q76, Q83, Q84)
+are figure-dependent: essential diagrams/figure-options are `<img>` in the source
+HTML stripped by fetch tooling, and app queries expose no dedicated image field —
+excluded rather than reconstructing unseen diagrams. Imported questions with
+merely illustrative figures are marked “figure in source” in their `note`.
 
 ## Lecture videos / YouTube links (Score Booster follow-up)
 
