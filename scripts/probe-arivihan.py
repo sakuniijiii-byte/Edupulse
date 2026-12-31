@@ -103,6 +103,12 @@ KNOWN_ENDPOINTS: list[dict[str, str]] = [
     {"url": "https://arivihan.com/sambhav/bihar", "kind": "page", "note": "Sambhav batch — Bihar (class/stream picker)"},
     {"url": "https://arivihan.com/sambhav-notes", "kind": "page", "note": "Sambhav notes (links to store)"},
     {"url": "https://arivihan.com/privacy-policy", "kind": "page", "note": "privacy policy"},
+    {"url": "https://arivihan.com/refund-policy", "kind": "page", "note": "refund policy (live; not in sitemap tail observed)"},
+    # NEET surface (see ARIVIHAN-NEET-ENDPOINTS.md)
+    {"url": "https://arivihan.com/blog/neet", "kind": "page", "note": "NEET post sample: state-board eligibility"},
+    {"url": "https://arivihan.com/blog/neet-2027-2", "kind": "page", "note": "NEET post sample: NEET 2027 syllabus"},
+    {"url": "https://events.arivihan.com/", "kind": "unresolved-search-indexed", "note": "NEETGPT Batch landing (search-indexed; DNS failed 2026-12-31 — verify locally)"},
+    {"url": "https://events.arivihan.com/meri-ncert/demo", "kind": "unresolved-search-indexed", "note": "Meri NCERT demo (search-indexed; verify locally)"},
     {"url": "https://arivihan.com/terms-and-conditions", "kind": "page", "note": "terms"},
     {"url": "https://arivihan.com/t-and-c", "kind": "page", "note": "terms (duplicate alias serving same content)"},
     {"url": "https://www.arivihan.com/sales/login", "kind": "login-shell", "note": "login page — observed only; do NOT submit credentials/OTP"},
@@ -136,6 +142,7 @@ HOSTS_FOR_DNS = [
     "www.arivihan.com",
     "browser.arivihan.com",
     "tutor-agent-frontend.arivihan.com",
+    "events.arivihan.com",
     "arivihan.app",
     "d30lmobgrc5gb8.cloudfront.net",
     "d2ztt6so6c3jo0.cloudfront.net",
@@ -317,12 +324,33 @@ def dns_only(hosts: list[str]) -> list[dict]:
     return out
 
 
+def parse_sitemap_locs(body: str) -> list[str]:
+    return re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
+
+
+def filter_sitemap(url: str, needle: str) -> dict:
+    """List sitemap URLs containing `needle` (case-insensitive). Fetches only the sitemap."""
+    got = fetch_text(url, limit=4 * 1024 * 1024)
+    if not got:
+        return {"url": url, "ok": False, "needle": needle}
+    locs = parse_sitemap_locs(got[2])
+    matched = sorted(loc for loc in locs if needle.lower() in loc.lower())
+    return {
+        "url": url,
+        "ok": True,
+        "needle": needle,
+        "total_urls": len(locs),
+        "matched_count": len(matched),
+        "matched_urls": matched,
+    }
+
+
 def analyse_sitemap(url: str) -> dict:
     got = fetch_text(url, limit=4 * 1024 * 1024)
     if not got:
         return {"url": url, "ok": False}
     _, _, body = got
-    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
+    locs = parse_sitemap_locs(body)
     patterns: dict[str, int] = {}
     for loc in locs:
         path = urllib.parse.urlparse(loc).path
@@ -382,8 +410,12 @@ def self_test() -> int:
     assert rules.allowed("/store/orders") is False
     assert rules.allowed("/anything") is True
     xml = "<url><loc>https://arivihan.com/blog/x</loc></url><url><loc>https://arivihan.com/about</loc></url>"
-    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
+    locs = parse_sitemap_locs(xml)
     assert locs == ["https://arivihan.com/blog/x", "https://arivihan.com/about"]
+    neet_locs = [u for u in parse_sitemap_locs(
+        "<loc>https://arivihan.com/blog/NEET-2027</loc><loc>https://arivihan.com/about</loc>"
+    ) if "neet" in u.lower()]
+    assert neet_locs == ["https://arivihan.com/blog/NEET-2027"]
     page = parse_page('<title> T </title><a href="/about">a</a><script src="/app.js"></script>')
     assert page.title == "T" and "/about" in page.links and "/app.js" in page.script_srcs
     print("self-test: OK")
@@ -398,6 +430,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ignore-robots", action="store_true", help="probe even if robots.txt disallows (not recommended)")
     ap.add_argument("--links-from", metavar="URL", help="fetch one page and list its same-host links (no follow-up crawling)")
     ap.add_argument("--sitemap", metavar="URL", help="parse a sitemap: count + patterns only (no crawl)")
+    ap.add_argument("--neet-sitemap", metavar="URL", help="list sitemap URLs containing 'neet' (case-insensitive); fetches only the sitemap, not the posts")
     ap.add_argument("--scan-js", metavar="URL", help="statically scan JS bundles referenced by URL for arivihan URL strings (candidates only, never called)")
     ap.add_argument("--urls", nargs="+", metavar="URL", help="probe only these URLs instead of the built-in list")
     ap.add_argument("-o", "--output", help="write JSON results to this file")
@@ -426,6 +459,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{got[0]}  {got[1]}  ({len(links)} same-host links)")
             for link in links:
                 print(f"  {link}")
+    elif args.neet_sitemap:
+        report["neet_sitemap"] = filter_sitemap(args.neet_sitemap, "neet")
+        result = report["neet_sitemap"]
+        if result.get("ok"):
+            print(f"{result['matched_count']} NEET-containing URLs of {result['total_urls']} total:")
+            for matched_url in result["matched_urls"]:
+                print(matched_url)
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.sitemap:
         report["sitemap"] = analyse_sitemap(args.sitemap)
         print(json.dumps(report["sitemap"], indent=2, ensure_ascii=False))

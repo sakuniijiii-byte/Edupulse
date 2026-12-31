@@ -56,6 +56,7 @@ Store (`https://browser.arivihan.com/store`), plus “Ask Doubt?” →
 | `/privacy-policy` | same site title | Full policy (6 fetcher chunks). States an account is required for all features/services and lists registration data collected (name, user ID, email, gender, country, ZIP, age, phone, ID proof, school, address, Aadhaar, password). |
 | `/terms-and-conditions` | same site title | Full T&Cs (3 fetcher chunks). §3 prohibits scraping/robots (see §1). |
 | `/t-and-c` | same site title | Serves the **same T&Cs content** as `/terms-and-conditions` (duplicate alias route). |
+| `/refund-policy` | same site title | **Live** (added in the NEET follow-up pass): all purchases final/non-refundable, no cancellation; one-time equal-value batch transfer within 7 days if content not substantially consumed. Not in the sitemap tail observed. See `ARIVIHAN-NEET-ENDPOINTS.md`. |
 
 ### 2.2 Blog system
 
@@ -143,6 +144,16 @@ appears to have no DNS record, despite being named as the sitemap origin in
 `browser.arivihan.com/robots.txt`. Re-check locally with
 `dig arivihan.app` / the probe script's `--dns-only`.
 
+### 4.4 `events.arivihan.com` — NEETGPT campaign host (search-indexed, currently unresolvable)
+
+Found in the NEET follow-up search (see `ARIVIHAN-NEET-ENDPOINTS.md` for
+detail): `/` (“NEETGPT Batch | NEET 2027…”, ₹1,499 pre-registration) and
+`/meri-ncert/demo` are search-indexed, but fetching them failed and DNS
+returns `No address associated with hostname` (2026-12-31) — the host
+appears decommissioned/broken after the campaign window. The apex has no
+`/neet` landing page (fetch failed); NEET content on the apex lives under
+`/blog/category/neet` (148 posts) and `/blog/<slug>`.
+
 ---
 
 ## 5. DNS snapshot (from sandbox resolver, 2026-12-31)
@@ -153,6 +164,7 @@ OK   www.arivihan.com                        (same three addresses)
 OK   browser.arivihan.com                    (same three addresses)
 OK   tutor-agent-frontend.arivihan.com       (same three addresses)
 FAIL arivihan.app                            gaierror: Name or service not known
+FAIL events.arivihan.com                     gaierror: No address associated with hostname (§4.4)
 OK   d30lmobgrc5gb8.cloudfront.net          (multiple CloudFront A/AAAA)
 OK   d2ztt6so6c3jo0.cloudfront.net          (multiple CloudFront A/AAAA)
 ```
