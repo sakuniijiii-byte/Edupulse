@@ -1,0 +1,309 @@
+Impersonation: curl_cffi/chrome (auth: none, GET probes only)
+
+==============================================================================
+SITE NTA ExamPrepKaro  start=https://examprepkaro.nta.gov.in/
+GET start -> HTTP 200 text/html; charset=UTF-8 (3400 bytes)
+Bundles scanned: 8
+API-like hosts: ['examprepkaro.nta.gov.in', 'firebase.googleapis.com', 'firebaseinstallations.googleapis.com']
+Base assignments:
+  V = https://firebaseinstallations.googleapis.com/v1
+  Ge = https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig
+  Ke = https://www.googletagmanager.com/gtag/js
+  src = https://www.clarity.ms/tag/
+  t = https://reactjs.org/docs/error-decoder.html?invariant=
+  t = https://reactjs.org/docs/error-decoder.html?invariant=
+  Ae = http://www.w3.org/1999/xhtml
+  Ie = http://www.w3.org/2000/svg
+  n = https://abhyas-be.nta.gov.in/
+  s = https://blob-jiocdn.embibe.com
+Absolute API/question URLs in bundles:
+  https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig
+  https://firebaseinstallations.googleapis.com/v1
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/health
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/questions
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/v1/questions
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/practice-questions
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/neet/questions
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+  HTTP 200 text/html; charset=UTF-8       https://examprepkaro.nta.gov.in/api/mock-tests
+      <!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="de
+
+==============================================================================
+SITE Embibe  start=https://www.embibe.com/exams/neet
+GET start -> HTTP 200 text/html; charset=UTF-8 (394045 bytes)
+Bundles scanned: 1
+API-like hosts: []
+Absolute API/question URLs in bundles:
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 404 text/html                      https://embibe.com/api/health
+  HTTP 404 text/html                      https://embibe.com/api/questions
+  HTTP 404 text/html                      https://embibe.com/api/v1/questions
+  HTTP 404 text/html                      https://embibe.com/api/practice-questions
+  HTTP 404 text/html                      https://embibe.com/api/neet/questions
+  HTTP 404 text/html                      https://embibe.com/api/mock-tests
+
+==============================================================================
+SITE ALLEN  start=https://allen.in/neet
+GET start -> HTTP 202 text/html; charset=UTF-8 (2011 bytes)
+Bundles scanned: 1
+API-like hosts: []
+Absolute API/question URLs in bundles:
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/health
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/questions
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/v1/questions
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/practice-questions
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/neet/questions
+  HTTP 202 text/html; charset=UTF-8       https://allen.in/api/mock-tests
+
+==============================================================================
+SITE Aakash Digital  start=https://aakashdigital.com/neet
+GET start -> HTTP 200 text/html; charset=utf-8 (337524 bytes)
+Bundles scanned: 22
+API-like hosts: ['aakashdigital.com', 'api.ipdata.co', 'api.leptonmaps.com']
+Base assignments:
+  n = https://react.dev/errors/
+  t = https://react.dev/errors/
+  t = https://react.dev/errors/
+  u = https://crystal-live01.aakash.ac.in/java/crystalApi/
+  p = https://cms-digital.aakash.ac.in
+  h = https://cms-digital.aakash.ac.in/cms
+  s = https://www.aakash.ac.in/lms/terms-and-conditions
+  l = https://www.aakash.ac.in/lms/privacy-policy
+  nu = http://www.w3.org/1998/Math/MathML
+  nc = http://www.w3.org/2000/svg
+Absolute API/question URLs in bundles:
+  https://api.ipdata.co?api-key=2fd8098a9b861f684efb7e036869ebbf3d03439fc16111adeab58998&fields=ip,city,latitude,longitude,postal,region
+  https://api.leptonmaps.com/v1/detect/pincode?${r?
+  https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams
+  https://upload.imagekit.io/api/v1/files/upload
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 200 application/json               https://aakashdigital.com/api/health
+      {"message":"Health OK"}
+  HTTP 404 text/html; charset=utf-8       https://aakashdigital.com/api/questions
+  HTTP 404 text/html; charset=utf-8       https://aakashdigital.com/api/v1/questions
+  HTTP 404 text/html; charset=utf-8       https://aakashdigital.com/api/practice-questions
+  HTTP 404 text/html; charset=utf-8       https://aakashdigital.com/api/neet/questions
+  HTTP 404 text/html; charset=utf-8       https://aakashdigital.com/api/mock-tests
+
+==============================================================================
+SITE Physics Wallah  start=https://www.pw.live/neet
+GET start -> HTTP 200 text/html; charset=utf-8 (941560 bytes)
+Bundles scanned: 22
+API-like hosts: ['admin-api.penpencil.co', 'analytics-api-stage.penpencil.co', 'analytics-api.penpencil.co', 'api.penpencil.co', 'demo.pw.live', 'firebase.googleapis.com', 'firebaseinstallations.googleapis.com', 'fonts.googleapis.com', 'pw-ambassador-default-rtdb.firebaseio.com', 'pw-medharthi.firebaseio.com', 'pw.live', 'static.pw.live']
+Base assignments:
+  t = https://react.dev/errors/
+  n = http://n
+  F = https://cdn.moengage.com/webpush/moe_webSdk.min.latest.js
+  z = https://static.pw.live/files/firebase-script_20250204092852.js
+  N = https://websdk.appsflyer.com?
+  src = https://static.pw.live/study-mf/assets/images/warning-icon-1769447382.svg
+  src = https://static.pw.live/study-mf/assets/images/refresh-icon-1769447390.svg
+  tk = https://www.googletagmanager.com/gtag/js
+  src = https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+  t9 = https://static.pw.live/fonts/reddit/RedditSans
+Absolute API/question URLs in bundles:
+  http://localhost:4242/api
+  http://localhost:4242/api).
+  http://localhost:4242/api/client/features
+  https://admin-api.penpencil.co/v1/admin/gcms-svc
+  https://analytics-api-stage.penpencil.co/
+  https://analytics-api.penpencil.co
+  https://analytics-api.penpencil.co/
+  https://analytics-api.penpencil.co/core-analytics/universal/experiments/record
+  https://api.penpencil.co
+  https://api.penpencil.co/gcms-svc
+  https://api.penpencil.co/web-vitals
+  https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+  https://firebase.googleapis.com/v1alpha/projects/-/apps/{app-id}/webConfig
+  https://firebaseinstallations.googleapis.com/v1/projects/${e}/installations
+  https://nextjs.org/docs/app/api-reference/functions/unstable_cache
+  https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams
+  https://nextjs.org/docs/messages/next-dynamic-api-wrong-context
+  https://unleash-edge-prod.penpencil.co/api/frontend
+Quoted API paths in bundles:
+Keyword contexts:
+  ...",()=>i.e(15992).then(i.bind(i,15992)),()=>15992),eC=o("@admin/widgets/qbg/questionListing/QuestionsByCategoryClient",()=>i.e(87959).then(i.bind(i,87959)),()=>87959),eb=(0,n.kF)(ev,"default"),eE=(0,n.kF)(eh,"default"),eI=(0,n.kF)(ef,"default"),ew=(0,
+Read-only GET probes:
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/health
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/questions
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/v1/questions
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/practice-questions
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/neet/questions
+  HTTP 404 text/html; charset=UTF-8       https://pw.live/api/mock-tests
+
+==============================================================================
+SITE Vedantu  start=https://www.vedantu.com/neet
+GET start -> HTTP 200 text/html; charset=utf-8 (650734 bytes)
+Bundles scanned: 22
+API-like hosts: ['analytics.vedantu.com', 'api.dmcdn.net', 'code-assets.vedantu.com', 'commons.vedantu.com', 'growth-cdn.vedantu.com', 'local-seo.vedantuint.net', 'marques.vedantu.com', 'platform.vedantu.com', 'seo-fe.vedantu.com', 'seo-fe.vedantuint.net', 'storage.googleapis.com', 'tools.vedantu.com']
+Base assignments:
+  y = https://connect.facebook.net/en_US/sdk.js
+  src = https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js
+  c = https://commons.vedantu.com/cdn/images/seo
+  t = https://www.youtube.com/channel/
+  s = https://www.vedantu.com
+  n = https://www.vedantu.com
+  p = https://seo-fe.vedantu.com/_next/
+  n = https://reactjs.org/docs/error-decoder.html?invariant=
+  o = https://local-seo.vedantuint.net
+  o = https://seo-fe.vedantuint.net
+Absolute API/question URLs in bundles:
+  http://storage.googleapis.com/vedantu-fos-recorded-session
+  https://api.dmcdn.net/all.js
+  https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams
+  https://player.vimeo.com/api/player.js
+  https://storage.googleapis.com/vedantu-fos
+  https://storage.googleapis.com/vedantu-fos-public-media
+  https://w.soundcloud.com/player/api.js
+  https://www.googleapis.com/upload/storage/v1/b/vedantu-fos-public-media/o
+  https://www.googleapis.com/upload/storage/v1/b/vedantu-fos-recorded-session/o
+  https://www.vedantu.com/jee-advanced/previous-year-question-paper
+  https://www.vedantu.com/jee-main/previous-year-question-paper
+  https://www.vedantu.com/neet/neet-previous-year-question-paper
+  https://www.vedantu.com/quiz/angular-momentum-quiz
+  https://www.vedantu.com/quiz/bernoullis-equation-quiz
+  https://www.vedantu.com/quiz/cube-roots-quiz
+  https://www.vedantu.com/quiz/electric-potential-and-electric-potential-energy-quiz
+  https://www.vedantu.com/quiz/friction-quiz
+  https://www.vedantu.com/quiz/irrational-numbers-quiz
+  https://www.vedantu.com/quiz/ohm%27s-law-quiz
+  https://www.vedantu.com/quiz/polynomials-quiz
+  https://www.vedantu.com/quiz/probability-quiz
+  https://www.vedantu.com/quiz/rational-numbers-quiz
+Quoted API paths in bundles:
+  /api/v1/quiz/attempt/result/
+  /api/v1/quiz/feedback/submit
+  /api/v1/quiz/open/attempt/submit
+  /api/v1/quiz/open/questionSet/
+  /api/v1/quiz/open/recommendations?quizId=
+  /api/v1/quiz/open/topic/
+Keyword contexts:
+  ...t(null==e||null==(a=e.response)?void 0:a.data)}},p=async(e,t,l)=>{let o="/api/v1/quiz/open/questionSet/".concat(t,"?quizId=").concat(l);try{let t=await r.hd.get(o,{subSystem:"growth",apiType:"universal",cookie:(0,r.Ri)(e)||""});return t&&(null==t?voi
+Read-only GET probes:
+  HTTP 404 application/json               https://vedantu.com/api/health
+  HTTP 404 application/json               https://vedantu.com/api/questions
+  HTTP 404 application/json               https://vedantu.com/api/v1/questions
+  HTTP 404 application/json               https://vedantu.com/api/practice-questions
+  HTTP 404 application/json               https://vedantu.com/api/neet/questions
+  HTTP 404 application/json               https://vedantu.com/api/mock-tests
+
+==============================================================================
+SITE Unacademy  start=https://unacademy.com/goal/neet-ug
+GET start -> HTTP 500 text/html; charset=utf-8 (92251 bytes)
+Bundles scanned: 11
+API-like hosts: ['ab.unacademy.com', 'api.eu.amplitude.com', 'api.segment.io', 'api.unacademy.com', 'api2.amplitude.com', 'blog.unacademy.com', 'cms.unacademy.com', 'data.unacademy.com', 'event-server-perf-prod.unacademy.com', 'event-server-prod.unacademy.com', 'fonts.googleapis.com', 'live-quiz.unacademy.com']
+Base assignments:
+  a = https://www.googletagmanager.com/static/service_worker/
+  p = https://static.uacdn.net/production/_next/
+  n = https://reactjs.org/docs/error-decoder.html?invariant=
+  i = https://vitals.vercel-insights.com/v1/vitals
+  t7 = https://app.amplitude.com
+  p = https://cdn.amplitude.com/libs/visual-tagging-selector-1.0.0-alpha.js.gz
+  a = https://api2.amplitude.com/2/httpapi
+  s = https://api.eu.amplitude.com/2/httpapi
+  l = https://api2.amplitude.com/batch
+  u = https://api.eu.amplitude.com/batch
+Absolute API/question URLs in bundles:
+  http://localhost:3000/api/auth
+  https://api.eu.amplitude.com/2/httpapi
+  https://api.eu.amplitude.com/batch
+  https://api.segment.io/v1/track
+  https://api.unacademy.com/
+  https://api2.amplitude.com/2/httpapi
+  https://api2.amplitude.com/batch
+  https://live-quiz.unacademy.com/
+  https://static.uacdn.net/thumbnail/course/testseries-placeholder.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/batchDegreeChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/doctorateChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/highSchoolChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/mastersDegreeChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/noFormalEducationChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/otherChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/professionalDegreeChoice.png
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/years-of-exp01.svg
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/years-of-exp02.svg
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/years-of-exp03.svg
+  https://static.uacdn.net/thumbnail/form-question-choice-icons/years-of-exp04.svg
+  https://static.uacdn.net/web-cms/mock_test_quizes_521a5f770e.svg
+  https://unacademy.com/api/
+Quoted API paths in bundles:
+Keyword contexts:
+  ...much more",label:"Best-in-class learning experience"},{subLabel:"10000+ questions in the question-bank with detailed soultions, report and insights",label:"Tests and unlimited practice"}]},92865:function(e,t,n){"use strict";n.d(t,{zf:function(){retu
+  ...l/[goalSlug]/[goalUID]/saved/notes-6e873200816dfe6e.js"],"/goal/[goalSlug]/[goalUID]/saved/questions":[s,sz,a,c,e,t,o,i,k,sw,an,c9,"static/chunks/pages/goal/[goalSlug]/[goalUID]/saved/questions-1956b9a3da5481e4.js"],"/goal/[goalSlug]/[goalUID]/saved/
+Read-only GET probes:
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/health
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/questions
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/v1/questions
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/practice-questions
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/neet/questions
+  HTTP 404 text/html; charset=utf-8       https://unacademy.com/api/mock-tests
+
+==============================================================================
+SITE Careers360  start=https://www.careers360.com/exams/neet
+GET start -> HTTP 404 text/html; charset=utf-8 (107744 bytes)
+Bundles scanned: 2
+API-like hosts: []
+Base assignments:
+  t = https://reactjs.org/docs/error-decoder.html?invariant=
+  fe = http://www.w3.org/1999/xhtml
+  de = http://www.w3.org/2000/svg
+  t = https://reactjs.org/docs/error-decoder.html?invariant=
+  he = http://a
+Absolute API/question URLs in bundles:
+Quoted API paths in bundles:
+  /api/1/previous-year-questions/
+  /api/1/qna-ask-question/
+  /api/2/qna-questions/
+Read-only GET probes:
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/health
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/questions
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/v1/questions
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/practice-questions
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/neet/questions
+  HTTP 404 text/html; charset=utf-8       https://careers360.com/api/mock-tests
+
+==============================================================================
+SITE Doubtnut  start=https://www.doubtnut.com/neet
+GET start -> HTTP 202 text/html; charset=UTF-8 (2011 bytes)
+Bundles scanned: 1
+API-like hosts: []
+Absolute API/question URLs in bundles:
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/health
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/questions
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/v1/questions
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/practice-questions
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/neet/questions
+  HTTP 202 text/html; charset=UTF-8       https://doubtnut.com/api/mock-tests
+
+==============================================================================
+SITE NEETshala  start=https://neetshala.com/
+GET start -> HTTP 200 text/html; charset=utf-8 (122147 bytes)
+Bundles scanned: 6
+API-like hosts: []
+Base assignments:
+  a = https://www.googletagmanager.com/static/service_worker/
+  f = https://{ga4CollectionSubdomain.}google-analytics.com/g/s/collect
+  d = https://{ga4CollectionSubdomain.}analytics.google.com/g/s/collect
+Absolute API/question URLs in bundles:
+Quoted API paths in bundles:
+Read-only GET probes:
+  HTTP 404 application/json               https://neetshala.com/api/health
+  HTTP 404 application/json               https://neetshala.com/api/questions
+  HTTP 404 application/json               https://neetshala.com/api/v1/questions
+  HTTP 404 application/json               https://neetshala.com/api/practice-questions
+  HTTP 404 application/json               https://neetshala.com/api/neet/questions
+  HTTP 404 application/json               https://neetshala.com/api/mock-tests
+
+Done.
