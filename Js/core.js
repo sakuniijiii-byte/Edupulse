@@ -4310,7 +4310,7 @@ function epImgCands(stems) {
   stems = (Array.isArray(stems) ? stems : [stems]).map(s => String(s || '').trim()).filter(Boolean);
   const out = [];
   stems.forEach(s => {
-    if (/^(https?:|data:|blob:)/i.test(s)) { out.push(s); return; }
+    if (/^(https?:|data:|blob:|\/data\/neetpulse\/)/i.test(s)) { out.push(s); return; }
     const name = s.replace(/^\.?\/?(images|img)\//i, '').replace(/^\/+/, '');
     const m = name.match(/^(.*)\.(png|jpe?g|webp|gif|svg)$/i);
     const stem = m ? m[1] : name;
@@ -4865,8 +4865,8 @@ questionTimes: {},
   setTimeout(() => { renderPracticeQuiz(); }, 50);
 }
 
-function launchTestSession(subj, chapterName, rawQuestions) {
-const durationMins = wizardState.durationMins || 180;
+function launchTestSession(subj, chapterName, rawQuestions, durationMinsOverride) {
+const durationMins = Number(durationMinsOverride) || wizardState.durationMins || 180;
 const endTimestamp = Date.now() + durationMins * 60 * 1000;
 
 Object.assign(quizState, {
@@ -5532,6 +5532,7 @@ if (attemptRecord.mode === 'test') {
   saveTestReviewDetails(attemptRecord.id, reviewItems);
 }
 StorageModule.recordActivity(attempted);
+if (window.EduPulseLibrary && quizState.libraryTest) EduPulseLibrary.recordTestAttempt(quizState, attemptRecord);
 showResultScreen(attemptRecord);
 }
 
@@ -5594,6 +5595,7 @@ ${accuracy >= 80 ? `<div class="rounded-2xl border border-emerald-500/20 bg-emer
 
 function switchTab(tab) {
 if (tab === 'settings') { tab = 'profile'; if (window.epAcct) window.epAcct.open('study'); }
+if (window.EduPulseLibrary) EduPulseLibrary.onTab(tab);
 previousTab = currentTab;
 currentTab = tab;
 document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
@@ -6193,6 +6195,7 @@ main.innerHTML = `
   </div>
 </div>`;
 } else if (currentTab === 'mock') {
+if (window.EduPulseLibrary && EduPulseLibrary.renderTests(main)) return;
 main.innerHTML = `
 <div class="space-y-6 animate-fadeIn max-w-6xl mx-auto">
   <!-- Tests header -->
@@ -6365,6 +6368,8 @@ main.innerHTML = `
     </div>
   `}
 </div>`;
+} else if (currentTab === 'notes') {
+if (window.EduPulseLibrary) EduPulseLibrary.renderNotes(main);
 } else if (currentTab === 'learn') {
 main.innerHTML = buildPracticeHome();
 refreshQuestionCounts(subject).catch(error => console.warn('[EduPulse] Automatic question-bank scan failed:', error));
