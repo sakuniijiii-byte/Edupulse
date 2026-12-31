@@ -1073,6 +1073,7 @@
     } catch (error) {
       notify(error.message || 'Could not prepare this test.', 'error');
       refresh();
+      throw error;
     }
   }
 

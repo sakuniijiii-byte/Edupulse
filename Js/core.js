@@ -3421,22 +3421,36 @@ function openBatchSyllabusModal(testTitle, syllabusList = []) {
   `, `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs">Close</button>`);
 }
 
-async function startBatchTestAttempt(testObj, seriesTitle) {
-  if (window.EduPulseLibrary?.startTest && testObj.batchId && testObj.slug) {
-    try {
-      await window.EduPulseLibrary.startTest(testObj.batchId, testObj.slug);
-      return;
-    } catch (err) {
-      console.warn("EduPulseLibrary.startTest failed, falling back to direct paper loader:", err);
+async function startBatchTestAttempt(testParam, seriesTitle) {
+  let testObj = testParam;
+  if (typeof testParam === 'string') {
+    const list = Array.isArray(batchTestsDatabase) && batchTestsDatabase.length ? batchTestsDatabase : (window.EduPulseCatalog?.seriesDatabase || []);
+    for (const s of list) {
+      const found = (s.tests || []).find(t => t.id === testParam || t.slug === testParam);
+      if (found) { testObj = found; if (!seriesTitle) seriesTitle = s.title; break; }
     }
   }
-  setModal('Preparing CBT Test Paper', testObj.title, `
+  if (!testObj) return;
+
+  const testTitle = testObj.title || testObj.name || 'CBT Test';
+  const sTitle = seriesTitle || (typeof selectedBatchSeries !== 'undefined' && selectedBatchSeries?.title) || testObj.batchName || '';
+
+  setModal('Preparing CBT Test Paper', testTitle, `
     <div class="flex flex-col items-center justify-center py-10 space-y-4">
       <i class="fa-solid fa-spinner fa-spin text-4xl text-teal-600 mb-2"></i>
-      <p class="text-sm font-black text-slate-800 dark:text-slate-100">Loading ${testObj.questions} Questions for ${escapeHtml(testObj.title)}...</p>
-      <span class="text-xs text-slate-500 font-bold">${seriesTitle}</span>
+      <p class="text-sm font-black text-slate-800 dark:text-slate-100">Loading ${testObj.questions || 180} Questions for ${escapeHtml(testTitle)}...</p>
+      <span class="text-xs text-slate-500 font-bold">${escapeHtml(sTitle)}</span>
     </div>
   `);
+
+  try {
+    if (window.EduPulseLibrary?.startTest && testObj.batchId && testObj.slug) {
+      await window.EduPulseLibrary.startTest(testObj.batchId, testObj.slug);
+      return;
+    }
+  } catch (libErr) {
+    console.warn('EduPulseLibrary.startTest failed, falling back to direct paper loader:', libErr);
+  }
 
   try {
     let rawQuestions = null;
@@ -3449,7 +3463,31 @@ async function startBatchTestAttempt(testObj, seriesTitle) {
         const raw = await res.json();
         const list = Array.isArray(raw) ? raw : (raw.qs || raw.questions || []);
         if (list.length > 0) {
-          rawQuestions = list.map((q, i) => { const nq = normalizeQuestion(q, i, testObj.title); return nq && { ...nq, qKey: nq.qKey || `batch_${testObj.id}_${i}`, subject: testObj.subject, sourceChapter: testObj.title }; }).filter(Boolean);
+          rawQuestions = list.map((q, i) => {
+            if (q.content && q.content.qns_content) {
+              const rawStem = q.content.qns_content.text || '';
+              const stem = String(rawStem).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+              const opts = (q.content.options || []).map((o, idx) => {
+                const ot = String(o.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                return ot || `Option ${String.fromCharCode(65 + idx)}`;
+              });
+              let c = 0;
+              try { const a = JSON.parse(q.content.answer); c = Array.isArray(a) ? a[0] : Number(a); } catch (_) {}
+              return {
+                qKey: `batch_${testObj.id}_${i}`,
+                id: q.id || String(i),
+                question: stem || 'Question diagram',
+                options: opts.length >= 2 ? opts : ['A', 'B', 'C', 'D'],
+                correct: Number.isInteger(c) && c >= 0 && c < opts.length ? c : 0,
+                acceptedCorrect: [c],
+                explanation: '',
+                subject: testObj.subject || 'Mixed',
+                sourceChapter: testTitle
+              };
+            }
+            const nq = normalizeQuestion(q, i, testTitle);
+            return nq && { ...nq, qKey: nq.qKey || `batch_${testObj.id}_${i}`, subject: testObj.subject || 'Mixed', sourceChapter: testTitle };
+          }).filter(Boolean);
         }
       }
     } catch (e) {
@@ -6285,7 +6323,7 @@ main.innerHTML = `
               const av = getTestAvailability(t);
               const status = av === 'scheduled' ? '<span class="tp-st is-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i> Scheduled</span>' : av === 'past' ? '<span class="tp-st is-past">Past · practise anytime</span>' : '<span class="tp-st is-live"><i class="fa-solid fa-circle" aria-hidden="true"></i> Available</span>';
               const act = av !== 'scheduled'
-                ? `<button type="button" class="tp-go" onclick="startBatchTestAttempt(${JSON.stringify(t).replace(/"/g, '&quot;')}, '${jsArg(selectedBatchSeries.title)}')">${av === 'past' ? 'Practise paper' : 'Attempt'} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
+                ? `<button type="button" class="tp-go" onclick="startBatchTestAttempt('${jsArg(t.id)}', '${jsArg(selectedBatchSeries.title)}')">${av === 'past' ? 'Practise paper' : 'Attempt'} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
                 : `<span class="tp-opens"><i class="fa-solid fa-lock" aria-hidden="true"></i> Opens ${escapeHtml(t.schedule || 'when announced')}</span>`;
               return `
             <article class="tp-paper${av === 'scheduled' ? ' is-lock' : ''}">
