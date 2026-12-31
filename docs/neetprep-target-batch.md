@@ -347,6 +347,34 @@ NewUI scorebooster pages, (c) gated legacy `video-class` pages (Video Course
 students), and (d) the public path-based `/video-classes/<seg>/<chapter>` catalogue
 enumeration above (lists are public; playing is gated except the 10 free topics above).
 
+## Question totals per batch (2026-12-31 probe)
+
+Definition: sum of `questions{total}` over every node in the course's `tests`
+connection (anonymous GraphQL). Same test nodes are shared/reused across
+batches, so per-batch totals overlap and are **not additive**; placeholder
+tests with `questions{total:0}` exist in several batches.
+
+| Course | Name | Public | Tests | Questions (Σ tests) |
+|---|---|---|---|---|
+| 8 | NEET Course – Complete Syllabus | false | 101 | **16,119** |
+| 5699 | Score Booster 2026 | false | 139 | **10,374** |
+| 5931 | Target Batch Vital in CBT mode – NEET'27 | true | 77 | **9,080** |
+| 1508 | 2 Level (NEET & AIIMS) All India Test Series 2022 | false | 37 | **7,196** |
+| 2597 | Masterclass in Biology – Class 11th & 12th Books | false | 105 | **7,000** |
+| 141 | NEET Course – Complete Syllabus (English) | false | 33 | **6,199** |
+| 8405 | Target Batch Ascend in CBT mode – NEET'27 | false | 30 | **2,280** |
+| 7415 | Target Batch in CBT mode for NEET'28 | true | 29 | **2,180** |
+| 7679 | Ignite Batch in CBT mode for NEET'28 | true | 29 | **2,180** |
+| 6194 | Score Booster 2027 | false | 79 | **1,974** |
+| 6228 | Combo Masterclass in Biology – NCERT Companion 2027 | true | 0 | **0** |
+
+Notes: Score Booster 2026 = its 79 chapter tests (1,974 Q; identical node set
+in the 2027 course) + 45×180 full papers + 15×20. Vital's 77 = 41×180 + 13×120
++ 7×20 + 16×0. Course 6228 has 0 entries in `tests` but 2 subjects — its
+questions live in the global topic bank (subjects→topics→questionSets/tests;
+census: 1,151 QS / 557 topic-tests across 85 chapters), which is separate from
+this per-batch test-list accounting.
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
