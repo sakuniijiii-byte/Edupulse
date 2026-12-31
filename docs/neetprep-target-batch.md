@@ -349,6 +349,9 @@ enumeration above (lists are public; playing is gated except the 10 free topics 
 
 ## Question totals per batch (2026-12-31 probe)
 
+> ⚠️ **Superseded (2026-12-31 correction):** the table below sums each course's attached `tests` list (full mocks), **not** the Question Bank. For Practice > Question Bank > Subject > Chapter numbers see “Corrected: Question Bank totals” below.
+
+
 Definition: sum of `questions{total}` over every node in the course's `tests`
 connection (anonymous GraphQL). Same test nodes are shared/reused across
 batches, so per-batch totals overlap and are **not additive**; placeholder
@@ -374,6 +377,135 @@ in the 2027 course) + 45×180 full papers + 15×20. Vital's 77 = 41×180 + 13×1
 questions live in the global topic bank (subjects→topics→questionSets/tests;
 census: 1,151 QS / 557 topic-tests across 85 chapters), which is separate from
 this per-batch test-list accounting.
+
+## Corrected: Question Bank totals — Practice > Question Bank > Subject > Chapter (2026-12-31)
+
+Supersedes the per-batch table above. That table summed each course's attached `tests` list (full-length mocks), **not** the Question Bank — wrong for Vital and the other batches.
+
+**Method.** Anonymous GraphQL, per Topic node: Σ `questionSets{edges{node{questions{total}}}}` (the practice sets listed under QB → Subject → Chapter) and, separately, Σ `tests{...}` (timed chapter tests under the same chapter). Edge counts verified against declared `total`s; set/test counts reproduce the 85-chapter census exactly (1,151 sets / 557 tests). Data: `data/neetprep-qb-bank-totals.json`.
+
+**The bank is shared.** Vital `Course:5931` (Subjects 5867–5870), Target NEET'28 `Course:7415` (same Subjects 5867–5870), Ignite `Course:7679` (5933–5936) and Ascend `Course:8405` (4976–4979) all resolve — verified topic-by-topic for all 16 subject nodes — to the **identical 85 Topic nodes** (Physics 7953–7982, Chemistry 7921–7952 + 11641, Botany 7899–7919, Zoology 7983–7997). So every 2027/28 CBT batch shows the **same** Question Bank totals:
+
+| Subject | Question-set questions | Chapter-test questions |
+|---|---|---|
+| Physics (29) | 19,255 | 4,314 |
+| Chemistry (24) | 14,546 | 3,089 |
+| Botany (17) | 11,204 | 3,294 |
+| Zoology (15) | 10,281 | 2,609 |
+| **Total (85 chapters)** | **55,286** | **13,306** |
+
+**Caveats**
+
+- Sets overlap: the same question can sit in several sets (e.g. PYQ sets ⊂ Recommended MCQs), so 55,286 counts questions *across sets*, not unique questions. The legacy QB chapter page advertises unique counts (Electric Charges and Fields: "Practice 347 questions" unique vs 634 across its 16 sets).
+- `tests` (13,306) are separate timed tests listed under each chapter, not part of the practice question sets.
+- Older/alternate trees are **not** summed yet: English `Course:141` (Subjects 476–479; Physics topics 7799–7828 — a parallel English bank), `Course:8` NEET Course (Subjects 53–56, legacy topics 622–719), Bio Masterclass `Course:2597` (Subjects 2963/2964, topics 10189+), Combo `Course:6228` (Subjects 5077/5078, topics 11982+). Score Booster `Course:5699`/`6194` and Test Series `Course:1508` have no subject tree — no Question Bank, tests only.
+
+### Chapter-wise QB questions (question-set questions / chapter-test questions)
+
+**Physics (29)** — total 19,255 / 4,314
+
+| Chapter | Question-set questions | Chapter-test questions |
+|---|---|---|
+| Work,Energy and Power | 789 | 234 |
+| Motion in A Plane | 603 | 301 |
+| Thermal Properties of Matter | 598 | 84 |
+| Moving Charges and Magnetism | 880 | 150 |
+| Atoms | 524 | 50 |
+| Laws of Motion | 797 | 282 |
+| Thermodynamics | 690 | 168 |
+| Magnetism and Matter | 461 | 203 |
+| Nuclei | 572 | 68 |
+| Kinetic Theory of Gases | 535 | 75 |
+| Electromagnetic Induction | 581 | 219 |
+| Semiconductor Electronics | 813 | 90 |
+| Oscillations | 724 | 114 |
+| Alternating Current | 666 | 150 |
+| Systems of Particles and Rotational Motion | 929 | 228 |
+| Gravitation | 667 | 102 |
+| Waves | 664 | 74 |
+| Electromagnetic Waves | 562 | 121 |
+| Units and Measurement | 685 | 152 |
+| Electric Charges and Fields | 634 | 160 |
+| Ray Optics and Optical Instruments | 878 | 111 |
+| Mathematical Tools | 293 | 243 |
+| Mechanical Properties of Solids | 420 | 105 |
+| Electrostatic Potential and Capacitance | 794 | 206 |
+| Wave Optics | 558 | 76 |
+| Current Electricity | 985 | 226 |
+| Mechanical Properties of Fluids | 669 | 133 |
+| Dual Nature of Radiation and Matter | 681 | 68 |
+| Motion in A Straight Line | 603 | 121 |
+
+**Chemistry (24)** — total 14,546 / 3,089
+
+| Chapter | Question-set questions | Chapter-test questions |
+|---|---|---|
+| Reaction Mechanism - Organic Chemistry | 20 | 57 |
+| Chemical Bonding and Molecular Structure | 910 | 205 |
+| Structure of Atom | 753 | 255 |
+| Chemical Kinetics | 740 | 88 |
+| Aldehydes, Ketones and Carboxylic Acids | 748 | 100 |
+| Classification of Elements and Periodicity in Properties | 628 | 240 |
+| The p-Block Elements (XI) | 405 | 54 |
+| Amines | 534 | 83 |
+| Biomolecules | 466 | 30 |
+| Organic Chemistry - Some Basic Principles And Techniques | 912 | 516 |
+| Hydrocarbons | 730 | 149 |
+| The p-Block Elements (XII) | 673 | 55 |
+| Thermodynamics | 742 | 138 |
+| The d and f Block Elements | 687 | 57 |
+| Coordination Compounds | 725 | 105 |
+| Equilibrium | 956 | 81 |
+| Redox Reactions | 440 | 106 |
+| Solutions | 697 | 159 |
+| Some Basic Concepts Of Chemistry | 651 | 219 |
+| Electrochemistry | 674 | 127 |
+| Alcohols,Phenols and Ethers | 630 | 91 |
+| Haloalkanes and Haloarenes | 604 | 141 |
+| Differentiations & Conversions - Organic Chemistry | 0 | 33 |
+| Salt Analysis | 221 | 0 |
+
+**Botany (17)** — total 11,204 / 3,294
+
+| Chapter | Question-set questions | Chapter-test questions |
+|---|---|---|
+| Photosynthesis in Higher Plants | 622 | 114 |
+| Organisms and Populations | 644 | 213 |
+| Ecosystem | 540 | 152 |
+| Biodiversity and Conservation | 566 | 153 |
+| Plant Growth and Development | 470 | 119 |
+| Cell Cycle and Cell Division | 465 | 168 |
+| Cell - The unit of Life | 746 | 302 |
+| Respiration in Plants | 495 | 131 |
+| Molecular Basis of Inheritance | 1120 | 254 |
+| Biological Classification | 750 | 190 |
+| Principles of Inheritance & Variation | 937 | 170 |
+| Morphology of Flowering Plants | 928 | 226 |
+| Plant Kingdom | 697 | 319 |
+| Anatomy of Flowering Plants | 626 | 238 |
+| Sexual Reproduction in Flowering Plants | 790 | 264 |
+| The Living World | 295 | 185 |
+| Microbes in Human Welfare | 513 | 96 |
+
+**Zoology (15)** — total 10,281 / 2,609
+
+| Chapter | Question-set questions | Chapter-test questions |
+|---|---|---|
+| Biomolecules | 793 | 93 |
+| Biotechnology and its Application | 557 | 167 |
+| Animal Kingdom | 781 | 247 |
+| Structural Organisation in Animals | 881 | 206 |
+| Biotechnology Principles and Processes | 714 | 206 |
+| Human Reproduction | 857 | 261 |
+| Excretory Products and their Elimination | 524 | 92 |
+| Neural Control and Coordination | 494 | 202 |
+| Body Fluids and Circulation | 684 | 195 |
+| Breathing and Exchange of Gases | 516 | 172 |
+| Human Health and Disease | 855 | 201 |
+| Reproductive Health | 507 | 185 |
+| Chemical Coordination and Integration | 666 | 78 |
+| Locomotion and Movement | 640 | 146 |
+| Evolution | 812 | 158 |
 
 ## Not probed
 
