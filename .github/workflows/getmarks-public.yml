@@ -1,0 +1,115 @@
+name: getmarks-public
+
+# Two anonymous routes to MARKS data, both run on a GitHub-hosted runner
+# (real egress; no token, no login, nothing that needs credentials):
+#
+#   1. public-probe  — every GET endpoint the live bundle calls
+#      (docs/getmarks-probe/live-chunks.json) probed WITHOUT a token, to find
+#      routes that answer 200 anonymously (the authenticated ones answer 401).
+#   2. public-crawl  — the site's public, server-rendered question pages
+#      https://www.getmarks.app/exams/questions/<slug>-<24hexId> (stem, four
+#      options, correct option, worked solution), crawled breadth-first from
+#      a few seeds via the "related question" links on each page.
+#
+# Outputs are committed to docs/getmarks-public/ and uploaded as the
+# getmarks-public artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Max public question pages to crawl
+        default: '200'
+      dump:
+        description: Also dump __NEXT_DATA__ of the first page (schema discovery)
+        type: boolean
+        default: false
+  push:
+    branches: [arena/3f5bb551-edupulse]
+    paths:
+      - .github/workflows/getmarks-public.yml
+      - scripts/getmarks-public-questions.mjs
+      - scripts/getmarks-probe.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: getmarks-public-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MAX: ${{ inputs.max || '200' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Reachability (public pages + API host)
+        run: |
+          curl -sS -m 20 -o /dev/null -w 'www.getmarks.app/questions: %{http_code}\n' \
+            'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a'
+          curl -sS -m 20 -o /dev/null -w 'production.getmarks.app/api/v4/neet/books: %{http_code}\n' \
+            'https://production.getmarks.app/api/v4/neet/books'
+
+      - name: Probe every bundle endpoint without a token
+        run: |
+          mkdir -p docs/getmarks-public
+          node scripts/getmarks-probe.mjs --no-auth --from-recon docs/getmarks-probe/live-chunks.json \
+            --json --save docs/getmarks-public/probe-out --summary docs/getmarks-public/public-probe.md \
+            > docs/getmarks-public/public-probe.json || true
+          node -e "
+            const r=require('./docs/getmarks-public/public-probe.json');
+            const pub=r.filter(x=>x.status>=200&&x.status<300);
+            console.log('probed',r.length,'· 2xx:',pub.length);
+            for(const x of pub) console.log('  PUBLIC', x.status, x.path, JSON.stringify(x.shape||{}).slice(0,120));
+            const by={}; for(const x of r) by[x.status]=(by[x.status]||0)+1; console.log('status histogram', JSON.stringify(by));
+          "
+
+      - name: Crawl public question pages
+        run: |
+          DUMP=""
+          if [ "${{ inputs.dump }}" = "true" ]; then DUMP="--dump-props"; fi
+          node scripts/getmarks-public-questions.mjs --max "$MAX" --out docs/getmarks-public $DUMP \
+            --seed 'https://www.getmarks.app/exams/questions/polar-molecules-are-the-molecules-66bcc019ae81d148616b269a' \
+            --seed 'https://www.getmarks.app/exams/questions/a-horizontal-force-10-n-is-applied-to-66bcc0b0ae81d148616b2b52' \
+            --seed 'https://www.getmarks.app/exams/questions/a-body-cools-from-a-temperature-3-t-66bcbf7bae81d148616b21ac'
+          head -30 docs/getmarks-public/public-questions.md
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/getmarks-public
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "chore(getmarks): public endpoint probe + public question crawl [bot]"
+          BRANCH="${GITHUB_REF_NAME#refs/heads/}"
+          git pull --rebase --autostash origin "$BRANCH" || true
+          git push origin "HEAD:$BRANCH"
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## MARKS public routes"
+            echo
+            if [ -f docs/getmarks-public/public-probe.md ]; then head -60 docs/getmarks-public/public-probe.md; fi
+            echo
+            if [ -f docs/getmarks-public/public-questions.md ]; then head -40 docs/getmarks-public/public-questions.md; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: getmarks-public
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            docs/getmarks-public/

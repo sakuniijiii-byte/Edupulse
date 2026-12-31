@@ -20,6 +20,7 @@
 // problem) · 3 = transport/network errors.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 // The JSON API lives on production.getmarks.app; web.getmarks.app is the SPA
@@ -35,8 +36,9 @@ function parseArgs(argv) {
     list: false, json: false, noAuth: false, save: null, summary: null,
     token: null, tokenFile: null,
     exam: null, subject: null, chapter: null, book: null, module: null, test: null, question: null,
+    fromRecon: null,
   };
-  const flagsWithValue = new Set(['base', 'suite', 'limit', 'timeout-ms', 'save', 'summary', 'token', 'token-file', 'exam', 'subject', 'chapter', 'book', 'module', 'test', 'question']);
+  const flagsWithValue = new Set(['base', 'suite', 'limit', 'timeout-ms', 'save', 'summary', 'token', 'token-file', 'exam', 'subject', 'chapter', 'book', 'module', 'test', 'question', 'from-recon']);
   for (let i = 0; i < argv.length; i++) {
     let arg = argv[i];
     if (!arg.startsWith('--')) continue;
@@ -61,6 +63,7 @@ function parseArgs(argv) {
         case 'module': out.module = value; break;
         case 'test': out.test = value; break;
         case 'question': out.question = value; break;
+        case 'from-recon': out.fromRecon = value; break;
       }
     } else if (key === 'list') out.list = true;
     else if (key === 'json') out.json = true;
@@ -81,6 +84,8 @@ Options:
   --book <id>                   neet-bookBundle book id (from /api/v4/neet/books)
   --module <id>                 neet module id (ncert / marks-selected / pyq-marked-ncert)
   --question <id>               question id
+  --from-recon <live-chunks.json> probe every GET endpoint the bundle recon found
+                                (unique paths from calls[]; ideal for finding public routes)
   --test <id>                   custom-test id
   --limit <n>                   page limit for cpyqb questions (default 300)
   --token <jwt>                 bearer token (prefer GETMARKS_TOKEN or --token-file)
@@ -175,7 +180,33 @@ function buildEndpoints(ctx) {
   add('v4-assignment-instructions', 'questions', '/api/v4/assignment/student/instructions', 'Assignment student instructions');
   add('v2-notebook-all', 'questions', '/api/v2/notebook/all?offset=0&limit=35', 'Notebooks list');
 
-  return eps.filter((p) => ctx.suite === 'all' || p.suite === ctx.suite);
+  const picked = eps.filter((p) => ctx.suite === 'all' || p.suite === ctx.suite);
+  if (!ctx.fromRecon) return picked;
+
+  // endpoints harvested from a live-chunks.json (getmarks-recon.mjs)
+  const recon = JSON.parse(readFileSync(ctx.fromRecon, 'utf8'));
+  const seen = new Set();
+  const out = [];
+  for (const c of recon.calls || []) {
+    if (String(c.method).toUpperCase() !== 'GET') continue;
+    const base = (c.base || '').replace(/\/+$/, '');
+    const pathOnly = c.path.startsWith('/') ? c.path : '/' + c.path;
+    if (!base.includes('getmarks.app')) continue;
+    if (/\/(auth|payment|checkout|order|otp|referral|tracker)\b/i.test(pathOnly)) continue;
+    if (/\?.*(token|otp|code)=/i.test(pathOnly)) continue;
+    const key = base + pathOnly;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      id: 'recon-' + String(out.length + 1).padStart(3, '0'),
+      suite: 'recon',
+      method: 'GET',
+      path: key,
+      note: 'from live bundle: ' + (c.chunk || '?'),
+    });
+  }
+  if (!out.length) { console.error('no GET endpoints found in ' + ctx.fromRecon); process.exit(1); }
+  return out;
 }
 
 function describe(value) {
@@ -198,7 +229,7 @@ function describe(value) {
 }
 
 async function probe(ep, ctx, token) {
-  const url = ctx.base + ep.path;
+  const url = /^https?:\/\//.test(ep.path) ? ep.path : ctx.base + ep.path;
   const headers = { Accept: 'application/json, text/plain, */*' };
   if (token) headers.Authorization = 'Bearer ' + token;
   const ctrl = new AbortController();
@@ -236,7 +267,7 @@ async function probe(ep, ctx, token) {
 async function main() {
   const ctx = parseArgs(process.argv.slice(2));
   if (ctx.help) { process.stdout.write(HELP); return 0; }
-  if (!['books', 'questions', 'all'].includes(ctx.suite)) { console.error(`--suite must be books|questions|all (got ${ctx.suite})`); return 1; }
+  if (!['books', 'questions', 'all', 'recon'].includes(ctx.suite)) { console.error(`--suite must be books|questions|all|recon (got ${ctx.suite})`); return 1; }
 
   // token: never log it
   let token = ctx.token;
