@@ -128,6 +128,17 @@ subdomains (`neet.`, `neetgpt.`, `api.`, `study.`, `course.`, `batch.`,
 currently returns a CNAME to a dead ELB target with no A record
 (Google DoH, Status 3) — a dangling-looking DNS record, noted as fact only.
 
+A fourth pass (NEET doc §2.6) found one more student-facing host on the
+same ELB: **`pinjratod-analysis.arivihan.com`** — the Doctors Batch
+OMR-analysis landing (“Upload Your Official NEET OMR Sheet”, paper-code +
+file-drop steps; root fetched only, nothing uploaded). Research-derived
+marketing guesses (`pinjratod.`, `advitiya.`, `doctors-batch.`, `dropper(s).`,
+`yoddha.`, `abhyas.`) do not resolve, while several 2024–25 CT-log
+operational names (logging/media/nonprod/staging flavoured) do still
+resolve in DNS (Google DoH-sample-verified) — those were deliberately
+**not** HTTP-probed and are not student endpoints on current evidence
+(see NEET doc §2.6.3; addresses omitted there).
+
 | URL | Observation |
 |---|---|
 | `/` | Onboarding app shell: “Aapka lakshya kya hai?” (what is your goal), medium picker. Title “Arivihan – India's First Vernacular Online Learning Platform”. |
@@ -182,6 +193,7 @@ OK   tutor-agent-frontend.arivihan.com       (same three addresses)
 FAIL arivihan.app                            gaierror: Name or service not known
 FAIL events.arivihan.com                     gaierror: No address associated with hostname (§4.4)
 OK   app.arivihan.com                        CNAME k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com -> same 3 IPs (§4.1, via Google DoH)
+OK   pinjratod-analysis.arivihan.com         CNAME k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com -> same 3 IPs (§4.1 note / NEET doc §2.6.1, via Google DoH)
 OK   d30lmobgrc5gb8.cloudfront.net          (multiple CloudFront A/AAAA)
 OK   d2ztt6so6c3jo0.cloudfront.net          (multiple CloudFront A/AAAA)
 ```

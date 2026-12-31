@@ -246,6 +246,137 @@ company that ~5,000 students used its NEET offering in the recent cycle,
 three securing top-100 ranks. Treat company-cited figures as claims in
 that article, not as measurements from this probe.
 
+### 2.6 Fourth pass — deep online research, then evidence-based guessing (2026-12-31)
+
+This pass started from web research (batch-offer posts, video descriptions,
+press coverage) and only then guessed. HTTP fetching was limited to hosts
+that research showed are **publicly linked as student-facing** (“Website
+Link”, “Study on the Web”, purchase/diagnostic shortlinks). Guessed and
+CT-log operational names were checked at DNS level only (see §2.6.3).
+
+#### 2.6.1 New live NEET host found via research: `pinjratod-analysis.arivihan.com`
+
+Not guessed blindly — the name appears verbatim as “Website Link:
+https://pinjratod-analysis.arivihan.com/” in Doctors Batch 2027
+free-class video descriptions (search-surfaced via the Shivani/faculty
+channels), and forwarded Doctors Batch posts use it as the diagnostic entry
+point (“Pehle 1000 users ko ₹2,499 … warna … ₹9,999”).
+
+| URL | Evidence |
+|---|---|
+| `https://pinjratod-analysis.arivihan.com/` | **Live.** Title “Arivihan · Pinjratod Analysis”. Hinglish landing: “Let's find where your next marks are leaking… Apni NEET performance ka detailed AI Analysis sirf 2 minute me pao.” **STEP 1 Paper Code** (“OMR sheet ke top par likha hota hai”), **STEP 2 OMR Sheet** drag-&-drop / Browse Files, “JPG PNG PDF Max 10 MB”, “Aapki OMR aur marks 100% secure rehte hain”. Root page fetched only — **no paper code entered, no file selected/uploaded, nothing submitted.** Google DoH: CNAME (TTL 300) to the same `k8s-internalprodarivi-…ap-south-1.elb.amazonaws.com` ELB → same 3 IPs as apex/app/browser. Wayback CDX (collapsed, limit 50): exactly **one** capture — root, 2026-07-19, HTTP 200. |
+
+Shortlinks followed live this pass (fetcher final URL; campaign parameters
+are stripped by the fetcher, targets below are what resolved):
+
+| Shortlink | Label in source | Resolves to |
+|---|---|---|
+| `bit.ly/3Rtc94e` | “Visit Our Website” (PINJRA TOD videos) | `pinjratod-analysis.arivihan.com/` |
+| `bit.ly/3TpFoW8` | “quick diagnostic lo…” (Doctors Batch posts) | `pinjratod-analysis.arivihan.com/` |
+| `bit.ly/4wokzt0` | “Get Your NEET Analysis” (video descriptions) | `pinjratod-analysis.arivihan.com/` |
+| `bit.ly/4wDZdrr` | “Download the ARIVIHAN App” (PINJRA TOD videos) | Play `id=arivihan.technologies.doubtbuzzter2` |
+| `bit.ly/4buFoKI` | Doctors Batch buy / EarlyBird posts | Play `id=arivihan.technologies.doubtbuzzter2` |
+
+Labelled but **not individually fetched** this pass (targets inferred only
+from the fetched pattern above — treat as unconfirmed): `bit.ly/4tgrwM7`
+(channel-links #1), `bit.ly/4f4Jfka`, `bit.ly/4ff2QOA`, `bit.ly/4bCfxk5`,
+`bit.ly/4zPYzsm`, `bit.ly/4gKpajD` (app-download labels),
+`bit.ly/44nr6ba` (analysis label), `bit.ly/NEETArivihan-App` (EarlyBird
+label), `bit.ly/4w3Xb3C` (diagnostic repost). `bit.ly/4C4629g`
+(“NEETGPT Pre-Registrations Open”, seen again in Nov video descriptions)
+remains unresolved via the fetcher (HTTP 500 in pass 1) — plausibly the
+dead `events.…` landing, still inference only.
+
+#### 2.6.2 Doctors Batch / PINJRA TOD timeline (search-surfaced; fetched where noted)
+
+- **28 June (year as described):** “PINJRA TOD | Revolution For NEET
+  Droppers | Belief Launch LIVE” — description: unveiling **Doctors Batch
+  2027**, “Through Advitiya 2027”, event date 28 June 7 PM. Its links are
+  `bit.ly/4wDZdrr` (app) and `bit.ly/3Rtc94e` (→ pinjratod-analysis, above).
+  The same description contains a WhatsApp channel (`whatsapp.com/channel/0029Vb7K…`)
+  and Instagram (`instagram.com/neetdropper…`) — both truncated in every
+  snippet/extraction obtained, full handles **not** recovered this pass.
+- **Early July:** search-surfaced forwarded posts (Telemetr mirrors of
+  faculty/other NEET channels and the `@drshivani` channel snippet)
+  announce Doctors Batch Day 01–06 free YouTube classes (Anushka Ma'am,
+  Shivani Ma'am, Prince Sir), a 7-day trial claim in a Short title, and
+  “Doctors Batch - Starts 6th July, Orientation LIVE 5 PM”. Offer repeated
+  across posts: ₹9,999 → **₹2,499 first 1,000 students**. Features claimed
+  in-post: Pinjratod Analysis, Personalised Path, Interactive Live
+  Classes, Live DPP Discussion. These posts are second-hand mirrors/
+  snippets, not pages fetched directly this pass (except as noted next).
+- **Fetched directly:** `https://t.me/s/anushkamaamchemistry` (chunk 0,
+  posts 3490–3501+, 13 Oct–2 Nov): PDF notes (Alkenes, Alkynes and
+  Benzene), live-class links, and embedded video descriptions that
+  corroborate earlier passes — e.g. “📌 Study on the Web:
+  https://app.arivihan.com” (AIR-1 Mahesh session) and a direct
+  “NEET GPT Pre registrations open: https://events.arivihan.com/” line.
+  Faculty channel `@drshivani` (Dr Shivani Bhargava Biology) was
+  search-surfaced only this pass.
+- **Nov–Dec:** the NEETGPT push documented in §2.1–2.4 (₹1,499 → ₹2,999 →
+  ₹999/₹499 offers), same Play-app funnel, overlapping faculty
+  (Anushka/Shivani/Prince). A further batch name, **Yoddha Batch
+  (RE-NEET 2026)**, appears in channel snippets — no endpoint found for it.
+
+**Doctors Batch vs NEETGPT — still unconfirmed.** Public evidence shows a
+June/July Doctors Batch 2027 push (PINJRA TOD, ₹2,499/₹9,999, OMR-analysis
+funnel) followed by a Nov NEETGPT push (₹1,499/₹2,999, `events.…` funnel),
+both into the same app with overlapping faculty. Whether NEETGPT renamed,
+repacked or runs alongside Doctors Batch cannot be settled from public
+pages (in-app catalogue has remained login-gated in all passes). Do not
+equate them.
+
+#### 2.6.3 Guessing round 2 — DNS-first, evidence-derived names only
+
+Marketing-style guesses from research batch names, sandbox DNS
+(`getaddrinfo`), **all no-DNS** (`Errno -5`): `pinjratod.`, `advitiya.`,
+`doctors-batch.`, `dropper.`, `droppers.`, `neetdroppers.`, `yoddha.`,
+`abhyas.`
+
+CT-log names from pass 2, re-checked this pass: `personalised-path.`,
+`video-service-prod.`, `psl-service-prod.`, `antmedia.`, `vastu-colab.`,
+`kibana.`, `netbird.nonprod.`, `test.acecloud.`, `agent.acecloud.` (and
+the `acecloud.` base) **do resolve** — sandbox DNS for all of them, with
+Google DoH sample-verification (Status 0, direct A records, *not* the main
+ELB) for `personalised-path.`, `kibana.` and `test.acecloud.`.
+`tutor.` still returns no A record in the sandbox resolver
+(`Errno -2`), consistent with the dangling CNAME in §2.5.
+
+**Deliberate restraint:** those operational-sounding names (logging-UI,
+media-service, nonprod-VPN and staging/agent flavoured) were **not
+HTTP-fetched** this pass. There is no evidence any of them is a
+student-facing course endpoint, and fetching admin/operational roots is
+outside a no-login public-marketing probe. Corrected status vs pass 2:
+“exists in CT logs” → “also currently resolves in DNS”; still **not** a
+usable NEET endpoint on current evidence. (Operational addresses omitted
+from this report.) Wayback CDX sample for `browser.arivihan.com*`
+(first 50 collapsed entries) showed only `_next/static` assets from
+2026-11-14/12-12 — no new HTML routes in that slice (later entries unread).
+
+#### 2.6.4 Disambiguation + press/company research context (search-sourced)
+
+- **`neetgpt.com` is not Arivihan's NEETGPT.** Fetched this pass: it
+  redirects to a GoDaddy “domain for sale / parked” page. A third-party
+  Telegram channel post promoting it as a free predictor does not make it
+  an Arivihan endpoint. Arivihan's NEETGPT funnel remains §2.1–2.3.
+- **Funding (press/registry reporting, not probe evidence):** Series A
+  announced 2026-09-30 — $10M from existing investors Accel + Prosus
+  (some outlets $10.2M incl. ~$0.2M GSF-linked angels), total raised
+  >$15M; pre-Series A $4.17M (July 2025, Prosus-led); seed $750k via
+  Accel Atoms (Mar 2024, per Elets 2025-07-31). Valuation ~₹570 crore
+  (~$60M) is Entrackr/regulatory-filing-based reporting (Accel ~23.54%,
+  Prosus ~18.57% post-round), not a company-announced figure. Latest
+  reported financials: FY25 revenue ₹3.14 crore, net loss ₹4.45 crore
+  (FY24 revenue ₹21.29 lakh); FY26 not yet filed at reporting. Company-
+  cited claims in coverage: ₹51 plan drew ~4–4.5 lakh students; ~5,000
+  used the NEET offering in the recent cycle, three top-100 ranks (TOI).
+  Founding year is reported inconsistently (2022 in most coverage,
+  2024 in Entrackr) — flagged, not resolved here.
+- **Unofficial APK mirrors** (search-surfaced, nothing downloaded):
+  Aptoide lists v2.23.76 (2026-11-26), APKPure v2.23.83 (2026-12-26) for
+  package `arivihan.technologies.doubtbuzzter2`. Third-party mirrors,
+  not official endpoints.
+
 ---
 
 ## 3. Newly found, NEET-applicable (not NEET-specific)
@@ -317,4 +448,9 @@ curl -sI https://arivihan.com/blog/category/neet | head
 curl -s "https://dns.google/resolve?name=events.arivihan.com&type=A"
 curl -s "https://web.archive.org/cdx/search/cdx?url=events.arivihan.com%2F*&output=json&limit=50"
 curl -s "https://crt.sh/?q=events.arivihan.com&output=json"
+
+# Fourth-pass checks (pinjratod-analysis host; CT names DNS-only - do not fetch)
+curl -s "https://dns.google/resolve?name=pinjratod-analysis.arivihan.com&type=A"
+curl -s "https://web.archive.org/cdx/search/cdx?url=pinjratod-analysis.arivihan.com*&output=json&limit=50&collapse=urlkey"
+curl -sIL https://bit.ly/3TpFoW8   # diagnostic shortlink -> pinjratod-analysis root
 ```
