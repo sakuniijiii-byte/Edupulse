@@ -363,6 +363,21 @@ const CHAPTER_ALIASES = new Map(Object.entries({
   'anatomy of flowering plants': 'Morphology and Anatomy of Flowering Plants',
   'photosynthesis in higher plants': 'Photosynthesis in Plants',
   'the living world': 'Diversity in the Living World',
+  // Chemistry: EduVibe chapter names → EduPulse catalog chapters
+  'equilibrium': 'Chemical and Ionic Equilibrium',
+  'aldehydes, ketones and carboxylic acids': 'Oxygen-Containing Compounds',
+  'alcohols, phenols and ethers': 'Oxygen-Containing Compounds',
+  'general principles and processes of isolation of elements': 'Purification and Characterisation',
+  'thermodynamics': 'Chemical Thermodynamics',
+  'electrochemistry': 'Electrochemistry and Redox Reactions',
+  'redox reactions': 'Electrochemistry and Redox Reactions',
+  'the p-block elements': 'p-Block Elements',
+  'the p-block elements (xii)': 'p-Block Elements',
+  'the d and f-block elements': 'd- and f-Block Elements',
+  'classification of elements and periodicity in properties': 'Classification of Elements and Periodicity',
+  'chemical bonding and molecular structure': 'Chemical Bonding',
+  'amines': 'Nitrogen-Containing Compounds',
+  'organic chemistry: some basic principles and techniques': 'General Organic Chemistry',
 }));
 function mapChapter(pwChapterName, eduSubject, catalog) {
   const alias = CHAPTER_ALIASES.get(String(pwChapterName || '').toLowerCase().trim());

@@ -153,7 +153,7 @@ jobs:
           if [ -f scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json ]; then
             node scripts/import-eduvibe-infinite-practice.mjs \
               --from=scripts/eduvibe-infinite-capture/eduvibe-actions-capture.json \
-              --keep-remote --write-index \
+              --chapter-index=0 --keep-remote --write-index \
               || echo "(import failed — banks unchanged)"
           fi
 
