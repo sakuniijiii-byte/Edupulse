@@ -194,6 +194,50 @@ def probe_site(name: str, start_url: str, impersonate: bool) -> None:
             probe_urls.append(url)
         if len(probe_urls) >= 14:
             break
+    # Second-pass candidates: exact paths/hosts discovered in bundles
+    # during the first pass (read-only GETs only; no submit/write paths).
+    extra = {
+        "NTA ExamPrepKaro": [
+            "https://abhyas-be.nta.gov.in/",
+            "https://abhyas-be.nta.gov.in/api/health",
+        ],
+        "Embibe": [
+            "https://api.embibe.com/",
+            "https://api.embibe.com/api/health",
+        ],
+        "Physics Wallah": [
+            "https://api.penpencil.co/",
+            "https://api.penpencil.co/gcms-svc",
+            "https://admin-api.penpencil.co/v1/admin/gcms-svc",
+            "https://unleash-edge-prod.penpencil.co/api/frontend",
+        ],
+        "Vedantu": [
+            "https://www.vedantu.com/api/v1/quiz/open/topic/",
+            "https://www.vedantu.com/api/v1/quiz/open/questionSet/",
+            "https://www.vedantu.com/api/v1/quiz/open/recommendations?quizId=1",
+            "https://www.vedantu.com/neet/neet-previous-year-question-paper",
+        ],
+        "Unacademy": [
+            "https://api.unacademy.com/",
+            "https://live-quiz.unacademy.com/",
+            "https://api.unacademy.com/api/v1/questions",
+        ],
+        "Careers360": [
+            "https://www.careers360.com/api/1/previous-year-questions/",
+            "https://www.careers360.com/api/2/qna-questions/",
+            "https://www.careers360.com/api/1/qna-ask-question/",
+        ],
+        "NEETshala": [
+            "https://neetshala.com/api/",
+            "https://api.neetshala.com/",
+        ],
+        "Doubtnut": [
+            "https://api.doubtnut.com/",
+            "https://www.doubtnut.com/api/v1/questions",
+        ],
+    }
+    probe_urls.extend(extra.get(name, []))
+
     seen: set[str] = set()
     for url in probe_urls:
         if url in seen:
