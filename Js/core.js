@@ -2275,6 +2275,16 @@ const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 // Structured Vault Resources Array
 const RESOURCE_VAULT_ITEMS = [
   {
+    "id": "ep-revision-notes-page",
+    "title": "NEET Pulse Revision Notes Library",
+    "platform": "EduPulse",
+    "category": "Revision & Notes",
+    "subtag": "Notes",
+    "badge": "82 Chapters",
+    "desc": "Dedicated revision portal with 915 chapter topics, diagrams, formulas and PYQs",
+    "url": "/notes.html"
+  },
+  {
     "id": "su-sarvam-1",
     "title": "CodeXStudys Sarvam",
     "platform": "Sarvam",

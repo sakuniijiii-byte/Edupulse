@@ -806,7 +806,7 @@
     if (ticket !== serial || state.view !== 'notes') return;
     if (!state.subject) {
       main.innerHTML = `<div class="ep-lib-shell">
-        ${pageHeader('NEET Pulse · Revision library', 'Revision Notes', 'Choose a subject, open a chapter, and read organised notes, diagrams, tables, and PYQs.', '', '', `<button type="button" class="ep-lib-button secondary" data-ep-lib="tests-home">${icon('fa-layer-group')}Test library</button>`)}
+        ${pageHeader('NEET Pulse · Revision library', 'Revision Notes', 'Choose a subject, open a chapter, and read organised notes, diagrams, tables, and PYQs.', '', '', `<a href="/notes.html" class="ep-lib-button primary">${icon('fa-arrow-up-right-from-square')}Dedicated Notes Page</a><button type="button" class="ep-lib-button secondary" data-ep-lib="tests-home">${icon('fa-layer-group')}Test library</button>`)}
         <div class="ep-lib-section-title"><h3>Subjects</h3><span>${state.subjects.length} subjects · 82 chapters</span></div>
         <div class="ep-lib-grid">${state.subjects.map(subjectCard).join('') || errorCard('No revision subjects are available.', 'retry', 'Try again')}</div>
       </div>`;
@@ -1028,12 +1028,13 @@
       button.innerHTML = `${icon('fa-layer-group w-5')} Batch Library`;
       anchor.after(button);
     }
-    if (anchor && !document.getElementById('nav-notes')) {
-      const button = document.createElement('button');
-      button.type = 'button'; button.id = 'nav-notes'; button.dataset.tab = 'notes'; button.dataset.epLib = 'notes-home';
-      button.innerHTML = `${icon('fa-note-sticky w-5')} Revision Notes`;
+    if (anchor && !document.getElementById('nav-notes') && !document.getElementById('nav-notes-page')) {
+      const link = document.createElement('a');
+      link.id = 'nav-notes'; link.href = '/notes.html';
+      link.className = anchor.className || '';
+      link.innerHTML = `${icon('fa-note-sticky w-5')} Revision Notes`;
       const notesAnchor = document.getElementById('nav-neet-library') || anchor;
-      notesAnchor.after(button);
+      notesAnchor.after(link);
     }
   }
 

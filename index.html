@@ -2530,6 +2530,7 @@ html body .dv2 .bz-btn{border-radius:999px}
 <button onclick="switchTab('dashboard')" id="nav-dashboard" class="active"><i class="fa-solid fa-chart-pie w-5"></i> Today</button>
 <button onclick="switchTab('learn')" id="nav-learn"><i class="fa-solid fa-bolt w-5 text-amber-500"></i> Practice <small style="margin-left:auto;background:linear-gradient(135deg, #a3e635 0%, #84cc16 100%);color:#1a3a04;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900" id="learn-nav-badge">79</small></button>
 <button onclick="switchTab('mock')" id="nav-mock"><i class="fa-solid fa-wand-magic-sparkles w-5"></i> Tests <small style="margin-left:auto;background:linear-gradient(135deg,#0d9488,#0f766e);color:#ffffff;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900">180Q CBT</small></button>
+<a href="/notes.html" id="nav-notes-page" style="display:flex;align-items:center;gap:0.75rem;width:100%;padding:0.75rem 1rem;border-radius:1rem;color:inherit;font-weight:700;font-size:0.875rem;text-decoration:none;transition:background-color 0.15s"><i class="fa-solid fa-note-sticky w-5 text-indigo-500"></i> Revision Notes <small style="margin-left:auto;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#ffffff;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:900">82 Ch</small></a>
 <button onclick="switchTab('progress')" id="nav-progress"><i class="fa-solid fa-chart-line w-5"></i> Progress</button>
 <button onclick="epOpenFocus()" id="nav-focus"><i class="fa-solid fa-stopwatch w-5"></i> Focus &amp; Planner</button>
 <button onclick="switchTab('campus')" id="nav-campus"><i class="fa-solid fa-circle-nodes w-5"></i> Circles</button>
@@ -2678,6 +2679,7 @@ html body .dv2 .bz-btn{border-radius:999px}
   <button type="button" class="bn-item active" data-tab="dashboard" onclick="switchTab('dashboard')"><i class="fa-solid fa-house"></i><span>Today</span></button>
   <button type="button" class="bn-item" data-tab="learn" onclick="switchTab('learn')"><i class="fa-solid fa-bolt"></i><span>Practice</span></button>
   <button type="button" class="bn-item" data-tab="mock" onclick="switchTab('mock')"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Tests</span></button>
+  <a href="/notes.html" class="bn-item" style="text-decoration:none"><i class="fa-solid fa-note-sticky text-indigo-500"></i><span>Notes</span></a>
   <button type="button" class="bn-item" data-tab="focus" id="bn-focus" onclick="epOpenFocus()"><i class="fa-solid fa-stopwatch"></i><span>Focus</span></button>
   <button type="button" class="bn-item" data-tab="progress" onclick="switchTab('progress')"><i class="fa-solid fa-chart-line"></i><span>Progress</span></button>
   
@@ -4975,6 +4977,16 @@ const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 
 // Structured Vault Resources Array
 const RESOURCE_VAULT_ITEMS = [
+  {
+    "id": "ep-revision-notes-page",
+    "title": "NEET Pulse Revision Notes Library",
+    "platform": "EduPulse",
+    "category": "Revision & Notes",
+    "subtag": "Notes",
+    "badge": "82 Chapters",
+    "desc": "Dedicated revision portal with 915 chapter topics, diagrams, formulas and PYQs",
+    "url": "/notes.html"
+  },
   {
     "id": "su-sarvam-1",
     "title": "CodeXStudys Sarvam",
@@ -21699,6 +21711,16 @@ const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 
 // Structured Vault Resources Array
 const RESOURCE_VAULT_ITEMS = [
+  {
+    "id": "ep-revision-notes-page",
+    "title": "NEET Pulse Revision Notes Library",
+    "platform": "EduPulse",
+    "category": "Revision & Notes",
+    "subtag": "Notes",
+    "badge": "82 Chapters",
+    "desc": "Dedicated revision portal with 915 chapter topics, diagrams, formulas and PYQs",
+    "url": "/notes.html"
+  },
   {
     "id": "su-sarvam-1",
     "title": "CodeXStudys Sarvam",

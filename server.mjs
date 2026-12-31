@@ -79,6 +79,7 @@ const server = createServer(async (req, res) => {
   }
 
   if (pathname === "/" || pathname === "/auth/callback") pathname = "/index.html";
+  if (pathname === "/notes" || pathname === "/revision-notes") pathname = "/notes.html";
   const filePath = path.resolve(root, `.${pathname}`);
   if (!filePath.startsWith(`${root}${path.sep}`)) {
     res.writeHead(403);
