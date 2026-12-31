@@ -38,7 +38,7 @@ GET_PROBES = [
     ("tb5931 subjects",     f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7Bsubjects%7Bedges%7Bnode%7Bid%20name%20topics%7Btotal%7D%7D%7D%7D%7D%7D"),
     ("tb5931 tests",        f"{BASE}/graphql?query=%7Bcourse(id%3A%22Q291cnNlOjU5MzE%3D%22)%7Btests(first%3A2)%7Bedges%7Bnode%7Bid%20name%20numQuestions%20durationInMin%20free%7D%7D%7D%7D%7D"),
     # Questions access (returns stem + correctOptionIndex anonymously; first:1 only)
-    ("tb qs first question", f"{BASE}/graphql?query=%7Btest(id%3A%22VGVzdDoxMTU1Mzk4%22)%7Bid%20name%20numQuestions%20questions(first%3A1)%7Bedges%7Bnode%7Bid%20question%20options%20correctOptionIndex%7D%7D%7D%7D%7D"),
+    ("tb qs first q +tags/expl", f"{BASE}/graphql?query=%7Btest(id%3A%22VGVzdDoxMTU1Mzk4%22)%7Bid%20name%20questions(first%3A1)%7Bedges%7Bnode%7Bid%20question%20options%20correctOptionIndex%20explanation%20explanationWithoutAudio%20ncert%20tags%7Bedges%7Bnode%7Btag%20seqId%20public%7D%7D%7D%20topics(first%3A1)%7Bedges%7Bnode%7Bid%20name%7D%7D%7D%7D%7D%7D%7D%7D"),
     ("question Question:1",  f"{BASE}/graphql?query=%7Bquestion(id%3A%22UXVlc3Rpb246MQ%3D%3D%22)%7Bid%20question%20options%20correctOptionIndex%20level%7D%7D"),
 ]
 

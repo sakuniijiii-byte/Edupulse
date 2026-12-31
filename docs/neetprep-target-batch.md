@@ -71,6 +71,31 @@ Field names (`fee`, `allOffers`, addons/complimentaryAddons, `neet25Offers`…)
 come from the app's `GetCourseDetail` query; the minimal set above is verified
 live. Swap `Q291cnNlOjU5MzE=` → `Q291cnNlOjg0MDU=` for Ascend.
 
+## Questions access (follow-up probe, same day)
+
+Both entry points returned **full question text including the correct answer**,
+with no Authorization header (single-question samples only):
+
+1. **Via question set:** `{test(id:"VGVzdDoxMTU1Mzk4"){questions(first:1){edges{node{id question options correctOptionIndex}}}}`
+   → `Question:3551` (amino-acids stem, Zoology/Biomolecules set),
+   `correctOptionIndex: 0`.
+2. **Direct lookup:** `{question(id:"UXVlc3Rpb246MQ=="){id question options correctOptionIndex level}}`
+   → `Question:1` (assertion–reason stem), `correctOptionIndex: 2`, `level: null`.
+
+Field quirks:
+
+- `options` contains only labels — `["(1)","(2)","(3)","(4)"]`; option text is
+  embedded in the `question` string as numbered lines.
+- `correctOptionIndex` is exposed pre-login alongside the stem.
+- `explanation` is **path-dependent**: via direct `question(id:)` it returned
+  `""` / `explanationWithoutAudio: null`, but via `test → questions` the same
+  question (3551) returned populated fields — `explanationWithoutAudio:
+  "PAGE 143, XI NCERT"`, `explanation` = (audio-element markup ×2) + that text.
+- `tags` (both paths, on 3551): `[{tag:"NCERT", seqId:0, public:true}]`.
+  `topics(first:1)` returned empty edges either way; `ncert: true`.
+- Question IDs are sequential integers inside the base64 global ID, so direct
+  enumeration is trivially possible. Not performed beyond samples above.
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
