@@ -1,0 +1,815 @@
+{
+  "generatedAt": "2026-12-31",
+  "target": "https://unacademy.com/goal/neet-ug/YOTUH/practice",
+  "probeScript": "scripts/probe-unacademy-neetug-practice.mjs",
+  "liveProbeMethod": "Browser fetch tool against public URLs (sandbox direct egress to unacademy.com is blocked: curl SSL reset; node fetch 'fetch failed' on all seeds). Exact HTTP status numbers are stated only where exposed; generic fetch failures are recorded as such.",
+  "scriptVerification": {
+    "selfTest": "node scripts/probe-unacademy-neetug-practice.mjs --self-test -> 15/15 PASS (local fixture server: robots parsing, hub/topic/concept extraction, bogus-topic 404, bogus-concept soft-fallback, buildId discovery, no stem leakage, Next-data not fetched by default)",
+    "liveRunInSandbox": "all seeds classification=unreachable (fetch failed); JSON/Markdown still written gracefully"
+  },
+  "robots": {
+    "url": "https://unacademy.com/robots.txt",
+    "status": "ok (fetched via browser tool)",
+    "disallows": [
+      "/health/",
+      "/health",
+      "/search/",
+      "/search",
+      "/learner/",
+      "/learner",
+      "/embed/",
+      "/embed",
+      "/educator",
+      "/subscribe/thank-you",
+      "/scholarship/school/UNSAT",
+      "/api/",
+      "/api",
+      "/content/wp-content/",
+      "/_next/data/",
+      "/unsupported-on-mobile",
+      "/quiz/*/attempts/",
+      "/quiz/*/solutions/",
+      "/plus/course/",
+      "/validate-supported-browser.js",
+      "/*?practice_problem=true/"
+    ],
+    "allows": [
+      "/content/wp-content/*.pdf$",
+      "/"
+    ],
+    "sitemap": "https://unacademy.com/web-sitemap.xml"
+  },
+  "liveProbes": [
+    {
+      "id": "P2",
+      "path": "/goal/neet-ug/YOTUH/practice/topics",
+      "result": "ok",
+      "title": "NEET UG Practice Topics and Questions Online",
+      "topicsEnumerated": 69
+    },
+    {
+      "id": "P3",
+      "path": "/goal/neet-ug/YOTUH/practice",
+      "result": "ok, login-walled",
+      "title": "My Practice | NEET UG | Unacademy",
+      "notes": "educator sets (0 of 5 / 0 of 10 attempted); Full syllabus All topics 22.7K questions (claimed); PYQ 1 exam 1.4K questions (claimed); login/create-account wall present"
+    },
+    {
+      "id": "P4",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/EXLON",
+      "result": "ok",
+      "title": "NEET UG Physical Chemistry Practice Questions",
+      "quickPracticeOf": 5,
+      "conceptCount": 19
+    },
+    {
+      "id": "P5",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/MKWST",
+      "result": "ok",
+      "title": "NEET UG Organic Chemistry Practice Questions",
+      "quickPracticeOf": 5,
+      "conceptCount": 25
+    },
+    {
+      "id": "P6",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/UGZKV",
+      "result": "ok",
+      "title": "NEET UG Kinematics Practice Questions",
+      "quickPracticeOf": 5,
+      "conceptCount": 2
+    },
+    {
+      "id": "P7",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/RPBED",
+      "result": "ok",
+      "title": "NEET UG Cell - The Unit of Life Practice Questions",
+      "quickPracticeOf": 5,
+      "conceptCount": 4,
+      "notes": "some options are images on uaimage.uacdn.net/quiz/..."
+    },
+    {
+      "id": "P8",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/BMHHP",
+      "result": "ok",
+      "title": "Practice General Topics & Mole Concept - NEET UG Offered by Unacademy",
+      "quickPracticeOf": 5
+    },
+    {
+      "id": "P9",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/ZZZZZ",
+      "result": "fetch failed (consistent with 404; exact status not exposed by fetch tool)",
+      "bogus": true
+    },
+    {
+      "id": "P10",
+      "path": "/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/ZZZZZ",
+      "result": "ok - soft fallback to parent EXLON topic page",
+      "bogus": true,
+      "notes": "returned topic title/H1/concepts; option order differed from P4 -> quick-practice sample is randomised per request"
+    }
+  ],
+  "findings": [
+    "Hub route pattern: /goal/neet-ug/YOTUH/practice/topics/<5-char CODE>; 69 codes (Chemistry 3, Physics 22, Biology 44).",
+    "Concept route pattern: .../practice/topics/<TOPIC>/concept/<5-char CODE>; unknown concept codes soft-fall back to the topic page (no 404).",
+    "Anonymous topic/concept pages expose a 'Quick practice - Question 1 of 5' randomised teaser; no answer key observed in server-rendered text.",
+    "Every topic/concept page carries 'Get unlimited practice with NEET UG subscription'; full bank (22.7K claimed on /practice) is login/subscription-gated.",
+    "No public REST/GraphQL practice API documentation found. Next-data templates derived from __NEXT_DATA__ buildId are robots-disallowed (/_next/data/, /api/) and were not fetched.",
+    "Hosts in public markup: static.uacdn.net (assets), uaimage.uacdn.net (quiz option images)."
+  ],
+  "apiCandidateTemplates": [
+    {
+      "pathTemplate": "/_next/data/<buildId>/goal/neet-ug/YOTUH/practice/topics.json",
+      "robotsDisallowedBy": "/_next/data/",
+      "probed": false
+    },
+    {
+      "pathTemplate": "/_next/data/<buildId>/goal/neet-ug/YOTUH/practice/topics/EXLON.json",
+      "robotsDisallowedBy": "/_next/data/",
+      "probed": false
+    },
+    {
+      "pathTemplate": "/_next/data/<buildId>/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/BMHHP.json",
+      "robotsDisallowedBy": "/_next/data/",
+      "probed": false
+    }
+  ],
+  "topics": [
+    {
+      "code": "EXLON",
+      "name": "Physical Chemistry",
+      "subject": "Chemistry",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON",
+      "conceptsLiveSampled": [
+        {
+          "code": "BMHHP",
+          "name": "General Topics & Mole Concept",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/BMHHP"
+        },
+        {
+          "code": "LQAJP",
+          "name": "Atomic Structure",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/LQAJP"
+        },
+        {
+          "code": "KODPT",
+          "name": "Chemical Equilibrium",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/KODPT"
+        },
+        {
+          "code": "FVLMC",
+          "name": "Gases & Liquid States",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/FVLMC"
+        },
+        {
+          "code": "UELVT",
+          "name": "Energetics & Thermodynamics",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/UELVT"
+        },
+        {
+          "code": "DCGFH",
+          "name": "Ionic Equilibrium",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/DCGFH"
+        },
+        {
+          "code": "YLEZI",
+          "name": "Redox Reaction",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/YLEZI"
+        },
+        {
+          "code": "OKGSX",
+          "name": "Chemical Bonding",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/OKGSX"
+        },
+        {
+          "code": "MQZVW",
+          "name": "Solid State",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/MQZVW"
+        },
+        {
+          "code": "IIWZG",
+          "name": "Solutions",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/IIWZG"
+        },
+        {
+          "code": "MYISP",
+          "name": "Electrochemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/MYISP"
+        },
+        {
+          "code": "CHZUI",
+          "name": "Chemical Kinetics",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/CHZUI"
+        },
+        {
+          "code": "UPDRS",
+          "name": "Surface Chemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/UPDRS"
+        },
+        {
+          "code": "WXKSG",
+          "name": "Thermodynamics",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/WXKSG"
+        },
+        {
+          "code": "DXWVW",
+          "name": "Structure of Atom",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/DXWVW"
+        },
+        {
+          "code": "EQMYZ",
+          "name": "Mole Concept & Concentration terms",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/EQMYZ"
+        },
+        {
+          "code": "KEHMN",
+          "name": "Liquid Solution",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/KEHMN"
+        },
+        {
+          "code": "PIEWY",
+          "name": "Redox Reaction, Nomenclature, General Organic Chemistry,",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/PIEWY"
+        },
+        {
+          "code": "AEZBQ",
+          "name": "Coordination Chemistry & Stereoisomerism",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EXLON/concept/AEZBQ"
+        }
+      ],
+      "conceptCountLiveSampled": 19
+    },
+    {
+      "code": "JXBZM",
+      "name": "Inorganic Chemistry",
+      "subject": "Chemistry",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/JXBZM"
+    },
+    {
+      "code": "MKWST",
+      "name": "Organic Chemistry",
+      "subject": "Chemistry",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST",
+      "conceptsLiveSampled": [
+        {
+          "code": "RNKHY",
+          "name": "Practical Organic Chemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/RNKHY"
+        },
+        {
+          "code": "VHXPJ",
+          "name": "Basic Principles",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/VHXPJ"
+        },
+        {
+          "code": "ZTZYU",
+          "name": "Acids and Bases",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/ZTZYU"
+        },
+        {
+          "code": "DSJVE",
+          "name": "Alkanes & Alkyl Halides",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/DSJVE"
+        },
+        {
+          "code": "DMBDM",
+          "name": "Alkenes & Alkynes Halides",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/DMBDM"
+        },
+        {
+          "code": "UURPH",
+          "name": "Stereochemistry & Isomerism",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/UURPH"
+        },
+        {
+          "code": "JGMVQ",
+          "name": "Radical Reactions",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/JGMVQ"
+        },
+        {
+          "code": "WXXUF",
+          "name": "Alcohols & Ether",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/WXXUF"
+        },
+        {
+          "code": "KPNHS",
+          "name": "Aromatic Hydrocarbons",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/KPNHS"
+        },
+        {
+          "code": "HUERW",
+          "name": "Aldehydes and Ketones",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/HUERW"
+        },
+        {
+          "code": "NHZVM",
+          "name": "Amines",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/NHZVM"
+        },
+        {
+          "code": "JMYTF",
+          "name": "Phenols",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/JMYTF"
+        },
+        {
+          "code": "CQZGD",
+          "name": "Biomolecule, Amino Acid & Protein",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/CQZGD"
+        },
+        {
+          "code": "MGBCO",
+          "name": "Carbene, Carbenoids & Nitrene",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/MGBCO"
+        },
+        {
+          "code": "VOGHB",
+          "name": "Polymers",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/VOGHB"
+        },
+        {
+          "code": "NEMRU",
+          "name": "Everyday Chemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/NEMRU"
+        },
+        {
+          "code": "AAPWC",
+          "name": "Carbohydrates",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/AAPWC"
+        },
+        {
+          "code": "EMGZR",
+          "name": "Amino Acids & Peptides",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/EMGZR"
+        },
+        {
+          "code": "RZOBJ",
+          "name": "Classification and Nomenclature",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/RZOBJ"
+        },
+        {
+          "code": "CWXYO",
+          "name": "Isomerism",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/CWXYO"
+        },
+        {
+          "code": "IPVCJ",
+          "name": "General Organic Chemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/IPVCJ"
+        },
+        {
+          "code": "KELWX",
+          "name": "Hydrocarbons",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/KELWX"
+        },
+        {
+          "code": "FFJFV",
+          "name": "Alcohol, Phenol and Ether",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/FFJFV"
+        },
+        {
+          "code": "OAPPZ",
+          "name": "Aldehyde, Ketones, Carboxylic acids and Derivatives",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/OAPPZ"
+        },
+        {
+          "code": "YBCJB",
+          "name": "Quantitative & Qualitative Analysis of Organic Chemistry",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKWST/concept/YBCJB"
+        }
+      ],
+      "conceptCountLiveSampled": 25
+    },
+    {
+      "code": "OWWVN",
+      "name": "Electricity & Magnetism",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/OWWVN"
+    },
+    {
+      "code": "WZHMF",
+      "name": "Geometrical and Wave Optics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/WZHMF"
+    },
+    {
+      "code": "AXQDF",
+      "name": "Modern Physics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/AXQDF"
+    },
+    {
+      "code": "EWGUZ",
+      "name": "Thermal Physics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EWGUZ"
+    },
+    {
+      "code": "ZSKHU",
+      "name": "Mechanics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ZSKHU"
+    },
+    {
+      "code": "EFAYI",
+      "name": "Waves",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EFAYI"
+    },
+    {
+      "code": "HWMSI",
+      "name": "Solid & Fluid Mechanics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/HWMSI"
+    },
+    {
+      "code": "BFBOX",
+      "name": "Basics & Laboratory",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/BFBOX"
+    },
+    {
+      "code": "TRHIE",
+      "name": "Vectors",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/TRHIE"
+    },
+    {
+      "code": "CUYPN",
+      "name": "Newton laws of motion & Friction",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/CUYPN"
+    },
+    {
+      "code": "NQQMA",
+      "name": "Electrostatics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NQQMA"
+    },
+    {
+      "code": "JMUWW",
+      "name": "Capacitance",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/JMUWW"
+    },
+    {
+      "code": "YDGOX",
+      "name": "Current Electricity",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/YDGOX"
+    },
+    {
+      "code": "UGZKV",
+      "name": "Kinematics",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/UGZKV",
+      "conceptsLiveSampled": [
+        {
+          "code": "HZURS",
+          "name": "River - Boat (man) Problem",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/UGZKV/concept/HZURS"
+        },
+        {
+          "code": "DPAAD",
+          "name": "Rain - Man Problem",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/UGZKV/concept/DPAAD"
+        }
+      ],
+      "conceptCountLiveSampled": 2
+    },
+    {
+      "code": "RDLZF",
+      "name": "Circular Motion",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RDLZF"
+    },
+    {
+      "code": "CJPEW",
+      "name": "Centre of mass and Collision",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/CJPEW"
+    },
+    {
+      "code": "HOYYL",
+      "name": "Rotational motion",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/HOYYL"
+    },
+    {
+      "code": "NJTFP",
+      "name": "Gravitation",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NJTFP"
+    },
+    {
+      "code": "PQKIZ",
+      "name": "Elasticity",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/PQKIZ"
+    },
+    {
+      "code": "UWPBZ",
+      "name": "Fluid Mechanics and Viscosity",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/UWPBZ"
+    },
+    {
+      "code": "XHILD",
+      "name": "Magnetic Effect of Current",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/XHILD"
+    },
+    {
+      "code": "ZWOAX",
+      "name": "Semiconductor & Logic Gates",
+      "subject": "Physics",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ZWOAX"
+    },
+    {
+      "code": "TFWCO",
+      "name": "Diversity of Living Organisms",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/TFWCO"
+    },
+    {
+      "code": "ZZTSK",
+      "name": "Structural Organisation",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ZZTSK"
+    },
+    {
+      "code": "DHYWW",
+      "name": "Cell Structure & Function",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/DHYWW"
+    },
+    {
+      "code": "ASIZO",
+      "name": "Plant Physiology",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ASIZO"
+    },
+    {
+      "code": "BIORF",
+      "name": "Human Physiology",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/BIORF"
+    },
+    {
+      "code": "XQIXZ",
+      "name": "Reproduction",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/XQIXZ"
+    },
+    {
+      "code": "NLMON",
+      "name": "Genetics & Evolution",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NLMON"
+    },
+    {
+      "code": "BTVIL",
+      "name": "Biology & Human Welfare",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/BTVIL"
+    },
+    {
+      "code": "MGUCR",
+      "name": "Biotechnology & Applications",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MGUCR"
+    },
+    {
+      "code": "NUGFL",
+      "name": "Environment & Ecology",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NUGFL"
+    },
+    {
+      "code": "RPBED",
+      "name": "Cell - The Unit of Life",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RPBED",
+      "conceptsLiveSampled": [
+        {
+          "code": "TPJVO",
+          "name": "Endomembrane System",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RPBED/concept/TPJVO"
+        },
+        {
+          "code": "QKFDV",
+          "name": "Cell Membrane",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RPBED/concept/QKFDV"
+        },
+        {
+          "code": "NLPGW",
+          "name": "Animal Cell",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RPBED/concept/NLPGW"
+        },
+        {
+          "code": "HSSDN",
+          "name": "Plant Cell",
+          "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/RPBED/concept/HSSDN"
+        }
+      ],
+      "conceptCountLiveSampled": 4
+    },
+    {
+      "code": "XLTAX",
+      "name": "The Living World",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/XLTAX"
+    },
+    {
+      "code": "WQHQH",
+      "name": "Biological Classification",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/WQHQH"
+    },
+    {
+      "code": "JRGAQ",
+      "name": "Sexual Reproduction in Flowering plants",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/JRGAQ"
+    },
+    {
+      "code": "NXDPD",
+      "name": "Principles of Inheritance and Variation (Genetics)",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NXDPD"
+    },
+    {
+      "code": "SZHEW",
+      "name": "Plant Kingdom",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SZHEW"
+    },
+    {
+      "code": "GVJKO",
+      "name": "Morphology of Flowering Plants",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/GVJKO"
+    },
+    {
+      "code": "ITSCZ",
+      "name": "Human Reproduction",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ITSCZ"
+    },
+    {
+      "code": "GANPJ",
+      "name": "Reproductive Health",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/GANPJ"
+    },
+    {
+      "code": "NIRMS",
+      "name": "Origin and Evolution",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NIRMS"
+    },
+    {
+      "code": "SHPWD",
+      "name": "Human Health and Disease",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SHPWD"
+    },
+    {
+      "code": "VKOKS",
+      "name": "Biotechnology Principles and Processes",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/VKOKS"
+    },
+    {
+      "code": "NDNCI",
+      "name": "Biotechnology and Its Application",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NDNCI"
+    },
+    {
+      "code": "CIWQT",
+      "name": "Microbes in Human Welfare",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/CIWQT"
+    },
+    {
+      "code": "EUXCW",
+      "name": "Organism, Population and Community",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/EUXCW"
+    },
+    {
+      "code": "SHUQR",
+      "name": "Ecosystem",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SHUQR"
+    },
+    {
+      "code": "SBWGK",
+      "name": "Biodiversity and Conservation",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SBWGK"
+    },
+    {
+      "code": "WUQYH",
+      "name": "Anatomy of Flowering Plants",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/WUQYH"
+    },
+    {
+      "code": "SCUHH",
+      "name": "Photosynthesis in Higher Plants",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SCUHH"
+    },
+    {
+      "code": "WQHRR",
+      "name": "Respiration in Plants",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/WQHRR"
+    },
+    {
+      "code": "SLRHD",
+      "name": "Plant Growth and Development",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/SLRHD"
+    },
+    {
+      "code": "MKNLW",
+      "name": "Structural Organisation in Animals",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MKNLW"
+    },
+    {
+      "code": "OJJMI",
+      "name": "Biomolecules",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/OJJMI"
+    },
+    {
+      "code": "ULUFV",
+      "name": "Breathing and Exchange of Gases",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/ULUFV"
+    },
+    {
+      "code": "PKBYK",
+      "name": "Body Fluids and Circulation",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/PKBYK"
+    },
+    {
+      "code": "DASTO",
+      "name": "Excretory Products and their Elimination",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/DASTO"
+    },
+    {
+      "code": "TUQWQ",
+      "name": "Locomotion and Movement",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/TUQWQ"
+    },
+    {
+      "code": "MZTOP",
+      "name": "Skeletal System",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/MZTOP"
+    },
+    {
+      "code": "AWZYB",
+      "name": "Neural Control and Coordination",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/AWZYB"
+    },
+    {
+      "code": "OYVCO",
+      "name": "Chemical Coordination and Intergration",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/OYVCO"
+    },
+    {
+      "code": "OEYRB",
+      "name": "Animal Kingdom",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/OEYRB"
+    },
+    {
+      "code": "JDLAT",
+      "name": "Cell Cycle & Cell Division",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/JDLAT"
+    },
+    {
+      "code": "NGHAH",
+      "name": "Structural Organization in Animals",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/NGHAH"
+    },
+    {
+      "code": "AMSFI",
+      "name": "Animal Kingdom - 2 (Chordata)",
+      "subject": "Biology",
+      "url": "https://unacademy.com/goal/neet-ug/YOTUH/practice/topics/AMSFI"
+    }
+  ],
+  "verdict": "No anonymous EduPulse importer is viable from this surface (randomised 5-question teaser, no observed answer key, full bank login/subscription-gated, /api/ and /_next/data/ robots-disallowed). Reusable output: route/code map for deep links + probe script for re-verification."
+}
