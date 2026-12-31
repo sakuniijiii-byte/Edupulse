@@ -11,7 +11,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: allen-courses-probe
@@ -35,26 +35,12 @@ jobs:
         run: |
           python3 -m py_compile scripts/probe-allen-courses.py
           pip install curl_cffi || true
-          mkdir -p probe-results
-          set +e
-          python3 scripts/probe-allen-courses.py --impersonate chrome --out-dir probe-results/raw $ALLEN_PAGES 2>&1 | tee probe-results/allen-courses-summary.txt
-          echo "PROBE_EXIT=${PIPESTATUS[0]}" >> probe-results/allen-courses-summary.txt
-          set -e
-      - name: Commit probe summary back to branch
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A probe-results
-          if git diff --cached --quiet; then
-            echo "No probe summary changes to commit."
-          else
-            git commit -m "chore: update ALLEN catalog probe summary [skip ci]"
-            git push
-          fi
+          mkdir -p "$RUNNER_TEMP/allen-probe"
+          python3 scripts/probe-allen-courses.py --impersonate chrome --out-dir "$RUNNER_TEMP/allen-probe" $ALLEN_PAGES 2>&1 | tee "$RUNNER_TEMP/allen-probe/summary.txt"
+          test "${PIPESTATUS[0]}" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: allen-courses-probe
-          path: probe-results/raw
+          path: ${{ runner.temp }}/allen-probe
           if-no-files-found: warn
