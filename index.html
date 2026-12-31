@@ -3041,7 +3041,7 @@ function renderFormattedMarkdown(text = '') {
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/\\([A-Za-z]+)/g, (m, k) => TEX[k] != null ? TEX[k] : m);
   const subsup = t => t.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
-  const MATH_RE = /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)/g;
+  const MATH_RE = /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g;
   const mathHtml = (tex, display) => {
     try { if (window.katex) return katex.renderToString(tex, { throwOnError: false, displayMode: !!display, output: 'html' }); } catch (e) {}
     return `<span class="ai-math">${subsup(escapeHtml(texLite(tex))).replace(/[{}]/g, '')}</span>`;
@@ -3055,8 +3055,8 @@ function renderFormattedMarkdown(text = '') {
   };
   const inline = raw => {
     const maths = [];
-    const s = String(raw).replace(MATH_RE, m => {
-      const d = m.startsWith('$$'), tex = (d || m.startsWith('\\(')) ? m.slice(2, -2) : m.slice(1, -1);
+    const s = String(raw).replace(/\\[ \t]*([()\[\]])/g, '\\$1').replace(MATH_RE, m => {
+      const d = m.startsWith('$$') || m.startsWith('\\['), tex = (d || m.startsWith('\\(')) ? m.slice(2, -2) : m.slice(1, -1);
       maths.push(mathHtml(tex.trim(), d)); return '\u0001' + (maths.length - 1) + '\u0002';
     });
     return fmt(s).replace(/\u0001(\d+)\u0002/g, (_, i) => maths[+i]);
@@ -3653,9 +3653,11 @@ function epTexToText(t) {
   return s.replace(/[ \t]{2,}/g, ' ');
 }
 function epPlain(v) {
-  const re = (typeof EP_MATH_RE !== 'undefined') ? EP_MATH_RE : /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/;
-  return String(v ?? '').split(re).map(p => {
+  const re = (typeof EP_MATH_RE !== 'undefined') ? EP_MATH_RE : /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/;
+  return String(v ?? '').replace(/\\[ \t]*([()\[\]])/g, '\\$1').split(re).map(p => {
     if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$')) return epTexToText(p.slice(2, -2));
+    if (p.length > 4 && p.startsWith('\\[') && p.endsWith('\\]')) return epTexToText(p.slice(2, -2));
+    if (p.length > 4 && p.startsWith('\\(') && p.endsWith('\\)')) return epTexToText(p.slice(2, -2));
     if (p.length > 2 && p[0] === '$' && p.endsWith('$')) return epTexToText(p.slice(1, -1));
     return p.replace(/\^([0-9+−-]+)/g, (m, a) => epSupStr(a)).replace(/_([0-9]+)/g, (m, a) => epSubStr(a));
   }).join('').replace(/[ \t]+\n/g, '\n').trim();
@@ -6638,14 +6640,16 @@ setTimeout(() => toast.remove(), 300);
 function escapeHtml(v = '') {
 return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
-const EP_MATH_RE = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/;
+const EP_MATH_RE = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/;
 function epMath(tex, display) {
   try { if (window.katex) return katex.renderToString(tex, { throwOnError: false, displayMode: !!display, output: 'html' }); } catch (e) {}
   return `<span class="ep-math-raw">${escapeHtml(tex)}</span>`;
 }
 function epRichText(v, plain) {
-  return String(v ?? '').split(EP_MATH_RE).map(p => {
+  return String(v ?? '').replace(/\\[ \t]*([()\[\]])/g, '\\$1').split(EP_MATH_RE).map(p => {
     if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$')) return epMath(p.slice(2, -2), true);
+    if (p.length > 4 && p.startsWith('\\[') && p.endsWith('\\]')) return epMath(p.slice(2, -2), true);
+    if (p.length > 4 && p.startsWith('\\(') && p.endsWith('\\)')) return epMath(p.slice(2, -2), false);
     if (p.length > 2 && p[0] === '$' && p.endsWith('$')) return epMath(p.slice(1, -1), false);
     return plain(p);
   }).join('');
@@ -8556,10 +8560,10 @@ function openTestAnalysis(attemptId) {
     const question = item.question;
     const status = item.selected === null ? 'Skipped' : item.selected === question.correct ? 'Correct' : 'Incorrect';
     const statusClass = status === 'Correct' ? 'text-emerald-700' : status === 'Incorrect' ? 'text-rose-700' : 'text-amber-700';
-    const options = question.options.map((option, index) => `<li class="rounded-lg px-3 py-2 text-[11px] ${index === question.correct ? 'bg-emerald-500/10 font-bold text-emerald-800' : index === item.selected ? 'bg-rose-500/10 text-rose-800' : 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}"><span class="mr-2 font-black">${String.fromCharCode(65 + index)}.</span>${escapeHtml(option)}</li>`).join('');
-    const selected = item.selected === null ? 'Not answered' : `${String.fromCharCode(65 + item.selected)}. ${escapeHtml(question.options[item.selected] || '')}`;
-    const correct = `${String.fromCharCode(65 + question.correct)}. ${escapeHtml(question.options[question.correct] || '')}`;
-    return `<details class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><summary class="cursor-pointer text-[11px] font-bold"><span class="${statusClass}">${status}</span> · Q${item.number}${item.marked ? ' · Flagged' : ''} · ${escapeHtml(question.question.slice(0, 100))}${question.question.length > 100 ? '…' : ''}</summary><div class="mt-3 space-y-3"><p class="text-sm font-semibold leading-relaxed">${formatQuizText(question.question)}</p><ul class="grid gap-2">${options}</ul><div class="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2"><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${correct}</p></div>${question.explanation ? `<p class="rounded-lg bg-teal-500/5 p-3 text-xs leading-relaxed">${formatQuizText(question.explanation)}</p>` : ''}<p class="text-[11px] text-slate-400">${item.seconds}s on this question · ${escapeHtml(question.difficulty || 'Difficulty not tagged')}</p></div></details>`;
+    const options = question.options.map((option, index) => `<li class="rounded-lg px-3 py-2 text-[11px] ${index === question.correct ? 'bg-emerald-500/10 font-bold text-emerald-800' : index === item.selected ? 'bg-rose-500/10 text-rose-800' : 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}"><span class="mr-2 font-black">${String.fromCharCode(65 + index)}.</span>${formatQuizText(option)}</li>`).join('');
+    const selected = item.selected === null ? 'Not answered' : `${String.fromCharCode(65 + item.selected)}. ${formatQuizText(question.options[item.selected] || '')}`;
+    const correct = `${String.fromCharCode(65 + question.correct)}. ${formatQuizText(question.options[question.correct] || '')}`;
+    return `<details class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><summary class="cursor-pointer text-[11px] font-bold"><span class="${statusClass}">${status}</span> · Q${item.number}${item.marked ? ' · Flagged' : ''} · ${escapeHtml(epPlain(question.question).slice(0, 100))}${question.question.length > 100 ? '…' : ''}</summary><div class="mt-3 space-y-3"><p class="text-sm font-semibold leading-relaxed">${formatQuizText(question.question)}</p><ul class="grid gap-2">${options}</ul><div class="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2"><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${correct}</p></div>${question.explanation ? `<p class="rounded-lg bg-teal-500/5 p-3 text-xs leading-relaxed">${formatQuizText(question.explanation)}</p>` : ''}<p class="text-[11px] text-slate-400">${item.seconds}s on this question · ${escapeHtml(question.difficulty || 'Difficulty not tagged')}</p></div></details>`;
   }).join('');
   const flagged = questions.some(item => item.marked);
   const missed = questions.some(item => item.selected !== item.question.correct);
@@ -8639,7 +8643,7 @@ function practiseAgainFromResult() {
 
 function openErrorNotebook() {
   const entries = Object.values(StorageModule.get(STORAGE_KEYS.errorNotebook, {}));
-  const content = entries.length ? `<div class="space-y-3">${entries.map((entry, i) => `<article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black uppercase tracking-widest text-rose-600">Mistake ${i + 1}</span><span class="text-[11px] text-slate-400">${entry.attempts?.length || 1} miss${(entry.attempts?.length || 1) === 1 ? '' : 'es'}</span></div><p class="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">${formatQuizText(entry.q?.question || '')}</p><p class="mt-2 text-xs text-slate-500">Correct: ${escapeHtml(entry.q?.options?.[entry.q?.correct] || '—')}</p><p class="mt-1 text-xs font-bold text-rose-600">${escapeHtml(entry.attempts?.at(-1)?.reason || 'Review this concept')}</p></article>`).join('')}</div>` : `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Your notebook is empty. Missed questions will appear here after you tag them.</div>`;
+  const content = entries.length ? `<div class="space-y-3">${entries.map((entry, i) => `<article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black uppercase tracking-widest text-rose-600">Mistake ${i + 1}</span><span class="text-[11px] text-slate-400">${entry.attempts?.length || 1} miss${(entry.attempts?.length || 1) === 1 ? '' : 'es'}</span></div><p class="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">${formatQuizText(entry.q?.question || '')}</p><p class="mt-2 text-xs text-slate-500">Correct: ${formatQuizText(entry.q?.options?.[entry.q?.correct] || '—')}</p><p class="mt-1 text-xs font-bold text-rose-600">${escapeHtml(entry.attempts?.at(-1)?.reason || 'Review this concept')}</p></article>`).join('')}</div>` : `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Your notebook is empty. Missed questions will appear here after you tag them.</div>`;
   setModal('Error Notebook', 'A private revision queue for the questions you miss.', content, `<button onclick="closeModal(); renderView();" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs">Done</button>`);
 }
 
@@ -9026,6 +9030,8 @@ function openChapterLecture(subj, ch) {
 // Header button: search the CURRENT question's text on YouTube
 function epPlainQuestionText(v) {
   return String(v ?? '')
+    .replace(/\\[ \t]*([()\[\]])/g, '\\$1')
+    .replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (m, a, c) => '$' + (a || c) + '$')
     .replace(/\$\$?([^$]+?)\$\$?/g, (m, t) => t
       .replace(/\\text\{([^}]*)\}/g, '$1')
       .replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
@@ -19792,7 +19798,7 @@ function renderFormattedMarkdown(text = '') {
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/\\([A-Za-z]+)/g, (m, k) => TEX[k] != null ? TEX[k] : m);
   const subsup = t => t.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
-  const MATH_RE = /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)/g;
+  const MATH_RE = /\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/g;
   const mathHtml = (tex, display) => {
     try { if (window.katex) return katex.renderToString(tex, { throwOnError: false, displayMode: !!display, output: 'html' }); } catch (e) {}
     return `<span class="ai-math">${subsup(escapeHtml(texLite(tex))).replace(/[{}]/g, '')}</span>`;
@@ -19806,8 +19812,8 @@ function renderFormattedMarkdown(text = '') {
   };
   const inline = raw => {
     const maths = [];
-    const s = String(raw).replace(MATH_RE, m => {
-      const d = m.startsWith('$$'), tex = (d || m.startsWith('\\(')) ? m.slice(2, -2) : m.slice(1, -1);
+    const s = String(raw).replace(/\\[ \t]*([()\[\]])/g, '\\$1').replace(MATH_RE, m => {
+      const d = m.startsWith('$$') || m.startsWith('\\['), tex = (d || m.startsWith('\\(')) ? m.slice(2, -2) : m.slice(1, -1);
       maths.push(mathHtml(tex.trim(), d)); return '\u0001' + (maths.length - 1) + '\u0002';
     });
     return fmt(s).replace(/\u0001(\d+)\u0002/g, (_, i) => maths[+i]);
@@ -20404,9 +20410,11 @@ function epTexToText(t) {
   return s.replace(/[ \t]{2,}/g, ' ');
 }
 function epPlain(v) {
-  const re = (typeof EP_MATH_RE !== 'undefined') ? EP_MATH_RE : /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/;
-  return String(v ?? '').split(re).map(p => {
+  const re = (typeof EP_MATH_RE !== 'undefined') ? EP_MATH_RE : /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/;
+  return String(v ?? '').replace(/\\[ \t]*([()\[\]])/g, '\\$1').split(re).map(p => {
     if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$')) return epTexToText(p.slice(2, -2));
+    if (p.length > 4 && p.startsWith('\\[') && p.endsWith('\\]')) return epTexToText(p.slice(2, -2));
+    if (p.length > 4 && p.startsWith('\\(') && p.endsWith('\\)')) return epTexToText(p.slice(2, -2));
     if (p.length > 2 && p[0] === '$' && p.endsWith('$')) return epTexToText(p.slice(1, -1));
     return p.replace(/\^([0-9+−-]+)/g, (m, a) => epSupStr(a)).replace(/_([0-9]+)/g, (m, a) => epSubStr(a));
   }).join('').replace(/[ \t]+\n/g, '\n').trim();
@@ -23261,14 +23269,16 @@ setTimeout(() => toast.remove(), 300);
 function escapeHtml(v = '') {
 return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
-const EP_MATH_RE = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/;
+const EP_MATH_RE = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/;
 function epMath(tex, display) {
   try { if (window.katex) return katex.renderToString(tex, { throwOnError: false, displayMode: !!display, output: 'html' }); } catch (e) {}
   return `<span class="ep-math-raw">${escapeHtml(tex)}</span>`;
 }
 function epRichText(v, plain) {
-  return String(v ?? '').split(EP_MATH_RE).map(p => {
+  return String(v ?? '').replace(/\\[ \t]*([()\[\]])/g, '\\$1').split(EP_MATH_RE).map(p => {
     if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$')) return epMath(p.slice(2, -2), true);
+    if (p.length > 4 && p.startsWith('\\[') && p.endsWith('\\]')) return epMath(p.slice(2, -2), true);
+    if (p.length > 4 && p.startsWith('\\(') && p.endsWith('\\)')) return epMath(p.slice(2, -2), false);
     if (p.length > 2 && p[0] === '$' && p.endsWith('$')) return epMath(p.slice(1, -1), false);
     return plain(p);
   }).join('');
@@ -24924,10 +24934,10 @@ function openTestAnalysis(attemptId) {
     const question = item.question;
     const status = item.selected === null ? 'Skipped' : item.selected === question.correct ? 'Correct' : 'Incorrect';
     const statusClass = status === 'Correct' ? 'text-emerald-700' : status === 'Incorrect' ? 'text-rose-700' : 'text-amber-700';
-    const options = question.options.map((option, index) => `<li class="rounded-lg px-3 py-2 text-[11px] ${index === question.correct ? 'bg-emerald-500/10 font-bold text-emerald-800' : index === item.selected ? 'bg-rose-500/10 text-rose-800' : 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}"><span class="mr-2 font-black">${String.fromCharCode(65 + index)}.</span>${escapeHtml(option)}</li>`).join('');
-    const selected = item.selected === null ? 'Not answered' : `${String.fromCharCode(65 + item.selected)}. ${escapeHtml(question.options[item.selected] || '')}`;
-    const correct = `${String.fromCharCode(65 + question.correct)}. ${escapeHtml(question.options[question.correct] || '')}`;
-    return `<details class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><summary class="cursor-pointer text-[11px] font-bold"><span class="${statusClass}">${status}</span> · Q${item.number}${item.marked ? ' · Flagged' : ''} · ${escapeHtml(question.question.slice(0, 100))}${question.question.length > 100 ? '…' : ''}</summary><div class="mt-3 space-y-3"><p class="text-sm font-semibold leading-relaxed">${formatQuizText(question.question)}</p><ul class="grid gap-2">${options}</ul><div class="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2"><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${correct}</p></div>${question.explanation ? `<p class="rounded-lg bg-teal-500/5 p-3 text-xs leading-relaxed">${formatQuizText(question.explanation)}</p>` : ''}<p class="text-[11px] text-slate-400">${item.seconds}s on this question · ${escapeHtml(question.difficulty || 'Difficulty not tagged')}</p></div></details>`;
+    const options = question.options.map((option, index) => `<li class="rounded-lg px-3 py-2 text-[11px] ${index === question.correct ? 'bg-emerald-500/10 font-bold text-emerald-800' : index === item.selected ? 'bg-rose-500/10 text-rose-800' : 'bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}"><span class="mr-2 font-black">${String.fromCharCode(65 + index)}.</span>${formatQuizText(option)}</li>`).join('');
+    const selected = item.selected === null ? 'Not answered' : `${String.fromCharCode(65 + item.selected)}. ${formatQuizText(question.options[item.selected] || '')}`;
+    const correct = `${String.fromCharCode(65 + question.correct)}. ${formatQuizText(question.options[question.correct] || '')}`;
+    return `<details class="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><summary class="cursor-pointer text-[11px] font-bold"><span class="${statusClass}">${status}</span> · Q${item.number}${item.marked ? ' · Flagged' : ''} · ${escapeHtml(epPlain(question.question).slice(0, 100))}${question.question.length > 100 ? '…' : ''}</summary><div class="mt-3 space-y-3"><p class="text-sm font-semibold leading-relaxed">${formatQuizText(question.question)}</p><ul class="grid gap-2">${options}</ul><div class="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2"><p><b>Your answer:</b> ${selected}</p><p><b>Correct answer:</b> ${correct}</p></div>${question.explanation ? `<p class="rounded-lg bg-teal-500/5 p-3 text-xs leading-relaxed">${formatQuizText(question.explanation)}</p>` : ''}<p class="text-[11px] text-slate-400">${item.seconds}s on this question · ${escapeHtml(question.difficulty || 'Difficulty not tagged')}</p></div></details>`;
   }).join('');
   const flagged = questions.some(item => item.marked);
   const missed = questions.some(item => item.selected !== item.question.correct);
@@ -25007,7 +25017,7 @@ function practiseAgainFromResult() {
 
 function openErrorNotebook() {
   const entries = Object.values(StorageModule.get(STORAGE_KEYS.errorNotebook, {}));
-  const content = entries.length ? `<div class="space-y-3">${entries.map((entry, i) => `<article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black uppercase tracking-widest text-rose-600">Mistake ${i + 1}</span><span class="text-[11px] text-slate-400">${entry.attempts?.length || 1} miss${(entry.attempts?.length || 1) === 1 ? '' : 'es'}</span></div><p class="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">${formatQuizText(entry.q?.question || '')}</p><p class="mt-2 text-xs text-slate-500">Correct: ${escapeHtml(entry.q?.options?.[entry.q?.correct] || '—')}</p><p class="mt-1 text-xs font-bold text-rose-600">${escapeHtml(entry.attempts?.at(-1)?.reason || 'Review this concept')}</p></article>`).join('')}</div>` : `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Your notebook is empty. Missed questions will appear here after you tag them.</div>`;
+  const content = entries.length ? `<div class="space-y-3">${entries.map((entry, i) => `<article class="rounded-2xl border border-slate-200 dark:border-slate-700 p-4"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black uppercase tracking-widest text-rose-600">Mistake ${i + 1}</span><span class="text-[11px] text-slate-400">${entry.attempts?.length || 1} miss${(entry.attempts?.length || 1) === 1 ? '' : 'es'}</span></div><p class="mt-2 text-sm font-bold text-slate-900 dark:text-slate-100">${formatQuizText(entry.q?.question || '')}</p><p class="mt-2 text-xs text-slate-500">Correct: ${formatQuizText(entry.q?.options?.[entry.q?.correct] || '—')}</p><p class="mt-1 text-xs font-bold text-rose-600">${escapeHtml(entry.attempts?.at(-1)?.reason || 'Review this concept')}</p></article>`).join('')}</div>` : `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">Your notebook is empty. Missed questions will appear here after you tag them.</div>`;
   setModal('Error Notebook', 'A private revision queue for the questions you miss.', content, `<button onclick="closeModal(); renderView();" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs">Done</button>`);
 }
 
@@ -25394,6 +25404,8 @@ function openChapterLecture(subj, ch) {
 // Header button: search the CURRENT question's text on YouTube
 function epPlainQuestionText(v) {
   return String(v ?? '')
+    .replace(/\\[ \t]*([()\[\]])/g, '\\$1')
+    .replace(/\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g, (m, a, c) => '$' + (a || c) + '$')
     .replace(/\$\$?([^$]+?)\$\$?/g, (m, t) => t
       .replace(/\\text\{([^}]*)\}/g, '$1')
       .replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
