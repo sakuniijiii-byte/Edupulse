@@ -131,6 +131,36 @@ JEE-Mains (160), Past-Year splits 2019+ (21) / 2016–18 (5) / 2006–15 (14) /
 `PMT 1985` + `NCERT`, `topics` populated (Electric Charges and Fields →
 Physics), `correctOptionIndex: 2`, `explanationWithoutAudio` just `"(3)"`.
 
+## Lecture videos / YouTube links (Score Booster follow-up)
+
+- Score Booster 2026 = `Course:5699` (₹21,997 → ₹9,997, `public:false`);
+  its product-page FAQ confirms video lectures. But the course node now has
+  `subjects: []` (expired/stripped), so there's no lecture tree via the course.
+- Lectures live on **global Topic nodes**: `topic.videos` is a valid
+  connection (`course.videos`, `course.lectures`, `topic.lectures`,
+  `subject.videos`, root `lectures` are not).
+- Video node fields: `id` (`Video:<seq>`), `name`, **`url`** (a `youtu.be`
+  short link), `youtubeUrl` (exists, returned `null`).
+- Census across all 85 Vital topics (`videos{total}`): **0 everywhere except
+  Chemistry → Salt Analysis** (`Topic:11641`), which has **13**:
+
+  1. #1 Tests given by Alcohol & Carbonyl Groups — https://youtu.be/3QnJmjh5sKw
+  2. #2 Preparation properties and uses of p Nitroacetanilide and Acetanilide — https://youtu.be/6uL4CQbzg7g
+  3. #3 Preparation, Properties & Uses of Mohr Salt & Potash Alum — https://youtu.be/9mRnPVMBOVY
+  4. #4 Detection of Nitrogen, Sulphur, Halogen, and Borax Bead Experiment — https://youtu.be/Cx7x2ZJKY1M
+  5. #5 Detection of Anions: Carbonate, Sulphide and Sulphite ions — https://youtu.be/4nH2eOkAX7A
+  6. #6 Detection of Anions: Nitrite, Acetate, Chloride and Bromide Ions — https://youtu.be/68kucet1B5Y
+  7. #7 Detection of anions: Iodide, Nitrate, Sulphate, Phosphate, and Borate ions — https://youtu.be/3WAoh9mng6M
+  8. #8 Detection of Cations: Ammonium, lead, mercury, and silver ions — https://youtu.be/b9z8_tR-E9o
+  9. #9 Detection of Cations: Mercury(+2), Copper(+2), Bismuth(+3) and Lead(+2) — https://youtu.be/Ea6tAqY104g
+  10. #10 Detection of Cations: Aluminium(+3), Iron(+3), Chromium(+3) and Manganese(+2) ions — https://youtu.be/JA14oBYc9Cc
+  11. #11 Detection of Cations: Cobalt, Barium, Strontium, Magnesium, Ammonium — https://youtu.be/oGN63XA2tKo
+  12. #12 Titration of KMnO4 with Oxalic acid and Mohr salt — https://youtu.be/LtzZu59ga9Q
+  13. #13 Calorimetry – Hydration of CuSO4, Neutralization of acid and base — https://youtu.be/gJ-0TD8_vpA
+
+  Query shape: `{topic(id:"VG9waWM6MTE2NDE="){videos{edges{node{id name url}}}}}`
+  Topics outside Vital's tree were not censused.
+
 ## Not probed
 
 - Purchase/enrol flow (needs OTP login; payment via known
