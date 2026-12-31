@@ -1,6 +1,8 @@
 name: Probe ALLEN courses catalog endpoints
 
 on:
+  push:
+    branches: [arena/1a8b6af2-edupulse]
   workflow_dispatch:
     inputs:
       pages:
