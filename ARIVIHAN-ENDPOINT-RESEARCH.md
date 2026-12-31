@@ -150,9 +150,15 @@ Found in the NEET follow-up search (see `ARIVIHAN-NEET-ENDPOINTS.md` for
 detail): `/` (“NEETGPT Batch | NEET 2027…”, ₹1,499 pre-registration) and
 `/meri-ncert/demo` are search-indexed, but fetching them failed and DNS
 returns `No address associated with hostname` (2026-12-31) — the host
-appears decommissioned/broken after the campaign window. The apex has no
-`/neet` landing page (fetch failed); NEET content on the apex lives under
-`/blog/category/neet` (148 posts) and `/blog/<slug>`.
+appears decommissioned/broken after the campaign window (Wayback Machine
+also has no snapshots of either URL). Its enrol shortlinks were followed in
+the NEETGPT pass: all fetched codes land on the Google Play listing
+`play.google.com/store/apps/details?id=arivihan.technologies.doubtbuzzter2`
+(Arivihan app — the stated delivery surface), with YouTube
+`@NEETArivihan` and Telegram `t.me/ArivihanNeet` as the live public layer.
+The apex has no `/neet` landing page (fetch failed); NEET content on the
+apex lives under `/blog/category/neet` (148 posts) and `/blog/<slug>`.
+Detail: `ARIVIHAN-NEET-ENDPOINTS.md` §2.
 
 ---
 

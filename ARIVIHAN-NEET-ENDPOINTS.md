@@ -81,8 +81,66 @@ posts; `d2ztt6so6c3jo0.cloudfront.net/do_not_delete/…` for others).
 
 Discrepancy to note: the events-page snippet says classes start **25 Nov**,
 while the “NEET Arivihan” YouTube channel description (search snippet) says
-“Classes Starting: 1st December 2026”, batch price ₹2,999. Both are
-secondary snippets; neither was verified on a live page.
+“Classes Starting: 1st December 2026”, batch price ₹2,999.
+
+### 2.1 “Go onto the course” attempts (2026-12-31, this pass)
+
+- **Live host, retried:** `https://events.arivihan.com/`,
+  `http://events.arivihan.com/` and
+  `https://events.arivihan.com/meri-ncert/demo` all still **fail to fetch**;
+  `www.events.arivihan.com` also fails DNS (`Errno -5`). Two independent
+  resolvers (sandbox + platform fetcher) agree the host does not resolve.
+- **Wayback Machine:** `archive.org/wayback/available` returns
+  `{"archived_snapshots": {}}` for **both** indexed URLs — no archived copy
+  to browse either.
+- **Search-index exhaustive-ish check:** repeated `site:events.arivihan.com`
+  searches (`demo`, `"Physics Coach"`, `"meri-ncert/demo"`,
+  `"physics-coach"`, exact-host) return **only the same two URLs** — `/`
+  and `/meri-ncert/demo`. No register/payment/checkout path is indexed.
+  The landing snippet mentions a Physics Coach “Demo try karo →” CTA and
+  UPI/Card/net-banking payment, but neither target URL is exposed by search;
+  they remain unconfirmed (not guessed).
+
+### 2.2 Where the course links actually go (shortlinks followed live)
+
+Every public NEETGPT enrol/app link found on the (live) YouTube/Telegram
+surfaces below was followed with an anonymous fetch. Five of six followed
+codes resolve to the **same Google Play listing**:
+
+`https://play.google.com/store/apps/details?id=arivihan.technologies.doubtbuzzter2`
+— fetched live: title “Arivihan:10th-12th Board, NEET”, developer
+Arivihan Technologies Pvt. Ltd., 1M+ downloads. (`doubtbuzzter2` matches the
+“DoubtBuzzter” name a third-party profiler had mentioned; this is now
+confirmed from the store listing itself.)
+
+| Shortlink | Used as (source) | Followed → final URL |
+|---|---|---|
+| `bit.ly/4C4629g` | “NEETGPT Pre-Registrations Open Now” (multiple YouTube/Telegram posts, Nov) | **Unresolved** — fetcher returned `HTTP 500`, no final URL. Distinct from the others; plausibly the (now-dead) `events.…` landing, but that is an inference, not confirmed. |
+| `bit.ly/4t1IZYu` | “NEETGPT Pre-Registrations Open Now” **and** “Download the Arivihan App” (Grand Launch video `watch?v=mpqzJedfxxI` description; Telegram post 1733, 19 Nov) — note both labels point at the *same* code | Play listing above |
+| `bit.ly/496zkGL` | “Enroll for NEETGPT Batch Now at just 2999/-” (orientation video `youtu.be/XIFlKBNCs38`, via Telegram post 1735, 21 Nov) | Play listing above |
+| `bit.ly/3VhEXib` | “Try NEET GPT Batch now!” (Telegram post 1736, 23 Nov) | Play listing above |
+| `bit.ly/4Co2aQv` | “Explore Now” / “download app & try FREE” / Meri NCERT ₹499 `MN499` (Telegram posts 1738, 1741, 1782) | Play listing above |
+| `bit.ly/4yjeG1x` | “Download the Arivihan App” (YouTube descriptions via Telegram) | Play listing above |
+| `rebrand.ly/ArivihanNEET_App` | “Checkout Arivihan App” (channel description) | Play listing above |
+| `bit.ly/4zHjCwF` | “Explore NEETGPT for FREE” (live `wDwYHXU-IC8` embed, Telegram post 1740) | Not individually fetched (all five fetched codes converge on the Play listing; label suggests the same) |
+| `bit.ly/4yHgd0h` | “Download app & join free demo classes” (Telegram post 1747, 3 Dec) | Not individually fetched (same caveat) |
+
+Limit: the fetcher reports the Play URL without campaign/referrer
+parameters, so per-code attribution cannot be distinguished beyond
+“all land on the app listing”.
+
+### 2.3 Live course surfaces (fetched 2026-12-31)
+
+| Surface | Evidence |
+|---|---|
+| `https://www.youtube.com/@NEETArivihan` | **Live.** Featured: “The New Era of NEET Preparation Begins \| NEETGPT Grand Launch” (`watch?v=mpqzJedfxxI`, 22,123 views in fetched text; 19 Nov, Kota). Sister channels listed: `@neetarivihanhindi`, `@NeetWithArivihan`. |
+| `https://t.me/ArivihanNeet` (+ preview `https://t.me/s/ArivihanNeet`) | **Live.** “Arivihan - NEET Preparation”, 11,270 subscribers, contact `+91-9111566603`, `support@arivihan.com`. Preview posts 1733–1782 (19 Nov–30 Dec) are the richest public source: Grand Launch (19 Nov) → “NEETGPT Batch is here”, ₹2,999, classes from 1 Dec (`youtu.be/XIFlKBNCs38`, post 1735) → free first classes on YouTube (1 Dec, posts 1742–1743) → free demos move **from YouTube into the Arivihan app** (3 Dec, post 1747) → Meri NCERT ₹499 code `MN499` valid 31 Dec–1 Jan (post 1782, 30 Dec). |
+| Google Play listing above | **Live.** This is the delivery endpoint the events snippet promised (“classes … on Arivihan app”). Course content itself is behind app login — not entered. |
+
+So the NEETGPT *web* footprint is: a (now-dead) campaign landing +
+`/meri-ncert/demo` on `events.arivihan.com`, enrolment CTAs that funnel to
+the Play Store app, and YouTube/Telegram as the live public layer. No
+separate NEETGPT API/host was found.
 
 ---
 
@@ -102,10 +160,10 @@ secondary snippets; neither was verified on a live page.
 | NEET JSON/API endpoint on arivihan domains | **None found.** No `api.…` host is linked from any fetched page; none was guessed. The tutor/store/result backends remain unknown (see main report §7). |
 | Separate Physics Coach demo URL | Mentioned in events-page snippet text; URL not found. Unconfirmed. |
 
-External (off-domain, search-sourced, not probed): a “NEET Arivihan”
-YouTube channel (`@NEETArivihan`) carrying NEETGPT/NEET 2027 videos and
-app links. Listed here only because search surfaced it as the public
-discovery path for the batch; it is not an Arivihan-hosted endpoint.
+External (off-domain): the “NEET Arivihan” YouTube channel, Telegram
+channel and Google Play listing are now fetched live (see §2.2–2.3) —
+they are the course's working public surfaces while `events.…` is down,
+but they are not Arivihan-hosted web endpoints.
 
 ---
 
