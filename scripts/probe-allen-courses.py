@@ -118,7 +118,36 @@ def build_headers(auth_token: str | None) -> dict[str, str]:
     return headers
 
 
-def post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: int) -> tuple[int, Any, str]:
+def post_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout: int,
+    impersonate: str | None = None,
+) -> tuple[int, Any, str]:
+    if impersonate:
+        try:
+            from curl_cffi import requests as imp_requests
+        except Exception:
+            print(f"  (curl_cffi not installed; falling back to urllib for --impersonate {impersonate})")
+            impersonate = None
+    if impersonate:
+        last_error_det = ""
+        for _attempt in range(2):
+            try:
+                response = imp_requests.post(
+                    url, json=payload, headers=headers, impersonate=impersonate, timeout=timeout
+                )
+                text = response.text or ""
+                try:
+                    return response.status_code, response.json(), ""
+                except Exception:
+                    return response.status_code, None, text[:500]
+            except Exception as error:  # curl_cffi raises its own error types
+                last_error_det = str(error)
+                time.sleep(1.5)
+        return 0, None, last_error_det
+
     body = json.dumps(payload).encode("utf-8")
     last_error: Exception | None = None
     for attempt in range(3):
@@ -271,6 +300,12 @@ def main() -> int:
     parser.add_argument("pages", nargs="*", help="Catalog page paths/URLs (default: built-in list)")
     parser.add_argument("--out-dir", default="", help="Save raw getPage JSON responses here")
     parser.add_argument("--timeout", type=int, default=30)
+    parser.add_argument(
+        "--impersonate",
+        default="",
+        help="Optional curl_cffi browser impersonation target (e.g. chrome) when "
+        "CloudFront bot rules block the default TLS fingerprint",
+    )
     args = parser.parse_args()
 
     auth_token = os.environ.get("ALLEN_AUTH_TOKEN") or None
@@ -290,7 +325,9 @@ def main() -> int:
         payload_body: dict[str, Any] = {"page_url": path}
         if query:
             payload_body["query_params"] = query
-        status_code, payload, error_detail = post_json(GET_PAGE_URL, payload_body, headers, args.timeout)
+        status_code, payload, error_detail = post_json(
+            GET_PAGE_URL, payload_body, headers, args.timeout, impersonate=args.impersonate or None
+        )
         if summarize(path, status_code, payload, error_detail):
             successes += 1
         if out_dir and payload is not None:
