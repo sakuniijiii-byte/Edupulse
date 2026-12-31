@@ -96,7 +96,8 @@ function parsePage(html, url) {
     const correct = /data-correct="(?:true|1)"/i.test(openTag);
     const badge = (m[1].match(/data-option-badge[^>]*>\s*([^<]*?)\s*</i) || [])[1] || String.fromCharCode(65 + options.length);
     const body = m[1].replace(/<span[^>]*data-option-badge[\s\S]*?<\/span>/i, '');
-    const text = textOf(body);
+    // some pages render the "Correct answer" badge as plain text inside the option
+    const text = textOf(body).replace(/correct answer/gi, '').replace(/\s{2,}/g, ' ').trim();
     if (text) options.push({ label: badge.trim().slice(0, 3), text, correct });
   }
   rec.options = options;

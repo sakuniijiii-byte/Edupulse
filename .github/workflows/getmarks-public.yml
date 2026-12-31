@@ -46,8 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MAX: ${{ inputs.max || '600' }}
-      LISTINGS: ${{ inputs.listings || '40' }}
+      MAX: ${{ inputs.max || '1200' }}
+      LISTINGS: ${{ inputs.listings || '60' }}
     steps:
       - uses: actions/checkout@v4
 
