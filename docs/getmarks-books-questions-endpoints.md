@@ -3,7 +3,7 @@
 **Date:** 2026-12-31 · **Target:** `https://web.getmarks.app` (MARKS app, MathonGo / SCOREMARKS TECHNOLOGIES PVT LTD)
 **Purpose:** map every books-related and questions-related API/page surface of `web.getmarks.app`, record exactly what could be probed (and how), and ship capture/probe tooling for EduPulse that matches the repo's existing "browser capture → static import" policy.
 
-> **Live probe (2026-12-31, GitHub Actions).** The research sandbox had no egress to the target, so the probe and a bundle recon were re-run on a GitHub-hosted runner (`.github/workflows/getmarks-probe.yml`, runs 52980684887 / 52980904901 / 52981153700). Results are committed under `docs/getmarks-probe/` and summarised in **§6b**. They correct two claims from the sandbox pass:
+> **Live probe (2026-12-31, GitHub Actions).** The research sandbox had no egress to the target, so the probe and a bundle recon were re-run on a GitHub-hosted runner (`.github/workflows/getmarks-probe.yml`, latest run 52981596711). Results are committed under `docs/getmarks-probe/` and summarised in **§6b**. They correct two claims from the sandbox pass:
 > 1. the API is **not** on `web.getmarks.app/api/*` (that host answers 404 HTML) — it is on **`https://production.getmarks.app/api/v1..v4`** (401 JSON);
 > 2. the SPA is served from **Cloudflare Pages** (`web-app-34k.pages.dev`), not Vercel.
 
@@ -288,7 +288,7 @@ Pages that export `__N_SSP` (e.g. `textbook/[sectionId]/[bookId]/[chapterId]`) s
 
 ### 6b. Live GitHub-Actions probe (2026-12-31) — the API is on `production.getmarks.app`
 
-Runs: `.github/workflows/getmarks-probe.yml` on `ubuntu-latest` (run ids 52980684887 / 52980904901 / 52981153700, branch `arena/3f5bb551-edupulse`). Committed artifacts: `docs/getmarks-probe/{live-probe,live-probe-apibase,live-chunks}.{json,md}`.
+Runs: `.github/workflows/getmarks-probe.yml` on `ubuntu-latest`, branch `arena/3f5bb551-edupulse` — latest run **52981596711** (2026-12-31, all steps green; earlier iterations 52980684887 / 52980904901 / 52981153700). Committed artifacts: `docs/getmarks-probe/{live-probe,live-probe-apibase,live-chunks}.{json,md}`.
 
 **Host discovery.** The SPA at `web.getmarks.app` is served from Cloudflare Pages (`web-app-34k.pages.dev`; Next.js build id `DgSioHixVf-Z89RfPE73K`). Its own `/api/*` paths are **404 HTML** — the Next.js fallback page (`131440 bytes`, title `MARKS App - IIT JEE & NEET Prep App`). The real API is a separate host, discovered from the shipped bundles:
 
