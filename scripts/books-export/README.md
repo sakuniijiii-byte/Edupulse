@@ -1,9 +1,10 @@
 # Books sources — browser exports
 
-Two companion sites will feed the EduPulse **Books** page. Both gate their
+Three companion sources feed the EduPulse **Books** page. Two gate their
 data (Pikachu: Google sign-in; EduVibe: Cloudflare bot wall on its API host),
-so the data is captured from a signed-in/accessible browser session and
-imported here. Nothing is scraped server-side.
+and the third (MARKS) is behind a login wall, so all data is captured from a
+signed-in/accessible browser session and imported here. Nothing is scraped
+server-side.
 
 ## 1. Pikachu Books questions → `pikachu-export.json`
 
@@ -95,9 +96,103 @@ desktop Chrome only. On Android, use the userscript route instead:
 (The script source is [`books-capture.user.js`](./books-capture.user.js);
 v2 progress bookmarklet: [`pikachu-bookmarklet-v2.txt`](./pikachu-bookmarklet-v2.txt).)
 
+## 3. MARKS (getmarks.app) — books + chapterwise PYQs
+
+Third source: **MARKS / MathonGo** (`https://web.getmarks.app`), a NEET/JEE
+question bank behind a phone-login wall. Full endpoint inventory, probe log
+and confidence ratings live in
+[`docs/getmarks-books-questions-endpoints.md`](../../docs/getmarks-books-questions-endpoints.md).
+All MARKS APIs require `Authorization: Bearer <jwt>`; unauthenticated requests
+land on the `/login/` page, so nothing can be fetched server-side.
+
+Two artifacts come out of a session here:
+
+| File | What it is |
+|---|---|
+| `getmarks-export.json` | Books list (`/api/v4/neet/books`), per-book subjects, Textbook dashboards, cpyqb exam→subject→chapter maps, and **every chapter's questions** (`/api/v3/cpyqb/chapters/{id}/questions`, paginated) |
+| `getmarks-capture.json` | Raw recorder log of `/api/*` calls you made while browsing (fetch + XHR, bodies kept, `auth` flag only) |
+
+### Known ids (from the endpoint research)
+
+| Kind | Id | Notes |
+|---|---|---|
+| cpyqb exam | `615f0e999476412f48314daf` | JEE Main (also `61a8a124e8ce0dc8a5c62d2c` BITSAT, `616059730283de43c87e3e22` NEET) |
+| cpyqb subject | `615f0c729476412f48314dab` Physics · `615f0d109476412f48314dad` Chemistry · `615d70e621450b3f267390c8` Maths |
+| cpyqb chapter | `6160239d176977e9a4bf6528`, `61602410850888466138f07e` | 24-hex ObjectIds |
+| neet module | `68942eb7e8ab0dbd011ad7db` Bio XI-1 · `68942eace8ab0dbd011ac238` Physics XI-1 · `68942eafe8ab0dbd011accdf` Chem XI-1 | NCERT Question Bank modules (`68a2be9d…` family) |
+
+Expected shapes (see the endpoints doc §4/§5 for the full tables):
+
+- `GET /api/v4/neet/books` → `{data:{module:{title}, books:[{_id,title,position,banner:{light,dark},isComingSoon}]}}`
+- `GET /api/v4/neet/books/{bookId}/subjects` → `{data:{module,book,subjects:[{_id,title,shortLabel,icon,position,hasNewBadge}]}}`
+- `GET /api/v3/cpyqb/chapters/{chapterId}/questions?limit=300&offset=N` →
+  `{success,count,filters:{limit,offset,sortBy,isHideOutOfSyllabus,isShowAllQs},data:[{_id,isAttempted,evalStatus,lastPractised,title:{text},questionType,previousYear,yearsAppeared:[{title}],hasVideoSolution,videoSolution:{videoId,provider}}]}`
+
+### Desktop — userscript (recommended)
+
+1. Install Tampermonkey, then open
+   [`getmarks-capture.user.js`](./getmarks-capture.user.js) and accept the install
+   (raw URL once this branch is pushed to GitHub:
+   <https://raw.githubusercontent.com/sakuniijiii-byte/Edupulse/arena/3f5bb551-edupulse/scripts/books-export/getmarks-capture.user.js>).
+2. Open <https://web.getmarks.app/> and **sign in** (phone OTP).
+3. Three buttons appear bottom-right:
+   - **⬤ GM Recorder** — logs every `/api/*` JSON response while you browse
+     (books, TBS chapters, cpyqb practice pages). Tap **⬇ GM Save capture**
+     to download `getmarks-capture.json`.
+   - **⬇ GM Export books + PYQs** — one-tap walk: books → subjects →
+     textbook dashboards → cpyqb exams → subjects → chapters → **all
+     chapterwise PYQs** (300/page, 6 parallel workers, safety snapshot
+     `getmarks-export-partial.json` every 100 chapters). Downloads
+     `getmarks-export.json` with a `stats` block. Keep the tab open.
+   - The token is read from `localStorage`/`sessionStorage`; if absent it
+     prompts once. **The token value is never written into either file.**
+
+### DevTools console (no userscript)
+
+Paste [`getmarks-export.js`](./getmarks-export.js) into the Console on a
+signed-in `web.getmarks.app` tab (same walk as the userscript Export button;
+logs progress per 10 chapters, downloads `getmarks-export.json`).
+
+### Android (no DevTools console)
+
+Bookmarklets, same pattern as §2:
+
+| File | Bookmark name | Purpose |
+|---|---|---|
+| [`getmarks-bookmarklet.txt`](./getmarks-bookmarklet.txt) | `GM Rec` | Start `/api/*` recording |
+| [`getmarks-save-bookmarklet.txt`](./getmarks-save-bookmarklet.txt) | `GM Save` | Download `getmarks-capture.json` |
+
+⚠️ Android **Chrome** can't run `javascript:` bookmarklets (see §2). Use
+**Firefox + Tampermonkey** and install the userscript instead, then tap
+**⬇ GM Export books + PYQs** — that's the only route that produces the full
+PYQ file on a phone.
+
+### CLI probe (no browser)
+
+[`scripts/getmarks-probe.mjs`](../getmarks-probe.mjs) hits the endpoint table
+with Node's built-in fetch and prints status / content-type / a compact JSON
+shape per call (`--list`, `--json`, `--save <dir>`, `--suite books|questions|all`).
+
+```bash
+GETMARKS_TOKEN='<jwt>' node scripts/getmarks-probe.mjs --suite all \
+  --exam 615f0e999476412f48314daf \
+  --subject 615f0c729476412f48314dab \
+  --chapter 6160239d176977e9a4bf6528 \
+  --save ./getmarks-probe-out
+```
+
+Run it on your machine — the research sandbox has no egress to
+`web.getmarks.app`. `--no-auth` confirms the login wall (expect 401/403).
+Exit codes: `0` ok · `2` 401/403 with token · `3` transport errors.
+
 ## After upload
 
 The importer turns `eduvibe-capture.json` into `data/books-catalog.json`
 (Books page library) and `pikachu-export.json` into Practice banks
 (`data/<subject>-<chapter>-pikachu.json`), then the Books page links books
 ↔ chapters ↔ practice.
+
+For MARKS: `getmarks-export.json` → books/chapters for the Books page and
+`data/<subject>-<chapter>-getmarks.json` banks (same shape as the Pikachu
+importer output; see the mapping table in the endpoints doc §8). Nothing is
+uploaded automatically — you upload the downloaded JSON here.
